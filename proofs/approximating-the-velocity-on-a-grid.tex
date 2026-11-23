@@ -1,0 +1,81 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[left=1in,right=1in,top=.9in,bottom=.9in]{geometry}
+\usepackage{xcolor}
+\definecolor{linkblue}{HTML}{174C78}
+\usepackage[colorlinks=true,urlcolor=linkblue,linkcolor=linkblue]{hyperref}
+\setlength{\parskip}{2pt plus .5pt}
+\setlength{\emergencystretch}{2em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\newcommand{\T}{\mathbb T^2}
+\newcommand{\dd}{\,d}
+\hypersetup{pdftitle={Approximating a stirring velocity on a grid},pdfauthor={Bressan Mixing Project},pdflang={en-US}}
+\begin{document}
+{\noindent\LARGE\bfseries Approximating a stirring velocity on a grid\par}
+\medskip
+
+\noindent A triangular grid can represent any smooth stirring motion at comparable cost. We examine two ways of using that representation. The first retains a coarser grid and measures how far the remaining velocity carries the particles. The second charges the velocity contributions around individual vertices separately. For this second approach we give a smooth example where the sum of the costs must greatly exceed the physical stirring cost, even when the aim is just to reproduce the final particle positions.
+
+\section*{1. What a coarser grid can capture}
+
+Start with the lower half of the unit torus blue. A smooth flow changes areas by factors in \([\lambda,1/\lambda]\) and at time one every disk of radius \(\varepsilon<1/4\) has fraction at least \(\kappa>0\) of each color. Write its velocity as a smoothed triangular-grid field of spacing \(H\le1/8\) plus any smooth remainder \(v\). On each triangle the unsmoothed field is \(a+cx\) with scalar \(c\) and matching normal components across edges. Write \(A_H\) for its integrated spatial variation before smoothing at radius \(H^2\). Set \(D=\int_0^1\int_{\T}|v|\). Then
+\begin{equation}
+       \max\!\left(0,\log\frac{H}{\varepsilon+D}\right)
+             \le C_{\kappa,\lambda}(1+A_H).
+ \label{coarse}
+\end{equation}
+
+Follow pairs whose blue label starts at height between \(1/8\) and \(3/8\), whose white label finishes within \(\varepsilon\) of it, and whose final joint measure is product area divided by the disk area on those pairs. Their mass is \(m\ge\kappa\lambda/4\). Both marginals have density at most one at time one, hence at most \(M=\lambda^{-2}\) at every time by the two area bounds. Set \(h_0=\max(\varepsilon,4MD/m)\). For a white label let \(W_t\) be the integral of \(|v|\) along its actual path up to time \(t\). Remove the pairs with \(W_1>h_0\). The discarded mass is at most \(MD/h_0\le m/4\).
+
+Use a growing finite list of retained white labels, dense in their final positions in the limit. For a blue observer \(x\) minimize \(h_0+W_t(p)+d(x,p)\) over the current positions \(p\) of those labels. Cap this minimum at \(H\), and call the result \(F\). If \(H\le3h_0\), \eqref{coarse} follows from \(h_0\le C_{\kappa,\lambda}(\varepsilon+D)\). Otherwise \(F\ge h_0\). It starts at \(H\), and its limiting final value is at most \(3h_0\) for the retained observing marginal. Here \(W_1(p)\le h_0\) for every listed label, and almost every retained observer has a white partner within \(\varepsilon\).
+
+At differentiability times below the cap, use an active target in the finite minimum. The derivative of its \(W_t\) absorbs a possible decrease due to \(v(t,p)\). Dividing by \(F\), the remaining contribution to the logarithmic decrease from the remainder is at most \(|v(t,x)|/h_0\). It integrates to at most \(MD/h_0\). The active separation is at most \(H\) and the target weights are nonnegative. The estimate in section 2 of the \href{https://github.com/nitromannitol/Bressan-Mixing/blob/b39bd497ca14781bd0546f009a414aa399b00161/proofs/triangular-grid-reduction.pdf}{triangular-grid proof} therefore bounds the integrated contribution from the grid by \(CM A_H\). The capped function has derivative zero almost everywhere on its cap. Integrating first for a finite list and then using bounded convergence yields
+\[
+              (3m/4)\log(H/(3h_0))\le CM A_H+MD/h_0 ,
+\]
+which proves \eqref{coarse}. For the coarse Raviart--Thomas interpolant the general estimate \(D\le CH\int|\nabla b|\) by itself is too large to yield Bressan's logarithmic rate.
+
+\section*{2. The cost of adding individual polygonal fields}
+
+Consider a piecewise constant velocity with support in a disk of radius \(1/8\) and with polygonal faces in a plane lift. Let \(R>0\) be its support diameter. Assume each straight edge carrying a nonzero jump has length at least \(\eta R\), for fixed \(\eta>0\). Outside the support the field is zero. Its spatial variation \(V\) equals the sum, over these edges, of jump size times edge length. These hypotheses include the perpendicular gradients of individual nodal basis functions for the regular triangular grid at sufficiently fine spacings.
+
+Take the elliptic vortex \(u=J\nabla(1-x_1^2/a^2-x_2^2/b^2)_+\) in a single torus chart, where \(a=1/4,\ b=1/32\) and \(J\) rotates by a right angle. For sufficiently small \(\delta>0\), an approximation to \(u\) in spatial \(L^1\) with error at most \(\delta\), by a finite sum of the polygonal fields above or their smooth convolutions with probability kernels, has
+\begin{equation}
+                  \sum V\ \ge\ c_\eta\log\log(e/\delta)-C_\eta .
+ \label{polygon}
+\end{equation}
+The letter \(e\) in this expression is the base of natural logarithms.
+
+Use a short upper arc of the ellipse that is a graph \(y=g(x)\) with \(|g'|\le1/3\) and \(1/2\le |g''|\le3/4\). As in section 1 of the \href{https://github.com/nitromannitol/Bressan-Mixing/blob/b39bd497ca14781bd0546f009a414aa399b00161/proofs/elliptic-vortex-approximation.pdf}{elliptic-vortex proof}, take a fixed smooth matrix selecting a strictly positive part of the jump of \(u\) there. Multiply it by a smooth cutoff supported where \(|y-g(x)|<s\) and equal to one on the arc in the normal coordinate. The resulting matrix \(T_s\) has uniformly bounded magnitude. The jump contributes a fixed positive amount to \(\langle Du,T_s\rangle\), and the bulk error is \(O(s)\). Choose \(s_0<1/8\) so the pairing is uniformly positive for \(s\le s_0\). Set
+\[
+            T=\int_\delta^{s_0}T_s\,\frac{\dd s}{s\log(e/s)} .
+\]
+Then \(\langle Du,T\rangle\ge c\log\log(e/\delta)-C\). The first two spatial derivatives of \(T_s\) are bounded by \(C/s\) and \(C/s^2\), so \(\|\operatorname{div} T\|_\infty\le C/\delta\) and \(\|\nabla\operatorname{div} T\|_\infty\le C/\delta^2\).
+
+For a single polygonal field \(w\), any generic ray from a face to the exterior crosses each straight edge at most once. Thus \(\|w\|_\infty\le V/(\eta R)\), and \(\|w\|_1\le C_\eta RV\). For \(s\ge R\), integration by parts bounds \(|\langle Dw,T_s\rangle|\) by \(C_\eta RV/s\). For \(s<R\), any straight edge spends length at most \(C\sqrt{s}\) in the strip. Indeed along a unit direction \(v\) the strip coordinate has derivative \(v_2-g'v_1\), of magnitude at least \(1/6\) when \(|v_2|\ge1/2\). Otherwise its second derivative has constant sign and magnitude at least \(3/8\). In the latter case split the line where the first derivative has magnitude at most \(\sqrt{s}\) and on the at most two remaining monotone intervals. Each part contributes length \(O(\sqrt{s})\). The finitely many relevant chart copies change only the numerical constant. Integrating over the edges now bounds the pairing by \(C_\eta V\min(1,\sqrt{s}/R)\).
+
+These estimates integrate uniformly in \(R\). On \(s<R^2\) use \(\int_0^{R^2}(\sqrt{s}/R)\dd s/s=2\). On \(R^2\le s\le R\) the mass of the weight is at most \(\log 2\). On \(s\ge R\) use \(\int_R^1 (R/s)\dd s/s\le1\). Consequently \(|\langle Dw,T\rangle|\le C_\eta V\), also after averaging translated fields against a probability kernel. Summing and paying \(C\delta/\delta\) for the spatial approximation error gives \eqref{polygon}.
+
+\section*{3. Reproducing the final positions}
+
+Smooth \(u\) at radius \(\sigma\) to obtain \(u_\sigma\). The time-one flow of the steady velocity \(\sigma u_\sigma\) has cost \(O(\sigma)\). Suppose a smooth incompressible simulator uses finite sums of the divergence-free polygonal fields above, convolved spatially with smooth nonnegative kernels of integral one. Time dependence, switches and translations are arbitrary. Let \(B\) be the time integral of their summed variations \emph{before smoothing}. If the mean torus distance between the two final positions of the same initial particles is at most \(\sigma^2\), then for all sufficiently small \(\sigma\),
+\[
+                     B\ge c_\eta\,\sigma\log\log(e/\sigma).
+\]
+More generally \(B=O(\sigma)\) precludes mean error \(o(\sigma)\).
+
+Here are the details of the comparison. Write \(q\) for the mean error. In the frame translating with the simulator's mean velocity, the lifted displacement \(\Delta\) has mean zero and \(L^2\) norm at most \(CB\), by area preservation and the planar Sobolev--Poincaré inequality. The target has the corresponding bound \(C\sigma\). For a smooth vector test \(\varphi\), replacing the displacement by the time integral of the mean-zero velocity in fixed coordinates loses at most \(C\|\nabla\varphi\|_\infty B^2\) for the simulator and \(C\|\nabla\varphi\|_\infty\sigma^2\) for the target. To see this, change variables to the current particle positions at each time and bound the transported test difference in \(L^2\) by its Lipschitz constant times the displacement norm. These bounds use the physical cost, which is at most \(B\) for the simulator.
+
+The removed translation has torus distance at most \(C(q+B^2+\sigma^2)\) from zero. Indeed the mean of the coordinate exponential of each centered displacement equals \(1+O(\|\Delta\|_2^2)\) by the zero mean and Taylor's bound. The uncentered exponentials differ in mean by at most \(2\pi q\). The centered endpoints are therefore at mean torus distance at most \(C(q+B^2+\sigma^2)\). Applying the periodic sine coordinatewise and using \(|\sin(2\pi t)-2\pi t|\le Ct^2\) bounds the pairing of the two lifted displacement differences by \(C\|\varphi\|_\infty(q+B^2+\sigma^2)\).
+
+Take \(\varphi=-\operatorname{div}T\). All translated simulator components satisfy the bound of section 2, and spatial constants pair to zero. Replacing \(u_\sigma\) by \(u\) incurs \(C\sigma^2/\delta\), since \(\|u-u_\sigma\|_1\le C\sigma\) by the translation estimate for bounded variation. These inequalities give
+\[
+ c\sigma\log\log(e/\delta)\le C_\eta B+C\sigma
+       +C(q+\sigma^2)/\delta+C(B^2+\sigma^2)/\delta^2 .
+\]
+When \(q\le\sigma^2\) set \(\delta=\sigma^{1/4}\). If \(B\ge\sigma^{3/4}\) the result already follows; otherwise the two error terms are \(O(\sigma)\). Finally, if \(B=O(\sigma)\) and \(q=o(\sigma)\), use \(\delta=(\sigma+q/\sigma)^{1/4}\) and divide by \(\sigma\). The left side tends to infinity and the right stays bounded. This completes the comparison. The example concerns the summed component cost of reproducing labeled positions. The triangular-grid formulation of the mixing conjecture uses the variation of the whole field.
+\end{document}
