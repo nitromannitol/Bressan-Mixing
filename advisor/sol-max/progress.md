@@ -855,3 +855,42 @@ W_{a,b}(E^+)\ge C_*+c_0J\tau-\sigma L_0
 $$
 
 First make $L_0$ large so the errors involving $\delta_0$ are smaller than a fixed small fraction of $c_0J\tau$. Then take $\sigma$ small enough that $\sigma L_0$ has the same property, followed by $\zeta$ and $h<\sigma/2$. The ideal coloring has area one half and can be prepared from the band to area error $h$ by the established smooth square swaps. The shear has total variation two and action $2\tau$. This proves the test with fixed $a,b$ and smooth attainable colors. The argument uses the soft logarithm for the comparison at all $L<L_0$. The bounded difference between $W$ and $V$ is insufficient for transferring this vanishing subinterval gain to $V$ itself.
+
+## 23 November 2026 — A sharp shear test for the hard-trimmed matching as well
+
+The hard-trimmed statistic $V_{a,b}$ from the single dyadic matching also has a subinterval gain of order $J\tau$ in the shear test. Reserve filler mass $a+\sigma$ per color, just above the trimmed mass, and reduce the mass of each extra disk by $2\sigma$. Thus the special mass is now $p-\sigma$ per color. Take $\sigma>0$ small enough that the extra disks still have positive mass. All the separation and calibration estimates for the nonfiller colors hold as before. The same history can test $V_{a,b}$ and $W_{a,b}$ simultaneously.
+
+Use an auxiliary dyadic mesh of cell diameter $\zeta$ for the filler. In each cell choose a vertical cut that assigns half of its available filler area to each color. The ideal coloring $E$ now has $P(E)\le C/\zeta+C(1+J)$: outside the original band edges and disk boundaries, the new boundaries lie on the mesh or on one vertical cut of length at most $\zeta$ per cell. As before, the comparison $F$ which paints all the filler blue has $P(F)\le C(1+J)$ and now $|E\triangle F|=a+\sigma$. Approximate $E$ by an attainable area-half coloring $E^-$ with error $h$, to be chosen last.
+
+Write $G=c_0J\tau$ for the proven gain of the special log-pair integral. Fix a constant $Q\ge\operatorname{Lip}(X_\tau)$ large enough that $\operatorname{Lip}(X_\tau)/Q$ is a small fraction of $G$. Plan to test at $L_* = \log(1/(Q\zeta))$. The auxiliary cutoff $L_{\rm low}$ is fixed first, so large that $b\sqrt{e^{-L}\Lambda_L}\ll G$ for all $L\ge L_{\rm low}$. For $L_{\rm low}\le L\le L_*$ the previous capped metric satisfies
+
+$$
+c_L(d)\le\log^+(e^L d)+\sqrt{e^{-L}\Lambda_L}.
+$$
+
+The same dual calibration now has $+\sigma L$ in place of $-\sigma L$. It bounds the hard payoff throughout this interval by
+
+$$
+C_*+\sigma L_* +C\Lambda_{L_*}\zeta+C(L_*+1)h+o(G).
+$$
+
+For $0\le L<L_{\rm low}$ the crude bound $pL_{\rm low}$ is smaller than $C_*+\sigma L_*$ if $\zeta$ is small enough at the given $\sigma>0$.
+
+For $L>L_*$ the hard payoff increases by at most a numerical constant times $Q\zeta P(F)$ plus $C_{a,Q}(\sigma+h)$. Indeed the small-distance matching bound applied with the two comparisons $E$ and $F$ gives, for any plan of $E^-$,
+
+$$
+\pi\{d<r\}\le\min\{h+CrP(E),\ a+\sigma+h+CrP(F)\}.
+$$
+
+For small $\zeta$ we have $P(E)\le C'/\zeta$. Hence the hard payoff has nonpositive slope for $r=e^{-L}\le c_a\zeta$ if $h<a/4$. The remaining logarithmic interval after $L_*$ has length at most $\log(Q/c_a)$, where the slope is at most $\sigma+h+CrP(F)$. Integration proves the tail bound. This is an upper estimate for $V(E^-)$ and therefore for $W(E^-)$.
+
+At the terminal time, test with the transported special and filler pairs at $L_*$. Filler distances are at most $\operatorname{Lip}(X_\tau)\zeta\le Q\zeta$. Their hard cost is zero and their soft cost is at most $\operatorname{Lip}(X_\tau)/Q$. The special distances are greater than $Q\zeta$ for small $\zeta$, so their hard cost is $L_*+\log d$, and the soft correction is bounded by $C Q\zeta/s_*$. The lower bound for either terminal statistic is thus $C_*+\sigma L_*+G$ minus these errors and $Ch(L_*+1)$ for the shifted mismatch. After fixing $Q,L_{\rm low}$, take $\sigma$ so small that $C_{a,Q}\sigma\ll G$. Then choose $\zeta$ small enough to satisfy the earlier conditions and make the errors involving $\zeta$ much smaller than $G$. Finally choose $h$ by the same smooth preparation. The common baseline $C_*+\sigma L_*$ cancels, and both statistics gain at least $G/2$ at action $2\tau$.
+
+This order is sharp for a single periodic shear on arbitrary prepared colors. For $S(x,y)=(x+g(y),y)$ put $B=\int_{\mathbb T}|g'|$. A shortest segment in the $y$ coordinate bounds $|g(y)-g(y')|\le C d((x,y),(x',y'))\mathcal M_1 |g'|(y)$, with the circle maximal function. The inverse shear keeps the same $y$ coordinates. Consequently the absolute log-distance change on a pair is at most $\log(1+C\mathcal M_1|g'|(y))$. Against any bounded-area first marginal its integral is at most
+
+$$
+C\int_0^\infty\frac{\min(1,CB/t)}{1+t}\,dt
+\le C B\log(e/B)\qquad (0<B\le1)
+$$
+
+by the weak maximal estimate. Both trimmed matching statistics are 1-Lipschitz in the integrated absolute log change for a fixed plan, and plans pull back through the shear. Thus this bounds the change on arbitrary prepared colors. In the example $B=2\tau$ and $J$ is comparable to $\log(1/\tau)$. This rules out a linear subinterval bound even for the hard-trimmed observable, which had the linear bound for rectangle turns. It leaves the whole-history estimate and a uniform additive bound per unit-action slice unresolved.

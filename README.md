@@ -6,7 +6,7 @@ Bressan measures cost by integrating the magnitude of the spatial velocity gradi
 
 The research record includes unsuccessful arguments, the counterexamples that ruled them out, the numerical programs, and independent reviews. [Index of attempts](advisor/research-attempts.md) · [Current research status](STATUS.md)
 
-The Mac research session `bressan` now leads the time-dependent problem. One worker is studying how the boundary changes when a small error in the colors is allowed. A second worker on `work-comp` is studying how much it costs to prepare the small disks in that example. The project lead records what has been proved and what still needs checking. [Handoff](advisor/orchestrator/HANDOFF.md) · [Research log](advisor/orchestrator/progress.md)
+At the 23 November checkpoint, both Astra Max goals were paused. The work-comp worker’s reports were saved for resumption with Carbon, and the Mac Sol Max researcher was active. The latest reviewed manuscript shows how mixing inside any fixed square can be extended to mixing on the whole torus at comparable cost. [Resume checkpoint](advisor/orchestrator/progress.md#23-november-2026--checkpoint-for-resuming-with-carbon) · [Four-page proof](advisor/sol-max/localizing-mixing-on-torus-covers.pdf) · [Independent review](advisor/work-comp-astra/progress.md#source-matched-verdict-on-the-torus-cover-manuscript)
 
 ## What the proofs establish
 
