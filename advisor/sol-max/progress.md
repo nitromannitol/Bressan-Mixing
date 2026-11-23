@@ -756,3 +756,33 @@ $$
 To control the mean, take $\phi_v(x)=\chi(x)v\cdot(x-x_0)$ with $\chi$ equal to one on $Q_{s_0}$ and zero outside $Q_{s_1}$, where $v$ is any unit vector. Then $\int_U v\cdot\nabla\phi_v\ge\mu-C_{s_0,s_1}\eta$. Invariance gives $\int_U\operatorname{div}(\phi_v b)=0$ at each time. This identity follows by changing variables in $\int_{Y_t(U)}\phi_v$ and differentiating, so it requires no boundary regularity of $U$. Choose $v$ in the direction of the mean $\bar b$. The identity and the torus Poincaré inequality imply $|\bar b|\le C_{s_0,s_1}\mu^{-1}\|Db\|_1$. The last three estimates prove the action bound.
 
 For the two-sheet endpoint $H$, take $U=\{H\ne\operatorname{Id}\}$. This set is invariant under any steady generator, since every map of its flow commutes with $H$. The sets $U$ and $\{H=g\}$ differ from the intended lifted blue region by area at most $C\eta$, with $g$ the deck translation. Under the physical identification of the cover, the upper array in one sheet lies in a rectangle of width $1/4$ in the original height coordinate and height $1/8$ in the other coordinate. Center $Q_{1/8}$ on this rectangle and take $Q_{3/16}$ in the same chart. The larger square stays in the original base white band and misses the upper array in the other sheet. The ideal lifted blue set is therefore absent in the intervening collar. A fixed mass of the upper array inside $Q_{1/8}$ is moved by $g$, which shifts the second physical coordinate by $1/2$, hence outside $Q_{3/16}$. Thus the collar contains at most $C\eta$ of $U$, and the invariant-set estimate applies. The construction of the short time-dependent realization uses paths on which $U$ moves, so this bound leaves the original preparation question open.
+
+## 23 November 2026 — One matching for the whole allowance profile
+
+For $0<a<b<1/2$ and a blue-to-white matching $\pi$, define
+
+$$
+V_{a,b}(\pi)=\int_0^\infty[\min(b,\pi\{d(x,y)<e^{-t}\})-a]_+\,dt,
+\qquad V_{a,b}(E)=\sup_\pi V_{a,b}(\pi).
+$$
+
+Equivalently $V_{a,b}(\pi)$ integrates the decreasing quantiles of $\log(1/d)$ between masses $a$ and $b$. Missing mass of $\pi$ counts as zero. This statistic omits the first $a$ of matched mass, so a tiny amount of very close matching does not by itself raise the statistic. For each $0<\xi<a$ the averaged least-perimeter profile obeys
+
+$$
+J_{a,b}(E)-C_{a,b}\le V_{a,b}(E)
+\le J_{a-\xi,b-\xi}(E)+C_{a,b,\xi}.
+$$
+
+The lower bound uses a single matching for every allowance and scale. Fix a dyadic partition and write $B_n$ for the sum of the cell minority masses at side $H_n=2^{-n}$. At finite depth, pair as much opposite color as possible inside each finest cell. Proceed upwards and pair the unused opposite colors in each parent. Each child already has just one remaining color, so at every level $n$ the mass paired inside an $H_n$ cell is the smaller original color area of that cell. Pairing is possible by the normalized product of equal-area submeasures. Take a weak limit as the finest depth increases. The marginal bounds persist, and grid boundaries have zero marginal mass, so the same exact same-cell masses hold in the limit for each level. The marginal domination by the two separate color measures also shows that the diagonal has zero mass. This gives $\pi\{d<r\}\ge B_n$ at any $H_n<r/\sqrt2$. The majority coloring of these cells has perimeter at most $2/H_n$. Taking $H_n$ comparable to $r$ gives $\pi\{d<r\}\ge M_{C/r}(E)$. The budget formula for $J$ and integration at $r=e^{-t}$ give the lower estimate, including the bounded initial range of perimeter budgets.
+
+For the upper estimate, any matching and any finite-perimeter comparison $F$ have
+
+$$
+\pi\{d<r\}\le |E\triangle F|+CrP(F).
+$$
+
+The mismatched endpoints use at most $|E\triangle F|$. On the remaining pairs, average the triangle inequality for the indicator of $F$ over $z\in B(x,r)\subset B(y,2r)$, integrate against the two bounded marginals, and use $|F\triangle(F+h)|\le |h|P(F)$. For larger $r$ the same estimate follows after enlarging $C$ by the relative perimeter or translation bound on the torus. Set the maximum comparison perimeter to $\xi/(Cr)$. The clipping in $V$ is then bounded by the clipping for the interval $[a-\xi,b-\xi]$ applied to $M_{\xi/(Cr)}(E)$. The measure $dL/L$ from $r=e^{-t}$ differs from $dL/(1+L)$ by an integrable amount on $[\xi/C,\infty)$, which accounts for the constant in the upper bound.
+
+There is a transport inequality for this statistic. For two scalar lengths $d,d'$ on the same plan, the change of $V_{a,b}$ is at most $\int |\log d'-\log d|\,d\pi$. Indeed the clipping is 1-Lipschitz in the mass, and the integral in $t$ of the difference of the two threshold indicators for a single pair is $|\log d'-\log d|$ on the torus. Consequently for an area-preserving word of ideal rectangle turns, the absolute change of $V_{a,b}(E)$ along the word is at most a numerical constant times its total charge, even for arbitrary prepared colors. Pull back a matching from either endpoint and sum the two one-sided log estimates for each turn, using its inverse for the contraction. [One-turn estimate](../../proofs/rectangle-rearrangements-and-mixing.tex)
+
+For smooth flows under bounded compression the same definitions can use the transported area measure on each marginal; the single-plan transport inequality is then unchanged. The geometric perimeter-profile comparison still holds with constants from the density bounds and with mismatch measured in transported area. Thus a bound for suitable net log changes of this single plan would control the allowance profile on the whole history. The log-distortion bound for rectangles is available, while summing the corresponding instantaneous estimates for general velocities remains an issue. This statistic also differs from $J$ in the paid-perimeter disk example, so the one-stage increase of $J$ does not yield the same increase of $V$.

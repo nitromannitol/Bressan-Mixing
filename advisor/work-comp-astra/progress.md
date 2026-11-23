@@ -529,3 +529,52 @@ The mean of \(c\) is one, so \(K\) has the correct periods and \(\det DK=J\). Th
 If \(X\) already mixes every \(e\)-disk, the ideal two-sheet exchange gives its color pattern or its complement on each sheet. Moving a center inward by at most \(2e\) at the sheet seam supplies a full base \(e\)-disk in a physical \(3e\)-disk. Its area is divided by two. Choosing the approximation error below \(\kappa\pi e^2/4\) gives fraction at least \(\kappa/36\), with action \(C(1+A)\) and all-time compression \(\lambda^2\). Consequently it suffices to prove the logarithmic bound for time-dependent histories whose endpoint is area-preservingly conjugate to a steady shear. The disk-annulus example above explains why applying a lower bound to the steady generator alone leaves a gap: its cost can exceed the cost of another history realizing exactly the same endpoint by an unbounded factor.
 
 <!-- work-comp relay e2b9944a7d34b61f674f14a4d3ccacd63e248c61c144cc123fe4a5d47ebd8b55 -->
+
+## A fine signed density must become coarser and return
+
+For the same disk-exchange endpoint \(H\), every generating history has a measurable intermediate change even if the history does not preserve its support. In each upper disk and equal-area annulus select equal correctly colored masses, avoiding the shear transition. Lift them identically to both sheets. Let \(\xi_0\) be the positive disk density minus the negative annulus density, of positive mass \(m\ge c_{m_*}\) on each sign. For a mean-zero signed density define
+\[
+ N(\xi)=\sup_{\|\nabla\phi\|_1\le1}\left|\int\phi\,\xi\right|
+\]
+in normalized cover area. The zero mass in each outer disk and its Poincaré inequality give \(N(\xi_0)\le Cr\).
+
+For any smooth history \(Y_t\) ending at \(H\), set \(\xi_t=(Y_t)_\#\xi_0\). Then \(\xi_1=\xi_0\): the positive sets swap identical sheets and the negative sets stay fixed. Nevertheless
+\[
+ m\le\int_0^1 \|D_x b(t)\|_1\,N(\xi_t)\,dt .
+\]
+Indeed the canonical plane lift of \(H\) displaces each selected positive label by \((1,0)\) and each negative label by zero. Another isotopy to the same map adds one constant period vector, whose pairing with \(\xi_0\) is zero. Integrating the horizontal displacement against \(\xi_0\) thus gives exactly \(m=\int_0^1\int b_1(t,x)\xi_t(x)\,dx\,dt\). Duality proves the inequality.
+
+An exchange of cost \(B\) therefore starts and ends with \(N\le Cr\) and reaches \(N\ge m/B\). For a logarithmic-cost realization this forces a signed imbalance visible on a much coarser scale. The argument uses both the winding information and the specified matched masses.
+
+<!-- work-comp relay 06292f207c5fba87d969350172329e62e8504ee79aa39a055996dac5c3c6b95b -->
+
+## An obstruction to correcting a compressible endpoint by a gradient map
+
+I tested a route from bounded compression to incompressibility. Given \(X_t\) and its transported density \(\rho_t\), correct the endpoint by \(K_t=x+\nabla u_t\) with \(\det DK_t=\rho_t\), so \(Y_t=K_tX_t\) preserves area. Even arbitrarily close to the identity, the least incompressible action of \(Y_t\) can exceed the original action by an arbitrarily large factor.
+
+For a smooth mean-zero velocity \(b\) run for time \(t\downarrow0\), the gradient correction exists by the implicit function theorem on periodic mean-zero functions since the linearized determinant is \(\Delta\). Differentiation gives \(Y_t=\mathrm{Id}+t\,\mathbb P b+O_b(t^2)\), where \(\mathbb P b=b-\nabla\Delta^{-1}\operatorname{div}b\). Any incompressible realization of this endpoint with action \(a_t=O(t)\) satisfies \(\|D\mathbb P b\|_1\le\liminf a_t/t\). Indeed remove the mean translation. The centered particle displacements have \(L^2\) norm at most \(Ca_t\) throughout by planar Sobolev–Poincaré. Pairing the final displacement against a fixed smooth test differs from pairing the time-integrated Eulerian velocity against it by at most \(C\|\nabla\phi\|_\infty a_t^2\), by change of variables. Divide by \(t\) and use lower semicontinuity of variation. The mean displacement of the target is \(O_b(t^2)\). [Local displacement estimate, section 3](../../proofs/approximating-the-velocity-on-a-grid.tex)
+
+For \(b=(\Delta f,0)\), one entry of \(D\mathbb P b\) is \(-\partial_1^2\partial_2 f\), while the original gradient is bounded in \(L^1\) by the two derivatives of \(\Delta f\). Ornstein’s non-inequality gives unbounded ratios since \(\xi_1^2\xi_2\) is outside the linear span of \(\xi_1|\xi|^2,\xi_2|\xi|^2\). Compactly supported tests can be rescaled into a torus chart. Taking \(t\) sufficiently small for each test gives any fixed compression bound below one. This rules out a uniform action comparison for this particular endpoint correction, even if the corrected map can be realized by any incompressible path. [Ornstein non-inequality for homogeneous differential operators](https://msp.org/apde/2017/10-2/apde-v10-n2-p04-s.pdf)
+
+<!-- work-comp relay ec28d018712c39fc299a522acb8066c28e3f972ca1b2018130a594bb01c8bd4d -->
+
+## Short-matching reduction with an absolute repair cost
+
+I checked Sol Max’s repair by dyadic parents. It combines with our assigned grid translations to give a Fourier-free estimate with universal output color fraction,
+\[
+ A_{\rm mix}\le C_m(1+A)(1+\log(1/\delta))
+                    + C\delta\log(1/r),\qquad \kappa_{\rm mix}=1/512 .
+\]
+The last coefficient is numerical and the compression remains \(\lambda^2\).
+
+Use the earlier good cells and assign each covered target cell to one of \(N\le1+(2/m)\log(1/\delta)\) grid translations. In the source cells assigned to a given translation, the original fraction \(p\) lies in \([m/4,1-m/4]\). Choose an even integer \(k=k(m)\) with \((1-m/2)^k\le1/2\). Let \(P_j\) translate modulo the sides of each assigned cell, independently within each cell, and fix the others. The product of the \(k\) commutators \(D_F P_j D_F^{-1}P_j^{-1}\) is the identity outside the assigned cells. Inside, its flip set is the symmetric difference of the \(k\) copies \(P_jF\), since the unshifted \(F\) occurs an even number of times. The expected marked fraction for uniform translations is \([1-(1-2p)^k]/2\in[1/4,1/2]\). Continuity in the shift parameters allows this exact fraction in each assigned cell. Moving these exchanges to their disjoint output cells gives both colors in fraction at least \(1/4\) in all but area \(\delta\). This also removes the need for an inner collar.
+
+For the repair, take the parents of maximal dyadic squares with bad-cell fraction greater than \(1/2\), retaining the largest parents when they nest. The disjoint retained parents cover the bad cells, have total area at most \(8\delta\), and each has both color fractions at least \(1/8\). In each parent, a cyclic horizontal translation equalizes its two column masses. Cyclic vertical translations then equalize the two child masses in each column. Repeating to observation side \(\ell\) gives the same fractions in every observed descendant, at total cost \(C\delta\log(1/\ell)\). The smooth error \(<\ell^2/32\) leaves at least \(\ell^2/32\) of either color in a whole physical cell inside each \(2\ell\)-disk, which gives \(1/512\). This verifies the repair in Sol’s independent construction and gives the logarithmic dependence on \(1/\delta\) from the assigned translations. [Sol Max’s repair argument](../../advisor/sol-max/progress.md#23-november-2026--from-a-fixed-short-matching-to-every-disk-mixing)
+
+<!-- work-comp relay bc805f1d8caae4149724a973a31f6d977773917838418985db4de17afbc3df6e -->
+
+## Following the signed mass through preparation
+
+The winding identity gives a fixed amount of horizontal transport for a signed density that starts and ends with zero mass in each disk–annulus pair. I’ll check the latest handoff and investigate what the intermediate imbalance implies for the action of an unrestricted history.
+
+<!-- work-comp relay 19d48992a63f223ba56f769a0e25e0dd7f23be6332bb38a94d78909e5b0b82ba -->
