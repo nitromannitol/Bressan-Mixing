@@ -1,7 +1,8 @@
-"""Pause only the Bressan Astra tmux worker near its agreed weekly usage ceiling."""
+"""Hand the Bressan thread from Astra Max to Sol XHigh at its weekly quota threshold."""
 import argparse
 import json
 import os
+import shlex
 from pathlib import Path
 import signal
 import sqlite3
@@ -9,6 +10,9 @@ import subprocess
 import time
 
 PANE = "=bressan-mixing-astra:1.1"
+SOL_SESSION = "bressan-mixing-sol"
+SOL_PANE = "=" + SOL_SESSION + ":1.1"
+SOL_MODEL = "gpt-6.2-sol"
 TMUX = str(Path.home() / ".local/bin/tmux")
 PROJECT = Path(__file__).resolve().parents[1]
 GOALS = Path.home() / ".codex/goals_1.sqlite"
@@ -18,8 +22,8 @@ def timeout_error(signum, frame):
     raise TimeoutError("Codex did not return an account reading in time")
 
 
-def target(thread_id):
-    result = subprocess.run([TMUX, "display-message", "-p", "-t", PANE,
+def target(thread_id, pane=PANE):
+    result = subprocess.run([TMUX, "display-message", "-p", "-t", pane,
                              "#{pane_pid}"], capture_output=True, text=True)
     if not result.stdout.strip().isdigit():
         return None
@@ -79,8 +83,6 @@ def stop_reason(reading, baseline, reset, now):
         return "invalid usage reading"
     if abs(reading["resetsAt"] - reset) > 120 or now >= reset - 60 or used < baseline:
         return "weekly meter reset or changed"
-    if used >= baseline + 4:
-        return "shared usage reached the one-point reserve before the five-point ceiling"
     return None
 
 
@@ -92,15 +94,92 @@ def pause(thread_id, reason):
             return
         subprocess.run([TMUX, "send-keys", "-t", PANE, "Escape"], check=True)
         time.sleep(2)
-        with sqlite3.connect(GOALS.as_uri() + "?mode=ro", uri=True) as db:
-            row = db.execute("SELECT status FROM thread_goals WHERE thread_id=?", (thread_id,)).fetchone()
-        if row and row[0] in ("paused", "complete", "completed"):
-            print("Goal", row[0], "and tmux session retained", flush=True)
+        status = goal_status(thread_id)
+        if status in ("paused", "complete", "completed"):
+            print("Goal", status, "and tmux session retained", flush=True)
             return
     proc = target(thread_id)
     if proc is not None:
         os.kill(int(proc.name), signal.SIGSTOP)
         print("Suspended the matching worker PID in its existing tmux session", flush=True)
+
+
+def goal_status(thread_id):
+    with sqlite3.connect(GOALS.as_uri() + "?mode=ro", uri=True) as db:
+        row = db.execute("SELECT status FROM thread_goals WHERE thread_id=?", (thread_id,)).fetchone()
+    return row[0] if row else None
+
+
+def pane_text(pane):
+    result = subprocess.run([TMUX, "capture-pane", "-p", "-t", pane], text=True, capture_output=True)
+    return "\n".join(line.strip() for line in result.stdout.splitlines() if line.strip())
+
+
+def send_command(pane, command):
+    subprocess.run([TMUX, "send-keys", "-t", pane, "-l", command], check=True)
+    time.sleep(0.5)
+    subprocess.run([TMUX, "send-keys", "-t", pane, "Enter"], check=True)
+
+
+def save_state(path, state):
+    path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+    temporary = path.with_suffix(".tmp")
+    temporary.write_text(json.dumps(state) + "\n")
+    temporary.replace(path)
+
+
+def switch_to_sol(thread_id, state):
+    old = target(thread_id)
+    if old is not None:
+        if goal_status(thread_id) != "paused":
+            pause(thread_id, "the weekly meter reached the Astra-to-Sol threshold")
+        if (old / "status").exists():
+            if any(line.startswith("State:\tT") for line in (old / "status").read_text().splitlines()):
+                os.kill(int(old.name), signal.SIGCONT)
+            send_command(PANE, "/quit")
+        for attempt in range(25):
+            if not old.exists():
+                break
+            if attempt == 4 and target(thread_id) == old and any("/quit" in line for line in pane_text(PANE).splitlines()[-5:]):
+                subprocess.run([TMUX, "send-keys", "-t", PANE, "Enter"], check=True)
+            time.sleep(1)
+        else:
+            raise RuntimeError("Astra did not exit cleanly; preserving the existing thread")
+
+    existing = subprocess.run([TMUX, "has-session", "-t", "=" + SOL_SESSION], capture_output=True)
+    if existing.returncode:
+        command = ["/usr/bin/nice", "-n", "10", state["executable"], "resume",
+                   "-C", str(PROJECT), "-m", SOL_MODEL, "-c", 'model_reasoning_effort="xhigh"',
+                   "-c", "features.multi_agent=false", "-c", "sandbox_workspace_write.network_access=true",
+                   "-c", "check_for_update_on_startup=false", "-s", "workspace-write",
+                   "-a", "never", "--no-alt-screen", thread_id]
+        subprocess.run([TMUX, "new-session", "-d", "-s", SOL_SESSION, "-n", "research", "-x", "160",
+                        "-y", "44", "-c", str(PROJECT), "exec " + shlex.join(command)], check=True)
+        print("Resuming the same Codex history in", SOL_SESSION, flush=True)
+
+    sent_resume = None
+    for _ in range(100):
+        screen = pane_text(SOL_PANE)
+        footer = "\n".join(screen.splitlines()[-8:]).lower()
+        proc = target(thread_id, SOL_PANE)
+        if proc is not None and "gpt-6.2-sol xhigh" in footer:
+            status = goal_status(thread_id)
+            if status == "active":
+                print("Verified GPT-6.2-Sol xhigh owns the original active goal", thread_id, flush=True)
+                return "active"
+            if status in ("complete", "completed"):
+                return status
+            if status == "paused" and sent_resume is None:
+                send_command(SOL_PANE, "/goal resume")
+                sent_resume = time.monotonic()
+            elif sent_resume is not None and time.monotonic() - sent_resume > 4 and "› /goal resume" in footer:
+                subprocess.run([TMUX, "send-keys", "-t", SOL_PANE, "Enter"], check=True)
+        elif "enter continue · esc skip" in footer and "update now" in screen.lower():
+            subprocess.run([TMUX, "send-keys", "-t", SOL_PANE, "Escape"], check=True)
+        elif str(PROJECT) in screen and "› 1. Trust and continue" in screen and "esc back" in footer:
+            subprocess.run([TMUX, "send-keys", "-t", SOL_PANE, "Enter"], check=True)
+        time.sleep(1)
+    raise RuntimeError("Sol startup or goal confirmation is pending; see the Sol tmux pane")
 
 
 def main():
@@ -110,27 +189,46 @@ def main():
     parser.add_argument("reset_at", type=int)
     args = parser.parse_args()
     signal.signal(signal.SIGALRM, timeout_error)
-    previous = None
-    failures = 0
-    while (proc := target(args.thread_id)) is not None:
-        try:
-            reading = account_reading(str((proc / "exe").resolve()))
-            reason = stop_reason(reading, args.baseline, args.reset_at, time.time())
-            failures = 0
-            if reading["usedPercent"] != previous:
-                previous = reading["usedPercent"]
-                print(f"Weekly meter {previous}% · pause at {args.baseline + 4}% · ceiling {args.baseline + 5}%", flush=True)
-        except (OSError, ValueError, TypeError, KeyError, RuntimeError, StopIteration) as error:
-            failures += 1
-            print("Meter unavailable:", type(error).__name__, flush=True)
-            if failures == 1:
-                time.sleep(3)
-                continue
-            reason = "two consecutive unavailable or invalid meter readings"
-        if reason:
-            pause(args.thread_id, reason)
+    state_path = Path.home() / ".local/state/bressan-mixing" / (args.thread_id + "-sol.json")
+    if state_path.exists():
+        state = json.loads(state_path.read_text())
+        if state.get("finished"):
             return
-        time.sleep(30)
+    else:
+        previous = None
+        failures = 0
+        while (proc := target(args.thread_id)) is not None:
+            try:
+                executable = str((proc / "exe").resolve())
+                reading = account_reading(executable)
+                reason = stop_reason(reading, args.baseline, args.reset_at, time.time())
+                failures = 0
+                used = reading["usedPercent"]
+                if used != previous:
+                    print(f"Weekly meter {used}% · switch Astra to Sol XHigh at {args.baseline + 5}%", flush=True)
+                    previous = used
+            except (OSError, ValueError, TypeError, KeyError, RuntimeError, StopIteration) as error:
+                failures += 1
+                print("Meter unavailable:", type(error).__name__, flush=True)
+                if failures == 1:
+                    time.sleep(3)
+                    continue
+                reason = "two consecutive unavailable or invalid meter readings"
+            if reason:
+                pause(args.thread_id, reason)
+                return
+            if used >= args.baseline + 5:
+                if goal_status(args.thread_id) in ("complete", "completed"):
+                    return
+                state = {"threshold": args.baseline + 5, "observed": used, "executable": executable}
+                save_state(state_path, state)
+                break
+            time.sleep(15)
+        else:
+            return
+    state["goal"] = switch_to_sol(args.thread_id, state)
+    state["finished"] = True
+    save_state(state_path, state)
 
 
 if __name__ == "__main__":
