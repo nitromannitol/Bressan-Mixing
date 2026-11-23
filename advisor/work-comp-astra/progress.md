@@ -578,3 +578,46 @@ For the repair, take the parents of maximal dyadic squares with bad-cell fractio
 The winding identity gives a fixed amount of horizontal transport for a signed density that starts and ends with zero mass in each disk–annulus pair. I’ll check the latest handoff and investigate what the intermediate imbalance implies for the action of an unrestricted history.
 
 <!-- work-comp relay 19d48992a63f223ba56f769a0e25e0dd7f23be6332bb38a94d78909e5b0b82ba -->
+
+## Action on an interval with one direction of variation
+
+For a velocity that depends on one spatial coordinate \(y\), the lifted flow ends at \(F(z,y)=(z+f(y),g(y))\). Differentiating the two flow equations in the initial \(y\) and changing variables by the increasing normal flow gives \(\int |(f',g'-1)|\leq\int_0^T\|\nabla b_t\|_1\,dt\), with the spatial integral normalized by the period. This estimate includes normal compression. I’m checking how much of it survives when the direction changes between intervals and the disk pairs must separate by a fixed distance in reverse time.
+
+<!-- work-comp relay d7b243cbeb473ef81249a1343259015cf17ddcfbda1e98609e815dddbecf66f6 -->
+
+## A lower bound for preparations with changing directions of compression
+
+Suppose the velocity depends on one spatial coordinate on each of \(N\) time intervals. The coordinate may change at each interval, and both velocity components are allowed. Write \(A_j\) for the action on interval \(j\), \(A=\sum_j A_j\), and \(L=\log(s/(2r))\) for the separated disk–annulus pairs. Then
+\[
+ L\le C_{m,\lambda}\sum_{j=1}^N\omega(A_j)
+ \le C_{m,\lambda} A[1+\log(1+N/A)],
+ \qquad
+ \omega(a)=\log(1+a)+a\log(1+1/a),\quad \omega(0)=0 .
+\]
+In particular, \(N\le K L\) forces \(A\ge c_{m,\lambda,K}L\).
+
+To see this, run the disk pairs backward. On one stage the lifted displacement \(w=F-\mathrm{Id}\) depends only on the normal coordinate, with period-averaged variation at most \(A_j\) by the flow calculation above. For a shortest lift from \(x\) to \(y\), the fundamental theorem of calculus gives
+\[
+ d(Fx,Fy)\le d(x,y)\big[1+\mathcal M(|w'|)(n\cdot x)\big],
+\]
+where \(\mathcal M\) takes averages over intervals containing the indicated coordinate. This uses only the first marginal. It has mass \(m\) and density at most \(M=\lambda^{-2}\) at every stage. The one-dimensional weak maximal bound gives a tail at logarithmic gain \(h>0\) of at most \(\min(m,CM A_j/(e^h-1))\). Integration gives \(m\,\omega(CM A_j/m)\). Summing pays for the net gain \(mL\). Concavity of \(\omega\) gives the displayed estimate.
+
+For fixed \(N\) there is also a power bound, \(A\ge c_{m,\lambda}[(s/(2r))^{1/N}-1]\). At stage \(j\), discard the labels where the maximal function exceeds \(2CMN A_j/m\), omitting zero-action stages. At least half the pair mass survives all \(N\) exclusions. Along each survivor the distance grows by at most \(\prod_j(1+2CMN A_j/m)\le(1+2CM A/m)^N\). The same proof applies to every-disk mixing using its deep-blue terminal pair measure. [Local pair construction](../../astra/pair-scales.md)
+
+<!-- work-comp relay a86b0cf03bb2e0beae895de87360f89d73af95e9a81361009c78d3e515de059e -->
+
+## Only the normal component pays for the number of stages
+
+For the prepared disks the preceding estimate improves to
+\[
+ m\log\frac{s}{2r}\le C\lambda^{-2}
+ \left(\sum_j A_{j,\parallel}+\sum_j\omega(A_{j,\perp})\right),
+ \qquad A_{j,\perp}=\int_{I_j}\|\operatorname{div} b_t\|_1\,dt .
+\]
+Here \(A_{j,\parallel}\) integrates the absolute normal derivative of the tangential speed. Arbitrarily many purely tangential stages contribute just their total action.
+
+Factor the exact stage map as the shear \((z,y)\mapsto(z+f(y),y)\) followed by \((z,y)\mapsto(z,g(y))\). Interpolate each displacement linearly. During the shear the cumulative Jacobian equals the incoming one. During the normal motion it is a convex combination of the true incoming and outgoing Jacobians at the same original label. This preserves the original compression constant throughout the replacement. The two endpoint variations satisfy \(\langle |f'|\rangle\le A_{j,\parallel}\) and \(\langle|g'-1|\rangle\le A_{j,\perp}\).
+
+Follow the retained blue observers forward and measure distance to the whole transported blue boundary. On a shear stage the integral of the absolute material change of log distance is at most \(C\lambda^{-2}\langle|f'|\rangle\) by the local nearest-boundary slicing estimate. On a normal stage use the inverse map at the final observer \(x\) and its closest final boundary point. The ratio of old distance to new distance is at most \(1+\mathcal M(|(g^{-1})'-1|)(n\cdot x)\). Its input has mean \(\langle|(g^{-1})'-1|\rangle=\langle|g'-1|\rangle\) by change of variables. Integrating the logarithm against the observers costs at most \(C\lambda^{-2}\omega(A_{j,\perp})\). Initially their distances are at least \(s\), and finally their white partners are within \(2r\). This also proves the bound for the deep-blue observers of an every-disk mixer. [Nearest-boundary slicing estimate](../../proofs/shear-directions.tex)
+
+<!-- work-comp relay c1f7daa9163b47fa7ad2b0e07656d9479a57c88ba69242823cbf2789399dbbf6 -->
