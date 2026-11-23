@@ -159,18 +159,27 @@ def switch_to_sol(thread_id, state):
         print("Resuming the same Codex history in", SOL_SESSION, flush=True)
 
     sent_resume = None
+    confirmed_resume = False
     for _ in range(100):
         screen = pane_text(SOL_PANE)
         footer = "\n".join(screen.splitlines()[-8:]).lower()
         proc = target(thread_id, SOL_PANE)
-        if proc is not None and "gpt-6.2-sol xhigh" in footer:
+        resume_dialog = ("Resume paused goal?" in screen and "› 1. Resume goal" in screen
+                         and "enter select" in footer)
+        model_visible = ("gpt-6.2-sol xhigh" in footer
+                         or (resume_dialog and "gpt-6.2-sol xhigh" in screen.lower()))
+        if proc is not None and model_visible:
             status = goal_status(thread_id)
             if status == "active":
                 print("Verified GPT-6.2-Sol xhigh owns the original active goal", thread_id, flush=True)
                 return "active"
             if status in ("complete", "completed"):
                 return status
-            if status == "paused" and sent_resume is None:
+            if status == "paused" and resume_dialog:
+                if not confirmed_resume:
+                    subprocess.run([TMUX, "send-keys", "-t", SOL_PANE, "Enter"], check=True)
+                    confirmed_resume = True
+            elif status == "paused" and sent_resume is None:
                 send_command(SOL_PANE, "/goal resume")
                 sent_resume = time.monotonic()
             elif sent_resume is not None and time.monotonic() - sent_resume > 4 and "› /goal resume" in footer:
