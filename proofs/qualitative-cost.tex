@@ -1,0 +1,118 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[letterpaper,left=1.08in,right=1.08in,top=0.90in,bottom=0.92in,footskip=0.42in]{geometry}
+\usepackage{xcolor,needspace,titlesec}
+\definecolor{linkblue}{HTML}{174C78}
+\usepackage[colorlinks=true,urlcolor=linkblue,linkcolor=linkblue]{hyperref}
+\urlstyle{same}
+\setcounter{secnumdepth}{0}
+\setlength{\parindent}{1.05em}
+\setlength{\parskip}{2.7pt plus 0.7pt minus 0.2pt}
+\setlength{\emergencystretch}{1.4em}
+\linespread{1.04}
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\titleformat{\section}{\large\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{1.0em plus 0.2em minus 0.1em}{0.34em}
+\hypersetup{pdftitle={Finer mixing requires unbounded cost},pdfsubject={Bressan mixing conjecture},pdfauthor={Bressan Mixing Project},pdflang={en-US}}
+\begin{document}
+{\noindent\raggedright\LARGE\bfseries Finer mixing requires unbounded cost\par}
+\vspace{0.55em}
+\textbf{Proposition.} Color the lower half of the unit square blue and its upper half
+white, and identify opposite edges. Move the colors for one unit of time with a smooth
+velocity. Suppose the area of every material set stays between a fixed positive fraction of
+its original area and a fixed multiple of that area. If every disk of radius
+\(\varepsilon\) ends with a fixed positive proportion of each color, then the cost of
+stirring tends to infinity as \(\varepsilon\) tends to zero. The proportions and the area
+bounds are fixed throughout. The cost is the integral of the magnitude of the spatial
+velocity gradient over space and time.
+
+The argument is by compactness. With bounded cost, the two colors would have limiting
+densities transported by the same velocity. The renormalization theorem of Bianchini and
+Bonicatto forces those densities to occupy disjoint sets. Mixing at arbitrarily small
+scales would make both densities positive at the same points.
+
+\Needspace{5\baselineskip}
+\section{Taking a limit with bounded cost}
+
+Suppose, to the contrary, that a sequence of flows mixes at radii decreasing to zero with
+costs at most \(M\). First translate the coordinates by the time integral of the spatial
+mean velocity. This gives a mean-zero velocity in the moving coordinates. It translates the
+final colors and preserves the cost and the condition on every disk.
+
+For a velocity \(b\) of cost \(B\), use the new time variable \[
+ \frac{t+\int_0^t\|\nabla b(s)\|_1\,ds}{1+B}.
+\] It runs from zero to one. The spatial gradient of the velocity in the new time has
+integral at most \(1+M\) at each time, by the chain rule. The Sobolev--Poincaré inequality
+on the two-dimensional torus now bounds the spatial \(L^2\) norm of the mean-zero velocity
+uniformly in time. Extend each motion by holding every particle still on the intervals
+\((-1,0)\) and \((1,2)\). This will let us compare the initial and final states on
+intervals of positive length.
+
+Let \(p_n\) and \(q_n\) be the densities of the original blue and white area after
+transport by the \(n\)th flow. Both solve the continuity equation. Write \(\lambda\) for
+the lower bound on the ratio of the area of a transported set to its original area,
+choosing \(\lambda\) small enough that \(1/\lambda\) also bounds this ratio above. The
+total density lies between \(\lambda\) and \(1/\lambda\). Each individual density is
+nonnegative and bounded above by \(1/\lambda\).
+
+Against a smooth spatial test function, each density is uniformly Lipschitz in time.
+Indeed, its derivative is the integral of the velocity against the density and the gradient
+of the test function. Compactness on a countable dense set of tests therefore gives a
+subsequence with limiting densities \(p,q\), weakly in space at every time and uniformly in
+time on each fixed smooth test. The velocities converge weakly-* in \(L^\infty_t L^2_x\)
+along a further subsequence. Call the limit \(b\). Its spatial variation is integrable in
+time. To see this, pass to the limit in the distributional derivatives. Their total
+variations on each time interval are bounded by \((1+M)\) times the length of the interval.
+The same bound holds for the limit, and disintegration in time gives \(b\in L^1_t BV_x\).
+Here \(BV\) denotes functions of bounded variation.
+
+\Needspace{5\baselineskip}
+\section{Passing the continuity equation to the
+limit}
+
+Weak convergence of both velocity and density requires a justification before multiplying
+them. Smooth the velocities in space by convolution with a smooth kernel of radius \(h\).
+The translation inequality for functions of bounded variation shows that this changes each
+velocity by at most \(Ch\) in space-time \(L^1\), uniformly along the sequence. The
+densities are bounded, so the same error bound holds in the continuity equation tested
+against a fixed smooth function.
+
+For fixed \(h\), transfer the convolution to the product of the density and the test
+function. The resulting smooth spatial averages converge uniformly in space and time.
+Indeed, the translated kernels multiplied by the test function range over a compact family
+of spatial tests, and uniform convergence on that family follows by finite approximation.
+We may now use weak convergence of the velocities. Letting \(h\) decrease to zero gives the
+continuity equations for \(p\) and \(q\) with the same limiting velocity.
+
+\Needspace{5\baselineskip}
+\section{Why the two conclusions are
+incompatible}
+
+Set \(\rho=p+q\) and let \(u=p/\rho\) be the blue fraction. The total density \(\rho\)
+stays between \(\lambda\) and \(1/\lambda\). Both \(\rho\) and \(\rho u\) solve the
+continuity equation. Renormalization for nearly incompressible vector fields of spatially
+bounded variation says that \(\rho\beta(u)\) also solves it for each smooth \(\beta\) on
+the range of \(u\). This local result applies to periodic lifts. Choose
+\(\beta(u)=u(1-u)\). Its integral with weight \(\rho\) is constant in time by periodicity,
+and vanishes before the flow starts, when \(u\) takes only the values zero and one. It
+follows that \(pq=0\) almost everywhere, in particular after time one.
+\href{https://people.sissa.it/~bianchin/Papers/Linear_Transport/weak_Bressan_conj_master.pdf}{Bianchini
+and Bonicatto, \emph{A uniqueness result for the decomposition of vector fields in}
+\(\mathbb R^d\), Theorems 9.6 and 11.6 and Proposition 9.8}
+
+Yet if each color occupies at least a fraction \(\kappa\) of every final disk of the
+prescribed radius, the average of each of \(p_n\) and \(q_n\) on each such disk is at least
+\(\lambda\kappa\). On its own color each density equals the total density. Integrate the
+disk averages against any nonnegative smooth test function and transfer the averaging to
+the test. As the radii shrink, the averaged test converges uniformly to the original test.
+Passing to the limit gives \(p,q\ge\lambda\kappa\) almost everywhere after time one. This
+contradicts \(pq=0\) and proves the proposition. The compactness argument gives no
+quantitative rate of divergence. \href{https://arxiv.org/abs/math/0302228}{Bressan, \emph{A
+lemma and a conjecture on the cost of rearrangements}, Conjecture 1}
+
+\end{document}
