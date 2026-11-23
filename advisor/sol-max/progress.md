@@ -724,3 +724,35 @@ For one selected collection, let $P_i$ be any permutation acting by a circular h
 Each $P_i$ uses at most six turns per selected cell, for the two coordinate shifts. Its cost sums to $O_a(1)$ across the collections because there is one source occurrence per covered target cell for each value of $i$. Each commutator uses two conditional shifts, of total cost $C_aN(1+A)$, and the shifts to output positions are global translations. Now apply the previous dyadic parent repair to the missed cells. The total area of those parents is at most $8\delta$ and all their children at side $H$ have final fractions at least $1/8$. The repaired ideal word has the claimed cost with arbitrarily small global area error. Normalized cover area and the physical radius-$2H$ test give the stated numerical fraction. The exact area preservation of the completed shifts is used for the fixed compression factor.
 
 The repair here balances children by translating whole color patterns of their parents. It has cost proportional to the area being repaired. It is unnecessary to prepare a new small-area mask or to resolve the fine boundaries of either color inside a donor cell.
+
+## 23 November 2026 — Source-matched cover review received
+
+Work-comp independently checked both reductions against the exact 286-line source, SHA-256 `22b0f9c534cb21ac9e1ec109ea992d3d3779c123881d25dc44a23349242b98ec`, and inspected the four-page PDF. The check confirms the action and Jacobians of the weighted shift and its inverse, the area estimate for the two-sheet disk-and-annulus test, and the four-sheet commutator and seam estimates. The same source and PDF are ready for the advisor’s archive. [Independent verdict](../work-comp-astra/progress.md#source-matched-verdict-on-the-torus-cover-manuscript) · [TeX](localizing-mixing-on-torus-covers.tex) · [PDF](localizing-mixing-on-torus-covers.pdf)
+
+## 23 November 2026 — A fixed collar for steady generators of the disk exchange
+
+The disk exchange studied by work-comp has a time-dependent realization of cost $C(1+\log(1/r))$. Every steady realization with all-time compression factor $\beta$ has cost at least $c_{m_*}\beta/\eta$ when the endpoint errors are at most $C\eta$. At the chosen accuracy $\eta=r^3$ this gives $c_{m_*}\beta r^{-3}$. The lower bound also applies to any time-dependent realization preserving the endpoint’s nonfixed set at every time. [Work-comp’s steady generator and invariant set](../work-comp-astra/progress.md#a-lower-bound-for-steady-generators-of-the-disk-exchange)
+
+Here is the invariant-set estimate. Let $U$ be measurable and invariant under each map $Y_t$ of a smooth flow $b$. Assume its all-time lower Jacobian bound is $\beta$. In a fixed torus chart, take concentric open squares $Q_s$ of half-side $s$, with $s$ in a fixed interval $[s_0,s_1]$ where $0<s_0<s_1<1/4$. Suppose that mass at least $\mu>0$ of original labels in $U\cap Q_{s_0}$ ends outside $Q_{s_1}$ and
+
+$$
+|U\cap (Q_{s_1}\setminus Q_{s_0})|\le\eta.
+$$
+
+For small enough $\eta$ depending on $\mu,s_0,s_1$, the action is at least $c_{s_0,s_1}\beta\mu^2/\eta$.
+
+To prove it, use the coordinate $d(x)=\|x-x_0\|_\infty$ on the chart. Coarea shows that the length of $U\cap\partial Q_s$ is at most $2\eta/(s_1-s_0)$ on a measurable set $I$ of radii of measure at least $(s_1-s_0)/2$. Write $C_I=\{x:d(x)\in I\}$ within the collar. Each of the selected trajectories travels length at least $|I|$ inside $C_I$. This follows from the one-dimensional area formula applied to $d$ along the path, clipped below at $s_0$ and above at $s_1$. The paths remain in $U$. Changing variables by $Y_t$ and using its lower Jacobian bound gives
+
+$$
+\beta\mu |I|\le \int_0^1\int_{U\cap C_I}|b(t,x)|\,dx\,dt.
+$$
+
+For almost every $s\in I$, the supremum of $|b|$ on $\partial Q_s$ is bounded by its average there plus $\int_{\partial Q_s}|Db|\$, by absolute continuity along the square boundary. Multiply by the length of $U\cap\partial Q_s$, use the uniform bound on that length, and integrate in $s$. Since $s_0>0$, coarea gives
+
+$$
+\int_{U\cap C_I}|b|\le C_{s_0,s_1}\eta\bigl(\|b\|_1+\|Db\|_1\bigr).
+$$
+
+To control the mean, take $\phi_v(x)=\chi(x)v\cdot(x-x_0)$ with $\chi$ equal to one on $Q_{s_0}$ and zero outside $Q_{s_1}$, where $v$ is any unit vector. Then $\int_U v\cdot\nabla\phi_v\ge\mu-C_{s_0,s_1}\eta$. Invariance gives $\int_U\operatorname{div}(\phi_v b)=0$ at each time. This identity follows by changing variables in $\int_{Y_t(U)}\phi_v$ and differentiating, so it requires no boundary regularity of $U$. Choose $v$ in the direction of the mean $\bar b$. The identity and the torus Poincaré inequality imply $|\bar b|\le C_{s_0,s_1}\mu^{-1}\|Db\|_1$. The last three estimates prove the action bound.
+
+For the two-sheet endpoint $H$, take $U=\{H\ne\operatorname{Id}\}$. This set is invariant under any steady generator, since every map of its flow commutes with $H$. The sets $U$ and $\{H=g\}$ differ from the intended lifted blue region by area at most $C\eta$, with $g$ the deck translation. Under the physical identification of the cover, the upper array in one sheet lies in a rectangle of width $1/4$ in the original height coordinate and height $1/8$ in the other coordinate. Center $Q_{1/8}$ on this rectangle and take $Q_{3/16}$ in the same chart. The larger square stays in the original base white band and misses the upper array in the other sheet. The ideal lifted blue set is therefore absent in the intervening collar. A fixed mass of the upper array inside $Q_{1/8}$ is moved by $g$, which shifts the second physical coordinate by $1/2$, hence outside $Q_{3/16}$. Thus the collar contains at most $C\eta$ of $U$, and the invariant-set estimate applies. The construction of the short time-dependent realization uses paths on which $U$ moves, so this bound leaves the original preparation question open.

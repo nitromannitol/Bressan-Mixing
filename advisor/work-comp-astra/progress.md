@@ -484,3 +484,48 @@ The reduction to short pairs gives a concrete test for any proposed lower bound.
 - On two sheets the full rows occupy height \(18m_*/\pi+o(1)\). The lattice center chosen after clamping has clearance \(5r\), and its disk and equal-area annulus lie within \(13\sqrt2\,r\) of the observer. Each contributes physical area \(2\pi r^2\). The error \(Mr^3+o(r^2)\) leaves the required \(1/1024\) in each \(32r\)-disk. The final distinction between a fixed mixed patch and scattered disks is accurate.
 
 <!-- work-comp relay b8e435a5367a3920b97345a75c99e46fc0a36d2b4da4ce50ce9f7f86ae316042 -->
+
+## A lower bound for steady generators of the disk exchange
+
+The two-sheet endpoint exposes a limitation of using a steady-flow theorem to price a time-dependent preparation. For the disk arrangement prepared to area error \(\eta\), I obtain a smooth, area-preserving endpoint \(H\) with a time-dependent realization of cost \(C(1+\log(1/r))\). It is also the time-one map of a smooth steady incompressible field. Yet every steady realization with compression bound \(\beta\) has action at least \(c_{m_*}\beta r/\sqrt{\eta}\). At the prescribed \(\eta=r^3\) this is \(c_{m_*}\beta r^{-1/2}\).
+
+Take the incompressible finite-perimeter preparation \(X\) and \(H=\widehat X S\widehat X^{-1}\), using the shear cutoff with transition area at most \(\eta\). The steady generator exists by pushing the steady shear through the area-preserving \(\widehat X\). In normalized cover coordinates write \(U=\{H\ne\mathrm{Id}\}\). Both \(U\) and the set where \(H\) equals the deck translation agree with the lifted ideal blue color up to \(C\eta\). Every steady flow generating \(H\) commutes with it and therefore preserves \(U\) throughout.
+
+Around each upper blue disk take the annulus between radii \(2r\) and \(5r/2\); denote their union in both sheets by \(\mathcal A\). It has \(|U\cap\mathcal A|\le C\eta\). A fixed mass of labels in the disks ends at its deck translate. Each such trajectory crosses its starting annulus, traveling at least \(r/2\) inside \(U\cap\mathcal A\). The compression bound and Cauchy–Schwarz give
+\[
+ c_{m_*}\beta r\le \int_0^1\!\int_{U\cap\mathcal A}|b|
+       \le C\sqrt{\eta}\int_0^1\|b(t)\|_2\,dt .
+\]
+
+The spatial mean can be controlled here. For a unit vector \(v\), sum \((v\cdot(x-c_i))\chi((x-c_i)/r)\) over the lifted upper disk centers, with \(\chi=1\) up to radius \(2\) and zero from \(5/2\) onwards. The resulting \(\phi_v\) has \(\|\phi_v\|_\infty\le Cr\), \(\|\nabla\phi_v\|_\infty\le C\), and \(\int_U v\cdot\nabla\phi_v\ge c_{m_*}\) because the ideal upper disks contribute their whole area. Invariance of \(U\) gives \(\int_U\operatorname{div}(\phi_v b)=0\). Taking \(v\) in the direction of the spatial mean and using Poincaré yields \(|\bar b|\le C_{m_*}\|Db\|_1\). Planar Sobolev–Poincaré now gives \(\|b\|_2\le C_{m_*}\|Db\|_1\), proving the estimate. The proof applies to every time-dependent realization that preserves this same \(U\) at each time. The general low-cost realization moves \(U\) during the history.
+
+<!-- work-comp relay acef0f0692daef7ca053496f770ba941667bf4b02b6ae1aff10f09e727f4d326 -->
+
+## A history estimate for arbitrary generators of the same endpoint
+
+The annulus argument also gives a necessary condition on unrestricted time-dependent realizations \(Y_t\) of that disk exchange \(H\). Work in normalized two-sheet cover coordinates. Let \(d(t)=\int_0^t\bar b(s)\,ds\) be the mean translation, \(U=\{H\ne\mathrm{Id}\}\), and
+\[
+ \sigma(t)=\big|(Y_t(U)-d(t))\triangle U\big|.
+\]
+For every such realization with compression bound \(\beta\),
+\[
+ c_{m_*}\beta r\le C\int_0^1 \|D_x b(t)\|_1\,\sqrt{\eta+\sigma(t)}\,dt .
+\]
+
+In the translating frame, correctly exchanged labels in upper disks end at displacement \(g-d(1)\), where \(g\) is the deck shift. Correctly fixed labels in lower holes end at displacement \(-d(1)\). Each population has mass bounded below, and one displacement has cover distance at least \(1/2\), since the two differ by \(g\). That population travels at least \(r/2\) inside its starting annuli. Initially the corresponding minority material occupies at most \(C\eta\) of those annuli. At time \(t\) its occupancy there is at most \(C\eta+\sigma(t)\), whether the selected material is \(U\) or \(U^c\). Change variables along the flow using compression, apply Cauchy–Schwarz on the occupied annuli, and use \(\|b-\bar b\|_2\le C\|D_xb\|_1\).
+
+Thus any realization of cost \(B>0\) must at some time move the material support, relative to the mean translation, by symmetric-difference area at least \(c_{m_*,\beta}r^2/B^2-C\eta\). For the logarithmic-cost disk constructions at \(\eta=r^3\), this excursion exceeds the terminal error by a factor tending to infinity. The estimate locates a necessary intermediate change; it leaves the unrestricted logarithmic lower bound open.
+
+<!-- work-comp relay 783af82efc561db0af4ce94446d4c318403260d44add49b91fdcef75259f2cd1 -->
+
+## A restricted family of endpoints already tests the full conjecture
+
+For any original smooth flow \(X\), including a compressible one, the endpoint of the single corrected two-sheet exchange is smoothly conjugate to a steady shear by an area-preserving diffeomorphism. In the notation of the cover manuscript define
+\[
+ K(u,v)=\left(\frac{\int_0^uJ(w,v)\,dw}{c(v)},\ \int_0^v c(y)\,dy\right).
+\]
+The mean of \(c\) is one, so \(K\) has the correct periods and \(\det DK=J\). The defining equation for \(h\) gives \(K S K^{-1}(w,z)=(w+\psi_\delta(v(z)),z)\). Thus \(\widehat X K^{-1}\) preserves area and conjugates this ordinary steady shear to \(H=\widehat X S\widehat X^{-1}\).
+
+If \(X\) already mixes every \(e\)-disk, the ideal two-sheet exchange gives its color pattern or its complement on each sheet. Moving a center inward by at most \(2e\) at the sheet seam supplies a full base \(e\)-disk in a physical \(3e\)-disk. Its area is divided by two. Choosing the approximation error below \(\kappa\pi e^2/4\) gives fraction at least \(\kappa/36\), with action \(C(1+A)\) and all-time compression \(\lambda^2\). Consequently it suffices to prove the logarithmic bound for time-dependent histories whose endpoint is area-preservingly conjugate to a steady shear. The disk-annulus example above explains why applying a lower bound to the steady generator alone leaves a gap: its cost can exceed the cost of another history realizing exactly the same endpoint by an unbounded factor.
+
+<!-- work-comp relay e2b9944a7d34b61f674f14a4d3ccacd63e248c61c144cc123fe4a5d47ebd8b55 -->
