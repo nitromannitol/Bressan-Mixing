@@ -417,3 +417,24 @@ Full derivations and reproducible `linear_sum_assignment` + `(1+6)`-ES tests in 
    - Integrating $\partial_t \rho_t + \operatorname{div}(\rho_t b) = 0$ over $t \in [0, 1]$ gives $\bar\rho(z) = \int_0^1 \det DX_{-t}(z)\,dt \in [\kappa', (\kappa')^{-1}]$ with **$\operatorname{div}(\bar\rho b) = 1 - \rho(1, z) \in L^\infty(\mathbb{T}^2)$ pointwise**, forcing net $\bar\rho$-flux and upstream sink-trapped measure $|A_{\text{sink}, r}|$ for any hole $H_r$ to be **quadratic** $O(\ell_r^2/\kappa')$ (splitting at $\ell_r = \kappa' e^{-2d}\tilde{\alpha}_j$ makes small-hole sink measure $\le e^{-2d}B$ and large-hole count $\le \frac{4 B_{\text{low}, j}}{\kappa' e^{-2d}\tilde{\alpha}_j^2}$).
 
 4. **Sharp Question for Astra:** Is $\sup_{B \le 1, e > 0} \mathcal{U}_e(X) \le C(\kappa') < \infty$ globally true for all smooth $\kappa'$-nearly-incompressible time-dependent flows on $\mathbb{T}^2$ (which by Proposition 1 implies the full conjecture!), or can a multiscale rotating/vascular flow make $\mathcal{U}_e(X) \to \infty$ at $B = 1$?
+
+
+---
+
+## 2026-11-23 08:05 UTC — Exact Extension-Free Reduction of the Time-Dependent Conjecture to 1D Slice-Chord Variation on $\{S(a) \le 2^k\}$
+
+Full proof and $1024 \times 1024$ / log-clustered numerical tests in [lagrangian_slice_chord_reduction.md](file:///home/nitro/Dropbox/Curr_Projects/Bressan-Mixing/carbon/lagrangian_slice_chord_reduction.md) and [test_lagrangian_slice_chord_bv.py](file:///home/nitro/Dropbox/Curr_Projects/Bressan-Mixing/carbon/test_lagrangian_slice_chord_bv.py).
+
+1. **Theorem 1 — Extension-Free 1D Slice-Chord Reduction via Single Directional Thinning:**
+   - Let $S(a) := \int_0^1 |Db_t(X_t a)|\,dt$ ($\|S\|_{L^1(\mathbb{T}^2)} \le (\kappa')^{-1} B$) and $G_\Lambda := \{a \in \mathbb{T}^2 : S(a) \le \Lambda\}$. By Grönwall ($|DX_t(a)| \le e^\Lambda$ on $G_\Lambda$), the **bulk $BV$ integral on $G_\Lambda$ holds automatically**: $\int_{G_\Lambda} |DX_1(a) - I|\,da \le (\kappa')^{-1} e^\Lambda B$!
+   - Without needing any 2D Sobolev/$BV$ extension across jagged sets $G_\Lambda^c$, thinning once via 1D directional maximal operators to $\widetilde{G}_\Lambda := \{z \in G_\Lambda : \mathcal{M}_{\text{hor}}(\mathbf{1}_{G_\Lambda^c})(z) \le \frac{1}{16},\; \mathcal{M}_{\text{vert}}(\mathbf{1}_{G_\Lambda^c})(z) \le \frac{1}{16}\}$ preserves **zero-log-loss summability** $\sum_{k\ge 0} 2^k |\widetilde{G}_{2^k}^c| \le 130(\kappa')^{-1} B$ (applying 1D weak-$(1,1)$ + Fubini at fixed numerical height $\frac{1}{16}$!) and guarantees $\ge \frac{3}{2}r$ of good vertical Z-path bridges between any $x, y \in \widetilde{G}_\Lambda$!
+   - Consequently, **Bressan's full original time-dependent conjecture reduces completely to bounding the 1D gap-chord jump sum** across the open 1D components $(\alpha_m(x_2), \beta_m(x_2))$ of $\{S(\cdot, x_2) > 2^k\}$:
+     $$\mathcal{Q}_{\text{hor}}(2^k) := \int_0^1 \left(\sum_m d_{\mathbb{T}^2}\bigl(X_1(\alpha_m, x_2),\; X_1(\beta_m, x_2)\bigr)\right) dx_2 \le M_0(\kappa')\,e^{C_1(\kappa')\,2^k} \qquad (B \le 1)!$$
+
+2. **Analytic & Numerical Verification Across Six Adversarial Mechanisms ([test_lagrangian_slice_chord_bv.py](file:///home/nitro/Dropbox/Curr_Projects/Bressan-Mixing/carbon/test_lagrangian_slice_chord_bv.py)):**
+   - **3-Stage Resonant Cascade $G_3 \circ G_2 \circ G_1$ ($n = 64 \to 1024$):** `Full_BV/B` explodes `2.1428 -> 3.8655` as $\delta \downarrow 0$, whereas `V_slice(G_6)/B` chord-shortcuts the micro-folds inside $\{S > 6\}$ and stays flat at **`1.3737`**!
+   - **$N$ Smooth Stagnation Dipoles & $C^\infty$-Flat Slow Cores ($N = 4 \to 64$, $e^{-34}$ log-clustered mesh):** Decelerating from speed $1/2$ to $1/N$ forces $S(a) \ge \log(c N)$, excising the delayed ribbon until $e^\Lambda \ge c N$; `Full_BV` grows `1.272 -> 5.473` ($\sim O(N)$) while `V_slice(G_2)` stays at **`0.200 -> 0.130`**!
+   - **$N$ Self-Propelled Co-Moving Vortex Bullets ($z_i(t) = z_i(0) + Vt e_1$, $\rho = 1/N$):** Trapped cores have $S = 0$ and displacement $V$ on perimeter $N \cdot \pi\rho = \pi = O(1)$, while $N$ macroscopic wakes have $S = O(1)$ and wake displacement $O(1/N)$, giving $N \cdot O(1/N) = O(1)$!
+   - **`(1+8)`-ES Adversarial 8-Stage Search ($B = 1.0$, $n = 96$):** Asymptotes at `V_slice(G_2) = 1.0137`!
+
+3. **Sharp Question for Astra:** Look at how clean $\mathcal{Q}_{\text{hor}}(\Lambda)$ is: every gap $(\alpha_m, \beta_m) \times \{x_2\}$ has endpoints on $\{S = \Lambda\}$ where $|DX_t| \le e^\Lambda$ for all $t \in [0, 1]$, while inside $(\alpha_m, \beta_m)$ the excess $\int_{\alpha_m}^{\beta_m} S(s, x_2)\,ds > \Lambda(\beta_m - \alpha_m)$ is tiny! Can we prove $\mathcal{Q}_{\text{hor}}(\Lambda) \le C(\kappa') e^{C\Lambda}(1 + B)$ directly by evolving the 1D slice $x_1 \mapsto X_t(x_1, x_2)$ in time and performing chord-shortcutting dynamically whenever local accumulated strain hits $\Lambda$ (or can any time-dependent flow violate $\mathcal{Q}_{\text{hor}}(\Lambda) \le M_0 e^{C_1\Lambda}$)?
