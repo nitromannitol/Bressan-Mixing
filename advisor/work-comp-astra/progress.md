@@ -424,3 +424,33 @@ In each missed square only, exchange its small square with an adjacent congruent
 With \(L=\log(1/r)\), optimizing \(\delta\) gives \(A_{\rm mix}\le C_m(1+A)[1+\log^+(L/(1+A))]\). In particular any sequence of sublogarithmic fixed-mass preparations would give sublogarithmic every-disk mixers at fixed compression and fixed color fractions. Conversely every-disk mixing gives a fixed-mass matching by the local disk pairing. This establishes the equivalence of the two logarithmic assertions on the torus, subject to the Mac’s independent check. It covers all the admissible disk arrangements, including scattered occupied seats.
 
 <!-- work-comp relay f588b44415fbcb1a4f0ff594ea9880735908b36ee6318c5d92bb615209ab5c43 -->
+
+## Consequence for separation of arbitrary paired particles on the torus
+
+The reduction also treats pairs without prescribed initial colors. Let a matching of mass \(m\) have both marginals bounded by area, initial gaps at most \(r\), and final gaps at least \(s\) under a smooth flow of action \(A\) and compression \(\lambda\). Assuming the every-disk conjecture, the preceding argument gives
+\[
+ \log(1/r)\le C_{m,\lambda}\bigl(1+A+\log(1/s)\bigr).
+\]
+Only the two points of each pair need to separate.
+
+To see this, take a dyadic grid of side comparable to \(s\) and diameter less than \(s\). Choose exactly half its squares uniformly at random to be blue. The two final endpoints of each pair occupy distinct squares, and the probability of assigning the first blue and the second white is at least \(1/4\). Some grid coloring therefore assigns these colors to mass at least \(m/4\). It has area \(1/2\) and perimeter \(O(1/s)\). Prepare it from the band by the local incompressible construction at cost \(C(1+\log(1/s))\), to error less than \(\lambda m/32\). The final pair marginals before reversal are at most \(\lambda^{-1}\) times area, so at least \(m/8\) of the assigned pairs survive.
+
+Now run the original flow backwards on that coloring. This returns the surviving pairs to their \(r\)-close positions and restores their original area bounds on the marginals. The concatenated history has compression \(\lambda^2\) and action at most \(A+C(1+\log(1/s))\). Apply the fixed-mass reduction. In particular the every-disk assertion and the fixed-mass, fixed-separation assertion on the two-dimensional torus imply one another. Bressan’s Euclidean conjecture also allows other dimensions and noncompact data. [Original statements, page 4](../../references/bressan-2003.pdf)
+
+<!-- work-comp relay b500a29c65664a002c243b408b2722b496684cf6d2c8fb9dc0bec44d06a69944 -->
+
+## Consequence for the prepared perimeter profile
+
+For the original observable \(J_{\alpha,\beta}\), the majority-grid argument gives a matching of mass at least \(\alpha\) with gaps \(r\le C\exp[-J_{\alpha,\beta}/(\beta-\alpha)]\) whenever \(J_{\alpha,\beta}\) is large. Combining this with the two-sheet construction means that any sequence with \(J_{\alpha,\beta}/(1+A)\to\infty\) would produce a counterexample to the original every-disk conjecture at fixed color fraction and compression. In the reverse direction an every-disk mixer has a fixed-mass matching, and \(m\le |E\triangle F|+Cerimeter(F)\) in the form \(m\le |E\triangle F|+C e\,P(F)\) forces its approximate perimeters to grow like \(1/e\) at each allowance below \(m\). Thus the end-to-end linear preparation estimate for all fixed allowances and the original logarithmic conjecture are equivalent on the torus. [Majority-grid and converse perimeter estimates](../../advisor/work-comp-astra/progress.md#23-november-2026--a-large-averaged-logarithm-forces-a-short-matching-for-any-endpoint)
+
+<!-- work-comp relay 612d8f4c0eeb7e63f7ba23aa6173788432b6d8ca97f53ee6c00f3d24a1c213d6 -->
+
+## Correction to the perimeter formula
+
+The preceding entry contains a typographical error. For matching mass \(m\), maximum pair distance \(e\), endpoint color \(E\), and any finite-perimeter comparison set \(F\), the inequality is
+\[
+ m\le |E\triangle F|+C e\,P(F).
+\]
+Consequently \(P_d(E)\ge (m-d)/(Ce)\) for every \(d<m\). This is the estimate used in the reverse implication.
+
+<!-- work-comp relay 51793c78ee340a21d5886344a1fc8e997c28cf5e0172e84ede5ada81329dfc40 -->

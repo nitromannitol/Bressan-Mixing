@@ -40,10 +40,12 @@ put an array of radius-\(2r\) disks with center spacing \(6r\).
 Use the squares with vertical intervals \([1/8,3/8]\) and
 \([5/8,7/8]\) and take their horizontal intervals equal.
 Pair the arrays by translation through height \(1/2\).
-Fill consecutive lattice rows from one side, ending with at most one
-partial row. Let the total area of both arrays tend to a fixed
-\(m_*\in(0,1/32)\), and let \(F_r\) be \(E_0\) with the upper disks
-added and the lower disks removed. If \(|E\triangle F_r|\le r^3\),
+Start the lattice \(3r\) inward from the two starting sides.
+Fill consecutive rows of \(\lfloor1/(24r)\rfloor\) centers,
+ending with at most one partial row. Let the total area of both
+arrays tend to a fixed \(m_*\in(0,1/32)\), and let \(F_r\) be
+\(E_0\) with the upper disks added and the lower disks removed.
+If \(|E\triangle F_r|\le r^3\),
 then for all sufficiently small \(r\) a smooth flow from \(E_0\)
 with compression factor \(\lambda^2\) and action
 \(C_{m_*}(1+A)\) mixes every \(32r\)-disk with fraction \(1/1024\).
@@ -68,6 +70,7 @@ with a norm factor at most \(k\).
 Under this identification the original lower half-band consists
 of the first \(k/2\) sheets, namely \(0<u<k/2\).
 
+\begin{samepage}
 For any base set \(F\), write \(D_F\) for the map applying \(g\)
 over \(F\) and fixing the other points. It acts as a translation
 on each fiber and preserves normalized area. The flow \(X_t\)
@@ -81,6 +84,7 @@ This holds even when particles wind around the base torus.
 To use \eqref{conj} in a concatenation, we smooth the conditional
 translation and retain exact preservation of area at the endpoint
 of the conjugation.
+\end{samepage}
 
 \paragraph{Corrected shift.}
 Write \(J=\det DX_1\), lifted to the cover, and
