@@ -148,7 +148,8 @@ def switch_to_sol(thread_id, state):
 
     existing = subprocess.run([TMUX, "has-session", "-t", "=" + SOL_SESSION], capture_output=True)
     if existing.returncode:
-        command = ["/usr/bin/nice", "-n", "10", state["executable"], "resume",
+        command = ["/usr/bin/env", "OMP_NUM_THREADS=1", "OPENBLAS_NUM_THREADS=1",
+                   "/usr/bin/nice", "-n", "10", state["executable"], "resume",
                    "-C", str(PROJECT), "-m", SOL_MODEL, "-c", 'model_reasoning_effort="xhigh"',
                    "-c", "features.multi_agent=false", "-c", "sandbox_workspace_write.network_access=true",
                    "-c", "check_for_update_on_startup=false", "-s", "workspace-write",
@@ -190,6 +191,7 @@ def main():
     args = parser.parse_args()
     signal.signal(signal.SIGALRM, timeout_error)
     state_path = Path.home() / ".local/state/bressan-mixing" / (args.thread_id + "-sol.json")
+    meter_hold = state_path.with_suffix(".meter-hold")
     if state_path.exists():
         state = json.loads(state_path.read_text())
         if state.get("finished"):
@@ -213,7 +215,12 @@ def main():
                 if failures == 1:
                     time.sleep(3)
                     continue
-                reason = "two consecutive unavailable or invalid meter readings"
+                if not meter_hold.exists() and goal_status(args.thread_id) == "active":
+                    meter_hold.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+                    meter_hold.touch()
+                    pause(args.thread_id, "two consecutive unavailable meter readings; continuing to poll")
+                time.sleep(15)
+                continue
             if reason:
                 pause(args.thread_id, reason)
                 return
@@ -223,12 +230,21 @@ def main():
                 state = {"threshold": args.baseline + 5, "observed": used, "executable": executable}
                 save_state(state_path, state)
                 break
+            if meter_hold.exists():
+                if any(line.startswith("State:\tT") for line in (proc / "status").read_text().splitlines()):
+                    os.kill(int(proc.name), signal.SIGCONT)
+                status = goal_status(args.thread_id)
+                if status == "paused":
+                    send_command(PANE, "/goal resume")
+                else:
+                    meter_hold.unlink()
             time.sleep(15)
         else:
             return
     state["goal"] = switch_to_sol(args.thread_id, state)
     state["finished"] = True
     save_state(state_path, state)
+    meter_hold.unlink(missing_ok=True)
 
 
 if __name__ == "__main__":
