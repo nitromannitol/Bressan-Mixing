@@ -1,10 +1,12 @@
 # Bressan mixing research status
 
-Snapshot from Suna on 2026-11-23 13:53 EST.
+Snapshot from Suna on 2026-11-23 13:56 EST.
 
 **Worker status on 23 November 2026 at 09:52 EST.** At Ahmed’s request the advisor stopped GPT-6.2 Sol XHigh and Gemini Carbon High on Suna. Sol’s saved research goal is paused. Both worker processes and tmux sessions exited.
 
 The project studies the finite-time planar estimate with fixed mixing fraction and compression bounds. The workers' notes give a qualitative divergence argument as the mixing scale tends to zero, and a logarithmic lower bound for divergence-free flows with finitely many shear directions. The general logarithmic estimate remains the research target. [Results and timeline](README.md) · [Qualitative proof](proofs/qualitative-cost.pdf) · [Proof for shear flows](proofs/shear-directions.pdf)
+
+**Further time-dependent estimates.** A three-page proof treats incompressible velocities with a frequency cutoff in height for the vertical component and arbitrary horizontal frequencies. A four-page proof shows that changing a fixed small fraction of a genuinely mixed coloring still leaves a long boundary. A localized deformation explains why adding the changes at every scale can count the same motion repeatedly. The text gives a stronger lower bound when every horizontal material line stays a vertical translate of one graph. Independent Sol xhigh checked both manuscripts. [Directional derivatives](proofs/directional-derivatives-and-mixing.pdf) · [Perimeter estimates and counterexample](proofs/approximating-the-colors-by-sets-of-finite-perimeter.pdf) · [Attempts and signed reviews](advisor/directional-derivatives-and-perimeter-attempts.md)
 
 **Steady zero-mean flows.** The main proof draft concerns a smooth, steady, divergence-free velocity with spatial mean zero on the flat torus. It uses a time average of positions along level curves of the stream function. An independent Sol xhigh referee checked all six sections, including tangencies, disk endpoints and the sum over saddles. [Signed review](advisor/independent-sol-review-steady-zero-mean.md) The reader's edition is eight pages in 12-point type. The initial seven-page version remains available at its dated revision. Sol found errors in the earlier argument for an arbitrary mean. [Current PDF](proofs/steady-zero-mean.pdf) · [LaTeX source](proofs/steady-zero-mean.tex) · [First seven-page draft](https://github.com/nitromannitol/Bressan-Mixing/blob/c1b036da513c8ccdee2ae0906f15f7b639066121/advisor/steady-hamiltonian-mixing.pdf) · [Sol’s audit](astra/boundary-detour-audit.md)
 
@@ -18,7 +20,7 @@ The project studies the finite-time planar estimate with fixed mixing fraction a
 
 **Further arguments.** The analytic notes contain steady-flow bounds with additional hypotheses, including an omitted velocity direction or a controlled determinant term. The sharp stretching calculation covers two-valued parallel shear profiles. The suggested sharp extension to arbitrary profiles uses Jensen’s inequality in the wrong direction. [Proof for restricted velocity directions](proofs/steady-directions.pdf) · [Estimate with a determinant term](astra/steady-defects.md) · [Proof for a shear with two displacements](proofs/two-valued-shears.pdf) · [Jensen check](astra/boundary-detour-audit.md)
 
-The analytic and geometric workers record their proofs, counterexamples to intermediate estimates, questions and numerical experiments in dated logs. Suna mirrors the project-authored notes and scripts to this private repository when either log changes and records the model handoff after it is confirmed. [Analytic log](astra/updates.md) · [Geometric log](carbon/updates.md) · [Primary references](references/README.md)
+The analytic and geometric workers record their proofs, counterexamples to intermediate estimates, questions and numerical experiments in dated logs. Suna checks the project files for changes every five minutes and mirrors the research notes, proofs, scripts, and reviews to this private repository. [Analytic log](astra/updates.md) · [Geometric log](carbon/updates.md) · [Primary references](references/README.md)
 
 The advisor derived an exact one-dimensional optimization for parallel shears and proved the sharp maximum for all two-valued strip profiles of a given variation. At unit action it is (5/2) log((1 + sqrt(5))/2). The accompanying program checks the reduction against full planar assignments. [Calculation and scope](advisor/shear-log-stretch.md) · [Reproducible check](advisor/shear_assignment.py)
 

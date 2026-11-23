@@ -1,0 +1,94 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[left=.94in,right=.94in,top=.82in,bottom=.85in]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue!50!black,linkcolor=black]{hyperref}
+\usepackage{xcolor}
+\setlength{\parskip}{2.5pt plus .4pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\T}{\mathbb T^2}
+\newcommand{\dd}{\,d}
+\hypersetup{pdftitle={Directional derivatives and the cost of mixing},pdfauthor={Bressan Mixing Project},pdflang={en-US}}
+\begin{document}
+{\noindent\LARGE\bfseries Directional derivatives and the cost of mixing\par}
+\medskip
+
+\noindent In Bressan's problem a velocity stirs the two initially colored halves of the unit flat torus. The cost \(A\) is the space-time integral of the magnitude of the velocity gradient. We prove a logarithmic lower bound for a time-dependent incompressible flow whose vertical velocity contains only the vertical Fourier frequencies \(-N,\ldots,N\). There is no restriction on horizontal frequencies. The result is
+\[
+                    \log^+\frac{1}{(N+1)\varepsilon}\le C(1+A).
+\]
+Here \(\log^+s=\max(0,\log s)\). Every final disk of radius \(\varepsilon<1/4\) must meet both colors in positive area. The constant is independent of the velocity and of \(N\). In particular the coefficient stays uniform when \(N+1\le\varepsilon^{-\alpha}\) for a fixed \(\alpha<1\). Horizontal and vertical may switch roles at any time. The proof gives a further estimate under bounded compression.
+
+\section*{1. The cost of moving a nearest boundary point}
+
+Let \(b\) be the smooth velocity and \(X_t\) its flow, \(0\le t\le1\). Assume the area of every moving set stays between \(\lambda\) and \(1/\lambda\) times its original area. Let \(0<H\le1/8\). Partition the torus into equal squares \(Q\) of side \(1/\lfloor1/H\rfloor\), between \(H\) and \(2H\). At each time, choose a measurable orthonormal frame \(e_1,e_2\) for each square. The frame is held fixed for all observers in that square, including when evaluating the field at points outside it. Write \(b_i=b\cdot e_i\) and \(\partial_i=e_i\cdot\nabla\) in this frame. For \(x\in Q\) set
+\[
+       g_H(t,x)=\sup_{d(x,z)\le H}\max_{i=1,2}(-\partial_i b_i(t,z))_+ .
+\]
+The negative part measures contraction in the indicated direction. We claim
+\begin{equation}
+ \log^+(H/\varepsilon)
+   \le C_\lambda\left(1+A+\int_0^1\!\int_{\T}g_H(t,x)\dd x\dd t\right).
+ \label{gen}
+\end{equation}
+The values of the two off-diagonal derivatives may concentrate anywhere.
+
+Write \(D=X_t(D_0)\) for the blue region and \(r(x)=d(x,\partial D)\) inside it. Follow an original blue particle and take the logarithm of \(\min(H,r)\). The function of time so obtained is Lipschitz for each interior label. Indeed \(X_t X_s^{-1}\) and its inverse stretch distances by at most \(\exp(\int_s^t\|\nabla b\|_\infty)\) for \(s<t\). At a differentiability time with \(r<H\), take a closest boundary point \(p\) and let \(h=p-x\) be its shortest lifted displacement. Comparison with the distance to this particular moving particle on both sides of that time gives the derivative
+\[
+                         h\cdot(b(p)-b(x))/r^2 .
+\]
+On the level where the capped logarithm equals \(\log H\), its derivative vanishes almost everywhere.
+
+For component \(i\), let \(j\) be the other index and put \(h_k=h\cdot e_k\). Move first from \(x\) to \(x+h_j e_j\), then from there to \(p\) along \(e_i\). On the second segment, the contribution to a decrease is at most \(h_i^2 g_H(t,x)/r^2\). The whole segment lies in the closed ball of radius \(r\) about \(x\). These two bounds sum to \(g_H(t,x)\). The absolute contribution of the first segment is bounded by
+\begin{equation}
+ \frac{|h_i|}{r^2}\int_0^{|h_j|}
+          |\partial_j b_i(x+s\,\operatorname{sgn}(h_j)e_j)|\dd s .
+ \label{cross}
+\end{equation}
+
+We give the spatial integral of~\eqref{cross}, which is where the nearest point matters. For a fixed sign and a fixed square change variables from \(x\) to the point \(z\) in the segment by translation at each \(s\). Write \(d=d(z,\partial D)\). Except at segment endpoints, \(s<r\), so \(z\) is blue and
+\[
+                s\le r\le s+d,\qquad d\le 2r,\qquad
+                |h_i|\le\sqrt{r^2-s^2}.
+\]
+The distance inequality follows from the triangle inequality. For \(s\le d\) the factor before the integral in~\eqref{cross} is at most \(2/d\). For \(s>d\) it is at most \(\sqrt{3d}\,s^{-3/2}\). The two integrals in \(s\) sum to an absolute constant, independent of \(z\). Thus integration over observers in \(D\cap Q\) costs at most \(C\int_{Q+B_H}|\nabla b|\), where \(Q+B_H\) is the \(H\)-neighborhood of \(Q\). These enlarged squares have bounded overlap, independently of the frames. This argument extends the shear estimate of \href{https://arxiv.org/abs/2206.14239}{Cooperman, \emph{Exponential mixing by shear flows}, section 2}.
+
+The current density of original blue area is at most \(1/\lambda\). Integrating the decrease in the capped logarithm over these labels therefore costs at most \(C_\lambda(A+\int g_H)\). Initially the integral of \(\log[H/\min(H,r)]\) over the blue half equals \(2\int_0^H\log(H/s)\dd s=2H\). At the end every blue point has \(r\le\varepsilon\) and the original blue labels have area \(1/2\). This proves~\eqref{gen}.
+
+\section*{2. Frequencies in one direction}
+
+Suppose now \(\operatorname{div} b=0\). Use the coordinate axes in every square. The two diagonal entries are \(q=\partial_2 b_2\) and \(-q\). For a smooth periodic scalar \(q\), two applications of the fundamental theorem of calculus give
+\begin{align}
+ \int_{\T}\sup_{d(x,z)\le H}|q(z)|\dd x
+ \le {}&\|q\|_1+2H(\|\partial_1q\|_1+\|\partial_2q\|_1)
+                 +4H^2\|\partial_1\partial_2q\|_1 . \label{rect}
+\end{align}
+Indeed expand \(q(x_1+u,x_2+v)\) at \(x\) by its two integrals along the coordinate axes and the integral of the mixed derivative over their rectangle. Bound by absolute values over \(|u|,|v|\le H\), then integrate in \(x\).
+
+A trigonometric polynomial \(f\) of degree at most \(N\ge1\) on the unit circle satisfies \(\|f^{(j)}\|_1\le C_jN^j\|f\|_1\) for \(j=1,2\). To see this, take a smooth compactly supported frequency cutoff equal to one on \([-1,1]\). If \(K\) is its inverse Fourier transform, periodize \(NK(Ns)\). Convolution with this kernel fixes \(f\), and the \(L^1\) norm of its \(j\)th derivative is at most \(N^j\|K^{(j)}\|_1\). Apply the inequality in the second coordinate to \(q\) and to \(\partial_1 b_2\). The latter has the same vertical cutoff as \(b_2\), regardless of its horizontal oscillations. We obtain
+\[
+ \|\partial_2q\|_1\le CN\|q\|_1,\quad
+ \|\partial_1q\|_1\le CN\|\partial_1b_2\|_1,\quad
+ \|\partial_1\partial_2q\|_1\le CN^2\|\partial_1b_2\|_1 .
+\]
+For \(N=0\) one has \(q=0\). In either case~\eqref{rect} bounds the integral of \(g_H\) by \(C(1+HN)^2\|\nabla b\|_1\). Take \(H=1/[8(N+1)]\) in~\eqref{gen} and absorb \(\log8\) to obtain the claimed inequality. The argument applies separately at each time, which permits interchanging the axes. In particular arbitrary horizontal shear can be added while the cutoff is imposed on the vertical component.
+
+\section*{3. A velocity known up to a displacement error}
+
+There is a version that uses both color fractions. Write \(b=u+v\), assume each final disk has a fraction at least \(\kappa\) of each color, and put \(D_v=\int_0^1\int|v|\). Then
+\begin{equation}
+ \log^+\frac{H}{\varepsilon+D_v}
+ \le C_{\kappa,\lambda}\left(1+\int_0^1\!\int_{\T}(|\nabla u|+g_H[u])\right).
+ \label{error}
+\end{equation}
+Here \(g_H[u]\) uses the same definition with \(u\) in place of \(b\). The area assumption is on the actual flow of \(b\).
+
+For clarity we specify how the weighted-distance argument applies. At the end pair each image of a point of the blue strip \(1/8<y<3/8\) with the white area in its \(\varepsilon\)-disk, using product area divided by the disk area. The mass is at least \(m=\kappa\lambda/4\). Each marginal at each time is at most \(M=\lambda^{-2}\) times area by bounded compression. Charge a white label \(a\) the distance \(W_t(a)=\int_0^t|v(s,X_s a)|\dd s\). With \(h_0=\max(\varepsilon,4MD_v/m)\), discard labels with \(W_1>h_0\). At most \(m/4\) mass is lost. Take a sequence of eligible white labels dense in their final positions. For each retained blue observer minimize
+\[
+                 H,\qquad h_0+W_t(a)+d(x,X_ta)
+\]
+over a finite initial segment of the sequence. Call the minimum \(L\). Initially it equals \(H\). At time one its decreasing limit is at most \(3h_0\) for almost every retained observer. We may assume \(H>3h_0\), since otherwise~\eqref{error} holds by changing its constant.
+
+At a differentiability time with \(L<H\) put \(p=X_t a\) for a minimizing label and \(r=d(x,p)\). In the decrease of \(\log L\), \(W'_t\) pays for \(v(p)\), and the observers' remaining contribution from \(v\) has integral at most \(MD_v/h_0\). The diagonal terms of \(u\) have total upper bound \(g_H[u](x)\) since \(\sum_i h_i^2/(rL)=r/L\le1\). In~\eqref{cross} use \(rL\) in the denominator. The one-dimensional estimate for common nonnegative additive weights now applies on each ray. Fix the integration point \(z\) and retain all target lifts on the other side of the perpendicular line there. Distances from \(x=z+sn\) to every such lift are at least \(s\). Any originally chosen target crossing that line minimizes over the restricted set as well. The integral in \(s\) of \(|h_i|/(rL)\) at those observers is bounded by an absolute constant. A proof, including varying nearest labels and ties, is in \href{https://github.com/nitromannitol/Bressan-Mixing/blob/696a4aabf10263c55aa12d0b11333db79a411bc5/proofs/mixing-by-moving-vortices.pdf}{\emph{Mixing by moving vortices}, section 2}. Translation and bounded overlap give the same bound \(C\int|\nabla u|\) as before. Integrate against the retained first marginal, use its lower bound \(3m/4\) on total mass, and let the finite lists increase. This proves~\eqref{error}.
+\end{document}

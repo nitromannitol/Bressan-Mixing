@@ -1,0 +1,109 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[left=.96in,right=.96in,top=.83in,bottom=.86in]{geometry}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=black,urlcolor=blue!45!black]{hyperref}
+\setlength{\parskip}{2pt plus .4pt}
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom
+\newcommand{\T}{\mathbb T^2}
+\newcommand{\dd}{\,d}
+\hypersetup{pdftitle={Approximating the colors by sets of finite perimeter},pdfauthor={Bressan Mixing Project},pdflang={en-US}}
+\begin{document}
+{\noindent\raggedright\LARGE\bfseries Approximating the colors by sets of finite perimeter\par}
+\medskip
+
+\noindent A long thin finger can bring the blue boundary close to every point while leaving most of the original colors in place. One can allow a fixed error in the colors and ask how short the boundary could be. At full mixing, even this shorter boundary must be long. We calculate how the corresponding minimum changes in time. Its change at one scale is controlled by the stirring cost. A small deformation of the original straight interface shows why adding those changes over scales is harder.
+
+\section*{1. What the final mixture requires}
+
+Write \(E_t\) for the blue region in the unit flat torus, initially its lower half. A smooth velocity \(b\) transports area with density \(\rho_t\), initially one. Assume \(\lambda\le\rho_t\le1/\lambda\) and that every final disk of radius \(\varepsilon<1/4\) has at least a fraction \(\kappa\) of each color. For \(r>0\) let
+\[
+ K_r(t)=\min_F\left\{\int_{E_t\triangle F}\rho_t\dd x+rP(F)\right\}.
+\]
+Here \(P(F)\) is the perimeter of a measurable set, the total variation of its indicator. The symmetric difference counts the points colored incorrectly by \(F\). Compactness for sets of bounded perimeter and lower semicontinuity give a minimizer. The empty set gives \(K_r\le1/2\) because the blue mass stays equal to \(1/2\).
+
+At the final time every point sees at least a fraction \(\kappa\) of the other color in its disk. Average the indicator differences between \(x\) and \(x+h\) over all \(x\) and over \(|h|<\varepsilon\). Replacing \(E_1\) by \(F\) changes the average by at most \(2|E_1\triangle F|\). Translating a set of finite perimeter by \(h\) changes its indicator in \(L^1\) by at most \(|h|P(F)\), by the fundamental theorem of calculus and smooth approximation. The mean of \(|h|\) on the disk is \(2\varepsilon/3\). Thus every \(F\) satisfies
+\[
+             \kappa\le 2|E_1\triangle F|+\tfrac23\varepsilon P(F).
+\]
+In particular an error in area of at most \(\kappa/4\) forces perimeter at least \(3\kappa/(4\varepsilon)\). We also have \(K_r(1)\ge\lambda\kappa/2\) for \(r\ge\varepsilon\), whereas \(K_r(0)\le2r\). For \(0<\varepsilon<H\le1/8\) this gives
+\begin{equation}
+ \int_\varepsilon^H [K_r(1)-K_r(0)]\,\frac{\dd r}{r}
+       \ge \frac{\lambda\kappa}{2}\log(H/\varepsilon)-2H. \label{terminal}
+\end{equation}
+
+One case gives a stronger lower bound directly. Suppose the flow preserves area and transports \emph{every} initial horizontal line \(y=a\) to \(y=a+f(t,x)\), with the same smooth periodic real function \(f\) and \(f(0,x)=0\). The label \(a=y-f(t,x)\) is transported, so \(b_2=f_t+b_1f_x\). The divergence equation gives \(\partial_x[b_1(t,x,a+f(t,x))]=0\) at fixed \(a\). Averaging \(b_2\) over \(y\) therefore gives \(f_t+U(t)f_x\), where \(U(t)\) is the spatial mean of \(b_1\). Differentiate in \(x\) and integrate along \(x'=U(t)\). It follows that \(\|f_x(1)\|_1\le\int_0^1\int|\partial_x b_2|\le A\), where \(A\) is the stirring cost. The perimeter of the two final graphs is at most \(2+2A\). Taking \(F=E_1\) in the disk estimate gives \(A\ge3\kappa/(4\varepsilon)-1\). Prescribing just the two color boundaries gives the label equation only on those curves.
+
+\newpage
+\section*{2. The change in time}
+
+Let \(\mu_F\) denote length measure on the reduced boundary of \(F\), and \(\tau\) either unit tangent there. Thus \(\mu_F(\T)=P(F)\). At each differentiability time for \(K_r\), every minimizer \(F\) at that time satisfies
+\begin{equation}
+                 K'_r(t)=r\int \tau\cdot(\nabla b)\tau\dd\mu_F . \label{var}
+\end{equation}
+Indeed use the image of \(F\) a short time later as a competitor. Its mass of misclassified points stays exactly fixed because both colors and the density are transported. The area formula for curves gives the derivative of its perimeter as the integral in~\eqref{var}, by differentiating the length of the transported unit tangent. The same comparison a short time earlier gives the reverse bound on the derivative. The smooth flow changes perimeter by at most the factor \(\exp(\int\|\nabla b\|_\infty\dd t)\) in either time direction. Comparison with a minimizer, using \(rP(F)\le1/2\), thus gives Lipschitz continuity in time. The minimum is locally Lipschitz also in \(r>0\) by the same perimeter bound. Consequently the left side of~\eqref{terminal} equals the time and scale integral of the right side of~\eqref{var} with weight \(\dd r/r\). The scalar derivative determines the integrand almost everywhere regardless of ties among minimizers.
+
+There is a local estimate on the perimeters that enter this formula. At a fixed time let \(B\) be an open disk or a square contained in a coordinate chart. Let \(L_r(B)\) be the infimum of the same mismatch and perimeter restricted to its interior, with no prescribed boundary values. For any global minimizer \(F_r\),
+\[
+ \int_{(E_t\triangle F_r)\cap B}\rho_t+rP(F_r;B)\le L_r(B)+rP(B).
+\]
+To see this, replace \(F_r\) inside \(B\) by a local competitor. The only additional interface on its boundary has length at most \(P(B)\), by the interior and exterior traces of sets of finite perimeter. Using \(F_r\) as a local competitor at \(r/2\) now gives
+\[
+              \tfrac r2 P(F_r;B)\le L_r(B)-L_{r/2}(B)+rP(B).
+\]
+Integrate with weight \(2\dd r/r\) from \(a\) to \(R\), \(0<a<R/2\). The two integrals of \(L\) cancel except on the end intervals. Since \(0\le L_r(B)\le |B|/\lambda\), letting \(a\) decrease to zero gives
+\begin{equation}
+        \int_0^R P(F_r;B)\dd r\le \frac{2\log 2}{\lambda}|B|+2R P(B).
+        \label{local}
+\end{equation}
+The bound even holds for the upper integral if the minimizers have been chosen without a measurability condition. For a disk of radius \(R\), all scales up to \(R\) together cost at most a constant times its area in~\eqref{local}.
+
+\newpage
+\section*{3. A bound at each fixed scale}
+
+For \(0<r\le1/8\), \(\big|K'_r(t)\big|\le C_\lambda\int|\nabla b(t)|\) wherever the derivative exists. We give the argument because a direct bound using the absolute tangential derivative at the original color boundary need not hold.
+
+Fix a minimizer \(F\) and write \(\mu=\mu_F\). Emptying a disk of radius \(s\) in \(F\) costs at most \(\pi s^2/\lambda\) in the mismatch and creates boundary of length at most \(2\pi s\). Thus \(\mu(B_s)\le 2\pi s+\pi s^2/(\lambda r)\) for embedded disks. In particular \(\mu(B_s)\le C_\lambda s\) for \(s\le C_0r\) with any fixed numerical \(C_0\), using finitely many smaller disks for larger radii if needed.
+
+For any smooth test field \(v\), moving \(F\) by its flow for a short time \(h\) changes its mismatch by at most \(\lambda^{-1}|F\triangle X_h^v F|\). The upper limit of this area divided by \(|h|\) is at most \(\int |v|\dd\mu\). Indeed, integrate a smooth approximation to \(\mathbf1_F\) along the flow, use its Jacobian bound \(1+O(|h|)\), then pass to the limit using convolution and the continuity of \(v\). Applying minimality for both signs of \(h\) yields
+\[
+       r\left|\int \tau\cdot(\nabla v)\tau\dd\mu\right|
+                      \le \lambda^{-1}\int |v|\dd\mu . \tag{4}
+\]
+
+The preceding disk bound implies for any smooth scalar or vector field \(w\)
+\[
+          \int |w|\dd\mu\le C_\lambda\left(\int|\nabla w|+r^{-1}\int|w|\right).
+          \tag{5}
+\]
+Here are details of this trace estimate. Use a smooth partition of unity in squares of diameter at most \(r\), with bounded overlap and derivatives bounded by \(C/r\). For a scalar function supported in one such square, each connected component of a regular positive superlevel set lies in a disk of radius its diameter, and its diameter is at most half its perimeter. For the latter fact project onto a line in a direction realizing the diameter. Almost every line perpendicular to that direction through the projection meets the boundary at least twice. Summing the disk bounds gives a bound by the total perimeter of the superlevel set. Integration over levels and the coarea formula bound the trace by the integral of the gradient. Apply this to positive and negative parts, then to the partition of unity and each vector component, to obtain (5).
+
+Smooth \(b\) by convolution with a nonnegative smooth probability kernel supported in a disk of radius \(r\), bounded by \(C/r^2\). Write \(b_r\) for the result. For \(w=b-b_r\), the translation inequality gives \(\|w\|_1\le r\|\nabla b\|_1\) and \(\|\nabla w\|_1\le2\|\nabla b\|_1\). Equations (4) and (5) control its contribution to~\eqref{var}. For \(b_r\), interchange convolution and integration against \(\mu\). The convolution of the reflected kernel with \(\mu\) is at most \(C_\lambda/r\) by the disk bound. Multiplication by \(r\) in~\eqref{var} proves the assertion.
+
+\newpage
+\section*{4. A local change visible at every larger scale}
+
+Even starting from the two straight boundaries, the net change on the left of~\eqref{terminal} cannot always be bounded by a constant times the stirring cost. We construct a smooth incompressible flow with cost at most \(Cs^2\) and net change at least \(c s^2\log(H/s)\) for \(\varepsilon=s\) and \(H=1/32\). The final coloring in this example has large monochromatic disks.
+
+Choose a nonzero smooth function \(f\) supported in \((-1,1)\) with integral zero and \(\|f\|_\infty<1/4\). Let \(G'=f\) with \(G\) compactly supported there, and take a smooth cutoff \(\eta\) equal to one on \([-1/2,1/2]\) and zero outside \((-1,1)\). Near the point \((1/2,1/2)\) use \(X=(x-1/2)/s\), \(Y=(y-1/2)/s\). With \(0<s<H\), use the steady stream function \(s^2G(X)\eta(Y)\), extended by zero. Its velocity is the gradient rotated counterclockwise by a right angle. Near the upper color boundary the velocity is \((0,sf(X))\). The particles starting there stay in \(|Y|<1/2\) until time one. The final top boundary is the graph \(y=1/2+s f(X)\) and the bottom boundary stays fixed. The spatial velocity gradient is bounded independently of \(s\) and supported on area at most \(4s^2\).
+
+Here \(\rho=1\). For any periodic Lipschitz vector field \(z\) with \(|z|\le1\) and \(r|\operatorname{div}z|\le1\), the divergence theorem gives
+\[
+                K_r(E)\ge r\int_E\operatorname{div}z .
+\]
+Indeed \(rP(F)\ge r\int_F\operatorname{div}z\), and the change in the latter integral when replacing \(F\) by \(E\) is at most the mismatch. To handle the straight initial band, let \(z_0(y)\) equal \(1\) within distance \(1/16\) of \(1/2\) and \(-1\) within distance \(1/16\) of \(0\), interpolating linearly on the two remaining intervals. It has \(|z'_0|\le8\). The field \((0,z_0)\) attains the lower bound \(2r\), so \(K_r(0)=2r\) for \(r\le H\).
+
+For \(s\le r\le H\) choose a small constant \(\delta>0\) independent of \(r,s\). Define
+\[
+       a=\frac{\delta s}{r}G(X)\eta(Y),\qquad
+       z=\big(a,z_0(y)\sqrt{1-a^2}\big).
+\]
+This is well defined with \(|a|\le1/2\) and \(|z|\le1\). Its horizontal derivative in the divergence costs at most \(C\delta/r\). In the vertical derivative the factor \(z'_0\) costs at most \(8\), and differentiating the square root costs at most \(C\delta^2 s/r^2\). Thus \(r|\operatorname{div}z|\le1\) for \(\delta\) small enough. On the new top boundary \(\eta=z_0=1\). Its flux, multiplied by \(r\), is
+\[
+ r\int_0^1\left(\sqrt{1-a^2}-a f'(X)\right)\dd x
+ \ \ge\ r-C\delta^2s^3/r+\delta s^2\int_{\mathbb R} f^2 .
+\]
+The last term follows from integration by parts using \(G'=f\). The lower boundary contributes \(r\). Since \(s\le r\), one fixed sufficiently small \(\delta\) yields \(K_r(1)-K_r(0)\ge c s^2\) throughout \([s,H]\). Conversely the competitor \(F=E_0\) gives \(K_r(1)-K_r(0)\le |E_1\triangle E_0|=s^2\int|f|\). The integrated change is therefore of order \(s^2\log(H/s)\). A bound allowing an additive constant for the entire history from the original band remains possible. Establishing the necessary lower bound for flows that achieve the final disk proportions remains open.
+\end{document}
