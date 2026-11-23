@@ -1,6 +1,6 @@
 # Bressan mixing research status
 
-Snapshot from Suna on 2026-11-22 23:43 EST.
+Snapshot from Suna on 2026-11-22 23:48 EST.
 
 The project studies the finite-time planar estimate with fixed mixing fraction and compression bounds. The workers' notes give a qualitative divergence argument as the mixing scale tends to zero, and a logarithmic lower bound for divergence-free flows with finitely many shear directions. The general logarithmic estimate remains the research target. [Problem statement](README.md) · [Qualitative argument](astra/qualitative-cost.md) · [Shear-direction estimate](astra/shear-directions.md)
 
