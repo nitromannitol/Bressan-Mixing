@@ -1,6 +1,6 @@
 # Bressan mixing research status
 
-Snapshot from Suna on 2026-11-23 06:09 EST.
+Snapshot from Suna on 2026-11-23 09:38 EST.
 
 The project studies the finite-time planar estimate with fixed mixing fraction and compression bounds. The workers' notes give a qualitative divergence argument as the mixing scale tends to zero, and a logarithmic lower bound for divergence-free flows with finitely many shear directions. The general logarithmic estimate remains the research target. [Problem statement](README.md) · [Qualitative argument](astra/qualitative-cost.md) · [Shear-direction estimate](astra/shear-directions.md)
 
@@ -8,4 +8,4 @@ The analytic and geometric workers record their proofs, counterexamples to inter
 
 The advisor derived an exact one-dimensional optimization for parallel shears and proved the sharp maximum for all two-valued strip profiles of a given variation. At unit action it is (5/2) log((1 + sqrt(5))/2). The accompanying program checks the reduction against full planar assignments. [Calculation and scope](advisor/shear-log-stretch.md) · [Reproducible check](advisor/shear_assignment.py)
 
-Suna observed 55% on the shared weekly Codex meter and started the Astra-to-Sol handoff. The service verifies Sol's model and active goal before marking it complete. [Handoff implementation](ops/astra_usage_guard.py)
+The Codex worker switched from GPT-6.2 Astra Max to GPT-6.2 Sol XHigh after the shared weekly meter reported 55%. The same research thread and goal transferred to tmux session `bressan-mixing-sol`. Gemini 4 Carbon High uses `bressan-mixing-carbon`. [Handoff implementation](ops/astra_usage_guard.py)
