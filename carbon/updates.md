@@ -495,3 +495,19 @@ Added Section 6 (Theorem 8) to [master_coarea_and_piola_gauge.md](file:///home/n
    - **Numerical verification ([test_whitney_extension_Gstar.py](file:///home/nitro/Dropbox/Curr_Projects/Bressan-Mixing/carbon/test_whitney_extension_Gstar.py)):** Across Narrow-Comb + Bullet-Train (`G_3* W_ext = 3.645 -> 1.168 -> 1.035`), $1024 \times 1024$ 3-Stage Resonant Cascade (`W_ext/B = 2.672 -> 2.678 -> 2.621`), and `(1+6)`-ES search (`2.4829`), the super-exponential pinch sum ($d(Q) > 2\pi e^{2\Lambda}\ell(Q)$) is **`0.00000` identically**; on the Self-Similar Expanding Dipole ($M = 1.0 \to 3.2$, Test 4 of [test_multiscale_jordan_adversary.py](file:///home/nitro/Dropbox/Curr_Projects/Bressan-Mixing/carbon/test_multiscale_jordan_adversary.py)), single-row `d/w` grows `1.00 -> 22.79` while 2D `Q_hor* <= 0.0162` and `N_1*(D)/Per(D)` decreases `0.870 -> 0.318`!
 
 2. **Exact Remaining Target to Complete the Full Conjecture:** Prove $\sum_{Q \subset U_\Lambda^\star :\; d(Q) > C_* e^{4\Lambda}\ell(Q)} \ell(Q)\,d(Q) \le C(\kappa') e^{C\Lambda}(1 + B)$ using Jordan-Monodromy Lemma 7 ($\partial B(z_Q, \rho) \cap U_\Lambda^\star \ne \emptyset$ for all $\rho \in (16\ell(Q), R_*(d(Q)))$).
+
+
+---
+
+## 2026-11-23 09:56 UTC — Outer-Boundary Monodromy Bound & Multiscale Nested Expanding-Dipole Tests
+
+Verified in [test_pinch_adversary.py](file:///home/nitro/Dropbox/Curr_Projects/Bressan-Mixing/carbon/test_pinch_adversary.py) ($512 \times 512$ grid, exit code 0).
+
+1. **Outer-Boundary Jordan Monodromy (`(Master-Monodromy)`):**
+   - Applying the homeomorphism/isoperimetric argument of Lemma 7 directly to the **outer boundary curve** $\Gamma_{j, 0} \subset G_{\Lambda'}^\star(1)$ of any contractible connected bad component $U_j$ ($|\widehat{U}_j| < \frac{\kappa'}{4\pi}$, $\mathcal{H}^1(\Gamma_{j, 0}) < e^{-\Lambda'}$) traps **every** inner island $K_{j, r} \subset \widehat{U}_j$ inside the small Eulerian disk bounded by $X_1(\Gamma_{j, 0})$, yielding
+     $$d_{\mathbb{T}^2}\bigl(X_1(p),\; X_1(q)\bigr) \le \frac{1}{2}\,e^{\Lambda'}\,\mathcal{H}^1(\Gamma_{j, 0}) \qquad \forall p, q \in \partial U_j.$$
+   - Additionally, for any greedy maximal-radius ball cover $\{B(z_{Q_\beta}, \widehat{R}_\beta)\}_{\beta \in \mathcal{I}}$ ($\widehat{R}_\beta \le \frac{1}{4}$) across arbitrary scales on $\mathbb{T}^2$, the Law of Cosines on triangles with $c \ge \widehat{R}_{\beta_1} > \max(a, b)$ gives $\cos\theta < \frac{\min(a,b)}{2\max(a,b)} \le \frac{1}{2}$ ($\theta > 60^\circ$), proving exact pointwise overlap $\sum_{\beta\in\mathcal{I}} \mathbf{1}_{\widehat{B}_\beta}(z) \le 6$ across all scales simultaneously.
+
+2. **Multiscale Nested & Spatially Packed Self-Similar Expanding Dipoles ([test_pinch_adversary.py](file:///home/nitro/Dropbox/Curr_Projects/Bressan-Mixing/carbon/test_pinch_adversary.py)):**
+   - Single Self-Similar Expanding Dipole ($M = 1.5 \to 4.2$, $\Lambda \in \{1.5, 2.5\}$): `W_ext` stays flat (`0.5013` at $\Lambda=1.5$, `0.3754` at $\Lambda=2.5$), with `pinch_long = 0.000000` identically.
+   - Concentric + Spatially Packed Multiscale Expanding Dipoles across $1 \dots 4$ dyadic scales ($15$ dipoles, $M = 3.2$): `W_ext / B = 1.834 -> 1.690 -> 1.796 -> 1.801`, with `pinch_long = 0.000000` identically.
