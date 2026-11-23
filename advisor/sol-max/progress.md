@@ -786,3 +786,72 @@ The mismatched endpoints use at most $|E\triangle F|$. On the remaining pairs, a
 There is a transport inequality for this statistic. For two scalar lengths $d,d'$ on the same plan, the change of $V_{a,b}$ is at most $\int |\log d'-\log d|\,d\pi$. Indeed the clipping is 1-Lipschitz in the mass, and the integral in $t$ of the difference of the two threshold indicators for a single pair is $|\log d'-\log d|$ on the torus. Consequently for an area-preserving word of ideal rectangle turns, the absolute change of $V_{a,b}(E)$ along the word is at most a numerical constant times its total charge, even for arbitrary prepared colors. Pull back a matching from either endpoint and sum the two one-sided log estimates for each turn, using its inverse for the contraction. [One-turn estimate](../../proofs/rectangle-rearrangements-and-mixing.tex)
 
 For smooth flows under bounded compression the same definitions can use the transported area measure on each marginal; the single-plan transport inequality is then unchanged. The geometric perimeter-profile comparison still holds with constants from the density bounds and with mismatch measured in transported area. Thus a bound for suitable net log changes of this single plan would control the allowance profile on the whole history. The log-distortion bound for rectangles is available, while summing the corresponding instantaneous estimates for general velocities remains an issue. This statistic also differs from $J$ in the paid-perimeter disk example, so the one-stage increase of $J$ does not yield the same increase of $V$.
+
+## 23 November 2026 — A shear test for the trimmed soft logarithm
+
+For fixed $0<a<b<1/2$ and colors of area one half define
+
+$$
+W_{a,b}(E)=\sup_{L\ge0}\left[(b-a)L-\inf_{|\pi|=b}
+                     \int \log(1+e^L d(x,y))\,d\pi\right],
+$$
+
+where the infimum uses blue-to-white matchings. This differs from $V_{a,b}$ by at most $b\log 2$. In fact any plan can be restricted or extended to mass $b$ when optimizing $V_{a,b}$. For such a plan, $\int\min(\log(1/d),L)\,d\pi-aL$ has supremum $V_{a,b}(\pi)$, by integrating its tail slope $\pi\{d<e^{-L}\}-a$. The truncated logarithm in this formula is $L-\log^+(e^Ld)$. Replacing $\log^+$ by $\log(1+\cdot)$ gives the asserted comparison.
+
+There are fixed $a,b$ and attainable colors $E^-$ for which an incompressible shear of action $2\tau$ gives
+
+$$
+W_{a,b}(E^+)-W_{a,b}(E^-)\ge cJ\tau
+$$
+
+for arbitrarily large integers $J$ and $\tau$ tending to zero. The estimate survives the fixed trimmed mass $a$, partial optimization at mass $b$, and optimization over the cutoff $e^{-L}$. It concerns $W_{a,b}$ on a subinterval of an already prepared history. [Earlier calibration for the untrimmed logarithmic cost](../../astra/optimal-shear.md)
+
+**Special pairs and the region supplying the trimmed mass.** Set $b=1/8$, $s_0=2^{-20}$, $p=s_0/16$, $a=b-p$, $s_j=16^{-j}s_0$ for $0\le j<J$, and $s_*=s_{J-1}$. At every level $s=s_j$, place $1/(16s)$ blue source disks and equally many white target disks as in the earlier shear test. Around each point $(16ks,0)$ the source center has offset $(s/2,s)$ and the target center has opposite offset. Both radii are $s/8$. Reflection in the line normal to $(1,2)$ through the central point gives the special pairs. A point in either disk is given the attribute $D(x)=2h(x)$, twice its distance to that line. This equals its pair distance under reflection. The source mass at this level is $m_j=\pi s_j/1024$. Their sum $m$ is much smaller than $p$.
+
+Let $\Omega$ be the union of the two full horizontal strips of width $b$, centered at the original band interfaces. Keep the original pure colors outside $\Omega$. The two pure outside regions have separation $b$. Inside the strip centered at zero, include one additional source–target disk pair centered at height $b/4$, placed symmetrically about $x=1/2$ with horizontal center separation $b/32$. Choose equal radii to give added source mass $p+\sigma-m$, where $0<\sigma<p/2$ will be small. Reflection in $x=1/2$ gives these pairs and their distance attribute. The radius of each added disk is smaller than $b/512$, so this pair stays well separated from the other disks. Let $S,T$ be the total source and target sets. They each have mass $p+\sigma$.
+
+In the remaining part of $\Omega$, put opposite colors of equal area in every cell of a very fine auxiliary mesh of diameter $\zeta$. Denote these two portions by $U_+,U_-$. Their masses are each $a-\sigma$. They have a matching of that mass within distance $\zeta$. Denote this ideal coloring by $E$. The comparison set $F$ uses blue on both $U_+,U_-$ and agrees with the ideal coloring elsewhere. Then $|E\triangle F|=a-\sigma$ and $P(F)\le C(1+J)$. The bounds on the numbers and radii of the disks make this last constant uniform in $\sigma$ and $\zeta$.
+
+**A calibration uniform up to any prescribed cutoff.** Assign $D(x)=D_0=b/4$ to the whole pure outside region. For nonfiller blue and white points one has
+
+$$
+d(x,y)\ge \sqrt{D(x)D(y)},\qquad d(x,y)\ge s_*.
+$$
+
+Within a reflected pair of disks the separation in the normal direction is at least $h(x)+h(y)$. At equal levels but distinct centers the horizontal distance is at least $14s$. At different levels the vertical distance is at least $7(s+t)/8\ge (7/8)(4+1/4)\sqrt{st}$, while $D(x)\le(\sqrt{5}+1/4)s$ at level $s$. A pair from the extra disks and one of the smaller-disk arrays has distance at least $b/5$. The same lower bound separates all disks from the pure outside regions, and $D(x)\le b/16$ on all the disks. These inequalities also verify the bound for pairs involving the pure outside regions.
+
+For $L\ge\log(1/D_0)$ put $a_L(x)=\tfrac12\log(e^L D(x))$ on the nonfiller colors and $P_L=\tfrac12\log(e^L D_0)\ge0$. Use the metric
+
+$$
+c_L(d)=\min\{\Lambda_L d,\log(1+e^L d)\},\qquad
+\Lambda_L=2(L+1)/s_* .
+$$
+
+Both functions inside the minimum are concave and nondecreasing, so their minimum is also concave and nondecreasing and defines a metric after composition with torus distance. The distance bounds give $a_L(x)+a_L(y)\le c_L(d(x,y))$ for every nonfiller opposite pair. Define $f$ as the infimum of $c_L(d(x,y))-a_L(y)$ over the nonfiller white points $y$, then clip $f$ to $[-P_L,P_L]$. This is 1-Lipschitz for $c_L$, with $f\ge a_L$ on the nonfiller blue points and $f\le -a_L$ on the nonfiller white points. Clipping preserves these inequalities since $a_L\le P_L$. In particular $f$ equals $P_L$ and $-P_L$ on the pure outside regions of the two colors.
+
+For an area-half coloring $E^-$ within area $h$ of $E$ and any mass-$b$ matching of it, test the two marginals against $f,-f$. Each unmatched mass is $1/2-b$ and its contribution to the signed integral is at most $P_L$ per unit mass. The pure outside areas contribute exactly $(1-2b)P_L$ in the ideal coloring. The filler’s signed contribution is bounded in magnitude by $(a-\sigma)\Lambda_L\zeta$, by the local pairing. The symmetric difference changes the signed integral by at most $2P_L h$. Hence
+
+$$
+(b-a)L-\int c_L(d)\,d\pi
+\le C_*-\sigma L+(a-\sigma)\Lambda_L\zeta+2P_Lh,
+\qquad C_*=\tfrac12\int_{S\cup T}\log(1/D(x))\,dx .
+$$
+
+For smaller $L$ the trivial upper bound $(b-a)L$ is already at most $C_*$. Thus $W_{a,b}(E^-)$ restricted to $L\le L_0$ is at most $C_*+C\Lambda_{L_0}\zeta+2P_{L_0}h$.
+
+**All larger cutoffs.** Take $h<\sigma/2$ and $\delta_0=e^{-L_0}$. The comparison $F$ gives $\pi\{d<r\}\le a-\sigma/2+CrP(F)$ for every mass-$b$ matching of $E^-$. For $L>L_0$, first bound the soft payoff by the hard-truncated payoff. Its increase above $L_0$ is bounded by integrating $Ce^{-L}P(F)$, giving $C\delta_0 P(F)$. At $L_0$ one has
+
+$$
+c_{L_0}(d)\le \log^+(d/\delta_0)+\sqrt{\delta_0\Lambda_{L_0}}
+$$
+
+when $\delta_0\Lambda_{L_0}<1$. For $d\le\sqrt{\delta_0/\Lambda_{L_0}}$ use the linear cap. For larger $d$, subtract the hard cutoff from $\log(1+d/\delta_0)$ and bound the difference by $\delta_0/d$. The same calibration thus bounds the hard payoff at $L_0$, with the extra error $b\sqrt{\delta_0\Lambda_{L_0}}$.
+
+**Terminal lower bound and choice of tolerances.** Apply the smooth shear of the earlier test for $\tau=s_*/8$. The upper disks move horizontally by $-\tau$ and the lower ones stay fixed. The two extra disks translate together. For every small-disk reflected pair the displacement during the shear is $2h(1,2)/\sqrt5-te_1$. Its first coordinate is at least $3s/4$ and its magnitude is at most $3s$. The derivative of its $\log(1/d)$ is at least $1/(12s)$. With $m_j=\pi s_j/1024$, this gives a gain at least $c_0 J\tau$ over all the disk pairs. Use the transported special and filler matchings together at $L_0$. The special distances are still at least $c s_*$. The soft cost on them differs from $L_0+\log d$ by at most $C\delta_0/s_*$. The filler cost is at most $C\operatorname{Lip}(X_\tau)\zeta/\delta_0$. If the actual initial colors differ from the ideal ones by $h$, the terminal mismatch is still $h$. Remove the affected pairs, of mass at most $h$, and replenish to mass $b$ using the unused opposite colors. That adds cost at most $h(L_0+C)$. We obtain
+
+$$
+W_{a,b}(E^+)\ge C_*+c_0J\tau-\sigma L_0
+ -C\bigl(\delta_0/s_*+\operatorname{Lip}(X_\tau)\zeta/\delta_0+h(L_0+1)\bigr).
+$$
+
+First make $L_0$ large so the errors involving $\delta_0$ are smaller than a fixed small fraction of $c_0J\tau$. Then take $\sigma$ small enough that $\sigma L_0$ has the same property, followed by $\zeta$ and $h<\sigma/2$. The ideal coloring has area one half and can be prepared from the band to area error $h$ by the established smooth square swaps. The shear has total variation two and action $2\tau$. This proves the test with fixed $a,b$ and smooth attainable colors. The argument uses the soft logarithm for the comparison at all $L<L_0$. The bounded difference between $W$ and $V$ is insufficient for transferring this vanishing subinterval gain to $V$ itself.

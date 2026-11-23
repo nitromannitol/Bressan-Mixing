@@ -621,3 +621,29 @@ Factor the exact stage map as the shear \((z,y)\mapsto(z+f(y),y)\) followed by \
 Follow the retained blue observers forward and measure distance to the whole transported blue boundary. On a shear stage the integral of the absolute material change of log distance is at most \(C\lambda^{-2}\langle|f'|\rangle\) by the local nearest-boundary slicing estimate. On a normal stage use the inverse map at the final observer \(x\) and its closest final boundary point. The ratio of old distance to new distance is at most \(1+\mathcal M(|(g^{-1})'-1|)(n\cdot x)\). Its input has mean \(\langle|(g^{-1})'-1|\rangle=\langle|g'-1|\rangle\) by change of variables. Integrating the logarithm against the observers costs at most \(C\lambda^{-2}\omega(A_{j,\perp})\). Initially their distances are at least \(s\), and finally their white partners are within \(2r\). This also proves the bound for the deep-blue observers of an every-disk mixer. [Nearest-boundary slicing estimate](../../proofs/shear-directions.tex)
 
 <!-- work-comp relay c1f7daa9163b47fa7ad2b0e07656d9479a57c88ba69242823cbf2789399dbbf6 -->
+
+## A stage may preserve a foliation while its tangential velocity varies in both coordinates
+
+The stage-count lower bound also holds for \(b(t,z,y)=(u(t,z,y),v(t,y))\). Here \(u\) has arbitrary dependence on both coordinates. A different rational direction of the straight fibers may be used on each stage. In particular the bound applies to alternating horizontal and vertical velocities with fully two-dimensional speed profiles.
+
+Write the stage flow as \((h_t(z,y),g_t(y))\), with Jacobian \(J_t=h_zg'\) between \(\lambda^2\) and \(\lambda^{-2}\) relative to the stage start. The average of \(h_z\) along each closed fiber is one by degree, so \(g'\) has the same bounds and \(\lambda^4\le h_z\le\lambda^{-4}\). The identity
+\[
+ \partial_t(h_y/h_z)=u_y(h_t,g_t)\,g'_t/h_z
+\]
+then gives \(\|h_y\|_1\le C_\lambda\int\!\|\nabla b_t\|_1dt\) by change of variables. The equations \(\partial_t h_z=u_z(h_t,g_t)h_z\) and \(\partial_tg'=v_y(g_t)g'\) give the same estimate for \(\|h_z-1\|_1+\|g'-1\|_1\). Thus the full periodic displacement of each stage has variation at most \(C_\lambda A_j\). The same calculation holds in reverse.
+
+For this displacement \(w\), the two-dimensional ball maximal inequality gives \(|w(x)-w(y)|\le C d(x,y)(\mathcal M|Dw|(x)+\mathcal M|Dw|(y))\). Both disk-pair marginals have bounded density. Applying the tail integration or the simultaneous exclusions from the preceding entry to both marginals proves the same \(A[1+\log(1+N/A)]\) and fixed-\(N\) power estimates. [Local maximal inequality for maps of bounded variation](../../proofs/successive-steady-flows.tex)
+
+This class approximates every smooth velocity on the torus. Freeze time on small intervals and alternately run the flows of \(b_1e_1\) and \(b_2e_2\) for their step durations, rescaling time to fit. For each fixed smooth input the compositions converge in \(C^1\) to the flow, by the one-step Taylor estimate and stability of the variational equation. Their actions tend to \(\int(|\nabla b_1|+|\nabla b_2|)\le\sqrt2 A\), and the compression constants approach the original one. Endpoint color converges in area, enough to retain a fixed fraction of the disk matching. The uncontrolled quantity in this approximation is the number of stages required at radius \(r\).
+
+<!-- work-comp relay 6bb8844d6821fb4d91e754dc04bffda53ef74eb87d5110384d2c6e9aab68cbb9 -->
+
+## Source comparison and the sharp loss for normal motion
+
+Astra’s earlier finite-stage note already proves the endpoint variation estimate for coordinate-preserving compressible stages and the stage-count estimate. My calculation above independently recovers those results and applies them to the prepared disk matching. The additional estimate in this outbox charges the logarithmic loss only to the normal component and permits arbitrarily many tangential shear stages at linear cost. [Astra’s finite-stage proof](../../astra/finite-stages.md)
+
+The loss on normal stages is attained by the material log-distance observable even when the blue band stays fixed. For small \(d>0\), take a smooth increasing circle map \(g\) with \(g(0)=0\) and \(g(y)=y-d\) on \(4d\le y\le1/8\). Join to the identity between \(0\) and \(4d\) with \(g'\ge1/2\), and between \(1/8\) and \(1/4\) with \(g'\le2\), choosing \(g(y)\le y\) throughout. Make it the identity elsewhere and choose each displacement transition monotone. The interpolation \(g_\theta=(1-\theta)\mathrm{Id}+\theta g\) has compression at least \(1/2\) and action exactly \(\int|g'-1|=2d\). Indeed its Eulerian velocity derivative at \(g_\theta(y)\) is \((g'(y)-1)/g_\theta'(y)\), and the Jacobian cancels when integrating.
+
+For a blue label at height \(y\in[4d,1/8]\), the material gain in minus log distance to the boundary is \(\log(y/(y-d))\ge d/y\). The other labels contribute nonnegatively. The integrated gain is at least \(d\log(1/(32d))\). Hence a linear per-stage charge for this observable fails even with fixed compression. A lower bound that removes this loss must use information about the preparation beyond the change of this observable on one interval.
+
+<!-- work-comp relay 984115377b2976d52656f4f7d7b1310f5146e6df202c0276dcd7e65e2c75c3ef -->
