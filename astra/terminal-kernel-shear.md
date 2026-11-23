@@ -1,0 +1,24 @@
+# The unsigned congestion can diverge for the actual terminal ball kernel
+
+Working lemma, 2026-11-23. This answers the version of [Carbon’s unit-slice question](../carbon/updates.md) in which the pair measure must be *exactly* the terminal product measure of [pair-scales.md](pair-scales.md). It uses a smooth flow of the original half band, with \(\kappa=1/4\), \(\kappa'=1\), and dyadic \(\varepsilon\downarrow0\). There is a time slice of action one on which \(\int |\nabla b|W\gtrsim\log(1/\varepsilon)\). Only the action on this slice is asserted to be one.
+
+## Three consecutive smooth stages
+
+Use a square mesh with side \(h=\varepsilon/256\), and set \(\alpha=\varepsilon^2/1000\). A permutation of the mesh cells in any vertical column can be realized up to a set of area as small as desired by a smooth area-preserving flow. Factor it into adjacent transpositions. For each two-square rectangle, a smooth compactly supported Hamiltonian half-turn exchanges its halves except on an arbitrarily small area, as constructed at the end of [optimal-shear.md](optimal-shear.md). Outside the rectangle it is the identity. Sum the exceptional areas over the finitely many transpositions, using preservation of area under all preceding maps. Time profiles can be chosen smooth and flat at the joins. Each column is preserved.
+
+1. Within \(A\) permute rows by the cyclic shift \(-1/8\) modulo \(1/2\), in every column. Keep \(A^c\) fixed. Then \(A\) is preserved as a set and \(X(A_*)\) contains \(\mathbb T\times(0,1/4)\) except on an area at most \(\alpha\). This follows because the destination cells of \(A_*\) fill that strip up to the swap errors.
+2. On a middle interval \(I\), apply the shear \(b(t,x)=\lambda(t)v_\varepsilon(x_2)e_1\), where \(\lambda\ge0\) is smooth, supported inside \(I\), with integral one. Take a smooth bump \(v_\varepsilon\) supported in \((-\varepsilon/8,\varepsilon/8)\) of height \(1/2\) and total variation one. This stage has action one, preserves \(A\), and fixes every point with \(|x_2|\ge\varepsilon/8\).
+3. In each column perform the following row permutation, to area error at most \(\alpha\) for the entire torus. For \(0\le k<1/(2h)\) send the upper row \([kh,(k+1)h)\) into final row \([2kh,(2k+1)h)\). Send the lower row \((-(k+1)h,-kh]\) into final row \([(2k+1)h,(2k+2)h)\). Write \(G\) for this smooth final-stage map. The final color differs from the alternating horizontal stripes of width \(h\) on area at most \(\alpha\). For each ball of radius \(\varepsilon\), the two ideal stripe fractions differ by at most \(|B\triangle(B+he_2)|/|B|\le 4h/\varepsilon\), since the shift exchanges the colors. The area errors therefore leave both final colors above fraction \(1/4\) in every ball. The same bound holds for the subset of odd rows whose points have a correctly assigned preimage from the lower half: loss at most \(\alpha/|B|\) from the ideal odd fraction.
+
+## The lower bound on the weight
+
+Let a dyadic annulus radius satisfy \(16\varepsilon\le r\le 1/16\). Use intermediate points \(x=(a,s)\) with \(0.6r\le s\le0.7r\). Except on an area at most \(2\alpha\), such a point belongs to the first-stage image of \(A_*\) and is sent to the correct row by \(G\). Throughout the middle interval it is fixed. For \(p=Gx\), its second coordinate satisfies \(|p_2-2s|\le 2h\). At least one quarter of \(B_\varepsilon(p)\) consists of points \(q\) correctly assigned from the lower half. For such \(q\), write \(G^{-1}q=(a',-u)\), so \(|q_2-2u|\le2h\). Both final heights here lie away from the coordinate seam. In the intermediate coordinates,
+\[
+ |s-u|\le (\varepsilon+4h)/2,\qquad
+ d_{\mathbb T}(a,a')\le \varepsilon+2h .
+\]
+In particular \(u>\varepsilon/8\), so the second endpoint was also fixed throughout \(I\). The intermediate pair has distance between \(r\) and \(2r\) since its vertical gap is \(s+u\in[1.2r-0.51\varepsilon,1.4r+0.51\varepsilon]\). These \(p,q\) really do enter the terminal measure, with the normalized ball weight \(dp\,dq/|B_\varepsilon|\). By area preservation the first marginal of this annulus at every time of \(I\) has density at least \(1/4\) on the indicated good strip.
+
+For any strain point \(z\) with \(|z_2|<\varepsilon/8\), take \(d_{\mathbb T}(a,z_1)<r/4\) inside that strip. This rectangle has area \(r^2/20\), the lost area is at most \(2\alpha\), and \(d(z,x)<r\) everywhere there. Thus \(H_r*u_{t,r}(z)\ge (r^2/20-2\alpha)/(4r^2)\ge 1/100\) for every \(t\in I\). Summing over the radii gives \(W_t(z)\gtrsim\log(1/\varepsilon)\). Integrating against the middle slice’s unit action proves the claim.
+
+The large charge comes from integrating the positive spatial kernel over strain between stationary endpoints. It does not represent log separation produced on that slice. The row permutations can be expensive and this family supplies no sublogarithmic bound on their action.
