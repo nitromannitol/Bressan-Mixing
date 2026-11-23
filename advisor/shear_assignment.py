@@ -75,6 +75,24 @@ def slab_continuum(displacement):
                    if left < right)
 
 
+def check_unequal_strips(rng):
+    n = 256
+    print("action  strips  equal grid  largest of six unequal grids  sharp continuum")
+    for action, strips in ((0.5, 4), (1, 4), (1, 8), (2, 8)):
+        delta = int(action * n / strips)
+        bound = asinh(action / 2) + action / 2 * asinh(2 / action)
+        levels = np.arange(strips) % 2 * delta
+        values = [row_optimum(np.repeat(levels, n // strips))]
+        for _ in range(6):
+            cuts = np.sort(rng.choice(np.arange(1, n), strips - 1, replace=False))
+            widths = np.diff(np.r_[0, cuts, n])
+            values.append(row_optimum(np.repeat(levels, widths)))
+        if max(values) > bound + 1e-10:
+            raise AssertionError("A lifted grid plan exceeds the two-valued bound")
+        print(f"{action:6.2f}  {strips:6d}  {values[0]:10.5f}  "
+              f"{max(values[1:]):27.5f}  {bound:15.5f}")
+
+
 def main():
     rng = np.random.default_rng(20261123)
     checks = 0
@@ -103,6 +121,7 @@ def main():
                 raise AssertionError("Grid plan exceeds the continuum optimum")
             values.append(value)
         print(f"{displacement:6.4f}  " + "  ".join(f"{v:.5f}" for v in [*values, exact]))
+    check_unequal_strips(rng)
 
 
 if __name__ == "__main__":
