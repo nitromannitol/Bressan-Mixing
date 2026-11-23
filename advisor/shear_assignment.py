@@ -4,6 +4,7 @@ Usage on Suna: /usr/bin/python3 advisor/shear_assignment.py
 NumPy and SciPy are required. Distances use the flat two-dimensional torus.
 """
 
+import argparse
 from math import asinh, hypot, log, pi, sqrt
 
 import numpy as np
@@ -21,21 +22,26 @@ def max_assignment(gain):
     return float(gain[rows, cols].mean())
 
 
-def row_optimum(shift):
-    """Optimize horizontal lag for each row pair, then match rows."""
+def row_optimum(shift, *, continuous_horizontal=False):
+    """Optimize over row pairs. One shift unit is a horizontal grid spacing."""
     shift = np.asarray(shift)
-    if shift.ndim != 1 or not shift.size or not np.issubdtype(shift.dtype, np.integer):
+    if shift.ndim != 1 or not shift.size:
+        raise ValueError("Supply one shift for each row.")
+    if not (continuous_horizontal or np.issubdtype(shift.dtype, np.integer)):
         raise ValueError("A profile must give an integer cell shift for each row.")
+    if not np.issubdtype(shift.dtype, np.number) or not np.isrealobj(shift) or not np.isfinite(shift).all():
+        raise ValueError("Shifts must be finite real numbers.")
     n = len(shift)
     rows = np.arange(n)
     v = circle_distance(rows[:, None] - rows, n).astype(float)
     delta = circle_distance(shift[:, None] - shift, n)
-    # With integral shifts the optimum occurs at floor/ceil of
-    # the capped real maximizing lag. Zero-shift rows have zero gain.
-    lag = np.minimum(n // 2 - delta, (np.hypot(delta, 2 * v) - delta) / 2)
+    # Continuous horizontal coordinates allow the cap n/2 even on odd grids.
+    half_width = n / 2 if continuous_horizontal else n // 2
+    lag = np.minimum(half_width - delta, (np.hypot(delta, 2 * v) - delta) / 2)
     gain = np.zeros((n, n))
     active = delta > 0
-    for h in (np.floor(lag), np.ceil(lag)):
+    choices = (lag,) if continuous_horizontal else (np.floor(lag), np.ceil(lag))
+    for h in choices:
         gain[active] = np.maximum(
             gain[active],
             np.log(np.hypot(h[active] + delta[active], v[active])
@@ -93,7 +99,35 @@ def check_unequal_strips(rng):
               f"{max(values[1:]):27.5f}  {bound:15.5f}")
 
 
+def search_profiles():
+    """Compare attainable gains for multilevel shears of total variation one."""
+    rng = np.random.default_rng(46261)
+    n = 128
+    best = (-1.0, 0, 0)
+    for count in (4, 6, 8, 12, 16):
+        row_group = np.arange(n) * count // n
+        groups = np.arange(count)
+        for trial in range(70):
+            if trial < 30:
+                levels = groups % 2 + (trial / 120) * rng.normal(size=count)
+            elif trial < 45:
+                levels = np.cumsum(rng.normal(size=count))
+            else:
+                levels = groups % 2 + 0.35 * np.sin(2 * pi * groups / count + trial)
+            profile = levels[row_group]
+            action = np.abs(profile - np.roll(profile, 1)).sum()
+            shifts = n * (profile - profile.min()) / action
+            gain = row_optimum(shifts, continuous_horizontal=True)
+            if gain > best[0]:
+                best = (gain, count, trial)
+    print("350 profiles on 128 rows. Best attained gain %.8f, %d strips, trial %d." % best)
+
+
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--search-profiles", action="store_true",
+                        help="Also run the seeded unit-variation multilevel search.")
+    args = parser.parse_args()
     rng = np.random.default_rng(20261123)
     checks = 0
     max_difference = 0.0
@@ -122,6 +156,8 @@ def main():
             values.append(value)
         print(f"{displacement:6.4f}  " + "  ".join(f"{v:.5f}" for v in [*values, exact]))
     check_unequal_strips(rng)
+    if args.search_profiles:
+        search_profiles()
 
 
 if __name__ == "__main__":

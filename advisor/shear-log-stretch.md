@@ -89,3 +89,5 @@ The script solves the original assignment on all $n^2$ sites and the reduced ass
 | $1/16$ | 0.25544 | 0.27344 | 0.27634 | 0.27913 |
 | $1/4$ | 0.74701 | 0.76417 | 0.76695 | 0.76969 |
 | $1/2$ | 1.11039 | 1.12656 | 1.12927 | 1.13197 |
+
+The same program draws six unequal-width profiles at each of four action and strip-count choices. At unit action on the 256-row grid, the four-strip equal comb gives 1.19201 and the eight-strip equal comb gives 1.18082, both below the sharp continuum limit 1.20303. Its optional **--search-profiles** run also evaluates 350 binary and multilevel profiles at total variation one on 128 rows, using continuous horizontal offsets. The largest attained gain was 1.18144146 for the unperturbed four-strip comb. Each of these is a lower bound for the corresponding continuum profile because the row matching lifts by retaining the within-row vertical offset. The experiment does not supply an upper bound for multilevel profiles.
