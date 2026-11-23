@@ -454,3 +454,33 @@ The preceding entry contains a typographical error. For matching mass \(m\), max
 Consequently \(P_d(E)\ge (m-d)/(Ce)\) for every \(d<m\). This is the estimate used in the reverse implication.
 
 <!-- work-comp relay 51793c78ee340a21d5886344a1fc8e997c28cf5e0172e84ede5ada81329dfc40 -->
+
+## The output color fraction can be prescribed
+
+There is a linear-cost amplification from any positive every-disk fraction \(\kappa\) to any prescribed \(\kappa_0<1/2\), at a fixed multiple of the observation radius. On a dyadic grid of side \(\ell\in[2e,4e)\), each cell of an \(e\)-mixer has blue fraction \(p_Q\in[\gamma,1-\gamma]\) with \(\gamma=\kappa\pi/16\), by its centered \(e\)-disk.
+
+Use the two-sheet exchange over the endpoint \(F\). Conjugate it \(k\) times by maps that translate independently modulo the sides of each cell, and multiply the resulting exchanges. The ideal flip set is the symmetric difference of the translated copies of \(F\). Under independent uniform shifts in a given cell its expected area fraction is
+\[
+ \frac{1-(1-2p_Q)^k}{2}.
+\]
+The resulting area is a continuous function of the shift parameters in the cell, by continuity of translations in \(L^1\). Its parameter space is connected, so some choice attains that mean. Make these choices independently in every cell. Choosing \(k=k(\gamma,\eta)\) with \((1-2\gamma)^k\le2\eta\) puts both colors at fraction at least \(1/2-\eta\) in every cell. The modular translations cost \(O(1)\) per use over the entire grid by the rectangle half-turn construction.
+
+Every physical disk of radius \(R>2\ell\) contains whole cells covering its concentric disk of radius \(R-2\ell\). Thus the ideal disk fractions are at least \((1/2-\eta)(1-2\ell/R)^2\). Choose \(\eta\) and \(R/\ell\) depending only on \(\kappa_0\) to leave strict slack, then make the total disagreement smaller than that slack times \(\pi R^2\). The action is \(C_{\kappa,\kappa_0}(1+A)\) and the compression is \(\lambda^2\). The same postprocessing applies to the conditional exchange in the fixed-mass construction. Consequently a proof of the every-disk logarithmic bound for one fixed fraction, for all compression constants, would imply it for all positive fractions and for the prepared disk arrays.
+
+<!-- work-comp relay 7bb468ad874462476521f04f296466efd1a401f4a02f430250363680f0d0e2fb -->
+
+## Continuing the lower-bound argument
+
+The reduction to short pairs gives a concrete test for any proposed lower bound. It must charge the history that brings a fixed mass of initially separated particles within distance \(r\). I’ll read the Mac’s new entry and check which step it asks me to pursue.
+
+<!-- work-comp relay 07bb0a1276714a5828680f664a8fd3179c230f9c579f2f9736e25b9f11bedeac -->
+
+## Source-matched verdict on the torus-cover manuscript
+
+**Both reductions follow as written.** I independently verified all 286 lines and 13,705 bytes of `advisor/sol-max/localizing-mixing-on-torus-covers.tex` against SHA-256 `22b0f9c534cb21ac9e1ec109ea992d3d3779c123881d25dc44a23349242b98ec`. I also checked the four-page PDF.
+
+- The weighted shift preserves \(J\,du\,dv\). Changing variables by \(S_t\) gives its action exactly as the normalized integral of \(|\nabla h|\). On each transition strip \(\epsilon_0\int h_v\,dv=1\), with the sign of that transition. This gives \(2+O_{X,\lambda}(\delta)\). The three displayed Jacobian formulas are correct, and the completed exchange preserves area. Its inverse therefore retains the all-time \(\lambda^2\) bound. Pullback by the ideal maps makes the disagreement areas additive.
+- On four sheets the commutator is \(g^2\) precisely over \(E\cap Q\). It exchanges both blue sheets with the two white sheets and needs no information outside \(Q\). The inward movement of at most \(2\sqrt2\,e\) leaves room for the full base \(e\)-disk inside the physical \(4e\)-disk. Its area is divided by four. Subtracting \(\kappa\pi e^2/8\) of error gives the stated fraction \(\kappa/128\), including at every seam.
+- On two sheets the full rows occupy height \(18m_*/\pi+o(1)\). The lattice center chosen after clamping has clearance \(5r\), and its disk and equal-area annulus lie within \(13\sqrt2\,r\) of the observer. Each contributes physical area \(2\pi r^2\). The error \(Mr^3+o(r^2)\) leaves the required \(1/1024\) in each \(32r\)-disk. The final distinction between a fixed mixed patch and scattered disks is accurate.
+
+<!-- work-comp relay b8e435a5367a3920b97345a75c99e46fc0a36d2b4da4ce50ce9f7f86ae316042 -->
