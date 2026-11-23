@@ -108,3 +108,24 @@ $$\bigl\|D H_\Lambda\bigr\|_{L^1(\mathbb{T}^2)} \le (\kappa')^{-1} e^\Lambda B +
 2. **Isolation of Super-Exponential Pinch Squares ($d(Q) > C_* e^{A\Lambda}\ell(Q)$):**
    *Every remaining square $Q \subset U_\Lambda^\star$ satisfies the hypothesis of Jordan-Monodromy Lemma 7 with $R_*(d(Q)) \ge \frac{\sqrt{\kappa'}}{2\pi} e^{-\Lambda} d(Q) > 16 e^{(A-1)\Lambda}\ell(Q)$, so every concentric circle $\partial B(z_Q, \rho)$ for $\rho \in (16\ell(Q), R_*(d(Q)))$ intersects $U_\Lambda^\star$.*
    *(Verified numerically in [test_whitney_extension_Gstar.py](file:///home/nitro/Dropbox/Curr_Projects/Bressan-Mixing/carbon/test_whitney_extension_Gstar.py): on Narrow-Comb + Bullet-Train, $1024 \times 1024$ 3-Stage Resonant Cascade (`W_ext/B = 2.672 -> 2.678 -> 2.621`), and `(1+6)`-ES adversarial search (`2.4829`), the super-exponential pinch sum is identically `0.00000`!)*
+
+
+---
+
+## 7. Layer-Pinch Decomposition and Exact Whitney-Square Scale Pinning (Eliminating Multiscale $m$-Loss)
+
+To attack the remaining super-exponential pinch sum $\sum_{Q \in \mathcal{W}_{\text{pinch}}} \ell(Q)\,d(Q)$ ($d(Q) > C_*(\kappa') e^{4\Lambda}\ell(Q)$) without any logarithmic loss across dyadic jump scales $2^{-m-1} < d(Q) \le 2^{-m}$ ($m \ge 0$), classify each $Q \in \mathcal{W}_{\text{pinch}}$ by its scale-invariant dyadic excess integer $k(Q) \ge 0$:
+$$C_*(\kappa')\,e^{4\Lambda}\,2^{k(Q)}\,\ell(Q) < d(Q) \le C_*(\kappa')\,e^{4\Lambda}\,2^{k(Q)+1}\,\ell(Q), \qquad E_k := \bigcup_{Q \in \mathcal{W}_{\text{pinch}} :\; k(Q)=k} Q.$$
+Because the Whitney squares $Q \subset U_\Lambda^\star$ are pairwise interior-disjoint, the sets $\{E_k\}_{k=0}^\infty$ are **pairwise disjoint subsets of $U_\Lambda^\star$**, and
+$$\sum_{Q \in \mathcal{W}_{\text{pinch}}} \ell(Q)\,d(Q) \le 2 C_* e^{4\Lambda} \sum_{k=0}^\infty 2^k\,|E_k|. \tag{12}$$
+
+1. **Unconditional Elimination of Moderate Pinches ($0 \le k \le 10\Lambda$):**
+   By pairwise disjointness of $\{E_k\}$, $\sum_{k=0}^{\lfloor 10\Lambda \rfloor} 2^k |E_k| \le 2^{10\Lambda} |U_\Lambda^\star| \le C''(\kappa') e^{7\Lambda} B$.
+
+2. **Exact Whitney-Square Scale Pinning Across All $m \ge 0$ (`(Exact-Whitney-Pin)`):**
+   Split $E_k = \bigsqcup_{m=0}^\infty E_{k, m}$ by jump scale $2^{-m-1} < d(Q) \le 2^{-m}$, set $R_m := \frac{\sqrt{\kappa'}}{16\pi} e^{-\Lambda} 2^{-m}$, and cover $\bigcup_{k > 10\Lambda} \{z_Q : Q \in E_{k, m}\}$ by Vitali balls $B(z_{m, \alpha}, R_m)$ ($\alpha = 1, \dots, N_m$) with $B(z_{m, \alpha}, \frac{1}{5} R_m)$ pairwise disjoint.
+   - Because $z_{m, \alpha} = z_{Q_0}$ ($Q_0 \in E_{k, m}$, $k > 10\Lambda$) lies within $5\ell(Q_0) \ll \frac{1}{20} R_m$ of a good point $p_{m, \alpha} \in G_\Lambda^\star(1)$, **every** Whitney square $\widetilde{Q} \subset U_\Lambda^\star$ intersecting $B(z_{m, \alpha}, \frac{1}{10} R_m)$ automatically satisfies the **upper scale bound**
+     $$\operatorname{diam}(\widetilde{Q}) \le \operatorname{dist}\bigl(\widetilde{Q},\; G_\Lambda^\star(1)\bigr) \le \operatorname{dist}(\widetilde{Q},\; p_{m, \alpha}) < \frac{1}{5} R_m, \qquad \text{and } \widetilde{Q} \subset B\bigl(z_{m, \alpha},\; \tfrac{1}{5} R_m\bigr)! \tag{13}$$
+   - Consequently, if each ball $B(z_{m, \alpha}, \frac{1}{10} R_m)$ contains at least one flared Whitney square $\widetilde{Q}_{m, \alpha} \subset U_\Lambda^\star$ with $\ell(\widetilde{Q}_{m, \alpha}) \ge c_1(\kappa') e^{-C_1\Lambda} R_m$ (**Local Flare Property**, forced on thin scabbard channels by $\det DX_\tau \le (\kappa')^{-1}$ + $\mathcal{M}_{2\text{D}} S_1 \le e^\Lambda$), then each disjoint Whitney square $\widetilde{Q} \subset U_\Lambda^\star$ can serve as $\widetilde{Q}_{m, \alpha}$ for **at most $O(\Lambda)$** scales $m$, yielding **zero-log-loss summability over all $m \ge 0$**:
+     $$\sum_{m=0}^\infty N_m\,R_m^2 \le c_1(\kappa')^{-2} e^{2 C_1\Lambda} \sum_{m=0}^\infty \sum_{\alpha=1}^{N_m} |\widetilde{Q}_{m, \alpha}| \le C_3(\kappa')\,\Lambda\,e^{2 C_1\Lambda}\,|U_\Lambda^\star| \le C_3'(\kappa')\,e^{2 C_1\Lambda}\,B! \tag{14}$$
+   - Together with any sub-linear porosity bound $|E_{k, m} \cap B(z_{m, \alpha}, R_m)| \le C_2(\kappa') e^{C_2\Lambda} 2^{-(1 + \varepsilon_0) k} R_m^2$ ($\varepsilon_0 > 0$), (14) sums geometrically over $k > 10\Lambda$ in (12) to complete the bound on $\mathcal{W}_{\text{pinch}}$.

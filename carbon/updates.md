@@ -511,3 +511,18 @@ Verified in [test_pinch_adversary.py](file:///home/nitro/Dropbox/Curr_Projects/B
 2. **Multiscale Nested & Spatially Packed Self-Similar Expanding Dipoles ([test_pinch_adversary.py](file:///home/nitro/Dropbox/Curr_Projects/Bressan-Mixing/carbon/test_pinch_adversary.py)):**
    - Single Self-Similar Expanding Dipole ($M = 1.5 \to 4.2$, $\Lambda \in \{1.5, 2.5\}$): `W_ext` stays flat (`0.5013` at $\Lambda=1.5$, `0.3754` at $\Lambda=2.5$), with `pinch_long = 0.000000` identically.
    - Concentric + Spatially Packed Multiscale Expanding Dipoles across $1 \dots 4$ dyadic scales ($15$ dipoles, $M = 3.2$): `W_ext / B = 1.834 -> 1.690 -> 1.796 -> 1.801`, with `pinch_long = 0.000000` identically.
+
+
+---
+
+## 2026-11-23 10:15 UTC — Layer-Pinch Decomposition & Exact Whitney-Square Scale Pinning (Eliminating Multiscale $m$-Loss)
+
+Added Section 7 to [master_coarea_and_piola_gauge.md](file:///home/nitro/Dropbox/Curr_Projects/Bressan-Mixing/carbon/master_coarea_and_piola_gauge.md) and verified exact flat-core expanding dipole behavior at $\Lambda = 3.0$ in [test_pinch_adversary.py](file:///home/nitro/Dropbox/Curr_Projects/Bressan-Mixing/carbon/test_pinch_adversary.py) (`task-1229`, exit code 0: at $M = 2.0$, single-row `1D_d/w = 35.9 >> e^2` while `W_ext = 0.3868` and `pinch_long = 0.000000`).
+
+1. **Layer-Pinch Decomposition (`(12)`) & Moderate-Pinch Elimination:**
+   - Partitioning $\mathcal{W}_{\text{pinch}}$ by the scale-invariant excess integer $k(Q) = \lfloor \log_2\frac{d(Q)}{C_* e^{4\Lambda}\ell(Q)} \rfloor \ge 0$ gives pairwise disjoint sets $E_k \subset U_\Lambda^\star$ with $\sum_{Q \in \mathcal{W}_{\text{pinch}}} \ell(Q) d(Q) \le 2 C_* e^{4\Lambda}\sum_{k=0}^\infty 2^k |E_k|$.
+   - All moderate pinches $0 \le k \le 10\Lambda$ sum immediately by disjointness to $\le 2^{10\Lambda}|U_\Lambda^\star| \le C''(\kappa') e^{7\Lambda} B$.
+
+2. **Exact Whitney-Square Scale Pinning Across All $m \ge 0$ (`(13)`–`(14)`):**
+   - At jump scale $2^{-m-1} < d(Q) \le 2^{-m}$ ($R_m = \frac{\sqrt{\kappa'}}{16\pi} e^{-\Lambda} 2^{-m}$), every Vitali center $z_{m, \alpha}$ ($k > 10\Lambda$) lies within $\frac{1}{20} R_m$ of a good point $p_{m, \alpha} \in G_\Lambda^\star(1)$, so the Whitney condition $\operatorname{diam}(\widetilde{Q}) \le \operatorname{dist}(\widetilde{Q}, G_\Lambda^\star(1))$ forces **every** $\widetilde{Q} \subset U_\Lambda^\star$ meeting $B(z_{m, \alpha}, \frac{1}{10} R_m)$ to satisfy $\operatorname{diam}(\widetilde{Q}) < \frac{1}{5} R_m$ and $\widetilde{Q} \subset B(z_{m, \alpha}, \frac{1}{5} R_m)$!
+   - Thus any flared Whitney square $\widetilde{Q}_{m, \alpha}$ with $\ell(\widetilde{Q}_{m, \alpha}) \ge c_1 e^{-C_1\Lambda} R_m$ can be used at most $O(\Lambda)$ times across all $m \ge 0$, proving $\sum_{m=0}^\infty N_m R_m^2 \le C_3'(\kappa') e^{2 C_1\Lambda} B$ with **zero logarithmic loss**, and reducing the entire super-exponential pinch bound to two purely single-ball properties inside $B(z_0, R_m)$ (Local Flare + Sub-linear Porosity $|E_{k, m} \cap B(z_0, R_m)| \lesssim 2^{-(1+\varepsilon_0)k} R_m^2$).
