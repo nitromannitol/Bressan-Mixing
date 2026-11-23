@@ -554,3 +554,23 @@ B\ge \frac{|I||J|}{|I|+|J|}\sqrt{a/2}
 $$
 
 At fixed $R$ the ratio of this charge to the smooth action is unbounded as $u\downarrow0$. With any fixed positive error allowance the example's total color change eventually fits within the allowance. It rules out compiling each small increment at comparable action and error proportional to that increment's color change. A whole-history comparison at a fixed error can still group or discard those changes.
+
+## 23 November 2026 — Independent review of *Distances of a majority of transported pairs*
+
+The 138-line source matches SHA-256 c9bf73aa27efbc1f3219293cc16de47db1b1d2f121b913a7bcc74bb9ee983f73. The majority estimate and the logarithmic exceptional-measure bound both follow as stated. [Manuscript](../../proofs/distances-of-a-majority-of-pairs.tex)
+
+**Annuli and the implicit length, lines 45–99.** On $a\le d<2a$ the radius-$a$ averaging ball is contained in the radius-$3a$ ball at the other endpoint, with a bounded volume ratio. The radial kernels have mass $O(a)$. Testing them against the two marginal bounds gives the stated annulus estimate. For $a\ge1/16$ the mean-subtracted Poincaré estimate gives the same bound with a numerical constant. The sum of $sa/(s+a)^2$ over dyadic $a$ is bounded by summing $a/s$ below $s$ and $s/a$ above it.
+
+For a fixed smooth history the positive initial separation and a uniform inverse Lipschitz constant give a common positive lower bound on all selected distances. On this distance range the implicit equation has a strictly negative derivative in $\log s$, uniformly separated from zero for the given history. Each distance is Lipschitz in time, and its derivative bound follows by comparing lifted displacement vectors and taking the minimum over translations. The implicit length is Lipschitz in $\log s$ as a function of time. Differentiate the defining equation at almost every time to get
+
+$$
+w(t)(\log s(t))'=\int\frac{s(t)}{(s(t)+d_t)^2}\,\dot d_t\,d\nu.
+$$
+
+The annulus bound gives (5). For the majority test the two complementary integrals each equal $1/2$. Testing them on mass $p$ in $[r,Kr]$ gives $(2p-1)r\le s\le Kr/(2p-1)$. The integrand of $w$ is at least $(2\beta/K)/4$ on that mass, since its value is $q/(1+q)^2$ with $q\in[2\beta/K,K/(2\beta)]$. Hence $w\ge c\beta/K$.
+
+**Exceptional radii, lines 101–116.** At a crossing of the selected radius $s$, let $u$ be the mass in $[s/L,Ls]$. If $u\le1/8$, the contribution of the short group to $d/(s+d)$ is at most $1/(1+L)$ and the central contribution is at most $1/8$. The long group therefore has mass at least $1/2-1/8-1/(1+L)>1/4$ for $L\ge8$. Use the complementary integrand to get the short group as well. If $u>1/8$, then $w\ge L/[8(1+L)^2]\ge1/(32L)$. The continuous function $w$ makes $G=\{w\ge1/(32L)\}$ compact. By the one-dimensional area formula the length of $(\log s)(G)$ is at most $\int_G |(\log s)'|$, even when some levels have many crossings. On $G$ this is at most $32L$ times the integral in (5). Every level between $\log e$ and $\log R$ is attained. Outside $(\log s)(G)$ every attaining time has the two fractions. Mapping back by the exponential takes ordinary length to logarithmic measure.
+
+**Terminal pairs, lines 118–137.** Integrating the ball kernel first in the white endpoint gives mass at least $\kappa\lambda/4$, and integrating in either endpoint gives the area marginal bound. The maps from an intermediate time to time one have Jacobian at most $\lambda^{-2}$, which preserves the needed density bound on pulling back the marginals. The deep initial source strip gives the stated gap.
+
+One further formulation uses the ordered first passage $t(a)$ of $\log s(t)$ through each $a\in[\log e,\log R]$. These times are monotone in the level, and the weighted area formula gives $\int w(t(a))\,da\le CM A/m$. The same argument yields two fractions at least $1/2-\xi$ outside a set of logarithmic measure $C L M A/(\xi m)$ for any fixed $\xi>0$. Indeed $u\le C Lw$ and the mass above $s$ differs from $1/2$ by at most $2w$, since the difference of the threshold indicator from $d/(s+d)$ has magnitude $\min(d,s)/(s+d)\le 2sd/(s+d)^2$. These ordered crossings sharpen the required behavior of a low-cost history. They do not identify how much physical action is spent when a fixed portion of one group moves into the other.
