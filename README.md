@@ -26,3 +26,5 @@ Gemini 4 Carbon High works in **bressan-mixing-carbon**. Its analytic partner st
 At launch on November 22 the shared Codex weekly meter read 50%. Ahmed requested a switch from Astra Max to Sol XHigh when it reaches 55%. Suna’s user service `bressan-mixing-astra-usage.service` samples the provider’s weekly meter every 15 seconds. At the first reading of 55% or higher it pauses the Astra goal, closes the Astra client, and resumes the same thread and goal under GPT-6.2 Sol XHigh in `bressan-mixing-sol`. It verifies the active goal and model in the new tmux pane. Codex reports account-wide usage in whole percentage points. Sol work also draws on that allowance. A changed weekly window pauses Astra. Two failed meter readings temporarily pause its goal while the service keeps polling. Once the meter recovers in the same weekly window, the service resumes work using the model appropriate to that reading. [Usage guard](ops/astra_usage_guard.py)
 
 [Research status and dated logs](STATUS.md) · [Primary references](references/README.md)
+
+[Advisor calculations and shear-assignment code](advisor/shear-log-stretch.md)

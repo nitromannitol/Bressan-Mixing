@@ -1,0 +1,109 @@
+"""Compute sharp net log expansion for shears on a periodic grid.
+
+Usage on Suna: /usr/bin/python3 advisor/shear_assignment.py
+NumPy and SciPy are required. Distances use the flat two-dimensional torus.
+"""
+
+from math import asinh, hypot, log, pi, sqrt
+
+import numpy as np
+from scipy.integrate import quad
+from scipy.optimize import linear_sum_assignment
+
+
+def circle_distance(k, n):
+    k = np.mod(k, n)
+    return np.minimum(k, n - k)
+
+
+def max_assignment(gain):
+    rows, cols = linear_sum_assignment(gain, maximize=True)
+    return float(gain[rows, cols].mean())
+
+
+def row_optimum(shift):
+    """Optimize horizontal lag for each row pair, then match rows."""
+    shift = np.asarray(shift)
+    if shift.ndim != 1 or not shift.size or not np.issubdtype(shift.dtype, np.integer):
+        raise ValueError("A profile must give an integer cell shift for each row.")
+    n = len(shift)
+    rows = np.arange(n)
+    v = circle_distance(rows[:, None] - rows, n).astype(float)
+    delta = circle_distance(shift[:, None] - shift, n)
+    # With integral shifts the optimum occurs at floor/ceil of
+    # the capped real maximizing lag. Zero-shift rows have zero gain.
+    lag = np.minimum(n // 2 - delta, (np.hypot(delta, 2 * v) - delta) / 2)
+    gain = np.zeros((n, n))
+    active = delta > 0
+    for h in (np.floor(lag), np.ceil(lag)):
+        gain[active] = np.maximum(
+            gain[active],
+            np.log(np.hypot(h[active] + delta[active], v[active])
+                   / np.hypot(h[active], v[active])),
+        )
+    return max_assignment(gain)
+
+
+def full_optimum(shift):
+    """Independent full assignment on all lattice points, using actual images."""
+    n = len(shift)
+    x, y = np.indices((n, n)).reshape(2, -1)
+    v = circle_distance(y[:, None] - y, n)
+    before = np.hypot(circle_distance(x[:, None] - x, n), v)
+    image = (x + shift[y]) % n
+    after = np.hypot(circle_distance(image[:, None] - image, n), v)
+    np.fill_diagonal(before, 1)
+    np.fill_diagonal(after, 1)
+    return max_assignment(np.maximum(0, np.log(after / before)))
+
+
+def slab_continuum(displacement):
+    if not 0 <= displacement <= 0.5:
+        raise ValueError("Use a nonnegative circle displacement of at most 1/2.")
+    if displacement == 0:
+        return 0.0
+    cap = 0.5 - displacement
+    split = sqrt(0.5 * cap)
+
+    def gain(v):
+        if v <= split:
+            return asinh(displacement / (2 * v))
+        return log(hypot(0.5, v) / hypot(cap, v))
+
+    return 2 * sum(quad(gain, left, right, epsabs=1e-12)[0]
+                   for left, right in ((0, split), (split, 0.5))
+                   if left < right)
+
+
+def main():
+    rng = np.random.default_rng(20261123)
+    checks = 0
+    max_difference = 0.0
+    for n in (4, 5, 6, 8, 9, 12):
+        profiles = [rng.integers(n, size=n) for _ in range(6)]
+        profiles += [np.zeros(n, dtype=int), np.arange(n),
+                     np.where(np.arange(n) < n // 2, n // 2, 0)]
+        for shift in profiles:
+            difference = abs(full_optimum(shift) - row_optimum(shift))
+            max_difference = max(max_difference, difference)
+            checks += 1
+            if difference > 2e-12:
+                raise AssertionError((n, shift.tolist(), difference))
+    print(f"{checks} full-versus-row assignments; largest difference {max_difference:.2e}")
+
+    assert abs(slab_continuum(0.5) - (log(2) / 2 + pi / 4)) < 1e-10
+    print("     D    n=64    n=256    n=512   continuum")
+    for displacement in (1 / 64, 1 / 16, 1 / 4, 1 / 2):
+        values = []
+        exact = slab_continuum(displacement)
+        for n in (64, 256, 512):
+            shift = np.where(np.arange(n) < n // 2, round(n * displacement), 0)
+            value = row_optimum(shift)
+            if value > exact + 1e-10:
+                raise AssertionError("Grid plan exceeds the continuum optimum")
+            values.append(value)
+        print(f"{displacement:6.4f}  " + "  ".join(f"{v:.5f}" for v in [*values, exact]))
+
+
+if __name__ == "__main__":
+    main()
