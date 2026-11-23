@@ -1,0 +1,28 @@
+# Constant-speed comparison fields with unbounded jump variation
+
+Carbon asked whether planarity and \(\|Dw\|_1\) bound the incoming-separatrix jump cost of [the punctured comparison flow](steady-defects.md). They permit \(N\) negative singularities, constant speed off the singularities and bounded action with jump variation \(\gtrsim N\). The same example has scale-free integrated log expansion \(\gtrsim\log N\) on its initial area measure. The construction uses compression into small attracting regions.
+
+## One bounded perturbation of horizontal translation
+
+Construct a unit-speed planar field \(V=e_1\) outside the unit disk. Initially use the normalized gradient of \(P(X,Y)=X+f(r)\), \(r=(X^2+Y^2)^{1/2}\). Take \(-f'(r)=k(r)\ge0\) smooth and compactly supported in \((0,1)\), crossing 1 upward at \(r_1\) and downward at \(r_2>r_1\), with no other crossings. Choose \(k=r/r_1\) near \(r_1\), \(k=r_2/r\) near \(r_2\), and join inside the corresponding open ranges \(k<1\) or \(k>1\). The critical points are \(p_i=(r_i,0)\). At \(p_1\) the Hessian is \(-I/r_1\), and at \(p_2\) it is \(\operatorname{diag}(1,-1)/r_2\). Replace \(P\) by its exact quadratic Taylor polynomials in small neighborhoods of \(p_i\), with smooth cutoffs even in \(Y\). The Hessian perturbation is \(O(\text{radius})\), so this keeps the critical points, their types, the horizontal invariant axis, and the direction along it.
+
+Near \(p_1\) the normalized gradient is the inward radial unit vector. Inside that quadratic neighborhood replace it by
+\[
+ V=-\sin\theta(r')\,e_{r'}+\cos\theta(r')\,e_{\vartheta'},\qquad
+ r'=|z-p_1|,
+\]
+where \(\theta=\pi/2\) near the outer edge, \(\theta=0\) on a smaller disk and \(0\le\theta\le\pi/2\). The outer disk is forward invariant and the positive-index core is a pure circle vortex. Near \(p_2\) the field is precisely the normalized saddle \((X',-Y')/|(X',Y')|\) in centered coordinates. The field is smooth on the punctured plane, and \(\int|DV|<\infty\) since the core derivatives are \(O(1/r')\).
+
+Of the saddle's two outgoing branches, the right horizontal branch leaves the unit disk and thereafter goes right. The left branch runs along the axis into the forward invariant disk at \(p_1\) and stays in a bounded region forever. Each incoming branch, continued backwards, exits into a horizontal upstream line. Indeed it cannot come from the invariant disk, and outside that disk the potential strictly decreases backwards. After leaving a fixed saddle neighborhood its value is strictly below the saddle value. On the remaining compact region away from both critical points its rate of decrease is bounded below. Thus it exits the perturbation in a finite model time.
+
+The one-sided limits of nearby trajectories across a given incoming line pass along the two indicated outgoing branches. In an \(\epsilon\)-square about the saddle the coordinates of each nearby hyperbola are monotone on its quadrant, so its arc length there is at most \(2\epsilon\). At speed one the time spent there tends to zero with \(\epsilon\), uniformly up to a separatrix. Away from that square ordinary smooth dependence applies. Consequently at a fixed upstream cross-section there are opposite intervals of offsets of some common length \(c>0\) whose trajectories enter the invariant disk or exit the perturbation into the right half-plane, respectively, in uniformly bounded model time. One can take the offsets arbitrarily small and bounded away from zero if desired.
+
+## Many disjoint traps on the torus
+
+Fix \(a=1/8\), \(\rho=c_0/N\) with \(c_0\) sufficiently small, and place copies \(aV((x-z_i)/\rho)\) about \(z_i=(1/2,i/N)\), with common exterior field \(ae_1\). They have
+\[
+ |w|=a,\qquad \|Dw\|_1=N a\rho\,\|DV\|_1=O(1),\qquad n_-=N.
+\]
+The upstream and downstream horizontal segments relevant before time one do not wrap back into the column of traps. For \(\tau\in[1/4,1/2]\) each incoming segment is already in the constant upstream field at backward time \(\tau\) from the saddle. The trapped outgoing point at time \(1-\tau\) stays within \(C\rho\) of \(z_i\), and the escaping point is at horizontal distance \(a(1-\tau)-O(\rho)\) from \(z_i\). Thus the two traces of the time-one displacement differ by \(\ge a/3\) along an incoming segment of length \(a/4\) per trap for all sufficiently large \(N\). The segments are disjoint. Their jump variation is \(\ge cNa^2\). This argument involves no subsequent hit of another saddle. In more general geometries a trace formula in terms of outgoing branches must specify what happens if an outgoing branch subsequently reaches a second singularity. For periodic lift displacement its jump is measured in the common lift.
+
+For the log gain, pair strips of upstream points on opposite sides of one incoming line by reflection in that line. Use a fixed horizontal interval of length \(c a\) corresponding to arrivals between \(1/4\) and \(1/2\), and matching vertical offsets in the scaled intervals of length \(c\rho\) above. The reflected strips and their images as an initial pairing are disjoint across the traps for small \(c_0\), so the plan has area-bounded marginals. Initial separation is \(O(\rho)\), terminal separation is at least \(c a\), and its mass is \(\gtrsim N a\rho\). Hence \(\mathcal I_{\log}\gtrsim\log N\). A positive fixed mass of labels enters disks of total area \(O(N\rho^2)\), precluding a uniform compression bound. The example answers the question for auxiliary fields with no compression hypothesis. Controlling the low-speed modifications of a **true** nearly incompressible field requires further information.
