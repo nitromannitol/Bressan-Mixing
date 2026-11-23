@@ -1,0 +1,105 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor}
+\definecolor{linkblue}{HTML}{174C78}
+\usepackage[colorlinks=true,urlcolor=linkblue,linkcolor=linkblue]{hyperref}
+\setlength{\parskip}{3pt plus .5pt}
+\setlength{\parindent}{1em}
+\setlength{\emergencystretch}{1.5em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\newcommand{\T}{\mathbb T^2}
+\newcommand{\dd}{\,d}
+\hypersetup{pdftitle={Bressan's mixing conjecture on a triangular grid},pdfauthor={Bressan Mixing Project},pdflang={en-US}}
+\begin{document}
+{\noindent\LARGE\bfseries Bressan's mixing conjecture on a triangular grid\par}
+\medskip
+
+\noindent Every smooth velocity in Bressan's conjecture can be replaced, to arbitrary accuracy, by a smoothed velocity specified by one number on each edge of a triangular grid. Its cost increases by at most a numerical factor. Inside a triangle, the velocity is a translation plus a uniform dilation. The jumps across edges are tangent to the edges. We prove the equivalence, then estimate the effect of these jumps on particle pairs separated by at most one grid spacing.
+
+On the flat unit torus color the lower half blue and the upper half white. Fix \(0<\kappa<1/2\) and \(0<\lambda\le1\). The flow \(X_t\) of a smooth velocity multiplies the area of every measurable set by a factor between \(\lambda\) and \(1/\lambda\) for \(0\le t\le1\). At time one every disk of radius \(0<\varepsilon<1/4\) must contain a fraction at least \(\kappa\) of each color. Bressan asks whether the integral of \(|\nabla b|\) over space and time is at least \(c_{\kappa,\lambda}\log(1/\varepsilon)\). We use the Frobenius norm for matrices.
+
+\section*{1. A model with three edge directions}
+
+Cut every square of side \(h=1/n\), \(n\ge 8\), along the same diagonal. In a lift of each triangle \(K\), let the velocity be \(v_K(x)=a_K+c_Kx\), where \(c_K\) is a scalar. Require adjacent triangles to have the same normal velocity on their common edge. The coefficients may vary smoothly in time. The cost before smoothing is
+\begin{equation}
+ {\cal A}_h=\int_0^1\left(\sqrt2\sum_K |K|\,|c_K(t)|
+       +\sum_E\int_E |[v](t,z)|\dd\ell(z)\right)\dd t .
+ \label{cost}
+\end{equation}
+Each edge \(E\) is counted once, and \([v]\) denotes the difference of its two traces. Integration by parts on the triangles gives \(Dv=c_K I\dd x\) in the interiors and \(Dv=[v]\otimes n_E\dd\ell\) on the edges, with a consistent choice of jump and normal. Thus \eqref{cost} is the total spatial variation integrated in time. The normal matching makes every jump tangential. Use a fixed nonnegative smooth mollifier of integral one, periodized at radius \(h^2\), to obtain the smooth velocity \(b_h\) that moves the colors.
+
+\medskip\noindent\textbf{Equivalence.}
+Bressan's conjecture holds if and only if every such \(b_h\) satisfying the area and disk conditions obeys
+\[
+                 {\cal A}_h\ge c_{\kappa,\lambda}\log(1/\varepsilon)
+\]
+with a positive constant independent of the mesh. For the incompressible conjecture it is enough to use piecewise \emph{constant} velocities with matching normal traces. The question concerns all choices of the fixed parameters \(\kappa,\lambda\).
+
+One direction follows because convolution cannot increase total variation. For the other, start from a smooth \(b\). On each triangle prescribe the average normal component of \(b\) on each of its three edges. A field \(a+cx\) has constant normal trace on each straight edge, and these three numbers determine it uniquely. For zero data the divergence theorem gives \(2c|K|=0\), and then orthogonality to two independent edge normals forces the constant vector to vanish. The map between the two three-dimensional spaces is consequently invertible. This is the lowest-order Raviart--Thomas interpolation. In particular,
+\begin{equation}
+              2c_K=\frac1{|K|}\int_K\operatorname{div} b\dd x.
+ \label{div}
+\end{equation}
+
+Here are the uniform estimates behind the equivalence. On either reference triangle the supremum norm of an interpolated field is bounded by a numerical constant times its largest prescribed normal value, by finite-dimensional norm equivalence. Translation and scaling give the same bound on every triangle. Write \(m_K=|K|^{-1}\int_K b\). The trace and Poincaré inequalities on a triangle give
+\[
+ \int_{\partial K}|b-m_K|\dd\ell
+ \le C\left(h^{-1}\int_K|b-m_K|\dd x+\int_K|\nabla b|\dd x\right)
+ \le C\int_K|\nabla b|\dd x .
+\]
+For the trace bound on any one side, integrate the divergence of \(|b-m_K|(x-x_0)\) with \(x_0\) at the opposite vertex. The other two sides have zero normal component, and the altitude is comparable to \(h\). This argument also follows with a smooth approximation to the absolute value. The bound on the three normal data of \(b-m_K\) now gives
+\(\|v_K-m_K\|_\infty\le C h^{-1}\int_K|\nabla b|\).
+Integrate \(|v_K-b|\) on the edges and sum over triangles. Together with \eqref{div} this gives \({\cal A}_h\le C\int_0^1\|\nabla b(t)\|_1\dd t\). Also \(\|v_K-b\|_\infty\le Ch\|\nabla b\|_\infty\), by reproducing constants and taking the oscillation of \(b\) on \(K\).
+
+Thus \(b_h\to b\) uniformly, and \(\operatorname{div} b_h\to\operatorname{div} b\) uniformly by \eqref{div}, normal matching and uniform continuity. The smooth flows converge uniformly in space and time by the ordinary differential equation estimate with the Lipschitz bound of \(b\). Integrating the divergence along the paths gives uniform convergence of their Jacobian determinants. When \(b\) is incompressible, all approximating fields are exactly incompressible. In general they satisfy the area bounds with \(\lambda/2\) for small \(h\). Uniform convergence of the inverse time-one maps follows from uniform continuity of \(X_1^{-1}\) and uniform convergence of the forward maps. The symmetric difference of the two final blue sets is therefore contained in the image under \(X_1\) of a shrinking neighborhood of the original two boundary lines. Its area tends to zero. At fixed \(\varepsilon\) the change of blue fraction in \emph{every} disk is bounded by this area divided by \(\pi\varepsilon^2\). Applying the grid estimate with \(\kappa/2,\lambda/2\) and using the cost bound proves the original conjectured inequality with a possibly different constant. For incompressible fields one can retain \(\lambda=1\) throughout.
+
+\section*{2. Pairs within one grid spacing}
+
+Fix a time, a finite common collection of target points \(p\), and any nonnegative weights \(w_p\). For an observing point \(x\), choose a minimizer \(p=p(x)\) of
+\[
+             F(x)=\min_p\{w_p+d(x,p)\},
+\]
+where \(d\) is torus distance. Ties may be resolved by the first index. Write \(d=d(x,p)\) in the following integral and \(x-p\) for the shortest lift. If the observer measure \(\sigma\) has density at most \(M\), then
+\begin{equation}
+ \int_{\{0<d\le h\}}\frac{|(b_h(x)-b_h(p))\cdot(x-p)|}{d F(x)}
+             \dd\sigma(x)
+ \ \le\ CM\left(\sqrt2\sum_K |K|\,|c_K|+\sum_E\int_E |[v]|\dd\ell\right).
+ \label{short}
+\end{equation}
+The constant is independent of the number and weights of the targets. This controls the short-distance part of a logarithmic derivative along material trajectories.
+
+We first give the angular estimate used for an edge. Place the origin on its supporting line, with unit normal \(n\) and unit tangent \(\tau\). The observer is \(sn\), \(s>0\). Keep all target lifts on the opposite side, with \(p\cdot n\le0\), and let \(F_*(s)=\inf_p(w_p+|sn-p|)\) for this restricted set. An empty set contributes zero. Otherwise \(F_*\) is 1-Lipschitz and \(F_*(s)\ge s\). At its differentiability points an active target has \(F_*'=(sn-p)\cdot n/|sn-p|\), by comparison with its own distance on either side. Put \(q=sF_*'/F_*\). Since \(q\le1\),
+\[
+   \frac{|(sn-p)\cdot\tau|^2}{|sn-p|^2F_*^2}
+      =\frac{1-(F_*')^2}{F_*^2}\le \frac{2(1-q)}{s^2}.
+\]
+For \(F_*'\ge0\) use \(q\le F_*'\) and \(1-(F_*')^2\le2(1-F_*')\). For a negative derivative use \(F_*\ge s\).
+
+Let \(a=F_*(0)\). If \(a=0\), then \(F_*(s)=s\) and the angular factor is zero. Otherwise \(F_*\ge\max(s,a-s)\ge a/2\), which bounds the integral of the unsquared factor up to \(a\) by two. For \(a\le l<u\le 2l\),
+\[
+ \int_l^u(1-q)\frac{\dd s}{s}
+    = \log\frac{F_*(l)/l}{F_*(u)/u}\le\log(1+a/l)\le a/l .
+\]
+Cauchy--Schwarz bounds the integral of the unsquared factor there by
+\(\sqrt{2\log(2)\,a/l}\). Summing over \(l=2^j a\) bounds the whole integral by a numerical constant. Whenever a selected shortest chord crosses the supporting line, its global minimizing target is also a minimizer of the restricted problem, so the same bound applies on the subset of the ray in question.
+
+For the piecewise field, sum the changes of velocity along the straight segment from \(p\) to \(x\). In an interior cell the change is \(c_K\) times the segment vector there. Its contribution to the quotient in \eqref{short} is at most \(|c_K|\), using \(F\ge d\). Every such observer is within \(h\) of \(K\), a set of area at most \(C|K|\). For a crossed edge the jump is tangent. Bound its size by \(4|E|^{-1}\int_E |[v]|\dd\ell\). Indeed an affine function on an interval attains its maximum norm \(A\) at an endpoint, and after rescaling to a unit interval its norm at distance \(t\le1/2\) from that endpoint is at least \(A(1-2t)\). The orthogonal projection of \(x\) to the edge line lies within \(h\) along that line of the crossing point. Its possible positions occupy length at most \(|E|+2h\le3|E|\). Integrate on the two normal rays through each such position. The angular estimate gives a contribution at most \(CM\int_E|[v]|\dd\ell\). Summing proves the bound.
+
+For the smoothed field, average the same calculation over translations of the mesh against the mollifier, keeping the chosen chord fixed. For each chord of positive length the translations putting an endpoint on an edge or a vertex on its segment have area zero. Fubini thus handles all exceptional incidences. All integrations can be made in periodic lifts, counting each translated edge per fundamental domain once.
+
+\section*{3. What still needs to be estimated}
+
+For a concrete use of \eqref{short}, follow particles starting at heights between \(1/8\) and \(3/8\) and give their original labels ordinary area. Their density at time \(t\) is at most \(1/\lambda\). Take a countable dense list of initially white labels and, on its first \(N\) members, put \(w_p=\varepsilon\). Move each target with the flow. On each deep-blue path follow the logarithm of the minimum distance plus \(\varepsilon\), capped before taking the logarithm at \(1/8\). It starts at \(\log(1/8)\). At time one its limit as \(N\) increases is at most \(\log(2\varepsilon)\), by the white fraction in every disk. The cap has zero derivative almost everywhere on its level set. At a differentiability point below the cap the logarithmic rate is the radial velocity difference divided by \(d(\varepsilon+d)\) in scalar-product form, as in \eqref{short}. A finite minimum permits this differentiation, and distinct labels never meet. Formula \eqref{short} bounds the time integral of the absolute short-chord rate on all these paths by \(C{\cal A}_h/\lambda\), uniformly in \(N\).
+
+The uncovered terms come from chords longer than \(h\). A single target shows why their instantaneous rate needs more information. Give an interior mesh vertex the value \(h\), give all other vertices zero, and interpolate this scalar linearly on each triangle. Its perpendicular gradient is piecewise constant, has matching normal traces, and has cost \(O(h)\) at one instant. It vanishes off the triangles at that vertex. Choose a target in the middle of a triangle where the speed is bounded below. Smoothing at \(h^2\) preserves its value for sufficiently small \(h\). In an annular sector of fixed area at a fixed positive distance from it, the observers are at rest and their chords make an acute angle bounded away from a right angle with the target velocity. With unit observing density and zero target weight the integral of the absolute rate there is bounded below independently of \(h\). Thus a proof for larger chords must use more than the instantaneous pointwise minimization used in \eqref{short}. The original disk condition supplies a positive area of partners of the opposite color. How to use that area and the evolution in time to control the remaining cost is open here.
+
+\medskip\noindent\textbf{References.}
+A.~Bressan, \href{https://arxiv.org/abs/math/0302228}{\emph{A lemma and a conjecture on the cost of rearrangements}} (2003).
+P.-A.~Raviart and J.-M.~Thomas, \href{https://doi.org/10.1007/BFb0064470}{\emph{A mixed finite element method for 2-nd order elliptic problems}}, Lecture Notes in Mathematics 606 (1977), 292--315.
+The edge estimate builds on the transverse integration in W.~Cooperman, \href{https://arxiv.org/abs/2206.14239}{\emph{Exponential mixing by shear flows}} (2022).
+\end{document}

@@ -1,0 +1,103 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor}
+\definecolor{linkblue}{HTML}{174C78}
+\usepackage[colorlinks=true,urlcolor=linkblue,linkcolor=linkblue]{hyperref}
+\setlength{\parskip}{3pt plus .5pt}
+\setlength{\parindent}{1em}
+\setlength{\emergencystretch}{1.5em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\newcommand{\T}{\mathbb T^2}
+\newcommand{\dd}{\,d}
+\hypersetup{pdftitle={An elliptic vortex and the cost of approximation},pdfauthor={Bressan Mixing Project},pdflang={en-US}}
+\begin{document}
+{\noindent\LARGE\bfseries An elliptic vortex and the cost of approximation\par}
+\medskip
+
+\noindent Can general incompressible stirring be replaced by switches between circular vortices and straight shears at comparable cost? A velocity with a tangential jump on an ellipse gives a quantitative obstruction. We prove it first for approximating the velocity and then for approximating the final particle positions of a \emph{smooth} motion.
+
+Work on the flat unit torus. The cost of a velocity is the integral of its spatial gradient norm over space and time. A circular vortex has velocity \(\Omega(r)J(x-c)\), supported in a disk of radius at most \(1/2\), where \(J\) denotes rotation through a right angle. A straight shear has direction perpendicular to that of its one-dimensional periodic speed profile. We allow finite sums, centers and directions that change in time, arbitrarily many switches, and spatially constant velocities. For such a stirring motion write \(B\) for the \emph{sum} of the individual costs. This is the usual cost when one component acts at a time or the supports are disjoint.
+
+\medskip\noindent\textbf{Theorem.}
+There are smooth steady incompressible velocities with costs at most \(C\sigma\) for every sufficiently small \(\sigma>0\). Let \(X^\sigma\) be their time-one maps. Any flow \(Y\) of the above circular vortices and shears that achieves
+\[
+                   \int_{\T} d(Y_1(x),X^\sigma(x))\dd x\le \sigma^2
+\]
+must have \(B\ge c\sigma\log(1/\sigma)\). More generally, a family with \(B=O(\sigma)\) cannot make this mean error \(o(\sigma)\). The endpoints being compared are the final positions of the \emph{same} initial particles. The result concerns the cost of simulating a velocity or its flow. The examples stir just a portion of the torus.
+
+\section*{1. Testing a tangential jump}
+
+In a coordinate square centered at zero take an ellipse with semiaxes \(a=1/4,\ b=1/32\). Put \(H=(1-x_1^2/a^2-x_2^2/b^2)_+\) in the square and zero beyond the ellipse, with periodic extension. Let \(u=J\nabla H\). This bounded divergence-free velocity has mean zero and finite variation. On the ellipse it jumps between a nonzero tangent vector and zero. More explicitly, with outward unit normal \(n\), its distributional derivative is the classical derivative inside and \(-u_{\rm in}\otimes n\) times arclength on the boundary, where \(u_{\rm in}\) is the inside trace.
+
+Choose an open interval on the upper arc near \(x_1=0\) where the boundary is \(x_2=g(x_1)\) with \(|g'|\le1/3\) and \(1/2\le|g''|\le3/4\). These bounds follow from \(g(t)=b\sqrt{1-t^2/a^2}\). Choose a smooth matrix field \(P\) supported in a small coordinate neighborhood of this arc whose trace on the curve is \(-u_{\rm in}\otimes n\) times a nonnegative cutoff that equals one on a subarc. Let \(\chi\) be a smooth nonnegative function equal to one at zero and vanishing outside \((-1,1)\). For \(0<s\le s_0\) define the smooth matrix test
+\[
+        T_s(x)=P(x)\chi((x_2-g(x_1))/s)
+\]
+in that neighborhood and zero elsewhere. Fix \(s_0>0\) sufficiently small. The boundary contribution to \(\langle Du,T_s\rangle\) is a fixed strictly positive number, and the interior contribution is \(O(s)\) since the interior derivative is bounded. For \(0<\delta<s_0\) let \(T=\int_\delta^{s_0} T_s\dd s/s\). Then
+\begin{equation}
+ \langle Du,T\rangle\ge c\log(s_0/\delta),\qquad
+ \|\operatorname{div}T\|_\infty\le C/\delta,\qquad
+ \|\nabla\operatorname{div}T\|_\infty\le C/\delta^2 .
+ \label{test}
+\end{equation}
+Here divergence is taken on each row so that \(\langle Dv,T\rangle=-\int v\cdot\operatorname{div}T\). The derivative estimates follow by differentiating the cutoff.
+
+\section*{2. The pairing for disks and straight lines}
+
+Consider the single disk field \(q_{c,R}(x)=R^{-2}J(x-c)\mathbf1_{B(c,R)}(x)\), \(0<R\le1/2\). Its spatial \(L^1\) norm is \(2\pi R/3\). For \(s\ge R\), integration by parts bounds \(|\langle Dq_{c,R},T_s\rangle|\) by \(CR/s\). For \(s<R\), the density of its interior derivative is bounded by \(C/R^2\), and the density of its boundary derivative with respect to arclength is bounded by \(C/R\). We estimate how much of a circle is in the strip \(|x_2-g(x_1)|<s\) on the chosen arc.
+
+On a circle of radius \(r\le1/2\), parametrize by \(\theta\). For
+\(f(\theta)=c_2+r\sin\theta-g(c_1+r\cos\theta)\),
+\[
+ \frac{f'}r=\cos\theta+g'\sin\theta,\qquad
+ \frac{f''}r=-\sin\theta+g'\cos\theta-rg''\sin^2\theta .
+\]
+Where \(|\cos\theta|\ge1/2\), the absolute first derivative is at least \(r/6\). On the complement the absolute second derivative is at least \(r(\sqrt3/2-1/6-3/8)\). Restriction to the graph interval and these two angular regions gives a bounded number of intervals, also in periodic lifts. On an interval where \(|f''|\ge c r\) the first derivative is monotone. The part with \(|f'|\le\sqrt{rs}\) has length at most \(C\sqrt{s/r}\), and on either remaining monotone branch the condition \(|f|<s\) gives the same bound by the first derivative test. Thus the circle fraction in the strip is at most \(C\min(1,\sqrt{s/r})\). Integrating this bound with weight \(r\dd r\) from 0 to \(R\) controls the interior area of the disk as well. For \(s<R\) we obtain \(|\langle Dq_{c,R},T_s\rangle|\le C\sqrt{s/R}\). Both bounds are integrable in \(\dd s/s\) on their respective ranges, giving
+\[
+                       |\langle Dq_{c,R},T\rangle|\le C .
+\]
+Since \(\Omega\) vanishes outside its disk, each smooth vortex is an integral of these fields with coefficient \(-R^2\Omega'(R)\dd R\). In the radial frame the off-diagonal entry of its symmetric gradient is \(r\Omega'(r)/2\). Polar integration shows that the total absolute coefficient is at most \(C\|\nabla b_{\rm vortex}\|_1\).
+
+For a straight line of unit speed and direction \(v\), the normal strip coordinate has derivative \(v_2-g'v_1\) and second derivative \(-g''v_1^2\). If \(|v_2|\ge1/2\) the first derivative has magnitude at least \(1/6\). Otherwise the second derivative has magnitude at least \(3/8\). The same sublevel argument gives at most \(C\sqrt{s}\) length in the strip per unit line segment, uniformly in direction and position. A unit segment meets only a bounded number of the periodic copies of the coordinate neighborhood. A nonconstant periodic shear can be written \(\tau G(k\cdot x)\) with \(k\) a primitive integer vector perpendicular to the unit direction \(\tau\), and \(G\) of period one. The fibers of \(k\cdot x\bmod1\) are straight closed curves of length \(|k|\ge1\). Splitting each into at most \(2|k|\) segments of length at most one gives the same bound on the \emph{fraction} of each fiber in the strip. The gradient magnitude is constant on each fiber. Coarea now bounds \(|\langle D b_{\rm shear},T_s\rangle|\) by \(C\sqrt{s}\|\nabla b_{\rm shear}\|_1\). This too is integrable in \(\dd s/s\).
+
+Adding these estimates at every time proves
+\begin{equation}
+          \left|\left\langle D\!\int_0^1 v_t\dd t,T\right\rangle\right|
+             \le C B                                                   \label{atoms}
+\end{equation}
+for every allowed sum. Constant velocities pair to zero. In particular, approximating \(u\) itself to error \(\delta\) in spatial \(L^1\) by a sum of the components requires summed variation at least \(c\log(1/\delta)-C\), by \eqref{test} and integration by parts.
+
+\section*{3. Passing from velocities to particle positions}
+
+For any smooth incompressible velocity \(v_t\) of spatial mean zero, write
+\(A=\int_0^1\|\nabla v_t\|_1\dd t\) and let \(\Delta_t(x)\) be its lifted flow displacement from the initial label \(x\), starting at zero. Area preservation, Minkowski's inequality and the two-dimensional Sobolev--Poincaré inequality give \(\|\Delta_t\|_2\le\int_0^t\|v_r\|_2\dd r\le CA\). Its mean is zero. For each smooth vector test \(\varphi\),
+\begin{equation}
+ \left|\int_{\T}\varphi(x)\cdot\left(\Delta_1(x)-\int_0^1v_t(x)\dd t\right)\dd x\right|
+       \le C\|\nabla\varphi\|_\infty A^2.                            \label{linear}
+\end{equation}
+Indeed in the pairing with \(\Delta_1\), change variables to the current particle position at each time \(t\). The transported test differs from \(\varphi\) in \(L^2\) by at most \(\|\nabla\varphi\|_\infty\|\Delta_t\|_2\). Multiply this bound by \(\|v_t\|_2\) and integrate in time.
+
+Take the target velocity to be the steady field \(\sigma u_\sigma\), where \(u_\sigma\) is the spatial smoothing of \(u\) by a smooth nonnegative mollifier of radius \(\sigma\) and mass one. Then \(\|\nabla u_\sigma\|_1\le |Du|(\T)\) and \(\|u-u_\sigma\|_1\le C\sigma\) by the translation estimate for bounded variation. The target displacement \(\Delta^X\) in time one has \(L^2\) norm at most \(C\sigma\).
+
+Let \(q=\int_{\T}d(Y_1(x),X^\sigma(x))\dd x\). Subtract the time integral of the mean velocity from the positions of the proposed simulator. The resulting flow has spatial mean-zero velocity in the translating frame, and its endpoint displacement \(\Delta^Y\) has mean zero and \(L^2\) norm at most \(CB\). Translation preserves the class of components and their costs. The removed final translation is a constant vector \(z\) modulo the lattice. To estimate it, for each coordinate \(i\) integrate the periodic observable \(e^{2\pi i(Y_{1,i}(x)-x_i)}\). Its value is \(e^{2\pi i z_i}(1+O(B^2))\) by the mean-zero and \(L^2\) bounds for \(\Delta^Y\), using the Taylor remainder bounded by \(C|\Delta^Y_i|^2\). For the target its value is \(1+O(\sigma^2)\). The two averages differ by at most \(2\pi q\), hence \(d(z,0)\le C(q+B^2+\sigma^2)\). Thus the centered endpoints have mean torus distance at most \(C(q+B^2+\sigma^2)\). Compare their periodic sines coordinatewise. The Lipschitz bound for the sine and \(|\sin(2\pi t)-2\pi t|\le Ct^2\) give, for every bounded vector test,
+\[
+ \left|\int_{\T}\varphi\cdot(\Delta^Y-\Delta^X)\dd x\right|
+          \le C\|\varphi\|_\infty(q+B^2+\sigma^2).
+\]
+
+Apply this inequality and \eqref{linear} with \(\varphi=-\operatorname{div}T\). Equation \eqref{atoms} controls the pairing with the simulator's mean-zero velocity in its translating frame. The replacement of \(u\) by \(u_\sigma\) in \eqref{test} costs \(C\sigma^2/\delta\) after multiplying the target velocity by \(\sigma\). Since \(\delta<1\), this yields
+\[
+ c\sigma\log(s_0/\delta)
+       \le CB + C\frac{q+\sigma^2}{\delta}
+                       + C\frac{B^2+\sigma^2}{\delta^2}.
+\]
+Set \(\delta=\sigma^{1/4}\) and take \(\sigma\) small enough that \(\delta<s_0\). If \(B\ge\sigma^{3/4}\), the theorem follows immediately. Otherwise \(B^2/\delta^2\le\sigma\), and \(q\le\sigma^2\) gives \(B\ge c'\sigma\log(1/\sigma)\) for all sufficiently small \(\sigma\). For the last assertion assume \(B=O(\sigma)\) and \(q=o(\sigma)\). Set \(\delta=(\sigma+q/\sigma)^{1/4}\), which tends to zero. After division by \(\sigma\), the right side stays bounded while the left side diverges. This completes the proof.
+
+\medskip\noindent\textbf{Project reference.}
+The \href{https://github.com/nitromannitol/Bressan-Mixing/blob/99e2c69899a3e97e558f6ddec5ef99585ee5da84/proofs/mixing-by-moving-vortices.pdf}{proof for moving circular vortices} gives mixing bounds for the summed component cost under hypotheses on the radii. The example here explains why a uniform simulation by those fields, even after allowing every radius, cannot transfer that bound to arbitrary stirring.
+\end{document}

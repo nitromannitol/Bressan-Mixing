@@ -30,6 +30,14 @@ The earlier claim for steady flows of arbitrary mean failed. Sol gave a concrete
 
 Two other checks narrow the search. The suggested extension of the exact stretching formula to arbitrary shear profiles uses Jensen’s inequality in the wrong direction. A construction that moves successively smaller disks has bounded total cost, but the disks occupy a vanishing fraction of the square. It therefore supplies no counterexample with a fixed proportion of both colors in every disk. [Shear calculation and audit](astra/boundary-detour-audit.md) · [Disk construction and corrected cost](advisor/cantor-disk-cost.md)
 
+## The remaining time-dependent problem
+
+Every smooth velocity in Bressan’s problem can be approximated by recording just the average normal velocity on each edge of a triangular grid. After smoothing, this reproduces the original motion as closely as desired. The stirring cost increases by at most a fixed factor, and incompressibility is preserved exactly when present. A logarithmic lower bound on these grids, with a constant independent of the grid spacing, would therefore prove the full conjecture. [Four-page proof, section 1](proofs/triangular-grid-reduction.pdf) · [LaTeX source](proofs/triangular-grid-reduction.tex)
+
+On the grid we can bound how quickly a particle approaches a selected particle of the other color when the two are at most one grid spacing apart. The missing estimate concerns pairs farther apart. The grid may have to be much finer than the mixing scale. A velocity supported on a few triangles can move a single target toward many distant observers at very little cost. A proof using distances must therefore exploit which opposite-color particles are available through time. [Distance estimate and example, sections 2–3](proofs/triangular-grid-reduction.pdf) · [Independent review](advisor/independent-sol-review-triangular-grid-and-ellipse.md)
+
+A second calculation explains a limitation of the result for circular vortices. Smoothing the velocity of a vortex supported on an ellipse gives a family of flows whose cost is at most a constant times $s$. To reproduce the final positions of the same particles with mean error at most $s^2$, circular vortices and straight shears must spend at least a constant times $s\log(1/s)$ in summed cost, however often they switch. This lower bound concerns reproducing particle positions. Whether those flows mix two colors on small scales is a separate question. [Four-page proof](proofs/elliptic-vortex-approximation.pdf) · [LaTeX source](proofs/elliptic-vortex-approximation.tex) · [Independent review](advisor/independent-sol-review-triangular-grid-and-ellipse.md)
+
 ## How long the work took
 
 The project opened on **22 November 2026 at 7:25 p.m. New York time**. The times below are elapsed wall time to a dated argument or check. They include an overnight interruption. Both research workers on Suna stopped on 23 November at 9:52 a.m. The advisor and a separately assigned Sol xhigh referee subsequently worked on the steady and time-dependent proofs. [Opening commit](https://github.com/nitromannitol/Bressan-Mixing/commit/7f5c811f5adddc38595d1a10f6db2127a065cc98) · [Research log](astra/updates.md) · [Worker status](STATUS.md)
@@ -46,6 +54,7 @@ The project opened on **22 November 2026 at 7:25 p.m. New York time**. The times
 | 15 h 44 min | An independent Sol xhigh referee completed the eight-page steady proof check. [Signed review](advisor/independent-sol-review-steady-zero-mean.md) |
 | 16 h 00 min | The advisor’s four-page proof for successive flows passed independent review after the statement specified the coordinates for commutation. [Proof](proofs/successive-steady-flows.pdf) · [Final-version confirmation](advisor/independent-sol-review-successive-steady-flows.md#final-version-confirmation-23-november-2026) |
 | 16 h 35 min | The advisor’s estimate for moving vortices in a fixed number of ranges passed independent review. The same referee subsequently checked section 5, which allows motion at every radius under a decay hypothesis. [Proof and hypotheses](proofs/mixing-by-moving-vortices.pdf) · [Signed review](advisor/independent-sol-review-moving-vortices.md) |
+| 17 h 22 min | An independent Sol xhigh referee checked the advisor’s triangular-grid reduction, the estimate for nearby particles, and the elliptic-vortex example. [Signed review of both manuscripts](advisor/independent-sol-review-triangular-grid-and-ellipse.md) |
 
 <details>
 <summary>Precise statement of the open conjecture</summary>
