@@ -72,3 +72,18 @@ Why does $\mathcal{Q}_{\text{hor}}(\Lambda) + \mathcal{Q}_{\text{vert}}(\Lambda)
    - In $Q_\rho$, $\mathcal{Q}(\Lambda) \le \operatorname{Per}(Q_\rho)\operatorname{diam}(Q_\rho) = 4\sqrt{2}\rho^2 \ll 1$ for $\Lambda < \widetilde{B}$; on the receding sheet, $S(a) \equiv \frac{1}{2} \le 1$, so $G_1^c = \emptyset$ and $\mathcal{Q}(1) = 0$!
 6. **Adversarial `(1+8)`-ES Search (Test 3, 160 8-stage nonlinear flows at $B = 1.0$, $n = 96$):**
    - Maximizing `V_slice(G_2)` climbs from `0.7004` and asymptotes at **`1.0137`**!
+
+
+---
+
+## 4. Dynamic Chord-Shortcutting Functional $L_\Lambda(t; x_2)$ and Log-Free Maz'ya Trace Lemma
+
+To attack (5) dynamically along $t \in [0, 1]$, define for each horizontal line $x_2 \in \mathbb{T}$ the monotonically shrinking surviving set $G_\Lambda(t; x_2) := \{s \in \mathbb{T} : \int_0^t |Db_\tau(X_\tau(s, x_2))|\,d\tau \le \Lambda\}$ and the **dynamic chord-shortcut curve length**
+$$L_\Lambda(t; x_2) := \int_{G_\Lambda(t; x_2)} \bigl|\partial_s X_t(s, x_2)\bigr|\,ds + \sum_{m :\; (\alpha_m(t), \beta_m(t)) \text{ gap of } \mathbb{T}\setminus G_\Lambda(t; x_2)} \bigl|X_t(\beta_m(t), x_2) - X_t(\alpha_m(t), x_2)\bigr|. \tag{10}$$
+Notice three structural properties of $L_\Lambda(t; x_2)$:
+1. **Initial value & endpoint control:** $L_\Lambda(0; x_2) = 1$, and at $t = 1$, $V_{\text{slice}}^{\text{hor}}(u; G_\Lambda \cap \ell_{x_2}^{\text{hor}}) \le 1 + L_\Lambda(1; x_2)$.
+2. **Monotone dissipation under gap expansion/merging ($\Delta_{\text{shrink}} L_\Lambda \le 0$):** Because $G_\Lambda(t; x_2)$ shrinks monotonically in $t$, open gap intervals $(\alpha_m(t), \beta_m(t))$ only expand or merge. Whenever an interval expands or adjacent gaps merge at time $t$, replacing the excised sub-arcs and sub-chords by the single straight Euclidean chord $[X_t(\alpha_m^{\text{new}}, x_2), X_t(\beta_m^{\text{new}}, x_2)]$ **decreases or preserves $L_\Lambda(t; x_2)$ by the triangle inequality** ($\Delta_{\text{shrink}} L_\Lambda(t; x_2) \le 0$, with **zero** boundary-stopping derivative $\nabla\tau_\Lambda$)!
+3. **Zero small-denominator blowup under $M$-oscillating combs:** Differentiating $L_\Lambda(t; x_2)$ during smooth transport gives
+   $$L_\Lambda(1; x_2) - 1 \le e^\Lambda \int_0^1 \int_{\mathbb{T}} |Db_t(X_t(s, x_2))|\,ds\,dt + \int_0^1 \sum_m \bigl|b_t\bigl(X_t(\beta_m(t, x_2), x_2)\bigr) - b_t\bigl(X_t(\alpha_m(t, x_2), x_2)\bigr)\bigr|\,dt. \tag{11}$$
+   Because (11) differentiates unweighted Euclidean length $|z_m^+ - z_m^-|$ rather than $\log|z_m^+ - z_m^-|$, **no $|z_m^+ - z_m^-|^{-1}$ denominator appears**: on a $2N$-interface comb oscillating $M$ times with amplitude $D = \frac{B}{8MN}$, (11) integrates identically to $2N \cdot 4MD \le B$ for all $M, N$!
+4. **Log-free 2D Maz'ya–Adams Carleson trace inequality:** For any nonnegative Borel measure $\mu$ on $\mathbb{T}^2$ satisfying the 1D Carleson bound $\mu(B(w, r)) \le K r$ ($\forall w \in \mathbb{T}^2, r > 0$) and any smooth $v : \mathbb{T}^2 \to \mathbb{R}^2$ with componentwise median $m_v$ ($|\{|v_i - m_{v,i}| > \lambda\}| \le \frac{1}{2}$), choosing for each $z \in E_\lambda := \{|v_i - m_{v,i}| > \lambda\}$ a radius $r(z) \in (0, 1]$ with $|E_\lambda \cap B(z, r(z))| = \frac{1}{2}|B(z, r(z))|$ gives $\mathcal{H}^1(\partial E_\lambda \cap B(z, r(z))) \ge c_0 r(z)$ by relative isoperimetry, so Besicovitch covering + coarea yields $\int_{\mathbb{T}^2} |v - m_v|\,d\mu \le C K \|Dv\|_{L^1(\mathbb{T}^2)}$ with **zero logarithmic loss**!
