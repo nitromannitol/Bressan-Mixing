@@ -143,4 +143,53 @@ J(E^+)-J(E^-)
 \ge r^2\log\!\left(1+\frac{\beta-\alpha}{24r}\right)-4k_0r^2\log 3.
 $$
 
-This tends to zero but its ratio to the action of the last deformation is unbounded. An estimate allowing a fixed additive constant, or one that assigns the later gain to part of the disk preparation, remains possible. The construction therefore leaves the end-to-end estimate from the original band open.
+The matching upper bound is $Cr^2\log(1/r)$. Both clipped profiles vanish past $L_*+Ck_0r$ by comparing with the respective ideal colorings, whose perimeters are at most this budget and whose approximation errors are at most $r^3$. The clipped profiles differ by at most $4k_0r^2$ at every budget. An estimate allowing a fixed additive constant, or one that assigns the later gain to part of the disk preparation, remains possible. [TeX proof of the averaged example](averaged-error-perimeter.tex) · [Advisor's check](from-advisor.md)
+
+## 23 November 2026 — Comparing perimeter budgets after disjoint local changes
+
+There is a bound for one stage of simultaneous local changes that uses no common comparison set across the budgets. It accounts for arbitrarily many different patch sizes. For the disk preparation above it explains why copying the last deformation into many disjoint patches of controlled local perimeter cannot yield an unbounded increase in $J$ at one stage.
+
+Use the transported mass $\mu_t=\rho_t dx$, with $\lambda\le\rho_t\le1/\lambda$, and take $P_d$, $M_L$, and $J$ with mismatch measured by $\mu_t$. Suppose the velocity on a subinterval is supported in a finite union of disjoint embedded open disks $B_i$ of radii $r_i$, with its support inside the disks and away from their boundaries. Write superscripts $-$ and $+$ for the two endpoints. Define
+
+$$
+W^\pm=\rho^\pm(2\mathbf 1_{E^\pm}-1),\qquad
+\ell_i=P(E^+;B_i)+P(B_i),\qquad
+w_i=\min\!\left(r_i,\int_{t_-}^{t_+}\|b(t)\|_{L^\infty(B_i)}\,dt\right).
+$$
+
+For any $0<\theta<1$,
+
+$$
+J(E^+,\rho^+)-J(E^-,\rho^-)
+\le(\beta-\alpha)\log\frac{1}{1-\theta}
+   +\frac{C_\lambda}{\theta}\sum_i \ell_i w_i .
+$$
+
+In particular, if the new color boundary in each disk has perimeter at most $C r_i$, the increase is at most a constant independent of the number and radii of the disks. Take $\theta=1/2$ and use $\sum_i r_i^2\le 1/\pi$. If $\sum_i \ell_i w_i$ tends to zero, choosing $\theta$ of its square-root order gives a bound tending to zero as well.
+
+**A signed local mismatch estimate.** The total blue mass $m$ is fixed, and the mismatch for a competitor $F$ is $m-\int W\mathbf 1_F$. Each disk is invariant on this subinterval, so $\int_{B_i}(W^+-W^-)=0$. By subtracting either zero or one from $\mathbf 1_F$, using $|W^\pm|\le1/\lambda$, and applying the $L^1$ Poincaré inequality to the indicator on the disk, we obtain
+
+$$
+\left|\int_{B_i}(W^+-W^-)\mathbf 1_F\right|
+\le \frac{2}{\lambda}\min(|F\cap B_i|,|B_i\setminus F|)
+\le C_\lambda r_i P(F;B_i).
+$$
+
+The signed density $W$ also solves $\partial_t W+\operatorname{div}(Wb)=0$. Test this equation against a smooth approximation to $\mathbf 1_F$ on the support of the velocity in $B_i$. Passing to the BV limit bounds the same integral by $\lambda^{-1}P(F;B_i)\int\|b(t)\|_{L^\infty(B_i)}dt$. Together the two bounds give $C_\lambda w_i P(F;B_i)$.
+
+**Choosing which disks to repair.** Order the disks by decreasing $w_i$. At budget $L$ start with a minimizing competitor $F$ for $M_{(1-\theta)L}^-$. Let $k$ be the largest prefix for which $\sum_{i\le k}\ell_i\le\theta L$. In the first $k$ disks set $F$ equal to $E^+$ and keep $F$ elsewhere. The perimeter gluing inequality increases the budget by at most $\sum_{i\le k}\ell_i$, so the new competitor has perimeter at most $L$. The new mismatch in the repaired disks is zero. In the remaining disks the sum of the mismatch changes is at most $C_\lambda w_{k+1}(1-\theta)L$, since the disks are disjoint and all their $w_i$ are at most $w_{k+1}$. Use $w_{k+1}=0$ once every disk has been repaired. Consequently,
+
+$$
+M_L^+\le M_{(1-\theta)L}^-+ C_\lambda w_{k+1}L .
+$$
+
+After clipping and integrating in $L$, the first term incurs a dilation of the budget. Writing $g(u)=\Theta(M_u^-)$, its contribution is
+
+$$
+\int_0^\infty g(u)\left(\frac{1}{1-\theta+u}-\frac{1}{1+u}\right)du
+\le(\beta-\alpha)\log\frac{1}{1-\theta}.
+$$
+
+The error term is bounded by $C_\lambda\int_0^\infty w_{k(L)+1}\,dL$. The budgets with next unrepaired index $i$ form an interval of length $\ell_i/\theta$, which gives the claimed sum. The same argument in reverse estimates the decrease with perimeter of the old color in place of perimeter of the new color.
+
+This controls a single stage under a local repair hypothesis. For arbitrary histories, neither $\sum_i P(E^+;B_i)w_i$ nor the number of stages in this argument is controlled by the stirring cost. Controlling the former for comparison sets could avoid requiring a bound on the actual color boundary.
