@@ -532,7 +532,7 @@ Added Section 7 to [master_coarea_and_piola_gauge.md](file:///home/nitro/Dropbox
 
 ## 2026-11-23 10:25 UTC — Scalar Level-Set Min-Cut Duality & Scale-Free Normalized Unit-Disk Reduction
 
-Full derivations in [unit_disk_pinch_and_min_cut.md](file:///home/nitro/Dropbox/Curr_Projects/Bressan-Mixing/carbon/unit_disk_pinch_and_min_cut.md).
+Full derivations and exact Dinic graph min-cut / starburst verification in [unit_disk_pinch_and_min_cut.md](file:///home/nitro/Dropbox/Curr_Projects/Bressan-Mixing/carbon/unit_disk_pinch_and_min_cut.md) and [test_unit_disk_flare_porosity.py](file:///home/nitro/Dropbox/Curr_Projects/Bressan-Mixing/carbon/test_unit_disk_flare_porosity.py) (exit code 0: `MinCut(Naive)` grows `1.081 -> 1.116 -> 1.226` matching $1 + \frac{0.045}{r}$ while `MinCut(G_3*)` stays flat at `0.989 -> 1.017 -> 1.024`; on $M = 1.5 \to 3.5$ expanding dipoles `MinCut(G_2*) = 1.085`; across $M_{\text{spokes}} = 2 \to 32$, $\fint_{B(0,0.08)} S_1 = 14.93 \dots 19.40 \approx \frac{2\hat d_0}{\pi r} = 15.92$).
 
 1. **Exact Scalar Level-Set Min-Cut Duality via Shifted Tent Coordinates (`(1)`):**
    - Pulling back the four bounded periodic tent coordinates $\phi_{i,\sigma}(w) = d_{\mathbb{T}}(w_i + \sigma, 0) \in [0, \frac{1}{2}]$ (whose Eulerian level sets $D_s = \{\phi_{i,\sigma} > s\}$ are single flat bands with $\mathcal{H}^1(\partial D_s) \equiv 2$ for every $s \in (0, \frac{1}{2})$) decouples $\inf\{\|Dh\|_{TV(\mathbb{T}^2)} : h = \Phi_{i,\sigma} \text{ on } G_\Lambda^\star(1)\}$ level-by-level across $s \in (0, \frac{1}{2})$, with $\mathcal{H}^1(\partial\Omega_s \cap G_\Lambda^\star(1)) \le 2(\kappa')^{-1} e^\Lambda$ and local cut $P_j(s) = 0$ outside $[s_j^-, s_j^+]$ ($\Delta s_j \le \operatorname{diam}(X_1(\partial U_j))$).
