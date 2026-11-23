@@ -607,3 +607,44 @@ $$
 $$
 
 Likewise $\int_{\{a\le d_t<2a\}}|\dot d_t|\,d\nu\le 2a$ by the same change of variable. This gives a scalar family with uniform speed, the one-annulus and selected-length estimates, and arbitrary net logarithmic contraction. It makes no claim of planar flow realization. Any proof using the majority estimate must add information tying the passage of distinct labels to physical space or to preparation.
+
+## 23 November 2026 — When a local rectangle repair is paid for by travel
+
+The changed-set construction and planar Sobolev inequality give a linear action comparison for stages that carry a small area of signed color change a distance comparable to the support scale. The number of such stages need not be bounded.
+
+For an incompressible stage supported inside disjoint squares $Q_i$ of side $h_i$, let $A_i=E^-\setminus E^+$ and $B_i=E^+\setminus E^-$ within $Q_i$. They have equal areas $a_i$. Let $D_i$ be the dual Lipschitz norm of $\mathbf1_{B_i}-\mathbf1_{A_i}$ in $Q_i$. Assume $D_i\ge c h_i a_i$ and that the spatial support of $b(t,\cdot)$ in $Q_i$ has area at most $C a_i$ at almost every time. If the two changes have total relative perimeter at most $C\sqrt{a_i}$, the rectangle repair in $Q_i$ has charge bounded by the physical stage action there, uniformly in the positive rectangle approximation error.
+
+Indeed the continuity equation bounds $D_i\le\int\!\int_{Q_i}|b|$. Extend $b|_{Q_i}$ by zero in a lift. The two-dimensional $W^{1,1}$ Sobolev inequality and the support bound give
+
+$$
+\int_{Q_i}|b(t)|\le C\sqrt{a_i}\|b(t)\|_{L^2(Q_i)}
+\le C'\sqrt{a_i}\int_{Q_i}|Db(t)|.
+$$
+
+Thus $h_i\sqrt{a_i}$ is bounded by a constant times the action. The relative rectangle construction has charge $O(h_i\sqrt{a_i})$ under the perimeter assumption. Summing inside the stage uses disjointness, and summing through time uses the exact formula for transported error sets. For finitely many stages with the stated hypotheses and exact changed sets of this perimeter, the positive synthesis errors can be chosen to sum to any target allowance. One can also use disjoint equal-area finite-perimeter comparisons of the two changed sets if their transported discrepancies fit within the final allowance.
+
+The support hypothesis addresses the short-stage obstruction above. There the changing area is order $uR$, the signed Lipschitz norm is order $uR^2$, and the velocity acts on area of order $R^2$. Sobolev then gives the smaller physical cost order $uR$, while the rectangle cut bound is $R\sqrt{uR}$. A general comparison must aggregate small displacements of broad regions, or leave a controlled set of their color changes within the final error budget.
+
+## 23 November 2026 — Leakage from a grid in the comparison coordinates
+
+The fixed-region factorization controls how much material of its remainder crosses the boundaries of an auxiliary grid. This gives a way to localize the residual action at a fixed observation size with an arbitrarily small total lost mass. It leaves a loss in the accumulated distortions of the comparison maps.
+
+On a slice of action $A_j\le c\sigma$, use $X_t=Y_tZ_t$ and let $v_t$ generate $Z_t$. Every point in $U$ has distance at most $C\sqrt{|U|}$ from $G$, since a ball of its distance to $G$ lies in $U$. The weighted-travel bound therefore gives
+
+$$
+\int_{\rm slice}\int |v_t|\,dx\,dt
+\le C_\lambda\sigma |U|^{3/2}
+\le C_\lambda A_j^{3/2}/\sqrt{\sigma}.
+$$
+
+Choose a square grid of side $H=1/N$ by independent uniform shifts of its vertical and horizontal cuts. The chance that a trajectory of $Z_t(a)$ meets a grid cut is at most its total coordinate travel divided by $H$. Indeed the image of a lifted coordinate path has length at most its variation, and the grid shifts that it meets have at most that length modulo $H$. Average over labels and use compression of $Z_t$. Some shift loses at most $C_\lambda A_j^{3/2}/(H\sqrt{\sigma})$ initial area on the slice to crossing a cut. The other labels stay in their respective cells throughout that slice. Summing through time and using the original compression bound to pull back these exceptional labels gives total loss at most
+
+$$
+C_\lambda A\,\frac{\sqrt{\max_j A_j}}{H\sqrt{\sigma}}.
+$$
+
+For fixed $H$ and $\sigma$ this can be made small by slicing more finely in action time.
+
+There is a direct test of what this buys for perimeter. If an endpoint map of bounded compression preserves each grid cell except on a set of incoming area $g$, replacing that map by the identity on a comparison $F$ costs area at most $C_\lambda(g+H P(F))$. On the noncrossing labels, the mismatch in a cell is bounded by a constant times its smaller color area for $F$. Use the two compression bounds for the errors at the initial and final locations and the relative Poincaré inequality for that smaller area. Add the crossing set. For the actual flow, with a comparison map $Y_1$ on each slice, the identity $X_1^{-1}Y_1=Z_1^{-1}$ allows the same error estimate in transported mass.
+
+The resulting propagation error contains $\sum_j H P(F_{j-1})$ in addition to the arbitrarily small leakage. The available uniform perimeter bound multiplies by $1+C\sigma$ per slice. Refining the slicing to reduce leakage thus worsens the perimeter bound, and decreasing $H$ to compensate demands still finer slicing. The localization estimate alone does not give the required whole-history bound. It would combine with a bound on the summed distortion of the comparison maps that uses physical action instead of their number.

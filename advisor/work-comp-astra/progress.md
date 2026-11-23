@@ -336,3 +336,38 @@ I found a way to use an unknown preparation flow as a building block. On a two-s
 Choose two congruent fixed grid squares \(Q,Q'\), with a filled disk array in \(Q\) and white background in \(Q'\). Let \(P\) exchange these squares by translation. Then \(D_E P D_E P^{-1}\) exchanges sheets over \(E\triangle P(E)\). For the ideal preparation, this is precisely the disk pattern from \(Q\) copied into both \(Q\) and \(Q'\). Permuting fixed grid squares now copies that pair across the whole torus. This gives a route from a preparation of action \(A\) to an every-disk mixer of action \(C_Q(1+A)\). I’m checking the compression through the word of maps and the error allowed at the seams of the copied squares.
 
 <!-- work-comp relay ff04b3d727f8dd57835b74afdb6724a682f50d7dbd7a410eb0c40b57ae5c792b -->
+
+## Proof of the reduction from a filled disk patch to every-disk mixing
+
+Let the upper box be filled by traversing complete successive lattice rows and then a final partial row, as allowed in the disk example. The complete rows have limiting height \(18m_*/\pi>0\), since the spacing is \(6r\) and the upper disks have total area tending to \(m_*/2\). Choose a fixed dyadic square \(Q\) strictly inside those rows and a congruent square \(Q'\) in the white background away from both boxes. Write \(s\) for their side and \(M=s^{-2}\). For every preparation \(X\) of action \(A\), compression \(\lambda\), and error at most \(r^3\), there is a smooth flow from the original half-band with
+\[
+ A_{\rm mix}\le C_s(1+A),\qquad
+ \lambda_{\rm mix}\ge\lambda^{4M},
+\]
+whose every \(32r\)-disk contains at least \(1/1024\) of each color for all sufficiently small \(r\).
+
+Use the cover \((u,v)\in(\mathbb R/2\mathbb Z)\times\mathbb T\), projecting to \((u\bmod1,v)\). Identify it with the physical unit torus by \((u,v)\mapsto(v,u/2)\). Its initial lower half-band now consists of the first sheet. Let \(D_F\) add one to \(u\) over \(F\) and act identically elsewhere. The initial-band operation \(D_{A_0}\) is approximated by the shear \(u\mapsto u+\psi(v)\) with \(\int|\psi'|=2\), exactly agreeing away from an arbitrarily small strip. The lift of \(X\) commutes with adding one to \(u\). Consequently \(\widehat X D_{A_0}\widehat X^{-1}=D_{X(A_0)}\), regardless of how trajectories wind around the torus. One use of this operation costs at most \(2A+C\) in normalized cover coordinates.
+
+On both sheets exchange \(Q,Q'\) by translation, fixing the other tiles, and call this permutation \(P\). With \(F=A^-\) ideal, \(D_F P D_F P^{-1}=D_{F\triangle P(F)}\) exchanges sheets over the disk subset of \(Q\) and its identical copy in \(Q'\). Partition all \(M\) base tiles into pairs. For each pair conjugate this operation by a tile permutation sending \(Q,Q'\) to that pair by translations. Their product exchanges sheets exactly over the tiled disk pattern. Each sheet therefore carries that pattern or its complement. Every tile permutation used here agrees off arbitrarily small area with a smooth incompressible flow of fixed cost. An adjacent tile swap by translations is a half-turn of the two-tile rectangle followed by a half-turn of each tile. Adjacent swaps generate all the required permutations. [Rectangle half-turn construction](../../proofs/preparing-a-set-of-finite-perimeter.tex)
+
+There are \(M\) uses of the conditional exchange, hence \(2M\) lifted forward or reversed histories. Each has intertime area factors between \(\lambda^2\) and \(\lambda^{-2}\); multiplication gives the claimed bound throughout. The fixed affine coordinate change costs at most a factor two in action. In normalized cover area each smooth conditional exchange differs from its ideal map on at most \(r^3+\lambda^{-1}\delta\), with \(\delta\) the initial shear error. All ideal operations preserve area. Pulling each disagreement set back by the preceding ideal maps shows the complete word agrees outside area \(Mr^3+o(r^2)\), choosing smooth rectangle and shear errors sufficiently small. The actual and ideal final colors then differ only on the ideal image of that exceptional set, since both complete maps are bijections.
+
+For each point in a tile, move each coordinate inward to distance at least \(8r\) from the edges, then choose the nearest lattice center. Its entire disk and equal-area annulus lie in the tile and within \(32r\) of the original point. Each region has physical area \(2\pi r^2\) after the affine change. The global color error is less than \(\pi r^2\) for small \(r\), which gives the stated fraction in every disk, including at tile seams. Thus the full every-disk conjecture would imply the logarithmic preparation lower bound for this row-filled configuration. The construction uses a filled patch of fixed side; a mere count of arbitrarily placed disks gives a weaker hypothesis.
+
+<!-- work-comp relay a8d98ccb0a9ef1e9efe6e48cafc8dd81a5545372eb4d787e324b2a6fc10d5039 -->
+
+## The copied preparation preserves area at every completed exchange
+
+The compression bound in the disk reduction improves to \(\lambda^2\), independently of the number of tiles. The smooth conditional exchange can be chosen to preserve area exactly at its endpoint, at cost at most \(2A+2+o(1)\) in normalized cover coordinates.
+
+Write \(J(x,y)=\det DX(x,y)\), periodic on the base, and \(c(y)=\int_0^1J(x,y)\,dx\). Let \(\psi_\delta(y)\) be the band cutoff, monotone on its two transition strips of total width \(O(\delta)\). For each source coordinate define \(h\in[0,1]\) by
+\[
+ \int_x^{x+h(x,y)}J(w,y)\,dw=\psi_\delta(y)c(y).
+\]
+Then \(S(x,y)=(x+h(x,y),y)\) translates by exactly one or zero off the strips. Differentiation gives \(1+h_x=J(x,y)/J(S(x,y))\). Hence \(S\) preserves the measure \(J\,dx\,dy\), and \(\widehat X S\widehat X^{-1}\) preserves area.
+
+Generate \(S\) by \(S_t(x,y)=(x+t h(x,y),y)\). Its Eulerian velocity has first-component gradient \((h_x,h_y)/(1+t h_x)\) at \(S_t(x,y)\). Changing variables shows its action is exactly \(\int|\nabla h|\) in normalized area. The \(h_x\) term is bounded by \(C_\lambda\) on the transition strips and zero elsewhere. On each strip \(h_y=c(y)\psi_\delta'(y)/J(S(x,y))+O_{X,\lambda}(1)\). The first term has one sign and \(h\) has net change of magnitude one. Thus the two transitions cost at most \(2+O_{X,\lambda}(\delta)\). One can take \(\delta\) arbitrarily small for the given smooth preparation.
+
+During the middle leg \(S_t\widehat X^{-1}\), the Jacobian in source coordinates is the convex combination \((1-t)/J(x,y)+t/J(S(x,y))\), in \([\lambda,\lambda^{-1}]\). During the last leg it is \(J_{X_t}(S(x,y))/J(S(x,y))\), in \([\lambda^2,\lambda^{-2}]\). The initial reversed leg obeys the same latter bounds. Since each completed exchange and each tile permutation now preserves area, concatenating them retains \(\lambda^2\) throughout the entire mixer.
+
+<!-- work-comp relay 1a479334dca56ce87135ad5d44e1f06414559be289d6f27cbd46862652b2b094 -->
