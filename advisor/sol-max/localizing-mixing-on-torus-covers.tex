@@ -1,0 +1,282 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[margin=0.95in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\T}{\mathbb T^2}
+\newcommand{\dd}{\,d}
+\newcommand{\cov}{\mathcal T_k}
+\newcommand{\Id}{\mathrm{Id}}
+
+\begin{document}
+\title{From a fixed mixed square to mixing in every disk}
+\author{}
+\date{23 November 2026}
+\maketitle
+
+Let \(E_0=\{0<y<1/2\}\) on the unit flat torus. Suppose a smooth
+velocity \(b\) transports \(E_0\) to \(E=X_1(E_0)\) with action
+\[
+A=\int_0^1\int_{\T}|D_xb(t,x)|\dd x\dd t
+\]
+and with \(\lambda\le \det DX_t\le\lambda^{-1}\) for all times.
+This paper uses the two-sheet construction of the work-comp researcher
+and the advisor's four-sheet commutator. A correction to the sheet
+translation makes each completed operation preserve area exactly.
+
+\paragraph{Fixed-square reduction.}
+Let \(Q\) be a tile of a fixed dyadic grid of side \(s\le 1/2\).
+Suppose that each disk of radius \(e\) contained in \(Q\) has
+area fraction at least \(\kappa>0\) of each color at time one.
+For \(0<e<\min(s/8,1/16)\), there is a smooth flow from \(E_0\)
+with action at most \(C_s(1+A)\) and all-time compression factor
+\(\lambda^2\) that mixes every disk of radius \(4e\) with fraction
+\(\kappa/128\). The colors outside \(Q\) are arbitrary.
+
+\paragraph{Row-filled disks.}
+In each of two squares of side \(1/4\), one in each initial half,
+put an array of radius-\(2r\) disks with center spacing \(6r\).
+Use the squares with vertical intervals \([1/8,3/8]\) and
+\([5/8,7/8]\) and take their horizontal intervals equal.
+Pair the arrays by translation through height \(1/2\).
+Fill consecutive lattice rows from one side, ending with at most one
+partial row. Let the total area of both arrays tend to a fixed
+\(m_*\in(0,1/32)\), and let \(F_r\) be \(E_0\) with the upper disks
+added and the lower disks removed. If \(|E\triangle F_r|\le r^3\),
+then for all sufficiently small \(r\) a smooth flow from \(E_0\)
+with compression factor \(\lambda^2\) and action
+\(C_{m_*}(1+A)\) mixes every \(32r\)-disk with fraction \(1/1024\).
+
+Consequently Bressan's every-disk estimate would give the logarithmic
+lower bound for preparation of this row-filled disk configuration.
+The fixed-square assertion also applies when the given patch is any
+fixed open square, by choosing a fixed dyadic tile in its interior.
+A positive-area family of disjoint mixed disks need not give such a
+tile on which the local condition holds.
+
+\section*{1. A smooth conditional translation with an area-preserving endpoint}
+
+For \(k=2\) or \(4\) let
+\(\cov=(\mathbb R/k\mathbb Z)\times\mathbb T\), with coordinates
+\((u,v)\) and normalized area \(\dd u\,\dd v/k\).
+Project to the base by \((u,v)\mapsto(u\bmod 1,v)\), and write
+\(g(u,v)=(u+1,v)\) for the deck translation. The physical
+identification with the unit torus is \(L_k(u,v)=(v,u/k)\).
+It preserves normalized area and conjugates a velocity gradient
+with a norm factor at most \(k\).
+Under this identification the original lower half-band consists
+of the first \(k/2\) sheets, namely \(0<u<k/2\).
+
+For any base set \(F\), write \(D_F\) for the map applying \(g\)
+over \(F\) and fixing the other points. It acts as a translation
+on each fiber and preserves normalized area. The flow \(X_t\)
+has a lift \(\widehat X_t\) to \(\cov\), obtained by lifting its
+velocity. It commutes with \(g\) and has the same Jacobian bounds.
+In particular,
+\begin{equation}
+       \widehat X_1 D_{E_0}\widehat X_1^{-1}=D_E.          \label{conj}
+\end{equation}
+This holds even when particles wind around the base torus.
+To use \eqref{conj} in a concatenation, we smooth the conditional
+translation and retain exact preservation of area at the endpoint
+of the conjugation.
+
+\paragraph{Corrected shift.}
+Write \(J=\det DX_1\), lifted to the cover, and
+\(c(v)=\int_0^1J(w,v)\dd w\).
+Take a smooth \(\psi_\delta(v)\) with values in \([0,1]\),
+equal to \(\mathbf 1_{(0,1/2)}(v)\) off two transition strips of total
+width \(O(\delta)\), monotone on each strip. Define \(h=h(u,v)\)
+by
+\begin{equation}
+             \int_u^{u+h(u,v)}J(w,v)\dd w=\psi_\delta(v)c(v).   \label{shift}
+\end{equation}
+Positivity of \(J\) gives a unique \(0\le h\le1\), smooth and
+periodic on the base. Off the strips \(h\) is exactly zero or one.
+Let \(S_t(u,v)=(u+th(u,v),v)\) and \(S=S_1\).
+Differentiating \eqref{shift} in \(u\) gives
+\[
+      1+h_u=\frac{J(u,v)}{J(S(u,v))}.
+\]
+Thus \(S\) preserves \(J\dd u\,\dd v\) and each \(S_t\) is a
+diffeomorphism since \(1+th_u>0\).
+
+At \(S_t(u,v)\) the Eulerian velocity of \(S_t\) is \((h,0)\).
+The derivative of its first component there is
+\((h_u,h_v)/(1+th_u)\), by the triangular derivative of \(S_t\).
+Changing variables by \(S_t\) cancels the denominator.
+Its action in normalized cover coordinates is therefore
+\(\int_{\cov}|\nabla h|\dd u\,\dd v/k\).
+The horizontal derivative vanishes off the transition strips
+and is bounded by \(1+\lambda^{-2}\).
+On a strip, differentiating \eqref{shift} in \(v\) gives
+\[
+h_v=\frac{c(v)}{J(S(u,v))}\psi_\delta'(v)+R(u,v),
+\qquad |R(u,v)|\le C_{X,\lambda}.
+\]
+The bound follows from \(h\le1\) and the bounded derivative \(J_v\).
+If \(\epsilon_0\) is the sign of the monotone transition, then
+\(|h_v|\le\epsilon_0 h_v+2|R|\).
+The signed integral of \(h_v\) on that strip is one for each \(u\).
+Thus the action is at most \(2+C_{X,\lambda}\delta\).
+For sufficiently small \(\delta\) it is at most three, uniformly
+in \(X\) and \(\lambda\). The choice of \(\delta\) can depend on the
+given smooth \(X\).
+
+\paragraph{Conjugation and compression.}
+Let \(T=\widehat X_1 S\widehat X_1^{-1}\). Implement it by
+running the inverse path of \(\widehat X\), then the path \(S_t\),
+then the forward path of \(\widehat X\).
+Writing \(J_t=\det DX_t\) and taking a starting label
+\(\widehat X_1(a)\) in the cover, the three leg Jacobians relative
+to this label are
+\[
+ \frac{J_{1-t}(a)}{J(a)},\qquad
+ \frac{1-t}{J(a)}+\frac{t}{J(Sa)},\qquad
+ \frac{J_t(Sa)}{J(Sa)}.
+\]
+They lie in \([\lambda^2,\lambda^{-2}]\), and the final one is
+identically one at \(t=1\). The physical action is at most
+\(k(2A+3)\). The inverse of \(T\) can be generated by reversing the
+three-leg path. Its Jacobian at each time is a Jacobian of the
+forward path evaluated at a relabeled point because the forward
+endpoint preserves area. It has the same compression and action.
+
+By \eqref{conj}, \(T\) equals \(D_E\) off the image under
+\(\widehat X_1\) of the transition strips. That image has normalized
+area at most \(C\lambda^{-1}\delta\).
+If \(F\) differs in base area from \(E\) by at most \(\eta\),
+the disagreement between \(T\) and \(D_F\) has area at most
+\(\eta+C\lambda^{-1}\delta\).
+The same error bound holds for the inverse maps, since both
+endpoints preserve area.
+
+\section*{2. Permuting tiles and controlling errors}
+
+Tile the base by the dyadic squares of side \(s\) and the cover by
+their lifts in each sheet. A tile permutation here is the
+translation on each tile to its designated destination, with
+boundaries ignored. Such permutations have smooth incompressible
+approximations of bounded action that agree off arbitrarily small
+area. Indeed adjacent tiles can be exchanged by translations by
+turning their union through \(180^\circ\) and then turning each of
+the two tiles. The turns admit smooth realizations off arbitrarily
+small area at bounded cost. The finite adjacency graph of the
+rectangular grid in \([0,k]\times[0,1]\) is connected even without
+wrapping across its seams, so adjacent transpositions suffice.
+The smooth motions can be supported inside the corresponding
+lifted rectangles before projecting to the cover.
+\href{../../proofs/preparing-a-set-of-finite-perimeter.pdf}{Rectangle half-turn construction, section 1.}
+
+Use the same base tile permutation in each sheet when a lift
+commuting with \(g\) is required. Such a permutation \(P\) satisfies
+\(P D_F P^{-1}=D_{P(F)}\), with \(P(F)\) on the base.
+The smooth approximations to the tile permutations need only agree
+with the ideal permutations off small area.
+
+For a finite word of ideal maps and smooth approximants, pull each
+map's disagreement set back using the preceding ideal maps.
+Their union contains the disagreement set for the full word.
+Its area is at most the sum of the individual areas because the
+ideal maps preserve area. The two resulting colorings differ
+only on the ideal image of this exceptional set. In a smooth
+concatenation the all-time compression factor remains
+\(\lambda^2\) because every completed conditional operation and
+every completed tile permutation preserves area. Reparametrize
+each stage with time smooth and constant near the joins. Its
+action and the set of intermediate maps are unchanged.
+
+\section*{3. Four sheets restrict the pattern to one tile}
+
+Use \(k=4\). The permutation \(\tau\) acts only on the four
+copies of \(Q\). It sends the sheet index \(i\) to \(-i\bmod 4\)
+and leaves the base point unchanged. Over \(Q\) this gives
+\(\tau g\tau^{-1}=g^{-1}\). Consequently the ideal word
+\[
+                 D_E\tau D_E^{-1}\tau^{-1}
+\]
+acts by \(g^2\) over \(E\cap Q\) and is the identity elsewhere.
+Over \(E\cap Q\) its value is \(g\tau g^{-1}\tau^{-1}=g^2\).
+Outside \(Q\), \(\tau\) is the identity, so the two conditional
+translations cancel even where \(E\) is present.
+
+Conjugate this word by a sheet-preserving tile permutation taking
+\(Q\) to each base tile in turn. The resulting operations have
+disjoint ideal supports. Their product applies \(g^2\) over the
+translated copies of \(E\cap Q\). Since \(g^2\) shifts the physical
+vertical coordinate by \(1/2\), it exchanges the two color halves.
+In each sheet the tile coloring is therefore the translated
+pattern on \(Q\) or its complement. There are \(2s^{-2}\) uses
+of the conditional shift or its inverse and finitely many
+fixed tile permutations. The total action is at most \(C_s(1+A)\).
+
+For any physical disk center choose a closed tile containing its
+cover coordinates and move each coordinate inward to distance at
+least \(2e\) from the sides. The center moves by at most \(2\sqrt2 e\)
+in cover coordinates. A radius-\(e\) disk about the new center
+stays inside its tile. Its physical image under \(L_4\) lies
+in the original center's radius-\(4e\) disk and has area \(\pi e^2/4\).
+By the hypothesis on \(Q\), that image has at least
+\(\kappa\pi e^2/4\) of each ideal color. Choose all smooth
+approximation errors to sum to at most \(\kappa\pi e^2/8\).
+Every physical radius-\(4e\) disk then contains at least
+\(\kappa\pi e^2/8\) of each color, a fraction \(\kappa/128\).
+The same argument applies when the original center is on a tile
+boundary or a sheet seam.
+
+\section*{4. The two-sheet disk construction}
+
+The row-filled arrangement has a fixed mixed patch. The number of
+upper disk centers is \((m_*+o(1))/(8\pi r^2)\), and each full row
+contains \(\lfloor1/(24r)\rfloor\) centers. The full rows therefore
+occupy height \(18m_*/\pi+o(1)\), which is positive and less than \(1/4\).
+Choose a fixed dyadic tile \(Q\) strictly within the interior of those
+rows for small \(r\), with a fixed horizontal buffer from the sides
+of the array. Choose another tile \(Q'\) of the same side \(s\)
+in the white background away from both squares.
+
+On \(k=2\) sheets, \(D_{F_r}\) is an involution. Let \(P\)
+interchange \(Q,Q'\) on each sheet and fix the other tiles.
+The ideal word
+\[
+           D_{F_r} P D_{F_r} P^{-1}
+                       =D_{F_r\triangle P(F_r)}
+\]
+acts by the deck exchange over the disk pattern in \(Q\) and its
+copy in \(Q'\). Indeed \(F_r\) is white in \(Q'\) and \(P\)
+acts identically outside \(Q\cup Q'\).
+Partition the \(M=s^{-2}\) base tiles into pairs.
+Conjugate this operation by a sheet-preserving tile permutation
+for each pair. The ideal output is the copied disk pattern
+or its complement in every tile of the physical torus.
+There are \(M\) uses of the conditional shift. The action is at
+most \(C_{m_*}(1+A)\) with all-time compression factor \(\lambda^2\).
+By the input error and the smoothing choices, the final global
+area error is at most \(M r^3+o(r^2)\).
+
+To check the seams, clamp the coordinates of any disk center inward
+at distance at least \(8r\) from the sides of a tile it belongs to.
+Choose the nearest center on the translated lattice of spacing \(6r\),
+at distance at most \(3\sqrt2r\) from the clamped point.
+The chosen lattice center is at least \(5r\) from the sides and
+belongs to the copied pattern from the full rows. Its radius-\(2r\)
+disk and its annulus out to radius \(2\sqrt2r\) lie inside the same
+tile. The annulus contains no neighboring disk because the center
+spacing is \(6r\). Both regions are within distance \(13\sqrt2r\)
+of the original center in cover coordinates. Their physical
+images therefore lie in its \(32r\)-disk. Each region contributes
+physical area \(2\pi r^2\) of its color. For sufficiently small \(r\)
+the global area error is at most \(\pi r^2\), so at least that much
+of either color remains in each disk. This is a fraction \(1/1024\).
+
+Applying the conjectured every-disk bound to this output would give
+\(A\ge c_{m_*,\lambda}\log(1/r)-C_{m_*,\lambda}\).
+The full-row assumption supplied the same fixed patch at every
+small \(r\). The construction requires control of the colors
+around every radius-\(e\) center in one fixed patch for the
+fixed-square theorem, or the disk--annulus condition throughout
+one tile in the disk construction. Counting separated mixed disks
+of a given total area supplies neither geometric condition.
+
+\end{document}

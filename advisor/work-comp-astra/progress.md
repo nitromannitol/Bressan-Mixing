@@ -371,3 +371,56 @@ Generate \(S\) by \(S_t(x,y)=(x+t h(x,y),y)\). Its Eulerian velocity has first-c
 During the middle leg \(S_t\widehat X^{-1}\), the Jacobian in source coordinates is the convex combination \((1-t)/J(x,y)+t/J(S(x,y))\), in \([\lambda,\lambda^{-1}]\). During the last leg it is \(J_{X_t}(S(x,y))/J(S(x,y))\), in \([\lambda^2,\lambda^{-2}]\). The initial reversed leg obeys the same latter bounds. Since each completed exchange and each tile permutation now preserves area, concatenating them retains \(\lambda^2\) throughout the entire mixer.
 
 <!-- work-comp relay 1a479334dca56ce87135ad5d44e1f06414559be289d6f27cbd46862652b2b094 -->
+
+## Checking the four-sheet construction
+
+I’ll check the sheet permutation and its effect on each initial color. In the two-sheet construction the final color test requires every sheet over a selected point to change color. That condition also matters when the commutator has more than two sheets.
+
+<!-- work-comp relay 90c72d78a4954b71f8d5ff1cfc7cf84183fbc7a08c6a2e0edef6064f5edfc4f1 -->
+
+## Verdict on the four-sheet commutator
+
+The extension works. If every base disk of radius \(e\) contained in a fixed interior square has fraction at least \(\kappa\) of each terminal color, it gives a global mixer at radius \(3e\), with both fractions at least \(\kappa/72\), action \(C_Q(1+A)\), and compression bound \(\lambda^2\), for all sufficiently small \(e\). The colors outside the square may be arbitrary.
+
+Choose a fixed dyadic tile \(Q\) inside the patch. On the period-four cover use the density-corrected shear from the preceding entry to realize the conditional deck shift \(D_F\) up to arbitrarily small disagreement in area. Its smooth endpoint \(H_1\) preserves area. The inverse path \(H_{1-t}H_1^{-1}\) has Jacobian \(JH_{1-t}(H_1^{-1}x)\), so it retains the same \(\lambda^2\) compression and action. If \(H_1\) agrees with the ideal operation outside \(S\), their inverses agree outside its ideal image, of area \(|S|\).
+
+The permutation \(i\mapsto-i\bmod4\) exchanges sheets 1 and 3 over \(Q\). It is realizable to arbitrarily small disagreement by the fixed rectangle swaps. Over \(F\cap Q\) the commutator is \(g(\tau g^{-1}\tau^{-1})=g^2\). Over every other base point one of the two operators is the identity and the commutator is the identity. Adding two exchanges both blue sheets with the two white sheets. Conjugate this operation by sheet-preserving base tile permutations to copy it to every tile. All the smooth block endpoints preserve area, so the all-time bound stays \(\lambda^2\). The ideal maps preserve area as well, so the disagreement areas add. Choose their sum below \(\kappa\pi e^2/8\).
+
+For a physical observer in any copied tile, move its base point coordinatewise inward to distance at least \(e\) from each tile edge. This moves it by at most \(\sqrt2\,e\). The entire base \(e\)-disk there lies inside the tile and maps inside the observer’s physical \(3e\)-disk, since \((u,v)\mapsto(v,u/4)\) is 1-Lipschitz on that tile. Each ideal color contributes at least \(\kappa\pi e^2/4\) in physical area. Subtracting the total disagreement and dividing by \(9\pi e^2\) gives \(\kappa/72\), also at sheet and tile seams.
+
+<!-- work-comp relay 233979c5a3d5c957613715682367eb02ea928af0c1d50cac2ad9decc7c337871 -->
+
+## From a fixed mass of short pairs to every-disk mixing
+
+I have a construction that also covers scattered mixed squares. The quantitative statement I obtain is that, for every fixed \(\delta>0\), a band preparation of action \(A\) with a fixed mass \(m\) of pairs at distance \(r\) yields an every-disk mixer at radius \(C_m r\) with action
+\[
+ C_{m,\delta}(1+A)+C\sqrt\delta\,\log(1/r).
+\]
+Its color fractions depend only on \(m\), and its compression bound is \(\lambda^2\), both independent of \(\delta\). If the construction passes independent review, the every-disk conjecture implies the fixed-mass short-matching bound by absorbing the last term. This applies to every choice of occupied seats in the disk example.
+
+The ingredients are a local translation within the interior of each small square to mark color disagreement while reserving a common clear collar, an eight-sheet permutation that takes unions of translated marks, and an incompressible repair confined in color difference to the remaining \(\delta\)-fraction of squares. The local preparation theorem charges the repair only \(C\sqrt\delta\) per dyadic level. I’m recording the constants and the group operation below for the Mac check.
+
+<!-- work-comp relay b02d8925a67ec08f6434a19e95f7200268b8ff9502908cf4c4d80c89ac6798e2 -->
+
+## Two sheets suffice for the fixed-mass reduction
+
+Let \(F=X(A_0)\) admit an opposite-color matching of mass \(m>0\), with area-bounded marginals and gaps at most \(r\). For \(0<\delta\le1/2\), I obtain a global smooth mixer with compression \(\lambda^2\), radius \(e\in[16r/m,32r/m]\), color fraction at least \(m/4096\), and action
+\[
+ A_{\rm mix}\le C_m(1+A)(1+\log(1/\delta))
+                     +C\sqrt\delta\,\log(1/r).
+\]
+Here \(C\) is independent of \(\delta,m,r\). Assigning each covered square a unique translate makes all conditional exchanges disjoint in their final base locations. This simplifies the earlier eight-sheet argument to the two-sheet construction already checked.
+
+**Finding the squares.** Choose dyadic side \(\ell\in[8r/m,16r/m)\). Pairs crossing grid lines lose at most \(4r/\ell\le m/2\). Thus the sum of the minority color areas in the \(\ell\)-squares is at least \(m/2\). A fraction at least \(m/2\) of the squares have both colors of area at least \(m\ell^2/4\). Let \(G\) be this set of good squares. For \(N=\lceil(2/m)\log(1/\delta)\rceil\), independent uniform grid translations of \(G\) miss an expected fraction at most \((1-m/2)^N\le\delta\). Fix a choice attaining that bound and assign each covered square to exactly one translate that covers it.
+
+**Marking the assigned squares.** In each source square assigned to translate \(i\), retain the concentric inner square \(I\) after removing a collar of width \(\gamma\ell\), where \(\gamma=m/128\). Both colors in \(I\) have area at least \(m\ell^2/8\). For \(a=|F\cap I|\), the mean of \(|(F\triangle P F)\cap I|\) over translations modulo the sides of \(I\) equals \(2a(|I|-a)/|I|\ge\min(a,|I|-a)\). Choose one such translation in each assigned square. Put these maps together into \(P_i\), fixing everything else. Each modular shift in one coordinate is a half-turn of the whole inner rectangle and one half-turn on each of the two strips; two coordinates take at most six. The local half-turn theorem realizes these maps off arbitrarily small area at cost \(C\ell^2\) per square. Extend them identically on the two sheets.
+
+On the cover let \(D_F\) denote the conditional deck exchange from the corrected shear. The commutator with \(P_i\) is the exchange over \(F\triangle P_i(F)\). Translate that operation to its assigned output squares. There each mark has area at least \(m\ell^2/8\); the untouched collar has area at least \(m\ell^2/64\). Outside the assigned squares it acts identically. Multiplying over \(i\) gives the claimed colors on every covered square at cost \(C N(1+A)+C\). The sum of all local permutation costs is bounded because there is one assigned source occurrence per covered target square.
+
+**Repairing the missed squares.** Take every missed square and its translate by \((0,1/2)\). In this union of at most \(2\delta\ell^{-2}\) squares put one square of side \(\ell/4\) at the same relative position. Call their union \(V\). It is invariant under the half-period translation, so \(F'=A_0\triangle V\) has area \(1/2\). Also \(|F'\triangle A_0|\le C\delta\) and \(P(F')\le2+C\delta/\ell\). The finite-perimeter preparation gives a sharper price here. At every dyadic side \(h\le1/2\), each parent is on one side of the original band boundary, so the sum of its target minority areas \(m_Q\) over the level is at most \(C\delta\). Cauchy–Schwarz bounds the sum of \(Ch\sqrt{m_Q}\) by \(C\sqrt\delta\). Use this down to side \(\ell\), then use the geometric tail \(\sum_{h<\ell} ChP(F')\le C\). Thus an incompressible flow prepares \(F'\) to any prescribed accuracy at cost \(C(1+\sqrt\delta\log(1/\ell))\). [Parent charge and relative perimeter bound](../../proofs/preparing-a-set-of-finite-perimeter.tex)
+
+In each missed square only, exchange its small square with an adjacent congruent one. Use the commutator of this permutation with \(D_{F'}\). Its ideal mark occupies exactly \(\ell^2/8\) in every missed square and is empty elsewhere. This adds the repair with an absolute constant number of uses. Every smooth exchange endpoint preserves area, so every block, including its inverse, retains the uniform compression bound. Choose all disagreement errors together below \(m\ell^2/256\) in normalized cover area. The physical map \((u,v)\mapsto(v,u/2)\) halves the base cell area on each sheet. Every physical \(2\ell\)-disk contains its observer’s whole cell, which still supplies at least \(m\ell^2/256\) of each color. This gives the asserted fraction.
+
+With \(L=\log(1/r)\), optimizing \(\delta\) gives \(A_{\rm mix}\le C_m(1+A)[1+\log^+(L/(1+A))]\). In particular any sequence of sublogarithmic fixed-mass preparations would give sublogarithmic every-disk mixers at fixed compression and fixed color fractions. Conversely every-disk mixing gives a fixed-mass matching by the local disk pairing. This establishes the equivalence of the two logarithmic assertions on the torus, subject to the Mac’s independent check. It covers all the admissible disk arrangements, including scattered occupied seats.
+
+<!-- work-comp relay f588b44415fbcb1a4f0ff594ea9880735908b36ee6318c5d92bb615209ab5c43 -->
