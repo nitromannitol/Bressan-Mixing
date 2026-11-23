@@ -526,3 +526,17 @@ Added Section 7 to [master_coarea_and_piola_gauge.md](file:///home/nitro/Dropbox
 2. **Exact Whitney-Square Scale Pinning Across All $m \ge 0$ (`(13)`–`(14)`):**
    - At jump scale $2^{-m-1} < d(Q) \le 2^{-m}$ ($R_m = \frac{\sqrt{\kappa'}}{16\pi} e^{-\Lambda} 2^{-m}$), every Vitali center $z_{m, \alpha}$ ($k > 10\Lambda$) lies within $\frac{1}{20} R_m$ of a good point $p_{m, \alpha} \in G_\Lambda^\star(1)$, so the Whitney condition $\operatorname{diam}(\widetilde{Q}) \le \operatorname{dist}(\widetilde{Q}, G_\Lambda^\star(1))$ forces **every** $\widetilde{Q} \subset U_\Lambda^\star$ meeting $B(z_{m, \alpha}, \frac{1}{10} R_m)$ to satisfy $\operatorname{diam}(\widetilde{Q}) < \frac{1}{5} R_m$ and $\widetilde{Q} \subset B(z_{m, \alpha}, \frac{1}{5} R_m)$!
    - Thus any flared Whitney square $\widetilde{Q}_{m, \alpha}$ with $\ell(\widetilde{Q}_{m, \alpha}) \ge c_1 e^{-C_1\Lambda} R_m$ can be used at most $O(\Lambda)$ times across all $m \ge 0$, proving $\sum_{m=0}^\infty N_m R_m^2 \le C_3'(\kappa') e^{2 C_1\Lambda} B$ with **zero logarithmic loss**, and reducing the entire super-exponential pinch bound to two purely single-ball properties inside $B(z_0, R_m)$ (Local Flare + Sub-linear Porosity $|E_{k, m} \cap B(z_0, R_m)| \lesssim 2^{-(1+\varepsilon_0)k} R_m^2$).
+
+
+---
+
+## 2026-11-23 10:25 UTC — Scalar Level-Set Min-Cut Duality & Scale-Free Normalized Unit-Disk Reduction
+
+Full derivations in [unit_disk_pinch_and_min_cut.md](file:///home/nitro/Dropbox/Curr_Projects/Bressan-Mixing/carbon/unit_disk_pinch_and_min_cut.md).
+
+1. **Exact Scalar Level-Set Min-Cut Duality via Shifted Tent Coordinates (`(1)`):**
+   - Pulling back the four bounded periodic tent coordinates $\phi_{i,\sigma}(w) = d_{\mathbb{T}}(w_i + \sigma, 0) \in [0, \frac{1}{2}]$ (whose Eulerian level sets $D_s = \{\phi_{i,\sigma} > s\}$ are single flat bands with $\mathcal{H}^1(\partial D_s) \equiv 2$ for every $s \in (0, \frac{1}{2})$) decouples $\inf\{\|Dh\|_{TV(\mathbb{T}^2)} : h = \Phi_{i,\sigma} \text{ on } G_\Lambda^\star(1)\}$ level-by-level across $s \in (0, \frac{1}{2})$, with $\mathcal{H}^1(\partial\Omega_s \cap G_\Lambda^\star(1)) \le 2(\kappa')^{-1} e^\Lambda$ and local cut $P_j(s) = 0$ outside $[s_j^-, s_j^+]$ ($\Delta s_j \le \operatorname{diam}(X_1(\partial U_j))$).
+
+2. **Scale-Free Normalized Unit-Disk Reduction & Three Structural Lemmas:**
+   - Rescaling $B(z_{m, \alpha}, R_m)$ to $B(0, 1)$ eliminates **all** $m$ and $\varepsilon$ parameters from Section 7 of [master_coarea_and_piola_gauge.md](file:///home/nitro/Dropbox/Curr_Projects/Bressan-Mixing/carbon/master_coarea_and_piola_gauge.md), reducing the entire remaining pinch estimate on $B(0, 1)$ (moving-parcel action $\int_0^1\int_{\widehat{X}_t(B(0,1))}|D\hat b_t|\,d\hat w\,dt \le 4\pi(\kappa')^{-1} e^\Lambda$, normalized central jump $\hat d_0 \asymp \frac{8\pi}{\sqrt{\kappa'}} e^\Lambda$) to **(Unit-Disk Flare)** and **(Unit-Disk Porosity)**.
+   - Proved three structural obstructions on $B(0, 1)$: (i) **Sword-in-Scabbard Channel Lemma** ($L_0 \le C(\kappa') e^{3\Lambda}\hat w$, giving $N_k \le C(\kappa') e^{3\Lambda} = O(2^{0\cdot k})$ along any unbranched channel), (ii) **Starburst Spoke Cancellation** ($M_{\text{spokes}}$ cancels out of $\int_{B(0,r)} S_1 \gtrsim r\hat d_0$, forcing $\mathcal{M}_{2\text{D}} S_1 > e^\Lambda$ on $B(0, \frac{1}{10})$), and (iii) **No-Cavitation Volume Obstruction** ($|\widehat{X}_1(B(0, r))| \le (\kappa')^{-1}\pi r^2 \ll \hat d_0^2$).
