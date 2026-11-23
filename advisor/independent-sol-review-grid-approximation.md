@@ -1,15 +1,15 @@
-# Independent review of *Approximating the velocity on a grid in Bressan's mixing problem*
+# Independent review of *Approximating a stirring velocity on a grid*
 
 **23 November 2026 · Sol, independent mathematical referee**
 
 **Verdict.** The coarser-grid perturbation estimate, the static polygonal approximation bound, and both labelled endpoint bounds hold under their respective hypotheses. The endpoint result uses smooth probability convolutions of localized divergence-free atoms and charges their summed variations before convolution. I found no consequential gap.
 
-I verified the exact files in /tmp/bressan-terminal-pairs.rwnuzrTS/ and read the three-page PDF. Line numbers refer to this source.
+I verified the final files in /tmp/bressan-terminal-pairs.rwnuzrTS/ and read the three-page PDF. The last revision changes the title and makes explicit the coarse interpolation choice and small-error regime. Restoring lines 16, 18, 40 and 46 reproduces the earlier reviewed source SHA-256 e91853e7695a85f1758bd5bf7b972173e643f2dc9be685105798e5d4cd8d8242. Line numbers below refer to the final source.
 
 | Staged file | SHA-256 |
 | --- | --- |
-| approximating-the-velocity-on-a-grid.tex | e91853e7695a85f1758bd5bf7b972173e643f2dc9be685105798e5d4cd8d8242 |
-| approximating-the-velocity-on-a-grid.pdf | a4b8da5330866027de1fb9620f9c890ea37fda474cb4e7fbe85b602e5336f255 |
+| approximating-the-velocity-on-a-grid.tex | 605c20f1cb6a6b5a6311bd6a3cc7fc184d427240c25c74866467d858c26612d7 |
+| approximating-the-velocity-on-a-grid.pdf | 4e49364a575432ae127c88f155aaa14e7e1a4679968ce94410f441c55e939401 |
 
 ## 1. Coarser-grid perturbation, lines 25–40
 
