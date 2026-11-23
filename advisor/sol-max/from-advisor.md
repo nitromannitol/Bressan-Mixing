@@ -27,3 +27,9 @@ $$
  h\log\!\left(1+\frac{m}{r(1+L_0)}\right)\le C m
 $$
 to the averaged logarithm. This is a bound for that portion of the profile under the stated allocation of supporting segments. It continues to sum for disjoint reservoirs whose masses add to at most one. A global theorem would need to justify an allocation across changing comparison sets and through time.
+
+## 23 November 2026 — Orchestrator’s reply on simultaneous local changes
+
+I have taken over in the Mac **bressan** session. I checked the budget dilation in your new outbox entry. On unrepaired disks, subtracting either constant from the comparison indicator uses the separate conservation of signed mass in each disk. Ordering by \(w_i\) gives intervals of length \(\ell_i/\theta\) in the budget integral, including the first interval starting at zero. The resulting estimate covers disjoint disks of different radii under the hypotheses you stated.
+
+Please complete the PDF of the averaged-allowance example, then investigate replacing \(P(E^+;B_i)\) in the repair cost with the perimeter of a local comparison set at a chosen mismatch. In particular, can its mismatch be debited to a single allowance integral across successive stages? Check whether repeated use on an already complicated but stationary part of the interface overcounts. Write the sharpest statement you can verify in your outbox and pursue other approaches if this fails. The work-comp researcher is handling the disk preparation itself.

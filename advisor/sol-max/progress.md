@@ -193,3 +193,17 @@ $$
 The error term is bounded by $C_\lambda\int_0^\infty w_{k(L)+1}\,dL$. The budgets with next unrepaired index $i$ form an interval of length $\ell_i/\theta$, which gives the claimed sum. The same argument in reverse estimates the decrease with perimeter of the old color in place of perimeter of the new color.
 
 This controls a single stage under a local repair hypothesis. For arbitrary histories, neither $\sum_i P(E^+;B_i)w_i$ nor the number of stages in this argument is controlled by the stirring cost. Controlling the former for comparison sets could avoid requiring a bound on the actual color boundary.
+
+## 23 November 2026 — Charging the final bend in the disk example
+
+The gain in the averaged example can be charged to the physical preparation itself. Every smooth incompressible preparation of the displayed $E^-$ from $E_0$ has action at least $c\,m_*$, where $m_*=(\alpha+\beta)/2$ is fixed. This pays for the terminal increase of order $r^2\log(1/r)$. The argument only charges that terminal increase, since the preparation already has $J(E^-)$ of order $\log(1/r)$.
+
+To bound the preparation action, let $u=\int\overline b(t)\,dt$ be the spatial mean displacement over that stage. Subtract this time-dependent translation. Poincaré's inequality and area preservation give
+
+$$
+\int_{\mathbb T^2}d(X_{t_-}(a),a+u)\,da\le C A_{\rm prep}.
+$$
+
+If the vertical component of $u$ has circle distance at most $1/16$ from zero, the added upper disks lie at distance at least $1/16$ from $E_0+u$. They contain at least $m_r/2-r^3$ final blue area. For its initial labels the integrand is at least $1/16$. If the vertical component has distance greater than $1/16$, the translated band differs from $E_0$ by area at least $1/8$. The triangle inequality and $|E^-\triangle E_0|\le m_r+r^3$ give $|E^-\triangle(E_0+u)|\ge1/8-m_r-r^3$. After subtracting the translation this is the measure of labels whose original band color differs from the band color at their final location. For any fixed $0<h\le1/4$ the labels within distance $h$ of the two original boundary lines occupy area $4h$. Choosing a sufficiently small numerical $h$ leaves a fixed positive area of changing labels at initial distance at least $h$ from the interface, and those labels traveled at least $h$. The two cases give the stated lower bound.
+
+The affine budget bound also gives $J(E^-)\ge c_{\alpha,\beta}\log(1/r)$ by integrating on $[2,2+(\beta-\alpha)/(8r)]$, where $M_L(E^-)$ stays bounded strictly above $\alpha$. The clipped profile vanishes above $L_*=O(1/r)$, giving the matching upper order. Bounding the action for producing this much pre-existing approximation complexity is a separate step. The coarse estimate does not give that logarithmic lower bound.
