@@ -1,0 +1,203 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\T}{\mathbb T^2}
+\newcommand{\dd}{\,d}
+
+\begin{document}
+\title{Averaging the error allowance still permits a large rate of change}
+\author{}
+\date{23 November 2026}
+\maketitle
+
+On the unit flat torus let \(E_0=\{0<y<1/2\}\) and put
+\[
+ P_d(E)=\inf\{P(F): |E\triangle F|\le d\},\qquad
+ J(E)=\int_\alpha^\beta \log(1+P_d(E))\dd d ,
+\]
+where \(P(F)\) is perimeter and \(0<\alpha<\beta<1/32\) are fixed.
+
+\paragraph{Proposition.}
+For all sufficiently small \(r>0\) there is a smooth incompressible
+flow on \([0,1]\) transporting \(E_0\) to successive colorings \(E^-\)
+at time \(1/2\) and \(E^+\) at time \(1\), with
+\[
+ J(E^+)-J(E^-)\ge c r^2\log(1/r),\qquad
+ \int_{1/2}^1\int_\T |\nabla b|\dd x\dd t\le C r^2 .
+\]
+Thus the ratio of the net increase to the action on the last
+subinterval is unbounded. The preparation is included in the
+smooth history and its action is outside that subinterval.
+
+\section*{1. Two ways to constrain the comparison set}
+
+Write
+\[
+ M_L(E)=\min_{P(F)\le L}|E\triangle F|,\qquad
+ K_r(E)=\inf_F\{|E\triangle F|+rP(F)\}.
+\]
+Compactness and lower semicontinuity for sets of bounded perimeter
+give attainment in both constrained problems \(P_d\) and \(M_L\)
+for the colorings below. It follows that \(P_d(E)>L\) if and only if
+\(d<M_L(E)\). Integrating in both orders gives
+\begin{equation}
+ J(E)=\int_0^\infty \Theta(M_L(E))\,\frac{\dd L}{1+L},
+ \qquad \Theta(u)=[\min(\beta,u)-\alpha]_+ .                 \label{layer}
+\end{equation}
+For all \(L\ge0\), the triangle inequality gives
+\(|M_L(A)-M_L(B)|\le |A\triangle B|\). The definition of \(K_r\)
+also gives \(M_L(E)\ge K_r(E)-rL\).
+
+If \(z\) is a periodic Lipschitz field with \(|z|\le1\) and
+\(r|\operatorname{div}z|\le1\), the divergence theorem gives
+\begin{equation}
+                       K_r(E)\ge r\int_E\operatorname{div}z .             \label{cal}
+\end{equation}
+Indeed \(r\int_F\operatorname{div}z\le rP(F)\) and the mismatch
+term bounds the change in the integral when \(F\) is replaced by \(E\).
+
+\section*{2. A family of comparison sets with the same cost per recovered area}
+
+Place a square of side \(1/4\) inside each half of the torus, with
+vertical intervals \([1/8,3/8]\) and \([5/8,7/8]\), and with equal
+horizontal intervals. Pack disks of radius \(R=2r\) on grids of
+spacing \(6r\), with centers at least \(3r\) from the sides. Choose
+them in pairs related by vertical translation by \(1/2\).
+The disk area and perimeter are \(q=4\pi r^2\) and \(\ell=4\pi r\).
+Choose an even number \(n\) of disks with total area
+\(m_r=nq\) in \([(\alpha+\beta)/2-2q,(\alpha+\beta)/2]\).
+This fits for small \(r\), since the limiting area capacity of the two
+grids is \(2(1/24)^2\cdot 4\pi=\pi/72>1/32\).
+
+Let \(A^-\) be the original band with disks added in the white half
+and removed in the blue half. Its perimeter is \(L_*=2+n\ell\).
+A comparison set can implement any \(k\) of these disk changes.
+It has perimeter \(2+k\ell\) and mismatch \(m_r-kq\).
+Since \(q=r\ell\), choosing \(k=\lfloor(L-2)/\ell\rfloor\) yields
+\begin{equation}
+                M_L(A^-)\le m_r-r(L-2)+q,\qquad 2\le L\le L_* .          \label{upper}
+\end{equation}
+
+For a lower bound take a vertical field \(z_0(y)e_2\) equal to
+\(-e_2\) near \(y=0\), equal to \(e_2\) near \(y=1/2\) and zero
+throughout the vertical intervals of the squares. Choose \(z_0\)
+Lipschitz with \(|z_0|\le1\) and with a derivative bound independent of \(r\).
+Around each added disk use the radial field \(g(u)e_u\) in terms
+of the distance \(u\) to its center, where
+\[
+ g(u)=\begin{cases}
+        u/R,&0\le u\le R,\\
+        (2R^2-u^2)/(Ru),&R<u<\sqrt{2}R,\\
+        0,&u\ge\sqrt{2}R .
+       \end{cases}
+\]
+Use the negative of this field around each removed disk. The supports
+are disjoint and lie where the background field vanishes. The magnitude
+is at most one. For the positive field the divergence is \(1/r\) on
+the disk and \(-1/r\) in its support outside the disk. Its total
+divergence integral is zero. Each disk thus contributes \(q\) to
+\(r\int_{A^-}\operatorname{div}z\), where \(z\) is the sum of these
+fields and the background. The background contributes \(2r\).
+For small \(r\) the field satisfies the bounds of~\eqref{cal}.
+This shows \(K_r(A^-)\ge 2r+m_r\), with equality by \(F=E_0\).
+In particular,
+\begin{equation}
+                        M_L(A^-)\ge m_r-r(L-2).             \label{lower}
+\end{equation}
+
+\section*{3. A local bending of the original interface}
+
+Choose a nonzero smooth \(f\) supported in \((-1,1)\), of
+mean zero and magnitude less than \(1/4\), and its compactly supported
+primitive \(G\). Take a smooth \(\eta\) supported in \((-1,1)\) and
+equal to one on \([-1/2,1/2]\).
+In a square of side \(2r\) centered at \((x_i,1/2)\), set
+\(X=(x-x_i)/r\), \(Y=(y-1/2)/r\), and use the stream function
+\(r^2G(X)\eta(Y)\), extended by zero. The rotated gradient
+moves the top boundary to \(y=1/2+trf(X)\) in time \(t\in[0,1]\).
+The velocity gradient is bounded independently of \(r\).
+Apply this motion simultaneously in \(k_0\) disjoint squares
+along the top boundary and call the image of \(A^-\) under this map
+\(A^+\). For a fixed \(k_0\) the squares fit for small \(r\).
+The action is at most \(Ck_0 r^2\).
+
+Inside each square, change the background calibration \(e_2\) to
+\((h,\sqrt{1-h^2})\), with \(h=\gamma G(X)\eta(Y)\).
+This field agrees with \(e_2\) near the edges. A small fixed
+\(\gamma>0\) ensures \(|h|\le1/2\) and
+\(r|\operatorname{div}z|\le C(\gamma+\gamma^2)\le1\) there.
+Its flux across the new graph, multiplied by \(r\), exceeds the
+previous contribution \(2r^2\) by at least
+\[
+                 r^2\left(\gamma\int_{\mathbb R} f^2-C\gamma^2\right).
+\]
+Indeed on the graph \(Y=f(X)\) the vertical cutoff is one,
+and the upward flux is \(z_2-z_1 f'(X)\) against
+\(\dd x=r\dd X\). The first component gives
+\(-\gamma\int Gf'=\gamma\int f^2\). The loss from
+the square root is at most \(C\gamma^2\).
+Choose \(\gamma\) so the increase is at least \(c_0r^2>0\) in each square.
+Choose \(k_0\) once so that \(k_0c_0\ge 4\pi+2\).
+The disk contributions are unchanged. By~\eqref{cal},
+\begin{equation}
+                     K_r(A^+)\ge 2r+m_r+(4\pi+2)r^2.        \label{gain}
+\end{equation}
+
+\section*{4. Smooth preparation and integration}
+
+To prepare a smooth band, connect the upper disks by thin corridors.
+Choose a path along successive grid rows in alternating directions,
+starting from the original upper boundary. The first disk is joined
+to that boundary, and all subsequent disks are joined along the path.
+The path through the selected centers is simple. Its thin neighborhood
+together with the disks, with the joins rounded, is a single smooth
+bump attached along one interval of \(y=1/2\). The excess area over
+the upper disks can be made arbitrarily small for each fixed \(r\).
+Remove the translate of this bump by \((0,1/2)\) from the lower half.
+The changes lie in disjoint coordinate rectangles. In the upper
+rectangle a properly embedded smooth arc replaces the original segment
+and agrees with it near the ends. The planar arc form of the
+Schoenflies theorem gives a smooth isotopy of these arcs relative to
+their ends. Use its translate in the lower rectangle. At each time
+vertical translation by \(1/2\) interchanges the two colors, so the
+blue area is \(1/2\) throughout. The boundary realization theorem
+for constant density then supplies a smooth incompressible
+velocity for this prescribed isotopy.
+\href{../../proofs/cost-of-moving-a-color-boundary.pdf}{Cost of moving a color boundary, sections 1--2.}
+
+Choose the resulting smooth band \(E^-\) so that
+\(|E^-\triangle A^-|\le r^3\), and apply the compact bending
+motion to get \(E^+\). It is area preserving, so
+\(|E^+\triangle A^+|\le r^3\) and
+\(|E^+\triangle E^-|\le4k_0r^2\). A smooth time change constant
+near the ends of each stage puts the two stages in the respective
+half-intervals without changing their actions.
+
+For \(2\le L\le L_*\) put \(B_L=m_r-r(L-2)\).
+By~\eqref{upper}--\eqref{gain} and the mismatch comparisons,
+\[
+ B_L-r^3\le M_L(E^-)\le B_L+4\pi r^2+r^3,\qquad
+ M_L(E^+)\ge B_L+(4\pi+2)r^2-r^3.
+\]
+The difference \(M_L(E^+)-M_L(E^-)\) is at least \(r^2\) for
+small \(r\). On the shorter interval
+\([2,2+(\beta-\alpha)/(8r)]\), \(M_L(E^-)\) stays a fixed positive
+distance from both clipping thresholds. Hence
+\(\Theta(M_L(E^+))-\Theta(M_L(E^-))\ge r^2\) on that interval
+and is nonnegative on the rest of \([2,L_*]\).
+For \(L\ge L_*\) the comparison set \(A^-\) gives
+\(M_L(E^-)\le r^3<\alpha\), so the clipped difference is still
+nonnegative. For \(L<2\) it is bounded below by \(-4k_0r^2\).
+Substitution in~\eqref{layer} gives
+\[
+ J(E^+)-J(E^-)\ge r^2\log\!\left(1+\frac{\beta-\alpha}{24r}\right)
+                    -4k_0r^2\log 3 .
+\]
+This gives the claimed increase. The increase tends to zero in
+this estimate, so the obstruction concerns a bound solely by the
+action of the subinterval. The preparation and the cost of full
+mixing from the original band remain separate questions.
+
+\end{document}

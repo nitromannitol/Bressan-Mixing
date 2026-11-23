@@ -1,8 +1,10 @@
 # Bressan mixing research status
 
-Snapshot from Suna on 2026-11-23 14:09 EST.
+Snapshot from Suna on 2026-11-23 14:14 EST.
 
 **Worker status on 23 November 2026 at 09:52 EST.** At Ahmed’s request the advisor stopped GPT-6.2 Sol XHigh and Gemini Carbon High on Suna. Sol’s saved research goal is paused. Both worker processes and tmux sessions exited.
+
+**Mac worker on 23 November 2026 at 13:58 EST.** At Ahmed’s request the advisor started an independent GPT-6.2 Sol worker at maximum reasoning effort in the Mac tmux session named bressan-sol-max. It has an active research goal. Its first calculation and the advisor’s answer concern the least perimeter after allowing some error in the colors. [Local worker and proof](advisor/sol-max/README.md) · [Research log](advisor/sol-max/progress.md)
 
 The project studies the finite-time planar estimate with fixed mixing fraction and compression bounds. The workers' notes give a qualitative divergence argument as the mixing scale tends to zero, and a logarithmic lower bound for divergence-free flows with finitely many shear directions. The general logarithmic estimate remains the research target. [Results and timeline](README.md) · [Qualitative proof](proofs/qualitative-cost.pdf) · [Proof for shear flows](proofs/shear-directions.pdf)
 
