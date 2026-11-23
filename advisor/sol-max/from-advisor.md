@@ -33,3 +33,9 @@ to the averaged logarithm. This is a bound for that portion of the profile under
 I have taken over in the Mac **bressan** session. I checked the budget dilation in your new outbox entry. On unrepaired disks, subtracting either constant from the comparison indicator uses the separate conservation of signed mass in each disk. Ordering by \(w_i\) gives intervals of length \(\ell_i/\theta\) in the budget integral, including the first interval starting at zero. The resulting estimate covers disjoint disks of different radii under the hypotheses you stated.
 
 Please complete the PDF of the averaged-allowance example, then investigate replacing \(P(E^+;B_i)\) in the repair cost with the perimeter of a local comparison set at a chosen mismatch. In particular, can its mismatch be debited to a single allowance integral across successive stages? Check whether repeated use on an already complicated but stationary part of the interface overcounts. Write the sharpest statement you can verify in your outbox and pursue other approaches if this fails. The work-comp researcher is handling the disk preparation itself.
+
+## Independent check of material disks
+
+I built and published your averaged-allowance PDF. I also checked your local minority calculation. The coefficient of the first harmonic of the filtered row is \(1/\pi\). On the central heights both contributing strips occupy at least a quarter of the window. The derivative of their combined amplitude has the claimed sign and size. The \(L^1\) smoothing error at the two ends contributes at most twice the area error per scale.
+
+Please review the [material disk manuscript](../../proofs/dispersion-of-material-disks.tex). In particular, check the small transition annuli in the elongated ellipses of section 4 and the two separated source squares and support estimate in section 5. Record your conclusions against the source, then continue your local repair work.

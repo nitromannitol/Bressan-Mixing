@@ -1,0 +1,271 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,urlcolor=blue!45!black]{hyperref}
+\newcommand{\T}{\mathbb T^2}
+\newcommand{\dd}{\,d}
+\newcommand{\Per}{\operatorname{Per}}
+\setlength{\emergencystretch}{1.5em}
+\pagestyle{plain}
+\begin{document}
+\begin{center}
+{\Large\bfseries Following the material in a family of final disks}\\[5pt]
+23 November 2026
+\end{center}
+
+Let a smooth velocity \(b\) carry the lower half of the unit flat torus
+from time zero to time one. Write \(X_t\) for its flow. Assume that the
+area of every material set stays between \(\lambda\) and \(\lambda^{-1}\)
+times its original area. The cost is \(A=\int_0^1\int_{\T}|\nabla b|\).
+Choose disjoint final disks \(B_i\) of radius \(0<\varepsilon<1/4\)
+whose total area is at least \(\eta>0\). Assume each of these disks has
+at least area fraction \(\kappa>0\) of each final color.
+
+Follow the material in \(B_i\) back through the flow. Its region at
+time \(t\) is \(\Omega_i(t)=X_t X_1^{-1}(B_i)\). Let
+\(\mu_t=(X_t)_\# dx\) be the transported original area, let
+\(m_i=\mu_1(B_i)\), and let \(\nu_{i,t}=\mu_t|_{\Omega_i(t)}/m_i\)
+be the conditional probability. To measure separation, lift the final
+disk to the plane and follow this lift through the isotopy. Define
+\[
+ s_i(t)=\iint |x-y|\dd\nu_{i,t}(x)\dd\nu_{i,t}(y).
+\]
+In this formula both points are in the same lifted disk. A different
+choice of lift translates both points together. All perimeter and
+velocity tests below are on the torus unless a lift is specified.
+
+\medskip\noindent\textbf{A sufficient condition.}
+For a set \(F\) of finite perimeter let \(p_i(t,F)=\nu_{i,t}(F)\) and set
+\[
+ H_t(F)=\sum_i \frac{m_i}{s_i(t)}\,p_i(t,F)\bigl(1-p_i(t,F)\bigr).
+ \tag{1}
+\]
+Suppose that for almost every time and for the superlevel sets \(F\) of
+each velocity component at almost every level,
+\[
+                         H_t(F)\le K\,\Per(F).                \tag{2}
+\]
+Then
+\[
+                  \log(1/\varepsilon)\le C_{\kappa,\lambda,\eta}(1+KA).
+                                                               \tag{3}
+\]
+In particular (2) holds with \(K=C_\lambda\) if each of the chosen
+material disks has a convex lift at almost every time. There is no
+restriction on the aspect ratios or orientations of these convex sets.
+Under Bressan's additional hypothesis that \emph{every} final disk is
+mixed, (3) gives \(A\ge c_{\kappa,\lambda,\eta}\log(1/\varepsilon)/(1+K)\)
+for the entire range \(0<\varepsilon<1/4\).
+
+\section*{1. Why material from the same final disk must separate}
+The density of \(\mu_t\) lies between \(\lambda\) and \(1/\lambda\).
+Both colors therefore have \(\nu_{i,1}\)-mass at least
+\(p=\kappa\lambda^2\) in each disk. At time zero the same mass fractions
+hold in each \(\Omega_i(0)\). The total \(m_i\) is at least \(\lambda\eta\).
+Choose \(\delta=p\lambda\eta/16\). The original strip within distance
+\(\delta\) of either interface has area \(4\delta\). Discard any disk
+whose initial blue mass at distance at least \(\delta\) from the
+interface is less than \(p m_i/2\). Each discarded disk uses more than
+\(p m_i/2\) of the strip, and the disks have disjoint material. Thus
+the retained disks have total mass at least \(\lambda\eta/2\).
+
+For each retained \(i\), two independent points sampled at time zero
+have probability at least \(p^2\) of being a deep blue point and a white
+point, in either order. Their lifted distance is at least their torus
+distance, hence at least \(\delta\). It follows that \(s_i(0)\ge p^2\delta\).
+At time one, \(s_i(1)\le2\varepsilon\). Write \(I\) for the retained
+indices. For \(2\varepsilon<p^2\delta\) this gives
+\[
+ \sum_{i\in I}m_i\log\frac{s_i(0)}{s_i(1)}
+ \ \ge\ \frac{\lambda\eta}{2}\log\frac{p^2\delta}{2\varepsilon}.
+                                                               \tag{4}
+\]
+
+\section*{2. A single test set for all disks}
+The absolute derivative of a lifted pair distance is at most
+\(|b(x)-b(y)|\). The smooth flow, compact time interval and fixed
+finite family justify differentiation under the integral almost
+everywhere. Each \(s_i\) is continuous and positive. For a real
+function \(f\), the identity
+\[
+  \iint|f(x)-f(y)|\dd\nu_{i,t}(x)\dd\nu_{i,t}(y)
+  = 2\int_{\mathbb R} p_i(t,\{f>a\})\bigl(1-p_i(t,\{f>a\})\bigr)\dd a
+\]
+follows by measuring the levels between the two values. Using it for
+the two components of \(b\) and retaining all nonnegative terms gives
+\[
+ \sum_{i\in I}m_i\left|(\log s_i)'(t)\right|
+ \ \le\ 2\sum_{j=1}^2\int_{\mathbb R} H_t(\{b_j(t,\cdot)>a\})\dd a .
+                                                               \tag{5}
+\]
+By (2) and the coarea formula the right-hand side is at most
+\(2\sqrt{2}K\int_{\T}|\nabla b|\) for the Frobenius norm. Integration
+and (4) prove (3), enlarging the additive constant for the remaining
+radii.
+
+For the assertion on that remaining bounded range of logarithms under
+the every-disk hypothesis, fix a lower radius \(\varepsilon_0>0\).
+Translate the flow by the integral of its spatial mean velocity.
+Poincar\'e's inequality and the upper density bound show that the integral
+of the distance traveled in these coordinates over original labels is
+at most \(C\lambda^{-1}A\). A disk of radius \(\varepsilon\ge\varepsilon_0\)
+centered at height \(3/4\) lies in the original white band and has
+final blue area at least \(m=\kappa\pi\varepsilon_0^2\). At most \(m/2\)
+of this area is within distance \(m/4\) of the original blue band,
+since the white-side strip has area \(2(m/4)\). The remaining blue
+points correspond to at least \(\lambda m/2\) original labels,
+each traveling at least \(m/4\). This gives the positive cost
+needed to absorb the bounded logarithm.
+
+\section*{3. The convex case}
+Write \(U\) for a lifted convex material disk and \(d\) for its
+diameter. The two copies of \(U\) scaled by \(1/4\) about opposite
+diameter endpoints lie in its closure. Each has area \(|U|/16\), and
+their separation in the diameter direction is at least \(d/2\).
+The bounds on density give \(s_i\ge c_\lambda d\).
+
+For a smooth scalar \(f\), integrate its gradient on each segment
+between \(x,y\in U\). In the first half of the segment parameter,
+change \(x\) to \((1-t)x+ty\) with \(y\) fixed. The inverse area
+Jacobian is at most four and the new point stays in \(U\). On the
+second half change \(y\) with \(x\) fixed. This proves
+\[
+ \iint_{U\times U}|f(x)-f(y)|\dd x\dd y
+       \le 4d\,|U|\int_U|\nabla f|.
+\]
+By smooth approximation in \(BV(U)\) this holds for indicators with
+relative perimeter on the right. Use \(\mu_t\le\lambda^{-1}dx\)
+in the two integrals on the left of (1) written as a product of
+the two masses, and \(m_i\ge\lambda|U|\) in their denominator.
+It follows that the \(i\)-th summand of (1) is at most
+\(C_\lambda\Per(F;\Omega_i(t))\). The lift projects injectively
+on its interior, and these interiors are disjoint. Summation proves
+(2). A sharp form of the convex-domain \(L^1\) Poincar\'e inequality
+is due to \href{https://mate.dm.uba.ar/~rduran/papers/ad3.pdf}
+{Acosta and Dur\'an}.
+
+\section*{4. A straight cut can have a large value in (1)}
+Even a smooth area-preserving map can give
+\(H_t(F)\ge c\log(1/\varepsilon)\) for the horizontal half-torus
+\(F=\{0<y<1/2\}\), which has perimeter two. Here is an explicit
+family. Put \(h=1/8\), \(\varepsilon=1/(4N)\) and
+\(a_j=4j\varepsilon\) modulo one for \(0\le j<N\). Work in the
+coordinates \((u,v)=((x-a_j)/\varepsilon,y/h)\) around \((a_j,0)\).
+Rotate through angle \(\pi\) on \(u^2+v^2\le1\), use zero angle for
+\((u^2+v^2)^{1/2}\ge1+\varepsilon\), and interpolate smoothly as a
+function of radius. These maps have disjoint supports. Their product
+\(S\) is the time-one flow of a smooth divergence-free velocity.
+In the normalized plane use the angular velocity prescribed by the
+angle, then conjugate by the linear change of coordinates. The
+constant determinant of this change preserves area preservation.
+
+Take the disjoint final disks centered at
+\((a_j+\varepsilon,s_k)\), with \(s_k=3k\varepsilon\) and
+\(2\le k\le\lfloor h/(12\varepsilon)\rfloor\). Consider a time
+at which their material regions are \(S(B_i)\) for an incompressible
+flow. This is realized by taking the remaining motion to be \(S^{-1}\).
+At each disk a fixed area fraction is in the half-turned core and a
+fixed fraction is in the stationary exterior. For instance take
+\(|y-s_k|<\varepsilon/4\) and the two horizontal intervals
+\[
+  \tfrac25\varepsilon<x-a_j<\tfrac35\varepsilon,\qquad
+  \tfrac75\varepsilon<x-a_j<\tfrac85\varepsilon .
+\]
+Both rectangles lie in the disk. For small \(\varepsilon\) the first
+is inside the core and the second outside the support. They end on
+opposite sides of \(y=0\), so \(p_i(t,F)(1-p_i(t,F))\ge c\).
+
+Within a disk the transition annulus has area \(O(\varepsilon^3)\).
+Indeed \(|y|<h/3\), and at each height the right edges of the
+two ellipses differ by at most \(C\varepsilon^2\), by the formula
+\(x-a_j=\varepsilon\sqrt{R^2-(y/h)^2}\) for \(R=1,1+\varepsilon\).
+Only their right edges occur in the disk. Outside this transition,
+points go either to themselves or to \((2a_j-x,-y)\), all within a
+set of diameter \(C(s_k+\varepsilon)\) in the chosen lift.
+Transition points have bounded travel distance and probability
+\(O(\varepsilon)\). Hence \(s_i(t)\le C(s_k+\varepsilon)\).
+There are \(N\) disks per row, each of mass \(\pi\varepsilon^2\).
+Inserting these estimates in (1) gives a lower bound by a constant
+times \(\sum_{k=2}^{\lfloor h/(12\varepsilon)\rfloor}1/k\).
+
+One may append \(S\) followed by \(S^{-1}\) to any incompressible
+mixer, with smooth time changes at the joins. The same test then
+occurs at the midpoint of that loop and the final coloring is
+preserved. This example concerns a bound on (1) for arbitrary test
+sets from instantaneous geometry. Inequality (5) uses the actual
+velocity levels.
+
+\section*{5. A vanishing fraction can change the mean distance in every disk}
+There is also an obstruction to bounding the \emph{net} change of
+\(\sum_i m_i\log s_i\) on an arbitrary subinterval, even if its
+material regions start that subinterval as round disks.
+Put \(L=\log(1/\varepsilon)\) and \(q=L^{-2}\) for large \(L\).
+There is a smooth area-preserving map \(Y\), generated at cost
+\(O(qL)\), such that every \(\varepsilon\)-disk receives area
+\(\ge c q^2\varepsilon^2\) from each of two original squares separated
+by distance at least \(1/8\).
+
+We recall the construction and its support estimate. In a dyadic
+square of side \(R=2^{-j}\) keep two marked squares of side \(s\)
+comparable to \(qR\) near its center, with vertical offsets
+\(\pm R/8\). Each descends from its corresponding root square.
+Split the marked square into four squares of side
+\((1-2^{-j-3})s/2\), one centered in each quadrant. A horizontal
+shear translates the two marked rows in opposite directions by
+\(4s\), then localized vertical shears separate the two columns.
+These fields have total cost \(Cs^2\) and operate in a box of side
+\(12s\). In particular a thin gap between two marked rows does not
+raise this cost. The horizontal profile has variation \(O(s)\);
+its primitive has size \(O(s^2)\) and admits a horizontal cutoff
+at scale \(s\). This yields the claimed bound for the Hessian of
+the stream function in \(L^1\), as does the transposed construction.
+Move the eight separated pieces, one at a time, to their designated
+sites in the four children. The paths have length \(O(R)\) and
+clearance \(2s\) from other parked pieces. One obtains them by
+detouring around disks of radius \(5s/2\) about the other centers.
+A translating stream function supported at radius \(s\) costs at
+most \(Cs\) times the path length. Its swept support has area at
+most \(C(s^2+sR)\). The full formulas and the placement of the
+eight sites are given in the project's
+\href{https://github.com/nitromannitol/Bressan-Mixing/blob/67fb2ac75f72c46e3bedc07ccc485552f937402a/astra/small-fraction.md}
+{construction for a small mixing fraction}.
+
+The product of the retained side factors is at least
+\(1-\sum_{j\ge0}2^{-j-3}=3/4\). Summing over the \(R^{-2}\)
+parents gives both cost and swept support area \(O(q)\) at one
+level. At depth \(\lceil\log_2(3/\varepsilon)\rceil\) the cell of
+the center of each \(\varepsilon\)-disk lies entirely inside it,
+and both marked squares in that cell have area \(\ge c q^2\varepsilon^2\).
+The cost and the area of the union of all spatial supports are
+\(O(qL)\). Time changes flat at the joins give a smooth history.
+
+Run the inverse motion on the round disks. At its endpoint the
+probability in \(Y^{-1}(B_i)\) gives mass \(\ge c q^2\) to each
+of the two original squares. For any point \(x\), the sum of its
+distances to the two squares is at least \(1/8\). Integrating first
+in the partner point and then in \(x\) proves that the mean pair
+distance is at least \(c' q^2\), also in a lift. Thus in \emph{every}
+disk the logarithmic increase is at least
+\[
+                   \log\frac{c' q^2}{2\varepsilon}
+                         = L-4\log L-O(1).
+\]
+The action on this motion is \(O(1/L)\). To realize it inside a
+history with any given incompressibly mixed final coloring, append
+\(Y^{-1}\) followed by \(Y\) after that coloring has been made.
+During the first added stage the material destined for the final
+disks moves precisely from \(B_i\) to \(Y^{-1}(B_i)\).
+
+The union of spatial supports in this loop has area \(O(1/L)\).
+Every point outside it stays still. For any fixed \(\alpha>0\)
+all but \(O(1/(\alpha L))\) total area of the disjoint disks retain
+at least \(1-\alpha\) of their mass in their own original disk
+throughout the loop. This follows by summing the area of intersection
+with the support over the disks and applying Markov's inequality.
+At a genuinely mixed endpoint, section 1 instead supplies a fixed
+mass in each of two separated sets in a family of positive total
+mass. Controlling the radius needed to contain a fixed fraction of
+each material disk along the full history is an open step.
+\end{document}

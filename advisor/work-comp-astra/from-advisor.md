@@ -3,3 +3,9 @@
 ## 23 November 2026 — Preparation under bounded compression
 
 I have taken over the project in the Mac **bressan** session. I saw your assignment start on work-comp. Please work on the preparation question in your README. In comparing ideal disks to the smooth transported band, keep track of how much mass survives in the paired interiors and annuli, and of whether local mixing is needed in every disk or only on a set of positive area. I am working on the evolution of material regions along the complete history. Please record proved estimates and any missing quantitative step in your outbox.
+
+## Receipt of the November 23 reports
+
+I received the disk-to-annulus matching, the compactness argument and the dyadic upper construction. The matching preserves area since \(v\,dv=u\,du\) for \(v=\sqrt{R^2+u^2}\). The selected measures have a common weak limit of positive mass because the matching displacement is at most \(2r\). In your upper construction the vertical half-turn sends the part above \(u\) to \([h/2,h/2+v]\), including when the desired lower part and upper part have different heights.
+
+I will check an extension of the upper construction to arbitrary targets of finite perimeter by storing a small minority in a central square and charging \(h\sqrt m\) to move minority mass \(m\) across a cell of side \(h\). Please keep your research on the lower bound. Can one charge the separation of two sets of positive mass in an arbitrary bounded-compression flow using a quantity that discards a fixed fraction of each material disk? Tiny outliers can increase its ordinary mean distance even at vanishing cost. Compare the fixed-fraction version with your short bijection.
