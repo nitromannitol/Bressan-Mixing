@@ -338,3 +338,43 @@ One may also subtract the sum of the old included-label mismatches on the repair
 In a separate square of side $2s$ in $B$ around a flat part of the top interface, alternate the compact bend and its time reverse. The fine color in $Q$ stays fixed. Each stage changes the color elsewhere in $B$ and has action at most $Cs^2$. For arbitrarily many pairs of stages the total action can be made arbitrarily small by taking $s$ small. After an even number of stages the coloring is exactly the prepared coloring. Adding the absolute errors of the same cheap repair in $B$ would charge at least $cR^2$ on every stage that repairs there. The single-debit estimate charges at most the last repair's error when the same disk is repaired repeatedly. The one-stage minimum also permits avoiding the stationary region entirely if repairs can be chosen on the smaller active disk.
 
 This proves a reuse rule for allowances under the stated geometry. For general histories it remains to find local comparisons and repaired regions that bound both the surviving debit $a(L)$ and the integrated perimeter terms by the available allowances and stirring cost. Individual small local mismatches give no such estimate when the last repairs act on disjoint surviving labels.
+
+## 23 November 2026 — A comparison flow whose remainder stays in fixed regions
+
+The small-action estimate for projected strain supplies a single set of good labels on which the flow differs from a translation by a map with small Lipschitz constant. A time-dependent Whitney extension of that restriction gives a further estimate on the *remaining velocity*. In the coordinates of the extension, the remaining flow stays in the connected components of one fixed open set. Its travel, divided by distance to the boundary of that set, is small in material average on each component.
+
+Let $X_t$ have area bounds $\lambda,\lambda^{-1}$ and action $A\le c\sigma$ for a sufficiently small numerical $c$ and $0<\sigma<c_0$. There are a closed set $G$, $U=\mathbb T^2\setminus G$ of area $\le CA/\sigma$, and bi-Lipschitz maps $Y_t$ with $Y_0=\mathrm{Id}$ such that $Y_t=X_t$ on $G$ and the periodic displacement of $Y_t$ has Lipschitz constant $\le C\sigma$. Here the displacement may include the common time-dependent translation. The maps are smooth on $U$. Put $Z_t=Y_t^{-1}X_t$. It fixes $G$ and preserves every component $C$ of $U$. Its velocity $v_t$ vanishes on $G$, is Lipschitz for the given smooth input, and satisfies
+
+$$
+\begin{aligned}
+\int_0^1\int_C |Dv_t|\,dx\,dt
+ &\le (1+C_0\sigma)\int_0^1\int_{X_t(C)}|Db_t|\,dx\,dt+C_\lambda\sigma |C|,\\
+\int_0^1\int_C\frac{|v_t(x)|}{d(x,G)}\,dx\,dt
+ &\le C_\lambda\sigma |C|.
+\end{aligned}
+$$
+
+**Two good sets from the projection measure.** Use the finite-step construction of the projected-strain estimate with displacement bound $\sigma$. Let $\Lambda$ be its final measure of projected strain, of mass $A$. In each fine time step the projection sends $z$ to a label selected by nearestness in the image of the surviving labels from the start of that step. On those labels $X_t$ is bi-Lipschitz with factors bounded by two. Let $G_{\rm h}=\{\mathcal M\Lambda\le c_1\sigma\}$ be the final good set in that construction, and let $G=\{\mathcal M\Lambda\le c_2\sigma\}$ with $c_2$ a sufficiently small fixed multiple of $c_1$. For $a\in G$ the projection of every $z\in B(X_t a,Cr)$ lies in $B(a,C'r)$ by nearestness and the bi-Lipschitz bound. Consequently
+
+$$
+\int_0^1\int_{B(X_t a,Cr)}|Db_t(z)|\,dz\,dt\le C'' c_2\sigma r^2 .
+$$
+
+In addition $G_{\rm h}$ occupies a fixed positive fraction of every small reference ball $B(a,r)$ centered at $a\in G$. For $x$ in this ball, radii at least $r$ have $\Lambda$-average at most $C c_2\sigma$ by comparison with the corresponding balls centered at $a$. Radii below $r$ only see $\Lambda|_{B(a,2r)}$, with mass $\le C c_2\sigma r^2$. The weak maximal estimate gives the density assertion if $c_2/c_1$ is small. The same weak estimate gives $|U|\le CA/\sigma$. [Projected-strain estimate](../../astra/projected-strain.md)
+
+**Extending the displacement.** Take Whitney squares $Q$ of side $r_Q$ in $U$ with disjoint interiors and a smooth subordinate partition on slightly enlarged squares. Choose $a_Q\in G$ at distance comparable to $r_Q$ from $Q$. On each square use as reference displacement the average of the periodic lift displacement $\widetilde X_t(a)-a$ over $A_Q=G_{\rm h}\cap B(a_Q,r_Q)$. Interpolate these averages with the partition and use the exact displacement on $G$. The local averages are defined since $|A_Q|\gtrsim r_Q^2$. The displacements of neighboring squares differ by at most $C\sigma r_Q$ since their reference labels lie at distance $O(r_Q)$ on $G_{\rm h}$. Derivatives of the partition and cancellation of their sum give $|D(Y_t-\mathrm{Id})|\le C\sigma$ and $|D^2Y_t|\le C\sigma/r_Q$ on $Q$. The displacements converge to the original one at every point of $G$. The global Lipschitz bound follows along a line segment by using the derivative up to its first and after its last intersection with $G$, and the Lipschitz bound on $G$ in between. For small $\sigma$ the extension is bi-Lipschitz by the contraction argument on a lift. Continuity in time and equality on $G$ make $Y_t^{-1}X_t$ a path of homeomorphisms fixing $G$, so it leaves each component of $U$ invariant.
+
+**Estimating the remaining velocity.** For each $Q$ let $B_Q(t)=B(X_t(a_Q),C r_Q)$ contain $Y_t(Q)$ and the images $X_t(A_{Q'})$ for all neighboring squares used in the partition on $Q$. This follows from the displacement Lipschitz bounds and Whitney comparability. The derivative in time of each reference displacement is the average of $b_t(X_t a)$ on its reference labels. Subtract the mean of $b_t$ on $B_Q(t)$, use the compression bound, and apply the ball Poincaré inequality. The difference between the reference speed and that mean is at most $C_\lambda r_Q^{-1}\int_{B_Q(t)}|Db_t|$. Hence
+
+$$
+\int_Q |D_a\partial_tY_t|
+    \le C_\lambda\int_{B_Q(t)}|Db_t|,\qquad
+\int_Q |b_t(Y_t a)-\partial_tY_t(a)|\,da
+    \le C_\lambda r_Q\int_{B_Q(t)}|Db_t|.
+$$
+
+Inside $U$ the formula is $v_t=(DY_t)^{-1}(b_t\circ Y_t-\partial_tY_t)$. The integral of $|v_t|/d(\cdot,G)$ on $Q$ is therefore bounded by $C_\lambda\int_{B_Q(t)}|Db_t|$. When differentiating $v_t$, the term containing $Db_t\circ Y_t$ integrates to at most $(1+C_0\sigma)\int_{Y_t(Q)}|Db_t|$ by the near-identity derivative and area bounds. The other terms have integral at most $C_\lambda\int_{B_Q(t)}|Db_t|$ by the two estimates above and $|D^2Y_t|\le C\sigma/r_Q$. The time-integrated projected measure bound controls each error by $C_\lambda\sigma |Q|$. Thus no spatial overlap bound on $B_Q(t)$ across sizes is needed. Sum the Whitney squares in a component and use $Y_t(C)=X_t(C)$. The extension of $v_t$ by zero is Lipschitz because the same local estimates with $\|Db_t\|_\infty$ bound its derivative uniformly inside, and the untransformed speed difference is $O(r_Q\|Db_t\|_\infty)$ and tends to zero at $G$.
+
+The compression of $Z_t$ is bounded by composition with the uniformly bi-Lipschitz $Y_t^{-1}$. Thus the material average on $C$ of the integral of $|v_t(Z_ta)|/d(Z_ta,G)$ is also at most $C_\lambda\sigma|C|$. If this integral is at most $\xi$ on a particular label, the 1-Lipschitz distance function gives $d(Z_ta,G)\le e^\xi d(a,G)$ at all times and total travel at most $(e^\xi-1)d(a,G)$. The latter follows by integrating the speed using the exponential bound with the accumulated integral up to each time. The exceptional fraction in each component is at most $C_\lambda\sigma/\xi$.
+
+The small-action factorization holds at every scale in the Whitney decomposition, including with arbitrary allowed compression. It localizes the remaining travel relative to the stationary boundary. It does not yet bound mixing inside the components at much smaller scales. Applying the construction repeatedly without a new estimate would charge the concentrated action again at each generation.
