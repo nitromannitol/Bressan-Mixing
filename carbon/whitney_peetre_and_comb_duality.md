@@ -26,17 +26,17 @@ For any integer $N \ge 2$, let $F_N(x_1, x_2) := (x_1 + \Delta_N \mathbf{1}_{(0,
 \]
 *Proof.* Why did $N = 1$ ($\Delta_1 = 1/2$) give less? At $\Delta_1 = 1/2$, any nonzero horizontal offset $h$ reduces the terminal horizontal torus distance from $1/2$ to $1/2 - h$. For $N \ge 2$, $\Delta_N \le 1/4$: matching $(x_1, y_k + u) \leftrightarrow (x_1 - \xi, y_k - u)$ across any jump $y_k = k\Delta_N$ with $\xi \in [0, 1/2 - \Delta_N]$ adds $\xi$ *constructively* without torus wrap-around, giving $d_0 = \sqrt{\xi^2 + v^2}$ and $d_1 = \sqrt{(\Delta_N + \xi)^2 + v^2}$ ($v = |x_2 - y_2|$).
 
-1. **Upper bound (Kantorovich dual):** For any opposite-strip pair $(x, y)$, let $s(z) := \operatorname{dist}_{\mathbb{T}}(z_2, \Delta_N\mathbb{Z}) \in [0, \Delta_N/2]$, so $v \ge s(x) + s(y)$. Over all horizontal offsets $\xi \in \mathbb{R}$,
+1. **Upper bound (Kantorovich dual):** For any opposite-strip pair $(x, y)$, let $s(z) := \operatorname{dist}_{\mathbb{T}}(z_2, \Delta_N\mathbb{Z}) \in [0, \Delta_N/2]$, so $v \ge s(x) + s(y)$. Over all horizontal offsets $\xi \ge 0$, differentiating $\frac{(\Delta_N + \xi)^2 + v^2}{\xi^2 + v^2}$ gives the maximizing condition $\xi(\xi + \Delta_N) = v^2$, so
    \[
-   \max_{\xi \in \mathbb{R}} \frac{1}{2}\log\frac{(\Delta_N + \xi)^2 + v^2}{\xi^2 + v^2} = \log\left(\frac{\sqrt{\Delta_N^2 + v^2} + \Delta_N}{v}\right) = \operatorname{arcsinh}\left(\frac{\Delta_N}{v}\right),
+   \max_{\xi \ge 0} \frac{1}{2}\log\frac{(\Delta_N + \xi)^2 + v^2}{\xi^2 + v^2} = \frac{1}{2}\log\frac{\Delta_N + \xi_*(v)}{\xi_*(v)} = \operatorname{arcsinh}\left(\frac{\Delta_N}{2v}\right),
    \]
-   attained at $\xi_*(v) = \frac{\sqrt{\Delta_N^2 + v^2} - \Delta_N}{2}$. Since $h(w) := \operatorname{arcsinh}(1/w)$ has $h'(w) = -\frac{1}{w\sqrt{1+w^2}} < 0$ and $h''(w) = \frac{1+2w^2}{w^2(1+w^2)^{3/2}} > 0$ on $(0, \infty)$, $h$ is decreasing and convex, so
+   attained at $\xi_*(v) = \frac{\sqrt{\Delta_N^2 + 4v^2} - \Delta_N}{2}$. Since $h(w) := \operatorname{arcsinh}\!\left(\frac{1}{2w}\right)$ has $h'(w) = -\frac{1}{w\sqrt{1+4w^2}} < 0$ and $h''(w) = \frac{1+8w^2}{w^2(1+4w^2)^{3/2}} > 0$ on $(0, \infty)$, $h$ is decreasing and convex, so
    \[
    \log_+ \frac{d_{\mathbb{T}^2}(F_N x, F_N y)}{d_{\mathbb{T}^2}(x, y)} \le h\left(\frac{s(x) + s(y)}{\Delta_N}\right) \le \frac{1}{2}\left[h\left(\frac{2s(x)}{\Delta_N}\right) + h\left(\frac{2s(y)}{\Delta_N}\right)\right] =: g(x) + g(y).
    \]
-2. **Lower bound (exact attainment for $N \ge 2$):** Partition $\mathbb{T}^2$ into the $2N$ interface collars $|x_2 - k\Delta_N| < \Delta_N/2$ and pair $(x_1, k\Delta_N + u) \leftrightarrow (x_1 - \xi_*(2u), k\Delta_N - u)$ for $u \in (0, \Delta_N/2)$ (an area-preserving involution). At $u_{\max} = \Delta_N/2$, $\Delta_N + \xi_*(\Delta_N) = \frac{\sqrt{5}+1}{2}\Delta_N \le \frac{\sqrt{5}+1}{8} < \frac{1}{2}$ for all $N \ge 2$, so no torus wrap-around occurs and equality holds $\pi$-a.e.! Setting $t := 2u/\Delta_N \in (0, 1)$,
+2. **Lower bound (exact attainment for $N \ge 2$):** Partition $\mathbb{T}^2$ into the $2N$ interface collars $|x_2 - k\Delta_N| < \Delta_N/2$ ($k = 0, \dots, 2N-1$). Since the relative horizontal jump from $k\Delta_N - u$ to $k\Delta_N + u$ is $(-1)^k \Delta_N$ (alternating sign across consecutive interfaces), pair $(x_1, k\Delta_N + u) \leftrightarrow (x_1 - (-1)^k \xi_*(2u), k\Delta_N - u)$ for $u \in (0, \Delta_N/2)$ (an area-preserving involution). At $u_{\max} = \Delta_N/2$ ($v = 2u_{\max} = \Delta_N$), $\Delta_N + \xi_*(\Delta_N) = \frac{\sqrt{5}+1}{2}\Delta_N \le \frac{\sqrt{5}+1}{8} < \frac{1}{2}$ for all $N \ge 2$, so no torus wrap-around occurs and equality holds $\pi$-a.e.! Setting $t := 2u/\Delta_N \in (0, 1)$ ($v = t\Delta_N$),
    \[
-   \mathcal{I}_{\log}(F_N) = 2\int_{\mathbb{T}^2} g(x)\,dx = \int_0^1 \operatorname{arcsinh}\left(\frac{1}{t}\right) dt = \left[ t\operatorname{arcsinh}\left(\frac{1}{t}\right) + \frac{1}{2}\operatorname{arcsinh}(2t) \right]_0^1 = \frac{5}{2}\log\left(\frac{1+\sqrt{5}}{2}\right). \quad \square
+   \mathcal{I}_{\log}(F_N) = 2\int_{\mathbb{T}^2} g(x)\,dx = \int_0^1 \operatorname{arcsinh}\left(\frac{1}{2t}\right) dt = \left[ t\operatorname{arcsinh}\left(\frac{1}{2t}\right) + \frac{1}{2}\operatorname{arcsinh}(2t) \right]_0^1 = \frac{5}{2}\log\left(\frac{1+\sqrt{5}}{2}\right). \quad \square
    \]
 
 **Adversarial `(1+8)`-ES check ([test_adversarial_Ilog_es.py](test_adversarial_Ilog_es.py)):**
