@@ -405,3 +405,33 @@ $$
 $$
 
 Pairs in different components, or with one point in $G$, satisfy the distance condition with $\theta=1$, since a shortest path between them meets $G$. Applying $Y_1$ adds at most $C\sigma$ to the logarithmic expansion. If the two marginals of the pair measure have densities at most $M$, the integral over pairs satisfying the distance condition is therefore at most $CM\sigma+C_\lambda M A/\theta$ on this slice. Partitioning a backward motion into slices of action $c\sigma$ (apart from the last) bounds the time-slice expansions of these pairs by $C_{\lambda,M,\theta}(1+A)$. For the mixing problem the remaining slice terms are those where the two partners start very close compared with the distances of their labels to the corresponding fixed good set. The argument gives no uniform bound on those internal terms.
+
+## 23 November 2026 — Independent review of *Rectangle rearrangements and the cost of mixing*
+
+The 176-line source with SHA-256 18f05c6367e0153317374047af5e738bd0a94760d560f1f5123516eeb8151928 establishes both bounds in (1) and the equivalence in section 3. The comparison with smooth unrestricted motion remains the missing estimate. [Manuscript](../../proofs/rectangle-rearrangements-and-mixing.tex)
+
+**Seams and matching, lines 49–85.** For an inside endpoint $z$, lift it into the defining open rectangle. Every point at torus distance less than $\ell(z)$ from $z$ has a lift in the Euclidean ball of that radius about the chosen lift of $z$. That ball lies inside the rectangle. Thus an outside partner must be at distance at least $\ell(z)$, also for a rectangle crossing a fundamental seam or occupying a full coordinate period. For two inside endpoints, the same torus isometry $x\mapsto 2c-x$ acts on both. Integrating the boundary logarithm uses $|\{\ell< td_0\}|\le4t|R|$, giving the stated $C Dd_0(1+\log(D/d_0))\le CD^2$. Boundaries have zero mass under each marginal. The initial blue strip removed from the matching has area at most $a/2$, and all retained pairs have original distance at least $a/4$. The inverse turns preserve the marginals' area bounds and sum the positive logarithmic expansions as required.
+
+**Area correction and sparse moves, lines 87–140.** On the $1/N$ grid the perimeter of any grid union is bounded by the total grid edge length $2N$. The minority in each cell is a 1-Lipschitz function of its blue area, so the total reduction from a color error $\delta$ is at most $\delta$. The normalized product of equal opposite-color subareas in each cell has the claimed marginals and distance bound. For the upper estimate, union with a slab or intersect with its complement. The area varies continuously and monotonically with slab width. The change has area exactly the initial area discrepancy, and the BV union or intersection inequality adds at most the slab perimeter two. This leaves room for the other approximations.
+
+The root rearrangement of the cited preparation uses its input slab at any prescribed height, so the adjustment to $H_m$ has the same charge. In a sparse cell write $s=\sqrt{\sum_j s_j^2}=\sqrt{m_Q}$. The parking sites $(\pm3s,\pm3s)$ relative to the center and the child centers $(\pm h_0/4,\pm h_0/4)$ are at least $3s$ from the inner axes. Along the two axial legs all centers stay in the same quadrant with at least that clearance. The moving square's half-width is at most $s/2$, and every axial increment's bounding rectangle stays in the quadrant and the parent. Turning it exchanges the old square with the new position, including when the two overlap. The part of the bounding rectangle outside the old square was background in the ideal pattern. The four paths cannot affect one another's squares. The increments cost $C(s_j^2+h_0s_j)$ per child, and $\sum_j s_j\le2\sqrt{m_Q}$. Errors from finite polygonal approximations keep their area under all later turns. The scale sum and terminal approximation follow from the relative isoperimetric estimate in the preparation. Its smooth rectangle construction can also be applied across a torus seam by working in the lift and extending by zero near the sides. [Preparation source](../../proofs/preparing-a-set-of-finite-perimeter.tex)
+
+**The two implications, lines 142–175.** In the forward direction use $\delta=a/4$. Pairs lost through their blue endpoint lie over $F\setminus E$ and pairs lost through the white endpoint lie over $E\setminus F$. These disjoint area discrepancies give total loss at most $\delta$. The remaining mass is at least $3a/4$, so (3) gives the estimate at small $h$, and larger $h$ has a bounded logarithm. Conversely a large $P_{\delta/4}(F)$ forces a same-cell matching of mass greater than $\delta/4$ at distance $O(1/P_{\delta/4}(F))$, so the local logarithmic assertion controls the perimeter logarithm and the upper bound in (1) controls the rectangle charge. Larger choices of $\delta$ follow by monotonicity from a smaller fixed tolerance. At a globally mixed endpoint the disk kernel gives mass at least $\kappa|F|\ge\kappa\lambda/2$ and both marginal bounds. The proof uses the direction from the local matching estimate to the globally mixed case.
+
+**Exact comparison required of repairs.** For a fixed target rectangle error $\delta$, let $J_{\alpha,\beta}^{\rho}$ denote the allowance integral with transported mass. If the final repair estimate bounds $J_{\alpha+\eta,\beta+\eta}^{\rho_1}$ and $\beta+\eta\le\lambda\delta/4$, then
+
+$$
+(\beta-\alpha)\log(1+P_{\delta/4}^{\rm area}(F))
+\le(\beta-\alpha)\log(1+P_{\beta+\eta}^{\rho_1}(F))
+\le J_{\alpha+\eta,\beta+\eta}^{\rho_1}(F).
+$$
+
+The first inequality uses $\rho_1\ge\lambda$. The second is monotonicity in the allowance. Thus the single-debit lemma gives the missing comparison for histories admitting the stated disjoint repair stages if the surviving error is at most $\eta$ on the relevant budgets and both accumulated terms
+
+$$
+\sum_j\log\frac1{1-\theta_j},
+\qquad
+\sum_j\frac1{\theta_j}\sum_i\ell_{j,i}w_{j,i}
+$$
+
+are $O_{\lambda,\delta}(1+A)$. For example this is true for a number of stages $O(1+A)$, with uniformly bounded $\sum_i\ell_{j,i}w_{j,i}$ per stage and a fixed surviving allowance. Taking a small quota $\theta_j$ on every short stage instead gives a loss of order $\sum_j\sqrt{\sum_i\ell_{j,i}w_{j,i}}$ from this formula, even before accounting for the surviving errors. A compact width-$r$ bend has $\ell_iw_i$ of order $r^2$, comparable to its action. Those contributions cannot simply be summed through arbitrarily many short stages to obtain the comparison.

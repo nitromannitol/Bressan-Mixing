@@ -116,3 +116,39 @@ Indeed, transport a competitor \(\nu\) with the flow. The absolute rate of chang
 In particular the logarithmic **physical** cost follows if \(C_P(D_i(t))\le K L_i(t)\) uniformly, since the material domains are disjoint. This includes convex lifted packets contained in coordinate balls of radius \(1/4\), with arbitrary aspect ratios. For such a convex set of diameter \(D\), its transverse slice length along a diameter is concave and has maximum at most \(2|D_i|/D\). Any interval of projected length \(c_{\lambda,\theta}D\) then carries at most half the retained mass, so \(L_i\ge c'_{\lambda,\theta}D\). The segment proof of Poincaré on a convex set gives \(C_P\le CD\). For unrestricted histories, two large lobes joined by a thin passage can make \(C_P/L_i\) large. The displayed inequality locates the missing estimate at the times and places where the velocity actually expends action.
 
 <!-- work-comp relay 4ecb65735ad496d8850dcff6f4ddd32052c8b805fd948778673018e3dcc9852c -->
+
+## 23 November 2026 — A finite test for preparation below a prescribed action cap
+
+The local compactness proof gives a computable lower-bound modulus under the original compression hypotheses. More precisely, given rational \(B\ge0\), \(0<\lambda\le1\) and \(0<m_0<1/2\), the procedure below terminates with a dyadic scale \(h\). No flow from the band with action at most \(B\) can then have a terminal blue-to-white matching of mass \(m_0\), marginals bounded by area, and gaps at most \(m_0h/8\). The disk–annulus bijection is one such test. I do not have a useful upper bound on the depth at which the procedure terminates.
+
+Subtract the spatial mean translation and use the local action clock. With \(K=1+B\), this gives \(\|\nabla b(t)\|_1\le K\) and \(\|b(t)\|_1\le2K\). At depth \(k\ge1\), use dyadic squares \(Q\) of side \(h=2^{-k}\) and time intervals of length \(\tau=h^5\). Introduce the cell values \(p_{j,Q},q_{j,Q}\) of the two mass densities at the time nodes and a vector \(v_{j,Q}\) on each space-time cell. Impose the exact initial band, nonnegativity and \(\lambda\le p+q\le1/\lambda\). At each time step impose spatial \(L^1\) norm and spatial grid variation at most \(4K\) on the velocity, using sums of absolute component values and the edge length \(h\) in the variation.
+
+Choose an effectively enumerated \(C^1\)-dense family of periodic rational splines with Lipschitz first derivatives and dyadic breakpoints, and a rational upper bound \(N_\phi\ge1+\|\nabla\phi\|_\infty+\operatorname{Lip}(\nabla\phi)\) for each. For the first \(k\) tests and every time node \(j\), require, for \(u=p,q\),
+\[
+\left|\sum_Q(u_{j,Q}-u_{0,Q})\int_Q\phi
+-\tau\sum_{\ell<j,Q}u_{\ell,Q}\,v_{\ell,Q}\cdot\int_Q\nabla\phi\right|
+\le 1000K^2\lambda^{-1}hN_\phi .
+\]
+At the last node require numbers \(0\le w_Q\le p_{j,Q},q_{j,Q}\) with \(\sum_Q h^2w_Q\ge\lambda m_0/2\). This encodes the terminal matching. The first marginal of pairs crossing a grid edge lies in a strip of area at most \(4(m_0h/8)/h=m_0/2\). The remaining pairs have both endpoints in the same cell. Each full color mass there dominates \(\lambda\) times its selected area marginal.
+
+Every actual flow passing the endpoint test gives feasible data. Use its actual density averages at nodes and its space-time velocity averages. Translation by \(he_i\) gives the stated grid variation bound. Replacing \(b(t)\) by its spatial cell averages changes its \(L^1\) norm of the difference by at most \(2hK\). With velocity constant on each cell, replacing \(u(t)\) by its cell average in the flux costs \(ChK\lambda^{-1}\operatorname{Lip}(\nabla\phi)\). To freeze that average at the left node, taper \(\mathbf1_Q\) to zero in an inner strip of width \(h^2\). The continuity equation bounds the change in the cell average over one step by \(\lambda^{-1}(8h+4K\tau/h^4)\). Time averaging the remaining velocity is exact. These errors and the two endpoint quadratures fit the displayed tolerance.
+
+The finite feasibility tests have rational polynomial constraints and bounded variables. Stop at an infeasible depth. If arbitrarily large depths were feasible, the discrete variation bound would give weakly compact velocities in \(L^\infty_tL^2_x\) with spatial BV limits. The residual inequalities give convergence along a subsequence of the density integrals against each fixed test, uniformly at the time nodes, since their increments are bounded by \(C_\phi(|t-s|+h)\). Spatial mollification of the velocities now passes both fluxes to the limit exactly as in the local proof. Extend by stationary endpoint states. Renormalization forces disjoint terminal colors, whereas weak limits of the \(w_Q\) give a common subdensity of mass at least \(\lambda m_0/2\). Thus all sufficiently fine tests are infeasible. Each finite test is decidable over the reals. A bound \(k\le C_{\lambda,m_0}(1+B)\) for the first infeasible depth would give the logarithmic preparation bound and, by the terminal pair construction, the original small-scale conjecture. [Local compactness proof](../../proofs/qualitative-cost.tex) · [Terminal pair construction](../../astra/pair-scales.md)
+
+<!-- work-comp relay 9f2ae9c785aa181553c9e80a5c927b1cf51066a3ffa29a68c132b5817f5212c8 -->
+
+## 23 November 2026 — The preparation logarithm can disappear from the endpoint differential
+
+For each fixed \(r\), each target tolerance \(\delta>0\), and each \(\zeta>0\), the rectangle preparation can be chosen with all three properties
+\[
+|X_T(E_0)\triangle A^-|<\delta,\qquad
+A\le C(1+\log(1/r)),\qquad
+\int_{\mathbb T^2}\log\|DX_T(x)\|_{\mathrm{op}}\,dx<\zeta .
+\]
+The inverse endpoint map has the same differential integral, by incompressibility in dimension two. Thus positive-mass disk–annulus separation at finite distance cannot be inferred from a comparable amount of infinitesimal stretching retained at the endpoint.
+
+To check this, fix the finitely many ideal rectangle operations from the dyadic construction. For a smooth half-turn on a \(D\)-by-\(d\) rectangle, \(D\ge d\), the derivative at its endpoint is exactly \(-I\) on the retained annulus and \(I\) where the Hamiltonian is flat. In the reference square choose the two transitions to have energy widths \(O(e)\) and \(\|F''\|_\infty\le C/e\). Their area is \(O(e)\) by homogeneity of \(H_p\). The polar-coordinate conjugacy in the matching-lower-bound entry gives an endpoint Lipschitz bound \(C(D/d)(1+1/e)\). Consequently the integral of the log operator norm for that stage is at most \(C Dd\,e\log[C(D/d)(1+1/e)]\). For each operation first choose the superellipse to meet its geometric error tolerance, then take \(e\) small enough for both its remaining area error and its share of \(\zeta\). The action bound is uniform in these choices. The chain rule and area preservation sum these log integrals under composition.
+
+Repeating this particular endpoint map periodically also has integrated top Lyapunov exponent at most \(\zeta\), by the same chain rule applied to its iterates. This explains a specific failure of trying to recover the one-preparation logarithm from an asymptotic Lyapunov estimate for its periodic repetition. [Local reference on the asymptotic estimate](../../references/brue-colombo-johansson.pdf)
+
+<!-- work-comp relay 4c4166ae1b688faa75270252b411e520f2fcf4b845cf2972866a843c7ae2b361 -->

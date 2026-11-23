@@ -1,0 +1,124 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,xcolor}
+\usepackage[margin=1.02in]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue!45!black]{hyperref}
+\setlength{\emergencystretch}{1.3em}
+\begin{document}
+\begin{center}
+{\Large\bfseries What rectangle turns can reproduce about a shear}\\[5pt]
+23 November 2026
+\end{center}
+
+Consider the smooth, area-preserving time-one shear on the unit torus
+\[
+       Y(x,y)=(x,y+\tfrac18\sin(2\pi x)).
+\]
+Its stirring action is \(1/2\), the total variation of the shear profile.
+Its image of the horizontal half-band has bounded perimeter. Thus this
+coloring can be reproduced to arbitrarily small area error by rectangle
+half-turns of bounded total charge, by the finite-perimeter construction.
+Here a half-turn of a rectangle with longer side \(D\) costs \(D^2\).
+For the positions of the individual particles one has a different estimate.
+
+\medskip\noindent\textbf{Proposition.}
+Let \(Z\) be a composition of rectangle half-turns of total charge \(B\),
+with any number of free translations of the torus. If for fixed
+\(0<\gamma\le1\) and \(0<e<1/4\) one has
+\[
+     |\{z:d(Zz,Yz)\le e\}|\ge\gamma ,
+\]
+then
+\[
+      \log\log(1/e)\le C_\gamma (1+B)\log(2+B).
+      \tag{1}
+\]
+In particular, approximation
+on any fixed positive area to vanishing positional error requires
+unbounded rectangle charge. This concerns ideal half-turns, each
+acting just on its rectangle and fixing the exterior.
+
+\section*{1. A point can undergo only a few turns on average}
+Moving a translation past a half-turn changes the location of its
+rectangle by a translation. Move all free translations to the end.
+Let \(n(z)\) count the turns that actually contain the current
+position of the particle starting at \(z\). Then
+\[
+                \int n(z)\,dz=\sum_R |R|\le B .              \tag{2}
+\]
+All intermediate maps preserve area. Boundaries and the finitely
+many inverse images of boundaries have zero area. Set
+\(k=\lceil 4(1+B)/\gamma\rceil\). Among the particles approximated
+to error \(e\), those making at most \(k\) turns occupy area at least
+\(3\gamma/4\).
+
+On a particle that meets a given rectangle, its turn acts by the
+global isometry \(z\mapsto 2c-z\), where \(c\) is the rectangle
+center. A composition of these isometries and the final translation
+has the form \(I(z)=\pm z+v\). Uniformly over those isometries and
+over \(a>0\),
+\[
+                    |\{z:d(Yz,I(z))\le a\}|\le C\sqrt a .   \tag{3}
+\]
+For the negative sign, the first coordinates require \(2x\) to lie
+within \(a\) of a fixed circle point, a set of measure at most \(2a\)
+when \(a\le1/2\). For the positive sign, the sine profile must
+belong modulo one to an interval of length \(2a\). Its density on
+\((-1/8,1/8)\) is \(1/(\pi\sqrt{(1/8)^2-u^2})\). Integrating the
+inverse square-root singularities proves (3), also when the circle
+interval splits into two pieces.
+
+\section*{2. Counting the possible compositions across a gap in sizes}
+Fix \(0<t'<t\le1\). At most \(B/t^2\) rectangles in the entire
+sequence have longer side \(>t\). Suppose a particle undergoes at
+most \(k\) turns and none has longer side in \((t',t]\). Delete
+all its turns of size \(\le t'\) from its list of isometries.
+The resulting composition, with the final translation, sends its
+initial point to within \(\sqrt{2}k t'\) of its actual endpoint.
+Indeed each deleted move displaces the actual point by at most
+\(\sqrt{2}t'\). At a retained move apply its global isometry to both
+positions, preserving the discrepancy. This comparison requires no
+membership assertion about the point following the shortened list.
+
+There are at most \((1+B/t^2)^k\) possible shortened lists, by
+padding with the identity. Consequently the particles in question
+that also satisfy \(d(Yz,Zz)\le e\) occupy area at most
+\[
+       C(1+B/t^2)^k\sqrt{e+\sqrt{2}k t'}.                   \tag{4}
+\]
+Choose \(t_0=1\) and, for \(j=0,\ldots,k\), put
+\[
+ t_{j+1}=\min\left\{\frac{t_j}{2},\
+ \frac{1}{1+\sqrt{2}k}
+ \left[\frac{\gamma}{4C(k+1)(1+B/t_j^2)^k}\right]^2\right\},
+                                                               \tag{5}
+\]
+where \(C\ge1\) is the constant in (4).
+There are \(k+1\) disjoint intervals \((t_{j+1},t_j]\).
+Every particle with at most \(k\) turns misses at least one of
+these intervals. If \(e\le t_{k+1}\), (4) and (5) bound the
+successful particles missing any specified interval by
+\(\gamma/(4(k+1))\). Summing gives at most \(\gamma/4\), contrary
+to (2) and the assumed success area. Hence \(e>t_{k+1}\).
+
+To evaluate this bound, write \(v_j=\log(1/t_j)\). Since \(B\le k\),
+\(\log(1+B/t_j^2)\le\log(1+k)+2v_j\). Taking logarithms in (5)
+therefore gives
+\[
+      v_{j+1}\le (4k+1)v_j+C_\gamma k\log(k+2),\qquad v_0=0.
+\]
+Thus \(\log(1+v_{k+1})\le C_\gamma k\log(k+2)\).
+Together with \(e>t_{k+1}\) and the definition of \(k\), this gives (1).
+
+\medskip\noindent
+Bianchini and Zizza approximate incompressible vector fields by
+fields whose time-one maps permute small squares. Their estimate in
+Theorem 5.14 concerns the spatial variation of the generating
+velocity. The rectangle comparison for mixing additionally asks for
+a bound on the sum of squared side lengths of rectangle moves that
+reproduce the colors. The positional estimate above explains why
+asking those moves to reproduce the particles to arbitrarily high
+accuracy would lose that bound even for one smooth shear.
+\href{https://arxiv.org/pdf/2110.03581}{Bianchini and Zizza,
+\emph{Properties of mixing BV vector fields}, section 5.4.}
+\end{document}
