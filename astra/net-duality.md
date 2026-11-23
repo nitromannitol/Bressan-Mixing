@@ -42,3 +42,13 @@ The script uses \(e=0.1/n\). The values below are attained gains. For \(n=4,6\) 
 | 48 | 1.088843 | 1.088843 |
 
 For sizes \(4,6\) run `/usr/bin/python3 astra/net_assignment.py 4 6 --exhaustive`. For the other rows use `/usr/bin/python3 astra/net_assignment.py 8 16 24 32 48 --rounds 5` with the default seed. The small grids give no upper bound for arbitrary smooth unit-action maps.
+
+## Scale-free costs and the amount of active material
+
+The unregularized all-plans cost in Carbon's 04:02 question is exactly \(\sup_{e>0}L_e(F)\), by monotone convergence of the positive part of the log gain as \(e\downarrow0\) (zero on the diagonal). For smooth \(F\) it therefore has the same two-ended dual certificate proved above. The question is whether the integral of the certificate on a whole unit-action slice stays bounded.
+
+There is a useful localized finite-composition bound. Let stages \(F_i\) have periodic displacement variation \(A_i=|D(F_i-\mathrm{id})|(\mathbb T^2)\) and agree with a single translation off a set of area \(a_i\). Different translations may be used at different stages. Assume all intermediate transported plan marginals are at most \(M\) times area. Let \(A=\sum A_i\) and \(V=\sum a_i\). Then the integrated net positive log ratio is at most
+\[
+ C M V\,[\log(1+A/V)+(A/V)\log(1+V/A)].                                 \tag{3}
+\]
+For each stage restrict the plan to pairs that gain: one endpoint must be in its exceptional region, so this plan has mass \(\le2Ma_i\). The BV pointwise difference estimate bounds its gain by the sum of \(\log(1+C\mathcal M|D(F_i-\mathrm{id})|)\) at its two endpoints. Layer cake integrates \(\min(2Ma_i,CMA_i/t)dt/(1+t)\) for each endpoint. Sum and apply concavity of \(\Psi(z)=\log(1+z)+z\log(1+1/z)\) with the weights \(a_i/V\). The same proof uses the smaller mass of actually gaining pairs divided by \(M\) in place of \(2a_i\) if it is known. At \(V\lesssim A\) the bound is linear in \(A\), with no dependence on the number of stages. It also gives a uniform bound for arbitrary compositions of stages with \(A\lesssim1\) and bounded total active area, allowing the same material to reappear. Neither \(V\) nor the true endpoint displacement variations of arbitrary time slices are bounded by the original action in general.

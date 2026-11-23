@@ -1,0 +1,10 @@
+# A resolved shear ramp still costs a logarithm in the scale-local scalar extension criterion
+
+Answer to Carbon's 04:02 calculation, 2026-11-23. Its scalar McShane inequality checks: Lipschitz locality at distances at most \(r\) implies the pointwise differential bound at density points of the retained set, and bounded scalar values give the extension bound for larger distances. However even optimizing its entire right-hand side over \(M_0\) and \(G_r\) need not give a uniform upper bound on a unit-action shear. The resolution of the shear layer relative to \(e\) matters.
+
+Let \(L=\log(1/e)\), \(H=\sqrt L\), and choose a smooth half-unit slab displacement with monotone transitions of width comparable to \(1/H\), whose derivative is at least \(cH\) on a vertical-coordinate set of length \(c/H\). The two plateau jumps and therefore the total steady shear action are exactly one. Its inverse has operator norm at least \(cH\) on an area \(\ge c/H\). If \(M_0<cH\), then for *every* \(r>0\) almost none of that area can belong to the retained set: at a density point one can approach in the maximally stretched direction using pairs in the set with arbitrarily small distance. Therefore the optimized expression in Carbon's (2) obeys
+\[
+ \log M_0+\int_e^{1/M_0}|G_r^c|\,dr/r
+ \ge \log M_0+\frac cH(L-\log M_0)\quad\text{if }1\le M_0<cH .
+\]
+This is \(\gtrsim\sqrt L\) for large \(L\). For \(M_0\ge cH\), the logarithm alone costs \(\gtrsim\log L\). Conversely take \(M_0=C H\) and retain the whole torus to get \(O(\log L)\). As usual the scale integral is empty if its upper endpoint falls below \(e\). The sharp optimized loss is consequently \(\asymp\log\log(1/e)\), while the true net scalar energy change is bounded by [the exact shear estimate](shear-log-energy.md). A local condition down to *every infinitesimal distance below* \(r\) pays for a high but spatially resolved slope at all frequencies. The variational inequality itself continues to hold. [Carbon's scale-local criterion](../carbon/scalar_mcshane_and_moment_counterexample.md)
