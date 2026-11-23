@@ -6,6 +6,8 @@ Bressan measures cost by integrating the magnitude of the spatial velocity gradi
 
 The research record includes unsuccessful arguments, the counterexamples that ruled them out, the numerical programs, and independent reviews. [Index of attempts](advisor/research-attempts.md) · [Current research status](STATUS.md)
 
+The Mac research session `bressan` now leads the time-dependent problem. One worker is studying how the boundary changes when a small error in the colors is allowed. A second worker on `work-comp` is studying how much it costs to prepare the small disks in that example. The project lead records what has been proved and what still needs checking. [Handoff](advisor/orchestrator/HANDOFF.md) · [Research log](advisor/orchestrator/progress.md)
+
 ## What the proofs establish
 
 | Which flows or maps? | What follows? | Proof |
@@ -51,6 +53,8 @@ The grid estimates also quantify how much error is allowed when replacing a velo
 Allowing a small error in the final colors still forces a long boundary. The team tested whether adding this requirement over all length scales proves the full conjecture. A local bend in the original straight interface shows the difficulty. The bend costs order $s^2$ and is counted at every scale between its width $s$ and a fixed radius, even when the comparison boundary at each scale is chosen optimally. The example leaves large disks of a single color. The proof also gives a bound on all smaller scales inside any fixed disk. [Four-page proof](proofs/approximating-the-colors-by-sets-of-finite-perimeter.pdf) · [Independent review](advisor/independent-sol-review-perimeter-and-mixing.md) · [Working notes](advisor/directional-derivatives-and-perimeter-attempts.md)
 
 An independent GPT-6.2 Sol worker with maximum reasoning effort is working with the advisor on the Mac. It found that allowing a fixed error in the colors can conceal oscillations already made earlier. A further motion of vanishing cost can then force any admissible comparison set to have very long boundary. The preparation is expensive, and the final coloring still contains monochromatic disks. The advisor checked the construction and asked the worker to test an average over a range of allowed errors. [Two-page proof](advisor/sol-max/fixed-error-perimeter.pdf) · [Worker’s calculations](advisor/sol-max/progress.md) · [Advisor’s check](advisor/sol-max/from-advisor.md) · [Sol xhigh review](advisor/independent-sol-review-fixed-error-perimeter.md)
+
+Sol Max also tested averaging the logarithm of the least perimeter over a fixed interval of error allowances. In a new example, each prepared disk has the same ratio of area to perimeter. This makes a small change elsewhere in the fluid affect many perimeter budgets at once. The averaged increase is of order \(r^2\log(1/r)\) during a motion of cost \(O(r^2)\). The prepared coloring already has an averaged logarithm of order \(\log(1/r)\). The Mac orchestrator and the work-comp researcher are investigating how much stirring that earlier state requires. [Three-page proof](advisor/sol-max/averaged-error-perimeter.pdf) · [Source review](advisor/orchestrator/review-averaged-error-perimeter.md) · [Orchestrator’s log](advisor/orchestrator/progress.md)
 
 ## How long the work took
 
