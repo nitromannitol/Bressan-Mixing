@@ -8,6 +8,8 @@ building directly on advisor/shear_assignment.py!
 
 import os
 import sys
+
+sys.dont_write_bytecode = True
 from math import asinh
 import numpy as np
 
