@@ -1,6 +1,6 @@
 # Bressan mixing research status
 
-Snapshot from Suna on 2026-11-23 12:50 EST.
+Snapshot from Suna on 2026-11-23 13:22 EST.
 
 **Worker status on 23 November 2026 at 09:52 EST.** At Ahmed’s request the advisor stopped GPT-6.2 Sol XHigh and Gemini Carbon High on Suna. Sol’s saved research goal is paused. Both worker processes and tmux sessions exited.
 
@@ -13,6 +13,8 @@ The project studies the finite-time planar estimate with fixed mixing fraction a
 **Moving circular vortices.** A five-page proof gives the logarithmic bound for flows that switch arbitrarily often between circular vortices and shears. The angular speeds may change within a fixed number of factor-of-two ranges of radii. A second result allows every radius when the share of variation below radius $s$ is bounded by a fixed positive power of $s$ times a fixed constant. Both estimates control the sum of the individual field costs. This equals Bressan’s cost when one field acts at a time or their supports are disjoint. An independent Sol xhigh referee checked the final version. [Proof](proofs/mixing-by-moving-vortices.pdf) · [Final review](advisor/independent-sol-review-moving-vortices.md)
 
 **The full time-dependent problem on a triangular grid.** Every smooth velocity in Bressan’s problem can be approximated on triangular grids at comparable cost. A lower bound independent of grid spacing would prove the conjecture. The new estimate controls distances up to one grid spacing. Controlling particles farther apart remains open. A separate example shows that reproducing the final particle positions of a smooth elliptic vortex with circular vortices and straight shears can cost an unbounded multiple of the original cost. Both four-page manuscripts passed independent Sol xhigh review. [Grid proof](proofs/triangular-grid-reduction.pdf) · [Elliptic vortex](proofs/elliptic-vortex-approximation.pdf) · [Signed review](advisor/independent-sol-review-triangular-grid-and-ellipse.md)
+
+**Following the motion of the colors.** A three-page example shows that all fixed selections of nearby opposite-color partners can accumulate large decreases in average log distance while the two halves stay exactly in place. Another three-page proof gives the least cost of a prescribed motion of the blue region and the total density, and a local estimate using boundary arcs. Both passed independent Sol xhigh review. Deriving the logarithmic lower bound from the final disk fractions remains open. [Pair example](proofs/distances-between-opposite-colors.pdf) · [Boundary formula](proofs/cost-of-moving-a-color-boundary.pdf) · [Signed review](advisor/independent-sol-review-color-boundaries.md) · [Index of successful and unsuccessful attempts](advisor/research-attempts.md)
 
 **Further arguments.** The analytic notes contain steady-flow bounds with additional hypotheses, including an omitted velocity direction or a controlled determinant term. The sharp stretching calculation covers two-valued parallel shear profiles. The suggested sharp extension to arbitrary profiles uses Jensen’s inequality in the wrong direction. [Proof for restricted velocity directions](proofs/steady-directions.pdf) · [Estimate with a determinant term](astra/steady-defects.md) · [Proof for a shear with two displacements](proofs/two-valued-shears.pdf) · [Jensen check](astra/boundary-detour-audit.md)
 

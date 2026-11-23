@@ -1,0 +1,80 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[left=1in,right=1in,top=.82in,bottom=.82in]{geometry}
+\usepackage{xcolor}
+\definecolor{linkblue}{HTML}{174C78}
+\usepackage[colorlinks=true,urlcolor=linkblue,linkcolor=linkblue]{hyperref}
+\setlength{\parskip}{3pt plus .5pt}
+\setlength{\emergencystretch}{2em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\newcommand{\T}{\mathbb T}
+\newcommand{\dd}{\,d}
+\hypersetup{pdftitle={Distances between opposite colors in Bressan's mixing problem},pdfauthor={Bressan Mixing Project},pdflang={en-US}}
+\begin{document}
+{\noindent\LARGE\bfseries Distances between opposite colors in Bressan's mixing problem\par}
+\medskip
+
+\noindent Color the two horizontal halves of the unit flat torus blue and white. If both colors occupy a fixed fraction of every disk of radius \(\varepsilon\) at time one, we can match a positive amount of blue material to nearby white material. One possible proof of Bressan's conjecture would follow these pairs and charge every decrease in their average log distance to the stirring. We show that every such choice of pairs can accumulate arbitrarily large decreases per unit cost while the two color regions are still exactly their original halves.
+
+\section*{1. The estimate that fails}
+
+Write \(d\) for torus distance, \(X_t\) for the flow of a smooth divergence-free velocity \(b_t\), and \(B=\int_0^1\int_{\T^2}|\nabla b_t|\) for its cost. Write \(Y_t=X_t\circ X_1^{-1}\), so \(Y_t p\) is the position at time \(t\) of the particle that finishes at \(p\). Let \(\pi\) be a measure on pairs of final positions \((p,q)\), with \(p\) blue, \(q\) white and \(d(p,q)\le\varepsilon\). Define
+\[
+ \Phi_\pi(t)=\int\log\!\left(\varepsilon+d(Y_t p,Y_t q)\right)\dd\pi(p,q).
+\]
+For a real function on an interval, its downward variation is the supremum over time partitions of the sum of the positive decreases between consecutive times. We take the average over the pairs \emph{before} measuring the decreases.
+
+\medskip\noindent\textbf{Theorem.}
+Fix \(M,m_0>0\). For all sufficiently large integers \(k\) set \(\varepsilon=2^{-k}\). There is a smooth area-preserving flow as follows. At time one each \(\varepsilon\)-disk contains at least one quarter of each color. There is an initial interval throughout which both color regions stay equal to their original halves. On that interval, simultaneously for every such \(\pi\) of mass \(m\ge m_0\) whose two marginals are bounded by \(M\) times area, the downward variation of \(\Phi_\pi\) is at least
+\[
+                         c\,m B\log(1/\varepsilon).
+\]
+Here \(c>0\) is numerical and \(B\) includes the cost of the \emph{whole} motion. Every particle returns to its initial position at the end of the initial interval.
+
+For instance, take \(p\) in the final image of the blue strip of original heights \(1/8\) to \(3/8\), and \(q\) white in its \(\varepsilon\)-disk. Give these pairs product area divided by the disk area. Their mass is at least \(1/16\), both marginals are bounded by area, and they start at least \(1/8\) apart. The conclusion also holds after any selection retaining a fixed positive mass. The endpoint drop of \(\Phi_\pi\) over the initial interval is zero.
+
+\section*{2. Interlacing horizontal rows}
+
+Take \(L=1/\varepsilon\) and a square grid of side \(h=\varepsilon/256\). Use heights \(s\in(0,1/2)\) for blue points and \(-u\), \(u\in(0,1/2)\), for white points. In each half, row \(k\) consists of heights at distance between \(kh\) and \((k+1)h\) from the line at zero. For the final configuration use heights in \([0,1)\). In each column move blue row \(k\) to final row \(2k\) and white row \(k\) to final row \(2k+1\).
+
+We use a smooth area-preserving motion \(P\) that achieves these assignments outside a set of initial area at most \(\alpha=\varepsilon^4\). Here and below whole columns are preserved. To realize a finite permutation, factor it into exchanges of adjacent squares in its column. In a two-square rectangle take concentric scaled copies of a smooth centrally symmetric rounded rectangle that fills all but an arbitrarily small fraction. If \(q\) is its gauge, the Hamiltonian \(q^2\) gives the same period on each scaled boundary by homogeneity. Central symmetry sends each point to its negative at half the period. Make the Hamiltonian constant near the center and outside a slightly smaller copy of the rounded rectangle, without changing it on the intervening annulus. The resulting smooth motion exchanges the two rows there and is the identity outside the two squares. One can take a rescaled unit ball of \(x^{2k}+y^{2k}\) for the rounded rectangle, with \(k\) large. For a finite composition, the area of inputs that ever miss an intended exchange is at most the sum of the individual errors, by area preservation. Choose these errors to total at most \(\alpha\). Smooth time reparametrization makes every motion stationary to all orders at its endpoints.
+
+The final blue set for \(P\) thus differs from the union of the even horizontal stripes on area at most \(\alpha\). In each vertical slice of a disk, the length in even stripes differs from half the slice length by at most \(2h\), by periodicity. The discrepancy in the area of either color in a disk of radius \(\varepsilon\) is at most \(4h\varepsilon+\alpha<\pi\varepsilon^2/4\) for small \(\varepsilon\).
+
+\section*{3. Motions inside the two halves}
+
+Before applying \(P\), perform the following motions for \(j=0,\ldots,L-1\). Within each half and each column, shift row index \(k\) cyclically by \(-j\varepsilon/(2h)\), an integer, modulo the number of rows in the half. Realize the permutation by a smooth map \(R_j\) as above with exceptional input area at most \(\alpha\). All exchange rectangles now lie within one color.
+
+Next slide each horizontal line to the right by \(g(y)\), where \(g\) is smooth and periodic, zero on the white half, and equals \(y\) on \(2\varepsilon\le y\le 1/8\). On the same lines perform horizontal displacements \(H f(y)\), with \(f\) smooth, between zero and one, supported in the blue interval \((0,1/4)\), and one on \([2\varepsilon,1/8]\). Choose \(f\) with a single rise and fall, so \(\int|f'|=2\).
+
+One block consists of smooth excursions of \(H\) from zero to \(\varepsilon\) and back, with total variation \(1/2\). There are \(1/(4\varepsilon)\) excursions. Since the velocity is \(H' f(y)\) in the horizontal direction, the block has cost one and its final map is the identity. Repeat the block \(N\) times, undo the slide \(g\), and undo \(R_j\) by running its motion backwards. After the last \(j\), apply \(P\). Each of the preceding operations preserves the halves throughout. All the operations outside the repeated blocks have some finite total cost \(K_\varepsilon\), independent of \(N\). Choose \(N\) so that \(NL\ge K_\varepsilon\). The full cost satisfies \(NL\le B\le 2NL\). Concatenation on \([0,1]\) by smooth time changes preserves each cost.
+
+\section*{4. What the same pair sees at different heights}
+
+Write \(w_j=\{p_2-j\varepsilon\}\) and \(w'_j=\{q_2-j\varepsilon\}\), with fractional parts in \([0,1)\). Exclude from the original labels the exceptional inputs of \(P\) and all \(R_j\). Every motion preceding \(P\) returns the particles exactly, so the original labels of \(p,q\) are \(P^{-1}p,P^{-1}q\). A pair with either label excluded has total \(\pi\)-mass at most \(2M(L+1)\alpha\).
+
+Consider one remaining pair. After \(R_j\) write the heights as \(s_j,-u_j\). Correct row assignments give
+\[
+                 |2s_j-w_j|\le2h,\qquad |2u_j-w'_j|\le2h.
+\]
+Indeed \(p_2\) belonged to its even destination row and shifting a pair of final rows by \(j\varepsilon\) implements exactly the cyclic shift of one row index in a half. The odd destination row gives the same inequality for \(q\). Column preservation of \(P\) and \(R_j\) gives a signed lift of the horizontal blue-minus-white separation after \(R_j\) with absolute value at most \(\varepsilon+2h\): each of these two points is in the original column of its own final position.
+
+Vary \(H\) in a block between 0 and \(\varepsilon\). If \(32\varepsilon\le w_j\le1/8\), then \(|w_j-w'_j|\le\varepsilon\) in ordinary coordinates. Here \(g(s_j)=s_j,\ f(s_j)=1\), and the white particle is stationary. The horizontal blue-minus-white gap is \(s_j+H\) up to error \(\varepsilon+2h\). The vertical gap is \(s_j+u_j\). Both are between fixed positive multiples of \(w_j\) and both lie below \(1/2\). In the ordinary Euclidean distance formula the derivative of \(\log(\varepsilon+d)\) with respect to \(H\) is the horizontal gap divided by \(d(\varepsilon+d)\). It is at least \(c/w_j\).
+
+Near the seam, when \(w_j<32\varepsilon\) or \(w_j>1-32\varepsilon\), use the lower bound \(-1/\varepsilon\) on any difference quotient. Indeed a change in \(H\) changes the relative horizontal displacement by at most that change. For the remaining \(1/8<w_j\le1-32\varepsilon\) we again have \(|w_j-w'_j|\le\varepsilon\). Either \(f(s_j)=0\), or \(s_j<1/4\) and the vertical torus distance is at least \(1/16\) for small \(\varepsilon\). In either case the quotient is bounded below by \(-16\). These Lipschitz estimates hold at the torus cut locus as well. For an excluded pair use \(-1/\varepsilon\) at every \(j\).
+
+Let \(\ell_j(p,q)\) denote the indicated lower bound at \(j\). The numbers \(w_j\) sample one point in every interval of length \(\varepsilon\) in the partition of \([0,1)\), possibly at endpoints. Thus only a bounded number use the seam estimate. Summing \(1/w_j\) from \(32\varepsilon\) to \(1/8\) gives at least \(L(\log(1/\varepsilon)-C)\) by comparison with the harmonic sum. For a good pair, \(\sum_j\ell_j\ge cL\log(1/\varepsilon)-CL\). For an excluded pair the sum is \(-L/\varepsilon\). Using the bound on their mass, \(\alpha=\varepsilon^4\), and \(m\le M\) gives
+\[
+             \sum_{j=0}^{L-1}\int\ell_j\dd\pi
+                \ \ge\ c\,m L\log(1/\varepsilon)-CM L .
+\]
+
+The estimate for each pair is an increment inequality between any \(0\le H_1<H_2\le\varepsilon\). Integrating against \(\pi\) gives the same inequality for \(\Phi_\pi(H_2)-\Phi_\pi(H_1)\) with slope at least \(\int\ell_j\dd\pi\). Over the returning halves of the excursions, \(H\) travels downward by \(1/4\) per block. The positive decreases of \(\Phi_\pi\) there sum to at least \(\tfrac14\int\ell_j\dd\pi\), also when this lower bound is negative. Add over \(N\) blocks and all \(j\). For sufficiently small \(\varepsilon\) depending only on \(m_0/M\), the logarithmic term absorbs \(CM L\). Since \(B\le2NL\), this proves the theorem.
+
+\medskip\noindent\textbf{Relation to the conjecture.}
+The cost of the final row permutation is allowed to depend on \(\varepsilon\). The theorem rules out bounding all decreases of the averaged distance by the full stirring cost, even if one chooses the partners after seeing the whole motion. A proof that estimates the net decrease can still exploit the exact cancellation during a return. See \href{https://arxiv.org/abs/math/0302228}{A.~Bressan, \emph{A lemma and a conjecture on the cost of rearrangements}}, and the project's \href{https://github.com/nitromannitol/Bressan-Mixing/blob/b39bd497ca14781bd0546f009a414aa399b00161/proofs/triangular-grid-reduction.pdf}{triangular-grid proof}.
+\end{document}

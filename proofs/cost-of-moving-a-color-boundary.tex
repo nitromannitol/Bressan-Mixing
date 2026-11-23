@@ -1,0 +1,105 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[left=.93in,right=.93in,top=.83in,bottom=.83in]{geometry}
+\usepackage{xcolor}
+\definecolor{linkblue}{HTML}{174C78}
+\usepackage[colorlinks=true,urlcolor=linkblue,linkcolor=linkblue]{hyperref}
+\setlength{\parskip}{2pt plus .5pt}
+\setlength{\emergencystretch}{2em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\newcommand{\T}{\mathbb T^2}
+\newcommand{\dd}{\,d}
+\hypersetup{pdftitle={The cost of moving a color boundary},pdfauthor={Bressan Mixing Project},pdflang={en-US}}
+\begin{document}
+{\noindent\LARGE\bfseries The cost of moving a color boundary\par}
+\medskip
+
+\noindent In Bressan's mixing problem the final test observes the colors. Particles of the same color may pass one another without affecting it. We give an exact formula for the least stirring cost of a prescribed motion of the blue region and the total mass density. In the incompressible case the only data are the two moving boundary curves. We also give a local lower bound using the mass swept by arcs whose endpoints lie in a square. It applies even when the arcs extend far outside the square.
+
+\section*{1. Prescribing the motion}
+
+The domain is the unit flat torus. Start with its lower half \(E_0\) blue and the rest white. Prescribe a smooth motion of the band \(E_t\), \(0\le t\le1\), by a smooth isotopy of its two disjoint embedded boundary curves from the original horizontal circles, with the blue side specified. Prescribe a smooth total mass density \(\rho\), initially one. Assume
+\[
+ \lambda\le\rho\le1/\lambda,\qquad
+ \int_{\T}\rho=1,\qquad \int_{E_t}\rho=\tfrac12
+\]
+at every time, for a fixed \(0<\lambda\le1\). Let \(V\) denote the signed outward normal speed of the moving boundary, \(n\) its outward unit normal, and \(\tau=Jn\), where \(J(x_1,x_2)=(-x_2,x_1)\). The cost of a smooth velocity \(b\) is the space-time integral of the Frobenius norm of \(\nabla b\).
+
+At each time, solve the periodic Poisson equation with zero mean to form
+\[
+                   a=-\nabla\Delta^{-1}\partial_t\rho .
+\]
+Let \(D(t)\) be the infimum of
+\begin{equation}
+ \int_{\T}\left|\nabla\!\left(\frac{a+c+J\nabla\psi}{\rho}\right)\right|\dd x
+ \label{cost}
+\end{equation}
+over constant vectors \(c\) and smooth periodic scalar functions \(\psi\) subject on both curves to
+\begin{equation}
+             \partial_\tau\psi=(a+c)\cdot n-\rho V .
+ \label{trace}
+\end{equation}
+The tangential derivative on each curve prescribes the values of \(\psi\) there up to an additive constant. The two constants may be chosen independently.
+
+\medskip\noindent\textbf{Theorem.}
+The infimum of the costs of all smooth velocities realizing the prescribed color region and density at every time is exactly \(\int_0^1 D(t)\dd t\). Every history specified above has such a velocity. Thus Bressan's conjecture is equivalent to the assertion that this integral is at least \(c_{\kappa,\lambda}\log(1/\varepsilon)\) whenever every disk of radius \(\varepsilon<1/4\) at the final time contains area fraction at least \(\kappa\) of each color. When \(\rho=1\), \(a=0\) and the integrand in \eqref{cost} reduces to \(|D^2\psi|\).
+
+\section*{2. Why the infimum is exact}
+
+For any realizing velocity the mass current \(j=\rho b\) satisfies \(\operatorname{div}j=-\partial_t\rho=\operatorname{div}a\), and \(j\cdot n=\rho V\) at the boundary. Every smooth periodic divergence-free field is a constant plus a perpendicular gradient. Indeed subtract its spatial mean. The one-form giving a stream function is closed by the divergence equation and its two periods vanish, since each coordinate flux across a straight period is independent of the parallel slice and its average is zero. Thus \(j=a+c+J\nabla\psi\). Since \(J\nabla\psi\cdot n=-\partial_\tau\psi\), the boundary equation is \eqref{trace}.
+
+Conversely the compatibility condition for \eqref{trace} on each circle is that the right side integrate to zero. Its sum over the two circles is zero by the divergence theorem and differentiation of \(\int_{E_t}\rho=1/2\). Each oriented boundary curve lifts to a path of net displacement \((1,0)\) or \((-1,0)\). Since \(n=-J\tau\), the two integrals of \(n\) along the curves are \((0,1)\) and \((0,-1)\). Choose the vertical component of \(c(t)\) to impose the first flux condition. The second follows, and we may take the horizontal component to be zero. These choices are smooth in time. Integrating \eqref{trace} along a smooth parametrization gives a smooth periodic trace on each curve. Extend the traces smoothly in disjoint tubular neighborhoods by keeping them constant in the normal coordinate near the curve, then use smooth cutoffs. Smooth collars may be chosen for this compact smooth isotopy, or obtained locally in time and joined by a partition of unity.
+
+This constructs a smooth reference velocity \(b\). Its flow \(X_t\) transports the density, since the continuity equation gives \(\rho(t,X_t)\det DX_t=1\). It also moves the prescribed boundary. In a smooth boundary parametrization the discrepancy between \(b\) and the prescribed point velocity is tangent. Solving the scalar equation for a change of curve parameter therefore moves its points with \(b\). The specified blue side follows by continuity from time zero. Conversely the density bounds are precisely the original area bounds for a smooth flow, by the Jacobian formula.
+
+To justify optimizing separately at every time, keep this one reference flow \(X_t\). The difference of any two admissible velocities at time \(t\) is \((DX_t\,k)\circ X_t^{-1}\), with \(k\) a smooth divergence-free field tangent to the two original horizontal circles. To see this, the difference \(w\) satisfies \(\operatorname{div}(\rho w)=0\) and is tangent to the present boundary. With \(k=(DX_t)^{-1}(w\circ X_t)\), change variables in \(\int\rho w\cdot\nabla\phi\) to obtain \(\int k\cdot\nabla(\phi\circ X_t)\). Tangency transfers under \(DX_t\), and both arguments are reversible.
+
+Take a countable \(C^1\)-dense subset of these smooth \(k\)'s, including zero. Such a subset exists because the space of \(C^1\) fields on the torus is separable. For each \(k_i\) the cost at time \(t\) of \(b+(DX_t\,k_i)\circ X_t^{-1}\) is continuous in \(t\). The minima \(m_N(t)\) over the first \(N\) costs decrease to \(D(t)\) by density and continuity in \(k\). They are bounded above by the reference cost if zero is listed first. For fixed \(\delta>0\), the times when cost \(i\) is less than \(m_N+\delta\) give a finite open cover. Use a smooth partition of unity in time on this cover to combine the \(k_i\). The resulting smooth velocity has cost at most \(m_N+\delta\) at each time by convexity, and satisfies the same continuity and boundary equations. Dominated convergence and then \(\delta\downarrow0\) prove the upper bound on the infimum. The reverse inequality follows directly from \eqref{cost}.
+
+\section*{3. A lower bound from boundary arcs}
+
+First suppose the fluid is incompressible. Let \(Q\) be a square of side at most \(1/4\) in a lift of the torus. Orient an arc \(\gamma\) of the lifted boundary from \(u\) to \(v\), both in \(Q\). Use the right-hand unit normal to the arc, and take the normal speed \(V_\gamma\) in that direction. There is a single vector \(c_Q\) for the square such that every such arc satisfies
+\begin{equation}
+ \left|\int_\gamma V_\gamma\dd\ell-c_Q\cdot[-J(v-u)]\right|
+               \le C\int_Q|\nabla b| .
+ \label{incomp}
+\end{equation}
+In particular, for two arcs whose endpoint displacements agree, the difference of the signed areas swept per unit time is at most \(2C\int_Q|\nabla b|\). The lengths of the arcs do not enter the bound. Estimates in squares with disjoint interiors on the torus can be added.
+
+Here is the version for an arbitrary allowed density. For a trial constant velocity \(c\), form the periodic field
+\[
+          a_c=-\nabla\Delta^{-1}(\partial_t\rho+c\cdot\nabla\rho).
+\]
+For \(z\) in \(Q\) let \(\sigma_z\) run from \(u\) to \(z\) to \(v\) along two straight segments. In each line integral use the right-hand normal in the direction of travel. Form the number
+\[
+ \begin{split}
+ Z_c(\gamma,Q)={}&
+ \int_\gamma [\,\rho(V_\gamma-c\cdot n)-a_c\cdot n\,]\dd\ell\\
+ &+\frac1{|Q|}\int_Q\int_{\sigma_z} a_c\cdot n\dd\ell\dd z .
+ \end{split}
+\]
+It is determined by the moving color, the density and \(c\). For every finite family of squares as above with disjoint interiors on the torus, at each time,
+\begin{equation}
+ \sum_Q\inf_{c\in\mathbb R^2}\ \sup_\gamma |Z_c(\gamma,Q)|
+           \le {C\over\lambda}\int_{\T}|\nabla b| .
+ \label{local}
+\end{equation}
+Take the supremum to be zero if there are no such arcs. In the case \(\rho=1\), \(a_c=0\) and this estimate gives \eqref{incomp} with the common vector identified below.
+
+To prove it, choose \(c=c_Q\), the average of \(b\) on \(Q\), and put \(j=\rho(b-c)\). Then \(\operatorname{div}(j-a_c)=0\). In a plane lift its flux through an arc depends only on the two lifted endpoints, by existence of a stream function. Since the actual velocity has the prescribed normal speed, \(Z_c\) equals the average over \(z\) of the flux of \(j\) through \(\sigma_z\). This also explains why a long detour of the arc does not enter the estimate.
+
+The averaged absolute line integral along \([u,z]\) is bounded by \(C\int_Q |j(x)|/|x-u|\dd x\). Indeed put \(x=u+t(z-u)\), \(0<t<1\), in the segment integral. The area Jacobian gives \(t^{-2}\) and its length factor is \(|x-u|/t\). Only \(t\ge |x-u|/\operatorname{diam}Q\) occurs. Integrating \(t^{-3}|x-u|/|Q|\) gives the stated kernel. The segment ending at \(v\) has the same bound with \(v\) in place of \(u\).
+
+For completeness the endpoint estimate in a square is
+\[
+          \int_Q\frac{|b(x)-c_Q|}{|x-u|}\dd x\le C\int_Q|\nabla b| .
+\]
+The divergence of \((x-u)/|x-u|\) in the plane is \(1/|x-u|\). Integrating by parts against \(|b-c_Q|\) bounds the left side by \(\int_Q|\nabla b|+\int_{\partial Q}|b-c_Q|\). This follows also for \(u\) on the boundary by deleting a disk of radius tending to zero and smoothing the absolute value. For the trace bound apply the divergence theorem to \(|b-c_Q|(x-x_Q)\), with \(x_Q\) the center. On every side the outward component of \(x-x_Q\) is half the side length; the usual Poincaré inequality on a square bounds the resulting mean-deviation term by \(C\int_Q|\nabla b|\). Since \(\rho\le1/\lambda\), both segment bounds now give \eqref{local}.
+
+\medskip\noindent\textbf{Remaining problem.}
+The endpoint disk condition is known, but a lower bound of logarithmic order for the integrated boundary cost in section 1 is still missing. The local estimate gives explicit quantities to test against this condition. It assigns zero to stationary colors of constant density by taking \(c=0\). Bressan's statement is Conjecture~1 of \href{https://arxiv.org/abs/math/0302228}{\emph{A lemma and a conjecture on the cost of rearrangements}}.
+\end{document}

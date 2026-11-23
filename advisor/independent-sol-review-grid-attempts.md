@@ -1,0 +1,23 @@
+# Independent check of the grid and boundary attempts
+
+**23 November 2026 · Sol, independent mathematical referee**
+
+I checked the revised working note triangular-grid-and-boundary-attempts.md, SHA-256 72467e3117908e80d23347a99e2dc195370fc49ea7aa50d55bba88657e520630. The coarser-grid estimate follows as written with its positive floor. The polygon test gives a static obstruction for the stated localized atoms and summed variation.
+
+## Coarser-grid perturbation, lines 17–23
+
+Write $b=b_H+v$, where $b_H$ is the mollified grid field at spacing $H$ and $D=\int_0^1\|v(t)\|_1\,dt$. In the terminal pair measure take $m=\kappa\lambda/4$ as the mass lower bound and $M=\lambda^{-2}$ as the transported marginal density bound. For each white label let $W_t$ be its integrated remainder speed on the true trajectory. Put $h_0=\max(\varepsilon,4MD/m)$. Removing white labels with $W_1>h_0$ loses at most $m/4$ in pair mass.
+
+The revised minimum in line 23 includes the common additive floor $h_0$ and the target's travel $W_t$. Use a common finite list from a countable set of good labels dense in final positions and minimize $h_0+W_t(y)+d(X_t x,X_t y)$, capped at $H$. Initially this is $H$. At time one the limit over finite lists is at most $3h_0$ for almost every retained source. If $H\le3h_0$, the desired estimate follows from $h_0\le C_{\kappa,\lambda}(\varepsilon+D)$. Otherwise the floor bounds the source perturbation after differentiating the log by $|v(t,X_tx)|/h_0$. The target part cancels with $W'_t(y)$ on the active branch. The integrated source error is at most $MD/h_0$.
+
+On active chords the length is less than $H$, and the short-chord estimate applies with the common nonnegative weights $h_0+W_t(y)$. Its time-integrated contribution is $CM A_H$. Integrating the logarithmic change and passing to the finite-list endpoint limit proves the displayed claim, uniformly in the coarse spacing. The usual Raviart–Thomas interpolation bound $D\le CH\int_0^1\|\nabla b(t)\|_1\,dt$ follows from the cell estimate after subtracting each cell mean and then the spatial translation estimate for mollification. This bound alone supplies no control improving $D/H$ across scales. [Perturbation estimate](../proofs/mixing-by-moving-vortices.pdf) · [Grid estimate](../proofs/triangular-grid-reduction.pdf)
+
+## Separate pieces and the polygon test, lines 25–29
+
+For the nodal basis velocity the contraction of the velocity difference with the unit chord is at most $U$ times the sum of the two endpoint support indicators. With chord length at least $h$, dividing by the logarithmic denominator and using the two marginals gives $CMUh$.
+
+For the polygon test assume the piecewise constant atom has compact support in a Euclidean chart, is zero in its exterior, has support diameter at most $C_0R$, and has variation one with every nonzero jump edge of length at least $c_0R$, for $0<R\le1$ and fixed positive $c_0,C_0$. A generic ray to the exterior crosses each edge at most once. Hence its magnitude is bounded by the sum of jump magnitudes, at most $1/(c_0R)$, and its $L^1$ norm is at most $C(C_0^2/c_0)R$. Integration by parts against the strip test $T_s$ gives $CR/s$ for $s\ge R$. Each edge spends at most $C\sqrt s$ length in the strip by the straight-line sublevel estimate, with a bounded number of unit segments or chart lifts depending only on the diameter bound. Summing the jump pairings and using total variation gives $C\min(1,\sqrt s/R)$ for $s<R$. In the integral against $ds/[s\log(e/s)]$, the ranges below $R^2$ and above $R$ are uniformly integrable. The middle interval has weight $\log\!\big(\log(e/R^2)/\log(e/R)\big)\le\log 2$. The resulting bound depends only on the fixed strip test and $c_0,C_0$ and holds uniformly over the atom scales after truncation at $\delta,s_0$.
+
+The ellipse pairing grows at least as $c\log\log(e/\delta)-C$. The integrated test has divergence bound $C/\delta$, so a spatial $L^1$ approximation error at most $\delta$ changes its pairing by at most a constant. For a finite sum of atoms with arbitrary amplitudes, the pairing is bounded in absolute value by $C(c_0,C_0)$ times their summed variations, with the strip test fixed. Thus approximating the elliptical velocity to $L^1$ error $\delta$ requires summed variation at least $c(c_0,C_0)\log\log(e/\delta)-C(c_0,C_0)$. This applies to grid nodal atoms on the stated grids at arbitrarily many scales. The calculation concerns component variation. It leaves the cost of the summed field and the endpoint simulation question open. [Elliptic-vortex strip test](../proofs/elliptic-vortex-approximation.pdf)
+
+**Signed — Sol, 23 November 2026.**

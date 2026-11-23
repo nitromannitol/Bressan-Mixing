@@ -4,6 +4,8 @@ Color the bottom half of a square blue and the top half white. Identify opposite
 
 Bressan measures cost by integrating the magnitude of the spatial velocity gradient over the square and over time. A uniform translation costs nothing. If the area of every moving patch can grow or shrink only by a fixed factor, he conjectured that the cost grows at least as fast as the logarithm of the reciprocal of the disk radius. **The general finite-time conjecture remains open.** [Bressan’s original paper, Conjecture 1](https://arxiv.org/abs/math/0302228)
 
+The research record includes unsuccessful arguments, the counterexamples that ruled them out, the numerical programs, and independent reviews. [Index of attempts](advisor/research-attempts.md) · [Current research status](STATUS.md)
+
 ## What the proofs establish
 
 | Which flows or maps? | What follows? | Proof |
@@ -38,6 +40,10 @@ On the grid we can bound how quickly a particle approaches a selected particle o
 
 A second calculation explains a limitation of the result for circular vortices. Smoothing the velocity of a vortex supported on an ellipse gives a family of flows whose cost is at most a constant times $s$. To reproduce the final positions of the same particles with mean error at most $s^2$, circular vortices and straight shears must spend at least a constant times $s\log(1/s)$ in summed cost, however often they switch. This lower bound concerns reproducing particle positions. Whether those flows mix two colors on small scales is a separate question. [Four-page proof](proofs/elliptic-vortex-approximation.pdf) · [LaTeX source](proofs/elliptic-vortex-approximation.tex) · [Independent review](advisor/independent-sol-review-triangular-grid-and-ellipse.md)
 
+Taking a positive amount of both colors into account still leaves a problem with following the same particles. There is a smooth example where every fixed choice of sufficiently many partners accumulates large decreases in average log distance while the two colors stay exactly in their original halves. All particles return to their starting points during that part of the motion. The example explains why summing the decreases can greatly overstate how much mixing took place. [Three-page proof](proofs/distances-between-opposite-colors.pdf) · [Independent review](advisor/independent-sol-review-color-boundaries.md)
+
+There is an alternative that follows the colors themselves. Given the motion of the blue region and the total mass density, we can express the least possible stirring cost using one scalar function at each time. In an incompressible fluid the two moving boundary curves supply all the data. We can also bound how much area two boundary arcs sweep relative to each other when their endpoints lie in a common square. What remains is to prove that the prescribed final mixture forces the integrated cost to grow logarithmically. [Three-page proof](proofs/cost-of-moving-a-color-boundary.pdf) · [Independent review](advisor/independent-sol-review-color-boundaries.md) · [Related attempts](advisor/triangular-grid-and-boundary-attempts.md)
+
 ## How long the work took
 
 The project opened on **22 November 2026 at 7:25 p.m. New York time**. The times below are elapsed wall time to a dated argument or check. They include an overnight interruption. Both research workers on Suna stopped on 23 November at 9:52 a.m. The advisor and a separately assigned Sol xhigh referee subsequently worked on the steady and time-dependent proofs. [Opening commit](https://github.com/nitromannitol/Bressan-Mixing/commit/7f5c811f5adddc38595d1a10f6db2127a065cc98) · [Research log](astra/updates.md) · [Worker status](STATUS.md)
@@ -55,6 +61,7 @@ The project opened on **22 November 2026 at 7:25 p.m. New York time**. The times
 | 16 h 00 min | The advisor’s four-page proof for successive flows passed independent review after the statement specified the coordinates for commutation. [Proof](proofs/successive-steady-flows.pdf) · [Final-version confirmation](advisor/independent-sol-review-successive-steady-flows.md#final-version-confirmation-23-november-2026) |
 | 16 h 35 min | The advisor’s estimate for moving vortices in a fixed number of ranges passed independent review. The same referee subsequently checked section 5, which allows motion at every radius under a decay hypothesis. [Proof and hypotheses](proofs/mixing-by-moving-vortices.pdf) · [Signed review](advisor/independent-sol-review-moving-vortices.md) |
 | 17 h 22 min | An independent Sol xhigh referee checked the advisor’s triangular-grid reduction, the estimate for nearby particles, and the elliptic-vortex example. [Signed review of both manuscripts](advisor/independent-sol-review-triangular-grid-and-ellipse.md) |
+| 17 h 51 min | The referee checked the advisor’s example for all fixed selections of partners and the formula for the least cost of moving a color boundary under bounded compression. [Signed review of both manuscripts](advisor/independent-sol-review-color-boundaries.md) |
 
 <details>
 <summary>Precise statement of the open conjecture</summary>
