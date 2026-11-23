@@ -386,8 +386,77 @@ def test_3_whitney_bullet_shells():
         assert R_star < 3.0, f"Whitney shell cascade grew unboundedly: {R_star}"
 
 
+def test_4_expanding_dipole():
+    print("\n=== Test 4: Self-Similar Expanding Dipole L(t) = rho * exp(M*t) (Prop. 4 Verification) ===")
+    n = 320
+    grid = (np.arange(n) + 0.5) / n
+    X0, Y0 = np.meshgrid(grid, grid, indexing="ij")
+    D_end = 0.12
+    Lambda = 2.5
+
+    for M in [1.0, 1.8, 2.6, 3.2]:
+        rho = D_end * math.exp(-M)
+        X_cur = X0.copy()
+        Y_cur = Y0.copy()
+        S_tot = np.zeros_like(X0)
+        B_tot = 0.0
+
+        n_steps = 48
+        dt = 1.0 / n_steps
+        for step in range(n_steps):
+            t_now = (step + 0.5) * dt
+            L_t = rho * math.exp(M * t_now)
+            # Streamfunction psi = M * x * y * exp(-(r^2)/(2 L_t^2)) centered at (0.5, 0.5)
+            # Divergenceless hyperbolic stretch expanding self-similarly with scale L(t)!
+            xi = (X_cur - 0.5 + 0.5) % 1.0 - 0.5
+            eta = (Y_cur - 0.5 + 0.5) % 1.0 - 0.5
+            r2 = xi * xi + eta * eta
+            inv_L2 = 1.0 / (L_t * L_t)
+            g = np.exp(-0.5 * r2 * inv_L2)
+            # vx = -d_eta psi, vy = d_xi psi for psi = -1.5 * M * xi * eta * g
+            # => vx = 1.5 * M * xi * (1 - eta^2 / L_t^2) * g
+            # => vy = -1.5 * M * eta * (1 - xi^2 / L_t^2) * g
+            vx = 1.5 * M * xi * (1.0 - eta * eta * inv_L2) * g
+            vy = -1.5 * M * eta * (1.0 - xi * xi * inv_L2) * g
+
+            dvx_dxi = 1.5 * M * (1.0 - eta * eta * inv_L2) * (1.0 - xi * xi * inv_L2) * g
+            dvx_deta = 1.5 * M * xi * (-3.0 * eta * inv_L2 + (eta ** 3) * (inv_L2 ** 2)) * g
+            dvy_dxi = -1.5 * M * eta * (-3.0 * xi * inv_L2 + (xi ** 3) * (inv_L2 ** 2)) * g
+            grad_mag = np.sqrt(2.0 * dvx_dxi * dvx_dxi + dvx_deta * dvx_deta + dvy_dxi * dvy_dxi)
+
+            X_cur = (X_cur + dt * vx) % 1.0
+            Y_cur = (Y_cur + dt * vy) % 1.0
+            S_tot += grad_mag * dt
+            B_tot += float(np.mean(grad_mag)) * dt
+
+        G_star = build_G_star(S_tot, Lambda)
+        # Measure single-row stretch ratio on center row j_mid = n // 2
+        j_mid = n // 2
+        good_mid = np.where(G_star[:, j_mid])[0]
+        max_row_ratio = 1.0
+        for idx in range(len(good_mid)):
+            i1 = good_mid[idx]
+            i2 = good_mid[(idx + 1) % len(good_mid)]
+            gap_cells = (i2 - i1) % n
+            if 1 < gap_cells < n // 2:
+                w_gap = gap_cells / n
+                d_gap = torus_dist((X_cur[i1, j_mid], Y_cur[i1, j_mid]), (X_cur[i2, j_mid], Y_cur[i2, j_mid]))
+                max_row_ratio = max(max_row_ratio, d_gap / w_gap)
+
+        Q_star, R_star, desc = compute_Q_hor_and_master_ratio(
+            X_cur, Y_cur, G_star, centers_extra=[(0.5, 0.5), (0.5 + 0.5 * D_end, 0.5)]
+        )
+        print(
+            f"  M={M:.1f} (B={B_tot:.4f}): 1D_row_d/w={max_row_ratio:6.2f}, "
+            f"2D Q_hor*={Q_star:.5f}, max N_1*(D)/Per(D)={R_star:.4f} [{desc}]"
+        )
+        assert B_tot < 0.25, f"Action should stay O(D^2): {B_tot}"
+        assert Q_star < 0.10 and R_star < 1.5, f"2D integrals should stay bounded: {Q_star}, {R_star}"
+
+
 if __name__ == "__main__":
     test_1_pancake_bullet_aspect_ratio()
     test_2_m_stage_compounding()
     test_3_whitney_bullet_shells()
+    test_4_expanding_dipole()
     print("\nALL MULTISCALE & MULTI-STAGE JORDAN ADVERSARIAL TESTS PASSED.")
