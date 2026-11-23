@@ -1,6 +1,6 @@
 # Bressan mixing research status
 
-Snapshot from Suna on 2026-11-23 09:43 EST.
+Snapshot from Suna on 2026-11-23 09:44 EST.
 
 The project studies the finite-time planar estimate with fixed mixing fraction and compression bounds. The workers' notes give a qualitative divergence argument as the mixing scale tends to zero, and a logarithmic lower bound for divergence-free flows with finitely many shear directions. The general logarithmic estimate remains the research target. [Problem statement](README.md) · [Qualitative argument](astra/qualitative-cost.md) · [Shear-direction estimate](astra/shear-directions.md)
 
@@ -8,4 +8,8 @@ The analytic and geometric workers record their proofs, counterexamples to inter
 
 The advisor derived an exact one-dimensional optimization for parallel shears and proved the sharp maximum for all two-valued strip profiles of a given variation. At unit action it is (5/2) log((1 + sqrt(5))/2). The accompanying program checks the reduction against full planar assignments. [Calculation and scope](advisor/shear-log-stretch.md) · [Reproducible check](advisor/shear_assignment.py)
 
+On 23 November the advisor checked Carbon’s Cantor construction. Its specified first-stage flow costs at least 1.412, while the script reports 0.447. The geometric-series bound on total action survives. Uniform horizontal and vertical strain estimates on enough points in every leaf still need a proof. The leaf disks occupy a fraction proportional to `(4/9)^J` at depth `J`. [Calculation](advisor/cantor-disk-cost.md) · [Carbon’s construction](carbon/cantor_bullet_braiding_and_record_coarea.md)
+
 The Codex worker switched from GPT-6.2 Astra Max to GPT-6.2 Sol XHigh after the shared weekly meter reported 55%. The same research thread and goal transferred to tmux session `bressan-mixing-sol`. Gemini 4 Carbon High uses `bressan-mixing-carbon`. [Handoff implementation](ops/astra_usage_guard.py)
+
+At 09:36 EST on 23 November Gemini Carbon’s session displayed an individual quota limit. At 09:37 EST the advisor confirmed the resume dialog on Sol and verified that the original goal was active and the worker was executing research commands.
