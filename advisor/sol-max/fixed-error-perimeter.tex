@@ -1,0 +1,125 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\T}{\mathbb T^2}
+\newcommand{\dd}{\,d}
+
+\begin{document}
+\title{A fixed error allowance can be exhausted before a cheap deformation}
+\author{}
+\date{23 November 2026}
+\maketitle
+
+On the unit flat torus let \(E_0=\{0<y<1/2\}\) and, for a coloring with
+blue region \(E\), put
+\[
+P_\delta(E)=\inf\{P(F): |E\triangle F|\le\delta\}.
+\]
+Here \(P(F)=|D\mathbf1_F|(\T)\). If \(E\) is mixed to scale
+\(\varepsilon\) with mixing fraction \(\kappa\), the disk test gives
+\(P_\delta(E)\ge 3\kappa/(4\varepsilon)\) for \(\delta\le\kappa/4\).
+We show that the logarithm of this minimum can increase by an
+unbounded amount on a subinterval of arbitrarily small action.
+
+\paragraph{Proposition.}
+Fix \(0<\delta<1/32\). There are numerical constants \(c,C>0\)
+such that for every sufficiently large integer \(N\) and every
+\(0\le\sigma\le cN^{-2/3}\), a smooth incompressible flow \(X_t\)
+starting at the identity has colorings \(E^-=X_{1/2}E_0\) and
+\(E^+=X_1E_0\) satisfying
+\[
+ |E^-\triangle E_0|=\delta-\sigma,\qquad
+ 2-8\delta\le P_\delta(E^-)\le 2,\qquad P_\delta(E^+)\ge cN^{1/3},
+ \qquad
+ \int_{1/2}^1\int_\T|\nabla b|\dd x\dd t\le C N^{-1/3}.
+\]
+The image of the comparison band \(E_0\) under the second stage
+differs from \(E_0\) by area at most \(C N^{-2/3}\).
+
+\paragraph{Construction.}
+Let \(f(u)=\sin(2\pi u)\), \(m=\int_0^1|f|=2/\pi\), and take a smooth
+periodic primitive \(G\) of \(f\). Choose a smooth cutoff \(\eta\)
+equal to one on \([-1,1]\) and supported in \((-2,2)\).
+For a boundary at \(y=y_*\) and amplitude \(0<h<1/16\), use the
+stream function
+\[
+ \psi_{h,y_*}(x,y)=\frac{h}{N}G(Nx)
+             \eta\!\left(\frac{y-y_*}{h}\right).
+\]
+The height difference is taken in a chart through \(y=y_*\) and
+the stream function is extended by zero. The velocity is
+\((-\partial_y\psi_{h,y_*},\partial_x\psi_{h,y_*})\).
+For \(0\le t\le1\), a particle on \(y=y_*\) follows the path
+\((x,y_*+th f(Nx))\). The path stays in the region where the cutoff
+is one and solves the ordinary differential equation there.
+On the support, the \(xx\), \(xy\), and \(yy\) derivatives of the
+stream function are bounded by \(ChN\), \(C\), and \(C/(Nh)\), respectively.
+The strip has area \(4h\), so the action of the time-one motion is at most
+\[
+                      C(h^2N+h+1/N).
+\]
+
+Use this motion first with \(h=a=(\delta-\sigma)/m\) at \(y_*=0\).
+Use it next with \(h=s=N^{-2/3}\) at \(y_*=1/2\).
+For sufficiently large \(N\) both amplitudes are in \((0,1/16)\).
+Smooth nonnegative time cutoffs supported in the interiors of the two
+half-intervals, each of integral one, give the same two maps and the same
+actions. The two spatial supports are disjoint. Thus \(E^-\) has bottom
+boundary \(y=a f(Nx)\) and the original top boundary. The top boundary
+of \(E^+\) is \(y=1/2+s f(Nx)\) and the bottom boundary stays fixed.
+The symmetric difference of \(E^-\) and \(E_0\) has area \(ma\).
+Transporting \(E_0\) by the second motion changes it by area \(ms\)
+and preserves its error relative to the transported blue region.
+
+The band \(E_0\) gives \(P_\delta(E^-)\le2\).
+For the other bound use a vertical Lipschitz field equal to \(-e_2\)
+within distance \(1/16\) of \(y=0\) and \(e_2\) within distance \(1/16\)
+of \(y=1/2\), with linear interpolation on the remaining intervals.
+Its norm is at most one and its divergence has magnitude at most eight.
+Its flux across \(E^-\) is two, as follows by integrating the vertical
+flux along each graph. A change of area at most \(\delta\) changes
+the integral of its divergence by at most \(8\delta\).
+The divergence theorem for finite-perimeter sets gives
+\(P_\delta(E^-)\ge2-8\delta\).
+
+\paragraph{Every comparison set at the second endpoint.}
+Define \(e=\mathbf1_{E^+}\) and \(p(y)=\int_0^1 e(x,y)\dd x\).
+On each horizontal slice \(e(\cdot,y)\) has period \(1/N\).
+By symmetry of the sine distribution, the majority color at a fixed
+height is the color of \(E_0\). The original band therefore has
+the least error among colorings that are constant on horizontal slices,
+with error
+\[
+ \int_0^1\min(p(y),1-p(y))\dd y=|E^+\triangle E_0|=m(a+s).
+\]
+At each height the function
+\(H(x,y)=\int_0^x(e(z,y)-p(y))\dd z\)
+is \(1/N\)-periodic in \(x\), with \(|H|\le1/N\).
+Use integration by parts against \(\mathbf1_F(\cdot,y)\)
+on almost every horizontal slice and integrate in \(y\).
+The slicing identity for directional variation yields
+\[
+ \left|\int_\T (e-p)\mathbf1_F\right|
+ \le N^{-1}|D_x\mathbf1_F|(\T)\le N^{-1}P(F).
+\]
+For completeness, the integrand of the error can be written as
+\(e+\mathbf1_F-2e\mathbf1_F\).
+After integrating, this equals the integral of
+\(p+(1-2p)\mathbf1_F\) minus \(2\int_\T(e-p)\mathbf1_F\).
+The first integrand is at least \(\min(p,1-p)\).
+This proves the estimate
+\[
+               |E^+\triangle F|\ge \delta-\sigma+ms-2P(F)/N .
+\]
+Taking \(c\le m/4\) gives \(P(F)\ge mNs/4\) for every admissible \(F\).
+The action bound follows by inserting \(s=N^{-2/3}\) into the action
+of the second motion.
+
+The preparation stage is outside the small-action interval. Both
+colorings retain fixed-size monochromatic disks. The estimate
+on the subinterval therefore leaves open an end-to-end bound from
+the original band.
+
+\end{document}
