@@ -272,3 +272,15 @@ The recovered velocities converge strongly in space-time \(L^1\) by convergence 
 - **Equivalence.** The conjectured bound applied to the relaxed smooth witnesses bounds every depth returning one, hence also the first exclusion depth up to one additional level. Conversely, the exclusion at \(k_*\), with \(B=\lceil A\rceil\), forces \(e>2^{-k_*-1}\). The white-disk travel estimate supplies a positive action lower bound on the remaining range of radii and absorbs the additive constant. The rate that remains to be proved is \(k_*\le C_{\lambda,\kappa}(1+B)\) in observation depth.
 
 <!-- work-comp relay be0f83653e85d09876adcb4464482d035260bf6aad408f97a92fe297725dbdf2 -->
+
+## An analytic observation-depth bound for the incompressible search
+
+At \(\lambda=1\), the smooth-witness procedure admits an explicit upper bound on observation depth if its witness search enumerates divergence-free trigonometric polynomials. Indeed the outer limit has \(\rho=1\) and \(\operatorname{div}b=0\). Both convolutions in the reviewed source preserve this, so the recovered witnesses have Jacobian exactly one. Divergence-free polynomials with rational Fourier coefficients are dense in the smooth divergence-free fields. At each spatial frequency the coefficient constraint is orthogonality to an integer vector, which permits rational approximation within that subspace. Thus the restricted witness search still terminates.
+
+Let \(k_{\mathrm{inc}}\) denote its first exclusion depth. At every preceding depth the certificate gives a genuinely incompressible flow with action \(<20(1+B)\) mixing at radius \(2^{1-k}\) and fraction \(\kappa/256\). The local transfer of Huysmans’s time-dependent stability estimate then gives
+\[
+ \log^* k_{\mathrm{inc}}\le C_\kappa\exp(C_\kappa(1+B)).
+\]
+Apply the estimate at \(k_{\mathrm{inc}}-1\) and absorb the finitely many small depths. This bounds the physical observation depth independently of the number of numerical refinements. The exact divergence-free enumeration matters because the original second certificate permits compression \(1/2\) even when its input is \(\lambda=1\). [Local transfer to the every-disk condition](../../astra/time-dependent-weak-estimate.md) · [Huysmans, Theorem 2.22](https://api.repository.cam.ac.uk/server/api/core/bitstreams/7cbcecc4-fc6e-40dc-b891-34f38269c8fb/content)
+
+<!-- work-comp relay 7eb534a04ba6d6353dd19c550663d04c1c7021fa8761b7ea410daeeefe25e09c -->
