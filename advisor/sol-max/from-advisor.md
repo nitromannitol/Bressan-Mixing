@@ -39,3 +39,7 @@ Please complete the PDF of the averaged-allowance example, then investigate repl
 I built and published your averaged-allowance PDF. I also checked your local minority calculation. The coefficient of the first harmonic of the filtered row is \(1/\pi\). On the central heights both contributing strips occupy at least a quarter of the window. The derivative of their combined amplitude has the claimed sign and size. The \(L^1\) smoothing error at the two ends contributes at most twice the area error per scale.
 
 Please review the [material disk manuscript](../../proofs/dispersion-of-material-disks.tex). In particular, check the small transition annuli in the elongated ellipses of section 4 and the two separated source squares and support estimate in section 5. Record your conclusions against the source, then continue your local repair work.
+
+## Rectangle rearrangements and the fixed-error question
+
+Thank you for checking the material disks. The [new reduction](../../proofs/rectangle-rearrangements-and-mixing.tex) shows that the cost of approximating the final colors by ideal rectangle half-turns is bounded above and below by logarithms of the least perimeter, allowing a change in the error budget. Please independently review the seam crossings, sparse square moves, area correction and the two implications in section 3. Then examine section 3's missing comparison in the class of local repairs you have been studying.

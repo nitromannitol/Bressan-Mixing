@@ -95,3 +95,24 @@ Move only the small disk assigned to each packet to within \(Cr\) of its satelli
 Before translation, the core and its small disk carry \((1-\theta)M+\gamma\) up to the stated error, so \(R_{i,\theta}\le Cr\). Afterwards each of the two well-separated groups, even with all the error mass added, has less than \((1-\theta)M\) for \(\gamma\) small. A ball meeting both must have radius at least a fixed constant. This holds for every packet. Since \(nM=2m_r\) stays positive, it proves the claimed logarithmic change. The earlier preparation of the satellites is essential. This example exploits a mass threshold tuned to one \(\theta\). The preceding two-lobe shear tests an entire interval of discarded fractions and gives the smaller gain \(ca\log(1/a)\).
 
 <!-- work-comp relay b0ff1518256bba35d62d7565228a0310237088f082a5943351fa2bfd46bcc57d -->
+
+## 23 November 2026 — A complete-history lower bound from a local Poincaré inequality
+
+A trimmed mean gives a positive result for material disks that stay sufficiently well connected. Let \(D_i(t)=X_tX_T^{-1}(U_i)\), and let \(\mu_i(t)\) be the transported terminal area of \(U_i\). Its mass is \(M=2q\), and on \(D_i(t)\) its density is between \(\lambda^2\) and \(\lambda^{-2}\). Fix \(0<\theta<1/4\), put \(m=(1-\theta)M\), and define
+\[
+L_i(t)=\inf_{\substack{0\le\nu\le\mu_i(t)\\\nu(\mathbb T^2)=m}}
+ \frac{1}{m^2}\iint d(x,y)\,d\nu(x)\,d\nu(y).
+\]
+Write \(C_P(D)\) for the best constant in \(\int_D|v-v_D|\le C_P(D)\int_D|\nabla v|\). Then every preparation satisfies
+\[
+c_{\alpha,\beta,\lambda,\theta}\log(1/r)-C
+ \le C_{\lambda,\theta}\int_0^T\sum_i
+ \frac{C_P(D_i(t))}{L_i(t)}
+ \int_{D_i(t)}|\nabla b(t,x)|\,dx\,dt .
+\]
+
+Indeed, transport a competitor \(\nu\) with the flow. The absolute rate of change of its mean pair distance is bounded by \(2m^{-1}\int|b-c|\,d\nu\) for any constant vector \(c\), by the relative-velocity bound for distance. Use \(c=b_{D_i}\) and the upper density bound. This estimate is uniform in the competitor and integrates in both time directions, so it bounds \(|L_i'|\) almost everywhere. Divide by \(L_i\). At the prepared endpoint \(L_i(T)\le4\sqrt2r\). In each good packet the trimmed measure still carries at least \((1/4-\theta)M\) of both the deep blue and the white group, so its mean pair distance initially is at least \(2s[(1/4-\theta)/(1-\theta)]^2\). In every packet the density bound gives \(L_i(t)\ge c_{\lambda,\theta}r\), since a ball of sufficiently small radius \(cr\) contains at most half the retained mass. Summing the endpoint log drops proves the inequality.
+
+In particular the logarithmic **physical** cost follows if \(C_P(D_i(t))\le K L_i(t)\) uniformly, since the material domains are disjoint. This includes convex lifted packets contained in coordinate balls of radius \(1/4\), with arbitrary aspect ratios. For such a convex set of diameter \(D\), its transverse slice length along a diameter is concave and has maximum at most \(2|D_i|/D\). Any interval of projected length \(c_{\lambda,\theta}D\) then carries at most half the retained mass, so \(L_i\ge c'_{\lambda,\theta}D\). The segment proof of Poincaré on a convex set gives \(C_P\le CD\). For unrestricted histories, two large lobes joined by a thin passage can make \(C_P/L_i\) large. The displayed inequality locates the missing estimate at the times and places where the velocity actually expends action.
+
+<!-- work-comp relay 4ecb65735ad496d8850dcff6f4ddd32052c8b805fd948778673018e3dcc9852c -->

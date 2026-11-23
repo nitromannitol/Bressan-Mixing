@@ -1,0 +1,176 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,xcolor}
+\usepackage[margin=.97in]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue!45!black]{hyperref}
+\newcommand{\T}{\mathbb T^2}
+\newcommand{\dd}{\,d}
+\setlength{\emergencystretch}{1.3em}
+\begin{document}
+\begin{center}
+{\Large\bfseries Rectangle rearrangements and the cost of mixing}\\[5pt]
+23 November 2026
+\end{center}
+
+On the flat unit torus, consider the following rearrangement. Turn an
+axis-parallel rectangle through \(180^\circ\) about its center and
+leave its exterior fixed. The rectangle is the image of an open
+Euclidean rectangle whose sides have length at most one, with
+injective projection of its interior. Boundaries can be ignored
+throughout. Charge \(D^2\) for the move, where \(D\) is the longer
+side. The charge is the order of the smooth incompressible
+construction that implements the turn off an arbitrarily small area.
+
+For a measurable blue set \(F\), put \(m=|F|\) and
+\(H_m=\{0<y<m\}\). Denote by \(D_\delta(F)\) the infimum of the
+total charge of finite sequences of moves taking \(H_m\) within
+area error \(\delta\) of \(F\). Write
+\[
+ P_\alpha(F)=\inf\{P(G): |G\triangle F|\le\alpha\}
+\]
+for the least perimeter after allowing error \(\alpha\), with no area
+constraint on \(G\). All constants below are independent of \(F\)
+and \(m\). The estimates are of interest when both colors occupy
+more than the allowed error.
+
+\medskip\noindent\textbf{Theorem.}
+For \(0<\delta<\alpha<1/2\), one has
+\[
+ c_{\alpha-\delta}\log(1+P_\alpha(F))-C_{\alpha-\delta}
+ \ \le\ D_\delta(F)\
+ \le\ C\bigl(1+\log(1+P_{\delta/4}(F))\bigr).              \tag{1}
+\]
+The two error allowances in this comparison are important. In
+particular a bound linear in the cost of a general smooth flow
+for this family of rectangle charges would imply Bressan's original
+conjecture. Section 3 identifies the stronger local mixing estimate
+to which that comparison is equivalent.
+
+\section*{1. What one rectangle can do to a matching}
+A blue-to-white matching will mean a positive measure on ordered
+pairs supported on a blue point and a white point, with both marginal
+measures bounded by area. Distances are torus distances. A rectangle
+turn \(S\) satisfies, for any such bounded-marginal measure \(\pi\)
+on distinct points,
+\[
+ \int \log^+\!\frac{d(Sx,Sy)}{d(x,y)}\dd\pi(x,y)\le C D^2.   \tag{2}
+\]
+If both endpoints are in the rectangle, the same antipodal isometry
+of the torus acts on both. If neither is inside, their distance is
+unchanged. For a crossing pair let \(z\) be the inside endpoint and
+\(\ell(z)\) its distance in the lifted rectangle to a side. Then
+\(d(x,y)\ge\ell(z)\) and \(z\) moves by at most \(\sqrt{2}D\).
+Integrating against the marginal for each possible choice of inside
+endpoint bounds the left side of (2) by
+\[
+ 2\int_R\log(1+\sqrt{2}D/\ell(z))\dd z
+       \le C D d_0\bigl(1+\log(D/d_0)\bigr)\le C'D^2 ,
+\]
+where \(d_0\) is the shorter side. Indeed, a side strip
+\(\ell(z)<t d_0\) has area at most \(4t|R|\) for \(0<t<1/2\).
+This integrates the logarithm at the boundary. The final bound uses
+\(v(1+\log(1/v))\le1\) for \(0<v\le1\).
+
+Suppose a rectangle sequence ends at a coloring \(E\) with a
+matching of mass \(a>0\) at distances at most \(h\).
+Remove blue labels which started within distance \(a/4\) of the
+boundary of \(H_m\). The blue-side strip has area at most \(a/2\).
+The moves preserve area, so at least \(a/2\) of the matching
+remains. Each retained pair started at distance at least \(a/4\).
+Pull this plan through the inverse moves. Its marginals continue
+to be bounded by area, and each inverse is also a rectangle turn.
+Summing (2) gives, for \(h<a/4\),
+\[
+               \frac a2\log\frac{a}{4h}\le C\sum_R D_R^2 .  \tag{3}
+\]
+
+\section*{2. From a perimeter budget to a rectangle charge and back}
+For the lower estimate of (1), suppose \(P_\alpha(F)>2N\).
+On the grid of side \(1/N\), the union of the squares with a blue
+majority has perimeter at most \(2N\), the total length of all
+grid lines. Thus the sum of the minority areas for \(F\) is greater
+than \(\alpha\). For a coloring \(E\) within \(\delta\) of \(F\)
+this sum decreases by at most \(\delta\). In each square choose
+equal amounts of blue and white, of size the minority area.
+Their product measure divided by that area gives a matching.
+Omit zero areas. The sum of the matches has mass \(>\alpha-\delta\)
+at distances at most \(\sqrt{2}/N\). Apply (3) to a submatching of
+mass \(\alpha-\delta\). For large \(P_\alpha(F)\) take
+\(N=\lfloor P_\alpha(F)/4\rfloor\). The bounded range is absorbed
+in \(C_{\alpha-\delta}\). For positive allowances the infimum
+\(P_\alpha(F)\) is finite by approximation in measure by grid sets.
+
+For the upper estimate choose a comparison set \(G\) within
+\(\delta/4\) of \(F\), with \(P(G)\le P_{\delta/4}(F)+1\).
+Correct its area to \(m\) by adding a vertical slab, or by removing
+one. As its width increases, the corrected area varies continuously
+to one or zero, respectively. The change costs exactly
+\(\bigl||G|-m\bigr|\le\delta/4\) in area and at most two in
+perimeter. Call the corrected set \(G'\).
+
+The dyadic construction in
+\href{https://github.com/nitromannitol/Bressan-Mixing/blob/06f912e5dc3705f7a1d14e8bba75bfc4e64e0595/proofs/preparing-a-set-of-finite-perimeter.pdf}
+{\emph{Preparing a set of finite perimeter}} starts with a
+horizontal slab of the prescribed area, so it applies also to
+\(H_m\). Its polygonal rearrangements already use rectangle turns
+at charge \(D^2\). There is one extra operation to replace.
+In a cell of side \(h_0\) the construction parks separated
+minority squares of sides \(s_j\) in their respective quadrants
+and translates them to their child centers. Use first a horizontal
+and then a vertical path inside the quadrant. For one axial
+translation of length \(\ell\le s_j\), the bounding rectangle of
+the old and new square has sides \(s_j,s_j+\ell\).
+Its half-turn sends the old square exactly onto the new one.
+All the rest of this rectangle has the same background color.
+The entire corridor stays inside the quadrant, by the construction's
+clearance \(3\max_j s_j\) from the two central axes at the parking
+sites and the clearance of the child centers. Split longer
+translations into increments of at most \(s_j\). The total charge
+in both directions is at most \(C(s_j^2+h_0s_j)\), of the same
+order as the original transport estimate. The four corridors are
+in distinct quadrants. Any error from the preceding polygonal
+approximation is carried by these area-preserving turns with the
+same area.
+
+The sum over cells at side \(h_0\) is therefore at most
+\(C\min(1,h_0 P(G'))\), by the relative isoperimetric estimate
+in the cited construction. All approximations needed there use a
+finite number of subdivisions for every positive tolerance. Hence
+we can achieve another area error \(<\delta/2\) with charge
+\(C(1+\log(1+P(G')))\). This proves (1).
+
+\section*{3. The remaining comparison for bounded compression}
+Let a smooth flow take \(H_{1/2}\) to \(F\), with stirring action
+\(A=\int_0^1\int_{\T}|\nabla b|\) and material area distortion
+between \(\lambda\) and \(1/\lambda\). The area \(m\) used for the
+\emph{comparison} band in \(D_\delta(F)\) is the actual final area.
+Consider these two statements about all such flows.
+\begin{enumerate}
+\item For each fixed \(\delta>0\), \(D_\delta(F)\le C_{\lambda,\delta}(1+A)\).
+\item If \(F\) admits a blue-to-white matching of fixed mass
+      \(a>0\) at distances \(\le h<1/4\), then
+      \(\log(1/h)\le C_{\lambda,a}(1+A)\).
+\end{enumerate}
+They are equivalent. Under the first assertion approximate \(F\)
+by rectangle moves within \(\delta=a/4\), with charge at most
+\(D_\delta(F)+1\). Removing pairs whose color changed loses at most
+\(\delta\) in total because the endpoints have opposite colors
+and the marginals are bounded by area. Use (3) on the remaining
+matching. Conversely the majority-grid argument above gives a
+matching for \(F\) of mass at least \(\delta/4\) at distances
+\(O(1/P_{\delta/4}(F))\) when this perimeter is large. The second
+assertion bounds its logarithm, and (1) gives the first assertion.
+
+If every final \(\varepsilon\)-disk has a fraction at least \(\kappa\)
+of each color, take product area on \(x\in F,\ y\notin F\),
+\(d(x,y)<\varepsilon\), divided by the disk area. Both marginals
+are bounded by area and the mass is at least
+\(\kappa|F|\ge\kappa\lambda/2\). Thus either assertion gives the
+desired logarithmic lower bound at small \(\varepsilon\). The
+bounded range follows by subtracting the mean translation and
+testing a disk in the original white half, as in
+\href{https://github.com/nitromannitol/Bressan-Mixing/blob/06f912e5dc3705f7a1d14e8bba75bfc4e64e0595/proofs/dispersion-of-material-disks.pdf}
+{\emph{Following the material in a family of final disks}, section 2}.
+The missing step is comparison of a general flow with rectangle
+moves at its own action and a fixed allowance of color error.
+\end{document}

@@ -378,3 +378,30 @@ Inside $U$ the formula is $v_t=(DY_t)^{-1}(b_t\circ Y_t-\partial_tY_t)$. The int
 The compression of $Z_t$ is bounded by composition with the uniformly bi-Lipschitz $Y_t^{-1}$. Thus the material average on $C$ of the integral of $|v_t(Z_ta)|/d(Z_ta,G)$ is also at most $C_\lambda\sigma|C|$. If this integral is at most $\xi$ on a particular label, the 1-Lipschitz distance function gives $d(Z_ta,G)\le e^\xi d(a,G)$ at all times and total travel at most $(e^\xi-1)d(a,G)$. The latter follows by integrating the speed using the exponential bound with the accumulated integral up to each time. The exceptional fraction in each component is at most $C_\lambda\sigma/\xi$.
 
 The small-action factorization holds at every scale in the Whitney decomposition, including with arbitrary allowed compression. It localizes the remaining travel relative to the stationary boundary. It does not yet bound mixing inside the components at much smaller scales. Applying the construction repeatedly without a new estimate would charge the concentrated action again at each generation.
+
+## 23 November 2026 — Resolvent stress above and below the distance to the fixed boundary
+
+The weighted travel estimate controls the entire part of the logarithmic resolvent stress coming from lengths larger than the distance to $G$. The smaller-scale stress can be computed using local forcing at an additional cost of order the physical action. The calculation uses the material density and applies under bounded compression. [Material logarithmic energy and its stress identity](../../astra/conformal-log-energy.md)
+
+At a fixed time take $v$ Lipschitz with $v=0$ on $G$, put $d(x)=d(x,G)$, and let $u_s$ solve $-\Delta u_s+s\rho u_s=\rho f$ with $|f|\le1$ and $\rho$ bounded above and below. For $s\ge1$ the maximum principle and the flat resolvent give $\|\Delta u_s\|_\infty\le C_\lambda$ and $\|\nabla u_s\|_\infty\le C_\lambda s^{-1/2}$. Write $S_v=Dv+Dv^T-(\operatorname{div}v)I$. Take a smooth cutoff $\chi$ equal to one through 1 and zero from 2 onward, and set $\chi_s(x)=\chi(\sqrt{s}\,d(x))$. For every upper parameter $T\ge1$,
+
+$$
+\left|\int_1^T\int \chi_s S_v:(\nabla u_s\otimes\nabla u_s)\,dx\,ds\right|
+\le C_\lambda\int_U |v(x)|/d(x)\,dx.
+$$
+
+Indeed, replace $\chi_s S_v$ by $S_{\chi_s v}$ with an error of size $C|v|\,|\nabla\chi_s|$. The stress integration by parts for $\chi_s v$ bounds its spatial integral by $C_\lambda s^{-1/2}\int \chi_s|v|$. Upon integration in $s$, the cutoff stops at $s=4/d^2$. The error in replacing $\chi_s S_v$ is bounded by $C_\lambda s^{-1}|v|\,|\nabla\chi_s|$. Here $|\nabla\chi_s|\le C\sqrt{s}$ only when $1\le\sqrt{s}d\le2$, so this term also integrates to $C_\lambda|v|/d$. The strain is zero almost everywhere on $G$. The varying cutoff avoids differentiating a spatial partition at every coarser length. For the comparison remainder of the preceding section the time integral of this coarse part is at most $C_\lambda\sigma|U|\le C_\lambda A$.
+
+For the other part, on a Whitney square $Q$ of side $r$ one only integrates $s\ge c/r^2$. On $Q$ replace $u_s$ by the resolvent with forcing $\rho f\mathbf1_{B_Q}$ for a fixed enlarged neighborhood $B_Q$ whose boundary stays distance $\gtrsim r$ away. Keep the same density in that resolvent. The difference solves the homogeneous equation on $B_Q$ and has global magnitude at most $2/s$. In an interior square of side comparable to $r$ a sum of exponentials from the four sides, each with decay exponent $\sqrt{s\inf\rho}$, is a positive supersolution. The maximum principle bounds the difference on the inner half by $C s^{-1}e^{-c\sqrt{s}r}$. The interior Poisson gradient estimate on disks of radius comparable to $s^{-1/2}$ then gives $C s^{-1/2}e^{-c'\sqrt{s}r}$ for the difference of gradients on $Q$ when $s\gg r^{-2}$. For the bounded ratio range $s\asymp r^{-2}$ the global gradient bound suffices. It follows that the integral of the absolute tensor error in $s$ is uniformly bounded on $Q$, since $\int_{r^{-2}}^\infty s^{-1}e^{-c'\sqrt{s}r}\,ds\le C$. Multiplying by $|Dv|$ and summing disjoint Whitney interiors costs at most $C_\lambda \int_U|Dv|$.
+
+This separates the terms at the fixed Whitney scale. The localized scalar $f\mathbf1_{B_Q}$ acquires boundary flux on a fixed $B_Q$ and therefore cannot be treated as a transported scalar to iterate the result. A flow-following localization would need to control that flux or charge the surviving mismatches without counting the same action at every smaller scale.
+
+The same fixed-boundary factorization gives a direct reduction for material pairs. Write $D(a)=d(a,G)$ and let $K(a)$ be the accumulated integral of $|v|/d(\cdot,G)$ along $Z_t(a)$, with $K=0$ on $G$. For any separated pair write $r=d(a,b)$. If $r\ge\theta(D(a)+D(b))$ with $0<\theta\le1$, the endpoint travel bound and the triangle inequality give
+
+$$
+\log\frac{d(Z_1a,Z_1b)}r
+\le \log\!\left(1+\frac{e^{\max(K(a),K(b))}-1}{\theta}\right)
+\le \frac{\max(K(a),K(b))}{\theta}.
+$$
+
+Pairs in different components, or with one point in $G$, satisfy the distance condition with $\theta=1$, since a shortest path between them meets $G$. Applying $Y_1$ adds at most $C\sigma$ to the logarithmic expansion. If the two marginals of the pair measure have densities at most $M$, the integral over pairs satisfying the distance condition is therefore at most $CM\sigma+C_\lambda M A/\theta$ on this slice. Partitioning a backward motion into slices of action $c\sigma$ (apart from the last) bounds the time-slice expansions of these pairs by $C_{\lambda,M,\theta}(1+A)$. For the mixing problem the remaining slice terms are those where the two partners start very close compared with the distances of their labels to the corresponding fixed good set. The argument gives no uniform bound on those internal terms.
