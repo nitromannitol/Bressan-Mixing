@@ -1,10 +1,14 @@
 # Bressan mixing research status
 
-Snapshot from Suna on 2026-11-23 09:53 EST.
+Snapshot from Suna on 2026-11-23 10:26 EST.
 
 **Worker status on 23 November 2026 at 09:52 EST.** At Ahmed’s request the advisor stopped GPT-6.2 Sol XHigh and Gemini Carbon High on Suna. Sol’s saved research goal is paused. Both worker processes and tmux sessions exited.
 
 The project studies the finite-time planar estimate with fixed mixing fraction and compression bounds. The workers' notes give a qualitative divergence argument as the mixing scale tends to zero, and a logarithmic lower bound for divergence-free flows with finitely many shear directions. The general logarithmic estimate remains the research target. [Problem statement](README.md) · [Qualitative argument](astra/qualitative-cost.md) · [Shear-direction estimate](astra/shear-directions.md)
+
+**Steady zero-mean flows.** The advisor wrote an end-to-end proof draft of the logarithmic bound for smooth steady divergence-free fields of zero spatial mean on the two-torus. A periodic observable treats winding streamlines, a common height and travel-time coordinate controls completed and unfinished boundary detours, and the topology of the surface bounds the sum of the saddle jumps. The advisor checked this draft. Independent review of this version is pending. Carbon’s earlier claim for general steady incompressible fields used an invalid subtraction of the mean velocity. The unrestricted time-dependent conjecture is open in this project. [Repaired proof](advisor/steady-hamiltonian-mixing.md) · [Sol’s original candidate](astra/averaged-steady-detours.md) · [Counterexample to the subtraction and the fixed-time saddle calculation](astra/boundary-detour-audit.md)
+
+**Further arguments.** The analytic notes contain steady-flow bounds with additional hypotheses, including an omitted velocity direction or a controlled determinant term. The sharp stretching calculation covers two-valued parallel shear profiles. The suggested sharp extension to arbitrary profiles uses Jensen’s inequality in the wrong direction. [Steady fields omitting a direction](astra/steady-direction-gap.md) · [Determinant term](astra/steady-defects.md) · [Shear calculation](advisor/shear-log-stretch.md) · [Jensen check](astra/boundary-detour-audit.md)
 
 The analytic and geometric workers record their proofs, counterexamples to intermediate estimates, questions and numerical experiments in dated logs. Suna mirrors the project-authored notes and scripts to this private repository when either log changes and records the model handoff after it is confirmed. [Analytic log](astra/updates.md) · [Geometric log](carbon/updates.md) · [Primary references](references/README.md)
 
