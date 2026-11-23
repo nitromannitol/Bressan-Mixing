@@ -1,0 +1,193 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,xcolor}
+\usepackage[margin=.94in]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue!45!black]{hyperref}
+\newcommand{\T}{\mathbb T^2}
+\newcommand{\dd}{\,d}
+\setlength{\emergencystretch}{1.4em}
+\begin{document}
+\begin{center}
+{\Large\bfseries A finite test for mixing at bounded stirring cost}\\[5pt]
+23 November 2026
+\end{center}
+
+Fix rational numbers \(B\ge0\), \(0<\lambda\le1\) and
+\(0<m_0<1/2\). Start from the blue horizontal half-band on the unit
+torus. There is an algorithm returning a positive rational \(s\)
+such that no smooth flow of action \(\le B\), distorting areas by
+factors between \(\lambda\) and \(1/\lambda\) throughout, ends with
+a blue-to-white matching of mass \(m_0\) at distances \(\le s\).
+A matching is a positive measure on pairs with each marginal bounded
+by area. In particular the algorithm gives a computable obstruction
+under the original compression hypothesis. For fixed positive disk
+fractions one may use any rational \(m_0\) below \(\kappa\lambda/2\),
+by the normalized disk pairing.
+
+The finite test and compactness argument are due to the work-comp
+researcher. The last section shows a limitation of this particular
+test. With \(k\) spatial tests at depth \(k\), its first infeasible
+depth is at least exponential in large \(B\), even at \(\lambda=1\).
+A linear bound for this depth would have given the conjectured rate.
+\href{https://github.com/nitromannitol/Bressan-Mixing/blob/main/advisor/work-comp-astra/progress.md}
+{Research log, \emph{A finite test for preparation below a prescribed action cap}.}
+
+\section*{1. The finite constraints}
+Set \(K=1+B\). At depth \(k\ge1\), take grid squares \(Q\) of side
+\(h=2^{-k}\) and time steps \(\tau=h^5\) on \([0,1]\). Use the
+first \(k\) members of a computable family of periodic, rational
+\(C^1\) splines dense in \(C^1(\T)\), with Lipschitz gradients.
+For instance use tensor-product cubic Hermite splines on dyadic grids
+with consistent rational vertex values, first and mixed derivatives.
+Smooth functions are approximated by interpolation and rational
+approximation of these data on each fixed grid. Their cell integrals
+are rational, as are integrals of their derivatives. Choose a
+computable rational bound
+\(N_\phi\ge1+\|\nabla\phi\|_\infty+\operatorname{Lip}(\nabla\phi)\)
+using their polynomial coefficients.
+
+Introduce real scalar cell densities \(p_{j,Q},q_{j,Q}\) for the
+blue and white transported original areas at each time node and a
+vector \(v_{j,Q}\) on each space-time cell. Impose the initial band
+exactly, nonnegativity, and \(\lambda\le p_{j,Q}+q_{j,Q}\le1/\lambda\).
+Bound both the spatial componentwise \(L^1\) norm of \(v\) and the
+sum over spatial grid edges of \(h\) times the componentwise absolute
+jump by \(4K\) at each step. Edges are periodic. For every retained
+test, every node \(j\), and \(u=p,q\), require
+\[
+ \left|\sum_Q(u_{j,Q}-u_{0,Q})\int_Q\phi
+    -\tau\sum_{\ell<j,Q} u_{\ell,Q}v_{\ell,Q}\cdot\int_Q\nabla\phi
+ \right|\le1000K^2\lambda^{-1} hN_\phi .                    \tag{1}
+\]
+At the last node \(J=1/\tau\) require numbers
+\(0\le w_Q\le\min(p_{J,Q},q_{J,Q})\) with
+\(\sum_Q h^2w_Q\ge\lambda m_0/2\). These are finite rational
+polynomial equalities and inequalities, expressing absolute values
+by sign cases or auxiliary bounds. Quantifier elimination over the
+reals decides feasibility at each depth. At the first infeasible
+depth return \(s=m_0 h/8\).
+
+\section*{2. A real flow with a short matching passes the test}
+Subtract the spatial mean translation and change the clock to
+\((t+\int_0^t\|\nabla b\|_1)/(1+A)\), where \(A\le B\) is the
+action. This gives \(\|\nabla b(t)\|_1\le K\) and
+\(\|b(t)\|_1\le 2K\) by the torus Poincar\'e inequality. Translating
+both sets preserves their short matching. Use cell averages of the
+two true densities at the nodes and space-time averages of \(b\).
+Each density is bounded by \(1/\lambda\). The velocity constraints
+follow by integration, including the grid variation by the
+\(L^1\) translation inequality applied across one grid spacing in
+each coordinate. Summing the four absolute derivative entries costs
+at most twice the Frobenius norm.
+
+Here are the errors in (1). Replacing a density by its cell averages
+at an endpoint costs at most \(2\lambda^{-1}h\|\nabla\phi\|_\infty\).
+In the flux, replacing \(b(t)\) by its spatial averages costs at
+most \(2hK\lambda^{-1}\|\nabla\phi\|_\infty\) per unit time, by
+Poincar\'e on squares. Next replace \(u(t)\) by its cell averages.
+Subtract the cell mean gradient of \(\phi\) in the error integral.
+The zero mean of \(u-u_Q\) and the \(L^1\) bound on \(b\) give an
+error at most \(8hK\lambda^{-1}\operatorname{Lip}(\nabla\phi)\).
+
+To freeze \(u_Q(t)\) at the left node, test its continuity equation
+against a cutoff that is one on \(Q\) except within \(h^2\) of a
+side and tapers linearly to zero there. The discarded area is at
+most \(4h^3\) at either time. The cutoff has Lipschitz constant
+at most \(h^{-2}\). After division by \(|Q|\), the change of
+the cell average over a time step is at most
+\(\lambda^{-1}(8h+2K\tau/h^4)\).
+Lipschitz tests follow from smooth approximation. Multiply this by
+the spatial \(L^1\) bound for \(b\) and the test gradient. The
+remaining time average of the velocity is exact. These errors fit
+inside the right-hand side of (1).
+
+If matching distances are \(\le m_0h/8\), pairs crossing grid
+lines have their first endpoint in strips of total area at most
+\(4(m_0 h/8)/h=m_0/2\). The others match within squares.
+In each square both true transported color masses dominate
+\(\lambda\) times their corresponding selected area marginal, by
+the lower density bound on their respective colors. The matching
+left in the same squares therefore supplies the required \(w_Q\).
+
+\section*{3. Why the algorithm terminates}
+Suppose arbitrarily fine tests were feasible. View the vectors
+as piecewise constant functions. The spatial \(BV\) and \(L^1\)
+bounds give weak-star sequential compactness in \(L^\infty_tL^2_x\)
+by the planar \(BV\) embedding. A limit has bounded spatial
+variation integrated in time, by lower semicontinuity tested on
+time intervals. The densities remain uniformly bounded. For each
+fixed test in the enumeration, (1) bounds the change of its density
+integral between two nodes by \(C_\phi(|t-s|+h)\), with \(B,\lambda\)
+fixed. Time interpolation, diagonal extraction and uniform
+approximation of tests yield convergence of both densities weakly
+in space, uniformly in time against each fixed continuous test,
+including at both endpoint nodes.
+
+In (1), spatial smoothing of the velocities at any radius \(a\)
+changes the flux by \(O_{\phi,K,\lambda}(a)\) using their spatial
+variation. At fixed \(a\), transfer the convolution to the densities
+multiplied by \(\nabla\phi\). These smoothed functions converge
+uniformly by the preceding convergence on compact families of tests.
+Weak convergence of the velocities now suffices. Let \(a\downarrow0\).
+Both density limits solve the continuity equation with the same
+limit velocity and their prescribed initial data. Constant extension
+of the densities at either end, with zero velocity there, preserves
+the equations.
+
+The sum \(\rho=p+q\) is bounded above and below. Renormalization
+for nearly incompressible \(BV\) fields applied to the fraction
+\(p/\rho\) gives conservation of \(\int \rho(p/\rho)(1-p/\rho)\).
+The initial value is zero. It follows that the terminal densities
+have disjoint supports up to null sets, in the sense \(pq=0\)
+almost everywhere. But a weak-star limit of the terminal \(w_Q\)'s
+is bounded above by both densities and has mass at least
+\(\lambda m_0/2\), a contradiction. This is the same
+\href{https://github.com/nitromannitol/Bressan-Mixing/blob/06f912e5dc3705f7a1d14e8bba75bfc4e64e0595/proofs/qualitative-cost.pdf}
+{compactness and renormalization argument} as for qualitative
+divergence under the original hypotheses. The finite tests make the
+threshold searchable.
+
+\section*{4. An exponential lower bound for the search depth}
+Fix the \(k\) spatial tests at any depth. There exists a set \(F\)
+consisting of vertical strips with \(P(F)\le k+2\), area \(1/2\),
+and
+\[
+                    \int_F\phi=\tfrac12\int_\T\phi
+                 \quad\hbox{for every one of these tests}.     \tag{2}
+\]
+Indeed apply Hobby--Rice bisection in the horizontal coordinate to
+the constant function and the \(k\) functions \(x\mapsto\int\phi(x,y)\dd y\).
+For completeness, for \(n=k+1\) conditions take
+\(a=(a_0,\ldots,a_n)\in S^n\). On successive intervals of lengths
+\(a_i^2\) put the sign of \(a_i\), omitting zero lengths. Integration
+of the signs against the \(n\) functions defines a continuous odd
+map \(S^n\to\mathbb R^n\), so Borsuk--Ulam gives a zero.
+Use the positive intervals for \(F\). Including the periodic seam
+gives at most \(n+1\) boundary lines of length one.
+\href{https://pinkus.net.technion.ac.il/files/2021/02/hr.pdf}
+{Pinkus, \emph{A simple proof of the Hobby--Rice theorem}.}
+
+Prepare \(F\) from the original band to area error \(<h\) by the
+\href{https://github.com/nitromannitol/Bressan-Mixing/blob/06f912e5dc3705f7a1d14e8bba75bfc4e64e0595/proofs/preparing-a-set-of-finite-perimeter.pdf}
+{finite-perimeter construction}. This smooth incompressible flow
+has action \(A_0\le C(1+\log(k+3))\). Its velocities come from
+periodic stream functions and already have spatial mean zero, so
+the clock change in section 2 leaves its endpoint in place.
+Use its actual data up to the last node, and there set
+\(p_{J,Q}=q_{J,Q}=w_Q=1/2\) in every square.
+Only the first term of (1) at node \(J\) changes. By (2), the area
+error and cell quadrature bound this change by \(ChN_\phi\).
+One may subtract the spatial mean of \(\phi\) before estimating
+the area error, since all the full color masses are \(1/2\).
+The original data satisfy (1) with \(K_0=1+A_0\). Taking
+\(K\ge C'(1+A_0)\) leaves enough slack for the replacement.
+All the remaining constraints hold, including terminal overlap.
+
+Consequently the depth-\(k\) test is feasible whenever
+\(B\ge C''(1+\log(k+3))\). For all sufficiently large \(B\) this
+includes every depth through \(\lfloor\exp(cB)\rfloor\) for some
+absolute \(c>0\). This is a bound on what those finitely many
+moments can detect. The issue for a finer family of tests is to
+deduce an action lower bound from spatially resolved transport
+and overlap.
+\end{document}

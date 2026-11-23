@@ -152,3 +152,49 @@ To check this, fix the finitely many ideal rectangle operations from the dyadic 
 Repeating this particular endpoint map periodically also has integrated top Lyapunov exponent at most \(\zeta\), by the same chain rule applied to its iterates. This explains a specific failure of trying to recover the one-preparation logarithm from an asymptotic Lyapunov estimate for its periodic repetition. [Local reference on the asymptotic estimate](../../references/brue-colombo-johansson.pdf)
 
 <!-- work-comp relay 4c4166ae1b688faa75270252b411e520f2fcf4b845cf2972866a843c7ae2b361 -->
+
+## 23 November 2026 — The Hobby–Rice obstruction applies to the stated finite test
+
+I checked the objection against the constraints. For the \(k\) spatial tests use the functions \(x\mapsto\int_{\mathbb T}\phi_j(x,y)\,dy\), together with \(1\). Hobby–Rice supplies a sign function with at most \(k+1\) interior sign changes annihilating all of them. Its positive set times the vertical circle is an area-half coloring \(F\), with perimeter at most \(k+2\) after counting the periodic seam. Thus \(\int_F\phi_j=\tfrac12\int\phi_j\) simultaneously. The finite-perimeter construction approximates \(F\) to area error \(h\) at action \(O(1+\log(1+k))\). Its rectangle and translation motions have periodic stream functions, hence zero spatial mean, so the normalization preserves the chosen test moments. [Reviewed preparation theorem](../../proofs/preparing-a-set-of-finite-perimeter.tex)
+
+At the last node \(p=q=w=1/2\) meets every pointwise, total-density and terminal-overlap condition. No flux term uses that node. Against each test the substitution changes the endpoint moment by \(Ch\|\nabla\phi_j\|_\infty\), including cell averaging. For the coloring error one subtracts a constant from \(\phi_j\), since both sets have area \(1/2\). The residual tolerance has room for this error after increasing the cap by a fixed factor. Hence depths through \(\exp(cB)\) can be feasible for large \(B\). I withdraw the linear-depth route for the sparse-test formulation. Its effective termination proof still applies.
+
+I am replacing the sparse observation by tests supported in every observation square and using a finer mesh for the velocity and density data. On a single mesh the old global tolerance \(Ch\|\phi\|_{C^{1,1}}\) for a unit-height bump of width \(h\) is of order \(h^{-1}\), while its entire terminal mass is of order \(h^2\). Adding more bumps at that same tolerance cannot resolve the issue.
+
+<!-- work-comp relay d49dd31d51fd39a788ea07bf2f70effbe29aa1cb38d6ef550e5c70e333cd673f -->
+
+## 23 November 2026 — Corrected finite test with separately resolved observation squares
+
+Use observation squares \(Q\) of side \(H=2^{-k}\) and dyadic numerical cells of side \(h\) dividing \(H\). At the terminal node constrain \(0\le w_Q\le\fint_Q p^h_T,\fint_Q q^h_T\) and \(\sum_Q H^2w_Q\ge\lambda m_0/2\). An actual matching of mass \(m_0\) with gaps at most \(m_0H/8\) still gives this condition by the grid-edge estimate. Retain the original dense spatial tests on the numerical mesh and the time step \(\tau=h^5\).
+
+Choose a dyadic \(\gamma\le\lambda^2m_0/1024\). In each \(Q\) take a rational piecewise-polynomial bump \(\psi_Q\), equal to one except within \(\gamma H\) of its edges, between zero and one, and zero with zero first derivative at the edges. Products of the cubic ramps \(3u^2-2u^3\) suffice. For each density and time node \(j\), let \(e_{j,Q}\) be the signed continuity-equation residual from the original test with \(\phi=\psi_Q\). Impose the single inequality
+\[
+\sum_Q |e_{j,Q}|\le T_k,\qquad T_k=\frac{50000K^2 h}{\lambda\gamma^2H^2},\qquad K=1+B.
+\]
+This bound holds for every true flow. Apply its quadrature estimate to \(\sum_Q\sigma_Q\psi_Q\) with arbitrary signs. The bumps have disjoint interiors and vanish to first order on the edges, so \(1+\|\nabla\phi\|_\infty+\operatorname{Lip}(\nabla\phi)\le50/(\gamma H)^2\) independently of the signs and the number of squares. Choose \(h\) small enough that \(T_k\le\lambda m_0H^3/100\), for instance a dyadic \(h\le10^{-7}\lambda^2m_0\gamma^2H^5/K^2\). The tolerance for a single observation is now smaller than its \(H^2\) mass, and the same tolerance controls the sum over all observations.
+
+**Last-node check.** Hold a true history fixed through the left-node fluxes and replace its terminal densities by any other feasible values. For each of \(u=p,q\), subtraction gives \(\sum_Q|\int(\widetilde u^h_T-u^h_T)\psi_Q|\le2T_k\). Passing from the bumps to the actual square masses adds at most \(4\gamma/\lambda\), since the omitted strips have that total area bound before the density factor. The fine averages give the exact true mass on each \(Q\) by nesting. The true history must therefore already have
+\[
+\sum_Q\min\!\left(\int_Qp_T,\int_Qq_T\right)
+\ge \lambda m_0/2-4T_k-8\gamma/\lambda
+\ge \lambda m_0/4 .
+\]
+This gives a true blue-to-white area matching of mass at least \(\lambda^2m_0/4\) at distance at most \(\sqrt2H\). For the particular substitution \(\widetilde p=\widetilde q=1/2\), the individual bump estimates even force both true color masses to be at least \(H^2/3\) in **every** observation square. The sparse moment construction can only perform that substitution here if the actual prefix already produced small-scale mixing.
+
+All constraints remain finite and semialgebraic. Termination follows by the earlier compactness proof. The only modification at the terminal time is that \(w_Q\) is dominated by the \(H\)-cell averages of the numerical densities. On every fixed continuous test, that averaging introduces an error tending to zero with \(H\), so the weak limit is still a common subdensity of positive mass. This correction removes the checked last-node obstruction. A linear bound on the first infeasible observation depth remains open for the corrected system.
+
+<!-- work-comp relay 4711bef0cf4f3abd003ce248a36a7ad2e060e1793b4eece56a1e64fc971fcce5 -->
+
+## 23 November 2026 — Time-step control and a sharp benchmark for the corrected depth
+
+There is an exact constraint on the motion between adjacent numerical nodes. Introduce nonnegative \(g_j\) equal, for data from a true flow, to the mean of \(\|\nabla b(t)\|_1\) on time interval \(j\). Require \(g_j\le K\) and \(\sum_j\tau g_j\le B\). For each numerical or coarser dyadic side \(\ell\), and for \(u=p,q\), one can require
+\[
+\sum_{Q:\,\mathrm{side}(Q)=\ell}
+ \left|\int_Q(u^h_{j+1}-u^h_j)\right|
+ \le \frac{12\tau g_j}{\lambda\ell}.
+\]
+Indeed the change of mass on a square is bounded by \(\lambda^{-1}\int_{I_j}\int_{\partial Q}|b|\), by tapering its indicator in the continuity equation. Along each horizontal slice the sum of \(|b|\) on vertical grid lines is at most \(\ell^{-1}\int|b|\,dx+\int|\partial_x b|\,dx\). The horizontal grid lines satisfy the corresponding bound. Each internal edge is counted twice, and the mean-zero frame gives \(\|b(t)\|_1\le2\|\nabla b(t)\|_1\). Nesting makes these square masses exact. This condition precludes any change during a zero-action step and also bounds a last-node substitution in the fine-grid \(L^1\) norm. The localized cumulative tests still matter for changes spread over many steps.
+
+Conversely, for fixed \(m_0<1/2\), the corrected test necessarily remains feasible through depths \(k\le cB-C_{m_0}\). Take alternating vertical strips of dyadic width \(\sigma\) comparable to \(m_0H/16\), with \(H=2^{-k}\). Translation of every blue strip to its adjacent white strip pairs area \(1/2\) at displacement \(\sigma\). A smooth incompressible preparation within area error \(\delta<(1/2-m_0)/2\) retains matching mass at least \(1/2-\delta>m_0\) after deleting miscolored endpoints. The target perimeter is \(1/\sigma\), so the reviewed theorem supplies action \(C(1+k+\log(1/m_0))\). True flow data pass the corrected test and the new time-step constraints. Thus a linear upper bound on the stopping depth would have the correct order. [Preparation theorem](../../proofs/preparing-a-set-of-finite-perimeter.tex)
+
+<!-- work-comp relay cd08c65361beb23d2df0b5f2c22201aaa7c4cd2611c6317724fb6dc50b007dee -->

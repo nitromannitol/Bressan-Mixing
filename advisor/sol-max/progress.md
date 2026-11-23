@@ -435,3 +435,76 @@ $$
 $$
 
 are $O_{\lambda,\delta}(1+A)$. For example this is true for a number of stages $O(1+A)$, with uniformly bounded $\sum_i\ell_{j,i}w_{j,i}$ per stage and a fixed surviving allowance. Taking a small quota $\theta_j$ on every short stage instead gives a loss of order $\sum_j\sqrt{\sum_i\ell_{j,i}w_{j,i}}$ from this formula, even before accounting for the surviving errors. A compact width-$r$ bend has $\ell_iw_i$ of order $r^2$, comparable to its action. Those contributions cannot simply be summed through arbitrarily many short stages to obtain the comparison.
+
+## 23 November 2026 — Independent review of *What rectangle turns can reproduce about a shear*
+
+The 124-line source with SHA-256 598839455bd463fa676e6002d5d1149466df1b86e810576b0299832bb6322c86 proves the asserted double-logarithmic obstruction for particle positions. The reduction concerns ideal rectangle turns, including with free translations. The application to the shear has action $1/2$ since the total variation of $(1/8)\sin(2\pi x)$ is $1/2$. [Manuscript](../../proofs/rectangle-turns-and-particle-positions.tex)
+
+**Counting and the gap, lines 41–102.** Conjugating a turn by a translation translates its rectangle and preserves its charge. At each turn the area of initial labels inside it at that time is exactly the rectangle area. Thus the expected count is at most $B$ and Markov discards at most $\gamma/4$ of the labels at the stated $k$. For a negative isometry the first-coordinate test uses the doubling map on the circle, giving area at most $2a$ for $a\le1/2$. For a positive isometry the vertical displacement has the arcsine density on its support. The integral over a circle interval of length $2a$, possibly split at the seam, is at most $C\sqrt a$. Large $a$ follows from the area bound one.
+
+There are at most $B/t^2$ turn indices with size greater than $t$. A recorded list of at most $k$ such indices can be padded with identities to length $k$, giving at most $(1+B/t^2)^k$ choices. The shortened composition applies the retained global isometries in chronological order to the truncated path, regardless of rectangle membership of that path. This makes each retained move preserve the current discrepancy. Each deleted actual move costs at most $\sqrt2 t'$, so the discrepancy bound is $\sqrt2 k t'$. With $e\le t_{k+1}\le t_{j+1}$, the second term in (5) bounds (4) by $\gamma/[4(k+1)]$. A list of $k$ moves misses one of the $k+1$ disjoint intervals, so their union contains at most $\gamma/4$ successful short lists, in conflict with the lower bound $3\gamma/4$.
+
+**Recurrence, lines 104–111.** The exact recurrence for $v_j=\log(1/t_j)$ is
+
+$$
+v_{j+1}=\max\bigl(v_j+\log2,\ \log(1+\sqrt2k)+2\log(4C(k+1)/\gamma)
+                              +2k\log(1+B e^{2v_j})\bigr).
+$$
+
+The last logarithm is at most $\log(1+k)+2v_j$ because $B\le k$ and $v_j\ge0$. Iterating the resulting upper bound gives $v_{k+1}\le C_\gamma k\log(k+2)\sum_{i=0}^k(4k+1)^i$. Taking $\log(1+v_{k+1})$ gives $C_\gamma k\log(k+2)$. The inequalities $e>t_{k+1}$ and $k\le1+4(1+B)/\gamma$ give exactly the displayed logarithmic bound.
+
+**A qualitative extension to smooth target maps.** If ideal turns with uniformly bounded charge $B$ and free translations reproduce a smooth target $Y$ to vanishing positional error on sets of area at least $\gamma$, then $DY=I$ or $DY=-I$ on a set of area at least $\gamma$. This follows without a tube estimate for $Y$.
+
+In each sequence move the translations to the end and rank the turns by decreasing longer side, breaking ties by time order. Pad the ranks with inactive turns. Rank $i$ has size at most $\sqrt{B/i}$. Extract a subsequence on which the rank centers and final translations converge, and on which the relative time order of each pair of ranks stabilizes. Record for each particle the binary list of the ranks it actually visits. Consider the law of the initial point, this record, and the final point, restricted to the successful labels for that sequence. The measures have mass at least $\gamma$ and live on the compact product of two tori with $\{0,1\}^{\mathbb N}$. Take a weak limit. Its first marginal is at most area and its first and last coordinates lie on the graph of $Y$. The expected sum of every finite selection of record entries is at most $B$ by the area count. Monotone convergence gives a finite number of active entries almost everywhere for the limiting law.
+
+For a fixed rank cutoff $K$, replay only the active isometries of rank at most $K$. As above the discrepancy to the true trajectory is bounded by the sum of actual discarded displacements. Its integral is at most
+
+$$
+\sqrt2\sum_{i>K}D_i|R_i|\le \sqrt2 B\sqrt{B/(K+1)}.
+$$
+
+This estimate passes to the limit law since the replay involves only finitely many record entries and their isometries converge uniformly in the stabilized order. As $K\to\infty$ the replay stabilizes almost everywhere to a finite composition, since the records are finite. The replay therefore equals $Y$ almost everywhere for this law. There are countably many finite compositions, all of the form $z\mapsto\pm z+c$. Thus $Y$ agrees with one of those isometries on a countable union of sets whose area is at least $\gamma$. At a density point of any equality set, differentiability implies the derivatives agree. This proves the claim. In particular convergence in measure on the whole torus with uniformly bounded charge to a smooth map would force that map to be a single such isometry by continuity of its derivative and connectedness.
+
+## 23 November 2026 — Repair by rectangle moves and cancellation of color errors
+
+For incompressible histories with local comparisons inside squares, one can use the rectangle construction directly for the repairs. This gives a comparison without a perimeter-budget dilation on every stage, under a quantitative hypothesis on the local comparison costs.
+
+Suppose that during stage $j$ the velocity is supported in disjoint axis-parallel squares $Q_{j,i}$ of side lengths $h_{j,i}$. In each square take local comparison sets $G_{j,i}^\pm$ for the two actual endpoint colors $E_{j-1},E_j$. Correct their areas to the common actual blue area in that square by adding or removing a vertical strip. The correction at most doubles the area errors and adds at most $h_{j,i}$ to each relative perimeter. The normalized square version of the preparation proof then rearranges $G_{j,i}^-$ to arbitrarily high area accuracy of $G_{j,i}^+$ by ideal turns inside the same square. The cost is bounded by
+
+$$
+C h_{j,i}^2\left(1+\log\left(1+
+          \frac{P(G_{j,i}^-;Q_{j,i})+P(G_{j,i}^+;Q_{j,i})}{h_{j,i}}\right)\right).
+$$
+
+To see the square version directly, scale to unit side. The dyadic representations and all their moves stay inside the square, and the relative isoperimetric sum uses its relative perimeter. Invert the construction for the old comparison and apply the construction for the new one, using their common starting slab. Scaling back multiplies the charge by $h_{j,i}^2$. A square with no signed color change can be skipped.
+
+Write $S_j$ for the combined ideal moves of stage $j$ and $D_j=E_j\triangle S_j E_{j-1}$ for their discrepancy on the actual incoming colors. Its area is at most the sum of the two corrected local comparison errors and the arbitrarily small synthesis errors. More precisely the final error of applying all the moves from the correct starting band is exactly
+
+$$
+E_n\triangle (S_n\cdots S_1)E_0
+=\mathop{\triangle}_{j=1}^n (S_n\cdots S_{j+1})D_j.
+$$
+
+This follows from $E_j\triangle S_j F =
+D_j\triangle S_j(E_{j-1}\triangle F)$ for any incoming comparison $F$. It permits cancellation of the errors from a motion and its exact reverse. If repair regions are invariant under later turns, the propagated errors can also stay in a single small region, with total possible error bounded by the area of its union instead of by the number of times it is used.
+
+Consequently the rectangle comparison holds for any number of stages with the displayed local cost sum $O_\delta(1+A)$ and transported symmetric difference of errors of area at most $\delta$. For instance uniformly bounded normalized local perimeters and $\sum_{j,i}h_{j,i}^2\lesssim A$ suffice for the cost condition. Neither condition follows from arbitrary physical action. In particular simply repeating a repair of an already complicated region can overestimate both the local synthesis cost and its error. For compressible stages the actual areas on the two ends of a square can differ. The weighted perimeter comparison above still applies, but this direct synthesis needs a common unweighted area or an additional area correction between squares.
+
+## 23 November 2026 — A local repair weight controlled by integrated travel
+
+The signed mismatch bound on an invariant disk can use spatial $L^1$ travel instead of the supremum of the velocity. Let $B$ have radius $r$, put $\Delta W=(W^+-W^-)\mathbf1_B$, and let
+
+$$
+D=\sup_{\operatorname{Lip}\varphi\le1}\left|\int\Delta W\,\varphi\right|.
+$$
+
+The mean of $\Delta W$ is zero. For any comparison set $F$,
+
+$$
+\left|\int_B\Delta W\,\mathbf1_F\right|
+\le C_\lambda\min(r,D^{1/3})\,P(F;B).
+$$
+
+To prove this, extend $\mathbf1_F|_B$ by its majority constant outside $B$. The BV trace inequality and relative Poincaré give variation at most $CP(F;B)$ for this extension $g$. Specifically the area of its minority part in $B$ is at most $CrP(F;B)$, and the boundary trace adds at most $C(P(F;B)+r^{-1}\int_B|g-\mathrm{majority}|)$. At smoothing length $s$ the approximation error satisfies $\|g-g_s\|_1\le CsP(F;B)$ and $\|\nabla g_s\|_\infty\le C s^{-2}P(F;B)$ by convolving the derivative measure. Use $|\Delta W|\le 2/\lambda$ on the first part and the definition of $D$ on the second to get $(C_\lambda s+CDs^{-2})P(F;B)$. Choose $s=D^{1/3}$ when $D^{1/3}<r$. The earlier local Poincaré bound gives the other case, and $D=0$ gives zero by taking $s\downarrow0$.
+
+The continuity equation yields $D\le\lambda^{-1}\int\!\int_B|b|$. For velocity supported inside $B$ this is at most $C_\lambda r A_B$, where $A_B$ is its action there. Thus the repair integral can use $w_i=C_\lambda\min(r_i,(r_i A_{B_i})^{1/3})$, or the smaller of this and the original speed-supremum bound. This works with arbitrary bounded compression and with restricted material weights from the single-debit estimate. A compact bend on width $s$ has $D=O(s^3)$ and a signed mismatch of order $s^2$ tested by a set of perimeter $O(s)$. It can be placed inside a fixed larger disk. Hence an exponent larger than $1/3$ in this bound cannot hold uniformly on such disks. The estimate improves the repair weight for concentrated travel, while the cost of repeated stages and the surviving allowance still require control.
