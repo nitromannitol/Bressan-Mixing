@@ -207,3 +207,38 @@ $$
 If the vertical component of $u$ has circle distance at most $1/16$ from zero, the added upper disks lie at distance at least $1/16$ from $E_0+u$. They contain at least $m_r/2-r^3$ final blue area. For its initial labels the integrand is at least $1/16$. If the vertical component has distance greater than $1/16$, the translated band differs from $E_0$ by area at least $1/8$. The triangle inequality and $|E^-\triangle E_0|\le m_r+r^3$ give $|E^-\triangle(E_0+u)|\ge1/8-m_r-r^3$. After subtracting the translation this is the measure of labels whose original band color differs from the band color at their final location. For any fixed $0<h\le1/4$ the labels within distance $h$ of the two original boundary lines occupy area $4h$. Choosing a sufficiently small numerical $h$ leaves a fixed positive area of changing labels at initial distance at least $h$ from the interface, and those labels traveled at least $h$. The two cases give the stated lower bound.
 
 The affine budget bound also gives $J(E^-)\ge c_{\alpha,\beta}\log(1/r)$ by integrating on $[2,2+(\beta-\alpha)/(8r)]$, where $M_L(E^-)$ stays bounded strictly above $\alpha$. The clipped profile vanishes above $L_*=O(1/r)$, giving the matching upper order. Bounding the action for producing this much pre-existing approximation complexity is a separate step. The coarse estimate does not give that logarithmic lower bound.
+
+## 23 November 2026 — A test using local color fractions
+
+Replacing the global perimeter budget by a minority fraction in each moving neighborhood removes the coupling between distant comparison regions. A fixed-scale spatial version still has an obstruction to summing pure action bounds. The following test uses the local minority fraction itself, which is nonlinear and differs from the quadratic chordal energy.
+
+For a reciprocal integer $r\le1/8$ take the product probability kernel
+
+$$
+\eta_r(h_1,h_2)=r^{-2}\big(1+\cos(2\pi h_1/r)\big)
+                      \mathbf1_{\{|h_1|<r/2,\ |h_2|<r/2\}} .
+$$
+
+Write $Q_r(E)=\int_{\mathbb T^2}\min(e_r,1-e_r)$ with $e_r=\eta_r*\mathbf1_E$, and take $\mathcal Q_K(E)=\sum_{j=1}^K Q_{r_j}(E)$ for $r_j=8^{-j}$. The initial value is bounded by $\sum_j r_j$ since the average changes color only within $r_j/2$ of the two interfaces. At a $\kappa$-mixed endpoint and $r_j\ge8\varepsilon$, each convolution has both color fractions at least $\kappa/16$. To see this, integrate the disk test over centers in the square of side $r_j/4$ centered at the observation point. All the disks lie where $\eta_{r_j}\ge r_j^{-2}$, and the averaging weight on each point is at most one. Thus for $K$ of order $\log(1/\varepsilon)$ the endpoint lower bound is of the required order.
+
+**Prepared strips.** Let $S(u)$ be the unit-periodic indicator of $(-1/4,1/4)$ modulo one. Near the boundary $y=0$, on $r_{j+1}<y<r_j$ use the color $S(x/r_j)$. On $-r_j<y<-r_{j+1}$ use $S(x/r_j+1/4)$. Inside $|y|<r_{K+1}$ use $S(x/r_{K+1})$. Outside the changed strip keep the original band. The ideal coloring $A$ has equal color areas since every changed horizontal row has blue fraction one half and the strip is symmetric across $y=0$.
+
+Use the horizontal shear with speed one on $0<y<1/2$ and zero on the other half, with smooth transitions of thickness much smaller than $r_{K+1}$ around $y=0$ and $y=1/2$. Its total variation is two. Near $y=1/2$ the coloring is constant on rows and that shear transition has no effect. For the scale $r=r_j$, the horizontal kernel gives mean $1/2$ on every strip of smaller period, also after any horizontal translation. This follows by integration over one period $r$ against the constant and the first harmonic. It retains exactly the first harmonic at period $r$, with coefficient $1/\pi$. In particular the smoothing of the shear near $y=0$ has no effect on this calculation.
+
+For a center at height $s$ with $|s|\le r/2$, the averaging window lies in $[-r,r]$. Let $a(s)$ and $d(s)$ be the proportions of its height interval belonging to the positive and negative strips of period $r$, respectively. At shear time $t$ the local blue fraction is exactly
+
+$$
+\frac12+\frac1\pi\operatorname{Re}
+ \left(e^{2\pi i x/r}\big[a(s)e^{-2\pi i t/r}+i\,d(s)\big]\right).
+$$
+
+The amplitude of the bracket has square $a^2+d^2-2ad\sin(2\pi t/r)$. The horizontal integral of the local minority is one half minus $2/\pi^2$ times this amplitude. For $0\le t\le\tau=r_K/32$ it increases or stays constant at every such center height. For $|s|\le r/8$ one has $a,d\ge1/4$, and the derivative of the horizontal integral is at least $c/r$. At center heights whose windows stay on one side of $y=0$, the horizontal integral is unchanged. All nonconstant filtered rows in such a window translate at the same speed, except near $y=1/2$ where the rows are already constant. Integrating in $s$ shows that every $Q_{r_j}$ increases by at least $c\tau$. The amplitude is $2\pi/r$-Lipschitz in $t$ by the triangle inequality, and only center heights of total length $r$ contribute. This gives the matching upper bound $C\tau$ at each scale.
+
+**Attainable initial colors for the shear stage.** The ideal coloring is a union of cells on a sufficiently fine dyadic grid, of total area one half. A finite permutation of those cells sends the original band to the ideal coloring. Factor this permutation into swaps of adjacent cells and realize each swap to arbitrarily small area error by the smooth Hamiltonian half-turn in the corresponding two-cell rectangle. Incompressibility makes the error at most the sum of the swap errors. Take the resulting smooth $E^-$ within $c\tau/4$ of $A$ in area and then apply the same shear. Every $Q_r$ is 1-Lipschitz in symmetric-difference area by convolution and the Lipschitz bound for the minimum. Hence the attainable flow satisfies
+
+$$
+\mathcal Q_K(E^+)-\mathcal Q_K(E^-)\ge (c/2)K\tau,
+\qquad A_{\rm shear}=2\tau .
+$$
+
+This excludes a pure action bound on subintervals for this local minority statistic. The fine strips are prepared before the cheap stage. In this family the total increase on that stage tends to zero. An end-to-end inequality or a uniform bound on the net increase over a unit-action interval is still possible. [Smooth adjacent swaps](../../astra/terminal-kernel-shear.md) · [Related quadratic test](../../carbon/eulerian_and_conveyor.md)
