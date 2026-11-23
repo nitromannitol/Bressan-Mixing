@@ -574,3 +574,36 @@ The annulus bound gives (5). For the majority test the two complementary integra
 **Terminal pairs, lines 118–137.** Integrating the ball kernel first in the white endpoint gives mass at least $\kappa\lambda/4$, and integrating in either endpoint gives the area marginal bound. The maps from an intermediate time to time one have Jacobian at most $\lambda^{-2}$, which preserves the needed density bound on pulling back the marginals. The deep initial source strip gives the stated gap.
 
 One further formulation uses the ordered first passage $t(a)$ of $\log s(t)$ through each $a\in[\log e,\log R]$. These times are monotone in the level, and the weighted area formula gives $\int w(t(a))\,da\le CM A/m$. The same argument yields two fractions at least $1/2-\xi$ outside a set of logarithmic measure $C L M A/(\xi m)$ for any fixed $\xi>0$. Indeed $u\le C Lw$ and the mass above $s$ differs from $1/2$ by at most $2w$, since the difference of the threshold indicator from $d/(s+d)$ has magnitude $\min(d,s)/(s+d)\le 2sd/(s+d)^2$. These ordered crossings sharpen the required behavior of a low-cost history. They do not identify how much physical action is spent when a fixed portion of one group moves into the other.
+
+## 23 November 2026 — First passages at all majority fractions
+
+For fixed $s>0$ set $F_s(t)=\int d_t/(s+d_t)\,d\nu$ and $w_s(t)=\int sd_t/(s+d_t)^2\,d\nu$. Let $\tau(s,p)$ be the first passage of $F_s$ from above to the value $p$ when that passage occurs. For $0<\alpha<1/2$ take $p\in[\alpha,1-\alpha]$ and
+
+$$
+\frac{1-\alpha}{\alpha}e\le s\le\frac{\alpha}{1-\alpha}R .
+$$
+
+On this range the endpoint distance bounds guarantee the passages. The weighted area formula at fixed $s$ gives $\int_\alpha^{1-\alpha}w_s(\tau(s,p))\,dp\le\int_0^1 w_s(t)|F_s'(t)|dt$. The passages are measurable in $(s,p)$ by continuity of $F_s(t)$ and the characterization as first entrance into $\{F_s\le p\}$. By (3), $|F_s'|\le CM\|Db_t\|_1/m$ uniformly in $s$. Also
+
+$$
+\int_0^\infty w_s(t)\,\frac{ds}{s}=1,
+$$
+
+by integrating $d_t/(s+d_t)^2$ in $s$. Thus
+
+$$
+\int\int_\alpha^{1-\alpha}w_s(\tau(s,p))\,dp\,\frac{ds}{s}
+\le CM A/m .
+$$
+
+At each crossing the mass above $s$ differs from $p$ by at most $2w_s$. The mass in $[s/L,Ls]$ is at most $C L w_s$. Hence outside a set of $(ds/s)\,dp$ measure $C L M A/(\xi m)$ there is mass at least $p-\xi$ at distances $>Ls$ and mass at least $1-p-\xi$ at distances $<s/L$ at the ordered first passage. This concerns a continuum of fractions rather than a single balance at one half.
+
+**An obstruction to pushing these scalar estimates alone.** Take an abstract probability on labels $u\in[0,1/2]$ with density two. Set $d_t(u)=h(t-u)$ where $h$ is smooth and nonincreasing, equal to $R$ for its argument $\le0$ and equal to $e$ for its argument $\ge1/4$. The transition can have a speed bound $C R$ independent of $e$. Every distance starts at $R$ and ends at $e$. For all $s,t$,
+
+$$
+\int\frac{s}{(s+d_t)^2}|\dot d_t|\,d\nu
+\le 2\int_0^{1/4}\frac{s(-h'(z))}{(s+h(z))^2}\,dz
+=2\left(\frac{s}{s+e}-\frac{s}{s+R}\right)\le2 .
+$$
+
+Likewise $\int_{\{a\le d_t<2a\}}|\dot d_t|\,d\nu\le 2a$ by the same change of variable. This gives a scalar family with uniform speed, the one-annulus and selected-length estimates, and arbitrary net logarithmic contraction. It makes no claim of planar flow realization. Any proof using the majority estimate must add information tying the passage of distinct labels to physical space or to preparation.

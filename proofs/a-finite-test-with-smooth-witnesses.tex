@@ -1,0 +1,222 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,xcolor}
+\usepackage[margin=.94in]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue!45!black]{hyperref}
+\newcommand{\T}{\mathbb T^2}
+\newcommand{\dd}{\,d}
+\setlength{\emergencystretch}{1.2em}
+\begin{document}
+\begin{center}
+{\Large\bfseries A finite test with smooth mixing witnesses}\\[5pt]
+23 November 2026
+\end{center}
+
+Start from the lower half-band of the unit flat torus. Write
+\(A=\int_0^1\|\nabla b(t)\|_1\dd t\) for the action and say a flow
+has compression bound \(\lambda\) if all material areas remain
+between factors \(\lambda\) and \(1/\lambda\) of their initial areas.
+Observe the final colors on the grid of side \(H=2^{-k}\), \(k\ge4\).
+We keep that observation grid fixed while refining the equations
+that describe a possible stirring history.
+
+\medskip\noindent\textbf{Theorem.}
+For rational \(B\ge0,\ 0<\lambda\le1,\ 0<\kappa<1/2\), a terminating
+algorithm gives one of the following two certificates.
+\begin{itemize}
+\item No smooth flow of action at most \(B\) and compression bound
+\(\lambda\) can put at least a fraction \(\kappa\) of each color in
+every \(e\)-disk for any \(e\le H/2\).
+\item An explicit smooth velocity with action less than
+\(20\lambda^{-4}(1+B)\) and compression bound \(\lambda/2\) puts
+at least a fraction \(\lambda^2\kappa/256\) of each color in every
+disk of radius \(2H\).
+\end{itemize}
+The relaxation of the constants allows finite certification. When both
+assertions are true, either certificate is valid. For fixed \(B\) the
+first depth \(k_*(B,\lambda,\kappa)\ge4\) returning the first answer
+is finite. The original conjecture is equivalent to a bound
+\[
+             k_*(B,\lambda,\kappa)\le C_{\lambda,\kappa}(1+B)
+                                                                  \tag{1}
+\]
+for every choice of the rational fractions. No upper bound of this
+order is obtained here.
+
+\section*{1. An outer test at a fixed observation size}
+Put \(\theta=\lambda\kappa/8\). Run the
+\href{https://github.com/nitromannitol/Bressan-Mixing/blob/9d4aba647925b65e04417490000529ec7649c60e/proofs/a-finite-test-for-bounded-action.pdf}
+{finite polynomial tests for the continuity equation}, sections 1--3,
+at successive numerical depths \(j\ge k\). Retain the first \(j\)
+spatial tests, the mesh \(h=2^{-j}\), time step \(h^5\), uniform
+grid velocity bounds \(4(1+B)\), and all the initial and weak balance
+conditions there. Replace the terminal overlap constraint by
+\[
+  \int_Q p_{\rm end}^h\ge\theta H^2,\qquad
+  \int_Q q_{\rm end}^h\ge\theta H^2
+           \quad\hbox{for each observation square \(Q\)}.       \tag{2}
+\]
+The integrals are exact sums on nested grids. Quantifier elimination
+decides feasibility at each fixed numerical depth.
+
+A true flow mixing at any \(e\le H/2\) passes every such test.
+The action clock and the mean translation used in the cited test
+preserve the every-disk condition. Subdivide an observation square
+into \(N^2\) equal squares, \(N=\lfloor H/(2e)\rfloor\).
+Their sides lie between \(2e\) and \(4e\), so centered \(e\)-disks
+occupy at least a fraction \(\pi/16\) of the observation square.
+Each color has at least \(\kappa\pi H^2/16\) in area there. The
+densities \(p,q\) of the transported blue and white initial areas
+are at least \(\lambda\) on their respective colors, proving (2).
+An infeasible depth therefore certifies the first answer.
+
+If all depths are feasible, the compactness argument in the cited
+test gives a velocity \(b\) with
+\(\int_0^1 |D_x b(t)|(\T)\dd t\le4(1+B)\). The spatial \(L^1\)
+and variation bounds hold also essentially uniformly in time.
+There are weakly continuous bounded solutions \(p,q\) of the
+continuity equation for this same velocity, with the prescribed
+initial data and \(\lambda\le\rho=p+q\le1/\lambda\). At the
+terminal node convergence against smooth tests and a uniform
+density bound give convergence against each square indicator.
+Here \(H\) is fixed. Thus (2) holds for the limiting densities.
+Renormalization gives uniqueness for bounded transported densities
+and \(pq=0\) at the endpoint, by constant extension there with
+zero velocity. [\href{https://people.sissa.it/~bianchin/Papers/Linear_Transport/weak_Bressan_conj_master.pdf}
+{Bianchini and Bonicatto, Theorems 9.6, 11.6 and Proposition 9.8}.]
+
+\section*{2. Recovering smooth flows with the same compression bound}
+Extend the limit density as a constant in time and its velocity by
+zero before zero and after one. Let \(\eta_a\) be the spatial
+Gaussian with covariance \(a^2 I\), periodized on the torus. Set
+\[
+     \rho_a=\rho*\eta_a,\qquad
+     v_a=\frac{(\rho b)*\eta_a}{\rho_a}.
+\]
+The continuity equation holds exactly for \((\rho_a,\rho_av_a)\),
+and the original bounds on \(\rho\) hold for \(\rho_a\).
+For almost every time the spatial gradient satisfies
+\[
+                    \|\nabla v_a\|_1\le3\lambda^{-4}|D_x b|(\T).
+                                                                  \tag{3}
+\]
+Indeed, differentiating the quotient subtracts \(v_a(x)\) from
+\(b(x-u)\) in the numerator with kernel \(\nabla\eta_a(u)\).
+Express the difference using a second weighted Gaussian average.
+Both density factors are bounded by \(1/\lambda\) and both
+denominators by \(1/\lambda\) after inversion. Integrate in \(x\)
+and use
+\(\int|b(x-u)-b(x-v)|\dd x\le |u-v|\,|D_xb|(\T)\).
+With independent Euclidean Gaussians \(U,V\) of covariance
+\(a^2 I\), the remaining factor is at most
+\[
+    a^{-2}\mathbb E(|U|\,|U-V|)
+    \le a^{-2}(\mathbb E|U|^2\,\mathbb E|U-V|^2)^{1/2}
+    =\sqrt8 < 3 .
+\]
+Unfolding the periodic convolution justifies using the Euclidean
+Gaussian and its derivative. The same translation estimate gives
+\(\|v_a-b\|_1\le\lambda^{-2}\mathbb E|U|\,|D_xb|(\T)\).
+
+For fixed \(a\), convolve \(\rho_a\) and \(\rho_a v_a\) separately
+in time with a nonnegative smooth compactly supported kernel of
+width \(\delta<1/4\). Divide the resulting flux by the resulting
+density. This produces a smooth velocity \(v_{a,\delta}\) and an
+exact density with the original bounds. On \([-1,2]\) this velocity
+vanishes near both ends and its initial density is one. For fixed
+\(a\) the denominator converges in \(C^1_x\) uniformly in time as
+\(\delta\to0\), by its continuity equation and the uniform spatial
+\(L^1\) bound on the unsmoothed flux. The numerator converges in
+\(L^1_t C^1_x\) by time convolution. Choose \(a\downarrow0\) and
+then \(\delta=\delta(a)\downarrow0\) so the velocities converge to
+\(b\) strongly in space-time \(L^1\), with action at most
+\(12\lambda^{-4}(1+B)+o(1)\). The smooth flows satisfy the
+compression bound exactly since their transported total density
+is the one just constructed.
+
+Transport the original two colors by these smooth flows. Any weak-star
+limit of their two densities solves the continuity equations for
+\(b\), by strong velocity convergence and the uniform compression
+bound. Uniqueness and the intervals of zero velocity identify both
+endpoint limits with \(p,q\). Let \(F=\{p_{\rm end}>0\}\) and let
+\(F_n\) be the smooth final blue regions. Testing the final weak-star
+convergence against the indicators of \(F\) and its complement gives
+\[
+ \lambda|F_n\triangle F|
+ \le\int_{F^c}p^n_{\rm end}+\int_F q^n_{\rm end}\longrightarrow0 .
+\]
+Since the limit densities are at most \(1/\lambda\), (2) gives each
+color area at least \(\lambda\theta H^2\) in each observation square.
+There are finitely many squares. Thus some smooth flow, rescaled back
+to time \([0,1]\), has each of these color areas strictly larger than
+\(\lambda\theta H^2/2\) and has action strictly below the stated cap.
+
+\section*{3. A finite certificate for the smooth witness}
+Alongside the outer tests enumerate velocities that are trigonometric
+polynomials in the space variables with polynomial dependence on
+time and rational coefficients in the real sine and cosine basis.
+These are dense in \(C^1\) for smooth velocities on the time interval
+and torus. Their flows and spatial Jacobians converge uniformly
+under \(C^1\) approximation. The areas of the terminal colors on
+each fixed square also converge. This follows by integration on
+initial labels, since the preimage of the square boundary has area
+zero for the limiting diffeomorphism. The smooth flow from section 2
+therefore has a polynomial approximant with the following strict
+inequalities. Its Jacobian determinant lies between \(\lambda/2\)
+and \(2/\lambda\) throughout, its action is below
+\(20\lambda^{-4}(1+B)\), and each terminal cell has both colors of
+area greater than \(\lambda\theta H^2/2\).
+
+These strict tests have finite numerical certificates. For each
+polynomial the coefficients give computable uniform derivative
+bounds of every order. Validated time stepping of the particle and
+its variational equation gives uniform enclosures on subdivisions
+of the initial labels and time, with errors tending to zero. For
+example Euler error tends to zero by the first-derivative bounds
+and Gronwall, and differences across a label box are bounded by
+flow derivative bounds. Riemann sums similarly enclose the action.
+For a lower bound on one color area in \(Q\), sum the initial areas
+of boxes in that color whose images lie strictly inside \(Q\), each
+multiplied by a lower bound on its Jacobian determinant at time one.
+As the boxes and enclosures shrink these sums recover the area,
+since the band boundary and the preimages of grid edges are null.
+Dovetail the precision and the polynomial index. Every polynomial
+satisfying the strict tests eventually has a certificate.
+
+Every disk of radius \(2H\) contains a whole observation square,
+for example the one containing its center. Thus each color fraction
+in the disk exceeds \(\lambda\theta/(8\pi)>\lambda^2\kappa/256\).
+Run both searches by alternating finite computation steps and return
+the first certificate found. If no outer test fails, sections 1--2
+guarantee success of the polynomial search. This proves termination
+at the prescribed \(H\).
+
+\section*{4. The quantitative question at observation depth}
+For any fixed cap the second answer at arbitrarily fine observation
+scales would give genuine smooth flows of bounded action and fixed
+compression and color fractions mixing on radii tending to zero.
+This contradicts
+\href{https://github.com/nitromannitol/Bressan-Mixing/blob/9d4aba647925b65e04417490000529ec7649c60e/proofs/qualitative-cost.pdf}
+{qualitative divergence}. Thus \(k_*\) is finite. If the original
+logarithmic bound holds, each smooth witness at radius \(2H\) gives
+\(k\le C_{\lambda,\kappa}(1+B)\). This implies (1).
+
+Conversely apply the first certificate at \(k_*\) to a true flow,
+taking \(B=\lceil A\rceil\) and rational fractions no larger than
+its compression and mixing fractions. Its radius must exceed
+\(2^{-k_*-1}\). Thus (1) gives \(\log(1/e)\le C(1+A)\).
+For small radii the additive constant is absorbed. On any remaining
+range \(e_0\le e<1/4\), subtract the mean translation. The disk at
+height \(3/4\) is inside the original white half and finally has
+blue area at least \(m=\kappa\pi e_0^2\). At least \(m/2\) of that
+area is at distance \(\ge m/4\) from the initial blue band, by the
+area of the two boundary strips. It came from initial mass at least
+\(\lambda m/2\). Average travel over initial labels is at most
+\(\lambda^{-1}\int\|b-\overline b\|_1\dd t\le C\lambda^{-1}A\).
+This gives a positive lower bound also on the remaining range.
+
+The two searches can take arbitrarily many refinements at a fixed
+observation size. Formula (1) concerns only the physical grid and
+places no limit on the number of operations needed to produce its
+certificate.
+\end{document}

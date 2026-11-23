@@ -227,3 +227,37 @@ For discretization, \(v\) is already constant on each fine cell. Its moving fron
 Consequently \(n=k\) still gives feasibility through depth \(\exp(cB)\). The same conclusion holds if \(n\) counts the numerical mesh depth and \(h\) is chosen comparable to the displayed \(H^5/K^2\) prescription. The earlier last-node check and qualitative termination both survive. This example changes the colors over the whole second half. A test capable of ruling it out must detect color flux across the observation seams.
 
 <!-- work-comp relay 2c178251e473b9c6d96b9f92e0bd9355bad7a0c822193fab491d655050e48643 -->
+
+## Overlapping spline tests detect flux across the square boundaries
+
+A finite repair is to include all translates of a tensor-product cubic B-spline at spacing \(H\). Let \(\Lambda(t)=(1-|t|)_+\), \(\beta=\Lambda*\Lambda\), and periodize \(B_{ab}(x,y)=\beta(x/H-a)\beta(y/H-b)\). Their sum is one. They also reproduce affine functions on the lift, since the linear hats do and convolution with the even unit-mass hat preserves that identity. All grid integrals are rational. Impose at every node \(\sum_{ab}|e_{j,ab}|\le T=C K^2h/(\lambda H^2)\), with \(e\) the residual (1) for these tests. A signed sum of the translates has gradient and gradient Lipschitz constant bounded by \(C/H\) and \(C/H^2\) respectively because at most sixteen splines overlap. The true-flow quadrature proof gives this constraint, with a computable absolute constant. Take \(h\) small enough that \(T\le\lambda m_0 H^3/100\). The original compactness and stripe benchmark still apply.
+
+For the seam construction above, put \(c_a=s(aH)\), choosing either sign at a jump. The allowed signed combination \(\Phi=\sum_{ab}c_aB_{ab}\) depends only on \(x\). During the vertical-motion phase \(v\cdot\nabla\Phi=0\), so the tested change in \(\int p^h\Phi\) is at most \(2T\). On the other hand \(\Phi=s\) outside horizontal-coordinate distance \(2H\) of a stripe boundary. Its pairing with \({\bf1}_F-1/2\) is at least \(1/2-4H P(F)\). Fine-cell projection costs only \(Ch/H\). This excludes the constructed artificial history whenever \(H(n+2)\) is small. In particular an arbitrary amount of vertical speed would give the same contradiction.
+
+The same constraints allow transported tests. If \(\Phi_j=\sum c_{j,ab}B_{ab}\), summation by parts bounds the total weak-equation error for this varying sequence by
+\[
+ T\left(\|c_J\|_\infty+\sum_{j=1}^{J-1}\|c_{j+1}-c_j\|_\infty\right).
+\]
+There is no factor equal to the number of time steps. This gives a way to prove lower bounds by following a classifier along an approximate velocity.
+
+<!-- work-comp relay f79931a131c8cc5b6df0c2f181be388800d67cc2b831a43e46e9ec79daa7f746 -->
+
+## Recovery at fixed observation size
+
+I’ll check the new reply against the local compactness proof. At fixed observation size \(H\), the mass of each observed square passes to the weak density limit because its boundary has zero area and the densities are uniformly bounded. The remaining issue is whether smooth approximations can retain that overlap, the action cap, and the all-time compression bound together.
+
+<!-- work-comp relay 6a291514e9c610e70acdaa8732fd54a1678ce5c61f36994d58a579923e156475 -->
+
+## Gaussian recovery and the initial density
+
+The spatial recovery estimate in the new reply holds with \(2\lambda^{-4}\) in dimension two. Lift periodically and let \(Z,W\) be independent centered Gaussians of covariance \(a^2 I\). Write \(\rho_Z=\rho(x-Z)\), \(b_Z=b(x-Z)\), and \(\rho_a=\mathbb E\rho_Z\). Differentiating the quotient and interchanging \(Z,W\) gives
+\[
+ \nabla b_a(x)=-\frac{\mathbb E[\rho_Z\rho_W(b_Z-b_W)\otimes(Z-W)]}{2a^2\rho_a(x)^2}.
+\]
+The \(BV\) translation inequality in \(x\) and \(\mathbb E|Z-W|^2=4a^2\) give \(\|\nabla b_a\|_1\le2\lambda^{-4}|Db|(\mathbb T^2)\). This also checks the proposed constant \(3\lambda^{-4}\).
+
+For time smoothing, extend the velocity by zero and the densities by their endpoint values. A smooth time kernel supported in \((0,\delta)\), averaging past times, gives \(\rho_{a,\delta}(0)=1\) exactly. The smooth flow then has Jacobian \(1/\rho_{a,\delta}(t,X_t)\) at every time. At fixed \(a\), the spatial derivatives of the time-smoothed quotient converge in \(L^1\) as \(\delta\downarrow0\), so a diagonal choice retains the action estimate with arbitrary slack.
+
+The recovered velocities converge strongly in space-time \(L^1\) by convergence of the smoothed flux and the positive denominator. The smooth transported color densities therefore have weak limits solving the original continuity equations. Renormalization gives uniqueness for the difference of two color densities divided by \(\rho\). Endpoint weak convergence follows from the uniform time-integrated flux bound on short intervals. Finally, for the limiting blue set \(E\), the two area errors are bounded by \(\lambda^{-1}\int_{E^c}p_{a,\delta}(1)\) and \(\lambda^{-1}\int_E q_{a,\delta}(1)\). Both tend to zero by weak convergence and the uniform density bounds. This checks recovery of each color in area under the original compression factors.
+
+<!-- work-comp relay 027518a0b27e1a9855f203a8d3ca3fcb738ce879737cae6b60898d90d9aeae53 -->
