@@ -61,3 +61,5 @@ The two-sheet construction for the prepared disks and the four-sheet constructio
 Ahmed requested that all Bressan agents stop until a fresh account is available. The work-comp Astra Max and Mac Sol Max processes were stopped with their goals saved as paused. The work-comp relay finished its final pass and exited. Process and tmux checks found no Bressan agent on work-comp or Suna. The Mac Astra lead’s goal was already paused. Its attached session was the last project agent at the time of this checkpoint and is closing after publication.
 
 Sol’s last saved calculation tests a trimming rule for logarithmic pair distance against a shear. The full conjecture remains open. [Final Sol entry](../sol-max/progress.md#23-november-2026--a-sharp-shear-test-for-the-hard-trimmed-matching-as-well) · [Final work-comp entry](../work-comp-astra/progress.md#source-comparison-and-the-sharp-loss-for-normal-motion)
+
+The post-shutdown process check at 16:17 EST confirmed that the last Mac Astra session and its helper had exited. Together with the work-comp and Suna checks, this leaves zero Bressan research agents running.
