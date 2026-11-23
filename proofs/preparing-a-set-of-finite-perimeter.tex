@@ -1,0 +1,183 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,xcolor}
+\usepackage[margin=0.95in]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue!45!black]{hyperref}
+\newcommand{\T}{\mathbb T^2}
+\newcommand{\dd}{\,d}
+\setlength{\emergencystretch}{1.4em}
+\begin{document}
+\begin{center}
+{\Large\bfseries Preparing a set of finite perimeter}\\[5pt]
+23 November 2026
+\end{center}
+
+\noindent\textbf{Theorem.}
+On the flat unit torus let \(E_0=\{0<y<1/2\}\). Given any measurable
+set \(F\) of area \(1/2\) and finite perimeter \(P(F)\), and any
+\(\xi>0\), there is a smooth divergence-free velocity on \([0,1]\)
+whose flow \(X\) satisfies
+\[
+ |X_1(E_0)\mathbin{\triangle}F|<\xi,\qquad
+ \int_0^1\int_{\T}|\nabla b(t,x)|\dd x\dd t
+      \le C\bigl(1+\log(1+P(F))\bigr).
+ \tag{1}
+\]
+The constant is numerical and uniform in the area tolerance.
+For a target consisting of the band with a fixed total area exchanged
+in disjoint disks of radius \(2r\), (1) gives an upper preparation
+cost of \(C(1+\log(1/r))\). A matching lower bound for unrestricted
+preparations would require another argument.
+
+The construction uses the work-comp researcher's subdivision by
+rectangles. To treat a general set of finite perimeter we store a
+small amount of minority color in a square, then move those squares
+inside each parent cell. The charge at one parent of side \(h\) with
+minority area \(m\) is at most \(Ch\sqrt m\).
+\href{https://github.com/nitromannitol/Bressan-Mixing/blob/main/advisor/work-comp-astra/progress.md}
+{Work-comp research log, \emph{A logarithmic upper bound for making the disk arrangement}.}
+
+\section*{1. Rearrangements with a bounded number of straight edges}
+We first give an auxiliary construction. In a square of side \(D\),
+suppose that the boundaries of two equal-area colorings consist of at
+most \(k\) straight segments, of total length at most \(kD\).
+They can be matched within any area error by a smooth incompressible
+motion supported inside the square, at cost \(CkD^2\) for \(k\ge1\).
+
+\paragraph{A rectangle half-turn.}
+The central half-turn of a \(w\)-by-\(h\) rectangle, acting
+as identity outside, can be realized off an arbitrarily small area
+by a smooth incompressible motion supported in its interior. Its cost
+is at most \(C\max(w,h)^2\). On the reference square \((-1,1)^2\) use
+\[
+ H_p(x,y)=\tfrac12(x^{2p}+y^{2p})^{1/p},\qquad
+ K_p=\{H_p<1/2\}.
+\]
+Here \(p\) is a positive integer. The enclosed area at energy \(E>0\)
+is \(2E|K_p|\), by homogeneity. Its derivative is the period of
+\(\nabla^\perp H_p\), by the coarea formula. Central symmetry then
+gives the antipodal map in time \(|K_p|\) on every regular level.
+The domains \(K_p\) fill the square in measure as \(p\to\infty\).
+
+Use the smooth stream function \(G(H_p)\), with \(G'=1\) on retained
+levels, \(0\le G'\le1\), \(G'=0\) near the origin and from just below
+\(1/2\) outwards, and \(\int|G''|=2\). The velocity is smooth across
+the center and zero near the square boundary. For each \(p\) the two
+discarded bands of energy can have arbitrarily small area. The gradient
+of \(H_p\) is uniformly bounded on \(K_p\). Convexity of \(H_p\) and
+the divergence theorem give
+\(\int_{K_p}|D^2H_p|\le\int_{K_p}\Delta H_p\le C\).
+The convex boundary has length at most eight, and the boundary
+term at a deleted small circle tends to zero. Each interior level
+has the same perimeter bound. Coarea therefore yields
+\[
+ \int_{K_p}|G''(H_p)|\,|\nabla H_p|^2\le C\int |G''|\le C.
+\]
+These two estimates bound the action uniformly through the half-period.
+Conjugate by the diagonal linear map \(L\) from the square to the
+physical rectangle. It preserves incompressibility of the conjugated
+motion, and multiplies the action by at most
+\(|\det L|\,\|L\|\,\|L^{-1}\|\le C\max(w,h)^2\).
+
+\paragraph{From a horizontal slab to a polygonal coloring.}
+In every dyadic cell represent the target area there by a blue slab
+at its bottom. To pass from one parent representation to its four
+child representations takes at most five rectangle half-turns. In a
+parent of side \(h\) and slab height \(a\), first give the two
+vertical halves their prescribed blue areas. Their desired heights
+are \(a-t,a+t\) in some order. In the strip between \(a-t\) and
+\(a+t\) exchange the lower block on the side needing less blue
+with the upper block on the other side. These are opposite corners
+of a two-by-two array of congruent rectangles. Three adjacent
+exchanges along a two-edge path swap the two corners and restore
+the intermediate block. Each adjacent exchange uses a single
+half-turn on their union. When \(t=0\) skip this step.
+
+In one vertical half let \(u,v\) be the desired heights in its lower
+and upper children. The present slab has height \(u+v\). A half-turn
+in this half between heights \(u\) and \(h/2+v\) sends
+\([u,u+v]\) to \([h/2,h/2+v]\), leaving the bottom slab of height
+\(u\) untouched. Do the same in the other half, omitting empty
+operations. Every rectangle used has maximum side at most \(h\).
+
+Only cells in which the target has both colors require work. At side
+\(h\) their number is at most \(Ck(1+D/h)\), by counting the grid
+squares met by each boundary segment, including along grid lines.
+Summing \(Ch^2\) per such cell and summing the geometric series over
+levels costs at most \(CkD^2\). Stop at a finite level where the
+total mixed-cell area is below the desired tolerance. Choose the
+exceptional areas for the finitely many smooth half-turns to have
+arbitrarily small sum. Area preservation propagates each error
+unchanged under the remaining ideal or smooth maps, so the errors
+add. Inverting the construction for the first coloring and following
+the construction for the second proves the auxiliary assertion,
+since both use the same initial slab.
+
+\section*{2. A less expensive change when one color is scarce}
+For each dyadic square \(Q\) of side \(h\), put
+\[
+        m_Q=\min\{|F\cap Q|,\ |Q\setminus F|\}.
+\]
+Represent the minority by a square of area \(m_Q\) centered in
+\(Q\), and fill the rest with the other color. Fix the tie by choosing
+blue. We claim that each parent representation can be changed to its
+four child representations, to arbitrary accuracy, at cost
+\(Ch\sqrt{m_Q}\). If \(m_Q=0\) no work is required.
+
+Put \(s=\sqrt{m_Q}\). When \(s\ge h/1000\), both the parent and the
+combined child pattern have at most a fixed number of boundary
+segments of total length \(Ch\). Section 1 gives cost \(Ch^2\le C'h s\).
+When \(0<s<h/1000\), the parent's minority is the minority in
+every child in which it occurs, since its entire area is less than
+half a child's area. Write the four minority areas as \(m_j\), with
+\(\sum_j m_j=s^2\).
+
+In a concentric square of side \(12s\), replace the central square
+by four squares of sides \(s_j=\sqrt{m_j}\), centered at the
+four points \((\pm3s,\pm3s)\) relative to the parent center. Assign
+each to its corresponding child, omitting zero sizes. Section 1
+applied in this smaller square gives cost \(Cs^2\), uniformly in
+all four areas. Move each square in a straight line to the center
+of its own child, \((\pm h/4,\pm h/4)\). The tube of radius \(2s_j\)
+about its path stays inside that child's open quadrant and inside
+the parent. The motions thus have disjoint supports.
+
+For a center path \(z(t)\), take the linear stream function of
+the translation \(\dot z(t)\), centered at \(z(t)\), and multiply
+by a smooth cutoff equal to one on the disk of radius \(s_j\)
+and zero beyond radius \(2s_j\). Its Hessian has magnitude at
+most \(C|\dot z|/s_j\), supported on area \(Cs_j^2\). The inner
+disk contains the whole moving square. The four translations
+therefore cost at most \(Ch\sum_j s_j\le 2Chs\), as claimed.
+
+\section*{3. Adding the costs}
+The relative isoperimetric inequality in a square gives
+\(\sqrt{m_Q}\le C P(F;Q)\). Here is a short proof. Consider the
+minority set of area \(m_Q\le h^2/2\) and denote its relative
+perimeter by \(P\). The claim is immediate if \(P\ge h/2\).
+Otherwise the set cannot have a positive measure of full vertical
+slices. If it did, almost every horizontal slice would be nonempty,
+and at most \(h/2\) of the horizontal slice heights could be full.
+The mixed horizontal slices would contribute at least \(h/2\) to
+the variation by one-dimensional slicing. The same argument
+excludes a positive measure of full horizontal slices. Thus on
+each axis the set of positive-length slices has measure at most
+\(P\), by slicing again. Fubini bounds \(m_Q\) by the product of
+these two measures, giving \(m_Q\le P^2\).
+
+At a single level the sum of the parent costs is bounded both by
+\(C\sum_Q h^2=C\) and by \(Ch\sum_Q P(F;Q)\le ChP(F)\). Initially
+change the original band to the root representation at cost \(C\)
+by section 1. The total cost through any depth is bounded by
+\[
+ C+C\sum_{j\ge0}\min(1,2^{-j}P(F))
+             \le C'\bigl(1+\log(1+P(F))\bigr).
+\]
+At the last level, the error relative to \(F\) is at most
+\(2\sum_Q m_Q\le C h P(F)\), since each representation has the
+correct area and \(m_Q\le h\sqrt{m_Q}\). Choose a finite depth
+for which this is \(<\xi/2\). Make all smooth approximation
+errors at the preceding finite stages sum to \(<\xi/2\).
+Smooth time changes constant near the joins fit all the motions into
+\([0,1]\) with the same action. This proves (1).
+\end{document}

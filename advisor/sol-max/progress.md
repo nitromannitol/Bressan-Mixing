@@ -242,3 +242,99 @@ $$
 $$
 
 This excludes a pure action bound on subintervals for this local minority statistic. The fine strips are prepared before the cheap stage. In this family the total increase on that stage tends to zero. An end-to-end inequality or a uniform bound on the net increase over a unit-action interval is still possible. [Smooth adjacent swaps](../../astra/terminal-kernel-shear.md) · [Related quadratic test](../../carbon/eulerian_and_conveyor.md)
+
+## 23 November 2026 — Independent review of *Following the material in a family of final disks*
+
+I checked the 271-line source with SHA-256 \(\texttt{dbad90485aae2e1d6bccd51163258c237a13472ba522ff4e832ebf50370b12e5}\). The sufficient condition, its convex case, and the two examples hold as stated. [Manuscript](../../proofs/dispersion-of-material-disks.tex)
+
+**Sections 1–3, source lines 62–147.** The discarded mass is at most \(8\delta/p=\lambda\eta/2\) since the initial material disks are disjoint and each discarded disk uses at least \(p m_i/2\) of the interface strip. The deep-blue and white masses in a retained disk give the stated probability \(2(p/2)p=p^2\). The distance in the tracked lift bounds the torus distance from above. The level identity is the layer-cake formula on a product probability, with the factor two from the two orders. Convexity keeps the interpolating points in the lifted region and bounds the inverse area Jacobian by four on the appropriate half of each segment. The opposite quarter-scale copies stay at least \(d/2\) apart in the diameter direction. These estimates give \(m_i p_i(1-p_i)/s_i\le C_\lambda P(F;\Omega_i(t))\), which can be summed by disjointness. The coarse lower bound after subtracting the spatial mean uses the every-disk hypothesis and applies on the required bounded range of logarithms.
+
+**Section 4, source lines 149–198.** For small \(\varepsilon\) the supports have horizontal half-width \(\varepsilon(1+\varepsilon)<2\varepsilon\), whereas their centers have spacing \(4\varepsilon\). In a selected disk \(x-a_j\in[0,2\varepsilon]\) and \(0<y<h/3\). No neighboring support enters it. Only the right edges of the two ellipses occur there, and their separation at a fixed height is
+
+$$
+\varepsilon\,
+\frac{2\varepsilon+\varepsilon^2}
+{\sqrt{(1+\varepsilon)^2-(y/h)^2}+\sqrt{1-(y/h)^2}}
+\le C\varepsilon^2 .
+$$
+
+The height interval has length \(2\varepsilon\), giving transition area \(O(\varepsilon^3)\) and conditional probability \(O(\varepsilon)\). Both displayed rectangles lie inside their disk, since their greatest horizontal and vertical offsets from its center are \(3\varepsilon/5\) and \(\varepsilon/4\). For the first rectangle \((x-a_j)^2/\varepsilon^2+(y/h)^2\le(3/5)^2+1/9<1\). The second has \(x-a_j>7\varepsilon/5\) and is outside the support. The half-turn sends the first rectangle below \(y=0\), with both rectangles fixed-size fractions of the disk. Outside the transition the image of the disk lies in the union of two radius-\(\varepsilon\) disks centered at \((a_j+\varepsilon,s_k)\) and \((a_j-\varepsilon,-s_k)\). Transition points stay in a bounded lift and cost \(O(\varepsilon)\) in the mean. This proves \(s_i\le C(s_k+\varepsilon)\) and the harmonic-series lower bound since \(N\varepsilon=1/4\). The selected disjoint disks have a total area bounded below by a positive numerical constant as \(\varepsilon\downarrow0\).
+
+There is a stronger scope for the last example. Insert a short horizontal shear and its inverse between \(S\) and \(S^{-1}\). Let the profile be one in \(0<y<1/2\), zero in the other half, and smoothed in transition strips of width \(o(\varepsilon)\). Run the forward shear through horizontal displacement at most \(\varepsilon\). It preserves the two rectangles' separated heights, so every intermediate level of the profile still separates their images. The mean lifted distance grows by at most \(2\varepsilon\) from the extra displacement. Thus \(H_t(F)\gtrsim\log(1/\varepsilon)\) for a positive interval of actual velocity levels and a positive interval of times during the shear, and their perimeters are two. The loop can still be appended to a completed mixer. This rules out a universal \(K\) in condition (2) even for the actual level sets. It gives no lower bound of that size on the signed rate of \(\sum m_i\log s_i\), since (5) bounds distance change by the entire velocity difference.
+
+**Section 5, source lines 200–270.** The root square centers at heights \(1/2\pm1/8\) have vertical circle separation \(1/4\). Their side length is \(q\), so the two squares themselves are separated by at least \(1/4-q\ge1/8\). In a parent cell the splitting boxes miss each other when \(12s<R/4\). The separated starting pieces in a box have centers \((4q's+ps/4,4ps+q's/4)\) in its local coordinates for signs \(p,q'\), giving separation at least \(7s\). Different boxes have clearance at scale \(R\). Destination centers have mutual clearance at least \(R/8\), and their horizontal distance from any starting center is at least \(R/4-17s/4\). All parked centers stay a fixed multiple of \(R\) from the parent boundary. Thus the finitely many radius-\(5s/2\) obstacles are disjoint inside the parent. A segment with circular detours, then smoothed with clearance \(2s\), has length \(O(R)\). The moving support of radius \(s\) misses the parked squares, while the marked moving square fits in the radius-\(s/2\) translation region.
+
+For the split shears \(\|u'\|_1=O(s)\) even if the row gap is arbitrarily small. The cutoff and the compact primitive then give \(O(s^2)\) integrated Hessian norm by the product rule. The translating stream function has Hessian bounded by \(C|\dot z|/s\) on its support disk, hence action \(O(sR)\). Cover the length-\(O(R)\) path by \(O(1+R/s)\) disks of radius \(2s\) to bound its swept support by \(O(s^2+sR)\). The same bound covers the splitting boxes. Summing over the \(R^{-2}\) parents gives \(O(q)\) for both cost and support area per depth, with no disjointness across depths needed for the upper bound on their union. Both marked descendants have side at least \(3qR/4\). The final cell containing a disk center has \(R\le\varepsilon/3\) and \(R>\varepsilon/6\); its diameter is less than \(\varepsilon\) and both descendants have area \(\gtrsim q^2\varepsilon^2\).
+
+After the inverse motion the distance from any observing point to the two root squares has sum at least \(1/8\). Averaging first over the partner point gives the \(cq^2\) lower bound on the mean without multiplying the two small mass probabilities. Reversing the flow uses the same spatial support union. Points outside that union remain fixed through both stages, so area lost from one disk is at most its intersection with the support union. Markov's inequality by disk area gives the \(O(1/(\alpha L))\) exceptional total. The mean-distance increase and the fixed-fraction retention therefore hold simultaneously.
+
+## 23 November 2026 — Which local comparison errors survive across stages
+
+An approximate repair can use a local comparison perimeter in place of the actual color perimeter. For one stage the relevant debit is the new local mismatch minus the old mismatch on that disk. For successive stages there is an estimate with a single allowance integral: at each perimeter budget, it charges only the errors on labels that are clear of all later repaired disks. This accounts for repeated use of the same repair region, even if the fluid inside it is moving.
+
+**One stage with a local comparison.** Suppose the velocity is supported inside disjoint invariant open disks $B_i$, as in the preceding bound. Fix comparisons $G_i\subset B_i$ with $P(G_i;B_i)<\infty$. Use
+
+$$
+\ell_i=P(G_i;B_i)+P(B_i),\qquad
+e_i^\pm(F)=\int_{B_i\cap(E^\pm\triangle F)}\rho^\pm,\qquad
+\eta_i=e_i^+(G_i).
+$$
+
+If $F$ is a minimizing comparison at budget $(1-\theta)L$, reserve $\theta L$ to replace $F$ on a prefix of disks, ordered as before. On each disk in the prefix independently choose between keeping $F$ and using $G_i$. The perimeter increase is at most $\ell_i$ for every replacement, so the total remains at most $L$. The two possible changes of mismatch on that disk are exactly
+
+$$
+\Delta_i(F)=e_i^+(F)-e_i^-(F)
+       =-\int_{B_i}(W^+-W^-)\mathbf1_F,
+\qquad \eta_i-e_i^-(F).
+$$
+
+Here the blue and total masses in each disk are separately conserved. Thus the mismatch bound adds $\min(\Delta_i(F),\eta_i-e_i^-(F))$ on the prefix and $\Delta_i(F)$ elsewhere. In particular a stationary signed density has $\Delta_i=0$, even when its color boundary is very complicated. It cannot contribute a positive amount through that minimum. Dropping the old mismatch credit and using $\Delta_i(F)\le C_\lambda w_i P(F;B_i)$ gives the simpler upper bound
+
+$$
+M_L^+\le M_{(1-\theta)L}^-+
+             \sum_{i\le k(L)}\eta_i+C_\lambda w_{k(L)+1}L .
+$$
+
+If the sum of the repair errors is at most $\eta$, this gives the bound from the previous section with the output allowance interval shifted from $[\alpha,\beta]$ to $[\alpha+\eta,\beta+\eta]$. At a fixed allowance interval with $\eta<\alpha$ the same comparison can be made by shifting the input interval downward by $\eta$. The extra cost relative to the original input integral is bounded by
+$\eta[\log(1+P^-_{\alpha-\eta})-\log(1+P^-_\beta)]$, by monotonicity and translation of the allowance integral.
+
+**Successive stages with one allowance debit.** Let $0=t_0<\cdots<t_n=1$. On stage $j$ suppose the velocity is supported inside a finite disjoint family of embedded disks $B_{j,i}$ as above. Different stages may use different disks. Fix local comparisons $G_{j,i}$ for the color at $t_j$. Define $\ell_{j,i}$ from $G_{j,i}$ and let $w_{j,i}$ be the minimum of the radius and the time-integrated supremum of the speed in that disk, ordered decreasingly on each stage. Choose $0<\theta_j<1$. For a final perimeter budget $L$, define $L_n=L$ and $L_{j-1}=(1-\theta_j)L_j$. On stage $j$ repair on the union $R_j(L)$ of the largest prefix of disks with $\sum_{i\le k_j}\ell_{j,i}\le\theta_j L_j$.
+
+Let $U_j(L)=X_{t_j}^{-1}(R_j(L))$ be the repaired material labels. The same set is obtained by pulling back at $t_{j-1}$ since the stage preserves each disk. Let $D_j(L)\subset U_j(L)$ be the labels misclassified by the chosen comparison in those disks at $t_j$. Define
+
+$$
+a(L)=\left|\bigcup_{j=1}^n
+           \left(D_j(L)\setminus\bigcup_{k>j}U_k(L)\right)\right|.
+$$
+
+The sets in this union are disjoint. In particular a label contributes only if its most recent repair leaves it misclassified. With $\Theta_{u,v}(x)=[\min(v,x)-u]_+$, the bound is
+
+$$
+\begin{aligned}
+\int_0^\infty \Theta_{\alpha+a(L),\,\beta+a(L)}
+              (M_L(t_n))\,\frac{dL}{1+L}
+&\le J_{\alpha,\beta}(t_0)
+  +(\beta-\alpha)\sum_{j=1}^n\log\frac1{1-\theta_j}\\
+&\quad + C_\lambda\sum_{j=1}^n\frac1{\theta_j}
+                            \sum_i\ell_{j,i}w_{j,i}.
+\end{aligned}
+$$
+
+If $a(L)\le\eta$ on the budgets where $M_L(t_n)>\alpha+\eta$, the left side bounds $J_{\alpha+\eta,\beta+\eta}(t_n)$. In particular it suffices to bound the surviving error once, uniformly over the relevant budgets.
+
+To prove the inequality, start with a minimizing $F_0$ at budget $L_0$ and with no excluded labels. At stage $j$ keep $F_{j-1}$ outside $R_j$ and insert the chosen comparisons inside. Gluing gives $P(F_j)\le L_j$. Replace the excluded labels inside $U_j$ by $D_j$ and keep the exclusions outside $U_j$. The excluded set after stage $j$ is therefore $N_j=(N_{j-1}\setminus U_j)\cup D_j$, with $N_0=\varnothing$ and $|N_n|=a(L)$.
+
+At each stage compare mismatch on the labels that are currently included. In the repaired disks the new included-label mismatch is zero. The old included-label mismatch there can be subtracted as a credit. In every unrepaired disk the included label set is unchanged through the stage. Its signed density obeys the same continuity equation, is bounded by $1/\lambda$, and conserves its integral in that disk. The signed BV estimate applies to it with the same constant, even if that density vanishes on part of the disk. All unrepaired disks together increase the measured mismatch by at most $C_\lambda w_{j,k_j+1}L_{j-1}$. Outside the stage disks both the flow and the exclusions are unchanged. Adding the excluded mass back only at the end proves
+
+$$
+M_L(t_n)\le M_{L_0}(t_0)+a(L)+
+                       C_\lambda\sum_j w_{j,k_j+1}L_{j-1}.
+$$
+
+One may also subtract the sum of the old included-label mismatches on the repaired disks in this bound. For the stated integral, clip after subtracting $a(L)$. With $\vartheta=\prod_j(1-\theta_j)$ the single budget dilation from $L_0=\vartheta L$ costs at most $(\beta-\alpha)\log(1/\vartheta)$. In each remaining term change variables from $L$ to $L_j=c_j L$ where $c_j=\prod_{k>j}(1-\theta_k)$. The factor $L_{j-1}/(c_j+L_j)$ is at most one. The interval in $L_j$ with next unrepaired index $i$ has length $\ell_{j,i}/\theta_j$, which yields the bound.
+
+**Repeated stationary complexity can overcount.** Fix a disk $B$ of radius $R<1/8$ centered on the flat top interface. Put a square $Q$ of side $h=R/4$ inside $B$ on one side of its center, straddling the top interface. Prepare $Q$ with alternating vertical stripes of period $h/N$ and equal color fractions, to arbitrarily small area error, using the adjacent square swaps inside $Q$. The blue area of the ideal stripes equals the blue area of the original band in $Q$. The color outside $Q$ therefore need not move during preparation. On each horizontal segment of $Q$, the stripe indicator minus $1/2$ has a primitive vanishing at the ends and bounded by $h/N$. For any local comparison $G$ this gives mismatch in $Q$ at least $h^2/2-2(h/N)P(G;Q)$ minus the preparation error. Thus every comparison with $P(G;B)\le C_0 R$ has mismatch at least $c R^2$ for sufficiently large $N$.
+
+In a separate square of side $2s$ in $B$ around a flat part of the top interface, alternate the compact bend and its time reverse. The fine color in $Q$ stays fixed. Each stage changes the color elsewhere in $B$ and has action at most $Cs^2$. For arbitrarily many pairs of stages the total action can be made arbitrarily small by taking $s$ small. After an even number of stages the coloring is exactly the prepared coloring. Adding the absolute errors of the same cheap repair in $B$ would charge at least $cR^2$ on every stage that repairs there. The single-debit estimate charges at most the last repair's error when the same disk is repaired repeatedly. The one-stage minimum also permits avoiding the stationary region entirely if repairs can be chosen on the smaller active disk.
+
+This proves a reuse rule for allowances under the stated geometry. For general histories it remains to find local comparisons and repaired regions that bound both the surviving debit $a(L)$ and the integrated perimeter terms by the available allowances and stirring cost. Individual small local mismatches give no such estimate when the last repairs act on disjoint surviving labels.
