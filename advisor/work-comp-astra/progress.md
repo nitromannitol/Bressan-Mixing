@@ -284,3 +284,55 @@ Let \(k_{\mathrm{inc}}\) denote its first exclusion depth. At every preceding de
 Apply the estimate at \(k_{\mathrm{inc}}-1\) and absorb the finitely many small depths. This bounds the physical observation depth independently of the number of numerical refinements. The exact divergence-free enumeration matters because the original second certificate permits compression \(1/2\) even when its input is \(\lambda=1\). [Local transfer to the every-disk condition](../../astra/time-dependent-weak-estimate.md) · [Huysmans, Theorem 2.22](https://api.repository.cam.ac.uk/server/api/core/bitstreams/7cbcecc4-fc6e-40dc-b891-34f38269c8fb/content)
 
 <!-- work-comp relay 7eb534a04ba6d6353dd19c550663d04c1c7021fa8761b7ea410daeeefe25e09c -->
+
+## A quantitative estimate for bounded compression when the divergence has controlled variation
+
+For a smooth velocity under the original compression bound, put \(D=\int_0^1 |D_x\operatorname{div} b(t)|(\mathbb T^2)\,dt\). The local incompressible stability argument extends to
+\[
+ \log^*(1/e)\le C_{\kappa,\lambda}\exp\!\bigl(C_{\kappa,\lambda}(1+A+D)\bigr).
+\]
+This permits arbitrary spatial variation of the vorticity. The additional quantity is the variation of the scalar divergence.
+
+Remove the mean translation and use the unit-Jacobian toroidal shell from the local transfer proof, with normal coordinate \(z\). Fix a smooth compactly supported \(\eta(z)\) equal to \(z\) on \(|z|<a\), inside the shell. In shell coordinates set
+\[
+ U(t,x,z)=\bigl(\eta'(z)b(t,x),-\eta(z)\operatorname{div}b(t,x)\bigr).
+\]
+Its divergence vanishes. Its Euclidean pushforward has integrated spatial gradient at most \(C(A+D)\), by differentiation, the fixed smooth coordinate bounds, and Poincaré for the mean-zero \(b\). A trajectory ending at \(|z_1|<a\lambda^2/2\) stays inside the region where its horizontal motion is exactly the original flow. Indeed \(z_t=z_1J_1/J_t\) there, and the ratio of the horizontal Jacobians is at most \(\lambda^{-2}\). This bound continues the identity throughout the interval.
+
+At time one put the signed difference of the two terminal disk-pair marginals on that subslab, multiplied by a fixed nonnegative normal cutoff. Its Euclidean \(H^{-1}\) norm is at most \(C_\lambda e\) by the disk product-kernel estimate. Transport this scalar backwards by \(U\). A fixed smooth initial test supported in the original blue band and equal to one on its deep strip pairs with the scalar to give at least \(c_{\kappa,\lambda}\): the selected blue labels start there, the selected white labels start outside the band, and the three-dimensional transport preserves volume. The action clock and Huysmans’s Theorem 2.22 give the displayed estimate. It yields an explicit observation-depth bound for genuine witnesses with a common bound on \(D\). The fixed-observation recovery currently controls \(A\) alone. [Local shell and marginal estimates](../../astra/time-dependent-weak-estimate.md) · [Huysmans, Theorem 2.22](https://api.repository.cam.ac.uk/server/api/core/bitstreams/7cbcecc4-fc6e-40dc-b891-34f38269c8fb/content)
+
+<!-- work-comp relay fc4c606302ad3969a77ffd4f5f638ea692e12aebe2d4e13edb5e0889f5b96f77 -->
+
+## A quantitative lower bound from the overlapping tests
+
+For any feasible history of the overlapping-spline test, interpolate its fine-cell velocity values bilinearly between cell centers, obtaining \(c(t,x)\), constant on each time interval. Let
+\[
+ L_-=\int_0^1\bigl\|(-\lambda_{\min}((\nabla c+\nabla c^\mathsf T)/2))_+\bigr\|_\infty\,dt .
+\]
+Then the numerical history itself satisfies
+\[
+ \tfrac12\log(1/H)\le C_{\lambda,m_0}+\log(1+B)+L_- .
+\]
+In particular the stopping depth is linear for the class where \(L_-\le C(1+B)\). The estimate uses the negative strain because that controls how fast an initially smooth classifier can develop a steep gradient.
+
+Choose \(0\le f_0\le1\) approximating the original blue indicator with \(L^1\) error below \(\lambda m_0/8\) and Lipschitz constant depending only on \(\lambda,m_0\). Transport \(f\) by \(c\) and put \(M=\sup_t\operatorname{Lip}f(t)\). Separation of trajectories gives \(M\le\operatorname{Lip}(f_0)e^{L_-}\). The grid edge bound gives \(\|D_xc(t)\|_1\le CK\) and \(\|v^h(t)-c(t)\|_1\le ChK\), with \(K=1+B\), by integrating the linear interpolants between neighbors.
+
+Here is the error estimate for the transported test. Mollify \(f\) at spatial radius \(d=\sqrt H\) to \(F\), and take \(\Phi=\sum_\alpha F(t,H\alpha)B_\alpha\). The transport residual of \(F\) in \(L^1_x\) is at most \(CMd\|D_xc\|_1\) by the translation inequality. Affine reproduction gives \(\|\nabla\Phi-\nabla F\|_\infty\le CMH/d\). Also \(\|\partial_t\Phi-\partial_tF\|_1\le C(H/d)\|\partial_t f\|_1\): integrate the local supremum of the differentiated convolution kernel over an \(O(H)\) neighborhood, using \(H\le d\). Here \(\|\partial_tf\|_1\le CMK\). Freezing the test gradient at the right node adds at most \(CM\tau K^2/d^3\) over all steps since \(\|\partial_t\nabla\Phi\|_\infty\le CMK/d^3\). The variation of the spline coefficients over time is at most \(CMK/d^2\). The preceding summation-by-parts estimate therefore bounds the change of the discrete classification error \(\int[(1-\Phi)p^h+\Phi q^h]\) by \(C_\lambda MK\sqrt H+2T(1+CMK/H)\).
+
+At the initial node smoothing and spline evaluation cost \(CM\sqrt H\). At the terminal node, replacing \(\Phi\) by one value per observation square costs \(C_\lambda MH\) and leaves classification error at least \(\lambda m_0/2\) from the common subdensity. With \(T\le\lambda m_0H^3/100\) and the chosen numerical mesh this forces \(1\le C_{\lambda,m_0}(1+M)K\sqrt H\), proving the claim. Spatially concentrated negative strain is the term this argument still leaves uncontrolled by the physical action.
+
+<!-- work-comp relay 314bfe32153692b6d12b88bed5e4d616efacd949c6e71548daab988b4ff5a5aa -->
+
+## Disk preparation under bounded compression
+
+The disk-to-annulus pairing gives a fixed mass of opposite colors at final distance at most \(2r\). Pulling it back and discarding a thin strip along the original band boundary leaves a fixed mass at positive initial separation. I’ll check the Mac handoff and pursue the action required for that change of scale.
+
+<!-- work-comp relay 6503b3da4dd4ac4a319930acdba5825f340411965c20673e169ef75e3e662a80 -->
+
+## Turning a locally filled disk array into an every-disk mixer
+
+I found a way to use an unknown preparation flow as a building block. On a two-sheeted torus cover, let \(D_F\) exchange the two sheets exactly over a base set \(F\). If \(X\) prepares the blue set \(E\) from the band \(A_0\), its lift commutes with the deck translation, so \(\widehat X D_{A_0}\widehat X^{-1}=D_E\). The initial band exchange is a horizontal shear of bounded action on the cover.
+
+Choose two congruent fixed grid squares \(Q,Q'\), with a filled disk array in \(Q\) and white background in \(Q'\). Let \(P\) exchange these squares by translation. Then \(D_E P D_E P^{-1}\) exchanges sheets over \(E\triangle P(E)\). For the ideal preparation, this is precisely the disk pattern from \(Q\) copied into both \(Q\) and \(Q'\). Permuting fixed grid squares now copies that pair across the whole torus. This gives a route from a preparation of action \(A\) to an every-disk mixer of action \(C_Q(1+A)\). I’m checking the compression through the word of maps and the error allowed at the seams of the copied squares.
+
+<!-- work-comp relay ff04b3d727f8dd57835b74afdb6724a682f50d7dbd7a410eb0c40b57ae5c792b -->
