@@ -1,0 +1,162 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor}
+\definecolor{linkblue}{HTML}{174C78}
+\usepackage[colorlinks=true,urlcolor=linkblue,linkcolor=linkblue]{hyperref}
+\hypersetup{pdftitle={Mixing by moving circular vortices},pdfauthor={Bressan Mixing Project},pdflang={en-US}}
+\setlength{\parskip}{2.7pt plus .5pt}
+\setlength{\parindent}{1em}
+\setlength{\emergencystretch}{1.5em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\newcommand{\T}{\mathbb T^2}
+\newcommand{\dd}{\,d}
+\begin{document}
+{\noindent\LARGE\bfseries Mixing by moving circular vortices\par}
+\medskip
+
+\noindent Color the lower half of the unit flat torus blue and the upper half white. A velocity mixes to distance \(\varepsilon\) if, at time one, each disk of radius \(\varepsilon\) contains at least a fraction \(\kappa\) of each color. Fix \(0<\kappa<1/2\) and \(0<\varepsilon<1/4\). Bressan conjectured a lower bound proportional to \(\log(1/\varepsilon)\) for the space-time integral of the velocity gradient. We prove this bound for a class of moving circular vortices. The number of changes of velocity in time is unrestricted.
+
+In such a vortex the velocity at \(x\) is \(\Omega(t,r)J(x-c(t))\), where \(r=|x-c(t)|\) and \(J\) is rotation through a right angle. The angular velocity \(\Omega\) can have either sign. We take it to vanish outside a disk of radius at most \(1/16\), so the formula makes sense in a Euclidean lift. A shear has the form \(g(t,n\cdot x)\tau\) in the plane, where \(n,\tau\) are perpendicular unit vectors and the lifted field is periodic. Its direction and profile may depend on time. All velocities are smooth in space and smooth or piecewise smooth in time. We allow finite sums and finite partitions of arbitrary size.
+
+\medskip\noindent\textbf{Theorem.}
+Suppose the velocity is a sum of such vortices and shears. Suppose that there are \(K\) intervals \([r_j,2r_j]\), fixed throughout the motion, which together contain every radius at which the angular velocity of any vortex has nonzero radial derivative. If the flow mixes to distance \(\varepsilon\), then
+\begin{equation}
+ V:=\int_0^1\sum_i\|\nabla b_i(t)\|_{L^1(\T)}\dd t
+       \ \ge\ \frac{c_\kappa}{K+1}\log(1/\varepsilon).
+ \label{main}
+\end{equation}
+Here \(b_i\) are the individual vortices and shears. If a single field acts at each time, or the individual smooth fields have disjoint supports at each time, \(V\) equals the cost of their sum. The constant is independent of the radii, of the speeds of the centers, and of the thickness of the regions where \(\Omega\) changes.
+
+For instance, take a disk that rotates rigidly up to radius \(r\), then slows smoothly to rest by radius \(2r\). One can move its center, start a new disk elsewhere, change the rotation speed, or alternate with shears as often as desired. The bound is uniform even if \(r\) depends on the final mixing scale. Section 5 allows every radius to occur if the contribution from small radii decays as a positive power of the radius.
+
+\section*{1. Mixing in the presence of another velocity}
+
+Write the full velocity \(b\) as the sum of the shears, the vortices, and another velocity \(v\). Let \(X_t\) denote the flow of \(b\), and put \(D=\int_0^1\int_{\T}|v|\). For this section assume only that \(X_t\) multiplies the area of every measurable set by a factor between \(\lambda\) and \(1/\lambda\), with \(0<\lambda\le1\). Choose \(0<H\le1/8\). Suppose every vortex satisfies \(\partial_r\Omega=0\) at radii \(r<2H\). Define
+\[
+ S=\int_0^1\left(\sum_{\rm shears}\|\nabla b_i(t)\|_1
+             +\sum_{\rm vortices}\int_0^{1/16}|\partial_r\Omega_i(t,r)|\,r^2\dd r\right)\dd t .
+\]
+We prove the following estimate, where \(\log^+ a=\max(0,\log a)\):
+\begin{equation}
+       \log^+\!\frac{H}{\varepsilon+D}\le C_{\kappa,\lambda}(1+S).
+ \label{scale}
+\end{equation}
+In particular, if the full velocity is a shear plus an arbitrary perturbation, one may take \(H=1/8\). When \(D\le\varepsilon\), the shear must have cost at least \(c_{\kappa,\lambda}\log(1/\varepsilon)-C_{\kappa,\lambda}\), irrespective of the perturbation's gradient. The proof follows Cooperman's use of nearest points of the other color. We add the distance traveled under \(v\) to the quantity being minimized.
+
+Let \(A_*=\mathbb T\times[1/8,3/8]\) be a strip deep in the blue half. At time one take a pair consisting of a point of \(X_1(A_*)\) and a white point at distance less than \(\varepsilon\) from it. Give these pairs product area divided by the area of an \(\varepsilon\)-disk. Their mass is at least \(m=\kappa\lambda/4\). Each marginal is bounded by area, since the possible partners lie in a single disk. At every earlier time either marginal is bounded by \(M=\lambda^{-2}\) times area, by applying the area bounds to \(X_t\circ X_1^{-1}\).
+
+For an original white label \(y\), let \(W_t(y)=\int_0^t|v(s,X_s y)|\dd s\). Put \(h=\max(\varepsilon,4MD/m)\), and retain only pairs whose white label has \(W_1(y)\le h\). The time-integrated bound on the white marginal and Markov's inequality discard mass at most \(MD/h\le m/4\). Denote by \(\mu\) the first marginal of the retained pairs in original coordinates. It has mass at least \(3m/4\).
+
+Choose original white labels \(y_j\) with \(W_1(y_j)\le h\) whose final locations are dense among final locations of all such labels. Use a finite initial segment to define, for each original deep-blue label \(a\),
+\[
+ L_t(a)=\min\!\left(H,\ \min_{j\le N}
+       \{h+W_t(y_j)+d(X_ta,X_ty_j)\}\right).
+\]
+Here \(d\) is distance on the torus. Initially \(L_0=H\). For \(\mu\)-almost every \(a\), the limit of \(L_1(a)\) as \(N\) increases is at most \(2h+\varepsilon\le3h\), by the retained pairing. If \(H\le3h\), \eqref{scale} follows by increasing its constant, since \(h\le C_{\kappa,\lambda}(\varepsilon+D)\). Otherwise \(h<H\) and \(h\le L_t\le H\).
+
+A finite minimum of these absolutely continuous functions is absolutely continuous. Wherever it is differentiable and less than \(H\), take any minimizing label, with current endpoints \(x=X_ta\), \(p=X_ty_j\) and length \(d=d(x,p)<H\). Outside a null set its derivative equals the derivative of the minimizing branch, and on the level \(H\) it is zero almost everywhere. Distinct colors have distinct positions, and this short chord has a unique shortest lift. In the derivative of \(L_t\), the term \(|v(t,p)|\) from \(W'_t\) absorbs the possible loss at \(p\). The remaining contribution of \(v\) to the decrease of \(\log L_t\) is at most \(|v(t,x)|/h\). Integrated against \(\mu\) and in time, this costs at most \(MD/h\). Each other velocity \(u\) contributes at most
+\begin{equation}
+            \frac{|(u(x)-u(p))\cdot(x-p)|}{d\,L_t(a)}.
+ \label{derivative}
+\end{equation}
+The same finite list of targets with the same weights \(W_t(y_j)\in[0,h]\) serves every source \(x\). This fact permits the following spatial estimate.
+
+\section*{2. A one-dimensional angular integral}
+
+Fix a unit vector \(n\), its perpendicular \(\tau\), and a set of lifted target points \(p\) with weights \(0\le w_p\le h\). The observer is at \(sn\), \(s>0\). On the interval \(0<s<L\) under consideration assume that \(|sn-p|\ge s\) for every eligible target. Write
+\[
+ F(s)=\inf_p(h+w_p+|sn-p|),\qquad d_0=\inf_p|p|.
+\]
+An empty set contributes nothing below. At differentiability points of the Lipschitz function \(F\), a minimizing point satisfies \(F'=(sn-p)\cdot n/|sn-p|\). This follows by comparison with its own differentiable distance on either side of \(s\). Then
+\[
+ \frac{|(sn-p)\cdot\tau|^2}{|sn-p|^2F^2}
+ =\frac{1-(F')^2}{F^2}
+ \le\frac{2}{s^2}\left(1-\frac{sF'}F\right).
+\]
+Indeed \(F\ge s\) and \(|F'|\le1\). If \(F'\ge0\), then \(sF'/F\le F'\) and \(1-(F')^2\le2(1-F')\). For \(F'<0\) the right-hand factor in parentheses is at least one.
+
+The integral of the angular factor on the left, before squaring, is bounded by a numerical constant. To see this, put \(s_0=\max(h,d_0)\). The inequalities \(|sn-p|\ge s\) and \(s+|sn-p|\ge d_0\) imply \(F\ge\max(h,d_0/2)\). This bounds the integral over \(s<s_0\) by two. On any interval \(s_0\le a<b\le2a\) within the range of integration,
+\[
+ \int_a^b\left(1-\frac{sF'}F\right)\frac{\dd s}{s}
+   =\log\frac{F(a)/a}{F(b)/b}
+   \le\frac{d_0+2h}{a}.
+\]
+We used \(F(a)\le a+d_0+2h\) and \(F(b)\ge b\). Cauchy--Schwarz bounds the integral of the angular factor on this interval by
+\(\sqrt{2\log 2\,(d_0+2h)/a}\). Summing with \(a=2^js_0\), truncating the last interval at \(L\), gives the assertion. The same bound holds when integrating only those \(s\) for which the chosen minimizing point is eligible. Indeed an overall minimizer that belongs to a restricted set also minimizes over that set. The proof bounds its factor at every such differentiability point.
+
+\section*{3. Shears and circles}
+
+Freeze time. The source measure is at most \(M\) times area. Choose the least minimizing index for each uncapped source. For a shear \(u(x)=g(n\cdot x)\tau\), write \(|g(n\cdot x)-g(n\cdot p)|\) as bounded by the integral of \(|g'|\) between the two normal coordinates of the shortest chord. For each sign \(\sigma=\pm1\), parametrize this segment by \(z=x-\sigma sn\), \(0<s<H\). It contributes only when \((p-z)\cdot\sigma n\le0\). In \eqref{derivative} interchange the integrations in \(x,s\), then translate \(x=z+\sigma sn\) on the torus. At fixed \(z\) the factor \(|g'(n\cdot z)|\) is independent of \(s\). The remaining angular factor is exactly the one in section 2, with origin \(z\), direction \(\sigma n\), and all target lifts in the stated half-plane. Their distances from \(x\) are at least \(s\), and the selected shortest lift minimizes over them whenever it contributes. Periodic lifts carry the weight of their original point. Integrating first in \(s\), then in \(z\), gives at most \(CM\|\nabla u\|_1\).
+
+For a vortex with center \(c\), write its field as an integral of rigid disk rotations:
+\[
+ \Omega(r)J(x-c)=-\int_0^{1/16}\partial_R\Omega(R)\,
+                     J(x-c)\mathbf1_{\{r<R\}}\dd R .
+\]
+The individual discontinuous rotations enter only this spatial integral. The particle paths are those of the original smooth velocity. Consider one rotation of angular speed \(\omega\) and radius \(R\ge2H\). Chords with both endpoints outside or both inside contribute zero to \eqref{derivative}. For the inside case use \(J(x-p)\cdot(x-p)=0\). The chord length is less than \(H\), so endpoints in the disk use the same lift of that disk.
+
+For a chord crossing the circle let \(z\) be the nearest circle point to \(x\), and write \(x=z+sn\) where \(n\) points from \(z\) toward \(x\). Then \(0<s\le d<H\le R/2\). With \(\tau=Jn\) the numerator of \eqref{derivative} is
+\[
+      |\omega|\,|x-c|\,|(x-p)\cdot\tau|.
+\]
+This identity holds also when only \(p\) is inside, by subtracting \(J(x-p)\) in the scalar product. The factor \(|x-c|\) is at most \(3R/2\). On an interior normal ray, take as eligible targets all lifts outside the disk in question. On an exterior normal ray, take all targets inside that disk. In either case the distance from \(z+sn\) to every eligible target is at least \(s\) along the entire ray segment \(0<s<H\). The angular integral from section 2 applies. The normal area element is \((1\pm s/R)\dd s\dd\ell(z)\), and the circle has length \(2\pi R\). The resulting bound is \(CM|\omega|R^2\). Values of an endpoint exactly on the circle occur at a single radius for that endpoint and center. They do not affect the integral in \(R\).
+
+Integrate the last bound against \(|\partial_R\Omega|\dd R\), add the shear bounds, and integrate in time. Using the endpoint values of \(L_t\), first for finite \(N\) and then by bounded convergence, gives
+\[
+ \frac{3m}{4}\log\frac{H}{3h}
+      \le \int \lim_{N\to\infty}\log\frac H{L_1(a)}\dd\mu(a)
+      \le CMS+MD/h .
+\]
+This proves \eqref{scale}.
+
+\section*{4. Selecting the radii}
+
+Return to the divergence-free velocity of the theorem. In the radial and tangential frame the off-diagonal entries of the symmetric gradient of a vortex are \(r\partial_r\Omega/2\). Integrating in polar coordinates gives
+\[
+ \int_0^{1/16}|\partial_r\Omega|\,r^2\dd r\le C\|\nabla b_i\|_1.
+\]
+A rigid rotation of speed \(|\omega|\) in a disk of radius \(R\) has spatial \(L^1\) norm \(2\pi|\omega|R^3/3\). These two facts control the smaller vortices by the distance they move particles.
+
+Suppose first \(\varepsilon<1/8\). Remove the \(K\) specified intervals from \([\varepsilon,1/8]\). Their union accounts for at most \(K\log 2\) in logarithmic length. Each complementary interval with endpoints \(l<u\) contains no radii of change in its interior. In the disk integral from section 3, put the rotations of radius at most \(l\) into the perturbation \(v\). Their total space-time \(L^1\) norm is at most \(ClV\) by the two formulas above. The remaining profiles have zero radial derivative below \(u\), so \eqref{scale} applies with \(H=u/2\), \(S\le CV\), and \(\lambda=1\). Since \(\varepsilon\le l\), it follows that
+\[
+ \log(u/l)\le C_\kappa(1+V)+\log(2+CV)\le C_\kappa(1+V).
+\]
+Summing the at most \(K+1\) gaps gives \(\log(1/\varepsilon)\le C_\kappa(K+1)(1+V)\). The same inequality follows immediately for \(\varepsilon\ge1/8\).
+
+It remains to remove the additive constant in the cost. In coordinates translating with the spatial mean of \(b\), the final coloring still satisfies the disk condition. The mean-zero velocity in those coordinates has space-time \(L^1\) norm at most \(CV\) by Poincaré's inequality. By area preservation this bounds the integral of particle travel over all initial labels. For \(\varepsilon\le1/32\) the paired labels of section 1 begin at least \(1/8\) apart and end at most \(\varepsilon\) apart. Their mass is at least \(\kappa/4\), and each marginal is bounded by area. The sum of their distances traveled therefore gives \(2CV\ge(\kappa/4)(1/8-\varepsilon)\).
+
+For \(1/32<\varepsilon<1/4\), the disk centered at height \(3/4\) lies in the originally white half. At time one it contains blue area at least \(m'=\kappa\pi/32^2\). The area of the white half within distance \(m'/4\) of the blue half is at most \(m'/2\), since the two halves meet along two unit lines. Thus at least \(m'/2\) of that final blue area has traveled at least \(m'/4\). This gives \(CV\ge(m')^2/8\). In both cases \(V\ge c_\kappa>0\), proving \eqref{main}.
+
+\section*{5. When all radii occur}
+
+The estimate for a single gap already proves \(V\ge c_\kappa\log(u/l)\) whenever \(\varepsilon\le l<u\le1/8\) and no radius of change lies in \((l,u)\). The uniform lower bound on \(V\) from section 4 absorbs the additive constant. Vortices may use every radius above and below the gap.
+
+A different condition permits changes at every radius. Let \(E(s)\) be the part of the vortex integral in \(S\) from radii \(R\le s\), summed over centers and integrated in time. Suppose that for fixed \(L>0\) and \(\alpha>0\),
+\[
+      E(s)\le Ls^\alpha V \qquad (0<s\le 1/16).
+\]
+Then \(V\ge c_{\kappa,L,\alpha}\log(1/\varepsilon)\). This hypothesis concerns how the total variation in angular velocity is distributed among radii. The angular velocity can still change sharply at any one radius.
+
+Indeed, set \(u=\varepsilon^{1/(1+\alpha)}/32\). In the disk integral multiply \(\partial_R\Omega\) by a smooth cutoff equal to zero through \(u\) and one from \(2u\) onward, with values in \([0,1]\). This defines a smooth vortex whose angular velocity is constant below \(u\). Put the complementary part in \(v\). The disk speed integral from section 4 gives
+\[
+       D\le (2\pi/3)(2u) E(2u)\le C L\varepsilon V.
+\]
+The retained profiles and shears satisfy \(S\le CV\). Applying \eqref{scale} with \(H=u/2\) gives
+\[
+ \frac{\alpha}{1+\alpha}\log(1/\varepsilon)
+       \le C_\kappa(1+V)+\log\!\big(64(1+C L V)\big).
+\]
+Since \(V\ge c_\kappa>0\), the right side is bounded by \(C_{\kappa,L}V\), as claimed.
+
+For unrestricted distributions of radii, the sum in section 4 can charge the same large vortex in every smaller gap, and the power bound on \(E(s)\) can also fail. A logarithmic estimate for this general case remains open in this argument.
+
+\medskip\noindent\textbf{References.}
+A.~Bressan, \href{https://arxiv.org/abs/math/0302228}{\emph{A lemma and a conjecture on the cost of rearrangements}} (2003).
+W.~Cooperman, \href{https://arxiv.org/abs/2206.14239}{\emph{Exponential mixing by shear flows}} (2022).
+The \href{https://github.com/nitromannitol/Bressan-Mixing/blob/da8fe9c65d85402018e05475496ce785e2222fbf/astra/curved-sheets.md}{earlier calculation for circular vortices} in this project establishes a cube-root logarithmic bound for the sum of the component costs with unrestricted radii.
+\end{document}
