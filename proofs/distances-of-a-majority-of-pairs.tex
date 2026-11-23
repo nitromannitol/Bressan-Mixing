@@ -1,0 +1,138 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,xcolor}
+\usepackage[margin=.96in]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue!45!black]{hyperref}
+\newcommand{\dd}{\,d}
+\newcommand{\T}{\mathbb T^2}
+\begin{document}
+\begin{center}
+{\Large\bfseries Distances of a majority of transported pairs}\\[5pt]
+23 November 2026
+\end{center}
+
+Let a smooth velocity on the unit flat torus transport a measure
+\(\pi\) on pairs of particles. Write \(m>0\) for its mass and \(\nu=\pi/m\)
+for the probability on the original pairs. Suppose each spatial
+marginal of the transported \(\pi_t\) is bounded by \(M\) times area
+at every time. Write \(d_t\) for the distance of a pair and
+\(A=\int_0^1\|\nabla b(t)\|_1\dd t\). Suppose all selected distances
+start at least \(R\) and end at most \(e<R\), up to null sets.
+
+\medskip\noindent\textbf{Theorem.}
+If at almost every time some interval \([r(t),K r(t)]\) contains
+the distances of a fraction at least \(1/2+\beta\) of the pairs,
+where \(K\ge1\) and \(0<\beta\le1/2\), then
+\[
+                 \log(R/e)\le C\,\frac{K M}{\beta m}\, A.       \tag{1}
+\]
+The pairs in that interval may change throughout the motion. The
+remaining distances can occupy arbitrarily many length scales.
+
+There is also a necessary condition for low cost without any
+assumption on the intermediate distances. Fix \(L\ge8\). Except for
+a set of radii \(s\in[e,R]\) of logarithmic measure
+\(\int\dd s/s\le C L M A/m\), there is a time when
+\[
+             \nu\{d_t<s/L\}\ge\tfrac14,\qquad
+             \nu\{d_t>Ls\}\ge\tfrac14 .                        \tag{2}
+\]
+Thus a putative sequence with \(A/\log(R/e)\to0\) and fixed \(M/m\)
+would have these two separated groups at almost every intermediate
+logarithmic scale in the sense of relative measure. The factor \(L\)
+can even tend to infinity if \(LA/\log(R/e)\to0\).
+
+\section*{1. An estimate with a freely chosen length}
+For every \(s>0\),
+\[
+ \int \frac{s}{(s+d(x,y))^2}|b(x)-b(y)|\dd\pi_t(x,y)
+           \le C M\|\nabla b(t)\|_1.                           \tag{3}
+\]
+Indeed, on a distance annulus \(a\le d(x,y)<2a\) one has
+\(\int |b(x)-b(y)|\dd\pi_t\le C M a\|\nabla b(t)\|_1\).
+For \(a<1/16\), average
+\(|b(x)-b(z)|+|b(z)-b(y)|\) over \(z\in B(x,a)\).
+The second averaging ball lies in \(B(y,3a)\) and has area comparable
+to it. Integration along radial segments from either endpoint bounds
+the averages by
+\[
+ C\sum_{w=x,y}\int_{B(w,3a)}
+                    \frac{|\nabla b(u)|}{d(w,u)}\dd u .
+\]
+For each endpoint the kernel has spatial integral \(O(a)\) and
+the marginal has density at most \(M\). For \(a\ge1/16\) subtract
+the spatial mean of \(b\) and use the torus \(L^1\) Poincar\'e
+inequality. Multiply the annulus estimate by \(s/(s+a)^2\).
+The sum of \(sa/(s+a)^2\) over dyadic \(a\) is bounded by a numerical
+constant, by two geometric series on either side of \(s\).
+This proves (3). [\href{https://github.com/nitromannitol/Bressan-Mixing/blob/main/astra/pair-scales.md}{Earlier estimate on one annulus}.]
+
+\section*{2. A length determined by the pairs}
+At each time choose the unique \(s(t)>0\) for which
+\[
+       \int\frac{d_t}{s(t)+d_t}\dd\nu=\frac12,\qquad
+       w(t)=\int\frac{s(t)d_t}{(s(t)+d_t)^2}\dd\nu .           \tag{4}
+\]
+For each fixed smooth history the distances stay uniformly positive,
+since the inverse flow is Lipschitz and the initial gap is positive.
+The left integral decreases strictly from one to zero as \(s\)
+increases. Its derivative in \(\log s\) is \(-w\) at \(s(t)\).
+The length is continuous and lies between the minimum and maximum
+essential distances. On the resulting compact range the derivative
+in \(\log s\) is bounded away from zero for this history. The
+distances are uniformly Lipschitz in time and satisfy
+\(|\dot d_t|\le |b(t,x_t)-b(t,y_t)|\) almost everywhere, by taking
+the shortest displacement on the torus. Implicit differentiation of
+(4), justified by these bounds and Fubini, gives an absolutely
+continuous \(\log s(t)\) satisfying
+\[
+            w(t)|(\log s(t))'|
+                     \le (C M/m)\|\nabla b(t)\|_1 .            \tag{5}
+\]
+Here (3) applies at the length selected at that same time.
+Initially \(s(0)\ge R\), and finally \(s(1)\le e\).
+
+If a fraction \(p\ge1/2+\beta\) of distances belongs to \([r,Kr]\),
+the first equation in (4), applied both to \(d/(s+d)\) and its
+complement, gives \(s\ge(2p-1)r\) and \(s\le Kr/(2p-1)\).
+Thus on that fraction \(d/s\in[2\beta/K,K/(2\beta)]\).
+It follows that \(w\ge c\beta/K\). Integrating (5) now gives (1).
+
+For the second conclusion let \(a=\log s\) vary between
+\(\log e\) and \(\log R\). At a time when \(\log s(t)=a\), if
+the mass with \(s/L\le d_t\le Ls\) is at most \(1/8\), both
+extreme fractions in (2) are at least
+\(1/2-1/8-1/(1+L)>1/4\). This follows by integrating each of the
+two complementary fractions in (4). Otherwise
+\(w(t)\ge L/[8(1+L)^2]\ge1/(32L)\).
+The time set \(G=\{t:w(t)\ge1/(32L)\}\) is closed.
+The image of \(G\) under \(\log s(t)\) has length at most
+\[
+ \int_G |(\log s(t))'|\dd t
+       \le 32 L \int_0^1 w(t)|(\log s(t))'|\dd t
+       \le C L M A/m
+\]
+by the one-dimensional area formula. Every other level in the
+interval is attained by continuity, and gives (2).
+
+\section*{3. The pairs furnished by disk mixing}
+Start with the lower half-band blue. Let the compression factors
+lie between \(\lambda\) and \(\lambda^{-1}\), and suppose every
+terminal \(e\)-disk contains at least a fraction \(\kappa\) of
+each color. For \(e<1/8\), take as terminal measure
+\[
+  \frac{1}{|B_e|}\boldsymbol{1}_{X_1(\{1/8<y<3/8\})}(x)
+       \boldsymbol{1}_{\rm white}(y')
+       \boldsymbol{1}_{d(x,y')<e}\dd x\dd y' .
+\]
+Both terminal marginals are bounded by area. Its total mass is at
+least \(\kappa\lambda/4\) by integrating first in \(y'\).
+When pulled back to any intermediate time each marginal is bounded
+by \(M=\lambda^{-2}\), since \(X_1\circ X_t^{-1}\) expands area by
+at most this factor. The initial distances are at least \(R=1/8\).
+Hence (1) proves the conjectured small-scale rate under its majority
+hypothesis for this plan, and (2) gives a necessary intermediate
+behavior for any violation of that rate. A fixed lower bound on the
+fraction of pairs in some interval of bounded ratio exceeding one
+half is the additional hypothesis in (1).
+\end{document}

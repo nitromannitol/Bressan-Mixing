@@ -532,3 +532,25 @@ Two polygonal patterns of equal area in each of three colors and with a uniforml
 **Swapping the marked colors while preserving the background.** Start the preparation from two adjacent squares of area $a$ near the center when $a$ is small. They are convertible to the standard root representation within a square of side $O(\sqrt a)$ at cost $O(a)$. In the other case use two adjacent slabs of area $a$ each, with root conversion cost $O(h^2)\le C h\sqrt a$. Let $T$ turn the union of the two adjacent root pieces, which is a rectangle. Let $S$ be the preparation taking those root pieces to within small error of $A,B$. Then $STS^{-1}$ is the identity off their two prepared images and exchanges the images. On the two images the mismatch with the desired reversal is bounded by the total errors in their areas from $A,B$. Outside the two images it is bounded by the area of $A\cup B$ they missed. This realizes the claimed repair, charging the preparation twice and the root exchange once.
 
 The bound removes any cost depending on the unchanged portion of either boundary. It still depends on the changed sets' relative perimeters. For arbitrarily short time slices, adding the square roots of the changed masses need not be controlled by the stirring cost. A useful choice of spatial regions and time intervals would have to keep that summation bounded and preserve the fixed final error allowance.
+
+## 23 November 2026 — Rectangle turns cost more for a small color change when the error must be smaller still
+
+Even from the straight band, a pure action comparison to rectangle turns fails on a short stage if the allowed rectangle error must be a small fraction of the color change on that stage. This holds with free translations and with no requirement on which particles the turns reproduce.
+
+For two vertical cuts $x=p,q$ let $L_{p,q}$ be the oriented vertical strip between them. For a coloring $E$ write $V_E(p,q)=|E\cap L_{p,q}|$. A turn with longer side $D$ can change $V_E$ by at most $D^2$. It has zero effect unless the horizontal projection of its rectangle meets one of the two cuts, since the rectangle is preserved as a set. This remains true across a torus seam. Thus for a sequence of charge $B$ beginning at $E$ and ending at $E'$,
+
+$$
+|V_{E'}(p,q)-V_E(p,q)|^{1/2}
+\le\sum_j D_j\,\mathbf1_{\{\text{rectangle }j\text{ meets one of the cuts}\}} .
+$$
+
+This follows by summing the absolute area changes and taking the square root. Integrating over $p\in I$ and $q\in J$, the projection of rectangle $j$ covers length at most $D_j$ on either cut interval. The integrated left side is at most $(|I|+|J|)B$. With free translations, move all translations to the start. The strip area of any translate of $E_0$ is exactly $|L_{p,q}|/2$, so the initial values in this test are unchanged.
+
+For the example use a fixed small $R$ and the compact bend with stream function $uR G((x-x_*)/R)\eta((y-1/2)/R)$, where $u\ll R$. Take $G'=f$, with $f$ the difference of two equally weighted positive bumps supported in two separated subintervals of $(-1,1)$. The top graph moves to $y=1/2+u f((x-x_*)/R)$ and the action is at most $C uR$. Let $a=uR\int f_+$, so the symmetric-difference area is $2a$. Choose intervals $I,J$ of lengths comparable to $R$, one before the positive bump and the other between the positive and negative bumps. Every oriented strip with its first cut in $I$ and second in $J$ gains exactly $a$ blue area. For any rectangle output within area error $a/2$, this gain is at least $a/2$ on every tested strip. The cut inequality therefore gives
+
+$$
+B\ge \frac{|I||J|}{|I|+|J|}\sqrt{a/2}
+  \ge cR\sqrt a .
+$$
+
+At fixed $R$ the ratio of this charge to the smooth action is unbounded as $u\downarrow0$. With any fixed positive error allowance the example's total color change eventually fits within the allowance. It rules out compiling each small increment at comparable action and error proportional to that increment's color change. A whole-history comparison at a fixed error can still group or discard those changes.
