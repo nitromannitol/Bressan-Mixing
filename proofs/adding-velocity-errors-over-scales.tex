@@ -1,0 +1,65 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,xcolor}
+\usepackage[left=.96in,right=.96in,top=.88in,bottom=.88in]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue!45!black]{hyperref}
+\setlength{\parskip}{2.5pt}\setlength{\emergencystretch}{1.6em}\raggedbottom
+\newcommand{\dd}{\,d}
+\hypersetup{pdftitle={Adding velocity errors over scales},pdfauthor={Bressan Mixing Project},pdflang={en-US}}
+\begin{document}
+{\noindent\raggedright\LARGE\bfseries Adding velocity errors over scales\par}
+\medskip
+
+\noindent The estimates for moving vortices and for directional derivatives allow part of the velocity to be discarded. The error is the space-time integral of the discarded speed. We calculate how these errors add when the portion discarded depends on the scale. We also give an example showing why a choice of the coordinate axes alone cannot remove all concentrations of strain.
+
+\section*{1. Integrating over the choice of scale}
+
+Consider Bressan's mixing problem under the usual fixed bounds on area and final color fractions. Let \(\varepsilon<H\le1/8\). Suppose that at every scale \(\varepsilon\le u\le H\) an approximation gives
+\[
+       \log^+\frac{u}{\varepsilon+D(u)}\le C(1+V),
+\]
+where \(D(u)\) is a measurable upper bound on the integrated speed discarded, and \(V\ge0\) is a common cost bound. The same statement with \(u/2\) in the numerator only changes the constant. Exponentiate, then integrate with weight \(\dd u/u\). Since \(\int_\varepsilon^H \varepsilon\,\dd u/u^2\le1\), this yields
+\begin{equation}
+      e^{-C(1+V)}\log(H/\varepsilon)
+           \le 1+\int_\varepsilon^H D(u)\,\frac{\dd u}{u^2}. \tag{1}
+\end{equation}
+For example, an error bounded by \(C uV\) gives a term proportional to \(V\log(H/\varepsilon)\) on the right. This is the obstruction when only a first-order approximation estimate is available.
+
+For a concrete application, take time-dependent circular vortices with arbitrary centers and smooth radial angular velocities \(\Omega_i(t,R)\) vanishing outside radii at most \(1/16\). Straight shears may also act. Take finite sums at each time as in the \href{https://github.com/nitromannitol/Bressan-Mixing/blob/696a4aabf10263c55aa12d0b11333db79a411bc5/proofs/mixing-by-moving-vortices.pdf}{proof for moving vortices, sections 1, 3 and 4}. Write \(V\) for the integrated sum of the spatial variations of the components. This equals the physical cost when the components act separately or have disjoint supports. Define a positive measure in radius by
+\[
+           \dd\nu(R)=\sum_i\int_0^1|\partial_R\Omega_i(t,R)|R^2\dd t\dd R.
+\]
+The radial and tangential derivatives of a vortex have lengths \(|\Omega_i+R\partial_R\Omega_i|\) and \(|\Omega_i|\). Polar integration gives \(\nu((0,1/16])\le C V\).
+
+Choose \(H=1/32\). At scale \(u\) smoothly cut off the radial derivative below \(u\), retaining it completely above \(2u\), and integrate from the exterior to recover the retained angular velocity. The removed portion is a superposition of rigid disk rotations of radii at most \(2u\). The integral of the speed of a unit rotation over a disk of radius \(R\) is \(2\pi R^3/3\). Hence one can take \(D(u)=C\int_{R\le2u} R\dd\nu(R)\). The retained fields satisfy the cited estimate with distance cap \(u/2\) and cost at most \(CV\).
+
+\newpage
+
+\noindent Interchanging the nonnegative integrals in (1) now gives
+\[
+ \int_\varepsilon^H D(u)\,\frac{\dd u}{u^2}
+ \le C\int R\left(\int_{\substack{\varepsilon\le u\le H\\u\ge R/2}}
+                       \frac{\dd u}{u^2}\right)\dd\nu(R)
+ \le 2C\nu((0,1/16])\le C'V .
+\]
+Consequently \(\log(1+\log(1/\varepsilon))\le C_\kappa(1+V)\) for these vortices with any distribution of radii. Radii \(\varepsilon\ge H\) obey the assertion by a constant bound. This gives a short direct consequence of the displacement estimate. An earlier calculation in the project obtains the stronger cube-root logarithmic rate for circular vortices by also charging their motion along particle paths. \href{https://github.com/nitromannitol/Bressan-Mixing/blob/696a4aabf10263c55aa12d0b11333db79a411bc5/astra/curved-sheets.md}{\emph{Curved transverse slicing and localized circular vortices}}
+
+\section*{2. Choosing the coordinate axes near a concentration}
+
+Fix \(0<H\le1/8\), a length \(s<H/16\), and a speed \(U>0\). Take two disjoint disks of radius \(s\) with centers \(3s\) apart. We construct a smooth incompressible velocity supported in the two disks with \(\int|\nabla b|\le CUs\). For any observer within \(H/2\) of the midpoint of the centers, and for \emph{every} orthonormal frame \(e_1,e_2\) chosen by that observer, it satisfies
+\[
+  \sup_{|z-x|\le H}\max_{i=1,2}\big(-e_i\cdot\nabla b(z)e_i\big)_+
+                         \ge U/(\sqrt2\,s). \tag{2}
+\]
+The frame in (2) is held fixed while \(z\) ranges over the ball, as in the \href{https://github.com/nitromannitol/Bressan-Mixing/blob/943289cd12fe41650f2411e31eb1741d17a5e4c2/proofs/directional-derivatives-and-mixing.pdf}{directional derivative estimate}.
+
+Use in the two disks, respectively, the quadratic stream functions \((U/s)(-\xi_1\xi_2)\) and \((U/2s)(\xi_1^2-\xi_2^2)\), where \(\xi\) is displacement from the center. Multiply each by a smooth cutoff equal to one inside radius \(s/2\) and supported within radius \(s\), rescaled from a fixed disk. The rotated gradients have magnitude at most \(CU\) and derivative at most \(CU/s\), proving the variation bound. At the two centers their derivative matrices are
+\[
+    \frac{U}{s}\begin{pmatrix}1&0\\0&-1\end{pmatrix},
+       \qquad
+    \frac{U}{s}\begin{pmatrix}0&1\\1&0\end{pmatrix}.
+\]
+Both centers are within \(H\) of the specified observers. For \(e_1=(\cos\theta,\sin\theta)\) their first diagonal components in this frame are \((U/s)\cos2\theta\) and \((U/s)\sin2\theta\). The second components have opposite signs by zero trace. At least one of the two absolute values is at least \(U/(\sqrt2s)\), proving (2).
+
+Thus even locally chosen axes can give an integrated supremum of order at least \(UH^2/s\), although the physical variation is at most \(CUs\). The integrated speed of this steady field over unit time is at most \(CUs^2\). This last observation matters when the estimate permits removing a small velocity error. The example tests a spatial estimate, and does not give a flow mixing the original two colors.
+\end{document}
