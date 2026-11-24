@@ -1,0 +1,225 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[margin=0.9in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Short matchings and every-disk mixing},pdfauthor={Bressan Mixing Project}}
+\newcommand{\T}{\mathbb T^2}
+\newcommand{\e}{\varepsilon}
+\title{Short matchings and every-disk mixing}
+\author{Bressan Mixing Project}
+\date{24 November 2026}
+\begin{document}
+\maketitle
+
+Bressan's every-disk lower bound is equivalent to a lower bound for
+creating any fixed mass of short opposite-color pairs. The pairs may
+be scattered arbitrarily on the torus. We give the construction from
+the work-comp and Sol Max research logs, using grid selection,
+parity amplification, and a local repair on the two-sheet cover.
+
+\paragraph{Proposition.}
+Let \(E_0=\{0<y<1/2\}\) in the unit flat torus, and let \(E=X_1(E_0)\)
+for a smooth flow of action
+\(A=\int_0^1\|D_x b_t\|_{L^1(\T)}\,dt\) and all-time Jacobian bounds
+\([\lambda,\lambda^{-1}]\).
+Suppose there is a positive measure \(\nu\) of mass \(m>0\), supported
+on \(E\times E^c\) and on \(d(x,y)\le r\), with both marginals bounded
+by area. For \(0<\delta\le1/4\) and sufficiently small \(r\) depending
+on \(m\), there is a smooth flow from \(E_0\) with Jacobian bounds
+\([\lambda^2,\lambda^{-2}]\) that mixes every disk of radius
+\(e\in[16r/m,32r/m)\) with color fraction at least \(1/512\). Its
+action is at most
+\begin{equation}\label{bound}
+ C_m(1+A)(1+\log(1/\delta))+C\delta\log(1/r),
+\end{equation}
+where \(C\) is absolute and \(C_m\) depends only on \(m\).
+
+\paragraph{Many cells contain both colors.}
+Choose a dyadic side \(h\in[8r/m,16r/m)\) on the base torus, with
+\(h<1/8\). A pair in different grid cells has its first endpoint within
+\(r\) of some grid line. This strip has area at most \(4r/h\le m/2\),
+so the mass of same-cell pairs is at least \(m/2\). In a cell their
+mass is bounded by the lesser of its two color areas. Call a cell good
+if each color has at least \(mh^2/4\) there. If the good cells occupy
+a fraction \(g\) of the torus, the sum of lesser areas is at most
+\(g/2+m/4\), hence \(g\ge m/2\). Choose
+\[
+ N=\left\lceil (2/m)\log(1/\delta)\right\rceil
+\]
+grid translations of the good cells whose union misses at most
+\(\delta\) in area. Indeed, the expected uncovered area under
+independent uniform grid translations is \((1-g)^N\le\delta\).
+Assign each covered cell to exactly one translation that covers it.
+For that translation call its preimage cells selected. The total
+number of selected cell occurrences across the translations is at
+most \(h^{-2}\).
+
+\paragraph{Conditional exchanges and parity.}
+Use cover coordinates \((u,v)\in(\mathbb R/2\mathbb Z)\times\mathbb T\)
+and physical coordinates \((v,u/2)\). Normalize cover area by
+\(du\,dv/2\). Write \(D_F\) for the ideal map swapping the two sheets
+over a base set \(F\). Each ideal map preserves area. We use two results
+already proved in the project.
+\begin{itemize}
+\item The corrected conjugation applied to \(X\) gives a smooth
+approximation to \(D_E\) of action at most \(2(2A+3)\) with
+\([\lambda^2,\lambda^{-2}]\) all-time Jacobian bounds and an exactly
+area-preserving endpoint. Its endpoint agrees with \(D_E\) outside
+an arbitrarily small area. The same is true of the inverse path.
+See section 1 of \href{../advisor/sol-max/localizing-mixing-on-torus-covers.pdf}
+{the torus-cover manuscript}.
+\item An ideal central half-turn in a rectangle, extended by the
+identity, has a smooth incompressible realization outside an
+arbitrarily small area, supported in the rectangle and with action
+bounded by a constant times its squared longer side. See section 1
+of \href{preparing-a-set-of-finite-perimeter.pdf}
+{the finite-perimeter preparation manuscript}.
+\end{itemize}
+A cyclic translation in one coordinate of a rectangle is obtained
+by turning the two strips cut at the break of the translation and
+then turning their union. The two reversals cancel in the transverse
+coordinate. Two cyclic coordinate translations in a cell therefore
+cost \(O(h^2)\). The cover-to-physical identification changes the
+normalized action by at most a factor of two.
+
+Fix one of the grid translations and its selected source cells.
+Let \(P\) act by any chosen cyclic coordinate translations inside
+those cells, identically in the two sheets, fixing all other cells.
+The commutator \(D_E P D_E^{-1}P^{-1}\) exchanges sheets exactly over
+\(E\triangle P(E)\). On cells outside the selection it acts as the
+identity. Use an even number \(n=n(m)\) of these commutators for
+this same selection, so the original \(E\) contributions cancel
+in parity. In a selected cell where the fraction of \(E\) is
+\(p\in[m/4,1-m/4]\), the parity of \(n\) independent uniform cyclic
+translations of the cell's original coloring has expected marked
+area fraction
+\[
+ \frac{1-(1-2p)^n}{2}.
+\]
+Indeed for each cell point the \(n\) translated indicators are independent
+Bernoulli variables with parameter \(p\). Take \(n\) large enough that
+\((1-m/2)^n\le1/2\). This expectation lies in \([1/4,1/2]\) and is attained
+for some choice of shifts: the marked fraction is continuous by
+continuity of translation in \(L^1\), and the parameter torus is
+connected. Choose the shifts independently in each selected cell.
+
+Move this word to its assigned target cells by conjugating by the
+global grid translation lifted to the cover, which costs zero. The
+assigned target cells are disjoint across the words. Their product
+therefore gives an ideal coloring, starting from the physically
+horizontal half-band, with both color fractions at least \(1/4\) in
+each covered cell of each sheet. The second sheet carries the
+complementary coloring. The summed cost of the conditional exchanges
+is bounded by \(C_m N(1+A)\). The cyclic translations have summed cost
+\(C_m\), because for each repetition there are at most \(h^{-2}\)
+selected cell occurrences. This proves the first term of \eqref{bound}.
+
+\paragraph{Repair inside a small area.}
+Call the uncovered \(h\)-cells bad. Cover them by the parents of the
+maximal dyadic squares whose fraction of bad cells exceeds \(1/2\).
+These squares exist above each bad cell and exclude the root, since
+\(\delta\le1/4\). Their parents have bad fraction at most \(1/2\).
+Keep the inclusion-maximal parents. They are disjoint, and their total
+area is at most \(8\delta\): the maximal squares before taking parents
+are disjoint and have total area at most twice the bad area, and
+taking a parent multiplies area by four. Each retained parent has at
+least \(1/8\) of each color in each sheet from its covered cells.
+
+In a square of side \(s\), one cyclic shift of the horizontal coordinate
+can put half the blue area in the left column. The blue area in an
+interval of width \(s/2\) is continuous in its shift and averages to
+half the total blue area. A vertical cyclic shift in each column then
+splits its blue area equally between its two children. This uses at
+most nine rectangle half-turns at charge \(Cs^2\). Each child retains
+both parent color fractions. Apply the operation to each retained
+parent and its descendants down to side \(h\). Use identical shifts on
+both sheets, whose complementary colors are balanced by the same
+shifts. The area undergoing repair at any level is at most
+\(8\delta\). Summing over the levels gives action at most
+\(C\delta\log(1/h)\le C\delta\log(1/r)\). Now every ideal
+\(h\)-cell in both sheets has both fractions at least \(1/8\).
+
+\paragraph{Smoothing and the disk test.}
+Approximate each map in the finite word so that the summed normalized
+disagreement area is at most \(h^2/32\). The ideal endpoints preserve
+area, so pulling each error set back through preceding ideal maps
+bounds the disagreement area of the whole word by the sum. The
+corresponding terminal color error obeys the same bound: on the image
+of the complement under the ideal map, the two output colors agree.
+The smooth stage endpoints preserve area exactly, even for the
+conditional exchange and its inverse. Thus the Jacobian bound remains
+\([\lambda^2,\lambda^{-2}]\) throughout the concatenation. Smooth time
+reparametrizations constant near the joins leave the action unchanged.
+
+For any disk center choose an \(h\)-cell in either sheet that contains
+it in its closure. The physical image of this cell lies within the
+radius-\(2h\) disk, also when the center is on a tile or sheet boundary.
+The cell has physical area \(h^2/2\), so the ideal area of each color in
+it is at least \(h^2/16\). The actual area of each is at least
+\(h^2/32\) in the disk, a fraction at least \(1/(128\pi)>1/512\).
+Taking \(e=2h\) proves the proposition.
+
+\paragraph{Equivalence of logarithmic lower bounds.}
+If the every-disk conjecture holds, apply it to the constructed flow
+with parameters \(1/512\) and \(\lambda^2\). Choose \(\delta\) depending
+on its coefficient so that \(C\delta\) is smaller than half that
+coefficient. Since \(\log(1/e)=\log(1/r)-O_m(1)\), \eqref{bound}
+then forces \(A\ge c(m,\lambda)\log(1/r)\) for all sufficiently
+small \(r\). The reverse implication follows by packing at least
+\(\lfloor1/(2\e)\rfloor^2\) disjoint radius-\(\e\) disks in the unit
+torus. Each disk supplies a matching of mass the lesser of its two
+color areas, for instance by multiplying the product of the two
+normalized color restrictions by that mass. Add these measures.
+Both marginals remain bounded by area, all gaps are at most
+\(2\e\), and the total mass is bounded below in terms of \(\kappa\)
+alone since the disks occupy area at least \(\pi/16\) for
+\(\e\le1/4\). Restrict its mass by scaling to a fixed value if
+needed. The asserted matching lower bound gives the every-disk
+bound for sufficiently small \(\e\).
+
+
+\paragraph{A formulation using unlabeled particle separation.}
+One can equivalently ask for a lower bound on the action required to
+separate a fixed mass of initially \(r\)-close pairs to a fixed positive
+distance \(s\), with initial marginals bounded by area and no color
+restriction. More quantitatively, the short-matching lower bound
+implies
+\[
+ \log(1/r)\le C_{m,\lambda}\bigl(1+A+\log(1/s)\bigr)
+\]
+if the pair measure has mass \(m\) and every final gap is at least
+\(s\), where \(0<s\le 1/4\).
+
+To prove this, tile the final torus by a dyadic grid of side comparable
+to \(s\) whose cells have diameter strictly less than \(s\). Color
+exactly half of the cells blue, chosen uniformly. The two final
+points of every pair lie in distinct cells. The probability that
+the first is blue and the second white is at least \(1/4\), so some
+choice assigns these colors to mass at least \(m/4\). This blue set
+has area \(1/2\) and perimeter \(O(1/s)\). By the
+\href{preparing-a-set-of-finite-perimeter.pdf}{finite-perimeter preparation theorem},
+prepare it from the half-band to area error less than \(\lambda m/16\)
+at incompressible action \(C(1+\log(1/s))\). The transported marginal
+densities at the final time are at most \(\lambda^{-1}\), so the
+error discards at most \(m/8\) of the selected pairs. Follow the
+preparation by the original flow in reverse. The surviving pairs
+return to their initial \(r\)-close positions, with opposite colors
+and area-bounded marginals. The concatenation has compression
+factor \(\lambda^2\) and action at most \(A+C(1+\log(1/s))\).
+Apply the lower bound to a submeasure of mass exactly \(m/8\);
+bounded values of \(\log(1/r)\) can be absorbed in the constant.
+
+Conversely, take an opposite-color matching of mass \(m\) and
+gap at most \(r\) at the end of a preparation from the half-band.
+Run the motion backward. If a pair has backward terminal distance
+less than \(s\), its first endpoint there lies within \(s\) of
+one of the two initial band boundaries. This strip has area
+at most \(4s\). The backward terminal first marginal is bounded
+by \(\lambda^{-1}\) times area, so choosing \(s\le\lambda m/8\)
+loses at most \(m/2\). The backward starting marginals are bounded
+by area, and the reversed flow has compression factor \(\lambda^2\).
+The fixed-separation lower bound therefore proves the short matching
+bound. Both directions concern the full action of the trajectory.
+
+\end{document}

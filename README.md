@@ -6,7 +6,7 @@ Bressan measures cost by integrating the magnitude of the spatial velocity gradi
 
 The research record includes unsuccessful arguments, the counterexamples that ruled them out, the numerical programs, and independent reviews. [Index of attempts](advisor/research-attempts.md) · [Current research status](STATUS.md)
 
-Research is on hold for a fresh account. The Mac lead and both researchers have paused goals, and their reports are saved. The latest reviewed manuscript shows how mixing inside any fixed square can be extended to mixing on the whole torus at comparable cost. [Shutdown checkpoint](advisor/orchestrator/progress.md#23-november-2026--project-shutdown) · [Four-page proof](advisor/sol-max/localizing-mixing-on-torus-covers.pdf) · [Independent review](advisor/work-comp-astra/progress.md#source-matched-verdict-on-the-torus-cover-manuscript)
+Research resumed on 24 November with independent Gemini Neon XHigh and Carbon High workers. The latest manuscript proves the equivalence between the every-disk conjecture and the cost of making a fixed mass of short opposite-color pairs. [Orchestrator’s log](advisor/orchestrator/progress.md#24-november-2026--independent-workers-and-the-short-matching-reduction) · [Short-matching proof](proofs/short-matchings-and-every-disk-mixing.pdf)
 
 ## What the proofs establish
 

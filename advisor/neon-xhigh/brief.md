@@ -1,9 +1,17 @@
-# Neon XHigh research brief
+# Bressan’s mixing conjecture
 
-Prove Bressan's original finite-time mixing conjecture. On the unit flat two-dimensional torus, a smooth time-dependent velocity transports the lower half of the torus. Its flow maps have Jacobian in [lambda, 1/lambda] at every time. If both colors occupy at least a fraction kappa of every radius-epsilon disk at time one, the conjectured lower bound on the time-integrated spatial L1 gradient is c(kappa, lambda) log(1/epsilon).
+On the unit flat torus let \(E_0=\{(x,y):0<y<1/2\}\), and let \(X_t\) be the flow of a smooth time-dependent velocity \(b\) on \(0\le t\le1\), starting from the identity. Fix \(0<\lambda\le1\), \(0<\kappa<1/2\), and \(0<\varepsilon<1/4\). Assume
+\[
+\lambda\le\det D X_t(x)\le\lambda^{-1}
+\]
+at every point and time. Suppose that every disk \(B\) of radius \(\varepsilon\) satisfies
+\[
+\kappa |B|\le |B\cap X_1(E_0)|\le (1-\kappa)|B|.
+\]
+Prove that there is a constant \(c(\kappa,\lambda)>0\) such that, for all sufficiently small \(\varepsilon\),
+\[
+\int_0^1\int_{\mathbb T^2}|D_x b(t,x)|\,dx\,dt
+\ \ge\ c(\kappa,\lambda)\log(1/\varepsilon).
+\]
 
-Start from the reviewed fixed-square and row-filled disk reductions in `advisor/sol-max/localizing-mixing-on-torus-covers.tex`. Read the sections on the history of preparing the endpoint, the restricted endpoints, and signed mass in `advisor/work-comp-astra/progress.md`. Check the direction of any reduction. In particular, a counterexample which mixes a fixed square can be transferred to whole-torus mixing, and a general lower bound for a special endpoint family needs a separately proved converse to imply the conjecture.
-
-Find a geometric estimate that charges the full history of creating a positive-area mixed patch across scales. Try to prove an intermediate statement with explicit quantifiers in a normal form that is genuinely equivalent to the conjecture. Test it on shears, staggered pair contractions and pre-arranged colors. The source in `proofs/distances-of-a-majority-of-pairs.tex` and the Sol Max log under “First passages at all majority fractions” describe where a proof using only a pair-distance distribution falls short. The final sections of the Sol Max log test the hard- and soft-trimmed costs on shears, including their limited scope.
-
-Work independently. Write concrete claims, derivations and obstructions as you find them in `advisor/neon-xhigh/worker.md`, with hypotheses, scale dependencies and exact references, and write there even if a first route fails. For each candidate, isolate its weakest step and provide a falsification test. Label what you proved and state the remaining gap. You can use computation to find examples. Retain the mathematical derivations needed to check all conclusions. The orchestrator owns the independent audit, implementation of accepted arguments, and GitHub publication. Keep your edits within `advisor/neon-xhigh/`.
+Develop ideas and proofs independently. Record your own precise claims, complete arguments, and unresolved steps in this workspace’s research.md as work proceeds. Give enough detail for an independent reader to check the mathematics. Continue pursuing the conjecture after intermediate results.
