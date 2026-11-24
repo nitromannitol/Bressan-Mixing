@@ -1,0 +1,223 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=0.9in,vmargin=0.8in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Multiscale variance under bounded compression},pdfauthor={Bressan Mixing Project}}
+\newcommand{\T}{\mathbb T^2}
+\newcommand{\one}{\mathbf{1}}
+\begin{document}
+\begin{center}
+{\Large\bfseries Multiscale variance under bounded compression}\\[2pt]
+Bressan Mixing Project\\
+24 November 2026
+\end{center}
+
+Let \(E_t=X_t(E)\) and \(\rho_t=(X_t)_\#1\), where \(X_t\) is a
+smooth torus flow starting at the identity. For real \(\theta\) write
+\[
+ Q^\theta_{\varepsilon}(\rho,\one_E)
+ =\int_{4\varepsilon}^{1/4}\frac{dr}{2\pi r^3}
+    \int_{\T}\int_{|h|<r}
+    |\one_E(z+h)-\one_E(z)|^2\,\rho(z)^\theta\rho(z+h)^\theta\,dh\,dz.
+\]
+The unweighted variance is \(Q_\varepsilon=Q^0_\varepsilon\).
+Carbon High's \href{../advisor/carbon-high/compression-variance-checkpoint.md}
+{compression calculation} shows that uniform compression leaves room
+for a logarithmic gain of the unweighted variance on an interval of
+arbitrarily small fixed action. The same obstruction applies to the
+product of the two transported densities.
+
+\paragraph{Compression obstruction.}
+Fix \(0<\lambda_0<1\), \(A_*>0\), and \(\theta\ne1/2\).
+There is a fixed smooth flow of action at most \(A_*\) and
+\(\lambda_0\le\det DX_t\le\lambda_0^{-1}\), together with
+area-half colorings \(E_\varepsilon\), such that
+\[
+ Q^\theta_\varepsilon(\rho_1,\one_{X_1(E_\varepsilon)})
+   -Q^\theta_\varepsilon(1,\one_{E_\varepsilon})
+   \ \ge\ c\log(1/\varepsilon)-C,\qquad c>0 .
+\]
+The test colorings can be chosen to be smooth images of the half-band
+under volume-preserving preparation. The action here is that of the
+compressible interval.
+
+\paragraph{The flow and the prepared colors.}
+Choose a positive \(\alpha\) small enough that
+\(2\pi\alpha\le(1-\lambda_0)/2\) and \(4\alpha\le A_*\).
+Set \(X_t(x,y)=(\gamma_t(x),y)\) with
+\(\gamma_t(x)=x+t\alpha\sin(2\pi x)\). Its Jacobian
+\(J_t(x)=1+2\pi t\alpha\cos(2\pi x)\) lies in the stated interval.
+The Eulerian velocity at \((\gamma_t(x),y)\) is
+\((\alpha\sin(2\pi x),0)\). When integrating its spatial derivative,
+the Jacobian cancels the factor from differentiating \(\gamma_t^{-1}\).
+The action is consequently \(4\alpha\).
+
+Take \(I=(-1/8,1/8)\) if \(1-2\theta>0\), and \(I=(3/8,5/8)\) if
+\(1-2\theta<0\). On the first interval \(J_1\ge1+\sqrt2\pi\alpha\),
+and on the second \(J_1\le1-\sqrt2\pi\alpha\).
+Inside \(I\times\mathbb T\) color alternating horizontal strips using
+\(s_M(y)=\one_{\{\{My\}<1/2\}}\). Choose a disjoint \(x\)-interval \(I'\)
+of length \(3/8\), entirely blue, and leave the rest white.
+The resulting \(E_M\) has area \(1/2\). Its terminal coloring has
+the same horizontal oscillations on \(\gamma_1(I)\times\mathbb T\)
+and is blue on \(\gamma_1(I')\times\mathbb T\).
+
+\paragraph{The coefficient of the logarithm.}
+At time \(t=0\) or \(1\) put \(I_t=\gamma_t(I)\) and
+\(w_t(x)=\rho_t(x)^\theta\). The fixed smooth flow makes \(w_t\)
+bounded and Lipschitz independently of \(M,\varepsilon\).
+Ignore \(x\)-coordinates within \(r\) of either interval boundary,
+which cost \(O(r)\) in the normalized variance at scale \(r\).
+In the interiors of the pure-color regions the integrand vanishes.
+In the interior of \(I_t\), replace the product
+\(w_t(x)w_t(x+h_1)\) by \(w_t(x)^2\), also at cost \(O(r)\).
+The average over \(y\) of
+\(|s_M(y+h_2)-s_M(y)|^2\) is a \(1/M\)-periodic function of \(h_2\)
+with mean \(1/2\). At fixed \(h_1\) its integral over the corresponding
+disk chord differs from half the chord length by \(O(1/M)\).
+Integrating over \(h_1\) and dividing by \(2\pi r^2\) gives an error
+\(O(1/(Mr))\). Thus the weighted variance at scale \(r\) is
+\[
+ \frac14\int_{I_t} w_t(x)^2\,dx+O\bigl(r+1/(Mr)\bigr).
+\]
+This estimate includes boundary strips even when they cover an
+entire interval, since their total length is bounded by \(Cr\).
+Choose \(M=\lceil\varepsilon^{-1}\rceil\). Integration in \(dr/r\)
+makes the error \(O(1)\). Since
+\(\rho_t(\gamma_t(x))=J_t(x)^{-1}\), the difference of the energies is
+\[
+ \frac14\log(1/\varepsilon)
+       \int_I\bigl(J_1(x)^{\,1-2\theta}-1\bigr)\,dx+O(1).
+\]
+The coefficient is positive by the choice of \(I\). In particular,
+\(\theta=0\) uses expansion of the mixed slab, and \(\theta=1\) uses
+compression. For \(\theta=1/2\) the leading logarithm cancels in
+this example.
+
+The coloring \(E_M\) has finite perimeter. The
+\href{preparing-a-set-of-finite-perimeter.pdf}{area-preserving preparation
+theorem} supplies a smooth image of the half-band within arbitrarily
+small symmetric-difference area \(\eta\) of \(E_M\). For indicators,
+changing a coloring on area \(\eta\) changes the variance by at most
+\(C\eta\log(1/\varepsilon)\), since the change of the pair difference
+is supported at an endpoint in that area and the weights are bounded.
+The terminal error area is at most \(\lambda_0^{-1}\eta\).
+Taking \(\eta\) small retains a positive logarithmic coefficient.
+The preceding volume-preserving preparation leaves starting
+density one on the compressible interval.
+
+\paragraph{Compression at the color period defeats the half-density weight.}
+The preceding cancellation for \(\theta=1/2\) uses a fixed smooth
+flow. A flow depending on \(\varepsilon\) gives a counterexample at
+that exponent too. Choose \(M\ge\varepsilon^{-1}\) a multiple of 16.
+For \(\alpha>0\), use
+\[
+ \gamma_t(x)=x+\frac{t\alpha}{2\pi M}\sin(2\pi Mx),
+ \qquad X_t(x,y)=(\gamma_t(x),y).
+\]
+The Jacobian lies in \([1-\alpha,1+\alpha]\), and the action is
+\(2\alpha/\pi\), by the same one-dimensional change of variables.
+Thus any prescribed \(0<\lambda_0<1\) and \(A_*>0\) admit sufficiently
+small \(\alpha>0\) independent of \(\varepsilon\).
+
+In \(I=[0,1/4)\) use the blue condition \(\{Mx\}\in B\), where
+\(B=(-1/8,1/8)\pmod1\). Put \(p=|B|=1/4\). Outside \(I\), take
+\([1/4,11/16)\) blue and the rest white, so the whole coloring has
+area \(1/2\). The map \(\gamma_t\) fixes those interval endpoints.
+Inside \(I\), at time \(t\) the weighted blue and white densities
+\[
+ p_t(x)=\sqrt{\rho_t(x)}\,\one_{E_t}(x),\qquad
+ q_t(x)=\sqrt{\rho_t(x)}\,\one_{E_t^c}(x)
+\]
+are bounded periodic profiles of period \(1/M\). In this example
+the color and density do not depend on \(y\). Extend the two profiles
+periodically when computing their means. A change of variable by
+\(\gamma_t\) gives
+\[
+ \bar p_t=\int_B \sqrt{1+t\alpha\cos(2\pi s)}\,ds,\qquad
+ \bar q_t=\int_{B^c} \sqrt{1+t\alpha\cos(2\pi s)}\,ds.
+\]
+
+For the half-density variance at scale \(r\), the integrand inside
+\(I\) is the sum \(p_t(x)q_t(x+h_1)+q_t(x)p_t(x+h_1)\).
+The strips within \(r\) of an endpoint contribute \(O(r)\), as before.
+At any center \(x\), averaging a bounded \(1/M\)-periodic profile over
+the horizontal chords of \(B_r\) approximates its mean with error
+\(O(1/(Mr))\). Indeed each chord integral differs from its mean
+times the chord length by \(O(1/M)\). Since \(I\) consists of whole
+periods, this gives the weighted variance
+\[
+ |I|\bar p_t\bar q_t+O\bigl(r+1/(Mr)\bigr).
+\]
+Thus the change of \(Q^{1/2}_\varepsilon\) has coefficient
+\(|I|(\bar p_1\bar q_1-p(1-p))\) in front of \(\log(1/\varepsilon)\).
+As a function of \(\alpha\), the derivative of \(\bar p_1\bar q_1\)
+at zero equals
+\[
+ \frac{1-2p}{2}\int_B \cos(2\pi s)\,ds>0 .
+\]
+Choosing \(\alpha\) sufficiently small and fixed gives a positive
+logarithmic coefficient. The same finite-perimeter preparation and
+stability argument makes these colorings smooth volume-preserving
+images of the half-band, at an additional preparation cost.
+
+\paragraph{The half-density reduction.}
+For \(\rho\ge0\) and a color sign \(\sigma=2\one_E-1\), direct
+expansion gives
+\[
+ 4Q^{1/2}_\varepsilon(\rho,\one_E)
+       =Q_\varepsilon(\sqrt{\rho}\,\sigma)-Q_\varepsilon(\sqrt{\rho}),
+\]
+where the unweighted quadratic form on the right accepts any real
+scalar. Along a smooth transport both scalars on the right solve
+\(\partial_t u+b\cdot\nabla u+\tfrac12(\operatorname{div} b)u=0\),
+so their \(L^2\) norms are conserved.
+
+For the original half-band, \(Q^{1/2}_\varepsilon(1,\one_{E_0})\)
+is bounded by an absolute constant. If \(E_1\) is
+\(\varepsilon\)-mixed with both fractions at least \(\kappa\), and
+the original compression constant is \(\lambda\), then
+\[
+ Q^{1/2}_\varepsilon(\rho_1,\one_{E_1})
+ \ge\lambda Q_\varepsilon(\one_{E_1})
+ \ge\frac{\lambda\kappa^2}{64}\log\!\left(\frac1{16\varepsilon}\right).
+\]
+For the unweighted endpoint estimate, averaging the
+\(\varepsilon\)-disk condition gives both fractions at least
+\(\kappa/4\) in each disk of radius \(r/2\) for \(r\ge4\varepsilon\).
+Integrate the product of their two color areas over the disk centers.
+Each pair contributes at most \(\pi r^2/4\) and has distance at most
+\(r\). This gives \(V_r\ge\kappa^2/64\) and the displayed integral.
+
+Consequently a bound on the increase of this weighted variance,
+uniform in \(\varepsilon\) on every unit-action interval with
+transported density in \([\lambda,\lambda^{-1}]\) and relative
+Jacobian in \([\lambda^2,\lambda^{-2}]\), would imply Bressan's
+logarithmic lower bound. Apply it to successive intervals of action
+at most one, using the globally transported density as input on
+each interval. The relative Jacobian is the quotient of two global
+Jacobians, so the bounds persist through the subdivision. This
+argument is conditional. The oscillatory compression construction
+above violates its hypothesis for every fixed compression bound
+allowing a nontrivial change of area.
+
+\paragraph{Linear changes of coordinates.}
+For \(A\in GL^+(2,\mathbb R)\),
+\((2\pi)^{-1}\int_{S^1}\det A\,|A\omega|^{-2}\,d\omega=1\),
+by writing the area of \(A^{-1}B_1\) in polar coordinates.
+The finite-cutoff variance in Euclidean space has a related
+estimate. For either disk or Gaussian averaging its multiplier
+is \(m_\varepsilon(\xi)=\int_{4\varepsilon}^{1/4}\beta(r|\xi|)\,dr/r\)
+with bounded \(\beta\). The unitary change
+\(u(x)\mapsto(\det A)^{-1/2}u(A^{-1}x)\) replaces this multiplier
+by \(m_\varepsilon(A^{-T}\xi)\). With
+\(s=|A^{-T}\xi|/|\xi|\), changing variables in \(dr/r\) shifts
+the log interval by \(\log s\), so the difference of the multipliers
+is at most \(2\|\beta\|_\infty|\log s|\).
+The bound on the energy change is therefore
+\(C\max_i|\log\sigma_i(A)|\,\|u\|_2^2\), independently of
+\(\varepsilon\), with \(\sigma_i(A)\) the singular values.
+An isotropic dilation can change the finite-cutoff energy, so
+dependence on the condition number alone is insufficient.
+\end{document}
