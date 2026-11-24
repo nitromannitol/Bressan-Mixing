@@ -1,0 +1,247 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=.95in,vmargin=.85in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Horizontal excursions and the cost of mixing}}
+\newcommand{\T}{\mathbb T^2}
+\newcommand{\eps}{\varepsilon}
+\begin{document}
+\begin{center}
+{\Large\bfseries Horizontal excursions and the cost of mixing}\\[3pt]
+24 November 2026
+\end{center}
+
+Neon's strip constructions raise a question about arbitrary histories:
+can particles travel freely up and down, change horizontal direction
+arbitrarily often, and mix cheaply while staying near their starting
+vertical lines? A one-dimensional mass coordinate gives a quantitative
+answer under the original two-dimensional compression hypothesis.
+
+\paragraph{Theorem.}
+Let $X_t$ start at the identity on the unit torus and satisfy
+$\lambda\le\det DX_t\le\lambda^{-1}$. In a horizontally translating
+frame suppose
+\[
+ \sup_{t,a}d_{\mathbb T^1}(X_t^1(a),a_1)\le H\le1/32,\qquad
+              B=\int_0^1\int_{\T}|\partial_1 b_2(t,z)|\,dz\,dt .
+\]
+If the prescribed horizontal half-band ends with fraction at least
+$\kappa$ of each color in every $\eps$-disk, then
+\begin{equation}
+             \lambda\kappa\le C_\lambda[\eps+(H+\eps)B].          \tag{1}
+\end{equation}
+In particular the full conjectured logarithmic lower bound holds
+if $H\le C_0/\log(1/\eps)$, with no restriction on the number of
+switches, folding inside a strip, or vertical travel. For $H=0$
+the lower bound is of order $1/\eps$. The exact trajectories can
+cross any chosen vertical strip edge. More generally, for
+\[
+   \delta_H=\big|\{a:\max_{0\le t\le1}
+             d_{\mathbb T^1}(X_t^1(a),a_1)>H\}\big|
+\]
+in any such frame, every original mixer satisfies
+\begin{equation}
+       \lambda\kappa\le C_\lambda[\delta_H+\eps+(H+\eps)B] .
+                                                                    \tag{4}
+\end{equation}
+Thus the conclusion for $H\le C_0/\log(1/\eps)$ survives a fixed
+sufficiently small exceptional fraction of labels, even if they
+make arbitrarily many trips around the torus.
+
+\paragraph{Transporting one coordinate in a group of particles.}
+Take a dyadic width $w$ with $4H\le w\le8H$ when $H>0$.
+For $H=0$ take any sufficiently small dyadic $w$. Partition the
+initial horizontal coordinate into cyclic intervals $I_i$ of width
+$w$. Choose smooth $0\le p_i\le1$ equal to one on $I_i$, supported
+within distance $w/4$ of it, and let $w_i=\int p_i\in[w,3w/2]$.
+Write $\rho_i(t,z)$ for the current density of the initial measure
+$p_i(a_1)\,da$ transported by $X_t$. On the current interval $I_i$
+shrunken by $H$ on each side, $\rho_i$ is at least $\lambda$ at
+every height, since the initial horizontal label belongs to $I_i$.
+Its support in the horizontal coordinate lies in $I_i^*$, the
+$w/2$ enlargement of $I_i$ on both sides, and $\rho_i\le1/\lambda$.
+Define smooth one-dimensional densities and fluxes by
+\[
+ m_i(t,y)=\frac{1}{w_i}\int\rho_i(t,x,y)\,dx,\qquad
+ j_i(t,y)=\frac{1}{w_i}\int\rho_i(t,x,y)b_2(t,x,y)\,dx .
+\]
+They satisfy $(m_i)_t+(j_i)_y=0$, $m_i(0,y)=1$ and
+$c_\lambda\le m_i\le C_\lambda$ uniformly. The total vertical
+mass is one. Put $U_i=j_i/m_i$ and on the lifted height line set
+\[
+ v_i(t,y)=\int_0^y m_i(t,z)\,dz-\int_0^t j_i(s,0)\,ds .
+\]
+Then $(v_i)_y=m_i$, $(v_i)_t=-j_i$, $v_i(0,y)=y$, and
+$v_i(t,y+1)=v_i(t,y)+1$. In particular this approximate inverse
+height is transported exactly by $U_i$.
+
+For each label originally in $I_i$, the true vertical velocity at
+time $t$ and height $y$ differs from $U_i(t,y)$ by at most
+\[
+                     \int_{I_i^*}|\partial_1 b_2(t,x,y)|\,dx .
+\]
+Indeed $U_i$ is an average at that height over $I_i^*$, which
+also contains the current horizontal position. Along its true
+trajectory the time derivative of $v_i(t,X_t^2(a))$ is
+$m_i(t,X_t^2(a))(b_2(t,X_t(a))-U_i(t,X_t^2(a)))$.
+At each height the original area of these labels has a current
+vertical marginal density at most $C_\lambda w$ by compression
+and horizontal confinement. Integrating in labels and time,
+and summing the intervals of bounded overlap, gives
+\begin{equation}
+ \sum_i\int_{a_1\in I_i}
+       |v_i(1,X_1^2(a))-a_2|\,da \le C_\lambda wB .              \tag{2}
+\end{equation}
+The heights here are lifted along trajectories, and the difference
+is periodic in the initial height. Circular distances obey the
+same upper bound.
+
+\paragraph{Comparing neighboring groups.}
+Adjacent intervals use averages over a common connected arc, so
+\[
+ |U_i(t,y)-U_{i+1}(t,y)|
+ \le\int_{I_i^*\cup I_{i+1}^*}|\partial_1 b_2(t,x,y)|\,dx .
+\]
+Along the
+one-dimensional velocity $U_{i+1}$ the derivative of $v_i-v_{i+1}$
+is $m_i(U_{i+1}-U_i)$. The difference starts at zero, and
+$m_{i+1}\,dy$ is the transported uniform probability with density
+bounded above and below. Consequently
+\begin{equation}
+        \sum_i\int_0^1 |v_i(1,y)-v_{i+1}(1,y)|\,dy
+                         \le C_\lambda B .                       \tag{3}
+\end{equation}
+This holds for the real lifts with their common initial normalization.
+
+\paragraph{Testing both original colors.}
+Let $f_0$ be a fixed smooth periodic function of height, supported
+in the initially blue half, equal to one on $[1/8,3/8]$, and taking
+values in $[0,1]$. The actual final scalar is
+$f(z)=f_0((X_1^{-1}z)_2)$. For an approximation accessible from
+the current coordinates use $g(x,y)=f_0(v_i(1,y))$ on $x\in I_i$.
+First use (2) and the final Jacobian upper bound to approximate
+$f$ by the expression with the \emph{initial} strip index of the
+label. If the current and initial indices differ, they are adjacent
+and the current point lies within $H$ of their shared edge.
+Integration over this width and (3) show that changing the index
+costs at most $C_\lambda HB$ in $L^1$. Thus
+\[
+             \|f-g\|_1\le C_\lambda wB,\qquad
+             |Dg|(\T)\le C_\lambda(1+B).
+\]
+The second estimate uses $(v_i)_y=m_i$ in the strips and (3) for
+the jumps across their edges. The image of the initial band
+$1/8\le y\le3/8$ has area at least $\lambda/4$. At each point
+of this image $f=1$ and $f$ vanishes on the white fraction of its
+$\eps$-disk. Averaging translations gives
+\[
+ \lambda\kappa/4\le\frac1{\pi\eps^2}\int_{|h|<\eps}
+                      \|f(\cdot+h)-f\|_1\,dh
+            \le2\|f-g\|_1+\eps |Dg|(\T).
+\]
+Use $w\le8H$ or let $w\downarrow0$ when $H=0$. This proves (1).
+
+\paragraph{Allowing exceptional particles.}
+Write $\delta=\delta_H$. Take $H>0$ and dyadic $w$ between
+$\max(8H,\eps)$ and twice that number, choosing $w\le1/4$.
+The maximum excursion is a continuous function of the initial
+label. Choose a smooth $0\le q(a)\le1$ equal to one on excursions
+at most $H$ and zero on excursions at least $2H$. Then
+$\int(1-q)\le\delta$. For each interval put
+$k_i=\int_{\T}p_i(a_1)q(a)\,da=w_i(1-c_i)$. Bounded overlap
+gives $\sum_i w_i c_i\le C\delta$. Omit indices with $c_i>1/2$,
+whose total width is at most $C\delta$.
+
+At all retained indices transport $p_iq$ and normalize by $k_i$
+in the definitions of $m_i,j_i,v_i$. Now $0\le m_i\le C_\lambda$,
+$\int m_i=1$, and $|v_i(0,y)-y|\le Cc_i$ on $[0,1]$: the initial
+vertical density lost mass $w_i c_i$ before renormalization.
+Where $m_i>0$, $U_i=j_i/m_i$ remains an average over $I_i^*$;
+at a zero both $m_i$ and $j_i$ vanish. Set $s_i(t,y)=f_0(v_i(t,y))$
+at retained indices and $s_i(t,y)=f_0(y)$ at omitted indices.
+
+We quantify where the new densities can be small. On the interval
+$I_i^-$ obtained by removing $2H$ from each end, every current
+point with positive $q$ has its original horizontal coordinate in
+$I_i$. Hence
+\[
+        m_i(t,y)\ge\frac{\lambda}{k_i}\int_{I_i^-}
+                                q(X_t^{-1}(x,y))\,dx .
+\]
+Here $|I_i^-|\ge w/2$ and $k_i\le3w/2$. If $m_i(t,y)<\lambda/8$,
+the integral of $1-q(X_t^{-1}(x,y))$ over this interval is at least
+$w/4$. The intervals are disjoint, and the full spatial integral
+of this loss is at most $\delta/\lambda$ at every time. Thus
+\begin{equation}
+       \sum_{i\ \mathrm{retained}}
+         |\{y:m_i(t,y)<\lambda/8\}|\le C_\lambda\delta/w .        \tag{5}
+\end{equation}
+
+For adjacent retained indices use the continuity equation with a
+smooth approximation $\varphi$ of absolute value, $|\varphi'|\le1$.
+Periodicity of $v_i-v_{i+1}$ gives exactly
+\[
+ \frac{d}{dt}\int m_{i+1}\varphi(v_i-v_{i+1})\,dy
+   =\int\varphi'(v_i-v_{i+1})(m_i j_{i+1}-m_{i+1}j_i)\,dy .
+\]
+The integrand is bounded by $C_\lambda$ times the oscillation of
+$b_2$ across $I_i^*\cup I_{i+1}^*$ at that height, including at
+zeros of either density. Integrate and let $\varphi$ tend to
+absolute value. The initial difference costs $C_\lambda(c_i+c_{i+1})$.
+Where $m_{i+1}(1,y)\ge\lambda/8$ this bounds the unweighted difference
+of the terminal $s_i$ as well. On the complementary heights use
+$|s_i-s_{i+1}|\le1$ and (5). For edges adjoining an omitted index
+use the same bound on the whole height circle. There are at most
+$C\delta/w$ such edges. Combining the estimates gives
+\[
+        \sum_i\int |s_i(1,y)-s_{i+1}(1,y)|\,dy
+                   \le C_\lambda(B+\delta/w).
+\]
+
+For original labels of excursion at most $H$ in retained strips,
+the path calculation for (2) still holds, since its integrand is
+$m_i b_2-j_i$ and it vanishes when $m_i=0$. Its initial height
+error costs a further $C_\lambda\sum_i wc_i\le C_\lambda\delta$.
+The omitted strips and the labels of excursion above $H$ together
+have final area at most $C_\lambda\delta$. The scalar is bounded
+by one there. Changing to the current index for remaining labels
+costs at most $C_\lambda H(B+\delta/w)$ by the preceding edge bound.
+For $g(x,y)=s_i(1,y)$ on $I_i$ we have proved
+\[
+  \|f-g\|_1\le C_\lambda(wB+\delta),\qquad
+  |Dg|(\T)\le C_\lambda(1+B+\delta/w).
+\]
+The same every-disk translation estimate and $\eps\le w\le
+2\max(8H,\eps)$ prove (4). For $H=0$ use $H'>0$ and let
+$H'\downarrow0$, observing that $\delta_{H'}\le\delta_0$.
+The unrestricted conjecture also permits a positive mass of labels
+to leave such narrow horizontal neighborhoods.
+
+\paragraph{Excursions required by the stripe endpoint.}
+The same bound tests the
+\href{a-single-fourier-coefficient.pdf}{prescribed stripe shear}
+obtained from any hypothetical counterexample. On alternating columns
+of width $h=1/(2n)$ let $P$ be the vertical translation by $0$ or
+$1/2$. Suppose $X_1=P$ outside initial area $\tau$. Then in every
+horizontally translating frame, for $h<1/4$,
+\[
+             1/2-2\tau\le C_\lambda[\delta_H+(H+h)B].
+\]
+Indeed the scalar $f_0((P^{-1}z)_2)$ changes under the horizontal
+shift by $h$ by exactly $2\int f_0\ge1/2$ in $L^1$, since its two
+height profiles have disjoint supports. The actual final scalar
+agrees off area $\tau$ because $P$ preserves area. A common final
+translation does not change this test. In the preceding construction
+choose $w$ using $h$ in place of $\eps$ and use only the horizontal
+variation of $g$, bounded by $C_\lambda(B+\delta_H/w)$.
+
+In particular, for a sufficiently accurate fixed $\tau$ and
+$B=o(\log n)$, a fixed positive area of particles must leave their
+starting vertical lines by at least $c_\lambda/(1+B)$ at intermediate
+times and return to their exact horizontal coordinates at the end,
+in the stationary frame. To see this, choose
+$H=c_\lambda/(1+B)\le1/32$ with a small constant, absorb $hB=o(1)$,
+and remove the $\tau$ endpoint errors. Identical translation of all
+the particles cannot account for the lower bound in every frame.
+\end{document}
