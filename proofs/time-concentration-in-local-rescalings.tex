@@ -1,0 +1,118 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[margin=0.9in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Time concentration in local flow rescalings},pdfauthor={Bressan Mixing Project}}
+\newcommand{\T}{\mathbb T^2}
+\begin{document}
+\begin{center}
+{\Large\bfseries Time concentration in local flow rescalings}\\[2pt]
+Bressan Mixing Project\\
+24 November 2026
+\end{center}
+
+Neon XHigh's \href{../advisor/neon-xhigh/second-checkpoint.md}{second
+checkpoint}, \S5.5(4), points out that global time normalization may
+leave concentration in rescaled neighborhoods of moving centers.
+Here is a smooth sequence with this behavior. The velocity gradient
+has spatial \(L^1\) norm at most one at every time, and the terminal
+flow is the identity.
+
+\paragraph{Proposition.}
+Fix a nonnegative smooth mollifier \(\eta\) supported in the unit
+disk and of integral one, and fix \(R\ge 1\). There are smooth
+divergence-free velocities \(b_n\) on \([0,1]\times\T\) and scales
+\(r_n\downarrow0\) with
+\(\sup_t\|D_x b_n(t)\|_1\le1\) and \(X_1^n=\mathrm{id}\),
+with the following property. Let \(c_n^x\) start at \(x\) and follow
+\(\bar b_n=\eta_{Rr_n}*b_n\), with periodic convolution. On the
+unit disk in the rescaled coordinate \(y\), set
+\[
+ U_n^x(t,y)=\frac{b_n(t,c_n^x(t)+r_n y)-\bar b_n(t,c_n^x(t))}{r_n}.
+\]
+For almost every \(x\), both nonnegative time measures
+\(\|U_n^x(t)\|_{L^1(B_1)}\,dt\) and
+\(\|D_yU_n^x(t)\|_{L^1(B_1)}\,dt\) have masses bounded above
+and away from zero, uniformly in \(n\). Their supports shrink
+to the single time \(x_1\) for \(x_1\in(0,1)\).
+Consequently each of these time measures can only have positive
+point masses at \(x_1\) as subsequential limits.
+
+\paragraph{Velocities.}
+Choose a nonzero smooth divergence-free field \(\beta\) supported
+in \(B_{1/8}(0)\) and a smooth \(\alpha\) supported in \((0,1)\)
+with \(\int\alpha=0\) and \(\int|\alpha|=1\).
+Scale \(\beta\) so that
+\(\|\eta\|_\infty\|\beta\|_1\le1/16\) and
+\(\|\alpha\|_\infty\|D\beta\|_1\le1\).
+For \(r=1/n\), put \(N=n^2\) and
+\(z_{ij}=r(i+1/2,j+1/2)\), \(0\le i,j<n\).
+Order the centers by \(k=in+j\).
+On the interval \([k/N,(k+1)/N]\), take the velocity
+\[
+ b_n(t,z)=N r\,\alpha(Nt-k)\,
+                   \beta\big((z-z_{ij})/r\big).
+\]
+Extend the bump periodically. The time cutoffs leave the field
+smooth at interval endpoints. In two dimensions \(Nr^2=1\).
+Thus \(\|D_x b_n(t)\|_1=|\alpha(Nt-k)|\|D\beta\|_1\le1\).
+On each interval the fields \(b_n\) and \(\bar b_n\) are
+scalar multiples of a fixed spatial field. Since the scalar
+has zero integral, the time maps of both fields on that interval
+are the identity. In particular \(X_1^n=\mathrm{id}\) and
+\(c_n^x(k/N)=x\).
+
+For \(n\) large enough that \(Rr<1/4\), convolution bounds the
+mollified velocity on this interval by
+\[
+ \|\bar b_n(t)\|_\infty\le
+ Nr\,|\alpha(Nt-k)|\,R^{-2}\|\eta\|_\infty\|\beta\|_1.
+\]
+Integrating over the interval shows that \(d(c_n^x(t),x)\le r/16\)
+at every time, since the center returns to \(x\) between intervals.
+The same bounds hold for every initial point.
+
+\paragraph{Concentration.}
+The nearest lattice center \(z_{ij}\) to \(x\) lies within
+\(r/\sqrt2\). During the interval for that center the entire
+unmollified bump is inside \(c_n^x(t)+r B_1\), since
+\(1/\sqrt2+1/16+1/8<1\).
+The gradient of \(U_n^x\) in \(y\) is \(D_x b_n\) at the sampled
+point, so on this interval its \(L^1(B_1)\) norm is
+\(N|\alpha(Nt-k)|\|D\beta\|_1\). The unmollified term
+of \(U_n^x\) vanishes on more than half of \(B_1\). Subtracting
+a constant on \(B_1\) cannot reduce the \(L^1\) norm. The loss
+inside the support is bounded by its area times the magnitude of
+the constant, and the complement gains at least that much. Thus
+\[
+ \int_0^1\|U_n^x(t)\|_{L^1(B_1)}\,dt\ge\|\beta\|_1,\qquad
+ \int_0^1\|D_yU_n^x(t)\|_{L^1(B_1)}\,dt\ge\|D\beta\|_1.
+\]
+
+If either term in \(U_n^x\) is nonzero somewhere in \(B_1\),
+the active center \(z_{ij}\) lies within \((R+2)r\) of \(x\).
+At most a constant depending on \(R\) of the lattice centers
+are this close. On each pulse, a change of variables bounds the
+time integral of the gradient norm by \(\|D\beta\|_1\). The triangle
+inequality and the bound on \(\bar b_n\) bound the corresponding
+velocity norm integral by \((1+\pi R^{-2}\|\eta\|_\infty)\|\beta\|_1\).
+This gives both upper mass bounds. For a fixed
+\(x_1\in(0,1)\) and sufficiently large \(n\), the active centers
+have \(|z_{ij,1}-x_1|\le (R+2)r\), using ordinary coordinates.
+Throughout the interval for a center \(z_{ij}\), the time
+differs from \(z_{ij,1}\) by at most \(r\). Both norms are thus
+supported in \([x_1-(R+3)r,x_1+(R+3)r]\), as claimed.
+
+The signed local velocity also converges to zero in distributions.
+Within a pulse the center is a function of the scalar clock
+\(s\mapsto\int_0^s\alpha\), with \(s=Nt-k\). For a fixed \(y\),
+integrating \(U_n^x(t,y)\) over that pulse gives zero by the chain
+rule and the identical clock values at the endpoints. For a smooth
+test depending on time, subtract its value at the start of each
+pulse and use the total local \(L^1\) bound.
+The rescaled norms nevertheless fail time equiintegrability.
+Thus the global bound on spatial variation at each time does
+not supply the corresponding hypothesis at shrinking scales
+along mollified trajectories.
+\end{document}
