@@ -1,0 +1,137 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=0.9in,vmargin=0.73in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Invariant cores and the strip-shift Hardy estimate},pdfauthor={Bressan Mixing Project}}
+\newcommand{\T}{\mathbb T^2}
+\begin{document}
+\begin{center}
+{\Large\bfseries Invariant cores and the strip-shift Hardy estimate}\\[2pt]
+Bressan Mixing Project\\
+24 November 2026
+\end{center}
+
+We check \href{../advisor/neon-xhigh/strip-width-checkpoint.md}
+{Neon's Corollary J.3}. The same construction gives a
+seam width independent of the mixing fraction.
+The resulting Hardy argument is a separate proof of a
+bound for the discrete shear model.
+
+\paragraph{Proposition.}
+Start with the lower half of an even \(n\)-by-\(n\)
+periodic grid blue. Apply unit cyclic shifts of horizontal
+or vertical strips of widths \(w_1,\ldots,w_K\).
+If each \(r\)-by-\(r\) block, \(1\le r<n/4\), contains
+fraction at least \(\kappa>0\) of each color, then
+\[
+ \sum_{j=1}^K \bigl[1+\log\min(w_j,n-w_j)\bigr]
+ \ge c\kappa n\log(n/r)-Cn .
+\]
+The constants are numerical.
+
+\paragraph{Realization on invariant pixel cores.}
+Let \(d=1/n\) and \(\delta=d/16\).
+The core of a pixel is the closed square obtained by
+deleting width \(\delta\) on each side.
+A shift of width greater than \(n/2\) is the composition
+of the opposite shift on its complement and a uniform
+translation of one cell in the original direction.
+Realize both with the same shear profile by adding the
+constant translation speed. Thus the two transitions
+have separation \(a=\min(w,n-w)/n\le1/2\).
+The profile is constant on every core in the transverse
+coordinate. Its derivative, up to signs and translation,
+is
+\[
+ d[\phi_\delta(y)-\phi_\delta(y-a)],
+\]
+where \(\phi_\delta\) is a fixed rescaled nonnegative smooth
+bump of mass one supported in \([-\delta,\delta]\).
+Every ideal pixel permutation is carried out exactly on
+the corresponding cores, including under compositions.
+Smooth pulses of integral one schedule the stages.
+No error accumulates on these cores.
+
+\paragraph{The Hardy action of one strip.}
+For a one-coordinate derivative the torus Riesz
+transforms reduce to the periodic Hilbert transform
+in that coordinate, with kernel \(\cot(\pi y)\).
+This follows from their Fourier multipliers on the
+coordinate line.
+The \(L^1\) norm of the derivative is \(2d\).
+Within distance \(4\delta\) of the two seams, the
+\(L^1\) contribution of its Hilbert transform is \(Cd\),
+by Cauchy--Schwarz and the \(L^2\) norm \(O(\delta^{-1/2})\)
+of each bump. Between distances \(4\delta\) and \(2a\)
+from the seams, the two kernels separately give
+\(Cd[1+\log(a/\delta)]\) by integrating the inverse
+distance to the nearer seam. Farther away, subtract the
+two kernel translates first. The cotangent derivative
+gives \(Cd\,a/\operatorname{dist}(y,0)^2\), since
+the translated arguments stay away from the singularity.
+Integration costs \(Cd\). Thus one stage has Hardy action
+at most \(C n^{-1}[1+\log\min(w,n-w)]\).
+The order is attained for these profiles. On
+\(4\delta<y<a/4\), the near bump contributes at least
+\(cd/y\) and the other has opposite cotangent sign.
+Integration gives \(cd\log(a/(16\delta))\) when the
+interval is nonempty. The \(L^1\) derivative controls
+the cases where \(a/\delta\) is bounded.
+
+\paragraph{Local fractions from the cores.}
+Put \(\ell=r/n\). In one coordinate a window of length
+\(\ell\) meets \(r-1\) full core intervals between its ends.
+The first and last partial overlaps add to one full core
+length, since the window spans exactly \(r\) periods of
+the equal core intervals. Dividing by the core length,
+its vector of overlaps is a convex combination of the
+vectors for the two adjacent aligned \(r\)-cell blocks.
+In two coordinates the products of the overlaps give
+a convex combination of the four adjacent aligned
+square block averages. The squared core fraction is
+\(p=(1-2n\delta)^2\). Using only the exact transported
+cores, every square of side \(\ell\) has fraction at least
+\(p\kappa\) of each color in the smooth endpoint coloring.
+This avoids a global color-error estimate.
+
+Let \(\rho_\ell\) be the normalized square kernel and
+\(g\) the transported binary color. We have
+\[
+ \|g\|_2^2-\|g*\rho_\ell\|_2^2\ge p\kappa(1-p\kappa).
+\]
+For \(s\ge\ell^2\) its Fourier multiplier satisfies
+\(1-|\widehat\rho_\ell(k)|^2
+ \le2(1-e^{-8\pi^2s|k|^2})\).
+Indeed the square kernel has the product of two sinc
+multipliers. If \(\pi\ell|k|<1\), use
+\(1-\sin u/u\le u^2/6\) in each factor and the
+lower bound for \(1-e^{-8v}\) on \(0\le v\le1\)
+from its chord. For \(\pi\ell|k|\ge1\), the heat factor
+on the right already exceeds one.
+It follows by integrating in \(ds/s\) that the endpoint
+heat energy is at least \(c\kappa\log(n/r)\).
+The initial half-band heat energy is bounded by an absolute
+constant, since its heat variance is \(O(\sqrt{s})\).
+Apply the \href{hardy-cost-and-heat-commutator.pdf}
+{Hardy estimate for the heat commutator}
+and sum the stage costs. This proves the proposition.
+
+\paragraph{Comparison with the width-free bound.}
+Every disk of radius \(2r/n\) contains an aligned
+\(r\)-by-\(r\) grid square, by choosing the grid square
+whose center is closest to the disk center.
+The exact transported cores give positive area of
+both colors in every such disk.
+Thus the final distance to the color boundary for points
+in the blue set is at most \(2r/n\).
+The boundary-distance estimate in
+\href{https://arxiv.org/abs/2206.14239}{Cooperman's shear-flow proof}
+directly bounds the growth of the integral of the
+logarithm of the inverse distance by the shear action.
+The action of our smooth word is \(2K/n\).
+This gives the stronger width-free bound
+\(K\ge c n\log(n/r)-Cn\).
+The Hardy argument above supplies an independent
+estimate using the density in each block.
+\end{document}
