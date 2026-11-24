@@ -519,3 +519,20 @@ $$
 The missing $1/\sigma$ has a measurable consequence even for smooth, area-preserving flows of cost at most one. Let $k_\delta$ be the one-dimensional periodized Gaussian with the same width convention, and shear horizontally with velocity $v=(k_\varepsilon*\mathbf1_{(0,1/2)}(x_2)/2,0)$. The derivative in $x_2$ is half the difference of two probability densities, so $\|Dv\|_1\le1$. After convolution at width $\sigma$, writing $s=\sqrt{\sigma^2+\varepsilon^2}$ gives $\Delta(K_\sigma*v)_1=(k_s'-k_s'(\cdot-1/2))/2$. Integrate this derivative on each half-period and take absolute values to get $\|\Delta(K_\sigma*v)\|_1\ge2[k_s(0)-k_s(1/2)]$. For $\varepsilon\le\sigma\le1/16$, the Gaussian sum gives $k_s(0)\ge1/(\sqrt\pi s)$ and $k_s(1/2)/k_s(0)\le2e^{-1/(4s^2)}/(1-e^{-2/s^2})<1/2$. The corrected integral is therefore at least $\log(1/(16\varepsilon))/\sqrt{2\pi}$. The shear preserves the half-band exactly. This rules out charging the corrected integral to the action for arbitrary admissible velocities. The claimed unrestricted lower bound remains unproved.
 
 The same report defines a correction by maximizing the half-density energy gain minus $C_*$ times the action over all admissible continuations. Its proposed uniform bound fails for each fixed $0<\lambda<1$. At density one, use the periodic coloring and the single admissible continuation from the compression audit. That continuation alone gives a value at least $c_\alpha\log(1/\varepsilon)-C_\alpha-2C_*\alpha/\pi$, with $\alpha>0$ fixed to meet the density bounds. The cost of preparing this coloring from the prescribed half-band is outside that continuation. [Worker’s definition](../carbon-high/heat-scale-submission.md) · [Coloring, action and heat estimate](../../proofs/variance-under-compression.pdf)
+
+## 24 November 2026 — A fixed opposite-color coupling tests Carbon's proposed bound
+
+Carbon’s geometric researcher proposed bounding the integral of $|Dv|$ against a sum of nonnegative shell weights $W_{t,m}$, uniformly for every fixed pair measure with marginals bounded by area. The report treats this bound as equivalent to controlling the signed changes of pair distance. There is a smooth incompressible example of arbitrarily small prescribed action in which the weighted integral grows like $\log(1/\varepsilon)$ and every signed endpoint crossing count is zero. [Worker’s definition and proposed equivalence](../carbon-high/shell-weight-submission.md)
+
+Fix any $a>0$ and $0<\varepsilon<1/64$. Take a smooth even bump of height $1/2$, supported on $|y|<\varepsilon/4$ in the periodic vertical coordinate, decreasing from its maximum to zero on the positive side. Subtract its mean to obtain $u$ with $\|u'\|_1=1$. Use $v(t,x,y)=(\alpha(t)u(y),0)$ with $\alpha(t)=(\pi a/2)\sin(2\pi t)$. Its action is $a$ and its endpoint is the identity. Pair each $(x,y)$ with $T(x,y)=(x,-y)$. Reflection exchanges the two colors of the prescribed half-band almost everywhere. It preserves area and commutes with every stage of this shear. The transported pair measure is therefore the same full-marginal measure at every time, and the velocities of its paired particles agree exactly. The half-band itself is fixed.
+
+Fix a point $z$ where $Dv$ is supported. Restrict the first endpoint to $4\varepsilon<y<1/16$ and $|x-z_1|_{\mathbb T}<y/2$. The pair distance is $2y$ and $|z-(x,y)|<\sqrt2\,y$, so the first-endpoint term in the worker’s kernel is active. Its value is at least $2/[(3y)(2y)]$. These distances are covered by the stated shells. Integrating in $x$ supplies a factor $y$. Thus at every time, throughout the gradient support,
+
+$$
+\sum_m W_{t,m}(z)\ \ge\ \frac{1}{3}\log\frac{1}{64\varepsilon},
+\qquad
+\int_0^1\!\!\int |Dv|\sum_m W_{t,m}
+\ \ge\ \frac{a}{3}\log\frac{1}{64\varepsilon}.
+$$
+
+The endpoint is the identity for every coupling, so the supremum of the signed endpoint crossing sums is zero for this flow. The proposed uniform shell estimate fails for every positive choice of the action threshold. The signed endpoint estimate needed for the original conjecture remains open.
