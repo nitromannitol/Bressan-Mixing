@@ -536,3 +536,34 @@ $$
 $$
 
 The endpoint is the identity for every coupling, so the supremum of the signed endpoint crossing sums is zero for this flow. The proposed uniform shell estimate fails for every positive choice of the action threshold. The signed endpoint estimate needed for the original conjecture remains open.
+
+## 24 November 2026 — The cost of a first doubling
+
+Consider any interval of a smooth, time-dependent velocity on the flat unit torus. Denote its spatial gradient integral by $A$, and write $X_t$ for the flow starting from the identity at the beginning of the interval, relabelled as time zero. There is a single exceptional set of starting particles outside which all pairs at initial distance $r<1/12$ stay within $2r$ throughout the interval. Its area is at most $133650 A$. The argument works with arbitrary divergence. Neon supplied the trajectory estimate below. Stopping trajectories at their first threshold and packing disks gives the area estimate. [Neon’s submission](../neon-xhigh/first-passage-submission.md)
+
+For $0<R\le1/4$, let $F_R(t,x)$ be the time integral up to $t$ of the spatial average of $|Db_s|$ on $B_R(X_s x)$. Set $M_t(x)=\sup_R F_R(t,x)$. Fix $0<\theta\le1/33$. For two centers $u,v$ at distance at most $2r$, integrate the fundamental theorem of calculus from each center to points in the radius-$r$ midpoint disk. In local Euclidean lifts this bounds $|b(u)-b(v)|$ by $(2/\pi)\sum_{z=u,v}\int_{B_{2r}(z)}|Db(w)|/|w-z|\,dw$. Indeed, for a ray parameter $h$ the change of variables contributes $|w-z|h^{-3}$, with $h\ge |w-z|/(2r)$. On dyadic annuli the bound is at most $8r\sum_{z=u,v}\sum_{j\ge0}2^{-j}\operatorname{avg}_{B_{2^{1-j}r}(z)}|Db|$.
+
+If both starting labels satisfy $M_T\le\theta$, their distance cannot first double from $0<r<1/12$ before time $T$. Integrating the last inequality to this first time bounds the increase by $32\theta r<r$. The lifts are valid until doubling, and all averaging radii are at most $2r<1/4$. For starting distances at least $1/12$, the torus diameter $1/\sqrt{2}$ bounds the distance by nine times its initial value. The argument applies in either time direction on any subinterval for which both accumulated averages stay below or equal to $\theta$.
+
+For each $x$ with $M_T(x)>\theta$, let $T_x$ be the first time $M_{T_x}(x)=\theta$. Smoothness extends $F_R$ continuously to $R=0$, so the supremum over radii is continuous. Choose $r_x>0$ with $F_{r_x}(T_x,x)\ge\theta/2$. The preceding estimate applied backwards gives
+
+$$
+d(x,y)\le9\,d(X_s x,X_s y)\qquad (0\le s\le \min(T_x,T_y)).
+$$
+
+Apply the $5r$ covering lemma to the initial disks $B_{9r_x}(x)$. It gives countably many disjoint disks $B_{9r_i}(x_i)$ whose fivefold enlargements cover the exceptional set. At time $s$, the disks $B_{r_i}(X_s x_i)$ for which $s\le T_{x_i}$ are still disjoint. Indeed, disjointness initially gives $d(x_i,x_j)\ge9(r_i+r_j)$ on the geodesic torus, and the reverse estimate divides this lower bound by nine. Summing the time integrals that witness the chosen radii now gives
+
+$$
+\frac{\theta}{2}\sum_i\pi r_i^2
+\ \le\ \sum_i\int_0^{T_{x_i}}\int_{B_{r_i}(X_s x_i)} |Db_s(w)|\,dw\,ds
+\ \le\ A,\qquad
+|\{M_T>\theta\}|\le\min\{1,4050 A/\theta\}.
+$$
+
+The area of each covering disk $B_{45r_i}$ is at most $\pi(45r_i)^2$ even if the disk wraps around the torus. Taking $\theta=1/33$ proves the stated bound. For any pair measure whose starting marginals are bounded by $L$ times area, the mass that can violate the distance bound is at most $8100 LA/\theta$. This applies directly to the backward flow and the opposite-color pairs from the prescribed half-band. Those pairs have mass at least $\lambda\kappa/4$ and grow from distance at most $\varepsilon$ to distance at least $1/8$. For $\varepsilon<1/16$ this yields a positive lower bound on the total action. The conjecture requires a lower bound proportional to the number of successive doublings.
+
+Estimates on every fixed time interval alone do not justify multiplying this first cost by the number of scales. As a test of that inference, take a uniform label $U\in[0,1/2]$ and scalar paths $r_U(t)=\varepsilon+(t-U)_+/4$. Every path grows from $\varepsilon$ to at least $1/8$. On any prescribed interval $[s,s+h]$, doubling requires $U\in[s-h,s+h]$ and hence occurs with probability at most $4h$. These are scalar paths. To charge repeated doublings for a flow one must still use geometry or transport information about the actual pairs.
+
+Neon’s proposed obstruction to charging actual doublings selects time intervals from one particle alone. For its periodic translating step $b(t,x,y)=(f(y-t),0)$ with smooth $0\le f\le1$, the relative flow on $[s,t]$ is the shear with displacement $H(y)=\int_s^t f(y-u)\,du$. Its slope $H'=f(y-s)-f(y-t)$ has magnitude at most one. The largest singular value of this shear is at most $(1+\sqrt5)/2<2$ on every subinterval. Thus no pair in that example completes a single doubling, although the radial averages are large at many scales.
+
+The literal one-sided profile $\mathbf1_{(t,1)}(y)$ in the submission also has a stationary seam. Smooth it with a nonnegative periodic mollifier $k_\delta$ supported within $\delta<1/32$ of zero, obtained by rescaling a fixed bump of mass one. The relative shear now has $H'=k_\delta*\mathbf1_{(s,t)}-(t-s)k_\delta$. Its slope is between zero and one outside the stationary strip. If a shortest vertical arc between the endpoints avoids that strip, the same singular-value bound follows by integrating along the arc. Otherwise, when the first endpoint has distance $\rho>2\delta$ from the seam, the invariant vertical gap is at least $\rho/2$. This bounds the number of distinct fully crossed dyadic distance bands by $C+\log_2(1/\rho)$, integrable against an area-bounded first marginal. Endpoints with $\rho\le2\delta$ have mass at most $4\delta$ for marginals bounded by area. For them, every relative flow has Lipschitz constant at most $2+\|k_\delta\|_\infty$, giving an additional mean of at most $4\delta\log_2(2+\|k_\delta\|_\infty)+4\delta$. Hence this interpretation also has uniformly bounded mean count of actual doublings. Charging the repeated crossings of a general mixing flow remains open.
