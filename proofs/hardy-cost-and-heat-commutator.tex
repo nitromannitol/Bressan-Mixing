@@ -137,6 +137,83 @@ the Hardy action is at least
 This bound has the original compression and disk hypotheses,
 with the stronger spatial Hardy gradient cost.
 
+\paragraph{Audit of Neon's sixth checkpoint.}
+Theorem J in \href{../advisor/neon-xhigh/hardy-and-commutator-checkpoint.md}
+{the checkpoint} follows from the annular estimate as above.
+The separate proof of Lemma J.1 uses a frequency sum with the
+mixed-norm inequality in the reverse direction.
+For \(L^3\), the \(\ell^2\) sum of the component \(L^3\) norms
+can exceed the \(L^3\) norm of the square function.
+For example, take \(N\) disjoint functions of equal \(L^3\)
+norm one. The two quantities are \(N^{1/2}\) and \(N^{1/3}\).
+Also, divergence-free integration by parts makes the two
+scalar frequency indices of the commutator expression
+symmetric.
+
+The conclusion of Lemma J.1 follows directly from Theorem 2.2
+of Had\v zi\'c, Seeger, Smart and Street on \(\mathbb R^2\).
+For time truncations \(a^2,b^2\), the analogous radial weight
+is \(G(r^2/(8a^2))-G(r^2/(8b^2))\), again of total variation
+at most two. Applying the annular bounds on \(\eta\le r\le R\)
+and sending \(\eta\downarrow0\) and \(R\uparrow\infty\)
+proves the Euclidean heat estimate. Each derivative of a
+field supported in \(B_\rho\) has integral zero. The \(L^3\)
+atomic criterion for real Hardy space therefore bounds its
+Hardy norm by \(C\rho^{4/3}\) times its \(L^3\) norm,
+giving exactly the localization factor in Lemma J.1.
+The Hardy upper bound and failure of the instantaneous
+\(L^1\) bound leave the claimed optimal function space
+uncharacterized.
+
+\paragraph{Component costs in Corollary J.2.}
+For a compactly supported eddy of radius \(r\), each entry
+of the stream-function Hessian has zero integral. The
+corollary's \(L^\infty\) hypothesis normalizes it to a Hardy
+atom after division by \(C\Lambda\|Db\|_1\).
+For a jet in rational direction, the nonzero Fourier
+frequencies are multiples of one primitive integer normal.
+On this line the Riesz transforms reduce to the circle
+Hilbert transform times fixed components of the unit normal.
+The pushforward of torus area by the integer normal coordinate
+is uniform. The derivative of the jet is a one-dimensional
+atom under the stated support and size hypotheses, and its
+Hardy bound is uniform over the rational directions.
+
+For a smoothed point vortex with vorticity
+\(\alpha(r^{-2}\phi(\cdot/r)-1)\), take the fixed smooth
+profile supported in the unit disk with integral one.
+Outside a disk of radius \(Cr\), the periodic Riesz kernel
+bound \(C|x|^{-2}\) gives \(L^1\) cost at most
+\(C|\alpha|(1+\log(1/r))\). Inside that disk the \(L^2\)
+Riesz bound and Cauchy--Schwarz cost \(C|\alpha|\).
+Thus the vorticity Hardy norm has the stated upper bound.
+For the lower bound on \(\|Db\|_1\), the Hessian of the
+periodic Green function is the Hessian of a multiple of
+\(\log|x|\) plus a bounded term near zero. On an annulus
+\(Cr\le|x|\le c\), mollifying the singular Hessian changes
+it by at most \(C_\phi r/|x|^3\). By increasing the inner
+constant and decreasing the outer radius the Hessian has
+norm at least \(c|\alpha|/|x|^2\) there. Its integral gives
+the logarithmic lower bound for small \(r\). The vorticity
+outside its support gives \(\|Db\|_1\ge c|\alpha|\) for the
+remaining radii \(r\le1/4\). This checks the point-vortex
+comparison with constants allowed to depend on the profile.
+
+Adding the component estimates gives a lower bound on
+the sum of the individual actions. To pass to the action
+of the sum one needs a bound on that component sum by the
+original action. Such a decomposition with uniform constants
+for all fields would force \(\|Db\|_{h^1}\le C\|Db\|_1\).
+For a step shear smoothed at width \(\eta\), its derivative
+can be two opposite unit-mass bumps near heights zero and
+\(1/2\). Its \(L^1\) norm is two. On \(C\eta<y<c\),
+the first bump's Hilbert transform, with the circle cotangent
+kernel, is at least \(c'/y\) in magnitude, while the other
+is bounded. The Hardy norm therefore grows at least as
+\(c\log(1/\eta)\). This rules out the uniform decomposition
+comparison for arbitrary smooth fields. For disjoint spatial
+supports the component sum is the original action.
+
 \paragraph{Finite-grid adjoint.}
 A separate check concerns the gradient in the numerical
 experiment. Use the real grid inner product, the spectral

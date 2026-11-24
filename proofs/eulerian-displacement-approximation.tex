@@ -206,4 +206,36 @@ At grid cutoff \(s\) it gives cost at least \(cs\).
 Since the action of the four moves is \(8s\), the ratio
 of assignment cost to squared action grows at least linearly
 in \(n\).
+
+\paragraph{The three-stage step word in Neon's checkpoint.}
+For the ideal three-stage word \(F=H_a V_b H_a\), take
+the step amplitudes \(a,b\) both comparable to \(s\), and
+let \(\widetilde F=V_bH_{2a}\). Its residual is
+\(C=H_a V_b H_a^{-1}V_b^{-1}\).
+The same rectangle pairing, now across rows separated by
+\(b\), gives \(\mathcal L_\varepsilon(C)\ge cs\)
+for \(\varepsilon\le s\).
+The ideal residual is piecewise translation on at most a
+fixed number of rectangles, by refining the two half-strip
+partitions under its four factors. Its displacement is at
+most \(Cs\) and vanishes outside area \(Cs\) near the original
+cuts, since every profile sampled there is constant and the
+translations cancel. Let \(\Sigma\) be the rectangle boundaries.
+Their \(r\)-neighborhood has area at most \(Cr\) for \(0<r<1\).
+
+For a pair with positive expansion, take a moved endpoint
+\(x\). The pair distance is at least \(d(x,\Sigma)\), because
+points in that smaller ball have the same translation.
+The triangle inequality bounds the log ratio by
+\(\log(1+Cs/d(x,\Sigma))\).
+Place this charge only on the moved set. Its integral is
+bounded by the layer-cake integral of
+\(\min(Cs,Cs/(e^t-1))\) in \(t\), which is \(O(s)\).
+This proves an \(O(s)\) upper bound even at zero cutoff for
+the ideal residual. Thus the sharp order of the ideal word
+at cutoffs \(\varepsilon\le s\) is linear in its action.
+The cutoff \(\varepsilon\asymp s\) refutes a uniform
+\(Cs^{1+\theta}\log(1/\varepsilon)\) estimate for \(\theta>0\).
+This test leaves open estimates restricted to much smaller
+cutoffs where \(\log(1/\varepsilon)\ge s^{-\theta}\).
 \end{document}

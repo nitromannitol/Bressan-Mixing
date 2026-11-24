@@ -1,0 +1,112 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=0.78in,vmargin=0.60in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Sobolev approximation and the symmetric pair bound},pdfauthor={Bressan Mixing Project}}
+\newcommand{\T}{\mathbb T^2}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\begin{center}
+{\Large\bfseries Sobolev approximation and the symmetric pair bound}\\[2pt]
+Bressan Mixing Project\\
+24 November 2026
+\end{center}
+\small
+
+Carbon's Phase 4 report proposes bounding the symmetric pair
+observable through a Sobolev approximation outside a small
+exceptional set. The criterion is valid. Its uniform premise
+for all unit-action endpoints fails on
+\href{mixing-in-a-row-of-squares.pdf}{Neon's small-box example}.
+
+\paragraph{The approximation criterion.}
+Let \(F:\T\to\T\) be measurable, and let \(G\in W^{1,1}(\T;\T)\).
+Suppose \(d(Fx,Gx)\le\rho\) off a set \(B\) of area at most \(q\).
+Let \(U=\int_\T |DG|_{\rm F}\) and \(D=\operatorname{diam}(\T)\).
+Write \(\mathcal L_\varepsilon(F)\) for the supremum of the
+integral of
+\[
+ \left[\log \frac{d(Fx,Fy)+\varepsilon}{d(x,y)+\varepsilon}\right]_+
+\]
+over positive measures whose two marginals are bounded by
+torus area. Then
+\[
+ \mathcal L_\varepsilon(F)
+ \le \log(1+2\rho/\varepsilon)
+      +2q\log(1+D/\varepsilon)
+      +C\left[\log(1+U)+U\log(1+1/U)\right],
+\]
+with the last bracket interpreted as zero at \(U=0\).
+
+To prove it, use the embedding
+\(\iota(x_1,x_2)=(\cos(2\pi x_1),\sin(2\pi x_1),
+\cos(2\pi x_2),\sin(2\pi x_2))/(2\pi)\).
+Its chord distance is comparable to \(d\), and \(D\iota\) is
+an isometry on each tangent space. The Sobolev estimate
+applied to \(\iota\circ G\) gives
+\[
+ d(Gx,Gy)\le C d(x,y)(M|DG|(x)+M|DG|(y))
+\]
+outside a common null set. For small \(d(x,y)\), this follows
+by telescoping the averages at successively halved radii,
+using the ball Poincar\'e inequality, then comparing the
+two starting averages on a ball containing both. For larger
+distances use the average over the whole torus. Include that
+average in the maximal operator \(M\).
+
+When both endpoints are good, the distance ratio is bounded
+above by \(1+2\rho/\varepsilon+C M|DG|(x)+C M|DG|(y)\).
+The logarithm is at most the sum of the logarithms obtained
+by putting these three nonnegative terms into separate
+factors of the form \(1+u\). When either endpoint is bad,
+the ratio is at most \(1+D/\varepsilon\). The marginal
+bounds give total bad pair mass at most \(2q\).
+The weak \(L^1\) estimate for the maximal operator gives
+\[
+ \int \log(1+C M|DG|)
+ \le \int_0^\infty \frac{\min(1,C' U/t)}{1+t}\,dt
+ \le C\left[\log(1+U)+U\log(1+1/U)\right].
+\]
+This proves the criterion. A fixed bound on \(U\), with
+\(\rho=O(\varepsilon)\) and \(q=O(1/\log(1/\varepsilon))\),
+would give a uniform pair bound.
+
+\paragraph{Failure of the uniform approximation premise.}
+For any fixed smooth endpoint \(F\), a sequence of such
+approximations as \(\varepsilon\downarrow0\) converges to
+\(F\) in \(L^1\) distance, because the integral of the error
+is bounded by \(\rho+Dq\). Embed the maps with \(\iota\).
+Lower semicontinuity of variation and the isometric
+differential give \(\int |DF|\le\liminf\int |DG|\).
+Thus a uniform bound on the approximating Sobolev norms
+would bound the true derivatives of all smooth unit-action
+endpoints.
+
+The small-box Baker construction gives smooth unit-action
+endpoints with \(\int|DF|\ge c\delta^2 2^K\), where
+\(K\asymp\delta^{-2}\) and the core side is \(\ell=\delta/2\).
+This diverges as \(\delta\downarrow0\).
+The same example gives a direct estimate at small positive
+cutoffs. Use the horizontal shift \(h=\ell 2^{-K}/8\).
+On area at least \(c_0\delta^2\) the two points stay
+in the same affine branch and avoid both smoothing
+exceptional sets. Their endpoint distance is \(\ell/8\).
+If \(q\le c_0\delta^2/4\) and \(\rho\le\ell/32\), these
+conditions still hold for a set of good pairs of first-endpoint
+area at least \(c_0\delta^2/2\). On that set the separation
+of their \(G\)-images is at least \(\ell/16\) by the
+triangle inequality. Thus
+\[
+ c\delta^3\le \int_\T d(G(x+he_1),G(x))\,dx \le C h U .
+\]
+The last bound follows by translation of \(\iota\circ G\)
+in \(W^{1,1}\). It proves \(U\ge c\delta^2 2^K\).
+Any fixed constants in \(\rho\le C\varepsilon\) and
+\(q\le C/\log(1/\varepsilon)\) meet the two smallness
+conditions when the cutoff is sufficiently small compared
+with this box. The obstruction concerns the uniform
+approximation premise. The symmetric pair estimate
+for general flows remains open.
+\end{document}
