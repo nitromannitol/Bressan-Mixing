@@ -1,0 +1,156 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=.94in,vmargin=.82in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Moving particles past a thin shear}}
+\newcommand{\T}{\mathbb T^2}
+\newcommand{\dd}{\,d}
+\begin{document}
+\begin{center}
+{\Large\bfseries Moving particles past a thin shear}\\[3pt]
+24 November 2026
+\end{center}
+
+Carbon's \S27.4 moves successive batches of small disks near a thin
+region of high velocity gradient. We find a transport cost missing in
+the proposed detour, give a schedule within the desired budget, and
+test what the construction does to the actual colors.
+
+\paragraph{Theorem.}
+Given $0<\eta\le1/8$ and $\sigma\ge1/\eta$, there exists a smooth
+area-preserving flow on $\T$ of spatial-mean-zero velocity $b$,
+starting and ending at the identity, with
+$\int_0^1\int_\T|Db|\le\eta$, such that
+\[
+ \left|\left\{a:
+ \sup_{0<R\le1/4}\int_0^1\frac1{\pi R^2}
+       \int_{B_R(X_ta)}|Db(t,z)|\dd z\dd t>\sigma\right\}\right|
+       \ge c\,\frac{\eta}{\sigma}\log\frac{\sigma}{\eta}.     \tag{1}
+\]
+Each chosen trajectory uses a fixed radius. On $B_R(x)$ the kernel
+$1/(R|z-x|)$ is at least $1/R^2$, so the corresponding truncated
+Riesz averages exceed the same threshold. Fixed disks of both
+original colors survive throughout the flow.
+
+\paragraph{The original detour.}
+Carbon takes $r_j=32^{-j}\eta/(64\sigma)$,
+$J=\lfloor\frac16\log_2(\sigma/\eta)\rfloor$ and
+$N_j\asymp32^j$ batches at scale $r_j$. A batch contains
+$\lfloor1/(32r_j)\rfloor$ material disks of radius $r_j/16$ in a
+vertical strip of width $4r_j$ and height $1/4$. The prescribed route
+lifts every disk into a corridor above $y=1/4$ and uses distinct
+exchange intervals. A batch occupies area $m\asymp r_j$. Only a
+fraction of that area can fit in the top $H$ of the strip for a
+fixed sufficiently small $H>0$, since this part has area $4Hr_j$.
+This remains true if the stated strip contains the centers and one
+allows a disk radius on its edges. A fixed fraction of the batch
+therefore travels at least $H/2$.
+
+For an incompressible motion of spatial-mean-zero velocity, any
+set $D$ of initial area $m$ on a time interval $I$ has total
+particle travel at most
+\[
+ \int_I\int_D|\dot X_t a|\dd a\dd t
+   \le\sqrt m\int_I\|b(t)\|_2\dd t
+   \le C\sqrt m\int_I\|Db(t)\|_1\dd t .
+\]
+Here the planar Sobolev--Poincar\'e inequality is applied on the
+unit torus. Starting afresh or reversing at a batch exchange
+preserves the estimate. Even allowing all other fluid to move
+freely, at least $N_J-O(1)$ trips of the finest batch size (with at
+most two batches per exchange) cost
+\[
+   c N_J\sqrt{r_J}\ \ge\ c'(\eta/\sigma)^{1/12}.
+\]
+At $\sigma=2^{48}/\eta$ this exceeds $\eta$ as $\eta\downarrow0$.
+The macroscopic detour cannot meet the stated budget.
+
+\paragraph{A schedule with short vertical trips.}
+We first take $\sigma\ge C_0/\eta$, with a universal $C_0$ to be
+chosen. Put $q=\eta/(8192\pi\sigma)$ and set
+\[
+  J=\lfloor{\tfrac1{12}}\log_2(1/q)\rfloor,\qquad
+  r_j=q\,8^{-j},\quad N_j=8^j,\quad \delta_j=r_j/32
+     \qquad(1\le j\le J).
+\]
+During a unit of reference time apply the static shear
+$(0,\psi(x))$. Take a smooth mean-zero $\psi$ supported in
+$(-r_J/10,0)$ with $\int|\psi'|=\eta/8$, for instance a rescaled
+derivative of a bump. At each scale put the observation column
+of half-width $r_j$ at $x=4r_j$. These columns are disjoint.
+For each of the $N_j$ batches put a private parking column of the
+same half-width to the right of $8r_1$. Place all parking columns
+side by side with disjoint interiors. Their total width is $2Jq$.
+
+Divide $[0,1/4]$ in the vertical coordinate into equal periods of
+height $P\in[64r_1,128r_1]$, using $\lfloor1/(256r_1)\rfloor$
+periods. In a period starting at $y_0$, put disk centers on
+the column centerline at $y_0+P/8+n r_j$ for
+$0\le n<\lfloor P/(4r_j)\rfloor$. These are the slots in both the
+observation column and each of its parking columns. Each batch
+has $M_j\asymp r_j^{-1}$ slots altogether. Fill its parking slots
+initially with marked material disks of radius $\delta_j$.
+The level $y_0+3P/4$ is free across \emph{all} columns.
+
+To move a disk to the corresponding row of another column, first
+shift it right by $r_j/3$ inside its own column. Move it vertically
+to the free level, horizontally to the line $r_j/3$ right of the
+destination centerline, vertically to its row, and left into the
+slot. The moving disk of twice the core radius misses all other
+occupied slots. In its own column other rows are spaced by $r_j$,
+its vertical travel line clears every occupied slot by $r_j/3$,
+and the common horizontal level is at least $3P/8$ above every
+occupied center in that period. Buffers in distinct columns are
+disjoint. The entire route has length at most $C(Jq+P)\le CJq$.
+
+Along each straight leg a stream function equal to the linear
+stream function of the translating velocity on the core, smoothly
+cut off at radius $2\delta_j$ about its moving center, translates
+the core exactly. The Hessian has spatial $L^1$ norm at most
+$C\delta_j$ times the speed, by scaling. This field is smooth,
+divergence-free and has spatial mean zero. Stop smoothly at turns
+and move one disk at a time. Empty fluid in parking or transit
+regions poses no constraint.
+
+Divide the reference clock at each scale into $N_j$ consecutive
+intervals of equal length. During interval number $k$, batch $k$
+at that scale occupies its observation column. At a switching
+time pause the clock: return outgoing disks to their parking
+slots and fetch incoming disks. The initial and final transfers
+are included. Distinct scales can dwell simultaneously and every
+batch receives exactly $1/N_j$ of the static shear time. All
+marked disks are outside the static shear support. The disk
+transport cost for this entire schedule is at most
+\[
+ C Jq\sum_{j=1}^J N_j M_j\delta_j
+       \le C Jq\,8^J \le C J q^{3/4}.
+\]
+Since $q\le\eta^2/(8192\pi C_0)$, the last quantity is below
+$\eta/8$ for a sufficiently large universal $C_0$
+($q^{1/4}\log(1/q)$ is bounded). Run the whole history and its
+inverse. Smooth time changes flat at the joins fit the finitely
+many legs into $[0,1]$ and preserve their integrated costs and
+the accumulated gradient averages. The endpoint is the identity.
+
+\paragraph{Area and actual endpoint colors.}
+At any point of a deployed core the ball of radius $16r_j$
+contains the support strip of $\psi$ over a vertical interval of
+length $2r_j$ centered at that point's height. During the static
+stage its spatial gradient average in the ball is at least
+$\eta/(1024\pi r_j)$. One deployment already gives more than
+$\sigma$, since $N_j r_j=q$. All marked initial cores are
+disjoint. Their summed area is at least $c\sum_j N_j r_j=cJq$,
+as asserted. For the range $\sigma\ge1/\eta$ apply the result
+just proved with $C_0\sigma$ and decrease $c$ by a universal
+factor. Increasing $C_0$ also ensures all column and period
+sizes used above fit in the indicated charts.
+
+All velocity supports lie in a single narrow vertical strip of
+width at most $C(Jq+r_1)$. A disk strictly inside each original
+color can be chosen away from this strip and stays fixed even
+before the return trip. Thus the loss in (1) is a real feature
+of tracking nearby gradients in these flows. It supplies no
+every-disk mixer and does not contradict the large-set distance
+estimate proved from Neon's moving rigid comparisons.
+\end{document}
