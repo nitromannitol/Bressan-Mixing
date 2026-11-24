@@ -153,4 +153,88 @@ Borrin and Nariyoshi give related Orlicz lower bounds for compactly
 supported divergence-free fields in Euclidean domains, using
 weighted maximal operators. See their
 \href{https://arxiv.org/abs/2608.08337}{Theorem 6.1 and Remark 6.1}.
+
+\paragraph{Interpolation with the total Lipschitz action.}
+In \href{../advisor/carbon-high/interpolation-checkpoint.md}
+{Carbon's Theorem 16.3}, write \(A=\int_0^1 a_t\,dt\) and
+\(L_\infty=\int_0^1\|h_t\|_\infty\,dt\).
+The entropy estimate above gives, with the original
+compression factor,
+\[
+ c\lambda^3\kappa\log(1/\varepsilon)
+       \le A\bigl(1+\log(L_\infty/A)\bigr).
+\]
+In fact \(\|h_t\|_\infty\ge a_t\), and the entropy term at
+each time is at most \(a_t\log(\|h_t\|_\infty/a_t)\).
+Jensen with the probability measure \(a_t\,dt/A\) gives
+the displayed inequality. A zero action would give a
+spatially constant velocity, with zero entropy and no
+mixing at the stated radii.
+
+If \(L_\infty\le M_0 L\), put \(x=A/L\).
+The right side divided by \(L\) is at most
+\(x(1+\log(M_0/x))\), which tends to zero with \(x\).
+Thus \(A\ge c_{\lambda,\kappa,M_0}L\).
+If \(L_\infty\le e^{L^\theta}\) for \(0<\theta<1\), use
+\(-A\log A\le1/e\) to obtain
+\(c\lambda^3\kappa L\le A(1+L^\theta)+1/e\).
+For large \(L\) this gives \(A\ge c_{\lambda,\kappa}L^{1-\theta}\).
+Both consequences hold without any restriction on the
+number of changes in time.
+
+\paragraph{A finite composition of area-preserving maps.}
+For a diffeomorphism \(F\) isotopic to the identity,
+use a lift of the form \(x+W(x)\) with \(W\) periodic,
+and put \(V=\int_\T|DW|_{\rm F}\).
+Apply the spindle estimate above to \(W\) and use the
+shortest lift of the initial pair. The triangle inequality
+gives a two-endpoint weight \(G=\log(1+C M(|DW|_{\rm F}))\)
+for the positive log expansion, uniformly in the cutoff.
+The weak maximal estimate integrates to
+\[
+ \|G\|_1\le C\mathcal J(V),\qquad
+ \mathcal J(V)=\log(1+V)+V\log(1+1/V),
+\]
+where \(\mathcal J(0)=0\).
+Indeed layer cake integrates \(\min(1,C V/t)/(1+t)\),
+and \(\mathcal J(C V)\le C\mathcal J(V)\) for \(C\ge1\)
+by concavity. The function is increasing and concave,
+with \(\mathcal J'(V)=\log(1+1/V)\).
+
+If \(F\) preserves area, the inverse has the same displacement
+variation. At \(z=F(x)\), write \(B=DW(x)\).
+Since \(\det(I+B)=1\), in two dimensions
+\((I+B)^{-1}-I=\operatorname{adj}(B)\), which has the
+same Frobenius norm as \(B\). Changing variables by \(F\)
+proves the equality of the integrated variations.
+
+For a composition of \(K\) such maps, let \(A_{\rm d}\) be
+the sum of their displacement variations. Track the terminal
+close opposite-color plan through the successive inverse maps.
+All intermediate marginals are bounded by area. Sum the
+pair bounds for the inverse stages and use concavity to obtain
+\[
+ c\kappa\log(1/\varepsilon)
+    \le K\mathcal J(A_{\rm d}/K)
+    \le C A_{\rm d}\log(e+K/A_{\rm d}).
+\]
+This pays the displacement variation of the component maps.
+For a single stage with small variation, the logarithmic loss
+in the general pair estimate has the order attained by the
+\href{two-valued-shears.pdf}{two-valued shear calculation}.
+The smooth versions follow by smoothing the cuts at each
+fixed positive cutoff and then sending the cutoff to zero.
+
+Carbon's time partition uses the same stage bound. On each
+backward slice of Lipschitz action at most one, the derivative
+of the slice map has norm at most \(e\).
+Integrating the variational equation for its displacement
+and changing variables gives displacement variation at most
+\(C\lambda^{-2}\) times the slice action. The intermediate
+pair marginals cost \(\lambda^{-2}\), and the terminal
+pair mass is at least \(\lambda\kappa/4\).
+With at most \(1+L_\infty\) slices this gives the stated
+interpolation with \(\lambda^5\kappa\) in the lower bound.
+The direct entropy argument above gives \(\lambda^3\kappa\)
+and uses the total Lipschitz action without a slice count.
 \end{document}

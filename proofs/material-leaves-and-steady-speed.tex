@@ -185,4 +185,80 @@ all-time compression assumption. The speed can vanish or
 have arbitrarily different values on different streamlines.
 For steady shears and disjoint radial vortices it is constant
 along each streamline, giving \(S=0\).
+
+\paragraph{Instantaneous speed ratios and displacement.}
+\href{../advisor/neon-xhigh/speed-ratio-checkpoint.md}
+{Neon's Theorem K} uses the largest speed ratio along a
+single trajectory. Let \(M_*\) be the supremum on nonstationary
+unit-time trajectories of the ratio of maximum speed to
+minimum speed. In the moving-frame bounds just proved,
+\(e^S\) may be replaced by \(M_*\), since all speed quotients
+in those bounds concern a single unit-time trajectory.
+In the area-preserving case the pointwise backward
+off-diagonal entry is bounded by
+\[
+ \sqrt2\,|b(z)|\,|b(X_{-1}z)|
+       \int_0^1 \frac{|Db(X_{-t}z)|_{\rm F}}{|b(X_{-t}z)|^2}\,dt .
+\]
+Here \(\sqrt2\) bounds the sum of the two off-diagonal
+entries of \(Db\) by its Frobenius norm. The diagonal
+entries in the moving frame are the endpoint speed ratio
+and its reciprocal. This agrees with Neon's formula.
+
+There is a displacement bound that follows directly from the
+disk condition. For \(\varepsilon\le1/16\), integrate the
+fraction of the opposite color in disks centered in the middle
+quarter of each original half-band, at heights
+\([1/8,3/8]\) and \([5/8,7/8]\).
+Every point in these disks is at least \(1/16\) from the
+boundary of its original half. By Fubini the opposite-color
+points in each of the two regions have area at least \(\kappa/4\).
+They belong to
+\(\Omega=\{z:d(z,X_1^{-1}z)\ge d_*\}\), where \(d_*=1/16\).
+In particular \(|\Omega|\ge\kappa/2\).
+
+For the action alone, apply this displacement test in the
+coordinates translated by the integral of the spatial mean
+velocity. It preserves the disk condition at time one and
+the Jacobian bounds. If \(F\) is the translated endpoint,
+\(\int d(z,F^{-1}z)\,dz\ge d_*\kappa/2\).
+Changing variables by \(F\), integrating the translated velocity
+along trajectories, and using Poincar\'e gives an upper bound
+\(C\lambda^{-2}A\) for the same integral.
+Thus \(A\ge c\lambda^2\kappa\) uniformly over mixing scales.
+Combining that bound with the moving-frame and coarea estimates
+gives
+\[
+ M_*\ge c_{\lambda,\kappa}(\varepsilon A)^{-1/2}.
+\]
+In particular \(A=o(1/\varepsilon)\) requires unbounded speed
+ratios. The bounds concern a supremum of relative speeds.
+
+\paragraph{Small speeds on displaced trajectories.}
+Use \(\Omega\) for the original autonomous flow. Each of
+these backward trajectories travels at least \(d_*\) in one
+unit of time, so its speed attains \(d_*\) or more. The
+absolute logarithmic speed derivative is at most \(|Db|_{\rm F}\).
+Integrate that estimate from either endpoint of the trajectory
+to a time when the speed is at least \(d_*\). For each
+\(z\in\Omega\), both endpoint logarithms are bounded by
+\(\int_0^1|Db(X_{-t}z)|_{\rm F}\,dt\). Since the autonomous
+backward flow at time \(t\) is the inverse of \(X_t\), the
+change of variables in this integral costs at most
+\(\lambda^{-1}\). Consequently
+\[
+ \int_\Omega \max\left\{
+   \log^+\frac{d_*}{|b(z)|},
+   \log^+\frac{d_*}{|b(X_1^{-1}z)|}\right\}\,dz
+ \le \lambda^{-1} A .
+\]
+If either endpoint speed is at most \(C\varepsilon^\alpha\)
+on a subset of \(\Omega\) of area at least \(c_0>0\), this
+proves \(A\ge\lambda c_0\alpha\log(1/\varepsilon)-C'\).
+The \href{autonomous-log-squared-mixing.pdf}{nested-square
+family} has such a slowdown after choosing the total
+transition width small enough that its deepest squares
+cover all but \(\kappa/4\) of the torus.
+The criterion requires small speeds on a set of positive
+area, whereas the speed-ratio bound is a supremum.
 \end{document}
