@@ -1,0 +1,269 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=0.93in,vmargin=0.83in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Mixing by steady incompressible flows of arbitrary mean},pdfauthor={Bressan Mixing Project}}
+\newcommand{\T}{\mathbb T^2}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\perpgrad}{\nabla^\perp}
+\begin{document}
+\begin{center}
+{\Large\bfseries Mixing by steady incompressible flows of arbitrary mean}\\[3pt]
+Bressan Mixing Project\\
+24 November 2026
+\end{center}
+
+\noindent\textbf{Theorem.}
+Let \(b\) be smooth, steady and divergence-free on the flat unit torus.
+If its time-one flow mixes the horizontal half-band with both fractions
+at least \(\kappa\) in every disk of radius \(0<\eps<1/4\), then
+\[
+ B=\int_\T |Db|_{\rm F}\,dx\ \ge\ c_\kappa\log(1/\eps).
+\]
+The constant is uniform in the spatial mean of \(b\).
+For \(K\) successive steady incompressible stages, each with arbitrary
+mean, the same conclusion holds with coefficient \(c_\kappa/(K11^K)\)
+and with \(B\) the sum of their actions. Each stage may also run with a
+scalar time factor of either sign. Here and below area on \(\T\) is one.
+
+We use the single-stage estimate in
+\href{successive-steady-flows.pdf}{\emph{Mixing by successive steady flows}},
+which was \href{../advisor/independent-sol-review-successive-steady-flows.md}
+{independently checked} for steady \emph{zero-mean} fields. We give
+the full argument passing to arbitrary mean. It combines the running
+minimum from \href{../advisor/carbon-high/geometric-phase-five-report.md}
+{Carbon's geometric report} with the stream-function cutoff used for
+\href{relative-scale-dispersion.pdf}{Neon's localization}.
+For the original time-dependent assertion see
+\href{https://arxiv.org/abs/math/0302228}{Bressan, Conjecture 1}.
+
+\section*{1. A periodic cutoff on a larger torus}
+Write \(L=|\bar b|\), \(F=X_{-1}^b\), and set
+\(\perpgrad H=(\partial_2H,-\partial_1H)\). We have
+\(b=\bar b+\perpgrad H\) with periodic \(H\) of mean zero.
+The estimates below have absolute constants.
+\begin{equation}\label{stream}
+ \|H\|_\infty+\|\nabla H\|_2\le CB,\qquad
+ \|D^2H\|_{L^1_{\rm F}}=B .
+\end{equation}
+The \(L^2\) estimate is the two-dimensional Sobolev--Poincar\'e
+inequality applied to each derivative of \(H\).
+For the supremum bound, write \(H=m_1(x_1)+m_2(x_2)+R\), where
+the \(m_i\) are the averages in the opposite coordinate.
+The coordinate averages of \(R\) vanish. One-dimensional
+Poincar\'e on the circle twice bounds \(\|m_i\|_\infty\) by
+\(C\|H_{ii}\|_1\) and \(\|R\|_\infty\) by \(C\|H_{12}\|_1\).
+
+Fix \(0<\eta<1/4\) and \(0<r\le1\). The quoted zero-mean estimate
+says that for the time-one map \(Z\) of any smooth steady zero-mean
+incompressible field of action \(A\), each \(s\in(0,1]\) and
+\(\theta\in(0,1/4)\) admit a set of area at least \(1-\theta\) on
+which
+\begin{equation}\label{zero}
+ d(Zx,Zy)\le (C/\theta)\exp(C(1+A/\theta))\,s^{1/6}
+ \quad\text{for every pair with }d(x,y)\le s.
+\end{equation}
+The set can depend on \(s\). The estimate uses the unit torus.
+
+Choose \(N\) to be the least multiple of 16 at least
+\(C_0(1+B+L)/\eta\), with a sufficiently large absolute \(C_0\).
+Use the square \([-N/2,N/2)^2\) for the torus of side \(N\).
+Let \(\chi\) be smooth, supported in \((-1/2,1/2)^2\), equal to
+one on \([-1/4,1/4]^2\). In the square take the periodic extension of
+\[
+ W_N(x)=-\perpgrad\bigl(\chi(x/N)
+                [\,\bar b_1 x_2-\bar b_2 x_1+H(x)\,]\bigr).
+\]
+This field equals \(-b\) on \([-N/4,N/4]^2\).
+It is the perpendicular gradient of a periodic function, so its mean
+vanishes. In unit coordinates the velocity is \(w_N(y)=W_N(Ny)/N\).
+The normalized action obeys
+\begin{equation}\label{cost}
+ A_N=\frac1{N^2}\int_{[-N/2,N/2)^2}|DW_N|_{\rm F}
+ \le C\bigl(B+(L+B)/N+B/N^2\bigr)\le C(B+\eta).
+\end{equation}
+In fact the Hessian term for \(H\) has normalized integral at most
+\(CB\), the terms with one derivative on the cutoff use
+\(C(L+\|\nabla H\|_1)/N\), and the affine height on the square is
+bounded by \(CLN\). The square contains whole unit periods.
+
+Apply \eqref{zero} at \(s=r/N\), \(\theta=\eta/1000\) to \(w_N\).
+On the side-\(N\) torus the exceptional set has area at most
+\(\theta N^2\). To obtain a common good set on the original torus,
+choose a unit grid cell \(j+[0,1)^2\) inside \([-N/8,N/8)^2\).
+There are \(N^2/16\) choices. Sum, over the nine cells translated
+from this cell by \(k\in\{-1,0,1\}^2\), their exceptional areas.
+The average of these sums over \(j\) is at most \(144\theta\),
+since each side-\(N\) point is counted at most nine times. Fix a
+cell attaining at most that average. Remove from the unit torus
+all labels whose lift into any of its nine cells is exceptional.
+
+Also remove the labels with backward path length at least \(N/32\).
+Their area is at most \(32(L+CB)/N\), by \eqref{stream}, area
+preservation and Markov's inequality. The two removals have total
+area at most \(\eta\). From any of the nine cells a retained path
+stays in \([-N/4,N/4]^2\) until time one. Uniqueness makes it
+a path of \(W_N\). For a retained pair choose the lift of the
+first point in the chosen cell and the shortest lift of the second
+among its neighbors. Projection from the side-\(N\) torus onto
+the unit torus is distance nonincreasing because \(N\) is integral.
+Thus on a single set of area at least \(1-\eta\), \eqref{zero} gives
+\begin{equation}\label{cover}
+ d(Fx,Fy)\le (C/\eta)\exp(C(1+B/\eta))\,N^{5/6}r^{1/6}
+ \qquad(d(x,y)\le r).
+\end{equation}
+
+\section*{2. Comparing a large drift with an average along a line}
+Suppose \(L\ge C_1(1+B)/\eta\). We prove that for a periodic
+scalar \(\psi\) with \(\|D\psi\|_1\le B\), the inverse flow admits
+the approximation
+\begin{equation}\label{approx}
+ \big|\widetilde F(x)-x+\bar b+\psi(x)e\big|
+       \le \frac{C(1+B)^2}{\eta^2 L},\qquad e=\bar b/L ,
+\end{equation}
+off a set of area at most \(\eta/2\).
+Use the lift continuous from the identity. In coordinates along \(e\)
+and \(n=(-e_2,e_1)\), write the lifted backward trajectory
+as \(p(t)e+u(t)n\). Its initial coordinates are \(p_0,u_0\).
+Put \(g=\partial_n H\) and \(g_t=g(X_{-t}^b x)\).
+Then \(p'=-L-g_t\). Conservation of the affine stream function
+\(Lu+H\) gives \(|u(t)-u_0|\le 2\|H\|_\infty/L=:\delta\).
+Let \(g_L=\max(-L,\min(g,L))\).
+
+Write \(m(t)=\min_{0\le v\le t}p(v)\) and \(\ell=p_0-m(1)\).
+The following bounds hold on each trajectory:
+\[
+ \left| g_t-\frac{g_L(X_{-t}^b x)}{L}(-p'(t))\right|
+       \le 2g_t^2/L,\qquad
+ \int_0^1|p'-m'|\,dt\le2\int_0^1(p')_+\,dt
+                              \le \frac2L\int_0^1 g_t^2\,dt .
+\]
+Indeed \(p-m\ge0\) starts at zero. Its positive variation is
+bounded by that of \(p\), as \(m'=0\) off contact and
+\((p-m)'=0\) almost everywhere on contact. Its negative variation
+is at most its positive variation. The last inequality uses
+\(p'>0\) only when \(g_t<-L\). Since \(|g_L|\le L\), these
+two estimates permit replacing \(\int g_t\,dt\) by
+\[
+ \frac1L\int_0^1 g_L(X_{-t}^b x)(-m'(t))\,dt
+\]
+at cost at most \(4L^{-1}\int_0^1g_t^2\,dt\). The spatial mean
+of the cost is at most \(CB^2/L\), by \eqref{stream} and preservation
+of area.
+
+Since \(p_0-p(t)=Lt+\int_0^t g_v\,dv\), its maximum \(\ell\)
+satisfies \(|\ell-L|\le\int_0^1|g_t|\,dt\). Take
+\(D=C_2(1+B)/\eta\) with \(C_2\) large and \(C_1\ge C_2\).
+Discard area at most \(\eta/4\) where \(|\ell-L|>D\).
+Now \(\ell\le2L\). The measure \(-m'(t)\,dt\) is supported
+up to null sets on \(p=m\), and under \(m\) it gives Lebesgue
+measure on \([p_0-\ell,p_0]\). Hence replacing the transverse
+coordinate by \(u_0\) costs at most
+\[
+ \frac1L\int_{p_0-2L}^{p_0}\int_{u_0-\delta}^{u_0+\delta}
+                  |\partial_n g(ae+qn)|\,dq\,da .
+\]
+The clipping is 1-Lipschitz. Translation invariance of torus area
+bounds the mean of the display by \(4\delta B\le CB^2/L\),
+including for irrational directions.
+
+Take
+\(\psi(x)=L^{-1}\int_0^L g_L(x-he)\,dh\).
+The error in replacing the interval of length \(\ell\) by the
+one of length \(L\) is at most
+\[
+ \frac1L\int_{L-D}^{L+D}|g_L(x-he)|\,dh .
+\]
+Its spatial mean is at most \(CDB/L\). The derivative bound on
+\(\psi\) follows from translation invariance and
+\(\|\nabla g_L\|_1\le B\).
+Markov's inequality on the retained set, with additional area
+loss at most \(\eta/4\), controls the sum of all three errors by
+\(C(B^2+DB)/(\eta L)\). Together with the transverse error
+\(\delta\) this proves \eqref{approx}.
+
+On removing a further set of area at most \(\eta/2\), the
+Sobolev difference estimate and the weak \(L^1\) maximal
+inequality give \(|\psi(x)-\psi(y)|\le(CB/\eta)d(x,y)\)
+for all remaining pairs. Indeed the difference quotient is
+bounded by \(C(M|\nabla\psi|(x)+M|\nabla\psi|(y))\) at
+Lebesgue points, by telescoping ball averages.
+Taking shortest initial lifts in \eqref{approx} yields
+\begin{equation}\label{drift}
+ d(Fx,Fy)\le(1+CB/\eta)r+C(1+B)^2/(\eta^2L)
+ \qquad (d(x,y)\le r)
+\end{equation}
+on a set of area at least \(1-\eta\).
+
+\section*{3. A separation estimate uniform in the mean}
+For all \(b,\eta,r\) as above there is a set of area at least
+\(1-\eta\) on which, whenever \(d(x,y)\le r\),
+\begin{equation}\label{mod}
+ d(Fx,Fy)\le H(B,\eta)r^{1/11},
+ \qquad H(B,\eta)=C\eta^{-4}\exp(C(1+B/\eta)).
+\end{equation}
+If \(L>C_3(1+B)^2\eta^{-2}r^{-1/11}\), we can apply
+\eqref{drift} and its last term is at most \(Cr^{1/11}\).
+Otherwise \(N\le C(1+B)^2\eta^{-3}r^{-1/11}\) in \eqref{cover}.
+Its power of \(r\) is \(1/6-5/66=1/11\).
+Absorb \((1+B)^{5/3}\) into the exponential and
+\(\eta^{-7/2}\) into \(\eta^{-4}\). This proves \eqref{mod}.
+
+\section*{4. From particle separation to stirring cost}
+Let \(S\) be the original strip with \(1/8<x_2<3/8\).
+Choose \(z\) in its final image and \(y\) in the final white
+region with \(d(z,y)<\eps\). Give these pairs product area
+divided by \(\pi\eps^2\). Their mass is at least \(\kappa/4\)
+by the mixing assumption and area preservation. Each marginal
+is bounded by area. After reversing the flow every pair is
+separated by at least \(1/8\).
+
+For \(K\) stages, use inverse endpoints in backward order, with
+actions \(B_i\) summing to at most \(B\). A stage of velocity
+\(\alpha_i(t)b_i(x)\) has the endpoint of a steady field after
+multiplying \(b_i\) by \(\int\alpha_i\), whose cost is at most
+\(\int|\alpha_i|\,\|Db_i\|_1\). Set
+\(\eta=\kappa/(32K)\), \(r_0=\eps\), and
+\(r_i=H(B_i,\eta)r_{i-1}^{1/11}\).
+If \(r_{i-1}\le1\), discard pairs having an endpoint outside the
+set supplied by \eqref{mod} at that scale. This costs at most
+\(2\eta\) per stage, since the intermediate maps preserve area.
+For \(r_{i-1}>1\) the bound by \(r_i\) follows from the torus
+diameter. Some pair survives all stages, with \(r_K\ge1/8\).
+Unrolling the recurrence gives
+\[
+ \log(1/\eps)\le 11^K\log 8+
+          \sum_{i=1}^K11^i\log H(B_i,\eta)
+ \le C11^K[\,1+\log(K/\kappa)+KB/\kappa\,].
+\]
+
+To absorb the additive constant, translate with the spatial
+mean of the time-dependent velocity. This translates the final
+coloring and leaves the action and disk fractions unchanged.
+In these coordinates the integrated particle path length is
+at most \(CB\) by area preservation and Poincar\'e. For
+\(\eps\le1/32\) the pairs just constructed give
+\((\kappa/4)(1/8-\eps)\le 2CB\).
+For \(1/32<\eps<1/4\) the final disk centered at height \(3/4\)
+lies in the originally white half and contains at least
+\(m=\kappa\pi/32^2\) of blue area. At most \(m/2\) of that half
+is within distance \(m/4\) of the initial blue region.
+At least \(m/2\) of material has therefore traveled at least
+\(m/4\). In all cases \(B\ge c_\kappa>0\).
+This gives the asserted coefficient, including \(K=1\).
+
+The large-drift estimate also verifies the stronger inverse-radius
+bound in Carbon's report up to numerical constants. With one
+stage, choose \(\eta=\kappa/32\). If
+\(L\ge C(1+B)^2/\kappa^2\), the final term of \eqref{drift} is
+at most \(1/32\). A retained pair then gives
+\(1/8\le(1+CB/\kappa)\eps+1/32\), hence
+\(B\ge c\kappa/\eps\) for \(\eps<1/64\).
+
+The coefficient for a finite sequence of stages decreases as
+\(K\) increases. A uniform logarithmic bound over arbitrary
+time-dependent fields under the original bounded-compression
+hypothesis remains open.
+\end{document}
