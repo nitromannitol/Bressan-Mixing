@@ -1,0 +1,203 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=.93in,vmargin=.79in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Observing separation in moving balls and annuli}}
+\newcommand{\T}{\mathbb T^2}
+\newcommand{\av}{\mathop{\rm av}}
+\newcommand{\dd}{\,d}
+\newcommand{\osc}{\operatorname{osc}}
+\begin{document}
+\begin{center}
+{\Large\bfseries Observing separation in moving balls and annuli}\\[3pt]
+24 November 2026
+\end{center}
+
+Neon's rigid comparisons give a distortion bound outside a small
+set of labels. We localize that bound to a single moving ball.
+Observation intervals can then be chosen separately in overlapping
+regions of an arbitrary bounded-compression flow. We also obtain
+an annular test at every scale on particles from one and the same
+terminal disk in the original mixing problem.
+
+\paragraph{Theorem 1.}
+Write $S=\tfrac12(Db+Db^\top)$ for a smooth velocity on the unit
+torus and assume $\lambda\le\det DX_t\le\lambda^{-1}$. On any
+interval $I=[s,u]$ choose a center $c(s)$, a radius $0<R\le1/32$,
+and evolve $\dot c(t)=\av_{B_R(c(t))}b(t,\cdot)$. Put
+\[
+  M_D=\int_I\int_{B_R(c(t))}|S(t,z)|\dd z\dd t,\qquad
+  B_*=B_{R/32}(c(s)),\qquad Y_t=X_tX_s^{-1}.
+\]
+For $0<\eta\le1/4$ there is a relatively closed $G\subset B_*$
+with $|B_*\setminus G|\le C_\lambda M_D/\eta$ such that
+\[
+  (1-\eta)d(x,y)\le d(Y_t x,Y_t y)\le(1+\eta)d(x,y)
+       \qquad(x,y\in G,\ t\in I).                             \tag{1}
+\]
+There are no restrictions on the velocity outside the moving ball.
+In particular some particles starting in $B_*$ may leave it.
+
+\paragraph{Comparison maps.}
+We use the \href{almost-isometries-and-pair-doublings.pdf}
+{rigid comparison on a ball and its covering argument}. A ball of
+radius $h$ starting at $x$ has center $c_{x,h}(t)$ following its
+mean velocity; $I_{x,h,t}$ translates its center and rotates
+offsets using the locally fitted infinitesimal rotation. Denote by
+$E(x,h)$ the strain integrated over this entire tube divided by $h^2$.
+On every prefix $J=[s,v]$ the mean over $B_{h/4}(x)$ of
+$\sup_{t\in J}\min(1,d(Y_tw,I_{x,h,t}w)/h)$ is bounded by
+$C_\lambda E_J(x,h)$. This follows by integrating the residual
+velocity in the rotating frame until exit from $B_{h/2}$, using
+the relative Jacobian lower bound $\lambda^2$. Also the area
+of labels making an inward crossing from radius $h/2$ to $h/4$
+at any time during the interval is at most $C_\lambda h^2 E(x,h)$.
+
+Two such fits whose initial comparison disks share a ball with
+radius at least a fixed fraction of both radii differ there, and
+within a fixed multiple of its radius, by at most
+$C_\lambda h(E_1+E_2)$ when both energies are sufficiently small
+and the radii are comparable to $h$. Indeed the two truncated errors
+bound the truncated difference on the common disk. At some point
+the two local isometries are within $h$ (or a fixed multiple in
+the unequal-radius case). Their difference has consistent lifts
+locally and is affine. On that disk the distances of the lifted
+values differ from their value at this point by at most twice the
+disk diameter. Truncation can therefore be removed at fixed cost.
+The supremum of the norm of an affine function on a fixed enlargement
+of a disk is controlled by its mean norm on the disk. All radii
+used here fit in embedded charts. These comparisons apply to
+prefixes as well.
+
+\paragraph{Keeping the selected tubes inside the large ball.}
+Take $\theta=c_\lambda\eta$ small. If $M_D>c'_\lambda\theta R^2$,
+the claimed exceptional-area bound holds with $G$ empty.
+In the other case put $h_0=R/8$. For every $x\in B_*$ and
+$h_0/64\le h\le h_0$, the entire $h$-tube stays in the large ball
+and $E(x,h)<\theta/2$. To see this, follow it until a first contact
+with the large ball's boundary. On this prefix its energy is at
+most $M_D/h^2$. Compare its rigid map to that of the large ball
+on $B_{h/4}(x)\subset B_{R/4}(c(s))$. The averaging ratio is
+bounded by $512^2$ and the length ratio by $512$. At the initial
+point $x$ the two fitted maps differ by at most $C_\lambda M_D/R$,
+where the fixed ratios are absorbed in the constant. The large
+fit carries $x$ within $R/32$ of $c(t)$ for all $t$. A first
+contact would put the small center at least $7R/8$ from $c(t)$.
+Taking $c'_\lambda$ sufficiently small proves both assertions.
+
+Call $x\in B_*$ bad if $E(x,h)>\theta$ for some $0<h\le h_0$,
+using the strain of the actual flow in the full small tube.
+The bad set is relatively open. Each bad point has a last radius
+$h_x<h_0/64$ with $E(x,h_x)=\theta$, by continuity. All larger
+radii up to $h_0$ have smaller energy. At every radius
+$h\in[h_x,h_0/64]$, compare successive fits of radii $h,2h,\ldots$
+until reaching $[h_0/64,h_0]$. They are initially concentric,
+and the differences of their centers are bounded by
+$C_\lambda\theta\,2^j h$. Geometric summation and the comparison
+with the large fit put every such center within
+$C_\lambda(\theta R+M_D/R)$ of the large rigid image of $x$.
+Thus the last bad tube and the tube of radius $32h_x$ both stay
+inside the large ball. This step permits localization even when
+some smaller tubes leave.
+
+For completeness, select disjoint last-radius tubes greedily, at
+each step taking at least half the largest available radius
+(half the supremum suffices). Their radii $h_i$ satisfy
+$\sum h_i^2\le M_D/\theta$ by the just proved containment.
+Every other last-radius tube meets one of radius $h_i\ge h_x/2$.
+At the meeting time the whole $h_x$-ball is within $8h_i$ of the
+center of the $32h_i$-tube with starting point $x_i$. Indeed the
+$h_i$ and $32h_i$ fits agree to within $2h_i$ at their starting
+center by small energy on a common initial disk. At least half
+of $B_{h_x/4}(x)$ lands inside its own $h_x$-ball at this time.
+Such labels either started in $B_{16h_i}(x_i)$ or made an inward
+crossing of the annulus of radii $8h_i,16h_i$ of the larger tube.
+The union over $i$ of those starting disks and crossing labels
+has area at most $C_\lambda\sum h_i^2$. Each bad point has an
+initial disk at least half covered by this union. The fivefold
+covering estimate gives bad area at most $C_\lambda M_D/\theta$.
+
+For the remaining $x$ all the comparisons down to radius zero
+are available. Their centers converge to $Y_t x$ by smoothness.
+Consequently $d(Y_t x,c_{x,h}(t))\le C_\lambda\theta h$ and
+$d(Y_t x,I_{c(s),R,t}x)\le C_\lambda(\theta R+M_D/R)$.
+For $d(x,y)\le h_0/8$ compare the two fits at $h=8d(x,y)$ on
+overlapping disks and use a common rigid map at both endpoints.
+For $d(x,y)>h_0/8$ use the large rigid map. Both relative errors
+are bounded by $C_\lambda\theta$. This proves (1).
+
+\paragraph{Separate schedules.}
+Choose any finite collection of such balls and intervals,
+indexed by $j$, and nonnegative weights $a_j$. At the beginning
+of interval $I_j$ select any measure $\mu_j$ on distinct particle
+pairs in $B_{*,j}^2$ with both marginals bounded by $H$ times
+area. The pair selections may differ between observations.
+For each subsequent pair distance $d_t$ one has
+\[
+ \sum_j a_j\int \min(1,\osc_{t\in I_j}\log d_t)^2\dd\mu_j
+ \le C_\lambda H \int_0^1\int_\T |S(t,z)|
+       \sum_j a_j\mathbf1_{I_j}(t)\mathbf1_{B_{R_j}(c_j(t))}(z)
+          \dd z\dd t.                                         \tag{2}
+\]
+For one observation, apply (1) with $\eta=v/8$ for $0<v\le1$.
+Pairs whose oscillation exceeds $v$ have mass at most
+$C_\lambda H M_D/v$. Integrate against $2v\dd v$ and sum.
+In particular overlaps cost only their multiplicity on the actual
+strain. Formula (2) applies when the large balls exchange fluid
+and when different regions use unrelated observation times.
+
+\paragraph{The strain needed in an annulus.}
+Instead follow the center of a radius-$R$ annulus by the mean
+velocity on $A(c)=\{R/2<d(z,c)<3R/4\}$. Write
+$A^+(c)=\{R/3<d(z,c)<R\}$. The area of labels at the initial time
+of an interval $I$ that make a complete crossing from the inner
+edge of $A$ to the outer one, or from outer to inner, is at most
+\[
+                 C_\lambda \int_I\int_{A^+(c(t))}|S|\dd z\dd t .
+                                                               \tag{3}
+\]
+The integral of the number of disjoint complete crossings satisfies
+the same bound. To prove this, cover the closure of $A(c)$ by a
+fixed rescaled chain of overlapping balls in $A^+(c)$, with a
+connected overlap graph and overlap disks of radius comparable
+to $R$ (with a small fixed factor). The ball Korn--Poincar\'e
+estimate and comparison of affine functions on the overlaps give
+an infinitesimal rigid field with $L^1(A)$ error at most
+$CR\int_{A^+}|S|$. Replace its translation component at $c$ by
+$\av_A b$ at a cost of at most the same error, since the mean of
+$J(z-c)$ on $A$ is zero. Along a crossing the radial speed is
+bounded by the residual. Its time integral is at least $R/4$.
+Sum on disjoint crossing interiors and change variables by
+the flow. This proves (3) for the original compression range.
+
+\paragraph{Application to every original mixer.}
+Run a genuine mixer backwards from its terminal coloring. For
+sufficiently small $\varepsilon$, take the disjoint
+$\varepsilon$-disks of a square lattice of spacing
+$1/\lfloor1/(3\varepsilon)\rfloor$. They cover at least a fixed
+numerical area. Fix $d_0=c\lambda\kappa$ with $c$ small.
+The area of all blue points from original height within $d_0$
+of either interface is at most $2d_0/\lambda$. At least half
+the lattice disks therefore contain at least $\kappa|B|/2$ of
+blue area with initial height at distance at least $d_0$ from
+the interface. Each also contains at least $\kappa|B|$ of white.
+
+For any one of these good disks $B$ with center $x$, and every
+dyadic $4\varepsilon\le R\le d_0/4$ with $R\le1/32$, start the
+annular center at $x$. All particles in $B$ begin the reverse
+flow inside $B_{R/4}(x)$. At its end the two indicated groups
+are separated by $d_0$. No ball of radius $3R/4$ can contain
+points of both. Hence an area at least $\kappa|B|/2$ of particles
+from this \emph{same} microscopic disk makes a complete outward
+crossing. Formula (3) forces strain $\ge c_\lambda\kappa |B|$
+in the surrounding moving annulus at every one of these radii.
+The sum of the forced amounts over disks and radii is at least
+$c_{\lambda,\kappa}\log(1/\varepsilon)$.
+
+This last sum counts strain with overlap. A bound on its
+multiplicity, or a choice of shorter crossing intervals or different
+centers retaining comparable mass with bounded strain-weighted
+overlap, would give the original lower bound. Neither (2) nor (3)
+establishes that selection for arbitrary flows.
+\end{document}
