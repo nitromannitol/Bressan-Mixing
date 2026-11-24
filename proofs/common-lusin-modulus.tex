@@ -1,0 +1,81 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=0.9in,vmargin=0.73in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A common qualitative Lusin modulus at bounded action},pdfauthor={Bressan Mixing Project}}
+\newcommand{\T}{\mathbb T^2}
+\begin{document}
+\begin{center}
+{\Large\bfseries A common qualitative Lusin modulus at bounded action}\\[2pt]
+Bressan Mixing Project\\
+24 November 2026
+\end{center}
+
+Neon XHigh's compactness argument for endpoint maps also gives
+a common qualitative modulus of spatial continuity on large
+sets, simultaneously at all times. We use the checked
+\href{qualitative-cost.pdf}{bounded-compression version}
+of that compactness result.
+
+\paragraph{Proposition.}
+Fix an action bound \(A<\infty\), a compression factor
+\(0<\lambda\le1\), and an area tolerance \(\eta>0\).
+There is an increasing continuous modulus
+\(\omega=\omega_{A,\lambda,\eta}\), with \(\omega(0)=0\), such that
+for every smooth flow \(X_t\) with these action and compression bounds
+there is a measurable \(G_X\subset\T\), of area at least \(1-\eta\),
+satisfying
+\[
+ d(X_t(x),X_t(y))\le\omega(d(x,y))
+      \qquad (x,y\in G_X,\ 0\le t\le1).
+\]
+
+\paragraph{Compactness of entire paths in mean.}
+Translate by the time integral of the mean velocity and
+normalize time as in the endpoint compactness proof.
+This preserves the same-time distance between any two particles
+and the all-time Jacobian bounds. In the normalized time, the
+new velocity has spatial mean zero and spatial \(L^1\) gradient
+bounded by \(C(1+A)\) at every time. The planar
+Sobolev--Poincaré inequality bounds its spatial \(L^2\) norm
+by the same constant, and compression gives
+\(\int_\T\int_0^1|\dot X_t(x)|^2\,dt\,dx
+ \le C_\lambda(1+A)^2\).
+
+Equip the family of these normalized flows with distance
+\(\int_\T\sup_{0\le t\le1}d(X_t(x),Y_t(x))\,dx\).
+For a time grid with mesh at most \(\Delta\),
+Cauchy--Schwarz bounds the deviation of either path from a
+neighboring time-grid value by
+\(\sqrt\Delta\,(\int_0^1|\dot X_t(x)|^2\,dt)^{1/2}\).
+After integrating over labels this is at most
+\(C_\lambda(1+A)\sqrt\Delta\), uniformly over the family.
+On any fixed finite time grid, each set of flow maps at a grid
+time is precompact in \(L^1\), by applying endpoint compactness
+to the preceding portion of the path. Thus any sequence has
+a subsequence Cauchy on every grid of a nested sequence with
+mesh going to zero. The deviation bound makes this subsequence
+Cauchy in the distance for entire paths. In particular the
+normalized family has finite nets in this distance.
+
+\paragraph{A common modulus.}
+For \(j\ge1\) choose a finite net of normalized smooth flows
+at radius \(\eta\,4^{-j}\). Let \(C_j\) bound the spatial Lipschitz
+constants of its finitely many members uniformly in time.
+For a given normalized \(X\), choose a corresponding net flow
+\(Y^{(j)}\) at each level. Exclude the labels where
+\(\sup_t d(X_t(x),Y^{(j)}_t(x))>2^{-j}\) for some \(j\).
+Markov's inequality bounds the area of the union by
+\(\sum_j\eta\,2^{-j}=\eta\).
+On the remaining set, the distance between any two images of
+good labels is at most \(2^{1-j}+C_j d(x,y)\) for every \(j\)
+and every \(t\). The infimum of these affine moduli is increasing
+and concave and tends to zero at the origin. It is therefore
+a continuous modulus. Undoing the common translations and
+the time change proves the proposition.
+
+This compactness argument gives no numerical rate for
+\(\omega\) and leaves the scale-relative Lipschitz estimates
+used for the logarithmic mixing lower bound open.
+\end{document}
