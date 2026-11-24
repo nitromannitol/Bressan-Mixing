@@ -1,0 +1,180 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=.91in,vmargin=.79in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\T}{\mathbb T^2}
+\newcommand{\R}{\mathbb R}
+\newcommand{\BMO}{\mathrm{BMO}}
+\setlength{\emergencystretch}{1.3em}
+\hypersetup{pdftitle={Logarithmic oscillation of the segment-averaged quadrupole},pdfauthor={Bressan Mixing Project}}
+\begin{document}
+\begin{center}
+{\Large\bfseries Logarithmic oscillation of the\\ segment-averaged quadrupole}\\[3pt]
+Bressan Mixing Project\\
+24 November 2026
+\end{center}
+
+For a real periodic color \(f\), the traceless heat stress from
+\href{../advisor/carbon-high/harmonic-phase-five-report.md}{Carbon's harmonic report} is
+\[
+ T_{f,\varepsilon}(z)=\frac12\int_0^1\int_{\R^2}
+ P_\varepsilon(h)\,|f(z+(1-s)h)-f(z-sh)|^2\,dh\,ds .
+\]
+Write \(\rho=|h|\), \(\omega=h/\rho\), \(Q_\omega=\omega\otimes\omega-I/2\). The
+\href{quadrupole-midpoint-and-correction.pdf}{integrated Gaussian kernel} is
+\[
+ P_\varepsilon(h)=\frac{Q_\omega}{\pi\rho^2}w_\varepsilon(\rho),\qquad
+ w_\varepsilon(\rho)=G(\rho/(4\varepsilon))-G(4\rho),\qquad
+ G(t)=1-(1+t^2)e^{-t^2}.
+\]
+For \(0<\varepsilon<1/16\) the weight lies in \([0,1]\),
+\(\int P_\varepsilon=0\), and \(\|P_\varepsilon\|_1\le C\log(1/\varepsilon)\).
+This last bound also follows by integrating the \(L^1\) norm of the
+Gaussian kernel at each scale against \(dr/r\). Uniformly in \(\varepsilon\),
+the integral of \(|P_\varepsilon|\) on \(\rho\ge1/4\) is bounded by the
+Gaussian tail \(1-G(4\rho)\) integrated against \(C\,d\rho/\rho\).
+
+\paragraph{Theorem.}
+For every sufficiently small \(\varepsilon\) there is a smooth
+incompressible motion of the initial half-band to a set \(E_\varepsilon\)
+such that, with \(T=T_{\mathbf1_{E_\varepsilon},\varepsilon}
+=\left(\begin{smallmatrix}a&c\\c&-a\end{smallmatrix}\right)\),
+\[
+ \|T\|_{\BMO(\T)}\ \ge c_0\log(1/\varepsilon)-C,\qquad
+ \left\|\Delta^{-1}\big[(\partial_{11}-\partial_{22})a+2\partial_{12}c\big]
+       \right\|_{\BMO(\T)}\ \ge c_0\log(1/\varepsilon)-C .
+\]
+Here the scalar inverse has zero mean and the tensor seminorm uses
+the mean of \(|T-T_D|\) on disks \(D\). The tensor lower bound has the
+same order as the elementary upper bound from \(\|P_\varepsilon\|_1\).
+The action of the preparing motion may depend on the cutoff. The
+\href{quadrupole-projections.pdf}{uniform estimate on the projection tested
+by divergence-free fields} continues to apply.
+
+\paragraph{A test on one disk.}
+Put \(R=\varepsilon\) and fix a nonnegative, nonzero radial
+\(\varphi\in C_c^\infty(B_{1/4}(0))\). Set \(\psi_R(z)=\varphi(z/R)\)
+in the central torus chart and extend by zero. Its Hessian has
+integral zero entry by entry, \(L^1\) norm independent of \(R\),
+and magnitude at most \(C_\varphi/R^2\). For \(\omega^\perp\) the
+counterclockwise quarter-turn of \(\omega\), integration by parts twice gives,
+for \(1\le\beta\le2\),
+\begin{align*}
+ \int_{\R^2} D^2\varphi(u):Q_\omega\cos(\beta u\cdot\omega^\perp)\,du
+ &=\frac{\beta^2}{2}\int_{\R^2}\varphi(u)\cos(\beta u\cdot\omega^\perp)\,du\\
+ &\ge \tfrac12\cos(1/2)\int\varphi>0 .
+\end{align*}
+The sign agrees in every direction.
+
+\paragraph{A common transverse wavelength on disjoint annuli.}
+Let \(A\in C_c^\infty((1,2))\), \(0\le A\le1\), equal one on
+\([7/5,8/5]\). For integers \(j\ge2\) with \(d_j=4^jR\le1/128\)
+put \(N_j=4^j\). Denote the number of these indices by \(J\).
+In the same chart put
+\[
+ f_\theta(x)=\sum_j A(|x|/d_j)\cos(N_j\arg x+\theta_j),
+\]
+extended by zero. These smooth functions have zero spatial mean and
+absolute value at most one. Choose the phases independently uniformly
+on the circle. Then
+\[
+ \mathbb E[f_\theta(x)f_\theta(y)]
+ =\tfrac12\sum_j A(|x|/d_j)A(|y|/d_j)
+                 \cos(N_j(\arg x-\arg y))
+\]
+in the central chart, with the zero summands omitted. Consider the cross term
+\[
+ C_R(f)=\int_{\T}\int_0^1\int_{\R^2}
+ D^2\psi_R(z):P_\varepsilon(h)\,f(z+(1-s)h)f(z-sh)\,dh\,ds\,dz .
+\]
+We show \(\mathbb E C_R(f_\theta)\ge cJ-C\).
+The part with \(\rho>1/4\) is bounded absolutely by a constant
+using \(|f_\theta|\le1\) before the phase average. For smaller lags,
+both endpoints are in the central chart on the support of the test.
+
+Write \(z=Ru\), \(l_+=(1-s)\rho\), \(l_-=s\rho\). For annulus \(j\)
+the two radial amplitudes can be replaced by
+\(A_+A_-=A(l_+/d_j)A(l_-/d_j)\) with pointwise error
+\(C R/d_j\). Wherever either product is nonzero,
+\(l_\pm\in[d_j-R,2d_j+R]\) and \(d_j\le\rho\le5d_j\).
+The error integrated against \(d\rho/\rho\) thus stays \(O(R/d_j)\).
+On the support of \(A_+A_-\), Taylor expansion of the arguments of
+\(l_+\omega+Ru\) and \(-l_-\omega+Ru\) gives their difference, modulo \(2\pi\),
+\[
+ -\pi + R(u\cdot\omega^\perp)(l_+^{-1}+l_-^{-1})
+       +O((R/d_j)^2).
+\]
+The second derivatives of the angle are bounded by \(C/d_j^2\) on
+both expansion segments. Since \(N_j=d_j/R\) is even, the resulting
+cosine equals
+\[
+ \cos(\beta u\cdot\omega^\perp)+O(R/d_j),\qquad
+ \beta=d_j(l_+^{-1}+l_-^{-1})\in[1,2].
+\]
+The sum of both kinds of errors is bounded independently of \(R\)
+by \(C\|D^2\varphi\|_1\sum_{j\ge2}4^{-j}\).
+
+After integrating in \(u\), the leading contribution of each \(j\) is at least
+\[
+ c_\varphi \int_0^1\int_{S^1}\int_0^{1/4}
+ A_+ A_-\,w_\varepsilon(\rho)\,\frac{d\rho}{\rho}\,d\omega\,ds .
+\]
+Restrict to \(.49<s<.51\), \(2.98<\rho/d_j<3.02\). Both amplitudes
+are one and \(30\varepsilon\le\rho\le1/16\), so
+\(w_\varepsilon(\rho)\ge G(30/4)-G(1/4)>0\). This rectangle gives a
+fixed positive contribution for every annulus. Since
+\(J=\log(1/R)/\log4+O(1)\), there is a deterministic choice of phases with
+\(C_R(f_\theta)\ge c\log(1/R)-C\).
+
+\paragraph{Binary colors and BMO.}
+At fixed \(R\), \(C_R(f)\) is the integral of \(f(x)f(y)\) against an
+\(L^1(\T\times\T)\) kernel. Indeed, for fixed \(s\) change variables to
+\(x=z-sh,\ y=x+h\), reducing \(x,y\) modulo the lattice and summing the lifts
+of \(h\). The linear change of variables has determinant one. Integrating
+the absolute value before summing bounds the kernel's norm by
+\(\|D^2\psi_R\|_1\|P_\varepsilon\|_1\).
+Consequently \(C_R(g_\ell)\to C_R(f)\) if \(|g_\ell|\le1\) and
+\(g_\ell\rightharpoonup^* f\) in \(L^\infty\). For a kernel
+\(p(x)q(y)\) the two weak-* limits factor, and finite sums of these
+kernels are dense in \(L^1\) on the product.
+
+Partition the torus into squares of side \(1/\ell\). Fill a rectangle in
+each square occupying the fraction \((1+\langle f_\theta\rangle)/2\),
+using the average on that square. Their union \(F_\ell\) has area exactly
+\(1/2\), and \(2\mathbf1_{F_\ell}-1\rightharpoonup^* f_\theta\).
+This follows first against continuous tests by uniform continuity on
+each square, then against \(L^1\) tests by density. Each \(F_\ell\)
+has finite perimeter. By the \href{preparing-a-set-of-finite-perimeter.pdf}
+{half-band preparation theorem}, take a smooth incompressible image
+\(E_\ell\) with \(|E_\ell\triangle F_\ell|<1/\ell\). The same
+weak-* convergence holds for \(g_\ell=2\mathbf1_{E_\ell}-1\), by
+absolute continuity of the integral of each \(L^1\) test. Choose
+\(\ell\) large enough that \(C_R(g_\ell)\ge c\log(1/R)-C-1\).
+
+Since \(g_\ell^2=1\) and \(\int P_\varepsilon=0\), the two square terms
+in the stress vanish. With \(E_\varepsilon=E_\ell\) this gives
+\[
+ -\int_{\T}D^2\psi_R:T_{\mathbf1_{E_\varepsilon},\varepsilon}
+     =\tfrac14 C_R(g_\ell)\ \ge c'\log(1/R)-C'.
+\]
+Subtract the disk average of the tensor on \(B_R\) in this integral.
+The \(L^\infty\) bound and zero mean of each Hessian entry bound
+the absolute pairing by \(C\|T\|_{\BMO}\).
+Writing \(P(T)=\Delta^{-1}[(\partial_{11}-\partial_{22})a+2\partial_{12}c]\),
+the same pairing equals \(\int(\Delta\psi_R)P(T)\). Subtracting its disk
+average now bounds it by \(C\|P(T)\|_{\BMO}\). This proves the theorem.
+
+\paragraph{Consequence for the proposed frequency estimate.}
+Carbon's Proposition 2 asks for a uniform bound \(C2^{-\beta m}\) on the
+\(L^\infty\) norm of the frequency band \(|\zeta|\simeq2^m/r\) of the
+segment-averaged stress at one Gaussian radius \(r\), for \(|f|\le1\).
+Such a bound for any \(\beta>0\) would bound its oscillation on \(B_R\)
+by \(C_\gamma(R/r)^\gamma\), \(0<\gamma<\min(1,\beta)\), for \(r\ge4R\).
+Indeed the low pass has derivative \(O(1/r)\) by convolution, and each
+band contributes \(C2^{-\beta m}\min(1,2^m R/r)\) by Bernstein's
+inequality. Integration against \(dr/r\) up to \(1/4\) would bound
+the oscillation of \(T_{f,R}\) on the test disk uniformly. The
+binary examples above disprove this estimate. The missing cancellation
+in this example is measured in the gradient-tested projection.
+\end{document}
