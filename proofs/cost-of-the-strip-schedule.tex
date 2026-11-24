@@ -11,7 +11,7 @@
 24 November 2026
 \end{center}
 
-In checkpoint 15, \S26.4, Neon prescribes a succession of
+In the first version of checkpoint 15, \S26.4, Neon prescribes a succession of
 area-preserving rearrangements of horizontal strips. At each tick a
 new pair of strips arrives at height zero and earlier pairs move
 outwards. A horizontal velocity sampled on these rearrangements
@@ -110,4 +110,41 @@ counterexamples with fixed fractions in every disk by the
 The polynomial lower bound above applies to tracking successive
 snapshots. Estimating the least action of an arbitrary history that
 reaches the single snapshot remains open.
+
+\paragraph{The revised schedule with alternating horizontal and vertical zones.}
+Neon subsequently changed \S26.4 to keep the signed relative-velocity
+equation on its selected pairs. The new schedule changes their absolute
+positions between two macroscopic regions. The same power-law cost
+applies to a genuine flow following this version.
+
+Here $\eps=1/(24\cdot2^N)$, $J=1/(12\eps)$, and one chunk of area
+$\eps/4$ enters each tick. A chunk spends $2^{k-1}$ ticks in the
+horizontal zone at level $k$, then $2^{k-1}$ in the vertical zone at
+that level. On every horizontal stage its first coordinate belongs to
+$[7/32,13/32]$ and on every vertical stage to $[-1/24,1/24]$ on the
+circle. Use the midpoint of each tick to avoid the jump instants.
+Assume accuracy $1/2048$ in the first coordinate outside area $\delta$
+at each sampled time, and $\eps+16\delta\le1/2048$.
+
+Choose the smallest power of two $q\ge\max(1,16\delta/\eps)$ and set
+$s=q\eps\le2(\eps+16\delta)\le1/1024$. At level $k$ with $2^{k-1}=q$,
+the horizontal stage occupies ages $2q-2,\ldots,3q-3$ and the vertical
+stage ages $3q-2,\ldots,4q-3$. There is a following horizontal level
+since $s<1/192=2^{N-3}\eps$. At any tick $j\ge4q$ with $j+q<J$,
+the $q$ chunks currently in the horizontal stage will be in the
+vertical stage $q$ ticks later. The $q$ currently in the vertical
+stage will then be in the next horizontal stage. The two groups each
+have area $s/4$ and retain at least $s/8$ after both endpoint errors.
+
+Their prescribed first-coordinate displacements lie in
+$[-43/96,-17/96]$ and $[17/96,43/96]$, respectively. These arcs have
+circle distance at least $10/96$. The two endpoint errors per group
+leave a gap greater than $1/16$. For any common translation one
+retained group has displacement at distance at least $1/32$ from it.
+There are at least $cJ/q$ disjoint such blocks since $q/J=12s\le12/1024$.
+Applying the same Sobolev--Poincar\'e estimate to the first component
+and summing again gives $A\ge c\sqrt{\lambda}/\sqrt{\eps+\delta}$.
+This calculation uses the absolute motion of material groups. The
+two members of a pair can have the correct relative velocity throughout
+the abstract schedule while both incur the omitted transport cost.
 \end{document}

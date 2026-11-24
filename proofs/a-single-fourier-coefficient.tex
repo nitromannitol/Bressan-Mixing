@@ -1,0 +1,188 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[margin=.93in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\T}{\mathbb T}
+\newcommand{\dd}{\,d}
+\newcommand{\one}{\mathbf1}
+\begin{document}
+\begin{center}
+{\Large\bfseries A single Fourier coefficient of vertical displacement}\\[4pt]
+24 November 2026
+\end{center}
+
+Let $Y_t$ be a smooth flow from the identity on the unit flat torus,
+of action $A=\int_0^1\!\int_{\T^2}|D_x b|$ and with
+$\lambda\le\det DY_t\le\lambda^{-1}$. For every integer $n\ge1$ set
+\[
+ I_n(Y)=\int_{\T^2}\exp\!\big(2\pi i
+       [Y_{1,2}(x,y)-y-nx]\big)\,dx\,dy .
+\]
+The exponential makes this independent of the choice of lifts.
+
+\medskip\noindent\textbf{Theorem.}
+Bressan's original two-dimensional every-disk lower bound for the
+horizontal half-band, for every fixed compression and mixing fraction,
+is equivalent to the following uniform estimate for arbitrary such flows:
+\begin{equation}
+           |I_n(Y)|\log(2n)\le C_\lambda(1+A).                \tag{1}
+\end{equation}
+For sufficiency it is enough to prove (1) at dyadic $n$ and just when
+$|I_n(Y)|\ge1/2$. For necessity, the coefficient gives close pairs
+of mass at least $|I_n(Y)|/\pi$. For the converse, we use a mixer to
+implement one prescribed shear at a comparable scale, even when the original mixer
+has a different pattern in every disk.
+
+\section*{1. From a Fourier coefficient to the original colors}
+
+Write $g(x,y)=\exp(2\pi i[Y_{1,2}(x,y)-y])$ and $h=1/(2n)$.
+Translation by $h$ in $x$ negates its $n$th Fourier coefficient.
+Thus, for $z=(x,y)$ and $z'=z+(h,0)$,
+\[
+2|I_n(Y)|\le \int|g(z')-g(z)|\dd z
+ \le 2\pi\int d_{\T}(Y_{1,2}(z'),Y_{1,2}(z))\dd z.
+\]
+Translate the original horizontal half-band by a uniform vertical
+offset. The probability that $Y_1(z)$ lies in the translated band
+and $Y_1(z')$ outside it equals the circle distance in this last
+integral, since on the offset circle the two membership intervals both
+have length $1/2$. Some offset therefore captures oriented pairs
+of mass $m\ge |I_n(Y)|/\pi$. Prepare this translation at zero cost
+and run $Y$ backwards. These are now opposite-color pairs at
+distance exactly $h$. Their marginals are bounded by area because
+they are restrictions of $dz$ and its translate. The reverse path has
+Jacobian in $[\lambda^2,\lambda^{-2}]$ and action $A$.
+
+The \href{amplifying-short-matchings.pdf}{short-matching theorem}
+shows that the original conjecture would imply
+$m\log(1/h)\le C_{\lambda^2}(1+A)$ even when $m$ tends to zero.
+This proves (1) for $h<1/64$. The other integers satisfy it by
+$|I_n|\le1$. Conversely, a sequence violating (1) gives a full
+counterexample by the same short-matching theorem.
+
+\section*{2. Producing a specified stripe shear from any mixer}
+
+Suppose $X_t$ carries the original band to $E$ with fraction at least
+$\kappa$ of each color in every radius-$e$ disk. Denote its action
+by $B$ and its Jacobian interval by $[\lambda,\lambda^{-1}]$.
+Take a dyadic side $h\in[2e,4e)$ and fix an error $0<\tau<1/32$.
+We construct a smooth history with exactly area-preserving endpoint
+that agrees outside area $\tau$ with
+\begin{equation}
+ S_h(x,y)=\left(x,y+\tfrac12\one_{\{\lfloor x/h\rfloor
+                           \text{ odd}\}}\right)\pmod1.        \tag{2}
+\end{equation}
+Its all-time Jacobian lies in $[\lambda^2,\lambda^{-2}]$, and its cost is
+\begin{equation}
+          C(1+B)\bigl(1+\kappa^{-1}\log(2/\tau)\bigr)^2 .       \tag{3}
+\end{equation}
+The constants are independent of $h$ and of the particular $X$.
+This implements the strip-dependent half-period translation tested
+in Neon's checkpoint 15, using the project's
+\href{../advisor/sol-max/localizing-mixing-on-torus-covers.pdf}{conditional
+translations on torus covers}.
+
+\paragraph{A set of marked points in the chosen cells.}
+Use the eight-sheet cover with coordinates $(u,v)\in
+(\mathbb R/8\mathbb Z)\times\T$, base $(u\bmod1,v)$, and physical
+unit coordinates $(x,y)=(v,u/8)$. Number the sheets from $0$ to $7$.
+The permutation $H=(0\,4)(1\,5)(2\,6)(3\,7)$ acts by $u\mapsto u+4$.
+For a sheet permutation $p$ and a base set $F$, write $p^F$ for
+applying $p$ exactly above $F$. The cover construction realizes
+$H^E$ off arbitrarily small normalized area at cost $C(1+B)$,
+with area-preserving endpoint and all-time compression as in (3).
+Indeed its proof for $u\mapsto u+1$ uses a shift of length at most one,
+periodic in the base coordinate. The same shift and lifted $X$ work on
+eight sheets, with physical norm factor eight. Four repetitions give
+$H^E$. The weighted correction in that proof makes each endpoint
+preserve area also when $X$ is compressible.
+
+Tile the base in squares $Q$ of side $h$. Select the rows with
+$\lfloor v/h\rfloor$ odd. In a selected square the blue fraction $p_Q$
+lies in $[\gamma,1-\gamma]$, $\gamma=\pi\kappa/16$, by its centered
+$e$-disk. Choose a translation modulo the sides of $Q$ so that the
+fraction marked by $E\triangle P(E)$ is $d_Q=2p_Q(1-p_Q)\ge\gamma$.
+This is the mean over translations. The area depends continuously on
+the translation and its parameter torus is connected. In unselected
+cells take $P$ to be the identity. Lift $P$ identically on each sheet.
+The commutator $H^E P(H^E)^{-1}P^{-1}$ acts as $H^M$ for
+$M=E\triangle P(E)$, since $H$ is an involution. Thus the unselected
+cells contain no marks.
+
+A cyclic coordinate shift in one square is realized off arbitrarily
+small area by three rectangle half-turns. Summing $O(h^2)$ per cell
+costs $O(1)$ on the fixed cover. We may likewise translate $M$
+independently modulo the sides of each cell to form sets $M_i$.
+Each $H^{M_i}$ has cost $C(1+B)$ by conjugation. For
+$K=\lceil\gamma^{-1}\log(2/\tau)\rceil$, choose $K$ shifts in each
+selected cell so their union misses at most fraction $\tau/2$ there.
+Independent uniform shifts miss in expectation fraction
+$(1-d_Q)^K\le\tau/2$; a suitable tuple exists in each cell. Write
+$R=\bigcup_{i=1}^K M_i$.
+
+\paragraph{Implementing a union of marks.}
+Simply repeating $H^{M_i}$ would flip a point back on overlaps.
+We give the finite permutation word that makes one flip on the union.
+An unconditional permutation of the eight sheets costs $O(1)$ to any
+positive area accuracy by adjacent rectangle exchanges. It leaves
+the base point fixed in the ideal map. Conjugation therefore changes
+the sheet permutation in $H^{M_i}$ to any prescribed perfect matching
+on eight sheets, with the same mark.
+
+On four distinct sheets $a,b,c,d$ multiply the two matchings
+$(a\,c)(b\,d)$ and $(a\,d)(b\,c)$, choosing identical pairs on the
+remaining sheets. Their product is $(a\,b)(c\,d)$. This gives any
+conditional double transposition. On five distinct sheets,
+$(a\,b)(d\,e)\,(b\,c)(d\,e)=(a\,b\,c)$. We can consequently apply
+any three-cycle $p$ over $M_i$, or apply it over $M_i^c$ by the word
+$p(p^{M_i})^{-1}$.
+
+If a three-cycle is available on each of two masks $D,F$, conjugate
+the cycles to $(0\,1\,2)$ and $(2\,3\,4)$ and take their commutator.
+Outside $D\cap F$ it is the identity. On $D\cap F$ it is the
+three-cycle $(0\,3\,2)$, which can be conjugated to any chosen
+three-cycle. A balanced binary tree of these operations intersects
+the $K$ complements, padding the leaves to a power of two with
+unconditional cycles. There are $O(K^2)$ leaf operations counted
+with multiplicity because the commutator uses each of its two child words
+twice. The number of unconditional conjugations obeys the same
+bound. Complementing once more gives any three-cycle over $R$.
+Since $(a\,c\,b)(a\,c\,d)=(a\,b)(c\,d)$, four such cycles give
+$H^R$. In physical coordinates this differs from (2) only above the
+uncovered fraction of the selected cells, of normalized area at most
+$\tau/2$.
+
+All ideal operations in this word preserve area, and every smooth
+building block has exactly area-preserving endpoint. Choose the sum
+of the individual disagreement areas (counting repeated uses)
+smaller than $\tau/2$. Pullback by preceding ideal operations
+bounds the error of the composite by this sum. The intermediate
+compression bound holds throughout the concatenation because each
+completed endpoint preserves area. Time changes flat at the joins
+give a smooth velocity with the cost (3).
+
+\section*{3. Returning to the full lower bound}
+
+For (2), the exponential of the vertical displacement is $+1$ on even
+columns and $-1$ on odd ones. Its coefficient at $n=1/(2h)$ has
+magnitude $2/\pi$, by integration over one period. The endpoint $Y_1$
+constructed above therefore has $|I_n(Y)|\ge 2/\pi-2\tau>1/2$,
+since the two unit-modulus integrands agree off area $\tau$.
+Fix $\tau=1/64$. Applying (1) to $Y$, whose compression is
+$\lambda^2$, gives $\log(1/e)\le C_{\lambda,\kappa}(1+B)$
+because $h\in[2e,4e)$. For all sufficiently small $e$ this gives
+Bressan's required bound $B\ge c_{\lambda,\kappa}\log(1/e)$.
+
+The ideal target also has a logarithmic upper construction independently
+of any candidate mixer. Prepare the alternating half-area base stripes
+to any specified positive area error at cost $C(1+\log(1/h))$ using
+their perimeter $1/h$ and the
+\href{preparing-a-set-of-finite-perimeter.pdf}{finite-perimeter
+preparation theorem}. A conditional one-sheet shift on the two-sheet
+cover gives (2) up to arbitrarily small area error, with the same
+order of action. What remains is to bound the Fourier coefficient
+from above for unrestricted histories, or to reach a large coefficient
+at sublogarithmic action. The construction itself supplies neither
+conclusion.
+\end{document}
