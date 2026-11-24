@@ -1,0 +1,196 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=.94in,vmargin=.78in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Different separation times in an every-disk mixer}}
+\newcommand{\T}{\mathbb T^2}
+\newcommand{\dd}{\,d}
+\newcommand{\osc}{\operatorname{osc}}
+\begin{document}
+\begin{center}
+{\Large\bfseries Different separation times in an every-disk mixer}\\[3pt]
+24 November 2026
+\end{center}
+
+Neon's moving-ball argument bounds the oscillations in log separation
+on any common partition of time by the action. The
+\href{almost-isometries-and-pair-doublings.pdf}{initial audit} tests
+the interchange of partition selection and averaging on abstract
+monotone distance records. Here the pairs belong to an actual smooth
+flow mixing the original horizontal band in every terminal disk.
+
+\paragraph{Theorem.}
+There are fixed $\kappa,c,C>0$, radii $\varepsilon\downarrow0$,
+and smooth incompressible flows mixing at fraction $\kappa$ in every
+radius-$\varepsilon$ disk, with action at most $C\log(1/\varepsilon)$.
+At the endpoint we select a submeasure $\mu$ of
+$\dd u\dd v/(\pi\varepsilon^2)$ on opposite-color pairs with
+$d(u,v)\le\varepsilon$. It has mass at least $c$. Every selected
+blue particle started in the middle half of the original blue band
+and its partner started in the original white band. Following these
+pairs backwards, let $d_t$ denote their time-dependent distance. Put
+\[
+ V(\mathcal P)=\sum_{I\in\mathcal P}\min\{1,\osc_I\log d_t\}^2 .
+\]
+For these pairs,
+\[
+ \int\sup_{\mathcal P}V(\mathcal P)\dd\mu
+     \ge c\log(1/\varepsilon),\qquad
+ \sup_{\mathcal P}\int V(\mathcal P)\dd\mu
+     \le C\sqrt{\log(1/\varepsilon)} .                       \tag{1}
+\]
+The supremum is over finite time partitions. The example concerns
+this fixed positive mass of actual pairs. Other pairs in the same
+mixer can have different times of separation.
+
+\paragraph{Tiles, widths, and starting times.}
+Take $m=2^k$ and $N=m^2$. Use $m$ groups of time widths
+$w_j=2^{-j-3}$, $1\le j\le m$. Within each group use
+$T=2^{m+4}$ equally spaced starting times in $[1/4,1/2)$.
+Take a square grid of $D^2$ tiles of side $s=1/D$ where $D$ is
+the least power of two with $D^2\ge mT$.
+Every combination of width and starting time receives the same
+number of tiles because $mT$ and $D$ are powers of two.
+Then $\log(1/s)=O(m+\log m)$.
+
+Prepare the top half of each tile blue and its bottom half white,
+to arbitrarily small area error, from the original half-band.
+The target has perimeter $O(1/s)$. The
+\href{preparing-a-set-of-finite-perimeter.pdf}{finite-perimeter
+preparation} costs $C(1+\log(1/s))$. We allow an additional
+color-preserving initial operation below to track the original
+positions of the blue labels.
+
+\paragraph{The motion and the tested pairs.}
+In the central square of each tile, of side $a=s/4$, use $N$ copies
+of the \href{mixing-in-a-row-of-squares.pdf}{smooth local Baker
+motion}. Its support is in the full tile. On the core, the ideal map
+stretches horizontally by two, contracts vertically by two, and
+translates the two branches into the bottom and top halves of the
+core. Its smooth implementation consists of one linear strain in a
+cutoff plateau followed by two translations on plateaus. Apart from
+collars of arbitrarily small area, the whole history of each
+step follows these formulas. Each step costs at most $Cs^2$
+independently of collar width. Repeating it gives horizontal image
+bands of height $b=a2^{-N}$, each split into its white bottom and
+blue top halves. Put $\varepsilon=2b$. Run the $N$ steps of a tile
+within its assigned time window of width $w_j$, using equal time
+for each step and a fixed smooth reparametrization of its three
+phases. Take this as the middle portion of the full history.
+
+In each image band take $u$ at height between $0.57b$ and $0.63b$
+above its bottom and horizontally in the middle half of the core.
+Take partners $v$ with $|v_1-u_1|\le b/64$ and
+$0.23b\le u_2-v_2\le0.26b$. The two points are in the same image
+band and have opposite colors. Use the stated product density.
+This gives a mass between constant multiples of $s^2$ in every
+tile and both marginals bounded by area. Remove pairs for which
+either point meets a smoothing exception on its ideal history or
+a coarse color error. Each ideal intermediate map preserves area
+on its branches. The union bound and marginal caps allow all losses
+to be made arbitrarily small. Positive mass remains uniformly in $N$.
+
+In reverse time the two points in a common image band have the
+same sequence of inverse branches throughout the $N$ steps.
+Both translations in a stage leave their difference vector
+unchanged. In the inverse linear strain its horizontal component
+contracts and its vertical component expands. Its length grows
+monotonically because the vertical component is initially larger
+in magnitude. During this window $\log d_t$ has speed at most
+$C N/w_j$. Outside it the pair rests during the middle portion.
+At the end of the reverse window its vertical gap is at least
+$0.23a$. This calculation takes place in a single spatial chart.
+
+\paragraph{Mixing every disk while protecting the selected pairs.}
+The final suffix leaves the entire central core of each tile fixed.
+Divide the rest of the tile into $s/8$ squares. Their edge-adjacency
+graph is the connected $8$-by-$8$ grid with the central two-by-two
+block removed. The true blue fraction on this remainder is as close
+to $1/2$ as desired, since the prepared tile and the final core
+each have that fraction up to arbitrarily small error.
+
+On any adjacent pair of squares take a cyclic shift along the long
+coordinate of their union that makes the two blue masses equal.
+Such a shift exists by continuity and averaging over one period.
+Sweep through all graph edges in a fixed order several times.
+For the ideal shifts the two coordinates in the fraction vector on
+each edge are replaced by their average. Complete sweeps converge
+to the constant mean. They preserve the mean and each averaging is
+an orthogonal projection. A full sweep strictly decreases the norm
+of every nonzero mean-zero vector, since equality would require
+equality across every edge. Compactness of the unit sphere gives
+uniform contraction in this fixed graph. A fixed number of sweeps
+therefore puts all fractions in $[1/3,2/3]$.
+
+Within each remaining square, split the blue mass equally among its
+four children by a cyclic horizontal shift and two cyclic vertical
+shifts in the two columns. Repeat to side $b$. The shifts are
+products of a bounded number of rectangle half-turns, realizable
+smoothly with arbitrarily small disagreement and cost at most $C$
+times the parent area. The ideal shifts are chosen for the actual
+colors before the suffix. For the resulting finite list the sum
+of smoothing errors can be arbitrarily small, since all endpoints
+preserve area. The suffix inside each tile stays outside the core
+and costs at most $Cs^2(1+N)$. In the core every $b$-cell of
+the common grid has equal ideal color fractions. Choose all
+construction errors with sum below $b^2/100$ (and smaller if
+needed for a prescribed retained pair mass). Every $b$-cell of
+the torus now has at least $b^2/4$ of each true color. Every
+radius-$2b$ disk contains the cell of its center. Thus
+$\kappa=1/(32\pi)$ suffices, and the total action is at most
+$C(N+\log(1/s))$.
+
+To secure the original heights, prepend to the preparation a cyclic
+vertical shift inside the initial blue band, leaving white fixed.
+Uniformly choosing this shift places the original blue label of
+each retained pair in the middle half of the band with probability
+$1/2$. Choose a shift attaining at least this mean. Three
+rectangle half-turns within the blue band implement it up to
+arbitrarily small area error at cost $O(1)$. The smooth
+implementation preserves that band exactly. Discard the affected
+pairs and those whose blue label misses the middle half. Positive
+mass remains and every original separation is at least $1/8$.
+The terminal gaps are below $\varepsilon$. The successive first
+times at which a pair attains distances $\varepsilon,\mathrm e
+\varepsilon,\mathrm e^2\varepsilon,\ldots$ now give the first
+inequality of (1).
+
+\paragraph{Any one partition.}
+For an observation interval of length $h$ during the middle
+portion, the fraction of the starting-time mesh meeting a width-$w$
+window is at most $C(h+w)$ because the mesh spacing is below the
+smallest width. Only these tiles contribute, and each has pair mass
+bounded by $Cs^2$. On them the clipped square is at most
+$\min(1,CNh/w)^2$. For $h\le w/N$, for $w/N<h\le w$, and for
+$h>w$ this gives, in each width group after normalizing by its
+tile area, the same bound
+\[
+ C h\left[1+N\min\left(\frac{Nh}{w},\frac{w}{Nh}\right)\right].
+\]
+The sum of the minima over geometric widths is bounded by a
+numerical constant. Averaging the $m$ groups and summing $h$
+over the partition gives $C(1+N/m)$. Restricting the pair measure
+to the retained set only decreases these upper bounds.
+
+During the coarse preparation and initial shift, the
+\href{almost-isometries-and-pair-doublings.pdf}{common-partition
+inequality} gives $C(1+\log(1/s))$ for the integrated squared
+oscillations, since the pair marginals remain bounded by area.
+The final suffix fixes every selected pair. Splitting intervals at
+the two joins costs at most a factor three in the upper estimate
+by Cauchy--Schwarz. Smooth time changes at the joins preserve the
+supremum over partitions. The total for any one partition is at
+most $C(1+m+N/m)\le C'\sqrt N$. This proves (1), since
+$\log(1/\varepsilon)=N\log2+O(\sqrt N)$.
+
+On the middle portion one can instead observe each tile on its own
+schedule. Apply the common-partition inequality to the velocity in
+each tile extended by zero, with that tile's pairs. The supports
+are disjoint, so the strain costs add only once. This recovers an
+order-$N$ lower bound for this particular history, because the
+inverse strain of each step increases each retained pair distance
+by a uniform factor above one. Allowing observation times to
+depend on the location while paying for each part of the gradient
+only a bounded number of times in a general flow remains open.
+\end{document}
