@@ -1,0 +1,179 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=0.9in,vmargin=0.74in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={An obstruction to frequency-additive two-point corrections},pdfauthor={Bressan Mixing Project}}
+\newcommand{\T}{\mathbb T^2}
+\begin{document}
+\begin{center}
+{\Large\bfseries An obstruction to frequency-additive\\ two-point corrections}\\[2pt]
+Bressan Mixing Project\\
+24 November 2026
+\end{center}
+
+We verify Carbon's Theorem 15.4 from the
+\href{../advisor/carbon-high/frequency-additive-checkpoint.md}
+{updated checkpoint}. It concerns corrections for the
+Gaussian variance under vertical shears, with a bound
+uniform over bounded scalar inputs.
+
+\paragraph{Statement.}
+For \(\varepsilon>0\) let
+\(Q_\varepsilon(f)=\tfrac12\iint J_\varepsilon(x-y)
+|f(x)-f(y)|^2\,dx\,dy\), where \(J_\varepsilon\) is the
+integral of the periodic Gaussians at widths \(r\in[4\varepsilon,1/4]\)
+with measure \(dr/r\).
+For the Fourier coefficients \(f_n(x_1)\) in the second
+coordinate, consider a correction of the form
+\[
+ U_\varepsilon(f)=\sum_{n\ne0}
+ \iint\Psi_{\varepsilon,n}\bigl(x_1-y_1,
+       f_n(x_1)\overline{f_n(y_1)}\bigr)\,dx_1dy_1 .
+\]
+The functions \(\Psi\) may depend on both real and imaginary
+parts. They vanish at zero product and are continuous in
+the product for almost every lag, with an integrable bound
+on compact lag sets away from zero, uniformly over the unit
+product disk for each fixed \(\varepsilon,n\).
+Assume the displayed integrals defining \(U_\varepsilon\)
+exist as ordinary Lebesgue integrals for bounded inputs.
+There are no constants \(C_*,C_2\) independent of \(\varepsilon\)
+such that \(|U_\varepsilon(f)|\le C_2\) for \(|f|\le1\)
+and all vertical shear increments of \(Q_\varepsilon+U_\varepsilon\)
+are at most \(C_*\) times the profile variation.
+
+\paragraph{Phase tests at separated lags.}
+Fix a large integer \(M\), to be chosen using \(C_2\), and set
+\[
+ J=\lfloor\log_2(1/(64\varepsilon))\rfloor-M .
+\]
+Use \(3\le j\le J\), \(3\le m\le M\), and write \(r=j+m\),
+\(n_j=2^j\), \(a_r=2^{-r-2}\).
+For both types \(A,B\), the left strip is
+\(I^-_r=[-3a_r/2,-a_r/2]\).
+Take the right strip \(I^+_{r,A}=[a_r/2,3a_r/2]\) or
+\(I^+_{r,B}=[a_r/2,5a_r/2]\).
+At fixed \(m\), split the values of \(j\) into the
+residue classes of \(r\) modulo two for type \(A\) and
+modulo three for type \(B\). Within each class the
+strips are disjoint. For each class make an input \(f_\alpha\)
+by putting \(\cos(2\pi n_j x_2+\alpha)\) on the right strip
+and \(\cos(2\pi n_j x_2)\) on the left, and zero elsewhere.
+This gives \(|f_\alpha|\le1\).
+Use a fixed smooth shear profile with values
+\(-1/2\) on the right and \(1/2\) on the left of the strips,
+with variation at most three. It can transition inside the
+central gap and outside the strips. A shear of time \(\tau\)
+changes the phase difference of the two strips of
+frequency \(n_j\) from \(\alpha\) to \(\alpha-2\pi n_j\tau\).
+
+Distinct \(j\) use distinct frequency pairs \(\pm n_j\).
+Within each frequency the two same-side terms stay fixed,
+and the terms with one endpoint outside its support have
+zero product. Write \(K_{\varepsilon,n}(h)\) for the \(n\)-th
+partial Fourier coefficient of \(J_\varepsilon\).
+For \(h=x_1-y_1>0\) on a right-left strip pair, the
+phase-dependent energy and correction together are the
+integral of
+\[
+ -K_{\varepsilon,n_j}(h)\cos\alpha+\Phi_{n_j}(h,\alpha).
+\]
+Here \(\Phi_n(h,\alpha)\) sums the four kernel terms
+with ordered lags \(\pm h\), modes \(\pm n\), and the
+corresponding products \(e^{\pm i\alpha}/4\).
+The coefficient of \(-\cos\alpha\) in the energy comes
+from the two orders and the two Fourier signs.
+Let \(F_j(\alpha)\) denote this integral on the two strips.
+It is continuous in \(\alpha\) by the away-from-zero
+integrability assumption.
+
+At any fixed phase, the hypothesized one-shear bound and
+its application to the inverse shear give
+\[
+ \left|\sum_j [F_j(\alpha-2\pi n_j\tau)-F_j(\alpha)]\right|
+ \le 3C_*|\tau|
+\]
+for the finitely many \(j\) in the class.
+Integrate in \(\alpha\) over \([\pi,2\pi]\), divide by
+\(\tau>0\), and let \(\tau\downarrow0\).
+The difference of the phase integrals consists of the
+two short intervals at the endpoints. Continuity gives
+\[
+ \left|\sum_j 2\pi n_j [F_j(\pi)-F_j(0)]\right|\le 3\pi C_*.
+\]
+In this expression the lag integrand is
+\(2K_{\varepsilon,n_j}(h)+D_{n_j}(h)\), where
+\(D_n(h)=\Phi_n(h,\pi)-\Phi_n(h,0)\).
+
+\paragraph{Lag weights and cancellation.}
+For a strip pair of scale \(a=a_r\), the pushforward
+density of \(x_1-y_1\) for type \(A\) rises linearly
+from zero to \(a\) on \([a,2a]\) and falls to zero on
+\([2a,3a]\). Type \(B\) has the same rise, is constant
+\(a\) up to \(3a\), and falls to zero at \(4a\).
+Their mean \(T_r\) has mass \(3a_r^2/2\).
+For \(0\le h\le1/2\), put \(q_L(h)=\tfrac12\min(1,Lh)\).
+The slopes on the four intervals give
+\[
+ T_r=-2a_r q_{2^{r+2}}+6a_r q_{2^{r+1}}-4a_r q_{2^r}.
+\]
+Sum the phase bound over all residue classes, using
+equal weights on the two types, to obtain an absolute
+bound \(CC_*\) at each \(m\). Then weight by \(2^m\) and
+sum over \(3\le m\le M\). This bounds
+\[
+ \left|\sum_{j=3}^J\sum_{m=3}^M
+     2^m 2\pi n_j
+     \int_0^{1/2}T_{j+m}(h)
+                  [2K_{\varepsilon,n_j}(h)+D_{n_j}(h)]\,dh\right|
+ \le C C_* 2^M .
+\]
+
+The boundedness of \(U_\varepsilon\) controls each
+\(\int_0^{1/2}q_L(h)D_n(h)\,dh\) by \(2C_2\).
+To see this, compare \(\cos(2\pi n x_2)\) with the same
+cosine multiplied by independent random signs on the
+\(L\) equal intervals in the first coordinate.
+Products change from \(1/4\) to \(-1/4\) exactly when the
+two signs are opposite. For lag \(h\in[0,1/2]\), the
+fraction of base points lying in different grid intervals
+is \(\min(1,Lh)\), and independently chosen signs are
+opposite with probability \(1/2\).
+Summing over positive and negative lags gives exactly
+the stated integral against \(D_n\).
+The average over sign patterns is finite, so all exchanges
+of the correction integrals use ordinary integrals.
+
+For each fixed \(j\), use \(2^m a_{j+m}=1/(4n_j)\).
+The weighted lag functions telescope to
+\[
+ \sum_{m=3}^M 2^m 2\pi n_j T_{j+m}
+  =\pi\big[-2q_{2^{j+3}}+q_{2^{j+4}}
+           +2q_{2^{j+M+1}}-q_{2^{j+M+2}}\big].
+\]
+Thus their pairing with \(D_{n_j}\) has magnitude
+at most \(12\pi C_2\), independently of \(j,M,\varepsilon\).
+
+\paragraph{Positive contribution of the energy.}
+On the support of \(T_{j+m}\), the lag satisfies
+\(a_{j+m}\le h\le4a_{j+m}\), with \(a_{j+m}\ge16\varepsilon\)
+and \(n_jh\le1/8\).
+The principal Gaussian term in \(K_{\varepsilon,n_j}(h)\),
+integrated over widths between \(h\) and \(2h\), gives
+\(K_{\varepsilon,n_j}(h)\ge c/h\).
+Other periodic terms are nonnegative. Since \(T_r\) has
+mass \(3a_r^2/2\) and \(2^m n_j a_{j+m}=1/4\), each
+\((j,m)\) contributes at least an absolute positive
+constant to the weighted energy sum.
+Choose \(M\) so that the sum of these constants for
+\(3\le m\le M\) exceeds \(12\pi C_2+1\).
+The full signed sum in the preceding bound is then at
+least \(J-2\). This contradicts the bound \(C C_*2^M\)
+as \(\varepsilon\downarrow0\) with \(M\) fixed.
+
+The obstruction covers translation-invariant two-point
+corrections additive over the specified transverse modes.
+A correction using additional spatial or frequency
+information lies outside this calculation.
+\end{document}
