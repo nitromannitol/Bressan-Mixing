@@ -127,4 +127,118 @@ variance error at most \(C\int\min(1,D_F/r)\).
 Integration in \(dr/r\) from \(4\varepsilon\) to \(1/4\)
 bounds the total error by \(C\|D_F\|_1/\varepsilon\).
 This is uniform over all initial binary colors.
+
+\section*{Uniform symmetric bound at zero cutoff}
+
+The same staggered family has an unregularized two-endpoint
+potential of integral \(O(N\delta)\).
+The estimate uses the explicit passage through a disk for
+most labels and the moving-frame derivative formula for the
+remaining labels.
+
+Work in the enlarged strips \(|Y|\le3\delta\), which remain
+disjoint. Let \(s\) be the horizontal offset from the initial
+center, represented in \([-1/2,1/2)\).
+Set \(P_0=\{|s|\le5\delta\}\) in these strips, and
+\[
+ B=\{|Y|\le2\delta^{3/2}\}\ \cup\
+        \{d_{\mathbb T}(s,L)\le C_1\sqrt\delta\}
+\]
+there, with a fixed large \(C_1\).
+Here \(P_0\) includes the initially supported labels.
+The set \(B\) includes, apart from those initial labels,
+the incoming labels whose passage can be unfinished at time
+one. Indeed when \(|Y|\ge\delta^{3/2}\) the scaled dwell-time
+estimate above bounds the physical traversal time by
+\(8\sqrt\delta/L\).
+For \(|Y|\ge\delta^{3/2}\), a label with
+\(4\delta\le s\le L-(C_1-1)\sqrt\delta\) enters the moving
+horizontal interval \([-2,2]\) at time \((s-2\delta)/L\).
+It completes the passage by time one since \(C_1>9\).
+Labels with \(s\le-4\delta\) or \(s\ge L+(C_1-1)\sqrt\delta\)
+lie outside the entire swept support and remain fixed.
+
+For a complete passage, write \(\sigma=Y/\delta\) and use
+the dimensionless function
+\[
+ P(v,w_2)=w_2(1-\chi_*(v^2+w_2^2)).
+\]
+On the outer branch of the level \(P=\sigma\ne0\), the
+vertical coordinate \(w_2=w_2(v,\sigma)\) is uniquely defined
+with the sign of \(\sigma\). The speed in the horizontal
+direction has magnitude \(P_2\ge|\sigma|/2\) for
+\(0<|\sigma|<2\).
+For \(|\sigma|\ge2\), \(w_2=\sigma\) and \(P_2=1\).
+The time of passage is the integral of \(1/P_2\)
+from \(-2\) to 2 in the moving horizontal coordinate.
+In lab coordinates the endpoint therefore acts by
+\(F(x)=x+q(Y)e_1\), where
+\[
+ q(Y)=\delta\int_{-2}^2
+       \bigl(P_2(v,w_2(v,\sigma))^{-1}-1\bigr)\,dv .
+\]
+This shear is independent of the incoming horizontal offset.
+It has \(q(Y)=0\) for \(|Y|\ge2\delta\).
+Differentiate the implicit relation \(P=\sigma\) in \(\sigma\).
+The derivative of \(q\) in \(Y\) is the integral of
+\(-P_{22}/P_2^3\). In particular
+\(|q'(Y)|\le C(\delta/|Y|)^3\) for \(0<|Y|<2\delta\).
+
+For any label in the enlarged strips outside the initial
+support and off \(\{Y=0\}\), its moving-frame speed throughout the
+trajectory is bounded below by \(cL\min(1,|Y|/\delta)\).
+In the support this is the consequence of \(g\) conservation
+already used above. Outside the support the moving-frame
+speed is \(L\). The steady moving-frame estimate in the
+\href{material-leaves-and-steady-speed.pdf}{steady-flow proof},
+with \(\|Dw\|_\infty\le CL/\delta\) in physical coordinates,
+therefore gives
+\[
+ \log^+ |DF(x)|_{\rm op}
+   \le C\bigl(1+\log(1/\delta)+\log^+(\delta/|Y|)\bigr).
+\]
+The global log Lipschitz constant is at most \(C/\delta\)
+by the variational equation.
+
+Define a weight on the enlarged strips by
+\[
+ \phi(x)=C\bigl(1+\log^+(\delta/|Y|)\bigr)
+       + C\log(1/\delta){\bf1}_{B}(x)
+       + (C/\delta){\bf1}_{P_0}(x).
+\]
+On the center lines use the global log Lipschitz bound.
+Outside the strips set \(\phi=0\).
+If one endpoint is in \(P_0\) or on a center line the
+global bound suffices. For \(d(x,y)\ge\delta/8\) use
+\(d(Fx,Fy)\le d(x,y)+D_F(x)+D_F(y)\). The displacement
+bound for initially outside labels supplies the two logarithmic
+weights. For \(d(x,y)<\delta/8\), if either endpoint moves,
+both are in the same enlarged strip.
+Put \(Y_*=\min(|Y_x|,|Y_y|)\).
+If \(d(x,y)\ge Y_*/8\), the displacement estimate again
+suffices, since \(D_F(x)+D_F(y)\le C\delta^2/Y_*\).
+Otherwise the entire shortest chord has vertical offsets of
+one sign bounded below by \(7Y_*/8\).
+
+For such a short chord and neither endpoint in \(P_0\),
+the whole segment stays outside the initially supported disk.
+If an endpoint is in \(B\), use the moving-frame derivative
+bound along the chord. The \(\log(1/\delta)\) in that bound is
+paid by the weight of that endpoint. If both are outside \(B\),
+the chord stays away from the initial and final windows and
+has \(|Y|>\delta^{3/2}\) throughout.
+Its horizontal offsets remain in one of the complete-passage
+or fixed intervals above, allowing for the periodic seam in
+the fixed region. Use the derivative bound for \(q\) in the
+complete-passage interval and the identity in the fixed region.
+These cases prove
+\(\log^+(d(Fx,Fy)/d(x,y))\le\phi(x)+\phi(y)\).
+
+The logarithm in the baseline weight has integral \(O(N\delta)\).
+The initial windows have area \(O(N\delta^2)\), and the
+remaining exceptional windows and thin center bands have area
+\(O(N\delta^{3/2})\). Thus
+\(\|\phi\|_1\le C N\delta\), uniformly in \(m\).
+This controls all area-bounded pair measures at zero cutoff
+for the staggered family.
 \end{document}
