@@ -121,4 +121,89 @@ truncated distance factor is \(1/R\)-Lipschitz. Thus all the
 approximations above can be used at a fixed observation scale,
 with a loss containing \(R^{-1}\). They do not resolve the
 uniform estimate over arbitrarily small output radii.
+
+\paragraph{Pair cost of the two-shear ordering error.}
+Neon's discrete test compares the true endpoint \(F\) to
+the endpoint \(\widetilde F\) obtained by grouping horizontal
+and vertical stages. The following smooth two-stage example
+gives the exact cost order for its residual. For a map \(C\),
+write \(\mathcal L_\varepsilon(C)\) for the supremum of
+\[
+ \iint \left[\log\frac{d(Cz,Cw)+\varepsilon}
+                          {d(z,w)+\varepsilon}\right]_+\,d\mu(z,w)
+\]
+over positive pair measures whose two marginals are bounded
+by area.
+
+Fix small \(s>0\). Take a smooth anti-periodic profile
+\(f_s(y+1/2)=-f_s(y)\), equal to \(s\) on
+\([s/16,1/2-s/16]\) and to \(-s\) on the opposite interval.
+Use smooth monotone transitions of width \(s/8\) at the two
+cuts, obtained by scaling a fixed profile.
+Both \(f_s\) and the equal profile \(g_s\) have integral zero,
+variation \(4s\), and uniformly bounded derivative.
+Let \(H(x,y)=(x+f_s(y),y)\) and \(V(x,y)=(x,y+g_s(x))\).
+The true endpoint \(F=H\circ V\) has action \(A=8s\),
+using disjoint smooth time pulses. The grouped endpoint is
+\(\widetilde F=V\circ H\). Thus \(C=F\circ\widetilde F^{-1}
+=H\circ V\circ H^{-1}\circ V^{-1}\).
+
+On \(x\in[1/8,3/8]\), both evaluations of the vertical
+profile equal \(s\), since every intermediate horizontal
+shift is at most \(s\). There the residual is
+\[
+ C(x,y)=(x+f_s(y)-f_s(y-s),y).
+\]
+For \(y\in[s/4,s/2]\) the horizontal shift is \(2s\).
+For its partner at ordinate \(y+s\) the shift vanishes.
+Pair these points with the same abscissa, using area on
+the first rectangle and its vertical translate on the second.
+This gives an admissible measure of mass \(s/16\) with
+initial distance \(s\) and final distance \(\sqrt5\,s\).
+Its pair cost is
+\[
+ \frac{s}{16}\log\frac{\sqrt5\,s+\varepsilon}{s+\varepsilon}
+ \ge c\frac{s^2}{s+\varepsilon}.
+\]
+
+The residual fixes every point farther than \(2s\) from
+both the horizontal and vertical cuts. Each profile is
+constant along the relevant coordinate samples there, and
+the shifts cancel. Hence the support of the displacement
+has area \(O(s)\), and the four factors move any label by
+at most \(4s\). Its integrated displacement is at most
+\(Cs^2\), with a matching lower bound on the first rectangle.
+The Lipschitz constant of the residual is uniformly bounded
+by the derivative bounds of its four factors. A pair with
+positive expansion has a moved endpoint, so its total mass
+under any admissible measure is at most \(Cs\). This bounds
+\(\mathcal L_\varepsilon(C)\) by \(Cs\). The distance triangle
+inequality also gives \(\mathcal L_\varepsilon(C)\le Cs^2/\varepsilon\)
+for \(\varepsilon>0\), by charging the displacements of the two
+endpoints. Combining both estimates proves
+\[
+ \int d(Fz,\widetilde Fz)\,dz\asymp A^2,
+ \qquad
+ \mathcal L_\varepsilon(F\circ\widetilde F^{-1})
+                  \asymp\frac{A^2}{A+\varepsilon}.
+\]
+The first integral equals the mean residual displacement
+by area preservation. At cutoff comparable to \(A\), the
+ordering error spends linear action in the pair observable.
+This excludes a uniform quadratic pair-cost bound for the
+grouping residual.
+
+The same mechanism occurs in Neon's grid test with four
+alternating half-strip shifts of one grid unit \(s=1/n\)
+and even \(n\). There \(F=VHVH\), \(\widetilde F=V^2H^2\),
+and the residual is \(V(HVH^{-1}V^{-1})V^{-1}\).
+The step profiles are \(s\) on \([0,1/2)\) and zero elsewhere.
+In the columns with abscissa in \([1/8,3/8]\), the residual
+moves row \(y=s\) horizontally by \(s\) and fixes row \(y=2s\).
+A permutation that exchanges these two rows in the indicated
+columns and fixes the other cells is a feasible assignment.
+At grid cutoff \(s\) it gives cost at least \(cs\).
+Since the action of the four moves is \(8s\), the ratio
+of assignment cost to squared action grows at least linearly
+in \(n\).
 \end{document}
