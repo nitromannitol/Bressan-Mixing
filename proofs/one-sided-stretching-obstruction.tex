@@ -78,4 +78,93 @@ This lets the charge fall on the moving endpoint of the pair.
 Carbon's numerical search through alternating shears samples the
 one-sided supremum in a restricted flow class. The general
 two-endpoint unit-action estimate remains open.
+
+\section*{A two-endpoint estimate with no distance cutoff}
+
+Carbon's moving-disk test also admits a symmetric bound before
+regularizing the distance. The translation core becomes an
+entire disk of equilibria in the moving frame. We choose the
+profile near its border and use its steady stream function.
+
+Use the same \(N,\delta,D\) and choose the radial cutoff
+\(\chi\) so that \(1-\chi(s)\) is nondecreasing, is zero
+for \(s\le1/2\), and is one for \(s\ge1\). On \(1/2<s<1\)
+require
+\[
+ 1-\chi(s)\ \ge\
+       \tfrac12\exp\!\bigl(-1/\sqrt{s-1/2}\bigr).
+\]
+For example, with \(a(t)=\exp(-1/\sqrt t)\) for \(t>0\) and
+\(a=0\) for \(t\le0\), use \(a(s-1/2)/(a(s-1/2)+a(1-s))\)
+for \(1-\chi(s)\). This is smooth, and all previous estimates
+on the velocity and its action apply with the chosen fixed profile.
+
+In coordinates translated by \(Dt\,e_1\), the flow has a
+steady velocity \(w\). In the strip around row \(j/N\), set
+\(Y=x_2-j/N\). A stream function for \(w\) is
+\[
+ S(x)=D Y u(x),\qquad
+ u(x)=
+ \begin{cases}
+  1-\chi(|x-p_{ij}(0)|/\delta), & x\text{ in a support disk},\\
+  1, & x\text{ outside all support disks}.
+ \end{cases}
+\]
+The strip is invariant, since along its two edges
+\(w=-D e_1\). On the core disks \(w=0\), so in the original
+frame \(F\) is a translation there. At a label in the strip
+with \(S(x)\ne0\), the trajectory has the same nonzero \(S\).
+The longitudinal component has magnitude
+\(D(u+Y\partial_2u)\ge Du\ge |S(x)|/\delta\).
+Here \(Y\partial_2u\ge0\) follows from the monotone radial profile.
+Also \(|w|\le CD\) and \(\|Dw\|_\infty\le CD/\delta\).
+
+The steady moving-frame identity in the
+\href{material-leaves-and-steady-speed.pdf}{steady-flow proof}
+uses only the minimum and maximum speeds along the trajectory
+where it is applied. It gives
+\[
+ |DF(x)|_{\rm op}\le
+ C(1+D/\delta)\left(\frac{D\delta}{|S(x)|}\right)^2
+\]
+on these nonzero levels. Let \(Z\) be the union of the strip
+edges, their horizontal center lines, and the circles bounding
+the inner disks. Put \(q(x)=\min(\delta,d(x,Z))\).
+Outside the core disks, at points in the strips off \(Z\),
+we have \(|Y|\ge q(x)\), and any positive distance from the
+core circle is at least \(q(x)\). The cutoff lower bound
+then gives
+\[
+ \log^+|DF(x)|_{\rm op}
+ \le C\left[1+\log(1/\delta)+\sqrt{\delta/q(x)}\right].
+\]
+In the interiors of the core disks the derivative is the identity,
+so the same upper bound holds there.
+
+For \(x\in H\setminus Z\), use the right side with a sufficiently
+large constant as a weight \(\phi(x)\). If \(d(x,y)\le q(x)/2\),
+the shortest segment stays in the same strip and its distance
+to \(Z\) is at least \(q(x)/2\).
+Integrating the derivative estimate on that segment bounds
+\(\log^+(d(Fx,Fy)/d(x,y))\) by \(\phi(x)\).
+If \(d(x,y)>q(x)/2\), use the diameter of the torus for the
+numerator. This also is bounded after taking the logarithm
+by \(\phi(x)\). On \(H\cap Z\) set the weight to the global
+log Lipschitz constant, which is finite for each fixed flow.
+Set it to zero outside \(H\), where \(F\) is the identity.
+These choices give
+\[
+ \log^+\frac{d(Fx,Fy)}{d(x,y)}\le\phi(x)+\phi(y)
+ \qquad(x\ne y).
+\]
+
+For \(0<t<\delta\), the area in \(H\) within \(t\) of \(Z\)
+is at most \(C(N+N^2\delta)t\le C'Nt\).
+This follows by summing the neighborhoods of the horizontal
+lines and the small circles. Layer cake therefore gives
+\(\int_H\sqrt{\delta/q}\le C N\delta\).
+Consequently \(\|\phi\|_1\le C N\delta(1+\log(1/\delta))\),
+which is of order at most \(N^{-2}\log N\) for the chosen disks.
+Thus even the unregularized symmetric pair integral tends to
+zero on this family for all plans with area-bounded marginals.
 \end{document}
