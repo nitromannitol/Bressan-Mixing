@@ -1,0 +1,124 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=0.9in,vmargin=0.76in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Approximating the flow by its time-integrated velocity},pdfauthor={Bressan Mixing Project}}
+\newcommand{\T}{\mathbb T^2}
+\begin{document}
+\begin{center}
+{\Large\bfseries Approximating the flow by its time-integrated velocity}\\[2pt]
+Bressan Mixing Project\\
+24 November 2026
+\end{center}
+
+We verify Theorem H of
+\href{../advisor/neon-xhigh/fourth-checkpoint.md}{Neon XHigh's
+fourth checkpoint}. The general estimate also holds under
+bounded compression. Smooth periodic sine shears give the
+sharpness example for the shear exponent.
+
+\paragraph{Proposition.}
+Let \(b(t,x)\) be a smooth velocity of spatial mean zero on the
+unit torus, with flow \(X_t\) and \(A=\int_0^1\|Db_t\|_1\,dt\le1\).
+Suppose \(\lambda\le\det DX_t\le1/\lambda\) for every time.
+Define the map
+\[
+ E(x)=x+\int_0^1 b_t(x)\,dt\pmod{\mathbb Z^2}.
+\]
+Then \(\int_\T d(X_1(x),E(x))\,dx\le C_\lambda A^{3/2}\).
+If the field is horizontal or vertical shear at each time,
+its two time-integrated profiles \(f_*,g_*\) define
+\[
+ H(x,y)=(x+f_*(y),y),\qquad V(x,y)=(x,y+g_*(x)).
+\]
+In this case the errors to \(E\) and \(V\circ H\) are at most
+\(A^2/8\) and \(A^2/4\), respectively. These estimates are
+independent of the number of switches. Both exponents are
+attained up to constants by smooth incompressible examples.
+
+\paragraph{The estimate under bounded compression.}
+Use the lift of the trajectory displacement and write
+\(a_t=\|Db_t\|_1\). Then the endpoint error is at most
+\[
+ \int_0^1\int_\T |b_t(X_t(x))-b_t(x)|\,dx\,dt .
+\]
+Let \(b_t^\rho\) be its convolution at spatial radius
+\(\rho\le1/4\) with a smooth nonnegative unit-mass kernel.
+The translation inequality gives
+\(\|b_t-b_t^\rho\|_1\le \rho a_t\), taking a kernel supported
+within radius \(\rho\). Changing variables along the flow
+gives combined error at most \((1+\lambda^{-1})\rho a_t\)
+when replacing both copies by \(b_t^\rho\).
+For the difference of the mollified copies, first differentiate
+the fixed spatial function \(b_t^\rho(X_s(x))\) with respect
+to \(s\) for \(0\le s\le t\). Then change variables by \(X_s\).
+The result is
+\[
+ \int_\T |b_t^\rho(X_t(x))-b_t^\rho(x)|\,dx
+ \le\lambda^{-1}\|Db_t^\rho\|_2\int_0^t\|b_s\|_2\,ds
+ \le\frac{C}{\lambda\rho}a_t\int_0^t a_s\,ds.
+\]
+The last step uses planar Sobolev--Poincaré for \(b_s\) and
+the \(L^2\) norm \(O(\rho^{-1})\) of the convolution kernel.
+Integration in time gives \(C_\lambda(\rho A+A^2/\rho)\).
+For \(A>0\) take \(\rho=\sqrt{A}/4\). At \(A=0\) the zero-mean
+field is zero.
+
+To see sharpness, use a stationary vortex supported in a disk
+of radius \(\ell\), with angular speed one on the inner half
+and a fixed rescaled smooth cutoff. It has zero spatial mean
+and action comparable to \(\ell^2\). In the inner disk the
+true trajectory rotates by one radian, while \(E\) adds the
+initial tangent velocity. At radius \(r\) their distance is
+\(|e^{i}-1-i|r\). For small \(\ell\) these distances are
+within one Euclidean lift. Their integral is at least
+\(c\ell^3\), of order \(A^{3/2}\).
+
+\paragraph{The improved estimate for alternating shears.}
+Write \(b_t(x,y)=(f_t(y),g_t(x))\), where one profile is zero
+at every time, and \(A_H=\int_0^1\|f_t'\|_1\,dt\),
+\(A_V=\int_0^1\|g_t'\|_1\,dt\). The profiles have mean zero
+and \(A_H+A_V=A\). Since the variation of a periodic function
+bounds twice its oscillation, \(\|f_t\|_1\le\|f_t'\|_1/2\),
+and the same holds for \(g_t\).
+For the horizontal component, the difference along a path
+is bounded in integral by
+\[
+ \int_\T |f_t(X_{t,2}(x))-f_t(x_2)|\,dx
+ \le \int_0^t\int_\T|f'_t(z_2)|\,|g_s(z_1)|\,dz\,ds
+ = \|f'_t\|_1\int_0^t\|g_s\|_1\,ds .
+\]
+This uses area preservation and the two independent coordinates
+in the spatial integral. Add the analogous vertical estimate
+and integrate in \(t\). The two time orderings sum to give
+a bound of \(A_HA_V/2\le A^2/8\) for the error to \(E\).
+The difference of \(V\circ H\) and \(E\) is bounded in integral
+by \(\|g_*'\|_1\|f_*\|_1\), by the circle translation inequality.
+This is also at most \(A_HA_V/2\), proving the second bound.
+
+For sharpness, take \(f_*(y)=a\sin(2\pi y)\) and
+\(g_*(x)=a\sin(2\pi x)\) with \(a>0\) small. Apply the vertical
+shear first and then the horizontal one. Each can be scheduled
+smoothly with the prescribed endpoint. The first coordinate
+differs from that of both comparison maps by
+\[
+ f_*(y+g_*(x))-f_*(y)
+    =2\pi a^2\sin(2\pi x)\cos(2\pi y)+O(a^3)
+\]
+uniformly. Its integral absolute value is at least \(c a^2\),
+while \(A=8a\).
+
+\paragraph{Dependence on the observation scale.}
+The dispersion \(W\) from the \href{relative-scale-dispersion.pdf}
+{relative-scale estimate} satisfies
+\[
+ |W(F;r,R)-W(\widetilde F;r,R)|
+ \le \frac{2}{R}\int_\T d(F(x),\widetilde F(x))\,dx .
+\]
+The heat pair kernel has both marginals equal to area, and its
+truncated distance factor is \(1/R\)-Lipschitz. Thus all the
+approximations above can be used at a fixed observation scale,
+with a loss containing \(R^{-1}\). They do not resolve the
+uniform estimate over arbitrarily small output radii.
+\end{document}
