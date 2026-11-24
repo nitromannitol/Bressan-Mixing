@@ -1,0 +1,78 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=0.88in,vmargin=0.72in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A one-sided stretching bound fails at arbitrarily small action},pdfauthor={Bressan Mixing Project}}
+\newcommand{\T}{\mathbb T^2}
+\begin{document}
+\begin{center}
+{\Large\bfseries A one-sided stretching bound fails at arbitrarily small action}\\[2pt]
+Bressan Mixing Project\\
+24 November 2026
+\end{center}
+
+Carbon High tests a sufficient condition for the endpoint
+Lusin--Lipschitz estimate in \href{../advisor/carbon-high/orlicz-and-foliation-checkpoint.md}
+{\S8.4 of the Orlicz checkpoint}.
+For a flow endpoint \(F\), write
+\[
+ L_\varepsilon(F,x)=
+ \sup_{y\ne x}\frac{d(Fx,Fy)}{d(x,y)+\varepsilon}.
+\]
+Replacing the supremum by the essential supremum gives the
+same result below. Smooth incompressible flows of action
+tending to zero can satisfy
+\(\int_{\T}\log(1+L_\varepsilon(F,x))\,dx
+ \ge c\log(1/\varepsilon)\).
+The construction uses the localized translations from the
+\href{preparing-a-set-of-finite-perimeter.pdf}{finite-perimeter
+preparation proof}.
+
+\paragraph{Moving small disks.}
+For an integer \(N\ge16\), put \(\varepsilon=1/N\),
+\(\delta=N^{-3}\), and \(D=1/3\).
+Move the centers \(p_{ij}(t)=(i/N+Dt,j/N)\) on the torus
+for \(0\le i,j<N\). Around \(p_{ij}(t)\) take the stream function
+\[
+ -D(x_2-p_{ij,2}(t))
+      \chi\big((x-p_{ij}(t))/\delta\big)
+\]
+with a fixed smooth cutoff supported in the unit disk, equal
+to one on its half-radius disk. Interpret each term in local
+coordinates and extend periodically by zero. The convention
+\(\nabla^\perp=(-\partial_2,\partial_1)\) gives velocity \(De_1\)
+in the inner disk. All the supports are disjoint at each time.
+The total spatial gradient cost integrated in time is
+at most \(CDN^2\delta\), by the \(O(D/\delta)\) bound on the
+velocity gradient in each support. Every particle in the initial
+inner disk translates by \(De_1\), since the whole translated
+path remains in the moving inner disk.
+
+The velocities vanish at all times outside the horizontal
+strips \(H=\{x:d_{\mathbb T}(x_2,(1/N)\mathbb Z)\le\delta\}\).
+Their total area is \(2N\delta\). The endpoint \(F\) fixes
+every point outside \(H\). For such a point \(x\), choose any
+\(y\) in the inner disk of a nearest initial center.
+Then \(d(x,y)\le1/N\) and
+\(d(Fx,Fy)\ge D-d(x,y)>1/4\).
+The quotient is at least \(N/8\) on the whole inner disk.
+Thus \(\int_{\T}\log(1+L_{1/N}(F,x))\,dx\)
+is at least \((1-2N\delta)\log(1+N/8)\).
+
+\paragraph{The two-endpoint estimate in the same example.}
+Let \(B=\log(1+\operatorname{diam}(\T)/\varepsilon)\).
+When both endpoints are outside \(H\), \(F\) leaves their
+distance unchanged. For all other pairs their regularized
+log expansion is at most \(B\). Hence
+\[
+ \log^+\frac{d(Fx,Fy)+\varepsilon}{d(x,y)+\varepsilon}
+ \le B{\bf1}_H(x)+B{\bf1}_H(y).
+\]
+The potential \(B{\bf1}_H\) has \(L^1\) norm
+\(O(N^{-2}\log N)\) for \(\varepsilon=1/N\).
+This lets the charge fall on the moving endpoint of the pair.
+Carbon's numerical search through alternating shears samples the
+one-sided supremum in a restricted flow class. The general
+two-endpoint unit-action estimate remains open.
+\end{document}
