@@ -1,0 +1,138 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=0.9in,vmargin=0.78in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Mixing in a row of squares at bounded action},pdfauthor={Bressan Mixing Project}}
+\newcommand{\T}{\mathbb T^2}
+\begin{document}
+\begin{center}
+{\Large\bfseries Mixing in a row of squares at bounded action}\\[2pt]
+Bressan Mixing Project\\
+24 November 2026
+\end{center}
+
+Carbon High's \href{../advisor/carbon-high/orlicz-and-foliation-checkpoint.md}
+{second checkpoint}, \S9.3, proposes a row of local Baker maps.
+We check the smooth realization and its consequences for the
+single-scale mixing tests.
+
+\paragraph{Proposition.}
+For every sufficiently small \(\varepsilon>0\), a smooth
+incompressible flow of action at most \(C\) takes the original
+half-band to a set \(E\) on the flat unit torus. There is a set of
+centers of area at least \(c/\log(1/\varepsilon)\) at which the
+\(4\varepsilon\)-disk contains at least \(3/16\) of each color.
+Consequently
+\[
+ |\{z:d(z,\partial E)\le4\varepsilon\}| \ge \frac{c}{\log(1/\varepsilon)},
+ \qquad
+ V_{4\varepsilon}(\mathbf1_E)\ge\frac{c}{\log(1/\varepsilon)} .
+\]
+Here \(V_r(f)=(2\pi r^2)^{-1}\iint_{d(z,w)<r}|f(z)-f(w)|^2\,dz\,dw\).
+The integrated disk variance
+\(Q_\varepsilon=\int_{4\varepsilon}^{1/4}V_r\,dr/r\)
+stays bounded at the endpoint, uniformly in \(\varepsilon\).
+
+\paragraph{One local Baker map.}
+Use a core \(R=(-1/4,1/4)^2\) inside \(Q=(-1,1)^2\).
+On \(R\), the ideal area-preserving map sends the left half to
+the bottom half and the right half to the top half. On each
+piece it doubles the horizontal coordinate relative to its center
+and halves the vertical coordinate. Extend the map by the
+identity outside \(R\).
+
+For each \(0<\eta<1/64\), we realize this map on \(R\) outside
+area \(C\eta\) by three smooth incompressible motions supported
+in \(Q\), at action bounded independently of \(\eta\).
+Use the convention \(\nabla^\perp=(-\partial_2,\partial_1)\).
+First use the Hamiltonian \(-(\log 2)x_1x_2\) multiplied by
+a fixed smooth cutoff equal to one on \([-1/2,1/2]^2\).
+Its unit-time map sends \((x_1,x_2)\) in \(R\) to
+\((2x_1,x_2/2)\). The whole path remains in the cutoff plateau.
+
+Next translate the left and right halves of the resulting
+rectangle vertically by \(-1/8\) and \(1/8\).
+Use a Hamiltonian \(\psi_\eta(x_1)\chi_2(x_2)\), with
+\(\chi_2=1\) on \([-3/8,3/8]\).
+The derivative \(\psi_\eta'\) is a smooth odd cutoff with the
+prescribed velocities on \([-1/2+\eta,-\eta]\) and
+\([\eta,1/2-\eta]\). It vanishes outside a compact subinterval
+of \((-1,1)\) and has uniformly bounded variation.
+Its primitive is compactly supported since its integral is zero.
+The retained points stay in the \(\chi_2\) plateau. The moved
+rectangles have vertical intervals \((-1/4,0)\) and \((0,1/4)\).
+Finally use a Hamiltonian \(\chi_3(x_1)\phi_\eta(x_2)\),
+where \(\chi_3=1\) on \([-1/2,1/2]\), and
+\(-\phi_\eta'\) is \(1/4\) on the lower interval and \(-1/4\)
+on the upper one, away from the endpoints by \(\eta\).
+Choose this speed to be compactly supported, odd and of
+uniformly bounded variation. These last translations recenter
+the two rectangles horizontally into \(R\).
+The \(\chi_3\) plateau contains the entire horizontal path,
+including points that start near \(\pm1/2\).
+Only horizontal and vertical collars of total area \(C\eta\) in
+\(R\) were discarded.
+
+All cutoffs are supported inside \(Q\). Each Hamiltonian has
+spatial Hessian with \(L^1\) norm bounded by a numerical
+constant. For the second and third steps this follows by the
+product rule, the bounded variation of their speeds and the
+fixed derivatives of the transverse cutoffs. Thus the three
+motions have bounded action. Smooth changes of time make their
+joins smooth, with the same endpoint map and action.
+
+\paragraph{Many small squares along the band.}
+Let \(K=\lceil\log_2(1/\varepsilon)\rceil\), \(\delta=1/(4K)\),
+and \(M=2K\). Center \(M\) squares \(p_j+\delta Q\) along the
+band boundary at \(p_j=((2j+1)\delta,0)\), \(0\le j<M\).
+Their interiors are disjoint. Run \(K\) stages of the local
+motion in all squares, scaling space by \(\delta\). The action
+per square and stage is at most \(C\delta^2\), so the total
+action is at most \(CMK\delta^2\le C\).
+
+On each rescaled core \(R_j=p_j+\delta R\), the ideal map takes
+the initial horizontal split to a stack of alternating
+horizontal stripes of equal thickness. Each iteration compresses
+the vertical pattern by two and repeats it in the two halves.
+At stage \(K\) the stripe thickness is
+\(w=\delta\,2^{-K-2}\le\varepsilon/16\).
+Choose the \(K\) smoothing collars with summed reference
+area at most \(1/1024\).
+Pulling the bad sets back through the preceding ideal maps on
+the core adds their areas because those maps preserve area.
+The terminal coloring in \(R_j\) therefore agrees with the
+ideal pattern off an error set \(B_j\) of area at most
+\(\delta^2/1024\). This follows by comparing the forward maps
+on every good initial point of the core.
+
+For all sufficiently small \(\varepsilon\), the \(4\varepsilon\)
+disk about each point of \(R_j^\circ=p_j+\delta[-1/8,1/8]^2\)
+is contained in \(R_j\). Integrating the normalized area of
+\(B_j\) in these disks over their centers costs at most \(|B_j|\)
+by Fubini. Markov's inequality leaves a set of centers of area
+at least \(\delta^2/16-4|B_j|>\delta^2/32\) whose disk has at
+most one quarter of its area in the error set.
+In the ideal pattern, vertical chords consist of complete
+periods and a remainder, with color discrepancy at most \(w\)
+per chord. In a disk of radius \(4\varepsilon\) the relative
+discrepancy is at most \(2w/(4\pi\varepsilon)<1/16\).
+The actual fractions in the retained disks are at least
+\(1/2-1/16-1/4=3/16\).
+The total area of those centers is at least
+\(M\delta^2/32\), which is a constant times \(1/K\).
+
+Each retained center is within \(4\varepsilon\) of the color
+boundary. Whichever color contains the center, at least \(3/16\)
+of the disk has the other color, giving the stated \(V_r\) bound.
+The two endpoint colorings agree off the row of squares of
+total area \(4M\delta^2=2\delta\). For binary colorings the
+change of \(V_r\) is at most their area difference, by charging
+a changed pair to one of its changed endpoints.
+Since \(V_r\) for the original band is \(O(r)\), this gives
+\(Q_\varepsilon(\mathbf1_E)\le C+2\delta\log(1/\varepsilon)\le C'\).
+
+The reached area decreases as \(\varepsilon\) tends to zero.
+This construction gives no upper bound on the largest area
+of such centers at fixed action.
+\end{document}

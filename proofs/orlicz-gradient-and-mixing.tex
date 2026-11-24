@@ -1,0 +1,156 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=0.9in,vmargin=0.78in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Mixing lower bounds for logarithmic Orlicz gradient costs},pdfauthor={Bressan Mixing Project}}
+\newcommand{\T}{\mathbb T^2}
+\begin{document}
+\begin{center}
+{\Large\bfseries Mixing lower bounds for logarithmic Orlicz gradient costs}\\[2pt]
+Bressan Mixing Project\\
+24 November 2026
+\end{center}
+
+Carbon High's \href{../advisor/carbon-high/orlicz-and-foliation-checkpoint.md}
+{second checkpoint}, \S8, gives a direct argument for Orlicz mixing
+estimates on the planar torus under bounded compression.
+
+\paragraph{Proposition.}
+Let \(b\) and its flow \(X_t\) be smooth on the unit torus for
+\(0\le t\le1\), with \(\lambda\le\det DX_t\le1/\lambda\).
+Suppose that at time one every disk of radius \(\varepsilon\)
+has area fraction at least \(\kappa\) of each of the two colors
+from the original half-band. Write \(h_t=|D_x b(t,\cdot)|_{\rm op}\),
+\(a_t=\int h_t\), and \(L=\log(1/\varepsilon)\).
+For \(0<\varepsilon<1/32\) and \(0\le\alpha\le1\),
+\[
+ \int_0^1\|h_t\|_{L(\log L)^\alpha}\,dt
+       \ge c\lambda^3\kappa L^\alpha,\qquad
+ \int_0^1\left(a_t+\int_{\T} h_t\log^+(h_t/a_t)\right)\,dt
+       \ge c\lambda^3\kappa L .
+\]
+The constant \(c>0\) is numerical. The norm is the Luxemburg norm
+for \(u(\log(e+u))^\alpha\), and a zero gradient contributes zero
+to both costs.
+
+\paragraph{Pairs selected from the inner half of the band.}
+Write \(E_1=X_1(\{0<x_2<1/2\})\). Let
+\[
+ d\mu(z,w)=\frac{1}{\pi\varepsilon^2}
+   {\bf1}_{X_1(\{1/8<x_2<3/8\})}(z)\,
+   {\bf1}_{E_1^c}(w)\,
+   {\bf1}_{d(z,w)<\varepsilon}\,dz\,dw .
+\]
+Both marginals are at most area, by bounding the disk integral
+in the other variable. For each eligible \(z\), at least
+\(\kappa\pi\varepsilon^2\) of its disk is white, so \(\mu\) has mass
+at least \(\lambda\kappa/4\). Under the reverse path
+\(Y_s=X_{1-s}\circ X_1^{-1}\), the pair measure \(\nu_s\) has
+marginals at most \(\Lambda=\lambda^{-2}\) times area. Every
+backward terminal gap is at least \(1/8\). The change of
+\(\log(d+\varepsilon)\), integrated against \(\mu\), is therefore
+at least \(\lambda\kappa L/20\), since
+\(\log(1/(16\varepsilon))\ge L/5\).
+Writing \(v_s=-b(1-s,\cdot)\), we have
+\begin{equation}\label{pair}
+ \frac{\lambda\kappa L}{20}
+ \le \int_0^1 \iint
+     \frac{|v_s(x)-v_s(y)|}{d(x,y)+\varepsilon}\,d\nu_s(x,y)\,ds .
+\end{equation}
+This uses absolute continuity of the distance along each pair of
+paths. The shortest lift gives the derivative bound almost everywhere.
+
+\paragraph{A local estimate for the velocity difference.}
+For a pair at distance \(r>0\), use a shortest Euclidean lift
+in coordinates with the pair at \((-r/2,0),(r/2,0)\).
+Average the line-integral inequality for \(Dv\) over the arcs
+\[
+ (u,\sigma w(u)),\qquad
+ w(u)=\frac{r^2/4-u^2}{r},\quad -r/2\le u\le r/2,\quad -1\le\sigma\le1 .
+\]
+The arc speed is at most \(\sqrt2\). Its change of variables
+has Jacobian \(w(u)\). On the half of the spindle closest to
+\(x\), writing \(p=u+r/2\), we have \(w(u)\ge p/2\) and the
+distance to \(x\) is at most \(\sqrt2\,p\le r/\sqrt2\).
+The other half has the same bounds relative to \(y\).
+Each ball of radius \(r/\sqrt2\le1/2\) is covered by a single
+Euclidean disk up to a null boundary. Thus for \(g=|Dv|_{\rm op}\)
+\[
+ |v(x)-v(y)|\le 2\sum_{a=x,y}
+       \int_{d(z,a)<r/\sqrt2}\frac{g(z)}{d(z,a)}\,dz .
+\]
+For a nonnegative function \(g\), define \(J_{\varepsilon,\nu}(g)\)
+to be the integral of the right side divided by \(r+\varepsilon\)
+against a pair measure \(\nu\) with both marginals bounded by
+\(\Lambda\) times area. It is nonnegative and linear in \(g\).
+
+There are two estimates for this integral. If \(M\) is the
+centered maximal average over radii at most \(1/2\), dyadic
+annuli in each ball give
+\[
+ J_{\varepsilon,\nu}(g)\le C\Lambda\int_\T Mg .
+\]
+Indeed, in an annulus of outer radius \(R=2^{-j}r/\sqrt2\),
+bound \(d(z,a)^{-1}\) by \(2/R\) and the \(g\)-integral by
+\(\pi R^2Mg(a)\), then sum in \(j\) and divide by \(r+\varepsilon\).
+Second, interchanging the \(z\) and pair integrals and using
+\(r\ge\sqrt2\,d(z,a)\) on each summand gives
+\[
+ J_{\varepsilon,\nu}(g)
+ \le C\Lambda\int_\T g(z)\,dz
+               \int_0^{1/2}\frac{d\rho}{\rho+\varepsilon}
+ \le C\Lambda L\int_\T g .
+\]
+Both estimates are uniform over the plans and over the flow.
+
+\paragraph{The two gradient costs.}
+The centered weak \(L^1\) maximal inequality on the torus
+follows by the disjoint-ball covering argument with triples
+of the selected balls. Splitting \(g\) at level \(u/2\) gives
+\[
+ |\{Mg>u\}|\le\frac{18}{u}\int_{\{g>u/2\}}g .
+\]
+For \(a=\int g>0\), layer-cake integration split at \(2a\)
+therefore gives \(\int Mg\le 2a+18\int g\log^+(g/a)\).
+Combining this with \eqref{pair} proves the entropy inequality.
+
+For the Orlicz estimate, normalize \(g\) by its Luxemburg norm
+so that \(\int g(\log(e+g))^\alpha\le1\).
+Split it into \(g_{\rm low}=g{\bf1}_{g\le e^L}\) and
+\(g_{\rm high}=g{\bf1}_{g>e^L}\). The same layer-cake integral
+split at \(2\) gives
+\[
+ \int Mg_{\rm low}\le 2+18\int g_{\rm low}\log^+g_{\rm low}
+                       \le C L^{1-\alpha}.
+\]
+For the last bound, use that
+\(\log^+g\le L^{1-\alpha}(\log(e+g))^\alpha\)
+on the low part. The high part has \(L^1\) norm at most
+\(L^{-\alpha}\). Applying the two estimates for \(J_{\varepsilon,\nu}\)
+to the low and high parts, respectively, gives
+\(J_{\varepsilon,\nu}(g)\le C\Lambda L^{1-\alpha}\).
+Undo the normalization and substitute into \eqref{pair}.
+This proves the first inequality for all \(\alpha\in[0,1]\).
+
+\paragraph{Scope.}
+The entropy bound gives the logarithmic lower bound for the original
+action on families where the time integral of
+\(\int h_t\log^+(h_t/a_t)\) is at most \(M\int a_t\), with a
+coefficient depending on \(M\). For \(1<p\le2\), Jensen's
+inequality with probability density \(h_t/a_t\) gives
+\[
+ \int h_t\log^+(h_t/a_t)
+ \le \frac{a_t}{p-1}
+        \log\left(1+\big(\|h_t\|_p/a_t\big)^p\right)
+ \le \frac{C}{p-1}\|h_t\|_p.
+\]
+The estimate thus recovers a coefficient proportional to \(p-1\)
+near \(p=1\). The original \(L^1\) gradient bound with a
+logarithmic mixing rate remains open.
+
+Borrin and Nariyoshi give related Orlicz lower bounds for compactly
+supported divergence-free fields in Euclidean domains, using
+weighted maximal operators. See their
+\href{https://arxiv.org/abs/2608.08337}{Theorem 6.1 and Remark 6.1}.
+\end{document}

@@ -1,0 +1,130 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=0.9in,vmargin=0.78in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Material leaves and a mixing bound for steady fields of comparable speed},pdfauthor={Bressan Mixing Project}}
+\newcommand{\T}{\mathbb T^2}
+\begin{document}
+\begin{center}
+{\Large\bfseries Material leaves and steady fields of comparable speed}\\[2pt]
+Bressan Mixing Project\\
+24 November 2026
+\end{center}
+
+We verify the foliation estimates and moving-frame calculation of
+Carbon High's \href{../advisor/carbon-high/orlicz-and-foliation-checkpoint.md}
+{second checkpoint}, \S\S9.1--9.2.
+The foliation estimate yields a lower bound proportional to
+\(1/\varepsilon\) for steady incompressible fields whose maximum
+and minimum speeds have a fixed ratio. A separate example shows
+that every horizontal material leaf can gain large length at
+bounded action.
+
+\paragraph{A necessary condition on the leaves.}
+Let a smooth map \(X\) isotopic to the identity mix the
+half-band at radius \(\varepsilon\), with each disk containing
+a fraction at least \(\kappa\) of both colors. Assume
+\(\det DX\ge\lambda>0\). Let \(\ell(s)\) be the length of
+\(X(\mathbb T^1\times\{s\})\).
+For \(s_1<s_2\) in the same original half of the torus,
+let \(F=X(\mathbb T^1\times(s_1,s_2))\). Its area is at least
+\(\lambda(s_2-s_1)\). For a radius-\(\varepsilon\) disk \(B\)
+write \(a=|B\cap F|\) and \(\beta=|B|=\pi\varepsilon^2\).
+The opposite color occupies at least \(\kappa\beta\), hence
+\[
+ \min(a,\beta-a)\ \ge\ \frac{\kappa a^2}{\beta}.
+\]
+Relative isoperimetry gives
+\(\mathcal H^1(\partial F\cap B)\ge c\sqrt\kappa\,a/\varepsilon\).
+Integrate over disk centers and divide by \(\beta\) to obtain
+\begin{equation}\label{leaf}
+ \ell(s_1)+\ell(s_2)\ge
+        c\lambda\sqrt\kappa\,\frac{s_2-s_1}{\varepsilon}.
+\end{equation}
+The inequality extends to the endpoints of each half by continuity
+of \(\ell\). Comparing \(s\) with a minimum of \(\ell\) on its
+closed half shows that
+\(\int_0^1\log\ell(s)\,ds\ge \log(1/\varepsilon)-C_{\lambda,\kappa}\),
+since the logarithm of the distance to the minimizing parameter
+has uniformly bounded integral on either half.
+
+\paragraph{Large lengths at bounded action.}
+Let \(N\ge64\) and \(\delta=1/(4N)\).
+First apply a vertical shear of profile \(\psi(x_1)\), a smooth
+bump supported in \(|x_1|<\delta\) and of total variation \(1/2\).
+Choose \(\psi\) increasing from zero to \(1/4\) on
+\([-\delta/2,0]\), then decreasing to zero on the other side.
+Each material leaf over \([-\delta/2,0]\) now covers a
+vertical interval of length \(1/4\).
+
+In the disks of radius \(\delta\) about \(p_j=(0,j/N)\),
+\(0\le j<N\), apply disjoint stationary azimuthal vortices of
+angular speed
+\[
+ \omega(\rho)=\frac{2\pi}{\delta}\,\varphi(\rho/\delta).
+\]
+Here \(\varphi\in[0,1]\) is smooth, constant near zero and zero near
+one, equal to \(1-u\) on \([1/8,7/8]\), with \(|\varphi'|\le2\).
+The profiles can be joined smoothly on the two end intervals
+with these bounds. For the Frobenius norm the cost in one disk
+is at most
+\[
+ 2\pi\int_0^\delta
+   \big(\sqrt2|\omega(\rho)|+\rho|\omega'(\rho)|\big)\rho\,d\rho
+ \le 4\pi^2\delta\left(\frac{\sqrt2}{2}+\frac23\right).
+\]
+Together with the initial shear this costs less than 15.
+Time cutoffs of integral one give the exact maps with smooth joins.
+
+For each leaf, there are at least \(N/8\) centers \(p_j\) for
+which \([j/N,j/N+\delta]\) lies in its lifted vertical interval,
+with endpoints interpreted periodically. Along this part of
+the leaf we have \(-\delta/2\le x_1\le0\). At height \(j/N\)
+the distance to \(p_j\) is at most \(\delta/2\), and at height
+\(j/N+\delta\) it is at least \(\delta\).
+Select an arc joining radius \(\delta/2\) to \(3\delta/4\)
+and staying between them. Its initial angle lies in an interval
+of length \(\pi/2\), because it is above and to the left of
+the center. The angular displacement from the vortex differs
+by \(2\pi N\) between the two radii. The final arc therefore has
+length at least \((\delta/2)(2\pi N-\pi/2)\), using a continuous
+lift of the angle. The arcs lie in disjoint disks, so
+\(\ell(s)\ge cN\) for every \(s\) at this bounded action.
+
+\paragraph{The moving frame for steady velocities.}
+Suppose now \(X=X_1\) comes from an autonomous divergence-free
+velocity \(b\) such that \(m\le |b(x)|\le M\) everywhere, with
+\(m>0\). Along \(z_t=X_t(z_0)\), set \(s_t=|b(z_t)|\) and
+\(e_t=b(z_t)/s_t\), and let \(n_t\) be its perpendicular.
+The flow property gives \(DX_t(z_0)e_0=(s_t/s_0)e_t\).
+Write \(DX_t(z_0)n_0=a_t e_t+d_t n_t\).
+The determinant identity gives \(d_t=s_0/s_t\).
+Differentiation gives
+\[
+ \dot e_t=(n_t\cdot Db(z_t)e_t)n_t,\qquad
+ \frac{\dot s_t}{s_t}=e_t\cdot Db(z_t)e_t .
+\]
+The variational equation and these two identities yield
+\[
+ \frac{d}{dt}(a_t/s_t)=\frac{s_0}{s_t^2}
+           \big(e_t\cdot Db(z_t)n_t+n_t\cdot Db(z_t)e_t\big).
+\]
+In particular the shear entry satisfies
+\(|a_1|\le 2(M/m)^2\int_0^1|Db(z_t)|_{\rm op}\,dt\).
+Apply the same calculation to the inverse flow of \(-b\).
+Preservation of area then bounds its endpoint derivative by
+\[
+ \int_\T |DX_1^{-1}|_{\rm F}
+   \le 2M/m+2(M/m)^2\int_\T |Db|_{\rm op}.
+\]
+By coarea for the circle-valued second coordinate of \(X_1^{-1}\),
+the left side is at least \(\int_0^1\ell(s)\,ds\).
+Apply \eqref{leaf} with \(\lambda=1\) and \(s_2=s_1+1/4\)
+for \(0<s_1<1/4\), and integrate. Rearranging gives
+\[
+ \int_\T |Db|_{\rm op}\ \ge\
+       c\sqrt\kappa\,(m/M)^2\,\varepsilon^{-1}-m/M .
+\]
+The dependence on \(m/M\) is essential to the estimate proved here.
+\end{document}
