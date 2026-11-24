@@ -78,4 +78,75 @@ the time change proves the proposition.
 This compactness argument gives no numerical rate for
 \(\omega\) and leaves the scale-relative Lipschitz estimates
 used for the logarithmic mixing lower bound open.
+
+\section*{Stability under spatial averaging at a fixed physical threshold}
+
+The same compactness argument applies to a comparison used
+in Neon's \href{relative-scale-dispersion.pdf}{localization proof}.
+Fix \(A,\lambda\).
+If two smooth velocities \(b,\widetilde b\) have action at most
+\(A\) and their flows satisfy the same compression bounds
+\([\lambda,\lambda^{-1}]\), then
+\[
+ \int_\T\sup_{0\le t\le1}d(X_t(x),\widetilde X_t(x))\,dx\ \longrightarrow\ 0
+ \quad\text{uniformly as}\quad
+ \int_0^1\|b_t-\widetilde b_t\|_1\,dt\ \longrightarrow\ 0 .
+\]
+
+Suppose otherwise along a sequence of pairs. Use a common time
+normalization with density
+\[
+ 1+\|Db_t\|_1+\|D\widetilde b_t\|_1+\|b_t-\widetilde b_t\|_1
+\]
+and a common moving frame given by the mean of the first velocity.
+The normalization can be smoothed from above with a bounded
+increase in its integral. The normalized gradients of both
+velocities and the residual mean of the second velocity are
+bounded uniformly at every time. The fields are then bounded in
+\(L^\infty_tL^2_x\) and the path compactness proof applies to
+both sequences. Their weak velocity limits coincide because the
+\(L^1_{t,x}\) difference tends to zero. The changes of frame
+preserve all distances used for this comparison.
+
+For any smooth initial scalar \(f\), transport the densities
+\(f\,dx\) by the two flows, denoting the Eulerian densities by
+\(m_j,\widetilde m_j\). Let \(\rho_j\) be the first flow's
+transported density of \(dx\).
+Compression bounds all three densities and keeps \(\rho_j\) above
+\(\lambda\). The convolution argument in the endpoint compactness
+proof gives limiting densities \(m,\widetilde m,\rho\) solving the
+continuity equation for the same limiting velocity. Extend all
+paths by stationarity before the starting time.
+Then \(m-\widetilde m\) solves that equation and is zero initially.
+Use \(\rho\) as the positive reference density and apply the
+renormalization theorem used in the
+\href{qualitative-cost.pdf}{bounded-compression proof} to
+the square of \((m-\widetilde m)/\rho\).
+The integral of \((m-\widetilde m)^2/\rho\) is constant and
+initially zero. The weakly continuous-in-time densities \(m\)
+and \(\widetilde m\) are therefore equal at all times.
+
+Convergence in the path distance identifies these densities
+with the pushforwards by the respective limiting paths. Equality
+for a dense family of initial scalars and the four sine and cosine
+coordinate tests makes the limiting maps equal almost everywhere
+at each rational time. Their continuity as paths gives equality
+at all times outside one exceptional null set. This contradicts
+a positive lower bound on the distance between the two flows.
+
+In particular, if \(b\) is incompressible and \(\bar b_R\) is its
+average on balls of radius \(R\), then the true and averaged paths
+from the same label are uniformly close in the above mean
+as \(R\downarrow0\). The gradient cost of the averaged field is
+at most \(A\), it preserves area, and the velocity difference has
+\(L^1_{t,x}\) norm at most \(RA\).
+The same holds in expectation when the true path starts at a
+uniformly chosen point of \(B_{2R}(x_0)\) and the averaging center
+starts at \(x_0\), also sampled uniformly. Indeed, both endpoints
+have uniform initial marginals, so the common Lusin modulus
+bounds the error from the initial offset outside a fraction
+\(2\eta\) of those pairs. This makes the fraction of pairs
+leaving any fixed physical separation tend to zero.
+The estimate gives no bound for separation of order \(LR\)
+as \(R\downarrow0\) at fixed \(L\).
 \end{document}
