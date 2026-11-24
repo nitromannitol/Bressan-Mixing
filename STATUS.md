@@ -1,6 +1,8 @@
 # Bressan mixing research status
 
-Snapshot from Suna on 2026-11-23 16:17 EST.
+**24 November 2026.** The independent Neon XHigh and Carbon High workers are active in separate local tmux workspaces. They started from the same conjecture statement. The orchestrator checks their written arguments and publishes verified results on this branch. The unrestricted finite-time lower bound remains open. [Current research log](advisor/orchestrator/progress.md) · [Neon checkpoint](advisor/neon-xhigh/first-checkpoint.md) · [Carbon checkpoint](advisor/carbon-high/compression-checkpoint.md)
+
+The entries below describe the archived Suna and Mac run through 23 November 2026.
 
 **Worker status on 23 November 2026 at 09:52 EST.** At Ahmed’s request the advisor stopped GPT-6.2 Sol XHigh and Gemini Carbon High on Suna. Sol’s saved research goal is paused. Both worker processes and tmux sessions exited.
 
