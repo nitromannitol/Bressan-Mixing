@@ -1,0 +1,182 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=0.9in,vmargin=0.77in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A bounded-cost preparation for the instantaneous logarithmic energy obstruction},pdfauthor={Bressan Mixing Project}}
+\newcommand{\T}{\mathbb T^2}
+\begin{document}
+\begin{center}
+{\Large\bfseries A bounded-cost preparation for the\\
+instantaneous logarithmic energy obstruction}\\[2pt]
+Bressan Mixing Project\\
+24 November 2026
+\end{center}
+
+Let \(\chi\) be a smooth radial cutoff, equal to one for
+\(|z|\le1/4\) and supported in \(|z|<3/8\). For binary
+\(f\) on the unit torus define
+\[
+ {\cal F}_{\varepsilon}(f)=\iint_{\T\times\T}
+ K_\varepsilon(x-y)|f(x)-f(y)|^2\,dx\,dy,\qquad
+ K_\varepsilon(z)=\frac{\chi(z)}{(|z|+\varepsilon)^2}.
+\]
+Neon XHigh proposed a stack of phase-shifted strips for testing
+the time derivative of this energy and asserted its bounded-cost
+reachability. The local rectangle exchanges below give the
+preparation, leaving the original band outside the strips.
+
+\paragraph{Claim.}
+For arbitrarily small \(\varepsilon\), smooth incompressible
+motions of action at most a numerical constant take the
+original half-band to a color \(f\) with the following property.
+A smooth subsequent horizontal shear \(b\), with
+\(\|Db\|_1=2\), gives
+\[
+ \left.\frac{d}{dt}{\cal F}_{\varepsilon}
+     (f\circ X_t^{-1})\right|_{t=0}
+      \ \ge\ c\log(1/\varepsilon).
+\]
+The energy stays uniformly bounded throughout this shear.
+The constants may depend on the fixed cutoff.
+
+\paragraph{Ideal coloring and preparation.}
+Take \(\varepsilon=2^{-N}\) and fix large integers \(k_0,L\)
+independent of \(N\). For \(k_0\le k\le N-L\) put \(h=2^{-k}\).
+On the upper strip \(h/2<y<h\) set the blue fraction at \(x\)
+to \(\mathbf1_{\{\cos(2\pi x/(8h))>0\}}\). On the lower strip
+\(-h<y<-h/2\) use \(\mathbf1_{\{-\sin(2\pi x/(8h))>0\}}\).
+Outside all the strips use the original half-band color
+\(\mathbf1_{\{0<y<1/2\}}\).
+Denote this ideal coloring by \(g\).
+
+Process the stages from \(k_0\) to \(N-L\). At scale \(h\) tile
+\(\{|y|<h\}\) by rectangles of width \(8h\) and height \(2h\).
+Divide each rectangle into four columns of width \(2h\) and
+four rows of height \(h/2\). Initially each rectangle has its
+upper two rows blue and lower two rows white. The target pattern
+changes only the top and bottom rows, which each become half
+blue. Its blue area equals the input blue area. The target is a
+permutation of the sixteen monochromatic tiles. Adjacent swaps
+along edges generate every permutation of the tiles in this
+connected grid, with a bounded number of swaps since the grid
+size is fixed. A half-turn of the union of two adjacent tiles
+exchanges their colors. The smooth half-turn construction in
+\href{preparing-a-set-of-finite-perimeter.pdf}{Preparing a set
+of finite perimeter}, \S1, approximates this action to any area
+accuracy at cost \(Ch^2\), with support inside the union.
+The full stage thus costs at most \(Ch\).
+
+At the end of each ideal stage the central rows retain their
+original colors. Subsequent smaller stages act only within
+those rows. For the smooth approximation it suffices to control
+the error in area at each stage on the ideal input. Area
+preservation propagates earlier errors without growth and the
+stage errors add. Thus the ideal coloring \(g\) can be reached
+to any positive area tolerance at cost at most
+\(C\sum_{k\ge k_0}2^{-k}\), uniformly in \(N\). The velocities
+can be smoothly scheduled in one time interval, supported away
+from its endpoints.
+
+\paragraph{Instantaneous shear test.}
+Use \(b(x,y)=(v(y),0)\), where \(0\le v\le1\) is a smooth
+approximation of \(\mathbf1_{\{0<y<1/2\}}\), monotone across
+each of the two transitions and constant at distance
+\(\varepsilon\) from the jumps. In particular
+\(v=1\) on the upper strips and zero on the lower strips if
+\(L\ge2\). Its total variation is 2.
+In the derivative, the two terms containing only \(g(x)^2\) or
+only \(g(y)^2\) drop out by translation invariance of the
+kernel integral and preservation of area. Pulling the cross
+term back to particle labels gives
+\[
+ -2\iint \nabla K_\varepsilon(x-y)\cdot(b(x)-b(y))
+                                  g(x)g(y)\,dx\,dy.
+\]
+The kernel is Lipschitz for fixed \(\varepsilon\), which suffices
+to differentiate under the integral away from the diagonal.
+All pairs where either vertical slice is constant in the
+horizontal coordinate integrate to zero, by periodicity of
+\(\partial_1K_\varepsilon\). Same-side strips have equal
+velocities. Distinct opposite-side strips have disjoint
+nonzero horizontal frequency supports, so their product
+correlation is constant in the horizontal lag and also gives
+zero.
+
+For the two strips at the same scale, write \(w\in[h,2h]\)
+for the vertical separation and \(s\) for the horizontal lag
+of the upper point minus the lower point. The integral over
+the two horizontal coordinates reduces to integrating
+\(-\partial_s K_\varepsilon(s,w)\) against the correlation
+\[
+ C_h(s)=\frac14+\frac{2}{\pi^2}
+       \sum_{m\ge0}\frac{(-1)^m}{(2m+1)^2}
+       \sin\!\left(\frac{2\pi(2m+1)s}{8h}\right).
+\]
+This is the correlation of the positive cosine and negative
+sine square waves. For the model kernel \((s^2+w^2)^{-1}\)
+on the whole real line, the integral of its negative
+\(s\)-derivative against \(\sin(2\pi \xi s)\) is
+\[
+ \frac{2\pi^2\xi}{w}\,e^{-2\pi\xi w}.
+\]
+This follows by integration by parts and the elementary Fourier
+transform of \((s^2+w^2)^{-1}\). With \(\xi=1/(8h)\), the
+fundamental contribution is at least \(c_0 h^{-2}\).
+For \(a=2\pi w/(8h)\ge\pi/4\), the absolute sum of the other
+contributions relative to the fundamental is bounded by
+\[
+ \sum_{m\ge1}\frac{e^{-2ma}}{2m+1}
+ \le\frac{e^{-2a}}{3(1-e^{-2a})}<\tfrac{1}{10}.
+\]
+
+Extend the actual lag kernel by zero outside the principal
+horizontal interval \([-1/2,1/2]\), keeping \(C_h\) periodic.
+The \(L^1(ds)\) error between the two differentiated kernels
+is \(O(\varepsilon w^{-3}+1)\) for \(w\le1/8\).
+Indeed, away from the cutoff the error is bounded by
+\(C\varepsilon |s|(s^2+w^2)^{-5/2}\).
+The derivative of the cutoff and the discarded tail contribute
+\(O(1)\). Since \(C_h\) is bounded, the same error bounds the
+correlation integral. Taking \(L\) and \(k_0\) large absorbs
+it into half the remaining positive lower bound, uniformly
+over all the selected scales. The two vertical strips have
+length \(h/2\) each, so each same-scale term contributes at
+least a fixed positive constant to the derivative. Adding the
+scales proves the logarithmic lower bound for \(g\).
+
+Finally, the displayed derivative is Lipschitz in the binary
+color in \(L^1\), with constant at most
+\(8\|b\|_\infty\|\nabla K_\varepsilon\|_1\).
+For each fixed \(\varepsilon\), the area error in preparation
+can be taken small enough to keep at least half the lower
+bound. For a smooth time join to the steady shear, first apply
+in the preparation the inverse of the smooth ramp displacement.
+All these horizontal shears commute, so the tested state occurs
+at speed one, at bounded additional preparation action.
+
+\paragraph{The energy during the shear.}
+Write the ideal transported color as the unchanged original
+half-band plus the corrections on the selected strips. At
+scale \(h\) each correction has \(L^1\) norm at most \(Ch\)
+and total variation at most \(C\), uniformly under the
+horizontal translations of the two strips. The total
+\(L^1\) change under a spatial translation of length \(r\)
+is therefore at most
+\(Cr+C\sum_k\min(h,r)\le Cr(1+\log(1/r))\) for \(r<3/8\).
+Since the color is binary, the squared difference in
+\({\cal F}_\varepsilon\) equals its absolute difference.
+In polar coordinates the resulting bound is at most
+\(C\int_0^{3/8}(1+\log(1/r))\,dr\).
+The \(L^1\) approximation error stays constant in the same
+shear and changes the energy by at most
+\(4\|K_\varepsilon\|_1\) times that error. This proves the
+uniform energy statement for the prepared color too.
+
+\medskip
+\noindent
+\href{../advisor/neon-xhigh/second-checkpoint.md}{Neon XHigh,
+second checkpoint, \S2.4 and \S5.1.}
+The nonlinear reweighting in \S5.1 would require a fresh
+signed estimate after multiplying by the pointwise weight.
+\end{document}
