@@ -1,0 +1,288 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=.94in,vmargin=.82in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Mixing by steady flows with a stationary density},pdfauthor={Bressan Mixing Project}}
+\newcommand{\T}{\mathbb T^2}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\varn}{\operatorname{Var}}
+\setlength{\emergencystretch}{1.4em}
+\begin{document}
+\begin{center}
+{\Large\bfseries Mixing by steady flows with a stationary density}\\[3pt]
+Bressan Mixing Project\\
+24 November 2026
+\end{center}
+
+\noindent\textbf{Theorem.}
+Let \(b\) be smooth and steady on the unit torus. Assume there exists
+a measurable density \(a\le\rho\le a^{-1}\), \(0<a\le1\), satisfying
+\(\operatorname{div}(\rho b)=0\) in distributions. Let
+\(B=\int_{\T}|Db|_{\rm F}\), \(\bar b=\int_{\T} b\). If the time-one
+image of the usual half-band occupies fractions between \(\kappa\) and
+\(1-\kappa\) in every disk of radius \(\eps<1/4\), then
+\[
+ \log(1/\eps)\le 5\log(1+|\bar b|)+C_{a,\kappa}(1+B). \tag{1}
+\]
+For zero mean current \(\int\rho b=0\), the first term is absorbed by
+the second. More generally (1) gives a logarithmic lower bound whenever
+\(|\bar b|\le\eps^{-\nu}\) for a fixed \(\nu<1/5\), at sufficiently
+small \(\eps\). There is no regularity requirement on \(\rho\). Its bounds
+imply \(\det DX_t\in[a^2,a^{-2}]\) at every time: \((X_t)_\#(\rho\,dx)
+=\rho\,dx\) by uniqueness for smooth transport, hence the Jacobian
+bounds first hold almost everywhere and then everywhere by continuity.
+
+\href{../carbon/dyadic_upcrossing_duality_and_cesaro_density.md}
+{Carbon's density calculation} distinguishes a stationary current from a
+time-averaged one. We implement the stationary case in the
+\href{steady-zero-mean.pdf}{level-curve argument} used in the
+\href{successive-steady-flows.pdf}{zero-mean separation proof}.
+The finite-time area condition alone need not give a stationary density.
+
+\paragraph{Zero mean current with smooth density.}
+Write \(w=b\) or \(w=-b\), let \(F=X_1^w\), and assume first that
+\(\rho\) is smooth and \(\int\rho w=0\). For \(0<\eta<1/4,\ 0<s\le1\)
+there is a set of area \(1-\eta\) or greater where, for every pair,
+\[
+ d(x,y)\le s \ \Longrightarrow\
+ d(Fx,Fy)\le (C_a/\eta)\exp(C_a(1+B/\eta))\,s^{1/6}. \tag{2}
+\]
+Here are the changes to the cited proof. There is a periodic height
+\(H\) with \(J\nabla H=\rho w\), \(J\) the positive quarter-turn.
+The closed form \((\rho w)_2\,dx_1-(\rho w)_1\,dx_2\) has zero periods
+by the mean-current assumption. Moreover
+\(|\bar w|\int\rho\le\int\rho|w-\bar w|\le C_a B\) by Poincaré,
+so \(\|w\|_1\le C_a B\).
+
+Let \(P_h\) be the length of a regular positive speed level \(h\).
+The area of starts visiting this level by time one is at most
+\(a^{-2}hP_h\). The sweep of the level by backward time has Jacobian
+\(|\det DX_{-t}|\) times the absolute normal velocity on the level.
+Coarea gives \(\int P_h\,dh\le B\).
+Choose an approximation error \(0<r\le1\) and put
+\(D=1+C_a B/\eta,\ d=1+32\|w\|_1/\eta\).
+On each of \([(r/8)e^{-D},r/8]\) and \([d,de^D]\) choose a regular
+value, respectively \(\alpha,\beta\), with \(hP_h\le2B/D\), by
+integration against \(dh/h\). If \(B=0\), \(w=0\) here and (2) is
+immediate. Otherwise discard starts with speed at least \(\beta\)
+and all visits to either threshold. Their area is below \(\eta/4\)
+on increasing \(C_a\). All remaining trajectories stay either below
+\(\alpha\), or between \(\alpha\) and \(\beta\), for time one.
+We have \(\alpha^{-1}\le8r^{-1}e^D\) and
+\(1+\beta\le C_a\exp(C_a(1+B/\eta))\).
+
+As in sections 2--6 of the level-curve argument, enclose the retained
+speed band in a region \(P\) with speed between \(v=\alpha/4\) and
+\(V=4\beta\). Coarea for the physical speed and a small boundary
+perturbation give smooth boundary circles of length \(\ell_j\),
+assigned speed \(c_j=\alpha\) or \(\beta\), with
+\(\sum c_j\ell_j\le CB\). The actual boundary speed is comparable to
+\(c_j\). The height has nonzero gradient on \(\overline P\), so
+the boundary perturbations giving Morse restrictions with distinct
+critical values work as before. Cap each boundary by its disk with
+linear radial height interpolation to a maximum and tangential
+travel speed \(c_j\) in boundary arclength \(\xi\). If \(n\) is the
+outward normal of \(P\), \(T=Jn\), and \(f=H\) on the boundary, then
+\(f'=-\rho w\cdot n\). Thus the orientations and the topology of the
+closed level curves agree with the level-curve construction.
+
+In \(P\) take the frame
+\[
+ E=w,\qquad N=\frac{\nabla H}{|\nabla H|^2}
+        =-\frac{Jw}{\rho |w|^2}.
+\]
+The flow preserves \(H\), takes \(E\) to \(E\), and takes the initial
+\(N\) to \(N+\sigma E\). Along a regular interior segment
+\(\dot\sigma\,w=Dw\,N-DN\,w\).
+The only derivative of \(\rho\) here is
+\(w\cdot\nabla\rho=-\rho\,\operatorname{div}w\). Differentiating
+the displayed \(N\) along \(w\) gives
+\(|DN\,w|+|Dw\,N|\le C_a |Dw|/|w|\), hence
+\(|\dot\sigma|\le C_a|Dw|/v^2\). In the disk take
+\(E=c_j\partial_\xi,\ N=\partial_h\), which commute. At a crossing,
+height differentiation of the common boundary point has \(E\)
+coefficient \((T\cdot w)/(|w|^2 f')\) in \(P\), by orthogonality,
+and \(1/(c_j f')\) on the disk side. Thus
+\(|\Delta\sigma|\le C/(c_j|f'|)\).
+
+For travel time \(u\) along a regular level, \(|dh\,du|=\rho\,dx\)
+in \(P\) by coarea and equals \(|dh\,d\xi|/c_j\) in its disk.
+It is invariant on the entire circle. Enlarging starting points to the
+circle bounds the integral of continuous shear by \(C_a B/v^2\)
+for \(t\le1\). At a fixed crossing height the number of visits integrated
+over a period of starting times is \(t\), even through repeated circuits.
+The factor \(|f'|\) in \(dh\) cancels the crossing denominator.
+Compare \(dx\) with \(\rho\,dx\) at the starts. Since the spatial
+coefficients along \(E,N\) of a unit starting vector are bounded
+by \(1/v,V/a\), the integrated regular derivative of the projected
+position in the usual torus embedding is at most
+\[
+ C_a\big(V/v+V^2B/v^2+V^2\textstyle\sum_j\ell_j/c_j\big).
+\]
+
+The saddle-jump calculation uses physical travel times, a bound \(V\)
+on projected speed, and a time average of width
+\(L=r/[4(1+\beta)]\). At a saddle with periods \(p,q\) on its separate
+circles it bounds the jump integral by
+\(CV^2(1+1/L)\min(p,1)\min(q,1)\). In summing these terms the edge
+weight on each circle is the integral of \emph{physical} speed in
+arclength, with \(c_j\,d\xi\) on disk arcs. Stokes applied to
+\(w\cdot dx\) gives total variation of the weights in \(P\) at most
+\(C B\). Indeed their orientations are those of \(J\nabla H\),
+since \(\rho>0\); the bulk term integrates \(|\operatorname{curl}w|\)
+and the boundary terms sum to at most \(C\sum c_j\ell_j\).
+The disk charges and endpoint weights have the same bound. The capped
+surface again has total genus at most one. The graph path count in
+section 5 of the cited argument bounds the sum of the products of the
+two saddle weights by \(CB^2\); each period is at most its weight
+divided by \(v^2\). The time-averaged position \(U\), extended by zero
+off \(P\), therefore satisfies
+\[
+ \varn(U)\le C_a\big(V/v+V^2B/v^2+V^2\textstyle\sum\ell_j/c_j
+       +\operatorname{Per}(P)+V^2(1+1/L)B^2/v^4\big).
+\]
+The two-sided traces are the limiting passages through the same
+arcs as in section 6 there. All speeds and \(|\nabla H|\) are
+positive on \(\overline P\), so the argument accounting for the
+regular derivatives, the boundary, and the finitely many exceptional
+levels applies.
+
+Replace \(U\) on \(\{|w|\le\alpha\}\) by the embedded identity.
+This adds at most \(C(1+P_\alpha)\) in variation, and approximates the
+embedded endpoint within \(r\) on every retained slow or intermediate
+trajectory of regular height. The speed and boundary estimates above
+give variation at most \(C_a\exp(C_a(1+B/\eta))r^{-5}\);
+here \(\sum\ell_j/c_j\le CB/\alpha^2\) and
+\(\operatorname{Per}(P)\le CB/\alpha\). Off another set of area
+\(\eta/2\), the maximal inequality bounds the maximal function of the
+variation by \(C/\eta\) times this estimate. The pointwise BV difference
+inequality and the chord bound for the embedding give (2) on taking
+\(r=s^{1/6}\), exactly as in the successive-flow proof.
+
+\paragraph{Regularizing the density and velocity together.}
+Let \(v\) be bounded and BV, \(a\le\sigma\le a^{-1}\) measurable,
+and \(j=\sigma v\) divergence-free with zero spatial mean. Convolve
+with a smooth nonnegative probability kernel \(k_h\) supported on
+a radius-\(h\) disk, with \(\|\nabla k_h\|_1\le C/h\), and take
+\[
+ \sigma_h=k_h*\sigma,\qquad v_h=(k_h*j)/\sigma_h .
+\]
+The smooth pair retains the density bounds and the zero-mean
+divergence-free current, and
+\(\|Dv_h\|_1\le C_a\varn(v)\) uniformly in \(h\).
+In fact \(\|v_h-v\|_1\le C_a h\varn(v)\) by the \(L^1\) translation
+inequality. The derivative of \(v_h\) is the integral of
+\(\nabla k_h(y)\sigma(x-y)[v(x-y)-v_h(x)]/\sigma_h(x)\)
+with the indicated vector components. Split at \(v(x)\) and apply
+the translation inequality to the first difference, the last \(L^1\)
+bound to the second. Both terms cost \(C_a\varn(v)\).
+Where \(v\) is uniformly continuous in a neighborhood, \(v_h\)
+approximates \(v\) uniformly on its compact interior because \(v_h\)
+is a weighted local average. For our original smooth \(w\) the flows
+thus converge uniformly by Gronwall. At a fixed scale \(s\), choose
+one \(h\) making the endpoint error smaller than the right side of
+(2), then use the good set for that \(h\). This proves (2) for
+measurable stationary densities after adjusting its constants.
+
+\paragraph{Arbitrary mean current.}
+For the next step work on a square \(Q=x_0+[0,N]^2\), with integer
+\(N\) a multiple of 16 of order \(C_a(1+B+|\bar b|)/\eta\).
+Choose the offset \(x_0\) so that \(\int_{\partial Q}|w|\le C N\|w\|_1\)
+by averaging offsets in the unit square. On the plane there is a
+Lipschitz affine-plus-periodic height \(H\) for \(\rho w=J\nabla H\).
+The constant part of the current supplies the affine height and the
+remaining closed periodic one-form has zero periods. For a bounded weak
+current this also follows by mollifying the current and taking a locally
+uniform limit of the heights normalized at the origin.
+
+Fold both coordinates of a torus of side \(2N\) by reflection onto
+\(Q\), giving a map \(Y\). Each of its four open squares has derivative
+\(S=\operatorname{diag}(\pm1,\pm1)\). The periodic Lipschitz height
+\(H\circ Y\) has zero-mean divergence-free current
+\[
+ J\nabla(H\circ Y)=\widetilde\rho\,\widetilde w,\qquad
+ \widetilde\rho=\rho\circ Y,\qquad
+ \widetilde w=(\det S)S(w\circ Y).
+\]
+On \(Q\) itself \(Y\) is the identity in the chosen coordinates.
+The smooth interiors contribute \(4N^2B\) to the physical variation
+of \(\widetilde w\). Jumps along reflected edges have magnitude at
+most \(2|w|\), so their contribution is \(O(N\|w\|_1)\). After
+rescaling position and velocity by \(1/(2N)\) to the unit torus the
+variation is bounded by \(C(B+\|w\|_1/N)\le C(B+\eta)\).
+Apply the ratio regularization to this reflected field, and (2) to
+its smooth approximants at input scale \(s/(2N)\). In physical units
+the good-set error in area is at most \(4\theta N^2\), with
+\(\theta=\eta/10000\), and the separation bound is
+\[
+ (C_a/\eta)\exp(C_a(1+B/\eta))\,N^{5/6}s^{1/6}.
+\]
+
+Here is the transfer of this good set to one unit cell. The square \(Q\)
+contains at least \(N^2/16\) unit cells with the cell and its eight
+neighbors inside the middle three quarters of \(Q\), on increasing
+the lower bound on \(N\). Each point lies in at most nine such
+neighborhoods. Some cell and its neighbors therefore meet the excluded
+set in area at most \(576\theta\). Discard its projection onto the unit
+torus. Also exclude the original starting points with path length exceeding
+\(N/16\) by time one. Their area is at most \(16a^{-2}\|w\|_1/N<\eta/4\).
+In any of these cells the remaining trajectories stay in a common compact
+interior of \(Q\). There the regularized reflected field tends uniformly
+to \(w\). By continuous dependence, for fixed \(s,N\) choose the
+regularization small enough that along all such trajectories the
+physical time-one error is below the displayed separation bound.
+This choice is uniform over the central cells and can precede selection
+of the particular cell. For a pair at distance at most \(s\le1\) lift
+the first point to the selected cell and the second by a shortest
+displacement to that cell or a neighbor. Project back from the \(2N\)
+torus to the unit torus, a distance-nonincreasing map. Hence outside
+area \(\eta\) the general separation bound is
+\[
+ d(Fx,Fy)\le C_a\eta^{-2}\exp(C_a(1+B/\eta))
+        (1+|\bar b|)^{5/6}s^{1/6}\qquad(d(x,y)\le s). \tag{4}
+\]
+We used \(1+B+|\bar b|\le(1+B)(1+|\bar b|)\).
+
+\paragraph{Testing on the half-band.}
+Take \(w=-b\), \(s=\eps\) and the final pairs with one coordinate from
+the original middle blue quarter-strip and the other white within
+\(\eps\). Product area divided by the area of the disk gives both
+marginals at most area and mass at least \(a^2\kappa/4\). With
+\(\eta=a^2\kappa/32\) some pair survives in (4). Its backward endpoints
+are separated by at least \(1/8\). Taking logarithms proves (1).
+Using (2) in place of (4) gives the zero-current result directly.
+
+A fixed number \(K\) of successive zero-current stages, each with its
+own stationary density in \([a,a^{-1}]\), obeys the logarithmic lower
+bound with coefficient \(c_{a,\lambda,\kappa}/(K6^K)\) at sufficiently
+small scales under the original global compression \(\lambda\).
+Indeed weight the final pair measure by \(\lambda^2\), so its mass is
+at least \(\lambda^3\kappa/4\) and both its transported marginals are
+bounded by area at every stage. Apply (2) backward at the successive
+scales with \(\eta=\lambda^3\kappa/(32K)\). At most \(2K\eta\) mass is
+lost. Iterating the exponent \(1/6\) and summing the logarithms of the
+prefactors gives \(\log(1/\eps)\le C_a6^K[1+\log(1/\eta)+B/\eta]\).
+The same argument applies to scalar time modulations through their
+signed integral on each stage.
+
+\paragraph{The time-averaged density.}
+For a general steady field under finite-time compression write
+\(\rho_t\,dx=(X_t)_\#dx\), \(\rho_*=\int_0^1\rho_t\,dt\).
+Integrating the continuity equation gives
+\(\operatorname{div}(\rho_* b)=1-\rho_1\), as in Carbon's calculation.
+A direct projection of this current to its divergence-free part can
+have arbitrarily large variation at fixed action and compression.
+In \(b_n=(c\sin(2\pi n x)/n,1)\) with fixed \(c>0\), \(B=4c\) and
+\(\lambda=e^{-2\pi c}\) works for all \(n\).
+The first coordinate scaled by \(n\) solves \(\dot u=c\sin(2\pi u)\).
+Thus \(\rho_t(x,y)=g_t(nx)\), with \(g_t(0)=e^{-2\pi ct}\) and
+\(g_t(1/2)=e^{2\pi ct}\), by the derivative at the two equilibria.
+Writing \(R(u)=\int_0^1g_t(u)\,dt\), we have \(R(0)\ne R(1/2)\).
+The vertical component of \(\rho_* b_n\) is \(R(nx)\). It is
+unchanged by the periodic divergence-free projection, since all
+nonconstant Fourier modes here have frequency \((k,0)\). Its spatial
+variation is \(n\|R'\|_1\). This excludes direct action control for
+that projected current. The estimate (1) leaves unrestricted
+time dependence and the general finite-time compression problem open.
+\end{document}
