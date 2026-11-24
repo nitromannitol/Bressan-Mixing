@@ -1,0 +1,150 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=.96in,vmargin=.91in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Transport past a moving disk under bounded compression}}
+\newcommand{\T}{\mathbb T^2}
+\newcommand{\dd}{\,d}
+\begin{document}
+\begin{center}
+{\Large\bfseries Transport past a moving disk under bounded compression}\\[3pt]
+24 November 2026
+\end{center}
+
+Carbon's disk hierarchy transports small regions over many successive
+length scales. Its thin-collar estimate includes a divergence term.
+We test whether allowing a general time-dependent compressible velocity
+can make the same material motion cheaper. The area lower bound in the
+original conjecture forces fluid to move out of the way of each arriving
+disk. Counting that fluid gives an estimate for the actual history.
+
+\paragraph{Theorem.}
+Let $X_t$ be a smooth flow from the identity on the unit torus with
+$\lambda\le\det DX_t\le\lambda^{-1}$. Write
+$A=\int_0^1\int_{\T}|D_xb|$. Fix $0<r\le1/32$ and $0<w\le r$.
+Suppose $N$ disjoint material sets $X_tD_i$ track disks
+$C_i(t)=B_r(p_i(t))$ with
+\[
+ |X_tD_i\triangle C_i(t)|\le\delta r^2,\qquad
+ \delta\le\pi\lambda^2/16 .
+\]
+The centers are at least $8r$ apart at each time. Put
+$U(t)=\bigcup_iB_{r+w}(p_i(t))$ and denote the exterior travel by
+$D_{\rm out}=\int_0^1\int_{\T\setminus U(t)}|b|$.
+Assume $K$ time intervals with disjoint interiors have the property
+that, from the start $s$ to the end $t$ of each interval, every
+$B_{r/2}(p_i(t))$ is disjoint from all the starting disks $C_j(s)$.
+With a numerical constant $C$,
+\begin{equation}
+        \lambda^2 K N r^3
+           \le C\big[(w+r\sqrt\delta)A+D_{\rm out}\big].       \tag{1}
+\end{equation}
+The estimate holds in any translating frame, with the centers, velocity
+and exterior travel all measured in that frame.
+
+In particular, suppose the disks translate together on a straight line
+through a length $L\ge2r$ with nondecreasing displacement, and the fluid
+outside $U(t)$ is stationary. Then
+\begin{equation}
+         A\ge c\lambda^2\,\frac{N r^2 L}{w+r\sqrt\delta}.       \tag{2}
+\end{equation}
+The contents of each tracked region may rearrange internally.
+For exact tracking, (2) is sharp in $N,r,w,L$ already for incompressible
+velocities. The constants allow every disk and every time to have a
+different exceptional set of area at most $\delta r^2$.
+
+\section*{1. The fluid originally occupying the destination}
+Write $H(u)=\bigcup_iX_uD_i$. Begin one sampled interval with Lebesgue
+area at time $s$. In each future center disk take the material
+\[
+             E_i=B_{r/2}(p_i(t))\setminus H(s).
+\]
+The small disks are mutually disjoint and miss all starting $C_j(s)$.
+The sum of the areas of the $E_i$ is at least
+$N(\pi/4-\delta)r^2$, since the area of $H(s)$ outside all the
+starting disks is at most $N\delta r^2$. All these labels remain
+outside $H(u)$ throughout the interval.
+
+The map $Z_{s,u}=X_uX_s^{-1}$ has Jacobian in
+$[\lambda^2,\lambda^{-2}]$, a quotient of Jacobians along one label.
+For each $i$, the part of $E_i$ finishing in $C_i(t)$ has area at
+most $\lambda^{-2}\delta r^2$ at time $s$, since it finishes in
+$C_i(t)\setminus H(t)$. At least
+$N[\pi/4-(1+\lambda^{-2})\delta]r^2\ge \pi Nr^2/8$ of the
+starting area therefore moves at least $r/2$. For $E=\bigcup_i E_i$,
+changing variables at each intermediate time gives
+\begin{equation}
+ \frac{\pi}{16}\lambda^2 N r^3
+   \le\lambda^2\int_E\int_s^t |b(u,Z_{s,u}(a))|\dd u\dd a
+   \le\int_s^t\int_{\T\setminus H(u)}|b(u,x)|\dd x\dd u .    \tag{3}
+\end{equation}
+We may start with fresh Lebesgue area on each of the disjoint intervals.
+
+\section*{2. Paying for travel in the collar and in holes in the disk}
+Work at one time. For the collar $r<\rho=|x-p_i|<r+w$, compare
+$b(\rho,\varphi)$ with $b(\rho+w,\varphi)$ along a ray. Integrating
+the resulting fundamental-theorem-of-calculus estimate gives
+\[
+ \int_{r<\rho<r+w}|b|
+ \le \int_{r+w<\rho<r+2w}|b|
+       +w\int_{r<\rho<r+2w}|D_xb|.
+\]
+Indeed the polar area weights obey $\rho\le\sigma$ along the
+outward integration, and each $\sigma$ is counted over a radial
+interval of length at most $w$. The exterior annuli are outside
+$U$ and disjoint across $i$.
+
+Within $C_i$ the untracked fluid occupies at most $\delta r^2$,
+so its speed integral is at most $r\sqrt\delta\,\|b\|_{L^2(C_i)}$.
+A cutoff equal to one on $B_{2r}(p_i)$ and supported in $B_{4r}(p_i)$
+gives
+\[
+ \|b\|_{L^2(C_i)}
+ \le C\left(\int_{B_{4r}(p_i)}|D_xb|
+      +r^{-1}\int_{B_{4r}(p_i)\setminus B_{2r}(p_i)}|b|\right).
+\]
+This is the planar inequality $\|f\|_2\le C\|\nabla f\|_1$ applied
+to the cutoff times each velocity component. For compactly supported
+$f$, its squared value is bounded by the product of the line
+integrals of $|\partial_1 f|$ and $|\partial_2 f|$ along the two
+coordinate lines through the point. Integration proves the inequality.
+The $4r$ disks have disjoint interiors and their outer annuli lie
+outside $U$.
+
+Adding the exterior, collar and hole integrals in (3) proves (1).
+For a parallel translation, sample after each $2r$ of displacement.
+Each future small disk misses every starting core, by separation of
+the original centers. There are at least $L/(4r)$ intervals. This
+proves (2), including for repeated trips around the torus in a
+fixed direction.
+
+For the matching upper construction, consider one horizontal stroke
+with center speed $V(t)$. Take its stream function
+$V(t)(x_2-p_{i,2})\chi((|x-p_i|-r)/w)$, using a fixed smooth cutoff
+equal to one on $(-\infty,0]$ and zero on $[1,\infty)$. The disk
+translates exactly, the exterior stays at rest, and the gradient
+is supported in the collar. There it is at most $C|V|r/w^2$ on
+area at most $Crw$. Summing the disjoint fields and integrating
+gives action at most $C N r^2 L/w$ and Jacobian identically one.
+
+\paragraph{Cost across the proposed hierarchy.}
+Suppose separate stages have increasing radii $r_0,\ldots,r_J$, with
+active disks of radius $r_j$ and total $N_jr_j^2\ge m$ at stage $j<J$.
+Suppose the common stroke travels $L_j\ge\max(2r_j,c_0r_{j+1})$,
+and the exterior is stationary in the frame of each stage. For any
+history tracking these stages under the hypotheses above, (2) and
+$w_j\le r_j$ give
+\[
+ A\ge c_{\!0}'\lambda^2 m\sum_{j<J} r_{j+1}/r_j
+   \ge c_{\!0}'\lambda^2 m\log(r_J/r_0).
+\]
+Here $r_J$ can also denote the last stroke's comparison length.
+In particular, if $r_J\ge c_1m$, then
+$m\log(1/r_0)\le C_{\lambda,c_0}A+m\log(1/(c_1m))$.
+This excludes a violation of the
+\href{amplifying-short-matchings.pdf}{short-matching threshold}
+using the tracked mass $m$, even for a compressible redesign of
+those strokes. For arbitrary mixing histories the required disk
+trajectories and the exterior travel bound have yet to be established.
+\end{document}
