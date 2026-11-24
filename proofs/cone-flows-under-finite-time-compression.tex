@@ -1,0 +1,231 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=.94in,vmargin=.82in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Steady cone flows under finite-time compression},pdfauthor={Bressan Mixing Project}}
+\newcommand{\T}{\mathbb T^2}
+\newcommand{\eps}{\varepsilon}
+\setlength{\emergencystretch}{1.5em}
+\begin{document}
+\begin{center}
+{\Large\bfseries Steady cone flows under finite-time compression}\\[3pt]
+Bressan Mixing Project\\
+24 November 2026
+\end{center}
+
+\noindent\textbf{Theorem.}
+Let \(X_t\) be the flow of a smooth steady field \(b\) on the flat unit
+torus. Suppose \(\lambda\le\det DX_t\le\lambda^{-1}\) for \(0\le t\le1\).
+Let \(E_0=\{0<x_2<1/2\}\) and suppose \(X_1E_0\) fills between fractions
+\(\kappa\) and \(1-\kappa\) of every disk of radius \(\eps\). Assume
+\[
+ b(x)\cdot e\ \ge\ |b(x)|/M \quad\hbox{for a fixed unit vector \(e\)
+ and some \(M\ge1\).}
+\]
+If \(0\le\nu<1/5\), \(M\le\eps^{-\nu}\), and \(\eps\) is sufficiently
+small depending only on \(\lambda,\kappa,\nu\), then
+\[
+ B:=\int_{\T}|Db|_{\rm F}\,dx
+  \ \ge\ c\lambda^2\kappa(1-5\nu)\log(1/\eps).
+\]
+In particular each fixed cone gives the logarithmic lower bound, with
+an absolute leading factor times \(\lambda^2\kappa\), once the scale is
+sufficiently small for that cone (take \(\nu=1/10\)).
+
+\href{../advisor/neon-xhigh/cone-checkpoint.md}{Neon's Theorem L} uses
+the speed history of two particles, a rational cover and disjoint
+streamline channels. Its transverse widening argument uses conservation
+of flux. We estimate widening by integrating the derivative of the
+channel width between its two endpoint heights. This uses the full
+velocity gradient and permits the stated finite-time compression. The
+mean speed can be arbitrarily large.
+
+\paragraph{Pairs with appreciable speed.}
+First take \(b\cdot e>0\) everywhere. Write \(Z_t=X_{-t}\),
+\(\alpha=(1-5\nu)/8\), \(\Lambda=\alpha\log(1/\eps)\), and
+\(\Theta=e^\Lambda\). Argue under \(B<\lambda^2\kappa\Lambda/192\).
+Put
+\[
+ H(z)=\int_{-1}^{2}|Db(Z_t z)|_{\rm F}\,dt,\qquad G=\{H\le\Lambda\}.
+\]
+By the autonomous group property and inversion, all flow Jacobians
+at times in \([-2,2]\), and their reciprocals, are bounded by
+\(\lambda^{-2}\). Thus \(|G^c|\le3\lambda^{-2}B/\Lambda<\kappa/64\).
+The logarithmic derivative of speed along any trajectory is at most
+\(|Db|\) in absolute value. For \(z\in G\) the speeds at any two
+times of \(Z_t z\), \(-1\le t\le2\), have ratio at most \(\Theta\).
+
+Set \(\delta=\lambda\kappa/128\). Discard \(G^c\) and the final image
+of the initial \(\delta\)-neighborhood of the two band boundaries.
+This union has area at most \(\kappa/64+4\delta/\lambda=3\kappa/64\).
+By averaging disk fractions, on a set of centers of area at least
+\(1-3/32\) the union occupies at most half the mixing fraction.
+In every such disk, each retained color has fraction at least \(\kappa/2\).
+Any opposite-color pair \(z_1,z_2\) from these sets has backward
+endpoints at least \(\delta\) apart. For \(2\eps\le\delta/2\), at least
+one particle travels \(\delta/4\) or more. Its initial backward speed
+is at least \(\delta/(4\Theta)=2q\), where \(q=\delta/(8\Theta)\).
+
+If a disk has no positive-measure set of retained opposite-color pairs
+with both speeds at least \(q\), almost every retained opposite-color
+pair there has speed difference at least \(q\). The integral over all
+centers of the disk-pair average of the absolute speed difference is
+at most \(2\eps B\). Indeed for any two offsets \(h,k\) of norm less
+than \(\eps\), the spatial integral of \(\big||b(z+h)|-|b(z+k)|\big|\)
+is at most \(|h-k|B\). Thus if such disks occupy at least \(1/4\)
+of center area, \(2\eps B\ge\kappa^2 q/16\). This contradicts the
+assumed upper bound on \(B\) for sufficiently small \(\eps\), because
+\(\eps\Theta=\eps^{1-\alpha}\). There remains a set of centers
+of area at least \(1/2\), each admitting a pair as above with
+\(s_i:=|b(z_i)|\ge q\) for \(i=1,2\).
+
+\paragraph{Disjoint channels on a common section.}
+Round the direction \(e\) to a primitive lattice direction \(e'\).
+For detail, use the coordinate component of \(e\) of larger absolute
+value as denominator. Scale \(e\) so that this component has absolute
+value \(\lceil2M\rceil\), round the other component to the nearest
+integer and divide out the common divisor. The resulting vector has
+length \(1\le L\le5M\); before division its length is at least
+\(\lceil2M\rceil\), its angle with \(e\) is acute and the sine of this
+angle is at most \(1/(2\lceil2M\rceil)\). Hence \(|e-e'|\le1/(2M)\).
+Use the square cover with axes the primitive vector and its quarter-turn.
+In orthonormal coordinates \((u,v)\) with \(v\) in direction \(e'\),
+both periods are \(L\), the cover has degree \(L^2\), and
+\[
+ b_v\ge |b|/(2M)>0,\qquad |b_u/b_v|\le 2M,\qquad
+ \int_{\rm cover}|Db|_{\rm F}=L^2B .
+\]
+On this cover there exists a height \(v_0\) where the selected centers
+have total section length at least \(L/4\) and
+\(\int_0^L|\partial_u b(u,v_0)|\,du\le8LB\). Indeed at least one third
+of the heights satisfy the first condition, while at most one eighth
+fail the second (if \(B=0\) the second holds everywhere).
+
+For each such center \((u_0,v_0)\) lift a selected pair in its disk
+and follow each orbit a signed time \(\tau_i\) of the backward motion
+until it reaches the height \(v_0\). On \(-1\le t\le2\) its vertical
+speed is at least \(s_i/(2M\Theta)\). For sufficiently small \(\eps\),
+\[
+ |\tau_i|\le 2M\eps\Theta/s_i\le16M\eps\Theta^2/\delta<1/2 .
+\]
+This follows by monotonicity until time \(1/2\) or \(-1/2\), and
+\(M\eps\Theta^2\le\eps^{1-\nu-2\alpha}\to0\). The two projected
+\(u\)-coordinates lie within \((2M+1)\eps\) of \(u_0\) by the slope
+bound. The change in each backward time-one endpoint is at most
+\(|\tau_i|\Theta s_i\le2M\eps\Theta^2\), by autonomy. The new endpoints
+thus have distance at least \(\delta/2\) in the base torus.
+
+Choose a maximal disjoint family of the intervals of radius
+\((2M+1)\eps\) about the chosen centers on the \(u\)-circle.
+Their triples cover the center set, so their number is
+\(K\ge cL/(M\eps)\). In each interval take the ordered projected
+pair as the left and right starts. They are distinct because their
+backward endpoints are distinct. For any common lifted height \(v\)
+let \(U_L(v),U_R(v)\) give their streamline positions, solving
+\(U'=b_u(U,v)/b_v(U,v)\). Choose lifts in this order and let
+\(w(v)=U_R(v)-U_L(v)\). The scalar ODE has a smooth increasing
+flow commuting with translation by \(L\) in \(u\). Consequently all
+these channels are disjoint modulo \(L\) at every fixed lifted height.
+
+\paragraph{Cost of separation within one channel.}
+Let \(v_L,v_R\) be the heights of the two backward time-one endpoints,
+\(v_*=\max(v_L,v_R)<v_0\), and \(W=\lceil(v_0-v_*)/L\rceil\).
+For \(i=L,R\) set \(f_i(v)=b_v(U_i(v),v)\). Its bounds on its own
+traversed portion are
+\[
+ f_{i,\min}\ge s_i/(2M\Theta),\qquad f_{i,\max}\le\Theta s_i.
+\]
+In particular \(W\le1+\Theta s_{\min}/L\), where \(s_{\min}=\min_i s_i\).
+With \(L\ge1\) and \(s_{\min}\ge q\),
+\[
+ \frac{s_{\min}}{1+\Theta s_{\min}/L}
+ \ge \tfrac12\min(q,L/\Theta)\ge c\delta/\Theta . \tag{1}
+\]
+Charge this channel the quantity
+\[
+ J=\frac1W\int_{v_0-WL}^{v_0}\int_{U_L(v)}^{U_R(v)}
+                      |\partial_u b(u,v)|\,du\,dv .
+\]
+
+If \(|v_L-v_R|\ge\delta/[8(2M+1)]\), subtract the two traversal
+times \(\int_{v_i}^{v_0}dv/f_i=1\). On their common portion this gives
+\[
+ \frac{|v_L-v_R|}{\max_i f_{i,\max}}
+ \le\left|\int_{v_*}^{v_0}(1/f_R-1/f_L)\,dv\right|
+ \le \frac{WJ}{f_{L,\min} f_{R,\min}} .
+\]
+The last bound integrates the velocity difference between the two
+sides of each section. Using the speed bounds and (1) gives
+\(J\ge c\delta^2/(M^3\Theta^4)\).
+
+Otherwise the two backward endpoints have height difference less
+than \(\delta/[8(2M+1)]\). Comparing their horizontal positions
+at height \(v_*\) costs at most \(2M|v_L-v_R|\). The lifted
+Euclidean distance bounds the base torus distance from above, giving
+\(\delta/2\le w(v_*)+(2M+1)|v_L-v_R|\). Thus \(w(v_*)\ge3\delta/8\);
+initially \(w(v_0)\le 2(2M+1)\eps\le\delta/8\).
+Write \(k_i=b_u(U_i,v)/f_i\). From the difference of the two quotients,
+\[
+ |w'(v)|=|k_R-k_L|
+ \le \frac{1+2M}{\min(f_L,f_R)}
+            \int_{U_L(v)}^{U_R(v)}|\partial_u b(u,v)|\,du .
+\]
+For example subtract the two horizontal velocities, then subtract
+\(k_R(f_R-f_L)\), and divide by \(f_L\). Integrating from \(v_*\)
+to \(v_0\), the width changes by at least \(\delta/4\). It follows
+from (1) that \(J\ge c\delta^2/(M^2\Theta^2)\).
+Thus the lower bound \(c\delta^2/(M^3\Theta^4)\) holds in both cases.
+Only the two boundary trajectories need controlled speeds.
+
+\paragraph{Multiple passages through a period.}
+On the reference section let \(m=\min b_v\), \(m'=\max b_v\).
+Then \(m'-m\le8LB\). Each projected start and its entire time-one
+backward path lie on the portion of its original good trajectory
+with parameters in \([-1,2]\). Its speeds differ from its speed
+at the projected start by a factor at most \(\Theta\).
+Consequently
+\[
+ \max(1,m/(2M\Theta L))\le W\le1+2M\Theta m'/L .
+\]
+If \(m\le8LB\), the upper bound is at most \(1+32M\Theta B\).
+If \(m>8LB\), then \(m'\le2m\), and the ratio of the upper and
+lower bounds is at most \(1+8M^2\Theta^2\). In either case, under
+our assumptions the numbers \(W\) occupy at most \(C\log(1/\eps)\)
+dyadic intervals. For a fixed group \(2^j\le W<2^{j+1}\), replace
+\(1/W\) by \(2^{-j}\) and enlarge each integral to
+\([v_0-2^{j+1}L,v_0]\). At each height the group has disjoint
+sections modulo \(L\). The integral over each vertical period is at
+most \(L^2B\), so the group contributes at most \(2L^2B\). We obtain
+\[
+ \frac{cL}{M\eps}\frac{\delta^2}{M^3\Theta^4}
+  \le \sum_{k=1}^K J_k \le C L^2B\log(1/\eps).
+\]
+Since \(L\le5M\), this implies
+\(\delta^2\le C\eps^{1-5\nu-4\alpha}B\log(1/\eps)\).
+The exponent is \((1-5\nu)/2>0\), so the right side tends to zero
+under the assumed logarithmic cap. This is the required contradiction.
+
+\paragraph{Stagnation and finite-time compression.}
+For general \(b\) in the cone use \(b+\xi e\) with \(\xi>0\). It has
+strictly positive component along \(e\), obeys the same cone bound,
+and has identical spatial derivative. For fixed \(\eps\) its flows
+and inverse flows converge in \(C^1\) on the time interval as
+\(\xi\downarrow0\). The Jacobian bounds hold with \(\lambda/2\).
+The symmetric difference of the two final bands tends to zero by
+convergence of the inverse maps and the null area of the band boundary.
+For small enough \(\xi\) every radius-\(\eps\) disk still has both
+fractions at least \(\kappa/2\). Applying the strict case with these
+constants proves the stated conclusion.
+
+For instance \(b_n(x,y)=(a\sin(2\pi n x)/n,1)\), \(a>0\), is in a
+fixed cone for all \(n\), with Jacobians in \([e^{-2\pi a},e^{2\pi a}]\)
+up to time one. Any stationary density \(\rho\) bounded above and below
+by positive constants would give
+\(\sin(2\pi n x)\int_0^1\rho(x,y)\,dy=\text{constant}\) by integrating
+the continuity equation in \(y\). The change of sign makes this impossible.
+Thus the finite-time hypothesis admits fields outside the stationary-density
+case. This example preserves the original band at time one.
+For time-dependent directions the streamline ODE used to keep channels
+disjoint at a common height is unavailable.
+\end{document}
