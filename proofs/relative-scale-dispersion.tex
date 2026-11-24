@@ -126,4 +126,47 @@ The error proportional to \(A\) comes from the escape
 estimate. Summing it over slices charges the full action.
 This argument does not supply a vanishing relative-scale
 modulus at unit action or a numerical mixing rate.
+
+\paragraph{Test of enlarging both balls.}
+Consider enlarging the averaging radius to \(10LR\) and the
+exit radius to \(9LR\), while still starting the labels in
+\(B_{2R}(x_0)\), with \(L\to\infty\).
+The averaged escape fraction in this version can remain
+proportional to the action. This uses the localized
+\href{one-sided-stretching-obstruction.pdf}{disk translation}.
+
+Fix a small physical length \(s>0\) and write \(R=s/L\).
+Move an inner disk of radius \(s/16\) with constant velocity
+\(10s\,e_1\), using a smooth divergence-free field supported
+in the moving disk of radius \(s/8\) about its center \(p(t)\).
+The field has action at most \(C s^2\).
+Choose lifts near the whole path, possible for sufficiently
+small \(s\). The integral of the field over its support is
+zero because it is a rotated gradient of a compactly supported
+stream function. For \(x_0\in B_{s/32}(p(0))\) and \(t\le 0.95\),
+the support is entirely inside \(B_{10s}(x_0)\).
+The moving center for the averaged velocity therefore stays at
+\(x_0\) up to \(t=0.95\), by uniqueness for its equation.
+
+For \(L\) large enough, \(B_{2R}(x_0)\) lies in the translating
+inner disk initially. All of these labels travel \(9.5s\)
+by \(t=0.95\), so they leave \(B_{9s}(x_0)\).
+The centers with this behavior have area at least \(c s^2\).
+Choosing \(s\) proportional to \(\sqrt A\) with a sufficiently
+small factor gives action at most \(A\) and averaged escape
+fraction at least \(c'A\), for arbitrarily large \(L\).
+The same moving-disk field works for the whole sequence of \(L\).
+
+A row spacing of \(40s\) in both coordinates keeps all the
+packets and the averaging balls used in this test separated.
+For sufficiently small \(A\) one can use
+\(\lfloor cA/s^2\rfloor\) such packets on the torus.
+Their actions and the areas of their qualifying centers add.
+Thus the lower bound \(c'A\) persists for each fixed large
+\(L\) even along \(s\downarrow0\) and \(R=s/L\downarrow0\).
+
+Here the escaping labels move together, with their mutual
+distances preserved. The example tests the escape bound with
+the enlarged averaging radius. It leaves open estimates using
+a fixed averaging radius in the scaled coordinates.
 \end{document}
