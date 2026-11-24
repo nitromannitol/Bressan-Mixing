@@ -1,0 +1,197 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=.96in,vmargin=.81in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A signed optimal transport bound for the original mixing conjecture}}
+\newcommand{\T}{\mathbb T^2}
+\newcommand{\dd}{\,d}
+\begin{document}
+\begin{center}
+{\Large\bfseries A signed optimal transport bound\\
+for the original mixing conjecture}\\[3pt]
+24 November 2026
+\end{center}
+
+Neon's matching proposal asks how fast stirring can decrease the
+optimal cost of transporting blue material to white material.
+Here a family of bounded metrics detects exactly the strength of the
+original conjecture. We test both the accumulated decreases and
+the signed change during arbitrarily long horizontal shear strokes.
+
+\paragraph{Theorem 1.}
+Let $p_t,q_t$ be the pushforwards of the original blue and white
+area measures. They have mass $1/2$ each and densities in
+$[\lambda,\lambda^{-1}]$ on their respective colors. Set
+\[
+ f_\alpha(r)=2r^\alpha-r^{2\alpha},\qquad
+ W_\alpha(t)=\min_{\pi\in\Pi(p_t,q_t)}
+             \int f_\alpha(d(x,y))\dd\pi(x,y),\qquad 0<\alpha\le1 .
+\]
+For the full family of fixed compression factors and fixed mixing
+fractions in the original conjecture, the conjecture is equivalent to
+\[
+ \sup_{0<\alpha\le1}\frac{W_\alpha(0)-W_\alpha(1)}{\alpha}
+          \le C_\lambda(1+A)                                  \tag{1}
+\]
+for every admissible smooth history, with $A=\int_0^1\int_\T|Db|$.
+The supremum may be taken just over dyadic $\alpha$.
+
+Indeed, $f_\alpha$ on $[0,1]$ is increasing and concave, with
+$f_\alpha(0)=0$ and derivative $2\alpha r^{\alpha-1}(1-r^\alpha)$.
+The two positive factors after $2\alpha$ are nonincreasing.
+Extend by $1$ for $r\ge1$. Subadditivity gives a metric $f_\alpha(d)$
+and hence the usual Lipschitz-potential dual for $W_\alpha$.
+For $-1/2\le y<1/2$ write $a(y)=d(y,\{0,1/2\})$ on the circle.
+Reflection across $y=0$ attains the initial optimum with potential
+$\phi_0(y)=\frac12\operatorname{sgn}(y) f_\alpha(2a(y))$.
+For opposite signs the distance is at least $a(y)+a(y')$ and
+concavity bounds the potential difference; for like signs use
+subadditivity and $f_\alpha(2r)/2\le f_\alpha(r)$. Consequently
+\[
+ 0\le\tfrac12-W_\alpha(0)
+ \le \alpha^2\int_0^{1/2}\log^2(2a(y))\dd y\le C\alpha^2 .
+\]
+
+Assume the original conjecture. The
+\href{amplifying-short-matchings.pdf}{short-matching amplification
+theorem} gives $m\log(1/r)\le C_\lambda(1+A)$ for every terminal
+opposite-color matching of mass $m$ with gaps at most $r<1/64$
+and marginals bounded by area. Given a full plan $\pi$ as above
+let $m(s)=\pi\{d\le\exp(-s)\}$. Its restriction multiplied by
+$\lambda$ has the required marginals, so
+$s m(s)\le C_\lambda(1+A)$ for every $s>0$, using $m(s)\le1/2$
+for smaller $s$. All plans then satisfy
+\[
+ \begin{split}
+ \int(1-d^\alpha)^2\dd\pi
+  &=2\alpha\int_0^\infty
+          (\mathrm e^{-\alpha s}-\mathrm e^{-2\alpha s})m(s)\dd s\\
+  &\le 2\alpha C_\lambda(1+A)\log2 .
+ \end{split}                                                  \tag{2}
+\]
+The integral of the kernel divided by $s$ is $\log2$, by writing
+it as $\int_\alpha^{2\alpha}\exp(-us)\dd u$ and integrating in $s$.
+Taking the maximum over plans gives (1).
+
+Conversely, in an every-disk mixer use the product
+$\dd x\dd y/(\pi\varepsilon^2)$ on pairs with the first point
+in the image of the middle half of the original blue band and
+the second white within $\varepsilon$. Its mass is at least
+$\lambda\kappa/4$ and its marginals are bounded by area.
+Multiplication by $\lambda$ gives marginals dominated by $p_1,q_1$.
+Complete it to a full plan by the product of the remaining
+marginals divided by their common mass, if positive. Use
+$\alpha=1/\log(1/\varepsilon)$ or a dyadic $\alpha$ between this
+number and half of it. Every selected pair contributes at least
+$(1-\exp(-1/2))^2$ to the defect integrand in (2). Formula (1)
+and the initial defect bound give
+$\log(1/\varepsilon)\le C_{\lambda,\kappa}(1+A)$, which implies
+the original assertion for sufficiently small $\varepsilon$.
+
+\paragraph{Theorem 2.}
+There are $\alpha\downarrow0$ and smooth incompressible histories
+from the prescribed half-band with $A\to0$ on which the downward
+variation of $W_\alpha(t)/\alpha$ tends to infinity. The signed
+change of this same normalized quantity from its initial value
+tends uniformly to zero. Even allowing any single horizontal shift
+of up to a full torus period after preparation gives vanishing
+signed change, with arbitrary rematching.
+
+\paragraph{A certificate for a small stroke.}
+Use the square pairs from the
+\href{variation-of-optimal-logarithmic-transport.pdf}{logarithmic
+matching construction} with these parameters. For a large integer $K$
+take dyadic $D\asymp K^{-3}$, $h_1=D/1024$,
+$h_{i+1}=h_i/256$, $\delta=h_K/64=2^{-L}$, and
+$\alpha=1/(4\log(1/\delta))$. Outside $|y|<D$ keep the original
+signed color. Inside the band place positive and negative squares
+of side $h/64$ at $((16l+5)h,h)$ and $((16l+4)h,-h)$,
+respectively, for $h=h_i$ and $0\le l<1/(16h)$. The remainder
+has signed density zero. The shear $S_s(x,y)=(x+s\chi(y),y)$
+translates the positive squares by $s$, fixes the negative squares
+and preserves the exterior signed density. Here $\chi$ is one
+above $\delta$ and zero below $-\delta$ away from a second smooth
+transition at $y=1/2$, with total variation two and
+$\|\chi'\|_\infty\le C/\delta$.
+
+For $0\le s\le\delta$, take on each assigned square pair an optimal
+potential for its two uniform measures. A point of either square has
+an equality partner in the other by compactness and full marginal
+support. Comparison to these partners shows that the oscillation
+on either square is at most
+$(\sqrt2 h/64)f'_\alpha((2-1/64)h)$. The latter derivative is
+at most $4f'_\alpha(4h)$. Indeed the power factor in the ratio
+is at most $4/(2-1/64)$, and the other factor is at most
+$\log(1/((2-1/64)h))/\log(1/(4h))$ by concavity of
+$1-\exp(-\alpha u)$. Normalize at one matched pair to opposite
+potential values. Its distance is at most $3h$, and
+$f_\alpha(4h)-f_\alpha(3h)\ge h f'_\alpha(4h)$. Thus the
+absolute potential on both squares is at most $f_\alpha(4h)/2$.
+
+On $\delta\le r\le1$, $f_\alpha(\exp v)$ is concave in $v=\log r$,
+as its second derivative is
+$2\alpha^2 r^\alpha(1-2r^\alpha)$ and $r^\alpha\ge\exp(-1/4)$.
+For scales $h\le H/256$ the sum of the potential bounds is
+at most $f_\alpha(4\sqrt{hH})\le f_\alpha(H/4)$, and the distance
+is at least $0.9H$. At one scale distinct pairs are at least $14h$
+apart. On the exterior retain $\phi_0$. For $Y=|y|\ge D$ the sum
+of exterior and interior bounds is at most
+$f_\alpha(\sqrt{8hY})\le f_\alpha(Y-2h)$, valid also across the seams.
+All prescribed supports therefore satisfy the same metric constraint.
+Extend the combined potential by the infimum of its value plus
+metric distance. Exterior reflection and the union of the locally
+optimal plans attain it. This proves exact global optimality.
+
+On the last half of the scales $h^\alpha$ stays in a fixed compact
+subinterval of $(0,1)$ uniformly for large $K$, since
+$\log(1/h)$ is comparable to $\log(1/\delta)$. In any paired
+squares the horizontal gap is comparable to $h$ and the distance
+at most $3h$, so $\partial_s f_\alpha(d)\ge c\alpha/h$ there.
+Pull back the optimal plan at $s=\delta$ to $s=0$ on each pair.
+Each scale has square mass $m_i=(h_i/64)^2/(16h_i)$.
+All the derivatives are positive and each of these last scales
+gains at least $c\alpha\delta$. The gain in the global cost
+is at least $cK\alpha\delta$.
+
+\paragraph{Arbitrary phases and genuine binary colors.}
+For any real $s$, the globally admissible potential $\phi_0$
+gives a lower bound of the exterior cost plus
+$\sum_i m_i f_\alpha((2-1/64)h_i)$. Conversely, at each scale
+match to the nearest translated column by reindexing the lower
+row cyclically. Its horizontal center gap is at most $8h_i$;
+matching equal offsets gives distance at most $9h_i$. Therefore
+the whole range of relaxed costs as $s$ varies is at most
+\[
+ \sum_i m_i\big[f_\alpha(9h_i)-f_\alpha((2-1/64)h_i)\big]
+       \le C\alpha D ,
+\]
+since $r f'_\alpha(r)=2\alpha r^\alpha(1-r^\alpha)\le\alpha/2$.
+This is a bound on the signed change even for a one-way stroke.
+
+Use dyadic cells of side $a=2^{-24L^2}$ to fill every neutral
+cell half blue and half white. All square edges align. Each tile
+of side $2D$ spanning the band has the correct total blue area.
+The \href{preparing-a-set-of-finite-perimeter.pdf}{dyadic slab
+construction} prepares these prescribed cell masses and final
+horizontal bisections with area error $\zeta\le\delta^4$, at
+cost $CD(1+\log(D/a))=O(K^{-1})$, supported inside the band.
+For $|s|\le1$ the image diameter of an $a$-cell is at most
+$Ca/\delta$. Testing the signed density against any dual
+potential and subtracting a constant in each neutral cell
+bounds the true versus relaxed cost error by
+$f_\alpha(Ca/\delta)+2\zeta=o(\delta)$, since
+$a^\alpha=\exp(-6L)$. Thus a stroke of action $2\delta$ still
+has normalized gain at least $c K\delta$, while the normalized
+range over all $|s|\le1$ is $O(D)+o(\delta)/\alpha=o(1)$.
+
+Repeat the forward and reverse small stroke
+$\lfloor1/(\delta\sqrt K)\rfloor$ times. The full stirring cost
+is $O(K^{-1/2})$ and the normalized downward variation is at
+least $c\sqrt K$. Smooth time changes preserve the bounds.
+Every coloring throughout agrees with the initial half-band off
+$|y|<D$, so the dual formula also bounds the normalized signed
+change relative to the original state by $4D/\alpha=O(K^{-2})$.
+Fixed monochromatic disks survive. Establishing the signed estimate
+(1) for general histories remains the unresolved step.
+\end{document}
