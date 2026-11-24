@@ -1,0 +1,165 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=.92in,vmargin=.84in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Variation of optimal logarithmic transport along a smooth flow}}
+\newcommand{\T}{\mathbb T^2}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\W}{\mathcal W_\eps}
+\begin{document}
+\begin{center}
+{\Large\bfseries Variation of optimal logarithmic transport\\
+along a smooth flow}\\[3pt]
+24 November 2026
+\end{center}
+
+Neon's \S5.2 tests whether one can prove the mixing bound by choosing
+an optimal blue-to-white transport plan afresh at each time. Its
+finite assignment calculations leave the optimality of the proposed
+cross-scale matches open. We give a variant with a dual
+certificate separating all scales.
+
+Let $c(r)=\log(1+r/\eps)$, and let $\W(E)$ be the minimum transport
+cost with metric $c(d(x,y))$ from $\mathbf1_E\,dx$ to
+$\mathbf1_{E^c}\,dx$, where both masses are $1/2$ on the unit torus.
+The metric property follows from subadditivity of $c$. In particular
+the Kantorovich--Rubinstein dual is the supremum of
+$\int\phi(2\mathbf1_E-1)$ over potentials with
+$|\phi(x)-\phi(y)|\le c(d(x,y))$.
+
+\paragraph{Theorem.}
+There are $\eps\downarrow0$ and smooth area-preserving histories
+from the original horizontal half-band whose total action tends to
+zero, while the downward variation of $t\mapsto\W(X_t E_0)$ tends
+to infinity. A single shear stroke of action $2\eps$ in these
+histories increases $\W$ by at least $c_1\eps\log(1/\eps)$, and
+reversing it gives the same decrease. The initial preparation also
+has vanishing action. Throughout these histories the two colors have
+fixed monochromatic disks, and the net change of $\W$ from the
+initial half-band tends uniformly to zero.
+
+\paragraph{A signed density and a shear.}
+Write $-1/2\le y<1/2$ with blue initially in $y>0$. Take an
+integer $K$ large, a dyadic $D$ with $1/(64K^2)<D\le1/(32K^2)$,
+and scales
+\[
+ h_1=D/1024,\qquad h_{i+1}=h_i/256,\qquad \eps=h_K/64.
+\]
+Outside $|y|<D$ retain the initial signed density, $+1$ in the
+upper half and $-1$ in the lower. For $h=h_i$ and every integer
+$0\le l<1/(16h)$ take squares of side $h/64$ centered at
+$((16l+5)h,h)$ and $((16l+4)h,-h)$. On the first set the density
+to $+1$, on the second to $-1$, and on the rest of the central
+band set it to zero. Its positive and negative masses agree.
+Let $S_s(x,y)=(x+s\chi(y),y)$, where the smooth periodic $\chi$
+equals one on $[\eps,1/2-\eps]$, zero on $[-1/2+\eps,-\eps]$,
+and has two monotone transitions, with $\|\chi'\|_\infty\le C/\eps$.
+For $0\le s\le\eps$ this moves all positive squares to the right
+by $s$ and fixes all negative ones. The exterior signed measure
+stays unchanged. The motion from $s=0$ to $\eps$ costs $2\eps$.
+
+\paragraph{Certifying the optimal plan.}
+The exterior has an optimal match by reflection $(x,y)\mapsto(x,-y)$.
+Indeed put $a(y)=d_{\mathbb T^1}(y,\{0,1/2\})$. The potential
+$\phi_0(y)=\tfrac12\operatorname{sgn}(y)c(2a(y))$ attains the
+cost on that match. For opposite signs the distance is at least
+$a(y)+a(y')$ and the arithmetic--geometric mean inequality gives
+$[c(2a(y))+c(2a(y'))]/2\le c(a(y)+a(y'))$. For like signs use
+$|a(y)-a(y')|\le d$ and $\tfrac12\log(1+2d/\eps)\le c(d)$.
+
+For each displayed pair of squares take its own minimizing coupling
+and an optimal potential for just those two uniform measures.
+Dual attainment holds on a compact metric space. On either square
+the oscillation of the potential is at most $1/32$. In fact,
+for any two positive points compare their costs to a partner at
+which equality holds for the second point, then interchange them.
+Such a partner exists by compactness and full marginal support.
+All cross distances are at least $(2-1/64)h$, and $c'$ there is
+at most $1/((2-1/64)h)$. Multiplication by the square diameter gives
+the assertion. The negative square obeys the identical estimate.
+Normalize the potential to take opposite values at a matched pair.
+Since their distance is at most $3h$, its absolute value on the
+two squares is at most $\tfrac12 c(3h)+1/32$.
+
+These local potentials and the exterior potential together satisfy
+the metric constraint. At two different scales $h<H$ all distances
+are at least $0.9H$ by their heights. The exponential of the sum of
+the two absolute potential bounds is at most
+\[
+ e^{1/16}\sqrt{(1+3h/\eps)(1+3H/\eps)}
+       <4\sqrt{hH}/\eps\le H/(4\eps).
+\]
+At the same scale distinct pairs are at distance at least $14h$,
+while the corresponding exponential is below $4h/\eps$.
+For an exterior point with $Y=|y|\ge D$ and an interior square
+at scale $h$ the distance is at least $Y-2h$. The exponential of the
+two bounds is below $4\sqrt{Yh}/\eps\le Y/(8\eps)$, because
+$Y\ge1024h$. These estimates also hold across the periodic seams.
+Extend the potential to the rest of the torus by
+$\inf_p[\phi(p)+c(d(p,\cdot))]$ over the prescribed support.
+The union of the local minimizing couplings and the exterior
+reflection attains this single dual potential. Consequently the
+optimal cost is exactly the sum of these costs for every
+$s\in[0,\eps]$.
+
+In any one square pair every upper point initially has horizontal
+coordinate larger than every lower one in the chosen local lift,
+with gap between $(1-1/64)h$ and $(1+1/64)h$. At all phases the
+distance is comparable to $h$. For any such pair the derivative in
+$s$ of $c(d)$ is its horizontal gap divided by $d(\eps+d)$, at
+least $c_2/h$. Pull the locally minimizing coupling at the end of
+the stroke back to its start. Its initial cost dominates the initial
+minimum. Each scale therefore gains at least
+\[
+       \frac1{16h}\left(\frac h{64}\right)^2\frac{c_2\eps}{h}
+             =c_3\eps .
+\]
+The exterior cost is constant. The gain in the relaxed signed
+measure's optimal cost is at least $c_3K\eps$.
+
+\paragraph{Making an actual two-color history.}
+Set $a=\eps^3$ and tile the central band with dyadic cells of side
+$a$. All square edges align with these cells. Leave all signed
+cells monochromatic as prescribed and fill each neutral cell half
+blue and half white by a horizontal bisection. Each square tile of
+side $2D$ spanning the band has half its area blue, since all the
+square pairs lie wholly in their respective tiles. These ideal
+binary colors can be prepared off an arbitrarily small area $\zeta$
+by a smooth area-preserving history supported inside the tiles, at
+action at most $C D(1+\log(D/a))$. Indeed a horizontal slab of a
+parent cell is rearranged into four slabs with the specified child
+masses using at most five rectangle half-turns, at cost at most
+$C$ times the parent area. The \href{preparing-a-set-of-finite-perimeter.pdf}
+{smooth rectangle construction, section 1} realizes the turns with
+arbitrarily small error uniformly in that cost. Apply it from the
+top slab, reflecting the construction if necessary. Summing parent
+areas per level gives $2D$ and depth $O(1+\log(D/a))$ suffices.
+
+The error between the actual and the relaxed dual costs at either
+end of the stroke is at most
+\[
+          C a/\eps+2\zeta\,c(1).
+\]
+Indeed each neutral cell of zero net signed mass has image diameter
+at most $C a$, because $S_s$ is uniformly Lipschitz on this stroke.
+Subtract a constant from the dual test on each cell. Outside the
+cells the prescriptions agree, up to the area error of smoothing.
+A dual potential oscillates by at most $c(1)$ on the torus. These
+bounds apply uniformly to all tests, in both directions. With
+$\zeta\le\eps^4$ the error is $o(\eps)$. Thus the genuine, reoptimized
+binary cost gains at least $c_3 K\eps/2$ for large $K$.
+
+Perform $M=\lfloor1/(\eps\sqrt K)\rfloor$ excursions from phase zero
+to $\eps$ and back. Each return gives the stated drop and restores
+the prepared coloring exactly. Smooth reparametrization at all joins
+gives a smooth velocity on the unit time interval. Since
+$\log(1/\eps)\asymp K$, total action is
+$O(DK+M\eps)=O(1/\sqrt K)$ and downward variation is at least
+$c_4\sqrt K$. Every intermediate coloring agrees with the original
+off $|y|<D$, so the absolute net change is at most $4D c(1)=O(1/K)$
+by the dual formula. This last estimate is where an argument based
+on the signed endpoint change differs from a bound on all decreases
+accumulated during the flow. The signed lower-cost question for real
+mixers remains open.
+\end{document}
