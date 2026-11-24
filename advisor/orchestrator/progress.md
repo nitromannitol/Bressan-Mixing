@@ -581,3 +581,13 @@ $$
 $$
 
 Indeed $\|\Delta(K_\sigma*g_\alpha)\|_1$ is bounded both by $C\|D^2 g_\alpha\|_1$ and by $C\sigma^{-2}\|g_\alpha\|_1$. Integrate the first bound up to $r_\alpha$ and the second from $r_\alpha$ to infinity. Their sum is at most $C(A_1+A_2)\|Dg_\alpha\|_1$. Summing and integrating in time gives the desired estimate for this class. The last hypothesis controls cancellation between components. Overlap of at most two supports alone allows $g$ and $-(1-\delta)g$, whose summed variations are $(2-\delta)/\delta$ times that of their sum. Carbon’s revised claim explicitly requires control of the variations. The original conjecture supplies only the variation of $b$.
+
+Carbon’s subsequent line-by-line review calls the original display false. Its one-time counterexample disproves an estimate for the instantaneous change. The status of the original display for flows that actually mix is different. If $H$ denotes the term with the originally printed $d\sigma$, then
+
+$$
+B\le B+H\le(1+\sqrt{\pi/8})B
+$$
+
+for every smooth velocity. For each fixed $\lambda,\kappa$, a logarithmic lower bound on $B+H$ for all the prescribed mixers is therefore equivalent, up to constants, to the target bound on $B$. A shear that leaves the half-band intact cannot disprove it. The derivation fails and the unrestricted rate remains open. [Worker’s review](../carbon-high/heat-scale-submission.md#subsequent-proof-review)
+
+The same review says the original conjecture is equivalent to a uniform estimate on nested sets for every small-cost flow. Its proof does characterize an auxiliary endpoint quantity. If a nonnegative weight $G$ bounds every distance ratio by $\exp(G(x)+G(y))$, the sets $F_k=\{G\le k\}$ are nested and the map is $e^{2k}$-Lipschitz on each. Conversely, given such sets and a finite sum of complement areas, the weight $G(x)=2\min\{k:x\in F_k\}$ works on their union of full measure. The exact layer sum is $\int G=2+2\sum_{k\ge1}|F_k^c|$ on the unit torus, correcting the intermediate equality in the submission. A uniform bound on this sum would imply the mixing conjecture by following opposite-color pairs. The cited argument provides no converse from a lower bound for mixers of the prescribed half-band to a bound on all small-cost maps and all particle pairs. The original problem can still be proved directly without establishing this auxiliary estimate. [Worker’s statement](../carbon-high/heat-scale-submission.md#subsequent-proof-review) · [Opposite-color argument](#24-november-2026--audit-of-neons-attempt-at-the-full-conjecture)

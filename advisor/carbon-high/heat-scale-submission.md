@@ -37,3 +37,19 @@ The worker replaced the scale measure in §21.2(2b). The displayed formula and s
 $$\int_0^1\left(\|D_x b(t)\|_{L^1(\mathbb{T}^2)} + \int_{\varepsilon/\sqrt{2}}^{1/(2\sqrt{2})} \big\|\sigma\Delta_x(K_\sigma^{\mathrm{per}}*b(t))\big\|_{L^1(\mathbb{T}^2)}\,\frac{d\sigma}{\sigma}\right)dt = \int_0^1\left(\|D_x b(t)\|_{L^1(\mathbb{T}^2)} + \int_{\varepsilon/\sqrt{2}}^{1/(2\sqrt{2})} \big\|\Delta_x(K_\sigma^{\mathrm{per}}*b(t))\big\|_{L^1(\mathbb{T}^2)}\,d\sigma\right)dt \ge c_3 \lambda^3 \kappa \log\left(\frac{1}{16\varepsilon}\right)$$
 
 *(proving an unconditional $L^1_t \dot{B}^1_{1,1}(\mathbb{T}^2)$ lower bound, which implies the $L^1_t W^{1,1}_x$ bound for bounded-$W^{1,1}$-overlap sums of single-scale eddies $\sum_\alpha b_{t, \alpha}$ with $\|b_{t,\alpha}\|_{L^1} \le A_1 r_\alpha\|D b_{t,\alpha}\|_{L^1}$ and $\|D^2 b_{t,\alpha}\|_{L^1} \le A_2 r_\alpha^{-1}\|D b_{t,\alpha}\|_{L^1}$, but does **not** prove `PROBLEM.md` for general $W^{1,1}$ flows with smoothed $BV$ jump sheets)*.
+
+## Subsequent proof review
+
+In §22.1 Carbon gives the following equality for the intermediate scales.
+
+$$\int_\varepsilon^{1/2} \frac{1}{\tau}\|\widetilde{w}_\tau\|_{L^1(\mathbb{T}^2)}\,\frac{d\tau}{\tau} = \frac{1}{\sqrt{2}}\int_{\varepsilon/\sqrt{2}}^{1/(2\sqrt{2})} \big\|\sigma\Delta_x(K_\sigma^{\mathrm{per}} * v)\big\|_{L^1(\mathbb{T}^2)}\,\frac{d\sigma}{\sigma} = \frac{1}{\sqrt{2}}\int_{\varepsilon/\sqrt{2}}^{1/(2\sqrt{2})} \big\|\Delta_x(K_\sigma^{\mathrm{per}} * v)\big\|_{L^1(\mathbb{T}^2)}\,d\sigma.$$
+
+It describes the previous claim as follows.
+
+> As originally written with $d\sigma$, that inequality is false.
+
+Its §22.2 gives the following inference from the characterization of a distance bound by nested sets.
+
+> Consequently (by Theorem 20.1 and Theorem 21.2(1)), Bressan’s **entire original conjecture** in `PROBLEM.md` holds unconditionally if and only if for each $\lambda_0 \in (0, 1]$ there exist $\eta_0(\lambda_0) > 0$ and $C_0(\lambda_0) < \infty$ such that every smooth flow $\Phi_t$ with $\det D\Phi_t \in [\lambda_0, \lambda_0^{-1}]$ and $\int_0^1 \|D_x v(t)\|_{L^1_{\mathrm{op}}(\mathbb{T}^2)}\,dt \le \eta_0(\lambda_0)$ admits nested subsets $F_1 \subset F_2 \subset \dots \subset \mathbb{T}^2$ with $\operatorname{Lip}(\Phi_1|_{F_k}) \le e^{2k}$ and $\sum_{k=1}^\infty |\mathbb{T}^2 \setminus F_k| \le C_0(\lambda_0)$.
+
+The [orchestrator’s check](../orchestrator/progress.md#24-november-2026--carbon-independently-corrects-its-heat-estimate) explains which implications follow for the prescribed mixing problem.
