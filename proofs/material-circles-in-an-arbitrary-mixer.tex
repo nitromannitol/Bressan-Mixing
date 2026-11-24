@@ -1,0 +1,202 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=.95in,vmargin=.87in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Material circles in an arbitrary mixer}}
+\newcommand{\T}{\mathbb T^2}
+\newcommand{\eps}{\varepsilon}
+\begin{document}
+\begin{center}
+{\Large\bfseries Material circles in an arbitrary mixer}\\[3pt]
+24 November 2026
+\end{center}
+
+Neon's \S28.2 proposes a mixed comb whose material horizontal
+circles have bounded length. The mixing condition itself gives
+a lower bound on the entire distribution of their lengths.
+We also test the proposed upper bound in terms of stirring action.
+
+\paragraph{A necessary condition on every admissible endpoint.}
+Let $F=X_1$ arise from any smooth motion under the original Jacobian
+and every-disk hypotheses, with parameters $\lambda,\kappa,\eps$.
+For $0\le s<1$ write
+$L(s)=\operatorname{length}(F(\{y=s\}))$. Then for every $T>0$,
+\begin{equation}
+ |\{s:L(s)\le T\}|\le\frac{4\eps T}{\lambda\kappa},\qquad
+ \int_0^1\log L(s)\,ds\ge
+                  \log\frac{\lambda\kappa}{4\eps}-1 .           \tag{1}
+\end{equation}
+There is a version which permits errors. Put $u=(F^{-1})_2$.
+Let $v$ be any smooth circle-valued function whose circular distance
+from $u$ is at most $\tau$ except on a set of area $\delta$.
+Write $L_v(s)$ for the length of its level at a regular value $s$,
+and $\eta=\delta+4\tau/\lambda$. Then
+\begin{equation}
+       |\{s:L_v(s)\le T\}|
+                 \le\frac{4\eps T+4\eta}{\lambda\kappa}.         \tag{2}
+\end{equation}
+Values on the null set of critical values do not enter (2).
+Thus even after a fixed sufficiently small error in recovered labels,
+a fixed positive fraction of levels must have length of order
+$1/\eps$. With $\delta=\tau=0$, the median length is at least
+$\lambda\kappa/(8\eps)$.
+
+\paragraph{Proof.}
+Take $s<t$ in the same original half of the height circle.
+The material sub-band $D=F(\{s<y<t\})$ is all one color and has
+area at least $\lambda(t-s)$. For each $x\in D$ at least fraction
+$\kappa$ of its $\eps$-disk is outside $D$. Consequently, for
+every set $G$ of finite perimeter,
+\[
+ \kappa |D|
+ \le \frac1{\pi\eps^2}\int_{|h|<\eps}
+             \|\mathbf1_D(\cdot+h)-\mathbf1_D\|_1\,dh
+ \le \eps\,\operatorname{Per}(G)+2|G\triangle D|.
+\]
+The last step is the $L^1$ translation inequality applied to $G$.
+Taking $G=D$ gives
+$\lambda\kappa(t-s)\le\eps(L(s)+L(t))$.
+Thus within either color half all levels of length at most $T$
+lie in an interval of length at most $2\eps T/(\lambda\kappa)$.
+This proves the distributional bound. All the material circles are
+homologous to the unit horizontal circle and so have length at least
+one. Integrate the lower bound
+$|\{s:L(s)>e^a\}|\ge1-4\eps e^a/(\lambda\kappa)$ from $a=0$
+to $\log(\lambda\kappa/(4\eps))$ when that endpoint is positive.
+This proves (1).
+
+For regular $s,t$ take $G=\{s<v<t\}$, using the same arc in the
+height circle. The discrepancy can occur only on the exceptional
+area or when $u$ is within $\tau$ of one of the two arc endpoints.
+The distribution of $u$ under area has density at most
+$\lambda^{-1}$, by changing variables by $F$. Hence
+$|G\triangle D|\le\eta$ and
+$\operatorname{Per}(G)\le L_v(s)+L_v(t)$. The same diameter
+estimate, separately in the two half intervals, gives (2).
+
+\paragraph{Long circles at arbitrarily small action.}
+There are smooth area-preserving flows with action tending to zero
+for which \emph{every} material horizontal circle and \emph{every}
+material vertical circle has length tending uniformly to infinity.
+Fixed positive-radius disks of each original color stay untouched.
+This shows that even a uniform lower bound on both families of
+ordinary lengths can be produced by extremely localized motion.
+
+We first work in a square $Q$ of side $s$. Let $N=2^k\ge2$ and
+$w=s/N$. For any $\delta_0>0$ a smooth area-preserving motion
+supported in the interior of $Q$ takes its lower half to within
+$\delta_0s^2$ in area of the even-numbered horizontal rows of
+height $w$. Its action is at most $Cks^2$, independently of
+$\delta_0$. Here are the moves. To sort even and odd rows, once
+both halves of a dyadic block are sorted, exchange its two middle
+quarters. If each quarter has height $b$, split the exchange along
+the width into swaps of adjacent squares of side $b$. Each swap can
+be implemented by half-turns of the two squares and their union,
+at action $C b^2$ and arbitrarily small area error, by the
+\href{preparing-a-set-of-finite-perimeter.pdf}{smooth rectangle
+construction, section 1}. A round costs at most $Cs^2$ by disjointness
+of the pairs. Reverse the rounds to interleave the original halves.
+The finitely many error areas add by area preservation. Use identical
+scaled implementations in all copies of $Q$ below.
+
+Let $\ell(v)$ denote the length of the image of the horizontal
+segment at height $v\in[0,s]$. For $u<v$ in the same half of $Q$,
+the material image $D$ of the strip between them is almost contained
+in the corresponding parity of rows, with at most $\delta_0s^2$
+area outside it. A vertical shift by $w$ makes this parity set
+disjoint from itself in the plane, extending it by zero beyond $Q$.
+Thus $|D\cap(D-we_2)|\le2\delta_0s^2$. The two vertical edges
+of the strip stay fixed. The translation inequality gives
+\[
+ 2s(v-u)-4\delta_0s^2
+    \le w\,[\ell(u)+\ell(v)+2(v-u)] .
+\]
+Take $\delta_0=c_0=1/1024$. In each of the two height halves the
+set $\{\ell<c_0Ns\}$ therefore has diameter at most
+$(2c_0+4\delta_0)s<s/64$. On the circle of height $s$ its union
+$B$ is contained in two such intervals. The difference set $B-B$
+is contained in four intervals of total length less than $s/8$.
+Choose a shift $\sigma$ outside them. Then $B$ and $B+\sigma$
+are disjoint, covering the possible bad heights with two staggered
+copies of the construction.
+
+Now let $s=2^{-p}$, $N=s^{-2}$, and take $p$ large. For a fixed
+$d$ and phase $a$ place the $1/s$ squares of side $s$ with lower
+left corners $(js+a+d,js+a)\bmod1$, $0\le j<1/s$. This array
+meets every horizontal circle in a full horizontal square segment
+(including segments along a tile edge at the boundary heights).
+Take two arrays with $d=0,1/4$ and phases $0,\sigma$. At every
+height at least one of their segments attains length $c_0Ns$.
+For vertical circles take two further arrays with $d=1/2,3/4$,
+transpose the interior motions and stagger the first-coordinate
+phases in the same way. The numbers $d$ are multiples of $s$.
+The arrays lie in disjoint bands $|x-y-d|_{\mathbb T^1}\le s$.
+Thus all motions can run together and the designated segment in
+each material circle undergoes exactly its own square's map.
+
+The action of the four arrays is at most $Cks\to0$, whereas all
+the stated lengths are at least $c_0Ns=c_0/s\to\infty$.
+Fixed small disks around points with $x-y=1/8$ and $y=1/4$ or
+$y=3/4$ miss all the arrays. Furthermore the inverse height agrees
+with the identity height off the squares, of total area at most $4s$.
+The robust estimate (2) explains why a genuine mixer cannot reproduce
+this localization.
+
+\paragraph{What an upper bound for approximate levels would prove.}
+For $u=(X_1^{-1})_2$ and any fixed error $0<\gamma<1/4$, consider
+the estimate
+\begin{equation}
+ \inf_{\substack{v\ \mathrm{smooth}\\
+          \int d_{\mathbb T^1}(u,v)\le\gamma}}
+        \int_0^1\log(1+L_v(s))\,ds
+               \le C_{\lambda,\gamma}(1+A).                       \tag{3}
+\end{equation}
+Here $A$ is the full history's action. The validity of (3) for all
+smooth histories and all fixed $\lambda,\gamma$ is equivalent to
+the original conjecture. In the forward implication one can even
+place $\log(1+\int_0^1 L_v(s)\,ds)$ on the left for the chosen
+approximant.
+
+First suppose the conjecture holds. The
+\href{amplifying-short-matchings.pdf}{amplification of partial
+matchings} then gives $m\log(1/r)\le C_\lambda(1+A)$ whenever
+a measure of mass $m$, with marginals at most area, pairs opposite
+colors at distance at most $r<1/64$. It applies with the same
+constants to every vertical translate of the original coloring:
+one may first translate the entire fluid at zero gradient cost.
+Partition into squares of a dyadic side $b$. Sample $x$ uniformly
+and then $y$ uniformly in its square. Both marginals are area and
+every gap is at most $\sqrt2 b$. Choose a uniformly translated
+half-band in the initial height circle. The probability that $x$
+is blue and $y$ white after $X_1$, for this fixed pair, equals
+$d_{\mathbb T^1}(u(x),u(y))$. Restrict the pair measure to these
+colors for each offset and apply the matching bound. Averaging in
+the offset gives
+\[
+        \mathbb E\,d_{\mathbb T^1}(u(x),u(y))
+             \le C_\lambda(1+A)/\log(1/(\sqrt2 b)).
+\]
+Choose $b$ with $\log(1/b)\le C'_\lambda(1+A)/\gamma$ and with
+the right side at most $\gamma/2$, by rounding down a sufficiently
+small exponential to a dyadic side. In each square select a single
+height whose mean circle-distance error there is at most the
+double mean over that square. This gives global error at most
+$\gamma/2$. Represent these finitely many heights in $[0,1)$.
+The resulting real grid function has variation at most $2/b$
+by counting edges. A positive smooth convolution approximates
+it in $L^1$ with error below $\gamma/2$ and has no larger variation.
+Reduce the result modulo one to obtain $v$. The coarea formula
+gives $\int L_v\le2/b$; Jensen's inequality now yields (3).
+
+Conversely assume (3) and the original every-disk mixing condition.
+For any permitted approximant, choose $\tau=\sqrt\gamma$.
+Markov's inequality bounds the exceptional area by $\sqrt\gamma$.
+Fix $\gamma$ small enough in terms of $\lambda,\kappa$ that
+$4(\sqrt\gamma+4\sqrt\gamma/\lambda)/(\lambda\kappa)\le1/4$.
+By (2), at least half the levels have
+$L_v(s)\ge\lambda\kappa/(16\eps)$. Applying (3) yields the
+conjectured lower bound for sufficiently small $\eps$. The unresolved
+direction is establishing the uniform upper bound (3) from the
+velocity action alone.
+\end{document}
