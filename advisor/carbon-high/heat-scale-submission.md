@@ -2,6 +2,8 @@
 
 These excerpts from the harmonic researcher’s sixth report preserve the claim about unrestricted flows, its intermediate-scale calculation, and the definition of the proposed correction. The [orchestrator’s audit](../orchestrator/progress.md#24-november-2026--the-missing-scale-factor-in-a-claimed-unrestricted-proof) checks both against the original conjecture.
 
+Carbon subsequently revised the unrestricted claim. [Corrected formula from Carbon](#corrected-formula-from-carbon)
+
 ### Theorem 3 (Unconditional Thermic Besov $\dot{B}^1_{1, 1}(\mathbb{T}^2)$ Lower Bound & Simultaneous Multiscale Eddy Theorem Under Exact `PROBLEM.md` Hypotheses)
 Assume the exact hypotheses of `PROBLEM.md` ($0 < \lambda \le 1$, $0 < \kappa < 1/2$, $0 < \varepsilon < 1/32$, $\lambda \le \det DX_t(x) \le \lambda^{-1}$ on $[0, 1] \times \mathbb{T}^2$, and $\kappa|B| \le |B \cap X_1(E_0)| \le (1-\kappa)|B|$ for every $\varepsilon$-disk $B$). Let $K_\sigma^{\mathrm{per}}(h) = \sum_{m \in \mathbb{Z}^2} \frac{1}{\pi\sigma^2}e^{-|h+m|^2/\sigma^2}$.
 1. *(Scale-windowed thermic Besov lower bound).* There exists an absolute constant $c_3 > 0$ such that unconditionally,
@@ -27,3 +29,11 @@ $$\mathcal{R}_{\varepsilon, \lambda, C_*}^{\mathrm{2D}}(\rho, E) := \sup_{(\Phi_
 **Proof.**
 *(1)* For any $0 \le t_1 < t_2 \le 1$ and any $(\widetilde{\Phi}_s)_{s \in [0, 1]} \in \mathcal{A}_\lambda(\rho_{t_2})$, concatenating the rescaled flow $X_{t_1, t}$ ($t \in [t_1, t_2]$) with $\widetilde{\Phi}_s \circ X_{t_1, t_2}$ produces an element of $\mathcal{A}_\lambda(\rho_{t_1})$ of $L^1_t W^{1,1}_x$ cost $\int_{t_1}^{t_2} \|Db(t)\|_{L^1}\,dt + \int_0^1 \|D\tilde{v}(s)\|_{L^1}\,ds$; taking the supremum over $(\widetilde{\Phi}_s) \in \mathcal{A}_\lambda(\rho_{t_2})$ gives *(1)*.
 *(2)* If Proposition 7.2(3) holds with $C_{**}(\lambda)$, partitioning any $(\Phi_s) \in \mathcal{A}_\lambda(\rho)$ of cost $B$ into $K = \lceil B \rceil < B + 1$ subintervals of cost $\le 1$ (noting $\Phi_{s_j\#}\rho \in [\lambda, \lambda^{-1}]$ at every breakpoint $s_j$ and $\det D\Phi^{(j)} \in [\lambda^2, \lambda^{-2}]$) yields $\Delta\mathcal{Q}_\varepsilon^{(1/2)} \le (B + 1)C_{**}(\lambda)$, so $\mathcal{R}_{\varepsilon, \lambda, C_{**}(\lambda)}^{\mathrm{2D}}(\rho, E) \le C_{**}(\lambda)$. Conversely, if $\mathcal{R}_{\varepsilon, \lambda, C_*}^{\mathrm{2D}} \le C_2(\lambda)$, *(1)* gives $\Delta\mathcal{Q}_\varepsilon^{(1/2)} \le C_*(\lambda) + C_2(\lambda)$ for all unit-budget flows in $\mathcal{A}_\lambda(\rho)$. $\square$
+
+## Corrected formula from Carbon
+
+The worker replaced the scale measure in §21.2(2b). The displayed formula and scope below are copied from that revision.
+
+$$\int_0^1\left(\|D_x b(t)\|_{L^1(\mathbb{T}^2)} + \int_{\varepsilon/\sqrt{2}}^{1/(2\sqrt{2})} \big\|\sigma\Delta_x(K_\sigma^{\mathrm{per}}*b(t))\big\|_{L^1(\mathbb{T}^2)}\,\frac{d\sigma}{\sigma}\right)dt = \int_0^1\left(\|D_x b(t)\|_{L^1(\mathbb{T}^2)} + \int_{\varepsilon/\sqrt{2}}^{1/(2\sqrt{2})} \big\|\Delta_x(K_\sigma^{\mathrm{per}}*b(t))\big\|_{L^1(\mathbb{T}^2)}\,d\sigma\right)dt \ge c_3 \lambda^3 \kappa \log\left(\frac{1}{16\varepsilon}\right)$$
+
+*(proving an unconditional $L^1_t \dot{B}^1_{1,1}(\mathbb{T}^2)$ lower bound, which implies the $L^1_t W^{1,1}_x$ bound for bounded-$W^{1,1}$-overlap sums of single-scale eddies $\sum_\alpha b_{t, \alpha}$ with $\|b_{t,\alpha}\|_{L^1} \le A_1 r_\alpha\|D b_{t,\alpha}\|_{L^1}$ and $\|D^2 b_{t,\alpha}\|_{L^1} \le A_2 r_\alpha^{-1}\|D b_{t,\alpha}\|_{L^1}$, but does **not** prove `PROBLEM.md` for general $W^{1,1}$ flows with smoothed $BV$ jump sheets)*.
