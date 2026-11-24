@@ -503,3 +503,19 @@ For equal time intervals and periodic bilinear spatial interpolation let \(D\) b
 | 128 | 1/256 | 0.8281 | 0.02032 |
 
 All 180 protocols retain this blue disk, so each fails the stipulated mixing condition for every positive color fraction. The search tests a finite family of fields. The full logarithmic lower bound remains unresolved.
+
+## 24 November 2026 — The missing scale factor in a claimed unrestricted proof
+
+Carbon’s harmonic researcher reported a heat-kernel inequality under every hypothesis of the original conjecture. **As printed, it would prove the conjecture.** For the worker’s periodized Gaussian $K_\sigma$, Young’s inequality gives $\|\sigma\Delta(K_\sigma*v)\|_1\le\sqrt{\pi}\|Dv\|_1$, since the Euclidean kernel has $\|\nabla K_\sigma\|_1=\sqrt{\pi}/\sigma$. Integrating in $d\sigma$ over the displayed interval of length at most $1/(2\sqrt2)$ would bound the entire left side by $(1+\sqrt{\pi/8})$ times the original action. [Worker’s statement and proof](../carbon-high/heat-scale-submission.md)
+
+The change of variables at the end of part (1) fails. With $\widetilde w_\tau=(\tau^2/2)\Delta(K_{\tau/\sqrt2}*v)$ and $\sigma=\tau/\sqrt2$, the exact equality is
+
+$$
+\frac{\|\widetilde w_\tau\|_1}{\tau}\frac{d\tau}{\tau}
+=\frac{1}{\sqrt2}\|\Delta(K_\sigma*v)\|_1\,d\sigma
+=\frac{1}{\sqrt2}\|\sigma\Delta(K_\sigma*v)\|_1\,\frac{d\sigma}{\sigma}.
+$$
+
+The missing $1/\sigma$ has a measurable consequence even for smooth, area-preserving flows of cost at most one. Let $k_\delta$ be the one-dimensional periodized Gaussian with the same width convention, and shear horizontally with velocity $v=(k_\varepsilon*\mathbf1_{(0,1/2)}(x_2)/2,0)$. The derivative in $x_2$ is half the difference of two probability densities, so $\|Dv\|_1\le1$. After convolution at width $\sigma$, writing $s=\sqrt{\sigma^2+\varepsilon^2}$ gives $\Delta(K_\sigma*v)_1=(k_s'-k_s'(\cdot-1/2))/2$. Integrate this derivative on each half-period and take absolute values to get $\|\Delta(K_\sigma*v)\|_1\ge2[k_s(0)-k_s(1/2)]$. For $\varepsilon\le\sigma\le1/16$, the Gaussian sum gives $k_s(0)\ge1/(\sqrt\pi s)$ and $k_s(1/2)/k_s(0)\le2e^{-1/(4s^2)}/(1-e^{-2/s^2})<1/2$. The corrected integral is therefore at least $\log(1/(16\varepsilon))/\sqrt{2\pi}$. The shear preserves the half-band exactly. This rules out charging the corrected integral to the action for arbitrary admissible velocities. The claimed unrestricted lower bound remains unproved.
+
+The same report defines a correction by maximizing the half-density energy gain minus $C_*$ times the action over all admissible continuations. Its proposed uniform bound fails for each fixed $0<\lambda<1$. At density one, use the periodic coloring and the single admissible continuation from the compression audit. That continuation alone gives a value at least $c_\alpha\log(1/\varepsilon)-C_\alpha-2C_*\alpha/\pi$, with $\alpha>0$ fixed to meet the density bounds. The cost of preparing this coloring from the prescribed half-band is outside that continuation. [Worker’s definition](../carbon-high/heat-scale-submission.md) · [Coloring, action and heat estimate](../../proofs/variance-under-compression.pdf)

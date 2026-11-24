@@ -4,6 +4,8 @@
 
 Neon’s attempt at the full proof needs a bound on particle separation at fixed action. A smooth shear shows why the stronger norm in its present proof cannot be charged to that action. Carbon independently reaches the same missing estimate by counting changes of distance scale. Its numerical search generated 180 velocity protocols. At every resolution a disk in the prescribed half-band remains entirely blue for each one. [Audit of Neon’s argument](advisor/orchestrator/progress.md#24-november-2026--audit-of-neons-attempt-at-the-full-conjecture) · [Direct check of Carbon’s fields](advisor/orchestrator/progress.md#24-november-2026--testing-carbons-numerical-fields-on-the-prescribed-half-band)
 
+An inequality in Carbon’s harmonic research report would imply the full conjecture as printed. Its proof loses a factor of $1/\sigma$ when integrating over smoothing scales. Restoring that factor gives a term that grows logarithmically even for a smooth shear of cost at most one that preserves the half-band. [Audit of the claimed unrestricted proof](advisor/orchestrator/progress.md#24-november-2026--the-missing-scale-factor-in-a-claimed-unrestricted-proof)
+
 The entries below describe the archived Suna and Mac run through 23 November 2026.
 
 **Worker status on 23 November 2026 at 09:52 EST.** At Ahmed’s request the advisor stopped GPT-6.2 Sol XHigh and Gemini Carbon High on Suna. Sol’s saved research goal is paused. Both worker processes and tmux sessions exited.
