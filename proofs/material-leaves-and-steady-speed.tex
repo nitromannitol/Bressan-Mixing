@@ -126,5 +126,63 @@ for \(0<s_1<1/4\), and integrate. Rearranging gives
  \int_\T |Db|_{\rm op}\ \ge\
        c\sqrt\kappa\,(m/M)^2\,\varepsilon^{-1}-m/M .
 \]
-The dependence on \(m/M\) is essential to the estimate proved here.
+The speed ratio enters through the shear entry of the moving-frame matrix.
+
+\paragraph{Compression and stagnation points.}
+Carbon's later moving-frame argument replaces the global
+speed ratio by the variation of speed along each streamline.
+Let \(b\) be smooth and autonomous and suppose
+\(\lambda\le J_t=\det DX_t\le \lambda^{-1}\) for \(0\le t\le1\).
+Write \(A=\int_\T |Db|_{\rm F}\) and set
+\[
+ S=\sup_{b(z_0)\ne0}\int_0^1 |e_t\cdot Db(z_t)e_t|\,dt .
+\]
+On every trajectory starting with nonzero speed the speed
+stays positive, since a trajectory reaching an equilibrium
+would be the constant trajectory by uniqueness. The speed
+ratio between any two times on that trajectory is bounded by
+\(e^S\), from the logarithmic speed derivative above.
+
+In the frames \((e_0,n_0)\) and \((e_t,n_t)\), the triangular
+matrix for \(DX_t\) now has diagonal entries \(s_t/s_0\)
+and \(J_t s_0/s_t\). Its off-diagonal entry satisfies
+\[
+ \frac{d}{dt}(a_t/s_t)=\frac{J_t s_0}{s_t^2}
+         \big(e_t\cdot Db(z_t)n_t+n_t\cdot Db(z_t)e_t\big).
+\]
+The additional factor \(J_t\) comes from the second diagonal
+entry in the variational equation. Integrating gives
+\[
+ |a_1|\le 2\lambda^{-1}e^{2S}\int_0^1 |Db(X_t(z_0))|_{\rm F}\,dt.
+\]
+At almost every initial point with \(b=0\), one has \(Db=0\).
+Indeed a zero where some component has nonzero derivative
+lies on a local smooth level curve of that component, and a
+countable cover gives area zero for these exceptions.
+At the zeros with \(Db=0\) the variational equation gives \(DX_t=I\).
+
+At a nonzero-speed label, multiply the inverse matrix norm
+by \(J_1\). It is bounded above by the sum of the absolute
+entries of the adjugate, which is
+\(s_1/s_0+J_1s_0/s_1+|a_1|\).
+Change variables by \(X_1\) to integrate the inverse derivative,
+and use \(J_t\ge\lambda\) for the time integral. This yields
+\[
+ \int_\T |DX_1^{-1}|_{\rm F}
+ \le (1+\lambda^{-1})e^S+2\lambda^{-2}e^{2S} A.
+\]
+The same bound includes the equilibria using \(|I|_{\rm F}\le2\).
+By coarea and \eqref{leaf}, the disk condition requires the
+left side to be at least \(c\lambda\sqrt\kappa/\varepsilon\).
+Consequently
+\[
+ A\ge c\lambda^3\sqrt\kappa\,e^{-2S}\varepsilon^{-1}
+       -\tfrac12(\lambda+\lambda^2)e^{-S}.
+\]
+In particular the inverse-radius lower bound holds on any
+family with uniformly bounded \(S\) under the original
+all-time compression assumption. The speed can vanish or
+have arbitrarily different values on different streamlines.
+For steady shears and disjoint radial vortices it is constant
+along each streamline, giving \(S=0\).
 \end{document}
