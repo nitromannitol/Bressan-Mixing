@@ -1,0 +1,151 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=.95in,vmargin=.84in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A finite-time mixing bound from chords and the variation of strain},pdfauthor={Bressan Mixing Project}}
+\newcommand{\T}{\mathbb T^2}
+\newcommand{\eps}{\varepsilon}
+\setlength{\emergencystretch}{1.4em}
+\begin{document}
+\begin{center}
+{\Large\bfseries A finite-time mixing bound from chords\\ and the spatial variation of strain}\\[2pt]
+Bressan Mixing Project\\
+24 November 2026
+\end{center}
+
+\noindent\textbf{Theorem.}
+Let a smooth time-dependent \(b\) on the unit torus satisfy Bressan's
+original assumptions: \(\lambda\le\det DX_t\le\lambda^{-1}\) for
+\(0\le t\le1\), and the final image of the horizontal half-band has
+both color fractions at least \(\kappa\) in every radius-\(\eps\) disk.
+Define the pointwise maximum contraction rate and its two integrals by
+\[
+ q(t,x)=\big[-\lambda_{\min}((D_x b+D_x b^{\mathsf T})/2)\big]_+,\qquad
+ A=\int_0^1\!\!\int_{\T}q,\qquad
+ V=\int_0^1\!\!\int_{\T}|\nabla_xq| .
+\]
+The brackets denote positive part. In particular
+\(A\le B:=\int_0^1\int_{\T}|D_x b|_{\rm F}\).
+For every \(0<h\le\log(1/(8\eps))\),
+\[
+ \frac{\lambda^3\kappa}{4}\,h
+    \ \le\ A+\frac{2\eps}{3\pi}e^h V. \tag{1}
+\]
+In particular
+\[
+ A+\frac1{12\pi}\ \ge\ \frac{\lambda^3\kappa}{4}
+       \log^+\frac1{8\eps(1+V)} . \tag{2}
+\]
+For \(V\le C_0\eps^{-\nu}\) with fixed \(0\le\nu<1\), this gives
+\[
+ B\ \ge\ \frac{\lambda^3\kappa}{4}(1-\nu)\log(1/\eps)-C_{\lambda,\kappa,C_0}
+\]
+with unrestricted time dependence. The same statement follows under
+the stronger hypothesis on \(\int_0^1\|D_x^2 b(t)\|_1\,dt\), since
+the least eigenvalue of a symmetric matrix is \(1\)-Lipschitz in
+operator norm. Rapid spatial changes of strain direction need not
+contribute to \(V\).
+
+The chord test is suggested by \href{../advisor/carbon-high/normal-flux-and-content-checkpoint.md}
+{Carbon's Theorem 19.3}, which uses chords avoiding exceptional sets
+of trajectories in a steady flow. Here we integrate over all short
+chords and measure the variation of a scalar along them.
+
+\paragraph{A geometric estimate at the final time.}
+Write \(F=X_1^{-1}\), \(H=\log(1/(8\eps))\), and assume \(H>0\).
+Let \(G\) be any nonnegative Lipschitz function with
+\(\|DF(z)\|_{\rm op}\le e^{G(z)}\). For \(0<h\le H\) put
+\(g=\min(G,h)\). Then
+\[
+ \frac{\lambda\kappa}{4}\,h
+     \ \le\ \int_{\T} g(z)\,dz
+         +\frac{2\eps}{3\pi}\int_{\T}|\nabla g(z)|\,dz . \tag{3}
+\]
+For the proof take \(z\) in the final image of \(\{1/8<x_2<3/8\}\)
+and \(z+y\) in the final white region, where \(|y|<\eps\). With
+measure \(dz\,dy/(\pi\eps^2)\), these pairs have mass at least
+\((\lambda/4)\kappa\). Their inverse images are at least \(1/8\)
+apart. The image under \(F\) of their connecting segment therefore
+has length at least \(1/8\); somewhere on that segment
+\(\|DF\|_{\rm op}\ge1/(8\eps)\), so the maximum of \(g\) there is \(h\).
+
+For \(y=r\omega\), every segment maximum is bounded for almost every
+\(z\) by \(g(z)+\int_0^r(\omega\cdot\nabla g(z+s\omega))_+\,ds\).
+Integrate this nonnegative bound over all starts and all disk lags.
+Translation invariance removes the shift by \(s\omega\).
+The directional mean of \((\omega\cdot u)_+\) is \(|u|/\pi\), and
+the mean disk-lag length is \(2\eps/3\). This proves (3).
+Absolute continuity on almost every line suffices for the integration.
+
+The same argument measures individual level sets. Apply its
+segment-maximum bound to \(\min(1,(G-t)_+/\gamma)\) for
+\(0<t<t+\gamma<H\). Every selected segment reaches one. Let
+\(\gamma\downarrow0\) and use coarea and Lebesgue differentiation
+in \(t\). For almost every \(0<t<H\),
+\[
+ \frac{\lambda\kappa}{4}
+ \le |\{G>t\}|+\frac{2\eps}{3\pi}\operatorname{Per}(\{G>t\}). \tag{4}
+\]
+Thus small-area superlevel sets at any of these thresholds must have
+perimeter of order at least \(1/\eps\).
+
+\paragraph{Following the contraction along backward paths.}
+Put \(Y_t=X_tX_1^{-1}\) and
+\(S(z)=\int_0^1 q(t,Y_tz)\,dt\). The backwards variational equation
+and the definition of \(q\) give
+\[
+ \|DY_t(z)\|_{\rm op}\le
+   \exp\left(\int_t^1 q(s,Y_sz)\,ds\right)\le e^{S(z)} .
+\]
+Indeed the logarithmic growth rate of any nonzero variational vector
+in backward time is its unit direction tested against
+\(-\operatorname{sym} D_xb\), which is at most \(q\).
+In particular \(G=S\) is admissible in (3), as is
+\(G=\log^+\|DF\|_{\rm op}\le S\).
+The relative Jacobian for \(Y_t\) is in \([\lambda^2,\lambda^{-2}]\).
+It follows that \(\int S\le\lambda^{-2}A\).
+
+The scalar \(q\) is spatially Lipschitz for a smooth field. The chain
+rule along \(Y_t\), Fubini and the bound on \(DY_t\) give, almost everywhere,
+\[
+ |\nabla S(z)|\le e^{S(z)}\int_0^1 |\nabla_x q|(t,Y_t z)\,dt .
+\]
+Integrating only where \(S<h\) and changing variables at each time
+yields \(\|\nabla\min(S,h)\|_1\le e^h\lambda^{-2}V\).
+Use \(G=S\) in (3) and multiply by \(\lambda^2\) for (1).
+For a positive logarithm in (2) take \(h=\log(1/[8\eps(1+V)])\);
+then \(\eps e^h V\le1/8\). When this logarithm is nonpositive
+(2) holds directly.
+
+There is also an unconditional endpoint alternative. Define
+\(D(z)=\log^+\|DF(z)\|_{\rm op}\). By (3),
+\[
+ \frac{\lambda\kappa}{4}H
+     \le \lambda^{-2}B
+         +\frac{2\eps}{3\pi}\|\nabla\min(D,H)\|_1 . \tag{5}
+\]
+For instance if \(B\le\lambda^3\kappa H/16\), then for \(H/2<t<H\)
+the superlevel area of either \(D\) or \(S\) is at most
+\(2\lambda^{-2}B/H\le\lambda\kappa/8\). By (4) its perimeter
+is at least \(3\pi\lambda\kappa/(16\eps)\) at almost every such level.
+
+\paragraph{Why an action bound alone does not absorb the second term.}
+For integers \(n>16\), let \(\eps=1/n\) and use the steady horizontal
+shear \(b=(u_n(y),0)\). Choose a smooth nonnegative bump \(p\)
+supported in \((-1/4,1/4)\) with maximum one. On the periodic circle prescribe
+\[
+ u_n'(y)=n\sum_{j=0}^{n-1}
+ \left[p\big(n^2(y-(j+1/4)/n)\big)
+       -p\big(n^2(y-(j+3/4)/n)\big)\right].
+\]
+Periodize the bumps. They are disjoint, their signed integral is zero,
+and \(\int|u_n'|=2\int p\). The inverse derivative is a shear matrix
+with off-diagonal entry \(-u_n'\). At the center of each peak in
+absolute value its norm is at least \(n\); outside the bumps it is
+one. Each of the \(2n\) bumps contributes at least \(2H\) to the
+variation of \(\min(D,H)\), with \(H=\log(n/8)\). Thus the second
+term in (5) can grow logarithmically at fixed action even while
+the original band is preserved exactly. The full conjecture still
+requires estimating how high distortion actually transports the colors.
+\end{document}
