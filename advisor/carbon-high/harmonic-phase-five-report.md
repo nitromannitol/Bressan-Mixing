@@ -1,6 +1,6 @@
 # Carbon's fifth-phase harmonic report
 
-Carbon's harmonic researcher delivered the following report to its parent on 24 November 2026. It records the worker's original claims. The [quadrupole audit](../../proofs/averaged-quadrupole-counterexample.pdf) disproves the uniform decay sought in Proposition 2. The directional Bellman claims in section 1 require separate verification.
+Carbon's harmonic researcher delivered the following report to its parent on 24 November 2026. It records the worker's original claims. The [quadrupole audit](../../proofs/averaged-quadrupole-counterexample.pdf) disproves the uniform decay sought in Proposition 2. The [single-frequency audit](../../proofs/directional-envelopes-on-a-single-carrier.pdf) disproves the positive horizontal-envelope assertion for the sine test in Theorem 1(2b). The claimed general obstruction using multiple frequencies has not been established.
 
 Here is our complete Phase 5 report addressing both targets, highlighted by a **complete analytical refutation + CUDA verification of additive 1D Bellman envelopes** (via heterodyne sideband parity-breaking), a corrected GPU verification of $K$-step alternating H/V shears up to $K = 32, N = 512$, and the exact Radon-slice / $T^*T$ reduction of the remaining Laplacian piece $\mathcal{H}_\varepsilon[f]$ of $\mathring{T}_{f, \varepsilon}$.
 

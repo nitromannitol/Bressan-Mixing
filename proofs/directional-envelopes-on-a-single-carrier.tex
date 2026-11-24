@@ -1,0 +1,160 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=.94in,vmargin=.85in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Directional shear envelopes on one vertical Fourier frequency},pdfauthor={Bressan Mixing Project}}
+\newcommand{\T}{\mathbb T}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Var}{\operatorname{Var}}
+\setlength{\emergencystretch}{1.3em}
+\begin{document}
+\begin{center}
+{\Large\bfseries Directional shear envelopes on one\\ vertical Fourier frequency}\\[2pt]
+Bressan Mixing Project\\
+24 November 2026
+\end{center}
+
+\href{../advisor/carbon-high/harmonic-phase-five-report.md}
+{Carbon's harmonic report, Theorem 1(2b)}, proposes a vertical
+frequency \(N=\lfloor1/V\rfloor\) as a test of the corrected heat energy.
+It claims that a vertical shear of variation \(V\) produces a strictly
+positive horizontal envelope uniformly as \(V\downarrow0\), for a range
+of positive penalty constants. For this test the horizontal envelope
+in fact tends to zero faster than \(1/N\), uniformly in the heat cutoff.
+The estimate below includes smooth approximations to the worker's
+step shear.
+
+Let \(S_\phi^H(x,y)=(x+\phi(y),y)\),
+\(S_\psi^V(x,y)=(x,y+\psi(x))\).
+Write \(Q_\eps\) for the Gaussian energy of the
+\href{shear-phase-and-energy.pdf}{phase decomposition}. Its multiplier
+at frequency of length \(t\) is
+\[
+ q_\eps(t)=\int_{4\eps}^{1/4}(1-e^{-\pi^2 r^2t^2})\,dr/r
+ \qquad(0<\eps<1/16).
+\]
+For \(d=H,V\) and \(C_*>0\) define
+\[
+ R_d(f)=\sup_{\phi\in W^{1,1}(\T)}
+ \{Q_\eps(f\circ S_\phi^d)-Q_\eps(f)-C_*\Var(\phi)\},\qquad
+ \widehat Q=Q_\eps+\alpha(R_H+R_V).
+\]
+The estimates also hold with BV profiles in the supremum, interpreting
+their cost as total variation.
+
+\paragraph{Theorem.}
+Fix \(C_*>0,\ C_0<\infty,\ \alpha>0\). For \(N\) a sufficiently large
+positive integer, let \(f_0=\sin(2\pi Ny)\) and \(f=f_0\circ S_\psi^V\)
+with \(N\Var(\psi)\le C_0\). Uniformly over the cutoff and the profile,
+\[
+ 0\le R_H(f)\le C\exp[-cN/\log(eN)],\qquad
+ |\widehat Q(f)-\widehat Q(f_0)|\le C/N . \tag{1}
+\]
+Constants may depend on \(C_*,C_0,\alpha\). In particular the proposed
+two-valued profile \(\psi(x)=\operatorname{sgn}(\sin(2\pi x))/(4N)\)
+has variation \(1/N\) and gives exactly
+\(f=\operatorname{sgn}(\sin(2\pi x))\cos(2\pi Ny)\).
+For this BV profile use the BV vertical envelope for the last inequality,
+or pass from smooth approximations as justified below.
+
+\paragraph{A spectral tail for a shear.}
+For any horizontal profile \(\phi\) set \(W=\Var(\phi)\) and
+\(h_k(y)=e^{2\pi i k\phi(y)}\). It has modulus one and variation
+at most \(2\pi|k|W\). Consequently for \(t>0\),
+\[
+ \sum_{|j|>t}|\widehat h_k(j)|^2\le\min(1,C|k|W/t).
+\]
+Indeed \(\|h_k(\cdot+u)-h_k\|_2^2\le 2|u|\Var(h_k)\).
+Average Parseval for this difference over \(0\le u\le1/t\).
+The average of \(|e^{2\pi iju}-1|^2\) is bounded below by an absolute
+constant whenever \(|j|>t\); periodicity permits averaging even for \(t<1\).
+
+For \(s_k=\sqrt{k^2+N^2}\), integration in \(dt/(s_k+t)\) gives
+\[
+ \sum_j|\widehat h_k(j)|^2\log(1+|j|/s_k)
+ \ \le {\cal J}(C|k|W/s_k),\quad
+ {\cal J}(u)=\log(1+u)+u\log(1+1/u),\quad {\cal J}(0)=0 .
+ \tag{2}
+\]
+To see the expression, split the tail integral at \(C|k|W\).
+Also \(q_\eps\) is increasing and \(0\le t q'_\eps(t)\le1\),
+since the latter equals
+\(e^{-\pi^2(4\eps)^2t^2}-e^{-\pi^2t^2/16}\).
+
+Write \(f=p_+(x)e^{2\pi iNy}+p_-(x)e^{-2\pi iNy}\).
+The functions \(p_\pm\) are constant multiples of
+\(e^{\pm2\pi iN\psi(x)}\), so their variations are bounded by \(C C_0\).
+Let \(P_k=|\widehat p_+(k)|^2+|\widehat p_-(k)|^2\).
+Then \(\sum_kP_k=1/2\), and \(P_k\le C C_0^2/k^2\) for \(k\ne0\).
+After the horizontal shear the \(k\)-th horizontal coefficient is
+multiplied by \(h_k(y)\), preserving its total \(L^2(dy)\) mass.
+Its previous vertical frequencies were just \(\pm N\), both with
+multiplier \(q_\eps(s_k)\). An output from shifting either frequency
+by \(j\) can have positive multiplier excess at most
+\(\log(1+|j|/s_k)\), by the derivative bound and the triangle inequality.
+Using \(|z_1+z_2|^2\le2(|z_1|^2+|z_2|^2)\) for the two contributions
+to each output and discarding negative multiplier excess, (2) yields
+\[
+ Q_\eps(f\circ S_\phi^H)-Q_\eps(f)
+ \ \le 2\sum_{k\ne0}P_k {\cal J}(C W |k|/s_k). \tag{3}
+\]
+The zero horizontal coefficient is unchanged. Positivity was used
+only after subtracting the original common multiplier at each \(k\).
+
+\paragraph{Optimizing over all horizontal profiles.}
+Since \({\cal J}(u)\le1+\log(1+u)\), for \(W>W_0(C_*)\) the right
+side of (3) is less than \(C_*W\). It suffices to treat \(W\le W_0\).
+Set \(u_k=|k|/s_k\). Splitting at \(|k|=N\) gives
+\[
+ \sum_{k\ne0} P_k u_k\le C_{C_0}\frac{\log(eN)}{N},\qquad
+ \sum_{k\ne0} P_k u_k(1+\log(1/u_k))
+          \le C_{C_0}\frac{\log^2(eN)}{N}.
+\]
+Below \(N\), bound by the sums of \(1/(Nk)\) and
+\((1+\log(N/k))/(Nk)\) over positive \(k\), up to constants.
+Above \(N\), \(u_k\ge1/\sqrt2\) and the \(k^{-2}\) tail is \(O(1/N)\).
+Now \({\cal J}(t)\le C_{W_0}t(1+\log^+(1/t))\) for \(t\le CW_0\).
+For large \(N\), (3) minus \(C_*W\) is at most
+\[
+ W\,[A_N\log^+(1/W)-C_*/2],\qquad
+ A_N=C_{C_0,C_*}\log(eN)/N .
+\]
+Its positive part is bounded by \(A_N\exp[-1-C_*/(2A_N)]\), from
+maximizing \(w[A_N\log(1/w)-C_*/2]\) on \(0<w<1\). This proves the
+first estimate in (1).
+
+\paragraph{The other two terms.}
+Initially \(R_H(f_0)=0\). Since \(f\) still has only the vertical
+frequencies \(\pm N\), conservation of its total squared norm and the
+same multiplier derivative bound give
+\[
+ 0\le Q_\eps(f)-Q_\eps(f_0)
+ \le \tfrac12\sum_{k\ne0}P_k\log(1+k^2/N^2)\le C_{C_0}/N .
+\]
+For \(1\le |k|\le N\), use \(\log(1+k^2/N^2)\le k^2/N^2\). For
+\(|k|>N\) sum \(k^{-2}\log(1+k^2/N^2)\) on dyadic intervals.
+On its own shear group, \(Q_\eps+R_V\) has increments bounded in
+absolute value by \(C_*\Var(\psi)\). Indeed composing another vertical
+shear adds its profile to \(\psi\); the triangle inequality for variation
+gives this bound on taking suprema, then on reversing the shear.
+Finally
+\(\widehat Q=(1-\alpha)Q_\eps+\alpha(Q_\eps+R_V)+\alpha R_H\).
+The two preceding estimates and (1)'s envelope bound prove the second
+inequality.
+
+For BV profiles the same group argument holds in BV. At each fixed
+cutoff the BV and \(W^{1,1}\) envelopes also agree on each fixed
+\(L^2\) input: periodic smooth mollification of a BV profile has
+no larger variation and converges in \(L^1\). The sheared inputs
+converge in \(L^2\), first for continuous inputs by uniform continuity
+and convergence in measure of the profiles, then by density since
+every shear preserves area. The cutoff energy is a bounded quadratic
+form on \(L^2\). This identifies the two suprema. Thus (1) applies
+also to the exact step in the worker's example.
+
+The uniform positive horizontal-envelope claim on this family is
+therefore false. A refutation of all directional envelopes at
+\(\alpha=1\) would require a different example or a complete
+estimate for the report's separate, multi-frequency construction.
+\end{document}
