@@ -116,7 +116,26 @@ Changing variables by $Z$ proves (1).
 The example attains the small-action logarithm in the
 \href{mixing-along-lines-and-circles.pdf}{one-stage pair bound} even
 with a smooth, genuinely transported cyclic pairing and a signed
-integral. Applying the conjecture to this history requires its
-preparation cost and its final coloring. Estimate (1) measures one
-change of distance.
+integral.
+
+\paragraph{Charging the preparation at fine input scales.}
+For the shear preparation just constructed its cost $A_Z$ satisfies
+$A_Z\ge c\log(1/h)$ for all sufficiently small $h$, uniformly in $a$.
+Indeed fix the slab $t=1/32$. On a numerical positive area of its
+good links the difference in heights of the two endpoints of the
+prepared pair has magnitude between $t/2$ and $2t$. Translate an
+initial blue half-band by a uniformly random vertical offset. For
+each such pair the first point is at depth at least $t/8$ in the
+blue half and the second is white for offsets of measure at least
+$t/2-t/8$. This follows by putting the nearer intervening boundary
+between their heights. By averaging there is an offset and a fixed
+positive mass $m_0$ of pairs with these colors and depths.
+Run $Z$ backward. At the end those blue points have a white partner
+at distance $h$. The \href{shear-directions.pdf}{shear distance
+estimate} integrates the absolute rate of change of log distance
+to the nearest white boundary over all blue particles and bounds
+it by $C A_Z$. Applying it to this subset gives
+$C A_Z\ge m_0\log(t/(8h))$. This accounts for preparation in the
+specified example. For arbitrary smooth preparation velocities the
+full mixing estimate remains open.
 \end{document}

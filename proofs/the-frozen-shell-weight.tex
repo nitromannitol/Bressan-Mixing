@@ -1,0 +1,174 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=.95in,vmargin=.90in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Concentration and depletion of the shell weight at a point}}
+\newcommand{\T}{\mathbb T^2}
+\newcommand{\av}{\mathop{\rlap{\hspace{.27em}\rule[.48ex]{.55em}{.08ex}}\int}\nolimits}
+\newcommand{\dd}{\,d}
+\begin{document}
+\begin{center}
+{\Large\bfseries Concentration and depletion of the shell weight at a point}\\[3pt]
+24 November 2026
+\end{center}
+
+Carbon's argument counts how often two particles starting in the same
+ball reach each larger distance scale. Its proposed proof needs a bound
+on an integral in space and time. We check its focal spiral and construct
+a smooth flow for which estimating that integral at each time by the
+instantaneous action loses an arbitrarily large factor.
+
+\paragraph{The weight being tested.}
+It suffices to fix area preservation and the damping parameter one.
+For $r=2^{-j}$, $j\ge2$, and endpoint $F=X_1$, put
+\[
+ L_r(\xi)=\av_{B(\xi,r)}\av_{B(\xi,r)}
+        \log(1+d(Fu,Fv)/r)\dd u\dd v .
+\]
+Following Carbon, let $j(\xi)$ be the smallest $j$ for
+which $L_{2^{-j}}(\xi)\ge\sup_{k\ge2}L_{2^{-k}}(\xi)-1/16$.
+In the following formulas $r=2^{-j(\xi)}$,
+$B_\xi=B(\xi,r)$, $R=2^{-q}$, and only $3\le q\le j(\xi)-3$
+are included for a given center. Let $g_s=|D b(s)|_{\rm op}$ and put
+\begin{align*}
+ p_q(s,\xi,u)&=\av_{B_\xi}
+       {\bf1}_{\{R/2\le d(X_su,X_sv)\le R\}}\dd v,\\
+ K_R(y,z)&=\frac{{\bf1}_{\{d(y,z)<\sqrt2 R\}}}{R\,d(y,z)},\\
+ a_q(s,\xi)&=c_*\av_{B_\xi}p_q(s,\xi,u)
+                       \int K_R(X_su,z)g_s(z)\dd z\dd u,\qquad
+ H_q(t,\xi)=\int_0^t a_q(s,\xi)\dd s .
+\end{align*}
+Here $c_*=12\sqrt2/\pi$ is the fixed prefactor in the worker's formula.
+The contribution at spatial point $z$ is
+\[
+ W_{t,q}(z)=c_*\int_{\{j(\xi)\ge q+3\}}\!\!
+   e^{-H_q(t,\xi)}
+   \av_{B_\xi} p_q(t,\xi,u)K_R(X_tu,z)\dd u\dd\xi .
+\]
+Write $W_t=\sum_{q\ge3}W_{t,q}$. Tonelli and the fundamental theorem
+of calculus give the exact accounting identity
+\begin{equation}
+  \int_0^1\!\int_{\T}g_tW_t
+     =\int_{\T}\sum_{q=3}^{j(\xi)-3}
+                         (1-e^{-H_q(1,\xi)})\dd\xi .              \tag{1}
+\end{equation}
+
+\paragraph{The stated logarithmic spiral.}
+Inside $B(o,R_0/2)$ its angular displacement, away from an inner
+cutoff, is $\theta_s(\rho)=c_s(20+\log(R_0/\rho))$, $|c_s|\le1$.
+In orthonormal polar frames the matrix of the twist is a shear of
+coefficient $\rho\theta_s'=-c_s$. Capping the profile smoothly below
+$2\delta$ with $|\rho\theta_s'|\le1$ gives Lipschitz constant at most
+$L=(1+\sqrt5)/2$ throughout that convex inner disk. Such a cap is
+obtained by cutting off $\rho\theta_s'$ first and integrating in radius.
+Any other radius-preserving regularization inside $2\delta$ and any
+subsequent flow supported in $B(o,2\delta)$ still send those labels
+into $B(o,2\delta)$. Their distance from the canonically capped
+images is therefore at most $4\delta$ per label.
+
+Fix $128\delta\le R\le R_0/8$ and $z\in B(o,2\delta)$. If the kernel
+at $X_tu$ is nonzero, $u$ has starting radius at most
+$\sqrt2 R+2\delta$ by preservation of radii outside the inner cap.
+All partners in the same selected ball start within $2r\le R/4$ of
+$u$. They lie in the convex inner disk. Hence throughout the small
+second stroke,
+\[
+                  d(X_tu,X_tv)\le LR/4+8\delta<R/2 .
+\]
+Consequently $W_{t,q}(z)=0$ for every intermediate shell in this
+range, for every selector. The proposed shell activation by this
+specific spiral fails already at the level of the two trajectories.
+
+\paragraph{A construction for the actual selector.}
+For each integer $J$ and each $\eta>0$ we construct a smooth
+incompressible flow with $\int g\le\eta$, and a time interval on
+which $\int g_t>0$ in its interior and
+\begin{equation}
+        \int g_t W_t\ \ge\ cJ\int g_t .                           \tag{2}
+\end{equation}
+The constant $c>0$ is independent of $J,\eta$. The support stays
+strictly inside the original blue half throughout. In fact (1)
+is bounded by $C R_1^2$ for the construction below.
+
+Choose an origin $o$ in the blue interior and dyadic radii
+$R_i=16^{1-i}R_1$, $1\le i\le J$, with $R_1<1/128$. Write
+$p_i=o+R_i e_1$ in the local Euclidean chart. Fix
+$\alpha=1/2048$. The endpoint map is supported on the disjoint disks
+$B(p_i,\alpha R_i)$. In each it is a rescaled copy of a fixed,
+smooth, compactly supported, area-preserving map on the unit disk
+which equals $(u_1,u_2)\mapsto (L_0u_1,u_2/L_0)$ on
+$B(0,1/(4L_0))$. Use the unit-time Hamiltonian
+$(\log L_0)u_1u_2$ multiplied by a smooth cutoff equal to one on
+$B(0,1/3)$ and zero outside $B(0,1/2)$.
+The trajectories from $B(0,1/(4L_0))$ stay in that neighborhood.
+Take $L_0$ sufficiently large that the double average for the affine
+map on a small ball exceeds $\log 4+1$. Indeed unit-ball pairs
+whose first-coordinate difference exceeds $1/2$ have fixed positive
+probability. There is no wrapping on the rescaled affine balls.
+
+Put $\beta=\alpha/(16L_0)$. For every
+$\xi\in B(p_i,\beta R_i/32)$ its selected radius satisfies
+\begin{equation}
+                    \beta R_i\le r\le32\alpha R_i<R_i/8 .         \tag{3}
+\end{equation}
+All radii up to $2\beta R_i$ see exactly the same affine average.
+The largest dyadic one in this range is at least $\beta R_i$,
+which proves the lower bound by the tie-breaking rule, whether
+or not the maximum occurs there. Everywhere on the torus
+$d(Fu,u)\le 2\alpha d(u,o)/(1-\alpha)$, by the sizes of the support
+disks. For $u,v\in B(\xi,r)$ and $r\ge32\alpha R_i$ this implies
+\[
+ \frac{d(Fu,Fv)}r\le
+   2+\frac{4\alpha}{1-\alpha}
+         \left(1+\frac{(1+\alpha)R_i}{r}\right)<3 .
+\]
+Such radii have average below $\log4$, proving (3).
+
+\paragraph{The earlier positions.}
+Before applying the endpoint map, make an excursion in each annulus
+simultaneously and then undo it. Translate
+$U_i=B(p_i,\beta R_i/32)$ left by $3R_i/4$, fixing
+$V_i=B(p_i+(\beta R_i/2)e_2,\beta R_i/32)$. This is a smooth
+divergence-free stroke obtained by multiplying the linear stream function for the
+translation by a smooth cutoff equal to one on the moving core
+and supported within $\beta R_i/8$ of its center. The supports stay
+in disjoint annuli between $R_i/8$ and $2R_i$. Pause all of these
+translations at their furthest point. During that pause run a smooth
+vortex pulse supported in $B(o,R_J/64)$ and reverse it. Then reverse
+the translations and perform the endpoint maps. All stages can be
+parametrized smoothly at their joins.
+
+The scaled fields of a given stage have a common bound on the time
+integral of their supremum gradient, including the pulse if its
+velocity is scaled with its radius. Disjointness therefore gives
+$\int_0^1\|g_s\|_\infty\dd s\le H$ for an absolute finite $H$
+independent of $J,R_1$. The action is at most $C R_1^2$ by the
+areas of the supports. Reduce $R_1$ to meet the budget $\eta$.
+Since $\int K_R(y,z)\dd z=2\pi\sqrt2$, also $H_q(t,\xi)\le C H$.
+
+For $\xi\in U_i$, both $U_i,V_i$ belong to its selected ball by
+(3). Throughout the pulse, each first label in $U_i$ and second
+label in $V_i$ have separation strictly between $R_i/2$ and $R_i$.
+The first is within $R_i/2$ of $o$. At $R=R_i$ and on the pulse
+support this gives $K_R(X_tu,z)\ge R_i^{-2}$ for $u\in U_i$.
+Consequently
+\[
+ W_{t,q_i}(z)\ge
+  c_*e^{-CH} R_i^{-2}|U_i|\,
+       \frac{|U_i|\,|V_i|}{(\pi(32\alpha R_i)^2)^2}
+       \ge c>0,\qquad 2^{-q_i}=R_i .
+\]
+Summing the $J$ shells proves (2) on the support of the actual gradient.
+
+Finally all maps in the history have Lipschitz constant at most
+$e^H$. A shell active for some time at a given center therefore
+requires $8r\le R\le4e^Hr$. There are at most $C(1+H)$ such shells.
+The maximum displacement of any point at any time is at most $4R_1$.
+If a shell activates, $4r\le R/2\le2r+8R_1$, so $r\le4R_1$;
+at least one of the two labels originally lies in $B(o,2R_1)$
+because all exterior labels are fixed. Thus the relevant centers
+lie in $B(o,6R_1)$. Substitution in (1) gives the claimed bound
+$C R_1^2$. The unresolved estimate for a general history concerns
+this integrated quantity, with no uniform bound on $H$.
+\end{document}
