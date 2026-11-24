@@ -3,9 +3,9 @@
 \usepackage{lmodern,amsmath,amssymb,microtype}
 \usepackage[margin=0.9in]{geometry}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={A shear obstruction for disk-averaged variance},pdfauthor={Bressan Mixing Project}}
+\hypersetup{pdftitle={Sharp change of disk-averaged variance under one shear},pdfauthor={Bressan Mixing Project}}
 \newcommand{\T}{\mathbb T^2}
-\title{A shear obstruction for disk-averaged variance}
+\title{Sharp change of disk-averaged variance under one shear}
 \author{Bressan Mixing Project}
 \date{24 November 2026}
 \begin{document}
@@ -25,6 +25,18 @@ logarithmic resolvent calculation} and the binary profiles from
 Carbon audit}.
 
 \paragraph{Proposition.}
+For \(0<e<1/16\), \(f\in L^\infty(\T)\), and a single shear
+\(S_\psi(x,y)=(x,y+\psi(x))\) with periodic real \(\psi\in BV\)
+and variation \(A=|D\psi|(\mathbb T)\), there is an absolute bound
+\[
+ |Q_e(f\circ S_\psi)-Q_e(f)|
+ \le C\|f\|_\infty^2
+        \big[\log(1+A)+A\log(1+1/A)\big].                         \tag{1}
+\]
+The bracket is zero at \(A=0\). The same bound holds for a horizontal
+shear by rotating the coordinates.
+
+
 For all sufficiently small \(D>0\), set \(e=D/100\). There is a smooth
 incompressible motion from the half-band with a terminal time interval
 on which the velocity is a horizontal shear, the action is \(2D\), and
@@ -130,35 +142,98 @@ This obstruction concerns the action of the shear interval after
 preparation. The full history includes the cost of preparing the
 strips.
 
-\paragraph{Uniform comparison at a fixed shear action.}
-The obstruction is consistent with a uniform bound for a single
-shear whose total variation is bounded. The flat
-\href{../astra/shear-log-energy.md}{resolvent estimate for arbitrary BV shears}
-transfers to the disk energy with a bounded error.
-Let \(\alpha=\pi^{-1}{\bf1}_{B(0,1)}\) and \(u=|k|\) for a horizontal
-and vertical frequency vector \(k\in\mathbb Z^2\). The disk multiplier
-is \(\int_{4e}^{1/4}(1-\widehat\alpha(rk))\,dr/r\).
-For \(ru\le1\), symmetry and the second moment of \(\alpha\) give
-\(1-\widehat\alpha(rk)=O((ru)^2)\). For \(ru\ge1\), integration by
-parts on the disk gives \(|\widehat\alpha(rk)|\le C/(ru)\).
-The total errors on the two ranges are bounded. The integral of
-\(1\) over the high range differs from
-\(\log(1+\min\{u,e^{-1}\})\) by at most an absolute constant.
-Half the flat resolvent multiplier
+\paragraph{The upper bound for Gaussian variance.}
+Use the periodized kernel \(G_r(z)=(\pi r^2)^{-1}e^{-|z|^2/r^2}\)
+in place of the averaging disk in \(Q_e\), and call the resulting
+energy \(Q^G_e\). This part of the proof is Carbon High's
+\href{../advisor/carbon-high/single-shear-checkpoint.md}{Fourier estimate},
+with the periodic tail included in the integral on the line.
+It suffices initially to use smooth \(\psi\).
+
+Expand \(f\) in the vertical coordinate, with coefficients \(f_n(x)\).
+The shear multiplies \(f_n(x)\) by \(e^{2\pi i n\psi(x)}\).
+The zero Fourier mode contributes no change. For \(n\ne0\) the
+correlation kernel in the horizontal coordinate is the periodization
+of
 \[
- \tfrac12\big(\log(1+4\pi^2u^2)-\log(1+4\pi^2e^2u^2)\big)
+ K_n(t)=\int_{4e}^{1/4}\frac{e^{-t^2/r^2-\pi^2 n^2r^2}}{\sqrt\pi\,r^2}\,dr
+ \le \frac{e^{-2\pi |n||t|}}{2|t|}, \qquad t\ne0.
 \]
-differs from the same expression by a bounded amount, uniformly
-in \(u,e\). Parseval therefore gives
-\(\left|Q_e(f)-\tfrac12\mathcal H_e(f)\right|\le C\|f\|_2^2\).
-A shear preserves the \(L^2\) norm. Applying the archived estimate
-at variation \(A\) gives
+The bound follows by integrating from zero to infinity. For \(a,b>0\)
+in that integral, the change \(r\mapsto a/(br)\) replaces the weight
+\(a/r^2\) by \(b\). Adding the two forms and setting \(u=br-a/r\)
+gives \(\int_0^\infty e^{-a^2/r^2-b^2r^2}\,dr/(\sqrt\pi r^2)
+=e^{-2ab}/(2a)\).
+
+Let \(M(x)\) be the centered maximal function of \(|\psi'|\) on the
+circle. For all real \(t\),
 \[
- \left|Q_e(f\circ S)-Q_e(f)\right|
- \le C\|f\|_\infty^2\bigl(1+\log(1+A)+A\log(1+1/A)\bigr),
+ |\psi(x+t)-\psi(x)| \le 2\,d_{\mathbb T}(t,0)\,M(x)
+                         \le 2|t| M(x).
 \]
-with the last term defined as zero if \(A=0\).
-This gives a bound independent of the cutoff at fixed shear
-action. The additive constant cannot be spent once per switch
-in a proof for arbitrary time-dependent flows.
+Use symmetry and \(2|f_n(x)f_n(y)|\le |f_n(x)|^2+|f_n(y)|^2\)
+to charge the phase change to the two endpoints. Unfolding the
+periodization, the charge multiplying \(|f_n(x)|^2\) is bounded by
+\[
+ C\int_{\mathbb R}\frac{e^{-2\pi |n||t|}}{|t|}
+                        \min(1,2\pi |n||t| M(x))\,dt
+ \le C'\log(1+M(x)).
+\]
+For the last inequality substitute \(u=2\pi|n||t|\). At \(M\le1\)
+bound the minimum by \(uM\). At \(M>1\) split the integral at \(1/M\)
+and at \(1\). The bound is independent of \(n\), so Parseval bounds
+the change by \(C\|f\|_\infty^2\int_{\mathbb T}\log(1+M(x))\,dx\).
+The weak \(L^1\) estimate \(|\{M>s\}|\le\min(1,CA/s)\) bounds
+this last integral by a constant times the bracket in (1), by
+integrating against \(ds/(1+s)\).
+
+\paragraph{Transfer to disk variance with an error proportional to action.}
+For \(R>0\) put
+\[
+ D_R(z)=\frac{(1-|z|^2/R^2)_+-e^{-|z|^2/R^2}}{2\pi|z|^2}
+ \quad (z\ne0), \qquad D_R(0)=0.
+\]
+The kernel of \(Q_e-Q^G_e\) is the periodization of
+\(D_{1/4}-D_{4e}\), by integrating each averaging kernel in \(dr/r\).
+These are integrable differences. Near zero \(D_1\) and its
+first derivative are \(O(|z|^2)\) and \(O(|z|)\), respectively.
+The kernel is continuous across \(|z|=1\) and decays exponentially
+at infinity. Scaling \(D_R(z)=R^{-2}D_1(z/R)\) gives the uniform
+bounds
+\[
+ \|D_R\|_{L^1(\mathbb R^2)}
+  + \int_{\mathbb R^2}|z_1|\,|\partial_2D_R(z)|\,dz \le C.
+\]
+Write \(P_R\) for the periodized \(D_R\). For first-coordinate lag
+\(t\in[-1/2,1/2)\), change variables by the shear in the correlation
+integral. The kernel at this lag is translated in its second
+coordinate by \(\psi(x+t)-\psi(x)\) up to sign. The \(L^1\)
+translation estimate in that coordinate and the bound on \(f\)
+give a change of at most
+\[
+ \|f\|_\infty^2
+ \int_{-1/2}^{1/2}
+   \|\partial_2 P_R(t,\cdot)\|_{L^1(\mathbb T)}
+   \int_{\mathbb T}|\psi(x+t)-\psi(x)|\,dx\,dt
+ \le C A\|f\|_\infty^2.
+\]
+Here the inner integral is at most \(|t|A\), and the weighted
+derivative bound survives periodization because \(|t|\le|t+j|\)
+for every integer \(j\). The \(L^1\) bound on \(P_R\) also bounds
+the change by \(C\|f\|_\infty^2\). Applying these estimates at both
+\(R=1/4\) and \(R=4e\) shows that the discrepancy between the two
+energy changes is at most \(C\min(A,1)\|f\|_\infty^2\). This
+proves (1) for smooth \(\psi\).
+
+For a \(BV\) profile, periodic mollification converges to \(\psi\)
+in \(L^1\) with variations bounded by \(A\). Composing a continuous
+function with the resulting shears converges in measure and in
+\(L^2\). Approximation of \(f\) by continuous functions extends the
+convergence to any \(f\in L^\infty\), since all the shears preserve
+area. The quadratic energies are continuous in \(L^2\) for fixed
+\(e>0\), giving (1) in the stated generality.
+
+The strip example attains the order \(A\log(1/A)\) for small \(A\).
+A proof for general time-dependent flows still needs to control
+the combined change over a unit of action.
 \end{document}
