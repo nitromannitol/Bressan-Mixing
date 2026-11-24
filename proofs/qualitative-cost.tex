@@ -97,7 +97,14 @@ Set \(\rho=p+q\) and let \(u=p/\rho\) be the blue fraction. The total density \(
 stays between \(\lambda\) and \(1/\lambda\). Both \(\rho\) and \(\rho u\) solve the
 continuity equation. Renormalization for nearly incompressible vector fields of spatially
 bounded variation says that \(\rho\beta(u)\) also solves it for each smooth \(\beta\) on
-the range of \(u\). This local result applies to periodic lifts. Choose
+the range of \(u\). To apply their statement to periodic lifts, multiply both
+\(\rho(1,b)\) and \(\rho u(1,b)\) by the same nonnegative smooth
+compactly supported space-time cutoff. Both divergences are finite
+measures, and the ratio of the localized densities is still \(u\)
+where the cutoff is positive. The chain rule gives zero divergence of
+\(\rho\beta(u)(1,b)\) on the open region where the cutoff is one.
+Theorem 11.6 uses spatial \(L^1_t BV_{\mathrm{loc}}\) regularity of
+\(b\), with the fluxes locally integrable. Choose
 \(\beta(u)=u(1-u)\). Its integral with weight \(\rho\) is constant in time by periodicity,
 and vanishes before the flow starts, when \(u\) takes only the values zero and one. It
 follows that \(pq=0\) almost everywhere, in particular after time one.
@@ -115,4 +122,57 @@ contradicts \(pq=0\) and proves the proposition. The compactness argument gives 
 quantitative rate of divergence. \href{https://arxiv.org/abs/math/0302228}{Bressan, \emph{A
 lemma and a conjecture on the cost of rearrangements}, Conjecture 1}
 
+
+\Needspace{5\baselineskip}
+\section{Compactness of the endpoint maps}
+
+Neon XHigh's \href{../advisor/neon-xhigh/second-checkpoint.md}{second
+checkpoint} gives a strong-compactness proof for incompressible
+endpoint maps. With the same renormalization theorem, the argument
+also works under the area bounds above. More precisely, for any
+fixed \(0<\lambda\le1\) and \(M<\infty\), the endpoint maps of smooth
+flows with this compression bound and action at most \(M\) are
+relatively compact in \(L^p(\mathbb T^2;\mathbb T^2)\) for
+\(1\le p<\infty\).
+
+Given a sequence of such maps \(X_1^n\), reverse the corresponding
+flows from time one. The reversed path is
+\(Y_s^n=X_{1-s}^n\circ(X_1^n)^{-1}\), with the same action and
+compression factor \(\lambda^2\), since its Jacobians are
+quotients of the original Jacobians. Normalize time and subtract
+the spatial mean as above. The resulting endpoint becomes
+\(\widetilde Y_1^n=(X_1^n)^{-1}-a_n\), with a translation
+\(a_n\in\mathbb T^2\). Pass to a subsequence for which \(a_n\) converges.
+
+For a bounded smooth scalar \(f\), transport \(1\) and \(f\) as
+densities under \(\widetilde Y_s^n\), denoting the transported
+densities by \(\rho_n\) and \(m_n\). In particular,
+\(m_n=\rho_n u_n\), where
+\(u_n=f\circ(\widetilde Y_s^n)^{-1}\). Since these quantities
+are bounded, the compactness and flux arguments above give limit
+densities \(\rho,m\) for the same limiting velocity. Write
+\(u=m/\rho\), which is bounded because \(|m|\le\|f\|_\infty\rho\).
+Renormalization for \(\beta(u)=u^2\) conserves the
+integral of \(\rho u^2\) between the two constant exterior time
+intervals. That integral initially equals \(\int f^2\,dx\).
+At the terminal time, weak convergence of the densities
+and the equality \(\int\rho_n u_n^2\,dx=\int f^2\,dx\) give
+\[
+ \int_{\mathbb T^2}\rho_n |u_n-u|^2\,dx
+   =\int_{\mathbb T^2}\bigl(\rho_n u_n^2-2m_n u+\rho_n u^2\bigr)\,dx
+   \ \longrightarrow\
+   \int f^2\,dx-\int\rho u^2\,dx=0.
+\]
+The positive lower bound for \(\rho_n\) gives unweighted strong
+\(L^2\) convergence.
+
+Apply this argument on a common subsequence to the sine and cosine
+of each coordinate. Their bounded-coordinate embedding of the
+torus gives a Cauchy sequence of endpoint maps
+\((\widetilde Y_1^n)^{-1}=X_1^n(\cdot+a_n)\) in
+the \(L^2\) distance induced by the torus metric. To undo the
+translations, use continuity of translating the fixed \(L^2\) limit
+and invariance of the norm under translation of the domain.
+Boundedness of the torus metric extends the convergence to every
+finite \(p\).
 \end{document}

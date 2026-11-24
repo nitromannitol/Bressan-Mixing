@@ -1,0 +1,112 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=0.9in,vmargin=0.8in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Expansion and contraction of one-dimensional BV maps},pdfauthor={Bressan Mixing Project}}
+\newcommand{\T}{\mathbb T}
+\begin{document}
+\begin{center}
+{\Large\bfseries Expansion and contraction of one-dimensional BV maps}\\[2pt]
+Bressan Mixing Project\\
+24 November 2026
+\end{center}
+
+Neon XHigh's \href{../advisor/neon-xhigh/second-checkpoint.md}{second
+checkpoint} gives a support estimate for one-dimensional maps
+preserving length. We verify the forward expansion bound and give
+an interval exchange showing why the same cost cannot bound
+contraction. The cost of a map \(T(x)=x+v(x)\pmod1\) in this note
+is \(\Delta=\operatorname{TV}_{\T}(v)\), with real periodic
+\(v\in BV(\T)\) of mean zero.
+
+\paragraph{Support estimate.}
+If \(T\) preserves Lebesgue measure and \(\Delta<1\), then
+\[
+ |\{v\ne0\}|\le\tfrac12\Delta .
+\]
+Use the right-continuous representative. Periodicity gives
+\(\operatorname{osc}v\le\Delta/2\), hence \(|v|<1/2\).
+At a point \(x\), let \(F^+(x)\) and \(F^-(x)\) be the lengths of the
+sets of labels whose directed displacement crosses \(x\) to the
+right and left, respectively. Measure preservation on every arc
+implies that \(F^+-F^-\) has the same value at its two endpoints.
+The average of this constant is \(\int v=0\) by Fubini. Thus the two
+crossing masses are equal at each point.
+
+Put \(w=v^-\) and use a periodic lift to define the envelope
+\[
+ H(x)=x+\sup_{z\ge x}(w(z)-z).
+\]
+It is periodic and at least \(w(x)\). The supremum strictly beyond
+\(z-x\ge1/2\) does not contribute a positive value because
+\(\sup w<1/2\). For \(a<b\) with \(H(a)>H(b)\), a point \(z\) attaining
+the supremum to arbitrary accuracy must lie in \([a,b)\), since
+points at or past \(b\) give at most \(H(b)-(b-a)\).
+Then \(H(a)-H(b)\le w(z)-w(b)+\eta\), where \(\eta\) is the
+approximation error. Summing over dropping intervals in a partition
+and sending \(\eta\) to zero bounds the negative variation of \(H\)
+by that of \(w\). Periodicity gives the same bound on its positive
+variation, namely \(\operatorname{TV}(w)/2\).
+
+At any continuity point \(x\) with \(v(x)>0\), rightward crossings
+have positive mass from nearby labels on the left. The matching
+leftward crossings imply \(H(x)>0\). In a small neighborhood of
+\(x\) we have \(w=0\). There the function \(z\mapsto w(z)-z\) has
+values strictly below \(\sup_{z\ge x}(w(z)-z)=H(x)-x\) if the
+neighborhood is sufficiently short. Moving the endpoint of the
+supremum within this neighborhood leaves it unchanged. Hence
+\(H\) has slope one near \(x\).
+Continuity points of \(v\) have full measure, so
+\(|\{v>0\}|\le\operatorname{TV}(v^-)/2\).
+Reflection gives \(|\{v<0\}|\le\operatorname{TV}(v^+)/2\).
+Adding and using the variation identity for positive and negative
+parts proves the support estimate. Adjacent interval exchanges
+on a region of length below \(1/2\) attain equality.
+
+\paragraph{Forward log expansion.}
+Let \(M(|Dv|)\) be the centered maximal function on the
+periodic line. For \(a=d_\T(x,y)\), the change of \(v\) along a
+shortest interval is at most \(2a M(|Dv|)(x)\), and also at most
+\(2a M(|Dv|)(y)\). Endpoint atoms are included by taking radii
+decreasing to \(a\) from above. If \(\Delta<1\) and both endpoints
+are outside \(S=\{v\ne0\}\), the distance is unchanged. Otherwise
+the inequality at a moving endpoint gives the nonnegative
+majorant
+\[
+ \log^+\frac{d_\T(Tx,Ty)+e}{d_\T(x,y)+e}
+       \le \phi(x)+\phi(y),\quad
+ \phi={\bf1}_{S}\log(1+2M(|Dv|)).
+\]
+The circle maximal inequality gives
+\(|\{M(|Dv|)>s\}|\le\min(1,C\Delta/s)\).
+Integrating on \(S\), whose measure is at most \(\Delta/2\),
+bounds \(\int\phi\) by \(C'\Delta\). For \(\Delta\ge1\) the same
+argument without \({\bf1}_S\) bounds \(\int\phi\) by
+\(C[\log(1+\Delta)+\Delta\log(1+1/\Delta)]\le C'\Delta\).
+This proves the all-pairs forward bound after integration against
+any plan whose marginals are bounded by Lebesgue measure.
+It also telescopes in the forward direction under composition,
+since the maps preserve Lebesgue measure.
+
+\paragraph{A bounded-cost interleaving.}
+Divide the circle into \(2M\) intervals of length \(h=1/(2M)\).
+For \(0\le i<M\), translate interval \(i\) to interval \(2i\),
+and interval \(M+i\) to interval \(2i+1\). The real forward
+displacements on the two groups are \(ih\) and \((i+1-M)h\).
+Their mean is zero and their total variation is
+\(4(M-1)h<2\). The image of the first half alternates with its
+complement. Every arc of length \(2h\) contains exactly half of
+each color. The inverse displacements in output order are
+\(-ih,(M-1-i)h\), whose total variation is \(M-1\).
+
+The same exchange in an interval of fixed length \(L<1/2\), with
+identity outside, has variation below \(2L<1\). Pair each point
+of the first half of that interval with the point at distance
+\(L/2\) in the second half. The initial plan has mass \(L/2\)
+and marginals bounded by length. Its terminal
+gaps are \(L/(2M)\). With regularizer \(e=L/(2M)\) the integrated
+positive logarithmic contraction grows like \((L/2)\log M\).
+Thus the forward expansion estimate leaves the contraction of
+opposite-color pairs uncontrolled in this BV map model.
+\end{document}

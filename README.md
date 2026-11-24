@@ -12,7 +12,7 @@ Research resumed on 24 November with independent Gemini Neon XHigh and Carbon Hi
 
 | Which flows or maps? | What follows? | Proof |
 | --- | --- | --- |
-| All smooth flows satisfying Bressan’s area bounds | Mixing on arbitrarily fine scales forces the cost to tend to infinity. The proof gives no rate. It applies the renormalization theorem of Bianchini and Bonicatto to the densities of the two colors. | [2-page PDF](proofs/qualitative-cost.pdf) |
+| All smooth flows satisfying Bressan’s area bounds | Mixing on arbitrarily fine scales forces the cost to tend to infinity. The proof gives no rate. The same renormalization theorem also yields strong compactness of the endpoint maps at bounded cost. | [3-page PDF](proofs/qualitative-cost.pdf) |
 | Incompressible flows made from at most $K$ shear directions at any one time | The logarithmic lower bound holds with a constant proportional to $1/K$. A shear slides parallel lines past one another. Cooperman proved the one-direction-at-a-time case. Here several directions can act simultaneously and change with time. | [2-page PDF](proofs/shear-directions.pdf) |
 | Steady flows with bounded compression whose velocities omit a fixed open interval of directions | The logarithmic lower bound holds. The constant may depend on the width of the omitted interval. This includes a flow whose velocities all point into the same closed half-plane. | [3-page PDF](proofs/steady-directions.pdf) |
 | All steady incompressible flows of zero spatial mean | The logarithmic bound holds for every such flow on the flat two-dimensional torus. | [8-page PDF](proofs/steady-zero-mean.pdf) |
