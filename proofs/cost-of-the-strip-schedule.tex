@@ -1,0 +1,113 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[margin=0.93in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\T}{\mathbb T}
+\newcommand{\eps}{\varepsilon}
+\begin{document}
+\begin{center}
+{\Large\bfseries The cost of following Neon's strip schedule}\\[4pt]
+24 November 2026
+\end{center}
+
+In checkpoint 15, \S26.4, Neon prescribes a succession of
+area-preserving rearrangements of horizontal strips. At each tick a
+new pair of strips arrives at height zero and earlier pairs move
+outwards. A horizontal velocity sampled on these rearrangements
+has action one. Its actual flow preserves the vertical coordinate.
+We estimate the action of \emph{any} smooth velocity whose own flow
+visits the prescribed vertical positions. We also identify a single
+snapshot that would suffice for a counterexample if it could be
+reached at sublogarithmic cost.
+
+\paragraph{The schedule.}
+Let $\eps=2^{-N-3}$, $J=2^N$, $H=J/4$, and $t_j=j/J$.
+The incoming sets $C_j$ are distinct horizontal bands of height
+$2\eps$. Their upper and lower halves are paired by a vertical
+shift of $\eps$. Band $C_j$ enters at tick $j$, for $0\le j\le2H$.
+At ages $2^{k-1}-1,\ldots,2^k-2$ ticks it occupies one slot in
+zone $k$ for $1\le k\le N-1$. With $y_k=(2^k-1)\eps$ and $y_0=0$,
+the zone consists of the two horizontal strips
+$y_{k-1}<|y|_{\T}<y_k$, with vertical coordinates represented
+in $[-1/2,1/2)$. Its $2^{k-1}$ slots each put the upper half of a
+band on the positive side and its partner on the negative side.
+All sets and positions may be specified up to null sets. Write
+$P_j$ for any of the area-preserving snapshots with these properties.
+
+\paragraph{A lower bound on tracking.}
+Suppose a smooth flow $X_t$ on the unit torus has
+$\det DX_t\ge\lambda>0$. At each relevant tick suppose the vertical
+coordinates of $X_{t_j}(x)$ and $P_j(x)$ agree to within $1/2048$
+in circle distance outside a set of original labels of area at most
+$\delta$. This exceptional set can change at every tick. For
+$\eps+4\delta\le1/1024$ the action satisfies
+\[
+ A=\int_0^1\int_{\T^2}|D_xb(t,x)|\,dx\,dt
+       \ \ge\ c\,\frac{\sqrt{\lambda}}{\sqrt{\eps+\delta}}
+\]
+with an absolute $c>0$. Tracking only the vertical positions at ticks
+$H$ through $2H$ suffices. In particular exact tracking, or tracking
+with exceptional area $O(\eps)$, costs at least $c_\lambda/\sqrt\eps$.
+
+Set $q=\max(1,\lceil4\delta/\eps\rceil)$ and $s=q\eps$, so
+$4\delta\le s\le\eps+4\delta$. Use disjoint blocks of $q$ ticks
+starting at $j=H,H+q,\ldots$ and ending by $2H$. In every starting
+snapshot the most recent $H-1$ bands fill the first $N-2$ zones,
+whose union is $|y|_\T<h=1/32-\eps$. This follows by counting the
+bands with ages $0,\ldots,H-2$, exactly one per available slot.
+The $q$ bands that will enter during the block consequently start
+outside this strip. At its end they have ages at most $q-1$.
+A band of age $u$ in any active zone obeys $|y|_\T\le2(u+1)\eps$,
+so the incoming bands finish inside $|y|_\T\le2s$. Their prescribed
+vertical displacements have circle norm at least $h-2s$.
+
+The preceding $q$ bands, which entered at ticks $j-q+1,\ldots,j$,
+start inside $|y|_\T\le2s$ and finish inside $|y|_\T\le4s$.
+Their prescribed vertical displacements have circle norm at most
+$6s$. All these ages remain in the active zones since
+$s\le1/1024$. Each group has area $2s$, and at least $2s-2\delta
+\ge s$ in each group meets the positional accuracy at both ends.
+The actual displacement norms on these two retained groups are
+respectively at least $h-2s-2/2048$ and at most $6s+2/2048$.
+The gap exceeds $1/64$ by $s\le1/1024$ and $\eps\le s$.
+
+For any common vertical translation $a$, at least one of the groups
+therefore has vertical displacement at circle distance $\ge1/128$
+from $a$. Use $a=\int_I\bar b_2(t)\,dt$ for the block interval $I$,
+where the bar is the spatial mean. By the trajectory equation,
+Minkowski's inequality, change of variables and the two-dimensional
+Sobolev--Poincar\'e inequality,
+\[
+ \frac{\sqrt{s}}{128}
+ \le \int_I\|(b_2(t)-\bar b_2(t))\circ X_t\|_{L^2}\,dt
+ \le C\lambda^{-1/2}\int_I\|D_x b(t)\|_{L^1}\,dt .
+\]
+Circle distance is bounded by the length of the corresponding lifted
+displacement, so winding does not affect the first inequality.
+There are $\lfloor H/q\rfloor=\lfloor1/(32s)\rfloor\ge1/(64s)$
+disjoint blocks. Summing proves the bound.
+
+\paragraph{Testing one snapshot on the original half-band.}
+At tick $j_*=2H-2$, exactly $H$ bands fill zone $N-1$, since their
+ages range from $H-1$ to $2H-2$. Their upper halves have total area
+$H\eps=1/32$. In this zone $h<|y|_\T<1/16$, so the upper halves
+map into the original blue band $0<y<1/2$ and their lower partners
+into white, with vertical tolerance $1/2048$. If a smooth flow tracks
+\emph{only this snapshot} with exceptional area $\delta$, discard
+the pairs where either label is exceptional. At most $2\delta$ of the
+upper-half area is lost because the pairing is area-preserving.
+Run the smooth flow backwards from the original half-band. The
+surviving pairs are now opposite colors at distance $\eps$ and have
+mass at least $1/32-2\delta$ with both terminal marginals bounded by
+area. An original Jacobian interval $[\lambda,\lambda^{-1}]$ gives
+$[\lambda^2,\lambda^{-2}]$ for this reverse flow.
+
+For example, reaching these snapshots with $\delta\le1/128$
+and action $o(\log(1/\eps))$ at fixed $\lambda$ would give
+counterexamples with fixed fractions in every disk by the
+\href{amplifying-short-matchings.pdf}{short-matching construction}.
+The polynomial lower bound above applies to tracking successive
+snapshots. Estimating the least action of an arbitrary history that
+reaches the single snapshot remains open.
+\end{document}
