@@ -1,0 +1,173 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=.91in,vmargin=.8in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Compression and the packing of nearly pure regions}}
+\newcommand{\T}{\mathbb T^2}
+\newcommand{\dd}{\,d}
+\newcommand{\cst}{c_\tau}
+\newcommand{\Ip}{\mathcal I}
+\begin{document}
+\begin{center}
+{\Large\bfseries Compression and the packing of nearly pure regions}\\[3pt]
+24 November 2026
+\end{center}
+
+Neon's Section 31 proposes measuring a color by packing regions which
+are almost entirely blue or white. The signed change of its proposed
+energy can grow arbitrarily large on a smooth subinterval of arbitrarily
+small cost, for each fixed compression parameter $\lambda<1$. We give
+the example, a transported-mass version, and a shear estimate for
+arbitrary disjoint square observations.
+
+For $0<\tau<1/2$, set
+\[
+ \psi_\tau(p)=(|2p-1|-(1-\tau/2))_+^2,\qquad
+ c_\tau=\psi_\tau(0)=\psi_\tau(1)=\tau^2/4.
+\]
+For a probability measure $\mu$ with density bounded above and below
+on the flat unit torus, define
+\[
+ \Ip^\mu_{\epsilon,\tau}(E)
+ =\sup_{\{\Omega_i\}} \sum_i
+ m_i\psi_\tau\!\left(\frac{\mu(E\cap\Omega_i)}{m_i}\right)
+ \log^+\!\frac{m_i}{\epsilon P(\Omega_i)},\qquad m_i=\mu(\Omega_i).
+ \tag{1}
+\]
+The supremum uses finite disjoint families of finite-perimeter sets.
+Zero mass or zero weight contributes zero. A positive weight at zero
+perimeter would give $+\infty$. All logarithms are natural. The
+proposal in Section 31 is (1) with $\mu=\dd x$ and $\tau=\kappa$.
+
+\paragraph{1. Computing the leading term.}
+Let $S$ be a vertical slab of width in $[1/5,2/5]$ and $U=\T\setminus S$.
+In $U$ keep the original horizontal blue half-band. In $S$ repeat
+horizontal bands, blue on the first half of each period $h=1/n$ and
+white on the second. Call the result $F_{h,S}$, of blue area $1/2$.
+Uniformly over these widths and $0<\epsilon<1/4$,
+\[
+ \Ip^{\dd x}_{\epsilon,\kappa}(F_{h,S})
+ = c_\kappa |U|\log(1/\epsilon)+O_\kappa(1+h/\epsilon).       \tag{2}
+\]
+The two rectangles formed by splitting $U$ at the original color
+boundaries give the lower bound. For the upper bound write
+$t=|\Omega|$, $p=|\Omega\cap F_{h,S}|/t$, and $P=P(\Omega)$.
+Positive weight requires $t\le 1/[2(1-\kappa/4)]$ since either
+color has area $1/2$. Thus $t/P\le C_\kappa$ by the torus
+isoperimetric inequality. The signed stripe indicator in $S$ is a
+function of $y$ with mean zero and a periodic primitive bounded by
+$h$. Integrating along vertical slices gives
+\[
+ t|2p-1|\le|\Omega\cap U|+hP.
+\]
+In particular no interface term from the vertical sides of $S$ enters.
+Convexity of $s\mapsto(s-1+\kappa/2)_+^2$ on $[0,1]$ gives
+$\psi_\kappa(p)\le c_\kappa|2p-1|$. Now use
+$P\log^+(t/(\epsilon P))\le t/(\mathrm e\epsilon)$ and sum over the
+disjoint cells. This proves (2).
+
+If two colors $E,E'$ each have total blue area in $[.45,.55]$, then
+\[
+ |\Ip^{\dd x}_{\epsilon,\kappa}(E)
+     -\Ip^{\dd x}_{\epsilon,\kappa}(E')|
+ \le C_\kappa |E\mathbin\triangle E'|(1+\log(1/\epsilon)).       \tag{3}
+\]
+Indeed a cell with either weight positive has
+$t\le .55/(1-\kappa/4)<1$. Its logarithm is at most
+$\log(1/\epsilon)+C_\kappa$, and the difference of its mass-weighted
+purities is at most $\operatorname{Lip}(\psi_\kappa)
+ |\Omega\cap(E\mathbin\triangle E')|$. Sum and take suprema.
+
+\paragraph{2. A bounded-compression flow.}
+Take $S=[1/4,1/2]\times\mathbb T$ and
+$Z_t(x,y)=(x+t v(x),y)$,
+$v(x)=-a\sin(2\pi x)/(2\pi)$. Fix
+$0<a<\min(1-\lambda,\lambda^{-1}-1,1/8)$.
+The Jacobian lies in $[1-a,1+a]$ at all times. The Eulerian velocity
+$b_t(Z_t(x,y))=(v(x),0)$ satisfies
+\[
+ \int_0^1\int_\T |Db_t|\dd z\dd t
+     =\int_{\mathbb T}|v'(x)|\dd x=2a/\pi.
+\]
+The terminal slab $Z_1 S$ gains width $a/(2\pi)$ and
+$Z_1F_{h,S}=F_{h,Z_1S}$. Choose $h\le\epsilon^2$ with $1/h$ an
+integer. Equation (2) gives the signed decrease
+\[
+ \Ip^{\dd x}_{\epsilon,\kappa}(F_{h,S})
+ -\Ip^{\dd x}_{\epsilon,\kappa}(Z_1F_{h,S})
+   =\frac{c_\kappa a}{2\pi}\log(1/\epsilon)+O_\kappa(1).        \tag{4}
+\]
+This happens on subintervals of actual smooth flows from the prescribed
+initial band. First \href{preparing-a-set-of-finite-perimeter.pdf}
+{prepare the polygonal color} with a smooth area-preserving flow to
+symmetric-difference error less than $\epsilon^3$. Then run $Z_t$.
+The final area error is at most $(1+a)\epsilon^3$. Smooth time changes
+at the join preserve the action and the Jacobian bounds. Equation (3)
+preserves (4) up to $o(1)$. The preparation can cost logarithmic
+order, and the ideal color has monochromatic disks outside its striped
+slab. This example refutes the proposed bound on subintervals.
+
+\paragraph{3. Carrying the original mass.}
+Now let $\mu_t=(X_t)_\#\dd x$ for the full flow, and
+$\tau=\lambda^2\kappa$. Its density is in $[\lambda,\lambda^{-1}]$
+and the blue and white masses are always $1/2$. A positive-weight
+cell has $m\le[2(1-\tau/4)]^{-1}$; hence both area comparison and
+torus isoperimetry give $m/P\le C_\lambda$. For every original
+$(\epsilon,\kappa)$-mixer,
+\[
+ \Ip^{\mu_0}_{\epsilon,\tau}(E_0)
+   \ge c_\tau\log(1/(4\epsilon)),\qquad
+ \Ip^{\mu_1}_{\epsilon,\tau}(E_1)\le C_{\lambda,\kappa}.        \tag{5}
+\]
+The starting band and its complement give the first bound. For a
+positive-weight terminal cell $\Omega$, choose the minority color
+$D$ in mass there. Then
+$|\Omega\cap D|\le\lambda^{-1}\tau m/4\le\kappa|\Omega|/4$.
+The terminal disk condition, integrated over centers in $\Omega$,
+and the translation inequality for finite perimeter give
+\[
+ \kappa|\Omega|-|\Omega\cap D|
+ \le \frac1{|B_\epsilon|}\int_{|h|<\epsilon}
+           |\{x\in\Omega:x+h\notin\Omega\}|\dd h
+ \le \epsilon P(\Omega).
+\]
+Thus $m/P\le C\epsilon/(\lambda\kappa)$, proving (5).
+
+For every smooth $K$-bi-Lipschitz map $Z$,
+\[
+ |\Ip_{\epsilon,\tau}^{Z_\#\mu}(ZE)-\Ip_{\epsilon,\tau}^{\mu}(E)|
+       \le c_\tau\log K .                                        \tag{6}
+\]
+Transport all the cells. Their masses and color fractions are
+preserved, and their perimeters increase by at most the Lipschitz
+constant in dimension two. Apply the same argument to $Z^{-1}$.
+For the same flow as in (4), the loss of the transported-mass
+functional is therefore bounded uniformly in $\epsilon$.
+
+\paragraph{4. A test under an arbitrary smooth shear.}
+Let $Z(x,y)=(x+f(y),y)$, with periodic smooth $f$ and
+$V=\int_{\mathbb T}|f'|$. In (1), let $\Ip^{\mu,\square}$ denote
+the supremum restricted to disjoint axis-parallel squares of side
+at most $1/2$. Then
+\[
+ \Ip_{\epsilon,\tau}^{Z_\#\mu}(ZE)
+ \ge\Ip_{\epsilon,\tau}^{\mu,\square}(E)
+      -C_\lambda c_\tau \int_0^\infty
+               \min\{1,CV/(\mathrm e^u-1)\}\dd u.                \tag{7}
+\]
+For a square $Q$ with vertical interval $J$ of length $s$, the two
+vertical sides become graphs and the horizontal sides retain their
+lengths. Consequently $P(ZQ)\le4s+2\int_J|f'|$. The loss on $Q$
+is at most $c_\tau\int_Q\log(1+C M|f'|(y))\dd\mu$, where $M$ is
+the uncentered interval maximal operator. Disjointness, the upper
+density bound, the one-dimensional weak $(1,1)$ maximal inequality
+and integration in $u$ give (7). The error is bounded for unit
+variation and tends to zero with $V$. The terminal cells in (7) may
+have curved sides, so (7) provides no iteration for general flows.
+
+A uniform signed loss in (1) on every subinterval of action at most
+one, with $\mu_t$ carried through all subintervals, would imply the
+full conjecture from (5) by partitioning into at most $1+A$ pieces.
+That finite-action estimate for arbitrary flows remains open.
+\end{document}
