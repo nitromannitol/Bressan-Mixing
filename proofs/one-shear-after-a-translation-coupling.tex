@@ -1,0 +1,122 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=.95in,vmargin=.88in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A sharp signed expansion for translated particle pairs}}
+\newcommand{\T}{\mathbb T^2}
+\begin{document}
+\begin{center}
+{\Large\bfseries A sharp signed expansion for translated particle pairs}\\[3pt]
+24 November 2026
+\end{center}
+
+The \href{a-single-fourier-coefficient.pdf}{displacement coefficient}
+which detects Bressan mixing uses the specified pairing
+$z\leftrightarrow z+(1/(2n),0)$, with $z$ distributed uniformly.
+Does this extra structure make the mean logarithmic expansion of
+each individual stage at most a constant times its action?
+For the first stage it does whenever the derivative of the endpoint
+displacement is bounded in $L^1$ by the stage action. Indeed the mean
+of $|D(z+h)-D(z)|$ is at most $|h|\|\nabla D\|_1$ by translations.
+After transporting the same pairing by an actual smooth shear
+history, a single additional shear gives the following result.
+
+\paragraph{Theorem.}
+Let $a>0$ be a sufficiently small inverse power of two, and fix any
+integer $n\ge1$. Put $h=1/(2n)$ and $Tz=z+(h,0)$. There is a smooth
+area-preserving endpoint $Z$ obtained by successive horizontal and
+vertical shears, and one final smooth vertical shear $S$ of action
+$2a$, such that
+\begin{equation}
+ \int_{\T}\log
+    \frac{d(SZz,SZTz)}{d(Zz,ZTz)}\,dz
+       \ \ge\ c\,a\log(1/a) .                                    \tag{1}
+\end{equation}
+Here $d$ is Euclidean torus distance; the logarithm is signed.
+If $h\le a$, the same conclusion holds on adding $h$ to both distances.
+The preparation action of $Z$ is finite and may depend on $a,n$.
+
+\paragraph{Specifying the pairs seen by the final shear.}
+Use coordinates $-1/2\le x<1/2$, $y\bmod 1$. Set
+$S(x,y)=(x,y+a g(x))$ with $g=1$ on $[-1/4,-2a]$ and
+$g=0$ on $[2a,1/4]$. Take the two smooth monotone transitions
+of width comparable to $a$, one across zero and one across the
+periodic seam. Thus $\int|g'|=2$ and $a\|g'\|_\infty\le C$,
+so $S,S^{-1}$ are uniformly Lipschitz. The time-one motion has
+action $2a$.
+
+For each dyadic $t$ from $4a$ through $1/32$ use the two columns of
+width $t$ on $[t,2t)$ and $[-2t,-t)$. Choose an even square mesh
+with side $1/M$ dividing all these widths, $2n$ dividing $M$, and
+$n/M\le a/8$. Match each positive mesh column in the slab to its
+reflection in the negative slab. In each positive column, group its
+mesh cells into lists $P_1,\ldots,P_n$ of consecutive heights.
+For each $P_i$ let $Q_i$ be its reflected mesh cell translated up
+by $t$. These are cells in the matched negative column. Form the cycle
+\[
+                 P_1,Q_1,P_2,Q_2,\ldots,P_n,Q_n .
+\]
+In all remaining mesh columns, group consecutive cells vertically
+in cycles of length $2n$. This defines a permutation $P$ of the
+entire mesh. Every cycle has length $2n$, just as for $T$ on the
+same mesh. There is a permutation $C$ of the mesh with
+$P=CTC^{-1}$, by matching the cycles in order.
+
+Within a mesh cell let the ideal permutations act by translations.
+On every link in the displayed cycle, the negative endpoint sits
+above the positive endpoint by a shortest vertical difference
+$v\in[t-n/M,t+n/M]$. Their horizontal difference has absolute value
+at most $4t+1/M$. The final shear adds $a$ to $v$. Both lengths use
+these lifts throughout, since $t\le1/32$. If $r,r'$ are the lengths
+before and after $S$, then $r,r'\le C t$ and
+\[
+             r'-r=\frac{2av+a^2}{r'+r}\ge c a .
+\]
+Hence $\log(r'/r)\ge ca/t$, also with $h$ added when $h\le a$.
+The links cover area $2t$ in each pair of slabs. In a remaining
+column the two points have the same exact first coordinate, so their
+relative displacement is unchanged. Summing gives order
+$a\log(1/a)$ for the signed average under the ideal conjugation.
+
+\paragraph{Implementing the conjugation by smooth flows.}
+Unit slides of single rows and columns generate all mesh permutations
+for even $M\ge4$. To see this, take a row cycle $R$ and a column
+cycle $V$ meeting at one cell $p$. Their commutator $RVR^{-1}V^{-1}$
+is the three-cycle $(p,Rp,Vp)$. Inverse row and column cycles
+give the other corners. In one $2$-by-$2$ plaquette two such
+three-cycles sharing two cells generate its alternating group:
+their conjugates include three-cycles on each of the four triples.
+If a set of at least four cells already carries its alternating group,
+a three-cycle meeting it in exactly two cells adjoins its third cell.
+Conjugation by the alternating group takes those two cells to any
+ordered pair, giving every new three-cycle. Add adjacent plaquettes
+along shared edges to fill the torus. Finally a single row cycle
+has odd sign because $M$ is even. This proves the assertion.
+
+Represent $C$ by a finite word in these moves. Smooth the step
+function of each band shear within thin collars of the mesh lines.
+Each smoothed slide agrees with the ideal one on all points whose
+two fractional coordinates within their mesh cell stay farther than
+the collar width from its sides. This set is invariant under ideal
+slides and their inverses because each displacement is an integer
+number of mesh steps. It is also invariant under the smoothed
+slides, which map the good set bijectively onto itself. Choose the
+collar so that the exceptional set has area at most $a^2$.
+The composition $Z$ and its inverse now give the exact ideal
+permutations there, as does $T$. Smooth time changes give a smooth
+time-dependent area-preserving preparation.
+
+On the exceptional set the absolute change in either logarithm is at
+most a numerical constant by the uniform Lipschitz bounds on $S$
+and $S^{-1}$. This applies also to the ideal pairs, so replacing
+the ideal conjugation changes the integrated estimate by $O(a^2)$.
+Changing variables by $Z$ proves (1).
+
+The example attains the small-action logarithm in the
+\href{mixing-along-lines-and-circles.pdf}{one-stage pair bound} even
+with a smooth, genuinely transported cyclic pairing and a signed
+integral. Applying the conjecture to this history requires its
+preparation cost and its final coloring. Estimate (1) measures one
+change of distance.
+\end{document}

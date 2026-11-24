@@ -1,0 +1,202 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=.95in,vmargin=.86in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Mixing along lines and circles under bounded compression}}
+\newcommand{\T}{\mathbb T^2}
+\newcommand{\dd}{\,d}
+\newcommand{\eps}{\varepsilon}
+\begin{document}
+\begin{center}
+{\Large\bfseries Mixing along lines and circles under bounded compression}\\[3pt]
+24 November 2026
+\end{center}
+
+On the unit flat torus let $X_t$ start at the identity, with smooth
+velocity $b$, action $A=\int_0^1\int_{\T}|D_xb|_{\rm F}$ and
+$\lambda\le\det DX_t\le\lambda^{-1}$ at all times. The original blue
+set is the horizontal half-band $E_0=\{0<y<1/2\}$. Every final
+$\eps$-disk contains a fraction at least $\kappa$ of each color.
+
+\paragraph{Theorem.}
+Consider either of the following motions during one time interval,
+using labels at the beginning of that interval.
+\begin{itemize}
+\item Each vertical coordinate circle maps onto a vertical coordinate
+circle. The circles may move, and different points on the same
+circle may have different velocities. Horizontal circles work as well.
+\item In each of a collection of disjoint fixed embedded Euclidean
+disks, each concentric circle maps onto a concentric circle about
+the same center. The radii, angular speeds and density may all change.
+The flow fixes the complement.
+\end{itemize}
+For a single such interval covering the whole motion,
+\begin{equation}
+                      1+A\ \ge\ c_{\lambda,\kappa}/\eps .          \tag{1}
+\end{equation}
+If $K$ successive intervals each have one of these forms, with possibly
+different axes or disks, then
+\begin{equation}
+    \log(1/(8\eps))\ \le\
+          C_{\lambda,\kappa}\, A\log(e+K/A).                     \tag{2}
+\end{equation}
+The right side is zero at $A=0$. In particular, for
+$K\le C_0\log(1/\eps)$ one has the conjectured
+$A\ge c_{\lambda,\kappa,C_0}\log(1/\eps)$ at sufficiently small radii.
+There is no bound on changes of speed or time oscillation within
+one interval of either form.
+
+\paragraph{The endpoint derivative.}
+Let $F_s$ be the relative flow in one interval, rescaled to $[0,1]$,
+and assume $\ell\le\det DF_s\le\ell^{-1}$. If its action is $a$,
+we show, using the lift from the identity, that
+\begin{equation}
+                    \|D(F_1-\mathrm{id})\|_{1}\le C_\ell a .
+                                                                    \tag{3}
+\end{equation}
+In vertical coordinates write $F_s(x,y)=(U_s(x),V_s(x,y))$ and
+$b=(u(s,x),v(s,x,y))$. Each fiber map has degree one and is increasing.
+The average of $U_s'V_{s,y}$ over $y$ is $U_s'$. Thus
+$\ell\le U_s'\le\ell^{-1}$ and $\ell^2\le V_{s,y}\le\ell^{-2}$.
+The equations for $U_s'-1$ and $V_{s,y}-1$ integrate
+$u_x(s,U_s)U_s'$ and $v_y(s,F_s)V_{s,y}$, respectively.
+Variation of constants gives
+\[
+      V_{1,x}=\int_0^1\frac{V_{1,y}}{V_{s,y}}\,
+                         U_s'v_x(s,F_s)\dd s .
+\]
+The three coefficients are bounded in terms of $\ell$. Integrating
+over initial labels uses
+$\int G(F_s(z))\dd z\le\ell^{-1}\int G$ for nonnegative $G$.
+This proves (3) in line coordinates.
+
+In a disk use physical polar coordinates $(\rho,\psi)$ and starting
+coordinates $(r,\phi)$. Write
+\[
+ F_s=(R_s(r),\Theta_s(r,\phi)),\qquad
+ b=u(s,\rho)e_r+v(s,\rho,\psi)e_\theta,\qquad \omega=v/\rho .
+\]
+Here $R_s(0)=0$ and $\Theta_s$ has an increasing degree-one angular
+lift. Averaging $(R_s/r)R_s'\Theta_{s,\phi}$ in $\phi$ puts
+$(R_s/r)R_s'$ in $[\ell,\ell^{-1}]$. Integrating the derivative
+of $R_s^2$ from zero gives
+\[
+ \sqrt\ell\le R_s/r\le1/\sqrt\ell,\qquad
+ \ell^{3/2}\le R_s'\le\ell^{-3/2},\qquad
+ \ell^2\le\Theta_{s,\phi}\le\ell^{-2}.
+\]
+The two evolution equations are $\dot R_s=u(s,R_s)$ and
+$\dot\Theta_s=\omega(s,F_s)$. Their off-diagonal derivative is
+\[
+ R_1\Theta_{1,r}
+    =\int_0^1 \frac{\Theta_{1,\phi}}{\Theta_{s,\phi}}\,
+          \frac{R_1}{R_s} R_s'\,(\rho\omega_\rho)(s,F_s)\dd s .
+\]
+All factors preceding the velocity derivative are bounded by $C_\ell$.
+In the polar orthonormal frame,
+\[
+ D_{e_r}b=u_\rho e_r+v_\rho e_\theta,\qquad
+ D_{e_\theta}b=-(v/\rho)e_r+((u+\partial_\psi v)/\rho)e_\theta .
+\]
+In particular $|\omega|\le |Db|$ and
+$|\rho\omega_\rho|\le2|Db|$. Also
+$\int |u|/\rho\dd\psi\le\int|Db|\dd\psi$ at each radius,
+by averaging the last component and using periodicity of $v$.
+It follows that $\int|\partial_\psi\omega|\dd\psi\le2\int|Db|\dd\psi$.
+
+Between the starting and ending polar frames the diagonal entries of
+$DF_1$ are $R_1'$ and $(R_1/r)\Theta_{1,\phi}$, with off-diagonal
+entries $R_1\Theta_{1,r}$ and zero. To bound their differences from
+the identity, integrate
+\[
+ \partial_s R_s'=u_\rho(s,R_s)R_s',\quad
+ \partial_s(R_s/r)=(R_s/r)(u/\rho)(s,R_s),\quad
+ \partial_s\Theta_{s,\phi}=\omega_\psi(s,F_s)\Theta_{s,\phi}.
+\]
+The rotation between the two frames costs at most
+$C|\Theta_1-\phi|\le C\int_0^1|\omega(s,F_s)|\dd s$
+in the matrix norm. Changing variables by $F_s$, as above, bounds
+the integral of every term by $C_\ell a$. The center has area zero.
+Summation over disjoint disks gives (3).
+
+\paragraph{Testing the original colors.}
+The reversed single motion has the same type, action $A$, and
+compression parameter $\lambda^2$, since its relative Jacobian is
+a ratio of two original Jacobians. Choose a fixed smooth $f_0$
+supported in $E_0$, between zero and one, equal to one on
+$H=\{1/8\le y\le3/8\}$. For $f=f_0\circ X_1^{-1}$, (3) gives
+$\int|\nabla f|\le C_\lambda(1+A)$. The image $X_1H$ has area
+at least $\lambda/4$. Centering an $\eps$-disk there and averaging
+$|f(x+h)-f(x)|$ costs at least $\kappa$, since $f$ is zero on
+every white point. On the other hand, translation by $h$ changes
+$f$ in $L^1$ by at most $|h|\|\nabla f\|_1$. Integration over
+$x,h$ gives (1).
+
+\paragraph{Following pairs through all the intervals.}
+For any periodic displacement $D$, the two-point Sobolev estimate on
+the torus gives
+\[
+ |D(x)-D(y)|\le C\,d(x,y)\,[M|\nabla D|(x)+M|\nabla D|(y)],
+\]
+where $M$ is the centered maximal operator. Indeed, Poincar\'e's
+inequality and telescoping over halved balls compare each endpoint
+to its average on a ball of radius $d(x,y)$. A common ball of twice
+that radius compares the two averages. On the compact torus the
+same estimates hold up to its diameter. For $Z=\mathrm{id}+D$
+satisfying (3), the weak $(1,1)$ maximal inequality bounds the
+area where $M|\nabla D|>t$ by $\min(1,C_\ell a/t)$. Integrating
+the tail against $dt/(1+t)$ therefore gives, for any measure $\mu$
+on pairs with both marginals at most $B$ times area,
+\begin{equation}
+ \int\log^+\!\frac{d(Zx,Zy)}{d(x,y)}\dd\mu
+       \le C_\ell B\,a\log(e+1/a).                               \tag{4}
+\end{equation}
+Coincident points contribute zero. For example the tail integral
+with parameter $u=C_\ell a$ equals
+$\log(1+u)+u\log(1+1/u)$.
+
+Give each pair $x\in X_1H$, $y\in X_1(E_0^c)$ with
+$d(x,y)\le\eps$ product area divided by $\pi\eps^2$. Its mass is
+at least $\kappa\lambda/4$ and its marginals are bounded by area.
+Move the pairs backward by the actual flow. The marginal bound
+at every time is $B=\lambda^{-2}$, and every backward interval
+satisfies (3) with $\ell=\lambda^2$. At the original time the two
+points are at least $1/8$ apart. Sum (4) over intervals. The
+function $a\mapsto a\log(e+1/a)$ is concave for $a>0$ and tends
+to zero at zero. Jensen's inequality gives (2). Writing
+$x=A/\log(1/\eps)$, the fact that $x\log(e+C_0/x)\to0$ as
+$x\downarrow0$ gives the assertion for logarithmically many intervals.
+
+\paragraph{Passing to a general smooth velocity.}
+Every smooth $b$ is the sum $(b_1,0)+(0,b_2)$. Subdivide time into
+$N$ equal intervals of length $h$, and on each run the first
+component over its full time range, then the second, in the two
+half intervals with time accelerated. Both are motions of the
+coordinate type above. Their total action is
+\[
+    \int_0^1\!\int_{\T}(|\nabla b_1|+|\nabla b_2|)\le\sqrt2\,A.
+\]
+One can use smooth increasing time changes flat at the joins.
+For a fixed smooth $b$, a true step and a split step from time $t$
+both equal $\mathrm{id}+h b(t,\cdot)+O_b(h^2)$ in $C^1$ by the
+integral flow equations. Their $C^1$ errors accumulate to $O_b(h)$:
+the first derivatives of each step have norm at most $1+C_bh$ and
+its second derivatives have norm at most $C_bh$, so the chain rule
+and discrete Gronwall bound the position and derivative errors
+together. Inside a step both maps stay $O_b(h)$ from their starting
+map in $C^1$. The split histories therefore satisfy compression
+with $\lambda/2$ for sufficiently large $N$. The inverse endpoints
+converge uniformly. Their color discrepancy lies in the image under
+$X_1$ of a shrinking neighborhood of the initial boundary and its
+area tends to zero. For fixed $\eps$ the error in every disk fraction
+is at most that area divided by $\pi\eps^2$.
+
+Thus a bound for arbitrarily alternating single-component motions,
+linear in their total action and uniform in their number, would
+prove the unrestricted mixing conjecture. Estimate (2) retains
+a factor depending on $N$. The
+\href{one-shear-after-a-translation-coupling.pdf}{signed one-shear example}
+tests the prospect of eliminating it directly in (4) for the
+rigidly translated pairs in the Fourier formulation.
+\end{document}
