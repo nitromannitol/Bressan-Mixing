@@ -171,4 +171,130 @@ because all exterior labels are fixed. Thus the relevant centers
 lie in $B(o,6R_1)$. Substitution in (1) gives the claimed bound
 $C R_1^2$. The unresolved estimate for a general history concerns
 this integrated quantity, with no uniform bound on $H$.
+
+\section*{The later pairwise proposal and the largest separation}
+In \S27 Carbon assigns exposure separately to each particle pair
+before averaging. For this version the whole space-time integral
+has a simple geometric interpretation. The following calculation
+works at any compression and for every choice of the initial radii.
+
+Fix eligible labels $u,v\in B_\xi$, write $D_t=d(X_tu,X_tv)$ and
+$D_*=\max_{0\le t\le1}D_t$. For the shell $[R/2,R]$ let $b_q$
+be the worker's cumulative pair exposure. Its two relevant properties
+are that exposure is accrued only while $D_t\in[R/2,R]$, and that
+crossing from $R/2$ to $R$ incurs exposure at least one. For
+completeness, both follow on putting
+\[
+ b_q(t)=\frac4\pi\int_0^t{\bf1}_{\{R/2\le D_s\le R\}}
+   [T_Rg_s(X_su)+T_Rg_s(X_sv)]\dd s,\quad
+ T_Rg(x)=\frac1R\int_{d(w,x)<R}\frac{g(w)}{d(w,x)}\dd w .
+\]
+If $d(x,y)\le R$, integrate the segments from each endpoint to a
+uniform point in $B((x+y)/2,R/2)$ in a shortest lift. This disk
+is contained in both endpoint $R$-disks. In polar coordinates about
+an endpoint the integral of $\rho\dd\rho$ beyond radial distance
+$s$ is at most $R^2/2$. Dividing by the midpoint disk's area gives
+\[
+       |b(t,x)-b(t,y)|
+       \le (2/\pi) R[T_Rg_t(x)+T_Rg_t(y)].
+\]
+Since $|\dot D_t|\le |b(t,X_tu)-b(t,X_tv)|$ almost everywhere, any
+crossing of width $R/2$ incurs the asserted exposure.
+
+Let $\Phi_p(B)=\int_0^B e^{-z}z^{p-1}\dd z/(p-1)!$ for any
+fixed integer $p\ge1$. Set
+$N=\#\{3\le q\le j(\xi)-3:2^{-q}\le D_*\}$. Then pointwise,
+\begin{equation}
+ \Phi_p(1)\,N\ \le\
+     \sum_{q=3}^{j(\xi)-3}\Phi_p(b_q(1))
+                     \ \le\ N+2.                                  \tag{4}
+\end{equation}
+Indeed $D_0\le2r<R/2$ for all eligible shells. Every shell counted
+by $N$ has been fully crossed at some time, whether the particles
+later return or not. A shell with $R>2D_*$ has zero exposure. At
+most two dyadic radii meet the remaining fringe, and $\Phi_p\le1$.
+Furthermore
+\[
+     \big|N-\log_2(1+D_*/r)\big|\le C
+\]
+with an absolute $C$, by counting powers of two between $8r$ and
+$\min(1/8,D_*)$ and using the fixed torus diameter. This includes
+the case of an empty shell range.
+
+Average (4) over $\xi$ and the two independent uniform labels in
+$B_\xi$. By the chain rule
+$\Phi_p(b_q(1))=\int_0^1\Phi_p'(b_q(t))\dot b_q(t)\dd t$.
+Fubini and symmetry in the endpoints give exactly Carbon's
+$\int g_t\sum_qW^{(p)}_{t,q}$ in \S27.1. It follows that,
+up to fixed multiplicative and additive constants, its uniform
+boundedness is equivalent to that of
+\begin{equation}
+   \int_{\T}\av_{B_\xi}\av_{B_\xi}
+         \log(1+\max_t d(X_tu,X_tv)/r)\dd u\dd v\dd\xi .          \tag{5}
+\end{equation}
+In particular the existence of a uniform bound is the same for
+every fixed $p$. Raising the order suppresses individual grazings,
+but each pair has at most two grazed shells beyond its fully crossed
+ones. The remaining problem is to control the largest separation
+in (5) for arbitrarily time-dependent flows with small total action.
+
+The construction for (2) also rules out a fixed-time estimate for
+these pairwise weights at every fixed $p$. On $U_i\times V_i$,
+$D_t$ grew from below $R_i/4$ to above $2R_i/3$ before the pulse.
+The crossing estimate just proved gives $b_{q_i}(t)\ge1/3$, while
+$b_{q_i}(t)\le C H$ by the supremum gradient bound. On this compact
+interval $\Phi_p'$ has a strictly positive minimum. The kernel with
+cutoff $R_i$ still contains $X_t U_i$ as seen from the pulse.
+The same calculation gives (2) with a constant depending on $p$.
+
+\paragraph{Turning excursions at different times into an original matching.}
+There is a quantitative test even if the time of largest separation
+depends on the pair. Let $\mu$ be any measure on initial pairs with
+both marginals at most area and all initial gaps at most $h<1/64$.
+Assume a set of pairs of mass $m>0$ reaches separation $d>0$ at
+some time in a smooth history of action $A$ and compression
+$[\lambda,\lambda^{-1}]$. One can construct, from the prescribed
+half-band, a history of action at most $A$, compression
+$[\lambda^2,\lambda^{-2}]$, and an opposite-color matching at gaps
+at most $h$ of mass at least
+\begin{equation}
+      c_\lambda\, d m\,\min\{1,\,m d^2/A^2\}.                    \tag{6}
+\end{equation}
+At $A=0$ the minimum is understood as one.
+
+Subtract the spatial mean velocity in a translating frame, preserving
+all separations. On a time interval $I$ of action $a_I$, the
+$L^2(\mu)$ norm of the sum of the two individual travel distances
+is at most $C_\lambda a_I$. Indeed each transported marginal
+is bounded by $\lambda^{-1}$ times area, and the planar
+Sobolev--Poincar\'e inequality bounds $\|b(t)\|_2$ by $C\|Db(t)\|_1$
+in the moving frame. Apply the triangle inequality in $L^2(\mu)$
+under the time integral. Divide the history into $K$ intervals of
+equal action. Pairs that reach $d$ and stay below $d/2$ at every
+division time must travel at least $d/2$ during one interval. Their
+mass is bounded by $C_\lambda A^2/(Kd^2)$ by summing the square
+estimates. Take $K=\max(1,\lceil 2 C_\lambda A^2/(md^2)\rceil)$.
+At least $m/2$ is seen at the division times, so at one of those
+times mass at least $m/[2(K+1)]$ has separation at least $d/2$.
+The zero-action case follows directly by translation invariance.
+
+For at least half of that mass a common coordinate has circular
+separation at least $d/(2\sqrt2)$. Use a quarter-turn of the whole
+coordinate system if needed. A random vertical offset of the
+half-band then puts the first point in blue and the second in white
+with probability equal to their circular height separation.
+Choose an offset attaining the average, and reverse the path from
+that division time. Conjugating by a coordinate rotation and
+prepending a free translation implements the original horizontal
+half-band exactly. The tracked pair measure at the new endpoint
+is a restriction of the original $\mu$, up to a rigid motion,
+so its marginals are bounded by area and its gaps are at most $h$.
+Relative Jacobians are ratios of original ones. This proves (6).
+
+In particular, along any proposed sequence for which (6) times
+$\log(1/h)/(1+A)$ tends to infinity at fixed $\lambda$, the
+\href{amplifying-short-matchings.pdf}{short-matching construction}
+gives actual every-disk counterexamples. Formula (6) quantifies the
+loss from observing all pairs at a common time. The general bound
+on (5) still requires information about the histories.
 \end{document}
