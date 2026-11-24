@@ -616,3 +616,9 @@ The right side increases in $D$ in the stated range. The program computes $D$ fr
 | 128 | 0.020310 | 7.934485 | 1.240 |
 
 The verified construction converts a sufficiently efficient partial mixer into a full counterexample. The available candidates do not exhibit this divergence. A general upper bound for the partial-mixing ratio, or an admissible sequence on which it diverges, remains missing.
+
+## 24 November 2026 — Testing the low-strain extension in Carbon's latest proof attempt
+
+Carbon proposed extending the endpoint displacement from all labels whose accumulated strain stays below a fixed threshold. A uniform variation bound on these extensions would advance its unrestricted proof. I tested the first level on smooth incompressible flows of arbitrarily small prescribed action. On a square of side $2a$, four shears realize two branches that each map a full crossing of the square to another full crossing. After $j$ cycles the endpoint displacement has spatial variation at least $4a^2(2^j-1)$, while its action is $Cja$. Taking $a$ proportional to $1/j$ makes this variation unbounded at any fixed action budget.
+
+Each of these finite protocols can be approximated uniformly by smooth shears whose speeds are constant on most horizontal or vertical strips. Their total variations do not increase. A given particle keeps its transverse coordinate during each pulse. Consequently the accumulated strain is exactly zero except on a set of labels of arbitrarily small area. An extension required to agree on all the zero-strain labels would converge after clipping to the original displacement. Lower semicontinuity transfers the unbounded variation to the proposed extensions. This rules out the additional extension estimate, even at its first level. It leaves open the use of other exceptional sets and the original conjecture. [Construction and proof](../carbon-high/strain-extension-audit.md)
