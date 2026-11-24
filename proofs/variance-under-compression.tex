@@ -293,6 +293,44 @@ argument is conditional. The oscillatory compression construction
 above violates its hypothesis for every fixed compression bound
 allowing a nontrivial change of area.
 
+\paragraph{Uniformly bounded corrections to the disk and heat energies.}
+The periodic compression example also gives the same logarithmic
+coefficient for the Gaussian version used in Carbon's
+\href{../advisor/carbon-high/phase-four-checkpoint.md}{\S16.4}.
+Replace \((\pi r^2)^{-1}\one_{\{|h|<r\}}\) by
+\(K_r(h)=(\pi r^2)^{-1}\exp(-|h|^2/r^2)\) and unfold the
+lag integral over \(\mathbb R^2\).
+For each lag \(h\), points whose segment crosses one of the
+fixed slab boundaries have area at most \(C\min(1,|h_1|)\).
+They account for all errors from extending the slab profiles
+periodically and extending the pure colors beyond their
+intervals. Integration against \(K_r\) bounds the error by
+\(Cr\). The first-coordinate Gaussian marginal is
+\(k_r(s)=(\sqrt\pi r)^{-1}e^{-s^2/r^2}\).
+A bounded \(1/M\)-periodic function with zero mean has a
+periodic primitive of supremum norm at most \(C/M\) times
+the supremum norm of the function. Integration by parts
+against \(k_r\), with \(\|k_r'\|_1\le C/r\), gives the
+same coarse-profile error \(C/(Mr)\). Hence the coefficient
+is \(|I|(\bar p_1\bar q_1-p(1-p))>0\) for both choices of
+kernel. All errors integrate to \(O(1)\) when
+\(M\ge \varepsilon^{-1}\).
+
+For either kernel let \(R_\varepsilon\) be any correction with
+\(|R_\varepsilon|\le C_2\) on the admitted states, with \(C_2\)
+independent of \(\varepsilon\). The correction changes the
+increment on the compression interval by at most \(2C_2\),
+even if it also depends on the incoming history. The corrected
+increment is therefore at least
+\(c_\alpha\log(1/\varepsilon)-C_\alpha-2C_2\).
+The action of the interval is \(2\alpha/\pi\) and satisfies
+any prescribed positive budget by choosing \(\alpha\) first.
+This precludes a uniform upper bound on every such interval,
+including intervals along smooth histories from the half-band.
+The estimate uses only the size of the correction and applies
+without any assumption about its dependence on frequency.
+The preparation cost is outside the tested interval.
+
 \paragraph{Linear changes of coordinates.}
 For \(A\in GL^+(2,\mathbb R)\),
 \((2\pi)^{-1}\int_{S^1}\det A\,|A\omega|^{-2}\,d\omega=1\),
