@@ -27,7 +27,7 @@ reachability. The local rectangle exchanges below give the
 preparation, leaving the original band outside the strips.
 
 \paragraph{Claim.}
-For arbitrarily small \(\varepsilon\), smooth incompressible
+For every sufficiently small \(\varepsilon\), smooth incompressible
 motions of action at most a numerical constant take the
 original half-band to a color \(f\) with the following property.
 A smooth subsequent horizontal shear \(b\), with
@@ -41,8 +41,8 @@ The energy stays uniformly bounded throughout this shear.
 The constants may depend on the fixed cutoff.
 
 \paragraph{Ideal coloring and preparation.}
-Take \(\varepsilon=2^{-N}\) and fix large integers \(k_0,L\)
-independent of \(N\). For \(k_0\le k\le N-L\) put \(h=2^{-k}\).
+Fix large integers \(k_0,L\) independent of \(\varepsilon\).
+Take \(h=2^{-k}\) with \(k\ge k_0\) and \(h\ge2^L\varepsilon\).
 On the upper strip \(h/2<y<h\) set the blue fraction at \(x\)
 to \(\mathbf1_{\{\cos(2\pi x/(8h))>0\}}\). On the lower strip
 \(-h<y<-h/2\) use \(\mathbf1_{\{-\sin(2\pi x/(8h))>0\}}\).
@@ -50,7 +50,7 @@ Outside all the strips use the original half-band color
 \(\mathbf1_{\{0<y<1/2\}}\).
 Denote this ideal coloring by \(g\).
 
-Process the stages from \(k_0\) to \(N-L\). At scale \(h\) tile
+Process the stages in order of decreasing side length. At scale \(h\) tile
 \(\{|y|<h\}\) by rectangles of width \(8h\) and height \(2h\).
 Divide each rectangle into four columns of width \(2h\) and
 four rows of height \(h/2\). Initially each rectangle has its
@@ -74,7 +74,7 @@ the error in area at each stage on the ideal input. Area
 preservation propagates earlier errors without growth and the
 stage errors add. Thus the ideal coloring \(g\) can be reached
 to any positive area tolerance at cost at most
-\(C\sum_{k\ge k_0}2^{-k}\), uniformly in \(N\). The velocities
+\(C\sum_{k\ge k_0}2^{-k}\), uniformly in \(\varepsilon\). The velocities
 can be smoothly scheduled in one time interval, supported away
 from its endpoints.
 
@@ -172,6 +172,81 @@ The \(L^1\) approximation error stays constant in the same
 shear and changes the energy by at most
 \(4\|K_\varepsilon\|_1\) times that error. This proves the
 uniform energy statement for the prepared color too.
+
+
+\paragraph{Comparison with the integrated disk variance.}
+Let \(Q_\varepsilon\) be the
+\href{disk-variance-shear-obstruction.pdf}{disk-averaged energy}
+with radii \(4\varepsilon\) to \(1/4\) and normalizing factor
+\(1/(2\pi r^2)\) at radius \(r\). For \(\varepsilon<1/16\), its
+integrated kernel, with the factor \(1/(4\pi)\) removed, is
+\[
+ J_\varepsilon(z)=
+    \big(\max(|z|,4\varepsilon)^{-2}-16\big)_+ .
+\]
+Put \(D_\varepsilon=K_\varepsilon-J_\varepsilon\). This continuous
+kernel has uniformly bounded \(L^1\) norm and
+\(\int_{\T}d(z,0)|\nabla D_\varepsilon(z)|\,dz\le C\).
+To see this, for \(|z|\le4\varepsilon\) use bounds
+\(C\varepsilon^{-2}\) for the kernel and \(C\varepsilon^{-3}\)
+for its gradient. For \(4\varepsilon<|z|<1/4\) the kernel is
+\((|z|+\varepsilon)^{-2}-|z|^{-2}+16\). The nonconstant
+part and its derivative are bounded by \(C\varepsilon |z|^{-3}\)
+and \(C\varepsilon |z|^{-4}\), respectively. The remainder
+at \(|z|\ge1/4\) has fixed-scale bounds. Integrate in polar
+coordinates. Continuity at the cutoffs rules out singular
+terms in the first derivative.
+
+For any bounded transported \(f_t\) and smooth flow, the
+difference \({\cal F}_\varepsilon(f_t)-4\pi Q_\varepsilon(f_t)\)
+is the quadratic difference energy with kernel \(D_\varepsilon\).
+Differentiation in particle labels gives a velocity-difference
+term with \(\nabla D_\varepsilon\) and two divergence terms with
+\(D_\varepsilon\), as in the disk-to-Gaussian comparison.
+For the first term use
+\(\|b_t(\cdot+z)-b_t\|_1\le d(z,0)\|Db_t\|_1\).
+The two uniform kernel bounds give
+\[
+ \left|\frac{d}{dt}
+       \big({\cal F}_\varepsilon(f_t)-4\pi Q_\varepsilon(f_t)\big)
+ \right| \le C\|f_0\|_\infty^2\|Db_t\|_1 .
+\]
+The identity holds also at a fixed time by mollification of the
+kernel or by differentiation away from its seams. The bound on
+the energies themselves gives a second estimate on the
+difference of their increments with the action replaced by one.
+Thus the disk and regularized kernels give equivalent
+unit-action increment questions, including under bounded
+compression. In particular the example above also has
+a logarithmically large instantaneous derivative for
+\(Q_\varepsilon\).
+
+\paragraph{A finite interval after the same bounded preparation.}
+Let \(A=2\tau>0\) be the prescribed action of the test shear.
+Keep the levels with \(h\ge\max(2^L\varepsilon,2\tau)\).
+In the same-scale correlation integral at time \(t\), the
+upper wave has moved by \(t\), so \(C_h(s)\) is replaced by
+\(C_h(s-t)\). The differentiated kernel is odd in \(s\).
+The fundamental therefore keeps the factor
+\(\cos(2\pi t/(8h))\ge\cos(\pi/8)\) for \(0\le t\le\tau\).
+The tail and kernel errors are bounded as before,
+uniformly in this interval. Each selected level thus
+contributes a fixed positive amount to the derivative
+on the whole interval. For sufficiently small
+\(\max(A,\varepsilon)\), the number of retained levels is at
+least \(c\log(1/\max(A,\varepsilon))\). The same preparation
+argument and uniform continuity in area apply, with a
+tolerance allowed to depend on \(A,\varepsilon\). Integrating and
+using the comparison of increments gives
+\[
+ Q_\varepsilon(f_\tau)-Q_\varepsilon(f_0)
+   \ \ge\ c A\log(1/\max(A,\varepsilon)).
+\]
+The pre-shear portion can have uniformly bounded action for
+all these parameters. The lower bound still tends to zero
+when \(A\) tends to zero. The question of a uniform bound on
+the total gain of a general flow over one unit of action
+remains.
 
 \medskip
 \noindent
