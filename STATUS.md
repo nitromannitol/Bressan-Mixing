@@ -1,6 +1,8 @@
 # Bressan mixing research status
 
-**24 November 2026.** The independent Neon XHigh and Carbon High workers are active in separate local tmux workspaces. They started from the same conjecture statement. The orchestrator checks their written arguments and publishes verified results on this branch. The unrestricted finite-time lower bound remains open. [Current research log](advisor/orchestrator/progress.md) · [Neon checkpoint](advisor/neon-xhigh/first-checkpoint.md) · [Carbon checkpoint](advisor/carbon-high/compression-checkpoint.md)
+**24 November 2026.** The independent Neon XHigh and Carbon High workers are active in separate local tmux workspaces. They started from the same conjecture statement. The orchestrator checks their written arguments and publishes verified results on this branch. The unrestricted finite-time lower bound remains open. [Current research log](advisor/orchestrator/progress.md)
+
+Neon’s attempt at the full proof needs a bound on particle separation at fixed action. A smooth shear shows why the stronger norm in its present proof cannot be charged to that action. Carbon independently reaches the same missing estimate by counting changes of distance scale. Its numerical search generated 180 velocity protocols. At every resolution a disk in the prescribed half-band remains entirely blue for each one. [Audit of Neon’s argument](advisor/orchestrator/progress.md#24-november-2026--audit-of-neons-attempt-at-the-full-conjecture) · [Direct check of Carbon’s fields](advisor/orchestrator/progress.md#24-november-2026--testing-carbons-numerical-fields-on-the-prescribed-half-band)
 
 The entries below describe the archived Suna and Mac run through 23 November 2026.
 
