@@ -127,6 +127,54 @@ estimate. Summing it over slices charges the full action.
 This argument does not supply a vanishing relative-scale
 modulus at unit action or a numerical mixing rate.
 
+\paragraph{What the unit-action modulus would imply.}
+Neon's proposed improvement would give a function
+\(\Lambda(\eta)\ge 2\) such that \(W(F;R/\Lambda(\eta),R)\le\eta\)
+for all unit-action endpoints and all \(R\le1/4\).
+Here is the scale inequality from iterating that premise.
+
+For a binary color \(g\) the variance has the representation
+\[
+ V_{r^2}(g)=\frac12\iint p_{2r^2}(x-y)|g(x)-g(y)|^2\,dx\,dy .
+\]
+The kernel on a disk of radius \(r\le1/4\) is at least
+\(e^{-1/8}/(8\pi r^2)\). For any color satisfying the disk
+condition at \(r=\varepsilon\), the opposite-color area in
+every such disk is at least \(\kappa\pi\varepsilon^2\).
+Thus its variance at that scale is at least
+\(a_\kappa=\kappa e^{-1/8}/16\).
+For the initial horizontal half-band, the integral over \(x\)
+of \(|g(x+h)-g(x)|^2\) is at most \(2|h_2|\) for any lift
+of \(h\). Unfolding the heat kernel gives \(V_{R^2}(g)\le C R\).
+Fix \(R_\kappa\le1/4\) with \(C R_\kappa\le a_\kappa/4\).
+
+Split a flow of action \(A\) into \(n=\max(1,\lceil A\rceil)\)
+slices, each of action at most one. Reversal of a slice has
+the same action and is incompressible. For the forward colors
+\(g_j\), apply the variance inequality to the inverse map of
+each slice, with the input at radius \(r_j\) and the preceding
+color at radius \(r_{j-1}\). Let \(\eta=a_\kappa/(8n)\),
+\(Q=\Lambda(\eta)\), and \(r_j=\varepsilon Q^{n-j}\).
+If \(r_0\le R_\kappa\), all the proposed modulus estimates
+apply and give
+\[
+ V_{\varepsilon^2}(g_n)\le V_{r_0^2}(g_0)+2n\eta
+ \le a_\kappa/2,
+\]
+a contradiction. The conditional necessary inequality is
+therefore
+\[
+ \log(R_\kappa/\varepsilon)
+ < n\log\Lambda\bigl(a_\kappa/(8n)\bigr).
+\]
+An unspecified vanishing modulus gives an implicit divergent
+lower bound through this inequality. A polynomial upper bound
+\(\Lambda(\eta)\le C\eta^{-p}\) would give an action lower bound
+of order \(\log(1/\varepsilon)/\log\log(1/\varepsilon)\).
+The additive variance iteration uses a smaller error per slice
+as \(n\) grows. The vanishing modulus alone leaves the original
+logarithmic bound open.
+
 \paragraph{Test of enlarging both balls.}
 Consider enlarging the averaging radius to \(10LR\) and the
 exit radius to \(9LR\), while still starting the labels in

@@ -1,0 +1,350 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=0.9in,vmargin=0.8in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={An autonomous mixer of logarithm-squared cost},pdfauthor={Bressan Mixing Project}}
+\newcommand{\T}{\mathbb T^2}
+\begin{document}
+\begin{center}
+{\Large\bfseries An autonomous mixer of logarithm-squared cost}\\[2pt]
+Bressan Mixing Project\\
+24 November 2026
+\end{center}
+
+This is a verification of Neon XHigh's construction in
+\href{../advisor/neon-xhigh/autonomous-mixer-checkpoint.md}{Theorem I}.
+The disk estimate below keeps a single area bound for the
+exceptional streamlines, including those that reach a final square.
+
+\paragraph{Proposition.}
+Fix \(0<\kappa<1/2\). For every sufficiently small \(\varepsilon>0\)
+there is a smooth periodic stream function \(\psi\) on \(\T\) such that
+\(b=(-\psi_y,\psi_x)\) has
+\[
+ \int_{\T}|Db|\le C_\kappa \log^2(1/\varepsilon).
+\]
+For its time-one map \(X_1\) and the band \(E_0=\{0<y<1/2\}\),
+each radius-\(\varepsilon\) disk has both color fractions at least
+\(\kappa\) after transport.
+
+\paragraph{One square.}
+Fix a smooth nondecreasing step \(\chi\) on the real line, equal to
+zero on \((-\infty,0]\), equal to one on \([1,\infty)\), and with
+\(\chi(t)+\chi(1-t)=1\).
+For \(0<\eta\le1/16\) and \(0<\delta\le\eta/10\), put
+\[
+ u_L=3\delta,\quad u_A=1-2\eta+3\delta,\quad
+ u_2=u_A+\delta,\quad u_3=1-2\delta,\quad u_B=1-\delta.
+\]
+Define \(h_0(0)=0\). Its derivative is successively \(1,m,H,1\),
+with transitions on \([\delta/4,\delta]\), \([u_A,u_2]\), and
+\([u_3,u_B]\). On each transition interpolate between the adjoining
+slopes by the rescaled \(\chi\). Choose
+\[
+ m=\frac{1/2-5\delta/8}{1-2\eta+19\delta/8},
+ \qquad H=\frac{1/2-(3+m)\delta/2}{2\eta-5\delta}.
+\]
+Since the average of the step on its transition is \(1/2\),
+integration gives \(h_0(u_L)=(5+19m)\delta/8\),
+\(h_0(u_A)=1/2\), and \(h_0(u_B)=u_B\). In particular \(h_0=u\)
+near both ends, \(1/2<m<4/7\), \(1/(4\eta)\le H\le1/(3\eta)\),
+and \(h_0(u_L)<2\delta\).
+The normalized flux interval \([h_0(u_2),h_0(u_3)]\) of the
+fast plateau contains \([1/2+\delta/\eta,1-\delta/\eta]\).
+Indeed the omitted lengths on the two ends of the upper
+half of the flux interval are
+\(\delta(m+H)/2\) and \(\delta+\delta(1+H)/2\), both below
+\(\delta/\eta\).
+
+Let \(h_1(u)=1-h_0(1-u)\).
+For each \(\rho\in(0,1/16]\), take a smooth vertical cutoff
+\(\beta_\rho\in[0,1]\), equal to one on \([\rho,1-\rho]\)
+and zero near the ends, with monotone rescaled step
+transitions of length comparable to \(\rho\).
+The cell functions are
+\[
+ \Phi_q(u,v)=u+\beta_\eta(v)(h_q(u)-u), \qquad q=0,1.
+\]
+They equal \(u\) near the whole boundary and have
+\(\partial_u\Phi_q\ge m\). In the central vertical range
+\([\eta,1-\eta]\), the lower row function \(\Phi_0\) is linear
+of slope \(m\) on \([u_L,u_A]\), and the upper row function
+\(\Phi_1\) has its reflected interval of slope \(m\).
+Both interiors are squares of side \(1-2\eta\).
+The four derivatives in \(D^2\Phi_q\) have total \(L^1\)
+norm \(O(1/\eta)\). In fact \(\|h_q''\|_1=2(H-m)\),
+\(\|h_q'-1\|_1\le2\), \(\|h_q-u\|_\infty\le1\), and
+\(\|\beta_\eta'\|_1=2,\ \|\beta_\eta''\|_1\le C/\eta\).
+
+\paragraph{Hierarchy and area of exceptions.}
+Start with a square of side \(a_0\) carrying linear stream function
+\(s_L+V_0(x-x_L)\), where \(V_0>0\).
+At stage \(j\), split each square of side \(a_{j-1}\) and speed
+\(V_{j-1}\) into four equal squares of side \(a_{j-1}/2\).
+In column \(p\in\{0,1\}\) and row \(q\in\{0,1\}\) replace its
+stream function by \(s_L+(V_{j-1}a_{j-1}/2)(p+\Phi_q(u,v))\).
+The linear inner squares have
+\[
+ a_j=\tfrac{1-2\eta}{2}a_{j-1},\qquad
+ V_j=m V_{j-1},\qquad
+ \Delta_j=V_j a_j\le\tfrac14\Delta_{j-1}.
+\]
+The last inequality uses \(m(1-2\eta)=1/2-h_0(u_L)\).
+The new cost at each stage is at most
+\(C4^j\Delta_{j-1}/(2\eta)\le C\Delta_0/\eta\).
+All insertions occur on regions where the preceding
+stream function was linear. Their collars give smooth gluing.
+
+Stack two copies at heights that differ by \(1/2\) in a
+vertical column. A label \(s=\psi\) crosses each horizontal
+section once during a half-circuit because \(b_2=\psi_x>0\).
+In each parent column, use the normalized flux
+\(\xi\in[0,1]\) on its two cells.
+The child linear squares have disjoint flux intervals
+\([h_0(u_L),1/2]\) and \([1/2,1-h_0(u_L)]\).
+This gives disjoint interiors of the flux intervals at each
+generation, by induction. Flag the flux within \(\delta/\eta\)
+of \(0,1/2,1\) at each subdivision. The union of the flagged
+flux at generation \(j\) has length at most
+\(4(\delta/\eta)4^{j-1}\Delta_{j-1}\).
+Every unflagged flux crosses exactly one final square per
+half-circuit. At each stage it crosses one row that contains its
+child square and one bypass row, whose core lies in the fast
+plateau of slope \(H\). Since \(a_j/V_j\le a_0/V_0\), it
+spends time at most \(C K\eta a_0/V_0\) outside the final
+square over the \(K\) stages. Indeed the vertical transition
+strips have total height at most \(2\eta a_{j-1}\)
+and speed at least \(V_{j-1}/2\). The fast bypass has height
+at most \(a_{j-1}/2\) and speed at least \(V_{j-1}/(4\eta)\).
+For all flux, including flagged flux, the time outside the
+selected child per stage is at most \(C a_{j-1}/V_{j-1}\)
+from the lower speed bound alone. A label that misses both
+children finishes the half-circuit at the same stage.
+
+We will take \(a_0=1/2-2d\) and put the two initial squares
+at heights \(d\) and \(1/2+d\), leaving gaps of total height
+\(2d\) per half-circuit. In the gaps \(b_2=V_0\).
+The final square speed will be between \(V_K/2\) and \(2V_K\).
+Consequently the full period is at most \(C(K+1)/V_0\)
+on all streamlines in the column. At fixed \(y\) the area
+element is \(ds\,dy/b_2\). Integrating over \(y\) gives
+the period as the area density in \(s\).
+It follows that the area of all flagged streamlines is at most
+\(C K(K+1)\delta/\eta\). The union of the spatial
+\(h_q'\)-transition strips in the stage cells has area at
+most \(C K\delta\), since the sum of the areas of the cells
+in each stage is at most \(a_0^2\) in each copy.
+
+\paragraph{Transit times and the terminal color.}
+Put \(\gamma=1/2-\kappa\). Choose an integer \(M\) large
+enough in terms of \(\gamma\), a small \(\sigma>0\) in
+terms of \(\gamma/M\), and an integer \(N\) large enough
+in terms of \(1/\sigma\). All three are fixed as
+\(\varepsilon\to0\). Write
+\[
+ \bar N=N+\frac{M-1}{2M},\qquad
+ \alpha_r=\frac{N+r/M}{\bar N}, \qquad 0\le r<M.
+\]
+In each final square insert the cell function
+\(\Phi(u,v)=u+\beta_\sigma(v)(h(u)-u)\).
+Here \(h(0)=0\) and \(h'=1+\sum_r(\alpha_r-1)B_r\),
+with equal-integral smooth bumps \(B_r\) supported inside
+\((r/M,(r+1)/M)\), equal to one on
+\([r/M+\sigma,(r+1)/M-\sigma]\). The bumps are translates.
+Then \(h(1)=1\) and the cell equals \(u\) near the
+boundary. Its speed stays in \(V_K[1-C/N,1+C/N]\),
+and its total cost summed over the final squares is at most
+\(C_\kappa 4^K\Delta_K\le C_\kappa\Delta_0\).
+For a flux with normalized value
+\(\xi\in[r/M+2\sigma,(r+1)/M-2\sigma]\),
+the identity \(\Phi(u,v)=\xi\) and
+\(\|h-u\|_\infty\le C/N<\sigma\) keep it on the spatial
+plateau of \(B_r\) at every height. Its speed there is
+\(V_K(1+\beta_\sigma(v)(\alpha_r-1))\).
+
+Choose \(V_0\) to give \(a_K/V_K=1/(2\bar N)\).
+Then \(V_0=2\bar N a_0((1-2\eta)/(2m))^K\) is
+comparable to \(N\) provided \(K\eta\) is small.
+For the lower comparison, use
+\((1-2\eta)/(2m)\ge(1-2\eta)^2\), which follows
+from the displayed formula for \(m\).
+At vertical fraction \(v\) of a final square, the time
+to traverse the portion up to \(v\) is
+\[
+ \frac{v}{2(N+r/M)}+O(\sigma/N^2)
+\]
+uniformly in \(v\), since only vertical intervals of
+total fraction \(2\sigma\) have a speed different from
+\(V_K\alpha_r\), and their relative difference is \(O(1/N)\).
+Define \(v\) along the whole bundle in the half-circuit
+by clamping the normalized vertical coordinate to \([0,1]\).
+For unflagged flux in the given core, let \(H_s\) be its
+half-period and let \(\tau\) be its elapsed time from the
+bottom of the half-circuit. With
+\(e=C((K\eta+d)/N+\sigma/N^2)\) we have
+\[
+ \left|H_s-\frac1{2(N+r/M)}\right|\le e,\qquad
+ \left|\tau-\frac{v}{2(N+r/M)}\right|\le e.
+\]
+This follows by adding the nonfinal transit bound and the
+vertical gap time \(2d/V_0\). On the lower half the blue
+condition is \((\tau-1)/(2H_s)\in(0,1/2)\) modulo one.
+In the upper half the phase has the additional \(1/2\).
+For time \(-1\) transport the numerator is instead \(\tau+1\).
+In either case the phase differs, in circular distance,
+from \(v/2\mp r/M\) (plus the half-circuit shift) by
+at most \(C(N(K\eta+d)+\sigma)\).
+Choose the parameters so this is less than \(1/(4M)\).
+
+At each fixed \(v\), for either half and either sign,
+at least \(M/2-2\) of the equally spaced ideal phases
+are more than \(1/(4M)\) from both endpoints of the
+blue half interval and lie inside it. The same lower
+count holds for the other color. Thus the corresponding
+normalized core flux intervals have combined length at
+least \(1/2-2/M-4M\sigma\) for each color, where the
+certification can fail on the previously flagged flux.
+Choose \(M\) large, \(\sigma\) small, and then \(N\) large
+so that this length is at least \(1/2-\gamma/8\), and
+converting to length on horizontal slices of a final
+square loses at most \(\gamma/8\), using the speed range
+\(V_K[1-C/N,1+C/N]\).
+On a full square the resulting area bound for each color is
+\((1/2-\gamma/4)\) times its area minus the flagged area
+inside the square. The count holds on every horizontal slice
+of that square because \(v\) is constant there. On a full
+horizontal section of a final flux bundle where \(b_2\) is
+constant, the same lower fraction holds directly in length,
+again subtracting the flagged points.
+
+\paragraph{Periodic embedding.}
+Choose an even, periodic function \(\Psi_0(x)\) with
+\(\Psi'_0=V_0\) on \([d,1/2-d]\),
+\(\Psi'_0=-V_0\) on \([1/2+d,1-d]\), and smooth
+monotone transitions on the two intervening strips.
+For example, interpolate its derivative with the symmetric
+step and integrate, using that the derivative is odd and
+has integral zero. Then \(\|\Psi''_0\|_1=4V_0\).
+Place the two constructed squares in the left column
+\([d,1/2-d]\) over the heights \([d,1/2-d]\) and
+\([1/2+d,1-d]\). Extend their stream function perturbations
+to the right column by the reflection \(x\mapsto1-x\).
+The collars make \(\psi\) smooth and periodic, and consequently
+\(b\) is divergence-free and has mean zero. Each regular
+column is invariant since its side boundaries are
+streamlines. Under reflection the right column is the
+time reversal of the left, so the two phase counts apply
+on the respective columns. The two lateral strips outside
+the columns have total area \(4d\).
+
+\paragraph{Counting whole bundles in every disk.}
+Write \(K=K_0+L\), where \(K_0\) will set the size of
+an intermediate square and \(L\) is the number of
+further subdivisions. Let \(\mathcal U\) be the union of
+the depth \(K_0\) linear squares before further insertions,
+including both columns and both vertical copies.
+For a radius-\(\varepsilon\) disk \(D\), the squares
+meeting its boundary have combined area at most
+\(C\varepsilon a_{K_0}\) when \(a_{K_0}\ll\varepsilon\),
+by containment in the boundary neighborhood of width
+\(\sqrt 2 a_{K_0}\). In every full depth \(K_0\) square,
+the depth \(K\) squares cover fraction
+\((1-2\eta)^{2L}\ge1-4\eta L\).
+Apply the full final square color count on these descendants.
+The area in \(D\cap\mathcal U\) left out is at most
+\(C\varepsilon a_{K_0}+4\eta L |D|\).
+
+For \(D\setminus\mathcal U\), slice at almost every height \(y\),
+restrict to the two regular columns, and delete the
+spatial transition strips of stages \(1,\ldots,K_0\).
+The resulting section is a finite union of intervals.
+Each final flux interval corresponds to a horizontal
+bundle interval of width at most \(2a_K\), since
+\(|b_2|\ge V_K/2\) in the regular columns.
+A boundary of \(\mathcal U\) in the slice coincides with
+a flux boundary of a depth \(K_0\) square. Each final
+flux interval lies wholly on one side of that boundary
+and inside a single regular column.
+At stage \(j\) the disjoint cells in a horizontal
+slice have width \(a_{j-1}/2\). The disk chord has
+total length at most \(2\varepsilon\) and has a bounded
+number of pieces in the column coordinates, even if it
+crosses a seam. It therefore meets at most
+\(C(\varepsilon/a_{j-1}+1)\) cells at stage \(j\).
+There are at most three spatial transition strips per
+cell. The disk and transition endpoints can cut at most
+\(C(\varepsilon/a_{K_0}+K_0+1)\) final flux intervals in
+the slice, using \(a_j\le a_{j-1}/2\) to sum the counts.
+Discard these incomplete intervals. Their combined
+width in the slice is at most
+\(C a_K(\varepsilon/a_{K_0}+K_0+1)\).
+
+On each remaining full bundle in this slice, \(b_2\)
+is constant. Outside \(\mathcal U\) only insertions
+through depth \(K_0\) affect the stream function. On the retained intervals
+\(\partial_x b_2=\partial_{xx}\psi=0\) since all the
+active \(h_q'\) are on constant pieces. The fixed-height
+value of the clamped coordinate \(v\) is common to
+the whole bundle. The horizontal color count applies
+to every full bundle, and the points in no bundle
+are flagged. Integrating in \(y\) on the disk loses at
+most \(C\varepsilon a_K(\varepsilon/a_{K_0}+K_0+1)\)
+area to the incomplete intervals.
+
+The flagged area can be subtracted once across the
+two disjoint parts of the disk. The total error in
+coverage, including the lateral strips, spatial
+transition strips, flagged area, and partial bundles
+and squares, is bounded by
+\[
+ C\left(d+K\delta+K(K+1)\delta/\eta+
+ \varepsilon a_{K_0}+\eta L\,|D|
+ +\varepsilon a_K(\varepsilon/a_{K_0}+K_0+1)\right).
+\]
+Every term involving a global exceptional area is
+bounded by its full torus area, uniformly over the center.
+
+\paragraph{Parameters and action.}
+First fix \(M,\sigma,N\) for the color count and take
+\(\sigma\) sufficiently small for the phase error.
+With \(C_*\) a sufficiently large numerical constant,
+use
+\[
+ K_0=\left\lceil\log_2\frac{C_*}{\gamma\varepsilon}\right\rceil,
+ \qquad
+ L=\left\lceil\log_2\frac{C_*(K_0+1)}{\gamma}\right\rceil,
+ \qquad K=K_0+L.
+\]
+Then \(a_{K_0}\le \gamma\varepsilon/(2C_*)\) and
+\(a_K\le 2^{-L}a_{K_0}\).
+Take \(\eta=\beta/K\) with \(\beta>0\) sufficiently
+small depending on \(\gamma,N,M\). Take
+\(d=c\gamma\varepsilon^2\) and
+\(\delta=c\gamma\eta\varepsilon^2/[K(K+1)]\) for
+a small numerical \(c>0\). For sufficiently small
+\(\varepsilon\), the phase error is less than
+\(1/(4M)\) and the coverage error is at most
+\((\gamma/2)|D|\). The lower bound for each color is
+then at least \((1/2-\gamma/4-\gamma/2)|D|\),
+which is greater than \(\kappa|D|\).
+
+The total Hessian cost of the column construction,
+its three copies, and the background is at most
+\(C_\kappa(1+K/\eta)\). Since \(\eta=\beta/K\) and
+\(K=O_\kappa(\log(1/\varepsilon))\), this proves
+the stated action bound.
+
+\paragraph{Scope.}
+The resulting family excludes a uniform lower bound
+\(c_\kappa\varepsilon^{-p}\) for any \(p>0\) on the
+action of all steady smooth mixers on the torus.
+The velocities depend on \(\varepsilon\).
+In the fixed-field result of
+\href{https://arxiv.org/abs/1910.03277}{Bonicatto and Marconi},
+the inverse-time lower bound has a constant depending on
+the field. For the zero-mean class the project's
+\href{steady-zero-mean.pdf}{logarithmic lower bound}
+and the upper bound here bracket the optimal cost between
+orders \(\log(1/\varepsilon)\) and \(\log^2(1/\varepsilon)\).
+\end{document}
