@@ -1,7 +1,7 @@
 \documentclass[11pt,letterpaper]{article}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,amsmath,amssymb,microtype}
-\usepackage[margin=.93in]{geometry}
+\usepackage[hmargin=.93in,vmargin=.84in]{geometry}
 \usepackage[hidelinks]{hyperref}
 \newcommand{\T}{\mathbb T}
 \newcommand{\dd}{\,d}
@@ -180,9 +180,70 @@ to any specified positive area error at cost $C(1+\log(1/h))$ using
 their perimeter $1/h$ and the
 \href{preparing-a-set-of-finite-perimeter.pdf}{finite-perimeter
 preparation theorem}. A conditional one-sheet shift on the two-sheet
-cover gives (2) up to arbitrarily small area error, with the same
-order of action. What remains is to bound the Fourier coefficient
-from above for unrestricted histories, or to reach a large coefficient
-at sublogarithmic action. The construction itself supplies neither
-conclusion.
+cover gives (2) up to arbitrarily small area error with the same
+order of action.
+
+\section*{4. Smooth flows attaining the inverse logarithm}
+
+Neon's localized box mixer and Carbon's final translation suggest
+testing the coefficient directly on a small square. For every fixed
+budget $B>0$ and all sufficiently large dyadic $n$, we construct a
+smooth incompressible flow of action at most $B$ with
+\[
+                      |I_n(Y)|\log(2n)\ge cB                  \tag{4}
+\]
+for an absolute $c>0$. Thus even an arbitrarily small fixed budget
+rules out a uniform $o(1/\log n)$ upper bound. The reverse flow gives
+an explicit short matching of the original colors.
+
+Let $s\le1/4$ be dyadic with $ns\ge2$, let $Q=[0,s)^2$, and put
+$R=[s/2,s)\times[0,s)$ and $R'=R+(0,1/2)$. Write $h=1/(2n)$.
+First sort the alternating width-$h$ columns of $Q$ by translations
+inside $Q$ so that the odd columns fill $R$. This map $P$ keeps the
+second coordinate fixed. Indeed every side-$1/n$ square starts with
+its even half on the left and odd half on the right. Once each child
+of a dyadic square is sorted, its parent has four vertical columns
+in the order even, odd, even, odd. Exchange the two inner columns
+by translating each onto the other. A half-turn of their union and
+half-turns of the two rectangles realize these translations. For a
+parent of side $d$ their total charge is at most $3d^2$, where a
+rectangle is charged the square of its longer side. Summing over
+each level costs at most $3s^2$. There are $\log_2(ns)$ levels.
+
+Next exchange $R$ with $R'$ by vertical translations, fixing
+everything else. Partition the intervening column of width $s/2$
+into adjacent tiles of height $s$. Move the first tile to the last
+by successive neighbor exchanges, then return the last tile's
+original contents to the first by reversing all except the final
+exchange. Each neighbor exchange uses three half-turns as above,
+with longest side at most $2s$. There are at most $1/s$ exchanges,
+so this second map $T$ has total charge at most $12s$.
+
+In the ideal endpoint $TP$, the exponential of the vertical
+displacement equals $-1$ precisely on the original odd columns
+of $Q$ and on $R'$. Both $Q$ and $R'$ span integer numbers of
+periods of $e^{-2\pi i n x}$. The contribution from $R'$ therefore
+vanishes, and the alternating columns in $Q$ give exactly
+$|I_n(TP)|=(2/\pi)s^2$. By the
+\href{preparing-a-set-of-finite-perimeter.pdf}{smooth half-turn
+construction}, realize the whole finite word at action
+\[
+                  A\le C_0\big[s+s^2(1+\log(2n))\big].
+\]
+Its smooth endpoint agrees with $TP$ off an area less than $s^2/100$,
+since the ideal intermediates preserve area and the individual
+errors can be arbitrarily small. Hence $|I_n(Y)|\ge s^2/2$.
+
+Choose $s$ to be the largest dyadic number below
+$\sqrt{B/[4C_0(1+\log(2n))]}$. For all sufficiently large $n$,
+we have $ns\ge2$, $s\le1/4$, and $C_0s\le B/2$. This proves (4).
+For the reverse endpoint, the ideal coloring in $Q$ is blue
+on the even columns and white on the odd ones. Horizontal translation
+by $h$ from the even columns gives an oriented matching of mass
+$s^2/2$ there. Each marginal is bounded by area, so passage to
+the smooth coloring loses at most $2s^2/100$ of the matching.
+
+This example attains the rate in (1) at fixed budget. Whether every
+unrestricted history satisfies (1), or some sequence exceeds it
+by an unbounded factor, remains open.
 \end{document}
