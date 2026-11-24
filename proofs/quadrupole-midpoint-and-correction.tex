@@ -1,0 +1,245 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=0.9in,vmargin=0.72in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The midpoint stress and corrections based on one shear response},pdfauthor={Bressan Mixing Project}}
+\newcommand{\T}{\mathbb T^2}
+\newcommand{\gst}{\mathring{D}^{\,2}}
+\begin{document}
+\begin{center}
+{\Large\bfseries The midpoint stress and corrections\\ based on one shear response}\\[2pt]
+Bressan Mixing Project\\
+24 November 2026
+\end{center}
+
+We check the quadrupole identities, midpoint example and
+correction test in \href{../advisor/carbon-high/phase-four-checkpoint.md}
+{Carbon's \S\S15.1--15.3}. The averaged BMO estimate below
+concerns the specified bow-tie example.
+
+\paragraph{The kernel and the averaging identity.}
+Write \(Q(h)=h\otimes h-\tfrac12|h|^2 I_2\),
+\(K_r(h)=(\pi r^2)^{-1}e^{-|h|^2/r^2}\), and use \(a=4\varepsilon\),
+\(R=1/4\). The stress is
+\[
+ T_f(z)=\frac12\int_0^1\int_{\mathbb R^2}
+ P_\varepsilon(h)|f(z+(1-s)h)-f(z-sh)|^2\,dh\,ds ,
+ \quad
+ P_\varepsilon(h)=\int_a^R \frac{2Q(h)}{r^2}K_r(h)\,\frac{dr}{r}.
+\]
+In the integral use \(u=|h|^2/r^2\) to obtain
+\(P_\varepsilon(h)=Q(h)w_\varepsilon(|h|)/(\pi|h|^4)\) with
+\[
+ w_\varepsilon(\rho)=\psi_0(\rho/a)-\psi_0(\rho/R),\qquad
+ \psi_0(t)=1-(1+t^2)e^{-t^2}.
+\]
+The Fourier transform of \(P_\varepsilon\) is
+\(-Q(k)(e^{-\pi^2 a^2|k|^2}-e^{-\pi^2 R^2|k|^2})/|k|^2\)
+at \(k\ne0\) and zero at \(k=0\).
+This follows by differentiating the Gaussian transform in
+the two frequency coordinates and removing the trace.
+Calling this multiplier \(m(k)\), expansion of the squared
+difference gives the average symbol at input frequencies
+\(\xi,\eta\) as
+\[
+ \int_0^1\big[m(s(\xi+\eta))-m((1-s)\xi-s\eta)\big]\,ds .
+\]
+The two square terms combine by \(s\mapsto1-s\), and the
+second term is the cross correlation.
+
+The Gaussian factorization in \S15.1(2) also holds. Set
+\(A=(1-s)r^2\), \(B=sr^2\), \(u=K_{\sqrt A}*f\), and
+\(v=K_{\sqrt B}*f\). Convolution of the fixed-\(r,s\)
+stress by \(K_{\sqrt{s(1-s)}r}\) changes its Gaussian measure
+to a product of independent increments \(X,Y\) of widths
+\(\sqrt A,\sqrt B\), with \(h=X-Y\). The exponents agree by
+\(|sX+(1-s)Y|^2/\sigma^2+|X-Y|^2/r^2=|X|^2/A+|Y|^2/B\),
+where \(\sigma=\sqrt{s(1-s)}r\).
+The quadratic moment of \(X\) against a function is
+\(A^2/4\) times the traceless Hessian of its Gaussian average.
+The analogous first moment gives \(A/2\) times its gradient.
+The \(f^2\) terms are therefore
+\(A^2/(4r^2)\gst(K_{\sqrt A}*f^2)\) and its \(B\) counterpart.
+The cross terms combine by the Hessian product rule to
+\[
+ \frac{AB}{2r^2}\gst(uv)
+       -\frac{A}{2}v\gst u-\frac{B}{2}u\gst v.
+\]
+The last two terms are the stated heat derivatives after
+applying \(\gst(-\Delta)^{-1}\)
+to \(r\partial_r u\) and \(r\partial_r v\).
+The complementary Gaussian cutoff is a Laplacian times
+\(-\sigma^2/4\int_0^1 e^{\theta\sigma^2\Delta/4}\,d\theta\),
+where \(\sigma=\sqrt{s(1-s)}r\).
+
+\paragraph{The midpoint lower bound.}
+Let \(D=\{|x_2|<|x_1|<1/3\}\) in the principal square,
+\(k=\lfloor(16\varepsilon)^{-1}\rfloor\), and use the periodic
+\(f(x)=\sin(2\pi k x_1){\bf1}_D(x)\).
+For sufficiently small \(\varepsilon\), in bounded integrands
+against \(P_\varepsilon\), one can
+replace \(w_\varepsilon(\rho)\) by the indicator of
+\([64\varepsilon,1/8]\) at cost \(O(1)\). The error follows
+by integration in \(d\rho/\rho\). For \(\rho\ll\varepsilon\)
+the weight is \(O((\rho/\varepsilon)^4)\). Above \(1/8\)
+its tail is bounded by \((1+(\rho/R)^2)e^{-(\rho/R)^2}\).
+Inside the annulus the two errors from replacing by one
+are respectively a Gaussian tail in \(\rho/a\) and
+\(O((\rho/R)^4)\).
+
+For \(|z|\le4\varepsilon\) and \(h=\rho(\cos\theta,\sin\theta)\)
+on this annulus, membership of \(z+h/2\) and \(z-h/2\) in
+\(D\) agrees with membership of \(\theta\) in
+\(E=\{|\cos\theta|>1/\sqrt2\}\), outside angular sets of
+length \(O(\varepsilon/\rho)\) near the four boundary rays.
+The error integrates to \(O(1)\).
+On \(E\) the square of the difference is
+\[
+ (1+\cos(4\pi k z_1))(1-\cos(2\pi k\rho\cos\theta)).
+\]
+The oscillatory radial integral over the annulus is bounded
+uniformly on \(E\) by integration by parts, since
+\(k\varepsilon\) is bounded away from zero.
+The integral of \(\cos^2\theta-1/2\) over \(E\) is one.
+Consequently the \(11\) entry of the midpoint stress is
+\[
+ \frac{1+\cos(4\pi k z_1)}{2\pi}\log(1/\varepsilon)+O(1)
+ \quad\text{on }B_{4\varepsilon}(0).
+\]
+Rescaling that disk by \(\varepsilon^{-1}\) gives a cosine
+of frequency tending to a positive constant. Its mean
+oscillation is bounded below. The midpoint BMO seminorm
+is therefore at least \(c\log(1/\varepsilon)\).
+
+\paragraph{The global bound after averaging.}
+First split the expansion into the two square terms and the
+cross term. Each square term at a fixed \(s\) is convolution
+of \(f^2\) by a spatial dilation of \(P_\varepsilon\)
+periodized on the torus. These convolutions are uniformly
+bounded from \(L^\infty\) to BMO. Their Fourier
+multipliers are \(m(sk)\) or \(m((1-s)k)\), bounded in
+\(L^\infty\), and their kernel gradients away from the origin
+are bounded by \(C d(z,0)^{-3}\), uniformly in the dilation.
+The derivative bound follows from
+\(|w_\varepsilon|+\rho |w_\varepsilon'|\le C\) and the summable
+periodic gradient tails. To obtain the mean oscillation
+bound on a small ball, use the multiplier's \(L^2\) estimate
+on input in the doubled ball. For the complementary input,
+subtract its convolution value at the center and integrate
+the kernel gradient bound. Large balls use the global
+\(L^2\) bound. Averaging the two square terms in \(s\) preserves
+the BMO bound.
+
+For the cross term, write
+\[
+ f(z+(1-s)h)f(z-sh)=\frac12 B(z,s,h)
+ \big[\cos(2\pi k h_1)-\cos(4\pi k z_1+2\pi k(1-2s)h_1)\big],
+\]
+where \(B\) is the product of the two \(D\)-indicators.
+On the annulus used above the indicated sets in either \(s\)
+or \(\rho\), with the other variables fixed, are unions of
+a bounded number of intervals. This follows because each
+opposite endpoint traces a line segment, and the periodic
+copies of the two convex pieces of \(D\) meet the segment
+in a bounded number of intervals.
+
+For the second cosine, integration in \(s\) over those
+intervals costs at most \(C\min(1,1/(k\rho|\cos\theta|))\).
+Angular integration gives \(C(1+\log(k\rho))/(k\rho)\)
+when \(k\rho\ge2\), by splitting at
+\(|\cos\theta|=(k\rho)^{-1}\). The remaining \(d\rho/\rho\)
+integral is bounded.
+For the first cosine, fix \(z,s,\theta\) and split the radial
+integral at \(1/(k|\cos\theta|)\). The low part costs at most
+\(C+\log(1/|\cos\theta|)\), since \(k\varepsilon\) is comparable
+to one. For the high part integrate by parts on each radial
+interval on which \(B=1\), at a bounded cost per interval.
+The angular integral of the resulting bound is finite.
+These estimates are uniform in \(z\); the annular reduction
+contributes only \(O(1)\) as above. The averaged cross term is
+bounded in \(L^\infty\). This proves the global averaged BMO
+bound for Carbon's example.
+
+\paragraph{Corrections based on one shear response.}
+Carbon's \S15.3 uses a strip color whose directional response
+is exactly even along a chosen shear orbit. This evenness
+rules out corrections based solely on that response,
+without a regularity assumption on the correction.
+
+For clarity, use the bounded trigonometric version of the
+strip example. In \(h/2<x_1<h\) set
+\(f(x)=\cos(2\pi n_h x_2)\), and in \(-h<x_1<-h/2\) set
+\(f(x)=\sin(2\pi n_h x_2)\), with disjoint dyadic
+scales \(8\varepsilon\le h\le1/16\) and \(n_h=1/(8h)\).
+Set \(f=0\) elsewhere. Take a smooth vertical shear
+profile \(\psi\) equal to \(1/2\) on the right strips and
+\(-1/2\) on the left strips, with variation two.
+Write \(f_\tau=f\circ S_{\tau\psi}^{(e_2)}\).
+A constant affine rescaling of \(f\) puts it in \([0,1]\)
+if desired.
+
+For each radial scale shell, the vertical shear response
+is the \(z_2\)-average of the \(12\) stress entry, up to a
+fixed sign. In that average, the kernel is odd in \(h_2\).
+The two square terms in the partial Fourier expansion
+and the cosine terms of the cross correlation vanish.
+Only the imaginary part of
+\(f_n(x_1)\overline{f_n(y_1)}\) contributes, integrated
+against the sine in \(h_2\).
+If \(x_1,y_1\) lie in the same strip, the shear adds
+the same phase at both points. For a cross-strip product
+of nonzero coefficients at frequency \(n\), the points
+must lie in opposite strips at the same scale. The
+product at \(\tau=0\) is purely imaginary. Multiplication
+by \(e^{2\pi i n\tau(\psi(x_1)-\psi(y_1))}\) thus makes
+its imaginary part an even function of \(\tau\).
+The two full collections of responses at \(f_\tau\)
+and \(f_{-\tau}\) agree exactly.
+
+Use the energy
+\[
+ Q_\varepsilon(f)
+ =\tfrac12\iint J_\varepsilon(x-y)|f(x)-f(y)|^2\,dx\,dy,
+ \qquad J_\varepsilon=\int_a^R K_r^{\rm per}\,\frac{dr}{r}.
+\]
+Its derivative at zero along the chosen shear is at least
+\(c\log(1/\varepsilon)\).
+Indeed, the first variation at frequency \(n\) pairs
+\(2\pi n(\psi(x_1)-\psi(y_1))\) times the imaginary part
+with the \(n\)-th partial Fourier coefficient of \(J_\varepsilon\).
+On ordered pairs of opposite strips at scale \(h\) and
+frequency \(n_h\), these factors have positive product
+of order \(h^{-1}\).
+The Gaussian partial Fourier coefficient at lag
+\(h\le |w|\le2h\) is bounded below by
+\[
+ \int_h^{2h} \frac{e^{-w^2/r^2-\pi^2r^2n_h^2}}
+                       {\sqrt\pi\,r}\,\frac{dr}{r}\ge c/h .
+\]
+This uses the principal summand in the periodized first
+coordinate. The pair area in the first coordinates
+is \(h^2/4\), so each scale contributes a positive constant.
+All different-scale nonzero frequencies are distinct, and
+the constant mode has zero derivative.
+
+Suppose \(Q_\varepsilon+U_\varepsilon\) has increments
+bounded above by \(C\) times the action of each shear for
+every bounded input, uniformly in \(\varepsilon\).
+Here \(U_\varepsilon\) is any function solely of the
+scale-shell responses for the chosen direction.
+Apply the proposed bound to the input \(f_{-\tau}\)
+and the additional shear of time \(2\tau>0\).
+Its output is \(f_\tau\), and
+\(U_\varepsilon(f_\tau)=U_\varepsilon(f_{-\tau})\).
+One would obtain
+\[
+ Q_\varepsilon(f_\tau)-Q_\varepsilon(f_{-\tau})
+ \le 2C\tau\|\psi'\|_1 .
+\]
+Divide by \(2\tau\) and let \(\tau\downarrow0\) at each
+fixed cutoff. The positive logarithmic derivative
+contradicts the uniform constant.
+The argument leaves open corrections with additional
+input that distinguishes the two states.
+\end{document}
