@@ -1,0 +1,161 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=0.92in,vmargin=0.81in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Time-integrated velocity and endpoint pair expansion},pdfauthor={Bressan Mixing Project}}
+\newcommand{\T}{\mathbb T^2}
+\newcommand{\eps}{\varepsilon}
+\begin{document}
+\begin{center}
+{\Large\bfseries Time-integrated velocity and endpoint pair expansion}\\[2pt]
+Bressan Mixing Project\\
+24 November 2026
+\end{center}
+
+We check Theorem 3 of \href{../advisor/carbon-high/geometric-phase-five-report.md}
+{Carbon's geometric report}. Its chain rule isolates the part of the
+endpoint map that must still be estimated under the original compression
+bounds. A rescaling of \href{eulerian-displacement-approximation.pdf}
+{Neon's shear commutator test} measures what the reported tensor
+estimate can control.
+
+\paragraph{Exact reduction for a unit of action.}
+Translate by the time integral of the spatial mean velocity. In that
+frame let \(v(t,x)\) be the mean-zero velocity and \(X_t\) its flow.
+Pair distances, Jacobian bounds and action
+\(B=\int_0^1\|Dv_t\|_{L^1_{\rm F}}dt\) are preserved.
+With \(W(t,x)=\int_t^1v(s,x)\,ds\), the chain rule gives
+\[
+ \widetilde X_{t_2}(x)-\widetilde X_{t_1}(x)
+     = W(t_1,X_{t_1}x)-W(t_2,X_{t_2}x)
+             +\int_{t_1}^{t_2}(DW\,v)(t,X_t x)\,dt .
+\]
+It holds on every interval, including the pair-dependent intervals
+in the \href{signed-dyadic-crossings.pdf}{signed crossing test}.
+The lift starts at the identity. Set
+\[
+ R(x)=\int_0^1(DW\,v)(t,X_t x)\,dt,\qquad
+ G(x)=x+R(x)\pmod{\mathbb Z^2}.
+\]
+Write \(\mathcal L_\eps(F)\) for the supremum over positive pair
+measures with both marginals bounded by area of the integral of
+\(\log^+[(d(Fx,Fy)+\eps)/(d(x,y)+\eps)]\).
+Then
+\begin{equation}\label{comparison}
+ \big|\mathcal L_\eps(X_1)-\mathcal L_\eps(G)\big|
+ \le C\big[\log(1+B)+B\log(1+1/B)\big] .
+\end{equation}
+Use zero on the right when \(B=0\).
+Indeed \(X_1=G+W(0,\cdot)\) modulo the lattice. Put
+\(h=d(x,y)+\eps\) and \(u=|W(0,x)-W(0,y)|/h\).
+The two regularized endpoint ratios differ by at most \(u\),
+by the triangle inequality. For two such ratios \(a,b\),
+\(\max(1,a)\le\max(1,b)(1+u)\) and conversely.
+The absolute difference of the positive logarithms is at
+most \(\log(1+u)\). The two-endpoint Sobolev difference estimate
+for \(W(0,\cdot)\), followed by the weak \(L^1\) maximal inequality
+and integration against the two marginals, gives \eqref{comparison}.
+The layer-cake integral is bounded by
+\(C\int_0^\infty\min(1,B/t)\,dt/(1+t)\), since
+\(\|DW(0,\cdot)\|_1\le B\).
+Thus a uniform bound on \(\mathcal L_\eps(G)\) at \(B\le1\) would
+give the symmetric endpoint criterion for the full conjecture.
+
+\paragraph{Size of the tensor in the divergence formula.}
+When \(\operatorname{div}v=0\), \(DW\,v=\operatorname{div}(W\otimes v)\).
+Two-dimensional Sobolev--Poincar\'e and Cauchy--Schwarz give
+\[
+ \int_0^1\|W(t)\otimes v(t)\|_1dt
+ \le C\int_0^1\|Dv(t)\|_1\int_t^1\|Dv(s)\|_1\,ds\,dt
+ = C B^2/2 .
+\]
+For general \(v\) the divergence also includes \(W\operatorname{div}v\).
+The displayed norm alone admits examples with arbitrarily small
+values and a fixed positive residual pair expansion at fixed action.
+
+To see this, choose \(0<a<1/64\).
+Convolve the mean-zero circle profile which equals \(1\) on
+\((0,1/2)\) and \(-1\) on its complement with a nonnegative smooth
+unit mollifier of radius \(a/16\), obtaining \(p\).
+It has \(|p|\le1\) and variation 4.
+Use four disjoint temporal pulses to apply, in order,
+\[
+ H(x,y)=(x+ap(y),y),\quad V(x,y)=(x,y+ap(x)),\quad H^{-1},\quad V^{-1}.
+\]
+Smooth scalar pulse factors with integrals \(a,a,-a,-a\) give these
+endpoints and total action \(16a\) if each pulse keeps its sign.
+Each velocity has zero mean. The time-integrated velocity \(W(0)\)
+vanishes identically. Thus \(G=X_1\).
+
+For \(1/5\le x\le3/10\), all encountered horizontal coordinates
+stay in the plateau where \(p(x)=1\). In that region
+the endpoint is \((x+a[p(y)-p(y+a)],y)\).
+Pair each \(z=(x,y)\), \(-3a/4\le y\le-a/2\), with
+\(z+(0,a)\) using area in this rectangle. The first point shifts
+horizontally by \(-2a\) and the second stays fixed.
+This partial plan has mass \(a/40\) and both marginals bounded by
+area. The gap grows from \(a\) to \(\sqrt5\,a\), so at
+\(0<\eps\le a\) its log expansion is at least
+\(\log((1+\sqrt5)/2)\) times that mass. In particular a
+uniform bound of order \(o(B)\) on the residual fails as \(a\)
+tends to zero.
+
+Now fix \(a\) and tile the flow at frequency \(n\in\mathbb N\),
+using \(v_n(t,x)=v(t,nx)/n\). Its lifted endpoint is
+\(x+(\widetilde X_1(nx)-nx)/n\), and \(W_n(t,x)=W(t,nx)/n\).
+The action remains \(16a<1\), whereas the time integral of the
+tensor norm is divided by \(n^2\). Take the first endpoints in
+the inverse image of the rectangle under \(x\mapsto nx\bmod1\),
+with area measure, and translate each by \((0,a/n)\).
+These pairs again have mass \(a/40\). Their gaps grow from
+\(a/n\) to \(\sqrt5\,a/n\) using shortest lifts.
+At \(\eps=a/n\), \(\mathcal L_\eps(G_n)\ge
+(a/40)\log((1+\sqrt5)/2)\) for every \(n\). Consequently no
+upper bound depending only on the tensor norm through a function
+tending to zero at zero can control the residual uniformly in the
+cutoff. A cutoff-uniform constant at unit action remains open.
+
+\paragraph{Time modulation and simultaneous drift.}
+For the report's separate finite-stage result, let \(u\) be steady
+and divergence-free with \(e\cdot Du\,e=0\) on \(\{u\ne0\}\),
+where \(e=u/|u|\). Its speed is constant on each trajectory.
+In the \href{material-leaves-and-steady-speed.pdf}{moving frame},
+\(DX_1\) sends \(e_0\) to \(e_1\) and \(n_0\) to \(n_1+\alpha e_1\)
+with \(n_t\) the perpendicular to \(e_t\) and
+\(|\alpha|\le2I\), \(I=\int_0^1|Du(X_t)|_{\rm op}\,dt\).
+Both frame vectors rotate at speed at most \(|Du|_{\rm op}\).
+Thus the two columns of \(DX_1-\mathrm{Id}\), computed on the
+initial orthonormal basis, have length at most \(I,3I\).
+By continuity this estimate extends to the boundary of
+\(\{u\ne0\}\), and on the interior of the zero set \(DX_1=\mathrm{Id}\).
+Integrating and using area preservation gives
+\(\|D(\widetilde X_1-\mathrm{id})\|_{L^1_{\rm F}}
+\le\sqrt{10}\|Du\|_{L^1_{\rm op}}\).
+This bound applies to \((\int\alpha(t)\,dt)u\) for scalar time
+modulation. Interspersed rigid translations cost zero.
+The \href{orlicz-gradient-and-mixing.pdf}{finite-composition estimate}
+therefore gives the logarithmic bound for \(K\le M_0\log(1/\eps)\)
+stages of these profiles.
+
+For a single lattice shear, even simultaneous arbitrary drift works.
+Write its velocity as \(\alpha(t)p(n\cdot x)d+c(t)\), where
+\(n\in\mathbb Z^2\setminus\{0\}\), \(n\cdot d=0\), and
+\(C(t)=\int_0^t c(s)\,ds\).
+The transverse phase is exactly \(n\cdot x+n\cdot C(t)\).
+The endpoint is the translation by \(C(1)\) followed, up to
+translation of its profile, by a shear of profile
+\(\int_0^1\alpha(t)p(\,\cdot+n\cdot C(t))\,dt\).
+Averaging translations bounds its displacement variation by the
+integrated velocity-gradient norm.
+
+For a general vortex, a translation need not commute with its
+flow. Take a nonidentity vortex map \(U\) supported in a small
+disk and a translation \(T\) taking that disk to a disjoint one.
+Pulsing \(U,T,U^{-1},T^{-1}\) gives the nonidentity endpoint
+\(T^{-1}U^{-1}TU\), although both net time integrals vanish.
+Such a protocol can occur within one interval of the displayed
+form \(\alpha(t)u(x)+c(t)\) in the report. This shows why the
+author's final paragraph restricts the autonomous
+reparametrization argument for vortices.
+\end{document}
