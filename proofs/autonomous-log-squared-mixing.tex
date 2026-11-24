@@ -335,6 +335,47 @@ its three copies, and the background is at most
 \(K=O_\kappa(\log(1/\varepsilon))\), this proves
 the stated action bound.
 
+\paragraph{Matching cost estimate for these fields.}
+The quadratic growth observed in Neon's cost test also
+follows from one Hessian entry on the vertical transition
+strips. In each reference cell the new stream function has
+\(\partial_{vv}\Phi_q=\beta_\eta''(v)(h_q(u)-u)\).
+The integral of \(|h_q-u|\) is bounded below by a positive
+numerical constant. For \(q=0\) use \([1/4,1/2]\), where
+\(u-h_0(u)=(1-m)(u-5\delta/8)\), and reflect for \(q=1\).
+The cutoff goes from zero to one on an interval of length
+at most \(\eta\). Its derivative vanishes at both ends of
+the transition and reaches magnitude at least \(1/\eta\),
+so \(\|\beta_\eta''\|_1\ge2/\eta\).
+The vertical transitions lie outside the inner squares.
+Subsequent insertions therefore preserve this Hessian entry
+there, and the transition regions of different depths have
+disjoint interiors. In physical coordinates the lower bound
+at depth \(j\), in one initial square, is
+\[
+ c\,4^{j-1}\Delta_{j-1}/\eta
+ = c\,\Delta_0(1-2h_0(u_L))^{j-1}/\eta .
+\]
+Here \(\Delta_0\) is bounded below in terms of \(\kappa\) and
+\(K h_0(u_L)\le 2K\delta\) tends to zero with \(\varepsilon\).
+The sum over depths is at least \(c_\kappa K/\eta\).
+With the chosen parameters the action of this family is
+therefore of order \(\log^2(1/\varepsilon)\).
+
+For the same four-way subdivision with depth-dependent
+\(\eta_j,\delta_j\), the preceding lower bound at depth \(j\)
+is \(c\Delta_0\prod_{i<j}(1-2h_{0,i}(u_{L,i}))/\eta_j\).
+If \(\sum_j\eta_j\) is bounded and \(\delta_j\le\eta_j/10\),
+the product is bounded below. The speed calibration
+\(a_K/V_K=1/(2\bar N)\) also keeps \(V_0\) bounded below
+since each transit ratio is at least \((1-2\eta_j)^2\).
+Cauchy--Schwarz then gives a cost lower bound of order
+\(\sum_j1/\eta_j\ge K^2/\sum_j\eta_j\).
+This uses the bounded sum of transition widths as a
+hypothesis. The period-area identity itself holds for
+every choice of widths, including constant width at
+each depth as the number of depths increases.
+
 \paragraph{Scope.}
 The resulting family excludes a uniform lower bound
 \(c_\kappa\varepsilon^{-p}\) for any \(p>0\) on the
