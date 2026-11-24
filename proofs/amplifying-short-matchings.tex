@@ -1,0 +1,187 @@
+\documentclass[12pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[margin=0.9in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Mixing every disk from a partial matching},pdfauthor={Bressan Mixing Project}}
+\newcommand{\T}{\mathbb T^2}
+\newcommand{\dd}{\,d}
+\begin{document}
+{\noindent\LARGE\bfseries Mixing every disk from a partial matching\par}
+\smallskip
+\noindent Bressan Mixing Project \hfill 24 November 2026
+
+\medskip
+\noindent Let a smooth flow on the flat unit torus carry the horizontal half-band
+to $E$. Write $A=\int_0^1\int_{\T}|D_x b|$ for its action and assume
+$\lambda\le\det DX_t\le\lambda^{-1}$ throughout. A matching of mass $m$
+is a positive measure of that mass on $E\times E^c$, with each marginal
+bounded by area. Its pairs can be distributed arbitrarily.
+
+\medskip
+\noindent\textbf{Theorem.}
+Suppose every gap in the matching is at most $0<r<1/64$.
+For each $0<\delta\le1/4$ there is a smooth flow from the original
+half-band with Jacobian in $[\lambda^2,\lambda^{-2}]$ throughout that
+gives each color fraction at least $1/512$ in \emph{every} disk of one
+radius $e\in[8r,16r)$. Its action is at most
+\begin{equation}
+ C\,\frac{1+A}{m}\log\frac{2}{\delta}
+       + C\delta\log\frac1r ,                                      \tag{1}
+\end{equation}
+with an absolute $C$. Both $m$ and $r$ may tend to zero.
+
+\smallskip
+\noindent In particular, finding admissible partial mixers for a fixed
+$\lambda$ along which $m\log(1/r)/(1+A)$ tends to infinity would
+disprove the full conjecture. If the conjecture holds at the single
+output fraction $1/512$ for each compression bound, it implies
+\begin{equation}
+                m\log(1/r)\le C_\lambda(1+A)                         \tag{2}
+\end{equation}
+for all such matchings, with one constant for every $m$.
+
+\section*{Keeping the scale when selecting cells}
+Take a dyadic side $h\in[4r,8r)$. Shift the square grid by a uniform
+offset in $[0,h)^2$. For a fixed pair with shortest displacement $v$,
+the chance that a grid line separates its endpoints is at most
+$(|v_1|+|v_2|)/h\le \sqrt2\,r/h<1/2$. Thus some grid retains at least
+$m/2$ in pairs lying within individual cells. A final translation of
+$E$ and the matching places this grid at the origin and costs zero.
+
+Write $p_Q=|E\cap Q|/h^2$. The matching mass in $Q\times Q$ is at most
+$h^2\min(p_Q,1-p_Q)$. Define $d_Q=2p_Q(1-p_Q)\in[0,1/2]$. Then
+\begin{equation}
+                 \bar d=\sum_Q h^2d_Q\ge m/2 .                       \tag{3}
+\end{equation}
+Cyclic translations modulo the sides of a single square preserve its
+area. For a uniform such translation $P_Q$, the expected area fraction
+of $(E\cap Q)\mathbin{\triangle} P_Q(E\cap Q)$ is $d_Q$. The fraction
+depends continuously on the translation, since translations are
+continuous in $L^1$, and the parameter torus is connected. Choose a
+shift in each cell attaining its mean. Write $P$ for these shifts
+together and $M=E\triangle P(E)$. The marked fraction in $Q$ is $d_Q$.
+
+\newpage
+\section*{Accumulating fractions on the two sheets}
+Use the double cover with coordinates $(u,v)\in
+(\mathbb R/2\mathbb Z)\times(\mathbb R/\mathbb Z)$ and physical
+coordinates $(v,u/2)$. Normalized cover area is physical area.
+Initially one sheet is blue and the other white. Let $D_F$ exchange
+the sheets exactly over the base set $F$. The
+\href{../advisor/sol-max/localizing-mixing-on-torus-covers.pdf}{torus-cover construction}
+realizes $D_E$ off an arbitrarily small area by a smooth flow of action
+at most $2(2A+3)$, with all-time compression
+$[\lambda^2,\lambda^{-2}]$ and an exactly area-preserving endpoint.
+The reversed path has the same bounds. A cyclic coordinate shift
+of a rectangle is a product of three central half-turns. The
+\href{preparing-a-set-of-finite-perimeter.pdf}{rectangle construction}
+smoothly realizes these turns off arbitrarily small area at cost at
+most a constant times the square of the longer side. All the
+cellwise shifts on both sheets together therefore cost $O(1)$.
+
+Lift base cellwise operations identically to both sheets. The word
+$D_E P D_E^{-1}P^{-1}$ is exactly $D_M$ for the ideal maps. Conjugating
+this word by a grid translation $g$ and then by cellwise cyclic shifts
+$U$ gives $D_{U(M+g)}$, at action at most $C(1+A)$ after smoothing.
+The translation of the whole cover costs zero. At any stage the colors
+of the two sheets are complementary. If the current marked fraction
+in target cell $Q$ is $q$, choose a uniform cyclic shift of the incoming
+mark in this cell. The expected fraction marked after the exchange is
+\[
+              q'=q+d_{Q-g}-2q\,d_{Q-g}.
+\]
+A choice of $U$ attains this fraction exactly in each cell by the same
+continuity argument as above. Hence $1-2q'=(1-2q)(1-2d_{Q-g})$.
+
+Start with zero marks. Choose $N$ independent, uniform translations
+by grid cells. Conditional on them, the preceding choices give
+$1-2q_Q=\prod_{i=1}^N(1-2d_{Q-g_i})\ge0$ in each cell. Its expectation
+is $(1-2\bar d)^N\le e^{-mN}$. Choose the translations so that the
+area average of $1-2q_Q$ is at most this number. With
+$N=\lceil m^{-1}\log(2/\delta)\rceil$, the cells where $q_Q<1/4$
+have total area at most $\delta$. Each other cell contains fractions
+at least $1/4$ of both colors on each sheet.
+
+\section*{Repairing cells with too little of one color}
+Use the dyadic repair from the
+\href{short-matchings-and-every-disk-mixing.pdf}{short-matching construction}.
+For completeness, take the maximal dyadic squares having more than
+half their area in bad cells, stopping the grid at side $h$. They are
+disjoint and have total area at most $2\delta$. Take their parents
+and keep the inclusion-maximal parents. These cover every bad cell,
+have total area at most $8\delta$, and each has at least half its area
+in good cells. The root cannot itself have more than half bad area.
+Each retained parent therefore has at least $1/8$ of each color on
+each sheet. A cyclic horizontal shift splits its blue area equally
+between its two columns. Cyclic vertical shifts in each column then
+split the blue area equally among the four children. Existence follows
+by averaging a half-width interval over its shifts. These operations
+also balance the complementary sheet. Continue inside the retained
+parents down to side $h$. Since a parent of side $s$ costs $Cs^2$ to
+split, the repair costs at most $C\delta\log(1/h)$.
+
+\newpage
+\section*{The original disk condition}
+There are finitely many ideal operations. Smoothly realize them with
+summed disagreement area below $h^2/32$. Pullback by the preceding
+ideal maps preserves area, so outside that total input error the
+actual composite agrees with the ideal one. The same area bound
+applies to the terminal colors because the endpoints preserve area.
+The all-time Jacobian bound persists across the joins for the same
+reason. Smooth time changes can make the velocities flat at every join.
+A physical cell has area $h^2/2$ and fits in the radius-$2h$ disk
+centered at any point of its closure. It supplies at least $h^2/16$
+of each ideal color and at least $h^2/32$ of each actual color in
+that disk. The resulting fraction $1/(128\pi)$ exceeds $1/512$.
+The $N$ exchange words and the repair give (1).
+
+\paragraph{Testing a candidate counterexample.}
+Write $L=\log(1/r)$ and $S=mL/(1+A)$. If $S\to\infty$, take
+$\delta=e^{-\sqrt S}$ for all sufficiently large $S$. The action in (1)
+divided by $\log(1/e)=L-O(1)$ then tends to zero, with both output
+parameters fixed. Conversely if Bressan's lower bound holds, choose
+$\delta$ fixed so that the coefficient $C\delta$ in (1) is less than
+half its coefficient at $(\lambda^2,1/512)$. This gives (2) for small
+$r$ and enlarging the constant covers the remaining $r<1/64$.
+To recover the usual every-disk lower bound from (2), take the terminal
+images of the middle half of the original blue band and pair each with
+the white part of its radius-$r$ disk, with weight
+$\dd x\dd y/(\pi r^2)$. This has mass at least $\lambda\kappa/4$
+and both marginals are bounded by area.
+
+A candidate flow need not come with a coloring. Suppose it separates
+$r$-close initial pairs of mass $m$ and area-bounded initial marginals
+to final distance at least $s$. Color exactly half the cells of an even
+square grid of side comparable to $s$, with cell diameter less than
+$s$, uniformly at random. Each separated pair lies in distinct cells.
+With probability at least $1/4$ its first endpoint is blue and its
+second white. Some coloring $F$ captures at least $m/4$. Its perimeter
+is $O(1/s)$. Prepare it from the half-band to arbitrarily small area
+error with action $C(1+\log(1/s))$ using the
+\href{preparing-a-set-of-finite-perimeter.pdf}{finite-perimeter preparation}.
+The final marginals of the candidate flow are bounded by $\lambda^{-1}$
+times area, so an error below $\lambda m/16$ retains mass at least $m/8$.
+Following the candidate flow backwards now produces a short opposite-color
+matching with the original marginal caps, at total action
+$A+C(1+\log(1/s))$ and compression $[\lambda^2,\lambda^{-2}]$.
+Consequently divergence of $mL/(1+A+\log(1/s))$ would yield genuine
+every-disk counterexamples. This implements the
+\href{../advisor/work-comp-astra/progress.md}{archived grid-coloring argument}
+with an explicit bound even when its surviving mass tends to zero.
+
+The mass dependence in this test has a direct check. In a square of
+side $s$ centered on an original color boundary, carry out the same
+dyadic balancing for $k$ generations. The action is at most $Cks^2$.
+Choose the total smoothing error smaller than one eighth of the area
+of a leaf. Each leaf still has at least one quarter of each color, and
+matching inside leaves gives mass at least $s^2/4$ at
+$r=\sqrt2\,s2^{-k}$. Any matching at this radius has mass at most
+$2s^2+4r$. Indeed pairs with an endpoint inside the original square
+have mass at most $2s^2$, and every remaining first endpoint must
+lie within $r$ of an original band boundary. With $s=k^{-1/2}$ this
+gives bounded action and $m\log(1/r)$ of order one. Replacing $m$ in
+(2) by $m^\alpha$ for any $\alpha<1$ would fail even for these smooth
+incompressible flows. Bounding $m\log(1/r)$ by the actual action
+uniformly up to an additive constant remains the unrestricted problem.
+\end{document}

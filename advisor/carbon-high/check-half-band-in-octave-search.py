@@ -4,9 +4,12 @@ The node values define a periodic bilinear field on each of twelve equal time
 intervals. Every vertical trajectory displacement is bounded by the time average
 of the maximum absolute vertical node velocity. If this bound plus the disk
 radius is less than 1/4, the disk at height 1/4 contains only the first color.
+The moving interface length and the same vertical travel give an upper bound
+on the mass of short opposite-color matchings at every radius below 1/64.
 """
 
 import math
+from fractions import Fraction
 
 import torch
 
@@ -77,6 +80,23 @@ def octave_occupation(vx, vy, first, second, epsilon):
     return occupation
 
 
+def travel_and_lipschitz_bounds(vx, vy):
+    """Upper-bound vertical travel and integrated spatial Lipschitz norm."""
+    size = vx.shape[1]
+    vertical_maxima = vy.abs().amax(dim=(1, 2)).cpu().tolist()
+    travel = sum(map(Fraction.from_float, vertical_maxima)) / len(vertical_maxima)
+    jumps = torch.stack([
+        (values.roll(-1, axis) - values).abs().amax(dim=(1, 2))
+        for values in (vx, vy) for axis in (1, 2)
+    ]).amax(dim=0).cpu()
+    # Round each maximum up one binary64 value after the subtractions.
+    jumps_up = torch.nextafter(jumps, torch.full_like(jumps, math.inf)).tolist()
+    # Bilinear derivatives interpolate edge differences. A 2-by-2 matrix
+    # whose entries are bounded by a has operator norm at most 2a.
+    lipschitz = 2 * size * sum(map(Fraction.from_float, jumps_up)) / len(jumps_up)
+    return travel, lipschitz
+
+
 def replay(size, device):
     epsilon = 0.5 / size
     first, second = starting_pairs(size, device)
@@ -84,7 +104,8 @@ def replay(size, device):
     stream = (0.02 * torch.randn((12, size, size), dtype=torch.float64,
                                  device=device)).detach().requires_grad_(True)
     optimizer = torch.optim.Adam([stream], lr=0.03)
-    maximum_score, maximum_travel = 0.0, 0.0
+    maximum_score = 0.0
+    maximum_travel, maximum_lipschitz = Fraction(0), Fraction(0)
     for _ in range(60):
         optimizer.zero_grad()
         vx, vy = budget_normalized_velocity(stream)
@@ -92,14 +113,25 @@ def replay(size, device):
         with torch.no_grad():
             score = torch.clamp(occupation, max=1.0).sum(dim=0).mean().item()
             maximum_score = max(maximum_score, score)
-            travel = vy.abs().amax(dim=(1, 2)).mean().item()
+            travel, lipschitz = travel_and_lipschitz_bounds(vx, vy)
             maximum_travel = max(maximum_travel, travel)
+            maximum_lipschitz = max(maximum_lipschitz, lipschitz)
         (-occupation.tanh().sum(dim=0).mean()).backward()
         optimizer.step()
 
-    margin = 0.25 - epsilon - maximum_travel
+    travel = float(maximum_travel)
+    lipschitz = float(maximum_lipschitz)
+    margin = 0.25 - epsilon - travel
+    # These protocols have travel below 0.1, where D*(L+log(5/(4D)))
+    # is increasing in D for L >= 0. See the all-radii estimate in the audit.
+    assert travel < 0.1
+    matching_bound = 4 * math.log(64) / 64
+    if travel:
+        matching_bound += 4 * travel * (lipschitz + math.log(5 / (4 * travel)))
     print(f"N={size}  epsilon={epsilon:.9f}  best score={maximum_score:.4f}  "
-          f"vertical travel bound={maximum_travel:.9f}  pure-disk margin={margin:.9f}",
+          f"vertical travel bound={travel:.9f}  pure-disk margin={margin:.9f}  "
+          f"integrated Lipschitz bound={lipschitz:.6f}  "
+          f"all-radii matching bound={matching_bound:.6f}",
           flush=True)
 
 
