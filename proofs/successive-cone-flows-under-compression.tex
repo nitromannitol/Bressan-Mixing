@@ -1,0 +1,166 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=.94in,vmargin=.83in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Mixing by successive cone flows under bounded compression},pdfauthor={Bressan Mixing Project}}
+\newcommand{\T}{\mathbb T^2}
+\newcommand{\eps}{\varepsilon}
+\setlength{\emergencystretch}{1.5em}
+\begin{document}
+\begin{center}
+{\Large\bfseries Mixing by successive cone flows\\ under bounded compression}\\[2pt]
+Bressan Mixing Project\\
+24 November 2026
+\end{center}
+
+\noindent\textbf{Theorem.}
+Assume Bressan's Jacobian bounds \(\lambda\le\det DX_t\le\lambda^{-1}\)
+throughout the motion of the horizontal half-band on the unit torus.
+On each of \(K\) intervals let \(b(t,x)=a_i(t)v_i(x)\), where \(v_i\)
+is smooth and steady and \(v_i\cdot e_i\ge |v_i|/M_i\) for a unit
+vector \(e_i\) and \(M_i\ge1\). The functions \(a_i\) may have either
+sign, and directions, speeds and profiles may change between stages.
+If every disk of radius \(\eps<1/4\) ends with at least fraction
+\(\kappa\) of each color, and \(M=\max_i M_i\), then
+\[
+ \log(1/\eps)\le C_\lambda\,2^K
+     \left(1+\log M+\frac{K}{\lambda^3\kappa}
+                \int_0^1\!\!\int_{\T}|D_x b(t,x)|_{\rm F}\,dx\,dt\right).
+ \tag{1}
+\]
+In particular, for fixed \(K,M\) and sufficiently small \(\eps\), the
+logarithmic cost coefficient is at least \(c_{\lambda,\kappa}/(K2^K)\).
+The dependence on \(K\) leaves arbitrarily many unrelated stages open.
+
+\paragraph{One motion and a measure on particle pairs.}
+Let \(F=X_1^v\) be a steady cone flow on \(\T\), of action
+\(A=\|Dv\|_1\) and compression bound \(\ell\le\det DX^v_t\le\ell^{-1}\)
+up to time one. Let \(\mu\) be any positive measure on \(\T\times\T\)
+with both marginals bounded by area. For \(0<\eta<1/4,\ 0<s\le1\),
+\[
+ \mu\{d(x,y)\le s,\ d(Fx,Fy)>H\sqrt{s}\}\le\eta,\qquad
+ H=C_\ell M^3\exp\big(C_\ell(1+A/\eta)\big).
+ \tag{2}
+\]
+We derive (2) from the channel estimates in the
+\href{cone-flows-under-finite-time-compression.pdf}{finite-time cone proof}
+of \href{../advisor/neon-xhigh/cone-checkpoint.md}{Neon's channel argument}.
+These estimates hold in either time direction, using \(-v\) and the
+opposite cone if necessary. First suppose \(|v|>0\) everywhere and \(A>0\);
+if \(A=0\), \(F\) is a translation.
+
+Put \(\Theta=\exp(C_\ell(1+A/\eta))\). By the trajectory integral of
+\(|Dv|\) up to one unit before and two units after the start, off a set
+of area \(\eta/16\) the speed ratio between any two of those times is
+at most \(\Theta\). Indeed the integral over all starts is at most
+\(3\ell^{-2}A\). Off another set of area \(\eta/16\), the centered
+maximal function of \(|Dv|\) is at most \(CA/\eta\) by the weak
+maximal inequality. On their common complement,
+\[
+ \big||v(x)|-|v(y)|\big|\le C d(x,y)A/\eta .
+\]
+This is the pointwise Sobolev inequality obtained by comparing the
+averages on concentric halved disks at \(x,y\), then on one common
+disk. See the \href{successive-steady-flows.pdf}{large-set argument
+for successive motions}. Pairs having either coordinate outside the
+common complement have mass at most \(\eta/4\).
+
+Let \(D=H\sqrt{s}\), enlarging the constants of \(H\) below. If
+\(D\) exceeds the torus diameter the result holds immediately.
+Otherwise suppose the event in (2) has mass greater than \(\eta\).
+By inner regularity a compact family of retained pairs of mass
+\(\ge\eta/2\) satisfies the two distance conditions. Its projection
+to first coordinates has area at least \(\eta/2\). With
+\(D\ge C\Theta(1+A/\eta)s\), one endpoint must travel at least
+\(D/4\), hence has starting speed at least \(D/(4\Theta)\).
+The preceding speed-difference estimate gives both starting speeds
+at least \(q=D/(8\Theta)\).
+
+\paragraph{Summing the channel costs.}
+Use the square cover of side \(1\le L\le5M\) and vertical velocity
+at least \(|v|/(2M)\) from the cone proof. Take the first coordinate
+of a pair as the disk center. In the cover the selected centers have
+area at least \(\eta L^2/2\).
+There is a height where their section has length at least \(\eta L/4\)
+and the integral of \(|\partial_u v|\) is at most \(8LA/\eta\).
+At least \(\eta L/4\) heights satisfy the first condition, while
+at most \(\eta L/8\) fail the second. Follow each pair to this height.
+If \(D\ge C M\Theta^2 s\), the projection takes less than half a unit
+of time and moves each time-one endpoint by at most \(2Ms\Theta^2\).
+The endpoint separation after projection is at least \(D/2\).
+Disjoint starting intervals give at least \(c\eta L/(Ms)\) disjoint
+channels. The assumptions also ensure \(Ms\ll L\).
+
+For clarity, on one channel \(W\) is the rounded-up number of vertical
+periods in the height range traversed by both sides. The charge \(J\)
+is the integral of \(|\partial_u v|\) in the channel over these \(W\)
+full periods divided by \(W\). The traversal-time and slope-difference
+inequalities from the cone proof give
+\[
+ J\ge cD^2/(M^3\Theta^4).
+\]
+Indeed both speeds on each boundary stay between their own starting
+speed divided by \(2M\Theta\) in the vertical direction and \(\Theta\)
+times that starting speed in norm. If the endpoint height difference
+is at least \(D/[8(2M+1)]\), use the difference of traversal times
+and \(s_{\min}/W\ge\tfrac12\min(q,L/\Theta)\ge cD/\Theta\).
+Otherwise the common width changes by at least \(D/4\), and the
+integral of its slope difference gives \(J\ge cD^2/(M^2\Theta^2)\).
+Here \(s_{\min}\) is the smaller starting speed before section projection.
+The bound \(2(2M+1)s\le D/8\) used in the width comparison is
+included by taking \(C\) large in \(D\ge C M\Theta^2s\).
+
+If \(m,m'\) are the extreme vertical speeds on the chosen section,
+\(m'-m\le 8LA/\eta\). The count of dyadic groups of \(W\) in the
+cone proof is therefore at most
+\(C[1+\log(2+M\Theta(1+A/\eta))]\). Each group costs at most \(2L^2A\)
+by disjointness at every lifted height. Summation and \(L\le5M\) yield
+\[
+ D^2\le C M^5\Theta^4 (A/\eta)
+       [1+\log(2+M\Theta(1+A/\eta))]s . \tag{3}
+\]
+Choose the constants in \(H\) larger than those in \(\Theta\).
+Then \(D=H\sqrt{s}\) satisfies the earlier lower requirements and
+strictly exceeds the square root in (3). Here \(M\ge1\),
+\(\log(2+M)\le C M\), and all powers of \(1+A/\eta\) are absorbed in
+the exponential. This proves (2). If \(v\) has zeros, apply the strict
+case to \(v+\xi e\) with compression parameter \(\ell/2\) and
+\(\xi\downarrow0\). For fixed \(s,\eta,\mu\), uniform convergence of
+the endpoints and Fatou's lemma for the strict inequality in (2)
+give the bound for \(v\) with adjusted \(C_\ell\).
+
+\paragraph{Changing directions.}
+At time one form a measure on pairs less than \(\eps\) apart. The first is
+in \(X_1\{1/8<x_2<3/8\}\) and the second in \(X_1(E_0^c)\). Give
+this set product area divided by the area of the radius-\(\eps\) disk.
+The marginals are bounded by area, and its mass is at least
+\(\lambda\kappa/4\). Move the two coordinates backward together. The
+density of each marginal at any intermediate time is at most
+\(\lambda^{-2}\) by the Jacobian of \(X_tX_1^{-1}\). Multiply the
+original measure by \(\lambda^2\); it now has mass at least
+\(m_0=\lambda^3\kappa/4\) and marginals bounded by area at every time.
+
+On one backward stage the endpoint is the steady time-one map of
+\(w_i=-(\int a_i)v_i\). Its action is at most the actual stage cost
+\(B_i\). Its rescaled time interval is covered by the original stage:
+the continuous primitive of \(a_i\) assumes every value between its
+two endpoint values. Each relative Jacobian is thus between
+\(\lambda^2\) and \(\lambda^{-2}\). A negative scalar reverses the cone
+direction and a zero scalar gives the identity.
+
+Number stages in backward order. Put \(\eta=m_0/(2K)\),
+\(s_0=\eps\), \(s_i=H_i\sqrt{s_{i-1}}\), where \(H_i\) is from (2)
+with \(\ell=\lambda^2,\ A=B_i,\ M=M_i\). At most \(\eta\) mass of
+pairs starting a stage within \(s_{i-1}\) finishes it farther
+than \(s_i\). If \(s_{i-1}>1\) the diameter bound gives this directly.
+Positive mass survives all \(K\) exclusions, and all original-time-zero
+endpoints are at least \(1/8\) apart. Hence \(s_K\ge1/8\). Taking
+logarithms gives
+\[
+ 2^{-K}\log(1/\eps)\le\log8+
+       \sum_{i=1}^K2^{-(K-i)}\log H_i
+ \le C_\lambda\left(1+\log M+\frac{\sum_i B_i}{\eta}\right),
+\]
+which proves (1).
+\end{document}
