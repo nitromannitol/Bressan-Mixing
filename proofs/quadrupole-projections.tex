@@ -1,0 +1,88 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=0.9in,vmargin=0.72in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Two scalar projections of the quadrupole stress},pdfauthor={Bressan Mixing Project}}
+\newcommand{\T}{\mathbb T^2}
+\newcommand{\BMO}{\mathrm{BMO}}
+\begin{document}
+\begin{center}
+{\Large\bfseries Two scalar projections of the quadrupole stress}\\[2pt]
+Bressan Mixing Project\\
+24 November 2026
+\end{center}
+
+For real \(f\in L^\infty(\T)\) and \(0<\varepsilon<1/16\), let
+\(T_f=\left(\begin{smallmatrix}a&c\\c&-a\end{smallmatrix}\right)\)
+be the segment-averaged stress in
+\href{quadrupole-midpoint-and-correction.pdf}{the quadrupole audit}.
+Here \(\Delta^{-1}\) is the periodic inverse on mean-zero inputs. Put
+\[
+ S(T)=\Delta^{-1}\big[(\partial_{11}-\partial_{22})c-2\partial_{12}a\big],
+ \qquad
+ P(T)=\Delta^{-1}\big[(\partial_{11}-\partial_{22})a+2\partial_{12}c\big].
+\]
+The Hardy commutator estimate gives
+\(\|S(T_f)\|_{\BMO}\le C\|f\|_\infty^2\), uniformly in the cutoff.
+A uniform estimate on the whole tensor is equivalent to the
+corresponding bound on \(P(T_f)\).
+
+\paragraph{Hardy duality for the solenoidal projection.}
+If \(b=(-\partial_2\psi,\partial_1\psi)\), integration by parts gives
+\[
+ \int_{\T} Db:T_f=\int_{\T}(\Delta\psi) S(T_f).
+\]
+For the stress kernel, write \(K_r(h)=(\pi r^2)^{-1}e^{-|h|^2/r^2}\)
+and \(J(h)=\int_{4\varepsilon}^{1/4}K_r(h)\,dr/r\).
+Substituting \(x=z-sh\) in the stress pairing and using
+\(\operatorname{div} b=0\) gives
+\[
+ \int_{\T}Db:T_f
+ =-\frac12\int_{\T}\int_{\mathbb R^2}
+ (b(x+h)-b(x))\cdot\nabla J(h)\,|f(x+h)-f(x)|^2\,dh\,dx .
+\]
+In the expansion of the square, both pure-square terms integrate
+to zero. For the term with \(f(x)^2\), use
+\(\int\nabla J=0\) and integrate \(b(x+h)\cdot\nabla J(h)\)
+by parts in \(h\). The other term follows by symmetry.
+The remaining form is the heat commutator with heat parameter
+\(t=r^2/8\) and weight \(dr/r=dt/(2t)\).
+The \href{hardy-cost-and-heat-commutator.pdf}{annular proof} applies
+on this interval since the radial weight remains the difference
+of two increasing functions with values in \([0,1]\).
+By \href{https://ems.press/content/serial-article-files/15922?nt=1}
+{Had\v zi\'c, Seeger, Smart and Street, equation (8)},
+\(\left|\int Db:T_f\right|\le C\|Db\|_{h^1}\|f\|_\infty^2\).
+For each smooth mean-zero \(\omega\) take \(\psi=\Delta^{-1}\omega\).
+The second-order periodic Riesz operators satisfy
+\(\|\partial_i\partial_j\Delta^{-1}\omega\|_{h^1}\le C\|\omega\|_{h^1}\).
+Periodic Hardy--BMO duality gives the bound on \(S(T_f)\).
+
+\paragraph{The other projection.}
+For \(k\in\mathbb Z^2\setminus\{0\}\), put
+\(u=(k_1^2-k_2^2)/|k|^2\) and \(v=2k_1k_2/|k|^2\).
+The Fourier transform of \((P(T),S(T))\) is
+\((u\widehat a+v\widehat c,-v\widehat a+u\widehat c)\).
+Since \(u^2+v^2=1\), the inverse is the transpose matrix.
+The two multipliers act boundedly on BMO by the same duality.
+Thus the two projections control the tensor seminorm and
+conversely. Its mean is already bounded. If \(m(k)\) is the
+stress kernel multiplier, the spatial mean of \(T_f\) is
+\(-\sum_k m(k)|\widehat f(k)|^2\), and \(\sup_k |m(k)|\le C\).
+
+For the gradient velocity \(b=\nabla\psi\) the pairing is instead
+\(\int_{\T} Db:T_f=\int_{\T}(\Delta\psi)P(T_f)\).
+Duality therefore identifies the outstanding estimate with
+\[
+ \left|\int_{\T}D^2\psi:T_f\right|
+ \ \le\ C\|\Delta\psi\|_{h^1}\|f\|_\infty^2
+ \qquad\text{uniformly in }\varepsilon.
+\]
+For arbitrary tensors, \(D^2\psi-\tfrac12(\Delta\psi)I\) has
+\(S=0\) and \(P=\tfrac12\Delta\psi\). The solenoidal estimate
+alone leaves this direction unconstrained. Even a full BMO
+estimate would pair with the Hardy gradient cost. The
+logarithmic lower bound with the original \(L^1\) gradient
+cost requires a further estimate.
+\end{document}
