@@ -1,0 +1,129 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=0.9in,vmargin=0.76in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Relative-scale dispersion and heat variance},pdfauthor={Bressan Mixing Project}}
+\newcommand{\T}{\mathbb T^2}
+\begin{document}
+\begin{center}
+{\Large\bfseries Relative-scale dispersion and heat variance}\\[2pt]
+Bressan Mixing Project\\
+24 November 2026
+\end{center}
+
+Neon XHigh's \href{../advisor/neon-xhigh/third-checkpoint.md}
+{third checkpoint}, \S9, gives a relative-scale estimate by
+localizing the flow about a moving center and charging the labels
+that leave its neighborhood.
+
+\paragraph{Proposition.}
+Write \(p_t\) for the heat kernel on the unit torus. For a
+map \(F\) let
+\[
+ W(F;r,R)=\iint_{\T\times\T}p_{r^2}(x-y)
+             \min\bigl(1,d(Fx,Fy)/R\bigr)\,dx\,dy .
+\]
+There is an absolute constant \(C\) such that, for each fixed
+\(A<\infty\), there is a function \(\zeta_A(\Lambda)\to0\)
+as \(\Lambda\to\infty\) with
+\[
+ W(F;R/\Lambda,R)\le CA+\zeta_A(\Lambda)
+\]
+for every endpoint \(F\) of a smooth incompressible flow of
+action at most \(A\), uniformly over \(0<R\le1/4\).
+
+For an area-preserving map \(F\) and \(0\le g\le1\), the heat
+variance \(V_t(g)=\|g\|_2^2-\|p_t*g\|_2^2\) satisfies
+\[
+ V_{r^2}(g\circ F)\le V_{R^2}(g)+2 W(F;r,R).
+\]
+Indeed, the integral of squared differences from the heat mean
+at \(x\), averaged in \(x\), equals this variance at time \(r^2\).
+The mean minimizes the inner squared difference. Try the competitor
+\(g_R(Fx)\), where \(g_R=p_{R^2}*g\).
+Replacing \(g_R(Fx)\) by \(g_R(Fy)\) changes the squared
+difference by at most \(2|g_R(Fx)-g_R(Fy)|\).
+The gradient bound \(\|\nabla p_{R^2}\|_1\le\sqrt{\pi}/(2R)\)
+and the range of \(g_R\) bound that last absolute difference by
+\(\min(1,d(Fx,Fy)/R)\). The remaining squared difference
+integrates to \(\|g-g_R\|_2^2\le V_{R^2}(g)\), by area
+preservation and the Fourier inequality \((1-u)^2\le1-u^2\)
+for \(0\le u\le1\).
+
+\paragraph{Moving centers and the escape bound.}
+Take \(R<1/40\). For each \(x_0\in\T\) let \(c(t)\) be the
+trajectory starting at \(x_0\) for the velocity obtained by
+averaging \(b_t\) in balls of radius \(10R\). This averaging
+preserves divergence zero, so the distribution of \(c(t)\)
+over uniform \(x_0\) is uniform at every time. In coordinates
+\(x=c(t)+Rz\) the rescaled field on \(B_{10}(0)\) is
+\[
+ u(t,z)=R^{-1}\bigl(b_t(c(t)+Rz)-\dot c(t)\bigr).
+\]
+It has zero spatial mean, divergence zero and action
+\(E(x_0)=R^{-2}\int_0^1\int_{B_{10R}(c(t))}|Db_t|\).
+Fubini gives \(\int_\T E(x_0)\,dx_0\le100\pi A\).
+
+Start the relative trajectories in \(B_2\) and follow them
+until the first exit from \(B_9\). Each exiting label travels
+at least seven units. At each time the unexited images in
+\(B_9\) have area at most \(|B_2|\) and are transported
+with Jacobian one. Integrating distances and using
+Sobolev--Poincaré on \(B_{10}\) bounds the area of exiting
+labels by
+\[
+ \frac{|B_2|^{1/2}}{7}
+       \int_0^1\|u(t)\|_{L^2(B_{10})}\,dt
+ \le C E(x_0).
+\]
+The moving-coordinate path uses continuous lifts up to first
+exit. All estimates before exit are in a single embedded
+neighborhood.
+
+\paragraph{Applying compactness on a fixed torus.}
+Write \(u=\nabla^\perp\phi\) in the ball, with \(\phi\) of
+spatial mean zero. Multiply \(\phi\) by a fixed smooth cutoff
+equal to one on \(B_9\) and supported in \(B_{10}\).
+The resulting velocity is divergence-free and agrees with
+\(u\) on \(B_9\). The product rule and the bounds for \(u\) and
+\(\phi\) from Poincaré show that its action is at most
+\(C E(x_0)\). Extend it as zero on a fixed torus of side 40.
+Its endpoint \(F_{x_0,R}\) agrees in the relative coordinates
+with the true endpoint on every unexited label.
+
+Average the dispersion integral with \(x\) restricted to
+\(B_R(x_0)\) and renormalized by its area, then integrate in
+\(x_0\). This recovers \(W(F;R/\Lambda,R)\).
+In the scaled local integral the first point is in \(B_1\)
+and the heat kernel has time \(\Lambda^{-2}\).
+The Gaussian tail of lags of length at least one costs
+\(Ce^{-c\Lambda^2}\). The remaining second points are in
+\(B_2\). The contribution of pairs with an exiting label
+is at most \(2/|B_1|\) times the area of exiting labels,
+by integrating over the other endpoint. This costs
+\(C E(x_0)\). On the remaining pairs the endpoint distances
+are those of \(F_{x_0,R}\) on the fixed torus. Both endpoints
+are in \(B_9\), and the unit torus lifts have distance less
+than \(18R<1/2\).
+
+For centers with \(E(x_0)\le1\), the cutoff endpoints form
+a precompact family in \(L^1\) by the
+\href{qualitative-cost.pdf}{endpoint compactness theorem}
+on the fixed torus. Their averaged dispersion at heat time
+\(\Lambda^{-2}\) tends to zero uniformly. To see this,
+a finite \(L^1\) net reduces the estimate to translation
+continuity for its finitely many members. The restriction
+to the first point in \(B_1\), normalized by its area,
+costs only a fixed factor. For centers with \(E(x_0)>1\)
+bound the local integral by \(1\le E(x_0)\).
+Integrating in the centers proves the proposition for
+\(R<1/40\). For \(R\ge1/40\), endpoint compactness on the
+original torus and \(r=R/\Lambda\to0\) give the same uniform
+vanishing estimate directly.
+
+The error proportional to \(A\) comes from the escape
+estimate. Summing it over slices charges the full action.
+This argument does not supply a vanishing relative-scale
+modulus at unit action or a numerical mixing rate.
+\end{document}
