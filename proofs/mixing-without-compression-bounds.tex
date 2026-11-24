@@ -1,0 +1,71 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[margin=0.9in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Bounded-cost mixing without compression bounds},pdfauthor={Bressan Mixing Project}}
+\title{Bounded-cost mixing without compression bounds}
+\author{Bressan Mixing Project}
+\date{24 November 2026}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Proposition.}
+For each \(0<\varepsilon<1/16\) there is a smooth motion on the unit
+flat torus, starting at the half-band \(E_0=\{0<y<1/2\}\), of action
+\(\int_0^1\|D_x b_t\|_{L^1}\,dt<20\) that ends with at least
+\(1/16\) of each color in every radius-\(\varepsilon\) disk.
+Its maximal area expansion tends to infinity as
+\(\varepsilon\to0\). The construction is due to Carbon High.
+See Proposition 4.1 in \href{../advisor/carbon-high/compression-checkpoint.md}
+{the worker's checkpoint}.
+
+\paragraph{Create one thin mixed strip.}
+Put \(\delta=\varepsilon\), \(K=4\lceil1/\varepsilon\rceil\), and
+first apply \((x,y)\mapsto(x,y+\delta\sin(2\pi Kx))\) by a vertical
+shear. The action is \(4\delta K<17\). Along each horizontal line with
+\(|y|\le w_0=\delta/\sqrt2\), the blue condition is
+\(\sin(2\pi Kx)<y/\delta\). In every full period, of length \(1/K\),
+the blue fraction lies between \(1/4\) and \(3/4\).
+
+\paragraph{Expand the strip.}
+Choose a smooth nondecreasing \(w(t)\) from \(w_0\) to
+\(w_1=1/2-\varepsilon/8\), constant near the endpoints of the second
+time interval. Fix a smooth nondecreasing \(H:[0,1]\to[0,1]\) equal to
+zero near zero and one near one. For \(0\le y\le1/2\) set
+\[
+ \phi_w(y)=
+ \begin{cases}
+ H(y/w),&0\le y\le w,\\
+ H((1/2-y)/(1/2-w)),&w\le y\le1/2.
+ \end{cases}
+\]
+Extend it to be odd and periodic. The two expressions agree on
+neighborhoods of their join, and the extension is smooth at both
+periodic seams. The velocity in the second interval is
+\((0,\dot w(t)\phi_{w(t)}(y))\). The two points \(\pm w_0\) move
+to \(\pm w(t)\) by uniqueness for the one-dimensional flow, so the
+initial interval expands onto \((-w_1,w_1)\). Every horizontal
+slice there retains the same period fractions. The action is
+\(4(w_1-w_0)<2\), since \(\phi_w\) has total variation four.
+The shear can be given a smooth time profile supported away from
+the joins.
+
+\paragraph{Check every disk.}
+In a radius-\(\varepsilon\) disk use the middle band of heights of
+total length \(\varepsilon\), on which each horizontal chord has
+length \(L\ge\sqrt3\,\varepsilon\). The omitted periodic strip
+outside \((-w_1,w_1)\) removes at most \(\varepsilon/4\) of these
+heights. At any remaining height the chord contains
+\(\lfloor KL\rfloor\) consecutive complete periods starting at its
+left endpoint. The period fractions hold for any starting point
+by periodicity. Since \(KL\ge4\), these periods give at least
+\(3L/16\) of each color on the chord. Each color therefore occupies
+area at least \((3\varepsilon/4)(3\sqrt3\,\varepsilon/16)
+=9\sqrt3\,\varepsilon^2/64>\pi\varepsilon^2/16\).
+
+The preimage of the expanding strip under the first shear has
+area \(2w_0\), while its terminal image has area \(2w_1\). The
+terminal Jacobian somewhere is at least \(w_1/w_0\), which diverges
+as \(\varepsilon\to0\).
+\end{document}
