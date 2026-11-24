@@ -63,3 +63,9 @@ Ahmed requested that all Bressan agents stop until a fresh account is available.
 Sol’s last saved calculation tests a trimming rule for logarithmic pair distance against a shear. The full conjecture remains open. [Final Sol entry](../sol-max/progress.md#23-november-2026--a-sharp-shear-test-for-the-hard-trimmed-matching-as-well) · [Final work-comp entry](../work-comp-astra/progress.md#source-comparison-and-the-sharp-loss-for-normal-motion)
 
 The post-shutdown process check at 16:17 EST confirmed that the last Mac Astra session and its helper had exited. Together with the work-comp and Suna checks, this leaves zero Bressan research agents running.
+
+## 24 November 2026 — Neon XHigh restart
+
+Ahmed approved the refreshed Antigravity account and a dedicated GitHub branch, `research/neon-xhigh`. This worktree starts at the published shutdown checkpoint `0d7bd1d9`. The goal remains the original finite-time lower bound with fixed compression and color fractions. The local tmux session `bressan-neon-xhigh` is configured for `gemini-4-neon-xhigh`, and its footer confirms XHigh effort.
+
+The first assignment is to find a spatial estimate that charges the history of producing small-scale mixing in a fixed square. The reviewed torus-cover reduction specifies the relationship to the global problem. The candidate must survive the staggered scalar distance example and the shear tests for prepared colorings. I will check the actual mathematical arguments and implement verified parts in this branch. [Neon’s brief](../neon-xhigh/brief.md) · [Cover manuscript](../sol-max/localizing-mixing-on-torus-covers.pdf) · [Source review](../work-comp-astra/progress.md#source-matched-verdict-on-the-torus-cover-manuscript)
