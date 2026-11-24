@@ -1,7 +1,7 @@
 \documentclass[11pt]{article}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,amsmath,amssymb,microtype}
-\usepackage[margin=0.9in]{geometry}
+\usepackage[hmargin=0.9in,vmargin=0.78in]{geometry}
 \usepackage[hidelinks]{hyperref}
 \hypersetup{pdftitle={Sharp change of disk-averaged variance under one shear},pdfauthor={Bressan Mixing Project}}
 \newcommand{\T}{\mathbb T^2}
@@ -187,7 +187,7 @@ The weak \(L^1\) estimate \(|\{M>s\}|\le\min(1,CA/s)\) bounds
 this last integral by a constant times the bracket in (1), by
 integrating against \(ds/(1+s)\).
 
-\paragraph{Transfer to disk variance with an error proportional to action.}
+\paragraph{Transfer to disk variance along any smooth flow.}
 For \(R>0\) put
 \[
  D_R(z)=\frac{(1-|z|^2/R^2)_+-e^{-|z|^2/R^2}}{2\pi|z|^2}
@@ -202,28 +202,43 @@ at infinity. Scaling \(D_R(z)=R^{-2}D_1(z/R)\) gives the uniform
 bounds
 \[
  \|D_R\|_{L^1(\mathbb R^2)}
-  + \int_{\mathbb R^2}|z_1|\,|\partial_2D_R(z)|\,dz \le C.
+  + \int_{\mathbb R^2}|z|\,|\nabla D_R(z)|\,dz \le C.
 \]
-Write \(P_R\) for the periodized \(D_R\). For first-coordinate lag
-\(t\in[-1/2,1/2)\), change variables by the shear in the correlation
-integral. The kernel at this lag is translated in its second
-coordinate by \(\psi(x+t)-\psi(x)\) up to sign. The \(L^1\)
-translation estimate in that coordinate and the bound on \(f\)
-give a change of at most
+For the periodization \(P_R\), the same bound holds on the torus
+with \(|z|\) replaced by \(d(z,0)\), since the torus distance is
+bounded by the length of each Euclidean representative.
+
+Let \(f_t=f_0\circ X_t^{-1}\) be transported by any smooth torus
+flow with velocity \(b_t\), and let \(E_J\) be the quadratic
+difference energy with a periodic kernel \(J\), using the
+normalization \(E_J(f)=\tfrac12\iint J(x-y)|f(x)-f(y)|^2\,dx\,dy\).
+Changing variables to particle labels in both integrals and
+differentiating gives
 \[
- \|f\|_\infty^2
- \int_{-1/2}^{1/2}
-   \|\partial_2 P_R(t,\cdot)\|_{L^1(\mathbb T)}
-   \int_{\mathbb T}|\psi(x+t)-\psi(x)|\,dx\,dt
- \le C A\|f\|_\infty^2.
+ \frac{d}{dt}E_J(f_t)
+ =\frac12\iint |f_t(x)-f_t(y)|^2
+ \left[\nabla J(x-y)\cdot(b_t(x)-b_t(y))
+       +J(x-y)(\operatorname{div}b_t(x)+\operatorname{div}b_t(y))\right]
+ \,dx\,dy .
 \]
-Here the inner integral is at most \(|t|A\), and the weighted
-derivative bound survives periodization because \(|t|\le|t+j|\)
-for every integer \(j\). The \(L^1\) bound on \(P_R\) also bounds
-the change by \(C\|f\|_\infty^2\). Applying these estimates at both
-\(R=1/4\) and \(R=4e\) shows that the discrepancy between the two
-energy changes is at most \(C\min(A,1)\|f\|_\infty^2\). This
-proves (1) for smooth \(\psi\).
+For smooth \(J\) this identity uses the evolution of the two flow
+Jacobians and requires only bounded \(f_0\). The resulting
+integrated bound extends to \(J=P_R\) by periodic mollification:
+for each \(R>0\), \(P_R\in W^{1,1}\) and the approximations converge
+in this norm. The translation inequality
+\(\|b_t(\cdot+z)-b_t\|_1\le d(z,0)\|D_x b_t\|_1\)
+and the weighted derivative bound give
+\[
+ |E_{P_R}(f_1)-E_{P_R}(f_0)|\le C \|f_0\|_\infty^2
+                  \int_0^1\|D_x b_t\|_1\,dt .
+\]
+The \(L^1\) bound on \(P_R\) also bounds the energy difference
+by \(C\|f_0\|_\infty^2\). At both \(R=1/4\) and \(R=4e\)
+the constants are absolute. Thus the discrepancy between the
+changes of \(Q_e\) and \(Q^G_e\) is at most
+\(C\min(A,1)\|f_0\|_\infty^2\) for a flow of action \(A\).
+A smooth shear with profile \(\psi\) is realized at action
+\(\|\psi'\|_1\), which proves (1) for such profiles.
 
 For a \(BV\) profile, periodic mollification converges to \(\psi\)
 in \(L^1\) with variations bounded by \(A\). Composing a continuous
