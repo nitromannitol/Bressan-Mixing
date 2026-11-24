@@ -1,0 +1,137 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=0.9in,vmargin=0.74in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Action-angle cylinders for steady torus flows},pdfauthor={Bressan Mixing Project}}
+\newcommand{\T}{\mathbb T^2}
+\begin{document}
+\begin{center}
+{\Large\bfseries Action--angle cylinders for steady torus flows}\\[2pt]
+Bressan Mixing Project\\
+24 November 2026
+\end{center}
+
+We verify the structural claims of
+\href{../advisor/carbon-high/phase-four-checkpoint.md}
+{Carbon's Theorem 14.2} for smooth autonomous divergence-free fields.
+Use his convention \(b=\bar b+(\partial_2 H,-\partial_1 H)\).
+
+\paragraph{Stream size and confinement.}
+Normalize the periodic stream function by \(\int H=0\).
+Write \(H=m_1(x_1)+m_2(x_2)+R(x_1,x_2)\), where \(m_i\) is
+the average over the other coordinate. Both coordinate averages
+of \(R\) vanish. On the circle a continuous mean-zero \(g\)
+has \(\|g\|_\infty\le\tfrac12\|g'\|_1\), since its oscillation
+is at most half its periodic variation.
+Apply this to \(m_i,m_i'\) and then successively in the
+two directions to \(R,\partial_2 R\). This gives
+\[
+ \|H\|_\infty
+ \le\tfrac14\bigl(\|H_{11}\|_1+\|H_{22}\|_1+\|H_{12}\|_1\bigr)
+ \le\tfrac{\sqrt{5/2}}4\|Db\|_{L^1_{\rm F}} .
+\]
+The affine stream function
+\(\widetilde H(x)=\bar b_1x_2-\bar b_2x_1+H(x)\) is constant
+along lifted trajectories. If \(A=\|Db\|_{L^1_{\rm F}}\) and
+\(\bar b\ne0\), the displacement perpendicular to \(\bar b\)
+is at most \(2\|H\|_\infty/|\bar b|\le A/|\bar b|\).
+For a horizontal mean, the displacement test in
+\href{material-leaves-and-steady-speed.pdf}{the moving-frame
+proof} gives a vertical displacement of at least \(1/16\)
+on a positive area for every-disk mixing at
+\(\varepsilon\le1/16\). Thus \(A\ge|\bar b|/16\).
+
+\paragraph{Reduction to rational mean at every fixed mixing scale.}
+Add an arbitrarily small constant \(a\) to make
+\(\bar b+a\in\mathbb Q^2\setminus\{0\}\).
+The action is unchanged. At fixed \(\varepsilon\),
+the perturbed inverse endpoints converge uniformly by
+the ordinary differential equation stability estimate.
+If their distance from the original inverse endpoint is
+at most \(\rho\), the two terminal colors differ on a
+subset of the original endpoint image of the
+\(\rho\)-neighborhood of the band boundary. Its area is
+at most \(4\rho\) by area preservation.
+Hence all disk fractions change by at most
+\(4\rho/(\pi\varepsilon^2)\). For small enough perturbations
+the perturbed field mixes at the same radius with
+parameter at least \(\kappa/2\).
+
+\paragraph{The regular cylinders.}
+Write the nonzero rational mean as \(p/Q\), with primitive
+integer vector \(p\) and \(Q>0\).
+Then \(\Psi=Q\widetilde H\bmod1\) is a smooth circle-valued
+function on the torus, with \(|d\Psi|=Q|b|\).
+Sard's theorem gives a null set of critical values.
+Coarea shows that the points with nonzero \(b\) whose
+values are critical form a null set in the torus.
+The remaining nonstationary labels lie above regular values.
+
+The regular values form a countable union of open arcs,
+or the whole circle when \(\Psi\) is a submersion.
+In the latter case remove a single regular fiber of area
+zero and use the resulting open arc.
+On each arc use a real branch \(h\) of \(\Psi/Q\).
+A compact regular fiber consists of finitely many circles.
+The vector field \(\nabla h/|\nabla h|^2\) maps the circles
+to one another as the value \(h\) varies over the arc.
+It is complete between any two values strictly inside
+the arc, by compactness of the preimage of the intervening
+closed subarc and the absence of critical points there.
+Thus each fiber component extends into a cylinder
+of regular orbits over the arc.
+
+On a cylinder write \(T(h)=\oint_{\gamma_h}|b|^{-1}\,d\ell\)
+for the flow period. Choose the transversal \(z(h)\) by
+following \(\nabla h/|\nabla h|^2\).
+At value \(h\), the time parameter \(\tau\) along the
+orbit satisfies \(d\tau=d\ell/|b|\).
+Coarea gives the area element \(dh\,d\tau\).
+With \(dI=T(h)\,dh\) and \(\theta=\tau/T(h)\bmod1\),
+the Lebesgue area element becomes \(dI\,d\theta\) and the time-one
+map acts by \((I,\theta)\mapsto(I,\theta+1/T(h(I)))\).
+
+For the derivative of \(T\), let \(e=b/|b|\) and \(n=Je\)
+where \(J\) is counterclockwise rotation by \(\pi/2\).
+In the chosen stream convention \(\nabla h=|b|n\),
+so the transversal has \(z'(h)=n/|b|\).
+Differentiate \(X_{T(h)}(z(h))=z(h)\) in \(h\).
+The moving-frame identity at the full period sends
+\(n/|b|\) to \(n/|b|+\alpha b\), where
+\[
+ \alpha=\int_0^{T(h)}
+  \frac{e\cdot Db\,n+n\cdot Db\,e}{|b|^2}\,dt .
+\]
+Therefore \(T'(h)=-\alpha\), or equivalently
+\[
+ T'(h)=-\oint_{\gamma_h}
+       \frac{e\cdot Db\,n+n\cdot Db\,e}{|b|^3}\,d\ell .
+\]
+
+\paragraph{Contractible orbits.}
+A contractible regular orbit lifts to a smooth closed
+curve in the plane. Its total absolute turning is at
+least \(2\pi\). Since
+\(|\partial_e e|\le |Db|_{\rm op}/|b|\), the integral
+of \(|Db|_{\rm op}/|b|\) over that orbit is at least \(2\pi\).
+Integrating by coarea and counting each circle-valued
+level once gives
+\[
+ \int_{\Omega_{\rm contr}} |Db|_{\rm op}\,dx
+ \ \ge\ 2\pi\int_{h_0}^{h_0+1/Q}N_{\rm contr}(h)\,dh .
+\]
+The right side uses exactly one period of the normalized
+stream parameter. The count extended to all real values
+is periodic and repeats the same orbits.
+
+An invariant contractible orbit bounds an invariant disk.
+Each point of its interior stays on that side of the
+orbit by uniqueness and continuity. If the disk originally
+contains only one color, its interior remains that color.
+It therefore cannot contain a test disk of radius
+\(\varepsilon\) in a mixer.
+The cylinder decomposition describes the flow in its
+action--angle coordinates. A uniform cost estimate for
+the original disk condition across the cylinders remains open.
+\end{document}
