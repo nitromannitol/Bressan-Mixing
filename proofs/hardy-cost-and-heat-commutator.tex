@@ -1,0 +1,161 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=0.9in,vmargin=0.76in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Hardy gradient cost and the heat commutator},pdfauthor={Bressan Mixing Project}}
+\newcommand{\T}{\mathbb T^2}
+\begin{document}
+\begin{center}
+{\Large\bfseries Hardy gradient cost and the heat commutator}\\[2pt]
+Bressan Mixing Project\\
+24 November 2026
+\end{center}
+
+Neon XHigh's heat-commutator experiment concerns the
+truncated logarithmic Fourier multiplier.
+The paper of \href{https://arxiv.org/abs/1612.03431}
+{Had\v zi\'c, Seeger, Smart and Street} provides two
+continuum estimates for this test and the related pair
+observable. Here \(h^1\) is the local real Hardy space
+on the torus, and the norm of a matrix is the sum of its
+component norms.
+
+\paragraph{The exact heat cutoff for divergence-free fields.}
+Let \(p_t\) be the periodic heat kernel and put
+\[
+ T_\varepsilon=\int_{\varepsilon^2}^1(I-e^{2t\Delta})\,\frac{dt}t,
+ \qquad
+ J_\varepsilon(h)=\int_{\varepsilon^2}^1p_{2t}(h)\,\frac{dt}t .
+\]
+If \(g\) is transported by a smooth divergence-free \(b\),
+the derivative of \(\langle g,T_\varepsilon g\rangle\) is
+\[
+ 2\langle g,b\cdot\nabla T_\varepsilon g\rangle
+ =-\iint_{\T\times\T}g(x)g(y)
+        (b(x)-b(y))\cdot\nabla J_\varepsilon(x-y)\,dx\,dy .
+\]
+This uses incompressibility, self-adjointness of the
+multiplier and oddness of the kernel gradient.
+
+On the disk \(|h|\le1/4\), the noncentral periodic images
+have a uniformly bounded contribution to the gradient.
+The central Euclidean heat kernel contributes
+\[
+ -\frac{2}{\pi}\frac{h}{|h|^4}\,
+ a_\varepsilon(|h|), \qquad
+ a_\varepsilon(r)=G\!\left(\frac{r^2}{8\varepsilon^2}\right)
+                    -G\!\left(\frac{r^2}{8}\right),
+ \qquad
+ G(u)=\int_0^u ve^{-v}\,dv.
+\]
+Indeed \(p_{2t}^{\mathbb R^2}(h)=(8\pi t)^{-1}e^{-|h|^2/(8t)}\)
+and the change of variables is \(v=r^2/(8t)\).
+Both terms in \(a_\varepsilon\) are increasing with range
+in \([0,1]\), so \(\|a_\varepsilon\|_\infty\le1\) and
+\(\int|a_\varepsilon'|\le2\).
+
+Equation (8) of Had\v zi\'c, Seeger, Smart and Street bounds the
+bilinear form with kernel \(h/|h|^4\) and lag cutoffs
+\(\eta\le |h|\le1/4\) by
+\(C\|Db\|_{h^1}\|g\|_\infty^2\), uniformly in \(\eta>0\).
+The bound for two bounded factors follows from the indicator
+version by integrating their positive and negative level sets.
+On the lag disk, write \(a_\varepsilon(r)\) as
+\(a_\varepsilon(1/4)-\int_r^{1/4}a_\varepsilon'(u)\,du\).
+Truncate first at \(r\ge\eta\). The integral term is a
+superposition of hard annuli with upper radii \(u\le1/4\).
+Their bounds follow by subtracting the two forms with common
+upper radius \(1/4\). The uniform total variation bounds
+the resulting integral in \(u\). Let \(\eta\downarrow0\)
+using integrability of the regularized kernel for fixed
+\(\varepsilon>0\).
+For lags of distance at least \(1/4\), the full periodic
+gradient is uniformly bounded by the Gaussian formula.
+Together with the noncentral images these terms are bounded
+by \(C\|g\|_\infty^2\|b-\int b\|_1\).
+Poincar\'e and \(h^1\subset L^1\) bound this by the same
+Hardy gradient cost. Thus for the exact experiment multiplier
+\[
+ \left|\frac{d}{dt}\langle g,T_\varepsilon g\rangle\right|
+ \le C\|g\|_\infty^2\|Db\|_{h^1},
+\]
+uniformly in \(\varepsilon>0\) with \(\varepsilon<1/4\).
+
+\paragraph{The two-endpoint estimate under bounded compression.}
+Section 5.1, equations (44)--(45), of the same paper gives
+a nonnegative function \(M_b\) with
+\(\|M_b\|_1\le C\|Db\|_{h^1}\) and
+\[
+ |b(z)-b(w)|\le d(z,w)(M_b(z)+M_b(w))
+\]
+for \(0<d(z,w)\le 10^{-2}\).
+The proof there uses a local maximal function of the signed
+derivatives and a Littlewood--Paley square function, so the
+pointwise estimate applies to smooth periodic velocities
+with arbitrary divergence. For larger distances add
+\(100|b-\int b|\) to \(M_b\).
+The triangle and Poincar\'e inequalities give the all-distance
+version with the same \(L^1\) norm bound.
+
+Let \(X_t\) be a smooth flow with \(\det DX_t\ge\lambda\)
+at all times. For two distinct trajectories, the distance
+is positive and its derivative is bounded above almost
+everywhere by their velocity difference. This follows by
+using the difference of lifted positions and taking its
+distance to \(\mathbb Z^2\). Integrating the logarithmic
+derivative gives
+\[
+ \left[\log\frac{d(X_1x,X_1y)+\varepsilon}
+                    {d(x,y)+\varepsilon}\right]_+
+ \le \Phi(x)+\Phi(y),\qquad
+ \Phi(x)=\int_0^1 M_{b_t}(X_t x)\,dt.
+\]
+The same formula holds at zero cutoff off the diagonal.
+Changing variables using the Jacobian lower bound yields
+\[
+ \|\Phi\|_1 \le C\lambda^{-1}\int_0^1\|Db_t\|_{h^1}\,dt .
+\]
+This gives the symmetric pair estimate against every plan
+with both marginals bounded by area.
+
+For the original mixing problem use the inverse flow from
+the terminal time. Its Jacobian lower bound is \(\lambda^2\)
+by the ratio of the original Jacobians. The final image of
+the deep blue substrip \(1/8<y<3/8\) has area at least
+\(\lambda/4\). Pair each point of that image with the white
+region in its \(\varepsilon\)-disk, using product area
+divided by the disk area. The resulting measure has mass
+at least \(\lambda\kappa/4\) and both marginals bounded
+by area. Its initial inverse-flow distances are at most
+\(\varepsilon\), and its terminal inverse-flow distances
+are at least \(1/8\). Hence for \(0<\varepsilon<1/8\)
+the Hardy action is at least
+\[
+ c\lambda^3\kappa\log\frac{1}{8\varepsilon}.
+\]
+This bound has the original compression and disk hypotheses,
+with the stronger spatial Hardy gradient cost.
+
+\paragraph{Finite-grid adjoint.}
+A separate check concerns the gradient in the numerical
+experiment. Use the real grid inner product, the spectral
+gradient \(D\), and \(Bh=\sum_i b_iD_i h\).
+Using the sign convention of the grid script, its objective
+is \(-2\langle g,BT_\varepsilon g\rangle\).
+On this grid \(D_i^*=-D_i\) and
+\(B^*h=-\sum_i D_i(b_i h)\).
+Thus the exact gradient is
+\[
+ -2\left(BT_\varepsilon g-
+          T_\varepsilon\sum_iD_i(b_i g)\right).
+\]
+The experiment replaces the sum by \(Bg\), using the
+continuum product rule. Grid multiplication aliases
+frequencies, so the two expressions can differ even
+with a spectrally divergence-free \(b\).
+The accompanying
+\href{../advisor/neon-xhigh/check-logbesov-grid-gradient.py}{grid check}
+compares both gradients to centered directional differences
+of the very same quadratic objective.
+\end{document}
