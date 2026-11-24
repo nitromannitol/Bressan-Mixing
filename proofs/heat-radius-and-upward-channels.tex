@@ -1,0 +1,185 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=0.9in,vmargin=0.74in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Heat variance, local mixing radii and upward channels},pdfauthor={Bressan Mixing Project}}
+\newcommand{\T}{\mathbb T^2}
+\begin{document}
+\begin{center}
+{\Large\bfseries Heat variance, local mixing radii and upward channels}\\[2pt]
+Bressan Mixing Project\\
+24 November 2026
+\end{center}
+
+This checks the three tests in \href{../advisor/neon-xhigh/heat-radius-and-channel-checkpoint.md}
+{Neon's eighth checkpoint}.
+
+\paragraph{Growth of unweighted heat variance under compression.}
+There is a fixed smooth potential velocity, with any
+prescribed all-time compression factor \(\lambda<1\) and
+any prescribed positive upper bound on its action, for
+which the unweighted heat energy has logarithmic gain on
+suitable area-half colors. Let \(b=(u(x),0)\), with \(u\)
+smooth, odd on the circle, equal to \(\nu x\) for
+\(|x|\le1/8\), and zero for \(|x|\ge1/5\).
+Choose fixed \(0<\nu<\log 2\) sufficiently small that
+\(\|u'\|_\infty\le-\log\lambda\) and that the action meets
+the prescribed budget. The Jacobian of the flow on
+\(0\le t\le1\) is in \([\lambda,\lambda^{-1}]\).
+Oddness makes \(b\) the gradient of a periodic potential.
+
+On \(I=(-1/16,1/16)\), take the color \(h_n(y)\)
+which alternates between zero and one on the two halves of
+each period of length \(1/n\), with \(n=\lceil1/\varepsilon\rceil\).
+Choose a disjoint fixed interval \(J\) of length \(7/16\)
+outside the velocity support, entirely blue.
+The rest is white. The initial blue area is \(1/2\).
+At time \(t\) the coloring is
+\(g_t={\bf1}_{I_t}(x)h_n(y)+{\bf1}_J(x)\),
+where \(I_t=e^{\nu t}I\) in the local lift and its length
+\(\ell_t\) is less than \(1/4\).
+The two intervals stay a fixed positive distance apart.
+
+With \(P_s\) the heat semigroup on the circle, put
+\[
+ B_s(\ell)=\|P_s{\bf1}_{[0,\ell]}\|_2^2,\qquad
+ C_s(n)=\|P_sh_n\|_2^2 .
+\]
+The integrated heat variance is
+\(\mathcal F_\varepsilon(g)=\int_{\varepsilon^2}^1
+ (\|g\|_2^2-\|e^{s\Delta}g\|_2^2)\,ds/s\).
+The product formula for the heat kernel gives the variable
+terms in its scale-\(s\) variance as
+\[
+ \tfrac12\ell_t -B_s(\ell_t)C_s(n)
+             -\langle {\bf1}_{I_t},P_{2s}{\bf1}_J\rangle.
+\]
+The last term uses \(\int h_n=1/2\). The derivative of
+\(B_s\) is \(2\int_0^\ell p_{2s}(v)\,dv\le1\) for
+\(\ell\le1/2\), by evenness and normalization of the
+circle heat kernel. All nonzero frequencies of \(h_n\)
+have magnitude at least \(n\), so for \(s\ge\varepsilon^2\)
+\[
+ C_s(n)\le \tfrac14+\tfrac14 e^{-8\pi^2n^2s}\le\tfrac38.
+\]
+It follows that the first two variable terms increase at
+rate at least \(\dot\ell_t/8\). The time derivative of the
+cross term is bounded by \(Cs^{-1/2}e^{-c/s}\) at the
+moving endpoints of \(I_t\), since \(J\) is separated
+from them. Its \(ds/s\) integral is uniformly bounded.
+Consequently
+\(\frac{d}{dt}\mathcal F_\varepsilon(g_t)\ge
+ c_\nu\log(1/\varepsilon)-C_\nu\) for \(0\le t\le1\).
+This verifies the logarithmic instantaneous and
+finite-interval obstructions, without a small-scale
+heuristic. The color can also be approximated by a
+smooth volume-preserving image of the half-band using
+the \href{preparing-a-set-of-finite-perimeter.pdf}{preparation
+construction}. At fixed cutoff the heat energy is Lipschitz
+in binary colors for area error, with constant
+\(C\log(1/\varepsilon)\), so sufficiently small preparation
+error preserves the finite-interval gain.
+
+\paragraph{The proposed alternating rows for local mixing radii.}
+Use fraction threshold \(1/10\) and the infimum over
+radii at least \(\varepsilon\). Consider a row
+\([r,2r]\) or \([-2r,-r]\), with \(r\le1/8\) a dyadic
+side length and \(r\ge\varepsilon\).
+Within the row place alternating squares of side \(r\)
+as in the proposed example. At each center in the row
+the radius-\(r\) disk already contains at least \(1/10\)
+of both colors from that row alone.
+
+Indeed, for a given horizontal lag the disk's vertical
+section is symmetric around the center height with
+half-length \(s\le r\). Intersecting it with the row,
+which has width \(r\) and contains the center, retains
+at least length \(s\). Thus at least half the area of
+any subset specified only by horizontal lag remains in
+the row. For the color of the center use its own column.
+The intersection with a column of width \(r\) containing
+the horizontal center has at least half the disk area
+before restriction to the row. This follows from evenness
+and monotonicity of the vertical section length in the
+absolute horizontal lag. At least one quarter of the
+disk therefore comes from the center's column in the row.
+For the other color use the two neighboring columns.
+Before restriction these contain the two caps at distances
+\(a\) and \(r-a\) from the center, where \(a\in[0,r]\).
+The cap area is convex in its distance on \([0,r]\), so
+their sum is at least twice the area of a cap at \(r/2\).
+After restriction to the row the available area is at least
+\((\pi/3-\sqrt3/4)r^2>\pi r^2/10\).
+
+The radius-\(r\) disk and all its smaller disks stay on the
+same side of the horizontal half-torus shear cut, up to
+their boundaries. Under the step translation they translate
+rigidly with the center, or stay fixed in the other half.
+Since radius \(r\) already passes the color test, the
+infimum defining the local mixing radius is unchanged
+at almost every center in each proposed row.
+The resulting change in the integral of the log radius from
+these rows is zero. This rules out the proposed per-row
+mechanism. The general increment of that local-radius
+functional is a separate question.
+
+\paragraph{Comparison in an upward channel.}
+For a smooth periodic autonomous divergence-free field
+with \(b_2>0\), on the plane choose the lifted stream function
+with \(\partial_x\psi=b_2\).
+Each level is a graph \(x=x_i(y)\), since at fixed \(y\)
+the function \(\psi\) is strictly increasing in \(x\) with
+positive affine increment over each unit period.
+For two ordered graphs put \(f_i(y)=b_2(x_i(y),y)\) for
+\(i=L,R\). The backward endpoint heights \(y_i^1\)
+from heights \(y_i^0\) satisfy
+\(\int_{y_i^1}^{y_i^0}f_i^{-1}\,dy=1\).
+Let \(J_R=[y_R^1,y_R^0]\). Subtract the two transit-time
+identities in the \(L\) clock \(F_L(y)=\int_0^y f_L^{-1}\,du\).
+Then apply the Lipschitz constant of \(F_L^{-1}\) and
+the horizontal fundamental theorem of calculus. The result is
+\[
+ \left|y_L^1-y_R^1\right|
+ \le \frac{f_{L,\max}}{f_{L,\min}}\left(
+       |y_L^0-y_R^0|
+       + \frac1{f_{R,\min}}
+           \int_{J_R}\int_{x_L(y)}^{x_R(y)}
+                         |\partial_x b_2(x,y)|\,dx\,dy \right).
+\]
+Here the minima and maxima may be taken over the full graphs.
+This gives the comparison directly on the finite lifted channel.
+
+Let \(U=\int_0^1 b_2(x,y)\,dx>0\), independent of \(y\)
+by incompressibility. For comparing two torus labels,
+translate one horizontal lift by an integer to make the
+stream-value difference at most \(U\), relabeling the graphs
+if necessary. This leaves their heights and clocks unchanged.
+With this choice each channel section has width at most one.
+A projected point on the torus is covered at most
+\(1+|J_R|\le1+f_{R,\max}\) times, counting only up to
+null boundary sets. This yields Neon's stated factor for
+the projected channel. A comparison on arbitrary lifted
+levels without normalization also needs the horizontal
+multiplicity.
+
+For a vertical height window of length \(q\) traversed at
+speed \(f>0\) in time at most one, the capped speed estimate
+has the sharp form
+\[
+ \int \min(f,2q)\,dy\ \ge\ q^2 .
+\]
+Indeed \(\min(f,2q)\ge 2q-q^2/f\), and
+\(\int f^{-1}\,dy\le1\). Constant speed \(q\) attains equality.
+
+Flux alone gives no area bound for a slow channel. In the
+vertical shear \(b=(0,f(x))\), let \(f=\sigma>0\) on a
+fixed interval of width \(1/4\) and \(f=1\) on another
+fixed interval, with smooth bounded-variation transitions.
+The first interval has area \(1/4\) and carries flux
+\(\sigma/4\), which tends to zero even as the total flux
+stays bounded below. Each trajectory on the slow interval
+has constant speed. The channel comparison and the capped
+speed estimate leave open the cost of interleaving these
+regions in an every-disk mixer.
+\end{document}
