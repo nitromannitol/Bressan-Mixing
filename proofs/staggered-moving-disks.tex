@@ -1,0 +1,130 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=0.9in,vmargin=0.76in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Small total displacement in Carbon's staggered disk flow},pdfauthor={Bressan Mixing Project}}
+\newcommand{\T}{\mathbb T^2}
+\begin{document}
+\begin{center}
+{\Large\bfseries Small total displacement in Carbon's staggered disk flow}\\[2pt]
+Bressan Mixing Project\\
+24 November 2026
+\end{center}
+
+Carbon High's \href{../advisor/carbon-high/staggered-disk-checkpoint.md}
+{\S13.1} places moving disks in disjoint horizontal strips.
+We retain his conserved-stream-function argument and integrate
+the residence-time bound over the incoming labels.
+This gives a vanishing symmetric pair bound and variance change
+at the cutoff used in his example.
+
+\paragraph{Proposition.}
+For every sufficiently small \(\varepsilon>0\), there is a
+smooth incompressible flow of action at most one on the unit
+torus whose endpoint \(F\) has all of the following properties.
+
+\begin{itemize}
+\item The integral of
+\(\log(1+\sup_{y\ne x}d(Fx,Fy)/(d(x,y)+\varepsilon))\)
+is at least \(c\log(1/\varepsilon)-C\).
+\item The displacement \(D_F(x)=d(Fx,x)\) satisfies
+\(\|D_F\|_1\le C\varepsilon^2(1+\log(1/\varepsilon))\).
+\item For all plans with both marginals bounded by area,
+the positive regularized log expansion integral is at most
+\(C\varepsilon(1+\log(1/\varepsilon))\).
+The change of integrated disk variance \(Q_\varepsilon\) for
+any binary initial color has the same upper bound in absolute
+value.
+\end{itemize}
+
+\paragraph{The translating trapped regions.}
+Let \(m=\lceil\varepsilon^{-1}\rceil\), \(N=m^2\), and
+\(\delta=c_0/m^2\), with \(c_0\) sufficiently small.
+The centers start at \((j/m,k/m+j/m^2)\), for \(0\le j,k<m\).
+They all move horizontally by \(L=1/16\) in one unit of time.
+Their swept disks of radius \(2\delta\) lie in disjoint
+horizontal strips of width \(4\delta\), since the center
+heights have spacing \(1/m^2\). Following Carbon's
+sign convention \((\partial_2\Psi,-\partial_1\Psi)\),
+use the lab-frame stream function \(Lu_2\chi_*(|u|^2/\delta^2)\)
+in each disk, where \(u\) is the offset from its moving center.
+The fixed smooth profile \(\chi_*\) decreases from 2 to 0,
+equals 1 at argument 2 and vanishes at and beyond argument 4.
+Its spatially rescaled Hessian gives action at most \(CNL\delta\),
+which is at most one by choice of \(c_0\).
+
+In the moving frame, rescale the position by \(\delta\)
+and time by \(L/\delta\). The resulting stream function in
+the strip of a disk is \(g(w)=w_2(\chi_*(|w|^2)-1)\).
+It is constant on the circle of radius \(\sqrt2\). The flow
+therefore preserves this circle and its interior. In lab
+coordinates each point initially inside that circle stays
+within \(\sqrt2\delta\) of the translating center.
+The area swept by all the supports is at most
+\(N(4L\delta+4\pi\delta^2)\), a small numerical constant.
+Every label outside this swept set is fixed. The initial
+centers form a net of radius \(1/(\sqrt2\,m)\).
+For each untouched label, the endpoint of a nearest center is
+thus at distance at least \(L-1/(\sqrt2\,m)-\sqrt2\delta\).
+After division by the initial distance plus \(\varepsilon\)
+this gives the first estimate.
+
+\paragraph{Integrated displacement.}
+Consider a label initially outside the support disks.
+Until entry into a support its lab position is unchanged.
+Denote its nonzero vertical offset from that strip center by
+\(Y\), with \(|Y|<2\delta\). When it is in the support,
+conservation of \(g\) gives
+\[
+ |w_2|(1-\chi_*(|w|^2))=|Y|/\delta,\qquad
+ -\frac{dw_1}{d\tau}
+ =(1-\chi_*(|w|^2))-2w_2^2\chi_*'(|w|^2)
+ \ge \frac{|Y|}{2\delta}.
+\]
+The trajectory stays outside the invariant inner circle.
+A traversal in the support takes dimensionless time at most
+\(8\delta/|Y|\), since the horizontal span is at most four.
+The same bound applies to an unfinished traversal at time one.
+On exit the vertical coordinate in the moving frame equals
+its incoming value, and the horizontal coordinate is on the
+left of the disk. Re-entry would require a periodic circuit
+outside the disk in the moving frame, at speed \(L\), which
+takes more than one unit of time. There is at most one disk
+per strip. Transforming back to lab coordinates, the endpoint
+displacement is at most \(8\delta^2/|Y|+4\delta\).
+The diameter of the torus supplies a second upper bound.
+
+The initially supported labels have area \(O(N\delta^2)\).
+For all other labels integrate the smaller of the two
+displacement bounds across the strips, using \(4\delta\le
+8\delta^2/|Y|\) on each strip. Splitting the vertical
+integral at \(|Y|=\delta^2\) gives
+\(\|D_F\|_1\le C N\delta^2(1+\log(1/\delta))\).
+This proves the second assertion. The zero-offset line has
+area zero and contributes nothing to this integral.
+
+\paragraph{Consequences for the two observables.}
+The triangle inequality gives an admissible symmetric
+potential \(G_\varepsilon(x)=\log(1+D_F(x)/\varepsilon)\).
+Its integral is at most \(\|D_F\|_1/\varepsilon\).
+Integrating \(G_\varepsilon(x)+G_\varepsilon(y)\) against
+any plan with area-bounded marginals gives the third pair bound.
+
+For the disk variance let \(K_r\) be the normalized indicator
+of the radius-\(r\) disk. For any displacement \(v\), its
+\(L^1\) translation difference is at most
+\(C\min(1,d(v,0)/r)\), by the area of the symmetric
+difference of disks. After pulling back by the area-preserving
+\(F\), split the kernel increment into
+\[
+ [K_r(Fx-Fy)-K_r(x-Fy)]+[K_r(x-Fy)-K_r(x-y)] .
+\]
+In the first difference integrate in \(y\) at fixed \(x\)
+and change variables by \(F\). In the second integrate in
+\(x\) at fixed \(y\). The translation bound then gives a
+variance error at most \(C\int\min(1,D_F/r)\).
+Integration in \(dr/r\) from \(4\varepsilon\) to \(1/4\)
+bounds the total error by \(C\|D_F\|_1/\varepsilon\).
+This is uniform over all initial binary colors.
+\end{document}
