@@ -1,0 +1,99 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=0.9in,vmargin=0.8in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A vortex row and the single-scale mixing test},pdfauthor={Bressan Mixing Project}}
+\newcommand{\T}{\mathbb T^2}
+\title{A vortex row and the single-scale mixing test}
+\author{Bressan Mixing Project}
+\date{24 November 2026}
+\begin{document}
+\maketitle
+
+Let \(E_0=\{0<y<1/2\}\) on \(\T\). Denote by
+\(V_r({\bf1}_E)=(2\pi r^2)^{-1}\iint_{|h|<r}
+|{\bf1}_E(z+h)-{\bf1}_E(z)|^2\,dh\,dz\) the disk variance and by
+\(Q_\varepsilon=\int_{4\varepsilon}^{1/4}V_r\,dr/r\) its scale integral.
+Carbon High's \href{../advisor/carbon-high/vortex-checkpoint.md}{vortex-row
+construction} separates the single-scale logarithmic increment from the
+scale integral.
+
+\paragraph{Proposition.}
+For all sufficiently small \(\varepsilon>0\), there is a smooth
+autonomous divergence-free flow with action below \(20\) on \([0,1]\)
+whose terminal blue set \(E_1\) satisfies
+\[
+ |\{z:d(z,\partial E_1)<4\varepsilon\}|\ge c\sqrt{\varepsilon},
+ \qquad V_{4\varepsilon}({\bf1}_{E_1})\ge c\sqrt{\varepsilon}.
+\]
+The initial values of these quantities are \(16\varepsilon\) and
+\(16\varepsilon/(3\pi)\), respectively. Meanwhile,
+\[
+ |Q_\varepsilon({\bf1}_{E_1})-Q_\varepsilon({\bf1}_{E_0})|
+       \le C\sqrt{\varepsilon}\log(1/\varepsilon).
+\]
+In particular the logarithms of the two single-scale ratios can grow
+without bound at bounded action.
+
+\paragraph{The vortices.}
+Take \(\delta=\sqrt{\varepsilon}/2\) and
+\(M=\lfloor(4\delta)^{-1}\rfloor\). Put disks of radius \(\delta\)
+at \(p_j=(4j\delta,0)\), \(0\le j<M\). They are disjoint, including at
+the periodic seam. To define a smooth angular speed, start with the
+profile on the real line which is \(7/8\) on \(s\le1/8\), \(1-s\)
+on \([1/8,13/16]\), decreases linearly with slope \(-2\) to zero at
+\(29/32\), and is zero beyond that point. Convolve with an even
+nonnegative smooth kernel supported in \((-1/32,1/32)\) of integral one.
+The result \(\chi\) is constant near zero, vanishes near \(s=1\),
+satisfies \(0\le\chi\le1\), \(|\chi'|\le2\), and equals \(1-s\) on
+\([1/4,3/4]\).
+
+In a disk write \(z=p_j+w\), \(\rho=|w|\), and take
+\(b(z)=\omega(\rho)(-w_2,w_1)\) with
+\(\omega(\rho)=(2\pi/\delta)\chi(\rho/\delta)\).
+The field is zero outside the disks. Constancy near each center and
+vanishing near each edge make the field smooth. The gradient of
+\(\omega\) is radial, so the field is divergence-free. Its gradient
+has Frobenius norm at most \(\sqrt{2}\,\omega+\rho|\omega'|
+<7\pi/\delta\). Thus the action over a unit of time is at most
+\(M\pi\delta^2(7\pi/\delta)\le7\pi^2/4<20\).
+
+\paragraph{Color at the observation scale.}
+The time-one map rotates each circle of radius \(\rho\) by
+\(\omega(\rho)\). At polar angle \(\theta\), the terminal blue
+condition is \(\sin(\theta-\omega(\rho))>0\).
+On \(\delta/4\le\rho\le3\delta/4\) the radial period is
+\(2\pi/|\omega'|=\delta^2=\varepsilon/4\), with half of each period
+in each color.
+
+For any \(z\) at radius \(\rho_z\in[3\delta/8,5\delta/8]\) and angle
+\(\theta_z\), use the polar rectangle with
+\(|\rho-\rho_z|\le\varepsilon\) and
+\(|\theta-\theta_z|\le\varepsilon/\rho_z\).
+The triangle inequality puts this rectangle in \(B(z,4\varepsilon)\).
+For small \(\varepsilon\) it stays in the linear part of the profile.
+Each of its radial segments has eight full periods, giving radial
+length \(\varepsilon\) of each color at every angle there.
+Since \(\rho\ge\rho_z/2\), the area of each color in the rectangle
+is at least \(\varepsilon^2\). Each such center \(z\) has at least
+\(1/(16\pi)\) of the opposite color in its disk. The two boundary
+rays after rotation also intersect the radial segment, so its
+distance to \(\partial E_1\) is at most \(\varepsilon\).
+Together the center annuli have area \(M\pi\delta^2/4\ge c\delta\).
+This proves both lower bounds. Initially the two straight boundaries
+have disjoint \(4\varepsilon\)-neighborhoods of total area
+\(16\varepsilon\). For the strip, averaging \(|h_2|\) over the disk
+gives \(V_r=4r/(3\pi)\).
+
+\paragraph{Integrating the scales.}
+The colors change only inside the invariant disks, which have total
+area \(M\pi\delta^2\le C\delta\). For indicators of sets \(E,F\),
+the change of the squared pair difference is bounded by the sum of
+the two endpoint indicators of \(E\triangle F\). With the normalization
+of \(V_r\) this gives
+\(|V_r({\bf1}_E)-V_r({\bf1}_F)|\le |E\triangle F|\).
+Integrating over \(4\varepsilon\le r\le1/4\) proves the scale-integral
+bound. The region with both colors at the observation scale in this
+construction has area tending to zero.
+\end{document}
