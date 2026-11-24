@@ -6,7 +6,7 @@ Bressan measures cost by integrating the magnitude of the spatial velocity gradi
 
 The research record includes unsuccessful arguments, the counterexamples that ruled them out, the numerical programs, and independent reviews. [Index of attempts](advisor/research-attempts.md) · [Current research status](STATUS.md)
 
-Research resumed on 24 November with independent Gemini Neon XHigh and Carbon High workers. The latest manuscript proves the equivalence between the every-disk conjecture and the cost of making a fixed mass of short opposite-color pairs. [Orchestrator’s log](advisor/orchestrator/progress.md#24-november-2026--independent-workers-and-the-short-matching-reduction) · [Short-matching proof](proofs/short-matchings-and-every-disk-mixing.pdf)
+Research resumed on 24 November with independent Gemini Neon XHigh and Carbon High workers. The short-matching manuscript proves the equivalence between the every-disk conjecture and the cost of making a fixed mass of short opposite-color pairs. A separate audit rules out a class of multiscale variance estimates on compressible intervals. [Orchestrator’s log](advisor/orchestrator/progress.md#24-november-2026--independent-workers-and-the-short-matching-reduction) · [Short-matching proof](proofs/short-matchings-and-every-disk-mixing.pdf) · [Variance audit](proofs/variance-under-compression.pdf)
 
 ## What the proofs establish
 

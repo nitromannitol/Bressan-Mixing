@@ -162,6 +162,97 @@ logarithmic coefficient. The same finite-perimeter preparation and
 stability argument makes these colorings smooth volume-preserving
 images of the half-band, at an additional preparation cost.
 
+\paragraph{Testing every continuous two-density weight.}
+The same two compression tests rule out a uniform unit-action bound
+for any continuous symmetric nonnegative weight \(W(\rho(z),\rho(w))\)
+with \(W(1,1)=W_0>0\). Assume \(W\) is defined on
+\([\lambda_0,\lambda_0^{-1}]^2\). One may prescribe \(A_*>0\) and find a
+counterexample interval of action at most \(A_*\) in a smooth history
+from the half-band, using its globally transported density. The
+interval can be a deformation or its reversal.
+
+Choose \(d>0\) with \(d\le A_*\) and
+\((1-d)/(1+d)\ge\lambda_0\).
+A one-coordinate map with \(\gamma_t(x)=x+t\,u(x)\) and
+\(1+u'\in[1-d,1+d]\) has action \(\int|u'|\le d\).
+Every intertime Jacobian is a quotient of two numbers in
+\([1-d,1+d]\), and reversing the interval preserves its action.
+Both tests below use these maps. If an increment of the energy
+has a nonzero logarithmic coefficient, use the direction in
+which the increment is positive. To realize the reverse interval
+with globally transported density, first prepare the test coloring
+at density one by volume-preserving motion. Run the forward
+deformation before reversing it. Smooth time changes flat at the
+joins preserve the action and all the Jacobian bounds.
+
+First prescribe a constant Jacobian \(j\in(1-d,1+d)\) on a fixed
+interval \(I\) of length less than \(1/4\). Such a map is obtained with
+\(u'=(j-1)\eta\), where \(\eta\) equals one on \(I\), has mean zero,
+and takes values in \([-1,1]\). One can subtract a disjoint translate
+of a smooth cutoff equal to one on \(I\). Use the horizontal
+strip coloring on this slab, with the same pure-color background
+as above adjusted to make the total blue area one half.
+At interior points of the deformed slab the density equals \(1/j\)
+and its area is multiplied by \(j\). The coefficient of
+\(\log(1/\varepsilon)\) in the increment is therefore
+\[
+ \frac{|I|}{4}\big(j W(1/j,1/j)-W_0\big).
+\]
+The strip boundaries and chord errors cost \(O(1)\) after scale
+integration, as in the preceding calculation. If this test gives
+zero for all such \(j\), we have
+\begin{equation}\label{density-diagonal}
+ W(1/j,1/j)=W_0/j \qquad (1-d<j<1+d).
+\end{equation}
+
+For the second test let a cell have Jacobian profile \(J\) of mean
+one. Use \(\gamma_t(x)=x+(t/M)u_{\rm cell}(Mx)\), where
+\(u_{\rm cell}(s)=\int_0^s(J(a)-1)\,da\), so each cell endpoint
+stays fixed. In a fixed slab \(I=[0,1/4)\), color the labels from
+\(B\subset[0,1)\) blue in every cell. Choose \(M\ge1/\varepsilon\)
+a multiple of four. Outside the slab use a pure-color background
+to set the total initial blue area to one half.
+Ignoring \(O(r)\) boundary strips, the target integrand at each
+source point is a bounded function of the first-coordinate lag
+with period \(1/M\). Integrating each horizontal chord therefore
+gives its cell mean up to \(O(1/M)\), uniformly in the source.
+Averaging the source over the full cells of \(I\) and using symmetry
+of \(W\), the terminal variance at scale \(r\) is
+\[
+ |I|\int_B\int_{B^c}
+   J(s)J(t)W(J(s)^{-1},J(t)^{-1})\,dt\,ds
+       +O\bigl(r+1/(Mr)\bigr).
+\]
+The factors \(J\) come from changing the two terminal coordinates
+back to cell labels. The initial variance has leading value
+\(|I|\,|B|(1-|B|)W_0\). As before, the errors integrate to \(O(1)\).
+
+Choose \(j>1>\ell\) in \((1-d,1+d)\) with
+\(p=(1-\ell)/(j-\ell)>1/2\). For the cell coefficient take \(J=j\)
+on the first fraction \(p\) of the cell and \(J=\ell\) on the rest.
+Periodic mollification preserves the mean and compression bounds.
+Continuity of \(W\) implies that the coefficient for the smooth
+profiles tends to the coefficient for this two-valued profile.
+Any strict discrepancy for the latter therefore persists for a
+fixed smooth choice before sending \(\varepsilon\) to zero.
+
+When \(B\) consists of exactly the \(j\)-part, equality of the
+coefficients would force \(j\ell W(1/j,1/\ell)=W_0\). If that
+equality and \eqref{density-diagonal} both hold, use a different
+coloring \(B\) containing half of the \(j\)-part and half of the
+\(\ell\)-part. The initial coefficient is \(|I|W_0/4\). The
+terminal one, divided by \(|I|W_0/4\), is
+\[
+ p^2j+(1-p)^2\ell+2p(1-p)
+   =1+p(2p-1)(j-1)>1 .
+\]
+This supplies the required increment in the remaining case.
+All these test colorings have finite perimeter. The bounded
+weight and the same area-preserving approximation of their
+starting sets preserve the nonzero coefficients, including in
+reverse. Thus the obstruction holds on intervals of actual
+histories from the half-band.
+
 \paragraph{The half-density reduction.}
 For \(\rho\ge0\) and a color sign \(\sigma=2\one_E-1\), direct
 expansion gives
