@@ -1,0 +1,229 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=.93in,vmargin=.76in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Almost isometries and the times of pair separation}}
+\newcommand{\T}{\mathbb T^2}
+\newcommand{\dd}{\,d}
+\newcommand{\av}{\mathop{\rm av}}
+\newcommand{\sym}{\operatorname{sym}}
+\newcommand{\osc}{\operatorname{osc}}
+\begin{document}
+\begin{center}
+{\Large\bfseries Almost isometries and the times of pair separation}\\[3pt]
+24 November 2026
+\end{center}
+
+Neon's checkpoint 18 proposes a fixed Lipschitz bound on a large set
+by following balls with the local mean velocity and allowing their
+contents to rotate. We verify the moving-ball covering and obtain a
+distortion factor arbitrarily close to one. We apply it to particle
+pairs supplied by every mixer in the original problem.
+
+\paragraph{Theorem 1.}
+Let $Y_t$ be a smooth flow from the identity on the unit flat torus,
+with $\ell\le\det DY_t\le\ell^{-1}$ for all times. Put
+$M=\int_0^1\int_\T |\sym D b|$, using the Frobenius norm.
+For every $0<\eta\le1/4$ there is a compact set $G$ with
+$|\T\setminus G|\le C_\ell M/\eta$ on which
+\[
+ (1-\eta)d(x,y)\ \le\ d(Y_t x,Y_t y)\
+      \le\ (1+\eta)d(x,y) \qquad(x,y\in G,\ 0\le t\le1).
+ \tag{1}
+\]
+The same set works at all radii and times. A flow map between two
+times of an original flow with compression factor $\lambda$ has
+$\ell=\lambda^2$, also when the flow is run backwards.
+
+\paragraph{Rigid motions on balls.}
+On $B_r(c)$ there are parameters $a=\av_{B_r(c)} b$ and a scalar
+$\omega$, smooth in $c$ and time, such that, for $J(u_1,u_2)=(-u_2,u_1)$,
+\[
+ \int_{B_r(c)}|b(z)-a-\omega J(z-c)|\dd z
+       \le C r\int_{B_r(c)}|\sym D b|\dd z .                 \tag{2}
+\]
+Here is an elementary proof. Rescale to the unit disk and write $f$
+for the rescaled field. For independent uniform $u,v$ in the disk set
+$H=(f(u)-f(v))\cdot(u-v)$. Integration of the directional strain
+on the segment gives $\mathbb E|H|\le C\av|\sym D f|$. On the
+first half of the segment integrate in $u$ with $v$ fixed and on
+the second integrate in $v$ with $u$ fixed. The inverse Jacobians
+are at most four. Since $\mathbb E(vv^\top)=c_0 I$, one has
+\[
+  \mathbb E_v[vH]=-c_0 f(u)-\mathbb E[v f(v)^\top]u
+                         +\mathbb E[v(f(v)\cdot v)] .
+\]
+Thus $f$ is within $C\mathbb E|H|$ in mean of an affine field
+$a_0+Lu$. For that field $\mathbb E|(u-v)^\top L(u-v)|\le
+C\mathbb E|H|$ by the triangle inequality. The left side is a
+norm on the finite-dimensional space of symmetric parts of $L$,
+so $|\sym L|\le C\mathbb E|H|$. Drop the symmetric part and
+replace $a_0$ by $\av f$ using the mean of $u$. This proves (2)
+and gives smooth parameters by the displayed moments.
+
+\paragraph{A ball moving with its mean velocity.}
+Fix $r\le r_0=1/64$. The center $c_r(t)$ starts at $x$ and solves
+$\dot c_r(t)=\av_{B_r(c_r(t))}b(t,\cdot)$. Let $I_{x,r,t}$ carry
+$x$ to $c_r(t)$ and rotate offsets through angle $\int_0^t
+\omega(s,c_r(s))\dd s$. The energy in the moving ball is
+\[
+ E(x,r)=r^{-2}\int_0^1\int_{B_r(c_r(t))}|\sym Db|\dd z\dd t .
+\]
+For $u\in B_{r/4}(x)$ follow the offset $Y_tu-c_r(t)$ in the
+rotating frame until it first reaches radius $r/2$. Its speed is
+the residual in (2). Exit requires travel at least $r/4$. Before
+exit the accumulated speed bounds the difference from $I_{x,r,t}u$.
+After exit it also bounds $r/4$ times any quantity in $[0,1]$.
+Changing variables by $Y_t$ gives
+\[
+ \av_{B_{r/4}(x)}\sup_t
+       \min\{1,d(Y_tu,I_{x,r,t}u)/r\}\le C_\ell E(x,r).
+ \tag{3}
+\]
+The area of all initial labels that travel from outside
+$B_{r/2}(c_r(t))$ into $B_{r/4}(c_r(t))$ at any later time
+is at most $C_\ell r^2 E(x,r)$. On the intervening annulus each
+of these labels incurs at least $r/4$ of residual travel.
+The same change of variables proves the assertion.
+
+\paragraph{Covering the bad starting points.}
+Choose $0<\theta\le c_\ell$ with $c_\ell$ sufficiently small.
+Call $x$ bad if $E(x,r)>\theta$ at some $r\in(0,r_0]$.
+We show that the bad set has area at most $C_\ell M/\theta$.
+If $M\ge (r_0/64)^2\theta$ the bound is immediate.
+Otherwise all radii $r\ge r_0/64$ have energy less than $\theta$.
+Continuity in the radius gives each bad $x$ a positive last
+radius $r(x)$ with energy equal to $\theta$. All larger radii
+through $r_0$ have smaller energy.
+
+Greedily select mutually disjoint space-time tubes at these last
+radii, at each step taking at least half the supremum of the
+remaining radii. Use closed disks for the intersection test.
+The selected radii $r_i$ satisfy $\sum_i r_i^2\le M/\theta$.
+Consequently every bad tube meets a selected tube with
+$r(x)\le2r_i$. Otherwise it would remain eligible as the selected
+radii tend to zero. Put $R_i=32r_i$. At every time the centers of
+the $r_i$ and $R_i$ tubes starting from $x_i$ are within $2r_i$.
+Indeed apply (3) on the common initial disk $B_{r_i/4}(x_i)$.
+Changing the averaging disk for the larger tube costs a factor
+$32^2$ and testing an error of $r_i/4$ costs a further factor
+$128$. For small enough $c_\ell$ both errors are at most
+$r_i/4$ at a common point. Its two rotated initial offsets have
+length at most $r_i/4$.
+
+At an intersection time the whole bad ball of radius $r(x)$ lies
+in $B_{8r_i}(c_{R_i}(t))$, by the triangle inequality. At least
+half the labels in $B_{r(x)/4}(x)$ land in that bad ball, by (3).
+Each either starts in $B_{16r_i}(x_i)$ or makes a crossing of
+the $R_i/2$ to $R_i/4$ annulus. Take the union $U$ of the starting
+disks $B_{16r_i}(x_i)$ and all such crossing labels of the large
+tubes. The annulus estimate gives $|U|\le C_\ell\sum_i r_i^2$.
+Each bad $x$ has a starting disk with at least half its area in
+$U$. The usual fivefold disk covering bound then gives
+$|\{x\text{ bad}\}|\le 50|U|$. This argument counts entries at
+all possible intersection times for each selected tube.
+
+\paragraph{Recovering the distortion near one.}
+Fix a time and write $I_{x,r}$ for its rigid comparison. For good
+$x$, compare $I_{x,r}$ and $I_{x,r/2}$ on $B_{r/8}(x)$.
+For two good centers at distance $r/8$, compare their radius-$r$
+rigid maps on the intersection of their initial $r/4$ disks,
+which contains a disk of radius $r/8$. On either common disk,
+(3) bounds the mean truncated difference of the two maps by
+$C_\ell\theta$ in units of $r$. At some point the difference is
+less than $r$. Both maps are isometries there, so consistent
+Euclidean lifts differ by at most $3r$ throughout the common disk.
+The torus distance equals the lifted distance there, and removing
+the truncation costs a factor at most three. An affine map with
+mean absolute value $a$ on a disk of radius $r/8$ has supremum
+at most $Ca$ within distance $2r$ of its center. This follows by
+rescaling and equivalence of norms for affine maps.
+
+In particular $d(c_{x,r}(t),c_{x,r/2}(t))\le C_\ell\theta r$.
+As $r\to0$ the averaged velocities converge uniformly to $b$ and
+their trajectories converge to $Y_t x$. Dyadic summation gives
+$d(Y_t x,c_{x,r}(t))\le C_\ell\theta r$. For $d(x,y)=r/8$ the
+comparison on the overlap, evaluated at $y$, permits use of the
+\emph{same} rigid map $I_{x,r}$ at both $x$ and $y$. The error
+at each is at most $C_\ell\theta r$. This proves (1) for distances
+up to $r_0/8$ by choosing $\theta=c'_\ell\eta$.
+
+For larger distances subtract the translation
+$v(t)=\int_0^t\av_\T b(s)\dd s$. On the torus
+$\|b-\av b\|_1\le C\|\sym Db\|_1$, from
+$\Delta b=2\operatorname{div}(\sym Db)-\nabla\operatorname{tr}(\sym Db)$
+and integrability of the gradient of the torus Green function
+(its singularity is $O(1/|z|)$). Hence
+$\int_\T\sup_t d(Y_tz,z+v(t))\dd z\le C_\ell M$.
+Also discard labels for which this distance exceeds $\eta r_0/16$.
+The extra area is at most $C_\ell M/\eta$ and the triangle
+inequality now proves (1) at every remaining distance.
+Both discarded sets are open by continuous dependence.
+
+\paragraph{Theorem 2.}
+Let $\pi$ be a positive measure on distinct pairs of particles, with
+both spatial marginals bounded by $K$ times area at every time. Put
+$d_t=d(X_tu,X_tv)$. For any common finite time partition
+$\mathcal P$ and $p>1$,
+\[
+ \int\sum_{I\in\mathcal P}
+       \min\{1,\osc_{t\in I}\log d_t\}^{p}\dd\pi
+     \le C_\lambda K\,\frac p{p-1}
+          \int_0^1\int_{\T}|\sym Db| .                      \tag{4}
+\]
+Indeed on an interval of strain cost $M_I$, apply (1) at its
+initial time with $\eta=s/8$ for $0<s\le1$. If both labels start
+in $G$, the logarithmic oscillation is bounded by
+$\log((1+\eta)/(1-\eta))<s$. The other pairs have mass at most
+$C_\lambda K M_I/s$. Integrate against $p s^{p-1}\dd s$
+and sum. Overlapping observation intervals have the same bound
+multiplied by their maximal temporal multiplicity.
+
+\paragraph{What every actual mixer supplies.}
+At the final time take $u$ in the image of the middle half of the
+original blue band, $v$ white in $B_\varepsilon(u)$, with weight
+$\dd u\dd v/(\pi\varepsilon^2)$. This measure has mass at least
+$\lambda\kappa/4$. Both marginals are bounded by area and by
+$\lambda^{-2}$ times area at every earlier time. Follow the same
+pairs backwards. Every separation goes from at most $\varepsilon$
+to at least $1/8$. By observing the successive first times at
+$\varepsilon,{\rm e}\varepsilon,{\rm e}^2\varepsilon,\ldots,1/8$
+(stop at the last level at most $1/8$), each pair has
+\[
+ \sup_{\mathcal P}\sum_{I\in\mathcal P}
+       \min\{1,\osc_I\log d_t\}^{2}
+         \ \ge\ \lfloor\log(1/(8\varepsilon))\rfloor .        \tag{5}
+\]
+Thus (4) proves the full logarithmic bound whenever one common
+partition captures a fixed fraction of these squared oscillations
+in the integral over pairs. It puts no conditions on time switching,
+the velocity directions, or the geometry of the color boundaries.
+
+\paragraph{A test of the missing interchange.}
+One cannot pass from (4) to the required integral of the supremum
+using monotonicity and the common endpoint distances alone. For an
+integer $N\ge2$, take one group of equal weight for each width
+$w_k=2^{-k-3}$, $1\le k\le N$. Independently take a uniform
+starting time $s\in[1/4,1/2]$. Make $\log d$ rise smoothly from
+$-\log8-N$ to $-\log8$ in $[s,s+w_k]$, monotonically with speed
+at most $2N/w_k$, and keep it constant elsewhere. Every record
+has (5) with $N$ in place of the floor.
+
+For one fixed interval of length $h$, the probability that it
+meets the rise is at most $4(h+w_k)$. Its oscillation is at most
+$2Nh/w_k$. For $h\le w_k/N$, for $w_k/N<h\le w_k$, and for
+$h>w_k$, these two bounds respectively give the following common
+upper estimate for the expected clipped square:
+\[
+ C h\left[1+N\min\left(\frac{Nh}{w_k},
+                             \frac{w_k}{Nh}\right)\right].
+\]
+The sum of the minima over geometric widths is bounded by a
+numerical constant. Averaging the groups gives $Ch$ for the
+interval, hence $C$ for \emph{every} common partition. The
+records in this test are scalar distance histories. Realizing or
+excluding the corresponding scheduling of separations at
+sublogarithmic cost in an actual bounded-compression flow is
+the unresolved geometric question.
+\end{document}
