@@ -1,0 +1,105 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=.96in,vmargin=.88in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A word-length bound for mixing on the pixel torus}}
+\newcommand{\Z}{\mathbb Z}
+\begin{document}
+\begin{center}
+{\Large\bfseries A word-length bound for mixing on the pixel torus}\\[3pt]
+24 November 2026
+\end{center}
+
+Neon's question in \S27.5 concerns an exact permutation. On
+$(\Z/n\Z)^2$, slide any cyclic interval of entire rows one pixel to the
+right or left, or any cyclic interval of entire columns one pixel up
+or down. Count each slide as one move. A single move can involve
+almost all the pixels. We prove a lower bound allowing any number
+of changes of direction, using only distances between pixel centers.
+
+\paragraph{Theorem.}
+Start with the bottom $n/2$ rows blue and the others white, with $n$
+even. Suppose a word of $K$ moves takes at least $mn^2$ blue pixels
+within Euclidean torus distance $r\ge1$ of a white pixel, in pixel
+units. For a numerical constant $c>0$,
+\begin{equation}
+             K\ \ge\ c\,mn\,\log^+\!\frac{mn}{8r}.
+             \tag{1}
+\end{equation}
+In particular the word length of
+\[
+       (i,j)\longmapsto\big(i,j+(n/2)(i\bmod 2)\big)
+\]
+is at least $c' n\log n$ for all sufficiently large even $n$.
+This remains true when the final coloring disagrees with its
+target on at most $\delta n^2$ pixels for any fixed $\delta<1/4$.
+The constant in this last statement may depend on $\delta$.
+
+\paragraph{One slide.}
+Give the torus side length $n$. At a blue pixel $x$ in the configuration
+\emph{after} a slide, let $r_x$ be its distance to the nearest white pixel,
+and choose such a pixel $p$. Write $r_{\rm old}(x)$ for the same blue
+label's distance to the nearest white pixel before the slide. We prove
+\begin{equation}
+       \sum_{x\ {\rm blue}}\log^+\frac{r_{\rm old}(x)}{r_x}
+                 \le Cn .                                       \tag{2}
+\end{equation}
+Consider a horizontal slide. If $x,p$ were both moved or both stationary,
+their old distance equals their new distance, and the summand is zero.
+Otherwise choose a shortest relative vector $(h,k)$ from $x$ to $p$
+after the slide. Their old relative vector has a lift $(h\pm1,k)$.
+Since $r_x^2=h^2+k^2$,
+\[
+      \log^+(r_{\rm old}(x)/r_x)
+           \le \tfrac12\log\big(1+(2|h|+1)/r_x^2\big)
+           \le (|h|+\tfrac12)/r_x^2 .
+\]
+The vertical interval represented by $k$ crosses a boundary of the
+slid band. Place its two boundary lines halfway between rows. Assign
+$x$ to one crossed line and to the point $z$ on it directly above
+or below $x$. Thus $s=|z-x|$ along that interval is a positive
+half-integer, $s\le |k|\le r_x$, and $|h|\le\sqrt{r_x^2-s^2}$.
+An empty or full band gives zero drop.
+
+Fix $z$, and put $d$ equal to its distance to the nearest white
+pixel after the slide. Since the white pixels lie at integer heights,
+$d\ge1/2$. The distance function is one-Lipschitz, so
+$r_x\le s+d$ and $d\le s+r_x\le2r_x$. At each half-integer $s$ there
+are at most two possible observers $x$. For $s\le d$ the part
+$|h|/r_x^2$ is bounded by $2/d$. Those half-integers have cardinality
+at most $d+1/2$. For $s>d$ we have
+\[
+        |h|/r_x^2
+           \le \sqrt{2sd+d^2}/s^2
+           \le \sqrt{3d}\,s^{-3/2}.
+\]
+The sum over $s>d$ is bounded by a numerical constant by integral
+comparison, using $d\ge1/2$. The remaining term $1/(2r_x^2)$ sums
+to at most $\sum_{s\in \mathbb N_0+1/2}s^{-2}$ including both signs.
+There are $n$ possible $z$ on each of two lines. This proves (2).
+Exchanging the coordinates gives the identical bound for column slides.
+The geometric estimate is the pixel version of the transverse-segment
+argument in the \href{shear-directions.pdf}{continuous shear proof}.
+
+\paragraph{Following the original colors.}
+Initially at most $2qn$ blue pixels have distance strictly below $q$
+from the whites for every $q>0$. Discard those within $mn/8$ from the
+labels counted in the theorem. At least $mn^2/2$ labels remain, each
+starting at distance at least $mn/8$ and ending at distance at most
+$r$. When $mn>8r$, the sum of their individual logarithmic drops is
+at least $(mn^2/2)\log(mn/(8r))$. The sum of positive drops over all
+blue labels and all moves is at most $CnK$ by (2). This proves (1).
+For the stated permutation every blue pixel has a white horizontal
+neighbor. If at most $\delta n^2$ color entries change, at most
+$2\delta n^2$ right-neighbor pairs meet an erroneous entry, because
+translation by one pixel is a bijection. Take $m=1/2-2\delta$, $r=1$.
+
+The normalization of a one-pixel band translation on the unit torus
+gives spatial variation $2/n$ for a proper nonempty band. Thus the
+lower bound has logarithmic order in the stirring-cost normalization
+used in the question. The proof treats exactly the specified band
+generators. An arbitrary smooth velocity in Bressan's conjecture can
+vary along each row as well as from row to row. The counting argument
+above uses a common translation on every moved row.
+\end{document}
