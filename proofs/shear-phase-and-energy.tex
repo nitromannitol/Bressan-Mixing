@@ -1,0 +1,166 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=0.9in,vmargin=0.76in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Phase decomposition of the logarithmic energy of a shear},pdfauthor={Bressan Mixing Project}}
+\newcommand{\T}{\mathbb T^2}
+\begin{document}
+\begin{center}
+{\Large\bfseries Phase decomposition of the logarithmic energy of a shear}\\[2pt]
+Bressan Mixing Project\\
+24 November 2026
+\end{center}
+
+Carbon High's \href{../advisor/carbon-high/shear-phase-checkpoint.md}
+{phase calculation} identifies the signed term that carries the
+logarithmic loss when estimating shear energies separately.
+The even phase change and the remainder after subtracting the
+regularized linear odd phase both sum at linear cost.
+
+\paragraph{Energy and Fourier notation.}
+Set \(a=4\varepsilon\), \(R=1/4\), and let \(G_r\) be the
+periodization of \((\pi r^2)^{-1}e^{-|h|^2/r^2}\).
+Use the Gaussian energy
+\[
+ Q(f)=\int_a^R \frac{dr}{2r}\iint_{\T\times\T}
+             G_r(x-y)|f(x)-f(y)|^2\,dx\,dy .
+\]
+It has spectral multiplier
+\(\int_a^R(1-e^{-\pi^2r^2|\xi|^2})\,dr/r\).
+At each nonzero integer frequency this equals
+\(\log\min(|\xi|,1/\varepsilon)+O(1)\), uniformly in the cutoff,
+by splitting the integral at \(r=1/(\pi|\xi|)\).
+The disk energy with \(|f(x)-f(y)|\) in place of its square
+is the integral of the disk energy of the superlevel sets,
+by the layer-cake identity. This is exact for real bounded \(f\).
+
+For the pullback by \(S_\psi(x_1,x_2)=(x_1,x_2+\psi(x_1))\)
+write \(f=\sum_n f_n(x_1)e^{2\pi i n x_2}\).
+The change in \(Q\) is the sum, for \(n\ne0\), of the integrals
+against \(P_n(x-y)\,dx\,dy\) on the two horizontal circles of
+\[
+ \operatorname{Re}\big(f_n(x)\overline{f_n(y)}\big)(1-\cos\theta)
+  +\operatorname{Im}\big(f_n(x)\overline{f_n(y)}\big)\sin\theta ,
+ \qquad \theta=2\pi n(\psi(x)-\psi(y)).
+\]
+Here \(P_n\) is the one-dimensional periodization of
+\[
+ p_n(h)=\int_a^R
+      \frac{e^{-h^2/r^2-\pi^2n^2r^2}}{\sqrt\pi r^2}\,dr
+ \le \frac{e^{-2\pi|n||h|}}{2|h|}.
+\]
+The exact phase identity follows by Parseval, because the shear
+multiplies \(f_n\) by \(e^{2\pi i n\psi}\). The kernel estimate
+uses the same integral as in the
+\href{disk-variance-shear-obstruction.pdf}{one-shear bound}.
+
+\paragraph{Linear cost for the even term and odd remainder.}
+Put \(V=\int|\psi'|\) and let \(M(x)\) be the centered maximal
+function of \(|\psi'|\) on the circle.
+A shortest interval gives
+\(|\psi(x+h)-\psi(x)|\le2|h|M(x)\) for every real lift \(h\).
+For every factor \(H(\theta)\) satisfying
+\(|H(\theta)|\le C\min(1,\theta^2)\), either the real or imaginary
+correlation multiplied by \(H\) contributes in absolute value
+at most \(C'V\|f\|_\infty^2\).
+To see this, split \(|f_n(x)f_n(y)|\) between \(|f_n(x)|^2\)
+and \(|f_n(y)|^2\), apply the bound at the charged endpoint,
+and unfold the periodization. With \(u=2\pi|n||h|\), the
+factor integrated against \(|f_n(x)|^2\) is at most a constant times
+\[
+ \int_0^\infty e^{-u}\min(1,4u^2 M(x)^2)\,\frac{du}{u}
+ \le C'\begin{cases}
+    M(x)^2,& M(x)\le1,\\
+    1+\log M(x),& M(x)>1.
+ \end{cases}
+\]
+For \(M\le1\) use the quadratic bound throughout. For \(M>1\)
+split at \(1/M\) and at one. The weak \(L^1\) maximal bound
+\(|\{M>s\}|\le CV/s\) gives an integral of the right side
+bounded by \(C'V\), using its derivatives \(2s\) for \(s<1\)
+and \(1/s\) for \(s>1\). Sum over \(n\) using Parseval at each \(x\).
+
+The result applies to \(H(\theta)=1-\cos\theta\) and to
+\(H(\theta)=\sin\theta-\theta/(1+\theta^2)\). For the second
+factor the Taylor bound is cubic at zero and it stays
+bounded for all \(\theta\). Thus in any finite word of
+horizontal and vertical shears of total variation \(A\),
+the absolute contributions of these two parts sum to at most
+\(CA\|f_0\|_\infty^2\). Rotation gives the same calculation
+for the other coordinate direction. The disk-to-Gaussian
+increment comparison also costs \(O(A)\) on the whole word.
+For a unit-action estimate, the remaining term is the sum of
+the imaginary correlations multiplied by \(\theta/(1+\theta^2)\).
+The \href{prepared-log-besov-obstruction.pdf}{prepared-strip example}
+shows why an absolute \(O(V)\) estimate for this term on every
+single step would fail.
+
+\paragraph{A periodic stress formula and its shear average.}
+It is convenient to use the radial integrated Gaussian kernel
+\(J(h)=\int_a^R(\pi r^2)^{-1}e^{-|h|^2/r^2}\,dr/r\)
+on \(\mathbb R^2\) and to unfold the lag, since its periodization
+on the torus is generally nonradial. Define
+\[
+ T_f(z)=\frac12\int_0^1\int_{\mathbb R^2}
+          h\otimes \nabla J(h)
+          |f(z+(1-s)h)-f(z-sh)|^2\,dh\,ds .
+\]
+The arguments of \(f\) are taken periodically. Along
+incompressible transport of \(f\) by \(b\), differentiating
+in particle labels and writing
+\(b(x+h)-b(x)=\int_0^1 Db(x+sh)h\,ds\) gives
+\[
+ \frac{d}{dt}Q(f_t)
+ =\int_\T \operatorname{Tr}\big(Db_t(z)T_{f_t}(z)\big)\,dz .
+\]
+Its trace part drops out, since \(\operatorname{div}b_t=0\).
+The pullback \(f\circ S_{\tau\psi}\) corresponds to velocity
+\(-\psi(x_1)e_2\). Its derivative at \(\tau=0\) is
+\(\int\psi'\Phi_f\), where
+\(\Phi_f(x_1)=-\int (T_f)_{12}(x_1,x_2)\,dx_2\).
+
+This particular choice of the additive mean of the shear response
+has the identity
+\[
+ \int_{\mathbb T^1}\Phi_f
+   =\sum_{\xi\ne0}|\widehat f(\xi)|^2
+      \frac{\xi_1\xi_2}{|\xi|^2}
+      \left(e^{-\pi^2a^2|\xi|^2}-e^{-\pi^2R^2|\xi|^2}\right).
+\]
+Indeed averaging the squared differences over \(z\) yields
+\(2\sum_\xi|\widehat f(\xi)|^2(1-\cos(2\pi\xi\cdot h))\).
+Integrate \(h_1\partial_{h_2}J\) against this factor by parts
+in \(h_2\). The identity then follows by differentiating the
+Gaussian transform in its first frequency coordinate and
+integrating in \(r\). The mean is bounded by \(\|f\|_2^2/2\).
+
+For a test \(\sigma\) with \(\|\sigma\|_\infty\le1\), its
+mean-zero part is the derivative of a periodic Lipschitz
+\(\psi\) with \(\|\psi'\|_\infty\le2\). In the phase difference
+for \(\tau\psi\), bound \(|1-e^{i\theta}|\) by \(|\theta|\)
+and use \(|\Delta\psi|\le2|h|\). Unfolding as above gives
+\(|Q(f\circ S_{\tau\psi})-Q(f)|\le C|\tau|\|f\|_\infty^2\).
+At the origin this bounds the integral against the mean-zero
+part of \(\sigma\). Adding the mean estimate and taking the
+supremum over tests gives \(\|\Phi_f\|_1\le C\|f\|_\infty^2\).
+The instantaneous derivative still pairs \(\Phi_f\) with an
+\(L^1\) gradient, for which this \(L^1\) response bound alone
+is insufficient.
+
+\paragraph{A characterization by bounded corrections.}
+Suppose the change in \(Q\) under any shear word \(\mathcal W\)
+is at most \(C_*A(\mathcal W)+C_2\) for all \(\|f\|_\infty\le1\),
+uniformly in the cutoff. Define
+\[
+ U(f)=\sup_{\mathcal W}
+     \big[Q(f\circ\mathcal W)-Q(f)-C_*A(\mathcal W)\big].
+\]
+The empty word gives \(U(f)\ge0\) and the assumption gives
+\(U(f)\le C_2\). Inserting a first shear into a word shows that
+\(Q+U\) has one-shear increment at most \(C_*V\).
+Conversely, summing this one-shear bound yields the word estimate
+whenever a correction \(U\) with \(0\le U\le C_2\) exists.
+This equivalence does not construct the required correction
+without the word estimate.
+\end{document}
