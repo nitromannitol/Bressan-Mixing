@@ -1,0 +1,199 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=0.9in,vmargin=0.74in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Signed dyadic crossings and logarithmic pair expansion},pdfauthor={Bressan Mixing Project}}
+\newcommand{\T}{\mathbb T^2}
+\begin{document}
+\begin{center}
+{\Large\bfseries Signed dyadic crossings and logarithmic pair expansion}\\[2pt]
+Bressan Mixing Project\\
+24 November 2026
+\end{center}
+
+We check the crossing argument in \href{../advisor/carbon-high/phase-four-checkpoint.md}
+{Carbon's Theorem 16.1(2)--(3)}.
+The signed crossing sum is equivalent, at bounded action
+and compression, to the symmetric endpoint observable.
+
+\paragraph{Signed crossings.}
+Fix \(0<\varepsilon<1/4\). Let \(X_t\) be a smooth flow with \(X_0=\mathrm{id}\),
+\(\det DX_t\ge\lambda>0\), and action
+\(A=\int_0^1\|D_x b_t\|_1\,dt\).
+For a pair of initial labels \(x,y\), let
+\(R(t)=d(X_t x,X_t y)+\varepsilon\) and \(r_m=2^m\varepsilon\)
+for integers \(m\ge1\).
+Count the band \(m\) when \(R(0)\le r_m\) and \(R(1)\ge 2r_m\).
+Use the first hit \(t_m^+\) of \(2r_m\) and the last time
+\(t_m^-\le t_m^+\) with \(R(t_m^-)=r_m\).
+Both times exist by continuity. The open intervals
+\((t_m^-,t_m^+)\) are disjoint for each pair, since throughout
+each interval \(r_m<R(t)<2r_m\).
+
+Let \(n\) be the number of counted bands with \(r_m\le1/16\).
+Up to an absolute additive constant, \(n\log 2\) equals
+\(\log^+(R(1)/R(0))\).
+Indeed, in the variable \(\log_2(R/\varepsilon)\), each
+counted band is a full unit interval contained between the
+initial and final values. The endpoints can cut at most
+two unit intervals. The first omitted interval has length
+at most one, since \(R(0)\ge\varepsilon\). The omitted
+large bands have total length bounded by an absolute
+constant, since \(R(1)\le\operatorname{diam}(\T)+\varepsilon\).
+
+For any counted band with \(r_m\le 1/16\), choose the
+relative lift \(z(t)\in\mathbb R^2\) at \(t_m^-\) of length
+\(r_m-\varepsilon\), and follow it continuously.
+Throughout the interval its torus distance is at most \(1/8\).
+The lift stays in the same component of the union of
+balls of radius \(1/8\) centered at integer vectors. Therefore
+\(|z(t_m^+)|=2r_m-\varepsilon\), and
+\[
+ 1\ \le\ \frac1{r_m}
+ \left|\int_{t_m^-}^{t_m^+}
+       (b_t(X_t x)-b_t(X_t y))\,dt\right|
+ \ \le\ 3 .
+\]
+The two inequalities use the difference and the sum,
+respectively, of the lengths of the endpoint lifts.
+
+Write \(S_\varepsilon(\mu)\) for the sum of these signed
+vector increments divided by \(r_m\) and integrated against a
+positive plan \(\mu\), using all counted bands.
+For \(r_m>1/16\), use disjointness of the crossing
+intervals and subtract the spatial mean of \(b_t\) from its
+two endpoint evaluations. If each marginal of \(\mu\) is
+bounded by area, the integral of the resulting upper bound
+over pairs is at most
+\[
+ 32\lambda^{-1}\int_0^1\|b_t-\textstyle\int_\T b_t\|_1\,dt
+ \le C\lambda^{-1}A .
+\]
+This follows by change of variables at each time and the
+torus \(L^1\) Poincar\'e inequality. In particular, for such plans
+\[
+ \begin{split}
+ \int \log^+(R(1)/R(0))\,d\mu
+     &\le C+(\log 2)\,S_\varepsilon(\mu),\\
+ S_\varepsilon(\mu)
+     &\le \frac{3}{\log 2}\int \log^+(R(1)/R(0))\,d\mu
+                 + C\lambda^{-1}A .
+ \end{split}
+\]
+These are equivalent uniform estimates when \(A\le1\).
+Positive expansion has the same supremum over full couplings
+as over area-bounded partial plans, by symmetrizing a
+partial plan and putting its common marginal deficit on
+the diagonal. The same completion can make the signed log
+cost equal to the positive part by retaining only expanding
+pairs before symmetrizing. The crossing formulation counts
+the pair mass traversing the small bands. The bound on this
+mass at unit action remains open.
+
+\paragraph{Unsigned variation on the same crossings.}
+For each \(m\ge3\) with \(r_m\le1/16\), set
+\(a_m=(r_m-\varepsilon)/\sqrt2\) and
+\[
+ I_m^-=[-3a_m/4,-a_m/2],\qquad
+ I_m^+=I_m^-+a_m=[a_m/4,a_m/2].
+\]
+The negative intervals lie in \([-1/4,-\varepsilon]\) and
+the positive in \([\varepsilon,1/4]\).
+Each family is disjoint because \(a_{m+1}>2a_m\).
+On \(I_m^-\times\mathbb T^1\) pair each point \(x\) to
+\(y=x+(a_m,a_m)\) modulo the torus. The resulting
+partial plan has both marginals bounded by area and
+has \(R(0)=r_m\) on block \(m\).
+Symmetrize it with its transpose and put the common remaining
+marginal on the diagonal to make a bistochastic coupling.
+
+Take a smooth periodic profile \(g\) equal to \(-1/4\) on
+\([-1/4,-\varepsilon]\) and \(1/4\) on
+\([\varepsilon,1/4]\). Use monotone smooth transitions
+on the intervening arcs so that \(\|g'\|_1=1\).
+Let \(b(t,x)=2\dot\beta(t)(0,g(x_1))\), with \(\beta(0)=0\).
+In the first half of the time interval, choose \(\beta>0\)
+for \(t>0\), with \(\beta\le\varepsilon/2\), endpoint
+\(\beta(1/2)=\varepsilon/4\), and total variation \(1/5\).
+For instance, ramp to \(\varepsilon/4\), then take
+\(N\) upward and downward strokes of equal amplitude
+\((1/5-\varepsilon/4)/(2N)\le\varepsilon/8\).
+Join the strokes with smooth time cutoffs flat at their
+endpoints. In the second half let \(\beta\) increase
+smoothly by \(1/5\). The divergence-free field then has
+action \(2\operatorname{TV}(\beta)\|g'\|_1=4/5\).
+
+On block \(m\), the relative coordinates for the entire
+motion are \(a_m\) and \(a_m+\beta(t)\).
+They stay within the shortest-lift square, since
+\(a_m+\beta(1)<1/2\). Thus \(R(t)>r_m\) for \(t>0\).
+For \(t\le1/2\), the change in \(R\) is at most
+\(\varepsilon/2\), and \(R(1)>2r_m\).
+It follows that \(t_m^-=0\) and \(t_m^+>1/2\).
+On this interval the integral of the absolute velocity
+difference is at least the first-half variation \(1/5\).
+After division by \(r_m\) and integration over the block
+of area \(a_m/4\), the unsigned sum charges at least a
+fixed positive constant per band. There are
+\(\log_2(1/\varepsilon)-O(1)\) such bands.
+
+The endpoint is a single shear with profile \(2\beta(1)g\)
+of bounded variation. Its symmetric pair bound is uniform.
+For a circle arc of length \(a\) starting at one endpoint,
+the profile difference is bounded by \(2a\) times the
+centered one-dimensional maximal function of its derivative.
+The logarithm of one plus that maximal function has bounded
+integral by the weak \(L^1\) inequality. Integrating against
+one endpoint marginal gives the uniform pair bound.
+Thus a uniformly bounded endpoint expansion can coexist with
+an unsigned crossing sum that grows as \(\log(1/\varepsilon)\).
+
+\paragraph{The single-shear variation formula.}
+For Carbon's \S16.2, let \(h=(h_1,h_2)\) be shortest
+coordinate differences of \(y-x\), and let \(I_{x,y}\) be
+a shortest first-coordinate arc from \(x_1\) to \(y_1\).
+For a vertical shear of profile \(\psi\), put
+\(\Delta\psi=\psi(y_1)-\psi(x_1)\) and \(V=\|\psi'\|_1\).
+The even term for the regularized square-distance log has
+the stated bound, since
+\(|\Delta\psi|\le2|h_1|M|\psi'|(x_1)\) and the weak
+maximal estimate gives
+\[
+ \frac12\int\log\left(1+\frac{(\Delta\psi)^2}
+                                  {|h|^2+\varepsilon^2}\right)d\mu
+ \le C\Lambda V
+\]
+when the first marginal is bounded by \(\Lambda\) times area.
+Indeed the derivative of \(\tfrac12\log(1+4s^2)\) times
+the weak tail bound is at most \(C V/(1+4s^2)\).
+
+For the first variation set
+\[
+ W_\mu(a)=\int\frac{|h_2|}{|h|^2+\varepsilon^2}
+                       {\bf1}_{I_{x,y}}(a)\,d\mu(x,y).
+\]
+Integrating in \(a\) gives at most \(\mu(\T\times\T)/2\)
+because \(2|h_1 h_2|\le|h|^2\).
+At \(|h_2|<1/2\) the derivative at zero shear time is
+\(h_2\Delta\psi/(|h|^2+\varepsilon^2)\).
+At \(|h_2|=1/2\) the right and left slopes are opposites
+of magnitude \(|h_2\Delta\psi|/(|h|^2+\varepsilon^2)\).
+Thus the bound by \(\int |\psi'| W_\mu\) holds for both
+one-sided derivatives. At fixed \(\varepsilon>0\) a bound
+on the difference quotients in terms of \(\|\psi\|_\infty\)
+justifies taking those derivatives inside the pair integral.
+
+For example, the deterministic coupling
+\(y=x+(1/4,1/2)\) and \(\psi(x_1)=\sin(2\pi x_1)\)
+give a cusp at zero time, since \(\Delta\psi\ne0\) on a set
+of positive area. This corrects the two-sided derivative
+statement for arbitrary couplings on the torus.
+Also, the same dyadic blocks used in the unsigned
+counterexample give \(W_{\mu_*}(a)\ge c\log(1/\varepsilon)\)
+throughout \([ -\varepsilon,\varepsilon]\).
+Each first-coordinate arc contains this interval, and each
+block has area comparable to \(a_m\) and weight comparable
+to \(1/a_m\). This is compatible with the uniform \(L^1\)
+bound on \(W_{\mu_*}\).
+\end{document}
