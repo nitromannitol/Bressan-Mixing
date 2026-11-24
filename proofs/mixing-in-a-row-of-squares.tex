@@ -135,4 +135,78 @@ Since \(V_r\) for the original band is \(O(r)\), this gives
 The reached area decreases as \(\varepsilon\) tends to zero.
 This construction gives no upper bound on the largest area
 of such centers at fixed action.
+
+\paragraph{Small-box limits on endpoint regularity.}
+Neon XHigh's \href{../advisor/neon-xhigh/third-checkpoint.md}
+{third checkpoint}, \S10.1, uses a single box to test endpoint
+regularity. The local Baker realization above gives the required
+finite sequence with exact affine pieces. In one box of side
+\(2\delta\), take \(K=\lfloor c_0\delta^{-2}\rfloor\) stages with
+\(c_0>0\) small enough that their action is at most \(1/2\).
+Choose the sum of their collar errors to be an arbitrarily small
+fixed fraction of the core area. On the remaining open parts of
+the core the smooth endpoint \(F\) agrees with the ideal Baker
+iterate, with derivative
+\(\operatorname{diag}(2^K,2^{-K})\).
+These parts have area at least \(c\delta^2\). It follows that
+\(\int |DF|^p\ge c\delta^2 2^{pK}\) for \(p>0\) and
+\(\int (\log^+|DF|)^{1+\alpha}\ge c_\alpha\delta^{-2\alpha}\)
+for \(\alpha>0\).
+
+The Lipschitz constant of \(F\) on any set discarding less than
+\(c\delta^2/2\) area is at least \(2^K\). Indeed such a set has
+a density point on one of the affine pieces. At that point its
+difference quotients include sequences approaching the horizontal
+direction. Choosing \(\delta^2\) proportional to the allowed
+discarded area \(\eta\) gives the lower bound
+\(\exp(c/\eta)\) for a uniform unit-action Lusin constant.
+
+For \(0<s<1\) the fractional difference seminorm also diverges.
+Let \(\ell=\delta/2\) be the core side. Take shifts \(v\) with
+\[
+ v_1\in[\ell 2^{-K}/8,\ell 2^{-K}/4],
+ \qquad |v_2|\le\ell 2^{-K}/8 .
+\]
+A fixed fraction of the initial core remains in the same affine
+branch under each such shift. The horizontal branch width is
+\(\ell 2^{-K}\), so the shift crosses at most a quarter of each
+branch. Excluding the two copies of the smoothing error leaves a
+fixed fraction of pairs where the horizontal image gap is at least
+\(\ell/8\). The integral of the image distance over these pairs
+is therefore at least \(c\delta^3\) for each such shift. Integrating
+with the weight \(|v|^{-2-s}\) gives
+\(c_s\delta^{3-s}2^{Ks}\) for the \(W^{s,1}\) seminorm.
+
+\paragraph{A logarithmically slow translation modulus.}
+For the separate translation-modulus example first move a
+disk \(D_-\) of radius \(r=\delta/32\) horizontally by \(1/3\)
+to a disk \(D_+\) centered at height \(\delta/8\) above the
+core center. Use the moving streamfunction from the
+\href{one-sided-stretching-obstruction.pdf}{small-disk translation
+construction}, with constant velocity on the transported disk
+and support within distance \(2r\) of its center. This motion \(P\) costs
+\(O(\delta)\). It is the identity throughout the lower half of
+the core, since its support stays in a horizontal strip in the
+upper half. For small \(\delta\), \(P\) followed by the \(K\) Baker
+steps costs at most one.
+
+Pair the points of \(D_+\) with the points directly below them at
+distance \(\ell/2\), in the lower half of the core. The ideal Baker
+iterate maps each such pair to points with the same horizontal
+coordinate and vertical gap \(h=\ell 2^{-K-1}\), since the points
+have the same horizontal branch at every step. Choose the smoothing
+error smaller than \(|D_+|/4\). At least half of the pairs then have
+both images given by the ideal iterate. Their final first endpoints
+occupy area at least \(c\delta^2\), by area preservation. For the
+combined endpoint \(\widetilde F=F\circ P\), the inverse images of
+these pairs are separated by at least \(1/3\) in the horizontal
+coordinate, since \(P^{-1}\) translates \(D_+\) back to \(D_-\)
+and fixes the lower partners. In particular
+\[
+ \int_\T d\bigl(\widetilde F^{-1}(x),\widetilde F^{-1}(x-he_2)\bigr)\,dx
+      \ge c\delta^2
+      \ge \frac{c'}{\log(1/h)} .
+\]
+This is a lower bound on a possible uniform translation modulus.
+An upper bound of matching order would require a further estimate.
 \end{document}
