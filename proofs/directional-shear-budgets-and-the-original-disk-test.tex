@@ -1,0 +1,158 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=.93in,vmargin=.78in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\T}{\mathbb T^2}
+\newcommand{\dd}{\,d}
+\setlength{\emergencystretch}{1.5em}
+\hypersetup{pdftitle={Directional shear budgets and the original disk test}}
+\begin{document}
+\begin{center}
+{\Large\bfseries Directional shear budgets and the original disk test}\\[3pt]
+Bressan Mixing Project, 25 November 2026
+\end{center}
+Carbon's Sections 59--60 ask how far particles can separate when
+vertical variation is small and horizontal variation is large.
+For the original every-disk test we prove, for arbitrary simultaneous
+horizontal and vertical shears of integrated variations $H,V$,
+\[
+       \log(1/\epsilon)\le C(1+\sqrt{HV})+\log(1+V).                \tag{1}
+\]
+In particular bounded $V$ forces quadratic growth of $H$ in
+$\log(1/\epsilon)$. Stage count, widths and switching times are
+unrestricted. There is also an angular version for a superposition
+of periodic shears. These results concern real smooth flows
+starting from the identity.
+
+\paragraph{Changing the metric.}
+Let the velocity be a sum of shears $b_j$ in unit directions $e_j$
+and an optional smooth remainder $w$. A shear is constant along
+$e_j$ and points along $e_j$. Directions may vary with time. Put
+$h_j(t)=\int_\T|D b_j(t,x)|\dd x$ and
+$T=\int\sum_j h_j e_j e_j^\top\dd t$.
+A constant velocity is free. Assume the original Jacobian bounds
+$[\lambda,\lambda^{-1}]$ throughout. For any fixed invertible
+matrix $P$, use Euclidean distance on the torus $P\mathbb R^2/P\mathbb Z^2$
+and normalized area. Define
+\[
+ L_P=\int_0^1\sup_x\big[-\lambda_{\min}(
+ \operatorname{sym}(P Dw(t,x)P^{-1}))\big]_+\dd t.
+\]
+If the original terminal disk test holds, then
+\[
+ \log(1/\epsilon)\le C+
+  \log(\|P\|_{\rm op}|P^{-\top}e_2|)
+  + C\lambda^{-1}\frac{\operatorname{tr}(P^\top P T)}{|\det P|}+L_P.
+                                                                    \tag{2}
+\]
+In dimension two the transformed shear still points along a line
+and depends only on its perpendicular coordinate. Its integrated
+gradient is multiplied by $|P e_j|\,|P^{-\top}e_j^\perp|
+=|P e_j|^2/|\det P|$, which explains the trace in (2).
+
+Here are details showing that the shear estimate is uniform even
+for very long thin period rectangles. At a blue observer $x$ in
+the transformed torus let $r$ be its distance to the transported
+white closure. Choose a closest lifted target $y$. For a shear
+in direction $e$ and normal $n$, its absolute contribution to the
+material rate of $\log r$ is at most
+$|(y-x)\cdot e|/r^2$ times the integral of the shear gradient on the
+normal segment from $x$ to $x+((y-x)\cdot n)n$. At any
+$z=x+sn$ on this segment write $d$ for its distance to the same
+target set. Then $|s|\le r\le|s|+d$, $d\le2r$, and
+$|(y-x)\cdot e|\le\sqrt{r^2-s^2}$. Thus the multiplier is at
+most $2/d$ for $|s|\le d$ and at most $\sqrt{3d}/|s|^{3/2}$ for
+$|s|>d$. Its integral in $s$ is bounded absolutely. Translating
+$x$ to $z$ preserves normalized area for each $s$. Fubini gives a
+bound $C\|D b_j^{P}\|_1$ on the spatial integral of this absolute
+rate, as in the \href{shear-directions.pdf}{one-shear argument}.
+All distances are to the full periodic lift. No lattice aspect ratio
+enters the calculation. The distance along an interior trajectory is
+locally Lipschitz and positive; at differentiability times the
+derivative can be evaluated at an active minimizing target. Smooth
+velocities bound the absolute logarithmic rate for each fixed
+flow. These facts justify integration in time. For the remainder
+integrate its symmetric derivative along the shortest segment,
+which bounds the rate of decrease of $\log r$ by the integrand in $L_P$.
+
+Integrate over the original blue labels. Their current density
+relative to normalized area is at most $\lambda^{-1}$ and their
+mass is exactly $1/2$. Their initial distances are
+$\operatorname{dist}(a_2,\{0,1/2\})/|P^{-\top}e_2|$, with circular
+distance in the numerator. Every terminal blue point has distance
+at most $\|P\|_{\rm op}\epsilon$ to white. Subtract the integrated
+logarithms and use $\int_0^{1/2}\log\operatorname{dist}(y,\{0,1/2\})\dd y
+=-(1+\log4)/2$. This proves (2). Only positive white fraction in
+every disk was needed here.
+
+\paragraph{Angular and time-dependent forms.}
+For the two pure coordinate shears take $P=\operatorname{diag}(q,1)$.
+The trace term equals $qH+V/q$, the logarithmic metric loss is
+$\log^+q$, and $\lambda=1$, $L_P=0$. When $H\ge V>0$, choose
+$q=\sqrt{V/H}$, which incurs no logarithmic metric loss. When
+$V>H$, choose $q=\min(\sqrt{V/H},\max(1,V))$, interpreting the
+first entry as infinity at $H=0$. These choices prove (1);
+$V=0$ preserves the horizontal half-band.
+
+For arbitrary shear directions, write $a\ge b\ge0$ for the
+eigenvalues of $T$. If $w=0$, (2) gives
+\[
+ \log(1/\epsilon)\le C(1+\sqrt{\det T})+\log(1+\operatorname{tr}T).
+                                                                    \tag{3}
+\]
+Shrink the principal direction by
+$q=\max(\sqrt{b/a},1/(1+a))$ relative to the other, omitting
+the trivial case $a=0$. Then the trace cost is $aq+b/q\le
+1+2\sqrt{ab}$, and the metric loss is at most $\log(1+a)$.
+In particular when $b=0$ the necessary cost is of order at least
+$1/\epsilon$. More generally if $\operatorname{tr}T=O(\log(1/\epsilon))$,
+then $\sqrt{\det T}\gtrsim\log(1/\epsilon)$.
+The identity $2\det T=\iint\sin^2\angle(e,f)\dd\nu(e)\dd\nu(f)$,
+where $\nu$ weights each shear direction by its integrated
+variation, quantifies the required spread of directions.
+When the velocity uses many simultaneous shears their component
+variations can exceed the variation of the sum.
+
+For two coordinate shears one may also let $q(t)>0$ be absolutely
+continuous with integrable logarithmic derivative. At a fixed
+lifted displacement the extra logarithmic rate in the metric
+$\sqrt{q(t)^2\Delta x^2+\Delta y^2}$ is $(\log q)'$ times a number
+in $[0,1]$. Applying the preceding argument at each fixed time
+gives, for every such choice,
+\[
+ \log(1/\epsilon)\le C+\log^+q(1)+
+ C\int_0^1(q(t)h(t)+v(t)/q(t))\dd t+\int_0^1[(\log q)']_-\dd t,
+\]
+where $h,v$ are the horizontal and vertical variation rates.
+This charges decreases of the horizontal length scale as well
+as the endpoint aspect ratio.
+
+\paragraph{A covering equivalence for the full conjecture.}
+Without a shear assumption let $H=\iint|\partial_y b_1|$,
+$V=\iint|\partial_x b_2|$ and $D=\iint(|\partial_x b_1|+
+|\partial_y b_2|)$. For any integer $m\ge1$, pull the velocity
+back to the square torus through $(x,y)\mapsto(mx\bmod1,y)$.
+Its components are $b_1(t,mx,y)/m$ and $b_2(t,mx,y)$.
+The Jacobians along the flow are those of the original flow at the
+projected labels, since the covering has constant derivative.
+The starting colors are the same horizontal band on the square.
+The pulled-back endpoint satisfies the disk test at radius
+$4\epsilon$ with fraction at least $\kappa/16$. Indeed the lifted
+$4\epsilon$-disk contains a rectangle of half-widths $2\epsilon$.
+It projects in the plane to a rectangle of half-widths
+$2m\epsilon,2\epsilon$ containing $m$ disjoint radius-$\epsilon$
+disks. Periodic colors count with their correct multiplicity;
+divide by $m$ on returning to the cover and by $16\pi\epsilon^2$
+for the disk fraction. The same argument applies to white.
+
+Thus any universal cost lower bound for the square-torus problem
+also bounds $D+H/m+mV$ from below at this scale, up to an absolute
+norm constant. In particular the full logarithmic conjecture is
+equivalent to its strengthening with $D+\sqrt{HV}$ in place of
+the ordinary action when $H\ge V$, and the ordinary action when
+$H<V$. For $0<V\le H$ take $m=\lceil\sqrt{H/V}\rceil$; for
+$V=0$ take $m\to\infty$. The converse follows from the elementary
+upper bound by a constant times the ordinary action. This
+equivalence supplies no general bound on $D+\sqrt{HV}$ by itself.
+\end{document}

@@ -1,0 +1,164 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=.94in,vmargin=.8in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{1.5em}
+\hypersetup{pdftitle={Staggered separation times for a confined pair of shears}}
+\begin{document}
+\begin{center}
+{\Large\bfseries Staggered separation times for a confined pair of shears}\\[3pt]
+Bressan Mixing Project, 25 November 2026
+\end{center}
+Carbon's Remark 60.3 allows a separate observation interval for
+each pair. We give a sublinear bound in the large horizontal budget
+when a specified vertical gap is actually attained. We also check
+the distinction between the gap at global time zero and the gap at
+entry into the region where the budgets are measured.
+
+\paragraph{A confined separation estimate.}
+Let $Q=[0,1]^2$ and $b=(f(t,y),g(t,x))$ be smooth near $Q$.
+Put $H=\int_0^1\int_0^1|\partial_y f|$ and
+$V=\int_0^1\int_0^1|\partial_x g|$, in each case integrating
+over the indicated coordinate and time. Consider a finite measure
+on pairs of trajectories, each staying in $Q$ throughout its own
+interval $[\sigma,\tau]$. At any time the two marginals of the
+active pairs are at most $B$ times area. Write $m$ for their total
+mass and $\delta$ for their Euclidean separation at $\sigma$.
+Suppose every pair attains vertical separation at least $R$ on
+that interval, for a specified $0<R\le1$. For every $0<q\le1$,
+\[
+ \int\log^+(R/\delta)\,d\pi
+      \le C m+C B(1+V/R)(qH+V/q).                                 \tag{1}
+\]
+Consequently for fixed $R$, $B,m=O(1)$, $V\le1/2$ and $H\le M$,
+the left side is $O_R(1+\sqrt M)$ independently of the starting
+separations and the number of switches. At $H<V$ choose $q=1$;
+otherwise optimize in $q$ (at $V=0$ no small entering gap reaches
+$R$). The estimate allows simultaneous shears.
+
+Reflect each profile evenly at zero and one in its own argument
+and extend with period two. These are Lipschitz profiles with
+twice the one-dimensional variation on one doubled period.
+They agree with the original velocity on the square, including its
+edges; the field remains incompressible. Their full-torus flows can
+be continued in either time direction from an observation point.
+During a confined interval uniqueness makes this continuation agree
+with the original path. The estimates below require only Lipschitz
+regularity here, or follow by smooth approximation of the even
+extensions. On this doubled torus the vertical circle distance
+agrees with the absolute difference of heights of two points in $Q$.
+
+Pairs entering with $\delta\ge R/4$ cost at most $m\log4$.
+For each other pair use its first vertical gap $R$ and the last
+gap $R/2$ before that time. Between them the vertical gap is at
+least $R/2$ and the accumulated integral of
+$\operatorname{osc}_{[0,1]}g(t,\cdot)$ is at least $R/2$ by
+integrating the two vertical velocities. The cumulative oscillation
+is at most $V$. Thus a common grid of at most $C(1+V/R)$ times
+with increments of this clock at most $R/8$ hits every such
+crossing. Assign one of these grid times $T$ to each pair.
+
+At one assigned time partition the vertical circle of length two
+into equal intervals of widths between $R/32$ and $R/16$, shifted
+by a uniform random offset. Color whole intervals independently
+blue or white with probability $1/2$. Each assigned pair has
+probability at least $1/8$ of having first endpoint in the central
+half of a blue interval and second endpoint in white; their heights
+lie in distinct intervals. On this event the first endpoint at $T$
+is at distance at least $R/128$ from all white in the metric
+$\sqrt{q^2\Delta x^2+\Delta y^2}$, using the periodic lift. At
+$\sigma$ its distance from the backward-transported white set is
+at most $\delta$, because its own partner is then a target. These
+facts apply to the globally continued reference field even though
+only the indicated interval of the true paths was used.
+
+For each coloring, integrate over all blue observers at $T$ the
+supremum during $[0,T]$ of the decrease from their logarithmic
+distance at $T$. The absolute material rate estimate in
+\href{directional-shear-budgets-and-the-original-disk-test.pdf}{the rectangular metric}
+bounds this integral by $C(qH+V/q)$, with absolute constants
+also for the doubled torus (using unnormalized area). An empty
+white set selects no pairs and is omitted. The first marginal of
+the assigned pairs at $T$ is bounded by $B$; a matched target
+at any individual earlier time is included in the same transported
+white set. Averaging the colorings bounds the integral of
+$\log^+(R/(128\delta))$ on this group. Summing over the grid and
+restoring the absolute additive loss proves (1).
+
+If the attained vertical thresholds vary but are at least $R$,
+the excess logarithm up to a larger threshold $R_i\le1$ costs at
+most $m\log(1/R)$. For microscopic thresholds with no positive
+common lower bound, the grid factor $1+V/R$ is uncontrolled. In
+particular (1) does not give an estimate independent of scale for
+the full count in 60.3.
+
+
+\paragraph{Different microscopic terminal scales in translating squares.}
+For a finite or countable family of time intervals $I_i$, let
+$Q_i(t)=c_i(t)+[0,r_i]^2$ for $t\in I_i$, where the centers are
+absolutely continuous and $r_i$ is constant on $I_i$. Assume the field
+in each square is a pair of coordinate shears. Denote the space-time
+integrals of $|\partial_y b_1|,|\partial_x b_2|$ over its moving
+square by $H_i,V_i$. A group of pairs of total mass $m_i$ remains
+inside this square on individual subintervals of $I_i$. Suppose the
+active marginals of each group are bounded by $B$ times area and
+each pair reaches vertical gap $a r_i$ there, $0<a\le1$. Suppose
+$V_i\le K r_i^2$. If the space-time overlap of the squares is at most
+$L$, and $H,V$ are the physical integrals over their union, then
+\[
+ \sum_i\int\log^+(r_i/\delta_i)\,d\pi_i
+ \le C_a\sum_i m_i+C_{a,K}B L(\sqrt{HV}+V),                       \tag{2}
+\]
+where $\delta_i$ is the actual gap at entry into that subinterval.
+
+Indeed, write $z=(x-c_i(t))/r_i$ and divide the pair measure by
+$r_i^2$. The new velocity is $(b(t,c_i(t)+r_i z)-\dot c_i(t))/r_i$.
+The spatially constant drift costs no variation and cancels from
+the relative vertical velocity. The normalized budgets are
+$H_i/r_i^2,V_i/r_i^2$, the marginal bound remains $B$, and the
+entry gap becomes $\delta_i/r_i$. Apply (1) with $R=a$, multiply
+back by $r_i^2$, and use $1+V_i/(a r_i^2)\le 1+K/a$.
+Optimizing over $q\le1$ gives at most $2\sqrt{H_iV_i}+2V_i$ for
+the budget term. The missing factor $a$ inside the logarithm costs
+at most $m_i\log(1/a)$. Cauchy--Schwarz and
+$\sum_i H_i\le LH$, $\sum_i V_i\le LV$ prove (2).
+The radii can tend to zero and translation speeds have no uniform
+bound. The estimate requires the stated covering and budget
+properties; Remark 60.3 supplies no such packing for arbitrary
+mixing trajectories.
+
+\paragraph{A zero-local-action test for the initial gap.}
+In the displayed formula in Remark 60.3, the small separation is at
+time zero; confinement is imposed only on the counted sub-run.
+Under only these conditions and the local shear budgets, an
+arbitrarily large number of shells can already have been passed
+outside $Q$. Here is a smooth planar example. Take an integer $n$
+and a smooth $1/n$-periodic pulse alternating between plateaus
+zero and one, with both central quarter-periods flat and
+half-period translation interchanging them. First translate the
+whole square upward by two. Then use a horizontal shear of
+displacement $p_n(y-2)/8$ multiplied by a smooth cutoff equal to
+one on $[2,3]$ and supported in $(3/2,7/2)$. Translate down by two.
+Run each stage with flat time endpoints, and leave a nonempty final
+interval at rest. Both shear budgets measured on $[0,1]$ vanish,
+and the maps are globally smooth, incompressible and complete.
+
+Pair $(x,y)$ with $(x,y+1/(2n))$ on
+$1/4<x<1/2$, $1/4<y<2/3$, restricting $y$ to the central plateau
+of value zero. This plan has mass bounded below independently of
+$n$ and both marginals bounded by area; it may be symmetrized.
+All selected paths have zero velocity gradient throughout. At
+global time zero their separation is $1/(2n)$, but throughout the
+final interval both endpoints are in $Q$ and their gap is at least
+$1/8$. With regularizer $1/n$, the displayed initial-to-maximum
+test counts every dyadic threshold between $3/n$ and $1/8$, with
+mass bounded below. There is no crossing during the final resting
+interval. This directly tests the formula with unrestricted history
+before entry. A requirement that a particular type of sub-run
+actually crosses its designated shells, or a bound on the exterior
+preparation, is additional information. This example does not
+contradict the original conjecture. Using the gap at entry, as in
+(1), avoids charging the earlier exterior motion to the local
+budgets.
+\end{document}
