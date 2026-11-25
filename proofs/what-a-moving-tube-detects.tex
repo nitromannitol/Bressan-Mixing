@@ -1,0 +1,116 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=.95in,vmargin=.82in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={What a moving tube detects}}
+\newcommand{\T}{\mathbb T^2}
+\newcommand{\dd}{\,d}
+
+\newcommand{\ind}{\mathbf 1}
+\begin{document}
+\begin{center}
+{\Large\bfseries What a moving tube detects}\\[3pt]
+24 November 2026
+\end{center}
+
+Neon's Checkpoint 29 assigns a tube of radius parameter $R$ the
+reward $R\sqrt{|A_{\rm esc}|}$ when labels initially within $R/4$
+of its center reach distance $R$. The center follows the spatial
+mean velocity on a translated square of side $4R$. The proposed
+upper estimate by the action holds in the constant-cost clock.
+The reverse estimate fails even for a single area-preserving
+shear. A modification using displacement thresholds gives a
+two-sided characterization for the full smooth velocity gradient.
+
+\paragraph{Arbitrarily large invisible strain.}
+Choose $U>0$, an integer $n>100U$, and
+\[
+                b(t,x,y)=(U\cos(2\pi y-2\pi nt),0).
+\]
+This is a smooth mean-zero incompressible field. In the Frobenius
+norm $\int_{\T}|Db_t|=4U$ and
+$\int_{\T}|(Db_t+Db_t^T)/2|=2\sqrt2 U$ for every time.
+The shear displacement $F_{s,t}(y)=\int_s^t b_1(v,0,y)\dd v$
+has Lipschitz constant at most $2U/n$ uniformly in both times.
+The tube center stays at its starting height, so its horizontal
+displacement on any interval equals the average of $F_{s,t}$
+over its original square. A label starting within $R/4$ of the
+center differs in height by at most $9R/4$ from every height
+in that square (use lifts). The label's displacement relative
+to the center displacement has magnitude at most
+$(9R/4)(2U/n)$. Its distance to the center therefore remains
+strictly below $R$ for every time in the interval. All escape
+sets are empty. The weighted packing supremum is zero for
+every $U$, even with arbitrarily short intervals. The endpoint
+is the identity because $n$ is an integer. This refutes the
+all-flows lower estimate in Y.1(i); a claim specific to flows
+that mix the initial band remains a separate question.
+
+\paragraph{A displacement statistic that also sees small strain.}
+Take a tube on $I=[s,t]$ as above with $R\le1/32$. For an initial
+label $x\in B(c(s),R/4)$ let $e(x)$ be its first exit time from
+$B(c(v),R)$, using $t$ if it stays inside. In a continuous lift put
+\[
+ D_I(x)=\sup_{s\le v\le e(x)}
+ \left|(X_{v,s}(x)-c(v))-(x-c(s))\right|,\qquad
+ B_I=\sup_{d>0}d\,|\{x:D_I(x)\ge d\}|^{1/2}.
+\]
+Stopping makes this definition independent of the initial choice
+of compatible lifts. Each escaping label has $D_I\ge3R/4$.
+For a given smooth flow let $P$ be the supremum of $\sum_i y_i B_{I_i}$
+over finite tube families and $y_i\ge0$ subject to
+$\int_0^1\sup_z\sum_i y_i\ind_{Q_i(v)}(z)\dd v\le1$;
+the square $Q_i(v)$ is empty outside its time interval. Here
+$\ind$ denotes the indicator function. For any time parametrization,
+\[
+ c\sup_v\int_{\T}|Db_v|\ \le\ P\ \le\
+                 C_\lambda\sup_v\int_{\T}|Db_v|.              \tag{1}
+\]
+In particular (1) recovers the action when the spatial gradient
+integral is constant in time.
+
+For the upper bound, the stopped displacement is at most the
+integral of relative speed before exit. Minkowski's inequality
+and the two-time compression bound give
+\[
+ B_I\le\|D_I\|_{L^2(B(c(s),R/4))}
+ \le\lambda^{-1}\int_I
+     \|b(v)-c'(v)\|_{L^2(Q(v))}\dd v
+ \le C_\lambda\int_I\int_{Q(v)}|Db|.
+\]
+The final step is the scale-invariant planar Sobolev--Poincar\'e
+inequality. The packing constraint gives the upper bound in (1).
+
+For the lower bound, fix $s<1$ and a small $R=1/(8k)$ with
+integer $k$. Put centers on the grid of spacing $8R$. Their
+initial squares have positive gaps. For fixed $R$ and sufficiently
+small $h>0$, they stay disjoint over $[s,s+h]$ and none of their
+initial core labels exits. Uniformly on each core,
+\[
+ h^{-1}\big[(X_{s+h,s}(x)-c(s+h))-(x-c(s))\big]
+             \longrightarrow b(s,x)-\overline b_{Q(s)}
+                    \quad(h\downarrow0).
+\]
+Write $p=c(s)$, $A_p=Db(s,p)$, and $\omega(4R)$ for the spatial
+modulus of continuity of $Db_s$ at distance $4R$.
+Taylor expansion and symmetry of the centered square give
+$b(s,x)-\overline b_{Q(s)}=A_p(x-p)+O(R\omega(4R))$.
+Inside the core a subset of area $\ge cR^2$ has
+$|A_p(x-p)|\ge cR|A_p|$: take a fixed-angle sector around
+a maximizing right singular direction at distances between
+$R/8$ and $R/4$. Consequently
+\[
+ \liminf_{h\downarrow0} h^{-1}B_{[s,s+h]}
+         \ge c R^2 |Db(s,p)|-C R^2\omega(4R)
+\]
+at each grid point. Taking all weights equal to $1/h$ satisfies
+the packing constraint. Sum and let $R\downarrow0$; the uniform
+grid Riemann sums give $P\ge c\int|Db_s|$. Taking the supremum
+in $s$ proves (1), including the terminal limit by smoothness.
+
+A logarithmic lower bound on the modified packing for genuine
+every-disk mixers would now be equivalent to the original
+conjecture in the constant-cost clock. It remains to construct
+such families from the mixing hypothesis for arbitrary histories.
+\end{document}
