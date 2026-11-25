@@ -1,0 +1,210 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=.94in,vmargin=.82in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The cost of fast crossings at all separation scales}}
+\setlength{\emergencystretch}{1.4em}
+\newcommand{\T}{\mathbb T^2}
+\newcommand{\dd}{\,d}
+\begin{document}
+\begin{center}
+{\Large\bfseries The cost of fast crossings at all separation scales}\\[3pt]
+25 November 2026
+\end{center}
+
+Neon's checkpoint 37 bounds the number of short separation windows
+at radii $r$ whose action is at most $\Lambda r^2$. Its bound contains
+a logarithm of the number of radii. We remove that term for the full
+spatial gradient of the original problem and allow a local action
+test. The argument groups velocities by amplitude before adding radii.
+
+\paragraph{Static estimate.}
+Let $Q$ be the unit torus or a planar square of side $L$, and let
+$g=\int_Q|\nabla v|$ for a smooth vector field. Use dyadic radii
+$r\le1/16$ on the torus or $r\le L$ in the square. For each $r$
+let $\pi_r$ be any measure on $Q^2$ supported on $d(x,y)\le r$,
+with both marginals bounded by $B$ times area. No relation among
+these measures is required. For $\Lambda\ge1$,
+\[
+ \sum_r\frac1r\int_{\{|v(x)-v(y)|\ge g/(\Lambda r)\}}
+               |v(x)-v(y)|\dd\pi_r
+          \ \le\ C B g(1+\log\Lambda).                           \tag{1}
+\]
+Distance is intrinsic Euclidean distance in the square. On the flat
+torus use its geodesic distance. Constants are independent of the
+smallest radius, the number of radii, and $L$. The claim is immediate
+when $g=0$.
+
+First, for any scalar Lipschitz $z$ and one such radius,
+\[
+                    \int |z(x)-z(y)|\dd\pi_r
+                        \le CB r\int_Q|\nabla z|.                 \tag{2}
+\]
+Partition $Q$ into equal squares of side between $r/2$ and $r$
+(using a periodic grid on the torus). A first endpoint in a small
+square forces the second into its concentric fivefold enlargement.
+Intersect with $Q$ at the boundary; the resulting rectangles have
+bounded aspect ratio. Subtract the mean on each enlarged rectangle.
+The marginal bound and the $L^1$ Poincar\'e inequality give (2)
+after summing the bounded overlaps.
+
+Subtract the mean of $v$ on $Q$. For each scalar component and
+each sign put $f=(\pm(v_i-\overline v_i))_+$.
+Sobolev--Poincar\'e in dimension two yields $\|f\|_2\le Cg$
+with a scale-independent constant, and $\|\nabla f\|_1\le g$.
+For every vector difference there is one of these four functions
+with $|\Delta f|\ge|\Delta v|/(2\sqrt2)$.
+Write $a_k=2^k g$, $k\in\mathbb Z$, and
+$f_k=\min((f-a_k)_+,a_k)$. Then
+\[
+ \sum_k f_k=f,\qquad
+ |\Delta f|=\sum_k |\Delta f_k|,\qquad
+ \sum_k\int_Q|\nabla f_k|\le g.
+\]
+At a pair in (1) assigned to $f$, remove layers with
+$a_k<g/(32\Lambda r)$. Their total height is at most
+$g/(16\Lambda r)$, less than half the assigned scalar difference.
+It suffices to sum the other layers over all pairs. For each $k$:
+\begin{itemize}
+\item Radii $g/(32\Lambda a_k)\le r\le g/a_k$ occupy at most
+$C(1+\log\Lambda)$ dyadic levels. Use (2) on $f_k$ and sum over $k$.
+\item For $r>g/a_k$, the marginal bounds give
+$\int|\Delta f_k|\dd\pi_r\le2B a_k|\{f>a_k\}|$. Summing $1/r$
+over these radii costs at most $2a_k/g$. The bound over all $k$ is
+$CB g^{-1}\sum_k a_k^2|\{f>a_k\}|\le CB g^{-1}\|f\|_2^2\le CBg$
+by the geometric series at each point.
+\end{itemize}
+This proves (1), also for infinite dyadic lists by monotone convergence.
+The logarithm of $\Lambda$ can occur: use a smooth step shear with
+unit jump across $y=0$ and a second transition for periodicity.
+For each dyadic $r$ between $C/\Lambda$ and $1/16$, reflect a strip
+$r/4<y<r/3$ across zero with its horizontal coordinate fixed.
+This gives marginals at most one, gap less than $r$, speed difference
+one and mass $r/12$. The shear has $g=2$ and can have transition
+width arbitrarily smaller than $1/\Lambda$. Each retained radius
+contributes a positive constant.
+
+\paragraph{Separation windows of a genuine mixer.}
+In the original torus problem use the reverse velocity $b(t,z)$ and
+action $A=\int_0^1 g(t)\dd t$, $g(t)=\int_\T|Db(t)|$. Restrict
+terminal area to the image of the original strip $1/8<y<3/8$,
+choose a uniform $\epsilon$-neighbor, and keep it if it is white.
+The pair measure $\nu$ has mass $m\ge\lambda\kappa/4$ and both
+transported marginals at every time bounded by $B=\lambda^{-2}$
+times area. Each pair goes from distance at most $\epsilon$
+to distance at least $1/8$. Use all dyadic radii
+$2\epsilon<r\le1/16$, a total of $N\asymp\log(1/\epsilon)$.
+Take $I_r$ from the last hit of $r/2$ before the first hit of $r$
+to that first hit. The distance is between $r/2$ and $r$ there,
+and $\int_{I_r}|\Delta b|\dd t\ge r/2$.
+
+In particular we have the joint count
+\[
+ \sum_r\nu\left\{\int_{I_r}g(t)\dd t\le\Lambda r^2\right\}
+                         \le C B A(1+\log\Lambda).               \tag{3}
+\]
+For a counted window, times with $|\Delta b|<g(t)/(4\Lambda r)$
+provide at most $r/4$ of the integrated relative speed. The
+remaining times provide at least $r/4$. For each $t,r$ push
+the active selected pairs to their current positions and apply
+(1) with $4\Lambda$, then integrate in time. This proves (3).
+The same upper bound holds when the action test is made on a larger
+interval containing $I_r$, including the interval from first
+hitting $r/16$ to first hitting $r$ whenever defined.
+
+For fixed $\Lambda$, if a fixed positive fraction of the $mN$ windows
+passes this test, (3) gives $A\ge c_{\kappa,\lambda,\Lambda}N$.
+In particular the full logarithmic cost follows for that class of
+mixers. More generally, on every hypothetical sublogarithmic sequence,
+all but a vanishing fraction of windows satisfy
+$\int_{I_r}g(t)\dd t > r^2\exp(\sqrt{N/A})$.
+This follows by taking $\log\Lambda=\sqrt{N/A}$ in (3) and dividing
+by $mN$. Using the clock proportional to action turns (3) into a
+duration estimate without an extra $\log N$ factor.
+
+\paragraph{Moving local tests.}
+At each time prescribe a finite or countable measurable collection
+of embedded axis-parallel squares of side at most $1/4$, optionally
+including the full torus as a further region. Assume area multiplicity
+at most $H$ at almost every time and point. For an active pair and radius
+$r$, let $g_r^{\rm loc}(t)$ be the infimum of $\int_Q|Db(t)|$ over
+regions containing both current points and of side at least $r$.
+Set the infimum to infinity for an empty list. Then
+\[
+ \sum_r\nu\left\{\int_{I_r}g_r^{\rm loc}(t)\dd t\le\Lambda r^2\right\}
+                      \le C B H A(1+\log\Lambda).                \tag{4}
+\]
+For a counted window the same speed argument keeps at least
+$r/4$ at times with $|\Delta b|\ge g_r^{\rm loc}(t)/(4\Lambda r)$.
+Times with zero relative speed contribute nothing. At each remaining
+time with finite infimum, assign the pair to the first admissible
+region with $\int_Q|Db|\le 8\Lambda r|\Delta b|$, which exists
+even when the infimum is not attained. Apply (1) in each region,
+then sum using its actual gradient cost and the multiplicity bound.
+This proves (4). Time dependence of the regions contributes no
+derivative to the argument. The common collection at a given time
+is used across all radii, while the choice among its members may
+depend on the pair and its scale.
+
+This estimates many scales at once even when different motions
+occur in disjoint spatial regions. For windows with local action
+well above the area $r^2$ the stated counting bound provides no
+uniform cost per crossing. For instance a schedule assigning
+action proportional to $r$ per window is compatible with ordered
+windows and a finite sum over all radii. Whether a genuine
+sublogarithmic mixer can sustain such crossings for the required
+particle pairs remains open.
+\paragraph{Other power laws and the sharp static transition.}
+For the torus let $r=2^{-m}$, $m\ge4$, and $0<\delta\le1$. The
+same proof, now retaining pairs with $|\Delta v|\ge
+g/(\Lambda r^\delta)$ and weighting shell $m$ by
+$w_m=(1+\log_2(32\Lambda)+m)^{-1}$, gives
+\[
+ \sum_m \frac{w_m}{r}\int_{\{|\Delta v|\ge g/(\Lambda r^\delta)\}}
+            |\Delta v|\dd\pi_r
+       \le CB g\,[1+\log(1/\delta)].                            \tag{5}
+\]
+To verify it, the high-amplitude sum $r>g/a_k$ from (1) remains
+bounded since $w_m\le1$. The remaining shells for layer $a_k$ have
+$m\ge\max(4,k)$ and $\delta m\le k+\log_2(32\Lambda)$.
+The harmonic weights over this interval sum to at most
+$C(1+\log(1/\delta))$, by comparison with the integral of
+$1/(1+\log_2(32\Lambda)+m)$. This also holds for negative $k$;
+the lower endpoint is then 4. The crossing proof gives
+\[
+ \sum_m w_m\,\nu\left\{\int_{I_r}g(t)\dd t\le
+                 \Lambda r^{1+\delta}\right\}
+       \le CB A\,[1+\log(1/\delta)]                              \tag{6}
+\]
+for the radii of the mixing test. Constants absorb the change from
+$\Lambda$ to $4\Lambda$, whose weights are uniformly comparable.
+For fixed $\delta,\Lambda$, a positive fraction of the harmonic
+weight of these crossings implies $A\gtrsim_{\lambda,\kappa,\delta,\Lambda}
+\log\log(1/\epsilon)$.
+
+For $\delta<1$, the unweighted static estimate corresponding to (5)
+can grow without bound even for incompressible velocities with $g$
+between two fixed positive constants. In a chart square of side
+comparable to $\ell\ll1$ take a stream function
+$\chi(x/\ell)\chi(y/\ell)F_h(y)/\ell$, with smooth cutoffs equal
+to one on the central half of the square. Here $F_h$ is the convolution
+of $|y|$ with an even smooth unit-mass kernel supported on $[-h,h]$.
+In the central square outside $|y|\le h$, the horizontal velocity is
+$\pm1/\ell$ and the vertical velocity vanishes. Integrating the
+absolute Hessian gives $g\asymp1$: the cutoff terms are bounded by
+$C/\ell^2$ on area $C\ell^2$ and the transition has integrated
+second derivative $2$ in $y$ before division by $\ell$.
+For each dyadic $(C\ell/\Lambda)^{1/\delta}\le r\le c\ell$,
+pair a horizontal interval of length $c\ell$ at heights
+$r/5<y<r/4$ with its reflected image, shifted horizontally by
+$r/4$ in the direction yielding outward radial velocity.
+Choose $h$ smaller than one tenth of the least such radius.
+The total pair mass at scale $r$ is at least $c'\ell r$ and
+each contribution to the unweighted sum is at least an absolute
+constant, also for the outward radial speed. As $\ell\downarrow0$
+there are unboundedly many such levels. For fixed $\Lambda,\delta$
+their harmonic weight tends to $\log(1/\delta)$, up to the absolute
+constants in the contributions. Thus (5) captures a genuine loss
+below the quadratic action threshold in the static calculation.
+\end{document}
