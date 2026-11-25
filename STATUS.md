@@ -1,6 +1,6 @@
 # Bressan mixing research status
 
-**Current result.** The [four-page paper](proofs/sweeping-parallel-bands.pdf) constructs smooth area-preserving flows that mix the prescribed half-band at sublogarithmic cost for every sufficiently small radius. Lean proves the [counterexample and the uniform disk-density estimate](lean/Bressan/Counterexample.lean). The [six-page construction](proofs/mixing-a-half-band-on-the-torus.pdf) is the earlier proof. The entries below record the research history.
+**Current result.** The [four-page paper](proofs/sweeping-parallel-bands.pdf) constructs smooth area-preserving flows that mix the prescribed half-band at sublogarithmic cost for every sufficiently small radius. Lean proves the [counterexample and the uniform disk-density estimate](lean/Bressan/Counterexample.lean). The [six-page construction](proofs/mixing-a-half-band-on-the-torus.pdf) is the earlier proof. The [two-page planar proof](proofs/separating-close-sets-in-the-plane.pdf) answers Conjecture 2 for initial translates and gives a sharp maximum-speed bound on the torus. The entries below record the research history.
 
 Snapshot from Suna on 2026-11-23 16:17 EST.
 
