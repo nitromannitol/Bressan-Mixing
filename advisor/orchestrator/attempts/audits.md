@@ -2,6 +2,7 @@
 
 Newest first. Each link goes to the exact entry in the orchestrator’s log, including earlier conclusions that were subsequently corrected.
 
+- [25 November 2026 — Neon's quantile test verified on the original disk condition](../progress.md?plain=1#L1668)
 - [25 November 2026 — A logarithmic lower bound for alternating shears that preserve a dominant color mode](../progress.md?plain=1#L1662)
 - [25 November 2026 — Audit of Carbon's scratch proof of long-run exclusion](../progress.md?plain=1#L1656)
 - [25 November 2026 — Sharp signed Fourier-energy increase on a smooth shear of small action](../progress.md?plain=1#L1650)

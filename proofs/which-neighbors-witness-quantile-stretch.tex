@@ -1,0 +1,149 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[margin=.85in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\dd}{\,d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\T}{\mathbb T^2}
+\title{Which neighbors witness the quantile stretch in a mixer?}
+\author{Referee check of Neon's Section 66, Theorem AW.1}
+\date{25 November 2026}
+\begin{document}
+\maketitle
+For a smooth map $W$ and $0<r\le1/4$, let $L_r(u)\ge1$ be the
+smallest $L$ for which at most $\alpha=0.15$ of $B_r(u)$ by area
+satisfies $d(Wu,Wz)+\eps>L(r+\eps)$. Put $L_*(u)=\sup_r L_r(u)$.
+Neon's endpoint comparison with the largest expected logarithmic stretch
+over couplings of Lebesgue measure is valid. The following checks locate
+the missing estimate and identify how broadly its witnesses can be sampled.
+
+\paragraph{Every-disk mixing gives witnesses at the prescribed radius.}
+Take $W=X_1^{-1}$ from the original problem, $\delta=\kappa\lambda/16$,
+and $\eps<\delta/4$. Draw $u$ uniformly, then $w$ uniformly in
+$B_\eps(u)$. Both marginals are uniform and the probability of opposite
+colors is at least $\kappa$. The initial $\delta$-neighborhood of the
+two band boundaries has area $4\delta$, so the probability that either
+inverse endpoint lies there is at most $8\delta/\lambda=\kappa/2$.
+On the remaining opposite-color event $d(Wu,Ww)\ge2\delta$.
+
+For $d(u,w)\le\eps$ the intersection of the two radius-$\eps$ balls
+has at least $(2/3-\sqrt3/(2\pi))|B_\eps|>0.39|B_\eps|$. If
+$L_\eps(u)$ and $L_\eps(w)$ were both at most $\delta/(4\eps)$,
+the lens would contain a point passing both quantile bounds, giving
+$d(Wu,Ww)\le\delta$ by the triangle inequality. At least one endpoint
+must violate the bound. Consequently
+\[
+ \left|\left\{u:L_\eps(u)>\frac{\kappa\lambda}{64\eps}\right\}\right|
+      \ge \kappa/4 .
+ \tag{1}
+\]
+Here the subscript on $L_\eps$ is the single probing radius $r=\eps$.
+For the full inverse map there is no need to search for a different
+radius at each terminal center.
+
+\paragraph{Neighbors for arbitrary chosen radii without concentrating mass.}
+Suppose a measurable set of centers $A$ has a measurable choice
+$0<r(u)\le1/4$ and measurable ejected-neighbor relation
+$E_u\subset B_{r(u)}(u)$ of area at least $\alpha |B_{r(u)}|$.
+One can give each center a probability distribution $p_u$ satisfying
+\[
+ \operatorname{supp}_{\rm meas} p_u\subset E_u,\qquad
+ \frac{\dd p_u}{\dd z}\le\frac{2}{\alpha|B_{r(u)}|},\qquad
+ \int_A p_u\dd u\le \frac{16}{\alpha}\,\mathrm{Leb}.           \tag{2}
+\]
+The first inclusion means $p_u(E_u)=1$ for almost every center.
+Both bounds are uniform in the number and choice of scales.
+
+First omit radii below a positive cutoff. Process the remaining dyadic
+classes $(h/2,h]$ from small to large. For a current ball $B=B_r(u)$
+the mass previously assigned in $B$ is at most $|B_{2r}(u)|\le4|B|$:
+every contributing earlier center lies within $2r$ and supplied at most
+one unit of conditional probability per unit area of centers.
+Remove from $E_u$ the points where the existing second-marginal density
+is greater than $8/\alpha$. At least $\alpha |B|/2$ remains. Assign
+$p_u$ uniformly there, using the same previous density for all centers
+in the class. At any target point the new density of the whole class is
+at most $(2/\alpha)|B_h|/|B_{h/2}|=8/\alpha$. Where the previous
+density exceeded $8/\alpha$ nothing was added. The bound $16/\alpha$
+follows by induction. To remove the cutoff, the constructed joint
+densities are bounded by two times the density of the fixed finite
+measure $\mathbf1_{E_u}\dd u\dd z/(\alpha|B_{r(u)}|)$. Take a weak-star
+subsequence of these bounded densities relative to that measure. Testing
+against functions of $u$ or $z$ preserves the required marginals and
+the support condition. Disintegration proves (2).
+
+For example, choose any $1<H(u)<L_*(u)$ on a set of centers. There
+is a measurable radius witnessing a fraction greater than $\alpha$ for
+the strict inequality with $H(u)$: at a witnessing radius a positive
+margin in the inequality may be retained on more than an $\alpha$
+fraction, and nearby rational radii then work. Enumerate them.
+Formula (2) supplies a full distribution of ejected neighbors for every
+such center. Multiplying the joint measure by $\alpha/16$ gives a
+subcoupling with both marginals dominated by Lebesgue measure, which
+can be completed by the product of the two residual marginals divided
+by their common mass when positive. Thus the lower bound on expected
+stretch obtained this way uses a diffuse distribution within each
+chosen ball. Under a later relative map of Jacobian at least $\lambda^2$,
+all its conditional and global density upper bounds deteriorate by at
+most $\lambda^{-2}$. Controlling the number of scales produced by a
+whole small-action stage remains the issue.
+
+\paragraph{Endpoint and trajectory versions.}
+For endpoint stretch the same lens comparison works for $r=d(u,w)\le1/4$.
+For $r>1/4$, the diameter of the torus bounds the endpoint ratio by
+four. This proves the lower-integral side of AW.1. For the other side,
+Neon's admissible good sets $G(L)$ have cost $\int |G(L)^c|\dd L/L$
+bounded in infimum by the coupling supremum via symmetric transport
+duality for continuous costs. If $L_*(u)>L$ and $u\in G(L)$, at least
+an $\alpha$ fraction of some ball is in $G(L)^c$. The centered
+maximal weak bound gives $|\{L_*>L\}|\le(1+9/\alpha)|G(L)^c|$.
+Integration gives the manuscript's factor $61$.
+
+For trajectory length $A(u,w)=\int|v(s,W_su)-v(s,W_sw)|\dd s$,
+the near-pair lens argument still works with the metric $d+A$, but
+the diameter argument fails. For instance a steady smooth horizontal
+shear of speed $+H$ or $-H$ on two half bands except for narrow
+transition strips has $A=2H$ between their central lines. For centers
+on either central line at least $85\%$ of every ball of radius at most
+$1/4$ stays on the same velocity plateau, by making the transition
+strips thin enough. The local trajectory quantiles there equal one.
+The large-pair pointwise inference fails as $H\to\infty$.
+
+For the stages required by Step 4 there is a repair. Let
+$D(u)=\int |v(s,W_su)-\bar v(s)|\dd s$ where $\bar v$ is spatial mean.
+Change of variables and the torus Poincar\'e inequality give
+$\int D\le C\lambda^{-2}B$ for stage action $B$. For $d(u,w)>1/4$
+the log trajectory ratio is at most
+$\log(1+4D(u))+\log(1+4D(w))$. Integrate against any coupling and
+use Jensen. Combining small and large pairs gives
+\[
+ K_\eps^{\rm arc}
+ \le 2\log2+2\int\log L_*^{\rm arc}
+       +2\log(1+C\lambda^{-2}B).
+\]
+This proves the needed comparison on bounded-action stages. Likewise
+an $L^2$ displacement estimate in terms of gradient action requires
+subtracting the integrated mean translation; a constant velocity
+already has zero gradient. Neither repair proves a uniform bound for
+the endpoint quantile integral on a general stage.
+
+\paragraph{The grid test.}
+On an $n$-grid, for each distinct lattice distance $s<1/4$ evaluate
+the shell-inclusive ball at denominator $s+\eps$. This is the right-hand
+limit for the open ball as its radius decreases to $s$.
+The count of included points determines the order statistic of rank
+$\lceil 17N/20\rceil$ on $N$ values. Between shell entries the
+denominator increases, so these limits give the exact supremum.
+Neon's probe uses selected radii and linearly interpolated quantiles.
+For its smooth step shear the recorded mean log quantiles compare as follows.
+\[
+\begin{array}{c|rrrr}
+n&8&16&24&32\\\hline
+\text{sampled}&.2549&.4012&.4903&.5691\\
+\text{all shells}&.4703&.5497&.6070&.6983
+\end{array}
+\]
+These are measurements of the grid functional. They provide no uniform
+estimate as the grid is refined.
+\end{document}
