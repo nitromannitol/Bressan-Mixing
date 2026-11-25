@@ -1,0 +1,188 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.92in]{geometry}
+\usepackage{amsmath,amssymb,microtype}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\T}{\mathbb T^2}
+\newcommand{\dd}{\,d}
+\newcommand{\eps}{\varepsilon}
+\title{Which crossings the full half-band proof has to pay for}
+\author{Bressan mixing project, audit of Carbon's standalone candidate}
+\date{25 November 2026}
+\begin{document}\maketitle
+Carbon's Lemma 5.1 asks for a uniform bound on a sum over time
+blocks and distance collars. On the actual pairs of the conjecture,
+one can dispense with both partitions of that kind. There is a
+necessary and sufficient remaining estimate with at most one charge
+per pair and distance scale over the \emph{entire} history, even
+when a pair repeatedly crosses the same scale. The test works with
+the ordinary connected components of both sides of a velocity level.
+
+Let $A=\int\!\int |Db|_{\rm op}$ for a smooth mixer of the original
+half-band with parameters $\lambda,\kappa,\eps$. Use reverse time,
+$Y_s=X_{1-s}X_1^{-1}$, $v(s,x)=-b(1-s,x)$. Set
+$D=\{1/8<y<3/8\}$ and let $\mu$ have density
+$(\pi\eps^2)^{-1}$ on pairs $(z,w)$ with $z\in X_1D$,
+$w\notin X_1E_0$ and $d(z,w)<\eps$, zero elsewhere.
+Its mass $M\ge\lambda\kappa/4$ by the disk test, and its
+marginals are bounded by area. At each reverse time they are
+bounded by $B=\lambda^{-2}$ times area. The two trajectories
+$x_i(s)$ of almost every such pair start closer than $\eps$ and
+end at least $1/8$ apart.
+
+Use every dyadic $R$ in $[2\eps,2^{-12}]$, and let $J$ be their
+number. Every pair has an outward passage through every shell
+$(R/2,R)$. A passage is a connected interval on which its distance
+lies strictly between the two radii, with the two endpoints at
+$R/2$ and $R$ in this order. At a fixed time, coordinate $i$,
+and regular level $t$ of $v_i$, write $U=\{v_i>t\}$. If the
+points are on opposite sides of this level, assign to each the
+connected component $D_i'$ of its own open side. For a component
+$D'$ use $w(D')=|D'|/P(D')$. For $x\in D'$ let $\rho(x,D')$ be
+the lower quarter-quantile, over unoriented lines through $x$,
+of the length of the connected chord in the periodic lift.
+An infinite chord has length infinity. Call the separating level
+broad at radius $R$ if, at \emph{both} endpoints,
+\[
+                    w(D')\ge32R,\qquad \rho(x,D')\ge32R.
+\]
+For any passage $I$ put $F_R(I)=(4/R)\int_I\sum_{i=1}^2
+\int_{\mathbb R}\mathbf1_{\{\text{broad separating level}\}}\dd t\dd s$.
+
+Fix $0<\sigma\le1$. Count a pair and radius once if both tests hold:
+\begin{enumerate}
+\item Every outward passage $I$ through that shell has $F_R(I)\ge1$.
+\item The integral of $|Dv(s,x_1(s))|_{\rm op}+|Dv(s,x_2(s))|_{\rm op}$
+over \emph{all} times in that shell is at most $\sigma$.
+\end{enumerate}
+Denote the count integrated against $\mu$ by $N_\sigma$. Then
+\[
+       MJ-C\lambda^{-2}(1+\sigma^{-1})A
+                  \ \le\ N_\sigma\ \le\ MJ .                         \tag{1}
+\]
+In particular the original conjecture is equivalent to
+$N_\sigma\le C_{\kappa,\lambda,\sigma} A$ for any one fixed
+$\sigma>0$ in the indicated range. Necessity follows from the upper
+bound in (1) and $J=O(\log(1/\eps))$. Sufficiency follows from
+the lower bound, $M\ge\lambda\kappa/4$, and
+$J=\log_2(1/\eps)-O(1)$. On each of the counted passages the
+derivative of the transition flow at either actual endpoint label
+differs from the identity by at most $e^\sigma-1$ by the matrix
+variational equation. This last fact alone says nothing about the
+whole chord between them.
+
+\paragraph{The budget for all excluded levels on the whole history.}
+Define $T_R$ exactly as the level integral in $F_R$, with all times
+in the shell and with separating levels that fail at least one of
+the four tests. We claim $\int\sum_R T_R\dd\mu\le CBA$.
+For a fixed regular level, the smooth compact level set has finitely
+many boundary circles. Each separates one component on each side,
+so the perimeter sum over these components on both sides is
+$2\mathcal H^1(\{v_i=t\})$. A component $D'$ too narrow at radius
+$R$ contributes only when $R>w(D')/32$. The mass of pairs with a
+specified endpoint in it is at most $B|D'|$, and the geometric sum
+of $4/R$ over such radii is at most $256/w(D')$. This gives
+$CBP(D')$ after summing all radii, regardless of revisits at a
+given instant. Components with empty boundary never separate a pair.
+
+The chord test uses
+\[
+  \int_{D'}\mathbf1_{\{\rho\le1/2\}}\rho(x,D')^{-1}\dd x\le C P(D').
+\]
+Indeed, on a set of angles of measure at least $\pi/4$, the chord
+through $x$ has length at most $\rho$. At fixed angle, integrate
+the reciprocal of chord length over chords of length at most
+$1/2$ meeting a fundamental square. Each chord integrates to at
+most one along its line and has a boundary endpoint in the
+half-unit enlargement of the square. Integrating transverse lines
+counts at most the total boundary projection length there, bounded
+by $C P(D')$ using periodicity. Integrate the angle and use Tonelli.
+Consequently the dyadic sum over $32R>\rho(x,D')$ costs at most
+$C B P(D')$, by the same geometric series and $32R\le1/2$.
+Sum over endpoints, components and coordinates, then integrate
+levels and time. Coarea and $\sum_i|\nabla v_i|\le2|Dv|_{\rm op}$
+prove the asserted budget.
+
+On each outward passage the distance grows by $R/2$. Its derivative
+in absolute value is at most the sum of the two componentwise
+velocity differences. Each such difference is precisely the
+integral of the indicators of separating levels. Thus
+$2\le F_R(I)+T_R$, for \emph{every} passage. Even a single passage
+with $F_R(I)<1$ requires $T_R>1$. Its pair--radius mass is already
+covered by the preceding bound. The open shells are disjoint as
+sets of distances, hence the sum of the strain integrals in the
+second test has $\mu$-integral at most $2BA$. Markov at $\sigma$
+proves (1). Passages may be enumerated measurably by rational
+times in the components of the open shell preimage, testing the
+two endpoint distances. Level components at regular values can
+equivalently be determined using paths through a countable basis
+of open balls contained in the open side. Null boundary and critical
+levels do not affect the integrals.
+
+\paragraph{One common interval of radii across almost all terminal pairs.}
+There is a further consequence for a putative counterexample sequence
+at fixed $\kappa,\lambda$. Let $J\to\infty$ and $A=o(J)$, and put
+$K=\lfloor(J/(1+A))^{1/3}\rfloor$. For all sufficiently large
+indices there exists \emph{one} run of $K$ consecutive dyadic shells
+such that, for all but $O_\lambda(1/K)$ of the $\mu$-mass,
+\begin{itemize}
+\item every outward passage at every radius $R$ in the run spends
+at least one unit of $F_R$ with $32$ replaced throughout by $K$;
+\item the sum of the two endpoint strains over \emph{all times}
+spent anywhere in the run is at most $1/K$.
+\end{itemize}
+The exceptional fraction therefore tends to zero since $M\ge\lambda\kappa/4$.
+The shells in the run span a factor $2^K$ in distance. Their radii
+are common to the pairs; their passage times can be different.
+
+Indeed discard the $O(1+\log K)$ coarsest shells where $KR>1/2$.
+In the excluded-level budget replace $32$ by $K$; the geometric
+series now bounds the total bad pair--radius mass by $C B K A$.
+The available shell list has at least $J/2$ possible starting
+indices for a run of length $K$ when $J$ is large. Sum the mass of
+pairs failing the first requirement over those indices. Each bad
+pair--radius is counted at most $K$ times, giving $C B K^2 A$.
+For the strain requirement sum over run starts before applying
+Markov: each shell strain likewise occurs at most $K$ times, and
+Markov at $1/K$ gives $2B K^2 A$. Divide the combined bound by
+the number of starts to select the claimed common run, using
+$K^2 A/J\le1/K$. A proof of the conjecture would follow from ruling
+out this single configuration on sublogarithmic histories. The
+argument has already allowed arbitrary choices of outward passages
+and arbitrary returns to the shells.
+
+\paragraph{What is counted by the draft's normalization.}
+Using Carbon's own notation, Tonelli in (3.7)--(3.9) gives the exact identity
+\[
+ \overline\Theta_{\rm hb}
+ =\frac{\lambda_0}{64 A}\sum_{m,q}
+    \int_{\mathcal U_q^{(m)}}(1-e^{-b_q^{\rm cf}(\tau_q^+)})
+                       \dd\mu_{\rm hb}^{(m)} .
+\]
+Indeed the first endpoint of every selected separated pair lies in a
+unique collar $k\ge q$ at almost every selected time. The perimeter
+factor cancels in (3.8), and integrating $e^{-b}\dot b$ gives the
+displayed factor. This verifies the counting interpretation and the
+final conditional deduction. The block sum can assign separate terms
+to the same pair and radius after it returns. Inequality (1) avoids that
+obligation. The upper bound linear in $A$ for the remaining count is open.
+
+\paragraph{Checks on numerical constants.}
+In the proof of Carbon's Lemma 2.3, $\tilde d_m>2a$ alone does not
+ensure an entire dyadic shell between $a$ and $\tilde d_m$. For
+example $a=0.6R$ and $\tilde d_m=1.3R$ for a dyadic $R$ away from
+the cutoffs. If no shell fits and $a=d_{m-1}$, then
+$\tilde d_m<4a$ (otherwise the dyadic radius just above or equal to
+$2a$ gives a shell), so the regularized ratio is at most four.
+If $a=R_{Q+1}$, the first available shell has outer radius $2a$,
+hence $\tilde d_m<2a$ and the regularized ratio is less than five.
+These bounds suffice for (2.9). Whenever a shell fits, the
+draft's dyadic count gives (2.9) directly. In the final line of
+Theorem 3.5 the claimed factor $3/7$ in natural-log units is just
+too large at $\eps=2^{-8}$; $2/5$ works on the entire stated
+interval. Also the Markov bound in Proposition 4.4(2) gives
+$\kappa/2304$ directly: the terminal-to-intermediate Jacobian ratio
+is at most $\lambda^{-2}$. The displayed intermediate factor
+$\kappa\lambda/2304$ does not follow from that calculation; the
+weaker bound suffices for the disk selection. These corrections
+leave the uniform estimate in Lemma 5.1 open.
+\end{document}
