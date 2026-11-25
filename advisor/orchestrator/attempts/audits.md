@@ -2,6 +2,8 @@
 
 Newest first. Each link goes to the exact entry in the orchestrator’s log, including earlier conclusions that were subsequently corrected.
 
+- [25 November 2026 — Testing the scale filter in Carbon’s revised low-cost lemma](../progress.md?plain=1#L1538)
+- [25 November 2026 — What the exponential-kernel entropy estimate can detect throughout a smooth mixer](../progress.md?plain=1#L1532)
 - [25 November 2026 — The all-flows version of Carbon’s new central lemma fails on genuine half-band crossings](../progress.md?plain=1#L1524)
 - [25 November 2026 — The Gaussian determinant bound proposed for Step 4 fails](../progress.md?plain=1#L1518)
 - [25 November 2026 — The directional time-bisection estimate proposed for Step 4 fails](../progress.md?plain=1#L1510)

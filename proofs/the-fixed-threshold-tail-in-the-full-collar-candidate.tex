@@ -267,4 +267,97 @@ This preserves the geometric information that the unrestricted stack
 can lose. Excluding this concentration on genuinely sublogarithmic
 histories is still open.
 
+
+\paragraph{Audit of the scale filter added in Section 86.}
+The revised draft sums only $q\ge q_\nu$ on $\partial U_\nu$, where
+$w_\nu=|U_\nu|/\mathcal H^1(\partial U_\nu)\ge32R_q$.
+This removes the compact central pulse above. The same example can,
+however, put a fixed fraction of total action on the filtered high
+sets even when the threshold grows as $cJ$. The low-total-action
+hypothesis in the revised Section 5 remains essential to this test.
+
+Keep the same routing, saddle and cycle. Put $d=R_{\min}/1000$.
+Instead of the compact central pulse use an oscillation of one autonomous
+divergence-free field $v=(\partial_y\psi,-\partial_x\psi)$.
+We construct it with $c\le\|Dv\|_1\le C$ independently of $d$.
+In a fixed small square around $p=(0,0)$ take
+\[
+ \psi_0=y F(x/w),\qquad w=\sqrt{d^2+y^2}.
+\]
+Here $F$ is smooth, odd, increasing, equals $\pm1$ on
+$\{\pm x\ge1/2\}$, and $F'$ is positive on $(-1/2,1/2)$ and
+nonincreasing on $(0,1/2)$. Multiply by a fixed smooth spatial cutoff
+equal to one on that square, supported in a larger coordinate chart.
+The velocity is $(1,0)$ where $x>w/2$ in the square. In the transition
+wedge $|x|<w/2$ direct differentiation gives
+$|D^2\psi_0|\le C/w$, integrable uniformly since each horizontal
+section of the wedge has width at most $w$. The outer cutoff terms
+are uniformly integrable since the function and its gradient are
+bounded there. In the square its first velocity component is
+\[
+ v_{1,0}=F(t)-h tF'(t),\qquad t=x/w,\quad h=y^2/w^2 .
+\]
+It increases strictly from $-1$ to $1$ across the wedge: its
+$t$-derivative is $(1-h)F'-h tF''>0$ in the interior.
+On $|y|\le d/4$, $|x|\le c_0d$ with $c_0>0$ small and fixed, its
+$x$-derivative lies between $c/d$ and $C/d$.
+
+Add the compactly supported perturbation
+\[
+ \psi_1=(a d/N)\,\alpha(x/d)\beta(y/d)\sin(Ny/d),
+ \qquad N=\lceil d^{-1}\rceil .
+\]
+The smooth cutoffs are supported in the preceding small rectangle and
+equal one on its concentric half. Fix $a>0$ sufficiently small
+depending only on the cutoffs and $F$. The perturbation costs at most
+$CaNd\le C$, and $|\partial_x\partial_y\psi_1|\le Ca/d$ preserves
+strict monotonicity of $v_1$ throughout its support. For each
+$\tau\in[2a,3a]$ the level $v_1=\tau$ in the fixed square is a
+single graph across a fixed central range of $y$ values
+(that is, one $x$ for each such $y$). In the inner region
+$|y|<d/16$, shrinking this range by a fixed factor if needed for
+the cutoff, its equation is
+$v_{1,0}(x,y)=\tau-a\cos(Ny/d)$; the root lies within
+$\alpha=\beta=1$ by choosing $a$ small. Between consecutive maxima
+and minima the right side changes by $2a$; the change of $v_{1,0}$
+at fixed $x$ is at most $C/N$ there. The $x$ coordinates of the
+roots therefore differ by at least $c a d$ for small $d$.
+These $cN$ oscillations give length at least $c'aNd\ge c''>0$
+inside $B(p,2d)$, uniformly in $\tau$.
+
+The whole graph component has a macroscopic region on either side.
+Indeed, in a fixed rectangle about $p$ on which the cutoff is one
+the monotone graph is the only part of this level, and both sides
+contain a fixed-area rectangle in a plateau. Any domain in the
+candidate's signed decomposition which has this component on its
+boundary contains one of those open sides, since its entire boundary
+consists of curves from this level. Its area is at least $b>0$.
+By coarea $\int_{2a}^{3a}\mathcal H^1(\{v_1=\tau\})\dd\tau\le C$.
+Consequently on a set of regular levels of measure at least $a/2$
+the entire level perimeter is at most $2C/a$ and $w_\nu\ge ba/(2C)$.
+In the construction choose $R_{\max}$ smaller than this last constant
+divided by 32. All $J$ radii pass the filter on these very components.
+The lower bound on interior level length also gives $\|Dv\|_1\ge c$
+by coarea.
+
+Multiply $v$ by a smooth time factor of zero integral, normalizing its
+absolute integral so the cycle has the same action as before. Choose
+its primitive so small that all partial maps are uniformly
+bi-Lipschitz and displace every point by at most $d/10$.
+The selected pair chords are entirely in the plateau $v=(1,0)$:
+at the saddle pause $x>0.49R$, $|y|<0.39R$ along each, and these
+strict inequalities with a small margin persist under the common
+translation. All selected distances are constant there; their clocks
+remain unchanged. Thus on the good regular components throughout
+this pulse, $W_{s,\ge q_\nu}^{(m)}\ge c_1J$ in $B(p,2d)$.
+At times with negative time factor both sides of the level still have
+the same area lower bound. Changing levels by the time factor
+multiplies their integrated length by its absolute value. The
+unweighted level-length integral above threshold $c_1J/2$ therefore
+captures at least a fixed positive fraction of each cycle's action.
+The exact marked-arc count from the preceding paragraph continues to
+omit these contributions from the tracked cohorts, and the previous
+global collar-count upper bound still holds by the partial Lipschitz
+estimates. The example retains total cost $\Theta(\log(1/\eps))$.
+
 \end{document}

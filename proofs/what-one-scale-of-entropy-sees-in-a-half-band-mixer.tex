@@ -1,0 +1,204 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=.82in,vmargin=.77in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\T}{\mathbb T^2}
+\newcommand{\dd}{\,d}
+\title{What one scale of entropy sees throughout a half-band mixer}
+\author{Referee audit of Neon's proposed Theorem AU.1}
+\date{25 November 2026}
+\begin{document}
+\maketitle
+Neon's exponential-kernel entropy estimate is valid for arbitrary
+measurable finite label partitions and smooth bounded-compression flows.
+Nevertheless, even for genuine smooth mixers built at logarithmic cost,
+no individual observation scale, intermediate pair of times or choice of
+label partition need exhibit an entropy change growing with the desired
+mixing depth. All logarithms are natural. Write $h$ for differential
+entropy and $H$ for discrete Shannon entropy.
+
+\paragraph{Checking the estimate.}
+Let $Z$ have on $\T$ the periodization $\phi_r$ of
+$(2\pi r^2)^{-1}e^{-|z|/r}$, $0<r\le1/4$.
+It has $|\nabla\phi_r|\le\phi_r/r$ almost everywhere. Let $U$ be uniform
+on $\T$, $X_t$ the flow from the identity, and $A$ any label of $U$,
+independent of the added noise conditional on $U$.
+The density $\rho_t$ of $X_tU$ is at most $\lambda^{-1}$.
+For each conditional particle law $\rho_{t,a}$ write
+$g_a=\phi_r*\rho_{t,a}$ and $J_a=\phi_r*(b_t\rho_{t,a})$.
+Then $\partial_tg_a=-\operatorname{div}J_a$, so
+$\partial_t h(g_a)=-\int J_a\cdot\nabla\log g_a$.
+Splitting $J_a=b_tg_a+(J_a-b_tg_a)$, the first term averaged over
+labels has magnitude at most $\sqrt2\lambda^{-1}\|Db_t\|_1$
+and vanishes for divergence-free $b_t$. For the second use
+$|\nabla\log g_a|\le1/r$. After averaging the conditional particle
+laws, translation by a vector $z$ costs at most $|z|\|Db_t\|_1$ in
+$L^1$ for the velocity, by integration along segments. The unperiodized
+kernel has mean radius $2r$, giving the bound $2\lambda^{-1}\|Db_t\|_1$.
+All integrations are legitimate for fixed $r$ since the kernel is
+positive, bounded and Lipschitz on the torus. Integration in time gives
+the claimed constant $2+\sqrt2$, or $2$ in the incompressible case.
+Taking $A=U+Z'$ with independent noise $Z'$ proves the graph entropy
+estimate, since $h(A)$ is time-independent.
+
+\paragraph{Claim.}
+For every $J$ sufficiently large there is a smooth incompressible flow
+with action $O(J)$ meeting the prescribed half-band disk condition at
+$\epsilon=D2^{-J}$ with $\kappa=1/4$ and absolute $D$.
+Write $V_t=X_tU$. Uniformly for all $r\in(0,1/4]$, all times $s,t$ and
+all finite initial partitions $A$,
+\[
+ |h(V_t+Z\mid A)-h(V_s+Z\mid A)|\le C.
+\]
+For independent copies of the noise, the difference between
+$h(V_s+Z,V_t+Z')$ and $h(U+Z,U+Z')$ is likewise at most $C$.
+The bounds hold even for observation scales far below the smooth
+transition widths.
+
+\paragraph{The ideal maps.}
+In the binary expansion of the vertical coordinate, initially
+$b_1b_2\cdots$, successively transpose digits $1,2$, then $2,3$,
+and so on through $J-1,J$. The horizontal coordinate is unchanged.
+After stage $j-1$ the order is $b_2\cdots b_j b_1 b_{j+1}\cdots$.
+Ignore the null binary endpoints. If $Q$ records both coordinates
+to $k$ dyadic digits, then each fixed $Q$ input cell can yield at
+most two $Q$ output cells, and conversely. For $k\ge j$ the
+prefix permutes the $Q$ cells exactly. For $k<j$ only one input
+bit needed for the output is missing; the reverse also needs just
+one bit. At the final time blue means the $J$th output digit equals
+zero, giving equal horizontal blue and white stripes of width $2^{-J}$.
+
+\paragraph{Smooth realization and distortion on the transition layers.}
+For a transposition of neighboring digits, set $d$ equal to the width
+of a row for the finer digit. In each vertical period $4d$ interchange
+the two middle rows. Tile their union by upright $d$-by-$2d$ dominoes.
+In parallel perform a central half-turn in every domino, then a half-turn
+in each constituent square. The composition translates the middle rows
+and restores the internal coordinates. Outside their union the map is
+the identity. At the boundary between the two half-turns the ideal map
+is an isometry on each tile, with bounded branching in either direction
+on every dyadic grid. Indeed a cell of size at most $d$ meets at most
+a fixed number of tiles; at larger sizes displacement is $O(d)$.
+
+Use the \href{preparing-a-set-of-finite-perimeter.pdf}{smooth Hamiltonian
+rectangle half-turn} on each tile, with exceptional fraction at most
+$\sigma$, at gradient action $O(d^2)$. Here are the Lipschitz details
+needed at arbitrarily fine observation scales. On the reference square
+use the radial gauge $\rho=(|x|^{2p}+|y|^{2p})^{1/(2p)}$ and energy
+$\rho^2/2$. Its unit ball omits at most $C/p$ of the square since it
+contains the concentric square of side $2\cdot 2^{-1/(2p)}$.
+Choose $p\ge C/\sigma$. The speed cutoff as a function of energy is
+one except in inner and outer energy layers of width $O(\sigma)$,
+is zero around the center and before the boundary, and has derivative
+at most $C/\sigma$. The cited convexity/coarea calculation bounds
+the action independently of $p,\sigma$. In ordinary angle $\varphi$,
+the radial boundary function $a(\varphi)$ is bounded above and below
+away from zero and has bounded Lipschitz norm independent of $p$
+(the gauge is uniformly Lipschitz). Reparametrize angle by normalized
+sector area, proportional to $\int_0^\varphi a(u)^2\dd u$. This is a
+uniformly bi-Lipschitz change on the circle. The map from the Euclidean
+plane in these polar coordinates to the physical gauge coordinates,
+sending radius $R$ to $R a(\varphi)$, and its inverse are uniformly
+Lipschitz, including at zero. In sector-area angle the homogeneous
+Hamiltonian motion is a constant rotation, by area preservation and
+the radius-independent period. Under the cutoff it rotates by an
+angle $\theta(R)$ with $R|\theta'(R)|\le C/\sigma$ at every time in
+the stroke. Hence every partial smooth map and inverse has Lipschitz
+constant at most $C/\sigma$, uniformly also after the bounded-aspect
+rectangle change of coordinates. On retained levels the partial map
+is the restriction of a globally $C$-bi-Lipschitz homogeneous rotation.
+At the end it is the exact antipodal isometry. Tile maps glue smoothly
+by their identity neighborhoods. A smooth time change makes all joins
+smooth.
+
+Take $\sigma=2^{-5J}$. At most $2J$ parallel half-turn strokes occur.
+Uniform labels and area preservation bound the mass visiting a discarded
+layer at the start of any stroke by $\delta\le2J\sigma$. One may count
+a whole stroke as bad, since levels of its motion are preserved.
+For every other label all completed strokes give the ideal maps,
+and the current partial stroke is the homogeneous tile rotation just
+described. The final color error in area is at most $2\delta$
+(and $\delta$ suffices by coupling uniform initial labels).
+In a disk of radius $\epsilon$, horizontal stripes have area discrepancy
+from half at most $C\epsilon 2^{-J}$ by vertical chord integration.
+Choosing $D$ large and using $\delta\ll\epsilon^2$ proves the disk
+claim. The total action is $O(J)$ by summing over tiles.
+
+\paragraph{Uniform conditional entropy of dyadic cell labels.}
+Write $Q_s=Q(V_s)$ and $Q_0=Q(U)$ for a dyadic grid of any size $l$.
+For good labels the possible $Q_t$ given $Q_0$ and possible $Q_0$
+given $Q_t$ are bounded in number by a universal constant. Indeed use
+the two choices for the completed digit permutation and, when needed,
+the bounded branching of the intermediate domino permutation. For the
+current partial stroke, if $l\le d$ an input cell meets boundedly many
+relevant rectangles and within each the retained map extends with
+bounded Lipschitz constant. The same holds for the inverse on its
+retained images. If $l>d$, displacement is at most $C d$. These give
+bounded cell counts in both directions even during the stroke.
+On bad labels the full smooth map and inverse are globally Lipschitz
+with constant at most $L=(C/\sigma)^{2J}$. A Lipschitz image of one
+cell meets at most $C(1+L)^2$ same-size cells. Revealing the good/bad
+bit costs at most $\log 2$. Consequently
+\[
+ H(Q_t\mid Q_0)+H(Q_0\mid Q_t)
+ \le C+C\delta\log(1+L)\le C'
+\]
+uniformly in $J,k,t$. The chain rule gives the same bound with any
+$s$ replacing $0$. It also gives
+$|H(Q_t\mid A)-H(Q_s\mid A)|\le C'$ for arbitrary labels $A$.
+
+\paragraph{From cells to exponential observations.}
+Choose dyadic size $l$ with $r\le l<2r$. For any torus variable $V$,
+any labels $A$ and independent exponential noise,
+\[
+ h(V+Z\mid A)=H(Q(V)\mid A)+2\log l+O(1)
+\]
+with an absolute error. To check it, quantize the output as well.
+The difference of the two cell indices modulo the grid has uniformly
+bounded discrete entropy: a minimal representative has exponentially
+decaying length tail by the noise law and $l\ge r$; comparison with a
+normalized exponential mass on the integer lattice suffices.
+Thus $H(Q(V)\mid V+Z,A)\le C$. Given $Q(V)$ and $A$, the entropy
+of $V+Z$ is at least $h(Z)\ge2\log r-C$ by concavity and
+$\|\phi_r\|_\infty\le C/r^2$. It is at most $2\log l+C$ by revealing
+the output cell and bounding its within-cell entropy by the logarithm
+of its area. The displayed identity follows by the mixed chain rule.
+The corresponding statement for a pair with independent noises
+follows by the identical proof in four dimensions. For graph entropy
+the extra discrete term is $H(Q_t\mid Q_s)$, since each marginal is
+uniform. The claim follows.
+
+\newpage
+\paragraph{What the estimate does prove on this sequence.}
+Use the same binary label $A=\mathbf1_{\{0<U_2<1/2\}}$ throughout.
+At the ideal prefix where the original first bit has reached position
+$j$, its coloring is a square wave of period $p_j=2^{1-j}$.
+The conditional entropy $H(A\mid V+Z)$ is exactly $F(r/p_j)$ for
+one continuous function $F$. Indeed the posterior blue probability
+is the convolution of that square wave with the vertical marginal of
+the exponential kernel. Scale the stripe period to one before
+averaging the binary entropy of this posterior over one period.
+An approximate identity gives $F(0+)=0$; as the noise width grows
+relative to the period the posterior tends to $1/2$, by periodization
+of the integrable noise density (or its decaying nonzero Fourier
+modes), so $F(+\infty)=\log2$. Hence for some fixed $s_0>0$,
+$F(2s_0)-F(s_0)=c_0>0$, since otherwise iteration toward zero would
+contradict the different limits. During the exchange from position
+$j$ to $j+1$ use $r=s_0p_j$, admissible for all sufficiently large
+$j$. At either endpoint the real binary coloring disagrees with the
+ideal one on area at most $2\delta$. Coupling the labels at the same
+uniform observation point changes their conditional entropies by at
+most the binary entropy of $2\delta$ by the chain rule.
+Since $h(V+Z\mid A)=H(A\mid V+Z)-H(A)$ for uniform $V$, the
+real entropy increase is at least $c_0/2$ per such exchange for
+large $J$. AU.1 charges at least $c_0/4$ action on each of the
+disjoint exchange intervals. This proves that this very construction
+has action $\Theta(J)$, using different radii on successive intervals.
+
+Thus the entropy-rate estimate applies to every smooth flow, but its
+single-scale entropy difference can stay bounded simultaneously over
+the entire mixing history and over all choices of initial labels.
+A logarithmic deduction from this route still needs a way of combining
+information from different scales with the actual action spent.
+\end{document}
