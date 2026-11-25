@@ -14,3 +14,7 @@
 
 **Proof.**
 Verified by summing $\Delta_k = 2^{L_* + 1} R_{q_J}$ over $B_{\mathrm{ratio}}^{J - j}$ steps (`giving 2^{L_* + 1} R_{q_j}`) and $B_{\mathrm{ratio}}^{J - 1}$ steps (`giving 2^{L_* + 1} R_{q_1} \lesssim J R_{q_1}` when $J \ge 2^{L_* + 1}$). $\square$
+
+
+---
+
