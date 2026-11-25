@@ -1,0 +1,39 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem*{prop}{Proposition}
+\newcommand{\T}{\mathbb T}
+\begin{document}
+\title{Endpoint and color tests for the proposed parking construction}
+\author{Bressan mixing project, referee note}
+\date{25 November 2026}
+\maketitle
+\noindent Carbon's geometric report 00720, Phase 54, Theorems 1.2--1.3, and Carbon's journal Section 101 propose a sublogarithmic construction separating a fixed mass of nearby pairs on the unit flat torus. Here are three obstructions to the submitted argument and a test for any revised construction.
+
+\paragraph{Initial distance.}
+Write $n=\lceil\log_2(1/\varepsilon)\rceil$, $B=2^L$, $J=\lceil(n-8)/L\rceil$ and $R_j=2^{-8-(j-1)L}$ as in the report. Then $8+(J-1)L<n$, so $R_J\ge 2^{1-n}>\varepsilon$. The leaf matching translates one point by exactly $R_J$ horizontally. Every pair misses the initial distance test. For $\varepsilon=2^{-64}$ the paper's $L=9,J=7$ give $R_J=2^{-62}$.
+
+\paragraph{Terminal distance.}
+The top-level vertical gain is $2BR_1=B/128$. The specified $L$ is at least nine for $n\ge64$, hence this gain is an integer. Its vertical displacement modulo one is zero. The report's lower bound on the lifted displacement gives no macroscopic torus distance. Even retaining errors of $4R_1$ vertically and $3R_1$ horizontally would give distance at most $5/256<1/8$. Changing the endpoint parameters would still leave the concurrent strip permutations and the joint surviving mass to verify.
+
+\paragraph{Coloring.}
+On each leaf strip color its left half black and its right half white. Every matching edge joins opposite colors. Restricting to surviving pairs and pushing both endpoints through a diffeomorphism preserves this coloring by transport. Thus the claimed odd-cycle obstruction fails. Also, for any fixed endpoint diffeomorphism $X$ and any sufficiently fine half-duty stripe pattern $S$, the measurable initial set $X^{-1}(S)$ ends at $S$. This contradicts the assertion about terminal monochromatic squares for \emph{every} initial set. The conjecture prescribes one specific half-band.
+
+\begin{prop}
+Suppose a smooth incompressible history $W$ carries pairs of initial distance $\le\varepsilon$ to flat distance $\ge d>0$ on the unit torus. Assume their joint measure has mass $m>0$ and each marginal is bounded by area. For all sufficiently small $\varepsilon$, there is a smooth incompressible history from the prescribed horizontal half-band, of action at most $\mathbf B(W)+C(d)$, whose terminal disks of a common radius $r\in[16\varepsilon,32\varepsilon)$ have both colors in proportions at least $c(d,m)>0$ on a set of centers of area at least $c(d,m)$. Inside these disks the blue labels can be required to start in $1/8<y<3/8$. The normalized area-product measure of close deep-blue and white labels at this radius has mass bounded below in terms of $d,m$.
+\end{prop}
+
+\begin{proof}
+Rotate the whole history by conjugation through a quarter-turn if necessary, then restrict to mass at least $m/2$ of pairs whose far horizontal circular separation is at least $d/\sqrt 2$. Denote the signed horizontal and vertical differences there by $a,b\in[-1/2,1/2]$. For some $0\le k\le K=\lceil \sqrt 2/d\rceil+1$, the fractional part of $b+ka$ lies in $[1/4,3/4]$. Indeed the successive lifted values travel at least one full period and adjacent values are at most $1/2$ apart. Equivalently, after changing signs if necessary, if $b$ is outside the target, the next left boundary is at most $1/2$ ahead and cannot be overshot by more than the target's width. Some fixed $k$ works on mass $m_1\ge m/(2(K+1))$.
+
+Realize the vertical displacement $kx$ modulo one away from a strip of width $\delta$ using a smooth real periodic profile $g$. For example convolve the periodic extension of $kx$ on $[0,1)$ with a symmetric mollifier of radius $\delta/2$. Then $\int|g'|\le2k$ and $g=kx$ outside that strip in these coordinates. The marginals there are bounded by area by incompressibility. Choosing $2\delta\le m_1/2$ and omitting pairs meeting the strip retains at least $m_1/2$. The map $F_t(x,y)=(x,y+g(x)+t)$ puts these pairs at vertical circular distance at least $1/4$. For uniform $t\in\T$, the first point lands in $(1/8,3/8)$ and the second in $(1/2,1)$ with probability at least $1/8$. Indeed, for a positive signed difference in $[1/4,1/2]$ the subinterval $(1/4,3/8)$ works and for a negative difference its reflection across $1/4$ works. Fix a translation retaining mass $p\ge m_1/16$. Run $F_t^{-1}$ first and then the reversed history $W^{-1}$, using the rotated history if chosen. Smooth time reparametrization permits concatenation with the same action. Translation costs zero gradient action and the shear costs at most $2K$.
+
+At the new terminal time the ordered selected pairs $(z,w)$ have distance $\le\varepsilon$ and marginals bounded by area. Their first labels belong to the terminal image $A$ of deep blue and their second to the image $C$ of white. Choose a dyadic side $s\in[8\varepsilon,16\varepsilon)$ and a uniformly translated grid. By the union bound the probability of both points being in one square is at least $1-2\varepsilon/s\ge3/4$. Fix a grid attaining same-square mass at least $q=3p/4$. Writing $u_Q=\min(|A\cap Q|,|C\cap Q|)$, marginal domination gives $\sum_Q u_Q\ge q$. Squares with $u_Q\ge(q/2)s^2$ have total area at least $q/2$, since the others contribute at most $q/2$. For any center in a selected square its disk of radius $r=2s$ contains that square, so both fractions exceed or equal $q/(8\pi)$. Finally
+\[
+ \frac1{\pi r^2}\iint_{A\times C}\mathbf 1_{\{|z-w|_{\T^2}<r\}}\,dz\,dw
+ \ \ge\ \frac{\sum_Q u_Q^2}{4\pi s^2}\ \ge\ \frac{q^2}{4\pi}
+\]
+by Cauchy--Schwarz and the count $s^{-2}$ of squares.
+\end{proof}
+\noindent A corrected sublogarithmic example of the proposed type would therefore already give genuine fine mixing of the prescribed half-band on positive area with sublogarithmic action. The construction above gives no control on the remaining disk centers. The conjecture asks for every center, and the submitted parking history has yet to pass its own pair tests.
+\end{document}
