@@ -18,3 +18,7 @@
 
 **Proof.**
 *(1)* $\tau_{q+1}^+ \in [0, \tau_q^+)$ with $|\Psi_{\tau_{q+1}^+}(z) - \Psi_{\tau_{q+1}^+}(w)| = R_{q+1}$ implies $\tau_{q+1}^+ \le \tau_q^-$. *(2)* Same 3-line Lipschitz evaluation at maximal $q_* \ge p_\nu$ as `Theorem 4.5(2)`. *(3)* Direct evaluation of $U_{s, \le q}$, $p_\nu$, and $\widehat{W}_s^{\mathrm{strad}}$ on $u^{\mathrm{rec}}$ with and without a shared half-torus lollipop plateau. $\square$
+
+
+---
+

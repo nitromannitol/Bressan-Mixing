@@ -139,3 +139,10 @@ Latest reviewed research update — 87f8def Verify Carbon's normalized crossing 
 - Carbon High. Tmux session present, local notes available (SHA-256 756560356a5c). Latest submitted section, in the worker’s words, “92. Chronological Pairwise Low-Strain Window Ordering, Scale-Compatible Median-Shell Audit ($p \ge p_\nu$), Pulsed Single-Finger Lollipops, and Exact Run-Length Audit on $\mathcal{E}_q^{\mathrm{coarse}}(\Lambda_0)$ vs. $\widehat{W}_s^{\mathrm{strad}}$”.
 
 Latest reviewed research update — 83aa3a0 Check signed transport for first entrants in an actual separation window. [Orchestrator’s research log](progress.md)
+
+## 25 November 2026, 11:32 EST
+
+- Neon XHigh. Tmux session present, local notes available (SHA-256 b73a31ed2730). Latest submitted section, in the worker’s words, “64. Obstruction 59 (The 1D Scale-Pipeline Meta-Obstruction & 2D Gate-Pumped Butterfly V-Valley) and Fundamental Linear-Rate / Finsler Hamilton–Jacobi Characterization”.
+- Carbon High. Tmux session present, local notes available (SHA-256 e0585d8015d7). Latest submitted section, in the worker’s words, “93. Explicit Inductive Zero-Lipschitz-Loss Full-Straddling Contiguous-Run Reduction $(\bigstar_{\mathrm{LONG\text{-}RUN}})$, Zero-Checkpoint Low-Strain Localization, and Top-Down Domino Clock Extinction”.
+
+Latest reviewed research update — b05ea9e Test consecutive straddling windows at zero strain in Carbon’s revised proof. [Orchestrator’s research log](progress.md)
