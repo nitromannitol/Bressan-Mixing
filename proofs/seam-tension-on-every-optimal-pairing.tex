@@ -1,0 +1,147 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\dd}{\,d}
+\title{Seam tension on every optimal pairing}
+\author{Bressan mixing project, audit of Neon's Birkhoff experiment}
+\date{25 November 2026}
+\begin{document}\maketitle
+Neon's \texttt{probe\_signed\_birkhoff.py} optimizes the positive
+logarithmic distance gain of a discrete torus map by linear assignment,
+then follows the maximizing pairing along its history. The four
+alternating test words use $n=8,12,16,20$ and $n/2$ moves of signs
+$+,-,+,-,\ldots$ on the same half-band. Each endpoint is the identity.
+All pairings attain objective zero there. For the same word with
+$n=4q+2$, every optimizer has mean seam tension comparable to
+$\log n$ at exactly unit action. Its summed positive signed increments
+are also comparable to $\log n$. Its net gain tends to zero.
+
+\paragraph{The discrete estimate.}
+Use Euclidean torus distance in pixel units. Let $H$ shift rows
+$0\le y<n/2$ right by one; each move costs $2/n$. Use $m=n/2$
+moves, with $m$ odd, so the endpoint is $H$. For a pairing with
+uniform marginals (a permutation is allowed), let $K$ be the average
+of $\log^+(d(Hx,Hy)/d(x,y))$, zero on the diagonal.
+For the prefix $F$ define the reported tension by
+\[
+                 V(F)=\frac n2\int_{\rm cut}\frac{1}{d(Fx,Fy)}\dd\pi.
+\]
+Here cut means exactly one endpoint lies in the band, which is
+invariant under every prefix.
+
+For $0\le j<n/16$ pair row $j$ with row $n-1-j$ by a horizontal
+offset $r=2j+1$, with the point in the moving row $r$ to the right.
+Use the inverse translation for the reverse pairing, and pair the
+remaining sites with themselves. The initial component gaps are
+$(r,r)$ and the final ones $(r+1,r)$ in absolute value. Each of
+the $2n$ endpoints of this row pair gains at least $c/r$ in its
+logarithm. Thus the optimal $K_*\ge c\log(n)/n$. Conversely
+each cut pair gains at most $1/d(x,y)$, and that distance is at
+least the depth of its first row counted in pixel steps to the
+nearest row of the opposite band. At most four rows have any
+given depth. Using the first marginal gives $K_*\le C\log(n)/n$
+and $V(\mathrm{id})\le C\log n$ for every pairing.
+Every optimal pairing therefore satisfies
+$V(\mathrm{id})\ge nK_*/2\ge c\log n$. Cut distances at $H$
+differ from their initial values by at most one and are at least
+one in both states. The two tensions are within a factor of two
+and the result holds at every prefix.
+
+There is no negative endpoint gain hidden by the positive part
+on any optimizing pairing. To see this, average any pairing over
+common horizontal translations of both endpoints; this preserves its
+row-to-row masses, objective and distribution of distance gains.
+Conditional on each pair of rows we may reset the horizontal
+difference to whichever offset achieves their largest positive log
+gain, retaining a uniform first coordinate and hence both marginals.
+For a cut row pair that maximum is strictly positive (even zero
+initial horizontal offset gives a strict increase).
+Optimality forces the pointwise gain already to equal the row maximum
+almost everywhere on each used cut row pair. Uncut gains vanish.
+Thus the mean signed increment of log distance alternates between
+$K_*$ and $-K_*$; its positive parts sum to $(m+1)K_*/2$.
+
+For a numerical check the same averaging reduces the full $n^2$-site
+assignment to an $n$-row assignment with the optimal horizontal offset
+at each row pair. Conversely a row permutation and its chosen offsets
+give a site permutation, so this computation is exact as an optimization
+over pairings. For $n=18,66,258,514$ the computed mean tensions for
+one maximizing permutation were respectively $2.171,3.049,4.001,4.487$.
+
+\paragraph{Smooth continuum statement with a distance cutoff.}
+Put $h=1/n$. In signed torus height coordinates choose a smooth
+periodic profile $p\in[0,1]$ approximating the indicator of
+$(0,1/2)$, equal to it off collars of width $h^2$ and monotone
+across each collar. Its variation is two. Set
+$H_h(x,y)=(x+hp(y),y)$. Alternate $H_h$ and $H_h^{-1}$ as above
+with smooth time clocks, so the area-preserving history has gradient
+action one. Write $d_0$ for the initial distance and $d_F$ for the
+distance at prefix $F$. Maximize the average of
+$\log^+((h+d_{H_h})/(h+d_0))$ over all pairings with area marginals;
+the objective is continuous on a compact space of probability measures.
+The supremum over sub-area marginals is the same, since the cost is
+nonnegative and any subplan can be completed. Define
+\[
+                    T(F)=\int\frac{|p(y)-p(y')|}{h+d_F}\dd\pi .
+\]
+Pair $(x,y)$, $2h<y<1/16$, with $(x-2y,-y)$ and conversely,
+using the diagonal elsewhere. This is a measure-preserving
+involution. Its two component gaps before the move both have
+magnitude $2y$. Increasing the horizontal one by $h$ gives
+regularized log gain at least $ch/y$. Integration yields optimal
+$K_h\ge c h\log(1/h)$. Any pairing has gain at most $h T(\mathrm{id})$.
+Write $|p(y)-p(y')|$ as the integral of the opposite-membership
+indicator of $\{p>s\}$ for $0<s<1$. This set is an interval on
+the height circle. When membership differs, $d_0$ is at least
+the first height's distance to its boundary. Integrating
+$(h+\operatorname{dist}(y,\partial\{p>s\}))^{-1}$ against
+the first marginal costs at most $C\log(1/h)$ uniformly in $s$.
+Thus $K_h\asymp h\log(1/h)$, and on every optimizing pairing
+$T(F)\asymp\log(1/h)$ throughout all strokes, since every prefix
+changes distances by at most $h$. Common horizontal averaging and
+offset replacement work for any fixed pair of heights, exactly
+as for the grid. A maximizing offset can be selected measurably
+by continuity in the circular offset, or one may approximate the
+maximum by finite offset grids. Wherever $p(y)\ne p(y')$, the
+best gain is positive. On every optimum the mean signed increment
+again alternates between $K_h$ and $-K_h$.
+
+\paragraph{Small noncommuting changes.}
+The positive-increment obstruction persists for words without exact
+returns at their completed rounds. Insert a smooth vertical shear
+$(x,y)\mapsto(x,y+\alpha g(x))$ after each horizontal stroke, with
+$g(x)=\sin(2\pi x)$. For fixed $h$ and all sufficiently small
+$\alpha>0$ every prefix before and after an insertion is within
+$h^3$ uniformly of its unperturbed counterpart, by continuity of
+the finite compositions. The total added action can be at most $h$.
+The two shear directions do not commute: on the $p=1$ plateau,
+$g(x+h)$ and $g(x)$ differ. A point with $g(x)>0$ on the interior
+of $p=0$ stays in that plateau and moves upward at each insertion
+on further decreasing $\alpha$. Its distinct positions distinguish
+all completed rounds.
+
+Every maximizing pairing for the perturbed word has unperturbed
+positive-part objective within $C h^2$ of $K_h$ by the uniform
+prefix error and the $h^{-1}$ Lipschitz bound for the regularized
+logarithm. Its unperturbed negative log gains have mean at most
+$C h^2$ in absolute value: for fixed heights the largest possible
+negative magnitude equals the positive maximum by reflecting the
+horizontal gap about minus half the relative shift, which exchanges
+the two distances. On pairs with negative gain this maximum is
+therefore at least the negative magnitude. The difference between
+the row-optimized value and the observed positive-part value pays
+for all such losses and is at most $C h^2$ by near optimality.
+The unperturbed mean signed outward increment is consequently
+at least $K_h-C'h^2$. On each outward stroke the perturbed mean
+signed increment differs by at most $C''h^2$, again by uniform
+prefix closeness. Thus the sum of positive mean increments is
+still at least $c\log(1/h)$ on every perturbed optimum. The net
+optimal gain is still $O(h\log(1/h))$.
+
+These are tests of the proposed estimate for a general unit-cost
+stage. The unperturbed smooth history preserves the horizontal
+colors. Large unsigned seam tension or large positive variation
+on every optimal pairing does not force a large net stretch or a
+violation of the original mixing conjecture.
+\end{document}
