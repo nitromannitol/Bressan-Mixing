@@ -12,3 +12,7 @@
 2. **Root cause & correction in the record (`candidate-proof.md` unaffected):**
    - `Phase 46 Theorem 46.3` replaced $(\phi_p * \nu_{s, p})(w) \le \lambda_0^{-1}$ pointwise across **all** $p \in \{12, \dots, q\}$ (`hallucinating J shells of weight 4\sqrt{\pi} even across empty shells p \in (p_K, q] where \nu_{s, p} \equiv 0!`) and took absolute values before integrating by parts in $x \in H_q(s)$ (`destroying interior divergence cancellation \int_{H_q(s)} u(s, x)\cdot\nabla\widetilde{K}_p(x - x')\,dx = \int_{\partial H_q(s)}\widetilde{K}_p(x - x')(u\cdot\mathbf{n})\,d\mathcal{H}^1(x) - \int_{H_q(s)}(\operatorname{div} u)\widetilde{K}_p\,dx`, which vanishes identically for divergence-free loops supported inside $\{x \in H_q(s) : \operatorname{dist}(x, \partial H_q(s)) > 4 R_p\}$).
    - **Record status:** `Section 90.1(4)`'s claim that the displayed majorant eliminates convective entries up to discrete $\tau_p^-$ jumps is **retracted** (`it bounds convective flux by O(\lambda_0^{-2}\mathbf{B}) ONLY across coarse shells R_p \ge |H_q(s)|^{1/2}, NOT across fine shells R_q \ll |H_q(s)|^{1/2}`). `candidate-proof.md` never invoked `Theorem 46.3` and remains 100% valid as written.
+
+
+---
+
