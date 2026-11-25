@@ -27,3 +27,4 @@ import Bressan.AffineCost
 import Bressan.AffineEndpoints
 import Bressan.BandsTileBudget
 import Bressan.BandsRowTiles
+import Bressan.Counterexample

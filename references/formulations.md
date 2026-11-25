@@ -15,6 +15,10 @@ See §2, pp. 3–4, especially the definition above Conjecture 1 and equations (
 
 For these fixed parameters, any proposed positive constant is violated for all sufficiently large $J$. One fixed mixing fraction suffices because the conjecture asserts the bound for each admissible fraction. Bressan’s paper also contains a distinct Conjecture 2 about transporting two general sets. The comparison above concerns Conjecture 1.
 
+## The periodic lifts in Lean
+
+The velocity is smooth in time and space, periodic in both spatial coordinates, and defined on the Euclidean covering plane. Its trajectories commute with integer translations and solve the time-dependent ODE. They therefore descend to the unique smooth flow on the compact torus. At every time the determinant is one. Change of variables for the descended diffeomorphism gives Bressan’s condition on the **images** of all measurable sets with $\kappa'=1$. Omitting the two boundary circles from the prescribed half-band changes its transported area by zero. The disk test uses the Euclidean quotient metric and the correct area $\pi\varepsilon^2$ even when the disk crosses a seam. The Frobenius norm is one choice of spatial matrix norm. Equivalence of matrix norms in two dimensions preserves the conclusion that the cost is $o(\log(1/\varepsilon))$. [Flow and cost definitions](../lean/Bressan/Statement.lean) · [Lifted disk measure](../lean/Bressan/RepairProjection.lean)
+
 ## Later formulations
 
 - **Crippa and De Lellis.** Section 6, pp. 24–25, repeats the half-band, the all-time area bound (29), and the test on every disk. Conjecture 6.1 specifies $0<\varepsilon<1/4$, which holds eventually along the sequence. Their **Theorem 6.2** proves a different estimate with the spatial $L^p$ norm of the gradient for $p>1$. The counterexample controls the spatial $L^1$ cost. [*Estimates and regularity results for the DiPerna–Lions flow*, PDF](crippa-de-lellis.pdf)

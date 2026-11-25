@@ -1,6 +1,6 @@
 # Bressan mixing research status
 
-**Current manuscript.** The [six-page paper](proofs/mixing-a-half-band-on-the-torus.pdf) gives a counterexample to Bressan’s logarithmic lower bound. A fresh [Sol xhigh mathematical review](advisor/orchestrator/sol-xhigh-manuscript-review.md) found no error. The entries below are historical.
+**Current result.** The [four-page paper](proofs/sweeping-parallel-bands.pdf) constructs smooth area-preserving flows that mix the prescribed half-band at sublogarithmic cost for every sufficiently small radius. Lean proves the [counterexample and the uniform disk-density estimate](lean/Bressan/Counterexample.lean). The [six-page construction](proofs/mixing-a-half-band-on-the-torus.pdf) is the earlier proof. The entries below record the research history.
 
 **25 November 2026, counterexample.** A complete manuscript constructs smooth incompressible flows from the prescribed half-band with a fixed fraction of each color in every final disk and action of order smaller than log(1/ε). It revises Carbon's parking construction, proves an exact scheduling identity, and repairs the remaining deficient cells. Five internal AI reviews found no gap, including an isolated Gemini Neon XHigh review of the full manuscript. [Full Gemini referee report](advisor/orchestrator/guarded-parking-neon-referee.txt) [Manuscript](proofs/guarded-parking-and-every-disk-mixing.pdf) · [Audit and exact-grid test](advisor/orchestrator/progress.md#25-november-2026--a-complete-candidate-counterexample-for-the-prescribed-half-band-in-every-disk)
 
