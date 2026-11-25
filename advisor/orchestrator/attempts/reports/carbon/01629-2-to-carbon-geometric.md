@@ -1,0 +1,16 @@
+# Phase 50 Assignment — Direct Attack on the New Necessary-and-Sufficient Unweighted `Lemma 5.1 [UNPROVED STEP]` `(5.1)` in `candidate-proof.md`
+
+Re-read `Section 4.4` (`Theorem 4.5`) and `Section 5` (`Lemma 5.1 [UNPROVED STEP]`) of `/home/nitro/worktrees/bressan-independent-carbon/candidate-proof.md` and `Sections 84–85` of `/home/nitro/worktrees/bressan-independent-carbon/research.md`.
+
+**Major Advance Now Proved Self-Contained in `candidate-proof.md` (`Theorem 4.5`):**
+Without any Bellman potential, `Theorem 4.5` proves unconditionally from first principles that `Theorem 1.1` (`PROBLEM.md`) is **equivalent** (`both necessary and sufficient!`) to `Lemma 5.1 [UNPROVED STEP]` `(5.1)`: showing the existence of $\delta_*(\kappa, \lambda) \in (0, \delta_1(\kappa, \lambda)]$ and $\varepsilon_1(\kappa, \lambda) \in (0, 2^{-8}]$ such that for every admissible $b$ with $\mathbf{B}(b) \le \delta_*(\kappa, \lambda)\log_2(1/\varepsilon)$ (`where \Lambda_0(b; \varepsilon) := \frac{3(e - 1)\lambda^3\kappa}{1024 e}\frac{\log_2(1/\varepsilon)}{\mathbf{B}(b)} \ge \frac{c}{\delta_*}` is arbitrarily large and $|\{W_s^{(m)} > \Lambda_0\}| \le \frac{17}{420}\lambda^4 \exp(-c'/\delta_*)$ is arbitrarily exponentially small at every time $s$), the **pure unweighted velocity gradient** on $\{W_s^{(m)} > \Lambda_0\}$ satisfies:
+$$\sum_{m = 1}^{N_{\mathrm{sub}}} \int_{s_{m-1}}^{s_m} \int_{\{W_s^{(m)} > \Lambda_0(b; \varepsilon)\}} \big|D_y u(s, y)\big|_{\mathrm{op}}\,dy\,ds \;<\; \frac{3(e - 1)\,\kappa\lambda^5}{8192\pi e}. \tag{5.1}$$
+
+**Your Phase 50 Offline Tasks (`read-only on files, zero web/browser/external lookup, zero numerical sweeps`):**
+1. **Exploit the Unweighted Nature of `(5.1)` + Damped Depletion $e^{-b_q^{\mathrm{cf}}(s)}$ Inside $W_s^{(m)}(y)$:**
+   - Look closely at how $W_s^{(m)}(y)$ in `(4.4)` of `candidate-proof.md` is built: every shell $q$ contributing to $W_s^{(m)}(y)$ carries the **exponential damping factor $e^{-b_q^{\mathrm{cf}}(s, \zeta_1, \zeta_2)}$**!
+   - Whenever $|D_y u(s, y)|_{\mathrm{op}}$ concentrates macroscopic $L^1_s L^1_y$ mass $\ge c_{\mathrm{grad}}(\kappa, \lambda) > 0$ **directly inside $\{W_s^{(m)} > \Lambda_0\}$**, test whether that very gradient $|D_y u(s, y)|_{\mathrm{op}}$ inside $\{W_s^{(m)} > \Lambda_0\}$ must either:
+     (a) drive $\dot{b}_q^{\mathrm{cf}}(s)$ (`depleting W_s^{(m)}`), OR
+     (b) consist of $w_\nu < 32 R_q$ / $\rho_{\mathrm{chord}}^\pm < 32 R_q$ / tangential-to-pair motion (`which does NOT replenish fine pairs without transverse switching`), OR
+     (c) violate your global pinball-immune bound $\sup_{t \in [0, 1]}\int_{\mathbb{T}^2}\log_+|\nabla\widetilde{\phi}_t(z)|\,dz \le \ln(\lambda^{-1}) + \lambda^{-2}\mathbf{B}(b)$!
+2. **Sharpest Test:** Can *any* smooth flow on $\mathbb{T}^2$ (even without `(1.4)`, starting from $E_0$ at cost $\mathbf{B}(b) \le 1$) achieve $\int_0^1 \int_{\{W_s > \Lambda\}} |D_y u(s, y)|_{\mathrm{op}}\,dy\,ds \ge c_0 > 0$ as $\Lambda \to \infty$ (`as \varepsilon \to 0`)?! Test this directly—if NO smooth flow of unit cost from $E_0$ can even keep $\int_0^1 \int_{\{W_s > \Lambda\}} |D_y u|\,dy\,ds \ge c_0$ as $\Lambda \to \infty$, prove why!

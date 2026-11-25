@@ -1,0 +1,1 @@
+Please wrap up your current line of reasoning right now and return a complete, self-contained summary of all rigorous claims/proofs you have established and the exact unresolved steps or obstructions you encountered, so we can record a checkpoint in `research.md`.

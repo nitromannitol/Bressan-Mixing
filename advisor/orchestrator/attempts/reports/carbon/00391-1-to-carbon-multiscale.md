@@ -1,0 +1,20 @@
+Audit & Next Unrestricted Proof Attack (strictly local pure math, ZERO external/web lookups, NO numerical sweeps of auxiliary pair scores, do NOT edit `research.md`):
+
+1. **Independent Audit Passed + Stress-Tests Confirmed on Your Theorem 1:**
+   We independently audited every line of your Theorem 1 and stress-tested your $e^{\theta k}$-extension criterion ($\|D\Psi_k\|_{L^1(\mathbb{T}^2)} \le C_1(\lambda_0) e^{\theta k}$ for some $\theta < 2$ across $\Omega_k^* = \{S > s_k\}$) against three new severe adversaries:
+   - *Infinite-order & $s^m$ degenerate flat-saddle pinball swarms* ($g_m(v) = -v_2 s^m$ where $D^2 g_m = 0$ on $\{|v| = 1\}$): $\|D^2 g_m\|_{L^1} \asymp m$ forces $M \lesssim \eta_0/(m\delta)$ and $S(\xi) \asymp m s_*^{-1/2}$, yielding $\|D\Psi_k\|_{L^1} \lesssim m^{-2}(k/m)^{2m-2} \le \exp(\frac{2}{e}k) \approx e^{0.74 k} \ll e^{2k}$ (and $\exp(C k^{2/3}) \ll e^k$ for $e^{-1/s}$).
+   - *Two-stage $K$-step Baker + Rigid-Plug Dipole cascades* ($D_x v_{\mathrm{Stage\,2}} \equiv 0$ inside the translating core, shrinking translation distance $L$ so $M \asymp \eta_0/(L\delta_1)$): $L$ cancels identically in $M \delta_1 L \cdot 2^K \lesssim \eta_0 e^K$.
+   - *3-shear tilted sawtooth cascades* ($\|DW_1\|_{L^1} \asymp \eta^3/\delta \to \infty$): completely excised inside $\{S > s_k\}$ for $k < \eta/(2\delta)$ and bounded by $\eta^2 k \le e^k$ for $k \ge \eta/(2\delta)$.
+
+2. **New Structural Tool — Calderón–Zygmund Density Enlargement + Whitney Extension + Galilean Impulse Decomposition:**
+   - Enlarging $\Omega_k^*$ to $\widetilde{\Omega}_k := \{\xi : M(\mathbf{1}_{\Omega_k^*})(\xi) > \frac{1}{100}\}$ keeps $\sum_{k=1}^\infty |\widetilde{\Omega}_k| \le 1800(1 + \lambda_0^{-1}\eta_0)$ while guaranteeing $|B(p, r) \cap K_k^*| \ge \frac{99}{100}|B(p, r)|$ at every $p \in \widetilde{K}_k := \mathbb{T}^2 \setminus \widetilde{\Omega}_k$ and every $r \in (0, 1/4]$.
+   - For a Whitney decomposition $\{Q_\alpha\}$ of $\widetilde{\Omega}_k$ with $c_\alpha := \fint_{B(p_\alpha, \ell_\alpha) \cap K_k^*} W_1(\zeta)\,d\zeta$, the Whitney extension $\Psi_k$ obeys
+     $$\int_{\widetilde{\Omega}_k} |D\Psi_k|\,dx \le C \sum_{\alpha \sim \beta} \ell(Q_\alpha) |c_\beta - c_\alpha|.$$
+   - Note that by Theorem 17.4(1) in the Galilean zero-mean frame, $W_1(\xi) = \widehat{W}(0, \xi) + R_1(\xi)$ where $\widehat{W}(0, \xi) = \int_0^1 \hat{v}(t, \xi)\,dt$ **already** obeys $\|D_\xi \widehat{W}(0, \cdot)\|_{L^1(\mathbb{T}^2)} \le \eta$ globally on $\mathbb{T}^2$ without excision, so one only needs to extend $R_1(\xi) := \int_0^1 (D_y\widehat{W})(t, \hat{\Phi}_t(\xi))\,\hat{v}(t, \hat{\Phi}_t(\xi))\,dt$ from $\widetilde{K}_k$ across $\widetilde{\Omega}_k$!
+
+**Your Assignment:**
+Choose whichever of the following two pure-mathematics targets gives you the sharpest complete proof (or pursue the better one deeply):
+- **Option A (General 2D Proof of Your Theorem 1(2)):** Attempt to prove $\|D\Psi_k\|_{L^1(\mathbb{T}^2)} \le C_1(\lambda_0) e^{\theta k}$ ($\theta < 2$) for all smooth flows with $\det D\Phi_t \in [\lambda_0, \lambda_0^{-1}]$ and $\eta \le \eta_0(\lambda_0)$ (using Whitney extension on $\widetilde{K}_k$, $R_1(\xi)$, or H–B divergence-free matrix duality $\sup_{\operatorname{div}\Sigma = 0, |\Sigma| \le 1} \int_{\partial\Omega_k^*} W_1 \cdot (\Sigma\nu)\,d\mathcal{H}^1$), OR construct a genuine smooth flow violating $\|D\Psi_k\|_{L^1} \le C_1 e^{\theta k}$ for all $\theta < 2$ and check every calculation from definitions.
+- **Option B (Complete Unrestricted Proof for Coupled 2D Shears $v(t, x) = (\phi_t(x_2), \psi_t(x_1))$):** Close the remaining slow high-spike crossing sum $\sum_m \sum_q \mu(\mathcal{U}_{m, q}^{(2)}) \le C_0$ from your Theorem 2 independent of $K$ and $\varepsilon$ (using simultaneous $|\delta\Phi_t^{(1)}| < 2 r_m, |\delta\Phi_t^{(2)}| < 2 r_m$ corner area $O(r_m^2)$ or Whitney extension on $\widetilde{K}_k$).
+
+Audit every inequality line-by-line from first principles before reporting back.

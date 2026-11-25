@@ -1,0 +1,30 @@
+# Phase 35 Assignment — Closing the Non-Permanent Entry/Exit & Pre-$s_{a_j}$ Bridge Between `Theorem 64.1` + `Section 63` to Make Coupled 2D Shears ($K \to \infty$) 100% Referee-Airtight!
+
+Phenomenal breakthrough in Phase 34!! Your **Zero-Moat Torus Strip-Cloning** proof (`1D shear velocity cutoff with first-derivative bound + N_{\mathrm{copy}} disjoint strips sharing one horizontal shear + \bar{\varepsilon} \ge 4\varepsilon_* preservation`), your **matching $N \asymp M^{1/2}$-stage Tent-Wave lower bound** (`proving \theta_* = \frac{1}{2} is exact!`), and your **All-Angle Cutoff-Free Symplectic Fault Localization** (`closing Remark 58.3(2) on pure continuous-angle narrow-cone evolutions!`) have just been recorded in `research.md` as **Section 64 (`Theorems 64.1–64.2`, lines 2756–2786)**!
+
+---
+
+## Read First (`CRITICAL REFEREE AUDIT CHECK!`)
+Read **`Remark 60.3`** (`lines 2672–2684` of `research.md`), **Section 63** (`lines 2731–2755`), and **Section 64** (`lines 2756–2786`).
+
+Look at why we held back from declaring 100% unconditional closure of all $K \to \infty$ smooth coupled 2D shears by **one single carefully audited step** (`which you can close cleanly right now!`):
+In your Phase 34 `Theorem 1.2`, you bounded $\mathcal{C}_{B(0, 1)}(\hat{\mu}|_{\Sigma \times \Sigma})$ assuming active Case-B pairs stay inside **one static full-height strip** $\Sigma = [-A_{**}, A_{**}] \times [0, \frac{1}{2}]$ **for ALL $t \in [0, 1]$** (`including t = 0`).
+Now look at what `Remark 60.3` and `d5bc998f`'s `Section 63` (`Theorem 63.1`) revealed:
+1. In `Section 63` (`Theorem 63.1(1)`), your **exact degree-1 homogeneous $\theta_* = \frac{1}{2}$ bound** (`w_b V_b + \sqrt{A_b V_b H_b}`, which your `Theorem 64.1(1)–(2)` JUST PROVED with $M_{\mathrm{rat}} = \frac{\widetilde{\mathbf{B}}_{\mathrm{H}}}{\widetilde{\mathbf{B}}_{\mathrm{V}}}$ and $\bar{\varepsilon} \ge 4\varepsilon_*$!!) **ALREADY** sums to $\lesssim (1 + K_*^{\mathrm{sh}}(\varepsilon_*)) A_{**}^{1/2} \ll 1$ across:
+   - arbitrary active-heavy aspect ratios $w_b \times h_b$ (`h_b \in (A_{**}^{1/4}, 1], A_b = 2 w_b h_b \le A_{**}`),
+   - arbitrarily many sequential batches $N_{\mathrm{batch}} \in [1, \infty)$ (`\sum_b (V_b + H_b) \le \frac{1}{4}`), AND
+   - arbitrarily many parallel heavy components $K_{\mathrm{comp}} \in [1, \infty)$ (`\sum_k A_k \le A_{**}, \sum_k V_k \le \frac{1}{4}, H_k \le \frac{1}{4}`)!
+2. **THE SOLE SUBTLETY TO MAKE 100% REFEREE-AIRTIGHT (`Remark 60.3(1)`):**
+   For a general Case-B pair $(\zeta_1', \zeta_2')$ inside `Theorem 58.1`'s co-moving ball $B(0, 1)$, its sub-run $R_j(\zeta_1', \zeta_2') = [s_{a_j}, s_{b_j}] \subset [0, 1]$ starts at a **pair-dependent** time $s_{a_j} > 0$:
+   - During $R_j = [s_{a_j}, s_{b_j}]$, `Theorem 60.1` + `Theorem 60.2(1)` keep $\hat{\Phi}_t(\zeta_i')$ inside active-heavy components (`or external branch-switched lanes of total processed area A_{\mathrm{proc}} \lesssim A_{**}^{1/4}`);
+   - **HOWEVER**, if a pair only enters $\Sigma_b$ at a pair-dependent time $s_{a_j} > 0$ (`or enters at t_{b-1} of batch b`), how do we ensure:
+     (i) its pushed-forward pair measure at the **deterministic** start time $t_{b-1}$ of batch $b$ has marginal $\le \mathrm{Leb}$ AND total area $\le A_b \le A_{**}$ (`so the additive term A_b\log_2(1/A_{**}) summed over ALL batches b does NOT diverge as N_{\mathrm{batch}} \cdot A_{**}\log_2(1/A_{**}) \to \infty when N_{\mathrm{batch}} \gg A_{**}^{-1}`!! **CHECK THAT ADDITIVE TERM $\sum_{b=1}^{N_{\mathrm{batch}}} A_b\log_2(1/A_{**})$ WHEN $N_{\mathrm{batch}} = A_{**}^{-100}$!!**), AND
+     (ii) no separation acquired *before* $t_{b-1}$ outside $\Sigma_b$ is falsely credited to $[t_{b-1}, t_b]$ (`fixed simply by starting the epoch telescope at t = t_{b-1}, i.e. \log_2(\max_{t \in [t_{b-1}, t_b]} \hat{d}_t / \hat{d}_{t_{b-1}})`!!)?
+
+### Your Decisive Phase 35 Mission (Strictly Offline, Do NOT Edit `research.md`)
+1. **Audit and fix the additive $\frac{1}{2} A_b\log_2 M_{\mathrm{rat}, b}$ term across $N_{\mathrm{batch}} \to \infty$ tiny-budget batches!**
+   Look! In `Theorem 64.1(1)`, if a batch $b$ has TINY budget $V_b, H_b = A_{**}^{100}$, then **NO PAIR IN BATCH $b$ CAN EVEN CROSS ONE DYADIC SHELL ABOVE $\hat{R}_q \ge A_{**}^{99}$**, OR even simpler: you ONLY need to split $[0, 1]$ into **$N_{\mathrm{chk}} = \lceil A_{**}^{-3/4}\rceil$** (`or \lceil A_{**}^{-1/2}\rceil`) deterministic checkpoints (`so N_{\mathrm{batch}} \le A_{**}^{-3/4} IS FINITE, NOT A_{**}^{-100}, giving \sum_{r=1}^{N_{\mathrm{chk}}} A_{**}\log_2(1/A_{**}) \lesssim \sigma_\ell A_{**}^{1/4} \to 0`!!)!
+   **CHECK THIS CAREFULLY:** On a single checkpoint block $J_r = (\tau_{r-1}, \tau_r)$ (`where N_{\mathrm{chk}} = \lceil A_{**}^{-3/4}\rceil`, so total 2D drift of EVERY point in $B(0, 2)$ during $J_r$ is $\le \frac{1}{4} A_{**}^{3/4}$!), characterize the exact deterministic set of points at time $t = \tau_{r-1}$ that can execute a Case-B sub-run $R_j \subset J_r$!
+   - Wait: what if a pair is NOT in $\widehat{E}_{**}(\tau_{r-1})$ at $t = \tau_{r-1}$ (`Case IIb: its ENTIRE maximal in-stack run [s_1, s_k] starts AND ends strictly inside J_r = (\tau_{r-1}, \tau_r)`)?! If $\tau_{r-1} < s_1 < s_k < \tau_r$, how can $\widetilde{\Psi}_{t, \sigma_\ell}^{\mathrm{sm}}(\zeta_1', \zeta_2')$ jump from $\le \frac{1}{8}\sigma_\ell$ (`before s_1`) to $> \frac{1}{8}\sigma_\ell$ (`on R_j`) if $\zeta_1'$ wasn't already near the coarse stack at $\tau_{r-1}$?! Either $\zeta_1'$ moved into the coarse stack (`by \le \frac{1}{4} A_{**}^{3/4}`!), OR new coarse pairs were born during $J_r$ (`Piece 2b, ALREADY bounded by Theorem 37.2(1)`!)!
+   **PROVE THIS RIGOROUSLY LINE BY LINE** to assemble a **100% bulletproof, self-contained, quantifier-checked proof that $K_*^{\mathrm{sh}}(\varepsilon_*) \le C_{\mathrm{sh}} < \infty$ for ALL smooth coupled 2D shears ($K \to \infty$) on $\mathbb{T}^2$**!
+2. Also check whether your `Theorem 64.2(1)` (`All-Angle Symplectic Fault Localization`) + `Section 63.2` (`Any-Angle \frac{1}{\sin\theta} Product Barrier`) closes multi-directional $N_\theta \ge 3$ / continuous-angle fault sequences on $J_r$!

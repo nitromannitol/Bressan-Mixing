@@ -1,5 +1,6 @@
 """Mirror the two independent workers' written submissions into the research branch."""
 import argparse
+import json
 from pathlib import Path
 import re
 
@@ -30,6 +31,43 @@ def journal(source, target):
     if len(set(sections)) != len(sections) or b"".join(s.read_bytes() for s in sections) != data:
         raise ValueError(f"Section archive differs from {source}")
     save(target / "journal.md", ("\n".join(catalog) + "\n").encode())
+
+
+def correspondence(root, sessions):
+    labels = {folder.parent.name: group.as_posix() for group, folder in sessions}
+    catalog = ["# Agent reports and correspondence", "",
+               "Dated replies and messages exchanged by the research agents. The entries preserve submitted claims, including claims corrected later. See the [referee log](../audits.md) for independent checks.", ""]
+    for group, folder in sessions:
+        source = folder.parent / ".system_generated/logs/transcript_full.jsonl"
+        if not source.is_file():
+            continue
+        catalog.extend([f"## {group}", ""])
+        with source.open("rb") as records:
+            for line in records:
+                try:
+                    record = json.loads(line)
+                except json.JSONDecodeError:
+                    if line.endswith(b"\n"):
+                        raise
+                    break  # The agent is still appending this record.
+                if record.get("type") != "PLANNER_RESPONSE" or record.get("status") != "DONE":
+                    continue
+                entries = []
+                if record.get("content"):
+                    entries.append(("reply", record["content"]))
+                for call in record.get("tool_calls", []):
+                    if call["name"] == "send_message":
+                        args = call["args"]
+                        recipient = labels.get(args.get("Recipient"))
+                        if recipient and args.get("Message"):
+                            entries.append((f"to-{recipient}", args["Message"]))
+                for index, (kind, body) in enumerate(entries, 1):
+                    relative = group / f"{record['step_index']:05d}-{index}-{kind}.md"
+                    save(root / relative, body.encode())
+                    stamp = record["created_at"].replace("T", " ").rstrip("Z")
+                    catalog.append(f"- [{stamp} UTC · {kind}]({relative.as_posix()})")
+        catalog.append("")
+    save(root / "README.md", ("\n".join(catalog).rstrip() + "\n").encode())
 
 
 def main():
@@ -67,6 +105,8 @@ def main():
         for script in sorted(folder.glob("*.py")):
             if script.is_file() and not script.is_symlink():
                 save(root / "experiments" / group / script.name, script.read_bytes())
+    if args.experiments:
+        correspondence(root / "reports", args.experiments)
 
 
 if __name__ == "__main__":

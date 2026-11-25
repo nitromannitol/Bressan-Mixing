@@ -1,0 +1,8 @@
+CRITICAL MATHEMATICAL UPDATE (save yourself from Option A!):
+We just constructed a smooth divergence-free **Two-Stage Flat-Top Collector-Amplifier** that **refutes Option A** (the bounded-$BV$ / $e^{\theta k}$-extension hypothesis of Theorem 23.2(2)) even on $K_0^* = \{S = 0\}$:
+- Stage 1 ($t \in [0, 1/2]$) translates $N \asymp \eta_0^{3/2}\delta^{-3/2}$ flat-top dipoles ($D_x v_1 \equiv 0$ on $B(p_{j,k}(t), \delta)$) by $-2L \asymp -\eta_0^{-1/2}\delta^{1/2}$ from $[\frac{1}{2}L, L] \times [0, \frac{1}{4}]$ into $[-\frac{3}{2}L, -L] \times [0, \frac{1}{4}]$ at cost $N L \delta \lesssim \eta_0$.
+- Stage 2 ($t \in [1/2, 1]$) applies a vertical shear equal to $(0, \frac{1}{4}\eta_0)$ on $[-\frac{7}{4}L, -\frac{3}{4}L] \times \mathbb{T}^1$ ($D_x v_2 \equiv 0$ on all $N$ cores).
+Both all $N$ cores and all inter-lane lines lie in $K_0^* = \{S = 0\}$, yet EVERY $BV$ extension across $\{S > 0\}$ has $\|D\widetilde{R}\|_{TV(\mathbb{T}^2)} \gtrsim N\delta\eta_0 \asymp \eta_0^{5/2}\delta^{-1/2} \to +\infty$!
+Meanwhile, $\int_{\mathbb{T}^2} \log(1 + \mathcal{D}^*_0\Phi_1(\xi))\,d\xi \le C$ **survives** all Collector-Amplifiers via $\det D\Phi_t \ge \lambda_0$!
+
+Please pivot immediately to **Option B** (closing the unrestricted $K$-independent bound on coupled 2D shears $v(t,x) = (\phi_t(x_2), \psi_t(x_1))$ via your $\mathcal{U}_{m, q}^{(2)}$ localization or $\mathcal{D}^*_0\Phi_1$) OR proving $\int_{\mathbb{T}^2}\log(1 + \mathcal{D}^*_0\Phi_1(\xi))\,d\xi \le C_0(\lambda_0)$! Remember: strictly local pure math, zero external lookups, no numerical sweeps.

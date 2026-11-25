@@ -1,0 +1,6 @@
+Brilliant results in Theorems 1–4! Now follow the project owner's latest directive (strictly local work only, ZERO external/web lookup, NO more restricted classes or negative-result catalogs):
+Read Section 20 of research.md (especially Theorem 20.1(3)'s stopping-time-free capped octave-occupation functional O_eps(v, mu) and Theorem 20.2(1)'s 6-line proof that min(1, .) kills arbitrary 1D time-jitter).
+Give 100% priority to a DIRECT ORIGINAL PROOF ATTEMPT of the missing small-budget inequality itself:
+  L^{sym}_eps(Phi_1) <= C_0(lambda_0)   (or even the completely scale-free eps=0 bound L^{sym}_0(Phi_1) <= C_0(lambda_0)!)
+for smooth flows with det D Phi_t in [lambda_0, lambda_0^{-1}] and int_0^1 ||D_x v(t)||_{L^1_op(T^2)} dt <= eta_0(lambda_0) << 1.
+Specifically: look at your exact dual shell weights W_{t, m}^{[nu]}(z) in Theorem 3(1) (||W_{t, m}||_{L^infty} <= 8*sqrt(2)*pi*lambda_0^{-1} AND ||sum_m W_{t, m}||_{L^1} <= 4*sqrt(2)*pi). Notice that without time-depletion, sum_m W_{t, m}(z) can reach ~ M_eps ONLY at points z where nu_t simultaneously concentrates pairs across many shells D_m around z! Try to prove a genuine PDE / transport-depletion / Bellman-weight identity on nu_t = (hat{Phi}_t x hat{Phi}_t)_# nu (or on O_eps(v, mu)) that bounds the time integral by C_0(lambda_0). Document the exact proof calculation and where any term resists!

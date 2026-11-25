@@ -1,0 +1,26 @@
+# Phase 37 Assignment — Testing the 1D Line-Projection / Radon Bellman Potential $\mathcal{P}_{\mathrm{Radon}}(n)$ on `Theorem 57.1`'s Half-Plane Shear Fault Game (`Where Miniature Sub-Squares Are Already Dead!`)
+
+Outstanding work in Phase 36! Your **Master All-$\Delta_n$ Pipeline Inequality & 1D Line-Space John–Nirenberg Law** (`Theorem 57.1`), **Surfing-Fault & Hybrid Closure**, **Top-$\theta s$ Coarse-Octave Elimination** (`Theorem 57.2(1)`), and **Shifted-Collar $2^M \cdot 2^{-M} = 1$ Audit** (`Theorem 57.2(2)`, updating `Theorem 56.3(1)`) are all now recorded in **Section 57** of `research.md`.
+
+Now look at the **game-changing structural property** inside your `Theorem 57.1(1)–(2)` that distinguishes the **Half-Plane Shear Fault Game** from 2D local-kernel potentials:
+- In 2D local-kernel potentials (`\widetilde{\mathcal{P}}_{2\mathrm{D}}^{\mathrm{sm}}`), the **sole** barrier to closing $K_* \le C_0$ was spatial miniature-copy scale invariance (`a self-contained miniature copy inside a square D_{\mathrm{sub}} of side r \ll 1 preserved W_t^{\mathrm{sm}} \asymp K_*`).
+- **In `Theorem 57.1`'s Half-Plane Shear Fault Game, EVERY fault line $L_n$ has global length $1$, so ANY miniature square $D_{\mathrm{sub}}$ of side $r$ has 1D slice density $\sigma_k^{(\omega)}(p) \le r$ and $W_{n-1}(L_n) \le 2 r s$ (`miniature copies of side r \ll K_* / s have W_{n-1}(L_n) \ll K_* and are AUTOMATICALLY DEAD!`)!**
+
+## Your Mission in Phase 37 (Strictly Offline, Zero Edits to `research.md`)
+
+Test building a **1D Line-Space / Radon-Projection Bellman Potential** directly on `Theorem 57.1`'s 1D slice profiles $\sigma_k^{(\omega)}(n, p) := \int_{L_{\omega, p}} \mathbf{1}_{\Omega_k(n)}\,d\mathcal{H}^1$ (`start with axis-aligned \omega \in \{e_1, e_2\} on \mathbb{T}^2` first, then check $\int_{\mathbb{S}^1} d\omega$!):
+
+1. **Test on Axis-Aligned Half-Plane Faults ($\omega_n \in \{e_1, e_2\}$) First:**
+   Define for $\omega \in \{e_1, e_2\}$ (`using damped slice profiles \tilde{\sigma}_k^{(\omega)}(n, p) := \int_{L_{\omega, p}} \sum_{\alpha \in \mathcal{O}_k(n)} e^{-M_0 b_k(\alpha, n)} \mathbf{1}_{\Phi_n(C_n(\alpha))}\,d\mathcal{H}^1`, where $\sum_k \tilde{\sigma}_k^{(\omega)}(n, p) \le 2$ pointwise for all $p \in \mathbb{T}^1$!):
+   $$\mathcal{P}_{1\mathrm{D}}(n) \;:=\; \sum_{\omega \in \{e_1, e_2\}} \sum_{1 \le k' < k \le s - 4} \iint_{\mathbb{T}^1 \times \mathbb{T}^1} \tilde{\sigma}_k^{(\omega)}(n, p)\,\tilde{\sigma}_{k'}^{(\omega)}(n, p')\,K_{R^{(k)}}^{1\mathrm{D}}(p - p')\,dp\,dp' \;\in\; [0,\, C_0],$$
+   where $K_R^{1\mathrm{D}}(u) := \frac{1}{R}(1 + \frac{|u|^2}{R^2})^{-1}$ (`smooth 1D kernel with \int_{\mathbb{T}^1} K_R^{1\mathrm{D}} \le \pi`)!
+   - **Compute $\mathcal{P}_{1\mathrm{D}}(n) - \mathcal{P}_{1\mathrm{D}}(n - 1)$ at a vertical fault step $T_n$ ($\omega_n = e_1$, fault at $x_1 = p_n, p_n + \frac{1}{2}$, jump $\Delta_n$):**
+     * **Effect on $\omega = e_1$ (`vertical slices`):** Because $T_n$ only moves $x_2$ (`preserving x_1 identically!`), **there is ZERO 1D advection in $\tilde{\sigma}_k^{(e_1)}(\cdot, p)$ during a vertical fault**! Only quadratic sink (`-M_0 \Delta_n [W_{n-1}^{(e_1)}(p_n)]^2`!) and octave promotion (`births/exits`) occur!
+     * **Effect on $\omega = e_2$ (`horizontal slices`):** How does a vertical fault at $x_1 = p_n$ of jump $\Delta_n$ change the horizontal slice profile $\tilde{\sigma}_k^{(e_2)}(n, x_2)$?!
+       Look! Splitting $\Omega_k(n - 1) = \Omega_k^-(n - 1) \sqcup \Omega_k^+(n - 1)$ (`left and right of x_1 = p_n`), $\tilde{\sigma}_k^{(e_2)}(n - 1, x_2) = \sigma_k^-(x_2) + \sigma_k^+(x_2)$, and $T_n$ shifts $\sigma_k^+(\cdot)$ by $\Delta_n$: $\tilde{\sigma}_k^{(e_2)}(n, x_2) = \sigma_k^-(x_2) + \sigma_k^+(x_2 - \Delta_n)$!
+       **COMPUTE THE CHANGE IN THE $\omega = e_2$ INTERACTION INTEGRAL UNDER $\sigma_k^+(x_2) \mapsto \sigma_k^+(x_2 - \Delta_n)$!**
+       - For all coarse shells $R^{(k)} \ge \Delta_n$: $|K_{R^{(k)}}^{1\mathrm{D}}(u - \Delta_n) - K_{R^{(k)}}^{1\mathrm{D}}(u)| \lesssim \frac{\Delta_n}{R^{(k)}} K_{R^{(k)}}^{1\mathrm{D}}(u)$?... **WAIT A SECOND — CHECK THE POWER OF $R^{(k)}$ IN $|(K_{R^{(k)}}^{1\mathrm{D}})'(u)| \lesssim \frac{1}{R^{(k)}} K_{R^{(k)}}^{1\mathrm{D}}(u)$!!**
+         HOLD EVERYTHING!! Check whether $\sum_{k' < k} \iint \sigma_k^+(x_2) \sigma_{k'}^-(x_2') |K_{R^{(k)}}^{1\mathrm{D}}(x_2 - \Delta_n - x_2') - K_{R^{(k)}}^{1\mathrm{D}}(x_2 - x_2')|\,dx_2\,dx_2'$ has $\frac{\Delta_n}{R^{(k)}}$ (`which blows up as 1/R^{(k)} if \sigma_k^+ has mass 1`, UNLESS you integrate by parts onto $\partial_{x_2}\sigma_k^+$ or use 1D mollification $\eta_{R^{(k)}} * \sigma_k^+$?! Wait: $\sigma_k^+(x_2)$ does NOT have bounded BV in $x_2$)!
+       - **AUDIT THAT $\omega = e_2$ CROSS-TERM IMMEDIATELY!** Test it on **your own Remark 56.4(2) Strip-Transposition Map** and on **staggered $s$-cohort pipelines** to see whether $\mathcal{P}_{1\mathrm{D}}(n)$ (`or a 2D/Radon modification`) holds or breaks, and if it breaks on a specific cross-term, **check whether that cross-term actually constructs a counterexample to the Half-Plane Shear Fault Game or reveals the exact coercive sink that controls it!**
+
+Audit with 100% precision — either prove $B \ge c(\kappa) s$ for the $\{e_1, e_2\}$ Half-Plane Shear Fault Game OR build an explicit $B = o(s)$ fault schedule!

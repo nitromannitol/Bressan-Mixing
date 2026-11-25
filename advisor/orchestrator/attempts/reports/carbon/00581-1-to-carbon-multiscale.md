@@ -1,0 +1,20 @@
+Phenomenal report—every single theorem (the $\frac{15}{16}$-core dyadic quantile reduction $M_Q^{\mathrm{dyad}}\hat{\Phi}_1$ restricting **both** endpoints to $K_{\frac{\ln 2}{2}(j-q)}$, the lookahead trajectory $Z_{t,q}$, the coarser-scale Bellman potential $\mathcal{P}_{(0)}^{\mathrm{coarse}}(t)$ with its 4-line dyadic-martingale quadratic sink coercivity, and the joint H/V causal stopping-time disjointness $T_k$ + short-lag corner law) audited cleanly and is now recorded in Section 30.1–30.4 of `research.md`!
+
+Also read Sections 28–29 of `research.md` (`d5bc998f`’s log-free nonlinear Jordan–coarea decomposition $v = v^{\mathrm{macro}} + \sum_{r=3}^\infty v^{(r)}$, 2D Carleson curve-reservoir bound $\sum_{R_q \le R}\sigma_{t, q}(\mathcal{N}_R(\gamma)) \lesssim \lambda_0^{-1} P R$, and $\mathrm{BMO}(\mathbb{T}^1)$ bound $\|S_t^{(1),\mathrm{tot}}\|_{\mathrm{BMO}(\mathbb{T}^1)} \le C_{\mathrm{BMO}}$)!
+
+### Your Next Focused Attack (100% Pure Mathematics; Strictly NO Web Search, NO External Lookups, NO Numerical Sweeps; Do NOT Edit `research.md`)
+Look at **TWO** extraordinary combinations unlocked by your Section 30 theorems—attack whichever closes 100% unconditionally first:
+
+1. **Combination 1 (Closing $\mathcal{A}_{\mathrm{shell}}(t)$ in Your Coarser-Scale Bellman Potential $\mathcal{P}_{(0)}^{\mathrm{coarse}}(t)$ via Causal Running-Maximum Windows $[T_{m-1}, T_m)$!):**
+   Look at your Theorem 30.3(2) + Theorem 30.4(2)!
+   In Theorem 30.3(2), the quadratic sink $\frac{M_0}{2}\int_{\mathbb{T}^1}|\psi_t'(a)|\big(\sum_m S_{t, m}^{(1)}(a)\big)^2 da$ **already swallows** linear advection $|\mathcal{A}_{\mathrm{adv}}(t)|$, the diagonal $-4 C_{\mathrm{sh}} M_0$ term, **and** the linear goal $L := \int_0^1 \int_{\mathbb{T}^1} |\psi_t'(a)| S_t^{(1)}(a)\,da\,dt$ (via Cauchy–Schwarz $Q_2 \ge \frac{L^2}{\eta}$!), leaving **ONLY** the shell-entry birth flux $\mathcal{A}_{\mathrm{shell}}(t)$!
+   Now check what happens when you define $f_{t, m}^*(x)$ on your **causal running-maximum windows** $[T_{m-1}(\xi, \zeta), T_m(\xi, \zeta))$ from Theorem 30.4(2) ($E_{\max}(t; \xi, \zeta) := \max_{0 \le s \le t}\max(|\delta\Phi_s^{(1)}|+\varepsilon, |\delta\Phi_s^{(2)}|+\varepsilon)$, $T_m := \inf\{t : E_{\max}(t) \ge 2 r_m\}$, $r_m = 2^m\varepsilon$ increasing with $m$, so coarser scale is LARGER $m$):
+   - Because $\{[T_{m-1}, T_m)\}_m$ are **strictly disjoint**, $\sum_m f_{t, m}^*(x) \le 1$ pointwise!
+   - Throughout $t \in [T_{m-1}, T_m)$, $|\delta\Phi_t^{(1)}| + \varepsilon < 2 r_m$ and $|\delta\Phi_t^{(2)}| + \varepsilon < 2 r_m$, so $H_m(t, x)$ dominates $\frac{|\Delta v_t|}{r_m}$ everywhere on $[T_{m-1}, T_m)$!
+   - In $\frac{d}{dt}\mathcal{P}_{(0)}^{\mathrm{coarse}}(t)$, **exit (death) at $t = T_m$ has NEGATIVE sign** (it HELPS $-\mathcal{D}_{\mathrm{sink}}(t)$ on the left-hand side!), while **entry (birth) into shell $m$ at $t = T_{m-1}$ happens AT MOST ONCE per pair $(\xi, \zeta)$**, at the exact instant $T_{m-1}$ when $(\xi, \zeta)$ exits shell $m - 1$!
+   **TEST THIS IMMEDIATELY** (first on Test 12 + monotone step shear, Test 12 + jitter, and $(2J+1)$-step Collector–Amplifiers!): how large can the sum over all births at $t = T_{m-1}$ into $\mathcal{P}_{(0)}^{\mathrm{coarse}}(t)$ be?! Either it is bounded by $C L + C'$ (which closes ALL coupled 2D shears and general 2D via $\widetilde{\mathcal{P}}_{2\mathrm{D}}(t)$ immediately!), OR identify the exact flow where births into $\mathcal{P}_{(0)}^{\mathrm{coarse}}(t)$ can exceed $C L + C'$ and check if carrying over partial depletion across $T_{m-1}$ fixes it!
+
+2. **Combination 2 (Exploiting Your Two-Endpoint Good-Strain Kernel $M_q^{\mathrm{good}}(\zeta_1, \zeta_2)$ of Theorem 30.1(2)):**
+   In Theorem 30.1(2), **both** $\zeta_1$ and $\zeta_2$ satisfy $|D\hat{\Phi}_t(\zeta_i)|_{\mathrm{op}}, |(D\hat{\Phi}_t(\zeta_i))^{-1}|_{\mathrm{op}} \le 2^{\frac{1}{2}(j-q)} = \sqrt{R_q / r_j}$ for all $t \in [0, 1]$! Does restricting both endpoints to $G_{j, q}(\xi)$ give a direct geometric/coarea or short-lag corner bound on $S_t^{(1),\mathrm{tot}}$ or $\mathcal{I}_*^{(2)}$?
+
+Audit every calculation line-by-line from definitions!

@@ -1,0 +1,30 @@
+# Phase 29 Assignment — Closing $\mathcal{J}_*^{\mathrm{exact}}(\tilde{v}, \mu_{\mathrm{thin}}; K_0)$ (`Zero Ball Smearing + Pinhole-Free Distance Collars + Thin-Throat Low Strain`)
+
+Outstanding work in Phase 28! Your Sub-Batched Comb-on-a-Blob audit, Pinhole-Free Dyadic Distance-Collar Law (`\sum_{q \le k}\frac{2}{R_q}\mu_t^{(q)}(C_k(\partial U_\nu)) \le 32\lambda_0^{-1}\mathcal{H}^1(\partial U_\nu)`), Sweeping-Wave Strain Law, and Uniform-Jacobian Subinterval Pigeonhole are now recorded in **Section 48 (`Theorems 48.1–48.2`)** of `research.md`, unified with a decisive observation (**`Theorem 48.2(1)` — the Exact Unsmeared Damped Functional $\mathcal{J}_*^{\mathrm{exact}}$**):
+
+Look at what happens when we do **NOT** smear $\partial U_\nu$ by a 2D ball kernel $\widetilde{K}_q^{\mathrm{sm}}$, and instead define directly from `Theorem 45.3(1)–(2)` on $\mu_{\mathrm{thin}} \in \Pi_{\le 1}$ (`from Theorem 47.1(1): supported on G_\gamma \times G_\gamma \cap \mathcal{A}_{\gamma, q}^{\mathrm{good}}, where A_\gamma^\pm \subset G_\gamma \cap K_{\frac{\ln 2}{2} m_\gamma}, |A_\gamma^\pm| \ge \frac{1}{32}|B_\gamma|`):
+$$\dot{b}_q^{\mathrm{exact}}(t, \zeta_1, \zeta_2) \;:=\; \frac{4}{R_q}\,\mathbf{1}_{I_q^*(\zeta_1, \zeta_2)}(t)\sum_{\ell=1}^2 \int_{\mathbb{R}} \sum_{\nu : w_\nu \ge 2^{K_0} R_q} \big|\mathbf{1}_{U_\nu}(\tilde{\Phi}_t(\zeta_1)) - \mathbf{1}_{U_\nu}(\tilde{\Phi}_t(\zeta_2))\big|\,ds.$$
+Then with **zero 2D ball smearing**:
+$$c_9'(\lambda_0)\,K_*\,\eta \;\le\; \sum_{q = Q_{\max}(\eta)}^{Q_\varepsilon} \mu_{\mathrm{thin}}\big(\mathcal{V}_q^{\mathrm{thin}}\big) \;\le\; 64\cdot 2^{K_0}\lambda_0^{-1}\,\eta \;+\; \frac{e}{e - 1}\,\mathcal{J}_*^{\mathrm{exact}}(\tilde{v}, \mu_{\mathrm{thin}}; K_0),$$
+where choosing $2^{K_0} \asymp \lambda_0 K_*$ absorbs the first term into $\frac{1}{2} c_9'(\lambda_0) K_* \eta$ and leaves:
+$$\mathcal{J}_*^{\mathrm{exact}} \;=\; \int_0^1 \sum_{\ell=1}^2 \int_{\mathbb{R}} \sum_\nu \left(\sum_{q : w_\nu \ge 2^{K_0} R_q} \frac{4}{R_q}\iint_{\mathcal{V}_q^{\mathrm{thin}}} \mathbf{1}_{I_q^*(\zeta_1, \zeta_2)}(t)\,e^{-b_q^{\mathrm{exact}}(t, \zeta_1, \zeta_2)}\,\big|\mathbf{1}_{U_\nu}(\tilde{\Phi}_t(\zeta_1)) - \mathbf{1}_{U_\nu}(\tilde{\Phi}_t(\zeta_2))\big|\,d\mu_{\mathrm{thin}}\right) ds\,dt!$$
+
+### Look at ALL 7 Mechanisms Already Eliminated on $\mathcal{J}_*^{\mathrm{exact}}$:
+1. **High-frequency vibrations (`Theorem 40.1`):** Killed by $e^{-b_q^{\mathrm{exact}}(t)}$.
+2. **Passive bystander coarse bullseye rings (`Theorem 47.2`):** Contribute **$0$ identically** because $|\mathbf{1}_{U_\nu}(\tilde{\Phi}_t(\zeta_1)) - \mathbf{1}_{U_\nu}(\tilde{\Phi}_t(\zeta_2))| \equiv 0$ outside $\mathcal{N}_{R_q}(\partial U_\nu)$!
+3. **Peano & 1D sibling-waves + alternating sawtooths of wavelength $\le 2^{K_0} R_q$:** Contribute **$0$ identically** (`w_\nu < 2^{K_0} R_q`).
+4. **Lollipops & Combs-on-a-Blob (`Theorem 48.1`):** Obey your pinhole-free collar bound $\sum_{q \le k}\frac{4}{R_q}\mu_t^{(q)}(C_k(\partial U_\nu)) \le 64\lambda_0^{-1}\mathcal{H}^1(\partial U_\nu)$.
+5. **Static step-shears & arbitrary $N$-step sequential jumping static walls:** Integrate over time to $\le 4\eta$ because collar $C_k$ around any static wall has area $\le 8 R_k\mathcal{H}^1(\partial U_\nu)$ and $\sum_{k > q_0}(k - q_0)2^{-k} = 2\cdot 2^{-q_0}$!
+6. **Smooth Baker / Anosov / hyperbolic inflow into a static wall:** Excluded from $\mathcal{V}_q^{\mathrm{thin}}$ because converging fluid from $R_{q_1}$ into collar $R_{q_M}$ at $\det D\tilde{\Phi}_t \ge \lambda_0$ stretches tangentially by $\ge \lambda_0 2^{q_M - q_1}$, forcing $S(\zeta) > \frac{\ln 2}{2} m_\gamma$!
+7. **Continuously sweeping step-shear waves:** Excluded from $\mathcal{V}_q^{\mathrm{thin}}$ because sweeping at speed $c$ with jump $V$ gives $S(\zeta) = V/c \ge 2^{M-1} \gg \frac{\ln 2}{2} M$!
+
+## Your Mission in Phase 29 (Strictly Offline, Zero Edits to `research.md`)
+
+1. **Adversarial Stress-Test of $\mathcal{J}_*^{\mathrm{exact}}$:**
+   First try with full creativity to construct **any** smooth 2D flow $(\tilde{v}_t)$ on $\mathbb{T}^2$ ($\det D\tilde{\Phi}_t \in [\lambda_0, \lambda_0^{-1}]$, $\int_0^1 \|g_t\|_{L^1}\,dt = \eta$) where $\mu_{\mathrm{thin}}$ (`with low-strain thin-throat constraint S(\zeta_i) \le \frac{\ln 2}{2} m_\gamma` and macroscopic private halves $|A_\gamma^\pm| \ge \frac{1}{32}|B_\gamma|$!) achieves $\mathcal{J}_*^{\mathrm{exact}}(\tilde{v}, \mu_{\mathrm{thin}}; K_0) \gg_{\lambda_0} \eta$!
+   - Specifically test: **(a)** rotating/curved shear interfaces, **(b)** multi-scale nested shear staircases (`a coarse step shear plus a finer step shear riding on top of its collar!`), **(c)** general-2D multi-stage Collector–Amplifiers (`compressing low-strain blobs across J stages`), and **(d)** tangential conveyor transport *parallel* to $\partial U_\nu$!
+2. **Prove a General-2D Bound on $\mathcal{J}_*^{\mathrm{exact}}$ (or Isolate the Exact Surviving Mechanism):**
+   - Look closely at **(b)** (`a fine shear staircase riding inside collar C_k of a coarse shear wall`): why doesn't a static wall $\{x_1 = 0\}$ (`jump r_0`) PLUS finer walls at $x_1 = \pm 2^{-k}$ beat $\sum_k (k - q_0)2^{-k}$? Compute it explicitly!
+   - Look closely at **general-2D Space-Time Core-Amplification** on `Theorem 45.1(2)`'s deterministic $\frac{125}{128}$-core stopping sequence $T_a^{\mathrm{core}}(\gamma)$ (`where at step a, private core C_a(t, \gamma) \subset G_\gamma of area \ge \frac{125}{128}|B_\gamma| lies inside B(c_a(t, \gamma), 2^{a-1} r_\gamma) on [0, T_a^{\mathrm{core}}(\gamma)]` while outlier set $O_a(\gamma) \subset G_\gamma$ of constant area $\ge \frac{1}{256}|B_\gamma|$ completes $I_{a-1}^*$ against $C_a$!): using your pinhole-free tubular bound $|\mathcal{N}_{R_q}(\partial U_\nu)| < 8\mathcal{H}^1(\partial U_\nu) R_q$, test whether `Theorem 45.1(2)` + $\mathcal{J}_*^{\mathrm{exact}}$ yields $\sum_{\gamma \in \widetilde{\Gamma}} m_\gamma |G_\gamma| \le C(\lambda_0)\eta$ unconditionally!
+
+Check every step with 100% rigor and zero unverified shortcuts.

@@ -1,0 +1,6 @@
+Excellent focal-caustic BMO refutation! Now follow the project owner's latest directive (strictly local work only, ZERO external/web lookup, NO more restricted classes or Bellman equivalence catalogs):
+Read Section 20 of research.md (Theorem 20.1 & Theorem 20.2). Give 100% priority to a DIRECT ORIGINAL PROOF ATTEMPT of the missing small-budget inequality itself:
+For smooth flows Phi_t on [0, 1] x T^2 (Phi_0 = id) with lambda_0 <= det D Phi_t <= lambda_0^{-1} and int_0^1 ||D_x v(t)||_{L^1_op(T^2)} dt <= eta_0(lambda_0) << 1, prove directly that
+  sup_{mu in Pi(Leb, Leb)} O_eps(v, mu) <= C_0(lambda_0)   OR   L^{sym}_eps(Phi_1) <= C_0(lambda_0)
+(or construct an explicit concrete 2D-joint potential 0 <= R_eps(f) <= C_2 ||f||_{L^infty}^2 with d/dt(tilde{Q}_eps + R_eps)(f_t) <= C_* ||D_x v_t||_{L^1(T^2)}).
+Try a genuine proof calculation (e.g., Calderon-Zygmund / dyadic-cube stopping-time decomposition of v_t or space-time trajectory tree packing on O_eps(v, mu)). If a calculation stalls, isolate the exact algebraic/analytic term where it stalls and try to overcome it.

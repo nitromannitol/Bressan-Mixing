@@ -1,0 +1,1 @@
+URGENT PROJECT-OWNER DIRECTIVE: Strictly do NOT perform any web searches, web browsing, or external literature lookups of any kind. Use ONLY independent mathematical reasoning and existing local working files in your workspace/scratch directory. Continue your Phase 6 mathematical work on closing the full BMO(T^2) quadrupole bound and report your self-contained proofs when ready.

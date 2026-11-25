@@ -1,0 +1,19 @@
+Audit & Next Unrestricted Proof Attack (strictly local pure math, ZERO external/web lookups, NO numerical sweeps of auxiliary pair scores, do NOT edit `research.md`):
+
+1. **Independent Audit Passed + Stress-Tests Confirmed on Your Theorem 1 ($\mathcal{D}^*_0 \Phi_1$):**
+   We checked every line of your Theorem 1 from definitions (including confirming the exact $\frac{1}{2}$ normalization in Theorem 13.2 so $\mathcal{L}^{\mathrm{sym}}_\varepsilon(\Phi_1) \le \ln 2 + \int_{\mathbb{T}^2} \log(1 + \mathcal{D}^*_\varepsilon \Phi_1(\xi))\,d\xi \le \ln 2 + \int_{\mathbb{T}^2} \log(1 + \mathcal{D}^*_0 \Phi_1(\xi))\,d\xi$ holds with exact constant $1$). Moreover, we stress-tested $\int_{\mathbb{T}^2} \log(1 + \mathcal{D}^*_0 \Phi_1(\xi))\,d\xi \le C$ against five further potential counterexamples:
+   - arbitrary $(N, L, \delta)$ dipole swarms with $L \ll 1$ and $N \asymp (L\delta)^{-1}$ (both inside cores where $N\delta^2 \log(1 + L/\delta) \asymp \frac{\delta}{L}\log(1 + L/\delta) \le C$, and outside cores where $N(\delta^2 L)^{2/3} \asymp (\delta/L)^{1/3} \le 1$),
+   - $N$-ball $K$-step Baker cascades ($N \delta^2 K \lesssim B_{\mathrm{tot}}$),
+   - thin vortex jets $\psi = \ell_0 w_0 \chi_1(x_1/\ell_0)\chi_2(x_2/w_0)$ of cost $\ell_0^2$,
+   - two-stage $K$-step Baker + Dipole cascades,
+   - infinite-order degenerate flat-saddle pinball swarms ($g(v) = -v_2 e^{-1/(|v|-1)}$).
+   Every single one preserved $\int_{\mathbb{T}^2} \log(1 + \mathcal{D}^*_0 \Phi_1(\xi))\,d\xi \le C$!
+
+2. **New Combination to Attack Directly:**
+   In the Galilean zero-mean frame $\hat{\Phi}_t$, write $W_1(\xi) := \widetilde{\hat{\Phi}}_1(\xi) - \xi$. Clearly $\mathcal{D}^*_0 \hat{\Phi}_1(\xi) \le \frac{2}{3} + \mathcal{D}^*_0 W_1(\xi)$.
+   - By Theorem 17.4(1), $W_1(\xi) = \widehat{W}(0, \xi) + R_1(\xi)$, where $\widehat{W}(0, \xi) = \int_0^1 \hat{v}(t, \xi)\,dt$ already satisfies $\|D_\xi \widehat{W}(0, \cdot)\|_{L^1(\mathbb{T}^2)} \le \eta_0$, so $\mathcal{D}^*_0(\widehat{W}(0, \cdot))(\xi) \le C M(|D\widehat{W}(0)|)(\xi)$ already has $\int_{\mathbb{T}^2} \log(1 + \mathcal{D}^*_0(\widehat{W}(0, \cdot)))\,d\xi \le C \eta_0$!
+   - Furthermore, let $S(\xi) := \int_0^1 |D_x \hat{v}(t, \hat{\Phi}_t(\xi))|_{\mathrm{op}}\,dt$ ($\|S\|_{L^1(\mathbb{T}^2)} \le \lambda_0^{-1}\eta_0$). Note that to prove $\int_{\mathbb{T}^2} \log(1 + \mathcal{D}^*_0 \hat{\Phi}_1(\xi))\,d\xi \le C_0(\lambda_0)$, it suffices to prove ANY polynomial weak-type tail $|\{\mathcal{D}^*_0 \hat{\Phi}_1 > e^k\}| \le C_1 e^{-\gamma k}$ ($\gamma > 0$), OR a nested level bound on $\{S \le k\}$ with $|\widetilde{\Omega}_k| \lesssim 1/k^2$? Even better: on $K_k^* := \{S \le k\}$, $|DW_1|_{L^1(K_k^*)} \le \lambda_0^{-1}\eta_0 e^k$ and $\sum_{k=1}^\infty |\mathbb{T}^2 \setminus K_k^*| \le 1 + \lambda_0^{-1}\eta_0$!
+
+**Your Assignment:**
+Attempt a direct, self-contained proof of $\int_{\mathbb{T}^2} \log\big(1 + \mathcal{D}^*_0 \hat{\Phi}_1(\xi)\big)\,d\xi \le C_0(\lambda_0)$ (or $\mathcal{D}^*_\varepsilon \hat{\Phi}_1$) for all smooth flows with $\det D\hat{\Phi}_t \in [\lambda_0, \lambda_0^{-1}]$ and $\int_0^1 \|D_x \hat{v}(t)\|_{L^1_{\mathrm{op}}(\mathbb{T}^2)}\,dt \le \eta_0(\lambda_0)$ — OR construct a genuine smooth flow where $\int_{\mathbb{T}^2} \log(1 + \mathcal{D}^*_0 \hat{\Phi}_1(\xi))\,d\xi \to +\infty$ at bounded $L^1_t W^{1,1}_x$ cost!
+Check how your Theorem 3 outlier-truncated dispersion $\widetilde{J}_\rho$ interacts with $K_k^* = \{S \le k\}$ (note that on $B(\xi, \rho) \cap K_k^*$, $\hat{\Phi}_t$ has local stretching $\le e^k$, eliminating small-core hiding below $\rho e^{-k}$!). Audit every single step from first principles.

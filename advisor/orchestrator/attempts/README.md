@@ -9,6 +9,8 @@ The unrestricted logarithmic lower bound remains open in this project. Each inde
 | Earlier attempts at the full proof | [Neon’s submission](../../neon-xhigh/full-conjecture-attempt.md) | [Carbon’s submission](../../carbon-high/full-conjecture-attempt.md) |
 | Computational experiments | [Neon scripts](experiments/neon) | [Carbon scripts](experiments/carbon), [geometric work](experiments/carbon-geometric), [multiscale work](experiments/carbon-multiscale) |
 
+The [dated agent reports and correspondence](reports/README.md) include Carbon’s geometric and multiscale collaborators’ reports. These supply the phase references used in Carbon’s manuscript. Both the submitted arguments and the later corrections are preserved. The archive also contains the [early Carbon brief](../../carbon-high/brief.md) that preceded the independent sessions.
+
 ## Outcomes of attempts at the full theorem
 
 | Attempt | Outcome of the audit |

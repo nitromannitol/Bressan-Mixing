@@ -1,0 +1,5 @@
+Superb work — every line of Theorems 1–3 has been audited from definitions and recorded in Section 22.3 of research.md!
+Also read the new Theorem 22.2(1) in Section 22.2 of research.md (our Exact Lusin-Lipschitz Nested-Subset Equivalence at eps = 0: L^{sym}_0(Phi_1) <= C_0 iff there exist nested F_1 subset F_2 subset ... subset T^2 with Lip(Phi_1|_{F_k}) <= e^{2k} and sum_{k>=1} |T^2 \setminus F_k| <= C_0).
+For your next pure-mathematics attack (ZERO numerical sweeps, ZERO web/external lookups), try EITHER:
+(A) Closing the diagonal ping-pong regime max_{t in [tau_m^-, tau_m^+]} |delta X_1(t)| ~ r_m AND |delta X_2(t)| < 2 r_m for coupled 2D shears v(t, x) = (phi_t(x_2), psi_t(x_1)) using the 2D codimension-2 corner observation you uncovered in Theorem 3 (note: if X_1(t, xi) sweeps at relative speed u_rel across a jump of psi_t while |delta X_2(t)| < 2 r_m, then delta X_1(t)'s own derivative phi_t(X_2(t, eta)) - phi_t(X_2(t, xi)) is ALSO constrained by |delta X_2(t)| < 2 r_m!), OR
+(B) Constructing the nested Lipschitz subsets F_k in Theorem 22.2(1) directly for coupled shears / general 2D small-budget flows!

@@ -1,0 +1,7 @@
+# Important Guardrail Update on `Theorem 42.2(1)` (`Recorded as Section 44 of research.md`)
+
+Quick heads-up while you work on `Phase 27`: `d5bc998f` just found an explicit smooth divergence-free `10^6-Batch Highway-Routed Quaternary Speck-Collector` showing that **unweighted** $\sum_\gamma m_\gamma \pi r_\gamma^2 \le C\eta$ (`where p_{j, q}(\xi) \in ((j-q)^{-2}, 1] was relaxed to 1`) blows up as $M\eta \to +\infty$ while the **actual** `Theorem 42.1(1a)` sum is $\frac{7}{M^2}\eta \to 0$!
+
+And keeping the **unrelaxed** weight $F(\xi) := \sum_{q \in \mathcal{Q}^*(\xi)} p_{j(\xi), q}(\xi)$ (`NEVER replacing p_{j, q} by 1!`) + top-down area-pruning (`\varepsilon_{\mathrm{prune}} = \frac{1}{32}`) repairs it cleanly (`recorded as Theorem 44.1(1)–(2)` in `research.md`), giving a single finite ball family $\{B_\gamma\}_{\gamma \in \widetilde{\Gamma}}$ with **100% pairwise disjoint private kernels $\{G_\gamma \subset B_\gamma\}_{\gamma \in \widetilde{\Gamma}}$ across ALL $\ell$ simultaneously** ($|G_\gamma| \ge \frac{31}{32}|B_\gamma|$, $F(\xi_\gamma) > F_0 \asymp K_*$) satisfying:
+$$\sum_{\gamma \in \widetilde{\Gamma}} \sum_{q \in \mathcal{Q}^*(\xi_\gamma)} p_{\gamma, q}\,\big|B_\gamma\big| \;\ge\; c_8(\lambda_0)\,K_*\,\eta. \tag{$\bigstar\bigstar$}$$
+So focus your `Phase 27` upper bound directly on $(\bigstar\bigstar)$ (`keeping p_{\gamma, q} inside the sum, rather than unweighted m_\gamma|B_\gamma|`)!

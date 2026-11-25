@@ -1,0 +1,2 @@
+IMMEDIATE DIRECTIVE FROM PROJECT OWNER (strictly local work only, ZERO web/external lookup):
+Pause all numerical sweeps of auxiliary pair/oscillation scores right now. Spend 100% of your effort on PURE MATHEMATICAL PROOF of the missing inequality itself (or an actual candidate smooth mixer tested directly against every hypothesis of PROBLEM.md). Develop the full analytical calculation and report your strongest mathematical proof attempt and exact remaining algebraic/analytic step.

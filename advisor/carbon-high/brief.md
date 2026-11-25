@@ -1,0 +1,7 @@
+# Carbon High research brief
+
+The target is Bressan's original finite-time logarithmic L1 action lower bound for smooth, time-dependent flows with all-time bounded compression on the two-dimensional torus. The initial colors are the two halves. The final mix is a fixed positive fraction of each color in every disk of radius epsilon. See README.md and references/README.md.
+
+Independently pursue an Eulerian proof via space-scale cancellation of transported color. Start from the local boundary flux formula in proofs/cost-of-moving-a-color-boundary.tex and the qualitative two-density proof in proofs/qualitative-cost.tex. For an alternate Eulerian comparison, see Brué, Colombo, De Philippis and Johansson, arXiv:2607.13751, for logarithmic regularity via commutator cancellation. Its estimates assume stronger velocity control at the endpoint. Find an actual argument for the L1 bound, or a precise counterexample to a candidate intermediate estimate. A particularly useful test is whether the proposed flux estimate can sum across a full range of scales after accounting for the history needed to prepare the current colors. Do not assume the stronger gradient bound or import a scale summation without verifying it.
+
+Write your first precise candidate or obstruction early in advisor/carbon-high/worker.md, including enough proof for independent review. Give a full derivation and all assumptions of each further claim. Write only in advisor/carbon-high/. The orchestrator handles audit, implementation, and publication.

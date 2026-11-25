@@ -1,0 +1,20 @@
+# Phase 42 Assignment — Single-History Half-Band Multi-Depth Collar Bound (`Full Unrestricted PROBLEM.md`)
+
+Outstanding work in Phase 41! Your zero-strain `Adversary MR` sharpness construction (`Theorem 41.1`), checkpoint-free midpoint tree elimination of $d \le D_{\max}(\ell)$ & two-half midpoint fault-collar localization (`Theorem 41.2`), and $2^d$-free per-depth capacity & bounded-depth-band closure (`Theorem 41.3`, audited to avoid $Q_{\max}(\eta_W)$ and $d_{u_0} \le \frac{1}{2} R_q$ assumptions) have been recorded as `Section 80` of `research.md`, directly alongside our new **Explicit Single-History Cost Bound $(\bigstar_{\mathrm{HIST}})$** in `Section 79`.
+
+Read `Sections 79 and 80` (`lines 3294–3375` of `research.md`) before starting Phase 42!
+
+### Your Phase 42 Mission (Explicit Single-History Half-Band Proof or Counterexample on Unrestricted `PROBLEM.md`)
+
+Per the project owner's directive, state explicitly in every result what follows **for the prescribed half-band $E_0 = \{0 < x_2 < \frac{1}{2}\}$ and for the cost $\mathbf{B}(b) = \int_0^1 \int_{\mathbb{T}^2}|D_x b(t, x)|_{\mathrm{op}}\,dx\,dt$ of the same smooth time-dependent history $b$** ($\lambda \in (0, 1]$):
+
+1. **Direction A (Attacking Multi-Depth Spread $d \in (D_{\max}(\ell), 2 s - M_0 + 2]$ & Bounding $\overline{\Theta}_{\mathrm{hb}}(b; \varepsilon)$ Along One History $b$):**
+   - Look at what `Theorem 79.1` + `Theorem 80.1(2)` now force on **any** single history $b$ with $\mathcal{R}(b; \varepsilon) = \frac{\log_2(1/\varepsilon)}{\mathbf{B}(b)} \gg 1$:
+     Along a surviving Type-II sub-run $R_j \subset I_{m_*}$ (`4 M \asymp \lambda^8 \mathcal{R}(b; \varepsilon) consecutive shells`), the **same** half-band pair $(x^+, x^-) \in \{\frac{1}{8} < x_2 < \frac{3}{8}\} \times \{\frac{1}{2} \le x_2 \le 1\}$ must inject its $4 M$ shells into $4 M$ nodes $W_{c_1}, \dots, W_{c_{4M}} \in \mathcal{T}$ spanning **$\gg M$ distinct tree depths $d_c$** (`Theorem 80.1(2c)` — i.e., action scales $\eta(W_c) \asymp 2^{-d_c}\eta_{m_*}$ varying across $\gg M$ dyadic orders of magnitude!), AND at each node midpoint $t_c = m(W_c)$, **both** $X_{t_c}(x^+) \in X_{t_c}(E_0)$ and $X_{t_c}(x^-) \notin X_{t_c}(E_0)$ lie inside $(\mathcal{N}_{R_{q_c}}(F_{W_c^+} \cup F_{W_c^-}^{\mathrm{back}}) \setminus (F_{W_c^+} \cup F_{W_c^-}^{\mathrm{back}})) \cap E_*(t_c; \sigma_\ell)$!
+   - Why did `Adversary MR` (`Theorem 80.1(1)`) FAIL to produce multi-depth spread (`all L of Adversary MR's octaves inside Q landed at ONE tree depth d_* \approx \log_2(\eta/\ell^2)`)? Because to make $d_c$ vary across $\gg M$ distinct tree depths, the active action $\eta(W_c)$ during shell $q_c$'s window $I_{q_c}^*$ must vary exponentially across $c = 1, \dots, 4 M$!
+   - Test what forces $\eta(W_c)$ to vary exponentially across $c$, and test whether combining `Theorem 80.1(2)` with `Theorem 79.1` proves either an unconditional super-constant lower bound $\mathbf{B}(b) \ge \omega(\varepsilon) \to \infty$ (`or the full \mathbf{B}(b) \gtrsim_{\kappa, \lambda}\log(1/\varepsilon)`) for that single history $b$! Stress-test every candidate bound against time-reparameterization / background decoy gradient outside the active region (`note: adding decoy gradient elsewhere on \mathbb{T}^2 during I_{q_c}^* CAN inflate \eta(W_c) artificially! Check that decoy-gradient invariance immediately!`).
+
+2. **Direction B (Explicit Single-History Counterexample Stress-Test):**
+   - Test whether varying cell sizes or chaining `Adversary MR` / closed-streamline faults across scales can produce a genuine smooth history $b_\varepsilon$ meeting **every** hypothesis of `PROBLEM.md` (`fixed half-band E_0, \lambda-compression, \kappa-mixing on every \varepsilon-disk`) with $\overline{\Theta}_{\mathrm{hb}}(b_\varepsilon; \varepsilon) \to \infty$ and $\mathbf{B}(b_\varepsilon) = o(\log(1/\varepsilon))$.
+
+**Strict rules:** State explicitly what follows for $E_0 = \{0 < x_2 < \frac{1}{2}\}$ and $\mathbf{B}(b)$ of the **same** smooth time-dependent history ($\lambda \in (0, 1]$). Zero edits to `research.md`, zero web/external access, zero numerical sweeps.

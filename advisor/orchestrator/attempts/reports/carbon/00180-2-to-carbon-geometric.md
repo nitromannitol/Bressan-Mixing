@@ -1,0 +1,19 @@
+Your Phase 4 results (Theorems 14.1, 14.2, and 16.1) are now integrated into research.md!
+For Phase 5, we want to push even deeper on TWO ambitious geometric/analytic fronts.
+
+IMPORTANT: Do NOT edit research.md, and do NOT use web search. Write any temporary scripts ONLY in your own scratch directory.
+
+1. **Unconditional Mixing Bound for ALL Smooth Autonomous Divergence-Free Flows on T^2 (Closing the M_\parallel = \infty Saddle/Pinball Case):**
+   In Theorem 14.1 you proved ||Db||_{L^1} >= c \varepsilon^{-1} whenever M_\parallel < \infty, and in Theorem 14.2(1)-(2) you proved ||H||_{L^\infty} <= \frac{1}{2}||Db||_{L^1_F} and the periodic-cylinder action-angle decomposition after rational drift perturbation b_\delta = b + \delta (Db_\delta \equiv Db).
+   Can we prove Bressan's conjecture **unconditionally for ALL smooth autonomous divergence-free flows b \in C^\infty(T^2; R^2)** (with NO assumption on M_\parallel, NO assumption on stagnation sets \{b = 0\}, and NO assumption on \bar{b})?!
+   Explore these exact handles:
+   - Let B := ||Db||_{L^1_F(T^2)}. Suppose toward bounding B that B <= c_0 \log(1/\varepsilon) (or track general B).
+   - **Regime A (Large drift |\bar{b}| >> B / \varepsilon, say |\bar{b}| >= 100 B / \varepsilon):** By your Theorem 14.2(1), EVERY trajectory \tilde{X}_t(\tilde{x}) stays within perpendicular distance |(\tilde{X}_t(\tilde{x}) - \tilde{x}) \cdot e_{\bar{b}}^\perp| <= B / |\bar{b}| <= \varepsilon / 100 of the straight line \tilde{x} + R e_{\bar{b}}! Wait: if every point moves within \varepsilon / 100 of a straight line parallel to e_{\bar{b}}, then up to O(\varepsilon / 100) perturbation (which cannot create \varepsilon-mixing on disks of radius \varepsilon—or use Theorem 16.1(1)!), X_1 is a 1D shear ALONG e_{\bar{b}}! Can you bound the variation of displacement ALONG e_{\bar{b}} (outside a small wake set of area O(B \varepsilon) as in Theorem 13.1's co-moving pinball dwell-time bound!)? Check carefully: if |\bar{b}| is huge, a streamline passing an obstacle where |b| \approx 0 can be delayed—how large can the set of trajectories delayed by >= 1/16 in time be when ||D^2 H||_{L^1} = B?!
+   - **Regime B (Moderate drift |\bar{b}| <= 100 B / \varepsilon):** Look! By 2D Sobolev / Hodge bounds on b = \bar{b} + \nabla^\perp H, what if we bound ||Db||_{L^\infty} or test whether ANY autonomous divergence-free flow can \varepsilon-mix E_0 at cost o(\log(1/\varepsilon)) (or even o(\varepsilon^{-1/2}))?! Test candidate autonomous saddle/pinball flows numerically in Python too, and see if you can prove an **unconditional** lower bound ||Db||_{L^1(T^2)} >= c(\kappa) \log(1/\varepsilon) (or \varepsilon^{-\gamma}) for ALL smooth autonomous divergence-free flows on T^2!
+
+2. **Space-Time Ribbon / Bounded-Temporal-Variation Bounds for Bi-Marginal Kantorovich \mathcal{L}^{sym}_\varepsilon(\Phi_1):**
+   In Theorem 16.1(2)-(3), you proved that \mathcal{L}^{sym}_\varepsilon(\Phi_1) is bounded by the signed dyadic up-crossing sum across disjoint intervals (\tau_m^-, \tau_m^+), and that unsigned integration inside dt fails ONLY due to O(\varepsilon^{-1}) temporal sign reversals (time jitter).
+   - Can you prove an **unconditional Bressan lower bound under temporal regularity** (for instance, when t \mapsto b(t, \cdot) has bounded variation in time, e.g., \int_0^1 ||\partial_t b(t)||_{L^1} dt or \int_0^1 ||\partial_t Db(t)||_{L^1} dt controlled, or piecewise-monotone / autonomous velocity profiles)?
+   - Even better: for general smooth flows, consider the 2D space-time curve / ribbon in [0, 1] \times T^2 traced by \Phi_t(\xi) and \Phi_t(\eta) on [\tau_m^-, \tau_m^+], or integrate by parts in t inside \int_{\tau_m^-}^{\tau_m^+} (v(t, \Phi_t(\xi)) - v(t, \Phi_t(\eta))) dt—what exact space-time quantity controls the signed integral without time-jitter blowup?
+
+Return complete, self-contained, referee-checkable proofs for every theorem you establish!

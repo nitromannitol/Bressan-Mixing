@@ -1,0 +1,17 @@
+# Phase 43 Assignment — Direct Attack on `Lemma 5.1 [UNPROVED STEP]` in `candidate-proof.md` (Single-History Half-Band Collar-Occupancy Bound vs. Smooth Counterexample)
+
+Read `/home/nitro/worktrees/bressan-independent-carbon/candidate-proof.md` (newly created, 100% standalone proof chain) and `Section 81` (`Theorems 81.1–81.2`) of `/home/nitro/worktrees/bressan-independent-carbon/research.md`.
+
+**Strict Operating Rules:**
+1. **100% Offline Pure Mathematics:** Zero web searching, zero browsing, zero external literature lookup, zero numerical sweeps.
+2. **Read-Only on Workspace Files:** Do NOT edit `candidate-proof.md` or `research.md`; return complete, self-contained mathematical statements and proofs in your report so I can referee-audit them first.
+3. **Exact Target (`Lemma 5.1 [UNPROVED STEP]` of `candidate-proof.md`):**
+   Every step of `candidate-proof.md` (`Lemmas 2.1–2.3, Lemmas 3.1–3.4, Theorem 3.5 (\bigstar_{\mathrm{HIST}}), and Propositions 4.1–4.4`) is now proved unconditionally from first principles. Closing Bressan's conjecture (`PROBLEM.md`) reduces strictly to proving **`Lemma 5.1 [UNPROVED STEP]`**:
+   $$\overline{\Theta}_{\mathrm{hb}}(b; \varepsilon) \;\le\; C_{\mathrm{hb}}(\kappa, \lambda) \qquad \big(\text{or }\;\overline{\Theta}_{\mathrm{hb}}^{(\ge M_0)}(b; \varepsilon) \;\le\; C_{\mathrm{hb}}(\kappa, \lambda)\big)$$
+   for every smooth admissible history $b : [0, 1] \times \mathbb{T}^2 \to \mathbb{R}^2$ ($\lambda \le \det D X_t \le \lambda^{-1}$, $\kappa|B| \le |B \cap X_1(E_0)| \le (1-\kappa)|B|$ on every $\varepsilon$-disk), OR constructing a smooth admissible sequence $b_\varepsilon$ with $\mathbf{B}(b_\varepsilon) = o(\log(1/\varepsilon))$ (`which by Theorem 3.5 must satisfy \overline{\Theta}_{\mathrm{hb}}(b_\varepsilon; \varepsilon) \to +\infty`).
+
+**Your Specific Phase 43 Tasks:**
+1. **Synthesis of `Proposition 4.2` (Active-Heavy Level Sets) + `Theorem 81.1(3)` (Decoy-Invariant Local Cell Trees $\mathcal{T}(Q^+)$) + `Proposition 4.4(3)` ($(1, 0)$-Essential Foliation):**
+   - By `Proposition 4.2` (`Theorem 81.2(1)`), on Type-II($\sigma_\ell$) sub-runs (`|E_{**}(s; \sigma_\ell)| \le A_{**}(\ell) \lesssim_\lambda \eta_m e^{-c\lambda^4\sigma_\ell}`), all active-light velocity level sets are eliminated (`for \mathbf{B}(b) \lesssim \frac{\log(1/\varepsilon)}{\log\log(1/\varepsilon)}`), forcing $> \varepsilon_{\mathrm{hv}}\mathcal{H}^1(\partial U_\nu)$ of $\partial U_\nu$ to lie inside $E_{**}(s; \sigma_\ell)$ (`hence |U_\nu| \le \frac{1}{4\pi}\mathcal{H}^1(\partial U_\nu)^2 \le \frac{1}{4\pi\varepsilon_{\mathrm{hv}}^2}\mathcal{H}^1(\partial U_\nu \cap E_{**})^2`).
+   - Test whether coupling this active-heavy perimeter confinement with `Theorem 81.1(3)`'s decoy-invariant static-cell local action trees $\mathcal{T}(Q^+)$ (`across dyadic grid scales \ell_{\mathrm{cell}} = 2^{-r}`) and `Proposition 4.4(3)`'s $\int_{B(x_1(s), 2 R_q)}|\nabla\widetilde{\phi}_{1-s}|\,dz \ge \frac{1}{4} R_q$ bounds multi-collar replenishment across a $4 M$-shell Type-II sub-run (`at least in the bounded-cost regime \mathbf{B}(b_\varepsilon) \le B_0, and check what extends to general \mathbf{B}(b_\varepsilon) = o(\log(1/\varepsilon))`).
+2. **Adversarial Stress-Test:** Audit your strongest new inequality against multi-scale / multi-pocket combinations of `Adversary MR` and Linked-Twist Slip-Ring flows; if an obstruction survives, isolate the exact mechanism and test whether it yields an actual counterexample on $E_0$.
