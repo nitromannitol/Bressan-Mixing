@@ -1,0 +1,207 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\T}{\mathbb T^2}
+\newcommand{\K}{\mathcal K}
+\title{Pair stretch in a wind past an isolated saddle}
+\author{Bressan mixing project, audit of Neon's periodic wind experiment}
+\date{25 November 2026}
+\begin{document}\maketitle
+For a torus map $Z$, let $\K_\ep(Z)$ be the supremum of
+$\int\log^+((d(Zx,Zy)+\ep)/(d(x,y)+\ep))\,d\pi$ over pair measures
+with both marginals dominated by area. This is Neon's AP.2 statistic;
+a nonnegative-cost subplan can be completed to a full coupling. We test
+it on the full periodic wind proposed after the quartic-saddle audit.
+
+\begin{theorem}
+Fix a smooth nonincreasing radial cutoff $\chi$ equal to one on
+$[0,2]$ and zero on $[3,\infty)$. Write
+\[
+ H(u,v)=v g(\sqrt{u^2+v^2}),\qquad g(r)=1-2e^{-r^2/2}\chi(r),
+ \qquad w=(H_v,-H_u).
+\]
+For $0<\delta<1/32$ and $U>0$, take the steady torus velocity
+equal to $Ue_1$ outside the radius-$3\delta$ disk and
+$U w(x/\delta)$ inside it, in coordinates centered on that disk.
+Its time-one map $Z$ and its inverse obey
+\[
+ \sup_{\ep>0}\max(\K_\ep(Z),\K_\ep(Z^{-1}))
+ \le C U\delta .
+\]
+The action is exactly $C_0U\delta$, where
+$C_0=\int_{\mathbb R^2}|D w|$. For $U=\gamma/\delta$, with any fixed
+$\gamma>0$, and $0<\ep\le\delta$ one has, for small $\delta$,
+\[
+ c_\gamma\delta\log(1/\delta)\le\K_\ep(Z)
+       \le C_\gamma\delta\log(1/\delta),\qquad
+ \int_{\T}|D(Z-\mathrm{id})|\ge c_\gamma/\delta .
+\]
+The window for $\ep$ in the lower bound is essential. Constants can
+depend on the fixed profile. The estimate at all $U$ allows arbitrary
+successive pulses, independent of wind speed, radius and number of
+changes; centers and lattice-preserving rotations may change each time.
+\end{theorem}
+
+\paragraph{Stream values and travel through a copy.}
+In the periodic lift the conserved normalized height is $H$ inside
+each copy and $y/\delta$ elsewhere, with the appropriate additive
+vertical period $1/\delta$. Its spatial Lipschitz constant is $C/\delta$.
+In normalized coordinates use the square $Q=[-4,4]^2$ around a
+defect. The critical heights of $H$ in $Q$ form a finite set $B$.
+Indeed outside radius two, $g>0$ and $H_v=g+v^2g'/r>0$.
+Inside, $H_u=uvg'/r$. The two zeros on $v=0$ are
+$(\pm\sqrt{2\log2},0)$, with nonzero mixed second derivative and
+zero diagonal entries. The other two have $u=0$, $0<|v|<1$,
+and $1+2e^{-v^2/2}(v^2-1)=0$. The left side is strictly increasing
+for $0<v<1$; both diagonal Hessian entries are nonzero there and
+the mixed entry vanishes. The origin is regular. Thus all critical
+points are nondegenerate.
+
+Let $t(x)$ be the distance of the conserved height to $B$ modulo
+its vertical period, capped at one. On $t(x)\ge s$, $0<s\le1$,
+the speed in normalized coordinates is at least $c\sqrt{s}$ and
+at most $C$. Near a critical point these assertions follow from
+$|\nabla H|\ge c|z-z_*|$ and $|H-H(z_*)|\le C|z-z_*|^2$.
+The same bounds hold outside by compactness and by the constant wind.
+The total length in $Q$ of a level at such a height is at most
+$C s^{-C}$. To see this, near each point on the level one coordinate
+derivative is at least $c\sqrt{s}$ in magnitude. On grid boxes of
+side $c'\sqrt{s}$ meeting the level the same derivative retains its
+sign and lower bound, since the Hessian is bounded. The implicit
+graph on each box has at most one point on each coordinate fiber and
+slope at most $C/\sqrt{s}$. Summing the length bounds over the grid
+is polynomial in $1/s$.
+
+A particle arriving from outside a copy along an affected horizontal
+line enters $Q$ on its left side. For a regular height there are
+exactly two boundary points on the level in $Q$ at that height
+(the incoming heights have $|y|/\delta\le3$ in the correct lift).
+The compact regular level component starting from the inlet must
+exit on the right. The time spent in this passage is at most
+$(\delta/U) C s^{-C}$ by length divided by speed. It then travels
+horizontally a distance $1-8\delta$ before the next inlet.
+Consequently a through particle encounters at most $C(1+U)$ copies
+in time one. Trapped orbits are possible for labels initially in
+the defect; we estimate them separately.
+
+\paragraph{Displacement and derivative away from exceptional heights.}
+Write $D(x)=\widetilde Z(x)-x-Ue_1$ for the deviation from the wind
+in a lift. For an affected particle starting outside the enlarged
+square $6\delta[-1,1]^2$ one has, when $t(x)\ge s$,
+\[
+ |D(x)|\le C\delta(1+U)s^{-C},\qquad
+ |DZ(x)|\le C(1+U)s^{-C}.                                      \tag{1}
+\]
+The first estimate integrates $|b-Ue_1|$ over the passages, taking
+account of the last unfinished passage. A label beginning outside
+the support but already inside $Q$ on a free horizontal segment
+of a through orbit has the same bounds with one extra passage.
+For the derivative use the steady incompressible identity
+$DX_\tau b(x)=b(X_\tau x)$. In velocity-normal frames the diagonal
+entries are the speed ratio $q$ and $1/q$; the off-diagonal entry
+$z$ satisfies $(z/q)'=(e^T Db\,n+n^T Db\,e)/q^2$. Thus on any
+one regular path $|DZ|\le C s^{-C}(1+\int |Db|\,d\tau)$.
+During the passages $|Db|\le CU/\delta$, and elsewhere it vanishes.
+This proves (1). For a particle initially in the enlarged square,
+including a trapped particle, the same identity and the full time
+bound give
+\[
+       |D(x)|\le CU,\qquad |DZ(x)|\le C(1+U/\delta)s^{-C}.       \tag{2}
+\]
+For the inverse map reverse the wind and use the other inlet.
+
+\paragraph{From single trajectories to arbitrary actual pairs.}
+Call the enlarged square the near region. Outside it take the strip
+$|y|_{\T}\le3\delta$ intersected with the set of horizontal starting
+coordinates whose free segment $[x_1,x_1+U]$ meets the horizontal
+projection of a copy. Call this the wake. Its horizontal extent is
+at most $\min(1,U+6\delta)$, and it contains every other possibly
+affected label. All other labels have $D=0$. The integral of
+$1+\log(1/t)$ in the wake is at most
+$C\delta\min(1,U+6\delta)$: there the initial height is $y/\delta$
+and there are only finitely many exceptional values. Its integral
+in the near region is $O(\delta^2)$. For this last assertion rescale;
+on regular patches use a coordinate $H$, and at each critical point
+use Morse coordinates. For the saddle the logarithm of the inverse
+absolute product of two coordinates is locally integrable; the
+extrema are quadratic and have the same integrability property.
+
+Here is the two-point detail needed to use these integrals. If neither
+label is in the near region or the wake, there is no stretch. Otherwise
+put $s$ equal to the minimum $t$ of the labels in those two regions;
+zero levels have area zero. If $d(x,y)<c\delta s$, the entire
+shortest segment has $t\ge s/2$ since normalized height is
+$C/\delta$-Lipschitz. If neither endpoint is near, this short segment
+misses $Q$ (enlargement gives a buffer), so (1) bounds its image
+length, including unaffected through orbits. If either is near use
+(2)'s global derivative estimate. If $d\ge c\delta s$, use
+$d(Zx,Zy)\le d+|D(x)|+|D(y)|$ and (1)--(2) instead.
+It follows that the positive log gain is bounded by a constant
+times the sum of these charges over the relevant endpoints:
+$1+\log(1+U)+\log(1/t)$ on the wake and
+$1+\log(1+U/\delta)+\log(1/t)$ in the near region.
+This controls every coupling with area-bounded marginals.
+For $U\ge\delta$ the resulting bound is
+\[
+ C\delta\min(1,U+6\delta)[1+\log(1+U)]
+       +C\delta^2[1+\log(1+U/\delta)]\le C' U\delta .           \tag{3}
+\]
+For $U<\delta$ the affected area is $O(\delta^2)$ and the global
+log Lipschitz constant is at most $CU/\delta$ by Gr\"onwall.
+This gives the same conclusion. Regularizing the ratio by $\ep$
+only decreases its positive log.
+
+\paragraph{Both lower bounds at fixed action.}
+On the incoming horizontal axis, a zero of $g$ stops trajectories
+from crossing it in finite time. For $x_1\in[1/4,1/2]$ the forward
+lift at height zero moves by at most one. At height $4\delta$ it
+moves by exactly $U$. Integrating the vertical derivative of the
+first displacement component along the intervening segments gives
+$\int |D(Z-\mathrm{id})|\ge (U-1)/4$.
+
+For a positive incoming height $h=y/\delta$, the through branch
+has $v>0$, $g>0$ and strictly positive $H_v$ (on the far straight
+part $H_v=1$). At fixed horizontal coordinate it is the unique
+solution on this exterior branch. Its normalized excess passage
+time $P(h)$ in $Q$ over the straight passage time eight varies
+continuously for $h>0$ and equals zero for $h>3$. It tends to
+infinity as $h\downarrow0$. At $u=-\sqrt{2\log2}$ the positive
+through solution tends to the saddle. The time from a fixed
+radius to distance $d$ of that stationary point is at least
+$c\log(1/d)-C$ by the local Lipschitz bound on $w$.
+Choose a compact interval $I\subset(0,3)$ of positive length
+on which $\gamma P(h)$ lies strictly between $1/3$ and $2/3$.
+A full horizontal circuit has physical time $(1+\delta P(h))/U$.
+For $U=\gamma/\delta$, the horizontal displacement at time one
+on $I$, starting with $x_1\in[1/4,1/2]$, differs from
+$U/(1+\delta P(h))$ by $O_I(\delta)$. Indeed the uniform-in-$h$
+bounded travel times through $Q$ give a travel-time coordinate
+$U$ times time, increasing by $1+\delta P(h)$ per period,
+whose value within one period differs from horizontal position
+by $O_I(\delta)$ after choosing a common origin. Dividing this
+coordinate by its period gives a degree-one coordinate uniformly
+$O_I(\delta)$ from horizontal position. The estimate follows
+also when the terminal point is inside $Q$.
+Thus at these heights the correction to the free wind modulo one
+is bounded away from zero, since
+$U/(1+\delta P)-U=-\gamma P/(1+\delta P)$.
+Pair each of these particles with the point translated vertically
+by $4\delta$. The latter stays on a free line. The subplan has
+mass $|I|\delta/4$, both marginals bounded by area, initial gap
+$4\delta$ and final gap bounded below. This proves the claimed
+lower bound for $\ep\le\delta$. The upper bound follows from (3).
+
+The original horizontal half-band in this example is preserved:
+the two horizontal boundary circles are invariant. Nevertheless
+the optimized pair statistic detects the calculated small gain.
+For a sequence of such pulses the statistic is subadditive since
+their maps preserve area. In any every-disk mixer a positive
+mass of actual terminal deep-blue and white neighbors goes back
+from gap at most $\ep$ to gap at least $1/8$. The reverse statistic
+is therefore at least $c_\kappa\log(1/\ep)-C$.
+The uniform bound above proves the original logarithmic cost for
+any concatenation of this family. It does not provide the required
+estimate for an unrestricted unit-action stage.
+\end{document}
