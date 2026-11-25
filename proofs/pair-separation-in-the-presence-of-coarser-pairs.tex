@@ -1,0 +1,185 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=.93in,vmargin=.8in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Pair separation in the presence of coarser pairs}}
+\newcommand{\T}{\mathbb T^2}
+\newcommand{\dd}{\,d}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\R}{\mathcal R}
+\begin{document}
+\begin{center}
+{\Large\bfseries Pair separation in the presence of coarser pairs}\\[3pt]
+24 November 2026
+\end{center}
+
+Carbon's Section 30.3 measures how many particle pairs at different
+separations encounter the same velocity gradient. We test its
+quadratic lower bound for the stated damping law, prove a version
+with compatible radii for arbitrary planar velocities, and identify
+where actual separation must occur in any low-cost original mixer.
+
+\paragraph{1. Testing the stated radii.}
+Use $r_m=2^{-m}$, $m\ge6$, and write
+\[
+ \R_s g(x)=\frac1s\int_{d(x,z)<s}\frac{g(z)}{d(x,z)}\dd z,\qquad
+ g=|Db|.
+\]
+In Sections 23.3 and 30.3 a pair at $x,y$ loses weight at rate
+$M\psi_m(d)(\R_{r_m}g(x)+\R_{r_m}g(y))$, where $d=d(x,y)$.
+Let $f_m$ be its damped first marginal restricted with a smooth
+weight $\zeta_m(d)$. We can take $\psi_m=\zeta_m=
+\chi((d+\epsilon)/r_m)$ with $0\le\chi\le1$, equal to one on
+$[1,2]$ and supported in $(.9,2.1)$. These cutoffs have uniformly
+bounded sum. The asserted lower bound for a vertical shear
+$b=(0,\beta(x_1))$ would control
+\[
+ M\int_{\mathbb T} |\beta'(a)|
+ \left[\tfrac12\left(\sum_m S_m(a)\right)^2
+                 -4 C_{\rm sh}\sum_m S_m(a)\right]\dd a,\qquad
+ S_m(a)=\frac1{r_m}\int_{|x_1-a|_{\mathbb T}\le4r_m}f_m(x)\dd x
+ \tag{1}
+\]
+by the rate of loss due to damping in the quadratic potential.
+
+Choose $J$ indices separated by four, starting at $6$, let
+$r_*$ be their least radius, and take $0<\epsilon<r_*/100$.
+Choose a smooth periodic shear with nonzero derivative supported
+in $|a|_{\mathbb T}<r_*/100$. It can have zero spatial mean and
+arbitrarily small action. In the column
+$D_m=\{(11/4)r_m<x_1<(13/4)r_m\}$, pair $(x_1,x_2)$ with
+$(x_1,x_2+3r_m/2-\epsilon)$. For every other horizontal coordinate
+pair by a vertical shift of $1/3$. This measurable graph preserves
+area in both marginals. Both members of a pair have identical
+velocity. The columns and the separations are invariant throughout.
+
+Only the one nominated shell sees each selected column and the
+remaining pairs see no shell $m\ge6$. Both radius-$r_m$ operators
+vanish on $D_m$. Thus $f_m=\one_{D_m}$ for each selected shell and
+the damping term in the potential is identically zero. On the
+support of $|\beta'|$ each selected $S_m=1/2$, so (1) is strictly
+positive for sufficiently large $J$. This counterexample concerns
+the stated spatial estimate, with a smooth admissible velocity and
+an allowed coupling. It imposes no terminal mixing condition.
+
+\paragraph{2. A quadratic estimate at compatible radii.}
+Fix $b_0=6$. For any finite family of nonnegative planar densities
+with $\sum_m f_m\le H$, define
+\[
+ W_m(z)=\frac1{r_m}\int_{d(z,w)<b_0r_m}
+                   \frac{f_m(w)}{d(z,w)}\dd w,\qquad W=\sum_m W_m.
+\]
+Take $K_m(w)$ nonnegative, equal to $1/(r_md(w,0))$ for
+$d(w,0)\le 2b_0r_m$, cut off smoothly to zero past $3b_0r_m$
+and everywhere at most $1/(r_md(w,0))$. Write
+$Q_j(x)=\sum_{m<j}(K_m*f_m)(x)$. All these balls fit in a
+Euclidean torus chart. For $d(z,x)\le b_0r_j$,
+\[
+             Q_j(x)\ge\tfrac12\sum_{m<j}W_m(z)-C H.             \tag{2}
+\]
+Indeed for $b_0r_j\le d(z,w)<b_0r_m$ the kernel at $x-w$
+is at least $1/(2r_md(z,w))$. The omitted inner disk contributes
+at most $2\pi b_0 H r_j/r_m$ to $W_m(z)$. Sum the geometric
+series. Also $W_j\le 2\pi b_0 H$.
+
+Use the nonnegative potential
+$P=\sum_{m<j}\int f_j(K_m*f_m)$. It satisfies
+$P\le C H\sum_m\int f_m$ by summing the finer densities first.
+In the damping law take $\R_{b_0r_m}$ at both endpoints and
+choose the damping cutoff equal to one on the support of
+$\zeta_m$ (a slightly wider cutoff suffices). For the resulting
+densities let $D$ be the rate of loss in $P$ due just to damping.
+For any smooth planar velocity, any coupling with bounded spatial
+marginals, and $H$ bounding $\sum_m f_m$ at the time in question,
+\[
+                D\ \ge\ c M\int_\T gW^2-C M H\int_\T gW.        \tag{3}
+\]
+Keep just the damping at the first endpoint of the finer marginal
+in each product. Its contribution is at least
+\[
+ \frac{M}{b_0}\int g(z)\sum_j
+  \int_{d(x,z)<b_0 r_j}\frac{f_j(x) Q_j(x)}{r_jd(x,z)}\dd x\dd z.
+\]
+Insert (2), use $2\sum_{m<j}W_mW_j=W^2-\sum_mW_m^2$ and
+$\sum_m W_m^2\le C H W$. This proves (3). In the shear example,
+integrating $W_m(a,y)$ in $y$ gives at least $S_m(a)/3$ by including
+$|y-x_2|<r_m$ inside the disk. Jensen's inequality and completion
+of the square in (3) yield a lower bound of
+$c M\int|\beta'|(\sum_m S_m)^2-C M H^2\int|\beta'|$.
+
+There is also a finite-time estimate for one source of new mass in
+$P$. Write $a_m$ for the enlarged rate without $M$ and let the pair
+weight be $\exp(-M\int_0^t a_m)$. The term $B_m$ in the first
+marginal due to differentiating $\zeta_m$ satisfies
+\[
+       \int_0^1 \|B_m(t)\|_{\rm TV}\dd t\le C\|\pi\|/M,         \tag{4}
+\]
+where $\|\pi\|$ is the total initial pair mass. Take the shell
+cutoffs above, rescaled from fixed smooth functions. On their
+derivative support $d\le 2.1r_m$ and
+$|\dot\zeta_m|\le C|b(x)-b(y)|/r_m\le C a_m$. The last inequality
+follows by averaging the two segments from $x,y$ to a midpoint disk
+of radius $r_m$ and integrating $|Db|$ radially. Integration of
+$a_m\exp(-M\int_0^t a_m)$ proves (4).
+For $N$ shells the contribution in which $B_m$ differentiates the
+coarser factor is therefore at most $CHN\|\pi\|/M$ in absolute
+time integral, using $\sum_{j>m}K_m*f_j\le CH$.
+For the finer factor the multiplier is $Q_j$ and can grow with
+the number of coarser shells. Equation (3) alone does not bound
+this time integral or the term from advection of the spatial kernel.
+
+\paragraph{3. Which actual separations cost action?}
+Run an arbitrary smooth flow with bounded compression. For a
+nonnegative measure $\pi$ on pairs initially within distance $h$,
+$0<h<1/64$, let $x_t,y_t$ be their positions and assume the sum of
+their two spatial marginals is at most $H$ times area at each time.
+Set
+\[
+ R_t=\min(1/64,\max(h,\max_{s\le t}d(x_s,y_s))),\quad
+ w_t=\frac{d}{dt}\log R_t,\quad r_j/2<R_t\le r_j .
+\]
+Now use $f_j(t)$ for the sum of the two spatial marginals of pairs
+currently in the indicated range for $R_t$. These densities have
+no damping or artificial sources. Use the preceding definitions
+of $Q_j$ with these $f_j$ and put
+$q_t=\max(Q_j(x_t),Q_j(y_t))$. For every $T\ge0$,
+\[
+ \int\!\!\int_0^1 \one_{\{q_t\le T\}}w_t\dd t\dd\pi
+       \le C(T+H)\int_0^1\int_\T |Db(t,z)|\dd z\dd t .         \tag{5}
+\]
+The running maximum is absolutely continuous. Wherever it increases,
+up to a null set, the current gap is $R_t$, and the midpoint estimate
+gives $0\le w_t\le C(\R_{b_0r_j}g(x_t)+\R_{b_0r_j}g(y_t))$.
+We can bound each endpoint contribution on the left by keeping all
+its labels with $Q_j\le T$. For fixed $t,z$, if any such point lies
+within $b_0r_j$ of $z$, (2) gives $\sum_{m<j}W_m(z)\le 2T+CH$.
+Apply this to the largest contributing index $j$ and use $W_j\le CH$.
+The sum of all retained endpoint weights at $z$ is at most
+$2T+CH$. Fubini gives (5).
+
+For application to the full conjecture, take $h=\epsilon<1/64$ and
+reverse a putative mixer. At its terminal configuration, pair each
+image of an initially deep-blue label ($1/8<y<3/8$) with all white
+points in its $\epsilon$-disk using normalized area there, namely
+$\one_{\rm white}(y)\one_{d(x,y)<\epsilon}\dd y/|B_\epsilon|$.
+Use area for the deep-blue endpoint. Both marginals are bounded by
+area, the total mass is at least $\lambda\kappa/4$, and all initial
+positions in forward time were separated by at least $1/8$.
+Reverse relative Jacobians give $H=2\lambda^{-2}$.
+Consequently any such mixer of action $A$ obeys
+\[
+ \int\!\!\int_0^1 \one_{\{q_t>T\}}w_t\dd t\dd\pi
+ \ge \frac{\lambda\kappa}{4}\log\frac1{64\epsilon}
+                          -C(T+2\lambda^{-2})A.                  \tag{6}
+\]
+For example, a bound
+$\int\!\int w_t q_t\dd t\dd\pi\le C_{\lambda,\kappa}
+(1+\log(1/\epsilon)+A)$ for these actual pairs would prove the
+original conjecture. Indeed one can choose a fixed $T$ large enough
+to absorb the logarithm after division by $T$ and apply (6).
+This condition asks for less
+than bounding every shell interaction for every coupling at unit
+cost. Whether actual fine pairs can accumulate this much separation
+beside coarser pairs over the whole flow remains open.
+\end{document}
