@@ -968,3 +968,9 @@ The smooth-kernel long-run estimate continues to hold for the augmented stack. O
 Neon’s Checkpoint 28 proposes a bound on the area that must be removed before a fixed-cost flow becomes Lipschitz. I verified a spatial localization that transfers the full exponent of that bound to the original every-disk mixing problem. In the incompressible case a cutoff of the periodic stream function preserves area exactly throughout. For positive bounded compression the existing local-clock construction supplies the result with an explicit compression constant.
 
 At a fixed budget, a reciprocal-logarithm upper bound on exceptional area would imply the full conjecture. Conversely, for every sufficiently large stretch factor, genuine smooth incompressible mixers give a matching reciprocal-logarithm lower example, even with the test flow confined to a prescribed disk and arbitrarily small displacement. The general upper bound remains open. [Theorem and proof](../../proofs/fixed-cost-exceptional-area-for-mixers.pdf)
+
+## 24 November 2026 — Summing moving-disk costs under the original compression bounds
+
+I checked the moving-disk sum in Neon’s Checkpoint 28. The initially spaced centers move, so their later overlap needs a proof. Taking the center velocity to be smoothed momentum divided by smoothed mass gives an exact continuity equation for the centers. This proves the required averaged overlap under bounded compression. Each center can use its own disjoint stopping intervals. For local budgets below $aR^2$, the normalized sum of escaping mass costs at most $C_\lambda a$ times the original action, including intervals that finish below budget.
+
+The resulting sparse-packing estimate allows unequal initial disk sizes and genuine pairs from the original mixer. Summing all radii in a dense history still requires a multiscale bound. [Proof and stopping-time estimates](../../proofs/averaging-moving-disk-budgets-under-compression.pdf)

@@ -1,0 +1,140 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=.92in,vmargin=.82in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Averaging moving disk budgets under bounded compression}}
+\newcommand{\T}{\mathbb T^2}
+\newcommand{\dd}{\,d}
+\begin{document}
+\begin{center}
+{\Large\bfseries Averaging moving disk budgets under bounded compression}\\[3pt]
+24 November 2026
+\end{center}
+
+Neon's Checkpoint 28 sums the costs of disks whose centers move.
+Bounded overlap at time zero alone gives no bound on that sum at
+later times. We give an averaging argument with a common center
+flow at each radius. The centers may use separate stopping times.
+This also gives a way to sum the spatial exit errors in Carbon's
+disk induction at a common radius.
+
+\paragraph{Choosing the moving centers.}
+Write $g=|Db|$, $A=\iint g$, and $\rho_t=\det DX_t^{-1}$.
+Under the original hypotheses $\lambda\le\rho_t\le\lambda^{-1}$.
+For $R\le1/4$ use a nonnegative smooth unit-mass kernel $k_R$,
+supported in $B(0,R/4)$ with $\|k_R\|_\infty\le C/R^2$.
+Define
+\[
+ h= k_R*\rho,\qquad u=\frac{k_R*(\rho b)}{h},
+ \qquad \partial_t C_t(c)=u(t,C_t(c)),\quad C_0(c)=c.
+\]
+Convolving the continuity equation gives
+$\partial_t h+\operatorname{div}(hu)=0$. Thus
+$(C_t)_\#\dd c=h_t\dd x$ since $h_0=1$. On restarting,
+$(C_t C_s^{-1})_\#(h_s\dd x)=h_t\dd x$. In particular for the
+tube $D_t(c)=B(C_t(c),R/4)$,
+\[
+   \int_{\T}{\bf1}_{D_t(c)}(z)\dd c
+          \le \lambda^{-1}\pi R^2/16 .                     \tag{1}
+\]
+No control of $D\rho$ is needed. On $D=D_t(c)$, subtract the
+ordinary disk mean of $b$ to see that
+\[
+ \|b-u(t,C_t(c))\|_{L^2(D)}\le C_\lambda\int_D g .
+\]
+Indeed $u(t,C_t(c))$ is an average with probability density
+at most $C\lambda^{-2}/R^2$, and the ordinary disk
+Sobolev--Poincar\'e inequality has a scale-independent constant
+from $W^{1,1}$ to $L^2$.
+
+\paragraph{Independent stopping intervals.}
+For each $c$ take a measurable choice of intervals $I=[s,t]$
+with disjoint interiors for that center, and write
+$E_I(c)=\int_I\int_{D_v(c)}g$. Consider a pair measure at time
+$s$ with both marginals bounded by area and both starts within
+$R/8$ of $C_s(c)$. Let $m_I(c)$ be the mass for which at least
+one endpoint reaches distance $R/4$ from $C_v(c)$ on $I$.
+The measures may depend on both $c$ and $I$. On selecting one
+escaping endpoint from each successful pair, the selected measure
+has mass $m_I(c)$ and is initially bounded by twice area. Its
+transport has density at most $2\lambda^{-2}$, also after
+discarding labels at first exit. Up to that exit each selected
+endpoint travels at least $R/8$ relative to $C_v(c)$. Integrating
+its relative speed and using Cauchy--Schwarz on the surviving
+density gives
+\[
+               R\sqrt{m_I(c)}\le C_\lambda E_I(c).
+\]
+By (1) and Fubini,
+\[
+  \frac1R\int_{\T}\sum_I\sqrt{m_I(c)}\dd c\le C_\lambda A .
+                                                               \tag{2}
+\]
+If all selected blocks have $E_I(c)\le aR^2$, then also
+\[
+       R^{-2}\int_{\T}\sum_I m_I(c)\dd c\le C_\lambda a A.
+                                                               \tag{3}
+\]
+This follows by squaring the single-interval inequality and using
+$E_I^2\le aR^2 E_I$. It includes blocks that end with budget left
+over and requires no lower bound on their action. It is an
+estimate on escaping mass, not on the number of completed or
+unfinished doublings by the labels that remain.
+
+\paragraph{The sparse-disk estimate with overlap justified.}
+Let disjoint initial disks $B_j=B(p_j,r_j)$ have $r_j\le R/32$.
+Suppose that no terminal ball of radius $R$ contains more than
+fraction $1-\theta$ of the labels of $B_j$ in its preimage.
+Set $a_j=|B_j|$, $P=\sum_j a_j$, and
+$M_R(c)=\sum_{d(c,p_j)\le R/16}a_j$. For each such $j$ the
+entire disk starts inside $B(c,R/8)$, and at least fraction
+$\theta$ of its labels must exit the tube before time one, since
+the final tube section lies in a ball of radius $R$.
+Disjointness allows these masses to be added. The one-label
+case of (2) now gives
+\[
+ A\ge \frac{c_\lambda\sqrt\theta}{R}
+                     \int_{\T}\sqrt{M_R(c)}\dd c .             \tag{4}
+\]
+Equivalently this counts sparse and dense portions with different
+weights. Since $\int M_R=\pi(R/16)^2P$ it implies
+$A\ge c_\lambda\sqrt\theta\,P/\sqrt{\sup_c M_R(c)/R^2}$.
+For $m$ equal radii $r$ one also has $M_R(c)\le m\pi r^2$,
+giving $A\ge c_\lambda\sqrt\theta\,(R/r)P/\sqrt m$.
+These bounds also hold with a fixed loss depending on $\lambda$
+if the quantile is specified as a fraction of the area of
+$X_1(B_j)$, by the two endpoint Jacobian bounds.
+
+\paragraph{The same estimate for original pairs.}
+Suppose a pair submeasure has marginals bounded by area, initial
+gaps $\le R/32$, and each selected pair reaches a gap at least $R$
+at some time. Let $\sigma$ denote its first marginal and
+$m_R(c)=\sigma(B(c,R/16))$. Restrict to pairs whose first point
+is in that ball. Both start inside the required inner disk and
+at least one must leave the outer disk. Equation (2) again gives
+$A\ge c_\lambda R^{-1}\int\sqrt{m_R(c)}\dd c$.
+For an original every-disk mixer use the reversed flow and its
+\href{localizing-a-single-translation-at-unit-action.pdf}{single translation}
+of length $s\le\epsilon$. A set of starts of area at least
+$\lambda\kappa/8$ has terminal gap at least $1/16$.
+Thus the very same starts meet the hypothesis at every
+$32s\le R\le1/16$, with the reversed compression constant.
+At one radius (4) already yields a logarithmic cost whenever
+the tested mass relative to $R^2$ in each center ball is at most
+a constant times $(\log(R/r))^{-2}$ and the tested fraction is
+fixed, in the equal-disk setting of Neon.
+
+For several radii and stopping intervals the exact upper charge
+on $g(t,z)$, before (1) is applied, is
+\[
+ \sum_R R^{-2}\!\int_{\T}\sum_{I\ni t}
+ {\bf1}_{\{z\in D_t^{R}(c)\}}\dd c ,
+\]
+where endpoint times may be assigned half-open conventions.
+Each radius contributes at most a constant. Summing over all
+radii without additional selection can give their full number,
+as even the stationary center flows show. Bounding this
+overlap on the relevant gradient for arbitrary dense mixing
+histories is the remaining multiscale issue.
+\end{document}
