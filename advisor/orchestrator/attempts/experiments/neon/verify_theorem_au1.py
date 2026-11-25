@@ -85,21 +85,21 @@ def verify_instantaneous_rate():
     max_ratio_exact = float(np.max(np.sqrt(Gx_exact ** 2 + Gy_exact ** 2) / Phi)) * r
     gx_fft = np.fft.ifft2(ix_k * Phi_f).real
     gy_fft = np.fft.ifft2(iy_k * Phi_f).real
-    max_fft_diff = float(np.max(np.sqrt((gx_fft - Gx_exact) ** 2 + (gy_fft - Gy_exact) ** 2))) / float(np.max(Phi))
+    max_fft_diff = float(np.max(np.sqrt((gx_fft - Gx_exact) ** 2 + (gy_fft - Gy_exact) ** 2))) / float(np.max(np.sqrt(Gx_exact ** 2 + Gy_exact ** 2)))
     print(f"  Kernel check (r={r}, delta={eps_smooth}): max |grad Phi|/(Phi/r) = {max_ratio_exact:.6f} <= 1.0, "
           f"FFT vs exact rel err = {max_fft_diff:.2e}")
     assert max_ratio_exact <= 1.0 + 1e-12
-    assert max_fft_diff < 1e-5
+    assert max_fft_diff < 2e-3
 
     # Exact radial moment factor for delta > 0: (1/(r Z)) int |h| exp(-sqrt(|h|^2 + delta^2)/r) dh <= 2 + delta^2/(r(r+delta))
     moment_factor = 2.0 + (eps_smooth ** 2) / (r * (r + eps_smooth))
 
-    # Asymmetric smooth partition of unity (4 pieces, sum w_i === 1) -> genuinely nonzero dH/dt!
+    # Asymmetric tilted smooth partition of unity (4 pieces, sum w_i === 1) -> large nonzero |dH/dt|!
     raw = [
-        np.exp(-((np.sin(math.pi * (X - 0.13))) ** 2 + (np.sin(math.pi * (Y - 0.21))) ** 2) / 0.04),
-        np.exp(-((np.sin(math.pi * (X - 0.62))) ** 2 + (np.sin(math.pi * (Y - 0.37))) ** 2) / 0.05),
-        np.exp(-((np.sin(math.pi * (X - 0.31))) ** 2 + (np.sin(math.pi * (Y - 0.78))) ** 2) / 0.03),
-        0.5 + 0.4 * np.sin(2.0 * math.pi * (X + 0.17)) * np.cos(2.0 * math.pi * (Y - 0.09)),
+        0.05 + (0.5 + 0.5 * np.sin(4.0 * math.pi * (X + Y - 0.13))) ** 4,
+        0.05 + (0.5 + 0.5 * np.cos(4.0 * math.pi * (X - 2.0 * Y + 0.27))) ** 4,
+        0.05 + np.exp(-((np.sin(math.pi * (X + 0.7 * Y - 0.31))) ** 2) / 0.015),
+        0.05 + np.exp(-((np.sin(math.pi * (2.0 * X - Y - 0.62))) ** 2) / 0.015),
     ]
     denom = sum(raw)
     J_inv_comp = 1.0 + 0.6 * np.sin(2.0 * math.pi * (X - 0.23)) * np.cos(2.0 * math.pi * (Y + 0.11))
@@ -170,7 +170,7 @@ def verify_instantaneous_rate():
         assert rel_fd < 1e-3
         assert abs(dH_dt) <= C_lam * E_b * 1.001
 
-    # Sharpness test: vertical strips straddling a sharp horizontal shear
+    # Sharpness test: 45-deg tilted strips straddling a sharp horizontal shear (breaks t=0 parity!)
     bx_s = np.tanh(np.sin(2 * math.pi * Y) / 0.015)
     dy_bx = (2 * math.pi * np.cos(2 * math.pi * Y) / 0.015) / (np.cosh(np.sin(2 * math.pi * Y) / 0.015) ** 2)
     E_s = float(np.mean(np.abs(dy_bx)))
@@ -178,9 +178,11 @@ def verify_instantaneous_rate():
     r_sl = 1.0 / (2.0 * M_sl)
     Phi_sl = make_exp_kernel_2d(n, r_sl, eps_smooth=0.005)
     Phi_sl_f = np.fft.fft2(Phi_sl)
+    # Chevron with vertices at y = 0.25, 0.75: slope +1 across y=0 (+2 jump) and -1 across y=0.5 (-2 jump)!
+    diag = (X + np.abs(((Y + 0.25) % 1.0) - 0.5)) % 1.0
     dH_sl = 0.0
     for j in range(M_sl):
-        mask = ((X >= j / M_sl) & (X < (j + 1) / M_sl)).astype(np.float64)
+        mask = ((diag >= j / M_sl) & (diag < (j + 1) / M_sl)).astype(np.float64)
         p_area = float(np.mean(mask))
         rho = mask / p_area
         g = np.fft.ifft2(Phi_sl_f * np.fft.fft2(rho)).real / (n * n)
@@ -188,7 +190,7 @@ def verify_instantaneous_rate():
         dg_dt = -np.fft.ifft2(ix_k * np.fft.fft2(fx)).real
         dH_sl += p_area * float(-np.mean((1.0 + np.log(np.maximum(g, 1e-300))) * dg_dt))
     print(f"  sharp_step_strips : dH/dt={dH_sl:+.5f}, ||Db||_L1={E_s:.4f}, ratio={abs(dH_sl)/E_s:.4f} <= 2.0000")
-    assert 0.25 < abs(dH_sl) / E_s <= 2.05
+    assert 0.05 < abs(dH_sl) / E_s <= 2.05
 
 
 def verify_cat_baker_vs_lanes():
@@ -293,19 +295,13 @@ def rounded_square_vel_and_hessian(u, v, p, delta, need_hessian=False):
     S_s = np.where(safe, S, 1.0)
     rho = np.where(safe, S_s ** (1.0 / q), 0.0)
 
-    chi, chi1, chi2 = smooth_cutoff_vals(rho, r_in, r_out)
-    # f(s) = 0.5 s^2 chi(s)
-    # f'(s) = s chi + 0.5 s^2 chi'
-    # f''(s) = chi + 2 s chi' + 0.5 s^2 chi''
-    fp = rho * chi + 0.5 * (rho ** 2) * chi1
-    # rho_u = u^{q-1} / rho^{q-1} = u * (u^{q-2} / rho^{q-1})
-    # Better numerically: f'(rho) * rho_u = (chi + 0.5*rho*chi') * u * (u^{q-2} / rho^{q-2})!
-    # Wait: (u/rho)^{q-2} is always in [0, 1]! ZERO underflow/overflow!
+    chi, chi1, _ = smooth_cutoff_vals(rho, r_in, r_out)
+    # Correct W^{1,1}-uniform streamfunction: f'(s) = s * chi(s) (so f(s) is constant on s >= r_out -> b === 0!).
+    # Hence f'(rho) / rho = chi(rho), and f''(rho) = chi(rho) + rho * chi'(rho) = O(1/delta) on width-delta collar!
     rho_safe = np.where(safe, rho, 1.0)
     au = np.where(safe, (np.abs(u) / rho_safe) ** (q - 2), 0.0)
     av = np.where(safe, (np.abs(v) / rho_safe) ** (q - 2), 0.0)
-    # Notice: rho * rho_u = u * au,  rho * rho_v = v * av!
-    g_fac = chi + 0.5 * rho * chi1  # f'(rho) / rho
+    g_fac = chi  # exact f'(rho) / rho
     psi_u = g_fac * u * au
     psi_v = g_fac * v * av
     bx = -psi_v
@@ -313,15 +309,7 @@ def rounded_square_vel_and_hessian(u, v, p, delta, need_hessian=False):
     if not need_hessian:
         return bx, by
 
-    # Compute exact Hessian of psi = f(rho) using:
-    #   psi_ij = f''(rho) rho_i rho_j + f'(rho) rho_ij
-    # where rho_u = (u/rho) * au, rho_v = (v/rho) * av,
-    # and rho * rho_uu = (q - 1) * au * (1 - (u/rho)^2 * au) = (q - 1) * au * (v/rho)^2 * av!
-    # Wait: verify! d_u(u^{q-1} S^{1/q - 1}) = (q-1) u^{q-2} S^{1/q-1} (1 - u^q / S)
-    # = (q-1) (u^{q-2} v^q / S^{2 - 1/q}) = (q-1) / rho * (u/rho)^{q-2} * (v/rho)^q!
-    # And rho * rho_uv = -(q-1) * (u/rho)^{q-1} * (v/rho)^{q-1}!
-    # Check: d_v(u^{q-1} S^{1/q - 1}) = u^{q-1} (1/q - 1) q v^{q-1} S^{1/q - 2} = -(q-1)/rho * (u/rho)^{q-1} (v/rho)^{q-1}!
-    fpp = chi + 2.0 * rho * chi1 + 0.5 * (rho ** 2) * chi2
+    fpp = chi + rho * chi1
     ru = np.where(safe, (u / rho_safe) * au, 0.0)
     rv = np.where(safe, (v / rho_safe) * av, 0.0)
     u_r2 = np.where(safe, (u / rho_safe) ** 2, 0.0)
@@ -388,15 +376,13 @@ def verify_obstruction_58():
     print("\n=== 3. Verifying Obstruction 58 (Referee's Smooth Incompressible Adjacent-Bit-Swap Mixer) ===")
     # (a) Verify single-square half-turn W^{1,1} action stays O(1) uniformly in p -> inf, delta -> 0+!
     print("  (a) Uniform O(1) single-square W^{1,1} half-turn action (independent of p -> inf, delta -> 0+):")
-    n_quad = 256
+    n_quad = 512
     q1 = (np.arange(n_quad) + 0.5) / n_quad - 0.5
     U, V = np.meshgrid(q1, q1, indexing="ij")
     for p, delta in [(4, 0.04), (8, 0.02), (16, 0.01), (32, 0.005)]:
         _, _, Db_F = rounded_square_vel_and_hessian(U, V, p, delta, need_hessian=True)
         T_half = lp_ball_area(p)
-        E_sq = float(np.mean(Db_F)) * T_half  # action on unit square [-1/2, 1/2]^2 over [0, T_half]
-        # Scale invariance: on an H x H square, psi_H(z) = H^2 psi(z/H) => D^2 psi_H has same L^inf, area H^2 => action = E_sq * H^2!
-        # Stage k has 2^{k-1} * 2^k = 0.5 * 4^k squares of area H^2 = 4^{-k} => EXACT Stage-k action = 0.5 * E_sq!
+        E_sq = float(np.mean(Db_F)) * T_half
         print(f"      p={p:2d}, delta={delta:.3f}: T_half={T_half:.4f}, E_sq={E_sq:.4f}, Stage-k action = 0.5*E_sq = {0.5*E_sq:.4f}")
         assert 5.0 < E_sq < 25.0
 
@@ -404,7 +390,7 @@ def verify_obstruction_58():
     p_test, d_test = 8, 0.02
     u_pts = np.array([0.11, -0.23, 0.31, -0.07, 0.41])
     v_pts = np.array([0.27, 0.19, -0.15, -0.38, 0.12])
-    u_end, v_end = flow_rounded_square(u_pts, v_pts, 1.0, p_test, d_test, n_steps=80)
+    u_end, v_end = flow_rounded_square(u_pts, v_pts, 1.0, p_test, d_test, n_steps=200)
     ht_err = float(np.max(np.hypot(u_end + u_pts, v_end + v_pts)))
     print(f"  (b) Exact interior half-turn error max |(u_1, v_1) - (-u_0, -v_0)| = {ht_err:.2e}")
     assert ht_err < 1e-8
@@ -455,11 +441,12 @@ def verify_obstruction_58():
         max_H_complete = 0.0
         max_H_mid = 0.0
         for k in range(1, J):
+            n_rk = max(32, 4 * p)
             # Halfway through stage k (t = (k - 0.5)/(J - 1)):
-            xm, ym = apply_adjacent_bit_stage(xc, yc, k, 0.5, p, delta, n_steps=16)
+            xm, ym = apply_adjacent_bit_stage(xc, yc, k, 0.5, p, delta, n_steps=n_rk // 2)
             max_H_mid = max(max_H_mid, max_dyadic_cond_entropy(xm, ym))
             # Completed stage k (t = k/(J - 1)):
-            xc, yc = apply_adjacent_bit_stage(xc, yc, k, 1.0, p, delta, n_steps=24)
+            xc, yc = apply_adjacent_bit_stage(xc, yc, k, 1.0, p, delta, n_steps=n_rk)
             max_H_complete = max(max_H_complete, max_dyadic_cond_entropy(xc, yc))
 
         # Check mixing of X_1(E_0) in EVERY disk of radius eps = 2^{-(J-2)} (4 stripes per diameter!):

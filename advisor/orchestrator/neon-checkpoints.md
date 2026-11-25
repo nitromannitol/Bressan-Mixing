@@ -83,3 +83,10 @@ Latest reviewed research update — 9a62f41 Refute the proposed Gaussian determi
 - Carbon High. Tmux session present, local notes available (SHA-256 b60867888217). Latest submitted section, in the worker’s words, “86. Referee Counterexample Audit Refuting the Universal Fixed-Threshold Version of `Lemma 5.1` & Scale-Filtered Low-Total-Action Resolution in `candidate-proof.md`”.
 
 Latest reviewed research update — 78b4b03 Disprove the universal tail bound in the full collar draft and locate its actual crossing cost. [Orchestrator’s research log](progress.md)
+
+## 25 November 2026, 10:05 EST
+
+- Neon XHigh. Tmux session present, local notes available (SHA-256 f18eac031244). Latest submitted section, in the worker’s words, “62. Obstruction 57 — Referee-Audited Refutations of 2D Unsigned Directional-Quadratic Time-Bisection (Radial Vortex), Signed Determinant-Maximal Inequality DET-MAX (Lacunary Shear+Ripple Bands), & Anisotropic Product-Bump Bypasses”.
+- Carbon High. Tmux session present, local notes available (SHA-256 728bf311a175). Latest submitted section, in the worker’s words, “87. Chord-Fat Adjacent-Bystander Ribbon Audit $b_\varepsilon^{\mathrm{bys}}$ & 5-Line Bellman-Free Pointwise Coarse-Stack Lock $(\bigstar_{\mathrm{POINTWISE\text{-}LOCK}})$ Upgrading `Theorem 4.5` and `Lemma 5.1`”.
+
+Latest reviewed research update — b3c9b96 Verify the entropy-rate bound and test it throughout a logarithmic-cost mixer. [Orchestrator’s research log](progress.md)

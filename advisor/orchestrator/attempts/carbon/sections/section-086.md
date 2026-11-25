@@ -10,3 +10,7 @@
 2. **Two simultaneous protections retained in `candidate-proof.md` (`Theorem 4.5` & `Lemma 5.1`):**
    - **Low-total-action quantifier $\mathbf{B}(b) \le \delta_*(\kappa, \lambda)\log_2(1/\varepsilon)$:** Restricting `Lemma 5.1 [UNPROVED STEP]` to $\mathbf{B}(b) \le \delta_*(\kappa, \lambda)\log_2(1/\varepsilon)$ (`existential \delta_*(\kappa, \lambda) \in (0, \delta_1(\kappa, \lambda)]`) rules out high-cost cycle repetition ($\mathbf{B}(b) \gg \log(1/\varepsilon)$) and makes `(5.1)` both **necessary and sufficient** for `Theorem 1.1`.
    - **Scale filter $q \ge q_\nu = \max(12, \lceil\log_2(32/w_\nu)\rceil)$ (`and unsmeared \overline{\Theta}_{\mathrm{hb}}`):** Retaining $\mathbf{1}_{\{w_\nu \ge 32 R_q\}} = \mathbf{1}_{\{q \ge q_\nu\}}$ inside `Theorem 4.5`’s $W_{s, \ge q_\nu}^{(m)}$ (`while on Theorem 3.5’s unsmeared \overline{\Theta}_{\mathrm{hb}}, \Delta\mathbf{1}_{U_\nu} \equiv 0`) forces $W_{s, \ge q_\nu}^{(m)} \equiv 0$ identically on every domain $U_\nu \subset B(0, r_{\mathrm{tiny}})$ (`w_\nu \le \frac{1}{2} r_{\mathrm{tiny}} \implies 4 R_q \le \frac{1}{16} r_{\mathrm{tiny}}`), eliminating central-disk passive-bystander smearing even at unit cost without `(1.4)`.
+
+
+---
+
