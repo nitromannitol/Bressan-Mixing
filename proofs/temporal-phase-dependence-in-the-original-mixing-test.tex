@@ -1,0 +1,166 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=.93in,vmargin=.82in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{1.3em}
+\newcommand{\T}{\mathbb T^2}
+\newcommand{\dd}{\,d}
+\newcommand{\sym}{\operatorname{sym}}
+\newcommand{\fint}{\mathop{\mathrm{avg}}}
+\begin{document}
+\begin{center}
+{\Large\bfseries Temporal phase dependence in the original mixing test}\\[4pt]
+25 November 2026
+\end{center}
+Neon's checkpoint 35 samples gradients around a uniformly sampled
+particle in an incompressible flow. Their spatial law is stationary
+at each fixed time. We check the distinction between that fact and
+stationarity of the whole time history. We then estimate how often
+translating separate stirring stages can pass the original half-band
+test. The estimate allows arbitrarily small translation radii and
+general bounded compression on the successful realizations.
+
+\paragraph{A quantitative test.}
+Take deterministic smooth velocity stages in reverse time, starting
+each stage map $F_i$ at the identity. Split them sufficiently finely
+that $\int_{I_i}\|\sym Db\|_\infty\le1$. Put
+$a_i=\int_{I_i}\int_\T|\sym Db|$ and $A=\sum_i a_i$.
+In the composition replace each $F_i$ by
+$F_i^{\theta_i}(x)=F_i(x+\theta_i)-\theta_i$. Conditional on all
+earlier phases, suppose $\theta_i$ has density at most $K_i$ against
+area, with deterministic $K_i$. Uniform independent shifts on a
+disk of radius $R_i<1/2$ are allowed, with $K_i=1/(\pi R_i^2)$.
+Write $Y$ for the composed map. For $0<\varepsilon<1/8$,
+\[
+ \mathbb P\!\left(\begin{array}{l}
+ Y^{-1}\text{ satisfies the stated compression at the endpoint, and}\\
+ Y^{-1}(E)\text{ mixes every }\varepsilon\text{-disk at fraction }\kappa
+ \\[-1pt]\text{for some translated original half-band }E
+ \end{array}\right)
+ \le \frac{32\varepsilon}{\lambda\kappa}
+                       \exp\!\left(e^3\sum_i K_i a_i\right).       \tag{1}
+\]
+In particular the bound holds if the \emph{full} two-sided compression
+condition at all times is imposed. Each realization has exactly the
+prescribed velocity-gradient action. One can use smooth flat-ended
+clocks on the stages so velocity joins are smooth for all shifts.
+
+To prove (1), let $Y_{i,t}$ be the flow inside stage $i$. The differential
+equation for a tangent vector gives $\|DY_{i,t}\|_{\rm op}\le e$ and
+$\det DY_{i,t}\ge e^{-2}$. For
+$P_i(z)=(\|DF_i(z)\|_{\rm op}-1)_+$ it also gives
+\[
+  P_i(z)\le e\int_{I_i}|\sym Db(t,Y_{i,t}z)|\dd t,
+  \qquad \int_\T P_i\le e^3 a_i .
+\]
+Indeed the length derivative of any transported unit tangent is at
+most its current length times the strain norm; the bound works for
+every initial tangent at once. For any two current endpoints at
+distance $d$, integrate along a shortest straight chord of length $d$.
+The expected length of its image under the translated stage, given
+the previous phases and these endpoints, is at most
+$d(1+K_i\int P_i)$. This uses a common shift of the entire chord.
+The next endpoint distance is at most that image length. Iterate
+over stages for each fixed initial pair. Uniform $x\in\T$ and
+independent uniform $h\in B_\varepsilon(0)$ then give
+\[
+ \mathbb E_{\theta}\int_\T\fint_{B_\varepsilon(0)}
+               d(Yx,Y(x+h))\dd h\dd x
+          \le \varepsilon\prod_i(1+e^3 K_i a_i).
+\]
+On a successful realization, labels $x$ sent by $Y$ into the middle
+quarter-band of $E$ have area at least $\lambda/4$. For every such
+$x$, at least fraction $\kappa$ of its partners are sent into $E^c$.
+Their separation is at least $1/8$. Thus the displayed nonnegative
+observable is at least $\lambda\kappa/32$ on the event. This remains
+true when the successful translated band is selected after seeing the
+whole realization. Markov's inequality proves (1).
+
+\paragraph{Small phase errors.}
+Suppose an original candidate has $A=o(\log(1/\varepsilon))$ and
+passes the deterministic mixing test with fixed $\lambda,\kappa$.
+Reverse its own stages and apply the independent disk shifts above.
+One may take radii $R\to0$ with $A/R^2=o(\log(1/\varepsilon))$,
+for example $R=((1+A)/\log(1/\varepsilon))^{1/4}$ for large indices.
+The success probability is at most $\varepsilon^{1-o(1)}$.
+Each shifted stage uses the same physical velocity profile translated
+by at most $R$. In particular the space-time $L^1$ difference of the
+two velocities is at most $R\iint|Db|$ by the translation inequality.
+When the stages are incompressible, every shifted flow is as well.
+More generally, (1) tests simultaneous success of mixing and endpoint
+compression. It does not claim all perturbed compressible flows obey
+the prescribed Jacobian bounds.
+
+\paragraph{What a fixed-time anchored law can distinguish.}
+Consider an incompressible protocol and, for the moment, full-torus
+uniform shifts. One experiment reuses one shift for every stage.
+A second uses independent shifts. In the first, the whole flow is a
+spatial conjugate of the original, so the event in (1) is invariant.
+In the second, (1) applies with $K_i=1$. For \emph{either} experiment
+at each fixed time, and even conditional on the shifts, a uniform
+material label $x$ is at a uniform position. The entire spatial
+random field $z\mapsto Db(t,X_t(x)+z+\theta_i)$ has the same law in
+both protocols. The same holds for the anchored velocity increments,
+and after rescaling space at any radius. No independence of these
+fields at two distinct times follows.
+
+In fact for a fixed smooth incompressible mixer the independent full
+shifts can make the success probability arbitrarily small upon
+refining the partition, even when the right side of (1) is large.
+Let $L_i=\int_{I_i}\|Db\|_\infty\le1$, $g_i=\iint_{I_i}|Db|$ and
+$L=\max_i L_i$. For the periodic displacement of a lifted stage,
+$V_i=F_i-\mathrm{id}$, the derivative equation gives
+$\|DV_i\|_\infty\le eL_i$ and $\|DV_i\|_1\le e g_i$.
+For a lifted pair difference $D$ and uniform shift, its increment
+$\xi=V_i(z+D)-V_i(z)$ has conditional mean zero by periodicity,
+and $\mathbb E(|\xi|^2\mid D,\text{past})\le e^2 L_i g_i|D|^2$
+by integrating $DV_i$ along the lifted chord and using the two
+derivative bounds. The lifted differences $D_i$ are a martingale,
+so for $D_0=h$,
+\[
+ \mathbb E|D_{\rm end}-h|^2
+       \le |h|^2\!\left[\exp\!\left(e^2 L\sum_i g_i\right)-1\right].
+\]
+On success with $\varepsilon<1/16$ a fixed fraction of the same
+pairs have $|D_{\rm end}-h|\ge1/16$.
+The bound tends to zero as $L\downarrow0$. Thus a genuine mixer
+and its independently translated stages can have exactly the same
+fixed-time anchored field laws and sharply different mixing outcomes.
+
+\paragraph{A two-time check on stationarity.}
+Even for one deterministic incompressible protocol, the joint gradient
+field around a uniform material label need not be invariant under
+the same spatial shift at both times. On the period-one torus take
+two observation instants with a horizontal shear map
+$(x,y)\mapsto(x+\alpha\sin(2\pi y),y)$ between them, for a small
+$0<\alpha<1/4$. Arrange the first map from time zero to be the
+identity. At the observation times prescribe the scalar components
+$\partial_x b_2=\cos(2\pi x)\sin(2\pi y)$ and
+$\partial_x b_2=\sin(2\pi x)$, respectively. Both come from smooth
+periodic stream functions, integrating twice in $x$. A pulse of
+each stream function with a smooth scalar coefficient whose time
+primitive vanishes at the observation instant and at both pulse
+ends realizes these observations without changing the stated maps.
+Place the horizontal shear between the pulses.
+For uniform $x,y$ evaluate both fields at common offset $(0,z)$
+from the corresponding material anchor. The expectation of their
+product equals
+\[
+   \tfrac12 \cos(2\pi z)
+      \int_0^1\sin(2\pi y)\sin(2\pi\alpha\sin(2\pi y))\dd y .
+\]
+The coefficient is positive. The two-time statistic changes sign
+when $z$ changes from $0$ to $1/2$. Copying the protocol on a grid
+of cells of width $1/n$ with velocity $b(t,nx)/n$ preserves the
+example at arbitrarily small observation radii and preserves its
+action. The correct exact relation for the flow centered at an
+initial anchor $a$ is $Z^{a+h}_t(y)=Z^a_t(h+y)-Z^a_t(h)$ for
+$Z_t^a(y)=X_t(a+y)-X_t(a)$ in compatible lifts. This reanchoring
+moves the reference point by its actual time-dependent displacement.
+
+The temporal phase estimate places a necessary restriction on any
+sublogarithmic counterexample. The deterministic stages of the
+original problem need not tolerate independent phase translations.
+A bound for those original correlated stages is still missing.
+\end{document}
