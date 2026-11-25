@@ -55,3 +55,10 @@ Latest reviewed research update — f727bce Audit the concentration estimate use
 - Carbon High. Tmux session present, local notes available (SHA-256 8e3f00565867). Latest submitted section, in the worker’s words, “83. Scale-Matched Super-Cell vs. Sub-Cell Stack Split Defeating Sequential/Nested Cell Arrays, and Whitney-Stripe Audit of Multi-Scale Eulerian $L^2$ Mixing Energies”.
 
 Latest reviewed research update — 9758e68 Check the prescribed first set in the full stretching candidate. [Orchestrator’s research log](progress.md)
+
+## 25 November 2026, 09:40 EST
+
+- Neon XHigh. Tmux session present, local notes available (SHA-256 cd415dc02cf4). Latest submitted section, in the worker’s words, “62. Obstruction 57 — Referee-Audited Refutations of 2D Unsigned Directional-Quadratic Time-Bisection (Radial Vortex), Signed Determinant-Maximal Inequality DET-MAX (Lacunary Shear+Ripple Bands), & Anisotropic Product-Bump Bypasses”.
+- Carbon High. Tmux session present, local notes available (SHA-256 cb7e01e31e7e). Latest submitted section, in the worker’s words, “84. Bellman-Free High-Stack Gradient Reduction $(\bigstar_{\mathrm{STACK}})$ Closing Bounded-Stack Regions Unconditionally & Sharpening `Lemma 5.1` in `candidate-proof.md`”.
+
+Latest reviewed research update — 9a62f41 Refute the proposed Gaussian determinant bound for smooth incompressible fields. [Orchestrator’s research log](progress.md)

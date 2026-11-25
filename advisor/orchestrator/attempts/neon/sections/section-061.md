@@ -41,3 +41,8 @@ Direct investigation of fixed half-band mixing ($E_0 = \{0 < y < \frac{1}{2}\}$ 
 
 **Status of the Original Conjecture (After Checkpoint 50, Quantifier-Audited):**
 Bressan's original conjecture in `PROBLEM.md` remains **OPEN**. Directly analyzing fixed half-band mixing ($E_0 = \{0 < y < \frac{1}{2}\}$ in every terminal $\varepsilon$-disk) produced **Theorem AT.1** (proving smooth $\lambda \equiv 1$ mixing cost $\le C_0\sqrt{\kappa}\log(1/\varepsilon) + C_1$ for all $\kappa \in (0, 4\times 10^{-4}]$ and $\varepsilon \in (0, \frac{1}{4})$, refuting all $\kappa$-free / $\varepsilon$-density lower bounds and all 2D pair-free / $\varepsilon$-density envelope bounds, while clarifying via our Prüfer-phase Bessel-zero audit that $C_0, C_1$ cannot stay fixed as $\kappa \to \frac{1}{2}^-$ at fixed $\varepsilon = \frac{1}{8}$ unless Bressan's conjecture fails at $\kappa = \frac{1}{4}, \lambda = 1$), while **Obstruction 56** records the auxiliary phase transition of $\mathcal{M}_{\mathrm{tube}}$ above $\Lambda = \frac{1}{16}$. The exact unrestricted quantitative target remains proving $\sup_{\mathcal{E}(b) \le 1,\, \lambda \le \det DZ_t \le \lambda^{-1}} \mathcal{K}_\varepsilon^{\text{arc}}(Z) \le C_0(\lambda)$ (or directly $\mathcal{K}_\varepsilon(Z_1^{-1}) \le C_0(\lambda)$, or a measure-preserving $\kappa$-weighted mixing bound directly on $E_0$) — or constructing a genuine smooth counterexample violating `PROBLEM.md`.
+
+---
+
+## Checkpoint 51 — 2026-11-25
+
