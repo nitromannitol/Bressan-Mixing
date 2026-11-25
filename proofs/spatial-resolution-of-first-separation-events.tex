@@ -1,0 +1,203 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=.92in,vmargin=.8in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Spatial resolution of first separation events}}
+\newcommand{\T}{\mathbb T^2}
+\newcommand{\dd}{\,d}
+\begin{document}
+\begin{center}
+{\Large\bfseries Spatial resolution of first separation events}\\[3pt]
+24 November 2026
+\end{center}
+
+We test Carbon's proposed control of the particles entering larger
+separation scales. Two issues can be treated exactly for the original
+deep-blue and white pair law. A first hit has a spatial flux formula,
+and the coarser particles can sense its position only down to the
+radius that the pair has just reached. We also test an entropy
+bound on a smooth mixer with separately scheduled tiles.
+
+\paragraph{The first-hit flux.}
+Run a mixer backwards and write $Y_t$ for this flow with $Y_0$ the
+identity. Use the terminal pair measure $\nu$ from the
+\href{opposite-color-pairs-in-transit.pdf}{parcel estimate}.
+Its density $p_0$ is the product of the two color indicators
+(the blue labels are restricted to the prescribed deep band)
+and the indicator of $d(u,v)<\epsilon$, divided by $\pi\epsilon^2$.
+The same formulas hold for a measurable restriction of this law.
+Write $b$ for the reverse velocity. For $\epsilon<r<1/8$, record
+the time the pair first reaches distance $r$ and the position $x$
+of the first endpoint at that time. The resulting measure has
+density with respect to $\dd t\dd x$ given by
+\[
+ e_r(t,x)=r\int_{S^1}p_t(x,x+r\omega)\,\chi_r(t,x,\omega)
+     [\omega\cdot(b(t,x+r\omega)-b(t,x))]_+\dd\omega .          \tag{1}
+\]
+Here $\dd\omega$ is arc length, $p_t$ is $p_0$ evaluated on the
+two inverse images times their inverse Jacobians, and $\chi_r$
+requires distance strictly below $r$ at every earlier time along
+these two trajectories. The second-endpoint formula interchanges
+the roles of the particles. With $g=|D_x b|$ and
+$k_r(d)=(rd)^{-1}(1+d/r)^{-3/2}$, this gives
+\[
+             e_r(t,x)\le C_\lambda (r/\epsilon)^2(k_r*g)(x).
+                                                                    \tag{2}
+\]
+
+For (1), parametrize initial pairs by
+$(t,x,\omega)\mapsto(Y_t^{-1}x,Y_t^{-1}(x+r\omega))$.
+Its absolute Jacobian equals the product of the inverse spatial
+Jacobians times $r|\omega\cdot(b(t,x+r\omega)-b(t,x))|$:
+apply the two forward spatial derivatives to the rows, subtract
+the first endpoint rows from the second, and take the determinant
+in the normal and tangent directions at $\omega$. The smooth
+area formula on these four-dimensional charts counts each first
+hit once. Critical values have zero initial pair mass, so tangential
+first hits contribute nothing. Because initial distances are below
+$r$, the normal speed is positive at any transversal first hit.
+This argument also specifies the trace representative in (1) and
+shows its independence, after multiplication by the flux, of null
+changes to $p_0$. There is no terminal-time atom, since a pair at
+fixed time has an absolutely continuous joint law. The inverse
+Jacobians are each bounded by $\lambda^{-2}$. Bounding the normal
+velocity difference by the segment integral of $g$, integrating
+in $\omega$ and using polar coordinates proves (2).
+
+\paragraph{An estimate using just cell counts.}
+Fix a dyadic $S\le1/32$. Use the $n$ successive dyadic stages
+from $r_0=\min\{2^{-j}:2^{-j}\ge\epsilon\}$ up to $S$.
+One may restrict the pair measure to any submeasure of mass
+$m\ge m_0>0$ of the original law. All these pairs complete
+the stages. For each new stage $r$, record both entry endpoints
+with weight one and normalize the resulting measure on
+$(t,r,x)$ to probability. The starting stage is included.
+Condition on $t,r$ and on the dyadic square $D$ of side $S$
+containing $x$. Write $p_U$ for the resulting probabilities of
+the side-$r$ dyadic cells $U\subset D$. Define the nonnegative
+quantity
+\[
+ I_S=\mathbb E_{t,r,D}\sum_{U\subset D}p_U
+                     \log\!\left(\frac{p_U}{r^2/S^2}\right),
+ \qquad 0\log0=0 .
+\]
+Then
+\[
+                  A\ge c_{\lambda,m_0}\,\frac{n}{1+I_S}.       \tag{3}
+\]
+In particular, when $S$ is a fixed power $\epsilon^\alpha$
+rounded to a dyadic radius, $0<\alpha<1$, there remain order
+$\log(1/\epsilon)$ stages. Formula (3) ignores how often a
+particular large square is chosen or where inside a fine cell
+the entries occur. Only probabilities between these two
+resolutions enter.
+
+We give details using the
+\href{level-curves-and-advection-across-separation-scales.pdf}
+{advection and damping estimate}. Its proof up to (3) there
+applies verbatim to the restricted law and truncated list, ending
+each pair's contribution on exit from the largest stage. It gives
+$n^2\le C_{\lambda,m_0}A(A+n+B_*)$. For weighted endpoint
+densities $f_v$ with $\sum f_v\le H=2\lambda^{-2}$ the entry
+cost $B_*$ sums $Q_r(x)=\sum_{r<v\le S}k_v*f_v(x)$.
+
+Two spatial estimates hold uniformly at each time. First the
+oscillation of $Q_r$ in each $r$-cell is at most $CH$. For points
+at distance $a\le\sqrt2 r$ split the translate difference of
+$k_v$ at $d=2a$. The two singular pieces have integral $Ca/v$.
+On the rest integrate $a|k_v'|$, yielding at most
+$C(a/v)(1+\log_+(v/a))$ including the tail $d>v$.
+This also works across the cut locus since torus distance is
+Lipschitz. Summing over dyadic $v>r$ gives the assertion.
+
+Second, on any $S$-cell $D$, with $W=\sum_{v\le S} k_v*f_v$,
+\[
+                   \frac1{|D|}\int_D e^{W/(CH)}\le C .         \tag{4}
+\]
+To see this, put $o$ at the center of $D$. For $x\in D$ and
+$d(y,o)>4S$ the sum of the convolutions from such $y$ is
+$O(H)$, using $k_v(d(x,y))\le C\sqrt S/d(o,y)^{5/2}$ and the
+common density bound. For $E\subset D$ of area $p$, the integral
+of the other contributions over $E$ is bounded by
+$CH\int_{B_{4S}(o)} M\mathbf1_E$, since every $k_v$ is a positive
+mixture of normalized disk indicators of bounded total weight.
+The disk maximal inequality gives an upper bound
+$CHp(1+\log(|D|/p))$. Apply this to superlevel sets and integrate
+the resulting exponential tail to get (4).
+
+Replace the entry position by uniform area within its $r$-cell.
+The first spatial estimate changes the mean of $Q_r$ by at most
+$CH$. The entropy of the replaced distribution relative to
+uniform area within $D$ is exactly the cell sum defining $I_S$.
+By (4) and Jensen its mean of $Q_r$ is at most $CH$ times one
+plus this entropy. Hence $B_*\le C_H n(1+I_S)$. This proves
+(3) if $A\le n$, and for $A>n$ the conclusion is immediate.
+
+\paragraph{An every-disk mixer with large conditional entropy.}
+One cannot bound $I_S$ universally, even for the full pair
+law and after both spatial cutoffs just proved. For integers $k$
+large take tile side $s=2^{-3k}$, $S=2^{-2k}$, and
+$\epsilon=2^{-4k-1}$. Partition the torus into dyadic $s$-tiles.
+Use the \href{different-separation-times-in-an-every-disk-mixer.pdf}
+{smooth tiled Baker construction}, making one change to its timing:
+process the tiles' Baker motions in disjoint windows, one tile at
+a time. For clarity, prepare the horizontal split on each tile,
+use $k$ Baker stages in its central square of side $s/4$, and
+balance the exterior by the construction's protected-core suffix.
+The striped core has final band height $b=(s/4)2^{-k}=\epsilon/2$.
+The preparation costs $C(1+\log(1/s))$ and the stages and suffix
+cost $C(k+1)$ over all tiles, independently of their scheduling.
+This is a smooth incompressible mixer of the original half-band in
+every $\epsilon$-disk with an absolute fixed mixing fraction.
+
+Take the construction's positive-mass subset of terminal pairs
+in a common image band, with initial reverse vertical difference
+between $.23b$ and $.26b$ and horizontal difference at most $b/64$.
+Discard smoothing exceptions and secure the original deep-blue
+label by the color-preserving initial shift in the cited proof.
+The mass remaining is at least an absolute $c>0$. During the
+reverse suffix the pairs are fixed. Each then rests until its
+tile's window, where its common-branch vertical difference grows
+by $2^k$ and its horizontal difference shrinks. The distance
+grows monotonically; both endpoints stay in their tile. In
+particular for every dyadic $2\epsilon\le r\le s/32$ both first
+entries occur in that active tile. There are $k-O(1)$ such radii
+out of $n=2k+O(1)$, so a fixed fraction of the normalized full
+entry law belongs to these events.
+
+For these radii and window times, let the test set consist of
+the side-$r$ cells of the currently active tile. Elsewhere take
+the test set empty. After conditioning on $t,r,D$, its probability
+under uniform area within $D$ is at most $(s/S)^2$. Its mean
+probability for the true entry law is at least $c$. The binary
+relative entropy inequality then yields
+\[
+                     I_S\ge c\log(S^2/s^2)-\log 2\ge c'k .
+\]
+This applies to the full measure; entries of other pairs at the
+same times cannot invalidate the test.
+
+The coarser density at entry can behave quite differently from
+this entropy. Restrict to the indicated positive-mass pairs
+and retain stages only up to $s/64$. At each time during the
+reverse Baker windows all waiting pairs are in stage $r_0$.
+All previously processed pairs have left the retained list.
+Within the active tile all retained distances at a fixed time
+are comparable within a fixed numerical factor: the common
+linear strain multiplies their vertical components by the same
+factor and their horizontal components contract. The intervening
+translations preserve their differences. Thus at a time at most
+a fixed number of distinct stage radii have nonzero densities.
+Before the windows only the starting radius is present and
+after the windows all these pairs have finished. Since
+$\|k_v*f_v\|_\infty\le CH$, the actual $Q_r$ is bounded throughout
+for this restriction. The advection estimate proves $A\ge ck$
+directly, and the construction above gives $A\le Ck$.
+
+Thus a large concentration of first hits, even at the resolution
+of their own radii, can coexist with bounded interaction with
+coarser pairs on a fixed mass completing order $\log(1/\epsilon)$
+stages. For arbitrary flows, control of that joint interaction
+is still required.
+\end{document}
