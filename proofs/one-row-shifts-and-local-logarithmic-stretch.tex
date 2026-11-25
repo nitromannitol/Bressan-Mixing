@@ -1,0 +1,78 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=0.9in,vmargin=0.8in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\begin{document}
+\begin{center}
+{\Large\bfseries One row shift and local logarithmic stretch}\\[3pt]
+Bressan Mixing Project, 25 November 2026
+\end{center}
+On the periodic grid of side $n$ in cell units, let $F$ send each site to
+its original position and $d$ be Euclidean torus distance. A move shifts
+one row or column by one pixel. It costs $2/n$ in spatial gradient action
+on the unit torus using the smooth shear of
+\href{strip-shift-width-cost.pdf}{the invariant-core construction}.
+Write $L_{ab}=d(F(a),F(b))$ for nearest neighbors. Consider
+\[
+ P(F)=n^{-2}\sum_{\{a,b\}}\log L_{ab},\qquad
+ Q(F)=n^{-2}\sum_a\log\max_{b\sim a}L_{ab}.
+\]
+Each unoriented edge occurs once.
+For each functional there are histories of total action tending to zero
+for which its increase in the last move, divided by the action of that
+move, tends to infinity. This tests a one-step estimate. The total
+preparation cost may still pay for the increase.
+
+\paragraph{Setup.}
+Take $k=\lfloor\sqrt n\rfloor$ and choose $m=\lfloor n/(10+\sqrt{\log n})\rfloor$
+isolated columns $E$ at cyclic gaps at least six. Write
+$\chi=\mathbf1_E$. Given a set of rows $A$, form the inverse map
+\[
+ T(x,y)=(x,y+4\chi(x)),\qquad
+ F_0(x,y)=(x+k\,\mathbf1_A(y),y),\qquad F=F_0\circ T .
+\]
+Apply the horizontal stages before the vertical stages in physical
+time, choosing their signs to produce these inverse maps.
+Then shift just row zero so the inverse map becomes $F\circ S$, where
+$S(x,y)=(x+\mathbf1_{\{0\}}(y),y)$.
+Preparation costs at most $2(k|A|+4m)/n=o(1)$ for bounded $|A|$.
+
+\paragraph{Sum over edges.}
+Use $A=\{3,4,5\}$. On rows $-1,0,1$ we have
+$F(x,y)=(x+k\chi(x),y+4\chi(x))$. Both old vertical seams of row zero
+therefore have unit edge length. Its horizontal edges are just permuted
+by the last shift. Each new vertical seam compares columns $x$ and $x+1$.
+On each of the $2m$ transitions of $\chi$ the new length is at least
+$k-1$; all other lengths are at least one. Thus
+$n^2\Delta P\ge4m\log(k-1)$. On these same edges both two-step grid paths
+between the old images' source sites include a long horizontal edge.
+The minimum of the two triangle bounds allows this increase.
+
+\paragraph{Maximum at a vertex.}
+Use $A=\{4,6\}$. Near the three affected rows $-1,0,1$ and their
+neighbors, the extra horizontal displacement $k$ occurs only at
+$(c,0)$ and $(c,2)$, $c\in E$. The final move relocates the first
+set of exceptional sites to $(c-1,0)$. Define a vertex to be high if
+its largest incident length exceeds $k/2$. For large $n$ this is
+equivalent here to having an incident edge with exactly one exceptional
+endpoint. All other incident lengths are bounded by a numerical constant.
+The affected rows have the following high vertices per marked column.
+\[
+\begin{array}{c|c|c}
+y & \text{before} & \text{after}\\ \hline
+-1 & c & c-1\\
+0  & c-1,c,c+1 & c-2,c-1,c\\
+1  & c & c-1,c
+\end{array}
+\]
+The sets for different $c$ are disjoint. In a fixed-width neighborhood
+of these columns the logarithm of the maximum at each high vertex is
+$\log k+O(1)$ in either state; the low values are $O(1)$.
+Outside those neighborhoods on the affected rows the old maximum
+is one and can only increase. All other rows keep their incident
+lengths. Consequently $n^2\Delta Q\ge m\log k-O(m)$.
+Since $(m/n)\log k\to\infty$, both asserted ratios diverge.
+The examples concern local stretch of inverse trajectories. They do
+not produce a flow mixing the original two colors at small cost.
+\end{document}
