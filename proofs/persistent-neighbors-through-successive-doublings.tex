@@ -1,0 +1,155 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=.93in,vmargin=.8in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Persistent neighbors through successive separation doublings}}
+\newcommand{\T}{\mathbb T^2}
+\newcommand{\dd}{\,d}
+\begin{document}
+\begin{center}
+{\Large\bfseries Persistent neighbors through successive doublings}\\[3pt]
+24 November 2026
+\end{center}
+
+Carbon's Section 34 bounds the total mass that ever visits a
+ball following one endpoint, with a weight which decays as that
+endpoint encounters strain. The interaction used in the original
+mixing problem is singular at the center of that ball. We test
+the singular version on a smooth flow and prove an averaged
+estimate on all histories of the actual opposite-color pairs.
+
+\paragraph{A single moving center.}
+Write $k_R(d)=(Rd)^{-1}(1+d/R)^{-3/2}$ and $g=|Db|$.
+During an interval $I$ let $x(t),x'(t)$ be the two endpoints of
+a coarse pair and let $B$ start at zero with
+$\dot B=(k_R*g)(x)+(k_R*g)(x')$. The integral over labels of the
+supremum of $e^{-B}$ at times of visiting $B_R(x(t))$ is at most
+$C_\lambda R^2$ under bounded compression. Indeed visitors
+starting outside $B_{2R}$ cross an annulus of width $R$.
+The integral of their weighted relative speed is bounded by
+$C_\lambda\int_I e^{-B}\int_{B_{2R}(x)}|b(y)-b(x)|\dd y\dd t$.
+Polar integration along radii bounds the spatial integral by
+$CR^3(k_R*g)(x)$. Divide by $R$ and use $\int e^{-B}\dot B\le1$.
+The initial disk contributes $C_\lambda R^2$. This verifies the
+moving ball estimate at the coarse radius.
+
+The integral over visiting labels of
+$\sup_I e^{-B} k_R(d(x(t),y(t)))$ can nevertheless be arbitrarily
+large, even during one successful separation doubling.
+In a torus chart take $R<1/64$ and $0<h<R/100$. Translate a
+disk of radius $h$ a distance $R$ along $e_1$, using a smooth
+stream function equal to that of the translation on this disk
+and cut off outside its concentric radius-$2h$ disk. Move the
+cutoff with the center. At instantaneous speed $V$ the gradient
+is bounded by $CV/h$ with support in the radius-$2h$ disk.
+Choose the coarse partner $R$ behind the initial center, where
+it stays fixed. The center-partner distance grows from $R$ to
+$2R$. The center's contribution to $\dot B$ is at most $CV/R$
+by radial integration; the partner's is at most $CVh/R^2$.
+The total $B$ is bounded by a numerical constant. Material
+between heights $3h$ and $R/8$ along the middle half of the
+center segment stays still. At its closest approach its weighted
+kernel is at least $c/(R y_2)$ in coordinates based at the
+starting center. Integration gives $c\log(R/(24h))$, unbounded
+as $h/R\to0$. This tests a single coarse stage and does not
+impose terminal mixing.
+
+\paragraph{An averaged bound for the full singular kernel.}
+Run an original mixer backwards and take the deep-blue and white
+neighbor law $\nu$, the $N$ dyadic stages, and their weighted
+endpoint densities as in the
+\href{level-curves-and-advection-across-separation-scales.pdf}
+{scale-independent advection estimate}. We can equally take a
+restriction of this law with mass bounded below. A coarse pair
+$\beta$ has a stage $I_{\beta,R}$ from entry until its separation
+first reaches $2R$. Denote one endpoint by $x_\beta$, and one
+endpoint of an independent pair $\alpha$ by $y_\alpha$. During
+this coarse stage put
+\[
+ h_{\alpha\beta,R}(t)=e^{-B_\beta(t)}
+                   k_R(d(x_\beta(t),y_\alpha(t))).
+\]
+Each appearance of $\alpha,\beta$ below is integrated against
+$\dd\nu(\alpha)\dd\nu(\beta)$. The following bound holds, summed
+over the four choices of endpoints if desired:
+\[
+ \iint\sum_R\left(h_{\alpha\beta,R}(\inf I_{\beta,R})+
+           \operatorname{Var}^+_{I_{\beta,R}} h_{\alpha\beta,R}\right)
+           \dd\nu(\alpha)\dd\nu(\beta)
+       \le C_\lambda(N+A).                                      \tag{1}
+\]
+Here $\operatorname{Var}^+$ denotes total positive variation.
+In particular even the supremum of the full singular interaction
+over each stage is covered after these integrations.
+
+To prove this, condition first on $\beta$. At its entry time
+the independent endpoint $y_\alpha$ has density at most
+$H=2\lambda^{-2}$. Hence its kernel integral at entry is bounded
+by $C H$ at every radius. For the positive variation, differentiating
+the exponential contributes only a nonpositive term. At any time
+the other term is bounded in absolute value, after averaging, by
+\[
+ \sum_R\iint f_R(x)F(y)|k_R'(d(x,y))|\,|b(x)-b(y)|\dd x\dd y ,
+\]
+where $F$ is the unrestricted endpoint density of $\alpha$ and
+$F\le H$. In the proof of the advection estimate, the finer density
+denoted there by $F_R$ was used solely through $F_R\le H$.
+For long level curves the sum over radii is charged to
+$W=\sum_R k_R*f_R$. For the small components it is charged by
+$\sum_R|k_R'(d)|\le C/d^3$ and $f_R,F\le H$. Thus the same proof
+gives $CH\int gW+CH^2\int g$ with the unrestricted $F$ at
+each radius. On integrating in time $\int gW\le2N$ by the
+stage weight identity. This proves (1). Distinct initial
+endpoints never coincide along the flow, almost surely for the
+product law. Alternatively one can cap the kernel first and
+pass to the limit along each individual history.
+
+\paragraph{The surviving simultaneous histories.}
+For fixed $\alpha,\beta,R$, list the entry times
+$t_1<\cdots<t_k$ of $\alpha$ in the interior of $I_{\beta,R}$
+at new radii strictly below $R$. These are successive dyadic
+radii. The common initial time gives no coarser interaction,
+and distinct pairs have no simultaneous positive-time hits
+almost surely, by absolute continuity of their joint law at
+each fixed time and independence. For an integer $m\ge1$ define
+\[
+ P_m=\sum_{\text{endpoint choices}}\iint\sum_R\sum_{j=m+1}^k
+      \inf_{t_{j-m}\le t\le t_j} h_{\alpha\beta,R}(t)
+      \dd\nu(\alpha)\dd\nu(\beta).
+\]
+Unlike the single entry value, each summand requires the same two
+particles to sustain the indicated interaction throughout $m$
+successive doublings by the finer pair. Write $B_*$ for the full
+coarser interaction at entry in the cited estimate. Then
+\[
+       B_*\le P_m+C_\lambda m(N+A),\qquad
+       P_m\ge c_{\lambda,\kappa}\,\frac{N^2}{A}
+                       - C_{\lambda,\kappa} m(N+A) .            \tag{2}
+\]
+For the second assertion we use the full neighbor law; for a
+restriction replace dependence on $\kappa$ by its mass lower bound.
+
+Indeed $B_*$ is precisely the integral of $\sum_{R,j}h(t_j)$
+summed over endpoint choices. For $j>m$ subtract the interval
+infimum. The difference is at most the positive variation on that
+interval. For $j\le m$ bound $h(t_j)$ by its initial value plus
+the variation since entry of $\beta$. The intervals from this
+accounting have overlap at most $m$ in their interiors: at a
+time preceding $t_i$ and following $t_{i-1}$ only terms ending
+at $t_i,\ldots,t_{i+m-1}$ can count it. Thus (1) gives the
+first bound. Inserting it in the original estimate
+$N^2\le C_{\lambda,\kappa}A(A+N+B_*)$ gives the second.
+
+If $P_m\le K N$ for some fixed $m,K$, (2) gives the
+conjectured logarithmic cost. Conversely any sequence violating
+that lower bound with $A/N\to0$ would, for all sufficiently
+large $N$, have $P_m\ge c'_{\lambda,\kappa}N^2/A$ even for
+$m=\lfloor c''_{\lambda,\kappa}N/A\rfloor$. Choose $c''$
+sufficiently small in (2). The finer separation record must
+therefore traverse an unbounded number of successive doublings
+while the same coarser interaction persists. The estimate bounds
+returns after a loss of interaction regardless of how often new
+particles pass the coarse center. It leaves the sustained
+interactions in $P_m$ unresolved.
+\end{document}
