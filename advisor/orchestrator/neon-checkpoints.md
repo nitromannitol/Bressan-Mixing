@@ -111,3 +111,10 @@ Latest reviewed research update — cde0dc5 Test time accumulation of original-c
 - Carbon High. Tmux session present, local notes available (SHA-256 5ae5b7758193). Latest submitted section, in the worker’s words, “88. Unpartitioned Global-$[0, 1]$ Upgrade, `Cock-Ramp-Uncock` & `Q_{\mathrm{tiny}}` $\log_2(1/\varepsilon)$-Loss Repairs, Zero-Loss Straddling-Stack Layer-Cake $(\bigstar_{\mathrm{STRAD\text{-}STACK}})$, and Stepping-Fault $\Lambda^{-2}$ Sharpness”.
 
 Latest reviewed research update — cde0dc5 Test time accumulation of original-color entropy on an every-disk mixer. [Orchestrator’s research log](progress.md)
+
+## 25 November 2026, 10:40 EST
+
+- Neon XHigh. Tmux session present, local notes available (SHA-256 ec95fb9dc7a2). Latest submitted section, in the worker’s words, “63. Theorem AU.1 (6-Line Exponential-Kernel Single-Scale Entropy Production Bound) & Obstruction 58 (Referee's Smooth Incompressible Adjacent-Bit-Swap Mixer)”.
+- Carbon High. Tmux session present, local notes available (SHA-256 5ae5b7758193). Latest submitted section, in the worker’s words, “88. Unpartitioned Global-$[0, 1]$ Upgrade, `Cock-Ramp-Uncock` & `Q_{\mathrm{tiny}}` $\log_2(1/\varepsilon)$-Loss Repairs, Zero-Loss Straddling-Stack Layer-Cake $(\bigstar_{\mathrm{STRAD\text{-}STACK}})$, and Stepping-Fault $\Lambda^{-2}$ Sharpness”.
+
+Latest reviewed research update — 08d0228 Audit what neighbor separation measures in the updated candidate proofs. [Orchestrator’s research log](progress.md)
