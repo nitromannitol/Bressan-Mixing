@@ -1,0 +1,230 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=.94in,vmargin=.80in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A staggered strip mixer with fixed-radius escape control}}
+\newcommand{\T}{\mathbb T^2}
+\begin{document}
+\begin{center}
+{\Large\bfseries A staggered strip mixer with fixed-radius escape control}\\[3pt]
+24 November 2026
+\end{center}
+
+Neon's Section 27.2 tests whether a speed bound and a
+single-radius escape bound on every time interval suffice to
+prove Bressan's conjecture. Its cyclic schedule has an
+\href{the-order-of-scales-in-a-cyclic-strip-mixer.pdf}{order-of-scales
+problem}. Here is a smooth area-preserving construction with the
+required escape bounds, the original initial band and mixing in
+every terminal disk.
+
+\paragraph{Result.}
+For powers of two $M\to\infty$, put $a_0=M^{-4}$,
+$a_j=2^{-j}a_0$ for $1\le j\le M$, and
+$\epsilon=D_0 a_M$ for a sufficiently large fixed constant $D_0$.
+There is a smooth incompressible flow of the unit torus, during
+unit time, taking the lower horizontal half-band to a set with
+at least fraction $1/16$ of each color in every $\epsilon$-disk.
+Its velocity satisfies $\|v\|_\infty\le C\log M$.
+For every $0\le u<v'\le1$, $0<r<1/4$, and every coupling
+$\mu$ with both marginals bounded by area at time $u$, one has
+\[
+ \mu\{d(x,y)\le r/2,   d(X_{v',u}x,X_{v',u}y)\ge r\}
+                      \le C(\log M)(v'-u).                    \tag{1}
+\]
+The full gradient action is comparable to $M$, which is comparable
+to $\log(1/\epsilon)$. Thus the two constants in these auxiliary
+estimates can be $O(\log\log(1/\epsilon))$ in a genuine mixer.
+Neither estimate accounts for simultaneous activity at different
+radii in separate columns.
+
+\paragraph{Preparation.}
+In the first quarter of the time prepare vertical stripes of
+width $a_0$, alternately blue and white, with an arbitrarily
+small area error. First use a quarter-turn of the unit square
+to take the horizontal band to a vertical half-band.
+The \href{preparing-a-set-of-finite-perimeter.pdf}{smooth rectangle
+half-turn construction} applies: the square level sets of its
+approximating Hamiltonian are invariant under a quarter-turn,
+so their equal-period flow agrees with this rotation after a
+quarter of the period on the retained levels. The action and
+integrated maximum speed are bounded independently of the
+discarded area. Next halve stripe widths until reaching $a_0$.
+In each block of four quarter-columns exchange the two middle
+ones using vertically tiled adjacent square swaps. A half-turn
+of the pair rectangle followed by a half-turn in each individual
+square implements the exchange by translations off arbitrarily
+small area. One layer has bounded action and integrated maximum
+speed at most a constant times its width. Divide the preparation
+time equally over $O(\log M)$ layers, with smooth bounded time
+profiles. Then both $\|D v(t)\|_1$ and $\|v(t)\|_\infty$ are
+$O(\log M)$ throughout. All ideal preparations and digit
+exchanges below admit any prescribed area error by summing
+errors over the finite list of area-preserving operations.
+
+\paragraph{A periodic stripe refinement by eight shears.}
+On cells of side $a$ in a grid of period $4a$ in both directions,
+write $H_i$ for a horizontal shift right by one cell on row
+$i\bmod4$, and $V_i$ for a vertical shift up by one cell on
+column $i\bmod4$. Apply, in order,
+\[
+                 H_0,H_0,H_2,H_2,V_0,V_3,H_1,H_3 .
+\]
+Starting with the first two columns blue in each period, the
+blue masks after each move are respectively
+$3336,333c,363c,3c3c,2d2d,a5a5,a555,5555$ in hexadecimal,
+with bit $4y+x$ indexing a cell. Thus it halves vertical stripe
+width $2a$ to $a$, with blue even columns and no $y$ dependence.
+
+For a smooth realization of a single shift on the line, give
+the active transverse bands displacements $a,a,a,-3a$ on
+successive repeats, the other bands displacement zero. The
+profile has period $16a$ and mean zero, and has the required
+displacement modulo $4a$. Convolve with a smooth probability
+kernel of radius $d\ll a_M$; this one absolute width is used
+at all scales and can be arbitrarily small. Denote the resulting
+profile by $f$ and its periodic primitive by $P$. Then
+$|f|\le3a$, $\|f'\|_\infty\le Ca/d$, $|P|\le Ca^2$, and
+$f$ is constant away from the $d$-neighborhood of its seams.
+
+\paragraph{Staggered column schedule.}
+Divide into $M$ fixed vertical columns of width $1/M$, numbered
+$p=0,\ldots,M-1$. Choose $W=C_0 a_0$ with $C_0$ a sufficiently
+large fixed power of two. In each column use a smooth cutoff
+$0\le\chi\le1$, one beyond distance $W$ from its boundary and
+zero near the boundary, with derivatives bounded by $C/W$ and
+$C/W^2$. In the middle half of the time allocate $2M$ equal
+ticks. Column $p$ performs its $j$th refinement at tick $p+j$,
+$1\le j\le M$, and rests at other ticks. During a tick use eight
+equal slots of length $h=1/(32M)$, in the order of the shear word.
+In an active column the scale of the word is $a=a_j$. A horizontal
+slot uses the stream function $\chi(x)P(y)$, hence velocity
+$(\chi f,-\chi'P)$. A vertical slot uses $(0,\chi(x)f(x))$.
+Multiply by a nonnegative smooth bump in the slot, of integral
+one and maximum $C/h$. These velocities are smooth, divergence
+free and preserve their columns. Every column visits every
+scale once in decreasing order. At any one slot the active
+columns have distinct scales. The speed is at most $C M a_0$.
+The total displacement in a column is bounded by
+$C\sum_j a_j\le C a_0$ even when traced backwards.
+
+Beyond distance $W+C a_0$ from a column boundary the backward
+trajectory sees the uncut periodic shears. The only additional
+area error from the $d$-smoothing there is $C d/a_M$: trace
+back to the first seam band hit in a slot. In an uncut shear
+the transverse coordinate stays fixed. Each active band union
+has area $C d/(Ma_j)$ per slot and column, summed over all
+columns, scales and the eight slots using preservation of area.
+Thus on this interior the final color agrees up to arbitrarily
+small area with the prescribed vertical stripes of width $a_M$.
+
+\paragraph{Escape during the main schedule.}
+We prove a bound $C\Delta$ on any interval of length $\Delta$
+in the middle phase, even for the event that the distance
+increases by $r/6$ from the interval start before it exceeds $r$,
+while staying at most $r$ up to that increase. The initial
+marginals are bounded by area. The proof also applies to pairs
+restricted by events at other times by dropping the restrictions
+in marginal bounds.
+
+In a slot, suppress the temporal bump and work in its parameter
+time. For a pair at distance at most $r$ in the same column,
+the difference of velocities is bounded by $C(a/W)r$ plus
+$Ca\min(1,r/d)$ if a transverse coordinate is within $r+d$ of
+a seam. This follows by splitting the difference of $\chi f$,
+and bounding the full Lipschitz constant of $\chi'P$ by
+$C(a/W+a^2/W^2)$. When a shortest chord crosses a column boundary
+use the nearest boundary to each endpoint: $\chi=0$ there and
+the two main velocities are bounded by $C(a_x+a_y)r/W$,
+where $a_x,a_y$ are the respective active scales (zero at rest).
+The correction $\chi' P$ also vanishes near the boundaries and
+obeys the same Lipschitz bound. The total contribution of all
+these modulation terms before stopping is at most
+$C r\sum_j a_j/W<r/24$ for sufficiently large $C_0$.
+Within a slot of an interval lasting at most $\Delta$, a horizontal
+stroke can change the transverse coordinate by at most
+$C\min(1,M\Delta)a^2/W$ through the correction term. A vertical
+stroke has no transverse drift. Thus a relevant seam encounter
+requires proximity already at the beginning of the interval's
+portion of that slot, enlarged by this drift. These beginning
+times are deterministic.
+
+Write $d_*=\max(r,d)$. For $\Delta\le h$ there are at most two
+intersected slots of positive duration. Scales
+$a\le c d_* /(M\Delta)$ can contribute at most $r/24$ to the
+seam part along a pair, using the amplitude bound and a small
+fixed $c$. For the remaining scales its active endpoint must
+start in a band of width $C(d_*+M\Delta a^2/W)$ about a seam.
+The area per column is at most $C(d_*+M\Delta a^2/W)/(M a)$.
+For a vertical seam the edge-count has an additional constant,
+absorbed since $a\le a_0\ll1/M$. Summing the distinct dyadic
+scales gives at most $C\Delta$ per slot, since
+$\sum_{a>c d_* /(M\Delta)} a^{-1}\le C M\Delta/d_*$
+and $\sum a/W\le C$. For $\Delta\ge h$ ignore scales
+$a\le c d_*$: their total along either column is at most
+$C\min(1,r/d)\sum_{a\le c d_*}a<r/24$, including the eight
+slots per scale. For the larger scales the same band estimate
+with drift $Ca^2/W$ sums to $C/M$ per slot. At most $C M\Delta$
+slots are involved. The union bound with the two endpoint
+marginals proves the stated escape estimate at every radius,
+including $r\ll d$.
+
+\paragraph{Mixing across the column boundaries.}
+In the last quarter use disjoint repair strips of width
+$B_0=8W$ centered on each column boundary, with dyadic endpoints.
+The first quarter of each strip lies in the verified interior
+when $C_0$ is sufficiently large. There the fine column color
+is its parity. Number the $B_0/a_M=2^k$ fine columns in each
+repair strip with $k$ binary digits from most to least significant.
+Move the two leading digits into positions $k-2,k-1$, preserving
+the order of the intervening digits and the last digit.
+This uses at most $2k$ adjacent bit exchanges. Each exchanges
+the middle two quarters of dyadic blocks by the adjacent square
+translations used in the preparation. Tile their full height
+with the matching squares, supported inside the repair strips.
+Outside these strips the interior result holds. Inside, in
+every group of eight fine columns, columns with low digits
+$000$ and $001$ come from the known quarter. They have opposite
+colors at every height off the area errors. All inflows from the
+uncontrolled portion are allowed arbitrary colors.
+
+A horizontal chord of length $l$ of any observation disk meets
+at most one outer repair-strip boundary for large $M$.
+In each resulting interval the length of either ideal color is
+at least one eighth of the interval length minus $C a_M$.
+Integrating on chords gives a fraction at least
+$1/8-Ca_M/\epsilon$ before area errors. Choose $D_0$ large
+and the sum of all area errors below $\pi\epsilon^2/64$.
+This gives the stated $1/16$ at every center. The repair layers
+each have action at most $C M B_0$, since their active rectangles
+have bounded aspect and total area at most $M B_0$.
+Giving equal slots to $O(k)=O(M)$ layers therefore gives
+instantaneous $\|D v\|_1\le C M^2 B_0\le C$, and maximum speed
+$\le CM B_0\le C$, independently of smoothing tolerance.
+
+\paragraph{All time intervals and the actual action.}
+For any pair measure with marginals at most area, smooth velocity
+$b$, and pairs at current distance at most $r$, one has
+$\int |b(x)-b(y)|\,d\mu\le C r\int |D b|$ when the integral is
+restricted to those pairs. By coarea a separating scalar level
+either has a short curve of length $P<r$ whose disk contains
+one endpoint (mass $CP^2$), or a curve of length $P\ge r$
+meeting the chord (mass $CPr$ by an arc-length cover).
+The small-disk test follows from signed crossings. Summing
+and integrating in the level proves the assertion. On any
+interval contributing to (1), stop each successful pair at
+its first hit of $r$. One of the three phases has a net
+distance gain of at least $r/6$ before stopping. For preparation
+and repair, the single-radius coarea estimate and integration
+over that phase bound the event by $C\log M$ times its duration.
+For the middle phase use the bound just proved at the deterministic
+phase start or the interval start. This proves (1).
+The main action per active column per word is at most $C/M$
+by integrating the variation of the band profiles and the
+cutoff terms. It is at least $c/M$ from a horizontal stroke in
+the uncut interior, since the total transverse variation per
+period is comparable to the period. There are $M^2$ column
+visits. The preparation and repair have total action
+$O(\log M+M^2B_0)$. Thus the full cost is of order $M$.
+\end{document}
