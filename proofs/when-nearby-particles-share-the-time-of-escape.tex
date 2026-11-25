@@ -1,0 +1,181 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=.95in,vmargin=.84in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{1.4em}
+\newcommand{\T}{\mathbb T^2}
+\newcommand{\dd}{\,d}
+\begin{document}
+\begin{center}
+{\Large\bfseries When nearby particles share the time of escape}\\[4pt]
+25 November 2026
+\end{center}
+Neon's checkpoints 30 and 34 obtain near saturation of a small-action
+escape bound and an almost binary escape probability. We prove that
+the time of expansion must then be attached to the individual
+particle. Almost all its initial neighbors share that time. We give
+the finite statement to indicate exactly where near saturation is used.
+
+\paragraph{Hypotheses.}
+Let $X_t$ be a smooth area-preserving flow from the identity on the
+unit flat torus, divided into $k\ge2$ intervals $I_j=[t_{j-1},t_j]$.
+Sample $x$ uniformly and $y$ uniformly from $B_r(x)$, with joint law
+$\pi$. Write $d_t=d(X_t x,X_t y)$ and
+$E=\{\max_{0\le t\le1}d_t\ge q\}$, where $q\le1/8$.
+Fix $L\ge2$ with $q/r>L^{2k}$. Suppose $G$ is a measurable
+set, $P>0$, and $0<\eta<1/100$, such that
+\[
+ \big||G|-P\big|\le\eta P,\qquad
+ \pi\big(E\mathbin{\triangle}\{x\in G\}\big)\le\eta P.             \tag{1}
+\]
+On each $I_j$, assume that for any joint measure at the bin start
+with both marginals bounded by area and initial distance $\le s$,
+the mass reaching distance $v$ inside the bin is at most
+$(1+\eta)P/k$ for $v/s\ge L$, $v\le q$. Only the finitely many
+thresholds in the proof are needed. For a general smooth flow the
+same result holds verbatim if the bin caps use marginals bounded by
+$(X_{t_{j-1}})_\#\dd x$ at their respective starts. Converting a
+looser cap against unweighted area can lose the near-saturation
+hypothesis.
+
+\paragraph{Conclusion.}
+For $k\eta$ sufficiently small there are disjoint sets $G_j\subset G$
+and $d=(k\eta)^{1/3}$ with
+\[
+ \left|G\setminus\bigcup_j G_j\right|\le C dP,\qquad
+             \big||G_j|-P/k\big|\le C dP .                       \tag{2}
+\]
+For each $x\in G_j$, with conditional probability at least $1-d$
+over its original neighbor $y$, all three events hold:
+\[
+ \max_{t\le t_{j-1}}d_t\le rL^{j-1},\qquad
+ \max_{t\in I_j}d_t\ge q/L^{k-j},\qquad E .                      \tag{3}
+\]
+Thus the running maximum completes all intermediate scales from
+$rL^k$ to $q/L^k$ in a single bin shared by almost every partner
+of this particle. Give points in $G_j$ the label $j$ and all other
+points label zero, writing $J(x)$ for this assignment. For every
+$M\ge1$,
+\[
+ \sup_{|h|\le Mr}|\{x:J(x+h)\ne J(x)\}|\le C(M+1)dP .             \tag{4}
+\]
+In particular the time bin is also shared by nearby anchors.
+
+\paragraph{Selecting a bin that contains nearly the entire expansion.}
+For any fixed $j$, make a ladder of $k$ increasing factors from $r$
+to $q$. All of them equal $L$ except the factor at position $j$,
+which is $(q/r)L^{1-k}$. On $E$, consider the first bin whose
+running maximum by its right endpoint is at least its ladder height.
+All preceding bins missed their own heights. The selected bin
+starts at distance at most its lower height and reaches its upper
+height inside that bin. The mass assigned to any one bin is at most
+$(1+\eta)P/k$, by the bin hypothesis and area preservation of both
+marginals up to its start. By (1), $\pi(E)\ge(1-2\eta)P$.
+Consequently the mass assigned to the particular bin $j$ is at
+least $P/k-3\eta P$.
+
+Let $F_j$ be the event in (3). It contains that assigned mass.
+Its marginal cap gives $\pi(F_j)\le(1+\eta)P/k$. The $F_j$ are
+symmetric in the endpoints and are mutually disjoint: the large
+maximum in an earlier $F_j$ exceeds the allowed past maximum in
+any later one. In particular $\pi(E\setminus\bigcup F_j)\le Ck\eta P$.
+
+\paragraph{From a pair event to a particle event.}
+Set $f_j(x)=\pi(F_j\mid x)$. On $F_j$ weight the joint law by
+$1/\max(f_j(x),f_j(y))$, taking it zero on a null denominator.
+Its first marginal density is at most one by integration in $y$,
+and symmetry gives the same for the second. The weighted measure
+still qualifies at the bin start by area preservation. Its mass
+increase over $\pi(F_j)$ is at most $4\eta P$.
+For $H_j=\{f_j>1-d\}$ this yields
+\[
+       \sum_j\pi(F_j\cap (H_j^c\times H_j^c))
+                           \le 4k\eta P/d .                        \tag{5}
+\]
+Since the $F_j$ are disjoint, so are the $H_j$ when $d<1/2$.
+Take $G_j=G\cap H_j$, and put $U=G\setminus\bigcup H_j$.
+Equation (5), (1), and the uncovered part of $E$ bound
+$\pi(U\times U)\le C k\eta P/d$. To turn this into an area
+bound without losing a factor $1/P$, first note
+$\pi(G\times G^c)\le2\eta P$ by (1) and symmetry.
+
+Partition the torus into squares of a common side comparable to
+$r/4$ and diameter below $r$. In squares less than half filled by
+$G$, each $x\in G$ in that square has probability bounded below
+of choosing $y$ outside $G$ in its own square. Such squares
+therefore contain at most $C\eta P$ of $G$. The other squares
+together have area at most $2|G|$. In a square $Q$ the mass of
+$U$ paired to itself is at least $|U\cap Q|^2/(\pi_{0} r^2)$,
+where $\pi_{0}$ denotes the circle constant. Summing on the latter
+squares and applying Cauchy--Schwarz gives
+\[
+   \pi(U\times U)\ge c\,(|U|-C\eta P)_+^2/P .
+\]
+This proves the first part of (2). On $G_j$, (3) follows from the
+definition. For the second part of (2), the discrepancy between
+$\pi(F_j)$ and $|G_j|$ is bounded by the contribution on $U$,
+the error $d|G|$ on the assigned sets (the $F_i$ are disjoint),
+and $\pi(E\cap\{x\notin G\})$. The bounds on $\pi(F_j)$ finish
+the proof.
+
+For (4), a pair with different nonzero labels cannot meet both
+required events, and each labeled endpoint fails its own event
+with conditional probability at most $d$. Pairs from a labeled
+endpoint to label zero either meet $U$, leave $G$, or are the
+reverse of one of these cases. Their mass is $O(dP)$ as well.
+Thus $\pi(J(x)\ne J(y))\le C dP$. For any $|h|\le r$ average
+the triangle inequality for the discrete metric on labels over
+the intersection $B_r(x)\cap B_r(x+h)$. Its area is at least
+a fixed multiple of $r^2$. Integration in $x$ bounds the
+translation disagreement by $C dP$. Chaining at most $\lceil M\rceil$
+translations proves (4).
+
+\paragraph{What this forces in each dense initial square.}
+Use the same grid of $r$-scale squares. Remove from each $G_j$ its
+portion in squares where it fills less than half the area. The
+\emph{sum} of all the removed masses is $O(dP)$: every removed
+label has a fixed positive chance of sampling a different label
+within its own square, and the preceding proof bounds the joint
+disagreement. In any remaining square $Q$ belonging to $j$, and for
+\emph{any} prescribed path $c(t)$, let $V$ be the set of its $G_j$
+labels staying at distance strictly below $q/(2L^{k-j})$ from $c$
+throughout $I_j$. For any $x,y\in V$ the triangle inequality
+precludes $F_j$. Since $Q\subset B_r(x)$ for $x\in Q$, the
+conditional failure bound in (3) at any $x\in V$ gives
+$|V|\le d|B_r|$. Thus even a union of $m$ such path tubes can hold
+throughout the bin at most $C m d$ of the fraction of $G_j\cap Q$.
+In particular at least $c/d$ different tubes are needed to cover
+half these trajectories. Conversely, for $x,y\in G_j\cap Q$
+there is a common neighbor $z\in B_r(x)\cap B_r(y)$ satisfying
+$F_j(x,z)$ and $F_j(y,z)$: the intersection has area at least
+$c|B_r|$, and the two failure sets remove at most $2d|B_r|$.
+Before $I_j$ the diameter of this entire set of particles is
+therefore at most $2rL^{j-1}$ at every time. The tube conclusion
+counts entire paths in the bin; it does not require the trajectories
+to be simultaneously far apart at a single time.
+
+\paragraph{Use in Neon's small-action alternative.}
+In the proposed incompressible alternative $\alpha_*>0$, take
+$P=\alpha_*a$ for total action budget $a$. The indicator estimate
+of AD.1(i) at its first scale gives (1) with a fixed multiple of its
+tolerance, because the conditional escape probability is exactly
+that scale's $p_0(x)$. Reparametrize to $k$ equal-action bins.
+The definition of the optimized escape tail for doubly
+sub-area couplings, together with Neon's claimed equality of this
+tail and the uniform-neighbor tail, supplies the bin bound for all
+sufficiently large $L$ at budget $a/k$. Request the initial
+scale ratio $q/r$ arbitrarily large after choosing $L$.
+Along a diagonal sequence one can take $k\to\infty$, $k d\to0$
+and $k\log L/\log(q/r)\to0$. On the participating labels the
+bin masses then approach uniformity in normalized action time,
+and a fraction tending to one of the logarithmic range is crossed
+in that bin. No compactness claim about the time marks themselves
+is needed.
+
+The implication from (1) and the bin cap to (2)--(4) is independent
+of those upstream tail-identification claims. It constrains a
+hypothetical near-extremal escape sequence. It leaves open whether
+an actual velocity can produce these spatially coherent, short
+bursts with sublogarithmic action in the original mixing problem.
+\end{document}
