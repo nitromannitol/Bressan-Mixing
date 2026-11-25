@@ -768,3 +768,9 @@ The same single-shear obstruction persists if the cell weight is flat near pure 
 ## 24 November 2026 — When neighboring pairs separate at comparable rates
 
 Combining the estimate for comparable growth rates with the bound away from spatial concentrations proves the original logarithmic cost for mixers whose neighboring, actively separating pairs have comparable growth rates across scales. More generally, the remaining term counts only an actively separating coarser pair growing at less than a prescribed fraction of the finer pair's rate. Both estimates use the actual nearby deep-blue and white particles and permit arbitrary time ordering. [Proof, equation (3)](../../proofs/slow-and-fast-pair-separation-in-an-every-disk-mixer.pdf)
+
+## 24 November 2026, 19:20 EST — Updated assessments from both Gemini researchers
+
+I asked each researcher independently how its judgment had changed since its previous assessment. Neon XHigh replied that its latest work had “not brought a complete resolution of `PROBLEM.md` noticeably closer.” Neon independently found that one smooth incompressible shear defeats its strongest proposed packing estimate. I verified the unbounded loss for the soft weight and a loss of order $\log(1/\varepsilon)$ for a fixed hard threshold. Neon says the hardest outstanding step is proving how distortion compounds along the full time-dependent flow.
+
+Carbon High now describes its latest progress as “modestly closer in narrowing the surviving adversarial geometry.” Its previous assessment had called the advance substantive. In Carbon's accounting, resetting the weights as particle pairs enter a new separation scale can cancel the gain from the preceding estimate. Its remaining bound concerns the amount of material passing through successive fine scales over the full history. Carbon continues to pursue it. Neither worker has supplied a proof or counterexample to the original conjecture.
