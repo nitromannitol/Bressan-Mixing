@@ -1,0 +1,230 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=.93in,vmargin=.78in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\dd}{\,d}
+\newcommand{\T}{\mathbb T^2}
+\setlength{\emergencystretch}{1.4em}
+\hypersetup{pdftitle={Balanced subdisks and simultaneous concentration loss}}
+\begin{document}
+\begin{center}
+{\Large\bfseries Balanced subdisks and simultaneous concentration loss}\\[3pt]
+Bressan Mixing Project, 25 November 2026
+\end{center}
+Carbon's Section 57.1 uses disjoint terminal disks to follow
+concentration at many scales. Section 45.2 gives two separated
+populations of size proportional to $\kappa$ in disks of radius
+$\epsilon$. For small $\kappa$ this alone does not imply growth of
+the diameter enclosing $125/128$ of the disk. Here we obtain
+universally large populations in every selected disk, using the
+original hypotheses. Their radii may differ, but the subsequent
+concentration losses occur on the same list of physical scales.
+
+\paragraph{Packing for every mixing fraction.}
+Write $F=X_1$, $A=\iint|Db|$, and $Y_t=X_{1-t}\circ F^{-1}$
+for the backward flow of $v(t,x)=-b(1-t,x)$. Put
+$S(a)=\int_0^1|Dv(t,Y_ta)|\dd t$, so
+$\int S\le\lambda^{-2}A$. There exist finitely many disjoint terminal
+disks $D_i$ of radii at most $\epsilon$, with total area
+$m=\sum_i m_i\ge c\kappa$, $m_i=|D_i|$. Each is exactly half blue
+and half white. In each color at least $7m_i/16$ of the disk
+consists of labels simultaneously satisfying
+\[
+ \operatorname{dist}(F^{-1}a,\partial E_0)\ge d=c_1\lambda\kappa,
+ \qquad S(a)\le C_1 A/(\lambda^2\kappa).                         \tag{1}
+\]
+All numerical constants can be chosen independent of the mixing
+fraction and the Jacobian bound.
+
+Indeed take a maximal disjoint family of radius-$\epsilon$ disks.
+Their doubled disks cover the torus, so their combined area is
+at least $1/4$ for small $\epsilon$. In each disk $D$ mark its
+minority color, of area at least $\kappa|D|$. For each interior
+density point $z$ of that minority consider the nested disks
+$z+t(D-z)$ for $0<t\le1$ in a lift. The majority fraction tends
+to zero as $t\downarrow0$, since the homothetic disk is contained
+in $B(z,2t\epsilon)$ and has one quarter its area. At $t=1$ the
+fraction is at least $1/2$ and along the path it is continuous.
+An exactly balanced candidate disk containing $z$ follows. A
+disjoint selection whose fivefold enlargements cover these density
+points has total area at least $\kappa/100$. A finite subcollection
+retains at least $\kappa/200$.
+
+The terminal area originating within distance $d$ of the two
+color boundaries is at most $4d/\lambda$. The area over the strain
+threshold in (1) is at most $\kappa/C_1$ by Markov (use the
+zero-strain set if $A=0$). Choose $c_1$ small and $C_1$ large so
+the combined exceptional area is at most $\kappa/12800$.
+Discard disks with more than $m_i/16$ exceptional area. By disjointness
+the area discarded is at most $\kappa/800$. Each remaining color
+has at least $7m_i/16$ good labels. Their two inverse images are
+at distance at least $2d$ from one another, on the unit torus.
+
+\paragraph{A common scale test for arbitrary smooth velocities.}
+Write $\mu_i(t)=(Y_t)_\#({\bf1}_{D_i}\,da)$. For any $r>0$ set
+\[
+ D(z)^2=\pi^{-2}\sum_{j=1}^2\sin^2(\pi z_j),\quad
+ K_r(z)=(1+D(z)^2/r^2)^{-1},\qquad
+ Q_i(t,r)=\max_c\int K_r(x-c)\dd\mu_i(t,x).
+\]
+Here $2d_{\T}(z,0)/\pi\le D(z)\le d_{\T}(z,0)$.
+Take the common dyadic scales $r_j=4\epsilon\,2^j$ up to $d/8$;
+write $N$ for their number. At time zero the center of $D_i$ gives
+$Q_i(0,r_j)\ge16m_i/17$. At time one every center has distance
+at least $d$ to all points of at least one of the two separated
+populations. For that population $K_{r_j}\le 1/16$ by the chosen
+scale cutoff, so $Q_i(1,r_j)\le m_i-(15/16)(7/16)m_i$.
+Consequently
+\[
+              \sum_{i,j}(Q_i(0,r_j)-Q_i(1,r_j))\ge mN/4 .          \tag{2}
+\]
+In particular the number of guaranteed scales is of order
+$\log(d/\epsilon)$ regardless of the smallest selected disk.
+One can also track the smallest ball containing more than
+$125m_i/128$ of the labels: it starts with diameter at most
+$2\epsilon$ and ends with diameter at least $2d$. Removing up
+to $m_i/128$ arbitrary labels still leaves sufficient initial mass
+for that clock and leaves both separated terminal populations.
+
+For any measurable maximizing centers $c_{ij}(t)$, put
+$w_{ij}(t,x)=d_{\T}(x,c_{ij})|\nabla K_{r_j}(x-c_{ij})|$.
+At each time the scale sum of their integrated weights satisfies
+\[
+                    \sum_{i,j}\int w_{ij}\dd\mu_i\le C m.         \tag{3}
+\]
+Indeed $d_{\T}(z,0)|\nabla K_r(z)|\le C(K_{2r}(z)-K_r(z))$,
+by differentiating the formula for $K_r$ and comparing $D$ to
+distance. At the center maximizing $Q_i(t,r)$, the integral of
+this difference is at most $Q_i(t,2r)-Q_i(t,r)$. The dyadic sum
+telescopes although the centers at successive radii may differ.
+
+At a maximizing center $\int\nabla K_r(x-c)\dd\mu_i=0$.
+The maximum is Lipschitz in time for the fixed smooth flow; at
+a differentiability time its derivative equals the partial time
+derivative evaluated at any maximizer, by one-sided comparison.
+Measurable choices exist by compactness and continuity.
+Thus (2) is the time integral of the signed terms
+$-\int\nabla K_{r_j}(x-c_{ij})\cdot(v(t,x)-v(t,c_{ij}))\dd\mu_i$.
+In particular it gives the unconditional inequality
+\[
+ \frac{mN}{4}\le\int_0^1\sum_{i,j}\int
+      w_{ij}(t,x)\frac{|v(t,x)-v(t,c_{ij})|}{d_{\T}(x,c_{ij})}
+                                      \dd\mu_i(t,x)\dd t .        \tag{4}
+\]
+At coincidence set the integrand to zero. For a nonempty scale
+list, (3) also shows that the part with quotient below $cN$
+contributes at most $mN/8$ for sufficiently small universal $c$.
+The weights have bounded total mass, but their spatial distribution
+and the optimizing center velocities may still concentrate where the
+velocity differences are large. No estimate of (4) by $C A$ follows
+from (3).
+
+\paragraph{A signed formula using only real low-strain particles.}
+In each disk keep exactly $7m_i/16$ labels from each of its two
+good populations. For the rest of this paragraph use $\mu_i$ for
+the transported measure of this subset and $b_i=7m_i/8$ for its
+mass. Define $Q_i$ by the same formula. The endpoint inequalities
+hold with $m_i$ replaced by $b_i$ since each terminal population
+is now exactly half. For $q=Q_i/b_i$ use a smooth nondecreasing
+cutoff $g(q)$, zero below $2/3$, one above $9/10$, with bounded
+derivative. Thus $\sum_{i,j}b_i[g(q(0))-g(q(1))]=N\sum_i b_i$.
+Every pair used below consists of labels satisfying (1).
+
+Fix $i,j,t$, a maximizing center $c$ and $r=r_j$. Abbreviate
+$K_x=K_r(x-c)$, $U_x=\tfrac12\nabla D^2(x-c)$,
+$M_r=\int K_x^2\dd\mu_i(x)$. Stationarity gives
+$\int K_x^2 U_x\dd\mu_i(x)=0$. Differentiating as above and
+symmetrizing gives the exact identity
+\[
+ -\dot Q_i=\frac1{r^2 M_r}\iint K_x^2 K_y^2
+    (U_x-U_y)\cdot(v(t,x)-v(t,y))\dd\mu_i(x)\dd\mu_i(y).
+\]
+In terms with $g'\ne0$, Cauchy--Schwarz gives $M_r\ge(4/9)b_i$.
+Write $d_{xy}=d_{\T}(x,y)$ and $\delta_{xy}$ for a shortest lift
+of $x-y$, and let $\pi_i=\mu_i\otimes\mu_i/b_i$.
+With the nonnegative weights
+\[
+ W_i(t,x,y)=\sum_j g'(Q_i/b_i)\frac{b_i}{M_{r_j}}K_x^2 K_y^2
+                                      \frac{d_{xy}^2}{r_j^2}
+\]
+(the kernels use the corresponding maximizing center), it follows that
+\[
+ \left|N\sum_i b_i-\int_0^1\sum_i\iint W_i
+ \frac{\delta_{xy}\cdot(v(t,x)-v(t,y))}{d_{xy}^2}
+                            \dd\pi_i\dd t\right|\le C_\lambda A.     \tag{5}
+\]
+Every term in $W_i$ is at most
+$C\min((d_{xy}/r_j)^2,(r_j/d_{xy})^2)$, hence $W_i\le C$
+pointwise, independent of all chosen disks and centers. Indeed one
+of the points has center distance at least $d_{xy}/2$. The terms
+therefore select scales comparable to the true pair gap with a
+summable tail in both directions.
+
+For the error in (5) set $l=\max(d_{\T}(x,c),d_{\T}(y,c))$.
+Since $DU=\mathrm{diag}(\cos(2\pi(x-c)_j))$, the difference
+$U_x-U_y-\delta_{xy}$ has size at most $C d_{xy} l^2$.
+For small $l$ integrate $DU-\mathrm{Id}$ along the common local
+lift; for larger $l$ use the uniform Lipschitz estimate and
+$|\delta_{xy}|=d_{xy}$. The coefficient in the error multiplying
+$|v(t,x)-v(t,y)|$ is thus at most
+$C d_{xy}(l/r_j)^2/(1+(l/r_j)^2)^2$. For $r_j<d_{xy}$ this is at
+most $C r_j^2/d_{xy}$ since $l\ge d_{xy}/2$. The other terms are
+each at most $C d_{xy}$ and there are at most
+$C(1+|\log d_{xy}|)$ of them. Their sum is uniformly bounded
+even though $l$ can vary with the maximizing centers. The two
+marginals of $\sum_i\pi_i$ are each bounded by $\lambda^{-2}$ times
+area, by disjointness on starting labels. Subtract the spatial mean
+of $v$ and apply Poincar\'e and the marginal bounds. This proves
+(5); the diagonal is null. An estimate of its signed integral by
+$C_{\kappa,\lambda} A$ would prove the full conjecture. Boundedness
+of the weights alone leaves this estimate open.
+
+\paragraph{Why a single common disk radius can fail.}
+Here is an incompressible test with fixed
+$\kappa=1/2048$ and any fixed deep-band boundary clearance
+$0<d_0<1/8$. As $M\to\infty$ take $\epsilon=M^{-3}$ (small enough
+that $2\epsilon<d_0$). Divide the $x$-circle into $M$ equal slabs.
+In slab $j$ use a periodic vertical displacement profile of period
+$l_j=l_1 4^{-(j-1)}$, $1\le j\le M$, where $l_1$ divides $1/M$
+and $l_1\le\kappa\epsilon/100$. Within each period take a pulse
+of duty $p=1/512$, centered in the period, smoothed by a compact
+kernel of relative width at most $p/(100M^2)$.
+The displacement equals $1/2$ on the inner plateau and zero outside
+the smoothed pulse. These profiles glue smoothly at slab edges.
+The velocity is the displacement profile times a nonnegative smooth
+time factor of integral one, directed vertically. All its maps
+preserve area and particles keep their $x$ coordinate.
+
+In any horizontal chord of an $\epsilon$-disk, in each slab the
+length on either plateau differs from the plateau fraction times
+the chord portion by at most $2l_1$. At most two slabs occur.
+At any height outside the null boundary lines the two plateaus
+produce opposite colors. Integrating over the disk heights gives
+both color fractions at least $p-2p/(100M^2)-8l_1/(\pi\epsilon)>
+\kappa$. Thus every terminal disk is mixed.
+
+For any single $0<r\le\epsilon$ take disjoint $r$-disks with
+at least $1/4$ of each deep original color in their inverse
+images, measured as a fraction of terminal disk area.
+The total area of all such disks is $O(M^{-1}+M\epsilon)$
+uniformly in $r$. Disks touching slab boundaries lie in strips of
+combined area $O(Mr)$. In a remaining disk the unmoved plateau
+cannot contain both deep original colors, since $2r<2d_0$.
+If $r\ge 100l_j$, the chord estimate bounds the moved
+fraction by $p+2p/(100M^2)+4l_j/(\pi r)<1/4$.
+For $r<100l_j$ a qualifying disk must touch a transition: on a
+single plateau its whole inverse is just a translated disk. It
+therefore lies within $2r$ plus the transition width of a pulse
+edge. In slab $j$ the total admissible area is at most
+$C M^{-1}\min(1,r/l_j+p/M^2)$. Summing for $l_j>r/100$ costs
+$O(1/M)$, since the geometric sum of $r/l_j$ in this range is
+bounded independently of $M$. This proves the assertion.
+
+Even at radius $\epsilon$ the moved fraction is below $3/128$ in
+every disk by the same two-slab chord count. More than $125/128$
+of each disk stays fixed at all times. The cost of this fine shear
+can be large. The example tests what the terminal hypotheses alone
+guarantee about common-radius extraction; it does not exhibit a
+sublogarithmic-cost flow.
+\end{document}

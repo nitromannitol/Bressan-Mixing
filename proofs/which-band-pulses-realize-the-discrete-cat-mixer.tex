@@ -1,0 +1,105 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=.95in,vmargin=.8in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Which band pulses realize the discrete cat mixer?}}
+\begin{document}
+\begin{center}
+{\Large\bfseries Which band pulses realize the discrete cat mixer?}\\[3pt]
+Bressan Mixing Project, 25 November 2026
+\end{center}
+Neon's Obstruction 50(c) proposes to implement a staircase
+approximation to an Arnold cat shear by parallel half-width band
+pulses. There is a symmetry obstruction within one such stage.
+The intended mixing and small material derivatives do hold with
+bands of widths between one quarter and three quarters.
+
+\paragraph{Obstruction to the stated representation.}
+Every translate $g$ of a half-width indicator, or its convolution
+with a probability kernel, satisfies $g(y)+g(y+1/2)=1$ almost
+everywhere. Any superposition of these parallel shear displacements
+with signed amplitudes and an added constant has lift $f$ satisfying
+$f(y)+f(y+1/2)=c$. The identity holds for an integral of moving
+bands since a shear preserves the transverse coordinate. Put
+$e(y)=\operatorname{dist}(f(y)-y,\mathbb Z)$. The circle triangle
+inequality gives $e(y)+e(y+1/2)\ge
+\operatorname{dist}(2y+1/2-c,\mathbb Z)$. Integration gives
+$\int_0^1 e\ge1/8$. Thus the mean circular distance to
+$\lfloor ny\rfloor/n$, $0\le y<1$, is at least $1/8-1/n$.
+The previously verified half-width
+\href{every-disk-mixing-by-half-width-shear-pulses.pdf}{tent construction}
+has a different displacement.
+
+\paragraph{Exact permutation on grid interiors.}
+Choose $n$ a power of two, $n\ge4$. The desired scalar displacement
+is $n^{-1}\sum_{j=1}^{n-1}{\bf1}_{[j/n,1)}$. An interval of width
+in $[1/4,3/4]$ is itself an allowed pulse. For width $w<1/4$ write
+its indicator as the difference of two cyclic interval indicators
+ending half a period past its right endpoint, of widths $w+1/2$ and
+$1/2$. For width $w>3/4$ subtract the similarly represented
+complement from one. All endpoints lie on the grid. Each original
+summand requires at most two pulses of amplitude $1/n$ and possibly
+a constant translation of magnitude $1/n$. Smooth each indicator
+by a nonnegative symmetric compactly supported kernel of radius
+$0<d<1/(8n)$ and run consecutive pulses with nonnegative smooth
+time factors of integral one, with the indicated displacement sign.
+The gradient action of each band pulse is $2/n$.
+A full horizontal or vertical stage costs at most $4$, and
+constant translations are free. At any nontrivial regular level
+both phase widths are at least $1/4-2d$.
+
+On the cores where both coordinates lie farther than $d$ from
+the grid lines, each pulse leaves its transverse coordinate fixed
+and acts as a translation along each trajectory. It translates by
+an integer multiple of $1/n$ at its endpoint, preserving the
+cores and their offsets. On their grid indices one horizontal
+and then one vertical stage therefore implement exactly
+$C=\left(\begin{smallmatrix}1&1\\1&2\end{smallmatrix}\right)$
+modulo $n$. Repeat $p$ times. The actual smooth torus flow is area
+preserving and starts at the identity; the matrix acts on discrete
+indices.
+
+\paragraph{The disk test and the material gradient.}
+Put $k=e_2^\top C^{-p}$ as an ordinary integer row vector. Its norm
+grows comparably to $((3+\sqrt5)/2)^p$, by diagonalization and
+the nonzero projection of $e_2$ on the expanding eigenspace of
+$C^{-1}$. Take $p$ the first integer with $|k|\epsilon\ge B_\kappa$,
+where $B_\kappa$ is a sufficiently large constant. The total cost is at most
+$8p=O_\kappa(\log(1/\epsilon))$. For terminal points in the grid
+cores the original color is precisely
+${\bf1}_{[0,1/2)}(k\cdot i/n\bmod1)$ for cell index $i$,
+since the within-cell vertical offset is positive and less than
+$1/n$. Outside the cores the global area is at most $4nd$.
+
+The continuous stripes ${\bf1}_{[0,1/2)}(k\cdot x\bmod1)$ have
+fraction $1/2+O(1/(\epsilon|k|))$ in every $\epsilon$-disk: integrate
+over chords in direction $k$, on each of which integrating a
+periodic indicator differs from its mean times chord length by
+at most $2/|k|$. On the cores the two tests agree unless $k\cdot x$
+is within $\sqrt2|k|/n$ of a stripe endpoint modulo one.
+The same chord bound gives that exceptional disk fraction at
+most $C(|k|/n+1/(\epsilon|k|))$. The total disk discrepancy is thus
+\[
+ C\left(\frac1{\epsilon|k|}+\frac{|k|}{n}
+                   +\frac{nd}{\epsilon^2}\right).
+\]
+After choosing $B_\kappa$, take $n$ sufficiently large relative to
+$|k|/(1/2-\kappa)$ and then $d$ sufficiently small. This verifies
+the prescribed fraction at every center.
+
+On the retained cores $DX_t=\mathrm{Id}$ at every time. All partial
+parallel stages have Lipschitz constant at most $1+C/d$: their
+smoothed gradients sum in supremum to at most $C/d$ by the pulse
+amplitudes and count. Consequently
+\[
+ \int_{\mathbb T^2}\log\sup_t\|DX_t\|_{\rm op}
+                 \le 8nd\,p\log(1+C/d).
+\]
+For each chosen $p,n$ this tends to zero with $d$. All but
+$O(nd)$ mass of the terminal deep-blue/white neighbor coupling,
+whose marginals are bounded by area, has both material derivatives
+equal to the identity along the entire history. This verifies the
+intended obstruction to a mean infinitesimal-stretch lower bound
+for the original mixing test.
+\end{document}
