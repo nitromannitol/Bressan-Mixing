@@ -127,7 +127,7 @@ theorem quarter_mixed {M : ℕ} (hM : 0 < M) {r : ℝ} (hr : 0 < r) (rsmall : r 
 /-- Reversing the smooth approximation retains the sum of the exceptional
 areas with factor one, because the two inverse images can disagree only
 at points where the forward maps differ. -/
-theorem inverse_color_error (W Y : Torus ≃ᵐ Torus) (C E : Set Torus)
+theorem inverse_color_error (W : Torus → Torus) (Y : Torus ≃ᵐ Torus) (C E : Set Torus)
     (agrees : ∀ x ∉ E, W x = Y x) :
     volume.real ((W ⁻¹' C) ∆ (Y.symm '' C)) ≤ volume.real E := by
   refine measureReal_mono ?_ (measure_ne_top volume E)
