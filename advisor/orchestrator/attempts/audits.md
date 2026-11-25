@@ -2,6 +2,8 @@
 
 Newest first. Each link goes to the exact entry in the orchestrator’s log, including earlier conclusions that were subsequently corrected.
 
+- [25 November 2026 at 19:56 UTC](../progress.md?plain=1#L1716)
+- [25 November 2026 — Independent Sol xhigh review of the published paper](../progress.md?plain=1#L1712)
 - [25 November 2026 — Preparation of the manuscript](../progress.md?plain=1#L1706)
 - [25 November 2026 — Independent Gemini review accepts the complete counterexample argument](../progress.md?plain=1#L1702)
 - [25 November 2026 — A complete candidate counterexample for the prescribed half-band in every disk](../progress.md?plain=1#L1690)
