@@ -1,0 +1,56 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\title{What a local circular interface cost controls}
+\author{Bressan mixing project, audit of Carbon High, Section 71.2}
+\date{25 November 2026}
+\begin{document}\maketitle
+In the planar chart of Section 71.2 put $Q=[-2,2]^2$ and
+$Q'=[-1,1]^2$. The charged quantity is
+$\sum_j \Delta_j\mathcal H^1(\partial D_j\cap Q)$ with arbitrary
+disk centers and $R_j\ge r_0$. The stated assertion that every such
+interface meeting $Q$ contributes length at least $\min(2,2\pi r_0)$
+fails even when all radii equal one. Center a unit disk at
+$(3-h,0)$ with $0<h<1$. The intersection with $Q$ is an arc of
+length $2\arccos(1-h)$, which tends to zero. Repeating the step
+keeps the local cost bounded for increasingly large total jump
+amplitude by taking $h$ sufficiently small.
+
+A buffer gives a sharp qualification. If $\partial D$ meets a compact
+inner set at distance $b>0$ from the boundary of $Q$, its length in
+$Q$ is at least $\min(2b,2\pi R)$. Indeed take a point on the circle
+in the inner set. If the circle exits, the two arcs from that
+point to its first exits each have length at least $b$; otherwise the
+whole circumference is present. This controls the sum of jump
+amplitudes for interfaces actually meeting $Q'$.
+
+Containment of particle positions needs separate justification.
+A disk can contain all of $Q$ and rotate its interior without
+charging any interface length there. More generally, consider any
+finite sequence $S$ of circular faults with compactly supported disks
+in the plane and consider its effect on initial points in $Q'$.
+In the model allowing arbitrary centers and radii bounded only from
+below, the following game acts on those points exactly as $S$, with
+zero interface cost in $Q$. Take a half-turn $P$ about $(L,0)$ on a
+disk of radius $4L$, with $L$ much larger than all original positions,
+radii and supports of $S$. Apply $P$, execute the reflected disks of
+$PSP^{-1}$ in the image region near $(2L,0)$, then apply $P^{-1}$.
+Here the conjugation of the disk motions uses the global half-turn;
+the implementing disk agrees with it on all visited positions.
+Their reflected interfaces miss $Q$, and the boundary of the
+implementing disk misses $Q$ as well. The net action on $Q'$ is $S$.
+One may split each rotation into arbitrarily small angular steps with
+the same interface. An analogous example for smooth local gradient
+cost uses a translation that is constant on all visited positions,
+a far-away field, and the inverse translation.
+
+This observation concerns the displayed local cost in a fixed chart
+when intermediate positions may leave it. It does not apply when the
+budget follows the particles or when full physical action is charged.
+If an argument keeps both particles in $Q'$ throughout the comparison,
+a circle boundary missing $Q'$ acts isometrically on both at that
+instant. The buffered bound then controls the interfaces which can
+change their separation directly. A proof invoking a moving chart or
+discarding common rotations must verify containment or track the
+transformed charging region over the entire sequence.
+\end{document}
