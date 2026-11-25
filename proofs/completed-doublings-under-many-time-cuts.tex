@@ -170,6 +170,66 @@ $\sum_j(1-e^{-M b_j})\ge1-e^{-M b_*}$ by subadditivity.
 So their count is at most $C_{B,p}$ times the charges (3)
 summed over at most two families per bin. This proves (1).
 
+\paragraph{Different clocks in different moving disks.}
+Let a tube have outer disk $B(C(t),L/2)$ with $L$ sufficiently
+small for an embedded lift. Use its disk mean as center speed
+or the \href{averaging-moving-disk-budgets-under-compression.pdf}
+{smoothed momentum divided by smoothed density}. Both give
+$\|b-C'\|_{L^2(B(C,L/2))}\le C_B\int_{B(C,L/2)}g$.
+Consider any of the extended windows with $r\le L/1024$ whose
+two endpoints stay in $B(C,L/8)$ for their whole duration in
+the tube. They must lie within the tube's time interval.
+For a partition of the tube interval into $n$ blocks, the integrated
+number $S$ of these windows split by a cut satisfies
+\[
+   S\le C_{B,p}\left[(1+T) E+(n L^2+E)T^{-p}\right],
+   \qquad E=\int\!\int_{B(C,L/2)}g .                         \tag{5}
+\]
+A window retained in a block still satisfies the initial gap
+test at its left edge. The proof needs no extension of the
+original bounded-compression flow across the tube boundary.
+
+Indeed pass to coordinates $(x-C(t))/L$ and divide pair mass
+by $L^2$. Cut the relative velocity off smoothly outside
+$B(0,1/2)$ keeping it on $B(0,1/4)$. Extend periodically to an
+auxiliary unit torus. Its gradient action is at most $C_B E/L^2$:
+the term differentiating the fixed cutoff is controlled by the
+displayed relative velocity estimate and a change of variables.
+Use fixed kernels supported within $1/64$ and $1/32$ for $k$ and
+$\tilde k$ in this chart, with the same cubic profiles and
+plateaus containing $2r/L$. The preceding spatial estimates
+hold with fixed adjusted constants. The selected families in
+each direction start at a bin edge in $B(0,1/8)$ and are only
+removed. Their normalized active mass and marginal densities
+there are bounded by $C_B$ even when other labels of the
+original measure started far outside this tube. All source
+points, kernel evaluations and nonzero test values in the
+transport calculation are within $B(0,1/4)$.
+Test against the genuine reference density in the moving frame,
+which satisfies the continuity equation with relative velocity
+and stays between fixed positive bounds there. It may be
+multiplied by a cutoff equal to one on $B(0,3/16)$; the
+additional derivative term vanishes on the support of the
+tested positive part. In the coarea and spatial advection bounds
+use the periodic cut-off velocity. Where the kernels sample its
+gradient it equals the true relative velocity gradient. Thus
+(2)--(3) and the split-window argument work in the chart.
+Multiplying the count by $L^2$ gives (5).
+
+In particular if every block except possibly the last expends
+at least $a L^2$, then $S\le C_{B,a}E$ with no extra charge for
+the last block. For $n=1$ the count is zero. Otherwise
+$nL^2\le 2E/a$, and (5) with fixed $p,T$ gives the claim.
+For a collection of tubes this pays for time straddling in
+proportion to the sum of their actual gradient budgets.
+With the continuum of centers in the cited moving-disk
+estimate at a common $L$, (1) there gives
+$L^{-2}\int S(c)\dd c\le C_{B,a} A$, even with separate cuts
+for each center. When $L$ varies, the sum of the tube budgets
+requires its own multiscale overlap bound. Windows leaving
+the selected tube during the extension to the earlier half
+radius also require a spatial exit estimate.
+
 \paragraph{A time-duration estimate.}
 Let $\omega$ be any nonatomic probability clock on $[0,1]$.
 For every $\gamma>0$ the extended windows $I_r$ just constructed
