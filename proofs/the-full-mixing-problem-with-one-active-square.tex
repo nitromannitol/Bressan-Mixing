@@ -1,0 +1,159 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\T}{\mathbb T^2}
+\title{The full mixing problem with one active square at a time}
+\author{Bressan mixing project, audit of Carbon High's Section 68}
+\date{25 November 2026}
+\begin{document}\maketitle
+Consider the original horizontal half-band on the unit flat torus. Fix the
+terminal disk fraction $0<\kappa<1/2$ and the all-time Jacobian bounds
+$[\lambda,\lambda^{-1}]$. Write $A=\int_0^1\int_{\T}|D b|$.
+
+\begin{theorem}
+If a smooth flow mixes every disk of radius $\eps<1/4$ with these
+parameters, then for every dyadic integer $k\ge8$ there is a smooth
+flow starting from the same half-band with the following properties:
+\begin{itemize}
+\item At each time a single square of side at most $2/k$ contains the
+entire velocity support. Each pulse is a smooth time change of an
+autonomous field.
+\item The total action is at most $C(k+A)$. Every disk of radius
+$\eps/k$ contains a fraction at least $\kappa/2$ of each color.
+\item If $\lambda=1$, the flow is exactly incompressible. In general
+one may prescribe any fixed weaker compression parameter
+$0<\lambda'<\lambda$.
+\end{itemize}
+The constant in the action is numerical. After its preparation, the
+motion uses only the $k^2$ sites of a fixed square lattice and has
+action at most $CA+1$. During this part the squares may overlap and
+be revisited. For an incompressible input every pulse is Hamiltonian
+with compact support in its square.
+\end{theorem}
+
+\paragraph{Preparation from the prescribed colors.}
+On the $2k$ by $2k$ square grid, permute the horizontal rows from $k$
+blue followed by $k$ white to alternating blue and white. At most
+$4k^2$ adjacent whole-row swaps suffice. For each swap, execute one
+half-turn in each two-square vertical rectangle, one rectangle at
+a time. Each costs $O(k^{-2})$ and realizes the desired exchange off
+arbitrarily small area. Indeed the smooth compactly supported
+rectangle half-turn from \emph{Preparing a set of finite perimeter}
+has action bounded by a constant times the square of the longer side
+uniformly in the exceptional area. Its generating Hamiltonian is
+autonomous. The $2k$ rectangles per swap give total cost $O(k)$.
+Area preservation allows the errors of the finitely many half-turns
+to be summed. The resulting coloring agrees with
+$\{x:kx\bmod1\in E_0\}$ off any prescribed positive area. Here and
+below $kx$ denotes multiplication of both torus coordinates by $k$.
+
+\paragraph{A small periodic copy of the original motion.}
+Pass to the frame moving with the instantaneous spatial mean velocity:
+if $p'=\int b(t,x)dx$ and $p(0)=0$, use
+$v(t,x)=b(t,x+p(t))-p'(t)$. It is mean zero. The terminal color is
+translated and has the same every-disk fractions.
+The field $u(t,x)=k^{-1}v(t,kx)$ has action $A$. Multiplication
+by $k$ intertwines its flow with the flow of $v$. Its determinants
+obey the original bounds and it mixes the ideal alternating horizontal
+stripes in every disk of radius $\eps/k$, by the local similarity on
+each such disk. Poincar\'e gives
+\[
+       \iint |u|\le CA/k .
+\]
+In the incompressible case $v=\nabla^\perp H$ for the periodic
+mean-zero stream function $H$, and $u=\nabla^\perp H_k$ with
+$H_k=k^{-2}H(t,kx)$. Two applications of Poincar\'e give
+$\iint |H_k|\le CA/k^2$. In particular the cost of cutting off
+the small copy can be bounded independently of $k$.
+
+\paragraph{Localization and compression during individual pulses.}
+Choose a nonnegative smooth partition of unity $\chi_i$ centered
+at the $k^2$ lattice sites, compactly supported in their open squares
+of side $2/k$, by scaling translates of a fixed tensor-product bump
+partition. Its overlap is bounded, $|D\chi_i|\le Ck$ and
+$|D^2\chi_i|\le Ck^2$. In the compressible case use $u_i=\chi_i u$.
+In the incompressible case take $u_i=\nabla^\perp(\chi_i H_k)$.
+In both cases $\sum_i u_i=u$, and the product rule proves
+\[
+                     \sum_i \iint |D u_i|\le C A .
+\]
+For incompressible fields this uses all three bounds on $D u,u,H_k$.
+Each constituent then has zero divergence.
+
+For fixed input and fixed $k$, take a sufficiently fine uniform
+time partition of step $\Delta$. On each step, in a fixed order,
+execute the time-$\Delta$ autonomous flow of each $u_i(t_j,\cdot)$
+in its own time slot, compressing time by a nonnegative smooth
+bump flat at both endpoints whose integral is $\Delta$. The total
+action is a Riemann sum for the last displayed sum. The partial
+products converge uniformly in time in $C^1$ to the original
+small-copy flow. Indeed a full step is
+$\mathrm{id}+\Delta\sum_i u_i(t_j,\cdot)+O(\Delta^2)$ in $C^1$,
+also the expansion of the exact step. The derivatives through order
+two of each exact step and the bounded higher derivatives of these
+fixed smooth fields give accumulated $C^1$ error $O(\Delta)$ by the
+chain rule and discrete Gr\"onwall. Within any one step both paths
+are $O(\Delta)$ in $C^1$ from its starting map. The error constants
+can depend on the actual input and $k$. The estimate on integrated
+action is independent of these approximation constants. Consequently
+the all-time Jacobian bounds for any $\lambda'<\lambda$ hold for
+fine enough steps. In the incompressible case they hold with equality
+throughout. Concatenating with the area-preserving preparation leaves
+these bounds valid. Time changes may be flat at every join.
+
+The terminal color of the split flow from the ideal stripes converges
+in area to the ideal mixed color. Indeed the terminal diffeomorphisms
+and their inverses converge uniformly and the smooth boundary of the
+ideal terminal color has zero area. The preparation error increases
+by at most $1/\lambda'$ under the final map (use $1$ in the
+incompressible case). Choose both area errors with sum less than
+$(\kappa/2)\pi(\eps/k)^2$. Every terminal disk then passes the stated
+test, including disks meeting the square boundaries.
+
+\paragraph{The scale of the restriction.}
+Put $N=\log(1/\eps)$. A counterexample sequence $A=o(N)$ for any
+fixed input parameters would therefore give counterexamples with
+one active square, for \emph{any} dyadic choices $k\to\infty$ with
+$k=o(N)$. The new mixing depths are $N+\log k\sim N$ and the new
+parameters are fixed. In particular take $k$ of order
+$\sqrt{(1+A)N}$. The full action is $O(k)$ and its post-preparation
+part is $o(k)$. Any logarithmic lower bound for this restricted
+family, for all fixed parameters, would prove the entire conjecture.
+The conversion also applies separately to its incompressible case.
+
+There is an unconditional converse constraint on the size of the
+active square. If a mixer is supported at each time in a square of
+side $r(t)\le 1/4$, then
+\[
+                 \int_0^1 r(t)\,\|Db_t\|_1\,dt\ge c_{\kappa,\lambda}
+\]
+for sufficiently small terminal radius. Indeed centers in the strip
+$3/16<y<5/16$ see white fraction at least $\kappa$.
+Fubini on their disks places at least $\kappa/8$ white terminal
+area in $1/8<y<3/8$ for radius below $1/16$. The white labels
+there traveled at least $1/8$, and their initial area is at least
+$\lambda\kappa/8$. Their total travel is bounded above by
+$\lambda^{-1}\iint|b|$. The zero boundary values on the velocity
+square give $\|b_t\|_1\le C r(t)\|Db_t\|_1$ by integration on
+parallel segments. This proves the claim. Thus an instantaneous
+width $O(1/N)$ suffices for the desired lower bound; the equivalence
+above reaches widths tending to zero with $k=o(N)$. For the displayed
+choice of $k$ it also forces the converted action to be comparable
+to $k$.
+
+\paragraph{Why disjoint copies alone do not establish this statement.}
+The initial version of Carbon's Section 68.2 proposed putting
+$T=\lfloor(4\ell^2\eta_0)^{-1}\rfloor$ disjoint side-$\ell$
+cells in unit area. Necessarily $T\ell^2\le1$, which fails for
+fixed $\eta_0<1/4$ and sufficiently small $\ell$. On a dyadic
+tiling one can use $\ell^{-2}$ cells, giving total action
+$\eta_0$ and the corresponding crossing mass scaled by that same
+total area. Carbon corrected its packing and scale comparison in Remark 68.3. Packing gives no comparison of crossing optima at different
+cutoffs merely from the ratio of their logarithms. Moreover permanently
+disjoint cells preserve their initial color masses. The preparation,
+the periodic copy, and approximation through overlapping sites above
+are what give a statement about the actual half-band and every disk.
+The unrestricted logarithmic lower bound for these pulses remains open.
+\end{document}
