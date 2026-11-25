@@ -2,6 +2,7 @@
 
 Newest first. Each link goes to the exact entry in the orchestrator’s log, including earlier conclusions that were subsequently corrected.
 
+- [25 November 2026 — The all-flows version of Carbon’s new central lemma fails on genuine half-band crossings](../progress.md?plain=1#L1524)
 - [25 November 2026 — The Gaussian determinant bound proposed for Step 4 fails](../progress.md?plain=1#L1518)
 - [25 November 2026 — The directional time-bisection estimate proposed for Step 4 fails](../progress.md?plain=1#L1510)
 - [25 November 2026 — Checking the prescribed first set in Neon's full candidate](../progress.md?plain=1#L1504)

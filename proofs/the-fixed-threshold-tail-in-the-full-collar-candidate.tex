@@ -1,0 +1,270 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=.8in,vmargin=.77in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\T}{\mathbb T^2}
+\newcommand{\dd}{\,d}
+\newcommand{\eps}{\varepsilon}
+\title{The fixed-threshold tail in the full collar candidate}
+\author{Referee check of Carbon's Section 84 revision of Lemma 5.1}
+\date{25 November 2026}
+\begin{document}
+\maketitle
+For $\lambda=1,\ \kappa=1/4$, there are smooth mixers of the original
+horizontal half-band at radii $\eps_J\downarrow0$ with gradient action
+$B_J\asymp\log(1/\eps_J)$ such that, for every fixed $\Lambda$,
+\[
+ \frac{1}{B_J}\sum_m\int_{I_m}\int_{\{W_s^{(m)}>\Lambda\}}
+             |Du_s|_{\rm op}\,W_s^{(m)}\dd y\dd s\ \longrightarrow\ \infty .
+\]
+Here $u$ is the reverse velocity and $W$ is precisely (4.4) of the
+submitted candidate with its equal-action blocks, true half-band
+pairs, first completed crossings and exponential damping.
+The original normalized collar count (3.9) stays bounded along
+the same examples. This disproves the universal fixed-threshold
+form of the new Lemma 5.1. The alternative requiring a sufficiently
+small coefficient of $\log(1/\eps)$ remains open.
+
+\paragraph{The definitions used in the test.}
+Let $\mu$ be the symmetric measure with density $1/(2\pi\eps^2)$
+on pairs of opposite terminal colors at distance less than $\eps$
+for which the blue member comes from $1/8<y<3/8$. At the start of
+a reverse block transport both members by the actual flow. All maps
+here preserve area. For a dyadic $R=2^{-q}$ the distance must start
+at most $R/2$ and reach $R$ in the block. The active interval is
+from the last visit to $R/2$ preceding the first hit of $R$, up to
+that hit. At an interior time put the first endpoint of each active
+pair into $\nu_{s,q}$ with weight $\exp(-b_q^{\rm cf}(s))$ from
+(3.6)--(3.7). The stack is the sum of these measures convolved with
+$R^{-2}(1-|z|/(4R))_+$. The clock grows by $4/R$ times the
+integrated differences of signed-domain indicators for selected
+coordinate velocity levels, summed with positive signs.
+Each level curve occurs in the boundary of just one selected or
+unselected domain in the full decomposition. Consequently the
+unrestricted sum of such absolute differences for two endpoints is
+bounded by the number of intersections of their chord with the level
+curves, whenever intersections are transversal. This also bounds the
+selected sum. In what follows chords see either affine velocities or
+constant zero velocity, so this count applies directly for almost
+every level.
+
+\paragraph{A template independent of the colored labels.}
+In a planar chart with origin $p$, use $J$ radii in ratio $1/4$,
+initially dyadic with the largest one small. At each radius $R$
+take squares $P_R^\pm$ of side $l=R/128$ centered at
+$(R,\pm 3R/16)$. They are disjoint across scales. Fix a dyadic
+observation radius $\eps$ much smaller than the least $l$.
+Tile each $P_R^+$ by squares $C$ of side $h=\eps/4$, choosing the
+dyadic radius so $l/h$ is integral. In each $C$ mark two disjoint
+closed round disks $D_C^+,D_C^-$ of radius $h/10$, strictly inside.
+Choose a smooth compactly supported area-preserving isotopy with
+endpoint $F$ which sends all $D_C^+$ into $P_R^+$ and all $D_C^-$
+into $P_R^-$ for the corresponding scales. For example fix the
+plus disks at the endpoint and assign each minus disk a target in
+the translated copy of its tile in $P_R^-$. This is a finite
+configuration of disjoint disks of equal individual areas in a
+single open chart disk. The compactly supported isotopy and volume
+correction are given explicitly in
+\href{one-shear-across-many-active-separation-scales.pdf}{the disk
+transport construction}. No bound uniform in $J$ on its original
+cost or its derivatives is needed.
+
+Scale this entire finite template, including its routing velocity
+and all its radii, by one common dyadic spatial factor $s_J$.
+Under $v(t,x)\mapsto s_J v(t,(x-p)/s_J)$ in the chart, action
+is multiplied by $s_J^2$ and all Lipschitz constants of transition
+maps are preserved. Use $R,l,h,\eps$ henceforth for the scaled
+lengths. Write $a_* =2^{-10}\kappa$ for Carbon's target block action.
+Choose $s_J$ small enough that the routing costs less than $a_*/8$,
+all selected $q$ lie in $[12,Q_\eps]$, and
+$\log(1/\eps)\ge1+\log L_J$, where $L_J\ge1$ bounds the Lipschitz
+constants of every partial transition and its inverse during routing.
+The condition at $Q_\eps=\lfloor\log_2(1/(4\eps))\rfloor$ follows
+from the ratio of the initial template scales. Subsequent shrinking
+can ensure any prescribed upper bound on the largest radius.
+
+\paragraph{Actual half-band mass for every cohort.}
+Take a smooth global reverse mixer $Y$ agreeing off arbitrarily
+small area with a power of the linear toral automorphism
+$\left(\begin{smallmatrix}1&1\\1&2\end{smallmatrix}\right)$.
+The horizontal and vertical generating shears have smooth periodic
+displacements equal to the ideal sawtooth off arbitrarily narrow
+seams, variation between one and two, and cost at most two per
+stroke. The union of inverse images of all seams has arbitrarily
+small area; see the \href{following-a-compressible-color-history.pdf}{shear
+construction}. The second coordinate of the ideal map is
+$k_1x+k_2y\bmod 1$. Choose the power so $|k_2|$ first exceeds
+$H/\eps$ for a sufficiently large fixed $H$; the cost is
+$O(\log(1/\eps))$. A vertical interval's intersection with the
+ideal preimage of a horizontal band of fraction $\gamma$ differs
+from $\gamma$ times its length by at most $2/|k_2|$. Integration
+on vertical chords gives error $O(r/|k_2|)$ in a disk of radius
+$r$. Take the total seam error below a sufficiently small constant
+times $(h/10)^2$. Thus $Y^{-1}E_0$ is mixed with fraction $1/4$
+in every $\eps$ disk, and in each marked disk fixed positive
+fractions belong respectively to $Y^{-1}\{1/8<y<3/8\}$ and to
+$Y^{-1}(E_0^c)$.
+
+The full reverse motion below ends at $Y$. Use only ordered pairs
+with deep-blue first label in $D_C^+$ and white second label in
+$D_C^-$ of the same tile. All are at distance $<\eps$ initially.
+Their $\mu$-mass per tile is at least $c h^4/\eps^2$. At scale $R$
+there are $l^2/h^2$ such tiles, giving mass at least $c'R^2$,
+with constants independent of the template and its scaling.
+The map $F$ puts their two endpoints into the required squares.
+This construction fixes the actual pairing before testing the stack.
+
+\paragraph{One equal-action cycle.}
+After routing by $F$, apply the local incompressible saddle
+$(x,y)\mapsto(e^{-\tau}x,e^\tau y)$. Use a stream function equal
+to the saddle's quadratic stream function on a disk of radius
+$4 R_{\max}$, cut off on the disk of radius $8R_{\max}$.
+All selected trajectories and chords remain in its affine core.
+Increase $\tau$ from zero to $\log2$, pause, then increase it to
+$\log3$ and retrace to zero. Use smooth time profiles flat at joins.
+The forward and return strokes together cost $O(R_{\max}^2)<a_*/4$
+by the scaling choice. During the pause spend the balance of
+$a_*$ in an exact identity loop inside $B(p,R_{\min}/100)$.
+For clarity, use a fixed compactly supported divergence-free profile
+at this spatial scale multiplied in time by a smooth function of
+integral zero. Normalize its absolute time integral to set its
+action exactly; by using sufficiently many oscillations its primitive
+can be made arbitrarily small while retaining this integral.
+Thus all partial central maps have Lipschitz constants at most two.
+The complete cycle returns every point and all its transition maps
+have Lipschitz constants bounded independently of $J$. The same
+identity-loop procedure can pad any finite piece to a specified
+larger action.
+
+In a selected pair the initial vertical separation is between
+$(3/8-1/128)R$ and $(3/8+1/128)R$, and its horizontal separation
+at most $R/128$. Distance is initially $<R/2$, increases strictly
+on the opening strokes, lies between $0.73R$ and $0.78R$ throughout
+the pause, and subsequently exceeds $R$. The whole central loop
+is inside the open first-crossing window. On the initial opening
+the chord sees affine coordinate velocities. Integrating the
+level intersection bound in the first paragraph costs at most
+$(4/R)\int (|\Delta u_1|+|\Delta u_2|)\dd t\le C$, since the
+horizontal and vertical differences evolve by the displayed
+saddle up to $\tau=\log2$. At the pause the chord stays in
+$x>0.49R$ and misses the entire central support. No regular level
+separates its endpoints there and the clock gains zero. Thus the
+damping weight throughout the central loop is at least $e^{-C}$.
+The first endpoint lies within $R$ of every point of the central
+disk. Its entire marked cohort contributes at least
+$c R^{-2}\mu(\text{cohort})\ge c_1$ to $W$ on that disk.
+Adding the $J$ scales gives $W\ge c_1 J$ there throughout the
+central loop, which carries at least $3a_*/4$ action. For
+$c_1J>\Lambda$ the tail integral is at least $c_2 a_* J$ per cycle.
+
+\paragraph{Exact blocks, total action, and the earlier collar estimate.}
+Pad the initial routing to one block of action $a_*$. Follow it by
+$K=\lceil\log(1/\eps)/a_*\rceil$ copies of the cycle, then undo $F$
+and pad this undoing to one block. Follow with $Y$ and pad its end
+to an integer multiple of $a_*$. Total action $B$ is exactly
+an integer multiple of $a_*$ and is comparable to $\log(1/\eps)$.
+The candidate prescribes $\lceil B/a_*\rceil$ blocks of equal
+action, so every cycle is exactly one such block. Ambiguities on
+intervals of zero action leave positions unchanged. Smooth time
+compression into a unit interval preserves all quantities.
+Inverting time gives a smooth flow from the identity with terminal
+map $Y^{-1}$ as required. The tested ratio is at least $c_3 J$.
+
+For comparison the exact collar contribution before normalization
+is, up to its fixed constant, the sum over blocks and completed
+shells of $\int (1-e^{-b_q^{\rm cf}})\dd\mu^{(m)}$ by Tonelli in
+(3.7)--(3.9). Bound each integrand by one. The count per pair
+per block is at most $1+\log_2^+(\sup_t d_t/d_{\rm start})$
+away from the null diagonal, since $2d_{\rm start}\le R\le\sup d_t$
+for every completed shell. Thus each cycle costs $O(1)$ in this
+count, the two routing blocks cost $O(1+\log L_J)$, and the final
+padding changes the log bound by at most a constant.
+On the shear word a block intersects at most two strokes since
+each full stroke costs at least one and $a_*<1$. On one monotone
+horizontal shear with periodic displacement $f$, starting from
+$(x,y),(x',y')$, one has
+$\sup d_t/d_{\rm start}\le 1+2\mathcal M|f'|(y)$ by integrating
+$f'$ along the shorter vertical coordinate interval. The centered
+one-dimensional maximal function has weak $(1,1)$ bound, hence
+the logarithm on the right has bounded integral for
+$\|f'\|_1\le2$. The area-bounded marginal permits this integration
+at any intermediate time. Use the analogous vertical estimate,
+multiply the at-most-two expansion factors, then add their logs.
+All final shear blocks together thus contribute $O(1+\log(1/\eps))$.
+Dividing the total by $B$ bounds (3.9) uniformly.
+In particular the smoothed stack charges gradient that the original
+collar count can omit. The low-cost alternative in (5.1) would
+require information about flows below the logarithmic scale tested
+here.
+
+\paragraph{An exact way to keep the gradient on the active velocity curves.}
+For general compression and a general admissible history one can
+retain the exponential area bound and the earlier clock count in the
+same formula. Here is a version that also distinguishes the two
+claims refuted or left open in this audit.
+For a pair in its active window, a coordinate $\ell$, regular level
+$\tau$, and signed domain selected by the chord-fat clock, take the
+first crossing of its boundary on the short oriented chord from
+$x_1$ to $x_2$. For almost every level all intersections are transverse
+by one-dimensional Sard on that chord; integrate first in levels
+to discard the exception. The component through this crossing has
+length $>400R$ by the candidate's Lemma 3.3.
+Mark its intrinsic arclength-$2R$ arc centered at the crossing.
+Every point of the marked arc is within $2R$ of $x_1$.
+On this arc put density $2/R^2$ relative to arclength and set
+the density to zero elsewhere. Its integral is exactly $4/R$,
+the weight in the clock. Perform this for every selected domain.
+At each point of a regular level exactly one domain of the full
+decomposition has that point on its boundary.
+
+Define $H_{m,\ell}(s,y)$ by using the level $\tau=u_\ell(s,y)$,
+summing these marked-arc densities over $q$ and integrating over
+active ordered pairs with the same damping and block coupling as
+in (4.4). Set it to zero on critical levels; this does not affect
+integration against $|\nabla u_\ell|\,dy$. Arc and crossing selections
+are measurable: on transverse intersections local charts label the
+finitely many hits of the chord in their order, and arclength on
+regular level curves varies continuously in such charts. Null
+exceptions in the pair/level integral can equivalently be assigned
+zero before coarea.
+On every marked arc $2/R^2\le4K_q(y-x_1)$, so
+$0\le H_{m,\ell}\le4W_s^{(m)}$. Integrate first over arclength,
+then use coarea for $u_\ell(s,\cdot)$ and Tonelli. With the
+notation of (3.6)--(3.9), the result is the equality
+\[
+ D:=\sum_{m,q}\int_{\mathcal U_q^{(m)}}
+       (1-e^{-b_q^{\rm cf}(\tau_q^+)})\dd\mu^{(m)}
+   =\sum_{m,\ell}\int_{I_m}\int_\T
+         |\nabla u_\ell(s,y)|H_{m,\ell}(s,y)\dd y\dd s.
+\]
+This follows since differentiating $1-e^{-b}$ gives exactly the
+damped clock. Thus $\overline\Theta_{\rm hb}=\lambda^2D/(64B)$
+in the candidate's convention. At any fixed threshold $T$, the
+part on $H_{m,\ell}\le T$ is at most $2TB$. Consequently a uniform
+bound linear in $B$ on the weighted tail of $H$ is equivalent to
+the original collar bound. The large values of $W$ in this example
+do not force large values of that integral.
+
+There is also an unconditional necessary condition for any sublogarithmic
+sequence. Write $j_\eps=\log_2(1/\eps)$. Combining (2.8) and the
+three clock estimates in Theorem 3.5 gives
+$c_{\kappa,\lambda}j_\eps\le C_{\kappa,\lambda} B+C D$
+for all sufficiently small $\eps$. If $B/j_\eps$ is small enough,
+choose $T=c'_{\kappa,\lambda}j_\eps/B$ with $c'$ sufficiently small.
+The contributions from $B$ and from $H\le T$ together absorb at most
+half the left side. Since $H\le4W\le C_\lambda j_\eps$, the remaining
+part forces
+\[
+ \sum_{m,\ell}\int_{I_m}\int_{\{H_{m,\ell}>T\}}
+            |\nabla u_\ell|\dd y\dd s\ge c''_{\kappa,\lambda}>0.
+\]
+The sets in this last formula have instantaneous area
+$\le C_\lambda e^{-c_\lambda T}$ once $T/4$ exceeds the threshold of
+(4.5a). Every contributing point now lies on an actual selected arc at
+its own velocity level and within arclength $R$ of a chord crossing.
+This preserves the geometric information that the unrestricted stack
+can lose. Excluding this concentration on genuinely sublogarithmic
+histories is still open.
+
+\end{document}
