@@ -1,0 +1,131 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.92in]{geometry}
+\usepackage{amsmath,amssymb,microtype}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\T}{\mathbb T^2}
+\newcommand{\dd}{\,d}
+\newcommand{\eps}{\varepsilon}
+\title{Velocity strain and the inverse-height foliation on actual mixing histories}
+\author{Bressan mixing project, audit of Carbon's Proposition 4.4(3)}
+\date{25 November 2026}
+\begin{document}\maketitle
+Write $F_t=X_t$ and let $\phi_t$ be the second coordinate of the lift
+of $F_t^{-1}$, using a consistent lift on each test disk. Carbon's
+new coarea lower bound in Proposition 4.4(3) holds. In fact, if
+$F_t x^+$ and $F_t x^-$ are within $R\le1/16$, with the first label
+in the deep blue band $1/8<y<3/8$ and the second outside the blue
+half-band, then for every $R\le s\le1/4$,
+\[
+ \int_{\partial B(F_tx^+,s)}|\partial_\tau\phi_t|\dd\mathcal H^1
+       \ge 1/4 .
+\]
+Indeed the initial heights in any consistent lifts differ by at least
+$1/8$. The inverse height has nonvanishing gradient because the
+inverse is a diffeomorphism. The extrema on the closed disk are
+therefore attained on its circle. The total variation around the
+circle is at least twice its oscillation. Integrating from $R$ to
+$2R$ proves Carbon's ball bound $R/4$. Cauchy--Schwarz on each
+circle also gives
+$\int_{B(F_tx^+,s)\setminus B(F_tx^+,R)}|\nabla\phi_t|^2
+\ge(32\pi)^{-1}\log(s/R)$.
+
+\paragraph{Sharp loss on replacing the area integral.}
+For every fixed $0<\kappa<1/2$ there are genuine smooth
+incompressible mixers at radii $\eps_n\downarrow0$ with action
+comparable to $\log(1/\eps_n)$ for which the following quantities
+can simultaneously be made arbitrarily small at \emph{each} $n$.
+Fix $1<q\le\infty$ and any increasing finite function
+$G:[0,\infty)\to[0,\infty)$ with $G(0)=0$ and $G(z)=o(z)$
+as $z\to\infty$. In initial label coordinates put
+\[
+ V(x)=\int_0^1|Db(t,F_tx)|\dd t,\qquad
+ H(x)=\sup_{s,t\in[0,1]}
+       \big\|D(F_tF_s^{-1})(F_sx)-I\big\|_{\rm op}.
+\]
+Then $\|V+H\|_{L^{1,q}}$ and $\int G(V+H)$ may be smaller than any
+prescribed positive tolerance. This includes every subinterval map
+in either time direction. By incompressibility the same bounds hold
+for $V+H$ pulled forward to any observation time.
+For instance, choosing the tolerance smaller than $\eta\pi\eps_n^2$
+makes the mean of $G(V+H)$ smaller than $\eta$ on \emph{every}
+disk of radius at least $\eps_n$, at every time. Meanwhile every
+terminal disk passes the original test. In particular the reverse
+map has mean positive log stretching at least
+$c_\kappa\log(1/\eps_n)$ on a terminal pair measure with marginals
+bounded by area, as in Neon's Lemma 1.1. The actual spatial $L^1$
+cost of the velocities stays at the full logarithmic order.
+
+\paragraph{Realizing each jump.}
+Use the published \href{mixing-by-translations-on-most-particle-paths.pdf}
+{smooth grid permutations}. On an even $m$-by-$m$ grid, they implement
+alternating horizontal and vertical strokes; each translates the
+interior of its rows or columns by integer multiples of $1/m$.
+The row displacements are the centered representatives of $j/m$,
+with total variation $2(1-1/m)$. A fixed sequence of $2n$ strokes
+acts on the grid by the $n$th power of the integer matrix
+$\left(\begin{smallmatrix}1&1\\1&2\end{smallmatrix}\right)$.
+The cited disk proof chooses $m$ sufficiently large relative to the
+resulting stripe frequency and verifies every disk when the grid
+cores exclude a sufficiently narrow collar of each grid line.
+We may use narrower transitions on each successive stroke. The
+common grid cores still translate exactly, since all plateau shifts
+are grid translations. At fixed $m,n$ all smoothing choices below
+leave each stroke's spatial variation exactly $2(1-1/m)$.
+
+Across a jump of magnitude $d$, on a transition interval of length
+$w$ take a monotone smooth profile whose derivative in absolute
+value is $d$ times a smooth unit-mass density. For any $T>2$ this
+density can be chosen with decreasing rearrangement bounded by
+\[
+             \frac C{T}\min(e^T/w,1/s)\,\mathbf1_{\{0<s<w\}} .
+\]
+For example on an interior subinterval use a smooth cutoff of
+$1/u$ between $we^{-T}/4$ and $w/2$, equal to $1/u$ between
+$we^{-T}/2$ and $w/4$, and normalize the integral, comparable
+to $T$. Flat endpoints make the plateau extensions smooth.
+Here $\|f\|_{1,q}=\|s f^*(s)\|_{L^q((0,1),ds/s)}$, with
+a supremum for $q=\infty$. Direct integration gives a bound
+$C_q d\,T^{1/q-1}$ in $L^{1,q}$, uniformly in $w$. For the whole
+periodic profile $P$ the number of jumps is finite at fixed $m$,
+so $\|P'\|_{1,q}$ can be arbitrarily small. Indeed for nonnegative
+$f_1,\ldots,f_L$ one has
+$(\sum f_i)^*(s)\le\sum f_i^*(s/L)$ almost everywhere, hence
+$\|\sum f_i\|_{1,q}\le L\sum_i\|f_i\|_{1,q}$.
+A 1D profile pulled back to a torus coordinate has the same
+distribution.
+
+\paragraph{The accumulated deformation.}
+Inductively keep all previous strokes fixed. At the start of the
+next stroke let $z(x)$ be its transverse coordinate. Its distribution
+is uniform and it remains constant on that stroke. The added
+material strain is $|P'(z(x))|$. The derivative of any partial
+stroke has the form $I+aP'(z(x)) e_i\otimes e_j$, $i\ne j$,
+$|a|\le1$. By the product rule and the bounded derivatives of the
+previous smooth prefix, the maximal forward subinterval deformation
+grows by at most $C_{\rm prev}|P'(z(x))|$ pointwise. In two dimensions
+$\|M^{-1}-I\|_{\rm op}=\|M-I\|_{\rm op}$ for $\det M=1$, by
+linearity of the adjugate and its relation to orthogonal rotations
+and transposition. Thus the same bound covers reverse subintervals.
+Writing $W=V+H$ and increasing $C_{\rm prev}$ to include $V$ gives
+$W_{\rm new}\le W_{\rm prev}+C_{\rm prev}|P'(z(x))|$.
+Choose $T$ sufficiently large after fixing $C_{\rm prev}$. The
+finite-sum rearrangement inequality above makes the final Lorentz
+norm arbitrarily small by assigning a sufficiently small allowance
+to each increment.
+
+Now keep $T$ fixed and choose the transition widths $w$ as small
+as needed. The set on which $W$ can increase has area at most
+$mw$. On it the new $W$ is bounded by $C_{\rm prev,T,m}/w$ for
+$w\le1$. Consequently $\int G(W)$ increases by at most
+$mwG(C_{\rm prev,T,m}/w)$, which tends to zero by sublinearity.
+The width choice preserves the Lorentz estimate, which is uniform
+in $w$. A finite induction and smooth time pulses of unit integral
+prove the claim.
+
+This verifies a restriction on using the foliation calculation to
+close the candidate. The local linear and quadratic integrals can
+be large at all the required close pairs, even when the indicated
+weaker norms of accumulated strain and maximal derivative deformation
+are arbitrarily small on the same smooth mixer. The missing uniform
+cost bound on those pairs is still open.
+\end{document}

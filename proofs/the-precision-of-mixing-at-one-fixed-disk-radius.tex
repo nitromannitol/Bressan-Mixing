@@ -91,22 +91,63 @@ the indicator by continuous functions in $L^1$ and use the uniform
 pushforward density bound. A sequence with $\delta\to0$ would then
 have a binary strong limit with $\delta=0$, which was just excluded.
 
-\paragraph{From precision to a counterexample under the original conditions.}
-For the frequencies above $N$, averaging the squared translation
-increment of $f$ over $h\in[-1/N,1/N]^2$ multiplies the squared
-coefficient by $2(1-\prod_i\operatorname{sinc}(2\pi k_i/N))\ge1$,
-since some $|k_i|>N/\sqrt2$. Thus for one shift $h$ the disagreement
-area is at least $b/2$. Its two orientations have equal area. Pairing
-$x$ with $x+h$ supplies an opposite-color matching of mass at least
-$b/4$ with both marginals bounded by area and all gaps at most
-$r=\sqrt2/N$. The
-\href{amplifying-short-matchings.pdf}{short-matching amplification
-theorem} converts a violation of (1) into an original counterexample
-with fixed mixing fraction $1/512$ and compression parameter
-$\lambda^2$, since $\log(1/r)=(2/5)\log(1/\delta)+O(1)$ and the
-matching mass is bounded below. Equivalently, the original conjecture
-implies (1) by the same theorem's necessary inequality
-$m\log(1/r)\le C_\lambda(1+A)$.
+\paragraph{All low modes and a direct test on the very same endpoint.}
+Neon's revised Section 61 supplies a phase argument for the remaining
+modes. Here is a uniform analytic check, including the first zero.
+Write $m(x)=2J_1(x)/x$ (by the convergent power series for the disk
+integral). For $v(x)=\sqrt{x}J_1(x)$, the Bessel equation, also obtained
+from that power series, gives
+$v''+(1-3/(4x^2))v=0$. Write $v=a\sin\theta$, $v'=a\cos\theta$
+with $a>0$. The branch with $\theta(x)-(x-\pi/4)\to0$ exists by
+the endpoint expansion above and its differentiated integral
+(the extra factor $it$ in the integrand gives the derivative
+of the leading oscillation). Differentiation gives
+$\theta'=1-3\sin^2\theta/(4x^2)$.
+Let $j>0$ be any zero of $J_1$, set $\beta=\theta(j)+\pi/4$ and
+$d=\beta-j$. Then $4\beta/\pi$ is an integer and
+\[
+ 0\le d\le 3/(4j),\qquad
+ |d-3/(8j)|\le 3/(16j^2)+3/(32j^3).
+\]
+Indeed $d=\int_j^\infty 3\sin^2\theta(t)/(4t^2)\dd t$.
+Use $\cos(2\theta)=\tfrac12(\sin(2\theta))'
++(1-\theta')\cos(2\theta)$; the boundary term vanishes at $j$.
+The absolute value of $\int_j^\infty t^{-2}\cos(2\theta)\dd t$
+is at most $1/(2j^2)+1/(4j^3)$.
+
+Every positive zero has $j>7/2$. For $u=x^2/4\le49/16$ the
+alternating series for $2J_1(x)/x$ is bounded below by
+$1-u/2+u^2/12-u^3/144$, since its terms decrease from index one
+onwards. This polynomial is decreasing and positive at $49/16$.
+Consequently
+\[
+ 1<\frac{12}{\pi^2}(1-1/(2j)-1/(4j^2))
+ \le \frac{16}{\pi^2}(\beta^2-j^2)
+ \le \frac{12}{\pi^2}(1+1/(2j)+1/(4j^2))+\frac9{\pi^2 j^2}<2 .
+\]
+The outer strict inequalities use only $j>7/2$ and $9<\pi^2<10$.
+Thus $(4j/\pi)^2$ is never an integer, since $(4\beta/\pi)^2$ is
+an integer. No lattice mode has zero multiplier at radius $1/8$.
+Combined with (2) this gives a uniform lower bound
+$c(1+|k|)^{-5/2}$ on the entire lattice, including $k=0$.
+
+In particular $\|f\|_{H^{-5/2}}\le C\delta(E)$ for
+$f=\one_E-1/2$. Fix $0<\kappa'<1/2$. Take a nonnegative, compactly
+supported smooth probability kernel $p$ on the open unit disk, with
+$\pi\|p\|_\infty<1/(2\kappa')$, by smoothing and rescaling a uniform
+disk. The periodic dilation $p_s=s^{-2}p(\cdot/s)$ has
+$\|p_s\|_{H^{5/2}}\le C_p s^{-7/2}$ for $s<1/4$, by its rapidly
+decreasing Fourier transform and summation on $s\mathbb Z^2$.
+For every center,
+$|p_s*f|\le C_p s^{-7/2}\delta(E)$. Hence if
+$s=C_{\kappa'}\delta(E)^{2/7}<1/4$ with a sufficiently large
+constant, both colors have $p_s$-weighted mass at least
+$\kappa'\pi\|p\|_\infty$. Since $p_s\le s^{-2}\|p\|_\infty$,
+both have area at least $\kappa'\pi s^2$ in every disk of radius $s$.
+This argument works for any measurable coloring. A violation of (1)
+would therefore give original counterexamples on the \emph{same}
+flow histories, with the same action and the same compression
+parameter, at any fixed mixing fraction $\kappa'<1/2$.
 
 \paragraph{From any true mixer to high precision at radius $1/8$.}
 Start with any original $\eps$-mixer of action $A$. Use the eight
