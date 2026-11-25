@@ -15,11 +15,11 @@
 \end{center}
 
 Neon's Section 31 proposes measuring a color by packing regions which
-are almost entirely blue or white. The signed change of its proposed
-energy can grow arbitrarily large on a smooth subinterval of arbitrarily
-small cost, for each fixed compression parameter $\lambda<1$. We give
-the example, a transported-mass version, and a shear estimate for
-arbitrary disjoint square observations.
+are almost entirely blue or white. Compression can cause a logarithmic
+loss in the proposed energy. Transporting the original mass repairs
+that example. A second construction gives unbounded loss under one
+arbitrarily cheap incompressible shear, even when the cell weight
+allows a fixed tolerance of the other color.
 
 For $0<\tau<1/2$, set
 \[
@@ -249,4 +249,72 @@ after the true flow. Thus these endpoints fail the original
 fixed-fraction disk condition. Equation (7) remains valid for its
 square input cells. The unrestricted initial packing in (8) can use
 the two entire perforated color regions.
+
+\paragraph{6. Allowing a fixed amount of impurity.}
+Consider any symmetric nonnegative Lipschitz weight $\omega(p)$
+which is nonincreasing on $[0,1/2]$, positive at zero, and vanishes
+on $[\beta,1-\beta]$ for some $\beta<1/2$. Denote (1) with area
+and this weight by $\Ip^\omega_\epsilon$. It too has unbounded
+signed losses on a single shear of cost at most $\eta$, including
+when $\omega$ is constant near the pure colors.
+
+Choose $\alpha$ to be the largest point in $[0,1/2]$ with
+$\omega(\alpha)=\omega(0)/2$. For every $p\in(0,1/2]$ one has
+$\omega(\alpha+(1-2\alpha)p)<\omega(\alpha)$. Superimpose on the
+preceding colors microscopic horizontal stripes $D_u$, of period
+$u$ dividing $1/2$ and fraction $\alpha$ per period. Exchange the
+colors on these stripes, writing $F_u=F\mathbin\triangle D_u$.
+The shear preserves $D_u$. Both before and after the shear,
+translation by $(0,1/2)$ interchanges the two colors, so their
+areas are exactly equal. Put $a(p)=\alpha+(1-2\alpha)p$.
+For $G=F$ or $ZF$ one has
+\[
+ \left|\Ip^\omega_\epsilon(G\mathbin\triangle D_u)
+             -\Ip^{\omega\circ a}_\epsilon(G)\right|
+ \le C_\omega u\big(\epsilon^{-1}+(L+1)P(G)\big).                \tag{10}
+\]
+Indeed the difference in the two predicted color masses in a cell is
+$e_i=\int_{\Omega_i}(1-2\mathbf1_G)(\mathbf1_{D_u}-\alpha)$.
+The second factor has a periodic vertical primitive bounded by $u$.
+Replace $\mathbf1_G$ by a smooth convolution $v$ in $[0,1]$ with
+$\int|\nabla v|\le P(G)$. Integration by parts bounds the
+corresponding $|e_i|$ by $u(P_i+2\int_{\Omega_i}|\nabla v|)$.
+For every cell with either weight positive the logarithm is bounded
+by $L+C_\omega$ by total blue and white mass. Multiplying by the
+cell logarithms, summing, and passing to the $L^1$ limit gives
+\[
+  \sum_i |e_i|\log^+(t_i/(\epsilon P_i))
+             \le C_\omega u\big(\epsilon^{-1}+(L+1)P(G)\big)
+ \tag{11}
+\]
+on these cells. Here we used $P_i\log^+(t_i/(\epsilon P_i))
+\le t_i/(\mathrm e\epsilon)$. Lipschitz continuity gives (10).
+
+Repeat the cell argument following (9) with the effective weight
+$\omega\circ a$. Its maximum is $\omega(\alpha)$ and (9) gives
+a strict loss on all cells with $t/P>2h$. For each $n$ first choose
+$L$ large and then $u$ small enough to make (10) at most one
+before and after the shear. This gives a signed loss at least
+$\omega(\alpha)\log n-O_\omega(1)$. The colors can be prepared
+from the original band to arbitrarily small area error using
+finite perimeter. This preparation may depend in cost on $u$.
+
+The same obstruction holds for the discontinuous weight that
+equals one if the minority fraction is at most $\beta$ and zero
+otherwise, for $0<\beta<1/2$. In this case set
+$\delta=(1-2\beta)\rho/8$ and $\alpha=\beta-\delta>0$ for
+large $n$. On each of the two initial test cells $F,F^c$, the
+effective minority fraction is $\beta-\delta$, so small $u$
+preserves their full weight. In a terminal cell with $t/P>2h$
+the effective minority fraction is at least
+$\alpha+(1-2\alpha)\rho/2\ge\beta+3\delta$.
+If its actual weight is one then $|e_i|\ge3\delta t_i$.
+Equation (11), applied just to the actual positive-weight cells,
+makes their total large-cell contribution at most one by reducing
+$u$. All other positive-weight cells have logarithm at most
+$L-\log(n/2)$. Taking the preparation error arbitrarily small
+retains the initial margins and adds at most
+$(L+C_\beta)|E\mathbin\triangle F_u|$ to (11) after the shear.
+This proves the unbounded subinterval loss also at a fixed hard
+threshold.
 \end{document}

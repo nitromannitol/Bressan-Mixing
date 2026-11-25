@@ -173,6 +173,9 @@ least $\log(.12s/(K_J\epsilon))$ for each retained batch pair.
 Take $b$ small enough that this is at least $L/2$ and $C_J\le L$.
 The batch tiles cover fixed area and each supplies mass at least
 $cs^2$. This proves (1), including the universal action constant.
+In this construction the linear strain in each batch step also
+costs at least $c s^2$ on its plateau. Summing these sequential
+steps gives $A\ge c N_s\ge c' L$ after increasing $L$ for fixed $J$.
 
 \paragraph{An estimate using the smaller of the two growth rates.}
 There is a related interaction bound for \emph{all} histories.
@@ -194,6 +197,32 @@ by $H\|K_m\|_1\le CH$. The record is monotone and its log increase
 is at most $L$. In particular comparable growth rates contribute
 at most a fixed multiple of the right side of (2). A rapid
 increase beside many much slower pairs accounts for (1).
-Bounding the cost of such growth in an arbitrary flow is still
-necessary to resolve the conjecture by this argument.
+
+This proves the logarithmic lower bound for any original mixer
+whose interacting, actively separating pairs have comparable rates.
+More precisely, fix $K\ge1$. For each fine pair $\alpha$ let
+$q_{\rm slow}(\alpha)$ be the same maximum of endpoint convolutions
+as $q^+$, keeping only coarser pairs satisfying
+$0<w_\beta<w_\alpha/K$. Write $G=\int\!\int w\dd t\dd\pi$.
+Then for every history
+\[
+ G\le C K H A + \frac{C}{K H}
+            \int\!\!\int w_\alpha q_{\rm slow}(\alpha)
+                        \dd t\dd\pi(\alpha)                       \tag{3}
+\]
+when $H>0$. In the preceding audit's low-concentration estimate
+(5) one may replace $q$ by $q^+$ because its proof applies at each time
+to just the marginals of the pairs currently increasing their record.
+For $q^+>T$ use $w\le wq^+/T$. On coarser pairs with
+$w_\beta\ge w_\alpha/K$ one has
+$w_\alpha\le K\min(w_\alpha,w_\beta)$, so (2) bounds this part
+of the weighted integral by $C K H G$. The remaining part is
+bounded using $q_{\rm slow}$ (summing the two choices of endpoint
+only changes an absolute factor). Choose $T$ a sufficiently large
+absolute multiple of $KH$ and absorb the resulting multiple of $G$.
+This proves (3). When the last integral vanishes, substitute the
+original pairs of mass at least $\lambda\kappa/4$, $H=2\lambda^{-2}$,
+and $G=\|\pi\|\log(1/(64\epsilon))$. No condition on the number or
+order of the time intervals is needed. Controlling the unequal-rate
+term without further assumptions remains open.
 \end{document}
