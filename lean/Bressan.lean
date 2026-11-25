@@ -28,3 +28,5 @@ import Bressan.AffineEndpoints
 import Bressan.BandsTileBudget
 import Bressan.BandsRowTiles
 import Bressan.Counterexample
+import Bressan.ConsequencesParameterCost
+import Bressan.ConsequencesSuperpolynomial

@@ -289,6 +289,27 @@ all-time area bound holds with $\kappa'=1$ for every measurable set,
 and $\cost(b)/L\to0$.
 \end{proof}
 
+\begin{corollary}[Prescribed accuracy]\label{cor:accuracy}
+Let $0<\varepsilon<1/4$ and $0<\delta\le1$. For $M=\log(1/(\varepsilon\delta))$
+sufficiently large there is a single smooth area-preserving flow of action
+at most $CM/\log M$ such that
+\[
+ \left|\frac{|K\cap X_1(A_1)|}{|K|}-\frac12\right|\le\delta
+ \qquad\text{for every disk $K$ of radius $r\in[\varepsilon,1/2]$.}
+\]
+The constant $C$ is independent of both parameters.
+\end{corollary}
+\begin{proof}
+Choose the parameters from Corollary~\ref{cor:mix} at scale
+$\varepsilon\delta$. Thus $h\le\varepsilon\delta/n$, $n\ge8$, and
+the area error is at most $h^2$. A Euclidean disk of radius at most $1/2$ projects onto the torus disk
+of that radius with the same area. The vertical chord estimate
+therefore bounds the displayed error by
+$h/(2\pi r)+h^2/(\pi r^2)\le\delta/(16\pi)+\delta^2/(64\pi)<\delta$.
+\end{proof}
+In particular, taking $\delta=\varepsilon^q$ for any fixed $q>0$ gives
+this accuracy at action $O_q(L/\log L)$ simultaneously at all the stated radii.
+
 \begin{thebibliography}{5}
 \bibitem{bc} A. Bou-Rabee and W. Cooperman,
 \emph{A counterexample to Bressan's mixing conjecture}, project manuscript.
