@@ -219,6 +219,49 @@ bound on $\ell$ and $\|U_\pm\|_1\le C a_j$ already cost
 $C_D L_j a_j/\ep$. Thus the same absolute drift bound holds with
 the stated centering error in case 2.
 
+\paragraph{A deterministic test for horizontal and vertical shears.}
+For a prescribed word of these shears consider the original
+disk-neighbor law transported up to the start of pulse $j$. For a
+horizontal shear write $w=f(x_2)-f(y_2)$, let $s_2$ be the torus
+distance of the two vertical coordinates, and let $u=x_1-y_1$
+modulo one. Denote by $\nu_j$ the law of $(u,s_2,w)$ restricted
+to $w\ne0$. Define $R(u,s_2,w)=(-u,s_2,w)$ and
+$\delta_j=\|\nu_j-R_\#\nu_j\|_{\rm TV}$, using total variation
+mass. Interchange the axes for a vertical shear. No label positions
+other than these three measurements enter the test. With
+$\Delta=\sum_j\delta_j$ and $A=\sum_j a_j$, successful mixing implies
+\[
+       mN-C\le C A+C\Delta\Psi(C A/\Delta),                       \tag{6}
+\]
+where the second term vanishes when $\Delta=0$. In particular for
+$A=o(N)$ it is necessary that
+$\Delta\ge c A\exp(c_\kappa N/A)$ for large $N$. If
+$\Delta\le C_0 A$, the original logarithmic bound holds for any
+number of switches. Independent phase or sign assumptions are
+unnecessary in (6).
+
+In fact the scalar increment $g_+(u,s_2,w)$ of $\ell$ for a positive
+shear depends only on the three measurements, and
+$g_+\circ R=g_-$ exactly on the torus. Hence
+$2o_j=\int g_+\,d(\nu_j-R_\#\nu_j)$.
+The positive and negative Jordan measures of the difference are
+dominated by $\nu_j$ and $R_\#\nu_j$ respectively and have mass at
+most $\delta_j$. Each can be lifted to the corresponding subplan
+by pulling back its Radon--Nikodym density. For the reflected
+measure the full plan can first be reflected in the horizontal
+coordinate of both particles, preserving its area marginals and
+leaving $w,s_2$ unchanged. An increase under the positive shear is
+bounded by $\log(1+B)$; a decrease has the same bound under the
+inverse shear on the transported subplan. For each of these integrals
+use the tail $\min(\delta_j,Ca_j/t)$ from (2). This yields
+$|o_j|\le C\delta_j\Psi(Ca_j/\delta_j)$. Concavity of $\Psi$
+and its weighted Jensen inequality give (6) after adding the
+drifts (3). The exponential consequence follows from
+$z\Psi(1/z)=\Psi(z)\le1+\log(1+z)$, with constants adjusted.
+Thus it is the directional asymmetry on pairs seeing different
+shear displacements that must accumulate, even if the shears are
+chosen deterministically in response to the entire previous movie.
+
 \paragraph{A check on Neon's translating-front example.}
 For the simultaneous shear $b=(f(y-ct),g(x-ct))$, subtraction of
 $(c,c)$ in the translating frame gives the autonomous field
@@ -237,4 +280,97 @@ independently of the front thickness. A centered finite difference
 on the checker's fixed $128$ by $128$ grid alone cannot verify a
 uniform derivative bound. The monotonicity argument does not apply
 to its stationary saddle at $c=0$.
+\section*{The stationary sharp saddle and the quartic test}
+Neon's other computation uses
+\[
+ b_\delta(x,y)=(f_\delta(y), f_\delta(x)),\qquad
+ f_\delta(s)=\tfrac18\tanh\!\left(\frac{\sin(2\pi s)}{2\pi\delta}\right).
+\]
+For this exact periodic family one has
+$\int_{\T}|DX_{\pm1}|\le C$ uniformly as $\delta\downarrow0$.
+This estimate covers particles entering or leaving the sharp core.
+It thus proves the endpoint derivative condition of AP.1 for the
+stationary test as well as for the translating test above.
+
+\paragraph{An order estimate independent of the eigenvalues at a saddle.}
+In a planar square $Q$ of side $l$ suppose a smooth time-dependent
+velocity has nonnegative off-diagonal derivatives after a single
+fixed coordinate reflection, allowing the identity as reflection.
+On any collection of initial labels whose entire trajectories stay
+in a compactly contained square $Q'\subset Q$,
+\[
+                    \int_{\rm labels}|DX_T|\le 4 l^2.             \tag{5}
+\]
+To see this, smoothly clamp each coordinate of the spatial argument
+to the corresponding interval of $Q$, identically on a neighborhood
+of $Q'$, using a nondecreasing function. The resulting global
+velocity still has nonnegative off-diagonal derivatives. Its flow
+has nonnegative derivative entries: the variational equation
+preserves the positive orthant, as seen by adding a large scalar
+multiple of the identity to its coefficient matrix and using the
+integral equation. Clamp each output coordinate of the extended flow
+to the closed interval of $Q$, this time by ordinary truncation.
+Each clamped component is nondecreasing in both initial variables.
+The integral over $Q$ of each partial derivative is at most $l^2$
+by integration on coordinate lines. On the stated labels the
+extended flow agrees locally with the original and the clamping
+does nothing. Reflection preserves the matrix norm. This also
+handles a translated square in torus lift coordinates. No bound
+on the time, maximum derivative, or Jacobian was used in (5).
+
+\paragraph{Classifying the full paths in the stationary example.}
+The simultaneous zeros have coordinates in $\{0,1/2\}^2$. Call a
+label a visitor if its path enters a square of coordinate radius
+$1/32$ around one of these points. Each coordinate travels at most
+$1/8$ over the whole interval. Every such path therefore stays
+within coordinate radius $5/32$ of the same zero for the entire
+interval, including the time before its visit. Use a surrounding chart
+of radius $3/16$. At $(0,0)$ and $(1/2,1/2)$ the two off-diagonal
+derivatives have the same fixed sign there. A reflection of one
+coordinate when needed allows (5) to bound the integrated derivative
+on both visitor populations. Reversal of the velocity is allowed.
+
+At either of the other two zeros, in translated coordinates $(u,v)$,
+the conserved energy on that chart is
+$P(|u|)+P(|v|)$ with $P(r)=\int_0^r f_\delta(s)ds$. This follows
+directly by differentiating and using the opposite signs of the two
+shifted profiles. For $R=\max(|u|,|v|)$ the energy lies between
+$P(R)$ and $2P(R)$. Convexity of $P$ and $P(0)=0$ imply that any two
+positive $R$ on this trajectory differ by a factor at most two.
+On $[0,1/4]$ the positive profile $f_\delta$ is nondecreasing and
+concave. Thus its values at these radii differ by at most two
+as well. The speed along each nonconstant such trajectory has
+largest-to-smallest ratio at most $2\sqrt2$. On a nonvisitor at
+least one coordinate is always at distance at least $1/32$ from
+$\{0,1/2\}$. Its speed is at least $f_\delta(1/32)$, which is at
+least $f_\delta(1/4)/8$ by the same concavity. The remaining labels
+therefore also have uniformly bounded trajectory speed ratios.
+
+For clarity, a steady incompressible field with speed ratio at
+most $K$ on a given path satisfies
+$|DX_1(a)|\le C(K+K^3\int_0^1|Db(X_t a)|dt)$ there. Indeed
+$DX_t b(a)=b(X_t a)$. In moving velocity-normal frames the diagonal
+entries are $q=|b(X_t a)|/|b(a)|$ and $1/q$, and the off-diagonal
+entry $z$ satisfies $(z/q)'=(e^T Db\,n+n^T Db\,e)/q^2$.
+Incompressibility integrates the last estimate over any subset of
+such labels at cost at most $C_K(1+\int|Db|)$.
+The stationary field has $\int|Db|\le2\operatorname{TV}(f_\delta)\le1$.
+The finitely many equilibria have zero area. Together with (5) this
+proves the claimed bound for both signs. In fact the argument uses
+only the indicated monotonicity, concavity, profile symmetries, and
+speed bound.
+
+\paragraph{Scope of the proposed degenerate saddle obstruction.}
+For $H=(y/\delta)^2-(x/\delta)^4$ on its specified square, the two
+off-diagonal derivatives of $\nabla^\perp H$ have the same fixed sign
+(up to the stream-function sign convention); one is proportional
+to $x^2$. Estimate (5) shows that all labels which stay inside this
+saddle square contribute at most $16\delta^2$ to the endpoint
+derivative integral. Take an exhaustion by strictly interior
+squares for paths compactly contained in the open square. The
+degenerate equilibrium does not affect the argument. A divergent
+global lower bound for this test would need trajectories outside
+the stated formula, with a specified global extension and an estimate
+along those trajectories. The local slowdown alone does not prove the
+global rate claimed in Neon's Obstruction 52(b).
 \end{document}
