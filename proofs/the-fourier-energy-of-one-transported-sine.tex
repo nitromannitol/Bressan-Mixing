@@ -1,0 +1,154 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.90in]{geometry}
+\usepackage{amsmath,amssymb,microtype}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\T}{\mathbb T^2}
+\newcommand{\dd}{\,d}
+\newcommand{\eps}{\varepsilon}
+\title{The Fourier energy of one transported sine wave}
+\author{Bressan mixing project, audit of the standalone proof attempts}
+\date{25 November 2026}
+\begin{document}\maketitle
+Let $X_t$ be any smooth flow from the identity on the unit flat torus, with
+$\lambda\le\det DX_t\le1/\lambda$ throughout. Write $A$ for its integrated
+spatial gradient cost. Transport the single initial scalar
+$u_0(x,y)=\sin(2\pi y)$ and measure its ordinary Eulerian Fourier energy
+at the endpoint,
+\[
+ u=u_0\circ X_1^{-1},\qquad H_N(u)=\sum_{k\in\mathbb Z^2,\ |k|\ge N}
+ |\widehat u(k)|^2,\qquad N=2,3,\ldots .
+\]
+The unrestricted conjecture, for all fixed compression bounds and color
+fractions, is equivalent to the following statement for all fixed $\lambda$:
+\[
+              \log N\ H_N(u)\le C_\lambda(1+A).                    \tag{1}
+\]
+It suffices to use dyadic $N$. For the implication from (1) to the original
+mixing theorem it suffices to control the case $H_N(u)\ge c_{\kappa,\lambda}>0$
+for each fixed $\kappa,\lambda$. Conversely, if the ratio in (1) is unbounded
+even with $H_N(u)\to0$, then one obtains smooth counterexamples from the
+original half-band, with both colors in every test disk at a fixed positive
+fraction. There is no hypothesis on the intermediate colors, Fourier phases,
+or number of changes of velocity. For incompressible inputs all constructions
+below preserve exact incompressibility.
+
+\paragraph{A true mixer puts fixed energy above the indicated frequency.}
+Let $E_0=\{0<y<1/2\}$ and $D=\{1/8<y<3/8\}$. The image $X_1D$ has
+area at least $\lambda/4$ and $u\ge1/\sqrt2$ there. Every disk of
+radius $\eps$ centered in this image has at least fraction $\kappa$ in
+$X_1(E_0^c)$, where $u\le0$. Consequently
+\[
+ \frac{1}{\pi\eps^2}\int_{B_\eps(0)}\int_{\T}|u(x+h)-u(x)|^2\dd x\dd h
+       \ge b,\qquad b=\kappa\lambda/8 .
+\]
+Parseval's identity gives the factor $|e^{2\pi i k\cdot h}-1|^2$
+for each Fourier coefficient. The modes $|k|<N$ contribute at most
+$(2\pi N\eps)^2\|u\|_2^2\le(2\pi N\eps)^2$. The other modes contribute
+at most $4H_N(u)$. Take the largest dyadic $N\le\sqrt{b/2}/(2\pi\eps)$.
+For sufficiently small $\eps$ this gives $H_N(u)\ge b/8$ and
+$\log N=\log(1/\eps)+O_{\kappa,\lambda}(1)$. Now (1) gives the asserted
+lower bound after absorbing the additive constant.
+
+\paragraph{Turning high-frequency energy into an actual mixer.}
+Take $N$ large and let $h$ be uniform in $[-1/N,1/N]^2$.
+The average multiplier above equals
+$2[1-\prod_{j=1}^2\operatorname{sinc}(2\pi k_j/N)]$, where
+$\operatorname{sinc}(s)=\sin(s)/s$ and its value at zero is one.
+For $|k|\ge N$ a coordinate has modulus at least $N/\sqrt2$, hence
+the product has modulus at most $\sqrt2/(2\pi)$. The mean squared
+increment is at least $H_N(u)$. Fix a single shift $h$ attaining
+at least that value.
+
+For $a$ uniform on the unit circle, let $H_a=\{y-a\bmod1\in(0,1/2)\}$.
+For any two heights $s,t$ the probability of disagreement is
+$2d_{\mathbb T}(s,t)$, by the symmetric difference of two half-circles.
+Also $|\sin(2\pi s)-\sin(2\pi t)|^2\le4\pi d_{\mathbb T}(s,t)$.
+Apply these facts at the heights of $X_1^{-1}x$ and $X_1^{-1}(x+h)$.
+For some $a$, the indicators of $X_1H_a$ at $x$ and $x+h$ disagree on area at least
+$H_N(u)/(2\pi)$. The two orientations have equal area by translation
+invariance, so there is an oriented matching of mass
+$m\ge H_N(u)/(4\pi)$ from blue to white at separation at most
+$r=\sqrt2/N$. Its marginals are bounded by area because it is a
+restriction of $x\mapsto(x,x+h)$. To prepare $H_a$ from $E_0$ apply
+a constant vertical translation and then the given physical velocity.
+This costs exactly $A$ with the same all-time compression bounds.
+
+Apply the project's \href{amplifying-short-matchings.pdf}{short-matching
+amplification theorem}. For every $0<\delta\le1/4$ it constructs a
+flow from $E_0$ at compression parameter $\lambda^2$, with both
+fractions at least $1/512$ in every disk of one radius in $[8r,16r)$,
+and action at most
+\[
+        C(1+A)m^{-1}\log(2/\delta)+C\delta\log(1/r).
+\]
+Thus the original conjecture implies (1), by first taking a sufficiently
+small fixed $\delta$ depending on its lower-bound constant and then
+absorbing the second term for large $N$. The bounded range of $N$ is
+immediate from $H_N(u)\le1$. Explicitly, for a violating sequence let
+$L=H_N(u)\log N/(1+A)\to\infty$ and take $\delta=e^{-\sqrt L}$.
+The constructed cost divided by $\log N$ tends to zero, at a fixed
+mixing fraction and fixed compression. In either direction dyadic
+rounding changes the logarithm by a bounded additive constant.
+
+\paragraph{The logarithmic rate is attained at action at most one.}
+The project's \href{unit-action-mixing-on-a-shrinking-square.pdf}{localized
+incompressible mixers} give, for arbitrarily large $j$, a square of area
+$c/j$, a radius $r_j$ with $\log(1/r_j)\asymp j$, and at least $1/8$
+of each disk centered in the square originating from each of the two
+bands $|y-3/8|<1/32$ and $|y-5/8|<1/32$. The scalar $u$ on those
+populations is respectively above a fixed $d>0$ and below $-d$.
+Whatever the value of $u(x)$ at the center, the mean squared increment
+on that disk is at least $d^2/8$. Integrating over centers gives an
+increment of size at least $c'/j$. Choose the largest dyadic
+$N_j\le \sqrt{c'/(2j)}/(2\pi r_j)$. By the same Parseval estimate,
+$H_{N_j}(u)\ge c'/(8j)$, while $\log N_j\asymp j$. Thus even one
+fixed analytic initial tracer and action at most one admit tails of
+order $1/\log N$ along a sequence of smooth divergence-free histories.
+A proof of (1) must allow that rate.
+
+\paragraph{Why a stagewise bound for this energy fails.}
+There are smooth incompressible histories of the prescribed half-band
+and sine for which one stage of bounded action increases $H_N(u)$ by
+a fixed positive amount at arbitrarily large $N$. Throughout this stage
+the half-band continues to pass the original disk test at radius
+$D_\kappa/N$ for every fixed $\kappa<1/2$ and a suitable constant
+$D_\kappa$. Thus charging the positive increment of $\log N\,H_N$
+to the cost of each stage cannot establish (1).
+
+Use $p$ rounds of horizontal then vertical periodic shears approximating
+the linear torus automorphism $C=\bigl(\begin{smallmatrix}1&1\\1&2\end{smallmatrix}\bigr)$.
+Each smooth shear agrees with its linear counterpart off an arbitrarily
+narrow seam by smoothing a period-one sawtooth of variation at most
+two. The total exceptional area in the output of the word can be made
+at most $\eta$ by taking the union of the seam preimages under the
+ideal prefixes and using preservation of area by both words.
+See \href{following-a-compressible-color-history.pdf}{the shear
+preparation} for the details. Consequently the scalar agrees off area
+$\eta$ with $g(x,y)=\sin(2\pi k\cdot(x,y))$, and the colors with
+$\{g>0\}$, where $k=e_2^TC^{-p}$, $n=|k_2|\to\infty$ and $|k|\asymp n$.
+Let $N=\lceil2|k|\rceil$ and $m=4N$. The ideal initial tail at $N$
+is zero and the true initial tail is at most $4\eta$.
+
+Apply the vertical shear
+\[
+ S_a(x,y)=(x,y+a\sin(2\pi m x)/(2\pi k_2))
+\]
+as $a$ increases smoothly from zero to a fixed small $a_0>0$.
+Its action is at most $a_0 m/n=O(a_0)$. The ideal scalar now equals
+$\sin(2\pi k\cdot(x,y)-a\sin(2\pi m x))$. Its term linear in $a$
+is $-a\cos(2\pi k\cdot(x,y))\sin(2\pi m x)$. Its four distinct
+Fourier modes all have modulus at least $m-|k|>N$, and its $L^2$ norm
+is $a/2$. The Taylor remainder has pointwise modulus at most $a^2/2$.
+High-frequency orthogonal projection is an $L^2$ contraction. Since
+the true scalar differs from the ideal one by at most $2\sqrt\eta$
+in $L^2$, its terminal tail has square root at least
+$a_0/2-a_0^2/2-2\sqrt\eta$. Choose $\eta=o(n^{-2})$. This proves
+the claimed fixed gain. Finally, for each $x$ the ideal blue set has vertical
+period $1/n$ and mean $1/2$ at every $a$. An interval's blue length
+differs from half its length by at most $2/n$. Integrating on the
+vertical chords of any radius-$e$ disk bounds the relative color error
+by $C/(ne)+C\eta/e^2$. Taking $e=D_\kappa/N$ proves the every-disk
+assertion. The preceding shear preparation pays order $p\asymp\log N$.
+Controlling the tail by the accumulated cost from the initial sine,
+under unrestricted motion, remains open.
+\end{document}

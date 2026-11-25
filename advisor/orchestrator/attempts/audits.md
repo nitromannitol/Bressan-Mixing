@@ -2,6 +2,7 @@
 
 Newest first. Each link goes to the exact entry in the orchestrator’s log, including earlier conclusions that were subsequently corrected.
 
+- [25 November 2026 — Testing the complete conjecture with one transported sine wave](../progress.md?plain=1#L1453)
 - [25 November 2026 — First proof-first submission from Neon](../progress.md?plain=1#L1444)
 - [25 November 2026 — Full candidate proofs requested and worker journals recovered](../progress.md?plain=1#L1438)
 - [25 November 2026 — What Carbon's side-edge excursions cost on real particle histories](../progress.md?plain=1#L1432)
