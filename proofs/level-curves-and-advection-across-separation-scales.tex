@@ -1,0 +1,217 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=.94in,vmargin=.82in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Level curves and advection across separation scales}}
+\newcommand{\T}{\mathbb T^2}
+\newcommand{\dd}{\,d}
+\begin{document}
+\begin{center}
+{\Large\bfseries Level curves and advection across separation scales}\\[3pt]
+24 November 2026
+\end{center}
+
+Carbon's Sections 32--33 track a potential between particle pairs
+of different sizes. The \href{advection-of-a-cross-scale-pair-potential.pdf}
+{moving-sector example} exhibits a logarithmic error in the proposed
+advection estimate. Here we prove an estimate independent of the
+number of scales by allowing an additional charge proportional to
+the action. We apply it to particles from the original mixing problem.
+
+\paragraph{A scale-independent advection estimate.}
+Use finitely many distinct dyadic radii $r\le1/16$, the torus
+distance $d$, and the positive radial kernel
+\[
+ k_r(d)=\frac{1}{rd}(1+d/r)^{-3/2}.
+\]
+Let $f_r$ be nonnegative densities with $\sum_r f_r\le H$.
+Write $W_r=k_r*f_r$, $W=\sum_r W_r$, and
+$P=\sum_{r>u}\int f_u(k_r*f_r)$. If $b$ is smooth, $g=|Db|$, then
+\[
+ \sum_{r>u}\iint f_r(x) f_u(y)|k'_r(d(x,y))|\,
+     |b(x)-b(y)|\dd x\dd y
+     \ \le\ C H\int gW+C H^2\int g .                            \tag{1}
+\]
+This controls absolute advection, including the signed derivative
+of the potential due to the common flow. All constants are uniform
+in the smallest radius. We use the distance kernel itself on the
+torus, whose cut locus has zero product area.
+
+\paragraph{Proof of (1).}
+It suffices by layer cake and coarea to replace the velocity difference
+by $|\mathbf1_D(x)-\mathbf1_D(y)|$, where $D$ is a regular superlevel
+set of one velocity component, and to bound the result by
+$CH\int_{\partial D}W\dd l+CH^2 P(D)$. The compact regular level
+has finitely many disjoint smooth closed components. Put
+$F_r=\sum_{u<r} f_u\le H$. Partition the distances $d(x,y)$ into
+dyadic intervals $(h/2,h]$, $h\le1$.
+
+First consider chords $[x,y]$ meeting a component of diameter
+at least $h/128$, using a shortest geodesic. For each such pair
+the annulus
+\[
+ \{z:h/1024<d(x,z)<3h\}
+\]
+contains length at least $ch$ of $\partial D$. Indeed the meeting
+point has distance at most $h$ from $x$. If necessary follow the
+connected component from it until the distance is at least $h/512$,
+which is possible by its diameter. From that point an arc of length
+$h/2048$ stays in the stated annulus. For fixed $x,r,h$ integrate
+in $y$ using $F_r\le H$ and the area bound $Ch^2$. Multiplying by
+the boundary length divided by $ch$ gives an upper bound by
+\[
+ CH f_r(x)
+ \int_{\partial D\cap\{h/1024<d(x,z)<3h\}}
+             k_r(d(x,z))\dd l(z).
+\]
+Here $h|k'_r(d(x,y))|\le C k_r(h)$ and $k_r(h)\le Ck_r(d(x,z))$
+in the annulus. Each $z\ne x$ is in a bounded number of these
+annuli. Summing in $h,r$ and integrating in $x$ gives the boundary
+integral of $W$.
+
+For the remaining chords with different endpoint colors, some
+component of diameter $l<h/128$ separates the endpoints in the
+sense that exactly one lies in its enclosed disk. Indeed all
+crossed components now have diameter below $1/128$. Such a
+component lies in an embedded ball of radius $2l$ and bounds a
+disk of area at most $Cl^2$ there (lift to a plane chart).
+For a transverse chord the parity of its crossings with each
+small curve equals the difference of the two disk indicators
+modulo two. The total parity is odd. Nontransverse chords and
+endpoints on the boundary can be discarded, by slicing in the
+chord direction or by Sard's theorem for lines in a chart.
+
+Charge all such pairs to the small components that qualify.
+For one of diameter $l$ use $f_r,F_r\le H$ and sum kernels before
+integrating. At any distance $d>0$,
+\[
+ \sum_r |k'_r(d)|\le C d^{-3}.
+\]
+Indeed the bounds $C/(rd^2)$ for $r\ge d$ and
+$C\sqrt r/d^{7/2}$ for $r<d$ sum geometrically. One endpoint
+belongs to the enclosed disk and $d>64l$. The integral is at
+most $CH^2 l^2\int_{d>64l}d^{-3}\dd y\le CH^2l$, allowing
+either endpoint to be inside. The sum of the diameters is bounded
+by perimeter. This proves (1).
+
+\paragraph{Damping and actual changes of scale.}
+Start at the terminal time of a mixer, run it backwards, and use
+the measure $\nu$ of pairs consisting of a deep-blue terminal
+particle and a white neighbor within $\epsilon$,
+as in \href{opposite-color-pairs-in-transit.pdf}{the parcel estimate}.
+Its mass is at least $\kappa\lambda/4$. Both transported marginals
+are bounded by $\lambda^{-2}$ times area. Initial reverse distances
+are at most $\epsilon$ and final distances are at least $1/8$.
+Start at the smallest dyadic $r_0\ge\epsilon$. Use its successive
+doublings $r$ up to $1/32$ inclusive. Stage $r_0$ starts at time
+zero; each stage $r$ ends when distance first reaches $2r$. Every
+pair completes all $N=\log_2(1/\epsilon)+O(1)$ stages. During a
+stage denote the current endpoints by $x,y$ and give the pair
+weight $e^{-B}$ with $B=0$ on entry and
+\[
+ \dot B=(k_r*g)(x)+(k_r*g)(y).
+\]
+Here $g$ is the gradient magnitude of the reversed velocity.
+Take $f_r$ to be the sum of the two weighted endpoint densities
+at the current stage. Then $\sum_r f_r\le H=2\lambda^{-2}$.
+Let $J=\int_0^1\int gW$ and $A=\int_0^1\int g$. We have
+\[
+                 c_{\lambda,\kappa}N\le J\le 2N.                \tag{2}
+\]
+Indeed $J$ integrates $e^{-B}\dot B$ over each stage and pair.
+While $d(x,y)\le 2r$, averaging line segments from each endpoint
+to a disk of radius $r$ about the midpoint gives
+$|b(x)-b(y)|/r\le C\dot B$. To check this, write the segment
+integrals in polar coordinates about the endpoint. The average
+is at most $C\int_{d(x,z)<3r}g(z)/d(x,z)\dd z$, and likewise
+at $y$. The kernel $k_r$ dominates $c/(rd)$ on this disk.
+Gaining at least $r$ in distance gives $B_{\rm end}\ge c$.
+Thus $1-e^{-B_{\rm end}}$ is bounded below. The upper bound
+follows from $1-e^{-B_{\rm end}}\le1$.
+
+At any time define $Q_r(x)=\sum_{v>r}k_v*f_v(x)$. Let $B_*$ be
+the integral over all entries into stages of
+$Q_r(x)+Q_r(y)$, using the entry endpoints and their new radius $r$,
+integrated against $\nu$. The weight is reset to one on entry.
+Then the original histories satisfy
+\[
+       N^2\le C_{\lambda,\kappa} A\,(A+N+B_*).                 \tag{3}
+\]
+In particular $B_*\le K N$ implies the original logarithmic
+lower bound with a constant depending also on $K$.
+
+Here are details of the estimate. The instantaneous loss $D$ in
+$P$ from differentiating the exponential weights obeys
+\[
+                D\ge c\int gW^2-CH\int gW .                    \tag{4}
+\]
+For completeness fix a source point $z$ and write $a=d(x,z)$,
+$b'=d(y,z)$ for endpoints of scales $r>u$. If $b'\le2a$ then
+$k_r(d(x,y))\ge c k_r(a)$ and damping of the finer endpoint
+supplies $k_u(b')$. If $b'>2a$ and $b'\ge r$, then
+$k_r(d(x,y))\ge ck_r(b')\ge ck_u(b')$ and damping of the coarser
+endpoint supplies $k_r(a)$. In the remaining case $2a<b'<r$,
+the omitted coarse integral is at most $CH b'/r$ for each $r$.
+Summing over $r>b'$ gives $CH$ and integrating the fine factor
+gives an error $CHW(z)$. Since $\|W_r\|_\infty\le CH$, the
+diagonal terms $\sum_r W_r^2$ have the same bound. This proves (4).
+
+Stage exits give nonpositive terms in $P$. An entering endpoint
+at $x$ gives $Q_r(x)$ from coarser partners. Finer partners
+contribute at most $\int k_r(d(x,y))\sum_{u<r}f_u(y)\dd y
+\le CH$. Their total entry charge is $O(HN)$. Initially all
+pairs occupy one radius and $P=0$. Integrating (1) and (4)
+through the stages and using $P\ge0$ therefore gives
+$\int_0^1\int gW^2\le C_H(J+A+N+B_*)$. Cauchy--Schwarz gives
+$J^2\le A\int_0^1\int gW^2$, proving (3) with (2).
+
+One can justify the differentiation by first cutting the kernels
+off at a finite height in the potential alone and writing the
+product rule along two independent pairs, each with finitely many
+stage changes. The changes have no positive-mass ties between
+independent pairs at times $t>0$: at any fixed time a first hit
+requires distance exactly $2r$, a set of zero mass for the
+absolutely continuous transported joint law. The common starts
+at zero give no interaction. Let the cutoff height tend to
+infinity. Monotone convergence handles positive damping and entry
+charges, and (1) dominates the integrated advection for smooth
+velocity at fixed finite $N$. Bounded marginals and the integrable
+kernels also bound exit charges for finite $N$.
+
+\paragraph{Where a sublogarithmic mixer would have to enter.}
+Normalize the measure counting both endpoints at all stage entries
+to probability. Its mass before normalization is $2N\|\nu\|$.
+Condition on the entry time and new radius and denote the conditional
+distribution of the entering endpoint by $\rho_{t,r}$. Let $I$ be the
+mean relative entropy of these distributions with respect to uniform
+area, allowing $+\infty$ for a singular distribution. Then
+\[
+                    A\ge c_{\lambda,\kappa}\frac{N}{1+I}.       \tag{5}
+\]
+In particular a bounded mean entropy of entry positions suffices
+even when the entry times themselves have an arbitrary distribution.
+
+To see this, for any measurable $E$ of area $p>0$,
+$\int_E W=\sum_r\int f_r(k_r*\mathbf1_E)\le CH\int M\mathbf1_E$,
+where $M$ is the centered disk maximal function. Each radial
+decreasing kernel has uniformly bounded integral and is an average
+of disk indicators normalized by area, by layer cake. The weak
+$(1,1)$ inequality and $M\mathbf1_E\le1$ give
+$\int_E W\le CHp(1+\log(1/p))$. Apply this to superlevel sets
+to get $\int\exp(W/(C' H))\le C$ uniformly at each time, increasing
+$C'$ if necessary. Since $Q_r\le W$, the entropy inequality
+(Jensen applied to the logarithm against $\rho_{t,r}$) bounds
+the conditional mean of $Q_r$ by $CH(1+
+\operatorname{Ent}(\rho_{t,r}\mid\dd x))$. Thus
+$B_*\le C_H N(1+I)$. If $A\le N$, (3) gives (5); if $A>N$ it is
+immediate. In particular $A=o(N)$ would require $I\to\infty$.
+
+The previous spatial counterexample rules out charging advection
+to $gW$ with an arbitrarily small universal-budget remainder of
+the proposed form. Formula (1) supplies the required estimate for
+the bounded marginals of the original pairs with an ordinary action
+term. A general upper bound on their entry charge $B_*$ is still
+missing. This proof makes no assumption that Carbon's separate
+variable-radius selector has bounded pointwise marginals.
+\end{document}
