@@ -1,0 +1,221 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=.90in,vmargin=.79in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\dd}{\,d}
+\newcommand{\T}{\mathbb T^2}
+\setlength{\emergencystretch}{1.6em}
+\hypersetup{pdftitle={Relabeling the multiscale log-distance functional}}
+\begin{document}
+\begin{center}
+{\Large\bfseries Relabeling the multiscale log-distance functional}\\[3pt]
+Bressan Mixing Project, 25 November 2026
+\end{center}
+Neon's Checkpoint 44 asks whether a unit-action stage has bounded
+increment in a multiscale log-distance functional, uniformly over every
+preceding change of coordinates. Carbon's Section 13 optimizes
+logarithmic stretch over particle pairs with bounded marginals. These
+two proposals test the same unit-action estimate up to constants,
+even if the changes of coordinates are required to be smooth
+incompressible flows from the identity.
+
+\paragraph{Precise comparison.}
+Use normalized area and shortest distance $d$ on the unit flat torus.
+Fix a smooth diffeomorphism $Y=Z^{-1}$ with
+$\det DY\ge\ell$, $0<\ell\le1$. For $a\ne b$ set
+$c(a,b)=\log(d(Ya,Yb)/d(a,b))$ and set $c(a,a)=0$. Write
+$c_\epsilon=\log[(d(Ya,Yb)+\epsilon)/(d(a,b)+\epsilon)]$ and
+$k_\epsilon(z)=1/[Z_\epsilon(d(0,z)^2+\epsilon^2)]$, with
+$Z_\epsilon$ chosen to give integral one. Define
+\[
+ P(Y)=\sup_{\pi_1,\pi_2\le dx}\int c_+\dd\pi,\qquad
+ D_\epsilon(X,Y)=\iint k_\epsilon(u-w)
+        c_\epsilon(X^{-1}u,X^{-1}w)\dd u\dd w .
+\]
+The supremum runs over nonnegative pair measures. The second quantity
+is exactly $S_\epsilon(X\circ Z)-S_\epsilon(X)$ in Neon's notation.
+Let $X$ range over endpoints of smooth incompressible flows from the
+identity, without a cost bound on $X$. Then
+\[
+ \frac12 P(Y)+\frac12\log\ell
+ \ \le\ \liminf_{\epsilon\downarrow0}\sup_X D_\epsilon(X,Y)
+ \ \le\ \sup_{\epsilon>0,X}D_\epsilon(X,Y)\ \le\ P(Y).        \tag{1}
+\]
+For the last inequality the pulled-back kernel is a coupling with
+uniform marginals and $c_\epsilon\le c_+$. More generally if
+$\det DX\le B$, that upper bound is $B P(Y)$. The lower bound uses
+only incompressible $X$.
+
+\paragraph{Realizing joint distributions by smooth coordinate changes.}
+Any probability measure $\gamma(du,da)$ with both marginals equal to
+area is a weak limit of graph measures $du\,\delta_{X^{-1}u}(da)$
+for the stated smooth maps. Here is an explicit justification.
+Partition both tori into the same $n^2$ equal grid squares. After
+multiplication by $n^2$ the matrix of cell masses is doubly stochastic.
+Decompose it into permutation matrices by the finite
+Birkhoff--von Neumann theorem. Round their coefficients to nonnegative
+multiples of $1/q^2$ with sum one, taking $q$ even and large.
+Subdivide each square into $q^2$ equal squares. The integer numbers
+of subcells assigned from each coarse cell to each destination admit
+a bijection of all the subcells, since every row and column total is
+$q^2$. The resulting macrocell masses approximate those of $\gamma$.
+
+On a grid of even side $nq\ge4$ each such bijection is a word in
+cyclic shifts of individual rows and columns. Indeed the commutator
+of a nonzero row shift and a nonzero column shift is a three-cycle
+on their intersection and its two shifted images (up to orientation).
+These triples generate the alternating group: they cover a connected
+hypergraph and alternating groups on two sets of size at least three
+with nonempty intersection generate the alternating group on the
+union. For the latter fact, if only one vertex is shared, conjugate
+a cycle on it and two new vertices by a permutation of the old set;
+combining the two cycles yields a cycle on two old vertices and a
+new one. Cycles with two old vertices then adjoin each new vertex
+in turn. An elementary row shift is an odd permutation on this even
+grid. Replace each shift by a smooth periodic shear flat on the
+slightly shrunken row or column. The central square in each subcell
+translates by an integral number of grid spacings at every completed
+stroke. Thus on a fraction arbitrarily close to one the word realizes
+the exact permutation of subcells. All generating paths are smooth
+and area-preserving after time changes flat at joins. Let the
+coarse mesh tend to zero and the cell mass and removed area errors
+tend to zero. Uniform continuity of tests proves the weak limit.
+For a fixed $\epsilon$, the test
+$k_\epsilon(u-w)c_\epsilon(a,b)$ is bounded and continuous.
+Consequently its integral against $\gamma\otimes\gamma$ is attainable
+to arbitrary accuracy in $D_\epsilon$, by weak convergence of the
+product graph measures.
+
+\paragraph{Encoding a chosen particle pairing.}
+Take any candidate for $P(Y)$, discard the part on which $c\le0$
+and the part with $d(a,b)<\eta$, and symmetrize; call the result
+$\pi$. The discarded positive integral tends to zero as $\eta\downarrow0$
+for this fixed plan since $c$ is bounded off the diagonal by the
+bi-Lipschitz constants of $Y$. Let $Q_i$ be equal axis-aligned squares
+of mesh $1/n$, let $u_i$ be uniform probability on $Q_i$, and put
+$p_{ij}=\pi(Q_i\times Q_j)$ and $p_i=\sum_jp_{ij}\le|Q_i|$.
+Partition the output torus into packets of areas $p_{ij}$ and
+$|Q_i|-p_i$ (vertical strips suffice). On the former give its
+coordinate $u$ the conditional source law $(u_i+u_j)/2$, and on
+the latter give it $u_i$. The measure $\gamma$ so obtained has source
+marginal equal to area, by symmetry and the choice of the residual
+packets.
+
+Fix this finite partition. The normalized kernels $k_\epsilon$ are
+an approximate identity: their mass outside each fixed radius tends
+to zero as $Z_\epsilon\to\infty$. Thus the two output points fall in
+the same packet with probability tending to one, and the contribution
+of each packet tends to its area times the integral of $c$ against
+two independent copies of its conditional source law. Here
+$c_\epsilon\to c$ off the diagonal, with a common bound, and the
+source laws have densities. This limit is available as a lower bound
+for $\liminf\sup_X$ by the graph approximation at each $\epsilon$.
+
+In a two-cell packet the cross terms have total weight one half.
+For mesh $1/n\ll\eta$, continuity away from the diagonal shows
+that their total contribution tends to $\frac12\int c\dd\pi$ as
+$n\to\infty$. For every same-cell term, uniformly over $i$,
+\[
+              \iint c(a,b)\dd u_i(a)\dd u_i(b)
+                     \ge \tfrac12\log\ell-o(1).
+\]
+Indeed on a sufficiently small cell use a single lift and replace
+$Y(a)-Y(b)$ by $A(a-b)$, $A=DY$ at the center. Uniform continuity
+of $DY$ and the positive minimum singular value of $DY$ make the
+logarithmic error $o(1)$, including at arbitrarily small nonzero
+distances. The difference $a-b$ of independent uniform square
+points has a law invariant under a quarter turn $J$. The area
+inequality $|Av|\,|AJv|\ge |\det A|\,|v|^2$ gives the claim.
+All same-cell weights sum to at most one, and $\log\ell\le0$.
+Send $n$ to infinity, then $\eta$ to zero, and optimize to obtain
+(1). There is no estimate on the action used to produce these
+coordinate changes.
+
+\paragraph{Imposing the original every-disk condition.}
+The lower test survives even if $X$ and the entire composed history
+must mix the prescribed initial band in every terminal
+$\epsilon$-disk. Suppose $Z$ is a stage of a smooth flow obeying the
+original all-time Jacobian bounds. Precede it, if necessary, by a
+vertical translation $T$ of zero gradient action such that
+$|ZT(E_0)|=1/2$. Indeed the area of the image of the translated
+half-band is continuous in the translation, and its average is
+$1/2$ by Fubini and $\int\det DZ=1$. The extra translation has no
+effect on $c,c_\epsilon$, since $(ZT)^{-1}=T^{-1}Y$.
+After $ZT$ run the incompressible history realizing $X$. The
+prescribed Jacobian bounds hold throughout this concatenation.
+
+In the construction replace every conditional source law $\mu_u$
+by $(1-t)\mu_u+t\,da$, where $2\kappa<t<1$.
+The marginals are unchanged. For each of $C=E_0,ZT(E_0)$ the
+conditional probability of $C$ is between $t/2$ and $1-t/2$ at
+every output point. For fixed $\epsilon$ the approximating smooth
+maps give these same bounds up to an arbitrarily small error for
+the area fractions of $X(C)$ in \emph{every} $\epsilon$-disk.
+Indeed the graph test is the product of two indicators with
+boundaries null for the respective marginals. Convergence is
+uniform in the disk center by a finite net and the uniformly small
+area of symmetric differences of nearby disks at fixed radius.
+This applies simultaneously to both colors just specified and to
+the increment test. Thus each supremum at that radius may be
+restricted to these genuine mixers.
+
+For the limiting joint distribution the new increment at fixed
+$\epsilon$ is exactly the old one times $(1-t)^2$, plus
+$(2t-t^2)\iint c_\epsilon(a,b)\dd a\dd b$: in a cross term
+integrate out the independent output coordinate using
+$\int k_\epsilon=1$, then use the uniform source marginal.
+The added integral tends to $I(Y)=\iint c\dd a\dd b$.
+If $Y$ preserves area, $I(Y)=0$. Otherwise
+$I(Y)\ge-\tfrac12[1+\log(\pi/\ell)]$, since independent uniform
+$a,b$ obey $\Pr(d(Ya,Yb)<r)\le\min(1,\pi r^2/\ell)$.
+Consequently the constrained lower bound in (1) becomes
+\[
+ (1-2\kappa)^2\big[\tfrac12 P(Y)+\tfrac12\log\ell\big]
+      +\big[1-(1-2\kappa)^2\big]I(Y),
+\]
+by taking $t\downarrow2\kappa$. In particular in the incompressible
+case the coefficient of $P(Y)$ is $(1-2\kappa)^2/2$, with no
+additive loss. Both endpoint disk tests are at the same regularizing
+scale. The cost of $Z$ is the original stage cost; the cost of
+the smooth incompressible suffix $X$ remains unrestricted.
+
+\paragraph{What happens if the coordinate change is fixed first.}
+For any fixed smooth $X$, put $a=X^{-1}u$ and $H=DX^{-1}(u)$. Directly
+from the kernel,
+\[
+ \lim_{\epsilon\downarrow0}D_\epsilon(X,Y)=
+ \int_\T\int_{\mathbb S^1}
+       \log\frac{|DY(a)H\theta|}{|H\theta|}
+            \dd\sigma(\theta)\dd u ,
+\]
+where $\sigma$ is uniform probability on directions. For fixed
+$L>1$ and $0<r<1/4$ the kernel mass on $L\epsilon<|u-w|<r$ tends
+to one. The regularizer gives error $O_{X,Y}(1/L)$ there, and
+replacing smooth differences by their differentials gives a uniform
+error tending to zero with $r$. Directions on this annulus are
+uniform. Taking the limits proves the formula. In particular if
+$Y$ is an endpoint of a flow of action $A$ and lower Jacobian bound
+$\lambda'$, the result for incompressible $X$ is at most
+$\int\log^+\|DY\|_{\rm op}\le(\lambda')^{-1} A$
+by the differential equation along paths. A backward segment of an
+original flow has $\lambda'\ge\lambda^2$.
+
+The change in order of optimization is measurable even for one
+smooth shear. Take $Y(x,y)=(x+f(y),y)$ with $f$ a smoothed half-width
+step of height $0<\delta<1/64$, transition half-width below
+$\delta/4$, zero just below zero and equal to $\delta$ just above.
+Its action is $2\delta$. Pair $(x,y)$ for
+$\delta<y<1/16$ with $(x-2y,-y)$; both marginals are bounded by
+area. The displacement $(2y,2y)$ becomes $(2y+\delta,2y)$ and
+$c\ge c_0\delta/y$ there with an absolute $c_0>0$. Hence (1) gives
+$\liminf\sup_X D_\epsilon(X,Y)\ge c_1\delta\log(1/\delta)$ for
+small $\delta$, whereas $\sup_X\lim D_\epsilon(X,Y)\le2\delta$.
+The small-stage estimate linear in action fails with unrestricted
+relabeling. A bound by an absolute constant for stages of action at
+most one remains open. By (1), proving it uniformly would also
+bound the positive logarithmic distortion for every coupling with
+bounded marginals. The original mixing problem can use the actual
+preceding history and its cost; the supremum above discards that
+information.
+\end{document}

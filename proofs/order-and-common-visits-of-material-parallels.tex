@@ -1,0 +1,139 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=.95in,vmargin=.8in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\T}{\mathbb T^2}
+\hypersetup{pdftitle={Order and common visits of material parallels}}
+\setlength{\emergencystretch}{1.5em}
+\begin{document}
+\begin{center}
+{\Large\bfseries Order and common visits of material parallels}\\[3pt]
+Bressan Mixing Project, 25 November 2026
+\end{center}
+Carbon's Section 58.2 uses coordinatewise monotonicity of a sequence
+of planar jumps. For $\omega^\perp=(-\omega_2,\omega_1)$ a positive
+jump at a vertical wall moves upward, whereas a positive jump at a
+horizontal wall moves left. The latter violates coordinatewise order
+across the wall. Changing the rotation convention reverses which
+jump fails. A separately sign-corrected model on a planar box need
+not be the periodic flow of the conjecture. Here are two necessary
+order violations for the actual torus endpoint.
+
+\paragraph{Order on a subset of labels.}
+Let $F$ be the terminal map of an admissible mixer, and use its
+identity-periodic lift, $F(a+k)=F(a)+k$. Let $G$ be a measurable
+set of labels and $\widetilde G$ its periodic preimage.
+Suppose that for all coordinatewise ordered $a\le b$ in
+$\widetilde G$ the output heights satisfy
+$F_2(a)\le F_2(b)+\eta$, with $0\le\eta<1/4$. Then
+\[
+                    |\T\setminus G|\ge
+                    \lambda(\kappa-4\eta-4\epsilon).              \tag{1}
+\]
+The condition only involves one output coordinate. Given any two
+retained labels at ordered heights, horizontal integer translation
+makes them coordinatewise ordered without changing output heights.
+If $G$ is nonempty, put
+$\phi(t)=\sup\{F_2(x,y):(x,y)\in\widetilde G,\ y\le t\}$.
+It is finite, nondecreasing, satisfies $\phi(t+1)=\phi(t)+1$, and
+$\phi(y)-\eta\le F_2(x,y)\le\phi(y)$ on retained labels.
+Let $H$ be the horizontal band from $\phi(0)$ to $\phi(1/2)$ in
+the increasing circular direction, using this lift to specify its
+width in $[0,1]$. The image of every retained blue label lies in
+this band up to a vertical error $\eta$, and retained white labels
+likewise lie in its complementary interval up to that error.
+Consequently the symmetric difference between $H$ and the actual
+blue image has area at most $\lambda^{-1}|G^c|+4\eta$.
+The empty-set case of (1) is immediate.
+
+On the other hand convolution of the terminal blue indicator with
+normalized $\epsilon$-disk area gives values in $[\kappa,1-\kappa]$.
+Its $L^1$ discrepancy from any band indicator is at least $\kappa$.
+Replacing the band indicator by its convolution costs at most
+$4\epsilon$ in $L^1$ by its boundary strips, and convolution
+contracts the $L^1$ norm of the difference. This proves (1).
+In particular sign or order errors confined to a vanishing area
+of labels cannot account for the observed mixing, even with
+arbitrary behavior on the exceptional set.
+
+\paragraph{Many parallels visit the same terminal disks.}
+Write $\Gamma_y=F(\{(x,y):x\in\mathbb R/\mathbb Z\})$.
+There is one interval $I$, either $[0,1/8]$ or $[3/8,1/2]$,
+and one set $E$ of terminal centers with $|E|\ge\lambda/8$ such
+that $d(z,\Gamma_y)\le\epsilon$ for \emph{every} $z\in E$ and
+\emph{every} $y\in I$. Indeed the image of the deep blue band
+$1/8<y<3/8$ has area at least $\lambda/4$. Join each of its points
+$z$ inside its $\epsilon$-disk to a white point in that disk. Upon
+pullback the continuous path first exits the blue band either at
+height zero or at height $1/2$. Before its first exit it visits
+all heights in the respective interval. The two candidate center
+sets defined by $\sup_{y\in I}d(z,\Gamma_y)\le\epsilon$ are closed
+by continuity; together they cover all the deep-blue centers.
+One therefore has the claimed area.
+
+At each radius $\epsilon\le r\le r_0(\lambda)$ choose a maximal
+$10r$-separated set in $E$. Its cardinality $M$ is at least
+$c\lambda/r^2$ since the $10r$ disks cover $E$. Every single leaf
+over $I$ meets the $\epsilon$-disk of every one of these centers.
+This also gives a signed statement along the leaf. Follow its lift
+once around in material order, stopping whenever its maximum-norm
+displacement from the preceding stop reaches $r$. Include the final
+remainder. The number $L$ of full intervals is finite by smoothness.
+Each interval has torus diameter at most $2\sqrt2 r$ and so can
+visit at most one of the selected disks. Hence $L+1\ge M$.
+The full increments $v_j$ have maximum norm $r$, the remainder
+has norm at most $r$, and their sum is $(1,0)$ by periodicity.
+
+For any prescribed signs $s_1,s_2\in\{-1,1\}$,
+\[
+ \sum_{j,i}(-s_i v_{j,i})_+
+   =\tfrac12\left(\sum_j |v_j|_1-s_1\right)\ge(rL-1)/2 .
+\]
+If $T$ intervals have an opposing coordinate displacement of
+magnitude at least $r/16$, the left side is at most
+$2rT+(L+1)r/8$. Taking $r_0(\lambda)$ small enough gives
+$T\ge cL\ge c'\lambda/r^2$. Thus the \emph{same whole interval}
+of initial heights has order violations of size $r$ on at least
+this many disjoint material subarcs per leaf, at every scale in
+the indicated range. The centers and intervals along a leaf may
+depend on $r$; the height interval and set of centers $E$ do not.
+
+\paragraph{Signed gradient interactions on disjoint material intervals.}
+These finite excursions test the
+\href{ordered-velocity-gradients-along-mixing-trajectories.pdf}{ordered-gradient identity}
+on actual subarcs. On a label $a=(x,y)$ let $B_t=D b(t,X_t a)$,
+$J_t=\det D X_t(a)$, $C_t=B_t-(\operatorname{tr}B_t)\mathrm{Id}$,
+and $S(a)=\int_0^1|B_t|\,dt$. The exact decomposition for the
+whole history reads
+\[
+ D F(a)e_1=J_1\left[e_1+\int_0^1 C_t e_1/J_t\,dt+R(a)e_1\right],
+ \qquad
+ R(a)=\int_{0<s<t<1} J_t^{-1} C_t B_s D X_s(a)\,ds\,dt .
+\]
+Fix $s_1=1$ and either sign $s_2$. For an opposing stop interval
+$U$ choose a witnessing component $i$. The constant-column term
+$J_1e_1$ contributes at most zero to its negative signed displacement.
+The middle term contributes in absolute value at most
+$C_\lambda\int_U S(x,y)\,dx$. Hence, with at most
+$C'_\lambda r^{-1}\int_0^1 S(x,y)\,dx$ exceptions among these
+disjoint intervals, the actual signed interaction satisfies
+\[
+             -s_i\int_U J_1(x,y)(R(x,y)e_1)_i\,dx\ge r/32.         \tag{2}
+\]
+In fact each exception spends at least $r/(32C_\lambda)$ of the
+displayed strain integral on its own interval. The spatial integral
+of $S$ is at most $\lambda^{-1}A$ for the original action $A$.
+Markov therefore gives a subset of $I$ of length at least $1/16$
+on which $\int S(x,y)\,dx\le 16\lambda^{-1}A$.
+Uniformly over these heights and all
+$\epsilon\le r\le c_\lambda/(1+A)$, (2) holds on at least
+$c'_\lambda/r^2$ disjoint subarcs, decreasing $c_\lambda$ so the
+exception count is at most half and $r\le r_0(\lambda)$.
+In particular a hypothetical sublogarithmic mixer must realize
+these signed interactions over this entire scale range on the same
+positive-measure family of heights. The intervals at different
+radii can overlap, and the interaction density within each may
+concentrate. A bound charging them across radii to the action
+remains open.
+\end{document}
