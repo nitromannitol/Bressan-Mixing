@@ -1,0 +1,208 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=.92in,vmargin=.84in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The action between successive disk doublings}}
+\newcommand{\T}{\mathbb T^2}
+\newcommand{\dd}{\,d}
+\begin{document}
+\begin{center}
+{\Large\bfseries The action between successive disk doublings}\\[3pt]
+25 November 2026
+\end{center}
+
+A long image diameter can be created by a parcel of negligible area.
+We instead use the \href{two-groups-separated-at-the-terminal-time.pdf}
+{two terminally separated groups of fixed area} required by a
+hypothetical sublogarithmic mixer. We obtain an Eulerian gradient cost in
+a moving annulus at each successive scale. All the billed time intervals
+for one disk have disjoint interiors.
+
+\paragraph{Cost at each scale.}
+Let $Y_t$ be a smooth flow on the flat unit torus from the identity,
+with $\ell\le\det DY_t\le\ell^{-1}$. In an initial disk $B$ of radius
+$r$ there are sets $U,V$ each of area at least $\alpha |B|$, such that
+$d(Y_1 u,Y_1 v)\ge D$ for every $u\in U,v\in V$. Take $0<\alpha\le1/2$.
+Put $s_j=4^jr$. Let $J$ be the largest nonnegative integer with
+$s_J<D/2$ and $s_J\le1/8$, assuming $J\ge1$.
+For $0\le j<J$ there are ordered intervals $I_j$ with disjoint interiors
+and moving annuli
+\[
+ \mathcal A_j(t)=\{z:2s_j<d(z,c_j(t))<3s_j\},\qquad t\in I_j,
+\]
+which satisfy
+\[
+ \int_{I_j}\!\int_{\mathcal A_j(t)} |D b(t,z)|\dd z\dd t
+       \ \ge\ c\sqrt{\ell\alpha}\,\frac{r s_j}{j+2} .          \tag{1}
+\]
+The centers and times can be chosen separately for each initial disk.
+This also applies to any initial measurable set of area $v$ in a
+radius-$r$ disk, with $r$ on the right replaced by $\sqrt{v}$ and the
+fractions measured relative to $v$.
+
+\paragraph{Selecting the times.}
+Normalize the initial area on the chosen set to a probability $\mu$.
+For fixed $s$ define the concentration function
+\[
+ P_s(t)=\max_{c\in\T}\mu\{y:d(Y_t y,c)\le s\}.
+\]
+The ball mass is jointly continuous in $t,c$ by dominated convergence,
+since transported area gives no mass to circles. The maximum is
+attained and is continuous in time. Initially $P_{s_j}=1$, while
+at the endpoint $P_{s_j}\le1-\alpha$ since a radius-$s_j$ disk
+cannot meet both separated groups. Put
+\[
+ \theta_j=1-\alpha/2+\frac{\alpha}{4(j+1)},\qquad
+ \Delta_j=\theta_j-\theta_{j+1}=\frac{\alpha}{4(j+1)(j+2)} .
+\]
+Take $t_0=0$, and for $1\le j\le J$ let $t_j$ be the first time
+$P_{s_j}\le\theta_j$. Then $0=t_0<t_1<\cdots<t_J$ by
+$P_{s_{j+1}}\ge P_{s_j}$, the strict threshold gaps and continuity.
+Choose a disk of radius $s_j$ at $t_j$ containing fraction at least
+$\theta_j$, also possible at $j=0$. At $t_{j+1}$ every disk of radius
+$4s_j$ has fraction at most $\theta_{j+1}$. Put $I_j=[t_j,t_{j+1}]$.
+This selection allows mass to disperse and return before any $t_j$.
+
+\paragraph{Charging Eulerian gradient inside the annulus.}
+Start $c_j$ at the chosen center at $t_j$ and move it at mean velocity
+on $\mathcal A_j(t)$. Convolution of a smooth periodic velocity with the
+normalized annulus indicator gives a smooth vector field for this ODE.
+Among the labels that started the interval inside the radius-$s_j$ ball,
+a set $H$ of initial area at least $v\Delta_j$ finishes outside the
+radius-$4s_j$ ball about the final moving center. For each of these
+labels the clipped function
+\[
+ t\longmapsto \min(s_j,\max(0,d(Y_t y,c_j(t))-2s_j))
+\]
+increases by $s_j$ between endpoints. Its absolute derivative is
+bounded almost everywhere by
+$\mathbf1_{\mathcal A_j(t)}(Y_ty)|b(t,Y_t y)-c_j'(t)|$.
+The distance has no cut-locus issue on this annulus.
+Integrate over $H$ and use Cauchy--Schwarz in initial area followed
+by change of variables at time $t$. This gives
+\[
+ s_j |H|\ \le\ \sqrt{|H|/\ell}\,
+    \int_{I_j}\|b(t,\cdot)-c_j'(t)\|_{L^2(\mathcal A_j(t))}\dd t.
+\]
+The Sobolev--Poincar\'e inequality on a round planar annulus bounds
+the $L^2$ norm by $C\int_{\mathcal A_j(t)}|Db|$ since $c_j'$ is its
+mean. The constant is independent of $s_j$ by planar scaling.
+For instance, use the $W^{1,1}$ extension on the fixed annulus
+$2<|z|<3$, the planar Sobolev inequality, and the ordinary $L^1$
+Poincar\'e inequality after subtracting the mean. Since
+$\sqrt{|H|}\ge\sqrt{v\Delta_j}$, (1) follows.
+
+\paragraph{What adds across disks.}
+For a finite family of initial disks satisfying the hypotheses (with
+the same $\alpha,\ell$), let the intervals and annuli above carry an
+index $i$. For any nonnegative coefficients $w_{ij}$ satisfying
+$\sum_{i,j} w_{ij}\mathbf1_{I_{ij}}(t)\mathbf1_{\mathcal A_{ij}(t)}(z)
+\le1$ almost everywhere, summing (1) yields the action lower bound
+\[
+ \int_0^1\!\int_\T |Db|
+    \ \ge\ c\sqrt{\ell\alpha}
+             \sum_{i,j} w_{ij}\frac{r_i s_{ij}}{j+2}.           \tag{2}
+\]
+For one disk, all $w_{ij}=1$ are admissible. For many disks, a
+sufficient condition to charge $c\sum_i J_i r_i^2$ is a uniform
+bound on the multiplicity weighted by $(j+2)r_i/s_{ij}$; the
+weight decays geometrically at large scale ratios.
+The smooth flow determines the annuli, and a material disk can
+contribute at only one scale at almost every time. Distinct material
+disks can still have overlapping annuli. An appropriate bound on
+their combined charges in the original mixing test remains open.
+\paragraph{A simultaneous obstruction for the original mixer.}
+One may shorten each interval at the first time the comoving radius-$4s_j$
+disk contains at most fraction $\theta_{j+1}$. Its mass is continuous,
+starts at least $\theta_j$, and meets this condition by $t_{j+1}$.
+The proof of (1) applies on the shortened interval, throughout which
+the radius-$4s_j$ disk contains at least $\theta_{j+1}\ge 1/2$.
+
+In an original mixer of resolution $\epsilon$, take the disjoint
+$\epsilon$-disks centered on a square grid of side
+$1/\lfloor 1/(3\epsilon)\rfloor$ for sufficiently small $\epsilon$.
+Their combined area exceeds an absolute constant $b_0>0$.
+The image of the initial width-$h$ neighborhood of the two interfaces
+has area at most $4h/\lambda$. Discard any disk in which this image
+occupies more than a $\kappa/2$ fraction. The discarded area is at most
+$8h/(\lambda\kappa)$. Taking $h=b_0\lambda\kappa/32$ leaves disjoint
+disks of combined area at least $b_0/2$. In reverse time, within each
+disk at least a $\kappa/2$ fraction of each color ends at distance
+at least $h$ from both interfaces. The two groups have mutual terminal
+distance at least $2h$. Thus (1) applies to all these disks with common
+$r=\epsilon$, $D=2h$, $\ell=\lambda^2$ and
+$J\asymp_{\lambda,\kappa}\log(1/\epsilon)$.
+
+Write $N_j(t,z)$ for the number of shortened annuli at scale $s_j$
+containing $z$ at time $t$. Multiplying (1) by $(j+2)4^{-j}$ and
+summing over the retained disks and scales gives the actual charge
+\[
+ c_{\lambda,\kappa}\log(1/\epsilon)
+ \ \le\ \int_0^1\!\int_\T |D b(t,z)|
+            \sum_{j<J}(j+2)4^{-j}N_j(t,z)\dd z\dd t .          \tag{3}
+\]
+Here $b$ denotes the reversed Eulerian velocity. Whenever an annulus is
+counted, at least half the initial disk's labels have images in
+$B(z,7s_j)$. Distinct initial disks have disjoint images, so bounded
+compression gives $N_j(t,z)\le C_\lambda 16^j$. The same statement
+holds if the larger ball wraps around the torus by the Euclidean
+upper bound for its area.
+
+Consequently an original mixer of action $A$ admits a time, a point
+with nonzero gradient, and a scale $j$ with
+\[
+ N_j(t,z)\ \ge\ c_{\lambda,\kappa}
+          \frac{\log(1/\epsilon)}{A}\frac{4^j}{(j+2)^3}.         \tag{4}
+\]
+Otherwise summing the bound against $(j+2)4^{-j}$ contradicts (3),
+with the constant chosen using $\sum_{j\ge0}(j+2)^{-2}<\infty$.
+On a sublogarithmic sequence such indices tend to infinity by
+$N_j\le C_\lambda16^j$. In particular the unresolved overlap requires
+many distinct initial disks, at a common time and at the same radius,
+with at least half of each disk's material still near the charged annuli.
+The area bound permits this multiplicity; it does not close (3).
+\paragraph{A stronger multiplicity bound using disjoint transported matter.}
+For the grid disks, enlarge the observation radius and count
+$M_j(t,z)=\#\{i:t\in I_{ij},\ d(z,c_{ij}(t))\le 20s_j\}$
+on the shortened intervals. Then (3) still holds with $N_j$ replaced
+by $\sqrt{M_j}$ and with a new constant depending on $\lambda,\kappa$.
+In particular some $t,z,j$ satisfy
+\[
+ M_j(t,z)\ \ge\ c_{\lambda,\kappa}
+       \left(\frac{\log(1/\epsilon)}{A}\right)^2
+            \frac{16^j}{(j+2)^6}.                               \tag{5}
+\]
+The elementary area ceiling is $C_\lambda16^j$, since half of each
+counted disk lies in $B(z,24s_j)$ in current coordinates.
+
+Here are the details of the improved charge. In each escape group
+retain exactly $h_j=\pi r^2\Delta_j$ of initial area, which is possible
+by nonatomicity. For fixed $j,t$ partition the torus into squares of
+side between $s_j/2$ and $s_j$. Group the currently active annuli by
+the squares $Q$ holding their centers. If $n$ annuli belong to $Q$,
+all lie in the concentric square $Q^*$ of side $10s_j$. These squares
+can be treated in planar lifts since $s_j\le1/32$ for $j<J$.
+Write $\bar b_Q$ for the mean on $Q^*$ and
+$G_Q=\int_{Q^*}|Db|$. Sobolev--Poincar\'e on $Q^*$ yields
+$\|b-\bar b_Q\|_{L^2(Q^*)}\le C G_Q$ and
+$|c_{ij}'-\bar b_Q|\le C G_Q/s_j$ for every center in $Q$.
+The active retained labels inside their respective annuli are disjoint
+across disks. Their total initial area is at most
+$u=\min(nh_j,|Q^*|/\ell)$. Thus the sum of their integrals of
+$|b(t,Y_t y)-c_{ij}'|$ is at most
+\[
+ (\sqrt{u/\ell}+C u/s_j)\,C G_Q
+       \ \le\ C_\ell\sqrt{nh_j}\, G_Q .
+\]
+The first term uses disjointness after transport and Cauchy--Schwarz.
+For every $z\in Q^*$ one has $n\le M_j(t,z)$. The enlarged squares
+have bounded overlap for fixed $j$. Integrate in time and multiply
+by $r^2/(s_jh_j)$, so that the required travel $s_j h_j$ per disk
+contributes $r^2$ on the left. The coefficient of $\sqrt{M_j}$ on
+the right is at most $C_{\lambda,\kappa}(j+2)4^{-j}$.
+Summing in $j$ proves the stated improvement, and the argument for
+(4) gives (5). This accounts for shared gradient cost among disks at
+a single scale. Controlling the remaining contribution of dense
+groups across different scales is open.
+\end{document}
