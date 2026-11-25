@@ -1,0 +1,149 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=.84in,vmargin=.75in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\dd}{\,d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\T}{\mathbb T^2}
+\newcommand{\ind}{\mathbf1}
+\title{The sharp change of optimal logarithmic transport through a shear}
+\author{Referee audit of Neon's Section 65, Obstruction 60(d)}
+\date{25 November 2026}
+\begin{document}
+\maketitle
+Let $c(r)=\log(1+r/\eps)$ and let $W_\eps(E)$ be the optimal cost
+between the probability densities $2\ind_E$ and $2\ind_{E^c}$ on
+the unit flat torus, with cost $c(d)$. Neon uses assignments at
+$n=32,64$ to support an asymptotic rate claim. They measure discrete
+instances. The following continuum estimate verifies the rate
+obstruction for the functional on an explicitly certified family.
+
+\paragraph{Result.}
+For sufficiently small $u,\eps>0$, the supremum of the absolute
+change of $W_\eps$ through a smooth horizontal shear of action at
+most $2u$ is comparable, with absolute constants, to
+\[
+              u\left[1+\log\frac1{u+\eps}\right].                 \tag{1}
+\]
+The upper bound holds for all half-area colorings. For the lower bound,
+the coloring is a smooth image of the prescribed half-band with
+preparation cost $O(\log(1/\eps))$. Every $\eps$-disk has at least
+$1/8$ of each color throughout the measured shear. Reversal gives a
+decrease of the same size. These examples have all-time Jacobian one.
+
+\paragraph{Upper bound.}
+Write $S(x,y)=(x+g(y),y)$ and $V=\int|g'|\le2u$; adding a common
+translation changes no distances. For two endpoints with vertical
+gap $r$ on the circle, their distances $d,d'$ before and after
+the shear both exceed or equal $r$. The change of distance is at
+most $|g(y)-g(y')|\le\min(V,2rM(y))$, where $M$ is the centered
+interval maximal function of $|g'|$. Thus
+\[
+ |c(d')-c(d)|\le \log(1+\min(V/\eps,2M(y))).
+\]
+The circle interval covering bound $|\{M>t\}|\le CV/t$ and the
+marginal density bound $2$ show that the integral against any pairing
+is at most $C\int_0^{V/\eps}\min(1,V/t)\dd t/(1+t)$.
+Splitting at $V$ and $1$ gives the upper bound in (1), by increasing
+$V$ to $2u$. Pulling an optimal pairing forward or backward gives
+both signs of the optimal-value estimate.
+
+\paragraph{Separated scales with a common optimality certificate.}
+Put $v=\max(u,\eps)$. Take a fixed small dyadic $h_1=2^{-9}$ and
+$h_{i+1}=h_i/256$, retaining all $h_i\ge64v$. Their number
+$K$ is comparable to $1+\log(1/v)$ as $v\downarrow0$.
+For each $h$ put squares of side $h/64$ at
+$((16l+5)h,h)$ and $((16l+4)h,-h)$, $0\le l<(16h)^{-1}$.
+Start with a relaxed signed density $f$ equal to $+1$ on the upper
+squares, $-1$ on the lower squares and zero elsewhere.
+Use $S_t(x,y)=(x+t\chi(y),y)$, $0\le t\le v$. The smooth circle
+function $\chi$ is one on $[v,1/2-v]$ and zero on
+$[-1/2+v,-v]$, with monotone transitions and $|\chi'|\le C/v$.
+These maps have uniformly bounded Lipschitz constants throughout.
+
+The relaxed transport is the dual norm of $f\dd x$ for the metric
+$c(d)$; $c$ is increasing and subadditive. For clarity, the scale
+certificate from the
+\href{variation-of-optimal-logarithmic-transport.pdf}{earlier optimal-transport audit}
+works here without any exterior mass. On each matching pair of
+squares take an optimal metric potential. Its oscillation on each
+square is at most $1/32$: compare two points with one partner in
+the opposite square where equality holds, using the diameter
+$\sqrt2 h/64$ and the cross-distance lower bound $(2-1/64)h$;
+then exchange the two points. Equality partners exist on the
+closed marginal supports by compactness. Center the potential
+at a matched pair so its absolute value on the squares is at most
+$\frac12 c(3h)+1/32$, uniformly in $0\le t\le v$.
+Between different pairs at scale $h$ distances exceed $14h$.
+Across scales $h<H$ the vertical gap exceeds $0.9H$ and
+\[
+ e^{1/16}\sqrt{(1+3h/\eps)(1+3H/\eps)}
+        <4\sqrt{hH}/\eps\le H/(4\eps).
+\]
+These estimates give metric compatibility of the centered potentials
+across all pairs. Extending from the union by the metric infimum
+formula gives a single admissible dual potential. The separate
+optimal plans therefore realize the global optimum at each time.
+
+Every upper point translates to the right of all points of its partner
+square in a common local lift. The derivative of $c(d)$ in $t$ is
+at least $c_0/h$ there because the horizontal gap is comparable to
+$h$ and the total distance is comparable to $h$. Pull an optimal
+plan at $t=v$ back to its matched squares at $0$. Its cost at zero
+dominates the minimum there. The resulting gain is at least
+$c_1v$ per scale, by multiplying $c_0v/h$ by
+$(16h)^{-1}(h/64)^2$. The relaxed gain is at least $c_1Kv$.
+
+\paragraph{Binary realization with mixed disks at every phase.}
+Let $p=1/2+f/4$, with values in $[1/4,3/4]$ and mean $1/2$.
+Partition into dyadic cells of side $a\asymp\eps^3$, choosing
+$a$ so all squares align for sufficiently small $\eps$. In each
+cell fill a horizontal slab of area fraction $p$. This binary
+target has perimeter $O(1/a)$. The
+\href{preparing-a-set-of-finite-perimeter.pdf}{half-band preparation theorem}
+realizes it off area $\zeta\le\eps^4$ with a smooth incompressible
+flow of action $O(1+\log(1/a))$. On each ideal cell the signed
+density $4\ind_E-2$ has the same integral as $f$. Consequently
+for every admissible dual potential on the sheared torus the actual
+signed integral differs from the relaxed one by at most
+$Ca/\eps+C\zeta c(1)$. Subtract the value at one point of each
+cell image and use its diameter $O(a)$. The smoothing exception
+costs at most its area times a constant times the maximum oscillation.
+These estimates hold for every phase, hence for the optimal values.
+The error is $o(v)$.
+
+Whole cells in any observed disk have ideal blue fraction between
+$1/4$ and $3/4$. The cell images crossing its circumference are in
+an $O(a)$-wide annulus of area $O(\eps a)$; the area error from
+smoothing is at most $\zeta$. This proves the $1/8$ disk condition
+throughout the measured interval. For $u\ge\eps$ take the full
+stroke. For $u<\eps$, divide $[0,\eps]$ into $\lceil\eps/u\rceil$
+equal parts. At least one has gain at least $c_2Ku$, cost at most
+$2u$ and a starting point reachable with the stated preparation
+budget. This proves (1).
+
+\paragraph{Connection to the full conjecture.}
+The time-Lipschitz optimal-value function for fixed $\eps$ has
+derivative of magnitude $\gtrsim\log(1/\eps)$ somewhere in the
+measure-theoretic sense on the stroke $v=\eps$, while the shear's
+action rate per unit displacement is two. Conversely, at fixed
+small $u$ the net change through \emph{any single shear} is bounded
+independently of $\eps$. Many small strokes can accumulate variation:
+$O(1/\eps)$ outward-and-return loops on this mixed state have total
+action $O(1)$ and downward variation $\gtrsim\log(1/\eps)$ while
+returning to the exact starting map.
+
+For general bounded-compression flows use the two transported
+probabilities $2\rho\ind_E$ and $2\rho\ind_{E^c}$, where
+$\rho=\det DX^{-1}$. At the initial half-band the cost is
+$\log(1/\eps)+O(1)$: every point must send mass at least its
+depth from the interface and the logarithm of that depth is integrable.
+At a mixed endpoint partition into squares of equal side in
+$[2\eps,4\eps]$. An inscribed $\eps$-disk and $\rho\ge\lambda$
+allow a fixed total mass $\beta\ge c\kappa\lambda$ to be matched
+within squares at cost $O(1)$ per unit mass. The remaining mass
+costs at most $\log(1/\eps)+O(1)$ per unit. A full proof by this
+route still requires controlling the signed endpoint decrease from
+the initial half-band under an unrestricted smooth velocity.
+\end{document}
