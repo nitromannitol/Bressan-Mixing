@@ -1,0 +1,120 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=.94in,vmargin=.80in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Every-disk mixing by half-width shear pulses}}
+\newcommand{\dd}{\,d}
+\begin{document}
+\begin{center}
+{\Large\bfseries Every-disk mixing by half-width shear pulses}\\[3pt]
+Bressan Mixing Project, 25 November 2026
+\end{center}
+Neon replaced its growing strip, which left a white disk fixed, by
+a translating strip of constant width $1/2$. We check the new
+every-disk assertion analytically. We also realize it with stationary
+pulses so short that no single pulse can double any separation above
+the observation radius, and with zero gradient along almost all
+particle paths. The cost is logarithmic in both realizations.
+
+\paragraph{What one sweep does.}
+Write $T(y)=\min(\{y\},1-\{y\})$ on the unit circle.
+A horizontal velocity $A\tau'(t)\mathbf1_{(0,1/2)}(y-\tau(t))e_1$
+as $\tau$ increases from $0$ to $1/2$ gives displacement $A T(y)$:
+the measure of $s\in[0,1/2]$ with $y-s\in(0,1/2)$ modulo one
+is $T(y)$. Convolving the indicator with a symmetric smooth positive
+mollifier of support $[-d,d]$ gives displacement $A(T*\eta_d)(y)$.
+Use the corresponding vertical sweep with coordinates exchanged.
+Take the integer $A=\max(16,\lceil4/(1/2-\kappa)\rceil)$ and
+$K=\lceil\frac12\log_7(A/\epsilon)\rceil+1$. Apply a vertical sweep
+followed by a horizontal sweep $K$ times. Each smooth sweep preserves
+area throughout, is scheduled with flat time joins, and costs $A$
+in integrated spatial gradient. Every nonempty proper regular
+median-centered level component is a strip of width between
+$1/2-2d$ and $1/2$, with perimeter two.
+
+\paragraph{Uniform disk estimate for the sharp tent.}
+First use the unsmoothed \emph{endpoint} shears with displacements
+$AT$, which are continuous area-preserving torus homeomorphisms.
+Follow the inverse images of the horizontal chords of any target
+disk of radius $\epsilon$. The first inverse horizontal shear
+translates each entire chord without expanding it. The remaining
+$2K-1$ inverse shears alternate. Maintain a partition of each lifted
+chord into straight pieces, with uniform mass on each piece.
+Write $\ell$ for its projected length on its dominant coordinate
+axis. Initially the horizontal axis dominates. If the slope on this
+axis has magnitude at most $1/2$, cut at each half-integer of this
+coordinate. There are at most $2\ell+2$ resulting pieces. On each
+one the next shear has slope $+A$ or $-A$ in the other coordinate.
+The new dominant projection expands by at least $g=A-1/2$, and its
+new inverse slope has magnitude at most $1/g$. This proves the
+induction including changes of branch and torus wrapping.
+The final dominant coordinate is vertical.
+
+For the quantity $\Psi=\sum_I\mu(I)/\ell(I)$ on one evolved chord,
+each child contributes at most $\mu(I)/(g\ell(I))$ for its parent
+$I$, because its mass was proportional to its projected length.
+Thus $\Psi_{\rm new}\le (2/g)\Psi+(2/g)\mu(\mathrm{chord})$.
+Integrate over the horizontal foliation with normalized area in the
+target disk. The total initial $\Psi$ is $2/(\pi\epsilon)$, since
+a chord's mass per unit vertical coordinate is its length divided by
+the disk area. The final integrated value is bounded by
+\[
+ \frac{2}{\pi\epsilon}(2/g)^{2K-1}+\frac{2}{g-2}.
+\]
+On a piece of vertical projection length $\ell$, the original blue
+fraction differs from $1/2$ by at most $1/(2\ell)$ by integrating
+the periodic half-band indicator in that coordinate. The sharp
+endpoint's disk discrepancy is therefore less than $1.4/A$:
+use $2/g<1/7$, $2K-1\ge\log_7(A/\epsilon)+1$, and $A\ge16$.
+This argument applies at every center.
+
+The smooth and sharp endpoint shear agree away from the $d$-neighborhood
+of the two creases, since the kernel is symmetric and $T$ is affine
+there. Comparing the inverse compositions, the exceptional area
+is at most $8Kd$ by area preservation of each sharp preceding map.
+With $d\le\epsilon^2/(100 A K)$ the extra disk-fraction error is
+at most $8/(100\pi A)$. This proves the repaired every-disk benchmark.
+
+\paragraph{Stationary half-width pulses with undeformed bulk.}
+Instead replace each sweep by $n/2$ stationary shear pulses,
+$n$ even. Pulse $j$, $0\le j<n/2$, has displacement
+\[
+        (A/n)(\mathbf1_{(0,1/2)}*\eta_d)(y-j/n)e_1
+\]
+or its vertical counterpart. Give each a smooth nonnegative time
+factor of integral one. Their common direction within a sweep makes
+their displacements add exactly. Counting mesh points in the interval
+(or union of at most two intervals) defining $T(y)$ bounds the uniform
+error of its unsmoothed Riemann sum by $4/n$. After convolution the
+error in the entire sweep's displacement from $A T$ is at most
+$A(4/n+d)$. This also bounds the inverse sweep error. The sharp
+endpoint shear and its inverse have Lipschitz constant at most $1+A$.
+Composing with one sharp Lipschitz map at a time bounds the inverse
+error after $2K$ sweeps by
+\[
+                 e\le (4/n+d)((1+A)^{2K}-1).
+\]
+Take $d=\rho/n$, $0<\rho<1/8$, and take $n$ large enough that
+$e<\pi\epsilon^2/(100 A)$ and $A/n\ll\epsilon$.
+Disagreement from the sharp coloring is possible only where its
+inverse ends within distance $e$ of the two original boundary lines.
+The area of that set is at most $4e$, again by area preservation.
+Consequently these stationary pulses satisfy the same prescribed
+mixing fraction at every center.
+
+On the set where both fractional coordinates $\{nx_i\}$ lie in
+$(\rho,1-\rho)$, every pulse begins on the flat part of its transverse
+profile, translates by either zero or $A/n$ at its endpoint, and has
+zero spatial gradient along that particle throughout. Integrality of
+$A$ restores the same fractional coordinates at the next pulse.
+This set has area $(1-2\rho)^2$, arbitrarily close to one.
+Every active scalar level still has area-to-perimeter ratio at least
+$1/4-d$. Each pulse changes any pair distance by at most $A/n$, yet
+its gradient action is exactly $2A/n$, giving total $2KA$.
+Thus arbitrarily small individual displacements and thick active
+velocity domains coexist with actual large net separation over many
+pulses. This is consistent with the
+\href{shear-directions.pdf}{logarithmic lower bound for global shears};
+the example provides no sublogarithmic mixer.
+\end{document}
