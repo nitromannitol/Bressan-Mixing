@@ -1,0 +1,278 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=.90in,vmargin=.82in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Doublings observed from a moving particle}}
+\newcommand{\dd}{\,d}
+\newcommand{\T}{\mathbb T^2}
+\begin{document}
+\begin{center}
+{\Large\bfseries Doublings observed from a moving particle}\\[3pt]
+24 November 2026
+\end{center}
+Carbon's visitor estimate counts particles reaching a moving disk. Its
+analogue with a singular distance kernel fails even for one smooth
+moving disk. We test the same kernel on fine pairs that actually
+separate while both particles remain near the moving center.
+Throughout, $g=|D_x b|$, compression is bounded at every time, and
+a measure $\mu$ of distinct material pairs has both endpoint
+marginals bounded by $H$ times area at every time.
+
+\paragraph{Residence in an arbitrary moving tube.}
+Let $I$ be a time interval and $c(t)$ any smooth center. For $a>0$
+and $0<v\le1$, count each pair once if for some subinterval $[s,t]$
+both endpoints stay in $B_a(c(u))$ for all $s\le u\le t$ and
+$\log(d_t/d_s)\ge v$, where $d_u$ is their distance. Its mass is
+at most
+\[
+       \frac{C_\lambda H}{v}
+       \int_I\int_{B_{C_0 a}(c(u))}g(u,z)\dd z\dd u.        \tag{1}
+\]
+Here and below a ball larger than the diameter covers the torus.
+
+First take $512a\le1/32$. Start $z$ at $c$ at the left end of $I$
+and follow the mean velocity in $B_{512a}(z)$. Restart at $c$
+whenever $d(z,c)=8a$. The number of restarts is finite at fixed
+$a$ by bounded speeds. Throughout an epoch $E$ its moving mean
+ball lies in $B_{520a}(c)$. Write $M_E$ for the integral of $g$
+in the moving mean ball. By the
+\href{observing-separation-in-moving-balls.pdf}{localized distortion
+estimate}, outside a set of area $C_\lambda M_E/v$ at the epoch
+start, all pairs starting in $B_{16a}(z)$ have log distance
+oscillation less than $v/2$ on $E$. Use its Theorem 1 with
+$\eta=v/16$ and the relative compression bound between two times.
+
+Labels starting outside $B_{16a}(z)$ and subsequently entering the
+closed $B_{9a}(z)$ have area at epoch start $\le C_\lambda M_E$.
+Indeed their relative radial displacement across $[9a,16a]$
+is at least $7a$. Integrate relative speed while crossing,
+using the relative Jacobian bound and
+\[
+ \int_{B_{512a}(z)} |b-\dot z|\le C a\int_{B_{512a}(z)}g
+\]
+by Poincar\'e. The same calculation on $[2a,6a]$ bounds the
+area of labels starting in $B_a(z)$ and reaching distance $7a$.
+An interval of residence containing a full epoch ending in a restart
+has such a label, since $d(c,z)=8a$ just before the restart.
+Otherwise it has at most two pieces of positive length in successive
+epochs: any interior epoch would have ended in a restart. On one
+piece the log distance gains at least $v/2$. Both endpoints visit
+the closed $B_{9a}(z)$ there. They either include a label from the
+exceptional sets just bounded, or their log oscillation on the
+whole epoch was less than $v/2$. Union bounds using the marginals
+at each epoch start prove (1). For $512a>1/32$, enlarge the
+universal $C_0$ so that $B_{C_0a}$ covers the torus and apply the
+\href{almost-isometries-and-pair-doublings.pdf}{global distortion
+estimate}, Theorem 1, on $I$. The argument also bounds pairs
+admitting several possible intervals by the same right side.
+
+\paragraph{One singular observation per fine pair.}
+Fix a coarse stage $I$ of radius $R$ of a material pair with
+endpoints $x,x'$. Put $k_R(d)=(Rd)^{-1}(1+d/R)^{-3/2}$, and
+$B(t)=\int_{\inf I}^t((k_R*g)(x)+(k_R*g)(x'))\dd u$. For each
+fine pair $\alpha$, consider any family of intervals $D\subset I$
+on which its distance gains a factor of at least two between the
+endpoints of the interval. Supply $r_D\ge\sup_D d_t$. For either
+fine endpoint $y$, set
+\[
+ h_D=\inf_{t\in D}e^{-B(t)}k_R(\max\{r_D,d(x(t),y(t))\}).
+\]
+Allow the intervals and radii to depend on both pairs. For the
+finite lists used below measurability is immediate. With an empty
+supremum taken as zero,
+\[
+        \int\sup_D h_D\dd\mu(\alpha)
+            \le C_\lambda H(1-e^{-B(\sup I)}).                \tag{2}
+\]
+This holds separately for each coarse stage and endpoint. The
+gradient charge for (2) can also be summed over any disjoint
+observation intervals splitting $I$, taking a separate supremum
+over the windows contained in each interval and keeping the
+original $B$ throughout.
+
+To prove this, split time further into intervals $I_n$ with
+$n\le B\le n+1$, $n=0,1,\ldots$, choosing disjoint interiors
+at plateaus. On at least one intersection $D\cap I_n$ the gain
+in log distance is at least $v_n=c/(n+1)^2$, where
+$\sum_n v_n<\log 2$. For this $n$ choose dyadic $a$ with
+\[
+ a/2 < \max\{r_D,\sup_{D\cap I_n}d(x,y)\}\le a.
+\]
+Both fine endpoints remain within $2a$ of $x$ on this piece,
+and $h_D\le C e^{-n} k_R(a)$, by the bounded ratio across
+one octave. Use (1) on $I_n$ for each $a$ and sum. At any $z\ne x$,
+\[
+ \sum_{a:\ d(x,z)\le 2C_0a} k_R(a)\le C k_R(d(x,z)).
+\]
+Indeed $k_R(2a)\le k_R(a)/2$ and dilation by $2C_0$ changes
+the kernel by at most a fixed factor. This proves (2) with
+right side bounded by
+$C_\lambda H\sum_n(n+1)^2 e^{-n}\int_{I_n}(k_R*g)(x)\dd t$.
+Each integral is at most the increment of $B$ in that interval.
+Their weighted sum is bounded by $C\min(1,B(\sup I))$.
+For disjoint observation intervals, apply (1) after intersecting
+each with $I_n$ and integrate over their disjoint interiors.
+
+\paragraph{Which interactions a counterexample must repeat.}
+Use the deep-blue and white pair law $\nu$ of an original mixer,
+and the times, $m$-doubling windows $D_j$, action $A$ and number
+of scales $N$ from the
+\href{counting-separation-stages-in-persistent-concentrations.pdf}
+{counting estimate}. Set $m\ge1$, and fix $L\ge1$ integer.
+A coarser stage of $\beta$ is eligible if it contains all of
+$D_j$ and $R>r_j$. For each pair of endpoint choices, let $h_j$
+be its value as in (2) with $r_D=r_j$, the final separation of
+the window. Set $h_j=0$ for ineligible or absent windows.
+Use the actual preceding $m$ completed doublings, $j>m$.
+If the first window starts at time zero the factor of at
+least two still holds. Keep $h_j>0$ only when at least $L$
+distinct earlier entries of the same fine pair, observed by the
+same coarse stage and endpoint choices, had value at least
+$h_j/2$. Let $V_{m,L}(\alpha,j)$ sum the kept values over the
+four endpoint choices and integrate over the independent coarse pair
+and its eligible stages. Then
+\[
+ \#_\nu\{(\alpha,j): V_{m,L}(\alpha,j)\le K\}
+                 \le C_\lambda (1+m+L+K)A.                 \tag{3}
+\]
+Here the count is over the actual entries of the original mixing
+problem, including those with an absent window. In particular the
+bound is independent of $N$.
+
+For the proof retain precisely the fine stages on the left as a
+family $\mathcal S$ of mass $T$, using the same family to build
+the selected coarse densities. The published counting proof gives
+$T^2\le C_\lambda A(A+T+B_{\mathcal S})$.
+In $B_{\mathcal S}$ replace entry values by persistent minima
+over $D_j$, at cost $C_\lambda m(A+T)$ as proved there.
+Capping the kernel at $k_R(r_j)$ costs at most $C_\lambda T$:
+since $B$ is nondecreasing, the capped minimum
+equals the smaller of the uncapped minimum and $e^{-B(t_j)}k_R(r_j)$.
+Thus any loss is bounded by the positive part of the difference
+at $t_j$. For each $R>r_j$, integrating that bound over coarse
+endpoints costs at most $C_\lambda r_j/R$, since their density
+at this fixed fine entry time is bounded. The radii sum geometrically.
+
+For fixed $\alpha,\beta,R$ and endpoint choices, let $M=\sup_j h_j$
+over the full fine family. In each interval $(2^{-k-1}M,2^{-k}M]$,
+$k\ge0$, at most the first $L$ entries can fail the earlier-entry
+test. The total discarded weight is thus at most $2LM$. Integrate
+by (2) for each selected coarse stage against unrestricted fine
+pairs. There are $T$ selected coarse stages in integrated counting
+measure, so this loss is $\le C_\lambda LT$. The kept weights
+at selected fine entries, with selected coarse stages only, are
+bounded by $KT$ since the test uses the full history even if
+individual fine stages are deleted. Consequently
+$B_{\mathcal S}\le KT+C_\lambda[(1+L)T+m(A+T)]$. Solving the
+quadratic gives (3).
+
+If $A/N\to0$, one may take $m,L,K$ comparable to $\sqrt{N/A}$
+and still cover a fraction tending to one of the original
+entries by the lower bound $V_{m,L}>K$. For each contributing
+interaction one can extract at least $\lceil L/m\rceil$
+earlier windows with disjoint interiors by the ordering of the fine
+stages. To force this number to diverge too, take for instance
+$m$ of order $(N/A)^{1/4}$ and $L,K$ of order $(N/A)^{1/2}$.
+Thus passing many different fine pairs once through one coarse
+stage cannot supply the required weight. The unresolved case has
+repeated separations by the same fine pair near the same coarse
+particle during a single coarse stage.
+
+\paragraph{Repeated visits while the coarse endpoints see arbitrarily little strain.}
+Fix $0<\delta\le1$. In the definition of $V_{m,L}$ discard each
+window that crosses a boundary of the subdivision of the coarse
+stage at the first times $B=p\delta$, $p=1,2,\ldots$. Also
+require the $L$ preceding entries to qualify in the very same
+subinterval of this subdivision. Write $V_{m,L,\delta}$ for the
+result. The stronger conclusion is
+\[
+ \#_\nu\{(\alpha,j):V_{m,L,\delta}(\alpha,j)\le K\}
+       \le C_\lambda(1+m/\delta+L+K)A.                         \tag{4}
+\]
+Indeed the discarded positive weights of windows straddling such a
+time $u_p$, for fixed $\alpha,\beta,R$ and endpoints, sum to at
+most $m e^{-p\delta} k_R(d(x(u_p),y(u_p)))$ per cut. The windows
+of one fine pair have overlap at most $m$ in their interiors.
+A window touching a cut only at one end belongs to one subinterval.
+After conditioning on the coarse pair, integrate the kernel there
+against the unrestricted fine marginal, at cost $C H$.
+Summing $e^{-p\delta}$ costs at most $1/\delta$. The total loss
+over retained coarse stages is $C_\lambda mT/\delta$.
+Perform the earlier-entry test separately in each subinterval.
+The disjoint-interval assertion of (2) bounds the sum of the
+suprema, so the loss for the first $L$ entries per weight range
+is still $C_\lambda LT$. This proves (4).
+
+For instance write $h=N/A$ and consider a sequence with
+$h\to\infty$. Let $m$ be of order $h^{1/4}$, $L,K$ of order
+$h^{1/2}$ and $\delta=h^{-1/4}$. The exceptional fraction in
+(4) is $O_{\lambda,\kappa}(h^{-1/2})$. For every contributing
+coarse stage the current fine window and the $L$ comparable
+earlier observations all occur during a single interval where
+\[
+   \int \!\big((k_R*g)(x)+(k_R*g)(x')\big)\dd t \le h^{-1/4}.
+\]
+This controls the total coarse strain even through the time gaps
+between observations. The lower bound on the number of prior
+disjoint windows still applies. The current window can overlap
+up to $m-1$ of the previous entries, which may be discarded if
+one also requires all selected windows to precede its start.
+
+\paragraph{Residence throughout the gaps.}
+In (4) we may additionally insist that the uncapped interaction
+$u(t)=e^{-B(t)}k_R(d(x(t),y(t)))$ stay above $h_j/4$ throughout
+the interval from the start of the earliest of the $L$ witnesses
+to $t_j$. The bound holds with the same parameter dependence.
+Here the finer pair and both observed endpoints stay fixed.
+
+To verify this, use the weight bands $(s,2s]$ over all dyadic
+$s>0$. Within each budget subinterval and each band, group the
+qualifying windows by the connected component of $\{u>s/2\}$
+containing them. The whole window lies in this set since $u\ge
+h_j>s$. In each group discard its first $L$ occurrences. A surviving
+window satisfies the stronger requirement since earlier weights
+in the group exceed $h_j/2$. For the component meeting the
+beginning of a budget subinterval, the discarded weights cost
+at most $2Ls$; their sum over bands is bounded by $4L$ times
+the supremum of the window weights in that budget subinterval.
+The same accounting applies if the initial value equals $s/2$,
+or one can count that case as an upcrossing. For every other
+component containing a window in the band, $u$ rises from $s/2$
+to $s$ inside that component. Charge $2Ls$ to $4L$ times its
+positive variation while in the range $[s/2,s]$. These ranges
+have disjoint interiors over dyadic $s$. For an absolutely continuous
+function the derivative vanishes almost everywhere on every fixed
+level set, so endpoints do not duplicate a variation charge.
+Almost surely the two observed particles stay a positive distance
+apart on the compact time interval. The interaction is absolutely
+continuous there, including for the torus distance. Summing all
+the charges, (2) bounds the first-component terms after averaging;
+the integrated positive variations over all retained coarse stages
+and unrestricted fine observers are at most $C_\lambda(A+T)$ by
+the \href{persistent-neighbors-through-successive-doublings.pdf}
+{averaged variation bound} with the selected densities. The added
+cost $C_\lambda L(A+T)$ in the quadratic estimate still gives
+(4) with an absolute change in $C_\lambda$.
+
+In particular take $m=1$ and set $a_j=\max(r_j,\sup_{D_j}d(x,y))$.
+At every time from the earliest qualifying window through $t_j$,
+$k_R(d(x,y))\ge e^{-\delta} k_R(a_j)/4$, since
+$h_j\ge e^{-B(t_j)}k_R(a_j)$ and $B(t_j)-B(t)\le\delta$.
+Thus $d(x,y)\le 4e^\delta a_j$. The other fine endpoint stays
+within another $r_j$ because $t_j$ is a first hit. There are
+at least $L+1$ consecutive doublings during this single residence
+interval: the earliest witness has index at most $j-L$.
+All of this occurs while the coarse budget increases by at most
+$\delta$, even if the fine pair initially waited or backtracked.
+
+For $h=N/A\to\infty$, let $L,K$ be order $\sqrt h$ and
+$\delta=h^{-1/2}$. Except for a fraction $O_{\lambda,\kappa}
+(h^{-1/2})$ of the original entries, the sum of interactions obeying
+this full residence requirement exceeds $K$. Alternatively choose
+$L,K,\delta^{-1}$ of order $c_{\lambda,\kappa}h$ with sufficiently
+small coefficient. At least half the original entry mass then has
+the same property on this longer scale. We lack an upper bound on
+the frequency of these repeated fine doublings in regions carrying
+little strain as measured by their coarse observer.
+\end{document}
