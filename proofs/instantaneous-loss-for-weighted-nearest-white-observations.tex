@@ -1,0 +1,170 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\title{Instantaneous loss for weighted nearest-white observations}
+\author{Bressan mixing project}
+\date{25 November 2026}
+\begin{document}\maketitle
+Use the unit flat torus, with blue initially $0<y<1/2$.
+At dyadic radii $8\varepsilon\le r\le1/32$, let $W_r(t,p)$ be the
+accumulated speed of the rigid disk constituents of radii less than
+$8r$ at the white trajectory $X_t p$, as in \emph{Nearest white
+particles for vortices of all radii}. Shears do not contribute to
+$W_r$. Write
+\[
+ F_r(t,x)=\inf_{p\ {\rm white}}\{|x-X_t p|_{\mathbb T}+W_r(t,p)\},
+ \quad L_r=[\log(F_r/r)]_0^{\log2}.
+\]
+Here brackets mean clipping and white labels may include their
+boundary by continuity. The pair law $\pi$ at the terminal time
+has density $\mathbf1_{\rm deep\ blue}(x)\mathbf1_{\rm white}(p)
+\mathbf1_{|x-p|<\varepsilon}/|B_\varepsilon|$ with respect to product
+area. Deep blue denotes the transported image of $1/8<y<3/8$.
+Use the same law on original labels by pulling back both coordinates.
+
+\begin{theorem}
+There are constants $c,C>0$ and arbitrarily large integers $n$
+with smooth successive shear and circular vortex histories mixing
+in every $\varepsilon$-disk to fractions in $[1/4,3/4]$,
+where $\log(1/\varepsilon)\asymp n$. Every white particle obeys
+$\sum_r W_r(1,p)/r\le C$. During one horizontal shear pulse there
+is a fixed restriction $\pi'$ of the actual pair law of mass at
+least $c$ for which, almost everywhere in the interior of the pulse,
+\[
+ -\frac{d}{dt}\int \sum_r L_r(t,X_t a)\,d\pi'(a,p)
+       \ \ge\ c\sqrt n\,\|Db(t)\|_1 .
+\]
+Thus an instantaneous estimate for all such restrictions must allow
+a square-root loss even with uniformly bounded target budgets. The
+duration expressed in shear displacement can tend to zero.
+\end{theorem}
+
+\paragraph{Preparing the colors.}
+Take an interval $J$ of length $1/8$ away from a fixed periodic seam.
+Let $B(x,y)=(x,y+b(x))$, where $0\le b\le1/4$ is smooth, equals
+$1/4$ on $J$ and zero on $J-1/2$. Let $A(x,y)=(x+f(y),y)$ where
+$f$ is smooth, supported in $[1/4,3/8]$, and equals $1/2$ on
+$[1/4+\rho,1/4+1/16]$; $\rho$ will be chosen small. Use monotone
+transitions so the variations are bounded independently of $\rho$.
+The three shears $B^{-1}AB$, applied rightmost first, fix every
+white particle. Indeed each horizontal displacement acts at an
+intermediate height in $[1/4,3/8]$, which can only arise from a
+blue point. For $x\in J$ and $\rho<y<1/16$ the preimage is
+$(x-1/2,y+1/4)$, which is deep blue.
+
+\paragraph{Generating penalties by smooth rotations.}
+Set $\theta=1/n$, $r_1=2^{-10}$, $r_i=r_1 Q^{1-i}$, $R_i=4r_i$,
+and $\varepsilon=r_n/16$. Here $Q$ is a fixed large dyadic power.
+Set $\rho<r_n/100$. At scale $i$ use disks centered at height
+$-R_i(1-\theta)$ with half-chord at the white boundary
+$a_i=R_i\sqrt{2\theta-\theta^2}$. Place the centers periodically
+at equal horizontal spacing $1/\lfloor(6a_i)^{-1}\rfloor$.
+At each center run in succession a forward and backward radial
+rotation with angle profile $M\theta\beta_i(d)$ for radius $d$.
+Here $M$ is a large absolute constant and $\beta_i$ is a smooth
+nonincreasing cutoff equal to one up to $R_i(1-\theta/100)$ and
+zero at $R_i$. All disks act separately. The map after each pair
+of rotations is the identity, including on other disks.
+Each pulse pair charges a particle by $2M\theta d\beta_i(d)$
+when its entire layer of rigid constituents is counted; a partially
+included layer charges at most this. This follows by integrating
+$-\beta_i'(R)\mathbf1_{d<R}$ in $R$, since the trajectory stays at
+radius $d$. The cost of these preparations is at most
+$CM\sum_i \theta R_i^2/a_i\le CM\sqrt\theta\, r_1$.
+
+For a white label of depth $h=-y\in[0,1/2]$, the horizontal section
+of a disk can meet that label only for $h\le2R_i$, and has
+half-width at most $C R_i\sqrt{\theta+h/R_i}$ by the circle equation.
+At most $C(1+\sqrt{h/(\theta R_i)})$ disks can therefore charge it.
+Since $\sum_{r>R_i(1-\theta/100)/8}1/r\le C/R_i$, all its
+normalized penalties sum to at most
+\[
+ CM\sum_{R_i\ge h/2}(\theta+\sqrt{\theta h/R_i})
+ \le CM(n\theta+\sqrt\theta).
+\]
+This includes $h=0$. At $h=0$ the finer levels $j>i$ contribute at
+most $CM\theta R_i/(Q-1)$ to $W_{r_i}$. The coarser levels $j<i$
+contribute zero. At arbitrary dyadic $r$, any target on $h=0$
+has $W_r\le CM\theta r$ by summing the geometric series $R_j<9r$.
+All subsequent motions are shears, so these bounds persist.
+
+\paragraph{A one-sided minimizing chord.}
+Fix $s\in[1.15r_i,1.35r_i]$ and a horizontal coordinate $z$
+between $0.30a_i$ and $0.45a_i$ to the right of a center
+coordinate $z_0$. For the observer $(z,s)$ a boundary target at
+$(z_0+a_i,0)$ pays zero at scale $i$. Hence its trial value is
+at most
+\[
+ D_*=\sqrt{s^2+(0.70a_i)^2}+CM\theta R_i/(Q-1)
+       \le s+C_1\theta r_i .
+\]
+Choose $M$ large and then $Q$ large compared to $M$ so that $C_1$
+can be taken independent of $M,Q$ and $C_1r_i<MR_i/2$.
+Take $n$ sufficiently large after both choices. A minimizer has
+depth at most $C_1\theta r_i$, since all distances are at least
+$s+h$ near the lower boundary, and the other white boundary is
+macroscopically far away. If its horizontal coordinate is within
+$0.85a_i$ of $z_0$, its radius from the center is between $R_i/2$
+and $R_i(1-\theta/100)$: substituting $0.85a_i$ at $h=0$ in the
+circle equation gives the upper bound, which improves with depth
+in this shallow layer. It then pays at least $M\theta R_i$ and
+cannot minimize. A target left of $z_0-0.85a_i$ has distance at
+least $\sqrt{s^2+(1.15a_i)^2}$ in the local lift. This exceeds $D_*$
+by $c a_i^2/r_i$ on increasing $Q$, by rationalizing the difference
+of the two square roots. Only targets within $2r_i$ can compete,
+so this local comparison suffices on the torus.
+Thus every minimizer is at least $0.40a_i$ to the observer's right.
+We have $r_i<F_{r_i}<2r_i$. All other dyadic radii are clipped on
+a plateau. For $r\le r_i/2$, $F_r\ge s>2r$; for $r\ge2r_i$ test
+the boundary point directly below the observer to obtain
+$F_r\le s+CM\theta r<r$.
+
+\paragraph{Measuring the gain on actual pairs.}
+Run a shear of nonnegative amplitude $u(t)$ and spatial profile
+$g(y)e_1$, where $g=0$ on white, equals one on $[\rho,1/16]$ and
+has total variation two. Use a smooth time bump with total displacement
+at most $0.01 a_n$. At the start of the pulse flag the observers
+as above with $0.31a_i<z-z_0<0.43a_i$, restricting to a fixed
+interior subinterval of $J$. Their positions then satisfy the
+preceding inequalities throughout the pulse. The flagged set at
+each level has area at least $c r_i$ by periodic spacing and its
+entire history back to time zero comes from deep blue. The fixed
+white targets and weights make $F_r$ Lipschitz along this shear.
+For any minimizing target the chord length has derivative at most
+$-c u(t)a_i/r_i$ from the observer's movement, so taking its value
+as an upper comparison gives the same upper right derivative for
+the minimum. Dividing by $F_{r_i}<2r_i$ gives a decrease at least
+$c u(t)\sqrt\theta/r_i$ in the logarithm. All other clipped radii
+are constant on these observers.
+
+To finish with every disk mixed, apply only global shears. The
+white set is still the original half-band. The torus automorphism
+$L=\left(\begin{smallmatrix}1&1\\1&2\end{smallmatrix}\right)$ is
+a product of two coordinate shears. After $k$ repetitions the
+coloring consists of stripes normal to $L^{-Tk}e_2$, whose length
+grows exponentially. A mean-zero stripe indicator has a primitive
+in that direction bounded by $C/|L^{-Tk}e_2|$. Integrating over a
+disk by the divergence theorem gives fractional discrepancy from
+one half at most $C/(\varepsilon |L^{-Tk}e_2|)$. Choose $k$ of order
+$\log(1/\varepsilon)$ to make this below $1/8$. Realize each linear
+mod-one shear by a smooth periodic displacement agreeing modulo one
+off a strip of width $\eta$. The maps differ on an initial set of
+area at most $2k\eta$ by measure preservation, so the discrepancy
+in any disk's blue area is at most $4k\eta$. Choose $\eta$ small
+compared to $\varepsilon^2/k$. All motions can use smooth time
+bumps with disjoint interiors.
+
+For the resulting terminal pair law the first marginal has density
+at least $1/4$ on transported deep blue at each time. Restrict
+$\pi$ to observers flagged at the start of the pulse. Its mass is
+at least $c r_1$, independent of $n$. Summing the signed derivative
+over its disjoint bands gives a lower bound
+$c u(t)\sum_i r_i\sqrt\theta/r_i=c u(t)\sqrt n$,
+and $\|Db(t)\|_1=2u(t)$. The potentials are Lipschitz for each
+fixed finite construction, which justifies integration of the
+almost-everywhere derivative. This estimate concerns the indicated
+restriction and instant of the history. It supplies neither a
+sublogarithmic mixer nor a lower bound on the signed rate for the
+unrestricted pair law.
+\end{document}
