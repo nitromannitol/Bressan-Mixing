@@ -1,0 +1,108 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{1em}
+\title{Can a large sum of collar occupations force a fixed occupation fraction?}
+\author{Bressan mixing project, audit of Carbon Section 74}
+\date{25 November 2026}
+\begin{document}\maketitle
+Carbon estimates mixing using the weighted occupations $0\le\Theta_k\le1$
+of distance collars $C_k=\{2^{-k-1}\le d(x,\partial U)<2^{-k}\}$ around
+a velocity superlevel component $U$. Part C2 of Section 74 uses the
+stronger assertion that large multiplicity requires many collars with
+$\Theta_k\gtrsim1$. We test the pointwise inference on genuine
+separation windows from a smooth every-disk mixer. In the class of
+symmetric pair laws dominated in each marginal by area, a sum
+$\sum_k\Theta_k\gtrsim\sqrt n$ can coexist with
+$\max_k\Theta_k\lesssim 1/\sqrt n$ on a positive-action interval.
+The full mixing cost of the examples is $O(n)$.
+
+\paragraph{The selected windows.}
+Use the backward incompressible construction in
+\href{synchronized-contour-crossings-from-microscopic-color-pairs.pdf}{Synchronized
+contour crossings from microscopic color pairs}, with strip width
+$h=2^{-8n}$, support height $H=2^{-6n}$, observation radius
+$\varepsilon=16h$, $r_*=2^{-7n}$. Start with the symmetric law of
+uniform disk-neighbors restricted to opposite deep original colors.
+Consider the block consisting of the strip half-turns, linear tilt and
+first positive shear pulse, through displacement $2H$. Its action is
+at most $C(H^2/h+H)$ and at least $4H$ from the pulse. Constant-cost
+time parametrization and removal of a common translation do not
+affect the argument. The occupation is assessed for
+$0<p<2^{-n/2}r_*/100$ inside that pulse. The regular levels strictly
+between its two plateaus are boundaries of a horizontal band of
+width $1/2+o(h)$ with two boundary circles of total length two.
+
+For each dyadic $r=2^{-q}\in[r_*,H/64]$, use the pairs specified in
+that construction with even-strip starting height
+$u\in[.20r,.21r]$, in a fixed horizontal interval in $(.32,.43)$.
+There is first marginal area $\ge cr$ there; each first endpoint admits
+$\ge ch^2$ partner area in its observation disk before deleting bad
+global labels. The exceptional labels can have total area $o(r_*)$.
+The resulting mass at each scale is $\ge cr$. In either order their
+separation starts at $O(h)$, visits $(r/2,3r/4)$ during the probe,
+and later passes $r$ on the same pulse. During the initial turns
+the separation is at most $.42r+Ch$. During the tilt it passes
+$r/2$ for the last time before first hitting $r$, because its horizontal
+gap then increases monotonically once positive. These strict margins
+also apply with the additive $\varepsilon$ in the definition of the
+stopping window. Thus these pairs supply Carbon's successful event
+and are in its actual last-half-to-first-full window. The stated
+block action and $r\gg\varepsilon$ put all these $q$ between Carbon's
+$Q_{\max}(\eta)$ and $Q_\varepsilon$.
+
+At the probe the first height is at distance $u+O(h)$ from the
+nearer boundary of the chosen component, inside collar $C_{q+2}$.
+The vertical widths of both phases exceed $1/3$, so every full chord
+in either lifted strip has length $\ge1/3$. In particular both chord
+quantiles exceed $2^{K_0}r$ for fixed $K_0$ and large $n$. Its
+width criterion also holds. The weight $e^{-b_q^{\rm exact}}$
+is bounded below on these windows. Indeed from the last $r/2$ time
+up to the probe there is only the end of the tilt and the beginning
+of the pulse. Use a tilt profile equal to $y$ on $|y|<H/2$ whose positive
+and negative lobes are each unimodal. For each sign every relevant
+excursion set is a single horizontal strip. Integrating its indicator
+difference over levels between the two endpoint values costs at most
+their absolute component-speed difference, also after any width
+filter. The same holds on the pulse. The integrated differences
+over these two pieces are $O(r)$ and $O(p)$, respectively.
+Multiplication by $4/r$ gives the claimed uniform damping bound.
+
+\paragraph{Diffuse occupation.}
+Write $\mu_0$ for the above deep-color disk law. For incompressible
+flow Carbon's occupation is the sum, for $q\le k$, of
+$4\mu^{\rm cf}_{t,q}(C_k;U)/2^{-q}$, divided by $64\mathcal H^1(\partial U)$.
+The superscript restricts the pair measure to the successful window,
+the two-sided chord condition and straddling, and includes the damping.
+Our good pairs therefore give $\Theta_{q+2}(\mu_0)\ge c$ for at least
+$n-C$ consecutive $q$ during the probe. Consider now the admissible
+law $\mu=n^{-1/2}\mu_0$. Every window, damping factor and geometric
+filter depends only on the pair and the flow. Thus
+$\Theta_k(\mu)=n^{-1/2}\Theta_k(\mu_0)$ exactly, for every $k$.
+Alternatively, a direct upper bound for $\Theta_k(\mu_0)$ uses the
+horizontal collar area $O(2^{-k})$ and
+$\sum_{q\le k}2^q\le2^{k+1}$. Consequently
+\[
+ \sup_k\Theta_k(\mu)\le C n^{-1/2},\qquad
+ \sum_k\Theta_k(\mu)\ge c\sqrt n .
+\]
+The same occupations can be attained by a probability coupling with
+area marginals: the two missing marginal measures agree by symmetry,
+so add their diagonal coupling. Diagonal pairs never straddle.
+All contributing pairs are actual opposite-color disk neighbors.
+
+\paragraph{Logical scope.}
+For a sum $M$ of numbers in $[0,1]$, at least $M$ terms must be
+nonzero. More quantitatively, layer cake gives some $0<u\le1$ with
+$\#\{k:\Theta_k\ge u\}\ge
+ M/[2u(1+\log(1/u))^2]$, since the reciprocal weight
+$1/[u(1+\log(1/u))^2]$ integrates to one. A fixed lower threshold
+requires extra information on the pair law or the flow. The tested
+interval contributes only a small fraction of the entire block
+action. This example leaves open the proposed bound integrated over
+the whole block, and any further concentration that might follow
+from assuming a globally sublogarithmic mixer. The upper comparison
+in Section 74.1(1) gives a sufficient condition for the conjecture;
+a reverse implication requires a separate argument.
+\end{document}
