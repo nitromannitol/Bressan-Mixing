@@ -1,0 +1,125 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=.95in,vmargin=.78in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Completed core doublings and the chord cutoff}}
+\setlength{\emergencystretch}{1.3em}
+\newcommand{\dd}{\,d}
+\begin{document}
+\begin{center}
+{\Large\bfseries Completed core doublings and the chord cutoff}\\[3pt]
+Bressan Mixing Project, 25 November 2026
+\end{center}
+Carbon's Section 55.2 asks how much velocity level curves of large
+chord size must contribute as a material core completes a doubling.
+A core can complete arbitrarily many doublings with zero spatial
+gradient on all its labels and \emph{no} qualifying level at any
+one of them. The example tests the pointwise inference from diameter
+growth in a general flow. It does not address a hypothesis already
+requiring that qualifying levels drive the selected cores.
+
+\paragraph{Construction.}
+In a small torus chart centered at the origin start with a disk $B_\rho$.
+Remove the horizontal strip $|y|\le d$ to obtain $G=G^+\cup G^-$,
+with $d>0$ so small that $|G|\ge(255/256)|B_\rho|$. Both halves have
+equal area. Let $s(t)$ increase smoothly from zero to a small fixed
+$s_*>0$, flat at the time endpoints. The desired motion of $G^+$ is
+horizontal translation by $s(t)$; that of $G^-$ is translation by
+$-s(t)$. Choose a smooth convolution $f_d$ of $|y|$ with a symmetric
+nonnegative kernel supported in $(-d,d)$. Thus $f_d'(y)=\pm1$ for
+$\pm y\ge d$ and $\|f_d''\|_1=2$. Choose a smooth cutoff $\chi$ equal
+to one on the unit disk, supported in the disk of radius two.
+The stream function and velocity are
+\[
+ \psi(t,x,y)=s'(t)f_d(y)\,
+                   \chi\!\left(\frac{(x,y)}{\rho+s(t)}\right),
+       \qquad b=(\partial_y\psi,-\partial_x\psi).
+\]
+Take $2(\rho+s_*)<1/16$ and extend by zero outside the chart.
+The two prescribed translations remain inside the disk of radius
+$\rho+s(t)$ and hence solve the actual velocity equation. Its
+spatial derivative vanishes along every path in $G$ and its flow
+preserves area everywhere. Integrating the spatial Hessian of $\psi$
+gives $\int |Db(t)|\le C s'(t)(\rho+s(t))$. Indeed the pure
+$f_d''$ term costs at most the diameter of the support times
+$\|f_d''\|_1$; the cutoff terms use $|f_d'|\le1$ and
+$|f_d(y)|\le |y|+d$. The total cost is at most
+$C(\rho s_*+s_*^2)$.
+
+\paragraph{The actual core clock.}
+Set $\theta=125/128$ and use Carbon's corrected label-area definition
+\[
+ D(t)=2\inf\{l:\ \sup_c|\{a\in G:X_ta\in B(c,l)\}|
+                                 >\theta|B_\rho|\},\qquad
+ M(t)=\max_{v\le t}D(v).
+\]
+The initial diameter lies in $[2\sqrt{\theta}\rho,2\rho]$. A ball
+attaining the prescribed mass must meet both translated halves,
+which are separated horizontally by at least $2s(t)-2\rho$.
+Also all translated labels remain in $B(0,\rho+s(t))$. Consequently
+\[
+        2s(t)-2\rho\le D(t)\le2s(t)+2\rho .
+\]
+The same inclusions show $|D(t)-D(v)|\le2|s(t)-s(v)|$, by enlarging
+any admissible covering ball at one time to cover the same labels
+at the other. Given any $k$, choose $\rho$ small enough that
+$2s_*-2\rho>2^k D(0)$. Every core scale $R=2^aD(0)$,
+$1\le a\le k$, is then completed, with a genuine interval on which
+$R/2\le M(t)\le R$.
+
+Throughout each such interval $s(t)\le R/2+\rho$.
+The entire nonconstant velocity has support inside a disk of
+diameter at most
+\[
+                  4(\rho+s(t))\le 2R+8\rho < 8R ,
+\]
+where $R\ge 4\sqrt{\theta}\rho$. For every nontrivial regular
+velocity component level, each boundary loop is in that disk.
+The bounded side of every such loop in the plane lies in the same
+disk: its exterior contains the connected complement of the disk.
+All line chords on that bounded side have length strictly below $8R$.
+Equivalently, for a full nonzero level set, the phase opposite the
+constant exterior is confined to that disk. Hence a requirement
+that \emph{both} sides have chord thickness $\ge 2^{K_0}R$ with
+$K_0\ge3$ excludes every separating level, for every possible
+witness pair and center. Its integrated contribution is exactly zero.
+Translation or subtraction of a spatially constant velocity does
+not change this conclusion about the level boundaries.
+
+For comparison, diameter growth does force velocity differences
+without the cutoff. For a short interval of length $\Delta t$ starting
+with an almost minimizing ball, follow its current labels. Translating
+the ball by the midpoint of the componentwise velocity ranges on its
+neighborhood covers them at the new time after increasing the
+\emph{diameter} by at most the Euclidean norm of those ranges times
+$\Delta t+o(\Delta t)$. This follows by uniform smoothness in a
+slightly larger ball, taking the initial covering diameter within
+$o(\Delta t)$ of the infimum. During a record advance with $D(t)=M(t)
+\le R$ one may use the supremum of the ranges over all radius-$R$
+neighborhoods of such centers. The running maximum has zero derivative
+off its contact set almost everywhere, so the integral of this
+unfiltered upper speed over a completed octave is at least $R/2$.
+This does not give the same assertion for a filtered velocity.
+
+\paragraph{Embedding in an every-disk mixer.}
+Use the stationary pulses in the accompanying
+\href{every-disk-mixing-by-half-width-shear-pulses.pdf}{half-width shear construction}.
+Take a small open grid square in the flat part of an initial blue pixel.
+Each pulse translates the entire square rigidly, with zero spatial
+gradient on its trajectories. At the end choose $p$ inside its image,
+then $s_*$ and $\rho$ so that $B(p,2(\rho+s_*))$ lies in that image
+and the preceding $k$-doubling condition holds. Append the localized
+motion centered at $p$, rescaling both time intervals smoothly.
+Its support lies entirely inside a single final color, so every disk
+retains its exact terminal color fractions. Use the rigid preimage of
+the punctured disk as the original label set $G$. Its diameter stays
+constant during the pulses, then completes the prescribed $k$ doublings.
+All the retained labels have zero integrated gradient over the full
+history. During the doubling intervals the filtered exposure vanishes.
+
+These labels start in the same color and their area is of order
+$\rho^2$. Their weighted number of doublings, of order $\rho^2 k$,
+can be very small compared with $s_*^2$. The example leaves open a
+bound averaged over a family chosen using opposite-color separation.
+\end{document}

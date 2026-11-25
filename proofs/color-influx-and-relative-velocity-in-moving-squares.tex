@@ -1,0 +1,118 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=.92in,vmargin=.80in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Color influx and relative velocity in moving squares}}
+\setlength{\emergencystretch}{1.4em}
+\newcommand{\dd}{\,d}
+\newcommand{\T}{\mathbb T^2}
+\begin{document}
+\begin{center}
+{\Large\bfseries Color influx and relative velocity in moving squares}\\[3pt]
+Bressan Mixing Project, 25 November 2026
+\end{center}
+A small integrated gradient on particle paths controls their differentials
+but does not imply that a whole region translates together. Here is
+a test directly on a moving region. It uses the arrival of the opposite
+color in every final disk and the full bounded-compression assumptions.
+It holds for every admissible mixer and every chosen translation of a
+square initially inside the blue band.
+
+\paragraph{Local estimate.}
+Let $Q$ be the square centered at zero of side $r\le1/8$, with
+$0<\epsilon<r$. Let $c(t)$ be absolutely continuous on the torus,
+and suppose $c(0)+2Q$ lies in the initial blue band up to null sets.
+In translation coordinates define the accumulated relative speed
+at a fixed offset and the local gradient action by
+\[
+ G(a)=\int_0^1 |b(t,c(t)+a)-\dot c(t)|\dd t,\qquad
+ A_Q=\int_0^1\int_{c(t)+2Q}|D_x b(t,x)|\dd x\dd t .
+\]
+Then
+\[
+ \int_Q \log^+\frac{r}{\max(\epsilon,G(a))}\dd a
+                       \le C_{\kappa,\lambda}(r^2+A_Q).           \tag{1}
+\]
+In particular the area in $Q$ with $G\le h$, for $\epsilon\le h<r$,
+is at most $C_{\kappa,\lambda}(r^2+A_Q)/\log(r/h)$.
+The offsets are fixed in this translating frame, without following
+individual particles. There is no smoothness requirement on its speed.
+
+\paragraph{Flux of the actual white fluid.}
+Let $w(t,x)$ be the density of the pushforward of the original white
+area. It satisfies the continuity equation, is at most $\lambda^{-1}$,
+and on the white region at time one is at least $\lambda$.
+Use $\hat w(t,a)=w(t,c(t)+a)$. On $2Q$ the initial density vanishes,
+so the vector field
+\[
+ J(a)=\int_0^1\hat w(t,a)[b(t,c(t)+a)-\dot c(t)]\dd t
+\]
+has $-\operatorname{div}J=\hat w(1)$ there in distributions.
+In particular $|J|\le\lambda^{-1}G$ pointwise. The gradient of $G$
+has integral at most $A_Q$ on $2Q$ by the Lipschitz chain rule.
+Take a smooth nonnegative cutoff $\eta$ supported in $2Q$, equal
+to one on $Q$, with $\eta\le1$ and $|\nabla\eta|\le C/r$.
+For $P=\log^+(r/\max(\epsilon,G))$ we have
+\[
+          GP\le r/e,\qquad G|\nabla P|\le|\nabla G|,
+          \qquad \epsilon|\nabla P|\le|\nabla G|\quad\text{a.e.}
+\]
+Test the divergence with $\eta P$. This yields
+$\int\hat w(1)\eta P\le C\lambda^{-1}(r^2+A_Q)$.
+The test is Lipschitz for the given smooth flow and $\epsilon>0$,
+so one may equivalently approximate it by smooth compactly supported
+tests.
+
+To turn this into an unweighted area estimate, let $K_\epsilon$ be
+normalized disk averaging on the torus. By the every-disk condition,
+$K_\epsilon*\hat w(1)\ge\lambda\kappa$. The translation inequality
+for spatial variation gives
+\[
+ \left|\int\hat w(1)(K_\epsilon*(\eta P)-\eta P)\right|
+   \le \lambda^{-1}\epsilon\|\nabla(\eta P)\|_1
+   \le C\lambda^{-1}(A_Q+r^2).
+\]
+Here $\epsilon\log(r/\epsilon)\le r/e$. Self-adjointness of the
+average proves (1). This proof charges the final mixing fraction
+where the relative speed is small, even when most of the boundary
+flux passes elsewhere.
+
+\paragraph{Summing regions in a hypothetical sublogarithmic mixer.}
+Allow any finite or countable collection of such translating squares
+with side lengths $r_i$. If the enlarged squares have area
+multiplicity at most $H$ at almost every time, summing (1) costs
+at most $C_{\kappa,\lambda}(\sum_i r_i^2+H A)$, where $A=\iint|Db|$.
+There is also an averaged version with the same bound if the weighted
+sum of the occupancy indicators is at most $H$ in space-time.
+For example, fix $0\le\beta<\alpha\le1$ and use radii
+$r_i\ge c\epsilon^\beta$ with fixed $c>0$, bounded $H$, and
+$\sum_i r_i^2\le C_0$. If $A=o(\log(1/\epsilon))$ then the sum of
+the areas of offsets with $G_i\le\epsilon^\alpha$ tends to zero,
+uniformly over such collections. Conversely positive total area of
+these offsets forces logarithmic cost. Spatial variation of the
+velocities outside the moving squares can be unrestricted. A lack of
+offsets with small cumulative relative speed does not imply that the
+fluid has mixed; extra motion may occur along a reversible history.
+Estimate (1) alone does not force the necessary collection to exist.
+\paragraph{Charging overlapping squares in separate speed ranges.}
+Choose $\epsilon\le h_i<s_i\le r_i$ and put
+$P_i=\log^+(s_i/\max(h_i,G_i))$.
+For a physical point $x$ let $N(t,x)$ count those indices with
+$x\in c_i(t)+2Q_i$ and $h_i<G_i(x-c_i(t))<s_i$.
+Then
+\[
+ \sum_i\int_{Q_i}P_i\dd a\le C_{\kappa,\lambda}
+ \left(\sum_i r_i s_i+\int_0^1\int_{\T}|D_xb(t,x)|N(t,x)\dd x\dd t\right).
+\]
+Indeed $G_iP_i\le s_i/e$ and $\epsilon P_i\le s_i/e$, which cost
+$O(r_i s_i)$ in the two cutoff terms. The derivative of $P_i$ is
+supported, up to null sets for its gradient, in the displayed speed
+range; there $(G_i+\epsilon)|\nabla P_i|\le2|\nabla G_i|$.
+Insert the pointwise bound
+$|\nabla G_i(a)|\le\int_0^1|D_xb(t,c_i(t)+a)|\dd t$ and sum by Tonelli.
+For example, if all $c_i(t)=c(t)+p_i$ with fixed $p_i$,
+the integrated speed assigned to a given physical point at a given
+time agrees for all covering squares. Pairwise disjoint speed
+ranges then give $N\le1$ even for a nested family of squares.
+\end{document}
