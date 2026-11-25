@@ -1,0 +1,208 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=.93in,vmargin=.80in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Completed doublings under many time cuts}}
+\newcommand{\T}{\mathbb T^2}
+\newcommand{\dd}{\,d}
+\begin{document}
+\begin{center}
+{\Large\bfseries Completed doublings under many time cuts}\\[3pt]
+24 November 2026
+\end{center}
+
+Carbon's Section 38 proposes bounding the action that an old
+family of crossings can receive at high potential. We prove
+a tail estimate, then use it in both time directions to count
+genuine doublings that are lost when a flow is restarted.
+The number of cuts may grow as any fixed power of the original
+crossing count in a hypothetical bounded-action counterexample.
+
+\paragraph{Counting theorem.}
+On the unit torus let $X$ be a smooth bounded-compression flow
+of action $A=\int g$, $g=|Db|$. Take a symmetric pair measure
+of mass $m\le 1$ with both initial marginals bounded by area.
+Let $B\ge1$ be a constant bounding the relevant forward and
+backward compression ratios and marginal densities; constants
+below depend only on the original compression bounds and on
+the indicated exponent. Use finitely many consecutive dyadic
+radii $r\le1/1024$. The gap $d(t)$ is the torus distance plus
+an optional fixed nonnegative regularizer. Count a successful
+doubling at $r$ if $d(0)\le r/2$ and $d$ reaches $r$. Let $N$
+be the integrated count. On any partition into $n$ time intervals
+let $N_i$ be the same count for the restarted flow with the
+transported pair measure, testing the initial gap at that cut.
+For every $p>0$ and $T\ge T_0(B)$,
+\[
+ N\le \sum_i N_i+m+
+     C_{B,p}\left[(1+T) A+(n+A) T^{-p}\right].             \tag{1}
+\]
+In fact the surviving terms on the right can all be taken to
+be different successful windows of the parent, each with its
+own initial-gap test satisfied at the left edge of its block.
+
+\paragraph{A family with no new entries.}
+In a single time interval let a family of pair windows be
+active at its left edge, with only removals thereafter. There
+may be up to two active radii per pair, and the first endpoint
+may be either endpoint by symmetry. Reset the bill on entry
+to this interval to zero. Use the smooth torus kernels $k_r$
+and $\tilde k_r$ of the
+\href{advection-for-carbons-smooth-kernel.pdf}{advection estimate}:
+they equal $r/(r^2+|w|^2)^{3/2}$ times fixed outer cutoffs,
+with $\tilde k$ the wider one. The symmetric rate $\dot b_r$
+is the sum of the two endpoint convolutions of $g$ with
+$\tilde k_r$, times a fixed numerical constant. Put
+$f_r=$ first marginal weighted by $\exp(-M b_r)$,
+$U=\sum_r k_r*f_r$ and $W=\sum_r\tilde k_r*f_r$.
+Then $\sum f_r\le2B$, $0\le W-U\le C B$, and
+$\int gW\le C m/M$ over this interval by integrating the
+damping along the surviving windows. Write
+$D(T)=\int_{U>T}gU$, with space and time both integrated, and
+let $a=\int g$ be the action in this interval. We claim that
+for some fixed $M=M(B,p)$,
+\[
+                       D(T)\le C_{B,p}(1+a)T^{-p}.            \tag{2}
+\]
+
+Here are the details of the tail recursion. Follow the labels
+of a reference area measure started at the left edge, whose
+density stays between $B^{-1}$ and $B$. Test the positive
+part $(U-T/2)_+$ along those labels. Its initial integral is
+$\le C_B e^{-c_B T}$ by the BMO and mean bounds for $U$.
+Removals decrease it. At a gradient point $z$ with $U(z)>T$,
+choose the coarsest-radius prefix first exceeding $3U(z)/4$.
+If its last radius is $R$, its value varies by at most $C B$
+on $B(z,2R)$ since $\sum_{S\ge R}\|\nabla k_S\|_1
+\le C/R$. That ball lies above $T/2$. The remaining finer
+potential at $z$ from sources $x$ with $|x-z|<R$ is at least
+$U(z)/8$: the last prefix term costs $O(B)$ and the combined
+outside tail costs $O(B)$ by $\sum_{r<R}r/R\le1$.
+For each such finer source the entire ball $B(x,r)$ is above
+$T/2$, and $\int_{B(x,r)} k_r(x-y)\dd y\ge c$. The
+first-endpoint damping alone, tested there, pays at least
+$c_B M D(T)$. This argument uses $T\ge T_0(B)$ sufficiently
+large. Removal jumps and the continuous chain rule follow also
+by smooth nondecreasing approximations to the positive part.
+
+For clarity, the relative advection in this test has absolute
+integrand bounded, up to $B$, by a sum of
+$f_r(x)|\nabla k_r(x-y)|\,|b(x)-b(y)|$ with $U(y)>T/2$.
+The annular split and coarea bounds in
+\href{advection-for-carbons-smooth-kernel.pdf}{the spatial advection proof}
+give the following single-threshold bound. On each annulus
+of size $D\ge r$ around $x$, if the part from radii $\le D$
+at $y$ exceeds $T/4$, then the relative area is
+$O_B(e^{-c_B T})$ by the local John--Nirenberg estimate.
+The area-restricted bound (1) of that proof charges these terms
+at most $C_B e^{-c_B T}\int g(1+W)$.
+Otherwise the coarser part at $y$ exceeds $T/4$. At $x$
+this implies $U_{S\ge16r}(x)>c_B T$ by the same bounded
+oscillation and the bounded number of discarded radii.
+For level curves of length at least $r$, the large-curve bound
+of the cited proof charges at most $C_B\int g(z)
+\sum_r [\tilde k_r*(f_r {\bf1}_{U_{S\ge16r}>c_B T})](z)$.
+Where $U(z)$ is below a sufficiently small fixed fraction
+$hT$, (2) of the
+\href{distant-sources-in-the-crossing-potential.pdf}{distant-source estimate}
+bounds this integrand by $C_B e^{-c_B T}g(z)$.
+Above $hT$ it costs at most $C_B D(hT)$ since $W\le U+CB$.
+For the remaining small level loops, the charged curve lies
+within $CD$ of $y$, so the same coarse oscillation puts it
+above $hT$; the small-loop part costs $C_B\int_{U>hT}g$.
+All constants here are independent of $M$, and $0<h<1$ is fixed.
+
+The tested evolution consequently gives
+\[
+ D(T)\le (C_B/M)D(hT)+C_B(1+a)e^{-c_B T}
+ \qquad(T\ge T_0(B),\ M\ge1).
+\]
+Since $D(0)\le C m/M$, choose $M$ with
+$(C_B/M)h^{-p}\le1/2$ and iterate, using
+$\sup_{T\ge T_0}T^p e^{-c_B T}<\infty$. This proves (2).
+In particular the entire charge in this interval is bounded by
+\[
+              \int g W\le C_B(1+T)a+C_{B,p}(1+a)T^{-p}.       \tag{3}
+\]
+Both directions of time give the identical bound.
+
+\paragraph{Assigning true crossings to the bins.}
+For an originally successful radius with $d(0)\le r/4$,
+extend its time window backwards to the last $r/4$ hit before
+the first $r/2$ hit. End it at the first $r$ hit. At most one
+originally successful radius per pair is excluded by this
+stronger initial test. The extended windows have multiplicity
+at most two per pair: the window at $4r$ begins no earlier than
+the first hit of $r$. Throughout an extended window the distance
+is at most $r$ and the net increase of the regularized gap is
+$3r/4$. If the whole window lies in one bin, the gap at its
+left bin edge was below $r/2$, since its first $r/2$ hit comes
+later. This is a distinct successful parent crossing counted
+by that bin's own test.
+
+For each window with a cut strictly in its interior, assign
+the first piece, up to its first internal cut, to a backward
+family started at the right edge of that bin. All subsequent
+pieces are assigned to forward families from their bins' left
+edges. In each bin and direction every selected pair window
+is present at the starting edge and can only be removed.
+The summed marginal bound follows from the multiplicity two.
+Half-open conventions do not affect time integrals; positive
+length first or last pieces ending at a partition boundary may
+use their interior trace. Reset the bill separately on every
+piece. If its undamped integrated bill is $b_j$, the integral
+against its own damped weight, in either direction, is
+$(1-e^{-M b_j})/M$.
+
+To count the split windows, use the small-loop vs. long-curve
+coarea argument in (4) of the advection note. A component
+of length $P<r$ separates the two endpoints only when one is
+in its enclosed disk of area $O(P^2)$. Its integrated charge
+per level and time is at most $C_B P^2/r$; summing dyadically
+over $r>P$ costs $C_B P$. Larger separating curves contribute
+at most a fixed multiple of $\dot b_r$ to normalized speed,
+since they carry an arc of length $cr$ within $2r$ of the first
+endpoint. This bounds the number of split windows with total
+bill below a fixed positive $b_*$ by $C_B A$, using their
+net gap increase. On every other split window
+$\sum_j(1-e^{-M b_j})\ge1-e^{-M b_*}$ by subadditivity.
+So their count is at most $C_{B,p}$ times the charges (3)
+summed over at most two families per bin. This proves (1).
+
+\paragraph{A time-duration estimate.}
+Let $\omega$ be any nonatomic probability clock on $[0,1]$.
+For every $\gamma>0$ the extended windows $I_r$ just constructed
+satisfy
+\[
+              \int\sum_r\omega(I_r)^\gamma\dd\mu
+                      \le C_{B,\gamma}(1+A).                  \tag{4}
+\]
+Use $n$ equal-clock bins. Every window with clock length $>2/n$
+straddles a cut, so its count is bounded by the split-window
+part of (1). Taking $T=T_0(B)n^{1/(p+1)}$ bounds that count by
+$C_{B,p}(1+A)n^{1/(p+1)}$. Sum the duration classes dyadically
+with $1/(p+1)<\gamma$. This proves (4), including the clock
+whose density is proportional to the spatial action rate when
+$A>0$. Taking $\gamma=1$ needs only the pairwise overlap bound;
+the estimate for every $0<\gamma<1$ uses the no-entry argument.
+
+\paragraph{Consequence for the full conjecture.}
+Any sequence violating the original logarithmic bound gives,
+by \href{localizing-a-single-translation-at-unit-action.pdf}{localization
+of the reversed flow}, uniformly bounded-compression, unit-budget
+flows with one translation coupling and $N\to\infty$. Indeed
+the marked mass is at least $c/(1+A_{\rm orig})$, and the marked
+pairs grow by a factor $\ge c/\epsilon$, producing a logarithmic
+number of radii apiece. The localized radii may be taken below
+$1/1024$ by making the repeat period small. For any fixed
+$q>0$ take $n\le N^q$, $T=\sqrt N$ and $p>2q$. Then (1)
+loses $o(N)$ parent successes, uniformly over the time cuts.
+For $n=\lfloor N^q\rfloor$ equal-action bins, at least one bin
+has action at most $1/n$ and contains at least $(N-o(N))/n$
+genuine doublings satisfying its own restart test. In particular
+their ratio to action still diverges. This limits explanations
+based on doublings crossing long collections of time cuts.
+The efficiency of complete doublings within a single small
+space-time block remains unbounded by the present argument.
+\end{document}
