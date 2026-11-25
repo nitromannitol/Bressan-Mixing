@@ -1,0 +1,182 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=.93in,vmargin=.82in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Parallel particle pairs on disjoint sets of labels}}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\T}{\mathbb T^2}
+\newcommand{\dd}{\,d}
+\begin{document}
+\begin{center}
+{\Large\bfseries Parallel particle pairs on disjoint sets of labels}\\[3pt]
+25 November 2026
+\end{center}
+
+Carbon's private subsets allow particles to be counted only once.
+We test what joint geometry can be imposed on these particles in
+the full conjecture. The pairing below is a translation on each of
+its pieces and preserves one coordinate everywhere.
+
+\paragraph{Consequence of a violation.}
+Fix the original compression and mixing fractions. If there were
+mixers with $A=o(\log(1/\epsilon))$ as $\epsilon\downarrow0$, then for
+\emph{any fixed} $a>0$ there would exist smooth flow stages $Y_t$ on
+the torus, starting at the identity, with action $a$ and Jacobian
+between $\lambda^2$ and $\lambda^{-2}$, with the following properties.
+After a subsequence one coordinate direction $e$, one scalar
+coordinate function $f_0$ from the circle embedding below, and one
+number $s\in(0,1)$ are fixed for the entire sequence. For each stage
+there are finitely many dyadic squares $Q$ of side $\ell_Q$, integers
+$m_Q$, and sets $P_Q\subset Q$. Put $h_Q=s\ell_Qe$.
+\begin{itemize}
+\item All the sets $P_Q,P_Q+h_Q$ are mutually disjoint and lie in
+their respective squares. We have
+$|P_Q|\ge c|Q|$, $\min_Q m_Q\to\infty$, and
+$\sum_Q m_Q|P_Q|\to\infty$. The constant $c>0$ is absolute.
+\item With $F=Y_1$ and $f=f_0\circ F$, every $z\in P_Q$ satisfies
+$|f(z+h_Q)-f(z)|\ge c\,2^{m_Q}\ell_Q$. In each individual square the
+two endpoint sets lie on opposite sides of an interval of scalar
+values of that width.
+\item Write $S(z)=\int_0^1\|Db(t,Y_tz)\|_{\rm op}\dd t$.
+For some $\delta,\rho\to0$, both endpoints have $S\le\delta m_Q$
+and the fraction of the straight initial segment $[z,z+h_Q]$
+on which $S>\delta m_Q$ is at most $\rho$.
+\end{itemize}
+Coordinates are taken in a local lift of each square.
+Exchanging the two sets in each pair by translations and fixing their
+complement defines a measurable area-preserving involution $T$.
+In particular
+\[
+ \int_{\{Tz\ne z\}}\log^+
+       \frac{d(Fz,FTz)}{d(z,Tz)}\,\dd z\longrightarrow\infty .
+\]
+The involution fixes the coordinate perpendicular to $e$ pointwise.
+No regularity of its piece boundaries is required.
+
+\paragraph{Input disks and the strain cutoff.}
+Use the \href{two-groups-separated-at-the-terminal-time.pdf}
+{terminal quantile proof}, including its stage selection from the
+original every-disk mixer. In that proof the integral $H$ of the
+initial disk score $m$ tends to infinity before discarding centers.
+We can take the high-strain fraction
+$\beta=\min(p/256,H^{-1/6})$, where $p=1/64$, and
+$\delta=H^{-1/3}$. Indeed $\int T_{\rm quantile}\le C_\lambda a/\beta$
+in the notation of that proof, so the discarded score is at most
+$H^{1/3}+C_\lambda a/(\delta\beta)=o(H)$.
+We obtain disks $B(x,r)$ and $m\ge H^{1/3}$ with
+$\int_E m\to\infty$. In every disk the two marked sets have
+area at least $c_0|B|$ each. A scalar coordinate of
+\[
+ (x_1,x_2)\longmapsto (2\pi)^{-1}
+ (\cos(2\pi x_1),\sin(2\pi x_1),\cos(2\pi x_2),\sin(2\pi x_2))
+\]
+at the terminal time has a gap of at least $c_0 2^m r$ between
+the two sets. They have low strain. All disks of radii up to $1/8$
+concentric with $B$ have high-strain fraction at most $\beta$.
+All $r$ tend uniformly to zero because $2^m r$ is bounded.
+
+\paragraph{Retaining the two marks in disjoint parts of squares.}
+Discard a set of centers of at most half the score by truncating
+to finitely many radii in each stage. Take a dyadic side
+$\ell=8r$ and one of the nine grids translated in the two coordinates
+by $0,1/3,2/3$. At side $\ell$ the three offsets are a third of
+a side apart modulo $\ell$, so some grid has a square $Q$
+containing the disk. Choose one grid receiving at least a ninth of
+the score. Bin witnesses by $2^j\le m<2^{j+1}$, retaining the maximal
+squares under inclusion in each bin. These are disjoint within a bin,
+cover its assigned centers, and each has an original witness
+$(B,m)$. In particular the sum of $2^j|Q|$ over the bins bounds the
+retained center score from below up to a factor two. The witness
+marks each occupy at least $c_1|Q|$, where $c_1=\pi c_0/64$.
+Since $Q\subset B(x,2\ell)$ and $2\ell<1/8$ for late stages,
+its high-strain fraction is at most $4\pi\beta$.
+
+Process bins from high to low. Keep $Q$ if its overlap with the
+union of earlier kept squares is at most $\theta|Q|$, where
+$\theta>0$ is a sufficiently small absolute constant.
+A discarded square contributes $2^j|Q|$ at most
+$\theta^{-1}2^j$ times its overlap area. Summing within each bin
+uses disjointness, and summing all lower-bin weights below a kept
+square of bin $i$ costs less than $2^i$. Thus the original weighted
+sum is at most $(1+\theta^{-1})$ times the kept sum. Remove earlier
+kept squares from each kept square to obtain mutually disjoint
+measurable sets $G_Q$ of relative area at least $1-\theta$.
+Boundaries of zero area can be discarded. Denote
+$W=\sum_{\rm kept}m_Q|Q|\to\infty$.
+
+\paragraph{A common translation on one coordinate line.}
+In one of these squares draw $u,v$ independently and uniformly. In
+local coordinates put $w=(v_1,u_2)$. All three points separately
+are uniform in $Q$. With probability at least $c_1^2$ the low
+terminal mark contains $u$ and the high terminal mark contains $v$.
+Write their scalar cutoffs as $b_0$ and $b_0+D$, where
+$D\ge (c_0/8)2^{m_Q}\ell_Q$. Requiring all three points to lie in
+$G_Q\cap\{S\le\delta m_Q\}$ loses at most
+$3(\theta+4\pi\beta)$. Choose $\theta<c_1^2/24$ and take late stages.
+On the remaining event either $f(w)\ge b_0+D/2$, so the horizontal
+edge $u,w$ crosses the lower half of the gap, or
+$f(w)< b_0+D/2$, so the vertical edge $w,v$ crosses the upper half.
+One choice of edge and of sign of its directed initial displacement
+has probability at least $c_2>0$. Within that square fix this
+choice, the corresponding two scalar cutoffs, and the terminal
+coordinate. Order the chosen edge by increasing initial coordinate,
+so its displacement is positive. The sign of its scalar difference
+is fixed throughout the square.
+
+The marginal law of the two points of a horizontal edge is that of
+two independent uniform horizontal coordinates and one independent
+common vertical coordinate. The vertical case just exchanges axes.
+Writing the positive displacement as $s\ell_Qe$, its two free
+coordinate density after this change of variables is
+$\dd z\,\dd s/|Q|$ on $z,z+s\ell_Qe\in Q$ for the chosen ordering
+and sign. Thus if $P_Q(s)$ is the set of lower-coordinate endpoints
+passing all endpoint and cutoff tests,
+$\int_0^1 |P_Q(s)|\,\dd s\ge c_2 |Q|$. This is a lower bound
+because the third corner was only used to select the good edge.
+
+We can discard $s<c_2/4$. For each remaining $s$, delete segments
+spending more than a fraction $\rho=\sqrt{4\pi\beta}$ of their length
+in $H_Q=Q\cap\{S>\delta m_Q\}$. Indeed, for each $0\le t\le1$,
+translation by $t s\ell_Qe$ gives
+\[
+ \int_{P_Q(s)}{\bf1}_{H_Q}(z+t s\ell_Qe)\dd z\le |H_Q|.
+\]
+Integrating first in $t$ bounds the deleted area by
+$|H_Q|/\rho\le\rho|Q|$. The surviving integral in $s$ is at least
+$c_3|Q|$ for some fixed $c_3>0$ and all late stages.
+
+Keep one of the eight choices of axis and terminal scalar carrying
+at least $W/8$ of the weight, and pass to a subsequence where the
+choice is fixed. Write $W'$ for its weight. The function
+$K(s)=\sum m_Q|P_Q(s)|$ is bounded above by $W'$ and has integral at
+least $c_3W'$. Hence the set where $K(s)\ge c_3W'/2$ has measure
+at least $c_3/2$. The limsup of these sets across stages has measure
+at least $c_3/2$, by continuity of measure on the decreasing tail
+unions. Fix any $s$ in this limsup and pass to its subsequence.
+Discarding individual squares with $|P_Q(s)|<c_3|Q|/4$ loses at most
+$c_3W'/4$. The two endpoint sets in each surviving square are
+disjoint by their scalar cutoffs. Endpoints in different squares
+lie in disjoint $G_Q$. This proves all assertions.
+
+\paragraph{What the same material segments must do during the flow.}
+The set of labels with $S>\delta m_Q$ is fixed throughout the
+history. At every time $t$ the complementary part of any one
+of the marked segments has image length at most
+$e^{\delta m_Q}s\ell_Q$, since $\|DY_t\|_{\rm op}\le e^S$.
+Consequently whenever its endpoints are at distance $R$, the
+part of the segment occupying at most $\rho$ of its initial length
+must by itself contribute image length at least
+$(R-e^{\delta m_Q}s\ell_Q)_+$. At the terminal time this occurs on
+a set of transverse coordinates of length at least $c\ell_Q$ in
+\emph{every} surviving square, by projecting $P_Q$ onto the
+orthogonal axis. This statement uses actual trajectories and the
+same exceptional material on every crossing of the segment.
+
+A bound, at one fixed action, on the mean logarithmic expansion for
+these coordinate-preserving translated pairs would imply the full
+conjecture. The derivative bound on individual low-strain particles
+does not estimate the image lengths of the intervening exceptional
+material. The segments themselves can overlap between different
+squares even though no matched particle is counted twice.
+\end{document}
