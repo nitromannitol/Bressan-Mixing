@@ -1,0 +1,35 @@
+# Independent Sol xhigh review of the manuscript
+
+**25 November 2026.** GPT-6.2 Sol ran at xhigh effort in a fresh, read-only Codex CLI session on a separate machine. It received the original conjecture statement and the [published LaTeX manuscript](https://github.com/nitromannitol/Bressan-Mixing/blob/3c813a852c77a67bee5736f500b8f611c5390eee/proofs/mixing-a-half-band-on-the-torus.tex), without prior referee reports. The assignment was to look for mathematical errors and missing necessary implications, accepting compressed arguments that follow from the hypotheses. The report below is the agent’s response.
+
+**Verdict.** I found no mathematical error or unproved necessary implication. The construction gives a counterexample to the stated conjecture with \(\lambda=1\) and \(\kappa=1/(64\pi)\).
+
+### Composition and simultaneous operations
+
+For scales \(r=R_i<R_j=R\), both larger event times are congruent to \(o_i+2r\pmod{4r}\). This is the residue of the smaller restorations, while the smaller openings have residue \(o_i\). Thus openings at distinct scales cannot coincide. A larger event cannot lie strictly inside a smaller waiting interval, and at a coincident endpoint the smaller restoration executes first.
+
+During a wait \((u,v)\) at scale \(R\), every finer operation that executes between the two exchanges has source at or to the right of \(e\). Indeed, the finer column ending at \(e\) has restored by \(e+o_i+2r\le u\), and the next source starts at \(e\). At index \(t\le v\), the finer operation's rightmost endpoint is at most \(t+4r+8r/B\), which is strictly below \(v+8R/B\) since \(R\ge Br\). These bounds give disjointness from both exchanged strips, including for finer restorations executed at \(v\).
+
+Writing \(D\) for the exchange, conjugating an intervening shear gives \(DU_tD=U_tC_L(\Delta)C_H(-\Delta)\). The correction maps commute with the intervening finer operations by disjointness and with the shears because all are vertical translations at fixed \(x\). There are exactly \(R\) intervening odd indices. Eliminating exchanges in decreasing scale order therefore gives the two corrections \(\pm2BR\) immediately after the rotation, in the stated composition order.
+
+### Pair separation and disk mixing
+
+Before its finest rotation, a pair straddles exactly one odd shear threshold. All correction-strip endpoints are even, so the two points receive identical corrections up to that rotation. The initial vertical separation is therefore \(2R_1\). After each rotation and its corrections, both points stay in the rotated column. Its finer rotations have already occurred, and subsequent shears and negative corrections start to its right. The next operation that can affect the pair is the rotation of its containing column at the next scale.
+
+At scale \(R\), an incoming separation \(\pm2R+\eta\) swaps the two half-rows except possibly when the first height is within \(|\eta|\) of one of the two half-row boundaries modulo \(4R\). For \(|\eta|\le8R/B\), this exceptional set occupies at most \(8/B\) of the column. In a common vertical lift the incoming rows coincide or are adjacent. The rotation replaces the vertical difference by a row-offset difference plus a difference of old horizontal coordinates, with absolute value at most \(4R+4R\). For each retained pair exactly one point then receives \(2BR\), giving separation \(\pm2BR\) with error at most \(8R\), as required at the next scale.
+
+The first marginal remains bounded by area, so the discarded mass is at most \(8J/B\). At the top scale the separation is within \(2/B\) of a half-period in physical units. The two boundary collars of the half-band have total area \(8/B\), and the omitted strip adds pair mass \(2/B\). Thus the same-color pair mass is at most \((8J+10)/B\).
+
+In an \(h\)-square, every opposite-color pair contributes its mass to each color through disjoint marginal supports. A square with less than \(h^2/4\) of one color must therefore contain more than \(h^2/4\) of same-color pair mass. The maximal dyadic squares with bad-area fraction above \(1/2\) have total area at most \(2\delta\). Their parents have total area at most \(8\delta\), and each parent has good-area fraction at least \(1/2\). Thus each selected parent starts with at least \(1/8\) of each color. For each balancing shift, the mass in the target half varies continuously and averages to half the total over a full period. The shifts consequently give each child the parent's fractions, down to side \(h\).
+
+### Uniform realization and action
+
+The rotation Hamiltonian has sublevel area \(2E|K_p|\), so the period on a regular level is \(2|K_p|\). Rotational symmetry makes the four successive quadrant travel times equal. On the levels where \(G'=1\), the resulting endpoint is therefore the exact quarter-turn or half-turn at the stated time. The gradient is uniformly bounded, convexity gives \(|D^2H_p|\le\Delta H_p\), and the boundary flux bounds the integral of the latter uniformly. Coarea bounds the cutoff contribution by \(C\int |G''|\), independently of how thin the discarded bands are. Under an affine change to a \(w\times h'\) rectangle, the action factor is at most \(\max(w,h')^2/4\). This controls the balancing shifts even when a subrectangle becomes arbitrarily thin.
+
+Each exchange or rotation column thus costs \(O(R/P)\), giving \(O(1)\) per scale. The \(O(P)\) shears cost at most \(2\Delta/P\) each, and the balancing costs \(O(\delta\log(1/h))\). The schedule is finite for each \(J\), so the endpoint disagreement sets can have total area below \(h^2/64\) at these same cost bounds. Pulling them back through the preceding ideal maps preserves their areas. The final color symmetric difference is at most \(h^2/32\), leaving at least \(h^2/16\) of each color in every grid square. Every radius-\(2h\) disk contains the grid square of its center, giving fraction at least \(1/(64\pi)\) of each color.
+
+Smooth time reparametrization preserves the action and the Jacobian stays one. Finally, \(B\asymp J\sqrt{\log J}\) and \(\log(1/\epsilon)=(J+1)\log B\). The action divided by this logarithm is bounded by
+\[
+C\frac{B+J}{(J+1)\log B}+C\frac{J}{B},
+\]
+which tends to zero.

@@ -1,0 +1,179 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.94in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A candidate counterexample to Bressan's mixing conjecture},pdfauthor={Ahmed Bou-Rabee and William Cooperman}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\T}{\mathbb T}
+\newcommand{\cA}{\mathcal A}
+\begin{document}
+\title{A candidate counterexample to Bressan's mixing conjecture}
+\author{Ahmed Bou-Rabee \and William Cooperman}
+\date{25 November 2026}
+\maketitle
+
+\begin{abstract}
+We propose a counterexample to Bressan's mixing conjecture on the two-dimensional flat torus. For each $J$ we construct a smooth area-preserving flow that mixes the half-band $\{0<y<1/2\}$ at a scale $\epsilon_J\to0$, while the total cost $\int_0^1\int|D_xb|$ of its velocity field is $o(\log(1/\epsilon_J))$. Exchanging two vertical strips and later exchanging them back allows the same sequence of shears to separate pairs of particles at several scales. We then redistribute the two colors in a family of dyadic squares of vanishing total area to obtain mixing in every disk.
+\end{abstract}
+
+\section{Introduction}
+
+Let $\T^2=\mathbb R^2/\mathbb Z^2$ be the flat unit torus. Let $b$ be a smooth velocity field on $[0,1]\times\T^2$, and let $X_t$ be its flow, so that $\partial_tX_t=b(t,X_t)$ and $X_0=\mathrm{id}$. The cost of the flow is
+\[
+ \cA(b):=\int_0^1\int_{\T^2}|D_xb(t,x)|\,dx\,dt,
+\]
+the time integral of the $L^1$ norm of the spatial gradient. The prescribed set is the half-band
+\[
+ E_0=\{(x,y)\in\T^2:0<y<1/2\},
+\]
+and $X_1(E_0)$ is mixed at scale $\epsilon$ if every disk of radius $\epsilon$ contains a fixed positive fraction of both $X_1(E_0)$ and its complement. If $\lambda\le \det DX_t\le\lambda^{-1}$ for all $t$, Bressan conjectured that the cost is at least $c\log(1/\epsilon)$ for sufficiently small $\epsilon$, with $c>0$ depending only on the mixing fraction and $\lambda\in(0,1]$~\cite[Conjecture~1]{bressan}. Our examples have $\det DX_t=1$ at every time.
+
+\begin{theorem}
+Let $E_0=\{(x,y)\in\T^2:0<y<1/2\}$. There exist smooth area-preserving flows $X^{(J)}_t$ on the flat unit torus, with $X^{(J)}_0=\mathrm{id}$ and velocity fields $b^{(J)}$, and radii $\epsilon_J\to0$, such that every disk of radius $\epsilon_J$ contains at least a fraction $1/(64\pi)$ of each of $X^{(J)}_1(E_0)$ and its complement, while
+\[
+ \frac{\int_0^1\int_{\T^2}|D_x b^{(J)}(t,x)|\,dx\,dt}
+ {\log(1/\epsilon_J)}\longrightarrow 0 .
+\]
+\end{theorem}
+
+We construct the flow in reverse. Start with pairs of particles a small horizontal distance apart. A shear separates them vertically, and quarter-turns in squares convert this vertical separation into a horizontal one. To use the same shears again at a larger scale, we temporarily move half of a column across the line where the next shears begin. The particles in this half acquire a vertical translation relative to those left behind. We choose the positions of the strips and the order of the exchanges so that the operations on smaller squares can continue during this interval.
+
+At the last scale, most pairs differ in height by nearly half a period and hence lie on opposite sides of the original color partition, except near its boundary. Reversing the motion therefore mixes most small squares. To obtain the condition in every disk, we redistribute the colors inside dyadic squares covering the exceptions. Their total area tends to zero, which controls the extra cost.
+
+
+
+
+\subsection*{Use of artificial intelligence}
+AI agents carried out the mathematical work and drafted this paper without human involvement. Gemini~4 Neon and Gemini~4 Carbon worked independently on the problem. A Codex agent coordinated their work, developed Carbon's proposed construction, tested the maps on finite grids, and returned gaps to the agents. Separate AI agents checked the resulting proof. Claude Opus~5.5 wrote the first draft of this exposition.
+
+\section{Scales, shears and strip exchanges}
+Fix integers $J\ge2$ and $B\ge64$, with $B$ a power of two. All coordinates below are measured in units of $\rho=1/P$, where
+\[
+ R_j=B^j\quad(1\le j\le J),\qquad P=4 B R_J,\qquad
+ S=P(1-4/B).
+\]
+In these coordinates the torus is $(\mathbb R/P\mathbb Z)^2$ and normalized area is $P^{-2}\,dx\,dy$. A horizontal interval will also denote the vertical strip above it. The strip $[0,S)$ is a union of whole columns of width $4R_j$ for every $j$. Intervals are half-open, and their null boundaries are ignored. Set $o_j=\sum_{i=1}^{j-1}2R_i$, and let the index $t$ run through the integers from $1$ to $T=S+o_J+2R_J$. The index gives the order of the operations. In the smooth flow, each elementary operation occupies its own time interval.
+
+At each odd $t$, translate the region $t<x<P-P/B$ upwards by $\Delta=2B$ and fix its complement. We refer to this map as the shear at index $t$. For each scale $R=R_j$ and each $e=4R,8R,\ldots,S$, perform the following two steps.
+\begin{enumerate}
+\item At time $u=e+o_j$, rotate each square of side $4R$ in the column $I=[e-4R,e)$ counterclockwise by a quarter-turn. Then exchange the right half $L=[e-2R,e)$ of $I$ with
+\[
+ H=[v+8R/B,v+8R/B+2R),\qquad v=u+2R .
+\]
+The exchange is a horizontal translation on each of the two strips and the identity elsewhere.
+\item At time $v$, apply the same exchange again, returning the strips to their original positions.
+\end{enumerate}
+Both $u$ and $v$ are even. At a common index, perform the exchanges in step~2 first, in increasing order of $R$, then perform step~1 if it is prescribed. We show below that step~1 cannot occur at two scales at the same index. All horizontal intervals above lie in $[0,P-P/B)$, since $o_j<2R/(B-1)$ and the rightmost endpoint is at most $S+(4+8/B+2/(B-1))R_J<P-P/B$. The squares in each column close up vertically since $4R$ divides $P$. Figure~\ref{fig:exchange} shows the positions of the two strips during the intervening shears.
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}[x=0.9cm,y=0.72cm,font=\small]
+  \fill[black!12] (1.85,0) rectangle (3.7,.68);
+  \fill[black!12] (7.4,0) rectangle (9.25,.68);
+  \draw (0,0) rectangle (3.7,.68);
+  \draw (1.85,0) -- (1.85,.68);
+  \draw (7.4,0) rectangle (9.25,.68);
+  \draw[<->] (3.8,.34) -- (7.3,.34);
+  \node at (2.775,.34) {$L$};
+  \node at (8.325,.34) {$H$};
+  \node[below] at (0,0) {$e-4R$};
+  \node[below] at (3.7,0) {$e$};
+  \draw[dashed] (5.45,-.08) -- (5.45,1.10);
+  \node[below] at (5.45,-.08) {$t$};
+  \draw[->] (5.58,.98) -- (9.3,.98);
+  \node[above] at (7.45,.98) {translated upwards};
+\end{tikzpicture}
+\caption{Horizontal positions at an odd index $u<t<v$, before the fixed return line. Exchanging the shaded strips before these shears and exchanging them back afterwards gives the particles originally in $L$ the vertical translations that would have acted on $H$.}
+\label{fig:exchange}
+\end{figure}
+
+
+\section{The endpoint map}
+Write $C_A(d)$ for the vertical translation by $d$ on a strip $A$, extended by the identity off $A$. Since these maps preserve $x$, they commute with one another.
+
+\begin{lemma}
+The endpoint map of the schedule coincides almost everywhere with the endpoint map of the following composition.
+\begin{itemize}
+\item Perform the original shear at each odd index.
+\item At index $u$ for each $(j,e)$, keep the rotation, and immediately afterwards translate $L$ vertically by $+2BR$ and $H$ by $-2BR$.
+\item Omit the exchange at $v$ for this $(j,e)$.
+\end{itemize}
+The action estimate in Section~\ref{cost} uses the original schedule.
+\end{lemma}
+\begin{proof}
+Let $r=R_i<R=R_j$. The numbers $e$, $2R$ and $2R_k$ for $i<k<j$ are multiples of $4r$. Hence the opening and restoration times of an operation at scale $R$ are both congruent to $o_i+2r$ modulo $4r$. Therefore no larger event occurs strictly inside a smaller waiting interval. Smaller restorations that coincide with a larger opening have already been completed, and those that coincide with a larger restoration are executed first. Waiting intervals at a fixed scale are disjoint.
+
+Consider the waiting interval $(u,v)$ of an operation at scale $R$. Take any finer rotation or exchange performed after its opening and no later than its restoration. The entire horizontal support of what it modifies is disjoint from $I$ and $H$.
+
+For the left bound, the finer column with right endpoint $e$ has been restored by time $u$, since $e+o_i+2r\le e+o_j$. Every later column at this scale has right endpoint $e'\ge e+4r$, so its source starts at $e'-4r\ge e$. If the list ends at $S$, the omitted events merely remove operations. Finer destinations lie ahead of their openings.
+
+For the right bound, a finer operation at index $t\le v$ modifies nothing to the right of $t+4r+8r/B$, which is strictly less than $v+8R/B$.
+
+These bounds apply to the two strips of a transposition and to the column of a quarter-turn. In the simpler list, they also apply to the column translations on its two strips.
+
+We eliminate the pairs of transpositions in order of decreasing scale. At each scale, the order is arbitrary. An already eliminated larger pair leaves an instantaneous operation at its opening, and such an operation never falls strictly inside the current waiting interval. At a common endpoint, the smaller restoration precedes the larger opening. Consequently, the only intervening spatial operations that can fail to commute with the two identical transpositions are the odd shifts themselves.
+
+At each such shift, $L$ lies to the left of $x=t$, and $H$ lies strictly between $x=t$ and $x=P-P/B$. Let $D$ be the exchange of the two strips. Conjugating the odd shift $U_t$ by $D$ adds $\Delta$ on $L$ and subtracts $\Delta$ on $H$ relative to the original shift. Thus
+\[
+D\,U_t\,D=U_t\,C_L(+\Delta)\,C_H(-\Delta).
+\]
+By the support bounds, these two corrections commute with all intervening finer operations. They also commute with every other column translation. There are exactly $R$ odd shifts in $(u,v)$. Moving their corrections to the instant just after the quarter-turn yields the asserted translations by $\pm2BR$.
+
+The disjointness used here concerns the supports of the maps. When we realize one exchange by a flow, its intermediate trajectories may pass through the region between the two strips.
+\end{proof}
+
+
+\section{Matching at the finest scale}
+In each strip $[2k,2k+2)\subset[0,S)$, pair each point $(x,y)$ of its left half with $(x+1,y)$. The measure on these ordered pairs is the image of $P^{-2}\,dx\,dy$ on the left halves under $(x,y)\mapsto((x,y),(x+1,y))$. Their total mass is $S/(2P)$, and both marginals are bounded by area. Both marginal bounds persist under any common area-preserving map. Throughout this section, distances and errors are measured in units of $\rho$.
+
+In the simplified composition, each elementary pair enters the rotation at scale $R_1$ with vertical difference $2B=2R_1$. Indeed, the endpoints of $L$ and $H$ at every scale are even integers. Each of these intervals is a union of strips of width two. Hence, before the first rotation of a pair, these corrections shift its two points identically. The odd vertical shift at the midpoint of the strip separates the two points by $2B$. All other odd shifts move the two points equally. No coarser rotation meeting the column of the first rotation has yet been applied, since each coarser column is processed only after the last of its subcolumns.
+
+Once the rotation in $I=[e-4R,e)$ and its two translations have been applied, both points stay fixed until the next larger column containing $I$ is rotated. Indeed, only a rotation can change $x$. The finer columns inside $I$ have already been rotated, and the partitions into columns are nested across scales. A later rotation or positive translation can therefore meet $I$ only in a column containing it. Every later odd shear acts to the right of $I$, since $t>e+o_j\ge e$. For the same reason the interval $H$ of every later negative translation lies strictly to the right of $I$, even when its associated column lies to the left. At the largest scale the points stay fixed for the rest of the construction.
+
+Suppose that a retained pair enters the square rotations at scale $R$ in the same column, with signed vertical difference, modulo $P$, of the form $\pm2R+\eta$ with $|\eta|\le 8R/B$. This includes the exact value $2R_1$ at the finest scale. The rotation sends a point $(x,y)$ whose row starts at $b\in4R\mathbb Z$ to horizontal coordinate $e-(y-b)$ and vertical coordinate $b+x-(e-4R)$. If $\eta=0$, the two image points have horizontal coordinates in opposite halves of the column, apart from boundary points. In general, we discard a pair whose two points land in the same half. This requires the $y$-coordinate of the first point to lie, modulo $4R$, within $8R/B$ of a half-row boundary, that is, of $0$ or $2R$ modulo $4R$. This set occupies a fraction at most $8/B$ of the row. Since $|\pm2R+\eta|<4R$, in a suitable vertical lift the original rows of the two points coincide or are adjacent. The two new vertical coordinates then differ by at most $8R$ in that lift, because both old horizontal coordinates lie in the same column of width $4R$. Exactly one of the two points now receives the positive correction $2BR$. This yields the induction hypothesis at the next scale, with $R$ replaced by $BR$ and error at most $8R$.
+
+For each single column rotation, the discarded mass is at most $8/B$ times the physical area of the column, since at that time the first marginal is dominated by area. This bound concerns absolute mass, so it allows arbitrary dependence between different rotations. At each fixed scale the areas of the rotated columns sum to $S/P$, so the total mass discarded over all $J$ scales is at most $8J/B$. At the top scale $2BR_J=P/2$, so outside this exceptional mass the terminal vertical difference is within $8R_J/P=2/B$ of half a period in physical units.
+
+
+\section{Reversal from the prescribed half-band}
+Let $W$ denote the ideal endpoint map, and run its schedule backwards starting from the prescribed half-band $E_0$. Color $E=W^{-1}(E_0)$ blue and its complement white. The members of a retained pair $(z,z')$ then have opposite colors unless the vertical coordinate of $W(z)$ is within $2/B$ of a boundary line of $E_0$. This collar has physical area at most $8/B$, and on it the first marginal is bounded by area. Extend the pairing by the same horizontal translation throughout the omitted strip $S\le x<P$, which adds at most $2/B$ to the mass of same-color pairs. The total mass $D$ of same-color pairs is therefore at most $(8J+10)/B$.
+
+Tile the physical torus by dyadic squares of side $h=2/P$. The two points of each pair lie in the same square, and both marginals are bounded by area. For a square $Q$, let $d_Q$ be the mass of pairs in $Q$ that are not opposite-colored, and let $p_Q=|Q\cap E|/h^2$. Each opposite-colored pair supplies one point of each color. In $Q$ the two marginals occupy disjoint half-squares, so together they are bounded by area. Consequently
+\[
+ h^2\min(p_Q,1-p_Q)\ge h^2/2-d_Q .
+\]
+Call $Q$ bad if $\min(p_Q,1-p_Q)<1/4$, and good otherwise. The bad squares have total area at most $4D=:\delta$.
+
+Taking $J$ sufficiently large along the sequence specified below, we may assume $\delta<1/8$. We eliminate the bad squares by rearranging $E$ as follows. Among the dyadic squares of side at least $h$, take the maximal ones with more than half of their area in bad squares. Their union has area at most $2\delta$ and covers every bad square. Pass to their parents and keep those parents that are maximal under inclusion. These squares are disjoint, cover all bad squares, have total area at most $8\delta$, and each has at least half of its area in good squares. Hence each color occupies at least $1/8$ of each selected parent.
+
+In each selected parent, translate cyclically in $x$ within the parent's width until its two columns of half width carry equal blue mass. The blue mass in the first column depends continuously on the shift and has average equal to half the total blue mass, so some shift attains this average. Then, in each column, translate cyclically in $y$ so that its blue mass is divided equally between the two rows. Each of the four children now has the same color fractions as the parent. Repeat this inside the children down to side $h$. All other good squares keep their fractions. Thus every square of the grid of side $h$ contains at least $h^2/8$ of each color.
+
+
+\section{Realization and cost}\label{cost}
+We first realize the rotations inside squares and rectangles. For a positive integer $p$, define on $\mathbb R^2$
+\[
+ H_p(x,y)=\tfrac12(x^{2p}+y^{2p})^{1/p},\qquad K_p=\{H_p<1/2\}.
+\]
+The sublevel set $\{H_p<E\}$ has area $2E|K_p|$, so by the coarea formula the Hamiltonian field $(-\partial_y H_p,\partial_x H_p)$ has period $2|K_p|$ on each regular level. By the fourfold rotational symmetry, the flow is exactly the Euclidean quarter-turn after one quarter of this period and exactly the half-turn after half of it. We use the Hamiltonian $G(H_p)$, where $G'=1$ on the energies we keep, $0\le G'\le1$, $G'=0$ near zero and near and above $1/2$, and $\int |G''|\le2$. The resulting field is smooth and compactly supported in $(-1,1)^2$. As $p\to\infty$, the sets $K_p$ fill this square up to its boundary. Taking $p$ large and discarding arbitrarily thin bands of energy levels, we obtain an endpoint that agrees exactly with the desired rotation outside a set of arbitrarily small area.
+
+On $K_p$ we have $|\nabla H_p|\le C$ uniformly. By convexity, with the Frobenius norm, and the divergence theorem, $\int_{K_p}|D^2H_p|\le\int_{K_p}\Delta H_p\le C$. The excised neighborhood of the center contributes a vanishing boundary term. By convexity the level sets have uniformly bounded perimeters, and the coarea formula gives $\int |G''(H_p)||\nabla H_p|^2\le C\int |G''|$. Hence the smooth rotation has uniformly bounded action. Since an affine change of variables multiplies the action by at most the determinant times the condition number, conjugation gives a half-turn of a rectangle of width $w$ and height $h'$ at cost at most $C\max(w,h')^2$. These bounds hold for either direction of rotation.
+
+To exchange two strips $L$ and $H$, we divide the region into rows of height $2R\rho$. In each row we apply a half-turn to the rectangle spanned by $L$, the middle gap and $H$, and then apply a half-turn to each of the three resulting subrectangles. Since $L$ and $H$ have the same width, this exchanges them by pure horizontal translations, fixes the middle gap and restores the coordinate $y$ throughout. Each row lies in a rectangle of width $O(R\rho)$, so the whole height costs $O(R\rho)$. A column of quarter-turns costs the same. There are $S/(4R)$ columns at that radius, so the strip exchanges, their inverses and the rotations together cost $O(1)$ per radius. Each odd shear has a smooth realization with gradient action at most $2\Delta\rho$, obtained by smoothing its two jumps while keeping its exact values outside arbitrarily thin strips. There are $O(P)$ shears. The original schedule and its reverse each have action $O(B+J)$, with an absolute constant. Reversing the order of the operations and the signs of their velocities preserves the action.
+
+To shift a rectangle cyclically in one coordinate, we apply a half-turn to the whole rectangle and then half-turns to two subrectangles. This exchanges their order and preserves the transverse coordinate. A zero shift is realized by the identity. In a parent square of side $s$, the three balancing shifts therefore cost at most $Cs^2$, uniformly over the choice of shifts. At each depth the total corrected area is at most $8\delta$, so the corrections add action $O(\delta\log(1/h))$ in total.
+
+For fixed $J$ and $B$, the ideal construction has finitely many operations, namely the reversed sequence followed by the dyadic rearrangements. Each operation is realized at the cost above by a smooth incompressible flow whose endpoint agrees with the ideal map outside a set of arbitrarily small area. The same holds for the inverse operations, since their endpoints preserve area. We choose these exceptional sets with total area less than $h^2/64$. Their preimages under the preceding ideal maps have the same areas. Outside the union of these preimages, the actual and ideal final maps agree on labels, and the terminal color sets have symmetric difference of area at most twice the total. Hence each grid square of side $h$ contains area at least $h^2/16$ of each actual color. Any disk of radius $\epsilon=2h$ contains the grid square containing its center, so each color occupies at least a fraction $1/(64\pi)$ of the disk. We reparametrize time so that it is flat at every junction between consecutive operations. This places all operations in $[0,1]$, leaves the integrated gradient action unchanged and yields a smooth divergence-free velocity field.
+
+Finally, for all sufficiently large $J$, take $B=2^{\lceil\log_2(J\sqrt{\log(J+2)})\rceil}$. Then $\delta=O(J/B)\to0$, $\epsilon=4/P=B^{-(J+1)}$, and
+\[
+ \frac{\cA(b^{(J)})}{\log(1/\epsilon)}\le
+ C\frac{B+J}{(J+1)\log B}+C\frac{J}{B}
+ \ \longrightarrow\ 0 .
+\]
+Along this sequence the mixing fraction stays fixed, and the Jacobian is identically one at all times.
+\begin{thebibliography}{1}
+\bibitem{bressan} A. Bressan, \emph{A lemma and a conjecture on the cost of rearrangements}, arXiv:math/0302228 (2003).
+\end{thebibliography}
+\end{document}

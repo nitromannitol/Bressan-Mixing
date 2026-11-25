@@ -1,5 +1,7 @@
 # Bressan mixing research status
 
+**Current manuscript.** The [six-page paper](proofs/mixing-a-half-band-on-the-torus.pdf) presents a full candidate counterexample. A fresh [Sol xhigh mathematical review](advisor/orchestrator/sol-xhigh-manuscript-review.md) found no error. The entries below are historical.
+
 Snapshot from Suna on 2026-11-23 16:17 EST.
 
 **Worker status on 23 November 2026 at 09:52 EST.** At Ahmed’s request the advisor stopped GPT-6.2 Sol XHigh and Gemini Carbon High on Suna. Sol’s saved research goal is paused. Both worker processes and tmux sessions exited.
