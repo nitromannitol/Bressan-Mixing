@@ -1,0 +1,194 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=.96in,vmargin=.82in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Radial separation and the symmetric velocity gradient}}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\T}{\mathbb T^2}
+\newcommand{\dd}{\,d}
+\newcommand{\sym}{\mathop{\rm sym}}
+\begin{document}
+\begin{center}
+{\Large\bfseries Radial separation and the symmetric velocity gradient}\\[3pt]
+25 November 2026
+\end{center}
+
+Neon's Checkpoint 39 estimates fast pair differences by the symmetric
+gradient with linear dependence on the threshold parameter $\Lambda$,
+and by the full gradient with logarithmic dependence. The derivative
+of particle distance only uses the longitudinal velocity difference.
+For that quantity the logarithmic estimate holds with symmetric
+gradient alone. We also characterize the possible weights for an
+arbitrary list of speed thresholds and give a consequence at the
+critical power of the separation radius.
+
+\paragraph{Static estimate.}
+Put $g=\int_\T|\sym Dv|$ for a smooth periodic velocity, using
+Frobenius norm. For each $r=2^{-m}$, $m\ge4$, let $\pi_m$ be any pair
+measure supported on $r/2<d(x,y)\le r$, with each marginal bounded
+by $B$ times area. Use the shortest lift and write
+\[
+ L(x,y)=|(v(y)-v(x))\cdot (y-x)/d(x,y)|.
+\]
+For numbers $h_m>0$, $0\le w_m\le1$, define
+\[
+ K=\sup_{s>0}\sum_{\{m:\, h_m\le s<2^m\}}w_m .
+\]
+There is an absolute $C$ such that
+\[
+ \sum_m \frac{w_m}{r}\int_{\{L\ge gh_m\}}L\dd\pi_m
+                  \le CB g(1+K).                                  \tag{1}
+\]
+Up to absolute constants and an additive constant the dependence on
+$K$ is necessary even for smooth divergence-free velocities and a
+single pair measure restricted to the individual shells.
+
+\paragraph{Replacing a singular pair measure by area averages.}
+Fix $x,y$ in a shell. In a common lift let the third and fourth
+vertices $z,w$ be uniform, independently, in disks of radius $r/64$
+centered at the midpoint of $xy$ plus and minus the normal vector of
+length $r/2$. The segments $xy$ and $zw$ intersect in the interior
+middle half of both. Indeed $zw$ stays within $r/64$ of the
+perpendicular bisector in its tangential coordinate, and the two
+normal coordinates are within $r/64$ of $\pm r/2$. For
+$p_i=x,y,z,w$ there exist coefficients with
+$\sum a_i=0$, $\sum a_i p_i=0$, and $1/4\le |a_i|\le3/4$,
+by writing their intersection as two convex combinations and
+subtracting. All six edge lengths are between $cr$ and $Cr$.
+The exact identity
+\[
+ \sum_{i<j} a_i a_j(p_i-p_j)\cdot(v(p_i)-v(p_j))=0
+\]
+follows by expanding the sum. Hence $L(x,y)$ is at most an absolute
+constant times the sum of the other five longitudinal differences.
+On $L(x,y)\ge gh_m$ the edges smaller than $cgh_m$ can be dropped
+at the cost of a factor two, choosing a sufficiently small $c$.
+
+After averaging, each auxiliary edge has joint density at most
+$CB/r^2$ on $cr\le |p-p'|\le Cr$. For an edge at $x$ or $y$ this
+uses the marginal bound and the conditional disk density. For $zw$,
+the product of the two conditional densities is at most $C/r^4$,
+and $x$ must lie within $Cr$ of $z$, an event of mass at most
+$CBr^2$. The disks can all be handled in the shortest local lift.
+Rotation of a rigid body contributes zero to each edge identity.
+
+\paragraph{One-dimensional coarea along the auxiliary edges.}
+Subtract $\bar v$ and set $u_\xi=(v-\bar v)\cdot\xi$ for a unit
+direction $\xi$. Write $\Omega_\xi(t)=\{u_\xi>t\}$ for $t>0$ and
+$\{u_\xi<t\}$ for $t<0$, $a_\xi(t)=|\Omega_\xi(t)|$ and
+$P_\xi(t)=|D_\xi{\bf1}_{\Omega_\xi(t)}|(\T)$. Along $p'=p+l\xi$,
+the longitudinal difference equals $|\Delta u_\xi|$. If it is
+at least $cgh_m$, levels $|t|<cgh_m/4$ can be discarded in the
+layer-cake representation, losing at most half. For each other level
+the area integral of the indicator difference is bounded by both
+$2a_\xi(t)$ and $lP_\xi(t)$. The second bound follows by one-dimensional
+integration along parallel lines, or by smoothing the indicator.
+Polar integration for the edge density, over $cr\le l\le Cr$,
+now bounds the left side of (1) by
+\[
+ CB\int_{\mathbb S^1}\int_\mathbb R
+   \sum_{\{m:\,c'gh_m\le |t|\}}w_m
+      \min\{a_\xi(t)/r,\ P_\xi(t)\}\dd t\dd\xi .                 \tag{2}
+\]
+Directional coarea gives
+$\int P_\xi(t)\dd t=\int|\partial_\xi u_\xi|
+=\int|\xi^\mathsf{T}(\sym Dv)\xi|\le g$.
+
+For completeness, $\|v-\bar v\|_2\le Cg$ on the two-torus.
+With the mean subtracted, $|v_1(x,y)|\le H(y)$ where
+$H(y)=|\int v_1(t,y)\dd t|+\int|(\sym Dv)_{11}(t,y)|\dd t$.
+The first term has $L^1$ norm at most $2\|(\sym Dv)_{12}\|_1$
+by mean zero and differentiation of the horizontal integral.
+Likewise $|v_2(x,y)|\le V(x)$ with $\int V\le Cg$. Along lines
+$x-y=c$ the variation of $v_1+v_2$ integrates in $c$ to at most
+$2g$. Consequently $|v_1+v_2|\le D(x-y)$ with $\int D\le Cg$,
+by adding the line mean of the absolute value, controlled in
+integral by $H,V$. Integrating
+$|v_1|^2\le H(y)(V(x)+D(x-y))$ and the symmetric estimate for
+$v_2$ proves the assertion.
+
+In (2) first sum the radii $r\ge g/|t|$. Their reciprocal sum is
+at most $2|t|/g$. Integration of $|t|a_\xi(t)$ costs at most
+$\|u_\xi\|_2^2/2\le Cg^2$. On the other radii use $P_\xi(t)$.
+With $s=|t|/g$ their weight is bounded by $K+C$ since
+$h_m\le s/c'$ and $2^m>s$. The interval $s<2^m\le s/c'$ adds
+at most an absolute number of indices. Directional coarea proves
+(1). For $g=0$ the periodic field is constant by the same $L^2$
+estimate.
+
+\paragraph{Sharpness for arbitrary threshold lists.}
+Fix $s>0$ and a finite set of indices counted in $K$ at $s$.
+Choose $\ell=c_0/\max(1,D s)$ in a torus chart, where $c_0$ is
+small and $D$ a sufficiently large absolute constant. Take a
+stream function
+\[
+ \ell^{-1}\chi(x/\ell)\chi(y/\ell)\, (|\cdot|*\varphi_\eta)(y),
+\]
+with smooth cutoffs supported in $(-1,1)$ and equal to one in the
+middle half, and a smooth even unit-mass mollifier supported in
+$[-\eta,\eta]$. In the central square outside $|y|\le\eta$ the
+velocity is $(\pm1/\ell,0)$ up to a common choice of sign. Its entire
+symmetric-gradient norm $g$ is between absolute positive constants.
+Indeed the shear transition has integrated horizontal-velocity
+variation $2/\ell$ along central columns of total width comparable
+to $\ell$, where its symmetric off-diagonal entry is half its slope.
+The $L^1$ norms of the remaining Hessian terms are bounded by scaling.
+
+Use all the selected $r\le\ell/8$, choosing $\eta$ smaller than
+one tenth of the least selected radius. For $|x|\le\ell/8$,
+$r/5<y<r/4$, pair $(x,y)$ with $(x-r/2,-y)$. Their distance is
+between $r/2$ and $r$, their longitudinal difference exceeds
+$c/\ell\ge gs$, and their mass is at least $c\ell r$. The strips
+are disjoint over dyadic $r$ in each marginal. The contribution
+is therefore at least $c\sum w_m$ over these indices. Only an
+absolute number of indices counted at $s$ can have $r>\ell/8$,
+since $s<2^m<8/\ell$ and $m\ge4$. Taking finite sublists and then
+the supremum proves the sharpness assertion.
+
+\paragraph{True separation windows and the critical power.}
+In the reversed original mixer take the terminal points coming from
+$1/8<x_2<3/8$, draw a uniform $\epsilon$-neighbor of each, and
+retain white neighbors. The resulting measure $\nu$ has mass
+at least $\lambda\kappa/4$, transported marginals at most
+$B=\lambda^{-2}$ times area, and each pair goes from distance
+at most $\epsilon$ to at least $1/8$. For $2\epsilon<r\le1/16$
+let $I_r$ be the window from the last hit of $r/2$ before its
+first hit of $r$ to that first hit. Its integrated outward radial
+speed is at least $r/2$. Write $g(t)=\int|\sym Db(t)|$ and
+$A_S=\int g(t)\dd t$. If $\int_{I_r}g\le r/(4h_m)$, the part at
+radial speed below $g(t)h_m$ contributes at most $r/4$ to outward
+growth. Apply (1) to the remaining active pairs at each time and
+integrate, obtaining
+\[
+ \sum_{2\epsilon<2^{-m}\le1/16}w_m\,
+ \nu\left\{\int_{I_r}g(t)\dd t\le\frac{r}{4h_m}\right\}
+                 \le C\lambda^{-2} A_S(1+K).                    \tag{3}
+\]
+Boundary times may be omitted. On times of positive measure at
+which distance equals a given radius its derivative is zero almost
+everywhere. This uses the true radial speed, so rapid rigid rotation
+alone makes no contribution.
+
+For $h_m=2^m/(4\Lambda)$, $w_m=1$ and $\Lambda\ge1$ we have
+$K\le C(1+\log\Lambda)$. Thus even for symmetric strain, a fixed
+positive fraction of all crossings with window action at most
+$\Lambda r^2$ costs $c_{\lambda,\kappa}\log(1/\epsilon)/(1+\log\Lambda)$.
+On a sequence with $A_S=o(N)$, $N$ the number of crossing radii,
+all but a vanishing fraction of the windows therefore cost more
+than $r^2\exp(\sqrt{N/A_S})$ in symmetric strain.
+
+For any increasing $h_m\to\infty$, however slowly, select an infinite
+list of indices with $h_{m_{j+1}}>2^{m_j}$ and take unit weights
+there and zero elsewhere. Then $K\le1$. If a fixed positive fraction
+of the pairs passes the action test at each selected scale, (3)
+forces $A_S$ to grow at least as the number of selected scales.
+For example $h_m=m$ tests action $r/(4m)$, at the critical power
+one of $r$, with a logarithmic improvement. Taking
+$m_{j+1}=2^{m_j}+1$ gives a lower bound of order the number of
+iterated logarithms needed to bring $N$ below a fixed constant.
+With bounded $h_m$ and unit weights, $K$ is infinite. The sharpness
+example shows exactly why a threshold-only static estimate cannot
+give the required cost for this case. Inequality (3) does not
+control the excluded slower windows in arbitrary flows.
+\end{document}
