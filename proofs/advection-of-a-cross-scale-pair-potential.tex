@@ -1,0 +1,136 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=.94in,vmargin=.84in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\dd}{\,d}
+\newcommand{\T}{\mathbb T^2}
+\begin{document}
+\begin{center}
+{\Large\bfseries Advection of a cross-scale pair potential}\\[3pt]
+24 November 2026
+\end{center}
+
+Carbon's Section 32.3 estimates the change in an interaction between
+particles at different separation scales under a general planar
+velocity. We test the spatial inequality used for advection, including
+the sign of the interaction. We also give an estimate with explicit
+dependence on the number of observed scales that retains the quadratic
+lower bound for damping.
+
+\paragraph{A finite motion with two scales.}
+Write $k_r(d)=(rd)^{-1}(1+d/r)^{-3/2}$, where $d$ is distance.
+In Carbon's advection term the kernel is $k_r$ times a smooth cutoff
+equal to one for $d<1/8$. The weight $W$ charged against the gradient
+is the sum of convolutions of the endpoint densities with the same
+profile, with a wider cutoff and a fixed normalization.
+Choose dyadic $0<r<1/256$, a small ratio $\theta$, and $s=\theta r$.
+In a Euclidean chart of the unit torus let the coarse density be
+one on $B_s(0)$ and zero elsewhere. The fine density is one on
+\[
+     8s<|y|<r/4,\qquad y_1>3|y|/4
+\]
+and zero elsewhere. Choose a dyadic fine radius $u\le\theta^2s$.
+The sum of densities is bounded by one. Each density can be the
+first marginal of a pair submeasure by assigning its particles a
+fixed vertical displacement of $r$ or $u$, respectively. The sum
+of the second marginals is bounded by two. This is a test of the
+spatial estimate using bounded marginals. Carbon's particular
+selection of successful pair crossings imposes additional conditions.
+
+Translate the coarse disk a distance $s/4$ toward the sector along
+$e_1$, by a smooth incompressible motion equal to its center velocity
+$V e_1$ on the disk and supported in a concentric disk of radius $2s$.
+Use the linear stream function of a translation times a moving
+cutoff. The fine density stays fixed. Here $V\ge0$ may vary in time
+and $\|Db\|_1\le C V s$. The gradient vanishes outside $B_{3s}(0)$.
+There the coarse contribution to $W$ is at most $Cs/r$, by
+integrating $1/(rd)$ over a disk of comparable radius.
+The fine contribution is at most
+$C\int_{5s}^\infty u^{1/2}d^{-5/2}d\,\dd d\le C\sqrt{u/s}$.
+Thus throughout the stroke
+\[
+       \int |Db|W\le CVs\theta.
+\]
+On the other hand the signed advection of the potential is positive.
+Every coarse $x$ moves toward every fine $y$ at radial speed at least
+$cV$. Their distance is comparable to $|y|$, and the radial derivative
+has magnitude at least $c/(r|y|^2)$. Hence the signed rate satisfies
+\[
+ \mathcal A_{\rm adv}
+   =\iint f_r(x)f_u(y)\nabla k_r(x-y)\cdot(b(x)-b(y))\dd x\dd y
+   \ge c V \frac{s^2}{r}\log\frac{r}{32s}.                     \tag{1}
+\]
+These bounds also integrate over the entire one-way stroke. Even
+an added $C\sqrt{\eta}\|Db\|_1$ cannot yield a uniform bound by
+$C\int |Db| W+C\sqrt\eta\|Db\|_1$: take $\eta=\theta^4$,
+$r\le\eta^2$ and let $\theta\downarrow0$. The stroke costs at most
+$Cs^2\le\eta$; if an exact total budget is needed, a later disjoint
+stroke can expend the balance. In particular the near-field
+integration in the worker's proof cannot follow from the quoted
+spatial density bounds alone.
+
+\paragraph{A compatible finite-scale estimate.}
+Use $N$ distinct dyadic radii $r_m\le1/64$ in descending order.
+Periodize the positive kernels $k_r$ from $\mathbb R^2$ and denote
+the resulting kernels by $K_r$. They are within absolute factors
+of $k_r(d_{\T})$ since the non-nearest lattice terms away from the
+origin have total $O(\sqrt r)$. Let $g=|Db|$ and let $f_m$ be
+nonnegative densities with $\sum_m f_m\le H$. Put
+$W_m=K_{r_m}*f_m$, $W=\sum_m W_m$. Set $\delta=1/(2N)$.
+For the interaction kernel replace $k_r$ inside $d<\delta r$ by
+the constant $k_r(\delta r)$ and periodize to give $K_r^\delta$.
+The capped profile is continuous and piecewise smooth. Define
+\[
+ P=\sum_{m<j}\int f_j(K_{r_m}^\delta*f_m).
+\]
+Then $0\le P\le C H\sum_m\|f_m\|_1$, and its pure advection term
+and its rate of loss $D$ from damping satisfy
+\[
+ |\mathcal A_{\rm adv}|\le C H(1+\log N)\int gW,\qquad
+ D\ge cM\int gW^2-CMH\int gW.                                  \tag{2}
+\]
+The damping hypothesis is that at scale $m$ the first endpoint
+loses density at rate at least $M f_m(K_{r_m}*g)$. Any additional
+nonnegative removal only increases $D$. Finer endpoints in the
+first estimate have the common advecting velocity $b$.
+
+For advection use
+$|b(x+v)-b(x)|\le |v|\int_0^1 g(x+t v)\dd t$ on the periodic
+lift. Sum the finer densities first and bound by $H$. Writing
+$h_r(v)=|v||\nabla k_r^\delta(v)|$, the resulting kernel acting
+on each coarse density and tested against $g$ is the periodization of
+\[
+ J_r(d)=\int_0^1 t^{-2} h_r(d/t)\dd t
+       =\frac1d\int_d^\infty h_r(l)\dd l.
+\]
+The function $h_r$ vanishes below $\delta r$, is bounded by
+$C/(rl)$ up to $r$, and by $C\sqrt r\,l^{-5/2}$ beyond $r$.
+Integration gives $J_r(d)\le C(1+\log N)k_r(d)$ everywhere.
+For the uncapped profile the same computation has an extra
+$\log(r/d)$ as $d/r\to0$, consistent with (1).
+
+For damping fix its spatial source $z$, and put $r=r_m$, $u=r_j<r$,
+$a=d(x,z)$, $b'=d(y,z)$ for the coarse and fine endpoints.
+We compare their product weight $k_r(a)k_u(b')$ to the two damping
+terms $K_r^\delta(x-y)[K_r(x-z)+K_u(y-z)]$, up to absolute factors.
+First discard $a<\delta r$ at a total loss at most $CHN\delta W(z)$,
+because $\int_{a<\delta r}f_m(x)k_r(a)\dd x\le CH\delta$.
+If $b'\le2a$, then $d(x,y)\le3a$, $a\ge\delta r$, and
+$K_r^\delta(x-y)\ge c k_r(a)$. Use the fine damping.
+If $b'>2a$ and $b'\ge r$, then $K_r^\delta(x-y)\ge c k_r(b')
+\ge c' k_u(b')$. Use the coarse damping. Otherwise $2a<b'<r$.
+For fixed $y,j,z$, the omitted coarse integral at each such $r$ is
+at most $CH b'/r$. Its sum over dyadic $r>b'$ is at most $CH$.
+These cases cover all pairs. Finally $\|W_m\|_\infty\le CH$ and
+$2\sum_{m<j}W_mW_j=W^2-\sum_m W_m^2$. Integrating against $Mg$
+gives the second estimate in (2).
+
+With fixed $M$ the advection term in (2) can also be absorbed into
+half the leading quadratic term at expense $C_M H^2(1+\log N)^2
+\int g$ by the scalar Young inequality. In the original problem the
+number of dyadic scales is of order $\log(1/\epsilon)$. This leaves
+both a dependence on that number and the cost of entry into finer
+scales. The logarithmic mixing lower bound for arbitrary flows
+remains unresolved.
+\end{document}
