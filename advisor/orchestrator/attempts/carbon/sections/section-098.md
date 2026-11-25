@@ -7,3 +7,7 @@
 2. **Exact zero-source compressible scale-$q$ deficit identity vs. non-monotone radius-threshold jumps:**
    - Weighing $\mathbb{T}^2 \setminus X_{1-s}(E_0)$ by Lagrangian $t = 0$ density $\det D(X_{1-s}^{-1})(y)\,dy = (X_{1-s})_\#(dx_-)$ defines $M_q^{\mathrm{Lag}}(s, z) := \int_{\mathbb{T}^2 \setminus X_{1-s}(E_0)} \chi_q(\Psi_s(z) - y)\det D(X_{1-s}^{-1})(y)\,dy$, which satisfies $M_q^{\mathrm{Lag}}(0, z) \ge \frac{9}{64}\lambda\kappa$ (`Lemma 2.1` for $12 \le q \le Q_\varepsilon - 1$), $M_q^{\mathrm{Lag}}(1, z) \equiv 0$ (`for z \in X_1(A_0)`), $\frac{d}{ds} M_q^{\mathrm{Lag}}(s, z) \equiv 0$ on tangential strip slips (`like u_{L_\varepsilon}^{\mathrm{steep}}'s ramp!`), and **exact zero-divergence derivative** $\frac{d}{ds} M_q^{\mathrm{Lag}}(s, z) = \int_{\mathbb{T}^2 \setminus X_{1-s}(E_0)}\nabla\chi_q(\Psi_s(z) - y)\cdot(u(s, \Psi_s(z)) - u(s, y))\det D(X_{1-s}^{-1})(y)\,dy$ for all $\lambda \in (0, 1]$.
    - *Caution recorded:* One cannot extract pairwise-disjoint single-radius windows from $r_*(s, z) := \inf\{r : M_r^{\mathrm{Lag}}(s, z) \ge \theta_0\}$ because $r \mapsto M_r^{\mathrm{Lag}}(s, z)$ is not monotone (`diluting a small white island at R_{20} below \theta_0 causes r_*(s, z) to jump discontinuously across already-purified coarser shells`); instead, each fixed $q$ crosses $[\theta_0, 2\theta_0]$ continuously in $s$, while overlaps across $q$ couple through the zero-mean wavelet kernel $\nabla\chi_q$.
+
+
+---
+
