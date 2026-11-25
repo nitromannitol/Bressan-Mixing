@@ -1,0 +1,261 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=.93in,vmargin=.80in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\dd}{\,d}
+\newcommand{\T}{\mathbb T^2}
+\begin{document}
+\begin{center}
+{\Large\bfseries Exponential control between record births}\\[3pt]
+24 November 2026
+\end{center}
+
+Carbon's Phase 23 report asks how much action can be charged to records
+already active at a time cut. The following estimate controls such records in
+both time directions, with constants uniform in the number of radii. As a
+consequence almost all complete doublings in a hypothetical unit-budget
+counterexample survive any partition of size $\exp(o(N))$, where $N$ is
+the divergent integrated number of doublings.
+
+\paragraph{Families with removals only.}
+Work on a time interval of action $a=\iint g$, $g=|D b|$.
+Write $B\ge1$ for a bound on compression, transported marginal
+densities (including the bounded multiplicity of the active windows),
+and their reciprocals when a lower bound on the reference density is used.
+Take the decreasing family of windows and the fixed kernels
+of the \href{completed-doublings-under-many-time-cuts.pdf}{time-cut
+construction}. At a window's start for this test reset its charge to zero.
+Transport its endpoints by the flow, give it weight $e^{-M b_r}$, and
+remove it at its stopping time. Here the charge rate $\dot b_r$ is a
+fixed positive multiple of $\widetilde k_r*g$ at both endpoints summed.
+If $f_r$ are the first marginal densities after weighting, then
+$\sum_r f_r\le B$. Write $m_0$ for the sum of their initial masses.
+Use the kernels
+\[
+ k_r(z)=\Phi_0(4|z|)\frac{r}{(r^2+|z|^2)^{3/2}},
+ \quad \widetilde k_r(z)=\Phi_0(2|z|)\frac{r}{(r^2+|z|^2)^{3/2}},
+ \quad U=\sum_r k_r*f_r,\quad W=\sum_r\widetilde k_r*f_r .
+\]
+The finitely many dyadic radii are at most $1/1024$; cutoff conventions
+are those in the cited construction. In particular $0\le W-U\le C_B$.
+There exist fixed $\alpha>0$, $M<\infty$, depending only on $B$ and
+the fixed kernels, such that
+\[
+                      \iint g e^{\alpha U}\le C_B(a+m_0).       \tag{1}
+\]
+The nonlinear test lets the damping absorb advection at the same source
+point, before contributions at different radii are combined.
+
+\paragraph{Static bounds used in the test.}
+Write $P_D=\sum_{r>D}k_r*f_r$ and $F_D=U-P_D$.
+The fine sum $F_D$ has bounded mean on every disk of radius $D$:
+nearby sources satisfy $\sum f_r\le B$ and the summed far tails
+are bounded by integrating $C B D/|z|^3$ outside the disk of radius
+$2D$ around its center, treating the nearer disk by the mass bound.
+Every partial stack has BMO norm $C_B$ by the same decomposition at
+the radius of the testing disk and $\|\nabla k_r\|_1\le C/r$.
+In particular $P_D$ varies by at most $C_B$ on a disk of radius
+any fixed constant times $D$ (with the constant adjusted).
+Local John--Nirenberg therefore gives, uniformly in the center $x$,
+\[
+  |B(x,D)\cap\{F_D>j\}|\le C_B D^2 e^{-c_B j}\quad(j\ge0).
+\]
+These estimates also apply to $U$ globally, with bounded mean.
+More precisely $\int(e^{\alpha U}-1)\le C_B\int U$ for small fixed
+$\alpha$. To see this, choose a constant $H_B$ above the global mean.
+Maximal dyadic squares of mean above $H_B$ cover $\{U>H_B\}$ up to
+null sets; their means are at most $4H_B$ and their total area at
+most $\int U/H_B$. John--Nirenberg on those squares bounds the tail
+above $4H_B$ by $C_B e^{-c_B t}\int U$ at height $4H_B+t$.
+Below $4H_B$ use $e^{\alpha u}-1\le C_B u$. This proves the claimed
+initial exponential bound since $\int U\le C m_0$ at the start.
+
+\paragraph{Weighted advection.}
+Transport a reference area measure whose density $\rho_t$ lies in
+$[B^{-1},B]$. At one time define
+\[
+ H_\alpha=\sum_r\int f_r(x)e^{\alpha P_r(x)}
+                          (\widetilde k_r*g)(x)\dd x .
+\]
+The absolute advection term in the derivative of
+$\int\rho(e^{\alpha U}-1)$, with the factor $\alpha$ omitted, is bounded by
+\[
+ \sum_r\iint f_r(x)\rho(y)e^{\alpha U(y)}
+       |\nabla k_r(x-y)|\,|b(x)-b(y)|\dd y\dd x
+            \le C_B\left(H_\alpha+\int g e^{\alpha U}\right).   \tag{2}
+\]
+Here are the details of the weight placement in the
+\href{advection-for-carbons-smooth-kernel.pdf}{area-restricted coarea
+estimate}. On each annulus of outer radius $D=2^j r$ about $x$
+(including the inner disk $D=r$), decompose the $y$ points into levels
+$h\le F_D(y)<h+1$ for integers $h\ge0$. Their area is at most
+$C_B D^2e^{-c_Bh}$ and their weight at most
+$C_B e^{\alpha P_D(x)}e^{\alpha h}$. The coarea proof gains at
+least the square root of the retained area fraction; choose
+$\alpha<c_B/4$. More explicitly, for a velocity level curve $\Gamma$
+of length $P\ge r$ replace $P_D(x)$ by $P_r(x)$ in this bound.
+The factor $e^{\alpha P_r(x)}$ is independent of the annulus, so
+the single-curve, fixed-$x$ annulus sum in that proof is bounded by
+$C_B e^{-c_Bh/2}e^{\alpha P_r(x)}\int_\Gamma\widetilde k_r(x-z)\dd s(z)$
+before including $e^{\alpha h}$. Integrating gives the $H_\alpha$ term.
+
+For a short curve $P<r$ a charged pair has one endpoint in its enclosed
+disk of area $O(P^2)$. Each $z\in\Gamma$ is within $CD$ of $x$, so
+$P_D(x)\le U(z)+C_B$ everywhere on that curve. The annular bounds
+for the short curve consequently hold with its length weighted by
+$e^{\alpha U(z)}$. In detail, with retained fraction $\theta$ the
+part from $x$ in the disk costs $C_B\theta P^2/r$ per radius;
+the part from $y$ in the disk costs, summed over $r>P$,
+$C_B\sum_{D>P}\min(P^2/D,\theta D)\le C_B\sqrt\theta P$.
+The weight $e^{\alpha P_D(x)}$ can be bounded in every such term by
+$C_B\inf_\Gamma e^{\alpha U}$ before summing. Integrating the
+weighted curve lengths by coarea and summing the levels $h$ proves (2).
+
+\paragraph{Absorbing both terms.}
+Damping at the first endpoint alone contributes, up to its fixed positive
+normalization, $M S_\alpha$ with
+\[
+ S_\alpha=\sum_r\int f_r(x)(\widetilde k_r*g)(x)
+          \left(\int k_r(x-y)\rho(y)e^{\alpha U(y)}\dd y\right)\dd x .
+\]
+On $B(x,r)$ one has $U(y)\ge P_r(x)-C_B$ and the kernel mass is
+bounded below. Thus $S_\alpha\ge c_B H_\alpha$. We also have
+\[
+                  \int g e^{\alpha U}\le C_B\int g+C_B H_\alpha .
+                                                                    \tag{3}
+\]
+To prove (3), fix $z$ with $U(z)>2D_0$, where $D_0$ is a sufficiently
+large constant depending only on $B$. Order the radii from largest to
+smallest and stop at the first radius $R$ where the prefix reaches
+$U(z)-D_0$. Each term is at most $C_B$, so the finer remainder
+has mass at least $D_0-C_B$ at $z$. From this remainder discard
+sources with $|x-z|>R$. Their total weight at $z$ is at most
+$C_B\sum_{r<R}r/R\le C_B$. The remaining mass exceeds one for
+large enough $D_0$. At every retained $x$, the same prefix is at
+least $U(z)-D_0-C_B$ by its oscillation bound on $B(z,R)$;
+it is contained in $P_r(x)$ for every retained $r<R$. Weighting
+these contributions by $e^{\alpha P_r(x)}$ therefore gives at
+least $c_B e^{\alpha U(z)}$. The enlarged kernel dominates the
+original one. Multiplication by $g(z)$ and integration, using the
+trivial bound at $U(z)\le2D_0$, proves (3).
+
+The evolution of $\int\rho(e^{\alpha U}-1)$ is bounded above
+by $\alpha$ times (2) minus $c\alpha M S_\alpha$. This follows
+by differentiating $k_r(X_t(y)-X_t(x))$ along both trajectories.
+Window removals and the second endpoint damping give only decreases.
+For arbitrary stopping distributions one may round removal times up
+on a finite time grid, keeping the same trajectories and damping
+until removal. The total marginal of the initial family stays bounded
+under transport even under this delay. Between grid times the
+differentiation is classical under the label integral and at a grid
+time the potential decreases pointwise. With a finite set of radii,
+dominated convergence recovers the original inequality. Now choose
+$M=M(B)$ large using (2)--(3), integrate, and bound the initial
+exponential moment by $C_Bm_0$. This proves (1). The argument works
+also with reversed time and with the reference density pulled back
+from either end of the interval.
+
+\paragraph{How many genuine doublings can a partition interrupt?}
+Use the extended successful windows of the cited time-cut proof with
+pair mass $m$, total action $A>0$ and $n$ intervals. Each window
+runs from the last quarter-radius hit before its first half-radius hit
+through its first full-radius hit. On one family starting at a cut
+in either direction, (1) and $W\le U+C_B$ give
+\[
+             \iint gW\le C_B[(1+T)a+e^{-c_BT}(a+m_0)] .
+\]
+Assign each interrupted window's pieces to its first backward bin
+and subsequent forward bins, resetting the bill each time. In each
+direction and bin $m_0\le2m$ by pairwise multiplicity. Short level
+loops cost at most $C_B A$ after summing their enclosed areas over
+radii. All other interrupted windows receive total undamped bill at
+least a fixed constant. If their piece bills are $b_j$, the sum
+$\sum_j(1-e^{-M b_j})\ge1-e^{-M\sum_j b_j}$ counts each such
+window with a fixed minimum payment. The factor $M$ in recovering their
+count from the damped charges is fixed. Taking
+$T=C_B[1+\log(1+nm/A)]$ gives
+\[
+ N\le \sum_i N_i+m+C_B A[1+\log(1+nm/A)] .                    \tag{4}
+\]
+Here the $N_i$ may count only distinct parent successes that pass each
+bin's own initial-gap test. The $m$ loss permits one initial radius per
+pair without the quarter-radius margin. Zero action gives zero
+successful doublings. The entire proof of (4) applies on the torus
+without a spatial boundary condition beyond periodicity.
+
+
+\paragraph{The term from actual new entries.}
+There is a version of (1) with births, retaining only coarser scales
+at the point where each new window starts. Write $d\mathsf B_r(t,x)$
+for the incoming first-endpoint mass at radius $r$, before damping,
+and include the initial family as births from the empty state. Then
+\[
+ \iint g e^{\alpha U}\le C_B\left[A+
+     \sum_r\int e^{\alpha P_r(t+,x)}\dd\mathsf B_r(t,x)\right].       \tag{5}
+\]
+The right trace includes simultaneous births. Indeed at any time
+\[
+ c_B e^{\alpha P_r(x)}
+ \le\int k_r(x-y)\rho(y)e^{\alpha U(y)}\dd y
+ \le C_B e^{\alpha P_r(x)} .
+\]
+The lower estimate was used above. For the upper one decompose into the
+core and dyadic annuli of size $D\ge r$. On $B(x,D)$ the exponential of
+the fine sum $F_D$ has bounded average by local John--Nirenberg, while
+$P_D(y)\le P_r(x)+C_B$. The integrated annulus cost is bounded by
+$C_B(r/D)e^{\alpha P_r(x)}$, summable over $D$.
+At a jump use $e^{\alpha U^+}-e^{\alpha U^-}\le
+\alpha e^{\alpha U^+}(U^+-U^-)$ and discard removal terms. The continuous
+birth contribution uses the same kernel average. For finite radii,
+along every reference trajectory the potential has bounded variation:
+the kernels and their derivatives are bounded at fixed cutoff, and the
+total mass of starts and removals is finite. The scalar BV chain rule,
+followed by integration over reference labels, accounts also for atomless
+singular start-time measures. This gives (5) by the same absorption.
+
+For genuine first half-to-full separation windows with count $N$,
+the total incoming mass is $N$ and $\iint gW\ge c_B N-C_B A$.
+For the latter inequality, windows with small undamped bill have mass
+at most $C_B A$ by the coarea test for short loops; each other
+window contributes a fixed amount to the damped integral, since $M$
+is fixed. With $W-U\le C_B$, Jensen's inequality for $g\dd x\dd t/A$
+and (5) imply
+\[
+ \sum_r\int e^{\alpha P_r(t+,x)}\dd\mathsf B_r(t,x)
+          \ge c_B A\exp(c_B N/A)-C_B A .                       \tag{6}
+\]
+This also applies when the successful windows are selected using their
+future completion. In particular an upper bound $C_B(A+N)$ on this
+incoming exponential moment would imply $N\le C'_B A$ and, via the
+reverse-flow localization, the full conjecture. The ordinary spatial
+exponential moment at each deterministic time does not bound the
+moment sampled at these particle-dependent first hitting times.
+
+\paragraph{Consequence for the original every-disk conjecture.}
+A counterexample sequence gives unit-budget flows with bounded
+compression and $N\to\infty$ by the
+\href{localizing-a-single-translation-at-unit-action.pdf}{reverse-flow
+localization}. In (4), $m,A\le1$. Uniformly over every partition with
+$\log n=o(N)$, all but $o(N)$ doublings survive. With equal-action
+bins, one retains at least $(1-o(1))N/A$ completed doublings per
+unit action in a bin of action $A/n$. For example $n=\lfloor
+\exp(N^{2/3})\rfloor$ is allowed. More generally $\log n=\delta N$
+with a small fixed $\delta$ loses at most a $C_B\delta+o(1)$ fraction.
+
+This also strengthens the
+\href{counting-complete-crossings-in-moving-disks.pdf}{moving-disk
+localization}. Prescribe $0<L<1/16$ and $0<\xi\le1$, possibly varying
+along the sequence, with $\log(1/L)+\log(1/\xi)=o(N)$.
+Choose a relative margin $d\downarrow0$ slowly, for instance
+$d=N^{-1/8}$, and
+$n=\lceil C_B N^2/(d^2 L^2\xi)\rceil$. We still have $\log n=o(N)$.
+The drift and long-path loss from the cited estimate is
+$O_B(A^2/(nd^2L^2))=o(1)$; the relative averaged action overhead is
+$(1+d)^2$. At least one disk of this prescribed radius thus has
+normalized local action at most $\xi$ and retains a ratio of confined,
+complete crossings to action at least $(1-o(1))N/A$. The selected
+disk can have small absolute crossing mass. Controlling the
+regeneration of new crossing families across scales is still needed for
+the conjectured bound.
+\end{document}
