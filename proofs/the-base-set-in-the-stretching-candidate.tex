@@ -1,0 +1,170 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[margin=.85in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\T}{\mathbb T^2}
+\newcommand{\A}{\mathcal A}
+\newcommand{\dd}{\,d}
+\title{Can the first good set be kept in the stretching proof?}
+\author{Referee audit of Neon's candidate, Step 4}
+\date{25 November 2026}
+\begin{document}
+\maketitle
+Neon's candidate asks for increasing sets on which the relative travel of any
+two particles is controlled by their original distance. Its duality lemma
+allows a free choice of every set. Step 4 then requires the sets to contain
+a particular first set from a moving-ball estimate. We check this extra
+requirement for the actual flow. The distinction matters even at arbitrarily
+small action and compression one.
+
+\paragraph{Notation.}
+On the unit flat torus let $W_s$ be the smooth flow of $v_s$ from the identity,
+$0\le s\le1$, with $D^{-1}\le\det DW_s\le D$ and action
+$E=\int_0^1\int_\T |\nabla v_s|$ (Frobenius norm).
+Write $d$ for torus distance,
+$\A(x,y)=\int_0^1|v_s(W_sx)-v_s(W_sy)|\dd s$, and
+$c(x,y)=\log(1+\A(x,y)/(d(x,y)+\epsilon))$, $0<\epsilon<1/4$.
+Let $K$ be the supremum of the integral of $c$ over pairings with both
+marginals equal to area. The duality lemma yields nonnegative Borel $g$
+with $c(x,y)\le\max(g(x),g(y))$ for all pairs and
+$\int g\le K+\delta$ for any $\delta>0$.
+Put
+\[
+ G=\left\{w:\int_0^1\int_{B_r(W_sw)}|\nabla v_s|\dd z\dd s
+             \le\Lambda\pi r^2\ \text{for every }0<r\le1/4\right\}.
+\]
+
+\paragraph{Proposition.}
+Suppose $E\le10^{-5}$ and $D\Lambda\le1/16$, $\Lambda>0$.
+There is a nonnegative Borel function $g_*$ with
+\[
+ g_*=\log(3/2)\ \text{on }G,\qquad c(x,y)\le\max(g_*(x),g_*(y)),\qquad
+ \int g_*\le C(1+K+DE).
+\]
+The constant $C$ is absolute. Thus all tiers from relative travel factor
+$1/2$ upward can retain the same set $G$. Incompressible stages allow exactly
+the threshold $1/16$ in the draft. For its general Jacobian parameter take
+$D=\lambda^{-2}$, $\Lambda=\lambda^2/16$ and $E\le10^{-5}\lambda^2$.
+The candidate's Lemma 3.2 then retains area greater than $0.895$.
+Shorter stages of this fixed cost still give its final conditional
+logarithmic deduction. The same proposition holds with $c$ and $K$ replaced by the terminal
+positive log stretch and its coupling supremum, respectively.
+
+\paragraph{Area near a specified trajectory.}
+For $w\in G$ and $R\le1/4$, radial integration on a disk gives
+\[
+ \int_0^1\int_{B_R(W_sw)}
+        |v_s(z)-v_s(W_sw)|\dd z\dd s
+ \le (2\pi/3)\Lambda R^3 .
+\]
+Indeed, integrate the gradient on segments from the center, interchange the
+integrals and use the weight $(R^2-r^2)/(2r)$ against the radial gradient
+measure. Integration by parts with the defining bound $\pi\Lambda r^2$
+gives the stated constant. Fix $0<r\le1/8$. For each $z\in B_r(w)$ stop
+at accumulated relative travel $r$, or at time one. Before stopping the
+two particles are within $2r$. Changing variables at each time and using
+the compression bound gives
+\[
+ \int_{B_r(w)}\min(\A(z,w),r)\dd z
+ \le D(2\pi/3)\Lambda(2r)^3\le r|B_r|/3 .
+\]
+In particular at least two thirds of $B_r(w)$ have relative travel at most
+$r$ over the entire stage. This bound holds around each specified center
+in $G$, including centers in a very sparse part of that set.
+
+\paragraph{Extending the tiers.}
+Let $M$ take centered disk averages maximized over radii up to $1/4$.
+Set $h(x)=\inf\{t\ge0: M\mathbf1_{\{g>t\}}(x)\le1/16\}$.
+The tripled-disk weak bound implies $\int h\le144\int g$ by layer cake.
+The duality construction may use a bounded $g$ for each fixed smooth flow
+and $\epsilon$ (truncate at $\sup c$), making $h$ everywhere finite.
+For $x\notin G$, $w\in G$, $r=d(x,w)\le1/8$, the ball $B_{2r}(x)$ contains
+$B_r(w)$. At $t>h(x)$ at most $|B_r|/4$ of the latter has $g>t$.
+Thus there exists $z\in B_r(w)$ with $g(z)\le t$ and $\A(z,w)\le r$.
+The triangle inequality for relative travel implies
+\[
+ \A(x,w)\le(2r+\epsilon)(e^{\max(g(x),t)}-1)+r,\qquad
+ c(x,w)\le\log 2+\max(g(x),h(x)).
+\]
+For more distant pairs let $L(x)=\int_0^1|v_s(W_sx)-\bar v_s|\dd s$,
+where $\bar v_s$ is the spatial mean. Coordinatewise integration along
+the two axes gives $\int |v_s-\bar v_s|\le2\int|\nabla v_s|$, hence
+$\int L\le2DE$. For $w\in G$, average over the disk of radius $R=1/8$
+and apply the radial bound to obtain
+$L(w)\le(2/3)\Lambda R+2E/(\pi R^2)=:L_0$.
+Our constants give $2L_0<1/16$. Thus for $r\ge1/8$ and $w\in G$,
+$c(x,w)\le\log(1+8L(x)+8L_0)$. For two points in $G$ at such
+distances, $\A\le2L_0\le r/2$. For two points in $G$ at smaller distances
+the same $r/2$ bound follows from Lemma 3.2 of the draft with
+$\eta=16\Lambda\le1$ (its two-center stopped-disk argument).
+Take $g_*=\log(3/2)$ on $G$, and on its complement take the maximum of
+$\log 2+\max(g,h)$ and $\log(1+8L+8L_0)$.
+All pair inequalities and the integral bound follow, using $\delta\le1$
+in the initial dual choice.
+
+For the terminal variant use $c=\log^+((d(W_1x,W_1y)+\epsilon)/
+(d(x,y)+\epsilon))$ and take its own dual majorant $g$.
+The same comparison point satisfies $d(W_1z,W_1w)\le2r$.
+The terminal ratio for $x,w$ is bounded by
+$(e^{\max(g(x),t)}(2r+\epsilon)+2r)/(r+\epsilon)
+\le4e^{\max(g(x),t)}$.
+For $r\ge1/8$ the torus diameter bounds the ratio by six.
+The pairwise bound on $G$ in the travel proof still applies.
+This proves the assertion directly from the weaker terminal functional.
+
+The unrestricted layer-cake identity for unsigned travel goes up to
+infinite travel factor. The draft truncates at $1/\epsilon$. The
+omitted tail in the coupling integral is harmless:
+the excess of $c(x,y)$ above $\log(1+1/\epsilon)$ is bounded by
+$\log(1+L(x))+\log(1+L(y))$ pointwise, since $\A(x,y)\le L(x)+L(y)$.
+Thus the full $K$ is at most the supremum for the truncated cost plus
+$2\int L$. The construction above then supplies a single increasing
+family on the whole range.
+
+\paragraph{Why abstract duality alone cannot fix a prescribed first set.}
+For arbitrarily small fixed action budgets there are smooth area-preserving
+histories with uniformly bounded $K$ for all $\epsilon$, having a stationary
+set $F$ of area above $0.9$, such that keeping $F$ in every tier above $1/2$
+gives an unbounded integral as $\epsilon$ decreases along the sequence.
+Here $F$ is a prescribed stationary set. This construction does not assert
+$F\subset G$.
+
+Choose a chart square of area less than $0.1$ and a smooth divergence-free
+velocity $v^0$ supported there, equal to $(a,0)$ on an interior square $Q$.
+Take $a>0$ small; the speed and Lipschitz norm are at most $Ca$ for this
+fixed template. On a regular mesh of pitch $1/n$ inside $Q$ place pins
+$p$. Set $\rho=n^{-4}$. In each disk $B_{2\rho}(p)$ subtract the velocity
+generated by the local linear stream function of $(a,0)$, chosen zero
+at $p$ and multiplied by a cutoff equal to one on $B_\rho(p)$.
+Use only disks contained in $Q$. The resulting smooth autonomous $v$
+is zero on the pins' inner disks and off the original chart square.
+Their union $F$ is stationary. Speed is at most $Ca$, global Lipschitz
+constant at most $Ca/\rho$, and action at most $Ca(1+n^2\rho)$.
+
+Partition time into $\lceil a/\rho\rceil$ equal intervals ($n$ large).
+On an interval of length $\Delta$, labels starting farther than
+$2\rho+Ca\Delta$ from all pin centers see the original field throughout.
+For any two such labels the travel is at most
+$(e^{Ca\Delta}-1)d$ by Gronwall; for every pair it is at most
+$(e^{Ca\Delta/\rho}-1)d$. Either member starts in the exceptional
+union with pairing mass at most $Cn^2\rho^2$ for any area-marginal
+pairing. The stage cost is therefore at most $Ca\Delta+Cn^2\rho^2$.
+Unsigned travel is subadditive after taking the logarithm and transporting
+both labels to the next stage, since intermediate distance is bounded by
+initial distance plus travel. Area preservation keeps both marginals.
+Summing gives $K\le Ca(1+n^2\rho)$ uniformly even as $\epsilon\downarrow0$.
+
+In a smaller square of fixed area, a horizontal path of length $a$ stays
+inside $Q$. The initial points whose paths hit any pin disk of radius
+$2\rho$ have area at most $Cn^2(a\rho+\rho^2)=o(1)$ by the area of swept
+disks. All other points there travel distance $a$. Each starts within
+$C/n$ of a stationary pin. With $\epsilon=1/n$, any tier containing
+$F$ must exclude all these points whenever its travel factor is below
+$c a n$. This costs at least $c'\log n-O_a(1)$ in the tier integral.
+The same necessity holds using the endpoint distance in place of
+unsigned travel. In contrast, the particular tube condition above gives
+the positive-area comparison around every retained center needed in
+the proposition. Bounding the original free $K$ uniformly over all
+small-action flows remains the open inference.
+\end{document}

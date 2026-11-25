@@ -2,6 +2,7 @@
 
 Newest first. Each link goes to the exact entry in the orchestrator’s log, including earlier conclusions that were subsequently corrected.
 
+- [25 November 2026 — Checking the prescribed first set in Neon's full candidate](../progress.md?plain=1#L1504)
 - [25 November 2026 — Referee check of the estimate feeding Carbon’s Lemma 5.1](../progress.md?plain=1#L1487)
 - [25 November 2026 — Testing the new inverse-height estimate in Carbon’s candidate](../progress.md?plain=1#L1483)
 - [25 November 2026 — Neon withdraws its uniformity claim and the same endpoint passes a finer disk test](../progress.md?plain=1#L1479)
