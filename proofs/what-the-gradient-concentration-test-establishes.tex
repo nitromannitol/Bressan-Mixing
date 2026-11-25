@@ -1,0 +1,88 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=.92in,vmargin=.8in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{1.5em}
+\begin{document}
+\begin{center}
+{\Large\bfseries What the gradient concentration test establishes}\\[3pt]
+Bressan Mixing Project, 25 November 2026
+\end{center}
+Neon's Checkpoint 45 states a necessary gradient concentration property for
+a hypothetical mixer of sublogarithmic cost. The following direct
+verification uses Carbon's earlier pair estimate. It checks the
+concentration and weighted cost conclusions independently of Neon's
+estimates on level curves.
+
+Write $g(t,x)=|D_x b(t,x)|$, $a_t=\int g(t,x)\,dx$, $A=\int a_t\,dt$,
+and $N=\log(1/\varepsilon)$ for $0<\varepsilon<1/32$. Set $a(t)=a_t$
+or $a(t)=A$ and $u=\log^+(g/a(t))$, with zero contribution where
+$g=0$. In the original smooth every-disk problem with bounded compression,
+there is $c=c(\lambda,\kappa)>0$ such that
+\[
+                cN\le A+\iint g\min(N,u).                          \tag{1}
+\]
+In particular the single capped moment in (1) gives bounds for every
+nonnegative nondecreasing weight $\psi$ with $\psi(s)/s$ nonincreasing:
+\[
+        c\psi(N)\le \frac{\psi(N)}N A+\iint g\,\psi(u).             \tag{2}
+\]
+In the small-action branch $A\le cN/4$,
+\[
+  \iint_{\{g\ge a(t)\exp(cN/(4A))\}}g\ \ge c/2.                   \tag{3}
+\]
+A flow satisfying the disk test has $A>0$. Constants above need no
+control on any higher derivatives.
+
+\paragraph{Verification.}
+At time one select pairs $(z,w)$ with $z$ from the inner quarter of the
+initial band, $w$ white and $d(z,w)<\varepsilon$, using measure
+$dz\,dw/(\pi\varepsilon^2)$ on these pairs. Its mass is at least
+$\lambda\kappa/4$, both marginals are bounded by area, and initial gaps
+are at least $1/8$. Moving it backward, both marginals of the plan
+$\nu_t$ are bounded by $\lambda^{-2}$ times area. The total growth of
+$\log(d+\varepsilon)$ on the reversed trajectories is at least
+$c_1\lambda\kappa N$. It is bounded above by the integral in time of
+$|b(x)-b(y)|/(d(x,y)+\varepsilon)$ against the plans.
+
+The \href{orlicz-gradient-and-mixing.pdf}{spindle estimate in Carbon's
+Orlicz argument} majorizes that rate integral at each time by
+a positive linear functional $J_t(g)$. For every nonnegative $h$,
+$J_t(h)\le C\lambda^{-2}\int Mh$ and
+$J_t(h)\le C\lambda^{-2}N\int h$, where $M$ is the centered spatial
+maximal operator. The first estimate uses averages of the gradient near
+the endpoints, the second integrates the regularized kernel in space.
+For each reference $a=a(t)>0$, integrating the weak maximal inequality
+$|\{Mh>s\}|\le C s^{-1}\int_{h>s/2}h$ from $2a$ to infinity gives
+$\int Mh\le 2a+C\int h\log^+(h/a)$. Split $g$ at $a e^N$.
+Apply the maximal estimate below this threshold and the second bound
+above it. This bounds $J_t(g)$ by
+$C\lambda^{-2}(a+\int g\min(N,u))$. Both choices of reference integrate
+to $A$, proving (1) with $c$ a numerical multiple of $\lambda^3\kappa$.
+
+The pointwise inequality
+$\psi(u)\ge\psi(N)\min(N,u)/N$ proves (2). For (3) the portion below
+the stated threshold contributes at most $cN/4$ in (1), and the
+portion above contributes at most $N$ times its gradient mass.
+The area of the high-gradient set at each time is at most
+$\exp(-cN/(4A))$ for the time-local reference; its space-time volume
+has the same bound for the global reference.
+
+\paragraph{What survives in the unweighted cost.}
+Setting $\psi=1$ yields a constant lower bound at large $N$.
+The limitation can be realized by smooth incompressible histories
+as far as these gradient statistics alone are concerned. Take a
+nonnegative unit-mass smooth bump supported on an interval of width
+$\eta$ and subtract its translate by $1/2$. This is the derivative
+of a periodic smooth profile $f$, with $\int|f'|=2$. Run a horizontal
+shear with velocity $(a_0(t) f(y),0)$, where $a_0$ is smooth, has
+zero mean and $\int|a_0|=1$. Its endpoint is the identity, its
+Jacobian is one, and its action is two. At each active time a fixed
+fraction of the gradient mass lies at normalized amplitude at least
+$c_2/\eta$ (use a rescaled fixed bump). Taking $\eta=e^{-2N}$ makes
+the capped moment in (1) of order $N$ and satisfies the concentration
+scaling in (3) for sufficiently small fixed $c$. The example does
+not mix. To prove the full conjecture, the geometry of the trajectories
+that actually mix must still enter beyond these gradient statistics.
+\end{document}
