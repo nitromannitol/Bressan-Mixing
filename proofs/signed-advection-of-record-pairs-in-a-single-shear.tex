@@ -1,0 +1,177 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=.94in,vmargin=.81in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\T}{\mathbb T^2}
+\newcommand{\dd}{\,d}
+\begin{document}
+\begin{center}
+{\Large\bfseries Signed advection of record pairs in a single shear}\\[3pt]
+24 November 2026
+\end{center}
+
+Carbon's Phase 23 report, Theorem 2.1(2), proposes bounding the
+middle term in Section 37's mollified velocity decomposition by
+the instantaneous action alone. This term compares $v_R=\eta_R*v$
+at two points, where $\eta$ is the fixed radial smooth probability
+bump and $R$ is the coarser of the two radii. We test it with the
+actual damped densities $f_q$ of successful first crossings.
+For arbitrarily many levels even the signed integral can exceed
+the proposed bound by a factor proportional to their number.
+
+\paragraph{The terms being tested.}
+Write $R_q=2^{-q}$ and $K_R(z)=R(R^2+|z|^2)^{-3/2}\Phi_0(4|z|)$,
+where the smooth cutoff is one for $|z|\le1/8$, zero for
+$|z|\ge1/4$. With $g=|D v|$, the unsigned middle term is
+\[
+ I=\sum_{q<j}\iint f_q(z)f_j(z')|\nabla K_{R_q}(z-z')|
+                  |v_{R_q}(z)-v_{R_q}(z')|\dd z\dd z' .
+\]
+Denote its signed version by $S$, replacing the product of
+norms by the scalar product. A second signed term $S_0$ uses
+the actual velocity $v$ in place of $v_{R_q}$.
+
+\paragraph{Smooth flow and stopping windows.}
+Fix $A>0$ with $2A<2^{-14}$. In coordinates $(x,y)$, take
+the time-independent shear $v=(V(y),0)$, where $V$ is the
+convolution of $A({\bf1}_{(0,1/2)}-1/2)$ with a smooth even
+one-dimensional bump of radius $\delta$. Its gradient action
+per unit time is $2A$, its Jacobian is one, and the horizontal
+half-band retains its shape. Choose $2N$ consecutive dyadic
+scales, the largest $R_0<A/8$, and write $r$ for the smallest.
+Use $\varepsilon=r/100$, $\delta\ll r$, $t_0=r/(100A)$.
+These scales all lie in Carbon's range. For every selected
+$R$ let $u\in[R/8,R/6]$ and
+\[
+ k_R(u)=\sqrt{(R/2-\varepsilon)^2-4u^2}.
+\]
+The pair with midpoint parameter $m\in\mathbb T$ has trajectories
+\[
+ z_\pm(t)=\left(m\pm\tfrac12[k_R(u)+A(t-t_0)],\;\pm u\right).
+\]
+Indeed the velocities on their two heights are exactly $\pm A/2$.
+The initial distance plus $\varepsilon$ is strictly below $R/2$.
+It first hits $R/2$ at $t_0$ and first hits $R$ before time one.
+On this record window its distance increases by $R/2$ at speed
+at most $A$. Both particles lie on opposite sides of each
+intermediate velocity level. The corresponding level curves at
+the shear interface have length one, so the long-curve charge
+in Carbon's Regime 2 is at least $1-2\varepsilon/R>1/2$, even
+if charging starts only when the unregularized gap reaches $R/2$.
+Thus the successful-pair selection includes these pairs.
+
+For a small fixed $c>0$ put $H=(t_0,t_0+cr/A)$. Each pair is
+in exactly its designated window throughout $H$. Finer
+windows are ineligible by the initial distance and coarser
+windows have not started. The smooth-core depletion rate in
+Section 37 is bounded by $CA/R$: integrating the enlarged
+kernel $R/(R^2+|z|^2)^{3/2}$ along a horizontal line gives
+at most $2/R$, and $\int |V'|=2A$. With any fixed multiplier
+$M_0$ in the exponential damping, choose $c$ sufficiently
+small that the damping factor $D_R(t,u)$ is at least $1/2$.
+Translation invariance makes this factor independent of $m$.
+It is the same for both orderings of the pair.
+
+\paragraph{One frequency per two consecutive scales.}
+Group the levels in consecutive blocks $(R,R/2)$. In each
+block use $n_R=1/(LR)$, where $L$ is a sufficiently large
+fixed dyadic integer and $R_0$ is sufficiently small that
+$n_R$ is integral. Give the pairs in each ordering mass
+\[
+             \tfrac12(1+\sigma\cos(2\pi n_R m))\dd m\dd u .
+\]
+Use $\sigma=1$ on the coarse scale and choose the same sign
+$\sigma=1$ or $-1$ on all the fine scales. The bands in height
+are disjoint, so each marginal has density at most one.
+Including both orderings gives the required symmetric coupling.
+At time $t\in H$, the first marginal in a band of sign $e=\pm1$
+is this cosine density translated horizontally by
+$e[k_R(u)+A(t-t_0)]/2$ and multiplied by $D_R(t,u)$.
+
+For height difference $d$ let
+$F_R(\omega,d)=\int_{-1/2}^{1/2}K_R(x,d)\cos(\omega x)\dd x$.
+For $|d|\le R/2$ and $\omega=2\pi/(LR)$ one has
+$F_R(\omega,d)\ge c_1/R$. In fact $|x|\le R$ contributes
+at least $c_2/R$, and any negative contribution is bounded
+by $\int_{|x|>LR/4}R/|x|^3\dd x\le C/(L^2R)$.
+
+Consider coarse height $eu$ and fine height $e'u'$ with
+$u'\in[R/16,R/12]$. Write
+\[
+ d=eu-e'u',\qquad
+ h=\tfrac12\{e[k_R(u)+A(t-t_0)]-e'[k_{R/2}(u')+A(t-t_0)]\}.
+\]
+Integration over the two horizontal coordinates of the
+translated densities against $\partial_x K_R$ gives exactly
+\[
+ -\frac{\sigma}{8}D_R(t,u)D_{R/2}(t,u')\,
+          \omega F_R(\omega,d)\sin(\omega h).
+\]
+This follows by integrating by parts in the difference
+coordinate. Distinct blocks have distinct integer frequencies
+so every cross-block term integrates to zero. Constant parts
+also vanish by periodicity.
+
+The sign of $h$ is the sign of $eu-e'u'$, since
+$k_R(u)>k_{R/2}(u')$ throughout the bands.
+Here $|h|< R$ and $v_R$ is nondecreasing in height near zero.
+Consequently every within-block contribution to $S$ has the
+same weak sign. For $e=+1,e'=-1$, one has
+$h\ge c_3 R$ and $v_R(u)_1-v_R(-u')_1\ge c_4 A$.
+The last inequality follows by integrating the marginal of
+the fixed radial bump on a fixed neighborhood of zero,
+taking $\delta/r$ small. The two bands have widths $R/24$
+and $R/48$. On multiplying by these widths, their contribution
+has magnitude at least $c_5 A$ per block. The same proof gives
+the same sign and lower bound for $S_0$, since the unsmoothed
+velocity is constant on each side and its jump is $A$.
+We have thus proved, throughout $H$,
+\[
+             I\ge |S|\ge c_5 NA,\qquad |S_0|\ge c_5 NA .
+\]
+Reversing the fine cosine sign reverses both signed terms.
+Their sign is constant over $H$, so the time integrals on
+that interval also exceed its action by a factor $\gtrsim N$.
+The construction uses the same smooth incompressible velocity
+for both choices of sign.
+
+\paragraph{A replacement estimate for all fields.}
+At a fixed time suppose $\sum_j f_j\le B$. For the radii of
+Section 37, with $\widetilde K_R$ its enlarged cutoff kernel,
+\[
+ I\le C B\int g(z)\sum_q(f_q*\widetilde K_{R_q})(z)\dd z.       \tag{1}
+\]
+To prove (1), bound $\sum_{j>q}f_j(z')\le B$. On the lifted
+segment of displacement $h=z'-z$ the velocity difference is
+at most $|h|\int_0^1(\eta_R*g)(z+sh)\dd s$.
+Use $|\nabla K_R(h)|\le CR/(R+|h|)^4$ for $|h|\le1/4$.
+For $a=sh$ the resulting kernel before mollification is
+bounded by
+\[
+ C R|a|\int_0^1\frac{s}{(sR+|a|)^4}\dd s
+ \le C\begin{cases}1/(R|a|),&|a|\le R,\\ R/|a|^3,&|a|>R.\end{cases}
+\]
+Convolving with $\eta_R$ bounds this by $C/R^2$ for
+$|a|\le2R$ and by $CR/|a|^3$ outside. Its support lies in
+$|a|\le1/4+R$, where the enlarged cutoff $\Phi_0(2|a|)$
+is bounded below for the small radii in use. This gives (1).
+In Carbon's notation the sum in (1) is $W^{\rm tot,sm}/96$.
+The \href{advection-for-carbons-smooth-kernel.pdf}{earlier coarea estimate}
+also covers unsmoothed velocities. The term in (1) can still be absorbed against a quadratic sink by
+Young's inequality. The example rules out deleting its stack
+weight in the stronger Phase 23 estimate.
+
+\paragraph{Relevance to the full conjecture.}
+All witnessed pairs have one particle of each original color.
+The construction can precede the area-preserving
+\href{a-uniform-escape-rate-in-an-every-disk-mixer.pdf}{every-disk
+stripe mixer} at any chosen final scale. The preliminary
+shear preserves the initial coloring and all its designated
+crossings finish before the second stage. Smooth time changes
+flat at the join preserve the measured integrals. Future
+crossings at larger scales cannot change which record windows
+were active on $H$. Thus the local obstruction survives on an
+actual mixer with fraction $1/16$ in every observation disk.
+It establishes no sublogarithmic cost for the complete flow.
+\end{document}
