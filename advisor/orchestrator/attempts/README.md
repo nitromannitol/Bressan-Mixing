@@ -27,4 +27,4 @@ Start with the [orchestrator’s dated audits](../progress.md) for independent c
 
 The [earlier research index](../../research-attempts.md) covers approaches preceding the two independent journals. The [project status](../../../STATUS.md) links to manuscripts and reviews. The independent journals below this directory reproduce the workers’ written submissions in chronological sections. Concatenating the sections for one worker in filename order reproduces its journal byte for byte. Script outputs and theorem labels within those submissions are the workers’ claims. Audit findings appear separately in the dated log.
 
-The checkpoint publisher copies updated journal sections, assessments, experiment scripts, and any standalone candidate that a worker saves as `candidate-proof.md` in its workspace. Earlier published versions remain in Git history.
+The checkpoint publisher copies updated journal sections, assessments, experiment scripts, written scratch proofs, and any standalone candidate that a worker saves as `candidate-proof.md` in its workspace. Earlier published versions remain in Git history.

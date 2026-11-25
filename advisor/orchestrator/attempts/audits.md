@@ -2,6 +2,7 @@
 
 Newest first. Each link goes to the exact entry in the orchestrator’s log, including earlier conclusions that were subsequently corrected.
 
+- [25 November 2026 — Audit of Carbon's scratch proof of long-run exclusion](../progress.md?plain=1#L1656)
 - [25 November 2026 — Sharp signed Fourier-energy increase on a smooth shear of small action](../progress.md?plain=1#L1650)
 - [25 November 2026 — Carbon's transported white mass can cross every scale threshold in the same cheap stroke](../progress.md?plain=1#L1644)
 - [25 November 2026 — Carbon's remaining estimate can be tested at one exact cost at the original mixing scale](../progress.md?plain=1#L1636)

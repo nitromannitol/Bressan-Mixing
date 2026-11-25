@@ -1,0 +1,124 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[margin=.85in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\dd}{\,d}
+\newcommand{\ind}{\mathbf 1}
+\title{What the contour average pays for before a long run}
+\author{Referee audit of Carbon's scratch proof of Lemma 5.1}
+\date{25 November 2026}
+\begin{document}
+\maketitle
+Carbon's proposed rule counts a crossing as low when the earlier shells
+have small density at the observed point, or when their distribution on
+the whole contour passes a tail test. We check the numerical cutoff and
+derive an all-time bound for high crossings with a positive power of
+their radius. The distinction between a weighted and an unweighted count
+is essential at the final inference of the manuscript.
+
+\paragraph{The series in the submitted cutoff.}
+Write $T=\Lambda^{(0)}$, $c=(\log 2)/26880$, $\theta_m=e^{-c\lambda^2\Lambda^{(m)}}$
+and $\Lambda^{(m+1)}=\Lambda^{(m)}/\sqrt{\theta_m}$, as in the scratch draft.
+Its displayed charge uses $\sum_{m\ge0}b_m\le T$ for
+$b_m=\sqrt{\theta_m}\Lambda^{(m)}$. With
+$x_m=c\lambda^2\Lambda^{(m)}/2$ one has exactly
+\[
+ b_0/T=e^{-x_0},\qquad b_{m+1}/b_m=\exp(x_m(2-e^{x_m})).
+\]
+At $\lambda^2 T=3680$, $0<x_0<0.05$, so $b_0>0.95T$ and $b_1>b_0$.
+The claimed last inequality does not follow at that cutoff.
+For $\lambda^2 T\ge107520$, $x_0\ge\log4$, whence
+$b_0\le T/4$ and $b_{m+1}/b_m\le1/16$. This suffices for the stated
+series estimate. Increasing this fixed cutoff is allowed when choosing
+the small action coefficient in the proposed contradiction.
+
+\paragraph{The actual observed masses.}
+Use Carbon's terminal pair measure $\mu$, total mass $\mu_0$, and the
+first-passage windows $R_q/2\to R_q$ in the reversed flow, where
+$R_q=2^{-q}$ and $12\le q\le Q=\lfloor\log_2(1/(4\varepsilon))\rfloor$.
+A slice fixes time, velocity coordinate, velocity level and signed
+domain. Its boundary is $\Gamma$, of length $P>0$.
+Write $\dd\beta$ for time and level integration with the coordinate and
+domain sums. Coarea gives $\int P\dd\beta\le 2B$ for action $B$.
+Each active pair with first endpoint $x$ contributes the boundary kernel
+\[
+ \frac{\ind_{B(x,2R_q)}(y)}{R_q\,\mathcal H^1(\Gamma\cap B(x,2R_q))}.
+\]
+It contributes zero unless its window, straddling, width and chord tests
+all hold. Its boundary integral when active is $1/R_q$.
+Write $\bar a_q$ for the sum integrated against $\mu$, and $a_q$
+for the same sum with the additional weight $e^{-b_q^{\rm lo}}$,
+where the low clock is defined below. The manuscript's arclength and
+compression bounds give $0\le a_q\le\bar a_q\le M=2\pi\lambda^{-2}$.
+Let $m_q=R_q\int_\Gamma a_q$ and $\bar m_q=R_q\int_\Gamma\bar a_q$.
+These are the damped and raw masses of actual pairs on the slice.
+
+\paragraph{Including the mean on the whole contour.}
+For fixed $T>0$ put $U_{q-1}=\sum_{p<q}a_p$. Accept into the low clock
+whenever either $U_{q-1}(y)\le T$ or $P^{-1}\int_\Gamma U_{q-1}\le 2T$.
+Call the indicator $G_q$. The clock grows at four times the pair's
+boundary-kernel integral on $G_q=1$, summed over velocity levels and
+coordinates at that time. All quantities deciding the rule for $q$ use
+only earlier shells. Taking the last eligible index in each of the two
+tests yields
+\[
+ \sum_q\int_\Gamma a_qG_q\le(3T+2M)P. \tag{1}
+\]
+Indeed the pointwise test costs at most $T+M$ at each boundary point.
+The contour test costs at most $(2T+M)P$, using monotonicity of the
+successive contour integrals. One may also accept the draft's corrected
+tower test in the union: its separate charge follows by taking its last
+eligible index and integrating its tail bounds. In detail, the actual
+prefix is dominated by the draft's nonnegative convolution majorant,
+whose contour mean on an eligible slice is at most
+$T/2+\frac12\sum_m\Lambda^{(m+1)}\theta_m$ by layer cake. The last
+increment costs at most $M$. Thus the extra charge is at most $(T+M)P$
+at the repaired cutoff. All the following estimates apply to both rules.
+
+Independently, the chain rule for the clock on each pair gives the budget
+\[
+ \int\!\int_\Gamma a_pG_p\,\dd\mathcal H^1\dd\beta
+   =\tfrac14\int (1-e^{-b_p^{\rm lo}(1)})\dd\mu\le\mu_0/4 . \tag{2}
+\]
+The contour rule and (1) leave the low part of the full-proof reduction
+of order $(T+M)B$. At a high observation $U_{q-1}(y)>T$ and
+$\sum_{p<q}m_p/R_p>2TP$. This latter statement is about actual damped
+straddling pairs on that very contour.
+
+\paragraph{Discounted high crossings.}
+For every $\sigma>0$ and $n=\lfloor T/M\rfloor$ one has
+\[
+ \sum_q R_q^\sigma
+       \int\!\int_\Gamma\bar a_q(1-G_q)\,\dd\mathcal H^1\dd\beta
+ \ \le\
+ \frac{\mu_0 M R_{12}^\sigma\,2^{-\sigma(n+1)}}
+ {4T(1-2^{-\sigma})^2}. \tag{3}
+\]
+The high term uses the raw clock, so this estimate involves no assumed
+damping of the events it bounds.
+
+To prove (3), on each slice take the first $q_0$ where the mean test
+fails and omit slices where it never fails. Put $r=R_{q_0}$. All earlier
+shells are entirely low. Each contributes at most $MP$ to
+$\sum_{p<q_0}m_p/R_p$. Omitting the $n$ closest preceding indices
+therefore leaves
+$\sum_{p\le q_0-1-n}m_p/R_p>TP$ at radii $R_p\ge2^{n+1}r$.
+On the other hand, the high sum on this slice is at most
+$MP r^\sigma/(1-2^{-\sigma})$, by summing over $q\ge q_0$.
+Combining the two bounds on the slice gives the factor
+$M2^{-\sigma(n+1)}/[T(1-2^{-\sigma})]$
+times $\sum_{p<q_0}R_p^\sigma\int_\Gamma a_pG_p$.
+Integration, (2), and summation of $\sum_p R_p^\sigma$ give (3).
+
+\paragraph{The remaining inference.}
+The logarithmic lower bound needs the high count at $\sigma=0$.
+The dyadic series in (3) degenerates there. For example, a contribution
+of one at each of $J$ successive shells has unweighted sum $J$ and
+bounded $\sigma$-weighted sum for each fixed $\sigma>0$. Moreover the
+scratch draft's wavevector argument correctly shows that a vertical
+shear preserves the periods on each vertical line. This rules out merging
+layers by vertical shears alone. An action lower bound for motions that
+can switch directions does not follow from that invariance. Both issues
+matter for a conclusion under the original hypotheses.
+\end{document}

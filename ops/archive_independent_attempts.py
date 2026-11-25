@@ -102,9 +102,9 @@ def main():
     for group, folder in args.experiments:
         if group.as_posix() not in ("neon", "carbon", "carbon-geometric", "carbon-multiscale"):
             raise ValueError(f"Unknown experiment group {group}")
-        for script in sorted(folder.glob("*.py")):
-            if script.is_file() and not script.is_symlink():
-                save(root / "experiments" / group / script.name, script.read_bytes())
+        for artifact in sorted(folder.glob("*")):
+            if artifact.suffix in {".py", ".md", ".tex"} and artifact.is_file() and not artifact.is_symlink():
+                save(root / "experiments" / group / artifact.name, artifact.read_bytes())
     if args.experiments:
         correspondence(root / "reports", args.experiments)
 
