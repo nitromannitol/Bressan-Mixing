@@ -1,0 +1,213 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=.95in,vmargin=.78in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Self-advection during an actual separation window}}
+\newcommand{\dd}{\,d}
+\newcommand{\T}{\mathbb T^2}
+\begin{document}
+\begin{center}
+{\Large\bfseries Self-advection during an actual separation window}\\[3pt]
+24 November 2026
+\end{center}
+
+Neon's checkpoint 24 disproves a weak-$L^1$ estimate for the
+largest mean gradient in a disk centered on a moving particle.
+We test two restrictions used in the original mixing problem:
+the radius and observation window must come from the pair's
+actual first separation, and the two labels must be sampled as
+area from a small observation disk and ultimately have the
+prescribed original colors.
+
+\paragraph{Statement.} Write $g=|Db|$ for the gradient of a smooth
+incompressible flow run backwards from the observation disks.
+For each initially close pair and each dyadic $R$, take the interval
+$I_R$ from the last hit of $R/2$ before the first hit of $R$
+to that first hit, whenever it exists and the initial distance
+is below $R/2$. For a common time interval $J$, set
+\[
+ Z_J(x,y)=\sup_{R:\, I_R\subset J}
+     \frac1{\pi R^2}\int_{I_R}\int_{B_R(Y_t x)}g(t,z)\dd z\dd t .
+\]
+An empty supremum is zero. Sample $x$ by uniform area and $y$
+by uniform area in $B_\epsilon(x)$. For arbitrarily large
+dyadic $K$ we construct $J$, $\epsilon$, and a smooth flow with
+$\int_J\int_\T g\le1.1$ such that
+\[
+    \sup_{b>0} b\,\nu\{Z_J\ge b\}\ge c\log K.                  \tag{1}
+\]
+Here $\nu$ may additionally require $x$ to originate in the
+deep-blue band and $y$ in the white band, in a mixer satisfying
+the original every-disk condition for any fixed $\kappa<1/2$.
+The completion achieving those colors can be taken to have total
+action $O_\kappa(\log(1/\epsilon))$. For the uncolored close-pair measurement the flow
+on $J$ alone suffices. Both sampled endpoints contributing to the
+lower bound see zero velocity gradient throughout $J$.
+
+\paragraph{Cells and rearrangements.}
+Write $H_K=\sum_{m=1}^K1/m$ and choose $n$ the least power of two
+at least $KH_K$, and $T$ a power of two with $T\ge 8K$.
+In a horizontal strip of dyadic height $h$ use $n$ layers of height
+$a=h/n$ and square cells of side $d=a/T$; let $\epsilon=2d$.
+Take $h$ as small as required below. The strip can be placed
+at heights $(0,h)$ in the periodic coordinate. Each square has
+a central square core of side $d/8$.
+
+Neighboring cores in one row or column can be exchanged without
+deforming them at any time. For a horizontal exchange, in coordinates
+about the midpoint let the two centers follow opposite half
+ellipses with semi-axes $d/2,d/4$, starting at $(\pm d/2,0)$.
+Around each center use a stream function for its translation
+velocity multiplied by a smooth radial cutoff which is one on its
+radius-$d/10$ disk and zero outside the radius-$d/5$ disk.
+Use coordinates relative to the moving center in the linear
+stream function. The supports stay disjoint and strictly inside
+the two-cell rectangle; the cores fit in the inner disks.
+The action is at most $C d$ times the path lengths, hence $C d^2$.
+The horizontal center coordinates are monotone. Rotating the
+rectangle gives a vertical exchange. All strokes can be made
+flat in time at their endpoints. A cell core is always translated
+without rotation and regains its original internal coordinates at
+the end of every interchange.
+
+\paragraph{The visiting schedule.}
+Use identical initial row types in every column. For each
+$m=1,\ldots,K$ allocate $K$ disjoint sets of rows, each with
+$c_m=\lfloor T/m\rfloor$ rows. Total required rows are
+$K\sum c_m\le nT$. Their fraction of $nT$ is bounded below by
+an absolute constant since $c_m\ge T/(2m)$.
+Before pulse $k$ place $m$ consecutive sets for each $m$,
+cyclically indexed modulo $K$, in layer $m$ at heights
+$((m-1)a,ma)$. This is possible since $m c_m\le T$.
+Complete the placement to a permutation of all rows. Each allocated
+row visits its assigned layer on exactly $m$ scheduled pulses,
+possibly on additional unscheduled ones. Implement the required
+vertical permutations by neighboring exchanges, identical and
+simultaneous in every column. There are at most $(nT)^2$ exchanges
+per column per permutation.
+
+Each pulse is a horizontal shear of displacement $1/(2K)$ on
+$(0,h)$, rising from zero on $[-d/4,0]$ and dropping back to zero
+near height $1/2$. Take monotone smooth transitions. The $K$
+pulses have total action one. Each translates the whole strip by
+an integer number of cells, for $h$ dyadic sufficiently small.
+For type $m$ fix the dyadic $R_m\in[2ma,4ma)$ and put
+$p_m=3R_m/4$. During any of its scheduled pulses a first
+label has height at most $ma\le R_m/2$. The horizontal chords
+of its radius-$R_m$ disk at all heights in $[-d/4,0]$ have
+length at least $c R_m$. The pulse therefore contributes
+at least $c/(K R_m)$ to the mean gradient at that radius,
+independent of where the label lies horizontally in its core.
+
+\paragraph{Pairing labels and forcing genuine successful windows.}
+In each allocated initial row of type $m$ divide the columns
+into blocks of length $4p_m$, ignoring a final remainder shorter
+than one block. All relevant lengths are integer multiples of $d$.
+In the first $2p_m$ of each block, pair neighboring cores, first
+the left one, then the right one. Every Cartesian product of a
+paired pair of cores lies inside $d(x,y)<2d$. By a stable sorting
+of these columns within the row, put the first labels, in their
+original order, in the first $p_m$ of the block and their partners
+in the next $p_m$. For example exchange inverted adjacent columns
+until all first columns precede all partner columns. First columns
+move only left and partners only right. During an exchange the
+vertical offsets of the centers are at most $d/4$ and the
+horizontal motion is monotone. All paired distances remain below
+$R_m$ during this preparation since their eventual horizontal
+center gap is $p_m$ and $d\le R_m/(2T)$. At its end each pair is
+separated by $p_m+O(d)$, strictly between $R_m/2$ and $R_m$.
+
+Now run the visiting schedule. The two paired cores follow
+horizontal translates of identical paths during every vertical
+permutation, and both are translated equally during a pulse.
+Their distance stays fixed even for independent choices of points
+within the two cores. At the end restore the initial assignment
+of rows by the same columnwise rule. Allow for the common total
+horizontal pulse translation in locating the prepared blocks.
+Within each block move the second run of width $p_m$ to its
+last quarter by adjacent exchanges; the first run stays fixed.
+The partner columns move only right, finishing at horizontal
+gap $3p_m>R_m$. During this final sorting the distance stays
+above $R_m/2$. Thus the last-half-to-first-full window contains
+all the scheduled pulses. Its radius can depend on the row,
+but it is the actual dyadic separation scale for every one of
+the sampled pairs.
+
+For fixed $K,n,T$ the routing cost is $O_{K,n,T}(h)$: vertical
+permutations require $O(K(nT)^2/d)$ exchanges in total. Each
+horizontal block uses $O((p_m/d)^2)$ exchanges, with
+$p_m/d\le3KT$ and disjoint block lengths $4p_m$ in each row.
+Summing their squared lengths in cell units costs at most
+$C KT/d$ exchanges per row. There are $nT=h/d$ rows.
+Multiplication by $C d^2$ proves the claim for both sorts and
+the vertical permutations. Choose $h$ small enough for the
+total routing cost to be below $0.1$.
+A fixed fraction of the strip cells are first cores selected by
+the construction. This uses the allocated row fraction, the block
+remainder $<4p_m\ll1$, and the fixed fraction in each block.
+After restricting $x$ to these cores and $y$ to its partner core,
+the close-pair law therefore has mass $\ge c h$. For each such
+pair $Z_J\ge cm/(KR_m)\ge c/(Ka)$. Their contribution to the
+weak norm is at least $c h/(Ka)=cn/K\ge c H_K$.
+
+\paragraph{Completion at logarithmic cost with the actual colors.}
+Let $P$ be the map at the end of the construction on $J$. Its
+Lipschitz constant is at most $C_K+C/d$, taking for example
+$T=8K$. In the strip the pulses are uniform translations. For each
+vertical permutation a particle stays in one column, experiencing
+at most $(nT)^2$ swaps; for each horizontal sort it stays in one
+of the disjoint blocks and sees at most $C(KT)^2$ swaps.
+Each swap map has a bounded Lipschitz constant independent of
+$d$, by rescaling the smooth fixed translation construction.
+Thus the derivative of $P$ on the strip is bounded by $C_K$
+independent of $h$. Outside the strip all permutations are the
+identity and all pulses add as a single shear of gradient at
+most $C/d$ using a return transition of width $d/4$ too.
+The strip is invariant, and $P$ is smooth on its boundary.
+Reduce $h$ further so that $\operatorname{Lip}P\le d^{-2}$.
+
+Append the inverse of the
+\href{mixing-by-translations-on-most-particle-paths.pdf}{smooth
+grid mixer}, with $s$ cycles and the order and signs of all
+strokes reversed. Before reduction on its grid the integer
+matrix of the appended map is $M^{-s}$.
+Let $w=(M^{-s})^{\mathsf T}e_2$ and choose the first $s$ with
+$q=|w|\ge C_\kappa d^{-3}$, so $q\le C'_{\kappa}d^{-3}$.
+The preimage under the appended map of any fixed horizontal band
+agrees with $w\cdot z$ in that band, except on a set of global
+area at most $C(\rho+q/m_g+1/m_g)$. Here $m_g$ is the even
+grid size (choose divisible by eight) and $\rho$ the fractional
+core margin. This is the exact affine inverse-color calculation
+of the cited construction, now for the inverse map: on every
+core the final vertical coordinate equals the transformed cell
+index divided by $m_g$, up to $1/m_g$. Choose $m_g$ large and
+$\rho$ small enough for the error to be $o_\kappa(d^2)$.
+Neither choice increases the action $4s(1-1/m_g)$.
+Both the color half-band and its deep-blue sub-band obey this
+area estimate.
+
+For any starting disk $B_\epsilon$ the set $P(B_\epsilon)$
+has area $\pi\epsilon^2$ and perimeter at most
+$2\pi\epsilon\operatorname{Lip}P$. The stripe fraction of any
+smooth domain $U$ differs from the band fraction by at most
+$C\operatorname{Per}(U)/(q|U|)$. Indeed a periodic primitive
+of the zero-mean stripe indicator is bounded, and multiplication
+by $w/q^2$ gives a vector field of that divergence and magnitude
+at most $1/q$. Integrate over $U$, or smooth the primitive
+first. Thus choosing $C_\kappa$ sufficiently large makes every
+starting disk satisfy the required blue and white fractions
+after pulling the colors back through both maps.
+The image under $P$ of each tested core is exactly a translated
+square with side $d/8$, so the same estimate (valid for squares)
+gives deep-blue fraction at least $1/8$ in every first core
+and white fraction at least $1/4$ in every partner core.
+The close-pair law on each tested Cartesian product has constant
+area density, so both restrictions retain a fixed fraction of
+its mass. Reversing the combined flow gives precisely the
+original initial half-band with $\lambda=1$. The total cost
+is comparable to $\log(1/\epsilon)$, and (1) concerns its
+time interval of cost at most $1.1$. This rules out a local
+weak-type charge to that interval for the undamped observation
+even using the actual colors and successful separation windows.
+\end{document}
