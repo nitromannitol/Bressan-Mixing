@@ -19,3 +19,7 @@
 
 **Proof.**
 Proved in `Phase 55 Theorems 1.1–1.3` with $K_0 = 6 L_* + 20$ giving $\log_2(8\cdot 2^{-K_0 / 2}) = 3 - (3 L_* + 10) = -(3 L_* + 7)$. $\square$
+
+
+---
+
