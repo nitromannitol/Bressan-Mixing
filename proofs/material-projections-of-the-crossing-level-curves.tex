@@ -1,0 +1,180 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=.94in,vmargin=.8in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Material projections of the crossing velocity level curves}}
+\newcommand{\T}{\mathbb T^2}
+\newcommand{\dd}{\,d}
+\begin{document}
+\begin{center}
+{\Large\bfseries Material projections of the crossing velocity level curves}\\[3pt]
+24 November 2026
+\end{center}
+
+The original half-band test permits one fixed horizontal displacement
+of the initial labels of the reversed flow. This gives a second
+length test for the level curves in Carbon's long separation runs.
+We can impose it on the very curves that must already be long in
+physical coordinates.
+
+Let $F_t$ start at the identity, with smooth velocity $v$ and
+transported area density at most $B$. Use the coupling consisting
+of $(a,a+s e_1)$ for uniform $a$, or its symmetrization, with
+$0<s<1/4$. Use the successful dyadic first-hit windows of the
+\href{advection-for-carbons-smooth-kernel.pdf}{smooth-kernel argument},
+at radii $r\le1/1024$. Write $N$ for their expected count.
+For a regular level curve $\Gamma$ of $v_i(t,\cdot)$ let
+\[
+ P=\mathcal H^1(\Gamma),\qquad
+ T=\int_{F_t^{-1}\Gamma}|n\cdot e_1|\dd\mathcal H^1 .
+\]
+The latter is the total vertical projection length with multiplicity
+in material coordinates. If $d\mathcal L$ denotes integration in
+time and scalar level, summed over components $i$ and connected
+curves at that level, then
+\[
+       N\le C B\int P\,[1+\log^+(T/(BP))]\dd\mathcal L .     \tag{1}
+\]
+Here $\int P\dd\mathcal L\le C A$ by coarea, with $A$ the
+velocity-gradient action. The logarithmic factor in (1) can
+depend on the history of the individual flow.
+
+\paragraph{Why the same curve can be tested in both coordinates.}
+During the $r$-window the endpoint distance has never exceeded
+$r$. Lift both trajectories to the plane starting at $a$ and
+$a+s e_1$. Their lifted difference has remained in the Euclidean
+disk of radius $r$ through the observed time: the translated disks
+centered on distinct lattice points are disjoint, and continuity
+keeps the difference in the original disk. Thus the transported
+material horizontal segment and the current short straight
+segment between its endpoints are homotopic relative to those
+endpoints on the torus. Their signed intersection numbers with
+each oriented closed regular level curve coincide. This includes
+noncontractible level curves. For transverse crossings, the sum
+of the oriented numbers over the boundary of a superlevel set
+is the difference of its two indicator values, up to orientation.
+The statement extends by perturbing paths with fixed endpoints
+off the boundary. In particular, whenever the scalar level
+separates the endpoints, at least one individual curve has
+nonzero signed intersection on both paths.
+
+For this to happen the observed endpoint is within $r$ of
+$\Gamma$, and the original straight segment must meet
+$F_t^{-1}\Gamma$. The area of starting labels satisfying the
+second condition is at most $sT$. Indeed the image of
+$(z,u)\mapsto z-u e_1$ for $z\in F_t^{-1}\Gamma$ and $0\le u\le s$
+contains all such labels. Its area counted with multiplicity is
+$sT$ by the area formula. The same bound holds for the negative
+shift. For $P\ge r$, the physical tube condition bounds the mass
+also by $C B P r$ via an arc-length cover. For $P<r$, the signed
+intersection of the contractible curve is zero unless exactly one
+endpoint is in its small disk. This gives a mass bound $CBP^2$.
+
+Each window requires a relative speed integral of at least $r/2$.
+Resolve that speed into separating scalar levels and charge one or
+more curves with nonzero signed intersection. For each fixed
+curve, dividing by $r$ and summing all dyadic radii $r>P$ costs
+at most $CBP$. For $2s<r\le P$ sum
+$\min(CBP,sT/r)$. Up to radius $sT/(BP)$ the number of
+radii is at most $C(1+\log^+(T/(BP)))$. Above that radius the
+geometric tail costs $CBP$. This proves (1).
+
+\paragraph{Joint test on a possible counterexample to the conjecture.}
+Use the preceding note's constants $S,a>0$ and $L_j$, its
+thresholds $\sigma=2^j S$, and its unit-action reduction for the
+original mixer. Consider a marked long-run birth at radius $2r$.
+During the preceding $r$-window, retain a separating scalar level
+only if it passed the physical small-loop exclusion in that note
+and has a curve $\Gamma$ with nonzero signed intersection satisfying
+both
+\[
+               P>r e^{a\sigma},\qquad
+               \frac{T}{P}>\frac{r}{s\sigma^2}.                \tag{2}
+\]
+Retain the birth if the integral of these levels over time and
+velocity components is at least $r/16$. Denote its total weighted
+contribution by $H_{\rm joint}$. Then the estimate for the
+damped count $J$ in that note improves to
+\[
+                    J\le C_{B,\tau} A +\tau H_{\rm joint}
+                       \qquad(\tau>0).                          \tag{3}
+\]
+
+Indeed the previous note paid for births where less than $r/8$
+of the integrated levels passed the small-loop exclusion.
+On a passing level all components with nonzero signed intersection
+are longer than $r e^{a\sigma}$, since a shorter curve is
+contractible and its disk would have to separate the endpoints.
+Whenever the extra material test then fails there is such a
+curve with $T/P\le r/(s\sigma^2)$. Charge its separating pairs
+using the $sT$ bound. At a given $r$ each coupled pair accounts
+for at most one marked birth at radius $2r$ and its weight is
+less than $2\sigma$ within this threshold. For a fixed curve,
+at fixed time and scalar level, summing the charge divided by
+$r$ over eligible dyadic radii gives
+\[
+   \sum_{r\ge sT\sigma^2/P}\frac{2\sigma sT}{r}
+                           \le \frac{4P}{\sigma}.
+\]
+When $T=0$ the tested label mass is zero. Summing in the dyadic
+threshold and using coarea costs at most $C A/S$ altogether.
+A birth discarded by this extra test loses at least $r/16$ of
+level integral, so its full weight is charged by a fixed multiple
+of this cost. This proves (3).
+
+On these births $r/s\ge c2^{L_j}$ because the same pair already
+completed distinct smaller marked scales in this run. Thus both
+tests in (2) demand exponential factors as $\sigma\to\infty$.
+The large material projection concerns the same closed curve;
+the two segment intersections can occur on different subarcs.
+A hypothetical sublogarithmic sequence of original mixers would
+force $H_{\rm joint}/J\to\infty$ on its localized unit-action
+copies by (3). The estimate still permits a long velocity level
+curve to have very many material crossings. Controlling the
+weighted sum over those crossings remains open.
+
+\paragraph{Testing the length bound without its time windows.}
+There is no uniform unit-order bound for the right side of (1)
+at bounded action. In fact both $P$ and $T/P$ can grow exponentially
+on a family of level curves carrying fixed integrated perimeter.
+Use the reverse \href{unit-action-mixing-on-a-shrinking-square.pdf}
+{localized grid flow}. It has a horizontal displacement $s$ with
+$\log(1/s)\asymp n$ and a set of area $c/n$ of starting pairs
+landing on opposite sides of the slab $|y_2-1/2|<1/16$.
+Their lifted heights at the two ends are in the indicated deep bands
+around $3/8$ and $5/8$. All points on their initial horizontal
+segments lie in the same patch and have final lifted height
+within $1/8+2R$ of $1/2$, where $R$ is the patch radius.
+
+Append a vertical velocity of the form
+\[
+  v(x,y)=(0,N^{-1} f(y-d\sin(2\pi N x))),
+\]
+for one unit of parameter time, with a smooth flat-ended time
+change. Here $N=\lfloor s^{-1/2}\rfloor$, $d=1/100$ and
+$f$ is a fixed smooth periodic function strictly increasing
+with derivative bounded below on $|y-1/2|<1/50$.
+Its action is bounded by a numerical constant independently of
+$n$, and the Jacobian stays between $e^{-\|f'\|_\infty/N}$
+and $e^{\|f'\|_\infty/N}$. The uniform additional displacement
+is $O(1/N)$. At each active time the levels of the vertical
+component include the closed graphs
+$y=u+d\sin(2\pi N x)$ for $|u-1/2|<1/50$.
+Each has length $P\asymp N$. Integrating their perimeters
+over the corresponding component levels and time gives a fixed
+positive lower bound, since the range of velocity levels is
+a fixed multiple of $1/N$ in parameter time. Our $c/n$ area
+of lifted horizontal pairs still straddles every such graph.
+Consequently the transported material segment intersects the graph
+and the area formula yields $T\ge c/(ns)$. Both $P$ and $T/P$
+grow exponentially with $n$, giving an order-$n$ lower bound
+in (1)'s coarea integral at bounded action. With flat graphs
+($d=0$, amplitude fixed instead of $1/N$), the same material
+projection phenomenon holds even for an incompressible horizontal
+shear $(f(y),0)$, with $P=1$.
+
+The tested pairs have already reached macroscopic separation
+when this probe acts. The example verifies why the material
+projection must be used at the actual first crossings in (3).
+\end{document}
