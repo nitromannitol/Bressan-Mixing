@@ -20,3 +20,5 @@ Testing whether Bressan's conjecture admits a pure combinatorial/graph-theoretic
    - `ArnoldCat`: `K = 0.8178`, `L85 = 0.6459`, `S = 0.5807` (`S/K = 0.710`), constant potentials, `C_g = 1.1410`, `C_L = 0.5067`.
    - `RadialVortex`: `K = 0.8602`, `L85 = 0.8234`, `S = 0.4923` (`S/K = 0.572`), `C_g = 1.1724`, `C_L = 0.5006` (lower spatial correlation `0.3130` because $T = U_W^* L_\varepsilon U_W - L_\varepsilon$ measures $W^{-1}$-stretching while `d0[p, p]` measures $W$-stretching).
    Across all 7 flows, $\mathcal{S}_\varepsilon(W) \in [0.45, 0.79]\,\mathcal{K}_\varepsilon(W)$ and $U_W^* L_\varepsilon U_W - L_\varepsilon \preceq 0.51\,M_{\log\mathcal{L}_{W, \varepsilon}^{0.85} + 0.5}$ holds uniformly!
+
+

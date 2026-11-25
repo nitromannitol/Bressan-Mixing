@@ -188,3 +188,10 @@ Latest reviewed research update — 3da2977 Establish the sharp change of optima
 - Carbon High. Tmux session present, local notes available (SHA-256 b65e1e92335f). Latest submitted section, in the worker’s words, “100. Zero-Gap 4-Square Cut-and-Stack Pipeline $\widetilde{u}^{\mathrm{zg}}$, Ramp-Action Blowup $u_{L_{\mathrm{run}}}^{\mathrm{steep}}$, Zero-Cost Damped Upgrade $\widehat{\mathcal{E}}_q^{\mathrm{zs}*}$, and Exponential Scale-Gap on $\mathcal{L}_{\mathrm{tow}}^c$”.
 
 Latest reviewed research update — 6ffac25 Verify the quantile stretch test and construct diffuse witnesses for actual mixers. [Orchestrator’s research log](progress.md)
+
+## 25 November 2026, 12:58 EST
+
+- Neon XHigh. Tmux session present, local notes available (SHA-256 608311160840). Latest submitted section, in the worker’s words, “68. Theorem AX.1 (Exact Linear-in-Action Heat-Commutator Bound $\mathcal{C}_\varepsilon(W) \le C\,\mathrm{TV}(g)$ for 1D Shears), Linear-in-Action Thresholded AW.1 Functional $\mathcal{I}_2(W_1)$ (`probe_linear_I2_threshold.py`), and the Exact Restarted-Doubling Dichotomy”.
+- Carbon High. Tmux session present, local notes available (SHA-256 4c3b23a33810). Latest submitted section, in the worker’s words, “103. Pinhole-Evacuation Blowup on $D_{\mathrm{set}}(s, z)$, Whitney-Strip Blowup on Undamped Bilinear Logarithmic Kernels, Audit of Repeated-Swap Deficit on `(50.2)`, and Pre-Exit Coalescing $\widetilde{u}_{\mathrm{pre}}^{\mathrm{zg}}$”.
+
+Latest reviewed research update — 0fddd40 Stress-test the actual half-period and the guard against an unguarded control. [Orchestrator’s research log](progress.md)

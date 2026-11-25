@@ -14,3 +14,7 @@
    - For any 1D vertical ramp $S : \mathbb{T}^1 \to \mathbb{R}$ of total variation $V := \int_{\mathbb{T}^1}|S'(u)|\,du$ (`and \varepsilon \le \frac{1}{32}`), suppose a cohort of genuine half-band pairs $(z, w) \in P_{\mathrm{hb}}$ (`|z - w|_{\mathbb{T}^2} < \varepsilon` at $s = 0$, $|\Psi_1(z)_2 - \Psi_1(w)_2|_{\mathbb{T}^1} \ge \frac{1}{8}$ at $s = 1$) writes $\Psi_1(z)_2 - z_2 = S(\tilde{x}_1(z)) + R_2(z)$ with transverse residual excursions $|\tilde{x}_1(z) - z_1| < h$, $|\tilde{x}_1(w) - w_1| < h$ and relative longitudinal residual $|R_2(z) - R_2(w)| < \frac{1}{16}$. Then $\tilde{x}_1(z), \tilde{x}_1(w) \in (z_1 - (\varepsilon + h), z_1 + (\varepsilon + h))$ and $|S(\tilde{x}_1(z)) - S(\tilde{x}_1(w))| \ge \frac{1}{8} - \frac{1}{16} - \varepsilon \ge \frac{1}{32}$, so integrating $\frac{1}{32} \le \int_{z_1 - (\varepsilon + h)}^{z_1 + (\varepsilon + h)}|S'(u)|\,du$ over $z \in \mathbb{T}^2$ by Fubini yields
      $$\mu_{\mathrm{hb}}(\text{cohort}) \;\le\; 64\,(\varepsilon + h)\,V.$$
    - In particular, in `Section 100.1(1)–(2)`, fine-strip mergers confined to width $R_{q_1} \ll \frac{1}{16}$ (`h \le R_{q_1}`, $|R_2(z) - R_2(w)| \lesssim R_{q_1} \ll \frac{1}{16}$) cannot achieve macroscopic unmixing to $E_0$ on $[0, 1]$ without either $V \gtrsim R_{q_1}^{-1}$ or macroscopic transport on $[R_{q_1}, \frac{1}{8}]$ (`supplying h \gtrsim 1` or $|R_2(z) - R_2(w)| \ge \frac{1}{16}$). `candidate-proof.md` remains 100% unaffected and completely sound.
+
+
+---
+
