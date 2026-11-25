@@ -16,3 +16,14 @@ $$\int_{\partial U_\nu} \sum_{q = 12}^{Q_\varepsilon} \widehat{w}_{s, q}^{\mathr
 Consequently, **every** slice $(s, \ell, \tau, \nu)$ contributing to $\dot{b}_q^{\mathrm{hi}}$ violates the tower bound at some $m \ge 0$:
 $$\mathcal{H}^1\Big(\partial U_\nu \cap \big\{W_{s, [q_\nu, q - 1]}^{\mathrm{lo}} > \tfrac{1}{2}\Lambda^{(m)}\big\}\Big) \;>\; \theta_m\,\mathcal{H}^1(\partial U_\nu),$$
 while in every square $Q$ of side $\ell_\nu = R_{q_\nu}$, $|\{y \in Q : W_{s, [q_\nu, q - 1]}^{\mathrm{lo}}(y) > \frac{1}{2}\Lambda^{(m)}\}| < 7\theta_m^4 \ell_\nu^2$.
+
+## 3. Exact Resolution of the $90^\circ$-Square-Rotation Steepened Recycling Test
+Let $n := \log_2(1/\varepsilon)$, fix run length $L \ge 1$, and consider recycling pairs across $J \approx n / L$ steepened staircase levels:
+1. Ramp cost across unit area is $\mathbf{B}_{\mathrm{ramp}} \gtrsim 2^L$.
+2. At the end of level $j + 1$, each pair has vertical separation $\Delta y_2^{(j+1)}$ inside a strip $I_{j, b}$ of horizontal width $\frac{1}{2} R_j$. Rotating squares $Q_m$ of side $\frac{1}{2} R_j \times \frac{1}{2} R_j$ by $90^\circ$ (`cost O(R_j) per node = O(J) total`) breaks a fraction $\gtrsim \frac{\Delta y_2^{(j+1)}}{R_j}$ of pairs straddling horizontal cell boundaries $\partial Q_m$.
+   - For a macroscopic fraction $(1 - \frac{\Delta y_2^{(j+1)}}{R_j})^J \ge c_0$ of pairs to survive $J$ levels, one needs $\frac{\Delta y_2^{(j+1)}}{R_j} \lesssim \frac{1}{J}$.
+   - Stretching $|\Delta x_1'|$ from $\Delta y_2^{(j+1)} \lesssim \frac{R_j}{J}$ up to $\sim R_j$ before level $j$'s ramp requires $\ge \log_2(c J)$ gap octaves per level (`total gap shell-mass \gtrsim J \log_2 J`!).
+3. Minimizing total cost over ALL $L \ge 1$:
+   $$\min_{L \ge 1}\!\left(2^L + \frac{n}{L}\log_2\!\left(\frac{n}{L} + 2\right)\right) \;\gtrsim\; n \;=\; \log_2\!\left(\frac{1}{\varepsilon}\right)$$
+   with **zero $\log\log$ loss**, because for $L \le \log_2 n$ we have $\frac{n}{L}\log_2(\frac{n}{L}) \ge \frac{n}{\log_2 n}(\log_2 n - \log_2\log_2 n) \sim n$, while for $L > \log_2 n$ we have $2^L > n$!
+4. Moreover, for sets (`X_{1-s}(E_0)`), $90^\circ$ cell rotations without Baker coarsening leave stripe thickness at $\le R_{q_J} \sim \varepsilon$, which cannot match the macroscopic half-band $E_0$ (`perimeter 2`) at $s = 1$.
