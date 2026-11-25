@@ -12,3 +12,7 @@
 
 **Proof.**
 *(1)* Verified directly on $S_q = [\frac{5}{4} R_q, \frac{7}{4} R_q] \times [0, \ell_0]$ (`\frac{7}{4} R_{q+1} = \frac{7}{8} R_q < \frac{5}{4} R_q`). *(2)* Proved completely from first principles in `Theorem 4.5` of `candidate-proof.md`. $\square$
+
+
+---
+
