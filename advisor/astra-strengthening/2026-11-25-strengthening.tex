@@ -1,5 +1,5 @@
 \documentclass[11pt,reqno]{amsart}
-\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[letterpaper,hmargin=1in,vmargin=0.93in]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,amsmath,amssymb,mathtools,microtype}
 \usepackage[hidelinks]{hyperref}
@@ -8,9 +8,6 @@
 \newcommand{\R}{\mathbb R}
 \newcommand{\Z}{\mathbb Z}
 \newcommand{\A}{\mathcal A}
-\newcommand{\Per}{\operatorname{Per}}
-\newcommand{\supp}{\operatorname{supp}}
-\newcommand{\dist}{\operatorname{dist}}
 \newcommand{\Ind}{\mathbf 1}
 \newtheorem{theorem}{Theorem}
 \newtheorem{proposition}[theorem]{Proposition}
@@ -42,13 +39,13 @@ divergence-free throughout $0\le t\le1$.
 \begin{theorem}[Torus]\label{thm:torus}
 Fix $q>0$. For every sufficiently small $\varepsilon>0$ there is a
 field $b$ such that, with $L=\log(1/\varepsilon)$,
-\begin{align}
- \A(b)&\le C_q L/\log L,&
- \|b\|_{L^\infty_{t,x}}&\le \tfrac14+C_q(\log L)/L, \label{eq:speed}\\
+\begin{gather}
+ \A(b)\le C_q L/\log L,\qquad
+ \|b\|_{L^\infty_{t,x}}\le \tfrac14+C_q(\log L)/L, \label{eq:speed}\\
  \sup_{z\in\T^2,\ r\ge\varepsilon}
  \left|\frac{|B_r(z)\cap X_1(A_1)|}{|B_r(z)|}-\tfrac12\right|
- &\le\varepsilon^q. \label{eq:mix}
-\end{align}
+ \le\varepsilon^q. \label{eq:mix}
+\end{gather}
 For any field satisfying Bressan's disk condition at radius
 $\varepsilon<1/4$ with positive minority fraction,
 $\int_0^1\|b(t)\|_\infty\,dt\ge1/4-\varepsilon$.
@@ -63,6 +60,7 @@ on $[0,1]\times\R^2$ with flow $\Psi_t$ such that
  \Psi_1(X)\subset\{y\le-1/2\},\qquad
  \Psi_1(Y)\subset\{y\ge 1/2\}.
 \]
+Each set is a finite union of disjoint congruent closed disks.
 The sets and the spatial support of $u$ lie in a fixed box,
 $\|u\|_{L^\infty_{t,x}}\le C$, and $\A(u)\le C L/\log L$.
 \end{theorem}
@@ -148,13 +146,32 @@ set, since each diffeomorphism preserves symmetric-difference area.
 Here is a choice of clock that also controls very short pulses.
 For $m$ pulses put $a_i=\|w_i\|_\infty$ and $\sigma=1/n$.
 Assign the $i$th pulse the duration
-$(1-\sigma)a_i/D+\sigma/m$. On its interval use a nonnegative
-smooth time profile flat at both ends with mean one and maximum
-at most $1+\sigma$, divided by the interval length to give integral one.
-Such a profile is obtained by normalizing a function equal to one
-outside thin end layers on the unit interval. The maximum speed is
+$(1-\sigma)a_i/D+\sigma/m$. Choose a nonnegative smooth bump
+on $(0,1)$ of integral one and maximum at most $1+\sigma$ by
+normalizing a cutoff equal to one outside thin end layers. Rescale
+the bump to each interval with its integral preserved. The maximum speed is
 at most $(1+\sigma)D/(1-\sigma)$. This proves the speed bound
 $1/4+O(1/n)$ in unit time.
+
+The same improvement holds for \emph{every} choice of parameters
+in the published band theorem. For $h=B^{-J}$, $M=B+J$ and
+every $\eta>0$ there is a field with
+\[
+ |X_1(A_1)\triangle A_h|<\eta,\qquad
+ \A(b)\le CM,\qquad \|b\|_\infty\le1/4+C/M .
+\]
+Indeed, choose $N=4\lceil M/4\rceil$ and let $P$ consist of two
+direct refinements of radix $N$, the second lifted by $N$. It sends
+$A_1$ to within arbitrary area error of $A_{1/N^2}$ with action
+$O(N)$ and speed sum $1/4+O(1/N)$. After $P$, run the original
+$B,J$ sweep on the cover $N^2$. The ideal period is now $h/N^2$.
+Run $P^{-1}$ on the cover $h^{-1}$ to bring that period back to
+$h$. The inverse has the same area error on its two specified sets.
+Adding errors and actions gives the first two bounds. The speed sum
+is at most $(1+h)(1/4+C/N)+CM/N^2\le1/4+C'/M$, since
+$M\le2B^J$. Use the clock above with $\sigma=1/M$. In this version
+the sum of the maximum speeds of all pulses after the first vertical
+shear is $O(1/M)$.
 
 \section{Disk accuracy and optimality of the speed}
 
@@ -179,6 +196,51 @@ at height $3/4$. Its center has distance $1/4$ from the closed
 initial blue band. Positive blue area in this disk entails a trajectory
 of length at least $1/4-\varepsilon$. Equation~\eqref{eq:sum}
 and the clock estimate complete the proof of the theorem.
+
+There is a sharp disk estimate available from the published endpoint
+alone. Suppose $|E\triangle A_h|<\eta$. For $2h\le r$ up to the
+torus diameter, one has
+\begin{equation}\label{eq:cap}
+ \sup_z\left|\frac{|E\cap B_r(z)|}{|B_r(z)|}-\frac12\right|
+ \le C(h/r)^{3/2}+\frac{\eta}{|B_r|}.
+\end{equation}
+To see the extra cancellation, write $t$ for height relative to
+the center. Put $d=\min(r,1/2)$. The horizontal chord length is
+$w(t)=\min(1,2\sqrt{r^2-t^2})$ on $[-d,d]$. Subtract $w(d)$:
+it is zero for $r\le1/2$, and for $r>1/2$ the centered stripe
+indicator has integral zero on this interval of length one.
+Near each endpoint the remaining weight is at most
+$C\sqrt{r(d-|t|)}$, so the two parts of thickness $h$ contribute
+at most $C\sqrt r\,h^{3/2}$. On the remaining interval $w$ is
+concave and $|w'|\le C\sqrt{r/h}$, so the total variation of $w'$
+there is at most $2C\sqrt{r/h}$. The centered stripe indicator has
+successive periodic primitives of sup norms $Ch$ and $Ch^2$
+(choose the first with mean zero). Integrating by parts twice on
+the remaining interval gives boundary terms bounded by
+$C(h\sqrt{rh}+h^2\sqrt{r/h})$ and an interior term bounded by
+$Ch^2\sqrt{r/h}$. Division by $|B_r|\ge c r^2$ gives \eqref{eq:cap}.
+
+For sharpness take $r=mh\le1/2$ with $m$ a positive integer and
+center the disk at height $h/4$. Its centered stripe function $g(t)$
+is even and positive near zero. The primitives
+$P(t)=\int_0^t g$ and $Q(t)=\int_0^t P$ are periodic. On each period
+$P$ is nonnegative on the first half and nonpositive on the second,
+so $Q\ge0$ and $P=Q=0$ at its ends. Thus the ideal signed discrepancy
+is $\int_{-r}^r Qw''\le0$, by two integrations by parts. Boundary
+terms vanish since $Q(r-s)=s^2/4$ for $0\le s\le h/4$, and likewise
+at the left end. On that right end $|w''(r-s)|\ge c\sqrt r\,s^{-3/2}$.
+Its contribution alone has magnitude at least $c\sqrt r\,h^{3/2}$.
+This gives a matching lower bound for the relative discrepancy of
+the ideal bands along integer ratios $r/h\to\infty$.
+
+More generally, prescribe a relative error $0<\delta<1/2$.
+Take $n$ least with $h=n^{-n}\le c\varepsilon\delta^{2/3}$ for a
+small absolute $c$ and keep $\eta=h^2$. Equation~\eqref{eq:cap}
+then bounds the error by $\delta$ at all radii $r\ge\varepsilon$.
+The action is $O(T/\log T)$ with
+$T=L+\tfrac23\log(1/\delta)+O(1)$. Thus even superpolynomial
+accuracy, for example $\delta=\exp(-L\sqrt{\log L})$, is available
+with $o(L)$ action. Polynomial accuracy keeps the $O_q(L/\log L)$ bound.
 
 \section{Two translates in the plane}
 
@@ -227,10 +289,15 @@ The true lifted heights lie in $(0,1)$, so the same tests hold in
 the plane. The retained first points have area at least
 $1/6-h/4-2\eta-4a>1/16$ for small $\varepsilon$.
 
-Take a compact subset $K$ of the retained set with area exactly
-$\lambda^{-2}$. Inner regularity gives a compact subset of larger
-area, and intersecting it with $\{x\le t\}$ varies the area
-continuously from zero to the full amount. Set
+Take interiors in the rectangle, fine bands and endpoint tests.
+This discards null boundaries, including preimages of straight lines
+under diffeomorphisms. The retained open set contains closed squares
+from a single sufficiently fine dyadic grid with total area above
+$1/32$: the grid interiors so exhausted cover it up to null lines.
+In each such square place a closed disk of radius one quarter the
+side. These disjoint congruent disks have total area above
+$\pi/512>\lambda^{-2}$. Shrink all their radii by the same factor
+to obtain a compact union $K$ of area exactly $\lambda^{-2}$. Set
 $P(z)=\lambda(z-(0,1/2))$, $X=P(K)$, $Y=X+\varepsilon e_2$.
 Use $u(t,w)=\lambda v(t,P^{-1}w)$. Both areas equal one, the
 action scales by $\lambda^2$, and the support and speed bounds are
@@ -326,8 +393,8 @@ exchange windows of working columns are disjoint in clock time.
 Each requires at least $b_i\ell/2$ in absolute common shear
 increments to flip a half-period, even if the increments are signed.
 At least $\ell^{-1}-2$ columns work, with $\ell\le1/8$.
-A sharp interval shear with smoothed edges and both plateaus has
-variation twice its shift. Consequently this mechanism pays
+An interval shear with smoothed edges and both plateaus has
+variation at least twice its shift magnitude. Consequently this mechanism pays
 $c\max_i b_i$ for the common shears and $ck$ for $k$ full turn
 levels. Since $\log(1/h)=\sum_i\log b_i\le k\log\max_i b_i$,
 it cannot give $o(T/\log T)$ by this change of ratios.
@@ -347,15 +414,13 @@ translation gives the required measure-preserving matching on
 every initial point of $X$, the two half-planes supply the all-pairs
 final separation, and $T=1$ throughout.
 
-Crippa and De Lellis prove the logarithmic lower bound for each
-fixed $p>1$ in the spatial $L^p$ norm \cite[\S6, Theorem~6.2]{cdl}.
-Cooperman's bound assumes the velocity is a shear at every time
-\cite[Theorem~1]{coop}. The turns here use two-dimensional velocity
-fields. Bru\'e, Colombo and Johansson obtain a large-time bound for a
-fixed time-periodic field, with a starting time depending on the
-field and datum \cite[Theorem~1.5, Remark~1.6 and (6.3)]{bcj}.
-Here the smooth field varies with $\varepsilon$ and the observation
-time is one.
+Crippa and De Lellis's logarithmic lower bound uses spatial $L^p$,
+$p>1$ \cite[\S6, Theorem~6.2]{cdl}. The square turns fall outside
+Cooperman's hypothesis of a shear at every time \cite[Theorem~1]{coop}.
+Bru\'e, Colombo and Johansson treat a fixed periodic field after a
+starting time depending on the field and datum
+\cite[Theorem~1.5, Remark~1.6 and (6.3)]{bcj}. Our field varies
+with $\varepsilon$ and acts for unit time.
 
 \begin{thebibliography}{6}
 \bibitem{bands} A. Bou-Rabee and W. Cooperman, \emph{Mixing a
