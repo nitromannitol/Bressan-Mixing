@@ -1,0 +1,164 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=.95in,vmargin=.85in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Velocity level curves inside material observation disks}}
+\newcommand{\dd}{\,d}
+\newcommand{\T}{\mathbb T^2}
+\begin{document}
+\begin{center}
+{\Large\bfseries Velocity level curves inside material observation disks}\\[3pt]
+24 November 2026
+\end{center}
+
+We test Carbon's use of the growth of groups of particles on the
+\emph{whole} observation disks of the original problem. The disk
+scale clock below is common to all of its particles. This permits
+counting the doublings at which an actual velocity level must
+separate the material disk across an exceptionally short curve.
+
+\paragraph{Disks supplied by every mixer.}
+Let $Y_t=X_{1-t}X_1^{-1}$, let $b$ denote its velocity, and set
+$g=|D b|$ and $A=\iint g$. For each center $x$ use normalized
+area on the terminal $B_\epsilon(x)$, transported by $Y_t$ to
+a probability $\mu_{x,t}$ on $\Omega_{x,t}=Y_t(B_\epsilon(x))$.
+Its density there lies between $c_\lambda/\epsilon^2$ and
+$C_\lambda/\epsilon^2$. The integral of these probabilities over
+all centers is at most $\lambda^{-2}$ times area by Fubini.
+Write
+\[
+ D_x(t)=\iint d(u,v)\dd\mu_{x,t}(u)\dd\mu_{x,t}(v),\qquad
+ e_x(t)=\int g(t,u)\dd\mu_{x,t}(u).
+\]
+At time zero $D_x\le2\epsilon$. The terminal image under $X_1$
+of the deep-blue strip $1/8<y_2<3/8$ has area at least
+$\lambda/4$. Its average fraction in $B_\epsilon(x)$, over
+centers, is therefore at least $\lambda/4$. On a center set
+$S$ of measure at least $\lambda/8$ the disk has deep-blue
+fraction at least $\lambda/8$. All these disks have white
+fraction at least $\kappa$. At the end of reversal the two
+groups have distance at least $1/8$, hence $D_x(1)\ge
+\kappa\lambda/64$ on $S$. For $x\in S$ use dyadic radii
+$r\ge2\epsilon$ up to $2r\le\kappa\lambda/64$. Each chosen
+window runs from the last hit of $r$ before the first hit of $2r$
+to that first hit. The $N=\log_2(1/\epsilon)+O_{\lambda,\kappa}(1)$
+windows are disjoint in their interiors and $r\le D_x\le2r$
+throughout each. Endpoints and volumes are measurable by continuity.
+
+\paragraph{A velocity level at a time of growth.}
+At a fixed disk and time, for component $i=1,2$ and regular
+value $s$ write $m_{i,s}$ for the smaller of the two areas into
+which $\{b_i>s\}$ and $\{b_i<s\}$ divide $\Omega_{x,t}$.
+Write $l_{i,s}=\mathcal H^1(\Omega_{x,t}\cap\{b_i=s\})$.
+For a threshold $K\ge1$ call the disk and time exceptional if
+for some component a positive-measure set of regular levels with
+$m_{i,s}>0$ satisfies
+\[
+                l_{i,s}<\frac{m_{i,s}}{K D_x(t)}.               \tag{1}
+\]
+The quantities and the condition are measurable, for example
+by the spatial coarea formula in moving open disks. At almost
+every other time one has
+\[
+            (D'_x(t))_+/D_x(t)\le C_\lambda K e_x(t).           \tag{2}
+\]
+Indeed differentiating torus distance along two smooth paths
+gives an upper derivative bounded by their relative speed,
+including at the cut locus in the almost-everywhere inequality.
+The mean distance is Lipschitz in time for a fixed smooth flow.
+For each component its mean absolute velocity difference under
+two independent samples is twice the integral in $s$ of
+$\mu_{x,t}(b_i>s)\mu_{x,t}(b_i\le s)$. This is the layer-cake
+identity for the difference of two real numbers. Sard's theorem
+permits discarding critical values. The product is bounded by
+$C_\lambda m_{i,s}/\epsilon^2$. In the absence of (1),
+$m_{i,s}\le KD_x l_{i,s}$ almost everywhere. Integrating the
+lengths over levels gives $\int_{\Omega_{x,t}}|\nabla b_i|$
+by coarea. The lower density bound gives (2).
+
+\paragraph{Counting actual disk doublings.}
+Give disk stages measure $\dd x$ on $S$ times counting measure
+in $r$. At all but $C_\lambda K A$ stages, at least
+$(\log 2)/2$ of the positive logarithmic growth in their window
+takes place at times satisfying (1). In fact the whole positive
+growth is at least $\log 2$. Integrate (2) on the disjoint
+windows and over centers, using $\int_S e_x(t)\dd x\le
+\lambda^{-2}\int_\T g(t,z)\dd z$. Markov's inequality bounds
+the stages with positive growth at ordinary times exceeding
+$(\log 2)/2$. Moreover the number of stages having
+$\int_{\rm window} e_x(t)\dd t>\delta$ is at most
+$C_\lambda A/\delta$. In particular if $h=N/A\to\infty$,
+taking $K=\sqrt h$ and $\delta=1/\sqrt h$ makes the union of
+both exceptions an $O_{\lambda,\kappa}(1/\sqrt h)$ fraction.
+The material disk's entire gradient integral is at most
+$C_\lambda\epsilon^2/\sqrt h$ in each of these windows, although
+its mean pair distance doubles.
+
+\paragraph{Length and deformation in the initial material disk.}
+Pull the regular cut of (1) back under $Y_t$ to the original
+observation disk. If $m=m_{i,s}>0$, each side there has area
+at least $c_\lambda m$ by compression. Relative isoperimetry
+in a Euclidean disk bounds the initial interior length $l_0$
+of the pulled-back cut below by $c_\lambda\sqrt m$. For regular
+levels the interior part of the level set is the relative
+boundary, so no arc from the circle enclosing the observation
+disk is charged. The length formula for this cut gives
+\[
+          \frac1{l_0}\int_{\Gamma_0}|D Y_t(z)\tau(z)|\dd\mathcal H^1(z)
+               =l_{i,s}/l_0
+               \le C_\lambda\frac{\sqrt m}{K r}
+\]
+where $\tau$ is the material unit tangent. At least half the
+initial length has tangential contraction bounded by twice this
+right side. On that portion the all-time Jacobian bound implies
+$\|DY_t(z)\|_{\rm op}\ge c_\lambda K r/\sqrt m$, because the
+determinant is at most the product of the lengths of the two
+images of an orthonormal frame containing $\tau$. Thus during
+most compulsory disk doublings a set of actual velocity levels,
+inside disks that started round, has material curves with this
+much distortion. Their length lower bound involves the area of
+the smaller side, which can be arbitrarily small. The argument
+neither forces balanced cuts nor turns a lower bound on material
+curve length into an area lower bound on strain. The
+\href{mixing-by-translations-on-most-particle-paths.pdf}{smooth
+grid mixer} demonstrates the importance of the latter distinction.
+
+\paragraph{Which gradients supply the excessive growth.}
+The same calculation locates the derivative of the velocity on
+material labels. Put $U_i(z)=b_i(t,Y_tz)$ and $D=D_x(t)>0$.
+At almost every time one has the more quantitative bound
+\[
+ \frac{(D'_x)_+}{D}\le C_\lambda K e_x(t)
+ +\frac{C_\lambda}{\epsilon D}\sum_{i=1}^2
+    \int_{B_\epsilon(x)}
+      {\bf1}_{\{\|DY_t(z)\|_{\rm op}\ge c_\lambda K D/\epsilon\}}
+                            |\nabla U_i(z)|\dd z .               \tag{3}
+\]
+Indeed bound $m$ by $KD l_{i,s}$ on ordinary levels as in (2).
+On a level satisfying (1), at least $c_\lambda\sqrt m$ initial
+length already has distortion $\ge c_\lambda K D/\sqrt m$ by
+the preceding argument using $D$ in place of $r$. Since
+$\sqrt m\le C_\lambda\epsilon$, bound $m$ by $C_\lambda\epsilon$
+times this length, enlarge the retained set to the one in (3),
+and integrate in $s$ using coarea for $U_i$ on the initial disk.
+The gradient in (3) is the material derivative
+$(DY_t)^{\mathsf T}(\nabla b_i)(t,Y_t z)$. Independently,
+Poincar\'e on the initial round disk gives the second term
+without its indicator as an upper bound for the entire left
+side. On the excluded labels the chain rule bounds it by the
+first term of (3).
+
+For $\epsilon$ small consider only the windows with
+$r\ge\sqrt\epsilon$. They still number
+$N/2+O_{\lambda,\kappa}(1)$ per center in $S$. In a sequence with
+$h=N/A\to\infty$ take $K=\sqrt h$. Integrating (3) on these
+windows, its first term contributes at most $C_\lambda K A=o(N)$.
+Thus order $N$ of the integrated logarithmic growth requires the
+second term, exclusively on labels that already have differential
+stretch at least $c_\lambda\sqrt{h/\epsilon}$ when a spatial
+velocity gradient acts there. This is a statement about the
+gradient multiplied by the current deformation, with the displayed
+normalization. It does not lower-bound the unweighted action on
+that set of labels.
+\end{document}

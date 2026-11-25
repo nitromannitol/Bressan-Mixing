@@ -155,10 +155,77 @@ every-disk mixing and proves
 \[
                    A\ge \log(1/\epsilon)-C.
 \]
-The proof uses the affine action on all grid indices at each
+This gives the direct constant-one logarithmic estimate in these
+coordinates. The earlier
+\href{band-shifts-on-the-pixel-torus.pdf}{band-shift counting argument}
+and \href{shear-directions.pdf}{continuous shear estimate}
+also give lower bounds up to a numerical factor for broader shear
+classes. The matrix proof uses the affine action on all grid indices at each
 stroke. Arbitrary smooth flows and even arbitrary row-dependent
 grid translations have no such common matrix. The examples
 establish that a proof for them must accommodate severe
 finite-distance rearrangement of the colors when essentially
 every individual particle preserves its infinitesimal lengths.
+
+\paragraph{Material observations in an arbitrary candidate counterexample.}
+There is a converse test on the full conjecture, including bounded
+compression. Let $\nu$ be the terminal deep-blue and white neighbor
+law, run the original flow backwards as $Y_t$, and put
+$N=\log_2(1/\epsilon)+O(1)$ and $h=N/A$. Write a terminal pair as
+$(x,x+v)$ with $|v|\le\epsilon$ and $v$ the short lift. Its measure
+is dominated by $\dd x\dd v/(\pi\epsilon^2)$ on this domain, and
+$\nu$ has mass bounded below in terms of $\lambda,\kappa$.
+For each $v$ choose any probability law for offsets $z$ on the
+torus, independently of $x$ at fixed $v$. A material probe
+follows $Y_t(x+z)$. Examples include either endpoint, a point of
+the initial chord sampled uniformly, or a random neighbor in
+the entire terminal disk of either endpoint. Mixtures of all four
+are allowed. For each $t$, the measure of these probes, averaged
+over $\nu$, has density at most $\lambda^{-2}$: at fixed $v,z$,
+translation preserves the dominating initial area, and the reversed
+flow has inverse Jacobian bounded by $\lambda^{-2}$.
+
+For the fine pair's first separation times $t_j$, consider
+$D_{j,p}=[t_{j-p},t_j]$, $j>p$. Let $S_{j,p}$ be the expected
+$\int_{D_{j,p}}g(t,Y_t(x+z))\dd t$ in the offset law for this pair,
+with $g$ the reversed velocity gradient magnitude. Then
+\[
+       \int\sum_{j>p} S_{j,p}\dd\nu\le C_\lambda p A.
+\]
+Indeed at fixed observed pair and time the interiors of its windows
+overlap at most $p$ times. Perform that count before transporting
+the probe marginal. No space-time independence of the stopping
+times and velocities is used.
+
+In particular take $h\to\infty$, $p=\lfloor h^{1/3}\rfloor$, and
+use the \href{doublings-observed-from-a-moving-particle.pdf}
+{full residence estimate} with $m=1$, $L=p$, $K=h^{1/3}$ and
+$\delta=h^{-1/3}$. Except for an $O_{\lambda,\kappa}(h^{-1/3})$
+fraction of all genuine entries, the following hold together:
+the last $p$ doublings are covered by the coarse observations
+of total interaction weight $>K$ and coarse budget $\le\delta$,
+and $S_{j,p}\le h^{-1/3}$. For the exception bound use Markov's
+inequality, the residence estimate, and $\#_\nu\{j\le p\}=
+p\nu(\T\times\T)$; the last ratio $p/N$ is $O_{\lambda,\kappa}
+(h^{-1/3})$ since actual fine mixers have action bounded below
+by a positive constant. For this last fact subtract the spatial
+mean translation and apply Poincar\'e and compression to bound
+mean travel by $C_\lambda A$. The final image of the original
+deep-blue band has positive area, and the mixed disks there
+supply original blue-white pairs of terminal separation
+$\le\epsilon$ and initial separation $\ge1/8$. One endpoint in
+each such pair has relative travel bounded below; their bounded
+marginals give $A\ge c_{\lambda,\kappa}$.
+
+Use one mixture giving both endpoints positive atomic mass and
+the whole terminal disk positive sampling mass. At each of those
+entries both fine particles see $O(h^{-1/3})$ total gradient, and
+all but an $O(h^{-1/6})$ fraction of the material disk see at
+most $h^{-1/6}$ up to a fixed mixture constant. For every such
+probe, throughout the last $p$ doublings the derivative relative
+to the beginning of the interval differs from the identity by
+at most $\exp(C h^{-1/6})-1$, by the matrix ODE. This is an
+estimate on individual deformation for most of the original
+material disk. The full mixer above shows why controlling the
+remaining transition regions is essential.
 \end{document}
