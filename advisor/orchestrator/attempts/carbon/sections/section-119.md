@@ -18,3 +18,7 @@
 
 **Proof.**
 Proved from first principles in `Phase 58-MC Theorems 58.1–58.3` together with $\int_{a_k}^{b_k} \tau_k \cdot D_y u(\sigma, y)\tau_k\,ds = \int_0^{|b_k - a_k|} \frac{d}{ds}(\tau_k \cdot u(\sigma, a_k + s\tau_k))\,ds = \tau_k \cdot (u(\sigma, b_k) - u(\sigma, a_k))$. $\square$
+
+
+---
+

@@ -2,6 +2,9 @@
 
 Newest first. Each link goes to the exact entry in the orchestrator’s log, including earlier conclusions that were subsequently corrected.
 
+- [November 25, 2026 — Lean proves the counterexample](../progress.md?plain=1#L1744)
+- [November 25, 2026 — smooth rotations preserve area at every time](../progress.md?plain=1#L1738)
+- [November 25, 2026 — exact parallel bands and rounded-square trajectories in Lean](../progress.md?plain=1#L1732)
 - [25 November 2026 at 20:18 UTC](../progress.md?plain=1#L1728)
 - [25 November 2026 at 20:15 UTC](../progress.md?plain=1#L1724)
 - [25 November 2026 at 20:00 UTC](../progress.md?plain=1#L1720)
