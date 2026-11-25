@@ -1,0 +1,115 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=.94in,vmargin=.82in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Counting complete crossings in moving disks}}
+\newcommand{\dd}{\,d}
+\newcommand{\T}{\mathbb T^2}
+\begin{document}
+\begin{center}
+{\Large\bfseries Counting complete crossings in moving disks}\\[3pt]
+24 November 2026
+\end{center}
+
+Carbon's rescaling argument requires a comparison between counts
+in smaller blocks and the gradient action charged to those blocks.
+At any one prescribed polynomial spatial scale, one can make this
+comparison with multiplicative loss tending to zero for a
+hypothetical counterexample. The observation time must be cut
+finely enough in relation to the chosen radius.
+
+\paragraph{A finite partition estimate.}
+Use the bounded-compression setting, true doubling count $N$,
+pair mass $m\le1$, and action $A$ of the
+\href{completed-doublings-under-many-time-cuts.pdf}{time-cut theorem}.
+Write $B$ for a bound on both transported marginals and the
+two-time compression factors, enlarged by an absolute constant.
+Divide time into $n$ equal-action intervals $I_i$, each of action
+$a=A/n$. In a translating frame assume $b$ has zero spatial mean
+at every time. For each $I_i$, each initial center $z$ and a
+specified $0<L<1/16$, let $C_{i,z}$ follow the mean velocity in
+$B(C_{i,z},L)$ starting at $z$ at the bin's left edge. Set
+\[
+ E_{i,z}=\int_{I_i}\int_{B(C_{i,z}(t),L)} |Db|\dd x\dd t,
+ \qquad d\pi_L(z)=\frac{\dd z}{\pi L^2}.
+\]
+Fix $0<\delta<1/64$. Assume $C_B a/L^2\le\delta$ with a
+sufficiently large fixed $C_B$. Define $N_{i,z}$ by counting
+only original successful extended windows lying entirely in
+$I_i$ whose two endpoints stay within $(1-\delta)L$ of the
+moving center throughout their window and whose shell radius
+is at most $2\delta L$. Count each with its original pair mass.
+Their initial gap at the bin's left edge is below half that
+radius. For $T\ge T_0(B)$ and $p>0$ one has
+\begin{align}
+ \sum_i\int E_{i,z}\dd\pi_L(z)&\le(1+\delta)^2 A,          \tag{1}\\
+ \sum_i\int N_{i,z}\dd\pi_L(z)&\ge(1-5\delta)^2
+ \left[N-m-C_{B,p}\{(1+T)A+(n+A)T^{-p}\}
+          - C_B\frac{A^2}{n\delta^2 L^2}\right].           \tag{2}
+\end{align}
+The squared factors are geometric area ratios. For a fixed
+interior fraction $\theta<1$ in the definition of $N_{i,z}$,
+the corresponding lower factor tends to $\theta^2$ as
+$\delta\downarrow0$.
+
+\paragraph{Center drift and long particle paths.}
+The torus Sobolev--Poincar\'e inequality gives
+$\|b_t\|_2\le C\int |Db_t|$. Thus for all centers
+$\sup_{I_i}|C_{i,z}-z|\le C a/L\le\delta L$ by Cauchy--Schwarz
+on the moving disk. For each physical point $w$, the set of
+initial centers whose disk contains it at a specified time
+lies in $B(w,(1+\delta)L)$. Integrating gives (1).
+
+By the time-cut theorem all but the first two error terms in (2)
+are already complete windows in single bins, with their bin
+initial-gap condition. For such a window let $H$ be the sum of
+the lengths of the two trajectories on the extended window in
+the translating frame. The physical separation changes by
+$3r/4$, also with an additive regularizer, so $r\le4H/3$.
+For a fixed pair and bin let $S$ be the sum of its two full
+path lengths on the bin. The extended windows have multiplicity
+at most two, hence the number with $H>\delta L$ is bounded by
+$2 S\mathbf1_{S>\delta L}/(\delta L)\le 2S^2/(\delta L)^2$.
+Minkowski's inequality on pair labels and the two marginal
+bounds give $\|S\|_{L^2(\mu)}\le C_B\int_{I_i}\|b_t\|_2\dd t
+\le C_B a$. Summing over bins gives the final error in (2).
+
+For each remaining window choose the first endpoint at its
+start as anchor $x$. Both trajectories throughout the window
+lie within $2\delta L$ of $x$: the initial physical gap is at
+most $r/4$, and $H\le\delta L$. In particular its radius is
+below $2\delta L$. Every bin-initial center
+$z\in B(x,(1-5\delta)L)$ captures the window, including the
+margin and the drift just estimated. Integrating over centers
+proves (2). The bins and their center families may be
+constructed without knowing which crossings will succeed.
+
+\paragraph{Consequence at a prescribed scale.}
+An original sublogarithmic mixer sequence would yield, by
+\href{localizing-a-single-translation-at-unit-action.pdf}{localization},
+examples with $A\le1$, fixed compression bounds, and $N\to\infty$.
+Fix any $q,u,v>0$, take $L\asymp N^{-q}$, $\delta=N^{-u}$,
+and choose $n=\lceil N^h\rceil$ with $h>2q+2u+v+1$.
+Use $T=\sqrt N$ and $p>2h$ in (2). Then (1)--(2) give
+\[
+ \sum_i\int N_{i,z}\dd\pi_L(z)\ge(1-o(1))N,\quad
+ \sum_i\int E_{i,z}\dd\pi_L(z)\le(1+o(1))A,\quad
+ \sup_{i,z} E_{i,z}/L^2\le N^{-v}
+\]
+for large $N$. There is a disk with positive local action and
+$N_{i,z}/E_{i,z}\ge(1-o(1)) N/A$, decreasing the factor by an
+arbitrarily small amount if a supremum is not attained.
+Zero local action gives zero count since the smooth velocity is
+spatially constant on that disk at every interior time.
+Rescaling both area and action by $L^{-2}$ preserves the ratio;
+rescale the regularizer by $L^{-1}$ and use the transported
+dyadic grid. The comparison uses genuine confined windows.
+Their earlier paths before a window starts need not be confined,
+and the absolute count in the selected normalized disk may tend
+to zero. The result is for each chosen radius separately.
+To recover the original conjecture it remains to control the
+efficiency of these localized histories, or to charge their
+contributions across radii without repeated use of the same
+action.
+\end{document}
