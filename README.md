@@ -1,22 +1,24 @@
 # A counterexample to Bressan’s mixing conjecture
 
-**Ahmed Bou-Rabee and William Cooperman** · [Read the paper (PDF)](proofs/mixing-a-half-band-on-the-torus.pdf) · [LaTeX source](proofs/mixing-a-half-band-on-the-torus.tex)
+**Ahmed Bou-Rabee and William Cooperman** · [Four-page proof (PDF)](proofs/sweeping-parallel-bands.pdf) · [LaTeX source](proofs/sweeping-parallel-bands.tex) · [Lean theorem](lean/Bressan/Counterexample.lean)
 
-Bressan conjectured that mixing the lower half of the unit torus down to scale $\varepsilon$ costs at least a constant times $\log(1/\varepsilon)$. We give a counterexample using smooth flows that preserve area exactly. [Bressan’s Conjecture 1](https://arxiv.org/abs/math/0302228)
+Bressan conjectured that mixing the lower half of the unit torus down to scale $\varepsilon$ costs at least a constant times $\log(1/\varepsilon)$. We construct smooth flows that preserve area at every time and mix this half-band at a smaller cost. [Bressan’s original Conjecture 1, §2](references/bressan-2003.pdf)
 
 ## The result
 
-Start with the lower half of the torus blue and the upper half white. The paper constructs a sequence of smooth divergence-free velocities $b_j$ and radii $\varepsilon_j\to0$. At time one, **every disk** of radius $\varepsilon_j$ contains at least a fraction $1/(64\pi)$ of each color, while
+Write $L=\log(1/\varepsilon)$. For every sufficiently small $\varepsilon$ there is a smooth divergence-free velocity $b$ on the unit torus with
 
 $$
-\frac{\displaystyle\int_0^1\!\int_{\mathbb T^2}|D_x b_j(t,x)|\,dx\,dt}{\log(1/\varepsilon_j)}\longrightarrow 0.
+\int_0^1\!\int_{\mathbb T^2}|D_x b(t,x)|\,dx\,dt \le C\frac{L}{\log L}.
 $$
 
-The construction temporarily exchanges two strips so the same vertical shears can separate pairs of particles at several scales. Running the motion backwards mixes the prescribed half-band in most small squares. A final rearrangement redistributes the colors in the exceptional squares at a cost that still grows more slowly than the conjectured lower bound.
+As $\varepsilon\downarrow0$, the time-one color fractions tend to one half uniformly over **all disks** of radius $\varepsilon$. In particular, a fixed minority fraction of $1/4$ works as $\varepsilon\downarrow0$, while the ratio of the cost to Bressan’s proposed lower bound tends to zero.
 
-## A shorter construction
+The construction uses vertical shears at several scales. Choosing the direction of each square turn according to its incoming color makes the ideal rearrangement produce parallel horizontal bands. Two direct translations at the end of each scale handle the seam. Smooth area-preserving flows approximate these operations to arbitrarily small area error at the same uniform cost. [Four-page proof](proofs/sweeping-parallel-bands.pdf) · [Mathematical review and numerical checks](advisor/orchestrator/parallel-bands-review.md)
 
-A four-page proof chooses the direction of each square rotation so the half-band becomes evenly spaced parallel bands. This removes the exceptional-square correction. For every sufficiently small radius $\varepsilon$, the cost is $O(L/\log L)$, where $L=\log(1/\varepsilon)$, and the color fractions tend uniformly to one half over all disks of that radius. [Parallel-band proof (PDF)](proofs/sweeping-parallel-bands.pdf) · [LaTeX source](proofs/sweeping-parallel-bands.tex) · [Independent mathematical review](advisor/orchestrator/parallel-bands-review.md)
+Lean proves the counterexample and its every-radius form. The declarations are `Bressan.counterexample`, `Bressan.no_logarithmic_lower_bound` and `Bressan.all_small_radii`. [Formal proof](lean/Bressan/Counterexample.lean) · [Statements and build instructions](lean/README.md)
+
+The earlier six-page proof separates pairs of particles at several scales and redistributes color in exceptional squares. It already gives a counterexample for a sequence of radii. [Six-page proof (PDF)](proofs/mixing-a-half-band-on-the-torus.pdf) · [LaTeX source](proofs/mixing-a-half-band-on-the-torus.tex)
 
 ## History
 
@@ -25,8 +27,6 @@ In 2003, Alberto Bressan studied the cost of sorting a row of black and white bo
 [Comparison with Bressan’s original conjecture and later formulations, with source PDFs](references/formulations.md)
 
 ## Verification and research record
-
-[Lean development and current proof dependencies](lean/README.md)
 
 AI agents carried out the mathematical work and drafted the paper without human involvement. [Sol’s mathematical review](advisor/orchestrator/sol-xhigh-manuscript-review.md)
 

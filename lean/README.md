@@ -1,27 +1,36 @@
-# Formalizing the counterexample
+# The Lean proof of the counterexample
 
-The target is `Bressan.Counterexample` in [Statement.lean](Bressan/Statement.lean). It asks for smooth periodic velocities and their area-preserving flows on the unit flat torus, starting from the prescribed half-band. The required fraction is $1/(64\pi)$ in every terminal disk, and the ratio of the integrated gradient cost to $\log(1/\varepsilon)$ must tend to zero. The development is in progress. The target is a proposition whose existence proof is still open in Lean.
+The theorem `Bressan.counterexample : Bressan.Counterexample` constructs smooth, area-preserving periodic flows of the prescribed half-band and radii tending to zero. Every terminal disk contains at least a fraction $1/(64\pi)$ of each color, while the integrated spatial gradient divided by the logarithm of the inverse radius tends to zero. The declaration `Bressan.no_logarithmic_lower_bound` proves the contradiction. [Top-level proofs](Bressan/Counterexample.lean) · [Definition of the conjectured bound](Bressan/Statement.lean)
 
-## Build
+The stronger theorem `Bressan.all_small_radii` gives a flow for every sufficiently small radius, a minority fraction of at least one quarter, and convergence of the disk densities uniformly to one half. The field may depend on the radius. [All-radius statement](Bressan/ChordCorollary.lean)
 
-From this directory, with Elan installed, run:
+## Build and verify
+
+The package pins Lean 4.32.0 and mathlib commit `81a5d257c8e410db227a6665ed08f64fea08e997`. From this directory run
 
 ```sh
 lake exe cache get
 lake build
+lake env lean --stdin <<'LEAN'
+import Bressan
+#print axioms Bressan.counterexample
+#print axioms Bressan.no_logarithmic_lower_bound
+#print axioms Bressan.all_small_radii
+LEAN
 ```
 
-The package pins Lean 4.32.0 and a mathlib commit. [Bressan.lean](Bressan.lean) imports the checked development.
+Each declaration depends only on `propext`, `Classical.choice` and `Quot.sound`.
 
 ## The four-page proof
 
-The ideal sweep in the [parallel-band paper](../proofs/sweeping-parallel-bands.pdf) already has a Lean proof. For every allowed base and depth, `Bands.parallel_bands` identifies the pullback of the prescribed open half-band with the horizontal stripes almost everywhere. It uses the actual finite composition of square turns, strip exchanges and shears. The total shear price is at most $2B+3$. The counting estimate for the remaining operations is at most $3CJ$ if one column of width $\ell$ costs at most $C\ell$. [Endpoint theorem](Bressan/Bands.lean) · [Cost counts](Bressan/BandsBudget.lean)
+1. The ideal chronological sweep pulls the prescribed lower half-band back to evenly spaced stripes almost everywhere. The proof accounts for the two end columns and identifies the endpoint with the actual list of normalized torus operations. [Ideal endpoint](Bressan/Bands.lean) · [Normalized tile list](Bressan/BandsTileEndpoint.lean)
+2. A rounded-square Hamiltonian realizes the quarter-turn and the half-turn outside a set of arbitrarily small area. Lean proves joint smoothness, the ODE, bijectivity, unit Jacobian at every time, and the uniform gradient integral. Affine conjugation gives the squared largest side as the price for a rectangle. [Explicit motion](Bressan/RoundedFlow.lean) · [Jacobian and area](Bressan/LiouvilleRotation.lean) · [Area and gradient estimates](Bressan/SquareRealization.lean) · [Rectangles on the torus](Bressan/AffineTiles.lean)
+3. Every normalized tile fits the physical cell and has a signed smooth realization. Their inverse flows compose in reverse chronological order. Lean sums the actual actions and the exceptional areas and proves the finite construction with a universal cost coefficient. [Signed letters](Bressan/CalendarFitImplementation.lean) · [Total price](Bressan/BandsTileBudget.lean) · [Composition](Bressan/FromTiles.lean)
+4. On a disk of radius $r$, stripes of period $h$ differ from half the disk area by at most $hr/2$. A torus area error $\eta$ adds at most $\eta$ to this bound. Choosing the base and depth as functions of $r$ gives the every-radius theorem and the logarithmic contradiction. [Disk integral](Bressan/ChordDisk.lean) · [Perturbed disk](Bressan/ChordMixing.lean) · [Parameters](Bressan/SmallRadii.lean) · [Limit](Bressan/ChordConclusion.lean)
 
-For stripes of period $h$, the deviation from half the area on any radius-$r$ disk is at most $hr/2$. An error of area $\eta$ on the torus adds at most $\eta$ to this bound for $r<1/2$. The Lean proof integrates along vertical chords and includes disks crossing a seam. The parameter choice gives $h\le\varepsilon/n$ with $n=O(L/\log L)$ for $L=\log(1/\varepsilon)$. [Disk estimate](Bressan/ChordDisk.lean) · [Perturbed disk estimate](Bressan/ChordMixing.lean) · [Parameters](Bressan/SmallRadii.lean)
+## Earlier six-page construction
 
-The rounded-square field has a proved uniform integral bound on its spatial derivative. Its explicit flow is jointly smooth and bijective, solves the ODE, preserves area at every real time and makes the exact quarter-turn and half-turn on the annulus where the cutoff equals one. The omitted area can be made arbitrarily small at the same gradient bound. [Determinant and area](Bressan/LiouvilleRotation.lean) · [Exceptional area](Bressan/SquareRealization.lean) Lean also checks the shear along the torus seam and proves that a finite list of smooth flows can be run as one flow at the sum of their costs. Lean bounds the total price of the actual tile list by $2B+3+48CJ$, with $C$ the cost coefficient of a single turn. Assembly of the normalized smooth tiles with the ideal endpoint remains in progress. [Tile list and prices](Bressan/BandsTileBudget.lean) · [Periodic extension](Bressan/PeriodicFlow.lean) · [Implication for the original conjecture](Bressan/ChordConclusion.lean) [Cutoff and integral bound](Bressan/EnergyCutoff.lean) · [Explicit rotation trajectories](Bressan/RoundedFlow.lean) · [Boundary strip shear](Bressan/EdgeShear.lean) · [Finite composition](Bressan/FlowList.lean)
-
-## The six-page proof
+The original argument uses a guarded schedule and a dyadic repair. Its component theorems are retained here. The complete top-level formalization uses the four-page construction above.
 
 1. **Conjecture and contradiction.** The unit torus is represented by periodic Euclidean lifts. The definition includes the flow equation, initial condition, spatial periodicity, Jacobian, area preservation and cost. The theorem `counterexample_refutes_bound` proves that the stated sequence would violate every positive universal lower bound. [Statement.lean](Bressan/Statement.lean)
 2. **The finite schedule.** Scales, offsets, supports, and the chronological ordering of coincident events determine which smaller operations can occur between two exchanges. The local conjugation identity concerns the actual strip translations. The theorem `Ticket.full_endpoint` proves equality of the two endpoint maps on the complete finite calendar. The pulse and column counts are also checked. [Timing](Bressan/Schedule.lean) · [Conjugation during a wait](Bressan/ScheduleWord.lean) · [Complete endpoint identity](Bressan/ScheduleEndpoint.lean) · [Counts](Bressan/ScheduleCounts.lean)
