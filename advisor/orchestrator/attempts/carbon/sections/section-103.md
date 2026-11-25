@@ -15,3 +15,7 @@
 
 **Proof.**
 Verified by direct calculation in `Phase 50 Theorems 50.1, 50.3` and Fourier/Whitney evaluation at $k_1 = 2\pi 2^q$. $\square$
+
+
+---
+
