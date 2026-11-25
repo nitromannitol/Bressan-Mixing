@@ -1,0 +1,115 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=.95in,vmargin=.82in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Transport through moving material cross-sections}}
+\newcommand{\dd}{\,d}
+\begin{document}
+\begin{center}
+{\Large\bfseries Transport through moving material cross-sections}\\[3pt]
+25 November 2026
+\end{center}
+
+In the \href{one-shear-across-many-active-separation-scales.pdf}
+{multi-radius contour example}, much of each cell passes through
+a narrow connecting passage during preparation. Here is an estimate
+for the passage of material through changing cross-sections. It
+allows the enclosing cells to move and deform, their areas to vary
+with bounded compression, and the relevant section heights to move
+with the fluid. When the cross-sections are intervals, the charges
+from disjoint material cells add directly, even at different scales.
+
+\paragraph{Identity for a material cell.}
+Work in the plane, or in an embedded planar chart of the flat torus.
+Fix orthonormal coordinates $(x,y)$, a smooth velocity $b$ and its
+flow $Y_t$ from the identity. Follow initial area on a measurable
+bounded cell $C$ of area $v$. Its density $\rho(t,z)$ satisfies
+$0\le\rho\le B$ if $\det DY_t\ge1/B$. We work in a chart containing
+the cell throughout the relevant time interval, or in a bounded lift
+with no multiplicity when charging areas on the torus.
+Let $M(t,y)$ be the initial area of labels currently below height $y$.
+Use
+\[
+ H(t,y)=\int_{\mathbb R}\rho(t,x,y)\dd x,\qquad
+ F(t,y)=\int_{\mathbb R}\rho(t,x,y)b_y(t,x,y)\dd x,
+ \qquad M(t,y)=\int_{-\infty}^y H(t,u)\dd u .
+\]
+Here $b_y$ denotes the vertical component, not a derivative.
+For an initial label $z\in C$ its vertical rank
+$p_z(t)=M(t,(Y_tz)_y)$ is measured in units of initial area.
+For almost every label and time, at its current height $y$,
+\[
+ \dot p_z=H(t,y)\,[b_y(t,Y_tz)-F(t,y)/H(t,y)] .               \tag{1}
+\]
+The ratio can be set to zero at empty sections.
+Indeed the continuity equation gives $\partial_t M=-F$ and
+$\partial_y M=H$ in distributions. Both are bounded under the
+smooth bounded-geometry hypotheses, so $M$ has a Lipschitz
+representative. The chain rule holds along almost every label:
+the exceptional null set in time and height has zero transported
+label mass by the density formula and Fubini.
+
+\paragraph{Action bound.}
+Choose any measurable band in time and rank. At each of its occupied
+heights let $I(t,y)$ be the interval hull of the section carrying
+the density (essential endpoints suffice), and let $w(t,p)>0$
+satisfy $|I(t,y)|\le w(t,M(t,y))$ there. Then
+\[
+ \int_C\int_{\{t:\,(t,p_z(t))\ {\rm in\ band}\}}
+       \frac{|\dot p_z(t)|}{w(t,p_z(t))^2}\dd t\dd z
+ \ \le\ B^2\int_{\rm selected\ heights}
+             \int_{I(t,y)} |\partial_x b_y(t,x,y)|\dd x\dd y\dd t .
+                                                                    \tag{2}
+\]
+At each height the $\rho$-weighted mean $F/H$ lies within the range
+of $b_y$ on the interval hull. Its oscillation there is bounded
+by the integral of $|\partial_x b_y|$. Integrating (1) over the
+section therefore gives an upper bound of $H^2$ times this integral.
+Use $H\le B |I|$ to prove (2). The estimate also applies to
+projections in any fixed direction by rotating coordinates.
+
+If the sections of a cell are intervals up to null sets, the hull
+charges lie inside that material cell. Consequently (2) sums over
+pairwise disjoint material cells and time-rank bands disjoint within
+each cell, with the same $B^2$ times the total action on the right.
+Different cells can use different projection directions. For sections
+with holes the same proof charges the interval hulls with their true
+multiplicity.
+
+\paragraph{Material transported across a passage.}
+Suppose throughout a time interval the width on rank band
+$[p_-,p_+]$ is at most $w(p)$, and initial area $a$ of labels goes
+from rank at least $p_+$ to rank at most $p_-$, or conversely.
+Then
+\[
+ \int_{\rm charged\ sections}|Db|\dd z\dd t
+      \ \ge\ \frac{a}{B^2}\int_{p_-}^{p_+}\frac{\dd p}{w(p)^2}.
+                                                                    \tag{3}
+\]
+This follows from (2) since each such continuous, absolutely
+continuous rank path traverses the entire band. One may first truncate
+$w^{-2}$ and integrate its primitive along the rank path, and then
+pass to the monotone limit. For a uniform width $w$ and band mass
+$\Delta p$, the lower bound is $a\Delta p/(B^2w^2)$. A passage
+of width $w$, length $L$, and density bounded above and below by
+constants has band mass comparable to $wL$ if its sections have
+width comparable to $w$ throughout that length. The charge is
+then comparable from below to $aL/w$. Neither translation of the
+cell nor vertical motion of its rank levels changes (1).
+
+For example, for disjoint material cells with the interval-section
+property suppose that in each of $k_i$ time intervals with disjoint
+interiors, area at least $\theta v_i$ of cell $i$ crosses a band
+of mass $\Delta p_{ij}$ through width at most $w_{ij}$, and
+$\Delta p_{ij}\ge w_{ij}^2$. Then the total action is at least
+$\theta B^{-2}\sum_i k_i v_i$. This supplies the area-times-scale-count
+charge sought in Carbon's disk argument for actual repeated transfers
+of material rank. Mere terminal separation does not imply the
+rank-crossing hypothesis. For example a local area-preserving affine
+stretch $(x,y)\mapsto(e^{-t}x,e^t y)$ preserves the vertical ranks
+while increasing the vertical separation. In a general mixer the
+passage can widen, the sections can separate into components, or
+the two material groups can move with their order preserved.
+The estimates above leave the total cost of those possibilities open.
+\end{document}
