@@ -1,0 +1,147 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=.94in,vmargin=.80in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={How many disks can mix at unit action?}}
+\newcommand{\T}{\mathbb T^2}
+\newcommand{\dd}{\,d}
+\begin{document}
+\begin{center}
+{\Large\bfseries How many disks can mix at unit action?}\\[3pt]
+24 November 2026
+\end{center}
+
+Neon's checkpoints 25 and 26 propose to control the area of centers
+whose observation disks experience large finite-distance stretch.
+The logarithmic tail would imply the full conjecture by the
+\href{which-disks-witness-large-image-diameter.pdf}{nested-disk argument}.
+Here we test the attainable tail using the original colors and
+particles experiencing zero velocity gradient.
+
+\paragraph{Statement.}
+For arbitrarily large integers $n$ there are smooth incompressible
+flows $X_t$ of action at most one, radii $r_n$ with
+$\log(1/r_n)\asymp n$, and squares $Q_n$ of area $c/n$ with the
+following property. Every $B_{r_n}(x)$ centered in $Q_n$ has at least
+$1/8$ of its area from each of the original bands
+$\{|y_2-3/8|<1/32\}$ and $\{|y_2-5/8|<1/32\}$.
+The two retained populations can be chosen entirely among particles
+experiencing zero velocity gradient throughout the flow.
+In particular the original half-band is mixed on every such disk.
+
+Write $Y=X_1^{-1}$ and $G$ for the terminal labels whose particles
+experience zero gradient. For every $x\in Q_n$, any measurable
+subset of its disk retaining $15/16$ of the area has image under
+$Y$ of diameter at least $3/16$. Both witnesses can be chosen in $G$.
+Thus even the area of centers witnessing a macroscopic separation
+between deep opposite colors at a single radius can reach
+$c/\log(1/r_n)$ at unit action. This precludes any uniform
+$ o(1/\log \Lambda)$ improvement of the proposed weak
+stretch tail. It also precludes a uniform $W^{s,1}$ extension
+from $G$ for every $0<s<1$.
+
+\paragraph{Localized shear cycles.}
+Construct the reverse flow first, centered at $p=(1/2,1/2)$.
+Fix $R=\gamma n^{-1/2}$ and $L=R/(16n)$, where the small
+numerical $\gamma>0$ will fix the budget. Work in coordinates
+$u=x-p$ in an embedded square. The observation square is
+$Q_n=\{|u|_\infty<R/2\}$.
+We use the \href{mixing-by-translations-on-most-particle-paths.pdf}
+{affine grid operations} at period $L$. Divide a period into $m$
+equal intervals centered at $jL/m$, with $m$ even. A fractional
+core discards a fraction $\rho$ at each end. On row $j$'s core
+use horizontal displacement $H=L[j]_m/m$, where $[j]_m$ is the
+representative in $[-m/2,m/2)$. Interpolate smoothly and
+monotonically in each gap, flat at its ends. Then $|H|\le L/2$
+and $\int_0^L |H'|\le 2L$. In the coordinate patch take the ordinary
+primitive from zero. It is bounded by $CRL$ for $|u_2|<3R$;
+it need only be defined inside the patch. Multiply by a smooth
+cutoff equal to one on $|u|_\infty\le 2R$ and zero on
+$|u|_\infty\ge 3R$ and extend by zero. Use this stream function
+with the sign giving a horizontal velocity. Interchange coordinates
+and adjust the sign for a vertical stroke. The cutoff's first two derivatives are bounded
+by $C/R$ and $C/R^2$. Inside the smaller square the displacement
+is exactly the prescribed shear. The integrated Hessian terms
+on the support are at most $CR^2$ from $H'$ (sum full and boundary
+periods), $CRL$ from $H$, and $CRL$ from the primitive.
+A nonnegative smooth temporal profile of integral one and compact
+support in the stroke interval leaves these bounds unchanged.
+
+Apply $n$ horizontal-vertical cycles. Initial points within
+distance $r_n$ of $Q_n$ stay inside $|u|_\infty<2R$ through these
+strokes, since the total travel is at most $nL$ and $r_n<R/4$.
+On the surviving cores, both fractional grid coordinates are
+restored after each stroke, and the cell indices evolve as
+\[
+ M^n k\pmod m,\qquad M=\begin{pmatrix}1&1\\1&2\end{pmatrix}.
+\]
+The particles see zero gradient during every stroke. In a disk of radius $r$, the initial
+fractional grid gaps have area at most $C\rho(r+L/m)^2$, by counting
+the grid squares that meet the disk.
+
+\paragraph{From modular phase to the two original colors.}
+Put $w=(M^n)^{\mathsf T}e_2$, $q=|w|\asymp((3+\sqrt5)/2)^n$,
+and $r_n=DL/q$ for a large fixed $D$. Choose even $m\ge q^2$.
+On surviving cores the final vertical phase modulo $L$, in units
+of $L$, is within $Cq/m$ on the circle of $w\cdot u/L$.
+Use the two phase intervals $[1/8,3/8]$ and $[5/8,7/8]$.
+In every observation disk the fraction in each corresponding
+linear phase interval of length $3/16$ concentric with these
+intervals differs from $3/16$ by at most $C/D$.
+Indeed integrate along chords parallel to $w$, using the bounded
+periodic primitive of the centered interval indicator. The resulting
+area error is at most $Cr_n L/q$. The margin exceeds $Cq/m$.
+After discarding the fractional gaps above, each
+population still has fraction at least $1/8$ by taking $D$ large,
+$\rho$ small and then $n$ large.
+
+Apply a horizontal displacement $4R h(u_2/L)$ with a smooth
+mean-zero one-periodic $h$ bounded by one and equal to $+1,-1$
+on the respective phase intervals. Localize its periodic
+primitive as before with cutoff equal to one for
+$|u|_\infty\le 7R$ and supported in $|u|_\infty<8R$.
+The tested paths stay in the plateau of the cutoff. Since the
+profile has amplitude $4R$, the cost is at most
+$C(R^3/L+R^2+RL)\le C nR^2$. Selected particles in the first
+population now have $u_1>2R$ and those in the second have
+$u_1<-2R$. They saw zero gradient during the displacement.
+Finally use a periodic vertical step shear with displacement
+$-1/8$ on $2R\le u_1\le 7R$ and $+1/8$ on
+$-7R\le u_1\le-2R$. Two smooth monotone transitions per
+period give total variation $1/2$. Both populations again see
+zero gradient. Their vertical coordinates before the last stroke
+were within $2R$ of $1/2$, so they land in the indicated deep
+bands once $2R<1/32$.
+
+The total action is at most $1/2+C n R^2\le1$ with a fixed
+sufficiently small $\gamma$. Reverse time and the signs of the
+velocities for the forward mixing statement. Smooth temporal
+profiles flat at the joins give a smooth time-dependent velocity.
+The two bands have mutual distance at least $3/16$. Discarding
+$1/16$ of an observation disk leaves a positive portion of each
+tested population. This proves the claimed lower bound for
+the image diameter.
+
+\paragraph{Fractional extension test.}
+Embed the torus by its sine and cosine coordinates in $\mathbb R^4$,
+writing $\Phi$ for this embedding; its chord distance is comparable
+to torus distance. Let $U$ agree with $\Phi\circ Y$ almost everywhere
+on $G$. A fixed positive fraction of $Q_n$ lies in $G$ by packing
+disjoint observation disks inside $Q_n$. For almost every
+$x\in G\cap Q_n$, at least one of the two witness populations
+in $B_{r_n}(x)$ has image at distance at least a numerical constant
+from $U(x)$, by the triangle inequality. Consequently
+\[
+ \int_{\T}\int_{\T}
+  \frac{|U(x)-U(y)|}{d(x,y)^{2+s}}\dd y\dd x
+    \ge c_s R^2 r_n^{-s}\longrightarrow\infty
+        \qquad(0<s<1).
+\]
+The same disk tests force higher logarithmic stretch moments of
+order $p>1$ to grow at least as $c_p n^{p-1}$. The linear
+logarithmic moment and weak tail needed in the original problem
+remain compatible with this construction. Here the mixed
+observation square shrinks. Disks at heights far from the two
+original interfaces and their vertical translates can stay pure.
+\end{document}
