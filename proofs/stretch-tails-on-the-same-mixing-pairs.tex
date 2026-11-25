@@ -170,4 +170,87 @@ $O(k)+K(a_K+1/K)$ for this actual mixer. Thus a subsequence with
 $a_K=o(\log K)$ would disprove the full conjecture. No such action
 estimate has been established. The endpoint tail bound alone cannot
 supply it.
+\section*{A version attaining the conjectured action scale}
+There is a closely related prototype for which the full cost of a smooth
+realization is at most $C P/K=O(\log K)$. On each tile replace the
+rate-$p$ digit permutation by $p$ repetitions of the binary ($b=2$)
+permutation. Its formula simply reverses the order of the $p$ low
+digits inserted in $x$ and of the $p$ high digits inserted in $y$.
+The affine comparison on each branch and the reverse tracking of the
+single different digit still hold. In particular both stage tails,
+the actual pair lower tail, and every-disk mixing persist. The
+logarithmic lower bound on prototype action would still follow from
+the conjecture. Here a matching upper bound follows by geometry.
+
+\paragraph{Smooth quarter-turns.}
+In a square of side $L$ there is a smooth incompressible path
+supported in the interior whose endpoint is the exact centered
+quarter-turn on the square at distance $\delta$ from the boundary.
+The action is $O(L^2)$ uniformly as $\delta\downarrow0$.
+In a bounded-aspect rectangle this holds for the affine conjugate
+of the quarter-turn and the action is $O(\text{area})$.
+For detail, in $(-1,1)^2$ use
+$H=(x^{2m}+y^{2m})^{1/m}/2$, with $m$ large enough that the inner
+square lies below the outer cutoff levels. Enclosed area is linear
+in $H$, and quarter-period rotation is the Euclidean quarter-turn
+by fourfold symmetry. Smooth the origin inside an arbitrarily small
+ball while retaining this conclusion: in polar coordinates write
+$H=r^2 u(\theta)$ with $1/4\le u\le1/2$. Interpolate $u$ to a
+constant near the center by a radial cutoff with sufficiently small
+logarithmic derivative so radial increase is strict. Reparameterize
+the new Hamiltonian by its enclosed area function. This makes the
+period constant and the fourfold symmetry gives the exact turn on
+every interior level, including the central disk. Above the modified
+levels this agrees with a constant multiple of $H$ because the
+enclosed sets there are unchanged. For fixed $m$ the smooth
+central modification has finite integrated Hessian, and dilating
+it into a sufficiently tiny ball makes its contribution arbitrarily
+small. Elsewhere convexity bounds $\int |D^2H|$ uniformly by boundary
+flux. Cut off the angular speed in an outer energy interval of width
+comparable to $\delta$ on the unit square, with total variation one.
+Coarea, the uniform gradient bound, and the bounded perimeters of the
+convex levels give $O(1)$ additional integrated Hessian. These are
+the action bounds of the generating path.
+Its endpoint and inverse have Lipschitz constants $O(1+1/\delta)$ in
+unit coordinates: only the outer annulus needs checking. There the
+angular speed before cutoff is a constant multiple of $u(\theta)$,
+bounded above and below, so a fixed-time circle map has derivative
+equal to a bounded ratio of speeds. Varying the energy changes the
+rotation time with derivative $O(1/\delta)$; converting between
+energy-angle and physical coordinates in this annulus has bounded
+derivative in both directions since $|\nabla H|$ is uniformly bounded.
+The inner endpoint is a rigid rotation.
+
+\paragraph{Binary permutation on cells of side $w$.}
+Let $H_0=Q/2$. Write an input index as $(sH_0+i,2t+e)$ for
+$s,e\in\{0,1\}$ and $0\le i,t<H_0$. Each vertical half of the tile
+has an $H_0$ by $H_0$ grid of vertical dominoes of dimensions $w$ by
+$2w$. Perform an affine counterclockwise quarter-turn of the vertical
+half, sending domino index $(i,t)$ to $(H_0-1-t,i)$. Undo its linear
+part inside each destination domino by the inverse affine quarter-turn.
+On the domino interiors the composition is a translation. A clockwise
+quarter-turn of the whole tile now sends the point to fine-cell index
+$(2i+e,(1-s)H_0+t)$. Exchange the two horizontal half-tiles by
+translations (one half-turn of the tile followed by a half-turn of
+each horizontal half). Correct the common clockwise orientation
+of within-cell offsets by a counterclockwise quarter-turn in every
+fine cell. The resulting core permutation is exactly the binary
+formula. At each of these finitely many layers the rectangles have
+aspect ratio at most two and disjoint interiors, so a layer costs
+at most a constant times tile area independently of $Q$. At the
+completed layers, the ideal images of the shrunken fine cores are
+compactly inside the active rectangles: the coarse turns map entire
+dominoes onto dominoes, and the inverse turns restore their fine
+subdivisions. Use the smooth turns with boundary widths sufficiently
+smaller than $h$ to realize the ideal maps exactly there. The
+widths can be chosen proportional to $h$ for each fixed grid.
+The polynomial Lipschitz bound in $1/h$ from the quarter-turn lemma
+survives finite composition. Thus the collar choice in the stage-tail
+proof works also for these low-cost paths.
+
+The total cost per main stage is $O(K^{-1}\sum_i p_i)$; the $d$
+binary preparation stages cost $O(d)$. This gives an actual
+incompressible movie of cost $O(K\log K)$ with the stated weak
+stretch tails and mixing depth $\asymp K\log K$. Whether the cost
+of this modified prototype can be made $o(\log K)$ remains open.
 \end{document}
