@@ -1,0 +1,186 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=.94in,vmargin=.78in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{1.5em}
+\begin{document}
+\begin{center}
+{\Large\bfseries Cloning buffered crossings in arbitrarily thin strips}\\[3pt]
+Bressan Mixing Project, 25 November 2026
+\end{center}
+We audit Carbon's Sections 63--64. An observation radius significantly
+larger than the gap at a common starting time can be transferred
+individually to an isotropic torus. The resulting estimate is homogeneous
+in the shear budgets. Its correction for a thin strip can be summed over
+both successively used strips and simultaneously active ones. We give
+a second estimate for crossings without this scale buffer.
+
+\paragraph{The comparison constant.}
+Write $K\ge1$ for a uniform torus constant at cutoffs
+$\delta'\ge\delta_*$ in the range used below. Specifically, for smooth
+coordinate shears $(f(t,y),g(t,x))$ on the unit torus and a plan with
+both marginals bounded by area, require that its integrated count of
+dyadic radii $\rho\le1/8$ with
+\[
+  d(0)+\delta'\le\rho/2,\qquad \max_t(d(t)+\delta')\ge\rho
+\]
+be at most $K$ times the action. At each fixed positive cutoff this
+constant is finite: integrate the ordinary regularized logarithmic
+distance rate, using the spindle bound capped at
+$C\log(1/\delta_*)\iint|Db|$ from the
+\href{orlicz-gradient-and-mixing.pdf}{pair estimate}. To bound the
+integer count this way when it is nonzero, its first crossing has
+already produced a logarithmic gain of at least $\log 2$.
+
+In Carbon's notation the constant can alternatively be bounded by
+$C(1+K_*^{\rm sh}(\delta_*))$ provided one uses the small-action
+fine-shell estimate of Section 37.1 with its supremum over cutoffs.
+Indeed the oscillations of the two coordinate profiles have sum
+bounded by the sum of their variations. Thus every pair has total
+relative displacement at most $\sqrt2$ times the action on the unit
+torus. No doubling of radius greater than $2\sqrt2$ times the action
+is possible. This puts all small-action counted shells inside
+Section 37.1's fine range beginning at a radius comparable to
+$16$ times that action. Its short-curve and smooth-kernel terms
+both have a factor of the action. For action larger than the fixed
+small-action threshold, partition into intervals of that threshold
+and one remainder. The maximal positive logarithmic increase from
+the start is bounded by the sum of the within-interval maximal
+positive logarithmic increases from each interval's start.
+Each is at most a numerical constant plus $\log 2$ times the
+integer count; the bounded torus diameter costs only a fixed
+number of omitted coarse octaves. The transported plan still has
+bounded marginals. The number of intervals is then at most a fixed
+multiple of the action. No uniform bound on $K$ as $\delta_*\to0$
+is assumed here.
+
+\paragraph{Transfer with a scale buffer.}
+Consider a possibly translating rectangle of fixed width $w$ and
+height $h$, $0<w\le h\le1$, on a deterministic time interval.
+In its translating frame the velocity is a pair of coordinate shears.
+Let $H,V$ be the time integrals of the one-dimensional variations
+of the horizontal and vertical profiles over the respective slices.
+Put $a=wh$. Each starting pair is in the rectangle at the common
+initial time. Its two initial marginals are bounded by physical
+area. Count a dyadic physical radius $r$ if both points stay inside
+from that starting time until a witness with vertical gap at least
+$r/2$, and
+\[
+         d(0)+\delta\le\beta r,\qquad 0<\beta\le 1/128 .
+\]
+Here $d(0)$ is the physical Euclidean distance in the rectangle.
+Lifts are taken in that rectangle. Assume $\delta/(2h)\ge\delta_*$
+and that the resulting torus cutoff is in range (larger than the
+torus radii gives an empty test under the buffer assumption).
+The integrated count $C_{\rm vert}$ obeys
+\[
+ C_{\rm vert}\le CK\big[(w+\beta h)V+\sqrt{aHV}\big].              \tag{1}
+\]
+The witnesses and the last times of confinement can vary by pair
+and radius. The profiles outside the moving rectangle are arbitrary.
+
+Translate away the motion of the rectangle. For an integer $m\ge1$
+write $\ell=mw$. Map its lower-left corner to the origin by
+translation and use $P(x,y)=(x/(2\ell),y/(2h))$.
+Evenly reflect each transformed profile along its argument at
+both ends of the transformed rectangle. Its vertical profile has
+period $1/m$ in the first coordinate, its horizontal profile
+period one in the second. The unit torus therefore carries $m$
+copies of the rectangle translated by $(j/m,0)$.
+Use the sum of the pushed pair measures multiplied by
+$|\det P|=1/(4ma)$, equivalently
+$1/(4\ell h)$. Each marginal is bounded by area because the copies
+have disjoint interiors. Every original pair is thus counted with
+total weight $1/(4a)$ times its physical weight. The normalized torus
+variation is $H/\ell+\ell V/a$ by integrating the two reflected
+profiles over their periods. For each counted pair uniqueness
+gives the true trajectories inside its copy up to its witness.
+Even reflection gives Lipschitz profiles. Smooth periodic
+approximations converge uniformly in flow for these fixed profiles
+and budgets converge, or decrease under convolution. The threshold
+comparisons below have strict slack.
+
+Choose $\ell$ by rounding
+$\max(w,64\beta h,\sqrt{aH/V})$ upwards to a multiple of $w$.
+If $V=0$ there is no new vertical gap under the initial buffer.
+With $\delta'=\delta/(2h)$ the initial transformed regularized gap
+is at most $\beta r/(2\min(\ell,h))\le r/(128h)$.
+The terminal gap is at least $r/(4h)$; both transformed coordinate
+differences are at most $1/2$ within a copy. Assign to $r$ the
+largest dyadic $\rho\le r/(16h)$. Then $\rho>r/(32h)$, and
+$\rho\le1/8$ since $r\le2h$. The assigned radii are distinct,
+and both required torus thresholds hold. Multiplying the torus
+estimate by $4a$ gives $CK(aH/\ell+\ell V)$, proving (1).
+The parameters preserve the lower cutoff in Carbon's local coordinates
+when $\delta=\varepsilon/(16\widetilde R)$ and
+$\widetilde R\le2^{-10}$. The horizontal copy count never enters
+the transferred cutoff.
+
+\paragraph{Summation and the status of entry.}
+Suppose time blocks $j$ have simultaneous rectangles $i$ with
+$\sum_i a_{ij}\le a_*$, $w_{ij}\le w_*$,
+$H_{ij}\le H_j$, and $\sum_i V_{ij}\le V_j$.
+Its total mixed term is at most $\sqrt{a_* H_jV_j}$
+by Cauchy--Schwarz. Over any number of successive blocks (1) thus gives
+\[
+ CK\left[(w_*+\beta)\sum_j V_j
+              +\sqrt{a_*\,\sum_j H_j\,\sum_j V_j}\right].
+\]
+There is no additive loss per pair or per batch in this estimate.
+In particular the physical width error exposed by the
+\href{vertical-crossings-and-the-width-of-a-material-strip.pdf}{single
+vertical pulse} has a small coefficient when the buffer is large.
+
+For first passages in the actual reverse-time every-disk problem, a
+radius $r$ with $L$ preceding complete dyadic crossings of the same pair
+inside one deterministic block satisfies $d(0)\le2^{-L}r$ at that
+block's start (here $0$ denotes the block start).
+The \href{long-histories-around-simultaneous-contour-crossings.pdf}{time-partition
+estimate} bounds the cost in count of discarding unbuffered passages
+by $C_\lambda A(\lceil\log_2 n\rceil+2L)$ in $n$ fixed blocks,
+with $A$ the full action. The cutoff also satisfies $\delta\le2^{-L}r$
+when those earlier regularized shells are present. These are
+properties of actual unrestricted mixers. What this argument
+still requires is confinement from the deterministic block start in a
+rectangle supporting the two shear profiles. A pair entering the
+rectangle only at its own stopping time may have no common bounded
+initial marginal under backward continuation by the reflected field.
+Continuously changing orientations and general two-dimensional
+velocities are further gaps.
+
+\paragraph{Unbuffered first passages and parallel components.}
+For a permanently confined plan of mass at most $a$, count physical
+dyadic $r$ for which $d(0)+\delta\le r/2$ and
+$\max_t(d(t)+\delta)\ge r$. The same construction gives
+\[
+ C_{\rm all}\le C a\,[1+\log(1+V/w)]
+              + CK\,[a+w(H+V)+\sqrt{aHV}].                       \tag{2}
+\]
+Indeed clip the desired $\ell$ to $[w,h]$ after taking the maximum
+of $w$, $h/(1+V/w)$, and $\sqrt{aH/V}$. Round upward as before,
+so $\ell\le2h$. The ratio of the largest to the smallest spatial
+scaling is at most $2(1+V/w)$. The transformed regularizer between
+these same scale multipliers gives a loss of at most the logarithm
+of this ratio in the logarithm of maximal gap over initial gap.
+The torus integer count and this logarithm divided by $\log 2$
+differ by at most an absolute additive constant, including truncation
+at $1/8$. Multiply by total physical mass to pay this loss.
+For the variation, the lower constraint $h/(1+V/w)$ adds at most
+$a$ to $\ell V$, the lower constraint $w$ adds $O(wV)$, and
+clipping above at $h$ adds at most $wH$ to $aH/\ell$.
+These observations give (2), also by continuity when either budget
+vanishes.
+
+For a finite family of blocks, $P=\sum_{ij}a_{ij}$, Jensen's inequality
+gives $\sum a_{ij}\log(1+V_{ij}/w_{ij})
+\le P\log(1+\sum h_{ij}V_{ij}/P)$.
+This avoids an entropy loss from having arbitrarily many thin strips
+in parallel. With $n\le\lceil a_*^{-3/4}\rceil$ checkpoints and
+$h_{ij}\ge a_*^{1/4}$, one has $P\le 2a_*^{1/4}$,
+$\sum_i w_{ij}\le a_*^{3/4}$. Thus all the terms of (2) can be
+summed with the original shared horizontal and divided vertical
+budgets. This is a conditional estimate using the specified
+common-start confinement; it gives no bound on the full conjecture
+by itself.
+\end{document}

@@ -1,0 +1,142 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=.94in,vmargin=.8in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{1.5em}
+\begin{document}
+\begin{center}
+{\Large\bfseries Vertical crossings and the width of a material strip}\\[3pt]
+Bressan Mixing Project, 25 November 2026
+\end{center}
+Carbon's Section 63.1 proposes bounding genuine vertical shell crossings
+in normalized coordinates by $C_0V+K_*\sqrt{VH}$. Sections 60.3 and
+63.1 measure the gaps in the original physical metric. We check the
+$H=0$ term, first in a square of arbitrary physical aspect ratio,
+then on pairs from an actual every-disk mixer.
+
+\paragraph{Upper bound with the physical aspect ratio.}
+Let the physical rectangle have width $w$, height $h$, and write
+$s=w/h$. Normalize it to $[0,1]^2$ and distances by $h$. The physical
+metric is then $d_s(p,p')^2=s^2(x-x')^2+(y-y')^2$.
+In the normalized variables take $\dot x=0$, $\dot y=g(t,x)$ with
+$V=\iint_{[0,1]^2}|\partial_x g(t,x)|\,dx\,dt$ (space and time).
+Let $\pi$ be a measure on confined pairs of mass $m$ with initial
+marginals at most $B$ times normalized area. At each dyadic radius $r$
+count a pair at most once. Require a window on which its regularized
+gap goes from at most $r/2$ to at least $r$, and $s|x-x'|\le\beta r$,
+where $0<\beta\le1$. The regularizer is an additive constant. One
+can instead test the vertical gap, or use thresholds with a fixed
+positive difference proportional to $r$. For the integrated count,
+\[
+        \mathcal C\le C m\log\left(1+\frac{CB\beta V}{s m}\right)
+                 \le CB\frac{\beta}{s}V .                         \tag{1}
+\]
+Constants in (1) may depend only on the fixed threshold difference.
+All windows can depend on the pair and can start at different times.
+
+Indeed put $q(x)=\int |\partial_x g(t,x)|\,dt$ and $l=|x-x'|$.
+At every counted shell, $r/2\le\int_{[x,x']} q\le l\,Mq(x)$, where
+$M$ takes the supremum of interval averages over intervals containing
+$x$. The first inequality follows by integrating the relative velocity
+within the window. For $l=0$ there is no increase. Every counted $r$
+lies between $s l/\beta$ and $2lMq(x)$. Thus $k\ge1$ distinct dyadic
+radii imply $Mq(x)\ge c2^k s/\beta$. The $x$ marginal is at most
+$B\,dx$. The interval maximal weak bound follows by a disjoint
+interval selection with triples covering the level set. Consequently
+the mass counted at least $k$ times is at most
+$\min(m,CB\beta V 2^{-k}/s)$. Summation proves (1).
+
+\paragraph{Actual opposite-color neighbors violate an aspect-independent bound.}
+Use physical height $h=1/2$. Choose an integer $J\ge1$, $0<\beta\le1/16$,
+and a small physical width $w$. Take a dyadic $R$ between $w/2048$
+and $w/1024$ and put
+\[
+          r_0=2^{-J}R,\qquad \varepsilon=\beta r_0/64 .
+\]
+There is a smooth torus mixer of the original horizontal half-band,
+with Jacobian identically one and full action
+$O_\kappa(1+\log(1/\varepsilon))$, satisfying the test in every
+$\varepsilon$-disk for a fixed positive fraction. In reverse time
+its first stage is a single vertical shear. On a positive set of its
+actual deep-blue and white terminal neighbors this stage crosses every
+physical shell $r_0,2r_0,\ldots,R$, and both points remain in one
+fixed strip throughout the stage. Their horizontal separation is
+at most $\beta r/64$ for every counted $r$. Their velocity gradients
+vanish along both paths during this stage.
+
+To construct the mixer start with the
+\href{which-band-pulses-realize-the-discrete-cat-mixer.pdf}{smooth
+every-disk construction} at radius $\varepsilon/32$ and fixed fraction
+$\kappa$. Its endpoint also mixes all $\varepsilon$-disks at a fixed
+positive fraction by packing smaller disks. At this endpoint insert a
+vertical shear and its inverse, in the order giving the following first
+reverse pulse. On the right of a vertical line $x=c$, the pulse displaces
+the material up by $4R$ and on the left it leaves the material at rest.
+Smooth the jump monotonically inside $|x-c|<\varepsilon/64$ and
+return to zero across a second smooth transition half a period away.
+Use time bumps flat at stage endpoints. The added action is at most
+$16R$, and the final map and the colors are exactly those of the
+original preparation. Times may be rescaled to fit the unit interval.
+
+In a strip of width $w$ centered on the first line and of height $h$,
+take first points $z$ with $c-\varepsilon/4<z_1<c-\varepsilon/8$ and
+height in the central half of the strip. Averaging the strip's two
+translations gives a placement for which at least $c_1 h\varepsilon$
+of these points come from the original deep-blue band of area $1/4$.
+For each such $z$, the disk of radius $\varepsilon/32$ centered at
+$(c+\varepsilon/4,z_2)$ is on the right plateau and inside
+$B_\varepsilon(z)$. It contains white area at least
+$\kappa\pi(\varepsilon/32)^2$. Use the actual opposite-color plan
+$dz\,dz'/(\pi\varepsilon^2)$ restricted to these events. Both marginals
+are bounded by area and its mass is at least $c_2\kappa h\varepsilon$.
+All these pairs start within $\varepsilon$, their final vertical gap
+exceeds $3R$, and both points keep distance greater than $16R$ from the
+strip edges. Continuity gives genuine within-stage crossings even with
+regularizer $\varepsilon$. The pulse increases the vertical difference
+monotonically after it becomes positive. There is enough range to use
+a terminal vertical threshold $3r/2$ as well.
+
+Dividing by $wh$ gives normalized mass at least $c_2\kappa\varepsilon/w$.
+Inside the strip $H=0$ and normalized $V=4R/h$. Hence
+\[
+             \frac{\mathcal C}{V}\ge
+                   c_3\kappa(J+1)\frac{\beta 2^{-J}}{s}.           \tag{2}
+\]
+For one or two shells this attains the linear dependence $\beta/s$
+of (1) up to absolute factors at fixed mixing fraction. One can also
+take $J\to\infty$, $\beta=2^{-J}$, $s=2^{-5J}$, so the ratio diverges
+on long runs with an exponentially small allowed horizontal gap. The
+whole argument uses the physical metric and true windows after entry.
+These are first passages; the later inverse pulse can undo them.
+
+\paragraph{Physical cost and the scope of the obstruction.}
+Multiplying the linear estimate in (1) by $wh$ gives
+$CB\beta h^2 V$, and $h^2 V$ is exactly the physical gradient action
+of the vertical shear in that strip. For parallel strips of heights at
+most one with disjoint normal intervals, this upper bound sums to at
+most $CB\beta$ times the full vertical profile variation in physical
+units over time. The desired saving can therefore survive summation
+with a different strip coefficient.
+
+On the flat torus the same bound applies to an entire pure shear stage
+in any fixed direction, including an arbitrary common translation
+removed by a moving frame. For a nonconstant periodic profile the normal
+coordinate is a circle of circumference $p$. The normal gap $l$ is the
+shorter circle distance of the two normal coordinates and is invariant.
+Bound total relative motion by integrating the gradient along that
+shorter normal arc in the moving frame. The normalized normal marginal
+is bounded by $B$ times $dx/p$, and the normal average of the integrated
+gradient equals the physical stage action. Applying the preceding
+maximal bound gives $CB\beta$ times that action if the observed normal
+openings are at most $\beta r$. This also bounds the sum over any number
+of stages for crossings whose entire windows lie in an individual stage.
+
+Equation (2) precludes the stated $C_0 V$ endpoint uniformly in aspect
+ratio under confinement, marginal, opening and window hypotheses alone.
+The example does not establish Carbon's earlier conditions on the
+background population of other pairs, or membership in the residual
+class after the bounded-drift exclusion. Its overall action is
+logarithmic. The original conjecture and the count after all those
+exclusions remain open.
+\end{document}
