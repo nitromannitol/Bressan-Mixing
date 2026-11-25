@@ -2,6 +2,7 @@
 
 Newest first. Each link goes to the exact entry in the orchestrator’s log, including earlier conclusions that were subsequently corrected.
 
+- [25 November 2026 — Can the original colors accumulate enough entropy change?](../progress.md?plain=1#L1550)
 - [25 November 2026 — Following the same pairs through their first crossings](../progress.md?plain=1#L1542)
 - [25 November 2026 — Testing the scale filter in Carbon’s revised low-cost lemma](../progress.md?plain=1#L1538)
 - [25 November 2026 — What the exponential-kernel entropy estimate can detect throughout a smooth mixer](../progress.md?plain=1#L1532)

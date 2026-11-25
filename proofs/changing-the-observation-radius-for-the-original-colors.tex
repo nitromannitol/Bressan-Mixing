@@ -1,0 +1,134 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=.86in,vmargin=.82in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\T}{\mathbb T}
+\newcommand{\dd}{\,d}
+\title{Changing the observation radius for the original colors}
+\author{Referee test of the time accumulation of Neon's Theorem AU.1}
+\date{25 November 2026}
+\begin{document}
+\maketitle
+For the smooth adjacent-digit mixer in the
+\href{what-one-scale-of-entropy-sees-in-a-half-band-mixer.pdf}{preceding audit},
+the original two colors exhibit detectable entropy changes on many disjoint
+time intervals at suitable observation radii. Is such accumulation forced by
+the terminal disk condition? On a smooth shear that satisfies the condition,
+the sum of these changes stays bounded over \emph{all} choices of intervals
+and radii. A different two-color labeling on precisely the same flow
+recovers its full action by Neon's estimate.
+
+\paragraph{Observation.}
+Let $U$ be uniform on $\T^2$, let $Z_r$ be independent noise with periodized
+density $K_r(z)=(2\pi r^2)^{-1}\sum_{k\in\mathbb Z^2}e^{-|z+k|/r}$ and set
+$Y_{r,t}=X_t(U)+Z_r$. For a binary label $A=A(U)$ write
+$S_r(t)=H(A\mid Y_{r,t})$ in nats. Because $X_t$ preserves area, $Y_{r,t}$
+is uniform and $S_r(t)=H(A)+h(Y_{r,t}\mid A)$, precisely the partition
+entropy change bounded by AU.1. We first take $A$ to be the indicator of
+the original horizontal half-band.
+
+\paragraph{Uniform bound over all radii and time intervals.}
+Let $f:\T\to[0,1/2]$ be any smooth function and
+$X_t(a,b)=(a,b+t f(a))$ for $0\le t\le1$. There is an absolute $C$ such that
+\[
+ \sum_j |S_{r_j}(t_j)-S_{r_j}(s_j)|\le C                         \tag{1}
+\]
+for arbitrary disjoint time intervals $(s_j,t_j)$ and any choices $r_j>0$.
+In particular this bound is independent of the variation and frequency of $f$.
+
+Write $p(x,y)$ for the posterior probability of blue at time $t$, the
+convolution with $K_r$ of the region whose vertical section at $a$ is
+$(tf(a),tf(a)+1/2)$ modulo one. Put
+$h_2(p)=-p\log p-(1-p)\log(1-p)$, so $S_r=\int h_2(p)$.
+Differentiating the two moving ends of each section yields
+\[
+ |\partial_t S_r(t)|\le\sum_{e=0,1/2}\int_{\T} f(a)
+ \;\mathbb E\!\left[(|\log p|+|\log(1-p)|)
+       \big((a,tf(a)+e)+Z_r\big)\right]\dd a.                    \tag{2}
+\]
+For fixed $r$ the periodized kernel is positive on the whole torus and
+differentiation follows by the fundamental theorem of calculus and dominated
+convergence. For $r\ge1$, $K_r$ is bounded below by an absolute positive
+constant (sum the lattice shifts in a square of side comparable to $r$).
+Both colors have area $1/2$, so (2) is absolutely bounded.
+
+For $0<r<1$, partition the horizontal circle into $\lceil1/r\rceil$ intervals
+of common length $l\in[r/2,r]$. At $a$ let $I$ be its interval, let
+$u_-(a),u_+(a)$ be the fractions of $b\in I$ with $f(b)\le f(a)$ and
+$f(b)\ge f(a)$ respectively, and let $g=(1-t)/2$ for $t<1$.
+At the lower interface $y_0=tf(a)$ the entire vertical segment
+$(y_0,y_0+\min(g,r))$ is blue above each such slower $b$. Indeed
+$0\le t(f(a)-f(b))\le t/2$. Above each faster $b$, the segment
+$(y_0-\min(g,r),y_0)$ is white by the same bound. At the upper interface
+the two colors exchange roles. For a planar noise value $z$ before wrapping,
+every source in either region has a lift at distance at most $|z|+2r$
+from the observer. Integrating the kernel over these two regions gives
+lower bounds for the two probabilities, in the appropriate order,
+\[
+ c e^{-|z|/r}\min(1,g/r)\,u_-(a),\qquad
+ c e^{-|z|/r}\min(1,g/r)\,u_+(a).
+\]
+If $a$ is uniform in $I$, each rank $u_\pm$ satisfies
+$\Pr(u_\pm\le v)\le v$ for $0<v<1$ by the cumulative distribution
+of $\pm f(a)$, including atoms. Consequently
+$\mathbb E_a[-\log u_\pm]\le1$. Also $\mathbb E|z|/r=2$.
+Equation (2) now gives, simultaneously for every $r>0$,
+\[
+ |\partial_t S_r(t)|\le C(1+|\log(1-t)|).
+\]
+Integration over the disjoint intervals proves (1), including intervals
+ending at $1$ by continuity.
+
+\paragraph{A smooth periodic shear meeting the original disk test.}
+Choose $f=f_n$ of period $1/n$ equal to $0$ on one lane and $1/2$ on
+the other, with two smooth monotone transitions per period. Choose it
+to agree off a fraction $\delta$ of each period with the step profile
+that takes either value for exactly half a period. The action is
+$\int_{\T}|f_n'|=n$. At $t=1$, at almost every height, the ideal stripes
+have horizontal mean $1/2$ in each period. Replacing the profile by the
+smooth one changes this mean by at most $\delta$. On any horizontal
+chord the discrepancy from its length times the period mean is at most
+$2/n$, by removing the incomplete periods. Integrating over the disk
+of radius $\epsilon=L/n$ gives discrepancy fraction at most
+$\delta+4/(\pi L)$. Fixing $L$ large and $\delta$ small meets the disk
+hypothesis, for example with $\kappa=1/4$, for arbitrarily large $n$.
+Thus an argument that deduces logarithmic original-color entropy variation
+from terminal mixing alone fails, even allowing adaptive radii. This
+example costs order $1/\epsilon$, so an argument restricted to putative
+sublogarithmic mixers has a separate hypothesis.
+
+\paragraph{A label that recovers the full action on this same flow.}
+Choose large fixed integers $K$ and $D$ with $D\gg K$, and let $n$ run
+through multiples of $4D$. Give the initial fluid an auxiliary binary
+label alternating in horizontal stripes of width $h=D/n$. Use the single
+radius $r=K/n$. Observe at $t_j=2jh$ for $0\le j\le 1/(2h)$.
+On the ideal lanes the two vertical shifts differ by $jh$.
+For even $j$ the label is exactly the original stripe pattern at the
+new position. Predict it by reading the observed vertical coordinate.
+The mean prediction error is at most $\mathbb E|Z_r|/h\le2K/D$, by
+integrating crossings of the stripe boundaries for a uniform position.
+Hence its conditional entropy is at most $h_2(2K/D)$ when $2K/D<1/2$.
+
+For odd $j$ the lanes have complementary stripe labels. At every
+height outside the stripe boundaries their horizontal indicator has
+period $1/n$ and mean $1/2$. The indicator minus its mean
+has a periodic horizontal primitive of magnitude at most $1/n$.
+Integrating the convolution by parts and using
+$\|\partial_x K_r\|_1\le1/r$ bounds the posterior's deviation from $1/2$
+at every observer by $1/K$. Thus the ideal conditional entropy is
+at least $h_2(1/2-1/K)$.
+
+For the smoothed velocity, use the same uniform terminal point and
+observation noise at each $t_j$ in both profiles. The initial labels
+recovered by their inverse maps disagree with probability at most
+$\delta$, since only transition columns can differ. The conditional
+entropies therefore differ by at most $h_2(\delta)$ by the binary
+error bound. Choose $K$, then $D/K$, large enough and $\delta$ small
+enough to give a fixed entropy gap between consecutive times. Summing
+over the $n/(2D)$ intervals yields total variation at least $c n$.
+AU.1 bounds this sum above by twice the action. In this example
+changing the transported label suffices to detect the cost missed by
+the original half-band at every selection of scales. A choice that
+works for arbitrary admissible flows is still missing.
+\end{document}
