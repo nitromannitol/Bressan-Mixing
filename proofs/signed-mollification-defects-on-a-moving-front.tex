@@ -1,0 +1,165 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=.95in,vmargin=.83in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Signed mollification defects on a moving front}}
+\newcommand{\T}{\mathbb T}
+\newcommand{\dd}{\,d}
+\begin{document}
+\begin{center}
+{\Large\bfseries Signed mollification defects on a moving front}\\[3pt]
+24 November 2026
+\end{center}
+
+Neon's Checkpoint 30 proves a spatial weak-type estimate for
+the non-affine defect $D_R b=(b-b*\phi_R)/R$, for a smooth even
+radial probability bump supported in the unit disk. It notes
+that a flat sweeping incompressible shear can have a large
+unsigned trajectory integral even though its signed integral
+cancels. For the bounded-compression class in the conjecture,
+the signed trajectory integrals themselves can accumulate
+across arbitrarily many lacunary scales. The example also
+identifies exactly which residence-time factor breaks the
+cancellation.
+
+\paragraph{The front and its compression.}
+Let $c=1/4$, $h=1/8$, and let $v_\delta$ be the periodic
+convolution of $h{\bf1}_{(0,1/2)}$ with an even smooth
+probability bump of radius $\delta$. Set
+\[
+ b(t,x,y)=(0,v_\delta(y-ct)),\qquad 0\le t\le1.
+\]
+In a moving lift $s_t=Y_t(y)-ct$ one has
+$s'_t=-(c-v_\delta(s_t))$, so
+\[
+ \partial_yY_t(y)=
+     \frac{c-v_\delta(s_t)}{c-v_\delta(y)}\in[1/2,2].
+\]
+The spatial gradient cost is exactly $2h$ throughout the
+unit interval: the increasing and decreasing fronts are
+disjoint and monotone. For $y\in[1/32,1/16]$, the path starts
+to the right of the increasing front and ends no farther right
+than $-1/16$ and no farther left than $-1/4$. It never sees
+the decreasing front. For $R\le1/128$ and $\delta\ll R$ it
+traverses the entire support of the defect from this front.
+
+\paragraph{Computing the signed integral.}
+Let $\varphi$ denote the one-dimensional marginal of $\phi$
+and let $m_1=\int_0^1 z\varphi(z)\dd z>0$.
+The vertical component of the signed integral for each of
+the specified labels is
+\[
+ H_R(y)=\int_0^1 D_R b_2(t,X_t(x,y))\dd t
+       =\frac1R\int_{s_1}^{y}
+          \frac{v_\delta(s)-(\varphi_R*v_\delta)(s)}
+               {c-v_\delta(s)}\dd s .
+\]
+For the limiting rising step, the integral of the numerator
+over the positive half of the front is $hR m_1$, by Fubini;
+the negative half has integral $-hR m_1$. Their two weights
+are $1/(c-h)$ and $1/c$. Thus
+\[
+ H_R(y)=h m_1\left(\frac1{c-h}-\frac1c\right)+O(\delta/R).
+\]
+Indeed replacing $v_\delta$ and its convolution by the step
+and its convolution gives $L^1$ error $O(\delta)$ on this
+transition. The bounded reciprocal weights differ only within
+distance $\delta$ of the jump. All constants are fixed.
+Take $R_j=2^{-j}/128$, $0\le j<J$, and choose
+$\delta\le c_\phi R_{J-1}$ sufficiently small. Then $H_{R_j}$
+has the same sign and is bounded below by a positive constant
+for every $j$ on a set of labels of area $1/32$. In particular
+\[
+ \left\|\left(\sum_{j=0}^{J-1}
+        \left|\int_0^1 D_{R_j}b(t,X_t)\dd t\right|^2
+                   \right)^{1/2}\right\|_{L^{1,\infty}}
+                 \ge c_\phi'\sqrt J .
+\]
+This rules out a scale-independent bound by the action for
+this pathwise quantity. The instantaneous spatial square
+function in Z.3(i) is unaffected.
+
+On these same paths multiplication of the integrand by
+$\partial_yY_t$ cancels the reciprocal factor exactly. The
+result is zero for every complete crossing of this isolated
+front: convolution by an even probability kernel preserves
+the integrated balance of the two sides of the step, and so
+does smoothing the step. Equivalently the numerator for the
+smoothed step is a convolution of the original signed defect
+with the smoothing bump. This is an exact check for this
+profile only. We next test this correction in two dimensions.
+
+\paragraph{Keeping the Jacobian exactly one along all witnessing paths.}
+The one-dimensional cancellation can be eliminated without
+changing either the vertical trajectories or the vertical
+velocity defect. Write $s_t=Y_t(y)-ct$, $j_t=\partial_yY_t(y)$
+and define a smooth periodic function
+\[
+ P(s)=2\left(\frac{c-h}{c-v_\delta(s)}-1\right)\in[-1,0].
+\]
+Take a smooth periodic $H$ with $|H'|\le1/2$ and $H'=1/2$
+on an interval of fixed positive length (balance it on the
+rest of the period). For $\ell=1/N$ with $\ell\ll\delta$ set
+\[
+ \Theta_t(y)=P(s_t)-P(y),\qquad
+ Z_t(x,y)=\big(x+\ell\Theta_t(y)H(x/\ell),\;Y_t(y)\big).
+\]
+This is a smooth torus flow from the identity: the horizontal
+map is strictly increasing at each height and the vertical
+map is a diffeomorphism. Its determinant
+$J_t=(1+\Theta_t H')j_t$ lies in $[1/4,3]$. Its endpoint
+Lipschitz constant is at most four for small enough $\ell/\delta$,
+since the off-diagonal entry is $O(\ell/\delta)$.
+For all the witnessing heights $P(y)=0$ and $v_\delta(y)=h$.
+Whenever $H'(x/\ell)=1/2$, the first Jacobian factor equals
+$(c-h)/(c-v_\delta(s_t))=1/j_t$. Thus $J_t=1$ at these labels
+\emph{for the entire history}. They have fixed positive area
+independently of all scales. Along them the Eulerian divergence
+is exactly zero. Any insertion of the material Jacobian (or
+a scalar function of its past equal to one on the constant
+unit history) leaves the signed lower bound unchanged.
+
+For the cost put $q(s)=(v_\delta(s)-c)P'(s)$. The horizontal
+velocity at $Z_t(x,y)$ is $\ell H(x/\ell)q(s_t)$, while the
+vertical velocity is the same traveling profile as before.
+The functions $q,q'$ have $L^1$ norms at most $C,C/\delta$,
+respectively, by the two smoothed transitions of width
+$2\delta$. The horizontal derivative in Eulerian coordinates
+is bounded by $C|q(s_t)|$. The vertical derivative of the
+horizontal velocity is bounded by
+$C\ell(|q'(s_t)|+|q(s_t)|/\delta)$ by differentiating at fixed
+Eulerian horizontal coordinate. Integrate with the bounded
+Jacobian, changing the vertical coordinate to $s_t$, to get
+total action $\le C(1+\ell/\delta)$ uniformly. The second
+velocity component still depends only on height, so its
+mollified defects and their time integrals are exactly the
+ones computed above. This tests a correction using the
+observed particle's density. Neon's separate covariance
+identity uses densities at several spatial points.
+
+\paragraph{Embedding the test in the original problem.}
+Choose a smooth area-preserving mixer of the prescribed lower
+half-band with fraction $1/16$ on every radius-$e$ disk, for
+$e\downarrow0$, for instance the
+\href{a-uniform-escape-rate-in-an-every-disk-mixer.pdf}{stripe
+refinement flows}. Append the two-dimensional front as its final
+stage with smooth increasing clocks flat at the joins. Clocks
+preserve the signed integrals and cost. The final added map $L=Z_1$ is globally $4$-Lipschitz with
+determinant at least $1/4$. A radius-$4e$ disk around $L(z)$
+contains $L(B(z,e))$, hence each color occupies at least
+$(1/4)(1/16)\pi e^2$ there. Every final disk therefore has
+both color fractions at least $1/1024$. At every time the
+original compression bounds hold with $\lambda=1/4$.
+
+Take all the displayed dyadic radii down to the last radius
+at least $4e$. On the final subinterval alone, the lower bound
+is $c_\phi\sqrt{\log(1/e)}$ at bounded action. The preceding
+incompressible stage preserves the measure of the witnessing
+labels. Thus a bound using only the action on an observed
+subinterval fails even when that subinterval ends in genuine
+mixing and all tested radii are at least the observation
+radius. The preparation cost is part of the full original
+action. This example tests a signed pathwise extension of the
+spatial bound. The conjectured lower bound on the full action remains open.
+\end{document}
