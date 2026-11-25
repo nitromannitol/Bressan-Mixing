@@ -1,0 +1,288 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.94in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{1.4em}
+\newcommand{\T}{\mathbb T^2}
+\newcommand{\dd}{\,d}
+\newcommand{\arc}{\mathcal A}
+\newcommand{\oscill}{\mathcal O}
+\title{Relative particle travel and distance changes in the same moving flow}
+\author{Bressan mixing project, audit of Neon's arc-length proposal}
+\date{25 November 2026}
+\begin{document}\maketitle
+Let $Y_t$ be a smooth torus flow starting at the identity with
+velocity $b_t$, spatial gradient action $A$, and $\det DY_t\ge\beta>0$.
+Use the flat metric and the parallel coordinate frame to define, for
+each label pair $(x,y)$,
+\[
+ d_t=d(Y_tx,Y_ty),\quad R=\max_t d_t,\quad m=\min_t d_t,\quad
+ L=\int |b_t(Y_tx)-b_t(Y_ty)|\dd t .
+\]
+Neon's proposed arc test replaces displacement by $L$, including
+every reversal and every turn. We compare these quantities for
+arbitrary time-dependent flows. Write $h\in(0,1/16]$,
+$\Psi(a)=\log(1+a)+a\log(1+1/a)$, $\Psi(0)=0$.
+
+\paragraph{Two comparisons.}
+First take any probability law $\pi$ with both label marginal densities
+at most $B$. Set $J=\lfloor\log_2((h+R)/h)\rfloor$, $p_j=\pi(J=j)$,
+and $H(J)=\sum_{p_j>0}p_j\log(1/p_j)$. On this \emph{same} law,
+\[
+ 0\le \int\log\frac{h+d_0+L}{h+d_0}\dd\pi
+         -\int\log\frac{h+R}{h+d_0}\dd\pi
+ \le H(J)+\log(1+CB A/\beta).                                      \tag{1}
+\]
+The excess has a stronger probability bound,
+$\int p_J L/(h+R)\dd\pi\le CBA/\beta$.
+If $d_0\le h$ on this law, write $D=\int\log((h+R)/(h+d_0))\dd\pi$.
+Then $H(J)\le C+\log(1+D)$. At one initial resolution, a divergent
+mean log relative travel at unit action therefore requires divergent
+actual log separation along the same pairs.
+
+Second, allow completely arbitrary initial distances and maximize
+over all couplings of normalized area with itself. Put
+\[
+ \oscill_h=\sup_\pi\int\log\frac{h+R}{h+m}\dd\pi,\qquad
+ \arc_h=\sup_\pi\int\log\left(1+\frac L{h+m}\right)\dd\pi .
+\]
+Then
+\[
+           \oscill_h\ \le\ \arc_h\ \le\ C\oscill_h+C\Psi(C A/\beta).
+                                                                        \tag{2}
+\]
+This includes all coupled motions and compares extrema at times which
+may differ for each pair. The use of $m$ in (2) records contractions
+as well as expansions. A radial-variation version below requires only symmetric strain, and a collapsing disk shows the order of the compression loss is sharp at fixed resolution. The upper bound also applies to Neon's
+smaller arc statistic with denominator $h+d_0$. Replacing additive
+regularization of the denominator by $\sqrt{h^2+d_0^2}$ there changes
+its logarithm by at most $\log\sqrt2$.
+
+\paragraph{A bound at one physical radius.}
+For every $u>0$ and time $t$,
+\[
+  \int_{d_t\le u}|b_t(Y_tx)-b_t(Y_ty)|\dd\pi
+        \le C (B/\beta)u\|Db_t\|_1 .                              \tag{3}
+\]
+When $u<1/8$, partition the torus into squares of side between $u$
+and $2u$. If the first point is in one square and $d_t\le u$,
+both points are in its triple. Subtract the mean velocity on the
+triple and apply the marginal bounds to each endpoint separately.
+The $L^1$ Poincar\'e inequality on each triple costs $Cu$ and the
+triples have bounded overlap. For $u\ge1/8$ use the torus mean.
+For $J=j$, every $d_t$ is at most $2^{j+1}h$ and $h+R\ge2^jh$.
+Time integration of (3) therefore bounds
+$\int_{J=j} L/(h+R)\dd\pi\le CBA/\beta$ for each occupied $j$.
+Weight by $p_j$ and sum. Since
+\[
+ 0\le\log\frac{h+d_0+L}{h+R}\le
+     \log(1+L/(h+R))
+ \le -\log p_J + \log(1+p_J L/(h+R)),
+\]
+Jensen proves (1). If $d_0\le h$, then $\mathbb EJ\le 1+D/\log 2$.
+A nonnegative integer variable of mean $v$ has entropy at most
+$(v+1)\log(v+1)-v\log v\le 1+\log(1+v)$, by comparison with the
+geometric law of the same mean (and directly for $v=0$).
+
+\paragraph{Pulling the gradient back to good labels.}
+Suppose a nonempty compact label set $G$ obeys, for all $x,y\in G$
+and all $t$,
+\[
+ K^{-1}(h+d_0)\le h+d_t\le K(h+d_0),\qquad K\ge1.
+\]
+For each $(t,z)$ choose a label $p_t(z)\in G$ whose $Y_t$ image is
+nearest to $z$. A Borel choice exists by compactness, e.g. successively
+minimize coordinates in a fixed continuous Euclidean embedding on
+the compact minimizer set. Use the single finite measure
+\[
+        \nu_G=\int(p_t)_\#(|Db_t|\dd z)\dd t,\qquad \nu_G(\T)=A.
+\]
+Let $b_t^h$ denote spatial convolution with a smooth unit-mass
+nonnegative mollifier supported in the radius-$h$ disk, with density
+at most $Ch^{-2}$. Define
+\[
+   e_h(x)=h^{-1}\int|(b_t-b_t^h)(Y_tx)|\dd t,\qquad
+   \int e_h\le C A/\beta .
+\]
+The last estimate follows from the $L^1$ translation estimate and
+change of variables at each $t$. For $x,y\in G$ we claim
+\[
+ \frac{L}{h+m}
+  \le e_h(x)+e_h(y)+ C K^4
+               [\mathcal M\nu_G(x)+\mathcal M\nu_G(y)],             \tag{4}
+\]
+where $\mathcal M$ is the centered ball maximal operator on the torus.
+
+Indeed for any two physical points $u,v$ at distance $l$, the
+difference $|b_t^h(u)-b_t^h(v)|$ is bounded by
+\[
+ C\sum_{w=u,v}\int_{d(w,z)\le C(l+h)}
+          \frac{|Db_t|(z)}{h+d(w,z)}\dd z .
+\]
+Before mollification this is the two-point ball potential estimate
+with kernel $1/d(w,z)$ on a ball of radius $Cl$. To see it, subtract
+the mean on a common ball of radius $2l$ and average line segments
+from each endpoint to that ball. Polar integration gives
+$C\int_{B(w,4l)} |Db_t|(z)/d(w,z)\dd z$.
+Use periodic lifts, with bounded multiplicity on balls of these
+radii. Convolution averages the kernel to at most $C/(h+d(w,z))$,
+by integrating $1/|\cdot|$ on a radius-$3h$ disk near the pole and
+using the pointwise bound elsewhere.
+
+For $w=Y_tx$ the nearest-point property implies
+$h+d(x,p_tz)\le K(h+2d(w,z))$. On the integration region
+$h+d(x,p_tz)\le CK^2(h+d_0)$. Integration in $t$ therefore costs
+at most
+\[
+ CK\int_{d(x,a)\le CK^2(h+d_0)}\frac{\dd\nu_G(a)}{h+d(x,a)}
+       \le CK^3(h+d_0)\mathcal M\nu_G(x)
+\]
+and similarly at $y$. The last inequality follows by dyadic annuli,
+using $\nu_G(B(x,r))\le Cr^2\mathcal M\nu_G(x)$; atoms at $x$ make
+the maximal function infinite and cause no trouble. Division by
+$h+m\ge(h+d_0)/K$ and inclusion of the two mollification errors
+give (4). The measure may charge labels where the original gradient
+vanishes. Nearest-point projection is used only for distances, and
+its multiplicity or Jacobian never enters.
+
+\paragraph{From the good-set bound to (2).}
+The continuous symmetric cost
+$c(x,y)=\log((h+R)/(h+m))$ vanishes on the diagonal.
+For any $\delta>0$ there is a continuous $f\ge0$ with
+$c(x,y)\le f(x)+f(y)$ everywhere and $2\int f\le\oscill_h+\delta$.
+This is compact Kantorovich duality: average a feasible pair of
+potentials with the pair obtained on exchanging coordinates.
+The diagonal constraint makes the averaged potential nonnegative.
+Equivalently one obtains the same bound by a finite partition and
+the transport linear-program dual, adding the modulus of continuity
+error to the potentials and then using cost transforms.
+
+For $s>0$, use $G_s=\{f\le s/16\}$; on it one may take
+$K=e^{s/8}$. For an arbitrary coupling discard pairs outside
+$G_s\times G_s$ at expense at most $2|\{f>s/16\}|$. If $G_s$ is
+empty this already accounts for the entire probability. On the
+retained pairs apply (4), the weak $(1,1)$ inequality for the maximal
+function of a finite measure, and Markov's inequality for $e_h$.
+The probability that $\log(1+L/(h+m))>s$ is bounded by
+\[
+ 2|\{f>s/16\}|+
+       \min\left(1,\frac{C(A/\beta)e^{s/2}}{e^s-1}\right).
+\]
+For $0<s\le1$ integrate the second term using $C(A/\beta)/s$;
+for $s\ge1$ use $C(A/\beta)e^{-s/2}$. The total is
+$\le C\Psi(C A/\beta)$. The first term integrates to $32\int f$.
+Let $\delta\downarrow0$ and take the supremum over couplings.
+Finally $R-m\le L$, since the variation of torus distance is at
+most the length traveled by the relative lifted vector. This proves (2).
+
+\paragraph{Radial variation needs only symmetric strain.}
+Let $V=\int|d_t'|\dd t$ and $A_S=\iint|S b_t|$, with
+$S b=(Db+Db^T)/2$. Formula (2) holds with $V$ in the definition of $\arc_h$ and $A_S$ in the upper bound. In particular, changes of separation caused by
+compression are covered. Here are the two modifications to (4).
+
+First use a radial mollifier. On the torus
+$\Delta b=2\operatorname{div}S b-\nabla\operatorname{tr}S b$.
+If $G_0$ is the mean-zero Green function for $\Delta$, each component
+of $\nabla G_0$ is harmonic off the pole and is bounded by
+$C/d(0,z)$ there. The bound follows by subtracting a cut-off planar
+logarithmic fundamental solution, leaving a smooth Poisson problem.
+A radial mean of a harmonic function equals its central value. Thus
+$(I-P_h)\nabla G_0$ vanishes outside the radius-$h$ disk and has
+$L^1$ norm at most $Ch$ by direct integration there. Convolving the
+displayed differential identity gives
+$\|b-P_hb\|_1\le Ch\|S b\|_1$. In particular the preceding $e_h$
+estimate holds with $A_S$.
+
+Second, replace the two-point velocity difference by its projection
+on the unit chord $e=(v-u)/l$. For completeness, the corresponding
+local strain potential estimate follows from Neon's independent
+rectangles in Checkpoint 49. In a common lift introduce two uniformly
+sampled points $z_+,z_-$ on opposite sides of the chord, with axial
+coordinates relative to the midpoint in $[-l/4,l/4]$ and transverse
+coordinates in $[l/4,l/2]$ and $[-l/2,-l/4]$, respectively.
+The segments $[u,v]$ and $[z_+,z_-]$ intersect at a convex
+combination with both endpoint weights in $[1/4,3/4]$ on the first
+segment and in $[1/3,2/3]$ on the second. The resulting affine
+dependence has weights $a_i$ summing to zero, bounded away from
+zero in magnitude, with $\sum a_i z_i=0$. For
+$E_{ij}=(z_i-z_j)\cdot(b(z_i)-b(z_j))$ one has
+$\sum_{i<j}a_i a_j E_{ij}=0$ by expansion. Solve for $E_{uv}$
+and bound the other five terms using the integral of $S b$ along
+each segment. After division by $l$, an edge from $w=u$ or $v$ to
+a random point is bounded in mean by
+\[
+ Cl\int_0^1\frac{1}{(\theta l)^2}
+                 \int_{B(w,C\theta l)}|S b(z)|\dd z\dd\theta
+ \le C\int_{B(w,Cl)}\frac{|S b(z)|}{d(w,z)}\dd z .
+\]
+For the edge between the independent points, at each parameter one
+endpoint coefficient is at least $1/2$, so its interpolation density
+is $O(l^{-2})$ in $B(u,Cl)$. This term obeys the same bound.
+Mollification regularizes these kernels exactly as before. At
+almost every time $|d_t'|$ equals the magnitude of the projected
+relative velocity for a minimizing lift of the chord; this follows
+by differentiating the minimum over the locally finite choices of
+lift, away from the null set of nondifferentiability. Diagonal
+pairs give zero. Now apply (4) with $V$ and the projected measure
+of $|S b_t|$. The lower bound uses $R-m\le V$.
+
+\paragraph{Sharp loss when compression deteriorates.}
+Fix any $h\in(0,1/16]$. There are smooth flows of action at most one
+with two-sided compression parameter $\beta\downarrow0$ for which
+$\oscill_h\le1$, while even $\sup_\pi\int\log(1+V/(h+d_0))\dd\pi
+\ge c_h\log(1/\beta)$ for all sufficiently small $\beta$.
+Thus removing the logarithmic dependence on the compression bound
+from (2) at fixed resolution would give a false statement.
+
+In an embedded disk use a smooth nonincreasing radial cutoff $\chi$,
+one on $[0,1]$, zero on $[8,\infty)$ and $|s\chi'(s)|\le2$;
+one can smooth a linear cutoff in $\log s$ inside $(0,\log 8)$.
+Fix $r\ll h$ and take $\delta\ll r$. With the disk centered at zero set
+\[
+ b(t,x)=\frac{\rho'(t)}{\rho(t)}\chi(|x|/\rho(t))x .
+\]
+Decrease $\rho$ from $r$ to $\delta$ and oscillate between $\delta$
+and $2\delta$ for $N=\lfloor c/\delta^2\rfloor$ full round trips
+using smooth clocks flat at the joins. The action is at most
+$C\int\rho|\rho'|\le C(r^2+N\delta^2)\le1$ for small fixed $c,r$.
+The flow depends on the current value of $\rho$ alone, by uniqueness
+for the equation with $\rho$ as independent variable. On a monotone
+decrease the logarithmic Jacobian derivative with respect to
+$\log\rho$ equals $2\chi+s\chi'\in[-2,2]$. Therefore all the
+Jacobians lie in $[\beta,\beta^{-1}]$ with $\beta=(\delta/r)^2$,
+including during retracings. Every trajectory is fixed outside
+$B(0,8r)$ or remains inside it. Hence $R-m\le32r$ for every pair
+and $\oscill_h\le\log(1+32r/h)\le1$.
+
+Reflect the initial disk $B(0,r)$ through zero and pair its
+complement diagonally; this is a coupling with area marginals.
+For $r/4<|x|<r/2$ the two trajectories are
+$\pm(\rho(t)/r)x$. Thus $V=L\ge c'N\delta$ there and $d_0\le r$.
+This proves the lower bound by integrating over a fixed annular area.
+The retained pairs have no substantial increase over their initial
+distance. The example tests the general-flow statistic. Its
+compression parameter varies and it does not mix the prescribed band.
+
+\paragraph{Original colors and the remaining estimate.}
+Run an admissible every-disk mixer backwards. Pair the terminal image
+of $1/8<y<3/8$ with its white neighbors inside the $\varepsilon$-disk
+using uniform disk area. This has mass at least $\lambda\kappa/4$,
+both marginals dominated by area, initial distance at most
+$h=\varepsilon$ and final distance at least $1/8$. Normalize by its
+mass for (1). In fact $1/8\le R\le\operatorname{diam}\T$ puts all
+these pairs in at most five bins, so angular motion and retracing
+increase their mean log relative travel over their actual record
+gain by at most $C+\log(1+C_{\kappa,\lambda}A)$ on the full reverse
+history. On interior segments (1) still applies with the actual
+radius distribution and reparametrized starting labels. Their
+marginal bounds and two-time compression are controlled by
+$\kappa,\lambda$.
+
+Estimate (2) shows that a unit-action bound for the two-sided
+distance oscillation pays for Neon's unsigned path-length statistic
+uniformly in the cutoff, even with arbitrarily many switches and
+arbitrary mixtures of initial distances. It leaves open the cost
+of the actual logarithmic separation from $\varepsilon$ to $1/8$
+for the original colored pairs. No uniform bound for that separation
+on general unit-action stages has been established here.
+\end{document}
