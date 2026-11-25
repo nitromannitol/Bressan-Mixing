@@ -1,5 +1,7 @@
 # References for the mixing problem
 
+[Compare the hypotheses and conclusions in the original papers](formulations.md)
+
 ## The conjecture and partial results
 
 - Alberto Bressan asks for the cost of mixing a half-square on the flat torus. Conjecture 1 in §2 specifies the compression bound, the fraction of each color required in every disk and the proposed logarithmic rate. [*A lemma and a conjecture on the cost of rearrangements*](https://arxiv.org/abs/math/0302228)
