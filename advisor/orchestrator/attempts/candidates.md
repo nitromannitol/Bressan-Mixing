@@ -1,6 +1,6 @@
-# Standalone candidates for the full conjecture
+# The counterexample and earlier proof attempts
 
-The [guarded parking manuscript](../../../proofs/guarded-parking-and-every-disk-mixing.pdf) gives a complete candidate counterexample for the prescribed half-band in every terminal disk. It develops Carbon’s proposed mechanism with a revised schedule. [Internal referee notes](../guarded-parking-referee-notes.md)
+The [paper](../../../proofs/mixing-a-half-band-on-the-torus.pdf) gives a counterexample for the prescribed half-band with mixing in every terminal disk. It develops Carbon’s proposed mechanism with a revised schedule. [Internal referee notes](../guarded-parking-referee-notes.md)
 
 The two independent workers’ submissions toward the proposed lower bound are archived below.
 

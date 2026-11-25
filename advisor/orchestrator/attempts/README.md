@@ -1,6 +1,6 @@
 # Proof attempts for the original Bressan mixing conjecture
 
-The project has published a [complete candidate counterexample](../../../proofs/guarded-parking-and-every-disk-mixing.pdf) based on a revised version of Carbon’s strip construction. It has undergone internal mathematical checks. External review is outstanding. Each independent agent has been asked to submit a standalone candidate proof under the [original hypotheses](neon/PROBLEM.md) and to identify any missing inference. The journals preserve their working arguments, including claims later corrected or withdrawn. [Standalone candidate submissions](candidates.md) · [Index of dated audits](audits.md)
+The [paper](../../../proofs/mixing-a-half-band-on-the-torus.pdf) gives a counterexample to Bressan’s mixing conjecture. Each independent agent has been asked to submit a standalone candidate proof under the [original hypotheses](neon/PROBLEM.md) and to identify any missing inference. The journals preserve their working arguments, including claims later corrected or withdrawn. [Standalone candidate submissions](candidates.md) · [Index of dated audits](audits.md)
 
 | Record | Neon XHigh | Carbon High |
 | --- | --- | --- |
