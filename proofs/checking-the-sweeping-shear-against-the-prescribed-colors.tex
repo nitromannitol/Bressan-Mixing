@@ -1,0 +1,95 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=.95in,vmargin=.85in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Checking the sweeping shear against the prescribed colors}}
+\newcommand{\dd}{\,d}
+\begin{document}
+\begin{center}
+{\Large\bfseries Checking the sweeping shear against the prescribed colors}\\[3pt]
+Bressan Mixing Project, 25 November 2026
+\end{center}
+Neon's Checkpoint 42 asserts that alternating the displayed horizontal
+and vertical sweeping steps in Obstruction 49(c) produces a sharp
+every-disk mixer. In one horizontal sweep its field is
+$b=(M\mathbf1_{(0,Mt)}(y),0)$ for $0<t<1/(2M)$. The output displacement is
+\[
+ F(y)=\int_0^{1/(2M)}M\mathbf1_{(0,Mt)}(y)\dd t
+       =\begin{cases}1/2-y,&0<y<1/2,\\0,&1/2<y<1.\end{cases}
+\]
+The vertical sweep interchanges the coordinates. Both fields vanish
+on the entire upper-right quarter throughout their sweeps. If each
+field is convolved in space with a smooth kernel supported in a
+radius-$\delta$ ball, both still vanish on
+$(1/2+\delta,1-\delta)^2$. In particular for $\delta<1/16$, the disk
+of radius $1/16$ about $(3/4,3/4)$ is fixed pointwise for any number
+or ordering of the stated sweeps. The flow is a diffeomorphism; no
+other particle can enter that disk. Its blue fraction is zero. This
+also rules out mixing at any smaller radius for every fixed
+$\kappa>0$. In the sharp horizontal field a nontrivial positive
+superlevel is a strip of area $Mt$ and perimeter two, so its
+area-to-perimeter ratio is $Mt/2$, reaching $1/4$ only at the end.
+The local checkpoint script's entry point invokes a component estimate
+and the tests for Obstruction 49(a,b); it contains no test for 49(c).
+
+\paragraph{The meaning of the component estimate on a crossing.}
+AK.1 controls the \emph{sum} of pair differences from components with
+area-to-perimeter ratio at most $Kr$. If this sum is small compared
+with the required total number of crossings, Markov's inequality
+allows one to retain many crossings on which most of the required
+work comes from the complementary components. One cannot require
+their exclusive contribution. The following smooth perturbation
+checks this distinction on flows satisfying exactly the original
+endpoint, area and color conditions.
+
+Fix any admissible smooth flow, any finite list of shells $[r/16,r]$,
+$0<r_{\min}\le r\le1/16$, and any extra action budget $\eta>0$.
+We can keep the final map and all-time compression bounds, spend
+less than $\eta$ extra, and make every completed last-exit crossing
+of every listed shell include positive outward radial motion from
+velocity domains of arbitrarily small positive area-to-perimeter ratio.
+The construction can be applied to the reversed history for the
+mixing test and reversed back. The inserted maps preserve area,
+so every original forward-time Jacobian bound is also preserved.
+
+Indeed take a finite subdivision of the original time such that on
+any one subinterval every pair distance changes by a factor between
+$1/\sqrt2$ and $\sqrt2$, also between any two times therein.
+Gronwall applied to the global spatial Lipschitz norm gives such a
+mesh for each smooth flow. At each node, including both endpoints,
+insert eight smooth shear pulses. Each pulse goes out and returns
+exactly along the same shear. Its transverse profile is a sine or
+cosine of integer frequency $k$ or $k+1$, and its displacement
+direction is horizontal or vertical. Every nonconstant positive
+or negative median-centered superlevel component during a pulse
+is a strip of width at most $1/(2k)$ and perimeter two. Take $k$
+as large as desired. Choose the positive displacement amplitudes
+so that the summed extra gradient action (bounded by a constant
+times $k$ times the sum of amplitudes) is below $\eta$. Also keep the
+relative displacement of every pair within a block below
+$r_{\min}/1024$ relative to the beginning of the block. Smoothly
+reparametrize all pieces with flat joins into the original time
+interval. The final map is exact.
+
+In any completed last-exit crossing consider a time at distance $r/4$.
+If this falls in a block, every time in that block stays strictly
+between $r/16$ and $r$. If it falls in a mesh interval, the factor
+$\sqrt2$ bound puts an adjacent node strictly inside the shell, and
+its entire block also stays strictly inside. No time between the
+chosen time and that block hits either boundary, so the block belongs
+to the very same crossing. Given any distinct endpoints at its start,
+some transverse coordinate differs modulo one. The coprime
+frequencies $k,k+1$ distinguish the two phases at one of the
+frequencies, and at least one of sine and cosine then takes distinct
+values. All preceding pulses have returned to identity. During this
+particular shear the local relative vector follows a nontrivial
+straight segment and retraces it. Its Euclidean norm stays within
+the torus injectivity radius and increases strictly on an interval
+of positive length on at least one leg. The sampled velocity component
+has a positive measure of separating levels there. Only the thin
+strips described above are active. Their extra contribution can be
+arbitrarily small. This perturbation is compatible with the averaged
+large-component bound and upgrades no candidate to a solution of the
+logarithmic conjecture.
+\end{document}
