@@ -1,0 +1,1096 @@
+import Bressan.SmoothRectangles
+
+noncomputable section
+open Set MeasureTheory
+open scoped Classical
+namespace Bressan.Smooth
+
+section Hamiltonian
+
+/-- `s_p(x,y) = x^{2p} + y^{2p}`. -/
+def sP (p : ℕ) (z : ℝ × ℝ) : ℝ := z.1 ^ (2 * p) + z.2 ^ (2 * p)
+
+/-- The Hamiltonian of the paper, `H_p(x,y) = ½ (x^{2p} + y^{2p})^{1/p}`. -/
+def Hp (p : ℕ) (z : ℝ × ℝ) : ℝ := (1 / 2) * sP p z ^ ((1 : ℝ) / p)
+
+/-- `K_p = {H_p < 1/2}`. -/
+def Kp (p : ℕ) : Set (ℝ × ℝ) := {z | Hp p z < 1 / 2}
+
+/-- The `ℓ^{2p}`-norm `N_p = s_p^{1/(2p)}`; we show `H_p = N_p^2 / 2`. -/
+def Np (p : ℕ) (z : ℝ × ℝ) : ℝ := sP p z ^ ((1 : ℝ) / (2 * p))
+
+/-- The Euclidean counterclockwise quarter-turn of the plane about the origin. -/
+def rot90 (z : ℝ × ℝ) : ℝ × ℝ := (-z.2, z.1)
+
+variable {p : ℕ}
+
+lemma even_pow_nonneg' (x : ℝ) (p : ℕ) : 0 ≤ x ^ (2 * p) := (even_two_mul p).pow_nonneg x
+
+lemma sP_nonneg (p : ℕ) (z : ℝ × ℝ) : 0 ≤ sP p z :=
+  add_nonneg (even_pow_nonneg' _ _) (even_pow_nonneg' _ _)
+
+lemma sP_pos (hp : 0 < p) {z : ℝ × ℝ} (hz : z ≠ 0) : 0 < sP p z := by
+  have : 2 * p ≠ 0 := by omega
+  rcases eq_or_ne z.1 0 with h1 | h1
+  · have h2 : z.2 ≠ 0 := fun h2 => hz (Prod.ext h1 h2)
+    exact add_pos_of_nonneg_of_pos (even_pow_nonneg' _ _) ((even_two_mul p).pow_pos h2)
+  · exact add_pos_of_pos_of_nonneg ((even_two_mul p).pow_pos h1) (even_pow_nonneg' _ _)
+
+lemma sP_zero (hp : 0 < p) : sP p 0 = 0 := by
+  simp [sP, zero_pow (show 2 * p ≠ 0 by omega)]
+
+lemma Np_nonneg (p : ℕ) (z : ℝ × ℝ) : 0 ≤ Np p z := Real.rpow_nonneg (sP_nonneg p z) _
+
+lemma Np_pos (hp : 0 < p) {z : ℝ × ℝ} (hz : z ≠ 0) : 0 < Np p z :=
+  Real.rpow_pos_of_pos (sP_pos hp hz) _
+
+lemma Np_pow (hp : 0 < p) (z : ℝ × ℝ) : Np p z ^ (2 * p) = sP p z := by
+  have hp' : (p : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr (by omega)
+  unfold Np
+  rw [← Real.rpow_natCast, ← Real.rpow_mul (sP_nonneg p z)]
+  have : (1 : ℝ) / (2 * p) * ((2 * p : ℕ) : ℝ) = 1 := by push_cast; field_simp
+  rw [this, Real.rpow_one]
+
+lemma Hp_eq (hp : 0 < p) (z : ℝ × ℝ) : Hp p z = Np p z ^ 2 / 2 := by
+  have hp' : (p : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr (by omega)
+  unfold Hp Np
+  rw [← Real.rpow_natCast, ← Real.rpow_mul (sP_nonneg p z)]
+  have : (1 : ℝ) / (2 * p) * ((2 : ℕ) : ℝ) = 1 / p := by push_cast; field_simp
+  rw [this]; ring
+
+lemma Hp_nonneg (hp : 0 < p) (z : ℝ × ℝ) : 0 ≤ Hp p z := by
+  rw [Hp_eq hp]; positivity
+
+lemma Hp_pos (hp : 0 < p) {z : ℝ × ℝ} (hz : z ≠ 0) : 0 < Hp p z := by
+  rw [Hp_eq hp]; have := Np_pos hp hz; positivity
+
+lemma Hp_zero (hp : 0 < p) : Hp p 0 = 0 := by
+  have hp' : (1 : ℝ) / p ≠ 0 := by
+    have : (p : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr (by omega)
+    simpa using this
+  simp only [Hp, sP_zero hp]
+  rw [Real.zero_rpow hp']; ring
+
+/-- Uniqueness characterisation of `N_p`. -/
+lemma Np_eq_of_pow (hp : 0 < p) {z : ℝ × ℝ} {r : ℝ} (hr : 0 ≤ r) (h : sP p z = r ^ (2 * p)) :
+    Np p z = r := by
+  rw [← pow_left_inj₀ (Np_nonneg p z) hr (by omega : 2 * p ≠ 0), Np_pow hp, h]
+
+lemma abs_fst_le_Np (hp : 0 < p) (z : ℝ × ℝ) : |z.1| ≤ Np p z := by
+  rw [← pow_le_pow_iff_left₀ (abs_nonneg _) (Np_nonneg p z) (by omega : 2 * p ≠ 0), Np_pow hp,
+    (even_two_mul p).pow_abs]
+  exact le_add_of_nonneg_right (even_pow_nonneg' _ _)
+
+lemma abs_snd_le_Np (hp : 0 < p) (z : ℝ × ℝ) : |z.2| ≤ Np p z := by
+  rw [← pow_le_pow_iff_left₀ (abs_nonneg _) (Np_nonneg p z) (by omega : 2 * p ≠ 0), Np_pow hp,
+    (even_two_mul p).pow_abs]
+  exact le_add_of_nonneg_left (even_pow_nonneg' _ _)
+
+/-- Degree-one homogeneity of `N_p`. -/
+lemma Np_smul (hp : 0 < p) (c : ℝ) (z : ℝ × ℝ) : Np p (c • z) = |c| * Np p z := by
+  apply Np_eq_of_pow hp (mul_nonneg (abs_nonneg c) (Np_nonneg p z))
+  rw [mul_pow, Np_pow hp, (even_two_mul p).pow_abs]
+  simp only [sP, Prod.smul_fst, Prod.smul_snd, smul_eq_mul, mul_pow]
+  ring
+
+/-- Degree-two homogeneity of `H_p`: `H_p(c z) = c² H_p(z)`. -/
+lemma Hp_smul (hp : 0 < p) (c : ℝ) (z : ℝ × ℝ) : Hp p (c • z) = c ^ 2 * Hp p z := by
+  rw [Hp_eq hp, Hp_eq hp, Np_smul hp, mul_pow, sq_abs]; ring
+
+/-- Fourfold rotational symmetry of `s_p`. -/
+lemma sP_rot90 (p : ℕ) (z : ℝ × ℝ) : sP p (rot90 z) = sP p z := by
+  simp only [sP, rot90, (even_two_mul p).neg_pow]; ring
+
+/-- Fourfold rotational symmetry of `H_p`: `H_p(-y,x) = H_p(x,y)`. -/
+lemma Hp_rot90 (p : ℕ) (z : ℝ × ℝ) : Hp p (rot90 z) = Hp p z := by
+  simp only [Hp, sP_rot90]
+
+lemma Np_rot90 (p : ℕ) (z : ℝ × ℝ) : Np p (rot90 z) = Np p z := by
+  simp only [Np, sP_rot90]
+
+lemma Hp_lt_half_iff (hp : 0 < p) (z : ℝ × ℝ) : Hp p z < 1 / 2 ↔ Np p z < 1 := by
+  rw [Hp_eq hp]
+  constructor
+  · intro h
+    by_contra h'
+    have h'' := not_lt.mp h'
+    nlinarith
+  · intro h
+    have := Np_nonneg p z
+    nlinarith
+
+lemma Hp_le_half_iff (hp : 0 < p) (z : ℝ × ℝ) : Hp p z ≤ 1 / 2 ↔ Np p z ≤ 1 := by
+  rw [Hp_eq hp]
+  have := Np_nonneg p z
+  constructor
+  · intro h
+    by_contra h'
+    have h'' := not_le.mp h'
+    nlinarith
+  · intro h
+    nlinarith
+
+/-- `K_p` lies in the open square `(-1,1)²`. -/
+lemma Kp_subset_square (hp : 0 < p) : Kp p ⊆ rect (-1) 1 (-1) 1 := by
+  intro z hz
+  have hN : Np p z < 1 := (Hp_lt_half_iff hp z).1 hz
+  have h1 := abs_fst_le_Np hp z
+  have h2 := abs_snd_le_Np hp z
+  rw [mem_rect]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> [linarith [neg_abs_le z.1]; linarith [le_abs_self z.1];
+    linarith [neg_abs_le z.2]; linarith [le_abs_self z.2]]
+
+/-- The side `m_p = 2p/(2p+1)` of a square contained in `K_p`. -/
+def innerSide (p : ℕ) : ℝ := (1 + 1 / (2 * p : ℝ))⁻¹
+
+lemma innerSide_pow_le (hp : 0 < p) : innerSide p ^ (2 * p) ≤ 1 / 2 := by
+  have hp' : (0 : ℝ) < p := Nat.cast_pos.mpr hp
+  have key : 1 + ((2 * p : ℕ) : ℝ) * (1 / (2 * p : ℝ)) ≤ (1 + 1 / (2 * p : ℝ)) ^ (2 * p) :=
+    one_add_mul_le_pow (by have : (0 : ℝ) ≤ 1 / (2 * p) := by positivity
+                           linarith) _
+  have e : ((2 * p : ℕ) : ℝ) * (1 / (2 * p : ℝ)) = 1 := by push_cast; field_simp
+  rw [e] at key
+  have key' : (2 : ℝ) ≤ (1 + 1 / (2 * p : ℝ)) ^ (2 * p) := by linarith
+  unfold innerSide
+  rw [inv_pow, show (1 : ℝ) / 2 = 2⁻¹ by norm_num]
+  exact inv_anti₀ (by norm_num : (0 : ℝ) < 2) key'
+
+lemma innerSide_pos (hp : 0 < p) : 0 < innerSide p := by
+  unfold innerSide; positivity
+
+lemma one_sub_innerSide (hp : 0 < p) : 1 - innerSide p = 1 / (2 * p + 1) := by
+  have hp' : (0 : ℝ) < p := Nat.cast_pos.mpr hp
+  unfold innerSide
+  field_simp
+  ring
+
+/-- The open square `(-m_p, m_p)²` lies in `K_p`. -/
+lemma inner_square_subset_Kp (hp : 0 < p) :
+    rect (-innerSide p) (innerSide p) (-innerSide p) (innerSide p) ⊆ Kp p := by
+  intro z hz
+  obtain ⟨h1, h2, h3, h4⟩ := mem_rect.1 hz
+  have hm := innerSide_pos hp
+  have hx : |z.1| < innerSide p := abs_lt.2 ⟨h1, h2⟩
+  have hy : |z.2| < innerSide p := abs_lt.2 ⟨h3, h4⟩
+  have hn : 2 * p ≠ 0 := by omega
+  have ex : z.1 ^ (2 * p) < innerSide p ^ (2 * p) := by
+    rw [← (even_two_mul p).pow_abs]
+    exact pow_lt_pow_left₀ hx (abs_nonneg _) hn
+  have ey : z.2 ^ (2 * p) < innerSide p ^ (2 * p) := by
+    rw [← (even_two_mul p).pow_abs]
+    exact pow_lt_pow_left₀ hy (abs_nonneg _) hn
+  have hs : sP p z < 1 ^ (2 * p) := by
+    rw [one_pow]; unfold sP; linarith [innerSide_pow_le hp]
+  show Hp p z < 1 / 2
+  rw [Hp_lt_half_iff hp, ← pow_lt_pow_iff_left₀ (Np_nonneg p z) zero_le_one hn, Np_pow hp]
+  exact hs
+
+/-- **`K_p` fills the square**: `|(-1,1)² \ K_p| ≤ 4/p`. -/
+theorem volume_square_diff_Kp_le (hp : 0 < p) :
+    volume (rect (-1) 1 (-1) 1 \ Kp p) ≤ ENNReal.ofReal (4 / p) := by
+  set m := innerSide p with hm_def
+  have hm := innerSide_pos hp
+  have hm1 : m < 1 := by
+    have := one_sub_innerSide hp
+    have : (0 : ℝ) < 1 / (2 * p + 1) := by positivity
+    linarith
+  set I : Set ℝ := Ioo (-1 : ℝ) 1 with hI
+  set A1 : Set ℝ := Ioc (-1 : ℝ) (-m) with hA1
+  set A2 : Set ℝ := Ico m (1 : ℝ) with hA2
+  have hsub : rect (-1) 1 (-1) 1 \ Kp p ⊆ ((A1 ×ˢ I ∪ A2 ×ˢ I) ∪ (I ×ˢ A1 ∪ I ×ˢ A2)) := by
+    intro z hz
+    obtain ⟨hz1, hz2⟩ := hz
+    obtain ⟨h1, h2, h3, h4⟩ := mem_rect.1 hz1
+    have hnot : z ∉ rect (-m) m (-m) m := fun h => hz2 (inner_square_subset_Kp hp h)
+    rw [mem_rect] at hnot
+    simp only [hI, hA1, hA2, mem_union, mem_prod, mem_Ioc, mem_Ioo, mem_Ico]
+    by_cases a1 : -m < z.1
+    · by_cases a2 : z.1 < m
+      · by_cases a3 : -m < z.2
+        · have a4 : m ≤ z.2 := not_lt.mp fun a4 => hnot ⟨a1, a2, a3, a4⟩
+          right; right; exact ⟨⟨h1, h2⟩, a4, h4⟩
+        · have a3 := not_lt.mp a3
+          right; left; exact ⟨⟨h1, h2⟩, h3, a3⟩
+      · have a2 := not_lt.mp a2
+        left; right; exact ⟨⟨a2, h2⟩, h3, h4⟩
+    · have a1 := not_lt.mp a1
+      left; left; exact ⟨⟨h1, a1⟩, h3, h4⟩
+  have hvol : ∀ (A B : Set ℝ), volume (A ×ˢ B) = volume A * volume B := fun A B => by
+    rw [Measure.volume_eq_prod, Measure.prod_prod]
+  have vI : volume I = ENNReal.ofReal 2 := by rw [hI, Real.volume_Ioo]; norm_num
+  have vA1 : volume A1 = ENNReal.ofReal (1 - m) := by rw [hA1, Real.volume_Ioc]; ring_nf
+  have vA2 : volume A2 = ENNReal.ofReal (1 - m) := by rw [hA2, Real.volume_Ico]
+  have h1m : 0 ≤ 1 - m := by linarith
+  calc volume (rect (-1) 1 (-1) 1 \ Kp p)
+      ≤ volume ((A1 ×ˢ I ∪ A2 ×ˢ I) ∪ (I ×ˢ A1 ∪ I ×ˢ A2)) := measure_mono hsub
+    _ ≤ (volume (A1 ×ˢ I) + volume (A2 ×ˢ I)) + (volume (I ×ˢ A1) + volume (I ×ˢ A2)) := by
+        refine (measure_union_le _ _).trans (add_le_add ?_ ?_) <;> exact measure_union_le _ _
+    _ = ENNReal.ofReal (8 * (1 - m)) := by
+        simp only [hvol, vI, vA1, vA2]
+        rw [← ENNReal.ofReal_mul h1m, ← ENNReal.ofReal_mul (by norm_num),
+          ← ENNReal.ofReal_add (by positivity) (by positivity),
+          ← ENNReal.ofReal_add (by positivity) (by positivity),
+          ← ENNReal.ofReal_add (by positivity) (by positivity)]
+        congr 1; ring
+    _ ≤ ENNReal.ofReal (4 / p) := by
+        apply ENNReal.ofReal_le_ofReal
+        rw [hm_def, one_sub_innerSide hp]
+        have hp' : (0 : ℝ) < p := Nat.cast_pos.mpr hp
+        rw [mul_one_div, div_le_div_iff₀ (by positivity) hp']
+        nlinarith
+
+end Hamiltonian
+
+/-! ### Explicit derivatives of `H_p` -/
+
+section Derivatives
+
+variable {p : ℕ}
+
+/-- `∂ₓ H_p = 2 H_p x^{2p-1} / s_p` (with the convention `a/0 = 0` at the origin). -/
+def dHx (p : ℕ) (z : ℝ × ℝ) : ℝ := 2 * Hp p z * z.1 ^ (2 * p - 1) / sP p z
+
+/-- `∂_y H_p = 2 H_p y^{2p-1} / s_p`. -/
+def dHy (p : ℕ) (z : ℝ × ℝ) : ℝ := 2 * Hp p z * z.2 ^ (2 * p - 1) / sP p z
+
+/-- `∂ₓₓ H_p`. -/
+def dHxx (p : ℕ) (z : ℝ × ℝ) : ℝ :=
+  2 * Hp p z * ((2 * p - 1 : ℝ) * z.1 ^ (2 * p - 2) / sP p z
+    - (2 * p - 2 : ℝ) * z.1 ^ (4 * p - 2) / sP p z ^ 2)
+
+/-- `∂_yy H_p`. -/
+def dHyy (p : ℕ) (z : ℝ × ℝ) : ℝ :=
+  2 * Hp p z * ((2 * p - 1 : ℝ) * z.2 ^ (2 * p - 2) / sP p z
+    - (2 * p - 2 : ℝ) * z.2 ^ (4 * p - 2) / sP p z ^ 2)
+
+/-- `∂ₓ∂_y H_p`. -/
+def dHxy (p : ℕ) (z : ℝ × ℝ) : ℝ :=
+  -(2 * Hp p z * ((2 * p - 2 : ℝ) * z.1 ^ (2 * p - 1) * z.2 ^ (2 * p - 1) / sP p z ^ 2))
+
+lemma sP_swap (p : ℕ) (z : ℝ × ℝ) : sP p z.swap = sP p z := by
+  simp only [sP, Prod.fst_swap, Prod.snd_swap]; ring
+
+lemma Hp_swap (p : ℕ) (z : ℝ × ℝ) : Hp p z.swap = Hp p z := by simp only [Hp, sP_swap]
+
+lemma Np_swap (p : ℕ) (z : ℝ × ℝ) : Np p z.swap = Np p z := by simp only [Np, sP_swap]
+
+lemma dHy_eq_dHx_swap (p : ℕ) (z : ℝ × ℝ) : dHy p z = dHx p z.swap := by
+  simp only [dHy, dHx, Hp_swap, sP_swap, Prod.fst_swap]
+
+lemma dHyy_eq_dHxx_swap (p : ℕ) (z : ℝ × ℝ) : dHyy p z = dHxx p z.swap := by
+  simp only [dHyy, dHxx, Hp_swap, sP_swap, Prod.fst_swap]
+
+lemma dHxy_swap (p : ℕ) (z : ℝ × ℝ) : dHxy p z.swap = dHxy p z := by
+  simp only [dHxy, Hp_swap, sP_swap, Prod.fst_swap, Prod.snd_swap]; ring
+
+lemma hasDerivAt_sP_x (p : ℕ) (x y : ℝ) :
+    HasDerivAt (fun x => sP p (x, y)) (((2 * p : ℕ) : ℝ) * x ^ (2 * p - 1)) x := by
+  have := (hasDerivAt_pow (2 * p) x).add_const (y ^ (2 * p)); exact this
+
+lemma hasDerivAt_sP_y (p : ℕ) (x y : ℝ) :
+    HasDerivAt (fun y => sP p (x, y)) (((2 * p : ℕ) : ℝ) * y ^ (2 * p - 1)) y := by
+  have := (hasDerivAt_pow (2 * p) y).const_add (x ^ (2 * p)); exact this
+
+/-- `∂ₓ H_p = dHx` along horizontal lines avoiding the origin. -/
+lemma hasDerivAt_Hp_x (hp : 0 < p) {x y : ℝ} (hz : ((x, y) : ℝ × ℝ) ≠ 0) :
+    HasDerivAt (fun x => Hp p (x, y)) (dHx p (x, y)) x := by
+  have hS : sP p (x, y) ≠ 0 := (sP_pos hp hz).ne'
+  have hp' : (p : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr (by omega)
+  have h1 := ((hasDerivAt_sP_x p x y).rpow_const (p := 1 / (p : ℝ)) (Or.inl hS)).const_mul (1 / 2)
+  refine h1.congr_deriv ?_
+  unfold dHx Hp
+  rw [Real.rpow_sub_one hS]
+  push_cast
+  field_simp
+
+lemma hasDerivAt_Hp_y (hp : 0 < p) {x y : ℝ} (hz : ((x, y) : ℝ × ℝ) ≠ 0) :
+    HasDerivAt (fun y => Hp p (x, y)) (dHy p (x, y)) y := by
+  have hz' : ((y, x) : ℝ × ℝ) ≠ 0 := fun h => hz (by
+    simp only [Prod.mk_eq_zero] at h ⊢; exact ⟨h.2, h.1⟩)
+  have h := hasDerivAt_Hp_x hp hz'
+  have e : (fun y' => Hp p (y', x)) = fun y' => Hp p (x, y') := by
+    funext y'; exact (Hp_swap p (x, y')).symm ▸ rfl
+  rw [e] at h
+  rwa [dHy_eq_dHx_swap]
+
+/-- `∂ₓ (∂ₓ H_p) = dHxx` along horizontal lines avoiding the origin. -/
+lemma hasDerivAt_dHx_x (hp : 0 < p) {x y : ℝ} (hz : ((x, y) : ℝ × ℝ) ≠ 0) :
+    HasDerivAt (fun x => dHx p (x, y)) (dHxx p (x, y)) x := by
+  obtain ⟨k, rfl⟩ : ∃ k, p = k + 1 := ⟨p - 1, by omega⟩
+  have hS : sP (k + 1) (x, y) ≠ 0 := (sP_pos hp hz).ne'
+  have h := (((hasDerivAt_Hp_x hp hz).const_mul 2).mul (hasDerivAt_pow (2 * (k + 1) - 1) x)).div
+    (hasDerivAt_sP_x (k + 1) x y) hS
+  refine h.congr_deriv ?_
+  have e1 : 2 * (k + 1) - 1 = 2 * k + 1 := by omega
+  have e2 : 2 * (k + 1) - 2 = 2 * k := by omega
+  have e3 : 4 * (k + 1) - 2 = 4 * k + 2 := by omega
+  have e4 : 2 * k + 1 - 1 = 2 * k := by omega
+  simp only [Pi.mul_apply]
+  unfold dHxx dHx
+  simp only [e1, e2, e3, e4]
+  have hS' : x ^ (2 * (k + 1)) + y ^ (2 * (k + 1)) ≠ 0 := hS
+  simp only [sP] at hS ⊢
+  push_cast
+  field_simp
+  ring
+
+/-- `∂_y (∂ₓ H_p) = dHxy` along vertical lines avoiding the origin. -/
+lemma hasDerivAt_dHx_y (hp : 0 < p) {x y : ℝ} (hz : ((x, y) : ℝ × ℝ) ≠ 0) :
+    HasDerivAt (fun y => dHx p (x, y)) (dHxy p (x, y)) y := by
+  obtain ⟨k, rfl⟩ : ∃ k, p = k + 1 := ⟨p - 1, by omega⟩
+  have hS : sP (k + 1) (x, y) ≠ 0 := (sP_pos hp hz).ne'
+  have h := (((hasDerivAt_Hp_y hp hz).const_mul 2).mul_const (x ^ (2 * (k + 1) - 1))).div
+    (hasDerivAt_sP_y (k + 1) x y) hS
+  refine h.congr_deriv ?_
+  have e1 : 2 * (k + 1) - 1 = 2 * k + 1 := by omega
+  unfold dHxy dHy
+  simp only [e1]
+  simp only [sP] at hS ⊢
+  push_cast
+  field_simp
+  ring
+
+lemma hasDerivAt_dHy_y (hp : 0 < p) {x y : ℝ} (hz : ((x, y) : ℝ × ℝ) ≠ 0) :
+    HasDerivAt (fun y => dHy p (x, y)) (dHyy p (x, y)) y := by
+  have hz' : ((y, x) : ℝ × ℝ) ≠ 0 := fun h => hz (by
+    simp only [Prod.mk_eq_zero] at h ⊢; exact ⟨h.2, h.1⟩)
+  have h := hasDerivAt_dHx_x hp hz'
+  have e : (fun y' => dHx p (y', x)) = fun y' => dHy p (x, y') := by
+    funext y'; rw [dHy_eq_dHx_swap]; rfl
+  rw [e] at h
+  rwa [dHyy_eq_dHxx_swap]
+
+lemma hasDerivAt_dHy_x (hp : 0 < p) {x y : ℝ} (hz : ((x, y) : ℝ × ℝ) ≠ 0) :
+    HasDerivAt (fun x => dHy p (x, y)) (dHxy p (x, y)) x := by
+  have hz' : ((y, x) : ℝ × ℝ) ≠ 0 := fun h => hz (by
+    simp only [Prod.mk_eq_zero] at h ⊢; exact ⟨h.2, h.1⟩)
+  have h := hasDerivAt_dHx_y hp hz'
+  have e : (fun x' => dHx p (y, x')) = fun x' => dHy p (x', y) := by
+    funext x'; rw [dHy_eq_dHx_swap]; rfl
+  rw [e] at h
+  have e2 : dHxy p (y, x) = dHxy p (x, y) := dHxy_swap p (x, y)
+  rwa [e2] at h
+
+/-! ### Inequalities for the derivatives -/
+
+/-- Euler's identity for the degree-two homogeneous `H_p`. -/
+lemma euler_Hp (hp : 0 < p) (z : ℝ × ℝ) : z.1 * dHx p z + z.2 * dHy p z = 2 * Hp p z := by
+  rcases eq_or_ne z 0 with rfl | hz
+  · simp [dHx, dHy, Hp_zero hp]
+  obtain ⟨k, rfl⟩ : ∃ k, p = k + 1 := ⟨p - 1, by omega⟩
+  have hS : sP (k + 1) z ≠ 0 := (sP_pos hp hz).ne'
+  have e1 : 2 * (k + 1) - 1 = 2 * k + 1 := by omega
+  unfold dHx dHy
+  simp only [e1]
+  simp only [sP] at hS ⊢
+  field_simp
+  ring
+
+lemma abs_dHx_le_Np (hp : 0 < p) (z : ℝ × ℝ) : |dHx p z| ≤ Np p z := by
+  rcases eq_or_ne z 0 with rfl | hz
+  · rw [show dHx p 0 = 0 by simp [dHx, sP_zero hp]]; simpa using Np_nonneg p 0
+  obtain ⟨k, rfl⟩ : ∃ k, p = k + 1 := ⟨p - 1, by omega⟩
+  have hN := Np_pos hp hz
+  have e1 : 2 * (k + 1) - 1 = 2 * k + 1 := by omega
+  have hx : |z.1| ^ (2 * k + 1) ≤ Np (k + 1) z ^ (2 * k + 1) :=
+    pow_le_pow_left₀ (abs_nonneg _) (abs_fst_le_Np hp z) _
+  unfold dHx
+  rw [e1, Hp_eq hp, ← Np_pow hp z, abs_div, abs_mul, abs_mul, abs_pow,
+    abs_of_pos (by positivity : (0 : ℝ) < Np (k + 1) z ^ (2 * (k + 1))),
+    abs_of_pos (by norm_num : (0 : ℝ) < 2), abs_of_pos (by positivity : (0 : ℝ) < Np (k + 1) z ^ 2 / 2)]
+  rw [div_le_iff₀ (by positivity)]
+  have h2 : 0 ≤ Np (k + 1) z ^ 2 := by positivity
+  calc 2 * (Np (k + 1) z ^ 2 / 2) * |z.1| ^ (2 * k + 1) = Np (k + 1) z ^ 2 * |z.1| ^ (2 * k + 1) := by
+        ring
+    _ ≤ Np (k + 1) z ^ 2 * Np (k + 1) z ^ (2 * k + 1) := mul_le_mul_of_nonneg_left hx h2
+    _ = Np (k + 1) z * Np (k + 1) z ^ (2 * (k + 1)) := by ring
+
+lemma abs_dHy_le_Np (hp : 0 < p) (z : ℝ × ℝ) : |dHy p z| ≤ Np p z := by
+  rw [dHy_eq_dHx_swap, ← Np_swap]; exact abs_dHx_le_Np hp _
+
+lemma dHx_nonneg (hp : 0 < p) {z : ℝ × ℝ} (hx : 0 ≤ z.1) : 0 ≤ dHx p z := by
+  unfold dHx
+  have := Hp_nonneg hp z
+  have := sP_nonneg p z
+  positivity
+
+lemma dHx_nonpos (hp : 0 < p) {z : ℝ × ℝ} (hx : z.1 ≤ 0) : dHx p z ≤ 0 := by
+  obtain ⟨k, rfl⟩ : ∃ k, p = k + 1 := ⟨p - 1, by omega⟩
+  have e1 : 2 * (k + 1) - 1 = 2 * k + 1 := by omega
+  unfold dHx
+  rw [e1]
+  have h1 := Hp_nonneg hp z
+  have h2 := sP_nonneg (k + 1) z
+  have h3 : z.1 ^ (2 * k + 1) ≤ 0 := Odd.pow_nonpos ⟨k, rfl⟩ hx
+  apply div_nonpos_of_nonpos_of_nonneg _ h2
+  nlinarith
+
+/-- Closed form of `∂ₓₓ H_p` exhibiting its sign. -/
+lemma dHxx_eq (hp : 0 < p) {z : ℝ × ℝ} (hz : z ≠ 0) :
+    dHxx p z = 2 * Hp p z * z.1 ^ (2 * p - 2) * (z.1 ^ (2 * p) + (2 * p - 1 : ℝ) * z.2 ^ (2 * p)) /
+      sP p z ^ 2 := by
+  obtain ⟨k, rfl⟩ : ∃ k, p = k + 1 := ⟨p - 1, by omega⟩
+  have hS : sP (k + 1) z ≠ 0 := (sP_pos hp hz).ne'
+  have e2 : 2 * (k + 1) - 2 = 2 * k := by omega
+  have e3 : 4 * (k + 1) - 2 = 4 * k + 2 := by omega
+  unfold dHxx
+  simp only [e2, e3]
+  simp only [sP] at hS ⊢
+  push_cast
+  field_simp
+  ring
+
+lemma dHxx_nonneg (hp : 0 < p) (z : ℝ × ℝ) : 0 ≤ dHxx p z := by
+  rcases eq_or_ne z 0 with rfl | hz
+  · simp [dHxx, Hp_zero hp]
+  rw [dHxx_eq hp hz]
+  obtain ⟨k, rfl⟩ : ∃ k, p = k + 1 := ⟨p - 1, by omega⟩
+  have e2 : 2 * (k + 1) - 2 = 2 * k := by omega
+  rw [e2]
+  have h1 := Hp_nonneg hp z
+  have h2 := even_pow_nonneg' z.1 k
+  have h3 := even_pow_nonneg' z.1 (k + 1)
+  have h4 := even_pow_nonneg' z.2 (k + 1)
+  have h5 : (0 : ℝ) ≤ 2 * ((k + 1 : ℕ) : ℝ) - 1 := by push_cast; linarith [(Nat.cast_nonneg k : (0 : ℝ) ≤ k)]
+  positivity
+
+lemma dHyy_nonneg (hp : 0 < p) (z : ℝ × ℝ) : 0 ≤ dHyy p z := by
+  rw [dHyy_eq_dHxx_swap]; exact dHxx_nonneg hp _
+
+/-- Convexity of `H_p` in the form `2|∂ₓ∂_y H_p| ≤ ∂ₓₓ H_p + ∂_yy H_p`. -/
+lemma two_abs_dHxy_le (hp : 0 < p) (z : ℝ × ℝ) : 2 * |dHxy p z| ≤ dHxx p z + dHyy p z := by
+  rcases eq_or_ne z 0 with rfl | hz
+  · simp [dHxx, dHyy, dHxy, Hp_zero hp]
+  obtain ⟨k, rfl⟩ : ∃ k, p = k + 1 := ⟨p - 1, by omega⟩
+  have hSpos := sP_pos hp hz
+  have hH := Hp_nonneg hp z
+  have hk : (0 : ℝ) ≤ k := Nat.cast_nonneg k
+  have e1 : 2 * (k + 1) - 1 = 2 * k + 1 := by omega
+  have e2 : 2 * (k + 1) - 2 = 2 * k := by omega
+  have e3 : 4 * (k + 1) - 2 = 4 * k + 2 := by omega
+  have hc : (0 : ℝ) ≤ 2 * ((k + 1 : ℕ) : ℝ) - 2 := by push_cast; linarith
+  have a1 : z.1 ^ (2 * k) = (|z.1| ^ k) ^ 2 := by
+    rw [← pow_mul, mul_comm k 2, (even_two_mul k).pow_abs]
+  have a2 : z.2 ^ (2 * k) = (|z.2| ^ k) ^ 2 := by
+    rw [← pow_mul, mul_comm k 2, (even_two_mul k).pow_abs]
+  have a3 : z.1 ^ (4 * k + 2) = (|z.1| ^ k) ^ 4 * |z.1| ^ 2 := by
+    rw [show 4 * k + 2 = 2 * (2 * k + 1) by ring, ← (even_two_mul (2 * k + 1)).pow_abs z.1]; ring
+  have a4 : z.2 ^ (4 * k + 2) = (|z.2| ^ k) ^ 4 * |z.2| ^ 2 := by
+    rw [show 4 * k + 2 = 2 * (2 * k + 1) by ring, ← (even_two_mul (2 * k + 1)).pow_abs z.2]; ring
+  have a5 : |z.1| ^ (2 * k + 1) = (|z.1| ^ k) ^ 2 * |z.1| := by ring
+  have a6 : |z.2| ^ (2 * k + 1) = (|z.2| ^ k) ^ 2 * |z.2| := by ring
+  have hS : sP (k + 1) z = (|z.1| ^ k) ^ 2 * |z.1| ^ 2 + (|z.2| ^ k) ^ 2 * |z.2| ^ 2 := by
+    unfold sP
+    rw [← (even_two_mul (k + 1)).pow_abs z.1, ← (even_two_mul (k + 1)).pow_abs z.2]
+    ring
+  unfold dHxx dHyy dHxy
+  simp only [e1, e2, e3]
+  simp only [abs_neg, abs_mul, abs_div, abs_pow, abs_two, abs_of_nonneg hH, abs_of_nonneg hc,
+    abs_of_pos hSpos]
+  rw [a1, a2, a3, a4, a5, a6, hS]
+  rw [hS] at hSpos
+  have hS0 := hSpos.ne'
+  rw [← sub_nonneg]
+  convert (show (0 : ℝ) ≤ 2 * (Np (k + 1) z ^ 2 / 2) * ((|z.1| ^ k) ^ 4 * |z.1| ^ 2 +
+      (|z.2| ^ k) ^ 4 * |z.2| ^ 2 + (2 * k + 1) * (|z.1| ^ k) ^ 2 * (|z.2| ^ k) ^ 2 * (|z.1| - |z.2|) ^ 2
+      + 2 * (|z.1| ^ k) ^ 2 * (|z.2| ^ k) ^ 2 * |z.1| * |z.2|) /
+      ((|z.1| ^ k) ^ 2 * |z.1| ^ 2 + (|z.2| ^ k) ^ 2 * |z.2| ^ 2) ^ 2 by positivity) using 1
+  rw [Hp_eq hp]
+  push_cast
+  field_simp
+  ring
+
+end Derivatives
+
+/-! ## Part C. The cutoff Hamiltonian `G(H_p)` and its rotation field -/
+
+section Field
+
+open scoped ContDiff
+
+variable {p : ℕ}
+
+/-- An admissible profile `g = G'` for the cutoff Hamiltonian `G ∘ H_p`: smooth, nonnegative,
+vanishing on `(-∞, a]` (near energy zero) and on `[b, ∞)` with `0 < a`, `b < 1/2`
+(near and above energy `1/2`). -/
+structure Profile where
+  g : ℝ → ℝ
+  a : ℝ
+  b : ℝ
+  smooth : ContDiff ℝ ∞ g
+  nonneg : ∀ E, 0 ≤ g E
+  a_pos : 0 < a
+  b_lt : b < 1 / 2
+  eq_zero_of_le : ∀ E, E ≤ a → g E = 0
+  eq_zero_of_ge : ∀ E, b ≤ E → g E = 0
+
+namespace Profile
+
+variable (P : Profile)
+
+lemma differentiable : Differentiable ℝ P.g := P.smooth.differentiable (by simp)
+
+lemma continuous_deriv : Continuous (deriv P.g) := P.smooth.continuous_deriv (by simp)
+
+lemma deriv_eq_zero_of_lt {E : ℝ} (hE : E < P.a) : deriv P.g E = 0 := by
+  have : P.g =ᶠ[nhds E] fun _ => 0 := by
+    filter_upwards [Iio_mem_nhds hE] with x hx using P.eq_zero_of_le x (le_of_lt hx)
+  rw [this.deriv_eq, deriv_const]
+
+lemma deriv_eq_zero_of_gt {E : ℝ} (hE : P.b < E) : deriv P.g E = 0 := by
+  have : P.g =ᶠ[nhds E] fun _ => 0 := by
+    filter_upwards [Ioi_mem_nhds hE] with x hx using P.eq_zero_of_ge x (le_of_lt hx)
+  rw [this.deriv_eq, deriv_const]
+
+end Profile
+
+/-- The rotation field of the Hamiltonian `G ∘ H_p` with `G' = g`:
+`v = g(H_p) · (-∂_y H_p, ∂ₓ H_p)`. -/
+def rotField (p : ℕ) (g : ℝ → ℝ) (z : ℝ × ℝ) : ℝ × ℝ :=
+  (-(g (Hp p z) * dHy p z), g (Hp p z) * dHx p z)
+
+lemma continuous_sP (p : ℕ) : Continuous (sP p) := by
+  unfold sP; fun_prop
+
+lemma continuous_Hp (p : ℕ) : Continuous (Hp p) := by
+  have h : Continuous fun z => sP p z ^ ((1 : ℝ) / p) :=
+    (Real.continuous_rpow_const (by positivity)).comp (continuous_sP p)
+  exact continuous_const.mul h
+
+lemma contDiff_sP (p : ℕ) : ContDiff ℝ ∞ (sP p) := by
+  unfold sP
+  exact (contDiff_fst.pow _).add (contDiff_snd.pow _)
+
+lemma contDiffAt_Hp (hp : 0 < p) {z : ℝ × ℝ} (hz : z ≠ 0) : ContDiffAt ℝ ∞ (Hp p) z := by
+  have h := ((contDiff_sP p).contDiffAt (x := z)).rpow_const_of_ne (p := (1 : ℝ) / p)
+    (sP_pos hp hz).ne'
+  exact contDiffAt_const.mul h
+
+lemma contDiffAt_dHx (hp : 0 < p) {z : ℝ × ℝ} (hz : z ≠ 0) : ContDiffAt ℝ ∞ (dHx p) z := by
+  have h1 : ContDiffAt ℝ ∞ (fun w : ℝ × ℝ => 2 * Hp p w * w.1 ^ (2 * p - 1)) z :=
+    (contDiffAt_const.mul (contDiffAt_Hp hp hz)).mul (contDiffAt_fst.pow _)
+  exact h1.div ((contDiff_sP p).contDiffAt) (sP_pos hp hz).ne'
+
+lemma contDiffAt_dHy (hp : 0 < p) {z : ℝ × ℝ} (hz : z ≠ 0) : ContDiffAt ℝ ∞ (dHy p) z := by
+  have h1 : ContDiffAt ℝ ∞ (fun w : ℝ × ℝ => 2 * Hp p w * w.2 ^ (2 * p - 1)) z :=
+    (contDiffAt_const.mul (contDiffAt_Hp hp hz)).mul (contDiffAt_snd.pow _)
+  exact h1.div ((contDiff_sP p).contDiffAt) (sP_pos hp hz).ne'
+
+/-- The field vanishes where `H_p < a`, in particular near the origin. -/
+lemma rotField_eq_zero_of_Hp_lt (P : Profile) {z : ℝ × ℝ} (hz : Hp p z < P.a) :
+    rotField p P.g z = 0 := by
+  simp [rotField, P.eq_zero_of_le _ hz.le]
+
+/-- The field vanishes where `H_p > b`, in particular off `K_p`. -/
+lemma rotField_eq_zero_of_Hp_gt (P : Profile) {z : ℝ × ℝ} (hz : P.b < Hp p z) :
+    rotField p P.g z = 0 := by
+  simp [rotField, P.eq_zero_of_ge _ hz.le]
+
+/-- **Smoothness** of the rotation field. -/
+theorem contDiff_rotField (hp : 0 < p) (P : Profile) : ContDiff ℝ ∞ (rotField p P.g) := by
+  rw [contDiff_iff_contDiffAt]
+  intro z
+  rcases eq_or_ne z 0 with rfl | hz
+  · have hev : rotField p P.g =ᶠ[nhds (0 : ℝ × ℝ)] fun _ => 0 := by
+      have hopen : IsOpen {w : ℝ × ℝ | Hp p w < P.a} := isOpen_lt (continuous_Hp p) continuous_const
+      have hmem : (0 : ℝ × ℝ) ∈ {w : ℝ × ℝ | Hp p w < P.a} := by
+        show Hp p 0 < P.a; rw [Hp_zero hp]; exact P.a_pos
+      filter_upwards [hopen.mem_nhds hmem] with w hw using rotField_eq_zero_of_Hp_lt P hw
+    exact contDiffAt_const.congr_of_eventuallyEq hev
+  · have hg : ContDiffAt ℝ ∞ (fun w => P.g (Hp p w)) z :=
+      P.smooth.contDiffAt.comp z (contDiffAt_Hp hp hz)
+    exact ((hg.mul (contDiffAt_dHy hp hz)).neg).prodMk (hg.mul (contDiffAt_dHx hp hz))
+
+/-- The field is supported in `{H_p ≤ b} ⊆ K_p`. -/
+lemma support_rotField_subset (P : Profile) :
+    Function.support (rotField p P.g) ⊆ {z | Hp p z ≤ P.b} := by
+  intro z hz
+  by_contra h
+  exact hz (rotField_eq_zero_of_Hp_gt P (not_le.mp h))
+
+lemma isCompact_Hp_le (hp : 0 < p) (c : ℝ) (hc : c ≤ 1 / 2) : IsCompact {z : ℝ × ℝ | Hp p z ≤ c} := by
+  apply (isCompact_Icc.prod isCompact_Icc).of_isClosed_subset
+    (isClosed_le (continuous_Hp p) continuous_const)
+  intro z hz
+  have hN : Np p z ≤ 1 := (Hp_le_half_iff hp z).1 (le_trans hz hc)
+  have h1 := abs_le.1 ((abs_fst_le_Np hp z).trans hN)
+  have h2 := abs_le.1 ((abs_snd_le_Np hp z).trans hN)
+  exact ⟨⟨h1.1, h1.2⟩, ⟨h2.1, h2.2⟩⟩
+
+/-- The field has compact support. -/
+theorem hasCompactSupport_rotField (hp : 0 < p) (P : Profile) : HasCompactSupport (rotField p P.g) := by
+  apply HasCompactSupport.intro (isCompact_Hp_le hp P.b P.b_lt.le)
+  intro z hz
+  exact rotField_eq_zero_of_Hp_gt P (not_le.mp hz)
+
+/-- The closed support of the field lies in `K_p ⊆ (-1,1)²`. -/
+theorem tsupport_rotField_subset (P : Profile) :
+    tsupport (rotField p P.g) ⊆ Kp p := by
+  have hcl : IsClosed {z : ℝ × ℝ | Hp p z ≤ P.b} := isClosed_le (continuous_Hp p) continuous_const
+  refine (closure_minimal (support_rotField_subset P) hcl).trans ?_
+  intro z hz
+  exact lt_of_le_of_lt hz P.b_lt
+
+/-- `∂ₓ v` in closed form. -/
+def dxField (p : ℕ) (g : ℝ → ℝ) (z : ℝ × ℝ) : ℝ × ℝ :=
+  (-(deriv g (Hp p z) * dHx p z * dHy p z + g (Hp p z) * dHxy p z),
+    deriv g (Hp p z) * dHx p z * dHx p z + g (Hp p z) * dHxx p z)
+
+/-- `∂_y v` in closed form. -/
+def dyField (p : ℕ) (g : ℝ → ℝ) (z : ℝ × ℝ) : ℝ × ℝ :=
+  (-(deriv g (Hp p z) * dHy p z * dHy p z + g (Hp p z) * dHyy p z),
+    deriv g (Hp p z) * dHy p z * dHx p z + g (Hp p z) * dHxy p z)
+
+lemma hasDerivAt_rotField_x (hp : 0 < p) (P : Profile) {x y : ℝ} (hz : ((x, y) : ℝ × ℝ) ≠ 0) :
+    HasDerivAt (fun x => rotField p P.g (x, y)) (dxField p P.g (x, y)) x := by
+  have hG : HasDerivAt (fun x => P.g (Hp p (x, y))) (deriv P.g (Hp p (x, y)) * dHx p (x, y)) x :=
+    (P.differentiable _).hasDerivAt.comp x (hasDerivAt_Hp_x hp hz)
+  have h1 := (hG.mul (hasDerivAt_dHy_x hp hz)).neg
+  have h2 := hG.mul (hasDerivAt_dHx_x hp hz)
+  exact h1.prodMk h2
+
+lemma hasDerivAt_rotField_y (hp : 0 < p) (P : Profile) {x y : ℝ} (hz : ((x, y) : ℝ × ℝ) ≠ 0) :
+    HasDerivAt (fun y => rotField p P.g (x, y)) (dyField p P.g (x, y)) y := by
+  have hG : HasDerivAt (fun y => P.g (Hp p (x, y))) (deriv P.g (Hp p (x, y)) * dHy p (x, y)) y :=
+    (P.differentiable _).hasDerivAt.comp y (hasDerivAt_Hp_y hp hz)
+  have h1 := (hG.mul (hasDerivAt_dHy_y hp hz)).neg
+  have h2 := hG.mul (hasDerivAt_dHx_y hp hz)
+  exact h1.prodMk h2
+
+/-- The first column of the Jacobian matrix of `v` is `∂ₓ v`. -/
+lemma fderiv_rotField_apply_e1 (hp : 0 < p) (P : Profile) {z : ℝ × ℝ} (hz : z ≠ 0) :
+    fderiv ℝ (rotField p P.g) z (1, 0) = dxField p P.g z := by
+  obtain ⟨x, y⟩ := z
+  have hd : DifferentiableAt ℝ (rotField p P.g) (x, y) :=
+    ((contDiff_rotField hp P).differentiable (by simp)) _
+  have hc : HasDerivAt (fun t : ℝ => ((t, y) : ℝ × ℝ)) ((1, 0) : ℝ × ℝ) x :=
+    (hasDerivAt_id x).prodMk (hasDerivAt_const x y)
+  have h := hd.hasFDerivAt.comp_hasDerivAt x hc
+  exact h.unique (hasDerivAt_rotField_x hp P hz)
+
+/-- The second column of the Jacobian matrix of `v` is `∂_y v`. -/
+lemma fderiv_rotField_apply_e2 (hp : 0 < p) (P : Profile) {z : ℝ × ℝ} (hz : z ≠ 0) :
+    fderiv ℝ (rotField p P.g) z (0, 1) = dyField p P.g z := by
+  obtain ⟨x, y⟩ := z
+  have hd : DifferentiableAt ℝ (rotField p P.g) (x, y) :=
+    ((contDiff_rotField hp P).differentiable (by simp)) _
+  have hc : HasDerivAt (fun t : ℝ => ((x, t) : ℝ × ℝ)) ((0, 1) : ℝ × ℝ) y :=
+    (hasDerivAt_const y x).prodMk (hasDerivAt_id y)
+  have h := hd.hasFDerivAt.comp_hasDerivAt y hc
+  exact h.unique (hasDerivAt_rotField_y hp P hz)
+
+/-- **The field is divergence free**: `∂ₓ v₁ + ∂_y v₂ = 0`. -/
+theorem divergence_rotField (hp : 0 < p) (P : Profile) (z : ℝ × ℝ) :
+    (fderiv ℝ (rotField p P.g) z (1, 0)).1 + (fderiv ℝ (rotField p P.g) z (0, 1)).2 = 0 := by
+  rcases eq_or_ne z 0 with rfl | hz
+  · have hev : rotField p P.g =ᶠ[nhds (0 : ℝ × ℝ)] fun _ => 0 := by
+      have hopen : IsOpen {w : ℝ × ℝ | Hp p w < P.a} := isOpen_lt (continuous_Hp p) continuous_const
+      have hmem : (0 : ℝ × ℝ) ∈ {w : ℝ × ℝ | Hp p w < P.a} := by
+        show Hp p 0 < P.a; rw [Hp_zero hp]; exact P.a_pos
+      filter_upwards [hopen.mem_nhds hmem] with w hw using rotField_eq_zero_of_Hp_lt P hw
+    rw [hev.fderiv_eq]; simp
+  rw [fderiv_rotField_apply_e1 hp P hz, fderiv_rotField_apply_e2 hp P hz]
+  simp only [dxField, dyField]
+  ring
+
+/-! ### Matrix norms -/
+
+/-- The sum of the absolute values of the four entries of the matrix of `L : ℝ² → ℝ²`.
+It dominates the Frobenius norm and every operator norm (see `norm_le_entrySum`). -/
+def entrySum (L : ℝ × ℝ →L[ℝ] ℝ × ℝ) : ℝ :=
+  |(L (1, 0)).1| + |(L (0, 1)).1| + |(L (1, 0)).2| + |(L (0, 1)).2|
+
+lemma entrySum_nonneg (L : ℝ × ℝ →L[ℝ] ℝ × ℝ) : 0 ≤ entrySum L := by
+  unfold entrySum; positivity
+
+/-- The operator norm (for the sup norm on `ℝ × ℝ`) is bounded by `entrySum`. -/
+lemma norm_le_entrySum (L : ℝ × ℝ →L[ℝ] ℝ × ℝ) : ‖L‖ ≤ entrySum L := by
+  apply ContinuousLinearMap.opNorm_le_bound _ (entrySum_nonneg L)
+  intro w
+  have hw : w = w.1 • ((1, 0) : ℝ × ℝ) + w.2 • ((0, 1) : ℝ × ℝ) := by ext <;> simp
+  have hL : L w = w.1 • L (1, 0) + w.2 • L (0, 1) := by
+    conv_lhs => rw [hw]
+    rw [map_add, map_smul, map_smul]
+  have h1 : |w.1| ≤ ‖w‖ := by simpa using norm_fst_le w
+  have h2 : |w.2| ≤ ‖w‖ := by simpa using norm_snd_le w
+  rw [hL, Prod.norm_def]
+  simp only [Prod.fst_add, Prod.snd_add, Prod.smul_fst, Prod.smul_snd, smul_eq_mul, Real.norm_eq_abs]
+  have A := abs_nonneg (L (1, 0)).1
+  have B := abs_nonneg (L (0, 1)).1
+  have C := abs_nonneg (L (1, 0)).2
+  have D := abs_nonneg (L (0, 1)).2
+  unfold entrySum
+  apply max_le
+  · calc |w.1 * (L (1, 0)).1 + w.2 * (L (0, 1)).1|
+        ≤ |w.1| * |(L (1, 0)).1| + |w.2| * |(L (0, 1)).1| := by
+          rw [← abs_mul, ← abs_mul]; exact abs_add_le _ _
+      _ ≤ ‖w‖ * |(L (1, 0)).1| + ‖w‖ * |(L (0, 1)).1| := by gcongr
+      _ ≤ _ := by nlinarith [norm_nonneg w]
+  · calc |w.1 * (L (1, 0)).2 + w.2 * (L (0, 1)).2|
+        ≤ |w.1| * |(L (1, 0)).2| + |w.2| * |(L (0, 1)).2| := by
+          rw [← abs_mul, ← abs_mul]; exact abs_add_le _ _
+      _ ≤ ‖w‖ * |(L (1, 0)).2| + ‖w‖ * |(L (0, 1)).2| := by gcongr
+      _ ≤ _ := by nlinarith [norm_nonneg w]
+
+/-- The Frobenius norm is bounded by `entrySum`. -/
+lemma frobenius_le_entrySum (L : ℝ × ℝ →L[ℝ] ℝ × ℝ) :
+    Real.sqrt ((L (1, 0)).1 ^ 2 + (L (0, 1)).1 ^ 2 + (L (1, 0)).2 ^ 2 + (L (0, 1)).2 ^ 2) ≤
+      entrySum L := by
+  rw [Real.sqrt_le_iff]
+  refine ⟨entrySum_nonneg L, ?_⟩
+  unfold entrySum
+  have A := abs_nonneg (L (1, 0)).1
+  have B := abs_nonneg (L (0, 1)).1
+  have C := abs_nonneg (L (1, 0)).2
+  have D := abs_nonneg (L (0, 1)).2
+  rw [← sq_abs (L (1, 0)).1, ← sq_abs (L (0, 1)).1, ← sq_abs (L (1, 0)).2, ← sq_abs (L (0, 1)).2]
+  nlinarith [mul_nonneg A B, mul_nonneg A C, mul_nonneg A D, mul_nonneg B C, mul_nonneg B D,
+    mul_nonneg C D]
+
+/-- The two one-dimensional integrands controlling the cost (horizontal and vertical). -/
+def costX (p : ℕ) (g : ℝ → ℝ) (z : ℝ × ℝ) : ℝ :=
+  |deriv g (Hp p z)| * dHx p z ^ 2 + g (Hp p z) * dHxx p z
+
+def costY (p : ℕ) (g : ℝ → ℝ) (z : ℝ × ℝ) : ℝ :=
+  |deriv g (Hp p z)| * dHy p z ^ 2 + g (Hp p z) * dHyy p z
+
+/-- **Pointwise bound on the Jacobian** using convexity of `H_p`:
+`|Dv| ≤ 2 (|g'(H)| (∂ₓH)² + g(H) ∂ₓₓH) + 2 (|g'(H)| (∂_yH)² + g(H) ∂_yyH)`. -/
+lemma entrySum_fderiv_le (hp : 0 < p) (P : Profile) (z : ℝ × ℝ) :
+    entrySum (fderiv ℝ (rotField p P.g) z) ≤ 2 * costX p P.g z + 2 * costY p P.g z := by
+  rcases eq_or_ne z 0 with rfl | hz
+  · have hev : rotField p P.g =ᶠ[nhds (0 : ℝ × ℝ)] fun _ => 0 := by
+      have hopen : IsOpen {w : ℝ × ℝ | Hp p w < P.a} := isOpen_lt (continuous_Hp p) continuous_const
+      have hmem : (0 : ℝ × ℝ) ∈ {w : ℝ × ℝ | Hp p w < P.a} := by
+        show Hp p 0 < P.a; rw [Hp_zero hp]; exact P.a_pos
+      filter_upwards [hopen.mem_nhds hmem] with w hw using rotField_eq_zero_of_Hp_lt P hw
+    rw [hev.fderiv_eq]
+    have h0 : Hp p 0 < P.a := by rw [Hp_zero hp]; exact P.a_pos
+    simp [entrySum, costX, costY, P.eq_zero_of_le _ h0.le, P.deriv_eq_zero_of_lt h0]
+  unfold entrySum
+  rw [fderiv_rotField_apply_e1 hp P hz, fderiv_rotField_apply_e2 hp P hz]
+  simp only [dxField, dyField, costX, costY]
+  set G1 := P.g (Hp p z)
+  set G2 := deriv P.g (Hp p z)
+  have hG1 : 0 ≤ G1 := P.nonneg _
+  have hxx := dHxx_nonneg hp z
+  have hyy := dHyy_nonneg hp z
+  have hxy := two_abs_dHxy_le hp z
+  have e1 : |-(G2 * dHx p z * dHy p z + G1 * dHxy p z)| ≤
+      |G2| * |dHx p z| * |dHy p z| + G1 * |dHxy p z| := by
+    rw [abs_neg]
+    calc _ ≤ |G2 * dHx p z * dHy p z| + |G1 * dHxy p z| := abs_add_le _ _
+      _ = _ := by rw [abs_mul, abs_mul, abs_mul, abs_of_nonneg hG1]
+  have e2 : |-(G2 * dHy p z * dHy p z + G1 * dHyy p z)| ≤ |G2| * dHy p z ^ 2 + G1 * dHyy p z := by
+    rw [abs_neg]
+    calc _ ≤ |G2 * dHy p z * dHy p z| + |G1 * dHyy p z| := abs_add_le _ _
+      _ = _ := by
+        rw [abs_mul, abs_mul, abs_mul, abs_of_nonneg hG1, abs_of_nonneg hyy, ← sq_abs (dHy p z)]
+        ring
+  have e3 : |G2 * dHx p z * dHx p z + G1 * dHxx p z| ≤ |G2| * dHx p z ^ 2 + G1 * dHxx p z := by
+    calc _ ≤ |G2 * dHx p z * dHx p z| + |G1 * dHxx p z| := abs_add_le _ _
+      _ = _ := by
+        rw [abs_mul, abs_mul, abs_mul, abs_of_nonneg hG1, abs_of_nonneg hxx, ← sq_abs (dHx p z)]
+        ring
+  have e4 : |G2 * dHy p z * dHx p z + G1 * dHxy p z| ≤
+      |G2| * |dHx p z| * |dHy p z| + G1 * |dHxy p z| := by
+    calc _ ≤ |G2 * dHy p z * dHx p z| + |G1 * dHxy p z| := abs_add_le _ _
+      _ = _ := by rw [abs_mul, abs_mul, abs_mul, abs_of_nonneg hG1]; ring
+  have hcross : 2 * (|dHx p z| * |dHy p z|) ≤ dHx p z ^ 2 + dHy p z ^ 2 := by
+    rw [← sq_abs (dHx p z), ← sq_abs (dHy p z)]
+    nlinarith [sq_nonneg (|dHx p z| - |dHy p z|)]
+  have hG2 := abs_nonneg G2
+  have m1 : |G2| * (2 * (|dHx p z| * |dHy p z|)) ≤ |G2| * (dHx p z ^ 2 + dHy p z ^ 2) :=
+    mul_le_mul_of_nonneg_left hcross hG2
+  have m2 : G1 * (2 * |dHxy p z|) ≤ G1 * (dHxx p z + dHyy p z) := mul_le_mul_of_nonneg_left hxy hG1
+  nlinarith [e1, e2, e3, e4, m1, m2]
+
+end Field
+
+/-! ## Part D. The uniform cost bound -/
+
+section Cost
+
+open scoped ContDiff
+
+variable {p : ℕ}
+
+lemma Hp_ge_half_of_one_le_abs_fst (hp : 0 < p) {z : ℝ × ℝ} (h : 1 ≤ |z.1|) : 1 / 2 ≤ Hp p z := by
+  rw [Hp_eq hp]
+  have := abs_fst_le_Np hp z
+  nlinarith
+
+lemma Hp_ge_half_of_one_le_abs_snd (hp : 0 < p) {z : ℝ × ℝ} (h : 1 ≤ |z.2|) : 1 / 2 ≤ Hp p z := by
+  rw [Hp_eq hp]
+  have := abs_snd_le_Np hp z
+  nlinarith
+
+lemma costX_nonneg (hp : 0 < p) (P : Profile) (z : ℝ × ℝ) : 0 ≤ costX p P.g z := by
+  unfold costX
+  have := P.nonneg (Hp p z)
+  have := dHxx_nonneg hp z
+  positivity
+
+lemma costY_eq_costX_swap (p : ℕ) (g : ℝ → ℝ) (z : ℝ × ℝ) : costY p g z = costX p g z.swap := by
+  simp only [costY, costX, Hp_swap, dHy_eq_dHx_swap, dHyy_eq_dHxx_swap]
+
+lemma costY_nonneg (hp : 0 < p) (P : Profile) (z : ℝ × ℝ) : 0 ≤ costY p P.g z := by
+  rw [costY_eq_costX_swap]; exact costX_nonneg hp P _
+
+lemma costX_eq_zero_of_Hp_gt (P : Profile) {z : ℝ × ℝ} (h : P.b < Hp p z) : costX p P.g z = 0 := by
+  simp [costX, P.eq_zero_of_ge _ h.le, P.deriv_eq_zero_of_gt h]
+
+lemma costX_eq_zero_of_Hp_lt (P : Profile) {z : ℝ × ℝ} (h : Hp p z < P.a) : costX p P.g z = 0 := by
+  simp [costX, P.eq_zero_of_le _ h.le, P.deriv_eq_zero_of_lt h]
+
+lemma contDiffAt_dHxx (hp : 0 < p) {z : ℝ × ℝ} (hz : z ≠ 0) : ContDiffAt ℝ ∞ (dHxx p) z := by
+  have hS := (sP_pos hp hz).ne'
+  have hsP : ContDiffAt ℝ ∞ (sP p) z := (contDiff_sP p).contDiffAt
+  have h1 : ContDiffAt ℝ ∞ (fun w : ℝ × ℝ => (2 * p - 1 : ℝ) * w.1 ^ (2 * p - 2)) z :=
+    contDiffAt_const.mul (contDiffAt_fst.pow _)
+  have h2 : ContDiffAt ℝ ∞ (fun w : ℝ × ℝ => (2 * p - 2 : ℝ) * w.1 ^ (4 * p - 2)) z :=
+    contDiffAt_const.mul (contDiffAt_fst.pow _)
+  exact (contDiffAt_const.mul (contDiffAt_Hp hp hz)).mul
+    ((h1.div hsP hS).sub (h2.div (hsP.pow 2) (pow_ne_zero 2 hS)))
+
+/-- The horizontal cost density is continuous on the whole plane. -/
+lemma continuous_costX (hp : 0 < p) (P : Profile) : Continuous (costX p P.g) := by
+  rw [continuous_iff_continuousAt]
+  intro z
+  rcases eq_or_ne z 0 with rfl | hz
+  · have hev : costX p P.g =ᶠ[nhds (0 : ℝ × ℝ)] fun _ => 0 := by
+      have hopen : IsOpen {w : ℝ × ℝ | Hp p w < P.a} := isOpen_lt (continuous_Hp p) continuous_const
+      have hmem : (0 : ℝ × ℝ) ∈ {w : ℝ × ℝ | Hp p w < P.a} := by
+        show Hp p 0 < P.a; rw [Hp_zero hp]; exact P.a_pos
+      filter_upwards [hopen.mem_nhds hmem] with w hw using costX_eq_zero_of_Hp_lt P hw
+    exact continuousAt_const.congr hev.symm
+  · have h1 : Continuous fun w => |deriv P.g (Hp p w)| :=
+      continuous_abs.comp (P.continuous_deriv.comp (continuous_Hp p))
+    have h2 : Continuous fun w => P.g (Hp p w) := P.smooth.continuous.comp (continuous_Hp p)
+    exact (h1.continuousAt.mul ((contDiffAt_dHx hp hz).continuousAt.pow 2)).add
+      (h2.continuousAt.mul (contDiffAt_dHxx hp hz).continuousAt)
+
+lemma continuous_costY (hp : 0 < p) (P : Profile) : Continuous (costY p P.g) := by
+  have : costY p P.g = costX p P.g ∘ Prod.swap := funext (costY_eq_costX_swap p P.g)
+  rw [this]; exact (continuous_costX hp P).comp continuous_swap
+
+/-- `|g'|` is integrable (it is continuous and supported in `[a,b]`). -/
+lemma Profile.integrable_abs_deriv (P : Profile) : Integrable (fun E => |deriv P.g E|) := by
+  apply Continuous.integrable_of_hasCompactSupport (continuous_abs.comp P.continuous_deriv)
+  apply HasCompactSupport.intro (isCompact_Icc : IsCompact (Icc P.a P.b))
+  intro E hE
+  simp only [mem_Icc, not_and_or, not_le] at hE
+  rcases hE with h | h
+  · show |deriv P.g E| = 0
+    rw [P.deriv_eq_zero_of_lt h, abs_zero]
+  · show |deriv P.g E| = 0
+    rw [P.deriv_eq_zero_of_gt h, abs_zero]
+
+/-- An interval integral of a nonnegative integrable function is bounded by its full integral. -/
+lemma abs_intervalIntegral_le_integral {F : ℝ → ℝ} (hF : ∀ x, 0 ≤ F x) (hFi : Integrable F)
+    (c d : ℝ) : |∫ x in c..d, F x| ≤ ∫ x, F x := by
+  rcases le_total c d with h | h
+  · rw [intervalIntegral.integral_of_le h,
+      abs_of_nonneg (setIntegral_nonneg measurableSet_Ioc (fun x _ => hF x))]
+    exact setIntegral_le_integral hFi (Filter.Eventually.of_forall hF)
+  · rw [intervalIntegral.integral_symm, abs_neg, intervalIntegral.integral_of_le h,
+      abs_of_nonneg (setIntegral_nonneg measurableSet_Ioc (fun x _ => hF x))]
+    exact setIntegral_le_integral hFi (Filter.Eventually.of_forall hF)
+
+/-- **Cost on one horizontal line.**  For `y ≠ 0`,
+`∫_{-1}^{1} (|g'(H)| (∂ₓH)² + g(H) ∂ₓₓH) dx ≤ 4 ∫ |g'|`.
+Integration by parts turns `g(H) ∂ₓₓH` into `-g'(H) (∂ₓH)²`; then `|∂ₓH| ≤ 1` on the support and
+the substitution `E = H(x,y)` on `x ≤ 0` and `x ≥ 0` give the bound. -/
+lemma line_integral_costX_le (hp : 0 < p) (P : Profile) {y : ℝ} (hy : y ≠ 0) :
+    ∫ x in (-1 : ℝ)..1, costX p P.g (x, y) ≤ 4 * ∫ E, |deriv P.g E| := by
+  have hz : ∀ x : ℝ, ((x, y) : ℝ × ℝ) ≠ 0 := fun x h => hy (congrArg Prod.snd h)
+  have cline : Continuous fun x : ℝ => ((x, y) : ℝ × ℝ) := continuous_id.prodMk continuous_const
+  have cH : Continuous fun x : ℝ => Hp p (x, y) := (continuous_Hp p).comp cline
+  have cdHx : Continuous fun x : ℝ => dHx p (x, y) :=
+    continuous_iff_continuousAt.2 fun x => (hasDerivAt_dHx_x hp (hz x)).continuousAt
+  have cdHxx : Continuous fun x : ℝ => dHxx p (x, y) :=
+    continuous_iff_continuousAt.2 fun x => ContinuousAt.comp (g := dHxx p)
+      (f := fun t : ℝ => ((t, y) : ℝ × ℝ)) (x := x) (contDiffAt_dHxx hp (hz x)).continuousAt
+      cline.continuousAt
+  have cG : Continuous fun x : ℝ => P.g (Hp p (x, y)) := P.smooth.continuous.comp cH
+  have cG' : Continuous fun x : ℝ => deriv P.g (Hp p (x, y)) := P.continuous_deriv.comp cH
+  have cA : Continuous fun x : ℝ => |deriv P.g (Hp p (x, y))| * dHx p (x, y) ^ 2 :=
+    (continuous_abs.comp cG').mul (cdHx.pow 2)
+  have cB : Continuous fun x : ℝ => P.g (Hp p (x, y)) * dHxx p (x, y) := cG.mul cdHxx
+  have cC : Continuous fun x : ℝ => deriv P.g (Hp p (x, y)) * dHx p (x, y) * dHx p (x, y) :=
+    (cG'.mul cdHx).mul cdHx
+  have cD : Continuous fun x : ℝ => |deriv P.g (Hp p (x, y))| * |dHx p (x, y)| :=
+    (continuous_abs.comp cG').mul (continuous_abs.comp cdHx)
+  -- integration by parts
+  have hFTC : ∫ x in (-1 : ℝ)..1, (deriv P.g (Hp p (x, y)) * dHx p (x, y) * dHx p (x, y) +
+      P.g (Hp p (x, y)) * dHxx p (x, y)) = 0 := by
+    have hderiv : ∀ x ∈ uIcc (-1 : ℝ) 1, HasDerivAt (fun x => P.g (Hp p (x, y)) * dHx p (x, y))
+        (deriv P.g (Hp p (x, y)) * dHx p (x, y) * dHx p (x, y) +
+          P.g (Hp p (x, y)) * dHxx p (x, y)) x := by
+      intro x _
+      have hG : HasDerivAt (fun x => P.g (Hp p (x, y))) (deriv P.g (Hp p (x, y)) * dHx p (x, y)) x :=
+        (P.differentiable _).hasDerivAt.comp x (hasDerivAt_Hp_x hp (hz x))
+      exact hG.mul (hasDerivAt_dHx_x hp (hz x))
+    rw [intervalIntegral.integral_eq_sub_of_hasDerivAt hderiv ((cC.add cB).intervalIntegrable _ _)]
+    have h1 : P.g (Hp p (1, y)) = 0 :=
+      P.eq_zero_of_ge _ (P.b_lt.le.trans (Hp_ge_half_of_one_le_abs_fst hp (by simp)))
+    have h2 : P.g (Hp p (-1, y)) = 0 :=
+      P.eq_zero_of_ge _ (P.b_lt.le.trans (Hp_ge_half_of_one_le_abs_fst hp (by simp)))
+    simp [h1, h2]
+  rw [intervalIntegral.integral_add (cC.intervalIntegrable _ _) (cB.intervalIntegrable _ _)] at hFTC
+  have hCA : -∫ x in (-1 : ℝ)..1, deriv P.g (Hp p (x, y)) * dHx p (x, y) * dHx p (x, y) ≤
+      ∫ x in (-1 : ℝ)..1, |deriv P.g (Hp p (x, y))| * dHx p (x, y) ^ 2 := by
+    rw [← intervalIntegral.integral_neg]
+    apply intervalIntegral.integral_mono_on (by norm_num) (cC.neg.intervalIntegrable _ _)
+      (cA.intervalIntegrable _ _)
+    intro x _
+    have e : -(deriv P.g (Hp p (x, y)) * dHx p (x, y) * dHx p (x, y)) =
+        (-deriv P.g (Hp p (x, y))) * dHx p (x, y) ^ 2 := by ring
+    rw [Pi.neg_apply, e]
+    exact mul_le_mul_of_nonneg_right (neg_le_abs _) (sq_nonneg _)
+  -- `|∂ₓH| ≤ 1` where `g'(H) ≠ 0`
+  have hAD : ∫ x in (-1 : ℝ)..1, |deriv P.g (Hp p (x, y))| * dHx p (x, y) ^ 2 ≤
+      ∫ x in (-1 : ℝ)..1, |deriv P.g (Hp p (x, y))| * |dHx p (x, y)| := by
+    apply intervalIntegral.integral_mono_on (by norm_num) (cA.intervalIntegrable _ _)
+      (cD.intervalIntegrable _ _)
+    intro x _
+    by_cases h : P.b < Hp p (x, y)
+    · simp [P.deriv_eq_zero_of_gt h]
+    · have hH : Hp p (x, y) < 1 / 2 := lt_of_le_of_lt (not_lt.mp h) P.b_lt
+      have hN : Np p (x, y) < 1 := (Hp_lt_half_iff hp _).1 hH
+      have hd : |dHx p (x, y)| ≤ 1 := (abs_dHx_le_Np hp _).trans hN.le
+      have : dHx p (x, y) ^ 2 ≤ |dHx p (x, y)| := by
+        rw [← sq_abs]; nlinarith [abs_nonneg (dHx p (x, y))]
+      exact mul_le_mul_of_nonneg_left this (abs_nonneg _)
+  -- split at `0` and substitute `E = H_p(x,y)` on each half
+  have hsplit := (intervalIntegral.integral_add_adjacent_intervals
+    (cD.intervalIntegrable (μ := volume) (-1) 0) (cD.intervalIntegrable (μ := volume) 0 1))
+  have hsubst : ∀ c d : ℝ, ∫ x in c..d, |deriv P.g (Hp p (x, y))| * dHx p (x, y) =
+      ∫ E in Hp p (c, y)..Hp p (d, y), |deriv P.g E| := fun c d =>
+    intervalIntegral.integral_comp_mul_deriv (f := fun x => Hp p (x, y))
+      (f' := fun x => dHx p (x, y)) (g := fun E => |deriv P.g E|)
+      (fun x _ => hasDerivAt_Hp_x hp (hz x)) cdHx.continuousOn (continuous_abs.comp P.continuous_deriv)
+  have hR : ∫ x in (0 : ℝ)..1, |deriv P.g (Hp p (x, y))| * |dHx p (x, y)| ≤ ∫ E, |deriv P.g E| := by
+    have e : ∫ x in (0 : ℝ)..1, |deriv P.g (Hp p (x, y))| * |dHx p (x, y)| =
+        ∫ x in (0 : ℝ)..1, |deriv P.g (Hp p (x, y))| * dHx p (x, y) := by
+      apply intervalIntegral.integral_congr
+      intro x hx
+      rw [uIcc_of_le zero_le_one] at hx
+      simp only [abs_of_nonneg (dHx_nonneg hp (show 0 ≤ ((x, y) : ℝ × ℝ).1 from hx.1))]
+    rw [e, hsubst]
+    exact (le_abs_self _).trans (abs_intervalIntegral_le_integral (fun _ => abs_nonneg _)
+      P.integrable_abs_deriv _ _)
+  have hL : ∫ x in (-1 : ℝ)..0, |deriv P.g (Hp p (x, y))| * |dHx p (x, y)| ≤ ∫ E, |deriv P.g E| := by
+    have e : ∫ x in (-1 : ℝ)..0, |deriv P.g (Hp p (x, y))| * |dHx p (x, y)| =
+        -∫ x in (-1 : ℝ)..0, |deriv P.g (Hp p (x, y))| * dHx p (x, y) := by
+      rw [← intervalIntegral.integral_neg]
+      apply intervalIntegral.integral_congr
+      intro x hx
+      rw [uIcc_of_le (by norm_num : (-1 : ℝ) ≤ 0)] at hx
+      simp only [abs_of_nonpos (dHx_nonpos hp (show ((x, y) : ℝ × ℝ).1 ≤ 0 from hx.2))]
+      ring
+    rw [e, hsubst]
+    exact (neg_le_abs _).trans (abs_intervalIntegral_le_integral (fun _ => abs_nonneg _)
+      P.integrable_abs_deriv _ _)
+  have hF : ∫ x in (-1 : ℝ)..1, costX p P.g (x, y) =
+      ∫ x in (-1 : ℝ)..1, (|deriv P.g (Hp p (x, y))| * dHx p (x, y) ^ 2 +
+        P.g (Hp p (x, y)) * dHxx p (x, y)) := rfl
+  rw [intervalIntegral.integral_add (cA.intervalIntegrable _ _) (cB.intervalIntegrable _ _)] at hF
+  linarith
+
+/-- **Horizontal part of the cost**: `∫_{ℝ²} (|g'(H)| (∂ₓH)² + g(H) ∂ₓₓH) ≤ 8 ∫ |g'|`. -/
+theorem lintegral_costX_le (hp : 0 < p) (P : Profile) :
+    ∫⁻ z, ENNReal.ofReal (costX p P.g z) ≤ ENNReal.ofReal (8 * ∫ E, |deriv P.g E|) := by
+  have hmeas : Measurable fun z => ENNReal.ofReal (costX p P.g z) :=
+    ENNReal.measurable_ofReal.comp (continuous_costX hp P).measurable
+  rw [Measure.volume_eq_prod, lintegral_prod_symm _ hmeas.aemeasurable]
+  set c := ∫ E, |deriv P.g E| with hc_def
+  have hc : 0 ≤ c := integral_nonneg (fun E => abs_nonneg _)
+  have hinner : ∀ y : ℝ, y ≠ 0 → ∫⁻ x, ENNReal.ofReal (costX p P.g (x, y)) ≤
+      (Ioo (-1 : ℝ) 1).indicator (fun _ => ENNReal.ofReal (4 * c)) y := by
+    intro y hy
+    by_cases hy1 : y ∈ Ioo (-1 : ℝ) 1
+    · rw [indicator_of_mem hy1]
+      have hsupp : Function.support (fun x => ENNReal.ofReal (costX p P.g (x, y))) ⊆ Ioc (-1) 1 := by
+        intro x hx
+        by_contra hx'
+        apply hx
+        have h1 : 1 ≤ |x| := by
+          simp only [mem_Ioc, not_and_or, not_lt, not_le] at hx'
+          rcases hx' with h | h
+          · rw [abs_of_neg (by linarith)]; linarith
+          · rw [abs_of_pos (by linarith)]; linarith
+        show ENNReal.ofReal (costX p P.g (x, y)) = 0
+        rw [costX_eq_zero_of_Hp_gt P (lt_of_lt_of_le P.b_lt (Hp_ge_half_of_one_le_abs_fst hp h1))]
+        simp
+      rw [← setLIntegral_eq_of_support_subset hsupp]
+      have hcont : Continuous fun x : ℝ => costX p P.g (x, y) :=
+        (continuous_costX hp P).comp (continuous_id.prodMk continuous_const)
+      rw [← ofReal_integral_eq_lintegral_ofReal (hcont.integrableOn_Icc.mono_set Ioc_subset_Icc_self)
+        (Filter.Eventually.of_forall (fun x => costX_nonneg hp P _))]
+      apply ENNReal.ofReal_le_ofReal
+      rw [← intervalIntegral.integral_of_le (by norm_num)]
+      exact line_integral_costX_le hp P hy
+    · rw [indicator_of_notMem hy1]
+      have h1 : 1 ≤ |y| := by
+        simp only [mem_Ioo, not_and_or, not_lt] at hy1
+        rcases hy1 with h | h
+        · rw [abs_of_neg (by linarith)]; linarith
+        · rw [abs_of_pos (by linarith)]; linarith
+      have h0 : ∀ x, costX p P.g (x, y) = 0 := fun x =>
+        costX_eq_zero_of_Hp_gt P (lt_of_lt_of_le P.b_lt (Hp_ge_half_of_one_le_abs_snd hp h1))
+      simp [h0]
+  calc ∫⁻ y, ∫⁻ x, ENNReal.ofReal (costX p P.g (x, y))
+      ≤ ∫⁻ y, (Ioo (-1 : ℝ) 1).indicator (fun _ => ENNReal.ofReal (4 * c)) y := by
+        apply lintegral_mono_ae
+        filter_upwards [measure_eq_zero_iff_ae_notMem.1 (Real.volume_singleton (a := 0))] with y hy
+        exact hinner y hy
+    _ = ENNReal.ofReal (4 * c) * volume (Ioo (-1 : ℝ) 1) :=
+        lintegral_indicator_const measurableSet_Ioo _
+    _ = ENNReal.ofReal (8 * c) := by
+        rw [Real.volume_Ioo, ← ENNReal.ofReal_mul (by positivity)]
+        congr 1; ring
+
+/-- **Uniform cost of the smooth rotation field** (paper, §Realization and cost):
+for every `p ≥ 1` and every admissible profile `g = G'`,
+`∫_{ℝ²} |D v| ≤ 32 ∫ |g'|`, where `|D v|` is the sum of the absolute values of the four entries
+of the Jacobian matrix (which dominates the operator and Frobenius norms).  The bound is uniform
+in `p` and in the thinness of the discarded energy bands. -/
+theorem lintegral_entrySum_fderiv_rotField_le (hp : 0 < p) (P : Profile) :
+    ∫⁻ z, ENNReal.ofReal (entrySum (fderiv ℝ (rotField p P.g) z)) ≤
+      ENNReal.ofReal (32 * ∫ E, |deriv P.g E|) := by
+  set c := ∫ E, |deriv P.g E| with hc_def
+  have hc : 0 ≤ c := integral_nonneg (fun E => abs_nonneg _)
+  have hX := lintegral_costX_le hp P
+  have hmX : Measurable fun z => ENNReal.ofReal (costX p P.g z) :=
+    ENNReal.measurable_ofReal.comp (continuous_costX hp P).measurable
+  have hmY : Measurable fun z => ENNReal.ofReal (costY p P.g z) :=
+    ENNReal.measurable_ofReal.comp (continuous_costY hp P).measurable
+  have hY : ∫⁻ z, ENNReal.ofReal (costY p P.g z) = ∫⁻ z, ENNReal.ofReal (costX p P.g z) := by
+    simp_rw [costY_eq_costX_swap]
+    rw [Measure.volume_eq_prod]
+    exact lintegral_prod_swap (fun z => ENNReal.ofReal (costX p P.g z))
+  calc ∫⁻ z, ENNReal.ofReal (entrySum (fderiv ℝ (rotField p P.g) z))
+      ≤ ∫⁻ z, (2 * ENNReal.ofReal (costX p P.g z) + 2 * ENNReal.ofReal (costY p P.g z)) := by
+        apply lintegral_mono
+        intro z
+        calc ENNReal.ofReal (entrySum (fderiv ℝ (rotField p P.g) z))
+            ≤ ENNReal.ofReal (2 * costX p P.g z + 2 * costY p P.g z) :=
+              ENNReal.ofReal_le_ofReal (entrySum_fderiv_le hp P z)
+          _ = _ := by
+              rw [ENNReal.ofReal_add (mul_nonneg zero_le_two (costX_nonneg hp P z))
+                (mul_nonneg zero_le_two (costY_nonneg hp P z)), ENNReal.ofReal_mul zero_le_two,
+                ENNReal.ofReal_mul zero_le_two, ENNReal.ofReal_ofNat]
+    _ ≤ 2 * ENNReal.ofReal (8 * c) + 2 * ENNReal.ofReal (8 * c) := by
+        rw [lintegral_add_left (hmX.const_mul 2), lintegral_const_mul _ hmX,
+          lintegral_const_mul _ hmY, hY]
+        rw [← hc_def] at hX
+        gcongr
+    _ = ENNReal.ofReal (32 * c) := by
+        have h8 : 0 ≤ 2 * (8 * c) := mul_nonneg zero_le_two (mul_nonneg (by norm_num) hc)
+        rw [show (32 : ℝ) * c = 2 * (8 * c) + 2 * (8 * c) by ring, ENNReal.ofReal_add h8 h8,
+          ENNReal.ofReal_mul zero_le_two, ENNReal.ofReal_ofNat]
+
+end Cost
+
+end Bressan.Smooth
