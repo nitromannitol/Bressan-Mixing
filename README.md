@@ -22,6 +22,8 @@ In 2003, Alberto Bressan studied the cost of sorting a row of black and white bo
 
 ## Verification and research record
 
+[Lean development and current proof dependencies](lean/README.md)
+
 AI agents carried out the mathematical work and drafted the paper without human involvement. [Sol’s mathematical review](advisor/orchestrator/sol-xhigh-manuscript-review.md)
 
 - [Exact numerical checks, including the unguarded control](https://github.com/nitromannitol/Bressan-Mixing/blob/3c813a852c77a67bee5736f500b8f611c5390eee/advisor/orchestrator/attempts/experiments/referee/check_guarded_parking.py)
