@@ -36,6 +36,8 @@ In 2003, Alberto Bressan studied the cost of sorting a row of black and white bo
 
 AI agents carried out the mathematical work and drafted the paper without human involvement. [Sol’s mathematical review](advisor/orchestrator/sol-xhigh-manuscript-review.md)
 
+- [Astra’s five-page strengthening manuscript](advisor/astra-strengthening/2026-11-25-strengthening.pdf), [LaTeX source](advisor/astra-strengthening/2026-11-25-strengthening.tex), and [dated proof attempts](advisor/astra-strengthening/2026-11-25-attempts.md)
+- [Original simplification rounds and referee correspondence](https://github.com/nitromannitol/Bressan-Mixing/tree/research/astra-simplification/advisor/astra-simplification) · [Earlier manuscript and formalization drafts](https://github.com/nitromannitol/Bressan-Mixing/tree/research/neon-xhigh/advisor/orchestrator/manuscript-history)
 - [Exact numerical checks, including the unguarded control](https://github.com/nitromannitol/Bressan-Mixing/blob/3c813a852c77a67bee5736f500b8f611c5390eee/advisor/orchestrator/attempts/experiments/referee/check_guarded_parking.py)
 - [Proof attempts, corrections, and earlier AI reviews](https://github.com/nitromannitol/Bressan-Mixing/tree/research/neon-xhigh/advisor/orchestrator)
 - [Historical index of partial results](RESEARCH-INDEX.md)
