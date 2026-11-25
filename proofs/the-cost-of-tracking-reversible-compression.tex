@@ -1,0 +1,131 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=.94in,vmargin=.80in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The cost of tracking reversible compression}}
+\setlength{\emergencystretch}{2em}
+\newcommand{\T}{\mathbb T^2}
+\newcommand{\dd}{\,d}
+\begin{document}
+\begin{center}
+{\Large\bfseries The cost of tracking reversible compression}\\[3pt]
+Bressan Mixing Project, 25 November 2026
+\end{center}
+The global-shear comparison tests a signed velocity discrepancy along
+the actual particle paths. For $0<\lambda<1$ a reversible preparation
+can make this test cost a logarithm, even though the preparation has
+bounded action and is exactly the identity at its endpoint. The lower
+bound applies to all divergence-free reference velocities.
+
+\paragraph{Statement.}
+For any integer $m\ge8$, put $r=1/m$. There is a smooth flow $X_t$ on
+the unit torus, starting and ending at the identity, with gradient
+action at most $C_\lambda$ and Jacobian in $[\lambda,\lambda^{-1}]$
+at all intermediate times. For any smooth reference velocity $u$ put
+\[
+ V=\int_0^1\int_\T|Du|\dd x\dd t,\qquad
+ L=\int_0^1\|(\operatorname{div}u)_-(t)\|_\infty\dd t,\qquad
+ E_t(a)=\int_0^t (b-u)(s,X_sa)\dd s .
+\]
+Here $b$ generates the constructed flow, $s_-= \max(0,-s)$, and the
+discrepancy is a vector in the lift. If $0<2h<r$, then
+\[
+ \big|\{a:\sup_t|E_t(a)|\le h\}\big|
+ \le C_\lambda\left[
+             \frac{1+V}{\log(r/(2h))}+r^2 L\right].                \tag{1}
+\]
+A reference can also be compared on a longer original stirring
+history containing this initial preparation. Its total budgets give
+valid upper bounds for $V,L$ in (1).
+
+\paragraph{Preparing the flow.}
+Tile by squares $Q$ of side $r$ and center $p_Q$. In separate
+successive time intervals run one cycle per square. In a Euclidean
+chart around $p=p_Q$ take a smooth cutoff $\chi_Q$, equal to one
+on $2Q$, supported in $3Q$, and with $|\nabla\chi_Q|\le C/r$.
+The field $w_Q(x)=-\chi_Q(x)(x-p)$ extends smoothly and periodically.
+It has $\|Dw_Q\|_\infty\le C$ and $\|Dw_Q\|_1\le Cr^2$.
+Use the velocity $b(t,x)=s'(t)w_Q(x)$ with a smooth parameter going
+from zero to some $\sigma>0$ and back to zero, flat at joins. The
+partial flow is the autonomous $w_Q$ flow at parameter $s(t)$.
+Thus every cycle returns all labels exactly. Its cost is at most
+$2C\sigma r^2$. Choose a fixed $\sigma=\sigma(\lambda)>0$ small
+enough that $e^{\sigma\|\operatorname{div}w_Q\|_\infty}\le
+\lambda^{-1}$ for every $Q$. Jacobians of previous cycles are one
+when the next begins. This proves the asserted bounds. On the
+contraction half $I_Q$ every label $a\in2Q$ follows
+\[
+             X_ta=p+\alpha(t)(a-p),\qquad
+             \alpha(t)=e^{-s(t)}\in[e^{-\sigma},1].
+\]
+Write $d=1-e^{-\sigma}>0$.
+
+\paragraph{Testing the integrated divergence on material labels.}
+On $2Q$ define
+\[
+         F_Q(a)=d(a-p)+\int_{I_Q}u(t,p+\alpha(t)(a-p))\dd t .
+\]
+It equals the negative increment of $E_t(a)$ on this half-cycle.
+Hence $|F_Q|\le2h$ on the good labels in (1), even if their errors
+before this cycle did not vanish. Scalar dilation in the argument
+of $u$ gives an exact trace identity:
+\[
+ \operatorname{div}_a F_Q
+ =2d+\int_{I_Q}\alpha(t)
+      \operatorname{div}_x u(t,p+\alpha(t)(a-p))\dd t .
+\]
+Put $L_Q=\int_{I_Q}\|(\operatorname{div}u)_-\|_\infty$.
+On squares with $L_Q\le d$ the divergence of $F_Q$ is at least $d$
+everywhere on $2Q$. Also, by change of variables,
+\[
+      \int_{2Q}|D_a F_Q|
+            \le C_\lambda\left(r^2+
+                      \int_{I_Q}\int_{2Q}|Du(t,x)|\dd x\dd t\right).
+                                                                    \tag{2}
+\]
+
+Take a smooth cutoff $\eta=1$ on $Q$, supported in $2Q$, satisfying
+$0\le\eta\le1$ and $|\nabla\eta|\le C/r$. Use
+$P(v)=\log^+(r/\max(2h,|v|))$. It satisfies $|v|P(v)\le r/e$ and
+$|v||D_vP|\le1$ wherever differentiable. Integrating
+$\operatorname{div}(\eta F_Q P(F_Q))$ therefore gives
+\[
+ d\int_Q P(F_Q)\dd a
+ \le \int_{2Q}\eta|D_aF_Q|\dd a+
+       (r/e)\int_{2Q}|\nabla\eta|\dd a .
+\]
+The Lipschitz truncation is admissible by smoothing, or by the
+Sobolev chain rule with a constant value on either truncated region.
+The integral on the left is at least
+$d\log(r/(2h))$ times the good area in $Q$. Sum (2) over the squares
+with $L_Q\le d$, using disjoint time interiors. At most $L/d$
+other squares exist, with total area at most $r^2 L/d$.
+This proves (1).
+
+\paragraph{Effect on the original problem.}
+Prepend this preparation to any given smooth admissible mixer,
+reparametrizing both parts into the unit time interval. Its final
+map, the color fractions on every disk, and the prescribed Jacobian
+bounds are preserved, and its action increases by at most $C_\lambda$.
+For a sequence with $N=\log(1/\epsilon)\to\infty$ use
+$m=\lceil N\rceil$ and $h=\epsilon^\alpha$, $\alpha>0$ fixed.
+The good area tends to zero for every sequence of references with
+$V=o(N)$ and $L=o(N^2)$. In particular this holds uniformly at
+any budgets satisfying those rates for sums of shears, and for
+such sums plus a field with $o(N)$ integrated Lipschitz norm and
+$o(N)$ total component variation. The initial marginal of the
+original deep-blue/white pair test is bounded by $\lambda^{-2}$
+times area, so its pair mass with both paths good tends to zero too.
+
+Thus a counterexample, if one exists for $\lambda<1$, can be
+modified at bounded extra cost so that no divergence-free reference
+of comparable action tracks a positive mass of its mixing pairs to
+polynomially small positional error in the sense of the
+\href{tracking-global-shears-along-the-particles-that-mix.pdf}
+{global-shear comparison}. Failure of that tracking test on a given
+history cannot on its own supply the missing cost. The preparation
+is removable when one is free to compare different histories with
+the same endpoint. The all-time compression assumption with
+$\lambda=1$ excludes this example.
+\end{document}
