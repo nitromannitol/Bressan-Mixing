@@ -1,0 +1,242 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=.92in,vmargin=.78in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\dd}{\,d}
+\newcommand{\T}{\mathbb T^2}
+\setlength{\emergencystretch}{1.8em}
+\hypersetup{pdftitle={The cost of moving material between perpendicular strips}}
+\begin{document}
+\begin{center}
+{\Large\bfseries The cost of moving material between perpendicular strips}\\[3pt]
+Bressan Mixing Project, 25 November 2026
+\end{center}
+Carbon's Section 56.3 uses the area of intersection of two strips at a
+single time. Its correction in Remark 56.4 rearranges a vertical strip
+into a horizontal one between observations. We determine the sharp
+action scale for carrying a fixed fraction of a thin strip through
+this rearrangement, allowing general smooth velocities. Even inside
+a genuine every-disk mixer, successive perpendicular shears can act
+on the same opposite-color pairs with zero intervening gradient on
+their trajectories.
+
+\paragraph{Two observation times.}
+On the unit torus take one vertical strip of width $h$ and one
+horizontal strip of width $h$, with any offsets. Suppose $m$ area
+of material points at time $t_0$ in the first strip lies in the
+second at time $t_1$. Assume the original flow Jacobians are in
+$[\lambda,\lambda^{-1}]$ at all times. With
+$A=\int_{t_0}^{t_1}\int|Db|$, one has
+\[
+                 m\le 2h^2+C_\lambda(hA)^{2/3}.                 \tag{1}
+\]
+In fact, in coordinates translating by the spatial mean velocity,
+the physical displacement of each label is bounded by the integral
+of $|b-\bar b|$ along its path. The horizontal strip remains
+horizontal with a possibly different vertical offset. At most
+$h(h+2d)$ area of the first strip is within normal distance $d$ of
+that output strip. For $m>2h^2$ choose $d=m/(8h)\le1/8$; at least
+$m/4$ area must travel at least $d$. The relative Jacobian from
+$t_0$ is at least $\lambda^2$, and Minkowski and the two-dimensional
+Sobolev--Poincar\'e inequality give
+\[
+ (m/4)^{1/2}d\le
+ \left\|\int_{t_0}^{t_1}|b-\bar b|(t,X_{t,t_0}a)\dd t\right\|_{L^2(\dd a)}
+ \le \lambda^{-1}\int_{t_0}^{t_1}\|b-\bar b\|_2\dd t
+ \le C\lambda^{-1}A .
+\]
+This proves (1). For normalized strip indicators of height $1/h$
+the two-time integral is consequently at most
+$2+C_\lambda(A/h^2)^{2/3}$. The initial area measure can be
+restricted to any subset in this argument.
+
+There is a local additive form. In a translating square follow only
+labels remaining inside it for their whole observation interval.
+Choose its center velocity equal to the mean of $b$ on the square;
+the smooth averaged velocity defines such centers by an ODE.
+The same proof uses the local Sobolev--Poincar\'e inequality with
+constant independent of side length. For groups with $m_i>2h_i^2$,
+the sum of $m_i^{3/2}/h_i$ is bounded by $C_\lambda H$ times the
+total action if the observation squares have space-time multiplicity
+at most $H$. Here each group meets the two strip conditions in its
+own chart. General histories need not supply such confinement.
+
+\paragraph{Bilinear estimate for two actual shear stages.}
+Let a first vertical shear of displacement $f(x)$ and a later
+horizontal shear of displacement $g(y)$ have an arbitrary smooth
+intervening flow of action $A_{\rm int}$, with the original all-time
+compression bounds. Put $\alpha_1=\int|f'|$ and $\alpha_2=\int|g'|$.
+Suppose the observation pair measure has observer density at most
+$B$ at the two shear stages. Restrict it to pairs whose full
+separations just before these stages lie in $(s_i/2,s_i]$,
+$0<s_i<1/8$. Write $G_i$ for the magnitude of the difference of the
+two shear displacements divided by the full separation immediately
+before that shear. On this restricted measure $\nu$,
+\[
+ \int G_1G_2\dd\nu
+ \le C_\lambda B\,\alpha_1\alpha_2
+ \left(1+\frac{(\min(s_1,s_2)A_{\rm int})^{2/3}}{s_1s_2}\right).
+                                                                    \tag{2}
+\]
+Indeed expand both displacement differences by integrating
+$|f'|,|g'|$ over the projected shortest segments on the circle.
+For fixed integration coordinates, the observer must lie first in
+a vertical strip of width $2s_1$ and later in a horizontal strip of
+width $2s_2$. Its first normal coordinate is unchanged during the
+first shear, which also preserves its density bound. The proof of
+(1) for widths $h_1,h_2$ now gives an observer mass bound
+$CB(h_1h_2+C_\lambda(h_1 A_{\rm int})^{2/3})$: discard
+$B h_1(h_2+2d)$ and use the $L^2$ estimate with initial density
+at most $B$. Running the intervening flow in reverse gives $h_2$
+in place of $h_1$. Integrate over the two coordinates and use
+$1/d_i\le2/s_i$ for each pair distance $d_i$. This argument
+uses the same pair at both times, with no independence hypothesis.
+
+\paragraph{Smooth rearrangement attaining the exponent.}
+Fix $r<1/32$ and an integer $J\ge1$. Set $h=r/(1000\,4^J)$.
+Along a vertical segment of length $r$ place $4^J$ equally spaced
+closed squares of side $h$, their centers on the segment midpoint
+line, starting half a spacing from either end. We shall transfer
+all these squares rigidly to a horizontal row of the same size,
+with total action $C r^{3/2}\sqrt h$. Their combined area is
+$m=rh/1000$. Thus (1) has the correct asymptotic power, even
+when $Db=0$ on every retained trajectory throughout the transfer.
+
+Gather groups of four successively. At level $j$, a group of
+$4^j$ original squares sits inside a square of side
+$a_j=(2^{j+1}-1)h$ centered at the midpoint of its original
+segment of length $L_j=1000\,4^jh$. The four child blocks of the
+next parent start along its centerline at heights
+$-3L_j/2,-L_j/2,L_j/2,3L_j/2$. Dock them in the four corners of
+the parent square of side $2a_j+h$, leaving horizontal and vertical
+gaps $h$. All movements are rigid translations on the moving block.
+Here are clearance and cost details.
+
+A block of side $a$ can translate with velocity $v$ supported in
+its $d$-neighborhood in the maximum norm, $0<d\le a$, at instantaneous
+gradient cost $C|v|a^2/d$. Use a moving stream function equal to the
+linear stream function for $v$ centered on the block, multiplied
+by a smooth cutoff on its $d$-collar. The first and second cutoff
+derivatives cost $C/d$ and $C/d^2$ on area $O(ad)$, and the linear
+function there is $O(a|v|)$. The field equals $v$ on a neighborhood
+of the block. Route each block first horizontally to its own
+left or right docking side at lateral offset $4a_j$, then vertically
+at that offset to its final row. These legs have length $O(L_j)$
+and clearance at least $a_j$ from the other blocks. Finally dock
+horizontally from the appropriate side, a distance $O(a_j)$, with
+cutoff collar $h/4$. Blocks in the opposite row stay at least $h$
+away, and the other block in the same row is beyond the destination.
+The routes stay inside the parent's vertical segment interval,
+including the support of the field. Run separate blocks successively,
+with smooth time changes flat at every join. The cost per parent is
+\[
+ C(a_j L_j+a_j^3/h)\le C a_j L_j
+\]
+because $a_j^2\le4hL_j$. There are $4^{J-j-1}$ parents at this
+level. Summing the resulting geometric series in $2^j$ costs at
+most $C r h\,2^J\le C r^{3/2}\sqrt h$.
+
+The final square contains the complete $2^J$ by $2^J$ grid of original
+squares separated by gaps $h$. The horizontal version of the gathering
+procedure yields the same grid as a set. Follow its inverse to send
+the grid to the horizontal row. The entire motion takes place in
+one torus chart, preserves area, and translates each original square
+exactly at every time. For fixed $r$ the cost tends to zero as $h$
+decreases. The two-time integral of the normalized strip indicators
+is at least $r/(1000h)$, even though each tracked derivative is the
+identity.
+\paragraph{Two genuine separation events in the original mixer.}
+Use backward time, starting at the mixed end of the experiment.
+Center the row construction at $(1/2,1/4)$. Set
+$\epsilon=h/8192$, $u=h/8$ and $v=\sqrt{rh}$. Consider three
+successive motions. First apply a vertical shear of displacement
+$u$ on the right side of the vertical centerline and zero on the
+left. Next run the preceding transfer between the two rows. Finally
+apply a horizontal shear of displacement $v$ above the horizontal
+centerline and zero below. For each shear use a smooth periodic
+approximation of a half-width step, exact on the plateaus and with
+transition half-width below $\epsilon/32$. Choose the sign of the
+active plateau as just specified. Both time profiles are nonnegative
+and flat at joins. Their spatial gradient actions are $2u$ and $2v$.
+Let $F$ be the map of these three motions and $A_{\rm win}$ their
+total action; $A_{\rm win}\le C_r\sqrt h$.
+
+Sample a point $z$ by area, and a point $w$ uniformly from
+$B_\epsilon(z)$. Relative to a vertical row square's center use the
+following choices:
+\[
+  z_x\in(\epsilon/8,\epsilon/4),\quad
+  z_y\in(-3u/4,-u/4),\quad
+  w_x-z_x\in(-\epsilon/2,-3\epsilon/8),\quad
+  |w_y-z_y|<\epsilon/8 .
+\]
+The resulting pairs have mass at least $c r\epsilon$, by the number
+of squares and the fixed fraction of the offset disk. The observer
+receives the first pulse and its neighbor does not. Both lie in the
+same moving square throughout the transfer, so their displacement
+difference is unchanged there. Their offsets now place the observer
+above the horizontal centerline and its neighbor below. The observer
+therefore receives the second pulse as well. During each pulse both particles stay on flat parts of the profile
+because their transverse coordinates are fixed.
+
+For $i=1,2$ let $G_i$ be the magnitude of the difference of the two
+shear displacements divided by the full Euclidean pair separation
+immediately before that shear, in a local lift. On the displayed pairs
+$G_1\ge u/\epsilon$, $G_2\ge v/(2u)$. The first pulse raises the
+separation from below $\epsilon$ to above $u/2$; it stays there
+through the transfer. The second pulse makes the horizontal gap at
+least $v$. In particular for large $J$ each pulse completes a distinct
+factor-of-sixteen separation, permanently above its lower threshold
+in the continuation below (use upper thresholds $u/2$ and $v/2$).
+The observer and neighbor have zero integrated gradient up to and
+including these events.
+
+To complete this history with exactly the prescribed unmixed
+half-band, append one vertical shear $W_k$ in backward time with
+period $1/k$ in $x$. Its smooth displacement equals zero or $1/2$
+on plateaus taking fractions $1/2-o(1)$ of each period, with two
+transition regions of total relative length $o(1)$. The corresponding
+forward flow is the smooth time reversal, with terminal blue set
+$F^{-1}W_k^{-1}(E_0)$. The indicators of either plateau converge
+weak-star to $1/2$ as $k\to\infty$. The two translations by zero
+and $1/2$ give complementary original colors almost everywhere.
+Thus the final blue indicators converge weak-star to $1/2$ for
+each fixed $h$. The disk test is uniform in its center: the
+translated indicators of radius-$\epsilon$ disks form a compact
+set in $L^1$, so a finite net suffices. Choose $k$ large enough for
+every disk and the prescribed $\kappa<1/2$.
+
+At the end of $F$, both selected endpoints have vertical coordinate
+within $2h$ of $1/4$. Retain those on the zero plateau of $W_k$
+for $Fz$ and on its $1/2$ plateau for $Fw$. For sufficiently large
+$k$ this retains at least $1/8$ of the selected mass: the pushforward
+of the pair measure under $F\times F$ is absolutely continuous and
+products of the two plateau indicators on separate coordinates
+converge weak-star to $1/4$ by testing rectangles and then $L^1$
+functions. These are genuine final neighbors whose original labels
+lie respectively in the deep blue band $(1/8,3/8)$ and in white.
+Their horizontal gap stays fixed during $W_k$ and the velocity
+gradient also vanishes on them during this last shear. Hence for the
+original deep-blue/white neighbor measure $\pi$, which has both
+marginals bounded by area,
+\[
+ \int G_1G_2\dd\pi\ \ge c r v,\qquad
+ \frac{\int G_1G_2\dd\pi}{(2u)(2v)}\ \longrightarrow\infty,
+ \qquad
+ \frac{\int G_1G_2\dd\pi}{A_{\rm win}^2}\ \longrightarrow\infty
+       \quad(J\to\infty,\ r\text{ fixed}).
+\]
+For pairs outside a chosen local chart the denominators may simply
+be taken as torus distances and the numerators as differences of
+the specified periodic displacements. The retained pairs have first distance comparable to $\epsilon$
+and second distance comparable to $u$; finitely many dyadic choices
+of $s_1,s_2$ cover them. Since both lengths are fixed multiples of
+$h$ up to absolute factors, the growth $r/h$ relative to $uv$
+attains the order of the correction in (2) using the intervening
+action alone. The example concerns an
+estimate quadratic in the action of the two-time window. The
+finishing shear can be expensive, and the retained mass tends to
+zero. Neither an action estimate linear in the window cost nor the
+original conjecture is contradicted.
+\end{document}

@@ -1,0 +1,183 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=.93in,vmargin=.8in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\dd}{\,d}
+\newcommand{\T}{\mathbb T^2}
+\newcommand{\tr}{\operatorname{tr}}
+\setlength{\emergencystretch}{1.5em}
+\hypersetup{pdftitle={Ordered velocity gradients along mixing trajectories}}
+\begin{document}
+\begin{center}
+{\Large\bfseries Ordered velocity gradients along mixing trajectories}\\[3pt]
+Bressan Mixing Project, 25 November 2026
+\end{center}
+Neon's Checkpoint 44 uses a scalar velocity direction throughout each
+stage. We test its distortion estimate on the original deep-blue and
+white pairs, allowing arbitrary two-dimensional velocities. The
+quantity that replaces the fixed direction is a product of velocity
+gradients at two ordered times on the same trajectory.
+
+\paragraph{The trajectory calculation.}
+Use a partition into $K$ time intervals. On $I=[t_0,t_1]$ label
+particles by their position $a$ at $t_0$. Along $X_{t,t_0}(a)$ write
+$B_t=D_x b$, $F_t=D_a X_{t,t_0}$, $J_t=\det F_t$ and
+$C_t=B_t-(\tr B_t)\mathrm{Id}$. All matrix norms are Frobenius.
+Since the underlying flow satisfies Bressan's Jacobian bounds,
+$\lambda^2\le J_t\le\lambda^{-2}$. Define
+\[
+ S_I(a)=\int_I |B_s|\dd s,\qquad
+ L_I(a)=\int_I J_s\sup_{s\le t\le t_1}
+    \left|\left(\int_s^t J_\tau^{-1} C_\tau\dd\tau\right)B_s\right|\dd s,
+ \qquad T_I=\int_\T S_I(a)e^{L_I(a)}\dd a .
+\]
+In particular $L_I\le C_\lambda\iint_{s<\tau}|C_\tau B_s|\dd s\dd\tau
+\le C_\lambda S_I^2$. This uses only the specified velocity history.
+If $H=X_{t_1,t_0}$, its inverse as a lifted displacement has
+\[
+                    \int_\T |D(H^{-1}-\mathrm{id})|\le C_\lambda T_I. \tag{1}
+\]
+Indeed $F'_t=B_t F_t$ and $(F_t/J_t)'=C_t F_t/J_t$.
+Set $G_t=F_t/J_t$. Insert $F_\tau=\mathrm{Id}
++\int_{t_0}^\tau B_s J_s G_s\dd s$ in the latter equation and integrate
+to get the exact identity
+\[
+ G_t-\mathrm{Id}=\int_{t_0}^t C_\tau/J_\tau\dd\tau
+  +\int_{t_0}^t J_s\left(\int_s^t C_\tau/J_\tau\dd\tau\right) B_sG_s\dd s .
+\]
+The norm of the first term is at most $C_\lambda S_I$. Gronwall
+bounds $|G_t-\mathrm{Id}|$ by
+$C_\lambda S_Ie^{L_I}+|\mathrm{Id}|(e^{L_I}-1)$, using the scalar
+integrand of $L_I$ as majorant for the kernel. Since
+$1-e^{-L_I}\le\min(1,C_\lambda S_I^2)\le C_\lambda S_I$,
+both terms are bounded by $C_\lambda S_Ie^{L_I}$. The two-dimensional
+adjugate is linear and preserves the Frobenius norm.
+Changing variables $x=H(a)$, the integrand on the left of (1) becomes
+$|\operatorname{adj}F_{t_1}-J_{t_1}\mathrm{Id}|
+=J_{t_1}|G_{t_1}-\mathrm{Id}|$ on labels, proving (1).
+
+\paragraph{Consequence for every original mixer.}
+Let $N=\log(1/\epsilon)$, $A=\iint|Db|$, and set
+$\Psi(q)=\log(1+q)+q\log(1+1/q)$, with $\Psi(0)=0$. Then for
+\emph{every} time partition and every admissible velocity,
+\[
+ c_{\kappa,\lambda}(N-\log 8)
+     \le C_\lambda\sum_I \Psi(C_\lambda T_I)
+     \le C_\lambda K\Psi\!\left(C_\lambda\sum_I T_I/K\right).     \tag{2}
+\]
+Take final observers in the image of the initial band $1/8<y<3/8$,
+sample a uniform $\epsilon$-neighbor, and retain white neighbors.
+This measure has mass at least $\lambda\kappa/4$. Both its final
+marginals are bounded by area; at every intermediate time both
+densities are bounded by $\lambda^{-2}$. The paired distances grow
+from at most $\epsilon$ to at least $1/8$ in backward time.
+For a stage ending at $x,y$, put $V=H^{-1}-\mathrm{id}$, periodic
+in the lift. The pointwise Sobolev inequality gives
+\[
+ \frac{d(H^{-1}x,H^{-1}y)}{d(x,y)}
+ \le 1+C\mathcal M(|DV|)(x)+C\mathcal M(|DV|)(y).
+\]
+Here $\mathcal M$ is the ball maximal operator. To obtain the
+inequality compare $V(x),V(y)$ to ball means at their separation
+by telescoping dyadically from each point and applying Poincar\'e;
+compare both means with a common larger ball, using periodic
+lifts at the largest radii. Since the maximal operator has weak
+type $(1,1)$, integrating its tail against $1/(1+t)$ gives
+$\int\log(1+C\mathcal M(|DV|))\le\Psi(C'\|DV\|_1)$.
+Take logarithms, integrate using the marginal bounds and telescope
+along the actual pairs. Equation (1) and concavity give (2).
+
+Whenever $K\le C_0 N$ and $\sum T_I\le C_1A$, (2) gives
+$A\ge c_{\lambda,\kappa,C_0,C_1}N$ for large $N$. Indeed if
+$A/N\to0$, monotonicity of $K\Psi(q/K)$ in $K$ makes the last
+side $o(N)$. A sufficient condition is $L_I\le L_0$ along all
+labels in all stages since $\sum_I\int S_I\le\lambda^{-2}A$.
+This covers arbitrarily many changes of direction within a stage
+when their ordered products satisfy the bound. For example $L_I=0$
+if, along each trajectory separately, all $B_s$ have range in one
+fixed line for that trajectory: for $B_\tau=e\otimes l$ the matrix
+$C_\tau$ kills $e$. The line may differ between trajectories.
+The hypotheses of the conjecture give no known uniform bound on
+$\sum T_I/A$.
+
+For a single stage there is also the necessary bound
+$T_{[0,1]}\ge c_{\kappa,\lambda}/\epsilon$ for small $\epsilon$.
+Indeed the actual pairs just used satisfy
+$|V(x)-V(y)|\ge1/8-\epsilon$ in the lift, since a shortest output
+vector plus their displacement difference joins the two inverse
+images in the cover. Tile by squares of side in $[\epsilon,2\epsilon]$.
+For each observer's square subtract the mean of $V$ on its fivefold
+enlargement, which contains its partner. The two bounded marginals,
+Poincar\'e and the bounded overlap (also for the partner terms)
+give $\int|V(x)-V(y)|\dd\pi\le C\epsilon\|DV\|_1$.
+Combine with (1). Large values of the exponential weight on small
+label sets remain possible.
+
+\paragraph{Signed correlations and a removable high-strain excursion.}
+For a criterion tied to the actual endpoint keep the signed last
+term of the identity instead of applying Gronwall:
+\[
+ R_I(a)=\int_{t_0}^{t_1} J_s
+ \left(\int_s^{t_1} C_\tau/J_\tau\dd\tau\right) B_sG_s\dd s .
+\]
+Write $A_I$ for the gradient action of this stage. The same adjugate
+identity gives $\|D(H^{-1}-\mathrm{id})\|_1
+\le C_\lambda(A_I+\|R_I\|_1)$. Thus (2) holds with $T_I$ replaced
+by $A_I+\|R_I\|_1$ and changed constants. In every hypothetical
+sublogarithmic mixer, for every partition with at most $C_0N$
+intervals, this forces
+$\sum_I\|R_I\|_1\ge c_{\lambda,\kappa,C_0}N$ for sufficiently
+large $N$. If one stage returns all particles to their starts, its
+$G_{t_1}=\mathrm{Id}$, so its signed term costs at most
+$C_\lambda A_I$ regardless of the size of its intermediate gradients.
+This necessary correlation involves $G_s$ of the actual history;
+bounding it by $O(A_I)$ has not been proved.
+
+There is a concrete reason to keep this cancellation. Prepend a
+reversible localized hyperbolic flow to any mixer. In a small chart
+use a smooth stream function equal to $xy$ on the square
+$[-r/2,r/2]^2$, supported in $[-r,r]^2$, with uniformly bounded
+Hessian. Run its flow parameter from zero to $k$ and back, with
+smooth flat endpoints. Take $r=c/\sqrt k$. The extra action is
+$O(kr^2)=O(1)$, the Jacobian is one, and the final map is unchanged.
+On the rectangle $|x|<re^{-k}/4$, $|y|<r/4$, the gradient throughout
+the forward part is the parameter speed times
+$D=\mathrm{diag}(1,-1)$. The true trajectories remain in the inner
+square. In any partition with $K$ intervals, one stage contains a
+forward parameter increment $q\ge k/K$. On that group of labels,
+which still has area $r^2 e^{-k}/4$ at stage start, $S_I\ge c q$,
+$L_I\ge c q^2$: for each $s$ in the forward portion take the
+supremum at its end and use $D^2=\mathrm{Id}$ and $J=1$.
+For $k=N^4$ and $K\le C_0 N$ the resulting single $T_I$ grows
+faster than any power of $N$. Hence no choice among these partitions
+can guarantee a small exponential majorant from the cost of the
+preparation. Cutting at its endpoint fully removes its effect on
+the signed criterion.
+
+\paragraph{Audit of the proposed spectral identification.}
+The physical-space log-distance estimates make sense for smooth
+maps. The identification in Checkpoint 44 with finite quantum
+relative entropy for a hard Fourier cutoff fails. If a density
+matrix $\rho$ is positive on a finite Fourier band and zero outside
+it, $D(U\rho U^*\Vert\rho)$ is infinite whenever $U$ fails to
+preserve that band. This is the support condition in the definition
+of relative entropy; the logarithm of $\rho$ is minus infinity
+on the orthogonal complement. For a genuine smooth area-preserving
+torus shear $H(x,y)=(x+a\sin(2\pi y),y)$, $a\ne0$, composition
+sends the first horizontal Fourier mode to that mode times
+$\exp(2\pi i a\sin(2\pi y))$ (or its conjugate for the inverse).
+This factor is not a trigonometric polynomial: on the complex
+circle its continuation is $\exp(\pi a(z-z^{-1}))$, which has an
+essential singularity at zero. Hence the support condition fails
+for every finite band containing that horizontal mode. The
+log-distance functional is finite since the shear is bi-Lipschitz.
+
+In telescoping a compressible history using the terminal output
+pair weight, intermediate suffix Jacobians can reach
+$\lambda^{-2}$ by the ratio formula. The argument for (2)
+incorporates this factor. A lower switch count of the form
+$M\exp(cN/M)$ is superlinear in $N$ if $M=o(N)$, but need not
+exceed every power of $N$; take $M=N/\log\log N$. Both distinctions
+affect the scope of the checkpoint's interpretation.
+\end{document}
