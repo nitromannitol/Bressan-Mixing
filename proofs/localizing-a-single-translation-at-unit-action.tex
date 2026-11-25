@@ -1,0 +1,153 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=.94in,vmargin=.80in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Localizing a single translation at unit action}}
+\newcommand{\T}{\mathbb T^2}
+\newcommand{\dd}{\,d}
+\begin{document}
+\begin{center}
+{\Large\bfseries Localizing a single translation at unit action}\\[3pt]
+24 November 2026
+\end{center}
+
+Neon's weak logarithmic tail proposal asks for a bound on the
+area exhibiting large stretch under a flow. For the full
+half-band conjecture it suffices to test one prescribed direction
+at one displacement at a time, with unit action. Spatial
+localization gives the required dependence on the total action.
+It also works for the bounded-compression flows of the original
+problem.
+
+\paragraph{The sufficient inequality.}
+For an endpoint map $Z$ write
+\[
+ S(Z,s,K)=\{x:d(Z(x+s e_1),Z(x))>K s\},\qquad 0<s<1/4.
+\]
+Fix a disk $D$ of radius $1/16$. Suppose that for each
+$0<\alpha<1$ there is $C_\alpha$ such that
+\[
+             |S(Z_1,s,K)|\log K\le C_\alpha
+             \qquad (K\ge2,\quad 0<s<1/4) .                 \tag{1}
+\]
+It is enough to assume (1) for smooth flows supported in $D$,
+with action at most one and $\alpha\le\det DZ_t\le\alpha^{-1}$
+throughout. One may even require
+$\sup_{t,x}d(Z_t(x),x)$ to be below any prescribed positive constant.
+Then the full Bressan lower bound holds for every
+$0<\lambda\le1$, $0<\kappa<1/2$. Inequality (1) is open.
+In particular, the inference from unit action here does not
+require integrability of the logarithm of a supremum over
+directions, neighbors, or radii.
+
+\paragraph{Local copies with a smooth change of clock.}
+Let $F_t$ be any smooth flow from the identity on the unit torus,
+with velocity $b$, action $A$, and Jacobians in $[\beta,\beta^{-1}]$.
+For $s,K$ in (1) we produce a unit-action flow $Z_t$ supported
+in $D$, with Jacobians in $[\beta/2,2/\beta]$, and some $s'>0$ with
+\[
+          |S(Z_1,s',K)|\ge \frac{c}{1+A}|S(F_1,s,K)| .       \tag{2}
+\]
+Take a square $Q$ well inside $D$ of dyadic side $a$ where
+$c/(1+A)\le a^2\le c_0/(1+A)$, with $c_0$ fixed sufficiently
+small. Write $\widetilde F_u(z)=z+H_u(z)$ for the canonical lift
+starting at the identity; $H_u$ is periodic in $z$.
+Choose an exterior collar of $Q$ and a smooth cutoff $\chi$
+equal to one on $Q$, supported in the enlarged square, with
+$0\le\chi\le1$. If $p$ is a corner of $Q$, set $z=(x-p)/\ell$ and
+define in the coordinate patch
+\[
+       Z_t(x)=x+\ell H_{t\chi(x)}(z).
+\]
+Extend by the identity outside. The period $\ell=a/2^k$ can be
+arbitrarily small after the collar and its cutoff are chosen.
+Put $u=t\chi(x)$, $P=D_z\widetilde F_u(z)$, and
+$v=\partial_u\widetilde F_u(z)$. Then
+\[
+ DZ_t=P+\ell t\,v\otimes\nabla\chi,\qquad
+ \det DZ_t=\det P\,(1+\ell t\nabla\chi\cdot P^{-1}v),\qquad
+ \partial_t Z_t=\ell\chi v.
+\]
+Every derivative of the given smooth flow needed below is bounded
+on the time interval and a period cell. Choose $\ell$ so that
+the determinant correction is in $[1/2,3/2]$ and
+$\ell\|\nabla\chi\|_\infty\le1$. Each $Z_t$ is a
+degree-one local diffeomorphism of the torus, hence a global
+diffeomorphism. Its Eulerian velocity is $\partial_t Z_t\circ Z_t^{-1}$.
+Both the maps and this velocity fix or vanish outside $D$.
+Their trajectories have displacement at most $\ell\sup|H|$.
+
+For the action, integrate in label coordinates using
+$D_x(\partial_t Z_t)(DZ_t)^{-1}$ and the weight $\det DZ_t$.
+In $Q$ the gradient equals $D b(t,\widetilde F_t(z))$,
+and $Q$ consists of whole period cells. Change of variables
+on each periodic torus gives exactly $a^2 A$ for this part.
+In the collar
+\[
+    D_x(\partial_t Z_t)=\chi D_z v+
+                      \ell(v+t\chi\partial_u v)\otimes\nabla\chi .
+\]
+The bounds already imposed on $\ell$ give a bound on this
+matrix, $DZ_t$, its inverse, and its determinant depending only
+on the given flow and $\beta$. In particular this bound is
+independent of the collar width. We may choose the collar area
+small enough that its total action is below $1/4$, and then
+choose $\ell$ small enough for all the derivative bounds.
+Outside the enlarged square the velocity vanishes in label
+coordinates. The total action is below one.
+
+Take starting points in the centered half-side subsquare of $Q$;
+it too consists of whole period cells for $k\ge2$. Both points
+of each tested pair then lie in $Q$ for $s'=\ell s$.
+For sufficiently small $\ell$ their physical output differences
+in the patch equal their Euclidean lifted differences. Each
+is at least $\ell d(F_1(z+s e_1),F_1(z))$, by the definition
+of distance on the original torus. Each cell thus contributes
+at least the fraction $|S(F_1,s,K)|$ of tested points.
+The subsquare has area $a^2/4$, proving (2).
+
+\paragraph{Finding one translation in an original mixer.}
+Reverse any flow satisfying the full original hypotheses:
+$F_t=X_{1-t}\circ X_1^{-1}$ has the same action, Jacobians in
+$[\lambda^2,\lambda^{-2}]$, and $F_1=X_1^{-1}$. The final area
+of the original deep-blue band $1/8<x_2<3/8$ is at least
+$\lambda/4$. For each of these centers at least a fraction
+$\kappa$ of its radius-$\epsilon$ disk comes from original
+white. Averaging the disk displacement gives one vector $h$,
+$|h|\le\epsilon$, with
+\[
+       |\{x:d(F_1(x+h),F_1(x))\ge 1/8\}|\ge\lambda\kappa/4 .
+\]
+Split $h$ into its two coordinate increments. By the triangle
+inequality and translation invariance, one increment has image
+distance at least $1/16$ on area $\lambda\kappa/8$. A quarter-turn
+of the coordinates and translation of the measured set handle the
+direction and sign. Thus for one rotated conjugate $F'_t$,
+$0<s\le\epsilon$, $K=1/(32\epsilon)$, we have
+$|S(F'_1,s,K)|\ge\lambda\kappa/8$.
+Combine (1) and (2) with $\alpha=\lambda^2/2$ to obtain
+\[
+     1+A\ge c_{\lambda,\kappa}\log(1/(32\epsilon)).
+\]
+This gives the requested lower bound for sufficiently small
+$\epsilon$ under the stated single-translation hypothesis.
+
+\paragraph{Sharp size of the proposed tail.}
+The \href{unit-action-mixing-on-a-shrinking-square.pdf}
+{localized affine grid example} also tests precisely this
+single direction. In that construction $w_1\asymp q$;
+use $s=L/(2w_1)$ so the two ideal phases differ by half a period.
+In the interior half of $Q_n$ the fraction whose starting phase
+belongs to the middle $3/16$ of the positive interval is bounded
+below: integration along horizontal lines has error at most
+$C L/(w_1 R)$ in the area fraction. Remove the grid gaps at both
+$x$ and $x+s e_1$, at total area fraction $O(\rho)$ there.
+The surviving pair enters opposite plateaus and has original
+vertical separation at least $3/16$. Consequently one horizontal
+increment alone attains $|S|\ge c/n$ at $\log K\asymp n$
+(for example $K=1/(8s)$). Applying (2) to that reverse flow
+puts this lower tail inside $D$ with arbitrarily small trajectory
+displacement. Thus the rate in (1) cannot be improved in order
+even within its localized test class.
+\end{document}
