@@ -1,0 +1,169 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=.93in,vmargin=.84in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\T}{\mathbb T^2}
+\newcommand{\dd}{\,d}
+\begin{document}
+\begin{center}
+{\Large\bfseries Duration spread under every clock in a smooth mixer}\\[3pt]
+24 November 2026
+\end{center}
+
+Neon's Checkpoint 33 bounds the mass of sixteenfold increases of
+particle separation at each dyadic duration. Its conditional argument
+recovers Bressan's lower bound if half the mass can be placed in
+a bounded number of duration classes by choosing a clock. We test
+that premise with both the clock and the coupling chosen after the
+mixing flow is given.
+
+\paragraph{Result.}
+There are smooth incompressible mixers of the original horizontal
+half-band at radii $\varepsilon_n\to0$ with fraction $1/16$ in every
+final disk and action comparable to $\log(1/\varepsilon_n)$ with the following
+property. Fix $m_*>0$. For all sufficiently large $n$, take any pair
+measure $\pi$ with both terminal marginals bounded by area, mass
+$m\ge m_*$, terminal distance at most $2\varepsilon_n$, and initial
+distance at least $1/8$ on its support. In the reversed flow, take the
+first-hit windows from $R/16$ to $R$ on Neon's grid $R=2^{-6-4i}$,
+$0\le i<N_0=\lfloor\tfrac14\log_2(1/(128\varepsilon_n))\rfloor$.
+Under \emph{any} smooth increasing reparametrization, collecting half
+of their total mass $mN_0$ requires at least
+$c(m_*)\log(1/\varepsilon_n)$ dyadic duration classes.
+There are such couplings with mass tending to one. The conclusion
+continues to hold if the coupling is required to pair opposite colors.
+
+\paragraph{A fact about clocks.}
+There are $M$ equally spaced phases $s_i$ in $[1/8,3/8]$, each
+carrying mass at most $1/M$. For each phase and each of a geometric
+list of scales $l$ (successive ratio two, $Ml\ge c_0>0$),
+suppose an interval assigned to a particle lies in
+$[s_i,s_i+C l]$ and has physical length at least $c l$.
+Intervals may depend arbitrarily on the particle. At each scale
+the particle mass per phase is bounded by $1/M$. For every common
+clock, the total mass of intervals in a given dyadic duration band
+$(a,2a]$ is $O_{c,C,c_0}(1)$, summed over all these scales.
+
+Partition the new unit time into bins of length $a/2$ and take
+their images in physical time, denoted $Q$. These tile the unit
+interval, allowing pieces of zero length for a clock with pauses.
+A tested window meets at most six bins in new time and cannot lie in
+one. Some such $Q$ has physical length at least $cl/6$ and an endpoint
+in the physical window. Thus $s_i$ is within $Cl$ of an endpoint of
+$Q$. At this scale these phases have mass at most $C'(l+1/M)\le C''l$.
+Sum first over $l\le6|Q|/c$ using geometric decay and then over
+$Q$ using $\sum |Q|=1$. This proves the claim without any regularity
+bound on the clock.
+
+\paragraph{The physical schedule.}
+Construct the backward flow $Y$ from the identity. Take
+$k=\lceil n/2\rceil$, $L=2^{-k}$ and partition the torus into
+$M=4^k$ squares of side $L$, assigning one phase to each square.
+Set $h=L2^{-4n-1}$ and $\varepsilon_n=64h$.
+Number binary coordinate digits by their weights, so the digit at
+$h$ alternates on successive horizontal strips of width $h$.
+Inside each square successively exchange the digits of $y$ at
+weights $w,2w$ for $w=h,2h,\ldots,L/4$. There are $4n$ steps.
+The original digit at $h$ moves up one position each time, ending at
+$L/2$. Starting from its phase, the square assigns the step at
+$w=2^j h$ duration $d_j=2^{j/4-n}/64$, half of it as a pause before
+moving. The sum is less than $1/8$. Different squares use their own
+phases. After time $3/4$ perform the same digit exchanges globally
+at $w=L/2,L,\ldots,1/4$, bringing the digit to $1/2$. These global
+steps can have any positive durations fitting the remaining time.
+
+An ideal exchange translates the middle two $w$-strips of every
+block of height $4w$ past each other, leaving the outer strips fixed.
+Tile the moving band by squares of side $2w$. A half-turn on each square
+followed by half-turns on its two halves realizes the desired endpoint
+translations. Use the
+\href{preparing-a-set-of-finite-perimeter.pdf}{smooth rectangle
+half-turns} supported in their interiors. Each costs $O(w^2)$,
+independently of the prescribed area error. Clock changes flat at
+the ends make the finite velocity smooth; disjoint square supports
+allow simultaneous operations. A local step costs $O(L^2)$ per
+phase and a global step $O(1)$. During a swap each point stays
+within its moving square, travelling at most $2\sqrt{2}w$ from
+its step-initial position in displacement. The set of labels failing
+any ideal endpoint translation has area less than $\varepsilon_n^2/100$:
+choose each half-turn's error small enough and sum its pullback by
+area preservation. All ideal endpoint claims below apply to the
+complement at every step. The matching lower cost holds for this
+construction directly. On a swap square choose the error below
+one tenth of its area, so a fixed area fraction moves distance
+$w$. The velocity is supported in the square, where its spatial
+$L^1$ norm is at most $Cw$ times its gradient norm by Poincaré's
+inequality with zero trace. Integrating over the transported
+square gives cost at least $cw^2$. Summing the disjoint sites
+and the local steps gives at least $cn$.
+
+Define the forward flow by $X_t=Y_{1-t}\circ Y_1^{-1}$.
+The ideal $Y_1^{-1}(E_0)$ is the coloring by the original digit at
+$h$. In an axis-parallel square of side $\varepsilon_n$ inside
+each observation disk, either color of this pattern occupies area
+at least $\varepsilon_n(\varepsilon_n/2-2h)$. Subtracting the entire
+exceptional area still gives more than $\pi\varepsilon_n^2/16$.
+For a nonvacuous coupling, flip the digit at $h$ with every other
+digit and the horizontal coordinate fixed. This measure-preserving
+involution pairs points at distance $h$. After $Y_1$ their images
+differ by $1/2$ in height, off the exceptional labels of either
+ordering. Restricting to the good pairs preserves symmetry and
+the marginal bounds.
+
+\paragraph{Timing for arbitrary admissible couplings.}
+Fix a large constant $D$ and take $w_0$ dyadic in
+$[D\varepsilon_n,2D\varepsilon_n)$. Discard pairs with either
+label exceptional for the smooth swaps, within $2\varepsilon_n$
+of a vertical $L$-grid boundary, or within $2\varepsilon_n$ of
+a horizontal $2w_0$-grid boundary. Their mass is at most
+$C(\varepsilon_n^2+\varepsilon_n/L+1/D)$ by the marginal bounds.
+Choose $D=D(m_*)$ so the discarded mass is less than $m/200$ for
+large $n$. The surviving endpoints start in the same square and
+the same height block of length $2w$ at every dyadic
+$w_0\le w\le L/2$, since the coarser boundaries are nested.
+They must differ in the digit at $h$: otherwise after the local
+steps they occupy the same half of the same square and undergo
+identical global endpoint translations. Their final separation
+would then be at most $\sqrt{2}L<1/8$.
+
+At the boundary with the promoted digit now at $w$, the ideal map
+preserves the enclosing height block of length $2w$ and the
+horizontal coordinate. Writing the original offset in that block
+as $2hb'+hb+t$, $b\in\{0,1\}$, $0\le t<h$, it takes it to
+$wb+hb'+t$. Thus for two endpoints in a common block whose bits
+$b$ differ, the vertical gap differs from $w$ by at most
+$\varepsilon_n+h$. The horizontal difference is at most
+$2\varepsilon_n$. For all earlier steps, even without the
+common-block condition, the displacement of either good point
+from its original position at the boundary with bit at $w$ is
+at most $w$ by the same formula. Hence during that step the gap
+is at most $2\varepsilon_n+(2+4\sqrt2)w$.
+
+Use those test radii $R$ with $R/16\ge 2w_0$ and $2R\le L/2$.
+Before the pause at $w=R/8$ all preceding steps have $w\le R/16$,
+so the gap has never reached $R$. At this pause it exceeds $R/16$
+and stays below $R$. At the boundary $w=2R$ it exceeds $R$.
+Consequently the true first-hit window contains the whole pause
+and ends before the $2R$ boundary. With $j$ defined by $2^j h=R/8$,
+its length is at least $d_j/2$ and it lies between $s_i$ and
+$s_i+C d_j$ by geometric summation. Successive tested radii differ
+by sixteen, so the corresponding $d_j$ differ by two. Also
+$M d_j\ge1/64$. Each phase carries at most $L^2=1/M$ of first
+marginal. The clock estimate applies, giving at most $C$ surviving
+local mass per duration band, independently of $n$ and $\pi$.
+
+There are $n-O_D(1)$ of these local radii whereas
+$N_0=n+k/4+O(1)$. Even if all other radii are counted in full and
+all discarded pairs are counted at every radius, they contribute
+at most $m(k/4+O_D(1))+mN_0/200$. For large $n$ this is less than
+$3mN_0/25$. Collecting half the mass thus requires at least
+$mN_0/(4C)$ bands. This proves the assertion. It applies to the
+unduplicated duration mass in AC.1(ii); counting a bounded number
+of overlapping covers changes single-band upper bounds by that
+multiplicity. Even with the fourfold covering in AC.1 the discarded
+contribution is below $12mN_0/25$, still short of half.
+The construction satisfies the conjectured cost order.
+It tests the proposed passage from a per-duration inequality to a
+bound valid for all mixers.
+\end{document}
