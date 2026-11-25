@@ -1,0 +1,173 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{proposition}{Proposition}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Lip}{\operatorname{Lip}}
+\title{Stretch tails on the same mixing pairs}
+\author{Bressan mixing project, orchestrator audit of Neon's stage estimate}
+\date{25 November 2026}
+\begin{document}\maketitle
+Let $d$ be distance on the unit flat torus. Fix the half-band, every-disk
+mixing fraction $0<\kappa<1/2$ and Jacobian bounds
+$[\lambda,\lambda^{-1}]$ of the original problem. Write $A$ for the
+space-time integral of the norm of the velocity gradient.
+
+\begin{proposition}
+Partition the reverse motion into $J$ stages with endpoint maps $Z_j$.
+Suppose $Z_j$ is $e^s$-Lipschitz on the complement of a set of area
+$\omega_j(s)$ for each $s\ge0$. For $N=\log(1/(16\eps))>0$,
+\[
+ \frac{\kappa\lambda^3}{4}N\le
+ \sum_{j=1}^J\int_0^N\min\{1,2\omega_j(s)\}\,ds.
+\]
+In particular, if every stage of physical action at most a fixed $a>0$
+has $\omega_j(s)\le C/(1+s)$, then
+$1+A/a\gtrsim_{\kappa,\lambda,C}N/\log(2+N)$.
+The fixed-action hypothesis is open in this generality.
+\end{proposition}
+
+\begin{proof}
+At the terminal time take area on the image of the initial strip
+$1/8<y<3/8$. For each such point take the area of white neighbors in
+its $\eps$-disk, divided by $\pi\eps^2$. The resulting pair measure
+has mass $m\ge\kappa\lambda/4$. Its two marginals are dominated by
+area, the second by integrating the disk kernel in its other variable.
+At every reverse time both are dominated by $\lambda^{-2}$ times area
+by the Jacobian formula. Every pair goes from distance at most $\eps$
+to at least $1/8$. Write $c_j$ for the positive part of the log ratio
+of successive values of $d+\eps$. Telescoping gives $\sum_j c_j\ge N$,
+hence $\sum_j\min(c_j,N)\ge N$ on each pair. The transported mass
+with $c_j>s$ is at most $\lambda^{-2}\min(1,2\omega_j(s))$ since one
+starting endpoint must lie outside the good set. Integrate over $s$
+and sum. An action partition has $J\le 1+A/a$.
+\end{proof}
+
+A tail $C(1+s)^{-\alpha}$ gives $1+A/a\gtrsim N^\alpha$ for
+$0<\alpha<1$ and $1+A/a\gtrsim N$ for $\alpha>1$ by the same integral.
+A bound at one threshold misses the contributions at the other thresholds.
+
+\section*{How far a uniform weak tail can reach}
+For arbitrarily large $K=k^2$, $k=2^d$, we construct smooth
+area-preserving motions from the original half-band mixing every disk
+at $N\asymp K\log K$. There are $K+d$ stages. In either direction each
+stage has exceptional area $\le C/(1+s)$ at Lipschitz threshold $e^s$,
+uniformly in $K$. The construction bounds endpoint stretch distributions.
+Its stages have no asserted uniform bound on physical action.
+
+Divide the torus into tiles of side $l=1/k$, labeled by
+$G=(\mathbb Z/k)^2$. Give the tiles indices $i=1,\ldots,K$ and rates
+$p_i=\lfloor K/i\rfloor$. Set $P=\sum_i p_i\asymp K\log K$,
+$n=64k2^P$ and $Q=n/k$. Each tile contains $Q^2$ fine cells of side
+$1/n$. On indices $0\le u,v<Q$, rate $p$ and $b=2^p$, perform
+\[
+ (u,v)\mapsto ((bu\bmod Q)+(v\bmod b),\quad
+              \lfloor v/b\rfloor+(Q/b)\lfloor bu/Q\rfloor).
+\]
+The inverse at $(U,V)$ is
+\[
+ (\lfloor U/b\rfloor+(Q/b)\lfloor V/(Q/b)\rfloor,\quad
+ b(V\bmod(Q/b))+(U\bmod b)).
+\]
+In main stage $g\in G$ tile $t$ receives rate $p_{i(t+g)}$.
+Every stage is a spatial translate of one prototype. Before those
+stages perform $d$ global stages using the same formula with side
+$n$ and $p=1$. In binary the old top $y$ digit moves down one position
+per prep stage and $p$ positions per main stage within its tile.
+No such shift discards the color digit. After preparation the color
+is the top local $y$ digit. The final ideal coloring has horizontal
+stripes of period $D=1/(k2^P)=64/n$, with blue on the lower half of
+each period.
+
+Realize the permutations by row and column shifts on the even fine
+grid. Their commutators supply three-cycles on the connected family
+of triples consisting of one vertex and its row and column neighbors.
+These generate the alternating group (overlapping triples successively
+adjoin vertices), and a one-step row cycle is odd. Realize each shift
+by a smooth shear flat at the required value inside the slightly
+shrunken row or column. Every centered square core at distance $h$
+from the fine-cell boundary goes to the prescribed core by translation,
+with unchanged within-cell coordinates. The union of cores is invariant
+at all stage endpoints. Use spatial translates of the same realization
+for the main stages. If $W$ bounds the finitely many word lengths, both
+global Lipschitz constants are at most $L_h=(1+C/h)^W$. Fix $h$ so small
+that the collar area $4nh$ is much smaller than $(1/2-\kappa)D^2$
+and $4nh(1+\log L_h)\le1$. Such an $h$ exists for each finite grid.
+Smooth time changes flat at the joins give smooth flows.
+In any vertical disk chord the ideal blue length differs from half the
+chord length by at most $D$. Integrating in the horizontal direction
+gives relative disk error $O(D/\eps)$ plus at most
+$4nh/(\pi\eps^2)$ from the collars. Taking $\eps=C_\kappa D$
+with $C_\kappa\ge2$ sufficiently large gives the required mixing.
+
+\paragraph{Uniform stage tails.}
+For large $s<\log L_h$, delete the collars and tiles with
+$p>s/(4\log 2)$, at cost $O(1/(1+s))$.
+Inside the other tiles remove strips of width $C_1 l e^{-s}$
+around tile boundaries and the $b$ vertical branch boundaries.
+Remove strips of width $C_1 b e^{-s}/n$ around the remaining fine
+cell boundaries. These deletions cost $O(e^{-3s/4})$ in total since
+$b\le e^{s/4}$. Two retained points with a shortest segment crossing
+a tile or branch boundary have separation at least $C_1 l e^{-s}$
+if that boundary is the first exit from their common region, or from
+the first point's tile or branch. Their endpoint separation is at
+most their original distance plus $2\sqrt2 l$, since cores stay
+within their tiles. This also treats periodic seams. On a single
+branch the cell formula agrees up to $Cb/n$ with an affine map of
+linear part $\mathrm{diag}(b,1/b)$, in tile coordinates measured in
+physical units. For distinct fine cells, grid trimming absorbs the
+additive error into $e^s$ times the separation by choosing $C_1$ large.
+On one core the map is a translation. The inverse proof interchanges
+the coordinate directions and uses the inverse formula. The global
+prep stages obey the same argument with $l=1$, $b=2$. Small $s$ is
+covered by increasing the absolute constant, and for $s\ge\log L_h$
+there is no deletion.
+
+\paragraph{One positive-mass set of actual pairs.}
+At the terminal time restrict the product disk kernel
+$dz\,dz'/(\pi\eps^2)$ to a first point in a core with stripe phase
+$[12/64,16/64)$, and a second point anywhere in the core exactly
+32 fine rows higher in the same column. They are within $\eps$.
+Their phases differ by $1/2$ up to $1/64$. This subplan has bounded
+marginals and mass at least $c_\kappa/K$ on every tile, since a
+second core has area comparable to $1/n^2$ and $n\eps=64C_\kappa$.
+Each pair has the same $x$ index and differs in exactly one binary $y$
+digit (the bit of value 32 initially in this reverse reading).
+Inverting a main stage preserves equality of the two $x$ indices
+and moves the different bit up by $p$ positions. Indeed before each
+inverse its position is strictly below the leading $p$ digits, which
+therefore coincide. The inverse formula proves this inductively.
+Offsets inside fine cells are unchanged. Starting at separation
+$32/n+O(1/n)$, each stage has log distance gain $p\log2+O(1/8)$.
+The two centers reach separation $1/(2k)$ after the main stages and
+$1/2$ after reversing the prep. Reading the next two local phase bits
+also shows the first origin has height in $[1/8,3/8]$ and the second
+is white: the six final phase bits become the six leading original
+height bits. Thus on the same subplan at each main stage the mass
+gaining more than $s$ is at least $c_\kappa/(1+s)$ for
+$1\le s\le cK$, with a sufficiently small absolute $c>0$.
+Summing all thresholds across stages can genuinely cost order
+$K\log K$, even on these actual neighbors.
+
+\paragraph{What physical cost would decide for this example.}
+Fix the prototype permutation and the above cores. Let $a_K$ be the
+infimum action over smooth incompressible paths implementing that
+permutation by translation on the cores. This class is nonempty by
+the shear word. The full conjecture implies $a_K\gtrsim_\kappa\log K$
+for large $K$. To see this, replace the digital prep by a cheaper
+color preparation on a $2k$ by $2k$ coarse grid. Permute the rows to
+alternate blue and white by $O(k^2)$ adjacent exchanges. In each exchange
+perform parallel half-turns of the adjacent-square rectangles in all
+columns. Each rectangle costs $O(k^{-2})$ and its exceptional area can
+be arbitrarily small, by the rectangle half-turn construction in the
+project note \emph{Preparing a set of finite perimeter}. The total
+preparation costs $O(k)$ and gives the desired coloring to arbitrarily
+small area error. Choose this error much smaller than
+$(1/2-\kappa)D^2$. Area preservation propagates that error unchanged;
+the core calculation then gives every-disk mixing as before. Translated
+near-minimizers of the prototype give action at most
+$O(k)+K(a_K+1/K)$ for this actual mixer. Thus a subsequence with
+$a_K=o(\log K)$ would disprove the full conjecture. No such action
+estimate has been established. The endpoint tail bound alone cannot
+supply it.
+\end{document}
