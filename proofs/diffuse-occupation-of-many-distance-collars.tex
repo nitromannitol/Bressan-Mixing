@@ -102,7 +102,19 @@ requires extra information on the pair law or the flow. The tested
 interval contributes only a small fraction of the entire block
 action. This example leaves open the proposed bound integrated over
 the whole block, and any further concentration that might follow
-from assuming a globally sublogarithmic mixer. The upper comparison
-in Section 74.1(1) gives a sufficient condition for the conjecture;
-a reverse implication requires a separate argument.
+from assuming a globally sublogarithmic mixer. There is a reverse comparison for the \emph{block crossing count}.
+In the integral over all times and contours, restore the pairs discarded by the
+chord-length filter. On each successful pair and scale the enlarged
+integrand, summed over contours, is
+$e^{-b_q^{\rm exact}}\dot b_q^{\rm exact}$, whose integral is
+$1-e^{-b_q^{\rm exact}(1)}\le1$. Tonelli gives
+\[
+ 64\lambda_0^{-1}\int\sum_k\Theta_k\,d\sigma
+ \le \sum_q \mu(\mathcal U_q).
+\]
+Together with Carbon's forward estimate this makes the two uniform
+block estimates equivalent up to an additive multiple of the block
+action at fixed $K_0$. A reverse implication from the \emph{original
+half-band mixing conjecture} to a uniform estimate for arbitrary
+block histories and pair laws requires a separate argument.
 \end{document}
