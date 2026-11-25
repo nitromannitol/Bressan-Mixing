@@ -1,0 +1,105 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=.94in,vmargin=.85in]{geometry}
+\newcommand{\T}{\mathbb T^2}
+\begin{document}
+\begin{center}
+{\Large\bfseries The order of scales in a cyclic strip mixer}\\[3pt]
+24 November 2026
+\end{center}
+
+Neon's Section 27.2 claims that cycling all material strips through
+the same spatially staggered refinements takes an ordinary pattern
+at scale $1/(16M)$ to mixing in every radius-$2^{-M}/(16M)$ disk.
+The temporal order differs between material strips. The following
+test shows that an ordinary checkerboard preparation cannot give
+the claimed conclusion. It also quantifies what an arbitrary
+preparation would have to accomplish first.
+
+Let $M$ be a large power of two, $r_j=2^{-j}/(16M)$,
+$1\le j\le M$, and $\epsilon=r_M$. Work in the frame removing
+the common horizontal translations of the schedule. The $p$th
+material strip, of width $1/M$, visits the scales in the order
+$p,p+1,\ldots,M,1,\ldots,p-1$. Each operation at scale $r_j$
+moves a label by at most $C r_j$ and preserves its material strip.
+The ideal operations are piecewise rigid and area preserving, and
+their partition edges have total length at most $C/(M r_j)$
+per strip per visit. These bounds include a fixed number of
+step shears and shifted packings of circular annuli with radii
+$O(r_j)$ and ring widths comparable to $r_j$: each packing has
+$O(1/(M r_j^2))$ disks, each with $O(r_j)$ edge length.
+Global translations have no effect on the terminal disk test.
+Smooth replacements agreeing off exceptional sets of total area
+$\xi$ over all operations have endpoint color error at most $\xi$
+by area preservation. The same conclusions apply whenever this
+endpoint color error is known directly.
+
+Let $E$ denote the prepared color set immediately before the
+strip operations, $U$ the union of strips with starting index
+$a=\lceil M/3\rceil\le p\le b=\lfloor2M/3\rfloor$.
+For any dyadic grid width $\delta$ dividing $1/M$, let $H$ be
+the grid coloring assigning the majority of $E$ to each square.
+If the terminal set mixes in every $\epsilon$-disk at fraction
+$\kappa$, then
+\[
+ |(E\triangle H)\cap U|\ \ge \kappa(|U|-C M\epsilon)-\xi
+ -C\left(\frac{r_a}{\delta}
+         +\frac{\epsilon}{\delta}+M\epsilon
+         +\frac{\epsilon}{r_b}\right).                         \tag{1}
+\]
+In particular, taking $\delta$ dyadic comparable to
+$\sqrt{r_a}$ forces a positive minority mass in $U$ before
+the strip operations, already at an exponentially small scale.
+A positive area of grid squares there must have both fractions
+at least $c\kappa$. For a standard axis-aligned checkerboard
+of mesh $r_0=1/(16M)$, take $\delta$ dividing $r_0$ so that
+$E=H$ and (1) fails for all sufficiently large $M$ and small
+$\xi$. Translated checkerboards also have majority error
+$O(\delta/r_0)$.
+
+\paragraph{Proof.}
+On each strip of $U$ split the schedule at its wrap from
+$M$ to $1$. All operations before that wrap have total displacement
+at most $C\sum_{j\ge p}r_j\le 2C r_a$. Their union on the
+separate strips defines one area-preserving map on $U$.
+It changes $H$ only within distance $2Cr_a$ of the original
+grid edges, up to taking its image, hence on area at most
+$C r_a/\delta$. Replacing the prepared set by $H$ before
+these early operations costs $|(E\triangle H)\cap U|$ in area.
+Use the remaining operations after the wrap on $H$ to obtain a
+reference color $H'$ on $U$, extended as empty outside.
+The true terminal color differs from $H'$ on $U$ on area at most
+the sum of these two errors and $\xi$.
+
+A rigid isometry on a partition piece preserves interior interface
+length. The additional perimeter of the transported color is
+bounded by the sum of the perimeters of the pieces: this follows
+by restricting the old color to each piece, moving the restrictions,
+and using subadditivity. Summing this estimate over the late
+operations gives
+\[
+ P(H')\le C\left(\delta^{-1}+M+
+     \sum_{p=a}^b\sum_{j<p}(M r_j)^{-1}\right)
+       \le C(\delta^{-1}+M+r_b^{-1}).
+\]
+The strip boundary contribution is included in the displayed
+edge bounds (or one can count only interior edges strip by strip).
+Let $K_\epsilon$ be the uniform probability kernel on the
+observation disk. The area-translation bound for indicators of
+finite perimeter gives
+$\|K_\epsilon*1_{H'}-1_{H'}\|_1\le\epsilon P(H')$.
+At every center at least $\epsilon$ inside $U$, the terminal
+disk average differs from $1_{H'}(x)$ by at least $\kappa$.
+Integrate and use the area error on $U$ to obtain (1).
+
+For all finite-perimeter prefixes one may also estimate the
+majority error by $C\delta P(E)$ via the square Poincar\'e
+inequality. Consequently any preparation having perimeter
+polynomial in $M$, or agreeing to vanishing area with one of
+polynomial perimeter, fails the test. An arbitrary smooth prefix
+of small gradient action need not have polynomial perimeter.
+This calculation leaves open both the unrestricted conjecture
+and the sufficiency of the fixed-radius escape condition together
+with a speed bound.
+\end{document}
