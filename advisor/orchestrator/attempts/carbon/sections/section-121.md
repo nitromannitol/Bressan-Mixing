@@ -20,3 +20,7 @@
 
 **Proof.**
 Proved from first principles in `Phase 59-MC Theorems 59.1–59.3`. $\square$
+
+
+---
+
