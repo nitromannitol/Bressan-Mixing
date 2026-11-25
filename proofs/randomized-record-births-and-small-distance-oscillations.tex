@@ -1,0 +1,138 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=.94in,vmargin=.86in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\T}{\mathbb T^2}
+\newcommand{\dd}{\,d}
+\newcommand{\osc}{\operatorname{osc}}
+\begin{document}
+\begin{center}
+{\Large\bfseries Randomized record births and small distance oscillations}\\[4pt]
+24 November 2026
+\end{center}
+Carbon's Section 39 randomizes the last lower threshold before a particle
+pair first reaches a dyadic distance. We prove its entire small-oscillation
+term costs at most the gradient action, summed over any common time
+partition. This applies to Carbon's positive smooth-kernel accounting
+itself, including the long velocity level curves. The proof uses Neon's
+moving-ball estimate twice on the same set of particle labels.
+
+\paragraph{A clipped maximal estimate on actual paths.}
+On a time bin $I=[s,t]$ write $Y_v$ for the flow from $s$ to $v$,
+$g=|D b|$, and $a=\int_I\int_\T g$. Let $B$ bound the two-time
+compression and both transported pair marginal densities.
+Constants below may depend on $B$ and on the fixed kernel prefactor.
+For radii $0<r\le 1/8$ let
+\[
+ 0\le k_r(h)\le C r(r+d(h,0))^{-3},\qquad
+ T(x)=\sup_r\int_I (k_r*g_v)(Y_v x)\dd v .
+\]
+There is a set $G_u$ with $|G_u^c|\le C_B a/u$, for every $0<u\le1$,
+such that
+\[
+ T(x)\le u\quad (x\in G_u),\qquad
+ \osc_{v\in I}\log(d(Y_v x,Y_v y)+e)\le u
+       \quad (x,y\in G_u),                                      \tag{1}
+\]
+for all $e\ge0$ and distinct initial positions. The material maximal
+estimate here only asserts the stated range of thresholds.
+
+Indeed use the moving-ball covering in
+\href{almost-isometries-and-pair-doublings.pdf}{Almost isometries and
+the times of pair separation} with threshold $\theta=c_B u$.
+In that proof take the moving-ball energy with $g$ in place of
+$|\operatorname{sym}D b|$. This dominates every residual estimate
+there, and its disjoint-tube sum is at most $a$. Off the exceptional set,
+at every $R\le1/64$ the center $c_R(v)$ following the mean velocity
+of $B_R$ from $x$ satisfies
+\[
+ d(Y_v x,c_R(v))\le C_B\theta R,\qquad
+ \int_I\int_{B_R(c_R(v))}g_v\le\theta R^2.
+\]
+Thus $B_h(Y_v x)\subset B_{2h}(c_{2h}(v))$ for $h\le1/128$.
+For $h>1/128$ its integrated mass divided by $h^2$ is at most
+$128^2 a$. We can take $G_u$ empty when $a$ exceeds a sufficiently
+small fixed multiple of $u$, since then the exceptional-area conclusion
+is automatic. Otherwise this large-radius bound is as small a multiple
+of $u$ as needed. On the dyadic rings of the kernel the integrated
+contributions are bounded by a constant times $2^{-j}$ times these
+normalized ball masses, also covering the central ball. This proves
+the first estimate in (1) after choosing the constants. The distortion
+estimate on the same good set gives the second, since adding $e$ can
+only reduce the ratio of the largest distance to the smallest.
+
+\paragraph{The two factors.}
+For labels $x,y$ at the start of $I$, write $d_v=d(Y_v x,Y_v y)+e$. Set
+$O=\min(1,\osc_I\log d_v)$ and $V=\min(1,C_0[T(x)+T(y)])$.
+Here $C_0$ covers the fixed prefactor of the rate. If $\pi_s$ is
+the pair measure at $s$, (1) and its marginal bounds imply
+\[
+ \int OV\dd\pi_s\le \int\max(O,V)^2\dd\pi_s\le C_B a.           \tag{2}
+\]
+In fact the mass of $\{\max(O,V)>u\}$ is at most $C_B a/u$
+for $0<u<1$ by (1) with a smaller threshold. Integrating against
+$2u\dd u$ proves (2) without an independence assumption.
+
+For a successful dyadic radius $r$, let $h_r$ be its first global
+hit and $b_{r,\alpha}$ its last hit of $\alpha r$ before $h_r$,
+where $\alpha$ is uniform on $(1/2,3/4]$. Use radii with original
+distance at most $r/2$. Define $Q_{I,r,\alpha}$ as the damped charge
+on $I$ from that window when $b_{r,\alpha}\in[s,t)$, and zero
+otherwise. The rate on its active interval is
+$\dot H=C_0[(k_r*g)(Y_v x)+(k_r*g)(Y_v y)]$, initialized at zero at
+birth, and the charged differential is $e^{-H}\dd H$.
+A restriction to any smaller eligible family can only decrease the
+per-window charge. Three facts give the bound:
+\begin{itemize}
+\item $Q_{I,r,\alpha}\le V$, since the integral is at most one and
+at most the undamped rate integral over $I$.
+\item A birth in $I$ requires $\alpha r\in[\min_I d,\max_I d]$.
+Its probability is at most $\min(1,4\osc_I d/r)$.
+\item If $\osc_I d<r/8$ and a birth is possible, then
+$3r/8<d_s<7r/8$ (endpoints of the threshold range cause no issue).
+This permits at most two dyadic radii for the pair, even in the union
+over all $\alpha$. Also $\osc_I d/r\le C O$ by the mean value theorem
+for $\log$, since $\max_I d<7r/8$.
+\end{itemize}
+Consequently the sum over these radii of $\mathbb E_\alpha Q_{I,r,\alpha}$
+is at most $COV$ for each pair. By (2),
+\[
+ \sum_{I\in\mathcal P}\int\sum_{r:\,\osc_I d<r/8}
+       \mathbb E_\alpha Q_{I,r,\alpha}\dd\pi_s
+            \le C_B \int_0^1\int_\T |Db|                         \tag{3}
+\]
+for every finite time partition. The same random $\alpha$ may be used
+for all pairs, bins and scales, by linearity.
+
+\paragraph{Which new windows can still matter?}
+Fix $H_0\ge2$. On the other windows ($\osc_I d\ge r/8$),
+a birth in the bin implies $d_s<r$, since the first full hit
+is later than the birth. Thus $O\ge c$ on that event:
+if $\max_I d\ge2r$ use $d_s<r$, and otherwise divide the
+oscillation by $\max_I d<2r$. By (1) the union of these pairs
+has mass $\le C_B a$. For each $\alpha$ at most one new window
+per pair is still unfinished strictly after $t$, since the
+dyadic windows have disjoint interiors and any such window contains
+$t$ in its interior. Those windows cost $C_B a$. Among new windows with
+$r\le H_0 d_s$ there are at most $1+\log_2 H_0$ possibilities per
+pair. Their total charge is $\le C_B(1+\log H_0)a$.
+Summing and including (3), we can remove from the new-window charge
+everything except windows that start and finish in the same bin,
+have oscillation at least $r/8$ there, and satisfy $r>H_0d_s$,
+with loss at most $C_B(1+\log H_0)\iint|Db|$.
+If many such windows occur for one pair, each recorded radius
+requires first passage from below $r/H_0$ inside that bin.
+
+\paragraph{Scope for the original problem.}
+The initial half-band and every terminal mixing disk give a fixed
+positive mass of opposite-color pairs at distance $\le\varepsilon$
+whose separation in reverse time reaches $1/8$. The marginal bounds
+used here hold uniformly for that coupling. Each pair passes through
+order $\log(1/\varepsilon)$ dyadic radii. Estimate (3) closes Carbon's
+Case B for all bounded-compression flows. Large changes of separation
+at many scales for one pair wholly inside its bin are still allowed.
+The estimate also treats only the charge of a window in its birth bin;
+later bins may see the same window. The argument supplies no uniform
+upper bound for the full integrated count of doublings.
+\end{document}
