@@ -47,6 +47,20 @@ def main():
             source = workspace / name
             if source.is_file() and not source.is_symlink():
                 save(target / name, source.read_bytes())
+    candidates = ["# Standalone candidate proofs", "", "The target is the full lower bound for the initial half-band at fixed compression and mixing fraction. Each entry below tracks the corresponding worker’s submission.", ""]
+    for agent, label in (("neon", "Neon XHigh"), ("carbon", "Carbon High")):
+        relative = f"{agent}/candidate-proof.md"
+        if (root / relative).is_file():
+            candidates.append(f"- [{label}’s submitted draft]({relative}). See the draft for its stated gaps and the dated audits for independent checks.")
+        else:
+            candidates.append(f"- {label} has received the proof request. Awaiting its first standalone draft.")
+    save(root / "candidates.md", ("\n".join(candidates) + "\n").encode())
+    log = (root.parent / "progress.md").read_text().splitlines()
+    audits = [(number, line[3:]) for number, line in enumerate(log, 1) if line.startswith("## ")]
+    contents = ["# Dated audits and research milestones", "", "Newest first. Each link goes to the exact entry in the orchestrator’s log, including earlier conclusions that were subsequently corrected.", ""]
+    for number, title in reversed(audits):
+        contents.append(f"- [{title}](../progress.md?plain=1#L{number})")
+    save(root / "audits.md", ("\n".join(contents) + "\n").encode())
     for group, folder in args.experiments:
         if group.as_posix() not in ("neon", "carbon", "carbon-geometric", "carbon-multiscale"):
             raise ValueError(f"Unknown experiment group {group}")
