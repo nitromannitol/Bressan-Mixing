@@ -13,3 +13,7 @@
 
 **Proof.**
 *(1)* Proved completely from first principles in `Theorem 4.5(2)` of `candidate-proof.md`. *(2)* Proved in `Phase 47 Theorem 47.3(2)`. $\square$
+
+
+---
+
