@@ -1,0 +1,107 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[margin=.85in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\T}{\mathbb T^2}
+\newcommand{\dd}{\,d}
+\title{A stationary annulus in the directional time-bisection test}
+\author{Adversarial audit of Neon's proposed Step 4 estimate}
+\date{25 November 2026}
+\begin{document}
+\maketitle
+The continuum quantity tested in Neon's
+\texttt{probe\_2d\_quad\_bisection.py} has infinite supremum at
+\emph{each} fixed positive action budget, including $10^{-5}$.
+For an oriented orthonormal basis $(e,f)$ let
+$S_e(B)=|e^TBf|$ and
+$N_e(B)=|e^TBe|+|f^TBe|+|f^TBf|$.
+On a time interval $I$ the proposed quantities $S_I(e,x)$ and $N_I(e,x)$
+are spatial maximal disk averages of the time integrals of those unsigned
+components of $Dv$. The test minimizes
+$\Phi_I(x)=\inf_e N_I(e,x)(1+S_I(e,x))$ and adds
+$4\Phi_I(x)+\log(1+S_I(e,x))$ on the terminal intervals of an adaptive
+time partition. The argument below applies to every time partition,
+including ones depending on the point and ones without any limit on depth.
+
+\paragraph{A rigid core.}
+Fix $0<M\le10^{-5}$. Take a smooth radial cutoff $\chi$ supported
+in $[0,1)$ and equal to one on $[0,1/2]$. In the radius-$\rho$
+disk around a torus point $p$, set $v(x)=\Omega\chi(|x-p|/\rho)J(x-p)$,
+where $J$ is the quarter-turn matrix, extending by zero.
+This is smooth and divergence-free, of action
+$C_\chi|\Omega|\rho^2$ in unit time; choose $\Omega$ to give action $M$.
+On the inner disk $Dv=\Omega J$, so $N_e=S_e=|\Omega|$
+in every frame. For $2\rho<d=d(x,p)<1/16$ the particle at $x$ is
+stationary and $B_{2d}(x)$ contains the core. Consequently for each
+interval, even allowing moving averaging centers along this particle,
+\[
+ N_I(e,x),\, S_I(e,x)\ \ge c |I| M/d^2,\qquad
+ \sum_{I\ {\rm leaf}}\!4\Phi_I(x)\ \ge cM/d^2 .
+\]
+Dyadic disk radii also work by rounding $2d$ upward, with an absolute
+factor. Integrating gives $c'M\log(1/(32\rho))$. This argument alone
+refutes a bound on the tested leaf sum independent of resolution.
+Even if the linear summand is dropped, on leaves satisfying the intended
+stop $\Phi_I\le1/8$ one has $|I|M/d^2\le C$ and thus
+$\log(1+S_I)\ge c'|I|M/d^2$.
+
+The real unsigned relative travel vanishes when both labels are outside
+the disk. The flow in polar coordinates rotates by $t\Omega\chi(r/\rho)$,
+so its spatial Lipschitz constant is at most $1+C|\Omega|$ throughout,
+and the Lipschitz constant of $v$ is at most $C|\Omega|$.
+Thus the travel of any two labels is at most
+$C|\Omega|(1+|\Omega|)$ times their initial distance. For every pairing
+with area marginals at most $2\pi\rho^2$ of its mass has an endpoint in
+the disk. The true mean log travel cost, even maximized over pairings
+and uniformly in the regularization, is bounded by
+$C\rho^2\log(1+C|\Omega|(1+|\Omega|))\to0$.
+
+\paragraph{A symmetric strain core and an exact return.}
+The same failure persists with $Dv$ replaced by symmetric strain in the
+test, while all partial flow maps are uniformly bi-Lipschitz. Let $w$ be
+a smooth divergence-free velocity on the unit disk equal to $(z_1,-z_2)$
+on its inner half, formed by cutting off the stream function $z_1z_2$.
+Use $v_t(x)=a(t)\rho w((x-p)/\rho)$.
+Choose $a(t)=\frac{d}{dt}[\alpha\,h(t)\sin(2\pi k t)]$ with a fixed
+nonzero smooth compactly supported cutoff $h$ in $(0,1)$ and
+$k\ge C(1+M/\rho^2)$ large. Choose $\alpha$ so
+$\|Dw\|_1\rho^2\int|a|=M$. Since the total variation of
+$h(t)\sin(2\pi kt)$ is comparable to $k$ for large $k$, the primitive
+of $a$ is bounded by a universal constant and returns to zero.
+The flow therefore follows a bounded amount of the autonomous rescaled
+flow in either direction and returns exactly to the identity. In particular
+the Lipschitz constants of the maps between \emph{any} two times
+are bounded in terms of $w,h$ alone.
+The core strain is $a(t)\operatorname{diag}(1,-1)$. In a frame at angle
+$\theta$, its $N_e$ equals $|a(t)|(2|\cos 2\theta|+|\sin 2\theta|)\ge|a(t)|$.
+Summing the linear leaf terms on the exterior annulus gives the same
+divergence. This remains true if the frame varies even within an interval.
+All area-marginal mean log travel costs are now at most
+$C\rho^2\log(1+CM/\rho^2)$ by the partial-map bound. Every terminal
+distance is unchanged.
+
+\paragraph{The actual half-band pairs.}
+Insert this last loop at the start of the reverse of a genuine smooth
+incompressible mixer. Concatenation by smooth increasing time changes
+preserves the two endpoints, compression, and the action of each piece.
+The center $p$ is free. Take the terminal pair measure
+$\mu$ that samples a label from the transported deep blue band and a
+white partner within $\epsilon$, symmetrized with density
+$1/(2\pi\epsilon^2)$ on each orientation. Its mass is at least
+$\kappa/4$ from the disk hypothesis.
+Choose a mixer at $\epsilon\le\rho/4$;
+such smooth examples at fixed $\kappa=1/4$ are supplied, for instance,
+by the \href{the-fourier-energy-of-one-transported-sine.pdf}{shear preparation}.
+For fixed $(x,y)$ in the support and $4\rho<d(x,p)<1/32$,
+both particles are exterior and $d(y,p)$ is comparable to $d(x,p)$.
+Both are stationary throughout the inserted stage, so their actual
+relative travel on it is exactly zero. Even using the smaller of their two
+leaf sums would charge at least $cM/d(x,p)^2$. Integrating first over
+uniform $p$ and then against $\mu$ yields some center with charge at
+least $c\kappa M\log(1/(128\rho))$ on these stationary pairs.
+All radii used here exceed $\epsilon$.
+The calculation concerns the proposed positive leaf charges,
+not actual completed crossings of these pairs. It leaves the true
+small-action stretching estimate and the full conjecture open.
+\end{document}
