@@ -15,3 +15,7 @@ Attempting to lift our dyadic time-bisection mechanism (which closes the frozen-
    - On band $B_j$ (area $2 r_j$) at its own Gaussian scale $r = r_j$: the base shear contributes $\partial_y v_1^{(0)} * \varphi_{r_j} \asymp 1/r_j$, band $j$ contributes transverse derivative $-\partial_{xx}\psi_j * \varphi_{r_j} \asymp (a_j/r_j) e^{-1/2}\cos(2\pi k_j x)$, the diagonal quadratic error is only $O((a_j/r_j)^2) \ll a_j/r_j^2$, and cross-band leakage is $< 10^{-30}$. Thus $\iint_{B_j} \sqrt{|\det(D_z v * \varphi_{r_j})|}\,dx\,dy \ge c\sqrt{a_j}$, summing over the disjoint bands to $c\sum_{j=1}^J \sqrt{a_j} \to +\infty$ ($\Theta(\log J)$ for $a_j = 1/j^2$, and $\Theta(\sqrt{J}/\log J)$ for $a_j = 1/(j\log^2(j+2))$)!
    - *(Verified in `verify_det_max_disproof.py`, exit code `0`: constant `det_lb / sum(sqrt(a_j)) = 0.1925` to 4 digits across $J = 2 \dots 50000$; for $a_j = 0.1/(j\log^2(j+2))$ at $J = 50000$, `E(v) = 2.9601` while `DET_MAX_lb = 3.3595` $\to +\infty$.)*
    - **Structural lesson for Step 4:** DET-MAX blew up solely because Gaussian convolution smeared the **non-local** step shear at $y = 0$ out onto band $B_j$ (where $u_0(y)$ is actually constant!), multiplying a tiny local ripple $a_j / r_j$ by an exterior tail $1/r_j$. Dynamically, the streamfunction on $B_j$ is $\psi = y + a_j r_j\cos(2\pi k_j x)\chi$, whose true $\mathcal{K}_\varepsilon(W_1)$ is $O(1)$! $\square$
+
+
+---
+

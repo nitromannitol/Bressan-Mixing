@@ -1,0 +1,311 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=.82in,vmargin=.76in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\T}{\mathbb T^2}
+\newcommand{\dd}{\,d}
+\newcommand{\eps}{\varepsilon}
+\title{First records in the straddling-perimeter test}
+\author{Referee audit of Carbon's Section 87 candidate}
+\date{25 November 2026}
+\begin{document}
+\maketitle
+Carbon's revised test uses actual domain straddling during separation
+windows. We check its estimate and keep only windows that a hypothetical
+counterexample must produce with the same pairs through a long run of
+first records. Both occupancy tests can be recalculated repeatedly using
+only the preceding round's surviving crossings. The exclusion of the
+resulting configuration remains open.
+
+\paragraph{Statement.}
+Fix the original compression and mixing fractions $\lambda,\kappa$.
+In the reverse flow use the symmetric deep-blue/white terminal-neighbor
+measure $\mu$ of the candidate and write $B=\int |Du|_{\rm op}$.
+Its mass lies in $[\lambda\kappa/4,1/2]$ and each marginal at any
+time is bounded by $D=\lambda^{-2}$ times area. Use the draft's
+equal-action blocks, of number $N\le C_{\lambda,\kappa}(1+B)$.
+Let $R_q=2^{-q}$, $Q=\lfloor\log_2(1/(4\eps))\rfloor$ and
+$J=Q-11$. For a putative sublogarithmic sequence let
+\[
+ T=\left\lfloor (J/(1+B))^{1/4}\right\rfloor\longrightarrow\infty .
+\]
+For all large $J$ there is a single interval of $T$ consecutive indices
+in $[12,Q]$, common to the flow, with the following properties outside
+a set of $\mu$-mass $O_{\lambda,\kappa}(1/T)$. The same pair first
+crosses every shell of this interval in a single block (which can depend
+on the pair). The total gradient sampled at both endpoints during these
+windows is at most $1/T$. Each such window has at least an absolute
+constant of damped opening from actual chord-fat straddling levels
+satisfying both the coarse-scale and the domain-occupancy tests below,
+at threshold $T$. This holds through $T$ successive rounds of removal of
+unsuccessful windows. All survivors belong to pairs completing at least
+$T$ consecutive first-record shells in their own block.
+
+\paragraph{First hits and blocks.}
+For each original pair write $d_s$ for its separation and
+$t_q=\inf\{s:d_s\ge R_q\}$. Since $d_0\le\eps$ and $d_1\ge1/8$,
+the hits $t_{Q+1}<\cdots<t_{12}$ exist. Use the open window from
+the last visit to $R_q/2$ before $t_q$, to $t_q$. These windows are
+disjoint and lie in $[t_{q+1},t_q]$. Assign hits uniquely to time
+blocks, using right-closed blocks. Discard indices whose two hits
+belong to different blocks. The remaining indices for a pair in any
+one block are consecutive. Discard its indices in that block if there
+are fewer than $T$ of them. This loses at most $(T+1)N$ entries per
+pair. Call the remaining measurable pair-index family $\mathcal F_0$.
+The pair starts each such block at most $R_q/2$ apart, and its selected
+window agrees with the block's own first upper crossing. Each eligible
+block attains a maximum separation at least $2^T$ times the pair's
+starting separation.
+
+\paragraph{Two tests on any retained subfamily.}
+For $\mathcal F\subset\mathcal F_0$ keep the original clock $b_q$ of
+(3.6)--(3.7), including all chord-fat contributions in its window.
+At time $s$ put the first endpoints of active members in $\nu_q$ with
+weight $e^{-b_q(s)}\dd\mu$. We use the original measure throughout;
+the draft's block normalization $\lambda^2$ only rescales constants.
+Set
+\[
+ K_q(z)=R_q^{-2}(1-|z|/(4R_q))_+,\qquad
+ U_q(y)=\sum_{p=12}^q(K_p*\nu_p)(y),\qquad W=U_Q .
+\]
+Disjoint windows give $\sum_q\nu_q\le D\,dy$. Each summand is
+$\le16\pi D$ and has Lipschitz constant $\le CD/R_q$ by convolution
+with the integrable kernel gradient. The total kernel sum restricted
+at each source $z$ to $U_q(z)\le T$ is pointwise at most $T+CD$.
+Indeed at any destination with positive sum choose the finest nonzero
+summand $q_*$ and a contributing source within $4R_{q_*}$. Compare
+$U_{q_*}$ at those points using the geometric sum of Lipschitz
+constants. Similarly $U_q(z)>T$ implies
+$B(z,2R_q)\subset\{W>T/2\}$ for $T$ large enough depending on $D$.
+This checks the pointwise argument of the new Theorem 4.5 for every
+restricted family.
+
+At a coordinate velocity level $\tau$ use the signed domains of the
+draft. For a domain $V$ of perimeter $P$ define
+\[
+ M_V=P^{-1}\sum_q\frac{4}{R_q}
+   \int_{\mathcal F_q\ {\rm active}} e^{-b_q(s)}
+   {\bf1}_{\{U_q(x_1)>T\}}{\bf1}_{\rm sel}(V,q,x_1,x_2)\dd\mu .
+\]
+The selection indicator requires that the endpoints straddle $V$,
+$|V|/P\ge32R_q$, and both local chord quantiles are at least
+$32R_q$. These are exactly the clock conditions. This is the sum over
+distance collars before the draft's fixed normalization. A single
+shell contributes at most $C D$ since the first endpoint lies in the
+$R_q$-tube about the boundary, of area at most $8P R_q$ by Lemma 3.3.
+Thus $M_V>T$ involves at least $c_\lambda T$ simultaneous actual shells
+straddling the same domain. At $U_q(x_1)>T$ there are also at least
+$c_\lambda T$ contributing coarser radii; at least $c'_\lambda T$ can
+be taken with index $\le q-c'_\lambda T$, by the individual summand
+bound. All contributors come from $\mathcal F$.
+
+For a member $(\omega,q)$ let $G_{\mathcal F}(\omega,q)$ be its damped
+clock integral during the window restricted to $U_q(x_1)>T$ and, inside
+the level integration, to $M_V>T$. Its total unrestricted integral is
+$1-e^{-b_q(t_q)}\le1$. We claim
+\[
+ \sum_q\mu\{\omega:(\omega,q)\in\mathcal F,\
+             G_{\mathcal F}(\omega,q)<(1-e^{-1})/2\}
+        \le C_\lambda(1+T)B.                                    \tag{1}
+\]
+A completed crossing with $b_q(t_q)<1$ receives at least one unit
+from the remaining two pieces of the clock, since the normalized
+separation gain is two. The thin-domain and short-chord sums in
+Theorem 3.5 bound the mass of such crossings by $C_\lambda B$;
+their nonnegative integral estimates also bound restricted windows.
+On the remaining crossings apply Markov to the discarded part of the
+damped clock. On $U_q(x_1)\le T$, the straddled level curve contributes
+at least $2R_q$ arclength within $2R_q$ of $x_1$ by Lemma 3.3. Its
+kernel integral there is at least $1/R_q$. Coarea and the bounded
+restricted-source sum thus charge at most $C(T+D)B$ across all
+blocks. On $U_q(x_1)>T,\ M_V\le T$, the definition bounds this
+contribution by $TP$ per domain and level, hence $2TB$ after coarea.
+This proves (1).
+
+\paragraph{Iteration and the common run.}
+Obtain $\mathcal F_i$ from $\mathcal F_{i-1}$ by retaining exactly
+its members with $G_{\mathcal F_{i-1}}\ge(1-e^{-1})/2$.
+The number of lost pair-index entries, integrated in $\mu$, is at
+most $C_{\lambda,\kappa}T^2(1+B)$ through round $T$, including the
+first block exclusions. Mark a pair for a run start if one of the
+$T$ entries is absent. Each deleted entry marks at most $T$ starts.
+Neighboring retained entries have the same block since they share a
+hit. Also mark a pair if the sum of its endpoint gradient integrals
+on the run exceeds $1/T$. Across all indices and pairs these integrals
+sum to at most $2DB$ by the marginal bound and disjointness of windows.
+Summing over starts and applying Markov gives at most $2D T^2 B$
+additional marked mass. Average over $J-T+1$ starts and use
+$T^4(1+B)\le J$. This proves the statement. A contributing window
+succeeds over its own time interval; successive generations need not
+all make their large contributions at one time.
+
+In particular, from any member of $\mathcal F_T$ choose a time of
+successful opening. The summand bound on $U_q$ gives at least
+$c_\lambda T$ distinct choices of $p\le q-c_\lambda T$ with positive
+contributing mass from $\mathcal F_{T-1}$, within $4R_p$ of that
+first endpoint. Choose an active window there. It lies in the same
+action block, because it overlaps the original window at the chosen
+time and both windows are contained in blocks. Repeat at a successful
+time for that member until reaching $\mathcal F_0$. The resulting
+chain of first-record windows stays in a single block and spans at
+least $c_\lambda T^2$ dyadic scales. Different choices can share
+descendants. At each step the smaller window's successful endpoint
+has its $2R_q$-ball in the current high set, whose area is at most
+$C_\lambda e^{-c_\lambda T}$ by Proposition 4.4 and domination by
+the full stack.
+
+\paragraph{Testing the unpruned high-multiplicity condition with true straddling.}
+There are smooth incompressible mixers at $\kappa=1/4$ and action
+$\Theta(\log(1/\eps))$ with Carbon's $\mathcal G_{\rm strad}$ arbitrarily
+large even at thresholds $\Lambda_0,M_*$ tending to infinity.
+The repeated test stages have uniformly bi-Lipschitz partial maps;
+hence their windows are eliminated by the first-record test for long
+blocks. This construction does not satisfy the low-cost hypothesis
+of the revised Lemma 5.1.
+
+Fix $n$ dyadic radii $R_i=R_1\,8^{-(i-1)}$, $1\le i\le n$, with
+$R_1<2^{-12}$ sufficiently small. At each radius take $1/R_i$
+evenly spaced columns around the horizontal circle. For each column
+we need groups in two tiny squares centered at the column midpoint
+and at heights $\pm 3R_i/16$ relative to $y=0$, of side at most
+$R_i/128$. The two groups must be actual neighboring deep-blue and
+white labels at reverse time zero, of paired mass $\ge cR_i^2$ per
+column. We first explain routing them at logarithmic total cost even
+as $\eps$ is made arbitrarily small for fixed $n$.
+
+Put a source square of side $l=R_i/64$ at the positive height of
+each column. The squares at all levels are disjoint. Choose $\eps$
+dyadic and $h=\eps/16\ll R_n/64$. Within each source square permute
+the binary digits of its vertical coordinate (in square units),
+moving the digit of row width $h$ to first place. This is the inverse
+of the sequence in \href{what-one-scale-of-entropy-sees-in-a-half-band-mixer.pdf}
+{the entropy audit}. It costs at most $C l^2\log(l/h)$ per square,
+with arbitrarily small error area, using smooth compactly supported
+incompressible rectangle exchanges. At a fixed column of $h$-tiles,
+two consecutive rows with opposite selected bit go into corresponding
+rows of opposite halves. More explicitly their new vertical coordinate
+in physical square units differs from $y/2+bl/2$ by $O(h)$, where
+$y$ is the old coordinate measured from the lower edge and $b$ is
+the chosen bit. On a small fixed central rectangle, therefore,
+the two row parities land in two fixed disjoint interior disks, of
+radii less than $l/8$ and independent of $\eps$ for $h/l$ small.
+One can take a central rectangle of side $l/16$ and disks of radii
+$l/12$ centered at heights $l/4,3l/4$ in the square. Inside that
+rectangle use disjoint aligned pairs of $h$-tiles in consecutive
+even and odd rows. Choose disks of radius $h/10$ centered in each
+tile of a pair. All choices of one point per disk are within $\eps$.
+
+As in \href{the-fixed-threshold-tail-in-the-full-collar-candidate.pdf}
+{the fixed-threshold audit}, append a smooth reverse shear word $Y$
+which agrees off $o(\eps^2)$ area with a toral automorphism whose
+second row has vertical frequency at least $H/\eps$ for a large
+absolute $H$. It costs $O(\log(1/\eps))$, mixes $Y^{-1}E_0$ with
+fraction $1/4$ in every required disk, and puts fixed fractions of
+$Y^{-1}\{1/8<y<3/8\}$ and $Y^{-1}(E_0^c)$ inside each $h/10$ disk.
+Use the deep-blue points of the even-row disks and white points of
+their paired odd-row disks. Their ordered mass per source square
+is at least $c(l/h)^2 h^4/\eps^2\ge c'R_i^2$. Choose total smoothing
+error of the local digit permutations so small compared with
+$c'R_n^2$ that loss under either area-bounded marginal is less than
+half the per-column bound. A fixed area-preserving isotopy moves
+the two receiving disks in each source square into the tiny target
+squares at heights $\pm3R_i/16$. This last routing cost $A_n$ is
+finite independently of $\eps$: it only matches two finite
+configurations of disjoint closed disks of the same radii. See the
+\href{one-shear-across-many-active-separation-scales.pdf}{disk isotopy}.
+The preceding digit permutations together cost at most
+$C\sum_i R_i\log(1/\eps)$. Undo all routing after the test cycles,
+before $Y$, so $Y$ is precisely the full reverse endpoint and the
+stated color pairing is the one defined by the actual flow.
+
+\paragraph{Opening and pausing the crossings.}
+Over each cycle translate the two target squares at level $R_i$ to
+heights $\pm 3R_i/8$, then after a pause continue to $\pm9R_i/16$.
+At the end undo these translations. A translating Hamiltonian disk
+of radius $R_i/32$ with a constant velocity on its inner half
+translates each square exactly. Use its cutoff linear stream function
+and scale a fixed profile; the action of each transport is $O(R_i^2)$.
+All such support corridors are disjoint across columns and scales:
+their positive heights lie between $(3/16-1/32)R_i$ and
+$(9/16+1/32)R_i$, with a factor eight between scales. The negative
+corridors are their reflections. The transports together cost
+$O(\sum_i R_i)$ per cycle, below a quarter of the prescribed block
+action $a_*=2^{-10}\kappa$ for small enough $R_1$. All partial
+maps have Lipschitz constants bounded by an absolute constant by
+rescaling the disk transport. Do the individual transports sequentially up to the common pause, then
+sequentially to full opening. The separated support corridors give the
+same uniform partial Lipschitz bound. During any other disk's pulse
+both endpoints of a marked pair are outside that disk. They belong
+to its connected exterior, which misses every regular coordinate
+level of the pulse; no signed domain separates the endpoints there.
+During a pulse moving one of the pair's own squares the velocity
+has Lipschitz constant at most $C|\dot a|/R_i$ for translation
+displacement $a$. The segment joining the endpoints has length inside
+this disk at most its diameter. Integrating in levels, the sum of
+absolute signed-domain indicator differences is bounded by the
+total variation of the velocity coordinate on that segment, by the
+one-dimensional coarea formula. It is therefore at most $C|\dot a|$.
+This bounds the entire clock accumulated before the pause by a
+constant after integrating time and multiplying by $4/R_i$, because
+the two squares each travel $O(R_i)$. No complexity restriction on
+the cutoff's level curves is required.
+The openings start with distance
+$<R_i/2$, pause at a distance in $(0.73R_i,0.78R_i)$, then finish
+beyond $R_i$ before returning, giving true completed block crossings.
+
+In the pause use a horizontal shear of displacement $a f(y)$,
+taking $a$ smoothly from zero to $R_n/100$ and back. The profile
+$f$ is $+1$ and $-1$ on the respective positive and negative marked
+groups, with a monotone transition of width $R_n/100$ at zero and
+a reverse transition near $1/2$. On either half of this pulse,
+for a fixed interval of profile levels such as $(-1/2,1/2)$, the
+signed domain is a slab of width comparable to $1/2$ or its
+complement. Its perimeter is two, its $w$ is bounded below and on
+both sides the chord quantiles exceed a fixed constant (the complete
+straight chords in a periodic slab have length at least its width).
+Every marked pair straddles these levels. Its full damped clock
+grows by at most $C R_n/R_i$ in the pause, since the straight chord
+meets each relevant horizontal transition only once. Its active
+window includes the entire pause. The scaled shear has uniformly
+bounded partial Lipschitz constants because the transition width
+and maximum displacement are comparable. Pad the end of each
+cycle with an identity loop of bounded partial Lipschitz constants
+to make its action exactly $a_*$.
+
+\paragraph{The simultaneous tests.}
+For every marked pair at scale $R_i$, each coarser $R_j$ has a
+column at horizontal distance at most $R_j/2$ from its first
+endpoint, also during the shear. All first endpoints of that
+column are within $2R_j$ and have damped mass $\ge c R_j^2$.
+Thus the coarse stack in Carbon's original block convention is
+$\ge c i$ at the marked first endpoint. On the entire central
+velocity contour the full stack is $\ge c n$ by the same argument.
+For $i>n/2$ take threshold $\Lambda_0=c_1 n$ small enough.
+The first endpoints lie in the same distance collar $k=q_i+1$
+since their distance to the central contour is in $(R_i/4,R_i/2)$.
+All columns together contribute at least $cR_i$ ordered mass there.
+The factor $4/R_i$ divided by $64P$ in (3.8) then gives
+$\Theta_{q_i+1}^{\rm high}\ge c_2>0$ on the slab. All these collars
+lie below $Q_\eps$. Taking $M_*=c_3 n$ sufficiently small, the
+indicator in $\mathcal G_{\rm strad}$ is one, and the central level
+component of unit length belongs to $\{W>\Lambda_0/2\}$.
+Integrating the velocity levels (which scale by $|a'|$) shows that
+the cycle contributes at least $cR_n$ to $\mathcal G_{\rm strad}$.
+
+Repeat $K=\lceil n/R_n\rceil$ times. Choose $\eps$ so small that
+$\log(1/\eps)\ge 1+A_n+K$, as well as the earlier size requirements.
+Pad the complete routing, its undoing and the global mixer separately
+to integer multiples of $a_*$. Hence the candidate's equal-action
+partition has a block for each cycle. Total action is
+$O(\log(1/\eps))$, and the final shear word has order
+$\log(1/\eps)$ strokes of variation at least one. Meanwhile
+$\mathcal G_{\rm strad}\ge c n$ at the two thresholds proportional
+to $n$. Thus genuine straddling, large simultaneous domain
+multiplicity, a large coarse stack and a positive absolute integral
+can coexist at ordinary logarithmic total cost. Every cycle has
+uniformly bounded partial expansions, and each repeats previously
+attained distances. The first-record, long-block and recursive
+conditions in the first part test a different requirement forced
+on every sublogarithmic sequence.
+\end{document}
