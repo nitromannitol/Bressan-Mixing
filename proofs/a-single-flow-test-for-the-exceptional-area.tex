@@ -1,0 +1,218 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=.93in,vmargin=.79in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A single-flow test for the exceptional area}}
+\newcommand{\T}{\mathbb T^2}
+\newcommand{\dd}{\,d}
+\begin{document}
+\begin{center}
+{\Large\bfseries A single-flow test for the exceptional area}\\[3pt]
+24 November 2026
+\end{center}
+
+Write $p(Z,K)$ for the least exceptional area (infimum) outside
+which $Z$ is $K$-Lipschitz in torus distance. Neon's fixed-budget
+criterion asks about a uniform tail over smooth flows. For the
+original mixing problem, a bound with an arbitrary flow-dependent
+constant would suffice on the following class with one spatial
+singularity. We also test the rate with actual logarithmic-cost
+mixers.
+
+Fix in advance any continuous increasing spatial modulus $\omega$
+with $\omega(0)=0$, $\omega(r)/r\to\infty$ and
+$\int_{0^+}\dd r/\omega(r)=\infty$. For example, near zero one
+may take $\omega(r)=r\log\log(e^e/r)$. Given any $d>0$, consider
+continuous velocities supported in a fixed disk, smooth off one
+fixed spatial point, in $C([0,1];W^{1,1}(\T))$, with
+\[
+ \sup_t\|b_t\|_{W^{1,1}}\le d,\qquad
+ |b(t,x)-b(t,y)|\le d\,\omega(|x-y|).
+\]
+The Osgood condition gives unique trajectories. Impose bounded
+compression in both directions (bounded pushforward density and
+its reciprocal) throughout; for incompressible input impose exact
+area preservation. If a sequence of original mixers at fixed
+$\lambda,\kappa$ violates the conjecture, then there exists
+\emph{one} such velocity whose time-one map satisfies
+\[
+                    \sup_{K\ge2}\log K\,p(Z,K)=\infty.        \tag{1}
+\]
+The compression constant can be taken $\lambda^2/2$ in the
+compressible case. Thus proving finiteness separately for each
+flow of this class, without any quantitative dependence on its
+modulus, derivatives, or other data, implies the original
+logarithmic lower bound. The constructed flow itself is used to
+test exceptional area; it is the input sequence that satisfies
+the original every-disk condition.
+
+\paragraph{A local copy with controlled instantaneous cost.}
+Reverse a smooth input mixer of action $A$ and subtract its mean
+velocity by changing to a translating frame. Neither operation
+changes its cost; its reversed endpoint, up to translation,
+takes a fixed shift $s e$ of length $s\le\epsilon$ to a gap at
+least $1/16$ on area $c_{\lambda,\kappa}$. This follows from
+the deep-band and disk averaging argument in the
+\href{fixed-cost-exceptional-area-for-mixers.pdf}{fixed-cost estimate}.
+Choose a smooth increasing clock so $\sup_t\|Dv_t\|_1\le C(1+A)$:
+use the integral of a positive smooth majorant of
+$1+\|Dv_t\|_1$ with integral at most $2+A$ as new normalized
+time. Time reversal and the clock preserve the required bounds
+on the determinant.
+
+In a square $Q$ of side $w$, with a narrow exterior collar, install
+periodic copies of period $\ell=w/2^k$. In the exactly
+incompressible case use the localized stream function
+$\ell^2\chi(x)\psi(t,(x-p)/\ell)$ with $v=\nabla^\perp\psi$
+and corner $p$. In the other case write $z+H_t(z)$ for the
+canonical periodic lift of the input flow; the localized maps
+are $x+\ell H_{t\chi(x)}((x-p)/\ell)$. Here $\chi=1$ on
+$Q$, vanishes outside the collar and square, and takes values
+in $[0,1]$. These are the two
+\href{localizing-a-single-translation-at-unit-action.pdf}{localization}
+constructions. The second has Jacobian equal to the original
+one times $1+O(\ell\|\nabla\chi\|_\infty)$, with a constant
+depending on this input. Small $\ell$ makes it a global
+diffeomorphism with the stated bounds.
+
+In both constructions the main part of the spatial gradient
+cost is $w^2\|Dv_t\|_1$ at each time (in label coordinates for
+the local-clock construction). For that construction the collar
+velocity gradient and change-of-variables Jacobian are bounded
+by input-dependent constants independent of collar width once
+$\ell\|\nabla\chi\|_\infty\le1$ and the determinant correction
+is below $1/2$. This follows by differentiating
+$\ell\chi\partial_t H_{t\chi}$ in space and multiplying by
+the inverse derivative of the localized map. For the stream
+function the leading collar term is bounded by $\|Dv_t\|_\infty$;
+the other terms have factors $\ell\|D\chi\|_\infty$ and
+$\ell^2\|D^2\chi\|_\infty$. Choose the collar thin, then $k$
+large. Uniformly in time the local velocity has $W^{1,1}$ norm
+at most $C w^2(1+A)$, with an absolute $C$; the collar and
+the velocity $L^1$ term can each be kept below $w^2$.
+For each individual input and fixed collar its global spatial
+Lipschitz constant is bounded by some $H<\infty$ independent
+of further increases of $k$, while its speed tends to zero
+with $\ell$.
+
+For any $d'>0$ choose $r_0$ so $Hr\le d'\omega(r)$ on
+$(0,r_0]$, then increase $k$ until twice the speed is below
+$d'\omega(r_0)$. The localized velocity, extended by zero,
+has spatial modulus at most $d'\omega$. Increasing $k$ also
+keeps both shifted trajectories from the central half-side
+square inside $Q$ in the stream-function construction.
+Periodicity on that square gives a set of starts of area
+$\ge c_{\lambda,\kappa} w^2$ on which the single shift
+$\ell s e$ produces output gap at least $\ell/16$. The lift
+gaps fit in the torus injectivity radius for small enough $\ell$.
+Every $K$-Lipschitz restriction for $K=1/(32\epsilon)$
+therefore misses one endpoint of each marked pair. This gives
+an exceptional area $\ge c_{\lambda,\kappa}w^2$, also in the
+presence of copies in other disjoint support squares.
+
+\paragraph{Assembling one velocity.}
+Inside the prescribed disk choose disjoint square neighborhoods
+of side $c_D 2^{-j}$ accumulating only at one point. Fix positive
+$b_j=c_*16^{-j}$ with $c_*$ sufficiently small for that disk and
+$\sum C b_j<d$. Failure of the conjecture gives smooth inputs
+with $\log(1/\epsilon_j)/(1+A_j)\ge j/b_j$ after passage to
+a subsequence. Indeed $\epsilon_j\to0$ and
+$A_j/\log(1/\epsilon_j)\to0$. Use a square of area
+$w_j^2=b_j/(1+A_j)$ plus collar inside the $j$th neighborhood.
+Give its extended velocity modulus $2^{-j-1}d\,\omega$.
+Their sum converges in $C_tW^{1,1}_x$ and uniformly; each local
+velocity is smooth, and the supports are locally finite away
+from the accumulation point. Uniform convergence follows also
+by applying the summable modulus bounds relative to a common
+point outside the disk. The prescribed estimates follow by
+summation. Trajectories in a support neighborhood follow the
+corresponding single flow; all other points are stationary.
+Uniqueness follows from the modulus, and compression follows
+by summing the area bounds over the disjoint invariant
+neighborhoods and their complement. At $K_j=1/(32\epsilon_j)$
+we have $p(Z,K_j)\log K_j\ge c_{\lambda,\kappa} j$ for large
+$j$, proving (1).
+
+\paragraph{Testing a faster rate.}
+For every increasing $F(K)\to\infty$ there really is a flow
+in the same class, exactly area preserving, with
+\[
+                 \sup_{K\ge2} F(K)\log K\,p(Z,K)=\infty .
+\]
+In fact the examples can simultaneously have
+$\log K\,p(Z,K)\to0$. To see this use the
+\href{a-staggered-strip-mixer-with-fixed-radius-escape-control.pdf}
+{verified eight-shear refinement}. Interchange the two
+coordinates in its word to act on the given horizontal band.
+Start with cells of side $1/4$, and halve the side at every
+stage. Use the smooth periodic convolution of the one-cell
+shift $a{\bf1}_{\text{active band}}$ at cell size $a$.
+The shift is periodic with period $4a$; uniform mean
+translation is removed by a Galilean change of frame after
+specifying the flow. Each shear has total profile variation
+bounded above and below by absolute constants for sufficiently
+narrow seams. After $j'$ stages the ideal stripes have width
+$2^{-j'-1}$. The total area error in the smooth word can be
+made less than any prescribed multiple of the squared final
+width by choosing the seam widths sufficiently small. Horizontal
+chords, or their vertical counterparts after the interchange,
+then give mixing fraction $1/16$ in every disk at radius a
+fixed sufficiently large multiple of that width. The action
+is comparable to $j'$. Choose a subsequence with $F(K_j)b_j\ge j$.
+
+For this choice the inverse endpoint in each copy has a
+two-point bound with an integrable logarithmic weight. For a
+periodic shear profile $f$ of uniformly bounded variation,
+write $H_f=\log(1+C\mathcal M|f'|)$ on its transverse circle,
+where $\mathcal M$ is the interval maximal function. The
+fundamental theorem of calculus along intervals gives a lift
+distance expansion at most $\exp(H_f(x)+H_f(y))$ for the
+two endpoints (use transverse coordinates). The maximal
+function weak $(1,1)$ bound and layer cake give
+$\int H_f\le C$ uniformly in the seam width. Composition,
+including inverses and translations, sums these weights at
+the intermediate points. Since the word preserves area the
+resulting periodic weight $G_j$ has integral $O(j')$ on one
+period cell of unit area. The estimate holds on the lift as
+well; intervals spanning more than a period use the period
+mean and the same maximal bound.
+
+Here are the boundary details for the glued map. In the
+stream-function construction the global Lipschitz constant
+of each localized time-one map is at most $e^{C_j}$ for a
+finite input-dependent $C_j$ independent of collar width once
+$\ell\|D\chi\|_\infty$ and $\ell^2\|D^2\chi\|_\infty$ are
+at most one. This follows by integrating the supremum of the
+localized velocity gradient. Make the collar area times
+$1+C_j$ at most $b_j$. Remove from the interior a strip of
+width $10\ell D_j$, where $D_j$ bounds the travel of the
+unscaled flow and exceeds the travel of the localized flow
+divided by $\ell$; for a fixed input such a bound holds with
+$\ell\|D\chi\|_\infty\le1$. Make that strip's area times
+$1+C_j$ at most $b_j$ by further decreasing $\ell$. On the
+remaining core use the periodically repeated weight $1+G_j$.
+On the removed strip and exterior collar use $2+C_j$.
+Set the weight $G$ to zero elsewhere. Its integral is finite
+since $\sum_j(w_j^2(1+j')+2b_j)<\infty$.
+
+Within each core, both histories follow the precise periodic
+lift and obey the two-point bound. If either label in the
+same chart is in the strip or collar, its weight pays for
+the whole Lipschitz constant there. For a point compared
+to one outside its chart, its displacement is at most the
+distance to the other point on a core, by the interior margin.
+In a collar or strip its displacement is at most
+$(1+e^{C_j})$ times the distance to the chart boundary, where
+the map is the identity. The triangle inequality consequently
+gives, with a fixed additive constant allowed in $G$,
+$ d(Zx,Zy)\le d(x,y)\exp(G(x)+G(y))$ globally. Thus
+$p(Z,K)\le |\{G>(\log K)/2\}|$ and $G\in L^1$ proves the
+claimed limit. The lower bound at $K_j$ still comes from the
+central marked pairs. This tests every prescribed improvement
+to the reciprocal-logarithm rate on a single finite-action
+example. For the flow in the conditional construction above,
+qualitative $p(Z,K)\to0$ also follows by removing a disk
+around the accumulation point and using smoothness on the
+compact remainder. Its rate remains the open question.
+\end{document}
