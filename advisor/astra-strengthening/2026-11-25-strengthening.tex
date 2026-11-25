@@ -1,0 +1,441 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,hmargin=1in,vmargin=0.93in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A speed-optimal band mixer and separation of two translates}}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\A}{\mathcal A}
+\newcommand{\Ind}{\mathbf 1}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{A speed-optimal band mixer and separation of two translates}
+\date{25 November 2026}
+\begin{document}
+\begin{abstract}
+The parallel-band sweep of Bou-Rabee and Cooperman costs
+$O(L/\log L)$ at disk radius $\varepsilon=e^{-L}$. Two preliminary
+refinements give the same rate at maximum speed $1/4+o(1)$, the
+smallest possible limiting speed on the unit torus. A localization of
+the inverse flow separates two compact planar sets of area one,
+initially translates by $\varepsilon e_2$, into the fixed half-planes
+$y\le-1/2$ and $y\ge1/2$. This answers the second conjecture in
+Bressan's 2003 paper as well. Quantitative smoothing gives sublogarithmic
+cost for every spatial Orlicz norm with Young function
+$\Phi(s)=o(s\log\log s)$.
+\end{abstract}
+\maketitle
+
+On $\T^2=(\R/\Z)^2$ use normalized area and the lower half-band
+$A_1$. Write $A_d=\{(x,y):0\le y\bmod d<d/2\}$ for $d^{-1}\in\mathbb N$,
+$X_t$ for a flow starting at the identity, and
+$\A(b)=\int_0^1\int |D_x b|$ with the Frobenius norm.
+Use the Euclidean norm for speed. Every flow below is smooth and
+divergence-free throughout $0\le t\le1$.
+
+\begin{theorem}[Torus]\label{thm:torus}
+Fix $q>0$. For every sufficiently small $\varepsilon>0$ there is a
+field $b$ such that, with $L=\log(1/\varepsilon)$,
+\begin{gather}
+ \A(b)\le C_q L/\log L,\qquad
+ \|b\|_{L^\infty_{t,x}}\le \tfrac14+C_q(\log L)/L, \label{eq:speed}\\
+ \sup_{z\in\T^2,\ r\ge\varepsilon}
+ \left|\frac{|B_r(z)\cap X_1(A_1)|}{|B_r(z)|}-\tfrac12\right|
+ \le\varepsilon^q. \label{eq:mix}
+\end{gather}
+For any field satisfying Bressan's disk condition at radius
+$\varepsilon<1/4$ with positive minority fraction,
+$\int_0^1\|b(t)\|_\infty\,dt\ge1/4-\varepsilon$.
+\end{theorem}
+
+\begin{theorem}[Euclidean separation]\label{thm:plane}
+For every sufficiently small $\varepsilon>0$ there are compact sets
+$X,Y\subset\R^2$ of area one and a smooth divergence-free field $u$
+on $[0,1]\times\R^2$ with flow $\Psi_t$ such that
+\[
+ Y=X+\varepsilon e_2,\qquad
+ \Psi_1(X)\subset\{y\le-1/2\},\qquad
+ \Psi_1(Y)\subset\{y\ge 1/2\}.
+\]
+Each set is a finite union of disjoint congruent closed disks.
+The sets and the spatial support of $u$ lie in a fixed box,
+$\|u\|_{L^\infty_{t,x}}\le C$, and $\A(u)\le C L/\log L$.
+\end{theorem}
+
+\section{Two preparations before the sweep}
+
+The published band theorem gives, for $4\mid B$, $B\ge8$, $J\ge1$
+and $h=B^{-J}$, a map with $|X_1(A_1)\triangle A_h|<\eta$ at cost
+$C(B+J)$ for every $\eta>0$ \cite[Theorem~1]{bands}.
+Its ideal refinement uses one identity. Shifting the right half of
+each column of width $\ell$ by the coarse half-period $B\ell/2$
+leaves a vertical color split in each $\ell$-square when pulling back
+$A_{B\ell}$. The sign of the square turn is chosen so the lower half
+is always blue in the pullback. This makes the same color identity
+hold in every row. The shared shear sweep implements these
+refinements across widths. Its additional initial vertical
+translations are integer multiples of $h$ and preserve $A_h$.
+The earlier proof followed pairs and redistributed colors in bad
+squares \cite[Introduction]{earlier}.
+
+We need two facts about the actual velocities. Describe a finite
+motion by successive steady velocities $w_i$, each with nominal
+running time one. Write $D=\sum_i\|w_i\|_\infty$.
+Smoothing the time clock preserves the maps and the integrated
+action. Motions in disjoint open rectangles with compactly supported
+velocities can run in one pulse. Their maximum speed is the largest
+among them.
+
+\begin{lemma}\label{lem:speed}
+The published sweep can be realized with $D\le C(B+J)$, uniformly
+in $\eta$. There is also a two-pulse refinement from $A_1$ to within
+$\eta$ in area of $A_{1/B}$ with action $CB$ and
+$D\le1/4+C/B$.
+\end{lemma}
+\begin{proof}
+In the rounded-square turn \cite[Lemma~4, the rounded-square
+realization]{bands}, the normalized velocity has size at most one
+and runs for at most eight units of time. Affine rescaling gives
+speed at most $C\ell$ for all the rectangles used in one column
+of width $\ell$, whose sides are between $\ell/2$ and $2\ell$.
+Run all rows of a column together. Each exchange or set of square
+turns then contributes at most $C\ell$ to $D$. There are $1/\ell$
+columns at this width and a bounded number of pulses in each. The
+common sweep translations sum to $B$ in maximum speed, and the
+direct translations in the last two columns at each width sum to
+$\sum_\ell B\ell\le(1-1/B)^{-1}$. This proves the first bound,
+including for the inverse flow.
+
+For the second motion divide the torus into $B$ columns. On the left
+half of each column shift vertically by $+1/4$, and on the right half
+by $-1/4$, all at once. The translated lower half-bands on the two
+sides are complementary. Their boundaries are at $y=1/4,3/4$,
+both grid lines. Each square of side $1/B$ now has a blue vertical
+half. Rotate every square concurrently in the direction which puts
+that half at the bottom. The ideal output is $A_{1/B}$.
+Periodic convolution of the first velocity keeps its maximum at
+most $1/4$ and its variation at most $B$ (two jumps of size $1/2$
+per period). The turns have maximum speed $C/B$ and total action
+$C$. Smooth each pulse off an arbitrarily small exceptional area,
+as in the published proof. Incompressibility adds the errors in
+area under composition.
+\end{proof}
+
+For an integer $N$, the covering map $p_N(z)=Nz\bmod1$ preserves
+normalized area, and $p_N^{-1}A_d=A_{d/N}$. The lifted velocity
+$w(t,Nz)/N$ has the same action as $w$ and its speed is divided by
+$N$. Uniqueness of the flow gives $p_N X^{[N]}_t=X_t p_N$.
+In particular a refinement from $A_1$ to $A_d$ with area error
+$\eta$ lifts to one from $A_{1/N}$ to $A_{d/N}$ with the same error.
+
+Take $n\ge8$ a multiple of four, $h=n^{-n}$. Use the two-pulse
+refinement with $B=n$, then its lift by $N=n$. Apply the published
+sweep with $B=n$, $J=n-2$ on the cover $N=n^2$. The three output
+periods are $n^{-1},n^{-2},h$. The action and speed sums obey
+\begin{equation}\label{eq:sum}
+ \A\le Cn,\qquad
+ D\le (1/4+C/n)(1+1/n)+C(2n-2)/n^2\le1/4+C'/n .
+\end{equation}
+Choose the three errors with sum less than $\eta$.
+They add even when a stage starts from the preceding approximate
+set, since each diffeomorphism preserves symmetric-difference area.
+
+Here is a choice of clock that also controls very short pulses.
+For $m$ pulses put $a_i=\|w_i\|_\infty$ and $\sigma=1/n$.
+Assign the $i$th pulse the duration
+$(1-\sigma)a_i/D+\sigma/m$. Choose a nonnegative smooth bump
+on $(0,1)$ of integral one and maximum at most $1+\sigma$ by
+normalizing a cutoff equal to one outside thin end layers. Rescale
+the bump to each interval with its integral preserved. The maximum speed is
+at most $(1+\sigma)D/(1-\sigma)$. This proves the speed bound
+$1/4+O(1/n)$ in unit time.
+
+The same improvement holds for \emph{every} choice of parameters
+in the published band theorem. For $h=B^{-J}$, $M=B+J$ and
+every $\eta>0$ there is a field with
+\[
+ |X_1(A_1)\triangle A_h|<\eta,\qquad
+ \A(b)\le CM,\qquad \|b\|_\infty\le1/4+C/M .
+\]
+Indeed, choose $N=4\lceil M/4\rceil$ and let $P$ consist of two
+direct refinements of radix $N$, the second lifted by $N$. It sends
+$A_1$ to within arbitrary area error of $A_{1/N^2}$ with action
+$O(N)$ and speed sum $1/4+O(1/N)$. After $P$, run the original
+$B,J$ sweep on the cover $N^2$. The ideal period is now $h/N^2$.
+Run $P^{-1}$ on the cover $h^{-1}$ to bring that period back to
+$h$. The inverse has the same area error on its two specified sets.
+Adding errors and actions gives the first two bounds. The speed sum
+is at most $(1+h)(1/4+C/N)+CM/N^2\le1/4+C'/M$, since
+$M\le2B^J$. Use the clock above with $\sigma=1/M$. In this version
+the sum of the maximum speeds of all pulses after the first vertical
+shear is $O(1/M)$.
+
+\section{Disk accuracy and optimality of the speed}
+
+Take $n$ least as above with $h\le\varepsilon^{1+q}$. For $n>8$,
+\[
+ (n-4)\log(n-4)<(1+q)L\le n\log n .
+\]
+Hence $n\sim(1+q)L/\log L$. Set $\eta=h^2$.
+The periodic primitive of $\Ind_{A_h}-1/2$ in $y$ has oscillation $h/4$.
+For $r\le1/2$, integrate along the vertical chords of the lifted disk.
+Its absolute discrepancy from half its area is at most $rh/2+h^2$.
+Division by $\pi r^2$ proves \eqref{eq:mix} for $\varepsilon\le r\le1/2$.
+For larger $r$, represent the metric ball by its intersection with the
+unit square centered at a lift of $z$. Each vertical section is still an
+interval, the width is at most one, and the area is at least $\pi/4$.
+The relative error is at most $(h+4h^2)/\pi$. This includes every
+radius past the diameter. The same disk proof already applies to the
+published theorem by this parameter choice alone.
+
+To get the lower bound in Theorem~\ref{thm:torus}, center a disk
+at height $3/4$. Its center has distance $1/4$ from the closed
+initial blue band. Positive blue area in this disk entails a trajectory
+of length at least $1/4-\varepsilon$. Equation~\eqref{eq:sum}
+and the clock estimate complete the proof of the theorem.
+
+There is a sharp disk estimate available from the published endpoint
+alone. Suppose $|E\triangle A_h|<\eta$. For $2h\le r$ up to the
+torus diameter, one has
+\begin{equation}\label{eq:cap}
+ \sup_z\left|\frac{|E\cap B_r(z)|}{|B_r(z)|}-\frac12\right|
+ \le C(h/r)^{3/2}+\frac{\eta}{|B_r|}.
+\end{equation}
+To see the extra cancellation, write $t$ for height relative to
+the center. Put $d=\min(r,1/2)$. The horizontal chord length is
+$w(t)=\min(1,2\sqrt{r^2-t^2})$ on $[-d,d]$. Subtract $w(d)$:
+it is zero for $r\le1/2$, and for $r>1/2$ the centered stripe
+indicator has integral zero on this interval of length one.
+Near each endpoint the remaining weight is at most
+$C\sqrt{r(d-|t|)}$, so the two parts of thickness $h$ contribute
+at most $C\sqrt r\,h^{3/2}$. On the remaining interval $w$ is
+concave and $|w'|\le C\sqrt{r/h}$, so the total variation of $w'$
+there is at most $2C\sqrt{r/h}$. The centered stripe indicator has
+successive periodic primitives of sup norms $Ch$ and $Ch^2$
+(choose the first with mean zero). Integrating by parts twice on
+the remaining interval gives boundary terms bounded by
+$C(h\sqrt{rh}+h^2\sqrt{r/h})$ and an interior term bounded by
+$Ch^2\sqrt{r/h}$. Division by $|B_r|\ge c r^2$ gives \eqref{eq:cap}.
+
+For sharpness take $r=mh\le1/2$ with $m$ a positive integer and
+center the disk at height $h/4$. Its centered stripe function $g(t)$
+is even and positive near zero. The primitives
+$P(t)=\int_0^t g$ and $Q(t)=\int_0^t P$ are periodic. On each period
+$P$ is nonnegative on the first half and nonpositive on the second,
+so $Q\ge0$ and $P=Q=0$ at its ends. Thus the ideal signed discrepancy
+is $\int_{-r}^r Qw''\le0$, by two integrations by parts. Boundary
+terms vanish since $Q(r-s)=s^2/4$ for $0\le s\le h/4$, and likewise
+at the left end. On that right end $|w''(r-s)|\ge c\sqrt r\,s^{-3/2}$.
+Its contribution alone has magnitude at least $c\sqrt r\,h^{3/2}$.
+This gives a matching lower bound for the relative discrepancy of
+the ideal bands along integer ratios $r/h\to\infty$.
+
+More generally, prescribe a relative error $0<\delta<1/2$.
+Take $n$ least with $h=n^{-n}\le c\varepsilon\delta^{2/3}$ for a
+small absolute $c$ and keep $\eta=h^2$. Equation~\eqref{eq:cap}
+then bounds the error by $\delta$ at all radii $r\ge\varepsilon$.
+The action is $O(T/\log T)$ with
+$T=L+\tfrac23\log(1/\delta)+O(1)$. Thus even superpolynomial
+accuracy, for example $\delta=\exp(-L\sqrt{\log L})$, is available
+with $o(L)$ action. Polynomial accuracy keeps the $O_q(L/\log L)$ bound.
+
+\section{Two translates in the plane}
+
+\begin{proof}[Proof of Theorem~\ref{thm:plane}]
+Use Theorem~\ref{thm:torus} with $q=1$, retaining its period
+$h=n^{-n}\le\varepsilon^2$ and area error $\eta=h^2$.
+Reverse its velocity in time and sign. The resulting sorting map
+$F=X_1^{-1}$ satisfies $|F^{-1}A_1\triangle A_h|<\eta$. Lift the
+sorting velocity $c$ periodically to $\R^2$. Its trajectories have
+length at most $1/4+O(1/n)<9/32$ for sufficiently small $\varepsilon$.
+
+First localize the field. Choose a smooth $\chi$ supported in
+$(-2,3)^2$ and equal to one on $[-1,2]^2$. On the plane take a
+stream function $H$ with $H(t,0)=0$ and
+$c=(-\partial_y H,\partial_x H)$. It exists since $\operatorname{div}c=0$
+and the plane is simply connected. On the cutoff box,
+$|H|+|\nabla H|\le C\|c(t)\|_\infty$. The field
+$v=\nabla^\perp(\chi H)$ equals $c$ on the inner box, has bounded speed,
+and satisfies
+\[
+ \A(v)\le C\left(\A_{\T^2}(c)+\int_0^1\|c(t)\|_\infty\,dt\right)
+ \le Cn .
+\]
+Indeed the term $\chi D^2H$ is integrated over a fixed number of
+unit cells and all other product-rule terms use the displayed
+bounds on $H$. This step allows any mean of $c$.
+
+Choose an odd half-period $s=(m+1/2)h$ in
+$[\varepsilon/64,\varepsilon/32]$, which exists since
+$h\le\varepsilon/64$ eventually. Let $\lambda=\varepsilon/s\in[32,64]$.
+Consider the points $z\in A_h$ in the rectangle
+$[0,1]\times[1/3,2/3]$ and pair each with $z+s e_2$.
+The second point has the opposite fine color off a null set.
+The candidate set has area at least $1/6-h/4$ by the interval estimate.
+Both lifted trajectories stay in the inner cutoff box and their
+heights stay strictly between zero and one, by the travel bound.
+
+Put $a=1/64$. Keep a pair precisely when the final height of its
+first point is in $[a,1/2-a]$ and that of its second is in
+$[1/2+a,1-a]$. At most $2\eta$ in starting area is lost to wrong
+coarse colors. The two blue collars cost at most $2a$ and the two
+white collars at most $2a$, by area preservation of $F$ on the
+torus. Restriction to the candidate rectangle and translation of
+its points cause no multiplicity on the torus, up to null edges.
+The true lifted heights lie in $(0,1)$, so the same tests hold in
+the plane. The retained first points have area at least
+$1/6-h/4-2\eta-4a>1/16$ for small $\varepsilon$.
+
+Take interiors in the rectangle, fine bands and endpoint tests.
+This discards null boundaries, including preimages of straight lines
+under diffeomorphisms. The retained open set contains closed squares
+from a single sufficiently fine dyadic grid with total area above
+$1/32$: the grid interiors so exhausted cover it up to null lines.
+In each such square place a closed disk of radius one quarter the
+side. These disjoint congruent disks have total area above
+$\pi/512>\lambda^{-2}$. Shrink all their radii by the same factor
+to obtain a compact union $K$ of area exactly $\lambda^{-2}$. Set
+$P(z)=\lambda(z-(0,1/2))$, $X=P(K)$, $Y=X+\varepsilon e_2$.
+Use $u(t,w)=\lambda v(t,P^{-1}w)$. Both areas equal one, the
+action scales by $\lambda^2$, and the support and speed bounds are
+uniform. All points kept in $K$ passed the two actual endpoint
+tests. Since $\lambda a\ge1/2$, their images and their partners'
+images lie in the asserted fixed half-planes. In particular the
+separation applies to every $x\in X$ and every $y\in Y$.
+\end{proof}
+
+The same example works in every fixed dimension $d>2$. Take the
+products of $X,Y$ with $[0,1]^{d-2}$. With $z'\in\R^{d-2}$, use
+the field $(\theta(z')u(t,z),0)$ for a smooth compactly supported
+$\theta$ equal to one on the cube. Its divergence vanishes and its
+action is bounded by $C_d(\A(u)+\int|u|)\le C_d n$.
+
+\section{A stronger gradient norm}
+
+\begin{proposition}\label{prop:orlicz}
+The fields in Theorems~\ref{thm:torus} and~\ref{thm:plane} can
+simultaneously satisfy
+\[
+ \int_0^1\|D_x b(t)\|_{L^\Phi}\,dt=o(L)
+ \quad\text{for every fixed Young function }\Phi(s)=o(s\log\log s)
+ \quad(s\to\infty),
+\]
+with the corresponding field $u$ in the planar case. The norm
+is the Luxemburg norm with respect to area. For instance one may
+take $\Phi(s)=\int_0^s[\log\log(e^e+t)]^\alpha\,dt$ for $0<\alpha<1$.
+\end{proposition}
+\begin{proof}
+We verify a polynomial bound $K_h=C h^{-C}$ on the spatial gradient.
+In the rounded turn set $p=\lceil1/\mu\rceil$, $\mu=c_0h^6$.
+The $\ell^{2p}$ unit ball contains the square of half-side
+$2^{-1/(2p)}$, so the relative area missed is $O(\mu)$.
+Use a smooth level cutoff equal to one between $\mu$ and
+$1/2-\mu$, supported inside $(0,1/2)$, with total variation two
+and derivative $O(1/\mu)$. The additional missing area is $O(\mu)$
+by homogeneity of the sublevel areas. For
+$H_p=\tfrac12\|z\|_{2p}^2$ one has $|D^2 H_p|\le Cp$ off zero:
+differentiate $\partial_i H_p=r^{2-2p}|z_i|^{2p-2}z_i$ with
+$r=\|z\|_{2p}$, and use $|z_i|/r\le1$ in both terms.
+Thus each normalized, cutoff turn has derivative $O(1/\mu)$.
+All affine rectangles have bounded aspect ratio. Smooth the strip
+velocities by periodic convolution at width $\mu$, giving derivative
+$O(1/\mu)$ and disagreement only within $\mu$ of an edge.
+
+At native scale there are at most $C/h^2$ rectangles and shear
+edges in the three stages together. Indeed at width $\ell$ there
+are $O(\ell^{-2})$ rectangles, the scales are geometric, and the
+sweep has at most $4/h$ shear pulses. The preparatory grids fit
+the same bound. The total exceptional area is at most $C h^{-2}\mu<h^2$
+for small $c_0$. These estimates are made before lifting each stage.
+A cover preserves error area and spatial gradient size. Grouping rows
+as in Lemma~\ref{lem:speed} gives at most $m\le C/h$ time pulses, by
+summing the column counts and the shear count. Their durations are at
+least $1/(nm)$ in the chosen clock. The bounded time profiles, together
+with the spatial estimates, give $\|D_x b\|_\infty\le Cnm/\mu\le K_h$.
+The planar cutoff and bounded dilation preserve a bound of this form.
+
+Let $f=|D_x b|$ (or $|D_x u|$), put $g(s)=\Phi(s)/s$ and use
+convexity to see that $g$ is nondecreasing. For
+$M=Cn(1+g(K_h))\ge1$ with $C$ large,
+$\int_0^1\int\Phi(f/M)\le g(K_h)\int_0^1\int f/M\le1$.
+If $I_t=\int\Phi(f(t)/M)$, convexity also gives
+$\|f(t)\|_{L^\Phi}\le M\max(1,I_t)$. Integration bounds the desired
+cost by $2M$. Since $\log\log K_h=O(\log n)$, $g(K_h)=o(\log n)$
+and $n\log n\asymp_q L$, this is $o(L)$. The estimate at
+$\Phi(s)\asymp s\log\log s$ gives $O(L)$.
+\end{proof}
+
+\section{Scope of the rate and of the conjectures}
+
+The stripe period gives a direct check on attempts to improve the
+action by retuning the sweep. From the budget $M=B+J$ one has
+$\log(1/h)=J\log B\le M\log M$. With $T=\log(1/h)$ prescribed,
+minimizing the continuous expression $B+T/\log B$ gives
+$B(\log B)^2=T$. Rounding $B$ up to an admissible multiple of four
+and taking $J=\lceil T/\log B\rceil$ achieves
+$(1+o(1))T/\log T$ for this numerical budget, allowing a finer
+endpoint period. This improves the leading factor in $B+J$ over
+$B=J$ without identifying a sharp constant for the actual action.
+
+There is a lower bound on the literal sweep operations as well.
+In one localized square turn agreeing on all but a small fixed
+fraction, a positive fraction of the square moves at least $c\ell$.
+By incompressibility the integral of speed over time and this
+square is at least $c\ell^3$. For a field supported inside it,
+the one-dimensional fundamental theorem of calculus on horizontal
+lines bounds the spatial integral of speed by $\ell\int |D_x b|$.
+The cost per square is thus at least $c\ell^2$, or $c$ per full
+level. At a width of refinement ratio $b_i\ge8$, the published
+exchange windows of working columns are disjoint in clock time.
+Each requires at least $b_i\ell/2$ in absolute common shear
+increments to flip a half-period, even if the increments are signed.
+At least $\ell^{-1}-2$ columns work, with $\ell\le1/8$.
+An interval shear with smoothed edges and both plateaus has
+variation at least twice its shift magnitude. Consequently this mechanism pays
+$c\max_i b_i$ for the common shears and $ck$ for $k$ full turn
+levels. Since $\log(1/h)=\sum_i\log b_i\le k\log\max_i b_i$,
+it cannot give $o(T/\log T)$ by this change of ratios.
+These bounds charge specified pulses. A lower bound for all mixing
+flows would require a different argument.
+
+Bressan's Conjecture~1 fixes $0<\kappa<1/2$ before $\varepsilon$
+varies \cite[\S2, (2.2)--(2.3)]{bressan}. For any such fixed
+$\kappa$, \eqref{eq:mix} meets the every-center condition eventually.
+At all intermediate times the determinant of the flow derivative
+is one, so the image of every measurable set has its original
+area and one can fix $\kappa'=1$. Smooth flow maps carry the two
+initial boundary circles to null sets. Since $\A/L\to0$, no
+positive lower-bound constant depending only on those fixed
+parameters works. In Conjecture~2 \cite[\S2, (2.4)]{bressan},
+translation gives the required measure-preserving matching on
+every initial point of $X$, the two half-planes supply the all-pairs
+final separation, and $T=1$ throughout.
+
+Crippa and De Lellis's logarithmic lower bound uses spatial $L^p$,
+$p>1$ \cite[\S6, Theorem~6.2]{cdl}. The square turns fall outside
+Cooperman's hypothesis of a shear at every time \cite[Theorem~1]{coop}.
+Bru\'e, Colombo and Johansson treat a fixed periodic field after a
+starting time depending on the field and datum
+\cite[Theorem~1.5, Remark~1.6 and (6.3)]{bcj}. Our field varies
+with $\varepsilon$ and acts for unit time.
+
+\begin{thebibliography}{6}
+\bibitem{bands} A. Bou-Rabee and W. Cooperman, \emph{Mixing a
+half-band into parallel bands by a sweep of shears}, local manuscript,
+25 November 2026.
+\bibitem{earlier} A. Bou-Rabee and W. Cooperman, \emph{A counterexample
+to Bressan's mixing conjecture}, earlier local manuscript.
+\bibitem{bressan} A. Bressan, \emph{A lemma and a conjecture on the
+cost of rearrangements}, Rend. Sem. Mat. Univ. Padova 110 (2003), 97--102.
+\bibitem{cdl} G. Crippa and C. De Lellis, \emph{Estimates and regularity
+results for the DiPerna--Lions flow}, J. Reine Angew. Math. 616 (2008), 15--46.
+\bibitem{coop} W. Cooperman, \emph{Exponential mixing by shear flows},
+SIAM J. Math. Anal. 55 (2023), 7513--7528.
+\bibitem{bcj} E. Bru\'e, M. Colombo and C. Johansson, \emph{Lyapunov
+exponents, entropy and mixing for DiPerna--Lions flows}, local copy
+of arXiv:2510.02921 (2025).
+\end{thebibliography}
+\end{document}
