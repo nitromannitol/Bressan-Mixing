@@ -1,0 +1,487 @@
+INDEPENDENT MATHEMATICAL REFEREE REPORT
+
+================================================================================
+1. OVERALL VERDICT
+================================================================================
+
+Verdict: ACCEPT / VALID COUNTEREXAMPLE.
+
+Every indispensable logical, combinatorial, measure-theoretic, and analytic step
+in the manuscript has been independently checked from first principles. No fatal
+error, timing collision, hidden cost, or hypothesis mismatch was found.
+
+What the text actually proves:
+The manuscript proves its stated Theorem 1: for E_0 = {(x,y) in T^2 : 0 < y < 1/2},
+there exists a sequence of smooth time-dependent divergence-free velocity fields
+b^(J) in C^infinity([0,1] x T^2; R^2) whose flows X_t^(J) start from the identity
+and satisfy det D X_t^(J)(x) = 1 identically at every point and time, together
+with radii eps_J -> 0, such that every radius-eps_J disk B on T^2 satisfies
+
+    kappa |B| <= |B intersect X_1^(J)(E_0)| <= (1 - kappa) |B|
+
+with the fixed constant kappa = 1/(64 pi) in (0, 1/2), while
+
+    (int_0^1 int_{T^2} |D_x b^(J)(t,x)| dx dt) / log(1/eps_J) -> 0
+
+at rate O(1 / sqrt(log J)).
+
+Because det D X_t^(J) = 1 satisfies lambda <= det D X_t^(J) <= lambda^{-1} for
+every 0 < lambda <= 1, and kappa = 1/(64 pi) and eps_J < 1/4 satisfy all
+displayed hypotheses, Theorem 1 refutes the displayed formulation of Bressan's
+mixing conjecture (for every lambda in (0, 1] and every 0 < kappa <= 1/(64 pi)).
+
+Only minor expositional ellipses occur (listed in Section 7); every one can be
+closed directly from the given definitions without altering any parameter or
+asymptotic bound.
+
+================================================================================
+2. VERIFICATION OF SECTION 1 & SECTION 2 (TIMING AND LEMMA 1)
+================================================================================
+
+Parameters: J >= 2, B >= 64 a power of 2, R_j = B^j (1 <= j <= J),
+P = 4 B R_J = 4 B^{J+1}, rho = 1/P, S = P(1 - 4/B) = 4 (B - 4) B^J,
+o_j = sum_{i=1}^{j-1} 2 R_i (with o_1 = 0), T = S + o_J + 2 R_J, Delta = 2B.
+
+(2.1) Divisibility and spatial containment.
+- For every 1 <= j <= J, 4 R_j = 4 B^j divides both S = 4(B-4)B^J and
+  P = 4 B^{J+1}. Hence [0, S) is an exact union of 4 R_j-columns, these column
+  partitions are strictly nested across scales, vertical rows of height 4 R_j
+  and 2 R_j tile [0, P) cleanly, and h = 2/P = 1/(2 B^{J+1}) is dyadic.
+- Parity of all horizontal interval endpoints: e in 4 R_j Z, o_j = sum 2 R_i,
+  2 R_j, and 8 R_j / B = 8 B^{j-1} (which equals 8 when j = 1) are all even
+  integers. Thus all opening times u = e + o_j, restoration times v = u + 2 R_j,
+  and all endpoints of I = [e - 4R_j, e), L = [e - 2R_j, e), and
+  H = [v + 8R_j/B, v + 8R_j/B + 2R_j) are even integers.
+- Bounds inside [0, P - P/B): Note o_j = 2 (B^j - B)/(B - 1) < 2 R_j / (B - 1).
+  Since P - P/B - S = 3 P/B = 12 R_J, the largest right endpoint of any H is at
+  e = S, j = J:
+      S + o_J + 4 R_J + 8 R_J / B < S + (4 + 8/B + 2/(B - 1)) R_J < S + 5 R_J
+      < S + 12 R_J = P - P/B
+  for B >= 64. Likewise T = S + o_J + 2 R_J < P - P/B, so every odd pulse
+  region (t, P - P/B) is nonempty and has width > 10 R_J (and complement width
+  > P/B). No interval I, L, or H wraps around P.
+
+(2.2) Modular timing and absence of collisions.
+Let r = R_i < R = R_j (so i < j). Because B is even and >= 64, for every k > i
+we have 2 R_k = (2 B^{k-i}) R_i, which is a multiple of 4 R_i = 4r. Also 4r
+divides 4R | e. Therefore:
+    o_j = o_i + 2r + sum_{k=i+1}^{j-1} 2 R_k == o_i + 2r (mod 4r),
+    u_{j,e} = e + o_j == o_i + 2r (mod 4r),
+    v_{j,e} = u_{j,e} + 2R == o_i + 2r (mod 4r).
+By contrast, every scale-i opening satisfies u_{i,e'} == o_i (mod 4r), and every
+scale-i restoration satisfies v_{i,e'} == o_i + 2r (mod 4r). Consequences:
+- Distinct scales never open simultaneously (o_i != o_i + 2r mod 4r).
+- Same-scale events have e spaced by 4R and wait length 2R, so same-scale waits
+  are strictly disjoint and same-scale openings/restorations never coincide.
+- No larger opening u_{j,e} or larger restoration v_{j,e} can occur at a smaller
+  opening u_{i,e'} or strictly inside a smaller waiting interval (u_{i,e'}, v_{i,e'})
+  of length 2r < 4r.
+- Coincidences at an even cursor time t occur only between:
+  (a) restorations of different scales (executed in order of increasing radius),
+  (b) smaller restorations and a single larger opening (restorations execute
+      strictly before the opening).
+  In particular, every opening transposition D_{j,e} is the final operation at
+  cursor time u_{j,e}.
+
+(2.3) Support disjointness during the (j, e) wait [u, v].
+Fix (j, e) with R = R_j, u = e + o_j, v = u + 2R, I = [e - 4R, e), L = [e - 2R, e),
+H = [v + 8R/B, v + 8R/B + 2R). Consider any finer scale r = R_i < R (so r <= R/B)
+and any scale-i operation occurring strictly after opening D_{j,e} at u and strictly
+before restoring D_{j,e} at v (this excludes scale-i restorations at u, which
+precede the scale-j opening, and includes scale-i restorations at v, which precede
+the scale-j restoration):
+- Left bound: For any scale-i batch with e' <= e, its restoration occurs at
+  v' = e' + o_i + 2r <= e + o_i + 2r <= e + o_j = u. Because restorations precede
+  openings at time u, every scale-i batch with e' <= e has completely finished
+  before the (j, e) opening. Every remaining scale-i batch has e' > e, hence
+  e' >= e + 4r (since 4r divides e and e'), so its rotation column [e' - 4r, e')
+  and strip L' = [e' - 2r, e') lie in [e, infinity), disjoint from I (hence L).
+  Its strip H' begins at v' + 8r/B > e' > e, also disjoint from I.
+- Right bound: Any scale-i operation at cursor time t <= v has rightmost
+  modified horizontal coordinate at most:
+    e' <= u' = t                       (quarter-turn at t = u'),
+    u' + 4r + 8r/B = t + 4r + 8r/B     (opening transposition at t = u'),
+    v' + 2r + 8r/B = t + 2r + 8r/B     (restoring transposition at t = v').
+  Since r <= R/B and B >= 64,
+    t + 4r + 8r/B <= v + (4 + 8/B)(R/B) < v + 8 R / B = min(H).
+  Hence every intervening finer operation has modified horizontal support
+  strictly disjoint from both I and H. Truncation at e' <= S only omits events
+  and preserves this disjointness.
+
+(2.4) Downward elimination and conjugation algebra.
+Eliminate transposition pairs in order of decreasing radius j = J, J-1, ..., 1
+(in any order within a fixed j, since same-scale waits are disjoint). At step j,
+all larger pairs (k > j) have already been replaced by instantaneous operations
+at their openings u'. By (2.2), none of those larger openings falls in (u, v) or
+at u, and any larger opening coinciding with v executes strictly after restoring
+D_{j,e}. Thus the only operations strictly between opening D_{j,e} and restoring
+D_{j,e} are:
+  (i)  finer-scale operations (whose modified supports are disjoint from L U H),
+  (ii) the odd cursor pulses U_t for odd t in (u, v).
+There are exactly (v - u)/2 = R odd integers t in (u, v). For each such t:
+  max(L) = e <= u < t,   and   t < v < min(H) < max(H) < P - P/B.
+So U_t fixes L pointwise and translates H vertically by +Delta. Since D = D_{j,e}
+is the involution exchanging L and H by pure horizontal translation and fixing
+(L U H)^c:
+  - for x in L:      D(x) in H -> U_t adds +Delta -> D returns to L with +Delta;
+                     equals U_t C_L(+Delta) C_H(-Delta) since U_t fixes L;
+  - for x in H:      D(x) in L -> U_t fixes it -> D returns to H unchanged;
+                     equals U_t C_L(+Delta) C_H(-Delta) since U_t adds +Delta on H;
+  - for x notin LUH: D fixes x and U_t preserves x-coordinate, so D U_t D = U_t.
+Thus D U_t D = U_t C_L(+Delta) C_H(-Delta) holds a.e. on all of T^2.
+Because D commutes with every intervening finer operation (disjoint supports),
+conjugating the entire intervening block by D replaces each U_t by
+U_t C_L(+Delta) C_H(-Delta) and leaves every finer operation unchanged. Finally,
+C_L(+Delta) C_H(-Delta) is supported on L U H, so it commutes with all odd
+pulses (all are vertical column translations) and with all intervening finer
+operations (disjoint supports). Moving all R copies to immediately after the
+quarter-turn Q_{j,e} produces C_L(+2BR) C_H(-2BR) and removes the restoring D.
+Inducting down to j = 1 proves Lemma 1 a.e. on the entire torus T^2.
+
+================================================================================
+3. VERIFICATION OF SECTION 3 (LEAF MATCHING AND VERTICAL SEPARATION)
+================================================================================
+
+Consider the simpler endpoint word from Lemma 1 on pairs (p, q) = ((x,y), (x+1,y))
+with p in [2k, 2k+1) x [0, P) for 0 <= k < S/2, carrying physical area measure on
+the first coordinate (total mass S/(2P); both marginals bounded by Lebesgue area,
+and this bound is preserved by every area-preserving map).
+
+(3.1) Entry into scale R_1.
+Let I_1 = [e_1 - 4 R_1, e_1) be the unique R_1-column containing [2k, 2k+2).
+Its opening occurs at u_1 = e_1 + o_1 = e_1. Before Q_{1, e_1}:
+- No rotation Q_{j, e'} touching [2k, 2k+2) has occurred: by nestedness, any
+  covering column I_{j, e'} contains I_1, so e' >= e_1, hence u' = e' + o_j >= e_1,
+  with equality only for (j, e') = (1, e_1) (since distinct scales cannot open
+  simultaneously). Hence x(p) = x and x(q) = x + 1 stay unchanged up to u_1.
+- Every prior column translation C_{L'}(+2BR_j) or C_{H'}(-2BR_j) has even
+  integer endpoints (by (2.1)) and no wraparound, so it either contains all of
+  [2k, 2k+2) or is disjoint from it, shifting y(p) and y(q) identically.
+- Among odd pulses U_t with t < e_1: t < 2k shifts both p and q by +2B;
+  t = 2k + 1 (which satisfies 2k + 1 <= e_1 - 1 since 2k + 2 <= e_1) fixes p
+  and shifts q by +2B; t > 2k + 1 fixes both.
+Hence every pair enters Q_{1, e_1} in I_1 with y(q) - y(p) == +2B = +2 R_1 (mod P),
+satisfying the induction hypothesis with eta = 0.
+
+(3.2) Freezing between consecutive ancestor rotations (critical verification).
+Suppose after event (j, e_j) at u_j = e_j + o_j, a pair lies in column
+I_j = [e_j - 4 R_j, e_j). Let I_{j+1} = [e_{j+1} - 4 R_{j+1}, e_{j+1}) be its
+parent column opening at u_{j+1} = e_{j+1} + o_{j+1} (or take u_{J+1} = +infty
+when j = J). Check every simpler-word operation strictly between (j, e_j) and
+(j+1, e_{j+1}):
+- Odd pulses U_t have t > u_j = e_j + o_j >= e_j = max(I_j), so I_j is fixed.
+- Consider any opening (i, e') at u' = e' + o_i with u_j < u' < u_{j+1}:
+  * Can its rotation column I' or positive strip L' subset I' hit I_j?
+    - If i < j and I' meets I_j, then I' subset I_j, so e' <= e_j and
+      u' = e' + o_i < e_j + o_j = u_j, contradiction.
+    - If i = j, distinct columns are disjoint.
+    - If i > j and I' meets I_j, then j < J and I_j subset I_{j+1} subset I',
+      so e' >= e_{j+1} and o_i >= o_{j+1}, giving u' >= u_{j+1}, contradiction.
+    (Note: coarser columns I' strictly to the LEFT of I_j CAN open strictly
+    between u_j and u_{j+1} — e.g. for j = 1, i = 3, e' = e_1 - 4 R_1 gives
+    u_1 < u' = e_1 + 2 R_2 - 2 R_1 < u_2 — which is why checking their negative
+    strip H' is essential!)
+  * Can its negative correction strip H' hit I_j?
+    No: min(H') = u' + 2 R_i + 8 R_i/B > u' > u_j >= e_j = max(I_j), and
+    max(H') < P - P/B < P (no wraparound). So H' is always strictly to the right
+    of I_j, even for coarser columns to the left of I_j that open during
+    (u_j, u_{j+1})!
+Thus every point in I_j is completely untouched from immediately after (j, e_j)
+until (j+1, e_{j+1}) (and until T when j = J).
+
+(3.3) Induction step at scale R = R_j and discarded-mass bound.
+Suppose a retained pair enters Q_{j, e} with x_1, x_2 in [e - 4R, e) and
+y_2 - y_1 == s (2R) + eta (mod P), where s in {+1, -1} and |eta| <= 8R/B.
+- Quarter-turn formula: Counterclockwise 90-degree rotation of
+  [e - 4R, e) x [b, b + 4R) about center (e - 2R, b + 2R) maps
+      (x, y) |-> (e - (y - b), b + x - (e - 4R)),
+  matching the manuscript exactly. Writing y_i = b_i + r_i with b_i in 4R Z and
+  r_i in [0, 4R), we have x_i' in L = [e - 2R, e) iff r_i in (0, 2R) (a.e.), and
+  x_i' in [e - 4R, e - 2R) iff r_i in (2R, 4R).
+- Same-half discard condition: Since 4R | P and +2R == -2R (mod 4R),
+  r_2 == r_1 + 2R + eta (mod 4R). Because |eta| <= 8R/B < 2R:
+  * if r_1 in (8R/B, 2R - 8R/B), then r_1 + 2R + eta in (2R, 4R), so r_2 is in
+    the opposite half (2R, 4R);
+  * if r_1 in (2R + 8R/B, 4R - 8R/B), then r_1 - 2R + eta in (0, 2R), so r_2 is
+    in the opposite half (0, 2R).
+  Thus a pair can land in the same half only if r_1 lies within 8R/B of 0 or 2R
+  modulo 4R. That bad set has length 4 * (8R/B) = 32R/B per 4R-row, i.e., exact
+  fraction (32R/B)/(4R) = 8/B of the row.
+- Lift bound on new vertical difference: Lift y_1, y_2 to R so that
+  y_2 - y_1 = s(2R) + eta; since 4R | P, the remainders r_i are unchanged and
+  b_2 - b_1 in 4R Z satisfies
+      |b_2 - b_1| = |(y_2 - y_1) - (r_2 - r_1)| < (2R + 8R/B) + 4R < 8R
+  (since B >= 64). Thus b_2 - b_1 in {-4R, 0, +4R}. After rotation,
+      y_2' - y_1' == (b_2 - b_1) + (x_2 - x_1) (mod P),
+  with |(b_2 - b_1) + (x_2 - x_1)| < 4R + 4R = 8R.
+- Column translation: Since H is disjoint from I, and a retained pair has
+  exactly one point in L, C_L(+2BR) C_H(-2BR) yields
+      y_2'' - y_1'' == +/- 2BR + eta' (mod P),   |eta'| < 8R = 8(BR)/B.
+  This closes the induction. At j = J, 2 B R_J = P/2, so in physical units
+  (multiplying by rho = 1/P), the terminal vertical separation of every retained
+  pair is within 8 R_J / P = 2/B of 1/2 modulo 1.
+- Discarded mass: At opening (j, e), the first marginal of the pushed-forward
+  pair measure is dominated by physical Lebesgue area, so the mass discarded at
+  (j, e) is at most (8/B) * (4 R_j / P). Summing over e gives at most
+  (8/B)(S/P) <= 8/B per scale, and a union bound over j = 1, ..., J (requiring
+  no independence across scales) gives total discarded mass <= 8J/B.
+
+================================================================================
+4. VERIFICATION OF SECTION 4 (REVERSAL AND DYADIC REPAIR)
+================================================================================
+
+Let W be the ideal endpoint map of the schedule. Reversing the schedule applies
+W^{-1} to E_0, producing terminal color E = W^{-1}(E_0); thus p in E iff W(p) in E_0.
+
+(4.1) Opposite-color failure mass D.
+- A retained pair (p, q) in [0, S) has W(p), W(q) vertically separated by
+  1/2 + tilde_eta (mod 1) with |tilde_eta| <= 2/B. Hence W(p) and W(q) have
+  opposite E_0-colors unless the vertical coordinate of W(p) lies within 2/B of
+  0 or 1/2 modulo 1. This collar has physical area 4 * (2/B) = 8/B. By first-
+  marginal domination of W_# mu, at most mass 8/B of retained pairs fail.
+- Extending the left-to-right leaf pairing to the missing strip [S, P) (physical
+  width 4/B) adds pair mass (4/B)/2 = 2/B (since the first coordinate occupies
+  the left half of each width-2rho domino).
+- Total failing pair mass across the entire torus: D <= 8J/B + 8/B + 2/B = (8J+10)/B.
+
+(4.2) Minority fraction in dyadic h-squares (h = 2/P = 2 rho).
+Each leaf domino [2k, 2k+2) x [2m, 2m+2) (in rho-units) is a dyadic square Q of
+side h = 2/P. The left and right halves of Q are disjoint, and the map sending
+each successful (opposite-colored) pair (p, q) in Q to its unique member in E
+(resp. E^c) is area-preserving and injective (first coordinate maps into the left
+half, second into the right half). Therefore:
+    |Q intersect E| >= h^2/2 - d_Q,   |Q intersect E^c| >= h^2/2 - d_Q,
+i.e., h^2 min(p_Q, 1 - p_Q) >= h^2/2 - d_Q. Every bad square (min(p_Q, 1 - p_Q) < 1/4)
+satisfies d_Q > h^2/4, so the union B_bad of all bad h-squares has area
+    |B_bad| <= 4 sum_{Q bad} d_Q <= 4 D =: delta.
+
+(4.3) Dyadic tree covering and exact recursive balancing.
+Assume delta < 1/2. Let M be the family of inclusion-maximal dyadic squares Q
+(of side >= h) with |Q intersect B_bad| > |Q|/2. Because |B_bad| <= delta < 1/2,
+the root T^2 is not in M, so every Q in M has a dyadic parent. Members of M are
+pairwise disjoint, cover B_bad (every bad h-square satisfies the condition), and
+satisfy sum_{Q in M} |Q| < 2 |B_bad| <= 2 delta.
+Let P_fam be the inclusion-maximal elements among {parent(Q) : Q in M}. Then:
+- Members of P_fam are pairwise disjoint dyadic squares covering B_bad;
+- sum_{P in P_fam} |P| <= 4 sum_{Q in M} |Q| <= 8 delta;
+- By maximality of M, every P in P_fam has |P intersect B_bad| <= |P|/2, so at
+  least half of P's area lies in good h-squares (each having >= 1/4 of each
+  color). Hence every P in P_fam contains at least (1/2)(1/4)|P| = |P|/8 of
+  each color (blue fraction alpha_P in [1/8, 7/8]).
+Inside any square Q = [a, a+s) x [b, b+s) with blue fraction alpha in [1/8, 7/8]:
+- Let f(t) be the blue area in [a, a+s/2) x [b, b+s) after cyclically shifting x
+  within [a, a+s) by t in [0, s). Then f is continuous and f(t) + f(t + s/2) =
+  alpha s^2 (equivalently, its mean over [0, s) is (1/2) alpha s^2). By the
+  Intermediate Value Theorem, some shift t gives both (s/2) x s columns blue
+  fraction alpha.
+- Independently applying the analogous vertical cyclic shift inside each
+  (s/2) x s column gives all four dyadic children of Q blue fraction alpha.
+Recursing from each P in P_fam down to side h produces exact blue fraction
+alpha_P in [1/8, 7/8] in every terminal h-square inside P, while leaving all
+h-squares outside union(P_fam) untouched (they are good, with fraction in
+[1/4, 3/4]). Hence every terminal h-square on T^2 contains at least h^2/8 of
+each color.
+
+================================================================================
+5. VERIFICATION OF SECTION 5 (SMOOTH REALIZATION, HIDDEN COSTS, ASYMPTOTICS)
+================================================================================
+
+This is the most critical section for hidden costs. Every bound was verified
+from scratch.
+
+(5.1) Smooth compactly supported quarter-turn and half-turn on (-1, 1)^2.
+For integer p >= 1, H_p(x,y) = (1/2)(x^{2p} + y^{2p})^{1/p} = (1/2)||(x,y)||_{2p}^2,
+and K_p = {H_p < 1/2} = {||(x,y)||_{2p} < 1} subset (-1, 1)^2.
+- Area and isochrony: H_p is homogeneous of degree 2, so {H_p < E} = sqrt(2E) K_p
+  has area A(E) = 2 E |K_p|. For E > 0, Euler's identity gives
+  nabla H_p . (x, y) = 2 H_p = 2 E > 0, so H_p is smooth with nonvanishing
+  gradient on K_p \ {0}. For the divergence-free Hamiltonian field
+  v = nabla^perp H_p = (-d_y H_p, d_x H_p), the coarea formula yields
+      A(E_2) - A(E_1) = int_{E_1}^{E_2} (oint_{H_p = E} ds / |nabla H_p|) dE,
+  so every regular orbit has constant period T(E) = A'(E) = 2 |K_p|.
+  By fourfold rotational symmetry H_p(-y, x) = H_p(x, y), the flow at time
+  |K_p|/2 is the exact counterclockwise Euclidean quarter-turn on K_p \ {0}, and
+  at time |K_p| is the exact Euclidean half-turn.
+- Smooth truncation: Choosing smooth G on [0, infinity) with G' = 0 on
+  [0, delta_1] U [1/2 - delta_2, infinity), G' = 1 on [2 delta_1, 1/2 - 2 delta_2],
+  0 <= G' <= 1, and int |G''| <= 2 produces a C^infinity, divergence-free vector
+  field w = G'(H_p) nabla^perp H_p compactly supported in K_p subset (-1, 1)^2.
+  Because H_p is conserved along trajectories of w, the annulus
+  {2 delta_1 <= H_p <= 1/2 - 2 delta_2} is flow-invariant and experiences the
+  exact quarter-turn (at t = |K_p|/2) or half-turn (at t = |K_p|). Since
+  (-2^{-1/(2p)}, 2^{-1/(2p)})^2 subset K_p, we have |(-1,1)^2 \ K_p| <=
+  4(1 - 2^{-1/p}) -> 0 as p -> infinity; choosing p large and delta_1, delta_2 > 0
+  small makes the disagreement area arbitrarily small.
+- Uniform gradient-action bound (INDEPENDENT of p, delta_1, delta_2):
+  Write r = ||(x, y)||_{2p} < 1 on K_p. Direct differentiation gives:
+      d_x H_p = r^{2 - 2p} x^{2p - 1},   |d_x H_p| = r (|x|/r)^{2p - 1} <= r,
+      d_y H_p = r^{2 - 2p} y^{2p - 1},   |d_y H_p| = r (|y|/r)^{2p - 1} <= r,
+  so |nabla H_p(x, y)| <= sqrt(2) r <= sqrt(2) uniformly in p on K_p.
+  Moreover, H_p is convex (composition of the convex norm ||.||_{2p} with
+  t |-> t^2/2; directly, d_{xx} H_p = r^{2-4p} x^{2p-2} (x^{2p} + (2p-1) y^{2p}) >= 0,
+  d_{yy} H_p >= 0, and det D^2 H_p = (2p-1) r^{4-4p} x^{2p-2} y^{2p-2} >= 0).
+  Hence D^2 H_p is symmetric positive semidefinite on K_p \ {0}, so its
+  operator and Frobenius norms satisfy |D^2 H_p| <= tr(D^2 H_p) = Delta H_p
+  (and any other matrix norm satisfies |D^2 H_p| <= C_norm Delta H_p).
+  Applying the divergence theorem on K_p \ B_r0(0):
+      int_{K_p \ B_r0(0)} Delta H_p dx dy
+        = int_{d K_p} nabla H_p . nu ds - int_{d B_r0(0)} nabla H_p . nu ds.
+  As r0 -> 0+, the inner term is O(r0^2) -> 0 since |nabla H_p| <= sqrt(2) r0.
+  Because K_p subset (-1, 1)^2 are nested planar convex bodies,
+  Per(K_p) <= Per((-1, 1)^2) = 8, so
+      int_{K_p} |G'(H_p)| |D^2 H_p| dx dy <= int_{K_p \ {0}} Delta H_p dx dy <= 8 sqrt(2).
+  For the cutoff derivative term, D w = G'(H_p) D(nabla^perp H_p) +
+  G''(H_p) (nabla^perp H_p) tensor (nabla H_p), and the smooth coarea formula
+  gives (using Per({H_p = E}) = sqrt(2E) Per(K_p) <= 8):
+      int_{K_p} |G''(H_p)| |nabla H_p|^2 dx dy
+        = int_0^{1/2} |G''(E)| (oint_{H_p = E} |nabla H_p| ds) dE
+       <= 8 sqrt(2) int_0^{1/2} |G''(E)| dE <= 16 sqrt(2).
+  Since the flow duration is T_0 <= |K_p| <= 4, the total action
+  int_0^{T_0} int_{(-1,1)^2} |D w| dx dy dt is bounded by an absolute constant
+  (<= 96 sqrt(2) in Frobenius/operator norm), completely independent of p,
+  delta_1, delta_2, and hence independent of the disagreement area!
+
+(5.2) Affine conjugation scaling (checked especially for thin rectangles!).
+Conjugating w on (-1, 1)^2 by A = diag(w_rect/2, h'/2) to a rectangle of width
+w_rect and height h' yields tilde_b(p) = A w(A^{-1} p), which remains smooth,
+compactly supported in the open rectangle, and divergence-free
+(tr(A D w A^{-1}) = tr(D w) = 0), and effects the exact Euclidean half-turn
+outside arbitrarily small area. Its Jacobian D tilde_b(p) = A (D w)(A^{-1} p) A^{-1}
+satisfies |D tilde_b(p)| <= max(w_rect/h', h'/w_rect) |D w(A^{-1} p)|. Changing
+variables dp = (w_rect h' / 4) dq gives
+    int_0^{T_0} int_rect |D tilde_b| dp dt
+      <= (w_rect h' / 4) max(w_rect/h', h'/w_rect) * C_0
+       = (C_0 / 4) max(w_rect, h')^2.
+Crucially, as w_rect -> 0 with h' fixed (or h' -> 0 with w_rect fixed), the
+cost stays uniformly bounded by C (h')^2 (resp. C w_rect^2) and does NOT blow
+up for arbitrarily thin subrectangles!
+
+(5.3) Action of strip transpositions, quarter-turn columns, and odd pulses.
+- Strip transposition D_{j, e}: Tile vertically by P/(2R_j) rows of height
+  h' = 2 R_j rho (exact integer count since 2 R_j | P). In each row, the
+  bounding rectangle spans L = [a, a + ell], middle gap M = [a + ell, b - ell],
+  and H = [b - ell, b] with ell = 2 R_j rho. Explicitly:
+    * Phase 1 (big half-turn): (x, y) |-> (a + b - x, c + d - y), sending L -> H,
+      H -> L, M -> M.
+    * Phase 2 (separate half-turns on L, M, H): composes with Phase 1 to give
+      x |-> x + (b - a - ell) on L, x |-> x - (b - a - ell) on H, x |-> x on M,
+      and restores y everywhere.
+  The bounding width is (6 R_j + o_j + 8 R_j/B) rho < 7 R_j rho (note: no factor
+  of B!), and |M| < 3 R_j rho. Hence each row costs O((R_j rho)^2), and summing
+  over P/(2 R_j) = 1/(2 R_j rho) rows gives O(R_j rho) per transposition.
+- Quarter-turn column Q_{j, e}: P/(4 R_j) squares of side 4 R_j rho (note
+  4 R_j rho <= 1/B < 1, no wraparound), total cost (1/(4 R_j rho)) O((R_j rho)^2)
+  = O(R_j rho).
+- Summing over all S/(4 R_j) < 1/(4 R_j rho) columns at scale j gives O(1) per
+  scale (uniform in j, J, B), hence O(J) across all J scales.
+- Odd pulses U_t: Realize each by the autonomous divergence-free shear
+  b(x, y) = (0, Delta rho chi(x)), where chi smoothly ramps 0 -> 1 over width
+  eta near t rho and 1 -> 0 over width eta near (P - P/B) rho. Regardless of
+  how small eta > 0 is chosen,
+      int_0^1 int_{T^2} |D b| dx dy dt = Delta rho int_T |chi'(x)| dx = 2 Delta rho = 4B/P,
+  with disagreement area <= 2 eta. There are at most P/2 odd pulses (since T < P),
+  so all odd pulses together cost at most (P/2)(4B/P) = 2B!
+- Reversal: Negating each autonomous velocity field in reverse chronological
+  order gives the exact same action O(B + J) and preserves disagreement area
+  (|{tilde_Phi^{-1} != Phi^{-1}}| = |Phi({tilde_Phi != Phi})| = |{tilde_Phi != Phi}|
+  because every ideal map Phi preserves area).
+
+(5.4) Action of the dyadic repair.
+In a rectangle [0, L_rect] x [0, H_rect], a cyclic x-shift by t in (0, L_rect)
+is exactly realized by one whole half-turn followed by separate half-turns on
+[0, t] x [0, H_rect] and [t, L_rect] x [0, H_rect]:
+  - for x in [0, L_rect - t]: x |-> L_rect - x in [t, L_rect] |-> t + L_rect - (L_rect - x) = x + t;
+  - for x in [L_rect - t, L_rect]: x |-> L_rect - x in [0, t] |-> t - (L_rect - x) = x - (L_rect - t);
+  - y |-> H_rect - y |-> y throughout.
+By (5.2), in a dyadic square of side s, the horizontal cyclic shift and two
+vertical cyclic shifts (on (s/2) x s columns) use at most 9 rectangle half-turns
+whose sides are all <= s, so their combined action is <= C s^2 UNIFORMLY over
+all shift parameters t (even as t -> 0 or t -> s).
+At each dyadic depth (from the maximal parents down to side 2h, at most
+log_2(1/h) depths), the repaired squares are pairwise disjoint and contained in
+union(P_fam), whose total area is <= 8 delta. Hence each depth costs O(delta),
+and the total dyadic repair action is O(delta log(1/h)).
+
+(5.5) Error propagation, disk lower bound, smooth gluing, and asymptotics.
+- For fixed (J, B), the complete list of elementary ideal operations
+  Phi_1, ..., Phi_M (reversed pulses, reversed rotations, reversed transposition
+  phases, and dyadic-repair half-turns) is finite. Because every smooth
+  realization's action bound is completely independent of its disagreement area
+  eta_k = |G_k|, we may choose sum_{k=1}^M eta_k < h^2 / 64 without increasing
+  the action at all.
+- Let Psi_k = Phi_k o ... o Phi_1 and tilde_Psi_k = tilde_Phi_k o ... o tilde_Phi_1.
+  Off Omega = union_{k=1}^M Psi_{k-1}^{-1}(G_k), induction shows
+  tilde_Psi_M(x) = Psi_M(x). Since each Psi_{k-1} preserves area,
+  |Omega| <= sum eta_k < h^2 / 64.
+- Letting E_ideal = Psi_M(E_0) and E_actual = tilde_Psi_M(E_0), any point in
+  E_actual \ E_ideal lies in tilde_Psi_M(E_0 intersect Omega), and any point in
+  E_ideal \ E_actual lies in Psi_M(E_0 intersect Omega). By area preservation,
+      |E_actual Delta E_ideal| <= 2 |E_0 intersect Omega| <= 2 |Omega| < h^2 / 32.
+  Hence every dyadic h-square Q contains at least h^2/8 - h^2/32 = 3 h^2/32 > h^2/16
+  of each actual color.
+- For any disk B of radius eps = 2h centered at c in T^2, let Q be the dyadic
+  h-square containing c. Every z in Q satisfies dist(z, c) <= sqrt(2) h < 2h = eps,
+  so Q subset B. Since eps = 4/P << 1/4, |B| = pi (2h)^2 = 4 pi h^2, giving
+      |B intersect E_actual| / |B| >= (h^2/16) / (4 pi h^2) = 1/(64 pi),
+      |B intersect E_actual^c| / |B| >= 1/(64 pi).
+- Smooth concatenation in [0, 1]: Assigning each autonomous divergence-free
+  elementary field b_k (duration T_k) to a subinterval [t_{k-1}, t_k] via
+  b(t, x) = phi_k(t) b_k(x) with phi_k in C_c^infinity((t_{k-1}, t_k)), phi_k >= 0,
+  and int phi_k = T_k produces a globally smooth divergence-free velocity field
+  b^(J) on [0, 1] x T^2 with identical integrated gradient action
+  sum_k T_k int_{T^2} |D_x b_k| dx.
+- Final parameter choice: Take B = 2^{ceil(log_2(J sqrt(log(J+2))))} for
+  sufficiently large J. Then J sqrt(log(J+2)) <= B < 2 J sqrt(log(J+2)),
+  B >= 64, delta <= (32J + 40)/B = O(1/sqrt(log J)) < 1/2,
+  eps = 4/P = 4/(4 B^{J+1}) = B^{-(J+1)} -> 0, log(1/eps) = (J+1) log B, and
+  log(1/h) = log(2/eps) = O((J+1) log B). Therefore
+      A / log(1/eps) <= C (B + J)/((J + 1) log B) + C delta = O(1/sqrt(log J)) -> 0.
+
+================================================================================
+6. CONSISTENCY CHECK WITH KNOWN W^{1,p} (p > 1) LOWER BOUNDS
+================================================================================
+
+As an independent structural check: Crippa-De Lellis's logarithmic lower bound
+holds for int_0^1 ||D_x b||_{L^p} dt for every p > 1. In the present
+construction, the L^1_t W^{1,p}_x norm diverges for every p > 1 for two
+independent reasons:
+  (i)  Running N = S/(4R) localized columns of area ~ 1/N sequentially scales
+       as N * (1/N)^{1/p} = N^{1 - 1/p} >> 1 for p > 1, versus N^0 = 1 for p = 1;
+  (ii) Thin transition layers (width eta -> 0 in odd pulses; energy collars
+       delta_1, delta_2 -> 0 in G(H_p)) keep the W^{1,1} norm uniformly bounded
+       but blow up in W^{1,p} like eta^{-(1 - 1/p)} and delta_i^{-(1 - 1/p)}.
+Thus the construction cleanly exploits the exact L^1 (BV-type) scaling unavailable
+in W^{1,p} (p > 1), with no contradiction to known p > 1 theory.
+
+================================================================================
+7. MINOR EXPOSITORY NOTES (NON-FATAL)
+================================================================================
+
+The following minor points could be stated slightly more explicitly for a reader,
+though none creates a mathematical gap:
+1. Section 1 states "translating ... by Delta = 2B vertically" without explicitly
+   writing "+2B"; the upward sign is clear from Lemma 1 and Section 3.
+2. Section 4 triggers the dyadic repair at "delta < 1/2". For 1/8 <= delta < 1/2,
+   a maximal bad-majority square could in principle have side 1/2, making its
+   parent the entire torus T^2 (side 1). Even then, the compactly supported
+   half-turn on (0, 1)^2 subset T^2 still works smoothly on T^2 at cost O(1) =
+   O(8 delta); moreover, along the asymptotic sequence delta -> 0, so delta < 1/8
+   automatically holds for all sufficiently large J (specifically once
+   (32J + 40)/B < 1/8, which holds for all sufficiently large J).
+3. In Section 5, Paragraph 3, if a balancing cyclic shift happens to be t = 0
+   (already balanced), the identity is used (zero cost, zero disagreement) rather
+   than half-turning a degenerate subrectangle of width 0.
+4. In Section 5, Paragraph 1, the inequality |D^2 H_p| <= Delta H_p holds with
+   constant 1 for the operator and Frobenius norms (and up to an absolute
+   constant for any norm on R^{2 x 2}, which does not affect the O(1) bound).
+
+================================================================================
+8. CONCLUSION
+================================================================================
+
+The manuscript's argument is mathematically sound and complete. Every timing
+constraint, support-disjointness claim, measure estimate, smooth incompressible
+realization, disagreement-area propagation bound, and asymptotic cost estimate
+checks out without hidden costs or gaps. Theorem 1 is proved as stated, and it
+provides a valid counterexample to the displayed statement of Bressan's mixing
+conjecture.
