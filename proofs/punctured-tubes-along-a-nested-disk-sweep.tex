@@ -1,0 +1,108 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=1in,vmargin=.95in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\begin{document}
+\begin{center}
+{\Large\bfseries What punctured tubes detect along one moving center}\\[4pt]
+24 November 2026
+\end{center}
+
+Neon's Checkpoint 31 proves a two-term estimate for separating
+particle pairs in a square with moving holes. The first term charges
+the gradient outside the holes. The second charges the whole square
+with a coefficient proportional to the square root of the holes'
+area. The estimate rules out a single moving point mass. We test
+the next inference for the prescribed full visit intervals in the
+nested Hilbert sweep of Checkpoints 30 and 31.
+
+\paragraph{A measure satisfying all the full visit tests.}
+Let $J\ge16$ be the number of levels, $R_m=2^{-m}$ for $1\le m\le J$,
+and let $\gamma(t)$ be any measurable path on the flat unit torus.
+At level $m$ consider any axis-parallel square $Q$ of side $R_m$
+containing $\gamma(t)$, even at a corner.
+There is a family of absolutely continuous measures $\mu_t$ with
+\[
+ \sup_t\mu_t(\mathbb T^2)\le C\frac{J}{\log J}
+\]
+such that for every such $Q$ and every measurable $U\subset Q$,
+\[
+ 1\le C\left[\mu_t(Q\setminus U)+
+       \frac{\sqrt{|U|}}{R_m}\mu_t(Q)\right].                 \tag{1}
+\]
+The constant is absolute. In particular the tests may choose
+arbitrary moving holes after seeing the measure.
+
+To prove this, put $K=\lfloor(\log_2 J)/2\rfloor$ and write
+$\nu_s$ for normalized area on the disk of radius $2^{-s}$
+centered at $\gamma(t)$. Take
+\[
+  \mu_t=\sqrt J\,\nu_{J+K+2}
+          +\frac1K\sum_{s=1}^{J+K}\nu_s .
+\]
+The displayed mass bound follows directly.
+For $s\ge m+1$ one quadrant of the disk lies in $Q$, because from
+$\gamma(t)$ in each coordinate one side of $Q$ is at least $R_m/2$
+away. Thus $\nu_s(Q)\ge1/4$.
+If $\sqrt{|U|}/R_m\ge1/(4\sqrt J)$, the second term in (1) is
+at least $1/16$ before multiplication by $C$. Otherwise
+$|U|<R_m^2/(16J)$. For each of the $K$ indices
+$m+1\le s\le m+K$, the disk area is at least $\pi R_m^2/J$,
+and hence $\nu_s(U)\le1/(16\pi)$. Averaging those $K$ contributions
+gives $\mu_t(Q\setminus U)\ge1/4-1/(16\pi)$. This proves (1).
+
+\paragraph{Translation to the particle-pair test.}
+Suppose an interval $I$ of length $R_m^2$ is a full visit, with
+$\gamma(t)\in Q$ throughout. Write $a$ for the area of the set
+of starting particles, $p$ for the mass of separating pairs, and
+$\beta$ for the bound on their marginal densities, so that
+$p\le\beta a$ and $a\le C_0 R_m^2$. Integration of (1) and
+multiplication by $\beta a/R_m$ give
+\[
+ R_m p \le C'\beta\left[
+   \sqrt a\int_I \mu_t(Q\setminus U_t)\,dt+
+   \sqrt{\sup_{t\in I}|U_t|}\int_I\mu_t(Q)\,dt\right].
+\]
+Here $C'$ depends only on $C_0$. A fixed enlargement of the
+square or a fixed multiplicative change in the visit duration
+only changes constants. A fixed rescaling of $\mu_t$ accordingly
+satisfies the displayed two-term necessary inequalities in AA.2
+for this whole family at once.
+
+There are $J$ tested levels, yet this family of tests admits
+total measure $o(J)$. The estimate on individual tubes remains
+valid. Removing a moving atom does not by itself certify a
+linear lower bound in the level count by summing these full
+visits. Additional witnesses, for example on other intervals
+or away from the common center, impose other constraints.
+The measures above are dual tests only. We have not realized
+them as gradients of velocities mixing the initial half-band.
+
+\paragraph{The order is sharp for centered visits.}
+For a matching lower bound suppose at each level the full visit
+intervals partition $[0,1]$ up to endpoints. On each interval of
+length comparable to $R_m^2$, suppose a tube of width comparable
+to $R_m$ stays between the two moving disks
+$B(\gamma(t),cR_m)$ and $B(\gamma(t),CR_m)$, where $c,C>0$
+are fixed. Assume the normalized particle-pair demand on every
+interval is bounded below, namely $a\asymp R_m^2$ and
+$p\gtrsim\beta a$. Then AA.2 gives $\mu([0,1]\times\mathbb T^2)
+\gtrsim J/\log J$ for any measure $d\mu=dt\,d\mu_t$ satisfying
+these tests (with fixed compression).
+
+Indeed, for each active interval use the single hole
+$B(\gamma(t),cR_m/(4J))$, whose double lies in the tube.
+After division by $\beta\sqrt a$ the required payment is
+comparable to the interval length. At a fixed time the charged
+outer annuli have overlap at most $C'\log(2J)$: a point at
+distance $d>0$ can contribute only for $d/C\le R_m\le4Jd/c$.
+The centers themselves have zero annular overlap. The discarded
+whole-tube terms each have coefficient $O(1/J)$ and there
+are $J$ levels. Summing gives
+$J\lesssim(\log(2J)+1)\mu([0,1]\times\mathbb T^2)$.
+Together with (1) this identifies the exact order forced by
+these centered full visits under the stated hypotheses. Whether
+such families of visits occur in general mixers is a separate
+question.
+\end{document}
