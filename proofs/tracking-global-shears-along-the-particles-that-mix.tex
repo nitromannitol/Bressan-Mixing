@@ -1,0 +1,141 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=.92in,vmargin=.78in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Tracking global shears along the particles that mix}}
+\newcommand{\T}{\mathbb T^2}
+\newcommand{\dd}{\,d}
+\begin{document}
+\begin{center}
+{\Large\bfseries Tracking global shears along the particles that mix}\\[3pt]
+Bressan Mixing Project, 25 November 2026
+\end{center}
+Neon's Checkpoint 42 and Carbon's Section 53 single out repeated shear
+motions. A sum of global shears already satisfies a logarithmic
+estimate. Here the actual velocity can differ from every shear at
+every time. We test the \emph{signed time integral} of its discrepancy
+along the original particles, with no restriction outside the measured
+pairs.
+
+\paragraph{Trajectory estimate.}
+Let $X_t$ be the smooth flow in the original conjecture, with velocity
+$b$. Let $\nu$ be a finite measure of pairs of labels $(a,c)$ such that
+$a$ starts in the band $1/8<x_2<3/8$, $c$ starts white, and
+$d(X_1a,X_1c)\le\epsilon$. Both current marginals are at most $B$
+times area at all times. Let $u$ be a reference velocity consisting
+at each time of a translation and a finite sum of periodic shears
+$f_j(t,n_j\cdot x)e_j$, with $n_j,e_j$ perpendicular unit vectors;
+directions and number of terms may change with time. Use smooth
+spatial profiles, integrable time Lipschitz norms, and the component
+cost $V=\int_0^1\sum_j\|D u_j(t)\|_1\dd t$. For a label $a$ put
+\[
+ E_t(a)=\int_0^t [b(s,X_sa)-u(s,X_sa)]\dd s,\qquad
+ G_h=\{a:\sup_{0\le t\le1}|E_t(a)|\le h\},\qquad
+ p=\nu(G_h\times G_h).
+\]
+For $h>0$ and $\epsilon+h$ sufficiently small there are universal
+constants $C,c>0$ with
+\[
+                  p\log\frac{c}{\epsilon+h}\le C B V .           \tag{1}
+\]
+There is no bound on the total variation of $t\mapsto E_t(a)$ and no
+hypothesis on the remaining labels. The comparison velocity is
+evaluated on the true trajectories. The gradients of $b-u$ do not
+occur in (1).
+
+\paragraph{Correcting the positions without losing the marginal bounds.}
+Restrict $\nu$ to its good pairs. Give each member an independent,
+time-independent offset $\xi$ uniform in the radius-$h$ disk and set
+\[
+                       Z_t(a,\xi)= X_ta-E_t(a)+\xi \pmod{\mathbb Z^2}.
+\]
+The resulting pair measure still has mass $p$. The new speed is
+$u(t,X_ta)$, its new position is within $2h$ of $X_ta$, and its
+marginal density is at most $4B$. Indeed the density at $x$ is
+bounded by $(\pi h^2)^{-1}$ times the mass of true endpoints in
+$B(x,2h)$. For either member of the pair, writing $\mu$ for its
+enlarged marginal on labels and offsets, we have
+\[
+ \int\int_0^1 |\dot Z_t-u(t,Z_t)|\dd t\dd\mu\ \le C B h V .      \tag{2}
+\]
+For clarity, two point variables at distance at most $2h$ with
+marginal densities bounded by $4B$ satisfy
+$\int |u(x)-u(y)|\le C B h\int |Du|$. Tile by squares of side between
+$h$ and $2h$. For the points with $x$ in one square, subtract the
+mean of $u$ on its sevenfold enlargement, which contains both points.
+Poincar\'e on that square and bounded overlap give the estimate.
+Use it for $(X_ta,Z_t(a,\xi))$ and integrate. In particular this
+change of paths and (2) work for any smooth reference velocity.
+
+\paragraph{Measuring the distance to all retained white targets.}
+Set $h_0=\epsilon+h$ and fix $H=1/16$.
+For a corrected white target path $P$ let
+$W_t(P)=\int_0^t|\dot P_s-u(s,P_s)|\dd s$. For a corrected blue
+observer $Z$ follow
+\[
+ L_t(Z)=\min\{H,\ \inf_P[h_0+W_t(P)+d(Z_t,P_t)]\}.
+\]
+Use the same targets for all observers. Start with a finite list
+and increase it along a countable dense set of good white labels
+and offsets. Positions and weights are continuous in those parameters:
+this follows from the smooth true flow, time integrability of the
+reference Lipschitz norms and dominated convergence. Thus the ultimate
+infimum is at most the value at each observer's matched target.
+All observers start with $L_0=H$ for small $h$.
+
+We recall the estimate on the material logarithmic derivative for
+a shear, including additive target weights. At a time of differentiation
+and an active minimum below $H$, let $d=|Z-P|$ in a shortest lift.
+For one shear $u_j=f(n\cdot x)e$, the absolute contribution of the
+reference speed to $-\partial_t\log L$ is at most
+\[
+ \frac{|(Z-P)\cdot e|}{dL}
+          \int_{[Z,\,Z+((P-Z)\cdot n)n]} |D u_j|\,d\ell .
+\]
+Its integral against the current observer marginal is bounded by
+$CB\|D u_j\|_1$, uniformly in the finite list and nonnegative target
+weights. Here are the geometric details. Fix a point on the segment
+and use the two normal rays from that point. On one ray let $s>0$
+be the distance to it; restrict targets to the opposite half-plane.
+Any originally minimizing target crossing the line also minimizes
+among those targets, using periodic lifts. With the origin at that
+point let $F(s)=\inf_P(h_0+W_t(P)+|sn-P|)$ on the ray.
+If there are such targets, $F\ge s$, $F$ is one-Lipschitz and
+$F(0)=a_0>0$. At differentiability points the angular factor squared is
+$(1-F'^2)/F^2\le 2(1-sF'/F)/s^2$.
+For $s<a_0$ use $F\ge\max(s,a_0-s)\ge a_0/2$. On $l\le s\le2l$,
+$l\ge a_0$, the integral of $(1-sF'/F)/s$ is at most
+$\log(1+a_0/l)$ using $s\le F(s)\le s+a_0$. Cauchy--Schwarz and the
+geometric series over $l=2^j a_0$ bound the ray integral of the angular
+factor by a universal constant. Integration in the segment point
+gives the asserted estimate, as in the
+\href{mixing-by-moving-vortices.pdf}{weighted nearest-target argument}.
+The cap contributes zero rate where it is active. Coincident paths
+at a fixed time have zero observer mass for a finite target list.
+
+The target discrepancy is paid by $W'_t(P)$. The remaining observer
+discrepancy costs at most $|\dot Z_t-u(t,Z_t)|/h_0$ and hence $CBV$
+in the integrated estimate by (2). Summing the shears gives
+$\int \log(H/L_1)\dd\mu_{\rm blue}\le CBV$ for every finite list,
+and then for the infimum by monotone convergence. On a matched pair,
+$L_1\le h_0+\epsilon+4h+W_1(P)\le5h_0+W_1(P)$.
+Using $\log(1+w/(5h_0))\le w/(5h_0)$ and (2) for the target marginal
+proves (1), for instance with $c=H/5$.
+
+\paragraph{What this forces in an arbitrary mixer.}
+Choose final blue area from the image of the deep band, draw a uniform
+$\epsilon$-neighbor, retain white neighbors, and pull the pair back to
+initial labels. This gives $\nu$ as above with mass at least
+$\lambda\kappa/4$ and $B=\lambda^{-2}$ by the Jacobian bounds.
+Consequently in any sequence with original action $A=o(\log(1/\epsilon))$,
+for every fixed $\alpha>0$ and $C_0<\infty$, uniformly over references
+with $V\le C_0 A$, the mass of pairs with both signed discrepancies
+staying below $\epsilon^\alpha$ tends to zero. If a positive mass does
+satisfy that tracking condition for any such references, (1) gives
+the full logarithmic cost. Large unsigned errors can accumulate and
+cancel without spoiling the conclusion. The unresolved question is
+whether arbitrary mixers admit such a reference on sufficient pair
+mass, or whether the cost of failing to track can itself be bounded
+below across scales.
+\end{document}
