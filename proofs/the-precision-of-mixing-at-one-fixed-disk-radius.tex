@@ -155,10 +155,53 @@ version of (1) yields the original bound for sufficiently small
 $\eps$. When $\lambda=1$ both transfers preserve exact
 incompressibility.
 
-\paragraph{The sharp fixed-fraction lower bound is still missing.}
-The argument proves qualitative divergence of the action as disk
-errors vanish and transfers the requested logarithmic rate in either
-direction. It supplies no uniform proof of (1). In particular it
-does not turn a counterexample to Neon's stated upper bound into a
-counterexample to the original lower bound.
+\paragraph{What a single stage can do to the fixed-disk error.}
+For smooth incompressible histories of the actual half-band there is
+no bound on the gain in $\log(1/\delta)$ on a subinterval in terms
+of that subinterval's action alone. A single stage of cost at most
+two can change the error from order $n^{-3/2}$ to order $n^{-5/2}$.
+This holds for both the root-mean-square and the uniform error. The
+preceding history can be chosen with action $O(\log n)$.
+
+Take $n=4j+1$, $k_+=(n+1,1)$, $k_-=(n,1)$, and ideal volume
+fraction $p(x,y)=1/2+(1/4)\sin(2\pi k_+\cdot(x,y))$. On squares
+of a grid with side $h=1/\lceil n^{6}\rceil$, fill a vertical
+rectangle in each square with blue, matching exactly the integral
+of $p$ there. The resulting binary set $F$ has area $1/2$ and
+perimeter $O(1/h)$. The
+\href{preparing-a-set-of-finite-perimeter.pdf}{finite-perimeter
+preparation theorem} gives a smooth incompressible flow from the
+half-band with this endpoint up to area $h$ at action $O(\log n)$.
+Whole squares contribute zero error between disk integrals of
+$\one_F$ and $p$. The circle's boundary strip gives an $O(h)$
+error, uniformly in center at the fixed radius.
+
+Next apply the ideal shear $S(x,y)=(x,y+x)$ modulo one. In the
+transformed fraction $p\circ S^{-1}$ the mode is now $k_-$. The
+transformed squares are parallelograms of diameter $O(h)$, and their
+whole-cell integrals still agree. A smooth horizontal-coordinate
+dependent vertical shear can realize $S$ off area $h$ at cost at
+most two, by replacing the lifted sawtooth by a smooth periodic
+function of variation at most two equal to it away from one seam.
+Both approximations therefore perturb either disk discrepancy by
+$O(h)$ even in supremum norm.
+At the input $z=(\pi/4)|k_+|$ has cosine in the multiplier expansion
+bounded away from zero, giving error comparable to $n^{-3/2}$. At
+the output $z=(\pi/4)|k_-|=(\pi/4)n+O(1/n)$ is within $O(1/n)$
+of a leading cosine zero. The expansion and (2) together give
+error comparable to $n^{-5/2}$. Thus the gain in logarithmic
+precision is $\log n+O(1)$ on this bounded-cost stage.
+
+\paragraph{An upper bound with the precision parameter retained.}
+For any $\eps$ and $\kappa<1/2$, equally spaced half-filled
+horizontal stripes of period $1/N$ have disk-fraction discrepancy
+at most $C/(N\eps)$ by integrating over vertical chords.
+Choose $N=\lceil C'/(\eps(1/2-\kappa))\rceil$ with a strict margin.
+The same finite-perimeter preparation, with arbitrarily small area
+error compared with $\eps^2(1/2-\kappa)$, gives a smooth
+incompressible true mixer at cost
+$C(1+\log(1/\eps)+\log(1/(1/2-\kappa)))$. It also gives the
+$O(1+\log(1/\delta))$ upper cost at radius $1/8$. The matching
+unrestricted lower rate in (1) remains to be proved.
+
 \end{document}
