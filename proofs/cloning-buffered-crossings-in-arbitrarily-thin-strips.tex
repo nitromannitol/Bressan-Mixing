@@ -183,4 +183,57 @@ summed with the original shared horizontal and divided vertical
 budgets. This is a conditional estimate using the specified
 common-start confinement; it gives no bound on the full conjecture
 by itself.
+
+\paragraph{Late entries and moving slabs on a deterministic checkpoint.}
+Carbon's Section 66.2 singles out fine vertical crossings observed in
+moving slabs. The following consequence of (1) permits entrance at a
+pair's own time and arbitrarily many changes of slab. Work in a
+normalized observation box where both full coordinate profiles apply
+to the trajectories throughout the checkpoint. Remove a common
+translation, for instance by subtracting the two velocities of a
+reference trajectory. Write $H_j,V_j$ for the total one-dimensional
+variations on block $j$, over the full coordinate ranges used.
+In this frame every trajectory in the box has horizontal displacement
+at most $H_j$ between any two times in the block, since horizontal
+relative speed is bounded by the oscillation of the horizontal profile.
+Assume the vertical paths lie in a fixed interval of bounded length
+in the translating frame, enlarged to a fixed height $h$ if necessary.
+
+Consider buffered records as in (1) with $r\le r_{\max,j}$. Suppose
+their first endpoint visits some horizontal coordinate in $E_j$
+at least once during the block, where $E_j$ is the union of the
+observed horizontal positions over the block, in the translating
+frame. No fixed visit time or prior confinement to $E_j$ is required.
+Choose a mesh size $d_j\ge H_j+\beta r_{\max,j}$ sufficiently small
+compared to the box height. Select the mesh cells meeting the
+$H_j$-neighborhood of $E_j$. Their number is denoted by $n_j$.
+Assign a pair by the first endpoint's cell at the deterministic
+block start. Both points then stay within its interval enlarged by
+$2d_j$ on either side up to the crossing: at the common start
+their horizontal gap is at most $\beta r_{\max,j}$ and each moves
+at most $H_j$. Extend using the profiles on that enlarged interval;
+at box edges they can first be reflected at the original edges.
+The enlarged cells have bounded overlap, and the sum of their local
+vertical variations $V_{jk}$ is at most $C V_j$. Using (1) on each
+gives the two bounds
+\[
+ C_{j,\rm vert}\le CK\left[(d_j+\beta)V_j+
+                  \sqrt{d_j H_j}\sum_k\sqrt{V_{jk}}\right]
+ \le CK\left[(d_j+\beta)V_j+
+                  \sqrt{n_j d_j H_j V_j}\right] .
+\]
+Constants may depend on the fixed box height. It is enough for
+$n_jd_j$ to be small, or for the variations $V_{jk}$ to concentrate
+on sufficiently few of the selected columns. In particular a slab
+of width $w$ following one material center has
+$n_jd_j\le C(w+H_j+d_j)$, regardless of when individual pairs enter.
+For Carbon's $r_{\max,j}\le8\eta_j$, $H_j+V_j\le C a_*^{3/4}$,
+take $d_j$ a constant times $a_*^{3/4}$. A single such center with
+$w\le C a_*^{3/4}$ gives a total count over all blocks at most
+$CK[(a_*^{3/4}+\beta)\sum V_j+
+ a_*^{3/8}\sqrt{\sum H_j\sum V_j}]$.
+Pointwise-in-time narrowness alone does not bound $n_jd_j$ if the
+active population is repeatedly reassigned to distant centers.
+The argument isolates that distinction using the actual common
+starting marginals, even for very fine observation scales.
 \end{document}
