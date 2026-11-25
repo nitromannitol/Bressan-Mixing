@@ -1,0 +1,210 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=.94in,vmargin=.8in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\dd}{\,d}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\HH}{\mathcal H}
+\setlength{\emergencystretch}{1.7em}
+\hypersetup{pdftitle={Entropy flux across rectifiable compression fronts}}
+\begin{document}
+\begin{center}
+{\Large\bfseries Entropy flux across rectifiable compression fronts}\\[3pt]
+Bressan Mixing Project, 25 November 2026
+\end{center}
+Neon's Checkpoint 43 compares transported mass and its blue fraction
+on either side of a front. We prove that the quadratic entropy defect
+gives zero mass to every countably rectifiable front wherever the
+space-time velocity is locally bounded and of bounded variation in
+space-time. The proof uses only fixed rotations. The normal speed may
+vanish, change sign nearby, or jump in magnitude. For the original
+mixing problem this addresses a possible defect in a bounded-action
+limit. The smooth sequence may lack a space-time $BV$ limit, and a
+qualitative defect exclusion alone does not give a logarithmic rate.
+
+\paragraph{Statement.}
+Work locally in three-dimensional space-time. Suppose
+$B=(1,b)\in BV_{\rm loc}\cap L^\infty_{\rm loc}$,
+$0<c\le\rho\le C$, $0\le m\le\rho$, and
+$\divg(\rho B)=\divg(mB)=0$. Let $e=m^2/\rho$ and
+$\mu=\divg(eB)$. Then $\mu$ is a Radon measure and
+$|\mu|(\Sigma)=0$ for every countably $\HH^2$-rectifiable set
+$\Sigma$. All divergences without subscripts are in space-time.
+Piecewise $BV$ on the two sides of a $C^1$ surface suffices locally
+if both variations up to the surface are finite and $B$ is bounded,
+by the $BV$ gluing formula.
+
+\paragraph{An estimate in tilted coordinates.}
+In orthonormal coordinates $(s,y)\in\mathbb R\times\mathbb R^2$,
+let $c_1\le R\le C_1$, $0\le M\le R$, with $c_1>0$,
+and let $w$ be bounded and $BV$. Write
+$S_R=\partial_sR+\divg_y(wR)$ and $S_M=\partial_sM+\divg_y(wM)$.
+If these are Radon measures, then $E=M^2/R$ satisfies locally
+\[
+ |\partial_s E+\divg_y(wE)|
+       \le C'\big(|D_yw|+|S_R|+|S_M|\big).                      \tag{1}
+\]
+Here $C'$ depends only on bounds on $R,M,1/R$ and the fixed smooth
+mollifier. To see this, convolve all the densities, sources and
+currents with a product mollifier of tangential radius $h$ and
+$s$-radius $h^2$; denote convolution by a subscript $h$.
+Put $u_h=M_h/R_h$, so $|\nabla_y u_h|\le C'/h$.
+The time derivative of $M_h^2/R_h$ plus the tangential divergence
+of $2u_h(wM)_h-u_h^2(wR)_h$ equals
+\[
+ 2u_h(S_M)_h-u_h^2(S_R)_h+
+ 2\nabla_yu_h\cdot\big[(wM)_h-u_h(wR)_h\big].
+\]
+Subtract $w(M_h-u_hR_h)=0$ in the bracket. Its absolute value is
+bounded by $C'$ times the mollifier average of
+$|w(s-\tau,y-\xi)-w(s,y)|$. Against any compactly supported
+nonnegative test $\varphi$, the spatial translation estimate bounds
+the integral of this average divided by $h$ by
+$C\int\varphi_h^*\dd(|D_yw|+h|D_sw|)$, where $\varphi_h^*$ is
+the supremum of $\varphi$ in a $3h$ neighborhood. This follows by
+integrating the two directional derivatives along translated segments,
+first for smooth $w$ and then by convolution. Let $h$ decrease to
+zero. The smoothed densities and entropy flux converge locally in
+$L^1$, and $\varphi_h^*\to\varphi$ uniformly. This proves (1).
+Using the original physical time direction and $(R,M,w)=(\rho,m,b)$
+shows $|\mu|\le C'|D_x b|$. In particular $|\mu|$ vanishes on
+$\HH^2$-null sets.
+
+\paragraph{Flux signs on a front.}
+It suffices to work on a $C^1$ surface, by countable rectifiability.
+Write $n$ for its unit normal and $B^\pm$ for its one-sided $BV$
+traces. For a bounded scalar $v$ for which $\divg(vB)$ is a measure,
+its restriction to the surface is the difference of two normal fluxes
+$v_+^* B^+\cdot n$ and $v_-^* B^-\cdot n$ times $\HH^2$, with
+$v_\pm^*$ between the essential bounds of $v$. For clarity, test the
+divergence against a surface test extended on a thin graph collar,
+times a triangular cutoff equal to one on the graph and zero at
+heights $\pm d$ from it. The tangential test derivative contributes
+$O(d)$. In the two remaining layer averages, replace $B$ by its
+respective trace with $o(1)$ error in $L^1$, using the $BV$ trace
+property on Lipschitz graphs. Take weak-star limits of the bounded
+one-sided averages of $v$. The graph area factor gives the unit
+normal as asserted; the cutoff on the measure side converges to the
+indicator of the graph. Applying this to $\rho$ shows that either
+both normal traces vanish or they have the same strict sign.
+Applying it to $e$ already gives zero defect on the first set.
+
+\paragraph{Positive density after truncating the normal velocity.}
+Fix a constant unit vector $v$ as $s$-axis, write $B=(a,B_y)$,
+and fix a threshold $t>0$ such that $\chi={\bf1}_{\{a>t\}}$ has
+locally finite perimeter. Almost every threshold qualifies by coarea.
+Choose a bounded Lipschitz function $g_t$ equal to $1/a$ for
+$a\ge t$ (as a function of $a$). Set
+\[
+ w=g_t(a)B_y,\qquad R=\chi\rho a+(1-\chi),\qquad M=\chi m a .
+\]
+These satisfy the bounds needed in (1), uniformly for thresholds
+in a fixed compact subinterval of $(0,\infty)$ and all axes $v$.
+The new mass current $(R,wR)$ equals
+$\chi\rho B+(1-\chi)(1,w)$ and the blue current equals $\chi m B$.
+Their divergences are bounded in variation by
+$C_t(|D\chi|+|D_yw|)$. Indeed multiplication of a bounded current
+of measure divergence by a smooth approximation to $\chi$ costs at
+most its supremum times $|D\chi|$ besides its original divergence.
+Passing to the limit gives the asserted inequality. From (1) the
+auxiliary entropy current $F=(E,wE)$ obeys
+\[
+                     |\divg F|\le C_t(|D\chi|+|D_y w|).           \tag{2}
+\]
+
+Where both traces $a^\pm>t$, the two traces of $\chi$ equal one.
+On that part of the surface the flux of $F$ equals that of $eB$ on
+both sides: the two currents agree on $\{\chi=1\}$, and boundedness
+bounds their difference by $C_t(1-\chi)$. The same collar calculation
+proves equality of the restricted divergence measures there. More
+explicitly, a subsequential weak-star limit of the layer averages
+of their difference is bounded in absolute value by $C_t$ times the
+trace of $1-\chi$ on each side. On this part $|D\chi|$ gives zero
+mass. The $BV$ trace formula on a rectifiable surface gives the
+density of $|D_y w|$ as
+$|w^+-w^-|\,|\operatorname{proj}_{v^\perp}n|$.
+Hence the surface density of $|\mu|$ there is bounded by
+$C_t|\operatorname{proj}_{v^\perp}n|$.
+
+Use a countable dense set of oriented axes and, for each, countably
+many good thresholds, one in each positive rational interval. All
+the preceding density inequalities hold off one surface null set.
+At a point where the two physical normal traces have the same strict
+sign, take axes tending to $n$ or $-n$ so both $a^\pm$ stay above a
+fixed positive lower bound. Choose thresholds in a fixed interval
+strictly below this bound. The constants stay bounded while the
+projected normal tends to zero. This proves the assertion, including
+at fronts whose crossing direction varies on arbitrarily small
+scales.
+
+\paragraph{Where a defect can survive in a bounded space-time $BV$ limit.}
+First $\mu$ has zero absolutely continuous part. In physical time the
+commutator in the proof of (1) is linear in the velocity, keeping
+$\rho,m$ fixed. The contribution of any fixed affine velocity tends
+to zero locally in $L^1$: its bracket is $O(h)$, while
+$h\nabla_yu_h\to0$ almost everywhere by differentiation on parabolic
+boxes of spatial width $h$ and time width $h^2$. Indeed the integral
+of the differentiated kernel is zero, so subtract the pointwise
+Lebesgue values from $m,\rho$ in their derivatives. The product is
+uniformly bounded on compact sets. For the remaining velocity $b-L$,
+the translation estimate in (1) bounds the limiting commutator by
+$C_\lambda |D_x(b-L)|$. Take a countable family of affine $L$ with
+dense spatial gradients and minimize the Lebesgue density of this
+bound pointwise. This proves the assertion. Together with the
+rectifiable result it yields
+\[
+                  |\mu|\le C_\lambda |D_x^c b|,                 \tag{3}
+\]
+where the superscript denotes the space-time Cantor derivative
+projected onto the spatial columns.
+
+One can also restrict the possible direction of this Cantor measure.
+Write $P=dD^c B/d|D^c B|$ and use the approximate limit $\widetilde B$,
+which exists at $|D^c B|$-almost every point. Fix the axis and good
+threshold of (2). On $\{\widetilde B\cdot v>t\}$ the cutoff $\chi$ has
+approximate limit one. The two divergence measures $\mu,\divg F$
+agree there up to a measure bounded by $C_t|D\chi|$:
+multiply the bounded current $eB-F$ by smooth approximations
+$\chi_h$ to $\chi$. The product tends to zero in $L^1$ since
+$\chi(eB-F)=0$. In its divergence the term
+$(eB-F)\cdot\nabla\chi_h$ has limiting variation bounded by
+$C_t|D\chi|$. The remaining term $\chi_h(\mu-\divg F)$ has any
+weak-star limit equal to $\mu-\divg F$ on the approximate-one set.
+For this last assertion take a weak-star limit of the bounded
+multipliers in $L^\infty(|\mu|+|\divg F|)$ and use pointwise
+convergence and dominated convergence on that set.
+Perimeter is carried by a rectifiable set, which the Cantor
+derivative does not charge. The directional $BV$ composition bound
+gives $|D_yw|\le C_t |D_yB|$ (apply the Lipschitz map
+$B\mapsto g_t(a)B_y$ on its bounded range, on each coordinate line).
+Consequently the density of $|\mu|$ relative to $|D^c B|$ at such
+points is at most $C_t|P(I-v\otimes v)|$.
+
+By the rank-one theorem for $BV$ derivatives, $P=p\otimes n_c$ with
+unit vectors $p,n_c$ at almost every Cantor point. Using the same
+countable axes and thresholds as above, take $v\to\pm n_c$ wherever
+$\widetilde B\cdot n_c\ne0$. The density bound tends to zero.
+Thus (3) can be restricted further to the characteristic Cantor set
+$\{\widetilde B\cdot n_c=0\}$. This argument leaves the defect there
+uncontrolled beyond (3).
+
+For example, suppose a bounded-cost sequence mixing to scales
+$\epsilon_j\to0$ admits a limit triple as above, including the weak
+endpoint densities and the continuity equations across the two time
+endpoints after extension by zero velocity. Assume the extended
+velocity is bounded and $BV$ on a neighborhood of the closed time
+interval. The final weak limits of blue and white mass densities
+are both at least $\lambda\kappa$ almost everywhere: test their
+$\epsilon_j$-disk averages against continuous nonnegative functions
+and let $j$ tend to infinity. Their total density is $\rho$.
+Initially $e=m$. Finally $m-e=m(\rho-m)/\rho\ge\lambda\kappa/2$,
+while blue mass is conserved. Testing $\mu$ with a temporal cutoff
+equal to one on the entire history gives
+$|\mu|\ge\lambda\kappa/2$ in total mass. In particular the spatial
+Cantor variation on the indicated characteristic set must be at
+least $\lambda\kappa/(2C_\lambda)$. A limit with only jump and
+absolutely continuous derivatives cannot realize this scenario.
+No bound on the time variation of all bounded-action sequences,
+or rate for sequences of growing action, follows here.
+\end{document}

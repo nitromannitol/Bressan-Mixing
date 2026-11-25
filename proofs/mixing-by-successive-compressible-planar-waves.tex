@@ -1,0 +1,152 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=.94in,vmargin=.78in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Mixing by successive compressible planar waves}}
+\newcommand{\T}{\mathbb T^2}
+\newcommand{\dd}{\,d}
+\setlength{\emergencystretch}{1.6em}
+\begin{document}
+\begin{center}
+{\Large\bfseries Mixing by successive compressible planar waves}\\[3pt]
+Bressan Mixing Project, 25 November 2026
+\end{center}
+Suppose a smooth mixer of the prescribed half-band satisfies the
+original all-time Jacobian bounds $[\lambda,\lambda^{-1}]$. On each of
+$K$ successive intervals its velocity depends on just one spatial
+coordinate. The coordinate direction can change at every switch,
+and both velocity components and the profile can depend on time.
+This includes moving fronts with nonzero divergence.
+Let $A=\iint |D_x b|$ and $N=\log(1/\epsilon)$.
+We prove that
+\[
+ N\le C_\lambda\{1+A+\Delta\log(eK/\Delta)\},\qquad
+                      0\le\Delta\le\min(K,A),                    \tag{1}
+\]
+where $\Delta$ measures the net compression at the stage endpoints,
+defined below, and the term at $\Delta=0$ is zero.
+In particular, for $K\le C_0 N$ the full lower bound
+$A\ge c_{\lambda,C_0}N$ holds for sufficiently small $\epsilon$,
+uniformly in layer widths, profile speeds and angles.
+There is no restriction on $K$ if each stage restores uniform area
+at its endpoint as a map from its own starting configuration.
+
+\paragraph{Endpoint factorization.}
+Fix one interval, with unit normal $n$ and tangent $e$. Use physical
+normal coordinate $z=x\cdot n$ in the lift. A nonconstant periodic
+profile has a rational normal direction and is periodic in $z$ with
+some period $l=1/|k|$, where $k$ is a primitive integer normal.
+Averages $\langle\cdot\rangle$ over a normal period are normalized by
+$l$ and equal torus averages of the corresponding function. Write
+$b=f(t,z)n+g(t,z)e$. At the start set $S(z)=z$, $T(z)=0$.
+During the interval $\partial_t S=f(t,S)$ and $\partial_t T=g(t,S)$.
+At the end the lifted map in normal and tangential coordinates is
+$(z,y)\mapsto(S(z),y+T(z))$. Denote its factors by
+\[
+ H(z,y)=(z,y+T(z)),\qquad P(z,y)=(S(z),y),\qquad F=P\circ H .
+\]
+They descend to the torus since $S(z)-z$ and $T(z)$ are periodic.
+$S$ is increasing and the relative Jacobian is $S'$, in
+$[\lambda^2,\lambda^{-2}]$ since relative Jacobians are quotients of
+the original Jacobians. Differentiation in $z$ followed by the
+one-dimensional change of variables $w=S_t(z)$ gives
+\[
+ \langle |T'|\rangle\le\int\langle|g_z|\rangle\dd t,\qquad
+ \langle |S'-1|\rangle\le\int\langle|f_z|\rangle\dd t .          \tag{2}
+\]
+Define $q=((S^{-1})'-1)_+$ in the output normal coordinate and
+$\delta=\langle q\rangle=\langle(1-S')_+\rangle$.
+Then $0\le\delta\le1$ and $\Delta=\sum_i\delta_i\le A$.
+A spatially constant stage can be treated as a translation.
+
+\paragraph{Distance to the blue boundary.}
+Write $r_D(x)$ for the torus distance from a blue point to the
+boundary of its current blue region $D$. Integrate $-\log r_D$
+against the transported measure of the original blue labels.
+This measure has density at most $\lambda^{-1}$ at all true stage
+endpoints and along the interpolating shear
+$(z,y)\mapsto(z,y+sT(z))$, $0\le s\le1$, since that shear preserves area.
+The one-shear distance estimate proved in the accompanying
+\href{shear-directions.pdf}{shear calculation} bounds the integral
+over $D$ of the absolute material logarithmic rate by
+$C\langle|T'|\rangle$. It applies to any smooth blue region at
+the start of the interpolation. Weighting by the bounded density
+and integrating in $s$ bounds the change over $H$ by
+$C\lambda^{-1}\langle|T'|\rangle$.
+
+For $P$ use an output observer $x$ and a nearest output boundary
+point $y$, joined by a shortest lifted segment. Apply $P^{-1}$ to
+the two endpoints. Their tangential separation is unchanged.
+The absolute normal separation is at most the normal separation
+of the output endpoints times $1+Mq(x\cdot n)$, where $M$ is the
+uncentered interval maximal operator on the periodic line.
+This follows by integrating $(S^{-1})'\le1+q$ on the projected
+segment, with zero normal separation allowed. Taking torus distance
+can only shorten the lifted displacement. Therefore
+\[
+  r_{H(D)}(P^{-1}x)\le(1+Mq(x\cdot n))\, r_{F(D)}(x).
+\]
+The increase in the weighted potential is bounded by
+$\lambda^{-1}\langle\log(1+Mq)\rangle$, using the actual
+density after $F$.
+
+\paragraph{Summation and spatial concentration.}
+The weak $L^1$ maximal inequality on a period, also for intervals
+longer than the period by periodicity, gives
+$|\{Mq>t\}|/l\le\min(1,C\delta/t)$.
+Indeed for shorter intervals the ordinary interval covering lemma
+on three adjacent periods applies; for longer ones their averages
+are at most $2\delta$. Integrating this bound against $1/(1+t)$
+on $(0,\infty)$ gives
+$\langle\log(1+Mq)\rangle\le C\delta\log(e/\delta)$.
+The initial weighted potential is an absolute finite constant.
+Every terminal blue point has boundary distance at most $\epsilon$
+since every $\epsilon$-disk has positive white area. The transported
+blue measure still has mass $1/2$. Telescoping, applying (2),
+and then concavity to $\sum_i\delta_i\log(e/\delta_i)$ proves (1).
+If $K\le C_0N$ and $A/N$ tends to zero, then
+$(\Delta/N)\log(eK/\Delta)$ tends to zero uniformly,
+contradicting (1). Equivalently, for $\Delta>0$,
+$K\ge(\Delta/e)\exp((N/C_\lambda-1-A)/\Delta)$.
+In particular any bounded-action sequence in this class mixing to
+vanishing scales would need at least a power of $1/\epsilon$ stages:
+for bounded $A\le A_0$ and large $N$ the right side is minimized
+over $0<\Delta\le A_0$ at $A_0$. If $\Delta=0$, all $S$ are translations.
+
+A sharper bound retains the spatial distribution of the endpoint
+compression. For $\delta>0$ the estimate
+\[
+  \langle\log(1+Mq)\rangle
+   \le C\left\langle q\big(1+\log^+(q/\delta)\big)\right\rangle       \tag{3}
+\]
+follows by bounding $\log(1+Mq)\le Mq$. Integrate its tail above
+$2\delta$, first discarding $q\le t/2$ at each threshold $t$ and
+using the weak bound on the rest. Fubini gives (3); the part below
+$2\delta$ costs at most $2\delta$. Thus for any number of switches
+the full lower bound also follows whenever the sum of the right
+sides of (3) is at most a fixed multiple of $A$. For example this
+holds if each nonzero $q$ has maximum at most a fixed multiple of
+its own mean, with arbitrarily concentrated intermediate divergence.
+
+\paragraph{A single stage can incur the logarithmic loss.}
+In the normal coordinate of the initial band take a smooth periodic
+$S$ fixing zero. Set $S'=1-a\phi(z/w)$ on $(0,w)$, with
+$0\le\phi\le1$ a fixed nonzero bump in $(0,1)$, and compensate by
+an equal integrated positive bump in the white half, setting $S'=1$
+elsewhere. Fix $0<a<1$ small in terms of $\lambda<1$. Then
+$\delta=aw\int\phi$, and linear interpolation from the identity to $S$
+has action exactly $2\delta$ by changing variables in the velocity
+gradient. Its Jacobians obey the required bounds. On $2w<z<1/8$ the
+initial blue distance is $z$, and the final distance is at most
+$z-\delta$. Its log decrease integrates to at least
+$\delta\log(1/(16w))$. All other blue distances can only decrease
+since $S'\le1$ on the band. Thus a bound linear in the stage cost
+for this particular potential fails even for the prescribed initial
+color. The example alone leaves the full history estimate open.
+
+The argument leaves open general two-coordinate velocities and
+histories with many switches and spatially concentrated net normal
+compression. Bounded Jacobians at every time control each $S'$
+but do not in this proof control the sum in (3).
+\end{document}
