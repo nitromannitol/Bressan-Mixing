@@ -18,3 +18,7 @@
 
 **Proof.**
 Proved from first principles in `Phase 63 Theorems 1.1–1.3`. $\square$
+
+
+---
+
