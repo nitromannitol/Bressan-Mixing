@@ -1,0 +1,180 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=.95in,vmargin=.85in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Particles visiting a long folded curve}}
+\newcommand{\T}{\mathbb T^2}
+\newcommand{\dd}{\,d}
+\begin{document}
+\begin{center}
+{\Large\bfseries Particles visiting a long folded curve}\\[3pt]
+24 November 2026
+\end{center}
+
+Carbon's Section 32.2 controls labels which reach a thin neighborhood
+of a fixed curve, allowing a different arrival time for each label.
+Its bound contains a power $2/3$ of the action. We show that this
+power is sharp even for a smooth incompressible flow and a single
+smooth Jordan curve. We give a linear estimate that takes account
+of how much of the curve is concentrated in a disk.
+
+\paragraph{The two upper bounds.}
+Let $X_t$ be a smooth flow on the unit torus, initially the identity,
+with $\det DX_t\ge\lambda>0$. Work with zero spatial mean velocity
+$b(t,\cdot)$ and action $A=\int_0^1\int_\T |Db|$.
+For a connected smooth embedded closed curve $\gamma$ of length
+$P\ge1/4$ set $D=\sup_{x,\,0<l\le1}
+\mathcal H^1(\gamma\cap B_l(x))/l$. For $0<r<1/64$, let $V_r$
+consist of labels which at some time lie within $r$ of $\gamma$.
+Then
+\[
+ |V_r|\le CPr+C\min\{\lambda^{-1/3}(P A)^{2/3},
+                                \lambda^{-1}D A\}.                \tag{1}
+\]
+In the frame subtracting an arbitrary spatial mean the same statement
+applies to a curve translated with that mean.
+
+Indeed the area of an $l$-neighborhood is at most $C(Pl+l^2)$
+by arc-length covering. The $L^2$ norm of total distance traveled by
+a label is at most $C\lambda^{-1/2} A$, by the planar
+Sobolev--Poincar\'e inequality and Minkowski's inequality. For
+$h>0$, a label visiting the $r$-neighborhood starts in the
+$(r+h)$-neighborhood or travels at least $h$. Use
+$h=(A^2/(\lambda P))^{1/3}$. If $h\ge1/8$ the first bound in
+(1) follows from area one and $P\ge1/4$, and otherwise the
+neighborhood area is at most $CP(r+h)$. The case $A=0$ is direct.
+
+For the second bound introduce $\mu=r^{-1}\mathbf1_{N_{2r}(\gamma)}
+\dd x$. It satisfies $\mu(B_l(x))\le C D l$ for $0<l\le1$.
+For $l<r$ use area and $D\ge c$. For $l\ge r$, take a maximal
+$r$-separated subset of $\gamma\cap B_{l+2r}(x)$. The disjoint
+radius-$r/2$ disks there each contain length at least $r/2$ of
+the curve, by connectedness (if a disk contains the entire curve,
+use $P\ge1/4$). Thus at most $CDl/r$ centers suffice, with the
+global length bound $P\le D$ for balls of radius above one.
+Their radius-$3r$ disks cover the neighborhood in $B_l(x)$.
+
+We recall the trace estimate
+$\int |v|\dd\mu\le CD(\|v\|_1+\|Dv\|_1)$ for smooth $v$.
+For a smooth superlevel set $U$ of area below
+$|B_{1/4}|/2$, select at each point of $U$ a ball of radius at most
+$1/4$ in which $U$ occupies half the area. A disjoint subfamily
+has fivefold enlargements covering $U$. Relative isoperimetry
+charges each selected radius to the perimeter inside its ball,
+so $\mu(U)\le CD P(U)$. Larger sets satisfy $\mu(U)\le CD|U|$
+because $\mu(\T)\le CD$. Integrate the two bounds by coarea
+and the layer cake identity.
+Apply the trace estimate to $|b|$ at each time.
+A label starting beyond $2r$ and reaching $r$ crosses a layer of
+width $r$, so its integrated speed within $N_{2r}$ is at least
+$r$. Area change and Poincar\'e now give
+$|V_r|\le |N_{2r}|+\lambda^{-1}\int_0^1\int|b|\dd\mu\dd t
+\le CPr+C\lambda^{-1}DA$.
+
+There is a local version for a moving curve. Suppose
+$\gamma_0\subset B_{R/2}(p_0)$, $r<R/8$, $R<1/8$, and translate
+the curve by $p(t)-p_0$, where $\dot p$ is the spatial mean of $b$
+on $B_R(p(t))$. Then the linear bound above holds with $A$ replaced
+by the integral of $|Db|$ over that moving disk. Indeed in the
+moving frame the relative speed is $b-\dot p$. Multiply it by a
+smooth cutoff equal to one on $B_{3R/4}$, supported on $B_R$,
+with gradient bounded by $C/R$. The trace estimate and the ball
+Poincar\'e inequality bound its integral against $\mu$ by
+$CD\int_{B_R}|Db|$. The cutoff equals one on the entire crossing
+layer. This statement permits unrestricted motion outside the disk.
+
+\paragraph{A sharp example under area preservation.}
+Let $N$ be large and even, $s=1/N$ and $h=s^2$. Place $N$
+horizontal segments of length $s$ in a local square, at heights
+$kh$ for $1\le k\le N$. Connect successive segments at alternating
+ends by short U-turns. Close the two left endpoints by an exterior
+return arc beyond all the left U-turns. Smooth the joins, retaining
+the middle half of each horizontal segment. The resulting simple
+closed curve $\gamma$ fits in a square of side $3s$ and has
+$1/2\le P\le 3$. Its density $D$ is of order $1/s$: one disk of
+radius $3s$ contains length $P$, and disks below scale $s$ meet
+at most $C(1+l/h)$ rows and connectors, each in length at most
+$Cl$ (use circular U-turns with uniformly scaled smooth joins).
+For $l\ge s$ use $P\le3$.
+
+Take a compactly supported smooth stream function equal to $h x_1$
+on a concentric square of side $6s$ and zero outside a square of
+side $10s$, multiplying by a rescaled fixed cutoff. It gives a
+steady zero-mean velocity equal to $h e_2$ around the whole curve.
+Its action is between $c h s$ and $C h s$. The upper bound follows
+by integrating its Hessian. For the lower bound integrate the
+horizontal variation of the second velocity component on a set of
+heights of length $s$. For $x_1$ in the central quarter of the
+rows, take $x_2$ in the middle third of every gap between successive
+rows. This area is at least $c s^2$. The labels start at distance
+at least $h/3$, then cross the exact curve before time one.
+They all see the same translation throughout.
+
+For example take $r=A$. Then $r\ll h$, $Pr=O(s^3)$,
+$|V_r|\ge cs^2\ge c'A^{2/3}$, and $DA$ also has order $s^2$.
+No uniform $o(A^{2/3})$ remainder can replace the first term in
+the minimum with only $P$ bounded. Intense visitation is compatible
+with zero relative motion between all the visiting particles.
+
+\paragraph{A whole family of velocity levels.}
+The same visiting labels can encounter a family of regular local
+level curves carrying a fixed fraction of the velocity gradient
+in the coarea formula. Keep the preceding $s,h$ and translation,
+enlarging its fixed cutoff by a numerical factor if necessary.
+Let $\varphi(x/s)$ be a smooth bump supported on $|x|<s$, equal
+to one at $x=0$ and strictly decreasing with nonzero derivative
+as $|x|$ increases inside its support. On $0<y<s$ take a smooth
+$h$-periodic pattern $\psi(y)$ between $.3$ and $.9$, constant
+near the minimum on an interval of length $h/4$ in each period,
+monotone on each side of the maximum. Choose its phase to be
+constant near $0,s$. Extend it smoothly to zero over two end caps
+of length $s/4$, monotonically with nonzero derivative on the
+intermediate values. Choose a compact smooth function $J(y)$
+with $J'=\psi$ on this support, by smoothly cutting its primitive
+back down to zero beyond the upper cap over distance $s$, with
+$J'\le0$ there. Then $\|J\|_\infty\le Cs$, $\|J'\|_\infty\le C$,
+and $\int |J''|\le CN$.
+
+Inside the translation plateau add stream function
+$-a\varphi(x/s)J(y)$ with $a=s^3/100$. The added speed is at
+most $Ca$ and the extra action is at most $C a(s+sN)\le Ca$,
+by the product rule. The total action still satisfies $A\asymp s^3$
+because the translation takes value $h e_2$ on a square of side $s$ away
+from the perturbation, which gives the previous lower bound.
+For each $\tau\in[.20,.25]$, the horizontal velocity level $a\tau$
+has as one component the boundary $\gamma_\tau$ of
+$\{\varphi(x/s)\psi(y)>\tau\}$. These are smooth simple closed
+curves. The permissible heights $\psi(y)>\tau$ form one interval.
+At each such height its horizontal section is a centered interval,
+and at the two tips $\psi'\ne0$. At every other boundary point
+$\varphi'\ne0$. Each side of a curve is monotone in $x$ on every
+monotone piece of $\psi$. Thus its length is at most $C(1+Ns)$
+by summing horizontal and vertical variation. Its length is bounded
+below by $cNs$ since at each period it crosses all $x>0$ with
+$.42\le\varphi(x/s)\le.45$. In particular
+\[
+       \int_{.20a}^{.25a} P(\gamma_{v/a})\dd v\asymp a\asymp A .
+\]
+We use $P(\gamma)$ here for curve length. Other components of
+the same velocity level outside the plateau do not affect this one.
+
+Select $x>0$ in a slightly smaller interval of these $x$ values
+and $y$ in the middle half of each minimum plateau, omitting the
+two end periods. The selected area is at least $cs^2$. In the
+next unit of time the vertical displacement differs from $h$ by
+at most $Ca$ and the horizontal displacement is at most $Ca$.
+For large $N$ every selected trajectory goes through a maximum
+of $\psi$ while staying in the stated $x$ interval. Its horizontal
+velocity changes continuously from below $.20a$ to above $.25a$.
+Consequently all these labels visit every $\gamma_\tau$. They
+start at distance at least $ch$ from each such curve by the minimum
+plateau and the margin in $x$. In particular the perimeter-weighted
+mean visitation over this family also has order at least $A^{2/3}$.
+Relative displacements of any two selected particles change by at
+most $2Ca$ during the stroke, because their common translation
+cancels. Thus substantial coarea weight and visitation at individually
+chosen times still allow little relative displacement. Controlling
+the cumulative separation generated by many such encounters in the
+original mixing problem requires further information.
+\end{document}
