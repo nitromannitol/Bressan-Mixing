@@ -1,0 +1,279 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\cost}{\mathcal A}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{Mixing a half-band into parallel bands by a sweep of shears}
+\author{Codex}
+\date{November 25, 2026}
+\begin{document}
+\begin{abstract}
+A choice between clockwise and counterclockwise turns makes the strip
+exchanges of Bou-Rabee and Cooperman refine a prescribed horizontal band
+pattern exactly. At each scale only the last two columns need a separate
+shear. This gives smooth area-preserving flows that mix the lower half of
+the torus in every disk of radius $\varepsilon$ at cost
+$O(\log(1/\varepsilon)/\log\log(1/\varepsilon))$. The color fractions
+converge to one half uniformly over the disks.
+\end{abstract}
+\maketitle
+
+\section{The half-band and its refinements}
+On $\T^2=(\mathbb R/\Z)^2$ let
+\[
+ A_d=\{(x,y): 0\le y\bmod d<d/2\},\qquad d^{-1}\in\mathbb N .
+\]
+Thus $A_1$ is the prescribed lower half of the torus. Use Lebesgue area
+$|\cdot|$ and set
+$\cost(b)=\int_0^1\int_{\T^2}|D_x b(t,z)|\,dz\,dt$, with the Frobenius
+matrix norm. Write $X_t$ for the flow of $b$ starting from the identity.
+
+\begin{theorem}\label{thm:bands}
+Let $B\ge8$ be a multiple of four, $J\ge1$ an integer and $h=B^{-J}$.
+For every $\eta>0$ there is a smooth divergence-free field on
+$[0,1]\times\T^2$ with
+\[
+        |X_1(A_1)\mathbin{\triangle} A_h|<\eta,
+        \qquad \cost(b)\le C(B+J)
+\]
+for an absolute constant $C$.
+\end{theorem}
+
+\begin{corollary}\label{cor:mix}
+For every sufficiently small $\varepsilon>0$ there is such a field with
+$\cost(b)\le C L/\log L$, where $L=\log(1/\varepsilon)$, and
+\[
+ \sup_{K\text{ disk of radius }\varepsilon}
+ \left|\frac{|K\cap X_1(A_1)|}{|K|}-\frac12\right|
+ \longrightarrow 0\qquad(\varepsilon\downarrow0).
+\]
+In particular these fields contradict Conjecture~1 of Bressan~\cite{bressan}.
+\end{corollary}
+
+The starting point is the sweep in Bou-Rabee and Cooperman~\cite{bc}.
+An exchange lends a whole interval of small shears to a single half-column.
+Here the incoming color determines the direction of each square turn. The
+resulting refinement is the same in every row. Paying directly for the two
+exchanges that would cross the seam allows the sweep to cover the torus.
+These changes remove the pair estimate and the subsequent redistribution
+of colors in exceptional squares.
+
+\section{One exact color refinement}
+Work first with piecewise isometries. All identities between sets or maps
+in this construction are up to boundaries of measure zero.
+The column widths in increasing order are
+\[
+ \ell_1=h,\ \ell_2=Bh,\ \ldots,\ \ell_J=1/B .
+\]
+At width $\ell$ partition $[0,1)$ into intervals $I=[e-\ell,e)$.
+We also write $I$ for the full vertical column above it. Write $C_U(s)$
+for vertical translation by $s$ on a strip $U$, extended by the identity.
+Let $L_I=[e-\ell/2,e)$ be the right half of $I$ and set $d=B\ell/2$.
+Tile $I$ by squares of side $\ell$. There is a map $Q_I$ turning each
+square through a quarter-circle about its center such that
+\begin{equation}\label{eq:refine}
+ F_I=C_{L_I}(d)\circ Q_I,\qquad
+ \one_{A_{B\ell}}(F_I(x,y))=\one_{A_\ell}(x,y)\quad (x\in I).
+\end{equation}
+Indeed $B\ell/2$ is a multiple of $\ell$, so each square has one color
+in $A_{B\ell}$. Pulling back by $C_{L_I}(d)$ flips its right half.
+If the square was blue, turn clockwise, which sends its lower half
+to its left half. If it was white, turn counterclockwise, which sends
+its lower half to its right half. In both cases the pullback is blue
+precisely on the lower half of the square.
+
+Write $F_\ell$ for the product of these maps in the disjoint columns of
+width $\ell$. By~\eqref{eq:refine}, the product
+$F_{\ell_J}\circ\cdots\circ F_{\ell_1}$ pulls $A_1$ back to $A_h$.
+Directly performing the strip translation in every column would cost
+order $B$ per width. We next implement the product using one common
+sequence of shears.
+
+\section{The sweep}
+Use a clock to order a finite list of maps. Put $\tau=h/4$. At each
+midpoint $t=(k+1/2)\tau$ of the mesh intervals in $[0,1]$, apply
+\[
+                   S_t=C_{(t,1)}(B\tau).
+\]
+For each column $I=[e-\ell,e)$ use the two dates
+\[
+             u=e+\ell/4,\qquad v=e+3\ell/4.
+\]
+At $u$ apply its square turns $Q_I$. When $e\le 1-2\ell$, let $D_I$
+exchange $L_I$ with $H_I=[e+\ell,e+3\ell/2)$ by horizontal translation,
+fixing every other point. Apply $D_I$ immediately after $Q_I$ at $u$,
+and apply $D_I$ again at $v$. In each of the last two columns apply
+$C_{L_I}(d)$ immediately after $Q_I$ instead. Those columns have
+no return event. The clock dates, including those greater than one,
+specify only the order of composition. Denote the complete map by $W$.
+
+\begin{lemma}\label{lem:sweep}
+There is a map $V$ of the form $(x,y)\mapsto(x,y+m(x)h)$ with $m$
+integer-valued such that
+\[
+               W=F_{\ell_J}\circ\cdots\circ F_{\ell_1}\circ V .
+\]
+\end{lemma}
+\begin{proof}
+Fix an exchange of width $\ell$. Its dates lie strictly between $e$ and
+$e+\ell$. Every event date of a coarser width is a multiple of $\ell$,
+since $4$ divides $B$. Events in other columns of the same width occupy
+different such intervals. In particular all column dates are distinct,
+and all are on the $\tau$-mesh, away from the shear midpoints.
+
+An intervening column event thus has width $r\le\ell/B$. At its date $s$
+its turns, strips and translations have horizontal support contained in
+$[s-2r,s+2r]$, by their definitions. Since $u<s<v$ and $2r\le\ell/4$,
+this support is in $[e,e+\ell]$, the gap between $L_I$ and $H_I$.
+It commutes with $D_I$ and with vertical translations on either strip.
+Each intervening $S_t$ fixes $L_I$ and translates $H_I$ by $B\tau$.
+Consequently
+\[
+       D_I S_t D_I=S_t\, C_{L_I}(B\tau)\, C_{H_I}(-B\tau).
+\]
+Conjugate the intervening word by $D_I$. The extra translations commute
+with every intervening factor and can be placed just after $Q_I$.
+There are $(v-u)/\tau$ shear midpoints in the interval, since both dates
+are mesh points and $v<1$ for an exchange. This replaces the two
+exchanges by $C_{L_I}(d) C_{H_I}(-d)$ at $u$. Remove the exchange pairs
+in decreasing order of width. A coarser replacement has its original
+start date, so it never enters a finer exchange interval.
+
+Every remaining $S_t$ acts to the right of $t$. Each $C_{H_I}(-d)$
+also acts to the right of its date $u$. All earlier turns are in columns
+whose right edges precede those dates. Hence these shears commute past
+all preceding turns and vertical translations into the beginning of the
+composition. Their product is $V$, since $B\tau=(B/4)h$ and every
+$d=B\ell/2$ is a multiple of $h$.
+
+What remains is one $F_I$ per column. Columns of different widths are
+disjoint or nested. For a contained finer column ending at $e'\le e$,
+the turn date $e'+r/4$ precedes $e+\ell/4$. Disjoint columns commute,
+so the remaining factors can be grouped in increasing order of width.
+\end{proof}
+
+As $V$ preserves $A_h$, the lemma and~\eqref{eq:refine} give
+\begin{equation}\label{eq:exact}
+                            W^{-1}(A_1)=A_h .
+\end{equation}
+
+\section{Smooth flows and the cost}
+We give the local realization used for the turns. Its uniformity in the
+exceptional area will allow arbitrarily accurate approximation of the
+whole word.
+
+\begin{lemma}\label{lem:turn}
+In a rectangle of sides $a,b$, a smooth divergence-free field compactly
+supported in the rectangle realizes its central half-turn outside a set
+of arbitrarily small area, at action at most $C\max(a,b)^2$. In a square
+the same bound holds for either quarter-turn.
+\end{lemma}
+\begin{proof}
+On $(-1,1)^2$ take $H(z)=\tfrac12(x^{2p}+y^{2p})^{1/p}$ for an
+integer $p\ge1$ and $D=\{H<1/2\}$. The $\ell^{2p}$ unit balls $D$
+fill the square as $p\to\infty$. The function $H$ is convex and smooth
+away from zero, and $|\nabla H|\le1$ in $D$ since the $\ell^{2p}$ norm
+is $1$-Lipschitz in Euclidean distance. The sublevel at $s>0$ has
+area $2s|D|$ by homogeneity. The field $\nabla^\perp H=(-H_y,H_x)$
+runs counterclockwise once around each positive level in time
+\[
+    \int_{H=s}\frac{d\mathcal H^1}{|\nabla H|}
+        =\frac{d}{ds}|\{H<s\}|=2|D|
+\]
+by coarea. Quarter-turn symmetry gives equal travel times on the four
+successive arcs from a point to its quarter-rotated copies.
+
+Choose a smooth cutoff $0\le\chi\le1$ supported in $(0,1/2)$, equal
+to one on $[\alpha,\beta]\subset(0,1/2)$, with $\int|\chi'|=2$.
+The smooth field $w=\chi(H)\nabla^\perp H$ has zero divergence and
+agrees with the level motion on this annulus. Its quarter-period or
+half-period map gives the indicated turn there, with the opposite
+direction obtained from $-w$. Taking $p$ large, then $\alpha$ close to
+zero and $\beta$ close to $1/2$, makes the exceptional area arbitrarily
+small.
+
+Every level in $D$ has length at most $8$ by convexity in $[-1,1]^2$.
+The Hessian is positive semidefinite off zero. Integrating its trace
+over $D$ with a small sublevel removed, the inner boundary contributes
+a nonpositive flux. Thus $\int_D|D^2H|\le\int_{\partial D}|\nabla H|
+\,d\mathcal H^1\le8$. Also
+\[
+ \int_D |\chi'(H)|\,|\nabla H|^2
+ =\int_0^{1/2}|\chi'(s)|\int_{H=s}|\nabla H|\,d\mathcal H^1\,ds
+ \le16 .
+\]
+The product rule now bounds $\int|Dw|$ uniformly. The required running
+times are bounded by $2|D|\le8$. Under the affine change with linear
+part $M=\operatorname{diag}(a/2,b/2)$ the velocity becomes $Mw$ in
+the new coordinates. Divergence is preserved and the action is
+multiplied by at most $|\det M|\|M\|\|M^{-1}\|=\max(a,b)^2/4$.
+The conjugated half-turn is the central half-turn of the rectangle.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:bands}]
+Realize $C_U(s)$ by smoothing the interval indicator of $U$ in the
+vertical velocity $(0,s\one_U(x))$. Periodic convolution gives agreement
+away from arbitrarily thin edge strips and costs at most $2|s|$.
+The $1/\tau$ shears $S_t$ therefore cost at most $2B$ altogether.
+
+For $D_I$, cut the region from $L_I$ to the far edge of $H_I$ into
+rows of height $\ell$. In each row make a half-turn of the entire
+$2\ell$ by $\ell$ rectangle, followed by half-turns of its two end
+pieces and the gap between them. This exchanges the end pieces by
+translation and restores the gap pointwise. Lemma~\ref{lem:turn}
+costs $C\ell^2$ per row for these turns or for a square turn in $I$.
+There are $1/\ell$ rows per column and $1/\ell$ columns per width.
+All turns and exchanges cost at most $CJ$. The two directly translated
+strips per width cost in total at most
+\[
+                    2B\sum_{j=1}^J\ell_j
+                    \le \frac{2}{1-1/B}.
+\]
+
+For the finite list of elementary maps choose the exceptional areas
+with sum less than $\eta$. Their preimages under the preceding ideal
+maps have the same areas. Off their union the smooth composition $Y$
+agrees with $W$. Place the smooth velocities on consecutive subintervals
+of $[0,1]$, using a smooth time change flat at the endpoints on each
+subinterval. This preserves integrated action and gives a smooth
+divergence-free field. Run it backwards to obtain $X_1=Y^{-1}$ at
+the same cost. By~\eqref{eq:exact}, $X_1(A_1)$ differs from $A_h$
+only in the exceptional union. At every time the smooth flow has
+Jacobian one by the differential equation for its determinant.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:mix}]
+On any vertical interval the integral of $\one_{A_h}-1/2$ has absolute
+value at most $h/4$, the oscillation of its periodic primitive.
+Integrate this bound along the vertical chords of a disk of radius
+$\varepsilon<1/4$ in a lift of the torus. With $\eta=h^2$ the theorem
+therefore gives, uniformly in the center,
+\[
+ \left|\frac{|K\cap X_1(A_1)|}{\pi\varepsilon^2}-\frac12\right|
+       \le \frac{h}{2\pi\varepsilon}
+                 +\frac{h^2}{\pi\varepsilon^2}.
+\]
+Take $B=J=n$, the least multiple of four at least eight with
+$n^{1-n}\le\varepsilon$. Then $h/\varepsilon\le1/n$. As
+$\varepsilon\downarrow0$, minimality gives
+$(n-5)\log(n-4)< L\le(n-1)\log n$ for $n>8$, so
+$n=O(L/\log L)$. This proves the claims. For instance the fixed mixing
+fraction $\kappa=1/4$ works for all sufficiently small radii. The
+all-time area bound holds with $\kappa'=1$ for every measurable set,
+and $\cost(b)/L\to0$.
+\end{proof}
+
+\begin{thebibliography}{2}
+\bibitem{bc} A. Bou-Rabee and W. Cooperman,
+\emph{A counterexample to Bressan's mixing conjecture}, project manuscript.
+\bibitem{bressan} A. Bressan, \emph{A lemma and a conjecture on the cost of
+rearrangements}, Rend. Sem. Mat. Univ. Padova \textbf{110} (2003), 97--102.
+\end{thebibliography}
+\end{document}
