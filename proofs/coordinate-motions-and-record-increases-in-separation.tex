@@ -1,0 +1,173 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=.94in,vmargin=.8in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Coordinate motions and record increases in separation}}
+\setlength{\emergencystretch}{1.4em}
+\newcommand{\T}{\mathbb T^2}
+\newcommand{\dd}{\,d}
+\newcommand{\TV}{\operatorname{TV}}
+\begin{document}
+\begin{center}
+{\Large\bfseries Coordinate motions and record increases in separation}\\[3pt]
+25 November 2026
+\end{center}
+
+We audit Neon's checkpoint 37, Proposition AG.2. Under the original
+bounded-compression assumptions, general smooth flows can be tested
+using finite sequences of straight coordinate motions. Each motion
+has an exact action determined by its displacement. We prove the
+conjectured logarithmic bound when a fixed positive mass of the
+opposite-color pairs supplied by the mixer sets at most
+$O(\log(1/\epsilon))$ distance records at the ends of the motions.
+The total number of motions elsewhere can be arbitrarily large.
+
+\paragraph{Straight coordinate motions.}
+A horizontal endpoint has a lift $T(x,y)=(x+u(x,y),y)$ with $u$ smooth
+and periodic and $1+u_x>0$. Its straight interpolation $T_s$, $0\le s\le1$,
+uses displacement $su$. Its Eulerian velocity is $(u\circ T_s^{-1},0)$,
+and the chain rule gives
+\[
+ \nabla (u\circ T_s^{-1})(T_s z)=\frac{\nabla u(z)}{1+s u_x(z)}.
+\]
+The integrated Frobenius gradient cost is exactly
+$a(T)=\int_\T|\nabla u|$. The inverse endpoint has the same $a(T)$
+because its displacement is $-u\circ T^{-1}$. Vertical strokes have
+the identical formulas with coordinates interchanged. If $P$ denotes
+the preceding endpoint, the Jacobian of $T_s P$ at each label is the
+linear interpolation of those of $P$ and $TP$. Thus two-sided bounds
+at every prefix hold throughout the word. A smooth increasing clock
+flat at each join gives a smooth velocity with the same action.
+
+For a given smooth velocity $b$ take mesh width $h=1/K$ and at
+$t_i=ih$ use two straight coordinate strokes with displacements
+$h b_1(t_i,\cdot)$ and $h b_2(t_i,\cdot)$, in that order and in
+current spatial coordinates. Their determinants are positive for
+$h$ sufficiently small. One double step has expansion
+$\mathrm{id}+h b(t_i,\cdot)+O_{C^1_x}(h^2)$, also the expansion
+of the original one-step flow. Smoothness bounds the step derivatives
+by $1+Ch$ and their spatial Lipschitz seminorm by $Ch$.
+The chain rule and discrete Gronwall therefore give $O(h)$ uniform
+error for positions and their spatial first derivatives at the mesh
+times, and the same order between times by closeness to the start of
+each step. This is convergence in $C^0_t C^1_x$.
+Full space-time $C^1$ convergence claimed in AG.2 fails in general:
+on an interval of diagonal translation, a coordinate velocity
+always lacks one of the two nonzero time-derivative components.
+Such an interval and its undoing can be inserted into a genuine mixer.
+
+The sum of the stroke actions tends to
+$\int_0^1\!\int_\T(|\nabla b_1|+|\nabla b_2|)\le\sqrt2\int|Db|$.
+Jacobian bounds can be weakened by any fixed factor $1+\eta$.
+For fixed $\epsilon$, the symmetric difference of the two terminal
+blue sets tends to zero in area. Indeed the inverse maps converge
+uniformly and disagreement requires the original inverse position to
+approach the two initial interface circles. Bounded compression
+bounds the area of this neighborhood's image. All $\epsilon$-disk
+fractions therefore change by at most the same area error divided
+by $\pi\epsilon^2$. This proves equivalence of the full conjecture
+(with constants allowed to depend on its two parameters) to the
+straight coordinate word inequality. The number of strokes for this
+approximation has no established bound in terms of resolution and
+action alone.
+
+\paragraph{One stroke on an arbitrary incoming pair measure.}
+Let $\mu$ have mass at most one and both marginals bounded by $B$
+times area. Let $d$ be the torus distance. For a coordinate stroke
+$T$ define $G=\log^+(d(Tx,Ty)/d(x,y))$, zero on the diagonal.
+For every $s>0$,
+\[
+                 \mu\{G>s\}\le \frac{C B a(T)}{e^s-1}.           \tag{1}
+\]
+Indeed $d(Tx,Ty)\le d(x,y)+|u(x)-u(y)|$ and the ball maximal
+function $M$ satisfies
+$|u(x)-u(y)|\le C d(x,y)(M|\nabla u|(x)+M|\nabla u|(y))$.
+To see this, telescope the averages on successively halved balls at
+each endpoint, using the $L^1$ Poincar\'e inequality. Compare the
+two outer averages in a common ball of radius $3d(x,y)$; the torus
+doubling and Poincar\'e constants are absolute. The weak $(1,1)$
+maximal inequality and the marginal bound now give (1).
+In particular for $0<\tau\le1$,
+\[
+       \int_{\{G>\tau\}}G\dd\mu
+             \le C B a(T)\,[1+\log(1/\tau)].                     \tag{2}
+\]
+This follows by bounding $\tau\mu\{G>\tau\}$ and integrating (1)
+from $\tau$ to infinity. It tolerates arbitrary correlations between
+the two incoming particles.
+
+\paragraph{Action and number of genuine records.}
+Use the reverse word, with the uniform terminal area on the image of
+the initial strip $1/8<y<3/8$ as first marginal before thinning.
+Draw the second point uniformly in the first point's $\epsilon$-ball
+and retain white partners. The resulting pair measure $\nu$ has
+mass at least $\lambda\kappa/4$ and marginals bounded by area. Every
+retained pair starts at gap at most $\epsilon$ and finishes at gap
+at least $1/8$. At all intermediate endpoints the transported marginals
+are bounded by $B=\lambda^{-2}$ times area. Write
+$N=\log(1/(8\epsilon))>0$ and $A=\sum_i a(T_i)$.
+For a pair let $d_i$ denote its distance after reverse stroke $i$.
+Let $H_i$ be the increment of the running maximum of $\log d_k$ over
+$0\le k\le i$ relative to the preceding maximum. Then
+$0\le H_i\le G_i=\log^+(d_i/d_{i-1})$ and $\sum_i H_i\ge N$.
+All records here are tested at stroke endpoints.
+
+For any submeasure $\sigma\le\nu$ of mass $m>0$, put
+$P=\sum_i\sigma\{H_i>0\}$, the integrated number of records.
+With $\Phi(v)=\log(1+v)+v\log(1+1/v)$ for $v>0$ and $\Phi(0)=0$,
+\[
+                  m N\le P\,\Phi(C B A/P).                       \tag{3}
+\]
+Indeed the tail of $H_i$ is bounded by both $p_i=\sigma\{H_i>0\}$
+and (1). Integrating their minimum, with the substitution
+$t=e^s-1$, gives $p_i\Phi(CB a(T_i)/p_i)$.
+Zero $p_i$ contributes zero. Concavity of $\Phi$ and Jensen's
+inequality prove (3). Its right side is increasing in $P$ since
+$\Phi(v)-v\Phi'(v)=\log(1+v)>0$.
+If $m$ is bounded below and these pairs have at most $C_0N$ records
+on average, (3) forces $A\ge c(B,m,C_0)N$ by strict increase of
+$\Phi$ and $\Phi(0)=0$. This proves a logarithmic action bound for
+every word with at most $C_0N$ strokes as well as the stated case
+with unrestricted stroke count.
+
+More precisely, except on $\nu$-mass at most
+\[
+       \frac{2 C B A}{N}\,[1+\log(1/\tau)],                      \tag{4}
+\]
+a pair accumulates at least $N/2$ record log growth on strokes for
+which the \emph{entire} positive log increment $G_i$ is at most
+$\tau$. Sum (2) over all strokes and apply Markov's inequality to
+the amount of record growth on the other strokes.
+Consequently on any sublogarithmic sequence, with
+$\tau=\exp(-\sqrt{N/A})$, all but vanishing mass of the deep
+opposite-color pairs have at least
+$\frac12 N\exp(\sqrt{N/A})$ distinct record-setting strokes.
+This conclusion holds for every straight word realizing that mixing
+with the stated action, hence also for sufficiently fine approximations
+to a hypothetical sublogarithmic smooth sequence.
+
+\paragraph{Coordinate intervals with arbitrary time profiles.}
+The record result also holds when each stroke is an entire interval
+of purely horizontal or purely vertical time-dependent velocity and
+records are sampled only at the ends of these intervals. In a
+horizontal interval write the local flow as $(f_t(x,y),y)$ and
+$J=\partial_x f_t$. Starting at the identity, $B^{-1}\le J\le B$
+for $B=\lambda^{-2}$ by the prefix Jacobian ratios. If $b=(v,0)$,
+\[
+ \partial_t J=(\partial_x v)\circ T_t\,J,\qquad
+ \partial_t\left(\frac{\partial_y f_t}{J}\right)
+                 =\frac{(\partial_y v)\circ T_t}{J}.
+\]
+Integration and change of variables give
+$\int|\partial_x f_1-1|\le\iint|\partial_x v|$ and
+$\int|\partial_y f_1|\le B^3\iint|\partial_y v|$.
+Thus the endpoint displacement variation, also for its inverse,
+is at most $C_\lambda$ times the action of the whole interval.
+The same applies vertically. This permits merging all consecutive
+motions in the same direction, regardless of internal oscillations.
+It also permits applying (3) just to the pairs of interest when other
+regions undergo many extra strokes. The record estimates do not
+bound the number of tiny record increases possible in general
+smooth mixing flows. The full logarithmic inequality remains open.
+\end{document}
