@@ -1,0 +1,180 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.94in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{1.4em}
+\newcommand{\dd}{\,d}
+\title{Where the return flow of a translating patch can travel}
+\author{Bressan mixing project, audit of Carbon Section 76.2}
+\date{25 November 2026}
+\begin{document}\maketitle
+Work in the embedded disk $B(c,\ell)$ of the unit torus,
+$0<\ell\le1/8$. Write $Q=c+[-\ell/2,\ell/2]^2$. Carbon's
+incompressible sector calculation applies when the velocity equals
+a single translation on the entire Eulerian disk $B(c,\ell-\delta)$.
+Its second assertion assumes a rigidly translating material core
+containing $Q$, and $D\Phi_t=I$ off a material set $\mathcal R$
+of area at most $2\pi\ell\delta$. These area hypotheses alone do
+not locate a return current in the outer annulus. We give examples
+and a bound on the actual alternatives.
+
+\paragraph{An incompressible example.}
+For $\Delta/\ell\downarrow0$ there are smooth compactly supported
+incompressible histories with all of the following properties:
+\begin{itemize}
+\item $Q$ moves rigidly by $\Delta e_1$; one fixed material set
+$\mathcal R$ of area at most $2\pi\ell\delta$ contains every label
+where $D\Phi_t\ne I$ at any time.
+\item $\delta\asymp\Delta^{3/2}/\sqrt\ell$, so
+$\Delta/\delta\to\infty$. The velocity is identically zero on the
+entire geometric annulus $B(c,\ell)\setminus B(c,\ell-\delta)$
+throughout the history.
+\item The action is at most $C\ell(\Delta+\sqrt{\ell\Delta})$.
+For fixed $\ell$ it tends to zero, whereas the asserted lower bound
+$c\ell^2\Delta/\delta$ tends to infinity.
+\end{itemize}
+For any fixed $0<\beta<1$ a second construction gives a sharper example
+with Jacobians in $[\beta,\beta^{-1}]$, action $O_\beta(\ell\Delta)$
+and $\delta\asymp_\beta\Delta^2/\ell$.
+
+\paragraph{Straight material interfaces away from their ends.}
+Take $c=0$ in a local chart. Construct a continuous, piecewise affine
+streamfunction $H$ equal to $-x_2$ on the square of half-side
+$.56\ell$ and zero outside the concentric square of half-side $.66\ell$.
+For example triangulate the four trapezoids between the squares
+using a diagonal in each and interpolate the indicated vertex
+values. The central square is one cell. The exterior is another
+cell with affine function zero. Denote the cells by $P_i$, their
+affine functions by $H_i$, and their constant velocities by
+$u_i=J\nabla H_i$, $J(a,b)=(-b,a)$. Their number and the bound on
+$|u_i|$ are absolute. Across a shared edge with unit normal $n$,
+$(u_i-u_j)\cdot n=0$ by continuity of $H$.
+
+For $0\le t\le\Delta$ consider the shifted polygons $P_i+t u_i$.
+Outside disks of radius $C_0\Delta$ about the original vertices
+these polygons still tile locally, with each initial edge on the
+line translated by its common normal speed. To verify this, within
+distance $C\Delta$ of an edge and away from its endpoints, only the
+two incident polygons can reach the point. Their two edge lines
+coincide and the two interiors are on opposite sides. The finite
+minimum angle gives this description after increasing $C_0$;
+nonincident disjoint edges are a fixed positive multiple of $\ell$
+apart. Away from the original edge neighborhoods the cell is unchanged.
+Work below with $0<w\le\Delta\ll\ell$. Exclude from the initial
+labels the $2w$ neighborhoods of all edges and the $2C_0\Delta$
+neighborhoods of all vertices, increasing $C_0$ to allow for
+$\max |u_i|$. The excluded area is
+\[
+                       |\mathcal R|\le C(\ell w+\Delta^2).
+                                                                    \tag{1}
+\]
+For every other $x\in P_i$ the whole radius-$w$ neighborhood of
+$x+t u_i$ lies in only the shifted cell $i$ at all times. Indeed
+the point has its initial distance from each edge line of its own
+shifted polygon, and remains clear of the vertex neighborhoods.
+For nonconvex exterior points the same local two-cell description
+applies. The fixed core $Q$ also satisfies these margins for all
+sufficiently small $\Delta/\ell$.
+
+\paragraph{A smooth Hamiltonian realization.}
+Let $P_w$ be convolution with a symmetric smooth unit kernel of
+radius $w$. Write $f_i=P_w\mathbf1_{P_i+t u_i}$, $H^w=P_w H$, and set
+\[
+           H_t=H^w+\sum_i f_i(H_i-H^w),\qquad v_t=J\nabla H_t .
+\]
+Affine functions for nonexterior cells are used only in their local
+chart on the support of $f_i$. Outside this chart the expression is
+zero. Where the shifted cells tile with the margin just proved,
+exactly one $f_i$ is one and the others are zero. Thus $H_t=H_i$
+in a neighborhood of each reference path $x+t u_i$. Uniqueness
+gives $\Phi_t(x)=x+t u_i$ and $D\Phi_t(x)=I$ there. In particular
+$u_i=e_1$ throughout the moving core. The support lies in
+$B(0,.97\ell)$ for small $\Delta/\ell$, since $\sqrt2(.66)<.94$.
+The endpoint and all intermediate maps preserve area.
+
+The total variation of $D H$ is at most $C\ell$ as gradients jump
+only across the finite edge family. Thus $\|D^2H^w\|_1\le C\ell$.
+For every cell $\|D f_i\|_1\le C\ell$ and
+$\|D^2 f_i\|_1\le C\ell/w$ by convolving its boundary measure.
+On the support of derivatives of $f_i$ one has
+$|H_i-H^w|\le C(t+w)$ by proximity to the original cell and the
+Lipschitz bounds. The first derivative of the difference is bounded
+by $C$. The product rule gives
+\[
+          \|Dv_t\|_1\le C\ell(1+t/w),\qquad
+          A\le C\ell(\Delta+\Delta^2/w).
+\]
+Set $w=\Delta^{3/2}/\sqrt\ell$ and $\delta=C_1w$, taking $C_1$
+sufficiently large in (1). A smooth monotone reparametrization
+flat at the endpoints puts the path on any desired time interval
+and preserves the action. This proves the incompressible claims.
+
+\paragraph{Allowing fixed bounded compression.}
+Instead take $w=\Delta^2/\ell$ and the velocity
+$\bar u=\sum_i f_i u_i$. It is bounded and
+$\|D\bar u\|_1\le C\ell$. Away from the vertex disks its divergence
+is zero: a single straight interface moving at its common normal
+speed has a purely tangential jump, also after mollification. Choose
+a smooth cutoff $\gamma$ zero within $L\Delta$ of the vertices,
+one beyond $2L\Delta$, with $|D\gamma|\le C/(L\Delta)$, where
+$L\ge 2C_0$ is fixed. Use $v_t=\gamma\bar u$. Its divergence is
+bounded by $C/(L\Delta)$, so choosing $L$ large as a function of
+$\beta$ gives the required Jacobian bounds by Liouville's formula.
+The extra gradient action costs at most $C L\Delta^2$ by the total
+cutoff area; the whole action is $O_\beta(\ell\Delta)$. Enlarge the
+vertex disks in the initial exceptional set to $(3L+C_0)\Delta$.
+Every other reference trajectory still sees exactly its constant
+velocity. Now (1) reads $|\mathcal R|\le C_\beta\Delta^2$.
+This gives the claimed $\delta=C_\beta'\Delta^2/\ell$.
+
+\paragraph{A return-flow estimate valid under the material hypotheses.}
+Suppose the full core condition holds with $0<\Delta\le\ell/4$,
+the velocity vanishes outside $B(c,\ell)$, and $D\Phi_T=I$
+off the initial set $\mathcal R$ (the endpoint suffices here).
+Let $\beta\le\det D\Phi_t\le\beta^{-1}$. Then for absolute $c_1,C>0$,
+\[
+ \int_0^T\int_{B(c,\ell-\delta)}(v_{t,1})_-\dd z\dd t+C\delta A
+ \ \ge\ \beta\big[c_1\ell^2\Delta-C\ell(\beta^{-1}-1)
+                                  |\mathcal R|\big].                 \tag{2}
+\]
+Indeed clamp $x_1-c_1^{\rm ctr}$ to $[-\ell/2,\ell/2]$ within
+the disk, writing $c_1^{\rm ctr}$ for the first center coordinate.
+Extend this bounded test function $g$ to the torus, agreeing with
+the clamp on the disk. The total endpoint change of $g$ against
+initial area is at most $C\ell(\beta^{-1}-1)|\mathcal R|$ in
+absolute value. This follows by change of variables, since
+$\int|\rho_T-1|=\int|1-\det D\Phi_T|$ for transported density
+$\rho_T$. Core labels in the square $|x_i-c_i|\le\ell/4$
+each increase $g$ by $\Delta$. Their total gain is $\ell^2\Delta/4$.
+Consequently the negative variation of $g$ along the remaining
+trajectories is at least this gain minus the endpoint error.
+It is bounded by $\beta^{-1}\int(v_{t,1})_-$ over the disk
+and time. In the outer annulus, radial integration from the
+zero boundary yields
+$\int_{B_\ell\setminus B_{\ell-\delta}}|v_t|
+ \le C\delta\int_{B_\ell\setminus B_{\ell-\delta}}|Dv_t|$
+for $\delta\le\ell/4$. This proves (2). A lower bound of order
+$\beta\ell^2\Delta/\delta$ follows if interior return is excluded
+and the volume error is small. In the incompressible example all
+of the necessary return occurs in the interior.
+
+If the material exception is required to lie in the \emph{geometric}
+annulus at initial time, $D\Phi_T=I$ throughout the connected disk
+$B(c,\ell-\delta)$. It then translates in its entirety and must
+stay within $B(c,\ell)$, forcing $\Delta\le\delta$. This alternative
+interpretation has no examples in the proposed large-displacement
+regime. The separate instantaneous sector estimate remains valid
+when its full Eulerian inner-disk assumption holds.
+
+\paragraph{Relation to the prescribed initial colors.}
+The incompressible patch motion can be run and retraced before
+any smooth incompressible every-disk mixer, for example the explicit
+smoothed alternating-shear mixers in
+\href{winding-in-the-signed-contour-test.pdf}{Winding in the signed contour test}.
+The patch interval then occurs within a history satisfying the original
+half-band, every-disk, and all-time Jacobian hypotheses; it adds
+$O(\ell(\Delta+\sqrt{\ell\Delta}))$ action and leaves the final
+coloring intact. This invalidates a local obstruction proposed for
+general histories. The construction supplies no sublogarithmic
+mixing protocol.
+\end{document}
