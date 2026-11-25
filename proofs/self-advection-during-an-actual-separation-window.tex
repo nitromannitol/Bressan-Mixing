@@ -210,4 +210,97 @@ is comparable to $\log(1/\epsilon)$, and (1) concerns its
 time interval of cost at most $1.1$. This rules out a local
 weak-type charge to that interval for the undamped observation
 even using the actual colors and successful separation windows.
+
+\paragraph{Simultaneous record growth on the expensive pulses.}
+The preceding schedule parks the pair during its visits to the
+velocity gradient. A modification forces a fixed fraction of its
+actual separation increase to occur on those visits. Write
+$d_{x,y}(t)$ for the separation, $D_{x,y}(t)=\max_{s\le t}d_{x,y}(s)$,
+and
+\[
+ G_R(t,x)=\frac1{\pi R^2}\int_{B_R(Y_t x)} g(t,z)\dd z .
+\]
+There are absolute $c_0,c>0$ and thresholds $b_K\to\infty$ such
+that in full mixers as above, with the same deep-blue and white
+neighbor law and $\int_J\int g\le1.1$,
+\[
+ b_K\,\nu\!\left\{(x,y):\exists R,\ I_R\subset J,\quad
+ \int_{I_R\cap\{G_R(t,x)\ge b_K D'_{x,y}(t)/R\}}
+                       \frac{D'_{x,y}(t)}R\dd t\ge c_0\right\}
+                          \ge c\log K.                         \tag{2}
+\]
+In particular merely restricting the mean-gradient integral to
+times of positive running-record derivative leaves the weak-type
+bound false. The fraction in (2) is measured by the increment in
+true pair separation, independently of temporal reparametrization.
+
+Choose $T=256K$, and take $n$ to be the least power of two at
+least $2K(H_K+1)$. The occupied row fraction still has a uniform
+lower bound. Reserve the bottom $K$ layers exclusively for the
+scheduled row groups and filler rows. All unscheduled allocated
+rows can be placed above these layers because their total count
+is at most $KT H_K\le (n-K)T$. During each visit, use the same
+unit-integral pulse profile $\phi_k(t)$ for the original shear
+and for a supplementary horizontal shear. In each cell row at
+heights in $(0,Ka)$ add displacement $u=a/4$ on its lower
+subcore and zero on its upper subcore. Use square subcores of
+side $d/64$ displaced by $\pm d/32$ from the center in the
+vertical coordinate; both are within the former core. Implement
+the added scalar profile by a smooth bump in the transverse
+coordinate of each row, equal to one on the lower subcore's
+height interval and zero outside the interior of that row. Use
+zero on all higher rows. The added variation per pulse is at
+most $2KT u$. Its total cost $2K^2Tu$ tends to zero with $h$
+at fixed $K$, so the combined budget is still at most $1.1$ by
+reducing $h$ further. The main rising seam at $[-d/4,0]$ is
+untouched. The added shift $u$ is an integer multiple of $d$.
+
+Pair upper subcores of the first columns with lower subcores of
+their initially adjacent partners. Retain just the first half
+of the indices within the first run of each prepared block
+(rounding down if necessary). This loses only a fixed fraction.
+While the two cores are permuted in the vertical direction they
+always stay in the same cell row and retain fixed relative offsets:
+the permutation is identical and simultaneous in every column.
+All pulse translations are by integer numbers of cells at stroke
+end, so the statement persists even after the partner changes
+column. Both endpoints have zero velocity gradient there. During
+an unscheduled pulse their distance is constant. On each of the
+$m$ scheduled pulses the horizontal gap increases by $u$ and
+the vertical gap remains constant. The maximum gap throughout the
+visiting schedule is bounded by
+$p_m+mu+C d\le 7R_m/8+C d<R_m$. On restoring the original
+row assignment, every retained partner is still within the second
+run of its prepared block: the extra shift is at most
+$mu\le R_m/8<p_m/4$. The original final sorting therefore
+takes the partner monotonically right until its gap exceeds $R_m$,
+with the first endpoint fixed. Locations of blocks include the
+common pulse translation as before. All scheduled pulses still
+belong to the genuine successful window.
+
+During the initial sorting the maximal separation exceeds the
+parked starting separation by at most $C d$: the horizontal gap
+is monotone and all vertical excursions are within a cell height.
+In fact this error is at most $3d$ by the half-ellipse construction.
+During the visiting schedule all other motions preserve the
+current distance. Its increase on each scheduled pulse is at least
+$u/2$ since the horizontal component exceeds $p_m-d$ and the
+vertical component has magnitude less than $d$. The integrated
+record gain on these pulses is at least $mu/2-3d\ge c_0 R_m$,
+with an absolute $c_0>0$ since $T\ge1024$ and $R_m<4ma$.
+At almost every such time $0\le D'_{x,y}\le u\phi_k(t)$, whereas
+the original seam gives $G_{R_m}(t,x)\ge c\phi_k(t)/(K R_m)$.
+Set $b_K=c/(K u)$ with the latter constant reduced if necessary.
+The uncolored event has mass $\ge c' h$ as before. The appended
+mixer again preserves fixed fractions for the two colors: the tested
+subcores are translated squares of area $(d/64)^2$ at the end of
+$J$. The within-strip Lipschitz bound on the preceding map increases
+only by a $K$-dependent factor since the added bump slopes are
+$O(u/d)=O(T)$. All completion parameters and the logarithmic total
+cost are available as in the preceding section. This proves (2).
+
+The main seam provides the large measured gradient; the additional
+row shear supplies the velocity difference of the chosen particles.
+The example therefore distinguishes simultaneous presence of
+gradient from its quantitative contribution to a separation.
 \end{document}
