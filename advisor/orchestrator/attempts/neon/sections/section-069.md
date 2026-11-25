@@ -66,3 +66,9 @@ Deep structural exploration of variational 3D/4D extensions, stream-function/tra
    On $\mathbb{T}_n^2 = (\mathbb{Z}/n\mathbb{Z})^2$ with $\ell^1$ distance $d_1$, defining $\mathrm{EdgeCost}_1(\tau) := \frac{1}{n^2}\sum_{x\sim y}(d_1(\tau(x), \tau(y)) - 1)$ captures the exact piecewise-rigid core (matching continuum $\mathcal{E}(v)$ up to constants on Step Shear, Obstruction 58, Arnold Cat, Mini-Box Cat, and Peano micro-vortices; `probe_discrete_naked_and_signed.py` confirms no random composition beats Step Shear at cost $1.0$). For any $T$-step mixer $\sigma_T = \tau_T\circ\cdots\circ\tau_1$ of $E_0$:
    - *Exact 1-step 1D maximal bound (3 lines):* Via L-shaped shortest paths $\gamma(x, y)$ and 1D Hardy–Littlewood along rows/columns, $\mathcal{K}_{1/n}(\tau) \le 2\Psi(6\,\mathrm{EdgeCost}_1(\tau))$, giving $M\log(e + T/M) \ge c\log n$.
    - *Exact $T$-step L-shaped path congestion bound (8 lines):* Every edge is used by $\le 2 R$ L-shaped paths of a matching with $d_1 \le R$, proving $F(t_1, R) - F(t_2, R) \le 2\sum_{t=t_1+1}^{t_2}\mathrm{EdgeCost}_1(\tau_t^{-1})$ identically for all $R, t_1 < t_2$, and yielding sharp polynomial bounds $M \ge c n$ ($T = 1$), $M \ge c\sqrt{n}$ ($T = 2$), $M \ge c_k n^{1/k}$ (fixed $k$), and $M \ge c\log n$ for all $T \le \frac{\log n}{2\log\log n}$. Meanwhile, $T \gg M$ ($1$-pixel cycle shifts $\tau_t$ paying boundary length $\frac{|\partial_{\mathrm{edge}} A_t|}{n^2}$) isolates the exact open combinatorial core of Step 4 with zero differential equations. $\square$
+
+
+---
+
+## Checkpoint 56 — 2026-11-25
+
