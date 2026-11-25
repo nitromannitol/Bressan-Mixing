@@ -1,0 +1,211 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=.85in,vmargin=.67in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={One material direction throughout a separation history}}
+\setlength{\emergencystretch}{1.6em}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\T}{\mathbb T^2}
+\newcommand{\dd}{\,d}
+\begin{document}
+\begin{center}
+{\Large\bfseries One material direction throughout a separation history}\\[3pt]
+25 November 2026
+\end{center}
+
+Carbon's Section 48 and Neon's sweeping-shear examples require
+distinguishing a single persistent sheet from a sequence of sheets.
+We use a direction which can be chosen separately at every particle,
+then is tracked for an entire time interval. This allows curved
+trajectories, rotating tangent vectors and arbitrary changes of the
+Eulerian velocity within the interval.
+
+\paragraph{Estimate on an arbitrary history.}
+Let a smooth flow $Y_t$ start at the identity, with its Jacobian
+determinant in $[\beta,\beta^{-1}]$. At each label $z$, put
+\[
+ J_t=DY_t(z),\quad B_t=J_t/\sqrt{\det J_t},\quad
+ S(z)=\int\|Db(t,Y_tz)\|_{\rm op}\dd t,\qquad
+ K(z)=\min_{|e|=1}\max_t\max\{|B_te|,|B_te|^{-1}\}.
+\]
+The same input vector $e$ must work at every $t$. For an individual
+matrix $B_t$ a unit vector of image length exactly one always exists,
+since its two singular values straddle one. On the entire history,
+\[
+             \sup_t\|J_t-I\|_{\rm op}\le C_\beta K(z)^3 S(z),
+             \qquad \log K(z)\le S(z)/3.                         \tag{1}
+\]
+In particular a single area-preserving shear in a fixed direction
+has $K=1$ however strongly it stretches other vectors.
+The minimization and the extrema in time are over compact sets and
+give a continuous function of the label.
+
+To prove (1), use $B'=MB$, with
+$M=Db(t,Y_tz)-\frac12\operatorname{tr}(Db(t,Y_tz))I$ and
+$\|M\|\le2\|Db\|$. Take a minimizing $e$ and its positively oriented
+normal $e^\perp$. Write $w=B_te$, $u=B_te^\perp$, $n=w/|w|$.
+Since $\det(w,u)=1$, we have $u=pw+n^\perp/|w|$,
+$p=(w\cdot u)/|w|^2$, $p(0)=0$. Differentiation gives
+\[
+         p'=\frac{ (n^\perp)^\mathsf{T}(M+M^\mathsf{T})n}{|w|^2}.
+\]
+It follows that $|p|\le 4K^2 S$ and $|w-e|\le2KS$.
+The derivative of $w^\perp/|w|^2$ has norm at most
+$3\|M\|/|w|$, so $|u-e^\perp|\le C(K^3+K)S$.
+Finally $\sqrt{\det J_t}$ is bounded, and its derivative is
+$\frac12\operatorname{tr}(Db)\sqrt{\det J_t}$. This gives the first
+bound. For the second, the absolute time derivative of
+$\log |B_te|$ is at most the operator norm of the trace-free
+symmetric part of $Db$, which is bounded by $\|Db\|_{\rm op}$.
+Use that norm as the speed of a clock of total length $L_0$.
+At clock time $2L_0/3$ choose a unit $e$ with $|B_te|=1$.
+Its log length vanishes both there and initially. Every clock
+time lies within $L_0/3$ of one of these zeros, proving
+$\log K\le L_0/3$ even with the trace-free symmetric strain alone.
+The cubic power cannot generally be decreased in (1): on
+$B_t=\operatorname{diag}(e^{tL},e^{-tL})$, $0\le t\le1$, choose a
+unit vector with first component $e^{-2L/3}$. Its stretch is at
+most $Ce^{L/3}$ by the endpoints and convexity of the squared norm;
+its minimal stretch is at least $ce^{-L/3}$ by the arithmetic-geometric
+mean inequality. Here $S=L$ whereas $\|B_1-I\|\asymp e^L$.
+This sharpness check concerns the matrix estimate.
+
+\paragraph{What full mixing forces on short segments.}
+Apply (1) to the reverse history $Y_t=X_{1-t}X_1^{-1}$ of the
+original problem, with $\beta=\lambda^2$, total gradient action $A$,
+and endpoint $F=Y_1$. There is a coordinate unit vector $e$ and a
+translation $h e$, $0<h\le\epsilon$, for which a set $E$ of area
+at least $c_{\kappa,\lambda}$ satisfies $d(Fz,F(z+he))\ge1/16$.
+Indeed choose terminal area on the image of the initial deep strip
+$1/8<x_2<3/8$ and a uniform $\epsilon$-neighbor. At least
+$\kappa\lambda/4$ of the pairs are in opposite colors and end at
+distance $\ge1/8$ in reverse time. Averaging first fixes one
+translation vector. Splitting it into its two coordinate steps,
+using the triangle inequality, and translating the initial points
+of the second step gives the assertion (negative shifts can be reversed).
+
+Let $P=F-\mathrm{id}$ in the periodic identity lift. For small
+$\epsilon$, $|P(z+he)-P(z)|\ge1/16-h$ on $E$. Also
+$\int_\T S\le\lambda^{-2} A$. Fubini and Markov permit retaining
+at least half of $E$ on each of whose segments the mean of $S$
+is at most $C_{\kappa,\lambda} A$. Fix a small constant
+$c_0=c_0(\kappa,\lambda)>0$, and set
+\[
+ L=\left(\frac{c_0}{(1+A)\epsilon}\right)^{1/3},\qquad
+ W=\{K\ge L\}.
+\]
+Consider $L>1$. By (1), on every retained segment the complementary
+part where $K<L$ contributes at most
+$C_{\kappa,\lambda}L^3 h A\le 1/128$ to the integral of $|DP|$,
+taking $c_0$ small enough. Hence
+\[
+     \left|\int_{[z,z+he]\cap W} DP(w)e\,\dd\mathcal H^1(w)\right|
+                             \ge 1/32 .                          \tag{2}
+\]
+This is signed vector displacement across the segment. Large
+derivatives oscillating with complete cancellation cannot supply (2).
+
+We have $|W|\le \lambda^{-2}A/(3\log L)$. Its enlargement by a
+length-$\epsilon$ segment in direction $-e$ covers area
+$\ge c_{\kappa,\lambda}$. On a set of transverse coordinates of
+length $\ge c'_{\kappa,\lambda}$, the slice of $W$ takes at least
+$c'_{\kappa,\lambda}/\epsilon$ intervals of length $\epsilon$ to
+cover, since each such interval covers at most $2\epsilon$ of the
+enlarged line slice. On any sublogarithmic mixing sequence $|W|\to0$,
+while $L$ grows like $\epsilon^{-1/3}$ up to a subpower factor.
+At each point in $W$, \emph{every} material direction violates
+a smaller stretch/compression bound somewhere in the same history.
+
+If $K\le K_0$ throughout the torus, the same shift estimate integrated
+directly with (1) gives
+\[
+                  \epsilon^{-1}\le C_{\kappa,\lambda}(1+K_0^3 A).
+                                                                    \tag{3}
+\]
+In particular $K_0\le C\exp(CA)$ suffices for the full logarithmic
+lower bound. These additional restrictions have not been proved
+for an arbitrary flow.
+
+\paragraph{Contributions to a doubling from different time intervals.}
+Partition reverse time into any finite set of consecutive intervals
+$j$. In each interval restart the flow at the identity, compute $S_j$
+and $K_j$ on its own input labels as above, and write
+\[
+                  U=\sum_j \int_\T K_j(z)^3 S_j(z)\dd z.
+\]
+The determinant of every restarted map is in
+$[\lambda^2,\lambda^{-2}]$ by the ratio of original-time Jacobians.
+In particular $U\le C_\lambda K_0^3 A$ if $K_j\le K_0$ in all
+intervals. Use the original opposite-color measure $\nu$ constructed
+above \emph{before} fixing a shift, with mass $\ge\kappa\lambda/4$
+and transported marginals bounded by $\lambda^{-2}$ times area.
+For $2\epsilon<r=2^{-m}\le1/16$ let $I_r$ be the last-$r/2$ to
+first-$r$ window for each pair. Define $c_{jr}$ as its positive net
+distance increase over $I_r\cap j$, divided by $r$ (zero for empty
+intersections). Thus $0\le c_{jr}\le1/2$, $\sum_j c_{jr}\ge1/2$.
+For $0<\tau\le1/2$ we claim
+\[
+   \sum_r\int\sum_{j:c_{jr}\ge\tau} c_{jr}\dd\nu
+                         \le C_\lambda U(1+\log(1/\tau)).        \tag{4}
+\]
+The count is independent of how many times the velocity changes
+inside an interval and of how many intervals there are.
+
+Indeed, put $G_j=K_j^3 S_j$. The displacement $P_t$ of every
+restarted map has $|DP_t|\le C_\lambda G_j$ by (1). On any two
+input points $z,w$ at distance $d\le1/16$ this implies simultaneously
+in $t$ that
+\[
+ |P_t(z)-P_t(w)|\le C_\lambda d\,[(\mathcal M G_j)(z)+
+                              (\mathcal M G_j)(w)] .
+\]
+Here $\mathcal M$ is the centered ball maximal function: telescope
+averages about each endpoint from radius $2d$ down to zero and use
+the ball Poincar\'e inequality at each step, then compare the outer
+averages in a common ball. Denote the sum of maximal values by $T_j$.
+While a pair's window intersects $j$, its distance $d_j$ at the
+beginning of $j$ was at most $r$, since it had not yet first hit $r$
+(up to zero-length endpoint intersections). The net change of distance
+between any two times in the interval is at most
+$2C_\lambda d_j T_j$, by the displacement estimate and the Lipschitz
+property of distance to the period lattice. Distinct relevant radii
+are dyadic and satisfy $1\le r/d_j\le 2C_\lambda T_j/\tau$
+whenever $c_{jr}\ge\tau$. Binning $r/d_j$ in $[2^k,2^{k+1})$
+therefore bounds the number by
+$\sum_{k\ge0}\ind_{\{T_j\ge c_\lambda 2^k\tau\}}$,
+where $\ind$ denotes the indicator. The maximal weak $(1,1)$ bound
+and the two transported marginals give
+$\sum_{j,r}\nu\{c_{jr}\ge\tau\}\le C_\lambda U/\tau$ by the
+geometric series. The diagonal pairs can be omitted. Layer integration
+from $\tau$ to one, including the term $\tau\sum_{j,r}\nu\{c_{jr}\ge\tau\}$,
+proves (4).
+
+One example is a block preserving the foliation by horizontal circles,
+with lift $(x,y)\mapsto(G_t(x,y),H_t(y))$, starting at the identity.
+Its mean horizontal derivative on each circle is one. Hence
+$H'_t=\int_0^1\det J_t(x,y)\dd x$ lies between $\lambda^2$ and
+$\lambda^{-2}$. The normalized image length of the horizontal unit
+vector is $\sqrt{\det J_t}/H'_t$, between $\lambda^3$ and
+$\lambda^{-3}$. Vertical foliations work as well. The argument also
+allows blocks with no common invariant foliation, as long as each
+particle has one direction whose length remains controlled.
+In particular several differently oriented shears acting on
+disjoint material regions may belong to a single block.
+
+If a positive fraction of pair-windows gets a definite fraction of its
+net increase from contributions $c_{jr}\ge\tau$ at fixed $\tau$,
+then (4) forces $U\gtrsim_{\lambda,\kappa,\tau}\log(1/\epsilon)$.
+For bounded $K_j$ this gives the original action bound even when the
+instantaneous relative speeds are at the critical shear scale.
+Conversely, on any putative sublogarithmic sequence and any partition
+with uniformly bounded $K_j$, set $N$ equal to the number of radii
+and take $\tau=\exp(-\sqrt{N/A})$. For all but vanishing pair-window
+fraction at least $1/4$ of the normalized net increase must come
+from contributions smaller than $\tau$, requiring at least
+$(4\tau)^{-1}$ distinct contributing intervals in each such window.
+Another consequence, with $U$ in place of $A$, holds whenever
+$U=o(N)$. The full problem allows directional distortion to
+concentrate on a small set and the pair increments to be divided among
+many intervals; (2) and (4) give necessary conditions on both effects.
+\end{document}
