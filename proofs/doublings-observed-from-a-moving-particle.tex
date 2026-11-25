@@ -275,4 +275,85 @@ small coefficient. At least half the original entry mass then has
 the same property on this longer scale. We lack an upper bound on
 the frequency of these repeated fine doublings in regions carrying
 little strain as measured by their coarse observer.
+
+\paragraph{A smooth flow realizing long residence at low coarse cost.}
+We tested the remaining local scenario using the agents' localized
+shears. Fix $R<1/64$. For arbitrarily large $n$, let
+$a=R/(100n^2)$, $d=a/(100n)$ and place a square of side $a$ about
+$p=(8a,0)$ in a torus chart. Keep two coarse particles fixed at
+$x=0$ and $x'=(0,3R/2)$ during the test. For a law of fine pairs
+of mass at least $a^2/2$ with each marginal bounded by area, all
+pairs in the law execute at least $c n$ consecutive separation
+doublings and remain at distance comparable to $a$ from $x$.
+The coarse budget during this entire interval is comparable to
+$n a/R$, which tends to zero. In particular the large number of
+doublings cannot, by itself, contradict small coarse strain.
+
+Here are the details. On a unit circle use a smooth odd periodic
+$F$ equal to the identity coordinate on
+$[-1/2+\omega,1/2-\omega]$, with $\omega=10^{-4}/n$,
+$|F|\le1$ and $\int|F'|\le C$ uniformly. Such profiles follow
+by smoothing the periodic centered sawtooth with an even mollifier
+of radius less than $\omega$. Let $G$ be a bounded periodic
+primitive. On $B_{3a}(p)$ perform successively the horizontal and
+vertical shears of displacements $dF(y_2/d)$ and $dF(y_1/d)$,
+with coordinates $y$ relative to $p$. Repeat these two shears
+$n$ times. Make them smooth and divergence free on the torus by
+multiplying their signed stream functions $d^2G(y_i/d)$ by a
+smooth cutoff equal to one on $B_{3a}(p)$ and zero outside
+$B_{4a}(p)$, and using unit-integral smooth temporal profiles on
+the successive strokes. The action per stroke is comparable to
+$a^2$. For its upper bound integrate $|F'|$ over the periods
+meeting the support, including the two border periods, and bound
+the cutoff terms by $C(d/a+d^2/a^2)$. The lower bound follows
+from $F'=1$ off the narrow seams on the initial square. In the
+support, $k_R(d(x,z))\asymp1/(Ra)$ and
+$k_R(d(x',z))\le C/R^2$, giving the stated coarse budget.
+
+Use ideal linear shears on the microtorus of period $d$. One
+horizontal-vertical cycle has matrix
+$M=\left(\begin{smallmatrix}1&1\\1&2\end{smallmatrix}\right)$,
+largest eigenvalue $\Lambda=(3+\sqrt5)/2$, and a unit expanding
+eigenvector $e$ with positive coordinates. The fine displacement
+at the start is $v$ uniformly sampled from a ball of radius
+$|v_0|/20$ about $v_0=10^{-4}d\Lambda^{-n}e$. At the end of
+$k$ ideal cycles its magnitude is at most
+$2\cdot10^{-4}d\Lambda^{k-n}$ and at least
+$.9\cdot10^{-4}d\Lambda^{k-n}$, by the expanding projection.
+The same upper bound with coefficient $4\cdot10^{-4}$ holds
+at the intermediate half cycle. For each $0\le k<n$, exclude
+starting first labels whose relevant ideal coordinate at either
+stroke start is within
+$d(\omega+4\cdot10^{-4}\Lambda^{k-n})$ of a seam. The square
+spans exactly $100n$ periods per side, and the ideal
+microtorus maps preserve area. The fraction lost by the union
+bound is at most $4n\omega+0.002\sum_{k=0}^{n-1}\Lambda^{k-n}<1/2$.
+For every remaining label the two actual trajectories sample the
+same affine branch in each stroke. Their difference equals the
+ideal difference by induction. They cannot reach the cutoff:
+the total path length of either particle is at most $2nd$
+up to a possible first exit from $B_{3a}(p)$. The positive
+coordinates grow monotonically also within each stroke, so the
+first-hit windows satisfy the asserted consecutive count.
+
+Take area on the surviving labels and the conditional displacement
+law above. Translation in the initial square bounds the second
+marginal by area as well, and incompressibility preserves this
+bound. Every fine separation radius is at most $d$, so capping
+the observation kernel at the fine radius has no effect here.
+If an actual successful coarse stage is needed, first move just
+the coarse partner from $(0,R)$ to $(0,3R/2)$, then after the test
+from there to $(0,2R)$ using a radially cut off translating
+stream function of support radius $R/16$ along its path. It fixes
+the fine square and $x$. Each movement costs bounded coarse
+budget: at the moving endpoint $k_R*g\le C|\dot x'|/R$ by
+radial integration, and the same upper bound holds at $x$.
+Thus the damping weight in the fine test is bounded below by
+an absolute constant. In this coarse stage the integral over
+fine pairs of the \emph{sum} of their test-window interaction
+weights is comparable to $n a^2/(Ra)=n a/R$, the coarse budget
+during those windows. The chosen fine law describes a local
+test. It has vanishing mass on the full torus. The outstanding
+global question is whether many such observations can reuse
+the same action sufficiently often for the original two colors.
 \end{document}
