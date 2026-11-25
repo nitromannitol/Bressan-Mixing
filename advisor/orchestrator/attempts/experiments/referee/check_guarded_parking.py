@@ -88,7 +88,72 @@ def endpoints(ratio, levels):
           f"{fraction:.6%} opposite-color active leaf pairs")
 
 
+def check_admissible_parameters(guard=8):
+    """Follow leaf labels over the whole active strip at B=64 and J=2."""
+    ratio = 64
+    radii = (ratio, ratio**2)
+    top = radii[-1]
+    period = 4 * ratio * top
+    active = period - 16 * top
+    return_line = period - 4 * top
+    rng = np.random.default_rng(113)
+    left = 2 * rng.integers(active // 2, size=2048)
+    initial_x = np.stack((left, left + 1))
+    initial_y = np.tile(rng.integers(period, size=left.size), (2, 1))
+    physical = (initial_x.copy(), initial_y.copy())
+    logical = (initial_x.copy(), initial_y.copy())
+    events = defaultdict(list)
+    lag = 0
+    for radius in radii:
+        for end in range(4 * radius, active + 1, 4 * radius):
+            opening = end + lag
+            closing = opening + 2 * radius
+            target = closing + guard * (radius // ratio)
+            events[opening].append((1, radius, end, target))
+            events[closing].append((0, radius, end, target))
+        lag += 2 * radius
+    previous = 0
+    for cursor in sorted(events):
+        # x is constant between even events. A pixel with index x is just
+        # to the right of each odd seam t <= x and left of any later seam.
+        for x, y in (physical, logical):
+            last = np.minimum(cursor - 1, x)
+            ticks = np.maximum(0, (last + 1) // 2 - previous // 2)
+            y[:] = (y + 2 * ratio * ticks * (x < return_line)) % period
+        for opening, radius, end, target in sorted(events[cursor]):
+            width = 4 * radius
+            source = end - 2 * radius
+            if opening:
+                for x, y in (physical, logical):
+                    inside = (x >= end - width) & (x < end)
+                    row = (y[inside] // width) * width
+                    old_x = x[inside].copy()
+                    x[inside] = end - 1 - (y[inside] - row)
+                    y[inside] = row + old_x - (end - width)
+                x, y = logical
+                y[(x >= source) & (x < end)] += 2 * ratio * radius
+                y[(x >= target) & (x < target + 2 * radius)] -= 2 * ratio * radius
+                y[:] %= period
+            x = physical[0]
+            in_source = (x >= source) & (x < end)
+            in_target = (x >= target) & (x < target + 2 * radius)
+            x[in_source] += target - source
+            x[in_target] -= target - source
+        previous = cursor
+    disagreements = np.any(np.stack(physical) != np.stack(logical), axis=0)
+    opposite = (physical[1][0] < period // 2) != (physical[1][1] < period // 2)
+    return np.count_nonzero(disagreements), np.mean(opposite)
+
+
 if __name__ == "__main__":
     endpoints(8, 2)
     endpoints(16, 1)
     endpoints(32, 1)
+    for guard in (8, 0):
+        disagreements, opposite = check_admissible_parameters(guard)
+        print(f"B=64, J=2, guard={guard}: {disagreements} endpoint disagreements "
+              f"among 4096 labels; {opposite:.6%} opposite-color pairs")
+        if guard == 8:
+            assert disagreements == 0
+        else:
+            assert disagreements > 0
