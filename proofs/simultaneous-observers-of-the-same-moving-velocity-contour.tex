@@ -1,0 +1,135 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=.95in,vmargin=.8in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{1.5em}
+\begin{document}
+\begin{center}
+{\Large\bfseries Simultaneous observers of the same moving velocity contour}\\[3pt]
+Bressan Mixing Project, 25 November 2026
+\end{center}
+Carbon's Section 62 controls observations of straight faults from
+fixed positions or from interiors of rigidly translating regions.
+We prove an alternative for moving observers. Excess incidence
+forces a matching between distinct observers that came much closer
+together at the very time both saw the same contour. It applies
+to the actual velocity of every smooth flow in the original problem.
+
+\paragraph{A matching estimate.}
+Use the unit flat torus with its ordinary distance. A finite measure
+$\pi$ indexes observers $p$. Each has a starting position $a(p)$, whose
+marginal is at most $B$ times area, and a current position
+$Y_t(a(p))$ under a continuous flow. A label may include its partner
+and further data. Each observer uses its own dyadic radius
+$0<r_p\le1/32$. An event $e$ specifies a time $t$, a rectifiable
+simple closed curve $\Gamma_e$ and a positive weight $d\nu(e)$.
+Let $D=\int |\Gamma_e|\,d\nu(e)<\infty$, with length denoted by bars.
+An observer may mark any measurable subset of events for which
+\[
+     |\Gamma_e|\ge r_p,\qquad
+     d(Y_t a(p),\Gamma_e)<r_p .
+\]
+Assume joint measurability and let $S$ consist of observers whose
+marked weight exceeds $G r_p$. For every $K\ge1$ and $\eta>0$ there
+is a positive measure on pairs $(p,p')$ with its two marginals
+\emph{in sum} bounded by $\pi|_S$, having mass at least
+\[
+        \tfrac12\big[\pi(S)-CBK^2D/G-\eta\big]_+ .                \tag{1}
+\]
+Every matched pair has a common marked event at which
+\[
+  d(a(p),a(p'))>2K(r_p+r_{p'}),\qquad
+  d(Y_t a(p),Y_t a(p'))<2(r_p+r_{p'}).                            \tag{2}
+\]
+In particular their separation contracts by a factor greater than $K$.
+No smoothness, length or occupancy of boundaries of material
+chambers enters this assertion.
+
+First take finitely many weighted events. A collection with no
+compatible pair in the sense of (2) is called $U$. Cover its starting
+positions using the balls of radii $4K r_p$ centered at those
+positions. Select disjoint balls whose fivefold dilates cover all
+the centers, by decreasing radii or the usual five-ball selection.
+For a single event, consider just the selected observers marking it.
+The balls of radii $2r_p$ centered at their current positions have
+disjoint interiors: overlap, together with disjoint starting balls,
+would give (2). This also holds if a selected starting ball covers
+the torus, in which case there is only one. In each current ball the
+curve has length at least $c r_p$. Indeed from a point of the curve
+within $r_p$ one can follow a length $r_p/2$ of the curve staying in
+the ball. Consequently the sum of $r_p$ for this event is at most
+$C|\Gamma_e|$. Multiplying by event weights and summing gives
+$G\sum_{\rm selected}r_p^2\le CD$. The starting marginal and the
+fivefold cover now give $\pi(U)\le CBK^2D/G$ for $U\subset S$.
+
+Here is a measurable construction of the matching. Partition the
+labels by radius and, for finitely many events, by their lists of
+marks. On each pair of strata the strict conditions (2) are open
+conditions in the two starting positions. They are a countable
+union of products of open sets, pulled back to the strata, with
+the two factors disjoint since starting positions differ. Enumerate
+these products over all strata and common events. At each product
+remove equal amounts of the remaining measure from the two sides,
+exhausting the smaller side. Match those amounts by their normalized
+product. Starting positions have a bounded area density, so subsets
+of the required mass can be used. A countable deletion of null sets
+leaves a residual without any compatible pair. Apply the preceding
+cover bound to that residual. The matched measure has exactly half
+the removed mass.
+
+For an integral over events first retain radii $r_p\ge r_{\min}>0$
+losing as little observer mass as desired. Curves shorter than
+$r_{\min}$ cannot be marked. The remaining event measure has finite
+mass at most $D/r_{\min}$. Sample it independently with its normalized
+law and use equal weights of total mass equal to this event mass.
+The strong law gives convergence of the sampled total length to
+$D$ on the retained events and, by Fubini, convergence of the
+sampled marked weight for almost every observer. Thus a fixed finite
+sample has total weighted length at most $2D$ and all but arbitrarily
+small mass of the retained $S$ exceeds $G r_p/2$ in sampled marks.
+The finite construction uses only genuine events of the original
+system. Absorbing constant factors proves (1); $D=0$ is trivial.
+
+\paragraph{Applying the estimate to velocity contours.}
+In any smooth torus flow use the connected components of regular
+levels of each scalar velocity $b_i(t,\cdot)$, with weight $dt\,ds$
+at component level $s$. Coarea gives
+$D=\sum_i\int_0^1\int|\nabla b_i|\le\sqrt2 A$, where $A$ is the full
+Frobenius-gradient action. Regular components and observations can
+be parametrized measurably: the compact regular levels have finitely
+many components locally continuing smoothly in $(t,s)$, on a
+countable open cover. Critical values have zero $dt\,ds$ measure.
+The same argument works on one time block with its action, taking
+the initial observer positions there. For the reverse-time plan of
+deep-blue points and their actual white terminal neighbors one has
+$B\le\lambda^{-2}$ at any such common start.
+
+For instance suppose for each of a collection of actual pairs there
+is a window in which a component of their displacement changes by
+at least $2G r_p$. The absolute component velocity difference is
+the integral over levels between the endpoint velocities. If at
+least $G r_p$ of this integral (using a strict threshold or reducing
+$G$ slightly) occurs at levels having a component of length at least
+$r_p$ within $r_p$ of its observer, mark one such component per level
+within that pair's window. These marks alone suffice. Equation (1)
+with $K=G^{1/4}$ for $G\ge1$ pairs all but $O_\lambda(A/\sqrt G)+\eta$
+observer mass, counting both ends of the matching.
+Each of the two original pairs is active at the same time and level.
+The two first observers have meanwhile undergone a separate
+contraction by more than $G^{1/4}$ from the common block start.
+One may restrict the input plan to any chosen population, including
+observers of one color or with a bound on individual accumulated strain.
+
+For Carbon's straight shear faults the same finite-event proof uses
+line segments truncated beyond the observation region, provided
+each marked segment contributes length $c r_p$ in its current ball.
+Then $D$ is bounded by a constant times the sum of the jump sizes in
+the unit observation box. With $G$ of order $2^M$ this leaves at most
+$O(BD\,2^{-M/2})+\eta$ observer mass unmatched, for arbitrarily
+moving and switching observers. The matching gives a new actual
+contraction requirement in this case. For the original smooth mixer
+the necessary concentration of the signed separation work at a
+single observer radius, or an upper bound on the mass of matched
+contractions satisfying (2), remains unproved.
+\end{document}

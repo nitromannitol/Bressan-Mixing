@@ -1,0 +1,231 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=.94in,vmargin=.8in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\T}{\mathbb T^2}
+\begin{document}
+\begin{center}
+{\Large\bfseries Recovery of material directions inside mixing disks}\\[3pt]
+Bressan Mixing Project, 25 November 2026
+\end{center}
+Carbon's Section 65.2 asks what the rotation of a curved material
+direction can cost along the actual trajectories. We give a necessary
+contraction and recovery condition for the unrestricted conjecture.
+We then obtain an inverse-radius cost bound for moving graph
+foliations and check the proposed inference at a sinusoidal interface.
+
+\paragraph{An endpoint-neutral direction must have contracted earlier.}
+Let $X_t$ be any smooth flow satisfying the original compression and
+every-disk hypotheses, $F_t(a)=D X_t(a)$, $J_t=\det F_t$,
+$A=\iint|Db|$ and
+$S(a)=\int_0^1|\operatorname{sym}Db(t,X_t a)|\,dt$.
+There exist disjoint terminal $\varepsilon$-disks of total area
+at least $c_\lambda>0$ such that in the preimage of each disk one
+can find a label $a$ satisfying
+\[
+          |F_1(a)e_1|\ge R(1+S(a)),\qquad
+            R=\frac{c_{\lambda,\kappa}}{\varepsilon(1+A)}.          \tag{1}
+\]
+At each such label, when $R\ge C_\lambda$, \emph{every} unit $u$
+with $|F_1u|=\sqrt{J_1}$ satisfies
+\[
+            \min_{0\le t\le1}|F_t u|\le C_\lambda/\sqrt R.         \tag{2}
+\]
+Such directions exist at every label since the singular values
+straddle their geometric mean $\sqrt{J_1}$. They start with unit
+length and finish with length between $\sqrt\lambda$ and
+$1/\sqrt\lambda$. The time of contraction may differ by direction
+and label. The conclusion places at least $c_\lambda/\varepsilon^2$
+witnesses in distinct terminal disks.
+
+For the proof set $f(z)$ equal to the circle distance of
+$(X_1^{-1}z)_2$ from the initial closed white half-circle. It
+vanishes on white and is at least $1/8$ on the image of the
+deep-blue band. The latter image has area at least $\lambda/4$.
+Averaging its disk fractions shows that centers with deep-blue
+fraction at least $\lambda/8$ have area at least $\lambda/8$.
+A maximal disjoint selection of their radius-$\varepsilon$ disks
+has combined area at least $c\lambda$, by the doubled-disk cover.
+Take $\varepsilon$ small enough to work in Euclidean disk charts.
+Each disk $D$ also has white fraction at least $\kappa$. The double
+average of $|f(z)-f(z')|$ there is at least $c\lambda\kappa$.
+The disk Poincar\'e inequality and the two-dimensional adjugate
+identity give
+\[
+ \int_{X_1^{-1}D}|F_1 e_1|\,da
+ =\int_D |\nabla(X_1^{-1})_2|\,dz
+ \ge \int_D |\nabla f|\,dz\ge c\lambda\kappa |D|/\varepsilon.     \tag{3}
+\]
+Here circle-valued coordinates are differentiated in a lift.
+Disjointness and $\int S\le A/\lambda$ imply that after discarding
+at most half the combined area, each remaining disk has
+$\int_{X_1^{-1}D}(1+S)\le C_\lambda(1+A)|D|$. Equation (1)
+follows by comparing the two integrals with a sufficiently small
+constant. In fact labels meeting (1) still carry at least half
+the lower bound (3) for the $|F_1e_1|$ integral in each disk.
+
+Along a fixed label let $l=F_tu$, $k=F_tu^\perp$,
+$e=l/|l|$, $n=e^\perp$ and $q=k\cdot l/|l|^2$. Quarter-turns
+here are positive. Then $q(0)=0$, $k=q l+(J_t/|l|)n$ and
+\[
+   q'(t)=\frac{2J_t}{|l|^2} n^\top(\operatorname{sym}Db)e .
+                                                                    \tag{4}
+\]
+This follows by differentiating $q$ with $l'=Db\,l$ and
+$k'=Db\,k$. Since $|F_1e_1|\le |l(1)|+|k(1)|$,
+an endpoint-neutral $u$ at any label satisfying (1) gives
+$|q(1)|\ge c_\lambda R(1+S)$ for sufficiently large $R$.
+The absolute integral of (4) over $|l|>L/\sqrt R$ is at most
+$2\lambda^{-1}RS/L^2$. Choose a sufficiently large fixed
+$L=L(\lambda)$. The \emph{signed} integral over the complementary
+times then has absolute value at least $c'_\lambda R(1+S)$.
+This proves (2) and specifies where the transverse strain must
+act during the contraction. The calculation uses the original
+two-dimensional flow at all times.
+
+\paragraph{Which witnesses actually separate opposite colors?}
+The labels in (1) can be detected by actual short terminal chords at
+a continuum of original depths. Fix any retained disk $D$ and take
+independent uniform $z,z'$ in it, conditioned on $z$ being deep blue
+and $z'$ white. For at least three quarters of the depths
+$s\in I=[1/32,3/32]$, at least three quarters of these chords meet
+the material image of $\{y=s\}\cup\{y=1/2-s\}$ \emph{only} at
+labels satisfying (1). Every such chord meets this material level
+at least once by continuity of $f$. Numerical fractions here follow
+by decreasing $c_{\lambda,\kappa}$ in (1).
+
+Indeed put $T_D(s)$ equal to the sum, on the two indicated initial
+horizontal circles, of the $dx$ integrals of $(1+S)$ over labels
+ending in $D$. Its integral over $I$ is at most
+$C_\lambda(1+A)|D|$ by the selection of disks. On at least three
+quarters of $I$ it is at most $4C_\lambda(1+A)|D|/|I|$.
+The terminal arclength of all nonwitnesses on this level inside the
+disk is bounded by $R T_D(s)$, since there $|F_1e_1|<R(1+S)$.
+This is at most a prescribed small multiple of
+$\lambda\kappa\varepsilon$ by the choice of $R$.
+
+For uniform independent points of $D$ the probability that the chord
+meets a set of finite length $L$ is at most $CL/\varepsilon$.
+To see this first cover by balls of radii $r_j$ with sum arbitrarily
+close to a constant times the one-dimensional Hausdorff measure.
+At fixed first point $z$, the second point has bounded angular density
+around $z$, by polar integration out to $2\varepsilon$. A ball with
+center $p$ subtends angle at most $C\min(1,r_j/|p-z|)$, with a
+full circle allowed inside. Averaging over $z$ costs at most
+$Cr_j/\varepsilon$. Conditioning on the two colors increases this bound by a factor
+of at most $8/(\lambda\kappa)$. Applying the resulting
+bound to the nonwitness portion proves the assertion.
+
+In particular at least a fixed fraction of the actual deep-to-white
+chords in each disk meet witness labels at a fixed positive fraction
+of all the depths in $I$, by Fubini. There is also a positive-measure
+set of common depths for which the conclusion holds in
+$c_\lambda/\varepsilon^2$ distinct terminal disks: average the
+per-disk fractions in $s$ and use that each disk has the same area.
+Unlike a witness chosen only from integrated arclength, these points
+lie on the material contours that the opposite-color chords must cross.
+
+\paragraph{How much information the differential condition retains.}
+There are smooth incompressible flows with action tending to zero for
+which \emph{every} radius-$\varepsilon$ disk has
+$\int_{X_1^{-1}D}|F_1e_1|\ge |D|/\varepsilon$ and contains images
+of labels satisfying (1)--(2), while the two original color regions
+are preserved exactly. Take dyadic $\varepsilon\downarrow0$, tile
+the torus by squares of side $\varepsilon/4$ and insert in each
+center a square of side $s=c\varepsilon/p$, where
+$p=\lceil 2\log_2(1/\varepsilon)\rceil$. These supports are inside
+single-color tiles. Run $p$ stages of the
+\href{mixing-in-a-row-of-squares.pdf}{local smooth Baker map} in
+the small squares, at cost $C p s^2$ each. On a fixed fraction of
+each core, choosing sufficiently small smoothing collars, the
+derivative of each completed stage is $\operatorname{diag}(2,1/2)$.
+During the stretch the integrated path strain there is bounded
+by a constant, and the other two motions are translations on the
+retained paths. Thus $|F_1e_1|=2^p$ and $S\le Cp$ on retained
+mass at least $c' s^2$ in every small square. Every observation
+disk contains at least one whole such support, including its
+terminal images. Since $2^p s^2\gg\varepsilon$ at small scales,
+the asserted lower bound for the integral holds. The total action
+is $O(p s^2/\varepsilon^2)=O(1/p)$. This test shows why the
+color oscillation in the first inequality of (3) matters: the
+differential conclusions alone can all be supplied by motion
+confined to the interior of each color.
+
+\paragraph{Moving graph foliations with arbitrary compressible speed.}
+Suppose in a translating frame the flow takes each curve
+$x=u+\phi(0,y)$ to a curve $x=U_t(u)+\phi(t,y)$, for a smooth
+periodic graph profile and a smooth circle reparametrization $U_t$
+independent of the point on each curve. The profile, its curvature
+and the speed along each curve can vary in time. Write
+$L_1=\|\partial_y\phi(1,\cdot)\|_\infty$. The original disk test
+then forces
+\[
+       c_{\kappa,\lambda}/\varepsilon
+          \le C_\lambda\left(1+(1+L_1)\iint|\partial_x b_2|\right).
+                                                                    \tag{5}
+\]
+In particular a uniform endpoint slope gives an inverse-radius cost
+even for nonstationary flows. There is no intermediate curvature
+or slope bound in (5).
+
+In coordinates $(u,y)=(x-\phi(t,y),y)$, area is unchanged. The flow
+has the form $(U_t(u),Z_t(u,y))$, with
+$\dot Z_t=v(t,U_t,Z_t)$ and $v(t,u,y)=b_2(t,u+\phi(t,y),y)$ in the
+translating frame. Its determinant is $U_t' Z_{t,y}=J_t$.
+Integrating at fixed $u$ over the initial vertical circle gives
+$\lambda\le U_t'\le\lambda^{-1}$ since $Z_t$ has vertical degree one.
+Hence $\lambda^2\le Z_{t,y}\le\lambda^{-2}$. Differentiation of
+the scalar equation gives
+\[
+  Z_{1,u}=Z_{1,y}\int_0^1
+    \frac{(\partial_u v)(t,U_t,Z_t)\,U_t'}{Z_{t,y}}\,dt .
+\]
+Here $\partial_u v=\partial_x b_2$ at the physical position.
+In physical coordinates $F_1 e_1=(U_1'+\phi_y(1,Z_1)Z_{1,u},Z_{1,u})$.
+Integration over labels and change of variables along the flow bound
+$\int|F_1e_1|$ by the right side of (5). Summing (3) proves the claim.
+A separate \href{sharp-mixing-cost-for-a-moving-family-of-translated-graphs.pdf}{sharp graph-family estimate} replaces the terminal supremum by total variation and bounds its growth by physical action.
+Translation changes neither derivative nor disk fractions and an
+initial vertical offset in the color is harmless. In particular the
+estimate allows arbitrary tangential speeds on translated copies of
+a sinusoidal wall, provided the entire foliation is material.
+
+\paragraph{A trace audit at the sinusoid's inflections.}
+A bound on path strain needs care when only one interface is specified.
+Write $a=1/(8\pi n)$, $\phi(y)=4a\sin(y/(4a))$ and
+$d=x-\phi(y)$, interpreted periodically in $x$. Set
+\[
+                 b(t,x,y)=u(t) g(d)\,(\phi'(y),1).
+\]
+This smooth incompressible field keeps $d$ constant. Choose
+$g=0$ immediately to the left of a fine transition at $d=0$,
+$g=1$ on its right plateau, with a return to zero by $d=a$.
+Its variation is two. Across a forward pulse of integral
+$B=\int u(t)dt=\alpha a$, $u\ge0$, $0<\alpha\ll1$, a point
+on the right plateau moves vertically by $B$. At one on the left
+the velocity vanishes. At the moving point all of the gradient
+has size $u(t)|\phi''(y)|$. Start with $y$ within $B/8$ of
+an inflection. Along its path
+\[
+       \int |Db(t,X_t)|dt
+           =\int_{y_0}^{y_0+B}|\phi''(y)|dy\le C\alpha^2 .
+\]
+There are positive-area populations on both plateaus arbitrarily
+close across the same curved transition, using transition width
+much smaller than $B$. They can start at separations much smaller
+than $B$ and cross many genuine vertical thresholds. Yet
+$B/(a\cdot C\alpha^2)\to\infty$. The total physical action of the
+pulse is $O(B)$ by integrating $|g'|$ and $|g\phi''|$.
+This rules out a uniform inference $B\lesssim a\varepsilon_0$ from
+path strain at most $\varepsilon_0$ in this example. Indeed the
+minimum over starting heights of the indicated curvature integral
+is comparable to $\min((B/a)^2,B/a)$, by integration of the absolute
+sine on an interval of length $B/(4a)$. With time reversals even
+this statement concerns net travel. Repeating a forward and inverse
+pulse leaves the map unchanged while adding absolute jump variation.
+The conjecture asks about the actual final colors. To deduce it from
+(1)--(4) still requires bounding the total signed transverse strain
+on the compressed material directions of the labels in (3).
+\end{document}

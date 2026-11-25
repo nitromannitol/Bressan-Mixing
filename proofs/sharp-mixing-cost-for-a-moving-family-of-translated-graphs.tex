@@ -1,0 +1,126 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=.94in,vmargin=.8in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{1.5em}
+\begin{document}
+\begin{center}
+{\Large\bfseries Sharp mixing cost for a moving family of translated graphs}\\[3pt]
+Bressan Mixing Project, 25 November 2026
+\end{center}
+Consider the original disk-mixing and bounded-compression assumptions.
+Suppose for each $t$ the flow carries every initial graph
+$x=u+\phi(0,y)$ onto $x=U_t(u)+\phi(t,y)$ on the torus, with the same
+smooth periodic profile $\phi(t,\cdot)$ for all $u$. Sliding along a
+graph and the transverse circle reparametrization $U_t$ can both be
+time-dependent and compressible. Set
+$H=\iint|\partial_y b_1|$, $V=\iint|\partial_x b_2|$, and
+$L_t=\int_0^1|\phi_y(t,y)|\,dy$. For all sufficiently small
+$\varepsilon$,
+\[
+  \frac{c_{\lambda,\kappa}}{\varepsilon}
+       \le 1+(1+L_1)V\le 1+(1+L_0+H)V.                           \tag{1}
+\]
+In particular the least cost when the starting curves are straight
+vertical circles is of order $\varepsilon^{-1/2}$, with matching
+smooth incompressible examples. For uniformly bounded terminal
+variation the necessary vertical cost is of order at least
+$\varepsilon^{-1}$. Velocities and curvatures can change arbitrarily
+often. The same conditions can be imposed in a translating frame.
+
+\paragraph{The inverse height in graph coordinates.}
+In $(u,y)=(x-\phi(t,y),y)$ the flow is $(U_t(u),Z_t(u,y))$ and
+$J_t=U_t'Z_{t,y}\in[\lambda,\lambda^{-1}]$. Both circle maps are
+orientation preserving and have degree one in their own arguments,
+by continuity from the identity. Integrate in the initial height
+at fixed $u$ to get $U_t'\in[\lambda,\lambda^{-1}]$ and
+$Z_{t,y}\in[\lambda^2,\lambda^{-2}]$. Put
+$v(t,u,y)=b_2(t,u+\phi(t,y),y)$. Differentiating
+$\dot Z_t=v(t,U_t,Z_t)$ yields
+\[
+      Z_{1,u}=Z_{1,y}\int_0^1
+      \frac{(\partial_u v)(t,U_t,Z_t)U_t'}{Z_{t,y}}\,dt .
+\]
+In particular $\int |Z_{1,u}|\le C_\lambda V$ by changing variables
+in space and using $\partial_u v=\partial_x b_2$ at the physical point.
+Let $B(u,y)$ be the initial height of the terminal particle with
+terminal graph coordinates $(u,y)$. The inverse triangular matrix gives
+$|B_y|\le\lambda^{-2}$ and $\int |B_u|=\int|Z_{1,u}|\le C_\lambda V$:
+the denominator in the off-diagonal entry cancels exactly with the
+Jacobian. All circle-valued derivatives are computed in lifts.
+The initial height at a physical terminal position is consequently
+$B(x-\phi(1,y),y)$.
+
+\paragraph{Using every disk at bounded average profile oscillation.}
+Select heights $y$ with
+$\int_{y-\varepsilon}^{y+\varepsilon}|\phi_y(1,t)|\,dt
+\le C_\lambda\varepsilon L_1$. By averaging over the circle and
+Markov, excluded heights occupy at most $\lambda/8$, choosing
+$C_\lambda$ sufficiently large; if $L_1=0$ retain all heights.
+The image of $1/8<y_0<3/8$ has area at least $\lambda/4$. Thus at
+least $\lambda/8$ of terminal area is deep blue at selected heights.
+Draw a uniform neighbor in the physical $\varepsilon$-disk and retain
+the white ones. Their plan has mass at least $\kappa\lambda/8$.
+Each pair differs by at least $1/8$ in initial circular height.
+
+For a physical offset $(d_x,d_y)$ of length at most $\varepsilon$,
+put $u=x-\phi(1,y)$ and
+$D=d_x+\phi(1,y)-\phi(1,y+d_y)$. At selected heights
+$|D|\le\varepsilon(1+C_\lambda L_1)$.
+The difference of initial heights is bounded by the change of
+$B$ from $(u,y)$ to $(u,y+d_y)$, then to $(u+D,y+d_y)$.
+The first change is at most $\lambda^{-2}\varepsilon$. At fixed
+$y,d_x,d_y$, after integration over all $x$ the second is at most
+$|D|\int|B_u(v,y+d_y)|\,dv$ by the fundamental theorem on a circle.
+This holds also for offsets wrapping more than one period.
+Enlarging the nonnegative integral over retained pairs to all
+$x$ at selected heights, then averaging over $y$ and disk offsets,
+gives $c_{\lambda,\kappa}\le C_\lambda\varepsilon
+[1+(1+L_1)V]$.
+
+\paragraph{Variation of the profile itself.}
+The graph coordinate has velocity $p(t,u)$ independent of $y$.
+Thus $b_1-\phi_t-\phi_y b_2=p(t,x-\phi(t,y))$.
+Averaging in physical $x$ gives
+\[
+ \phi_t+\overline b_2(t,y)\phi_y=\overline b_1(t,y)-\overline p(t).
+\]
+Follow the smooth one-dimensional characteristics of $\overline b_2$.
+Composition with an increasing degree-one diffeomorphism preserves the
+total variation of a scalar profile; the spatially constant forcing
+has zero variation. Integrating the variation of the remaining forcing
+gives $L_1\le L_0+\int\!\int|\partial_y\overline b_1|\le L_0+H$.
+This proves (1), in particular $H+V\ge c_{\lambda,\kappa}
+\varepsilon^{-1/2}$ when $L_0=0$.
+
+\paragraph{A smooth two-stage sequence attaining the rate.}
+Use integer $k$ large and a smooth, real, one-periodic $f_k(x)$
+equal to $kx$ on $[d,1-d]$ in the unit lift, with total variation
+at most $Ck$. For example convolve the periodic sawtooth $kx$
+on $[0,1)$ with an even smooth kernel supported in $(-d,d)$.
+Run a vertical shear of displacement $f_k(x)$, then a horizontal
+one of displacement $f_k(y)$, with smooth time pulses. The Jacobian
+is one, the total action is $O(k)$, and the initial vertical circles
+remain vertical through the first stage and then become translates
+of the growing horizontal shear profile. The family therefore obeys
+the graph hypothesis at every time.
+
+Outside the two transition strips encountered during the two steps,
+the map modulo one agrees with the integer linear torus map
+$(x,y)\mapsto(x+k(y+kx),y+kx)$. Its inverse initial height at
+terminal $(x,y)$ is $(1+k^2)y-kx$ modulo one. The exceptional
+terminal area is at most $4d$, by area preservation. For these
+linear stripes the error of either color fraction from $1/2$
+in a disk of radius $\varepsilon$ is at most
+$C/(\varepsilon|(-k,1+k^2)|)$, by integration over chords
+parallel to this frequency vector. The exceptional fraction in
+any disk is at most $4d/(\pi\varepsilon^2)$. For prescribed
+$\kappa<1/2$ take $k=\lceil C_\kappa\varepsilon^{-1/2}\rceil$,
+then $d$ sufficiently small compared to
+$(1/2-\kappa)\varepsilon^2$. This verifies the original every-disk
+condition at cost $O_\kappa(\varepsilon^{-1/2})$ for all sufficiently
+small radii. The general conjecture allows the shapes of material
+graphs to differ by more than a translation and allows the curves to
+fold over in the vertical coordinate.
+\end{document}
