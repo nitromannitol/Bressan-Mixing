@@ -1,0 +1,136 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=.90in,vmargin=.80in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={First crossings of heat variance in an every-disk mixer}}
+\newcommand{\T}{\mathbb T^2}
+\newcommand{\dd}{\,d}
+\begin{document}
+\begin{center}
+{\Large\bfseries First crossings of heat variance in an every-disk mixer}\\[3pt]
+24 November 2026
+\end{center}
+
+Neon's checkpoint 25 claims that the first crossings of one positive
+heat-variance level at distinct dyadic radii can coincide exactly.
+We check the exact statement and the quantitative issue it raises
+for the full conjecture.
+
+\paragraph{Strict ordering.}
+Let $P_t$ be the flat torus heat semigroup. For a transported
+indicator $f=f(t,\cdot)$ of mean $1/2$ in an incompressible flow set
+\[
+ V_r(t)=\tfrac14-\|P_{r^2}(f-1/2)\|_2^2
+       =\frac12\iint |f(t,x)-f(t,y)|^2 p_{2r^2}(x-y)\dd x\dd y .
+\]
+For every $t$ and $0<r_1<r_2$ one has $V_{r_1}(t)<V_{r_2}(t)$.
+In Fourier coordinates their difference in increasing order is
+a sum of $|\widehat f(k)|^2(e^{-8\pi^2r_1^2|k|^2}
+-e^{-8\pi^2r_2^2|k|^2})$ over nonzero $k$, positive for every
+nonconstant indicator. The quantities vary continuously in time.
+If both start below a level $b$ and the finer one reaches $b$, the
+larger-radius first hit is strictly earlier.
+
+\paragraph{One example for an interval of levels.}
+Fix $0<\kappa<1/2$ and $0<b_0<b_1<1/4$. For every sufficiently
+large even $n$ there is a smooth area-preserving flow from the
+original half-band mixing in every disk of radius $\epsilon_n=2^{-3n}$
+at fraction $\kappa$, with total action comparable to $n$.
+Simultaneously for \emph{every} $b\in[b_0,b_1]$, all first hits
+$\tau_r(b)$ for $2^{-2n}\le r\le2^{-n}$ lie in one interval with
+action at most $C/n$. The interval may depend on $b$. In particular
+the strict first hits across $n+1$ dyadic radii have vanishing
+combined cost between the earliest and the latest. This is a
+statement in the action parameter and cannot be produced by merely
+running a fixed motion faster.
+
+\paragraph{Preparing the tiles.}
+Divide the torus into $n^2$ squares of side $s=1/n$. Apply a
+vertical shear of displacement $1/2$ on the right half of each
+vertical column of width $s$, and zero on its left half. Smooth
+the transitions in narrow vertical bands of total area $\le e$,
+where $e>0$ may be chosen arbitrarily small after $n$ is fixed.
+Use a monotone interpolation at each jump and a nonnegative smooth
+time profile of integral one. The action of this stroke is exactly
+$n$. Outside the transition bands the final color in every tile is
+its left half or its right half. The grid includes the initial
+boundary at height $1/2$. At intermediate times the color differs
+by at most $e$ in area from an indicator of perimeter $O(n)$:
+each unsmoothed column half simply carries a translated half-band.
+For any indicator of perimeter $P$, $V_r\le CrP$ by the translation
+inequality averaged against the Gaussian heat kernel in the second
+formula for $V_r$. Changing the indicator on area $e$ changes
+$V_r$ by at most $C e$ by the same formula. Thus the preparation
+stays below $b_0$ at every tested radius.
+
+\paragraph{Processing one tile at a time.}
+Take $\ell=s/2^{4n}$. Activate each tile once in any order, keeping
+all others fixed. On activation rearrange its ideal half-color into
+alternating vertical strips of width $\ell$, to an arbitrarily
+prescribed area error. The dyadic row interleaving construction
+in the \href{material-circles-in-an-arbitrary-mixer.pdf}{material
+circles audit}, rotated by a right angle, gives smooth velocity
+supported in the interior, with action $C n s^2$ per tile,
+independent of the error tolerance. At each dyadic round it
+exchanges adjacent middle quarters of blocks, using smooth
+area-preserving rectangle half-turns. A round costs $C s^2$.
+Complementing the color gives the same construction for a right
+half. Set the sum of these local errors at most $e$. The initial
+preparation error is transported with its area preserved. At any
+time all processed or unprocessed tiles agree with their target
+or their initial half respectively, to total error $\le2e$. The one
+active tile may be arbitrary. Make all velocities flat in time at
+stage boundaries. The total action lies between $n$ and $C n$.
+
+\paragraph{Uniform heat estimates.}
+Write the variance as the integral of $1/4-(P_{r^2}(f-1/2))^2$,
+whose integrand lies in $[0,1/4]$. If $j$ tiles are finished and
+the next is active, then uniformly at every tested radius,
+\[
+    \frac{j}{4n^2}-E_n\ \le\ V_r(t)\ \le             \frac{j+1}{4n^2}+E_n,\quad
+   E_n=C\big(n2^{-n}+(\ell\,2^{2n})^2+e\big).                 \tag{1}
+\]
+At the endpoints of the tile activations $V_r$ differs from the
+finished area divided by four by at most $E_n$.
+To check this, replace the color on all inactive tiles by its
+ideal value at $L^1$ cost $2e$, leaving the active tile alone.
+The integrated error in the squared smoothed function is at most
+$2e$ by $L^1$ contraction and the uniform bound $1/2$ on the
+centered function. On a finished tile compare with the periodic
+one-dimensional alternating strips extended over the plane.
+The centered Gaussian smoothing of those strips has magnitude
+$C\ell/r$ by integration by parts against their bounded primitive
+of size $C\ell$. The comparison error integrated over a square
+is bounded by the expected area of points whose Gaussian shift
+leaves the square, at most $Cr$ times its perimeter. This follows
+by translating the square in the lift and averaging the
+translation inequality. On each unprocessed half-tile the same
+comparison is with the corresponding constant, with zero bulk
+variance there. All tile and half-tile perimeters sum to $O(n)$.
+The active tile contributes between zero and $1/(4n^2)$. This
+proves (1).
+
+Choose $e\ll\epsilon_n^2$, so $E_n<1/(20n^2)$ for large $n$.
+For any $b\in[b_0,b_1]$ set $k=\lfloor4n^2 b\rfloor$.
+Before the $k$th tile begins, (1) and its endpoint version put
+all tested variances strictly below $b$. At the end of tile $k+2$
+they all exceed $b$. These indices are interior for large $n$.
+Hence all the first hits occur within the activation of the three
+tiles $k,k+1,k+2$, proving the asserted action bound.
+
+\paragraph{Checking every terminal observation disk.}
+At the end the error from the piecewise stripe pattern has area
+at most $2e$ globally. Each $\epsilon_n$-disk meets at most four
+tiles up to null boundaries. In each convex intersection with a tile,
+horizontal chords integrate the centered vertical stripes with error
+at most $C\ell$ per chord, hence total error at most $C\ell
+\epsilon_n$ per tile. The discrepancy in the blue fraction is
+therefore bounded by $C\ell/\epsilon_n+2e/(\pi\epsilon_n^2)$
+for every center. Choose $e$ in terms of $\kappa,n$ and take
+$n$ sufficiently large. This verifies the original fixed fractions
+in all disks. The construction pre-pays for many local rearrangements.
+It rules out a positive lower bound on the action between first
+crossings of global heat-variance levels, even with a whole interval
+of levels available. It leaves the full conjectured cost intact.
+\end{document}
