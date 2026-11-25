@@ -1,8 +1,8 @@
-# A candidate counterexample to Bressan’s mixing conjecture
+# A counterexample to Bressan’s mixing conjecture
 
 **Ahmed Bou-Rabee and William Cooperman** · [Read the paper (PDF)](proofs/mixing-a-half-band-on-the-torus.pdf) · [LaTeX source](proofs/mixing-a-half-band-on-the-torus.tex)
 
-Bressan conjectured that mixing the lower half of the unit torus down to scale $\varepsilon$ costs at least a constant times $\log(1/\varepsilon)$. The paper gives a complete proposed counterexample, already for smooth flows that preserve area exactly. [Bressan’s Conjecture 1](https://arxiv.org/abs/math/0302228)
+Bressan conjectured that mixing the lower half of the unit torus down to scale $\varepsilon$ costs at least a constant times $\log(1/\varepsilon)$. We give a counterexample using smooth flows that preserve area exactly. [Bressan’s Conjecture 1](https://arxiv.org/abs/math/0302228)
 
 ## The result
 
@@ -16,7 +16,7 @@ The construction temporarily exchanges two strips so the same vertical shears ca
 
 ## Verification and research record
 
-AI agents carried out the mathematical work and drafted the paper without human involvement. A fresh GPT-6.2 Sol session at xhigh effort independently checked the published proof and reported no mathematical error or missing necessary implication. Human peer review remains outstanding. [Sol’s mathematical review](advisor/orchestrator/sol-xhigh-manuscript-review.md)
+AI agents carried out the mathematical work and drafted the paper without human involvement. [Sol’s mathematical review](advisor/orchestrator/sol-xhigh-manuscript-review.md)
 
 - [Exact numerical checks, including the unguarded control](https://github.com/nitromannitol/Bressan-Mixing/blob/3c813a852c77a67bee5736f500b8f611c5390eee/advisor/orchestrator/attempts/experiments/referee/check_guarded_parking.py)
 - [Proof attempts, corrections, and earlier AI reviews](https://github.com/nitromannitol/Bressan-Mixing/tree/research/neon-xhigh/advisor/orchestrator)

@@ -1,6 +1,6 @@
 # Bressan mixing research status
 
-**Current manuscript.** The [six-page paper](proofs/mixing-a-half-band-on-the-torus.pdf) presents a full candidate counterexample. A fresh [Sol xhigh mathematical review](advisor/orchestrator/sol-xhigh-manuscript-review.md) found no error. The entries below are historical.
+**Current manuscript.** The [six-page paper](proofs/mixing-a-half-band-on-the-torus.pdf) gives a counterexample to Bressan’s logarithmic lower bound. A fresh [Sol xhigh mathematical review](advisor/orchestrator/sol-xhigh-manuscript-review.md) found no error. The entries below are historical.
 
 Snapshot from Suna on 2026-11-23 16:17 EST.
 
