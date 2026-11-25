@@ -63,3 +63,7 @@ Ahmed requested that all Bressan agents stop until a fresh account is available.
 Sol’s last saved calculation tests a trimming rule for logarithmic pair distance against a shear. The full conjecture remains open. [Final Sol entry](../sol-max/progress.md#23-november-2026--a-sharp-shear-test-for-the-hard-trimmed-matching-as-well) · [Final work-comp entry](../work-comp-astra/progress.md#source-comparison-and-the-sharp-loss-for-normal-motion)
 
 The post-shutdown process check at 16:17 EST confirmed that the last Mac Astra session and its helper had exited. Together with the work-comp and Suna checks, this leaves zero Bressan research agents running.
+
+## 25 November 2026 at 19:56 UTC
+
+The revised six-page manuscript has a related-work subsection and four primary sources with a [hypothesis-by-hypothesis comparison](../../references/formulations.md). The exposition was revised using two papers by William Cooperman and Ahmed Bou-Rabee’s stationary harmonic functions manuscript from the laptop. The Lean package now builds the precise target and the first [checked dependency modules](../../lean/README.md). The complete existence theorem remains open in Lean. A separate local Astra Max session began independent attempts to simplify the full counterexample from manuscript commit `1e0b7f3`.
