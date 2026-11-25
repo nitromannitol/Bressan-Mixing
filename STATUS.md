@@ -1,5 +1,7 @@
 # Bressan mixing research status
 
+**Current manuscript.** The [six-page paper](proofs/mixing-a-half-band-on-the-torus.pdf) presents a full candidate counterexample. A fresh [Sol xhigh mathematical review](advisor/orchestrator/sol-xhigh-manuscript-review.md) found no error. The entries below are historical.
+
 **25 November 2026, candidate counterexample.** A complete manuscript constructs smooth incompressible flows from the prescribed half-band with a fixed fraction of each color in every final disk and a claimed action of order smaller than log(1/ε). It revises Carbon's parking construction, proves an exact scheduling identity, and repairs the remaining deficient cells. Five internal AI reviews found no gap, including an isolated Gemini Neon XHigh review of the full manuscript. External mathematical review is outstanding. [Full Gemini referee report](advisor/orchestrator/guarded-parking-neon-referee.txt) [Manuscript](proofs/guarded-parking-and-every-disk-mixing.pdf) · [Audit and exact-grid test](advisor/orchestrator/progress.md#25-november-2026--a-complete-candidate-counterexample-for-the-prescribed-half-band-in-every-disk)
 
 **25 November 2026.** Both independent workers are pursuing standalone proofs of the full conjecture. The new archive contains their written attempts, including failed arguments, retractions, and experimental scripts. The unrestricted bound remains open. [Proof-attempt archive](advisor/orchestrator/attempts/README.md) · [Dated audit findings](advisor/orchestrator/progress.md)
