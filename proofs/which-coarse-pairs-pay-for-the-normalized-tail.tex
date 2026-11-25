@@ -1,0 +1,201 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=.83in,vmargin=.77in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\dd}{\,d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf1}
+\title{Which coarse pairs pay for a large normalized density?}
+\author{Referee audit of Carbon's multiscale report, Phase 47}
+\date{25 November 2026}
+\begin{document}
+\maketitle
+We verify the coarse-to-fine accounting of Theorem 47.1 and test the
+exhaustion argument in Theorem 47.3. There is an exponential bound
+on the coarea measure of high observations supplied by fixed groups of
+particle pairs. The bound counts the union of all participating labels
+over the observation period. Instantaneous compression controls a
+different quantity.
+
+\paragraph{Notation and identity.}
+Use the candidate's original opposite-color coupling $\mu$ and global
+first windows at $R_p=2^{-p}$ for $12\le p\le Q=\lfloor J-2\rfloor$,
+$J=\log_2(1/\eps)$. Write $B=\iint|Du|_{\rm op}$ for the action and
+$\dd P$ for time, velocity coordinate, level value and arclength along
+each constituent level boundary. Their total measure is at most $2B$.
+An observation $e$ specifies all these variables including its boundary
+point. For each pair $v=(z,w)$ let $k_p(e,v)$ be its raw contribution
+at that observation: the indicator of the global window, straddling,
+and the width and chord tests times
+$\ind_{B(x,2R_p)}(y)/(R_p L(x,p))$, with $x$ its first endpoint and
+$L(x,p)$ the observed boundary length in that ball.
+Write $\bar a_p(e)=\int k_p(e,v)\dd\mu(v)\le M=2\pi\lambda^{-2}$,
+using $L\ge2R_p$ and the marginal bound.
+
+For $T>0$ form $U_{11}=0$ and for increasing $p$ set
+\[
+ \dd b_p^{\rm lo}(t,v)=4\!\int_{e\text{ at }t}
+       k_p(e,v)\ind_{U_{p-1}(e)\le T}\dd P_t(e)\dd t,\qquad
+ a_p(e)=\int k_p(e,v)e^{-b_p^{\rm lo}(t,v)}\dd\mu(v),\quad
+ U_p=U_{p-1}+a_p.
+\]
+Clocks start at zero. The high clock $b_p^{\rm hi}$ uses the
+complementary indicator and no damping in its defining increment.
+For any measurable $D$ in observation space and Borel family of
+pair labels $C_p$ supplying all contributions of $k_p$ on $D$,
+Tonelli and the ordinary chain rule yield
+\[
+ 4\int_D a_p\ind_{U_{p-1}\le T}\dd P
+ \le\int_{C_p} \int e^{-b_p^{\rm lo}}\dd b_p^{\rm lo}\dd\mu
+ \le\mu(C_p).                                                     \tag{1}
+\]
+Only supply on $D\cap\{U_{p-1}\le T\}$ is needed here. The pair's
+clock is averaged over its boundary arc. A low prefix at one point
+of the arc need not make its entire clock run at full speed.
+
+\paragraph{A bound with an exponential factor.}
+Consider a set $D$ of observations. Suppose all nonzero contributions
+up to the first prefix exceeding $T$ there have $R_p\le W$ and
+families $C_p$ as in (1) with
+$\mu(C_p)\le A R_p/W$. Observations where $U_Q\le T$ may be omitted.
+Then for $k=\lfloor T/(2M)\rfloor$,
+\[
+             P(D\cap\{U_Q>T\})\le \frac{A}{T}\,2^{-k}.           \tag{2}
+\]
+Indeed let $p_*$ be the first crossing index at the observation.
+Among the radii $2^{-k}W<R_p\le W$ there are at most $k$ indices,
+whose combined density is at most $kM$. Consequently the retained
+low-prefix terms with $p\le p_*$ and $R_p\le2^{-k}W$ sum to more than
+$T/2$. Integrate, apply (1), and sum the geometric series
+$\sum_{R_p\le2^{-k}W}R_p\le2^{1-k}W$. This proves (2);
+the resulting numerical coefficient is at most the one displayed.
+It suffices more generally that the low-prefix terms through the
+first crossing have the stated representation on each $D$.
+
+For instance, take a fixed rectangle of width $W$ and length
+$L\ge W$. If in coordinates at a \emph{common reference time} all
+participating first endpoints at radius $r\le W$ lie in its exterior
+$Cr$-collar, the marginal bound gives $\mu(C_p)\le C'\lambda^{-2} Lr$,
+hence $A=C'\lambda^{-2} LW$. This also holds after subtracting a
+common translation if the participating first endpoints retain their
+positions in those coordinates. The enlarged rectangle itself has
+area at least $LW$; its exterior collar has area $O(Lr)$.
+Estimate (2) concerns coarea measure. To infer a bound on the level
+and time measure of a stroke one also needs a lower bound for the
+length of the high part of its boundary at those times and levels.
+Mere intersection with a core gives no such lower bound.
+
+\paragraph{A genuine high observation and the rate in (2).}
+The exponential dependence in (2) can occur even on actual globally
+mixed half-bands. Put $\eps=2^{-10n}$, $a=8^{-n}$,
+$r_i=a8^{-(i-1)}$, $s=r_n=8a^2$.
+Use the row placement from
+\href{an-identity-excursion-on-any-terminal-mixed-set.pdf}{the mixed-endpoint audit}
+and the terminal coloring from
+\href{the-global-straddling-tail-on-long-level-curves.pdf}{the global straddling audit}.
+The latter is a smooth incompressible mixer of action $O(n)$
+with mixing fraction $1/4$ in every $\eps$-disk. Select one good row
+of the former, translated to $y=0$. At the pause its scale-$r_i$
+cohorts have masses $m_i$ with $\sum_i m_i/r_i^2\ge cn$.
+Their two endpoints are near $(r_i,\pm3r_i/8)$, are in their
+global first windows, and have damping bounded below. All preparation
+corridors have $|x-r_i|<r_i/32$, and preparation moves labels by
+at most $Ca$.
+
+Use a horizontal shear with a smooth step across $y=0$ and the
+opposite step at $y=1/2$, each of width $O(\eps^4)$. Hold the upper
+plateau fixed and move the lower plateau horizontally through
+displacement $0\le d\le s/64$, then undo the shear, finish opening,
+and reverse the preparations. Each parked pair straddles every
+intermediate regular level. Its separation changes by at most $s/64$
+during the pulse, keeping it strictly in its same first window.
+Each level domain is a vertical-coordinate interval of width
+$1/2+O(\eps^4)$ times the horizontal circle; its area divided by
+perimeter exceeds $1/5$, and both full chords have length at least
+$1/3$. The entire outward pulse adds at most $4(s/64)/r_i$ to the
+scale-$r_i$ clock. All the earlier bounded damping thus persists for
+the raw full clock, and hence for the low clock as well.
+
+Consider the observations $D$ on the level arcs near $y=0$ with
+$|x|<s/16$ during the outward pulse. Every marked first endpoint at
+radius $r_i$ is within $2r_i$ of these arcs. The local arclength in
+its $2r_i$-ball is at most $4r_i$. Its contribution to $a_{-\log_2 r_i}$
+is therefore at least $c m_i/r_i^2$ after integration over the marked
+pairs. At threshold $T=c_1 n$ for sufficiently small $c_1>0$, the
+first crossing of the prefix occurs by radius $s$ everywhere on $D$.
+Moreover $P(D)\ge cs^2$ by multiplying arc length by total velocity
+jump integrated in time.
+
+These observations have $W=Ca$ for a sufficiently large fixed $C$:
+larger radii cannot be active during the pulse because of the
+displacement bound up to that time. Only radii $r\ge s$ need
+supply families before the first prefix crossing. Any contributing
+first endpoint then lies within $O(r)$ of the row origin at the
+common pause, since the subsequent pulse moves it by at most $s/64$.
+Its label mass is at most $C'r^2$. Thus one can take $A=C''a^2$ in
+(2), and $P(D)/A\ge c(s/a)^2\ge c\exp(-C'T)$.
+Consequently no bound with superexponential decay in $T$ holds
+uniformly under just these supply assumptions.
+
+The construction also tests the new pair event itself.
+Take deep-blue first endpoints in $|x|<s/40$,
+$\eps/4<y<\eps/3$ and white partners with vertical offset
+in $[-0.70\eps,-0.65\eps]$ and horizontal offset less than
+$0.1\eps$ in magnitude. The terminal coloring agrees outside area
+$o(\eps^2)$ with the integer-shear coloring of vertical frequency
+at least $H/\eps$. Integration on vertical lines, with $H$ fixed
+sufficiently large, gives a fixed deep-blue fraction in the launch
+rectangle and a fixed white fraction in every partner rectangle.
+The prescribed normalized coupling gives ordered mass at least
+$c\eps s$. These pairs are untouched by preparation and see zero
+velocity gradient on both plateaus throughout the pulse.
+At every $7n\le q\le8n$ their first crossing from $R_q/2$ to $R_q$
+takes place on the outward leg. On the entire boundary arc sampled
+in that fine clock one has $|x|<s/16$ and $U_{q-1}>T$ from the
+parked straddling cohorts. Thus $b_q^{\rm lo}=0$ there and the
+high clock accrues at least $2$ on every one of these consecutive
+windows: displacement increases by at least $R_q/2$ and the
+clock charges $4\dd d/R_q$. In contrast to a configuration with
+bystanding coarse pairs, the measured pairs pass the full Phase 47
+test. Their displayed mass tends to zero.
+
+\paragraph{Consequence for the unrestricted candidate.}
+The original coupling forces $\eta J$ pair-shell mass with
+$\eta=\lambda\kappa/32$. The velocity splitting of the candidate gives
+$2\le A'_q+B'_q+b_q^{\rm lo}+b_q^{\rm hi}$ at exit.
+The two narrow or thin-chord terms at threshold $1/3$ cost
+$C_\lambda B$ after summing (3.12a--b).
+For the low clock use $\ind_{b_q^{\rm lo}\ge2/3}\le
+(1-e^{-b_q^{\rm lo}})/(1-e^{-2/3})$ and
+$\sum_q a_q\ind_{U_{q-1}\le T}\le T+M$ pointwise.
+Tonelli therefore bounds the low-clock count by
+$8(T+M) B/(1-e^{-2/3})$. For the high clock apply Markov directly
+at $2/3$. Summing gives
+\[
+ \eta J\le C_\lambda(1+T) B
+      +6\sum_q\int \bar a_q\ind_{U_{q-1}>T}\dd P
+ \le C_\lambda(1+T) B+6 M J\,P(U_Q>T).                          \tag{3}
+\]
+This uses the full mixing hypotheses and no assumption about recurring
+particle groups. In particular on a hypothetical sequence with
+$B/J\to0$ take $T=\eta J/(4 C_\lambda B)$. For all sufficiently
+large $J$, (3) gives $P(U_Q>T)\ge\eta/(12M)$.
+
+For \emph{any} countable covering of these high observations by
+$D_h$ satisfying the supply conditions of (2), with possibly different
+widths $W_h$ and constants $A_h$, it follows that
+\[
+      \sum_h A_h\ \ge\ \frac{\eta}{12M}\,T\,2^{\lfloor T/(2M)\rfloor}.
+                                                                    \tag{4}
+\]
+Overlaps between the observation sets cause no problem. Even leaving
+uncovered a set of coarea measure at most $\eta/(24M)$ loses only
+a factor of two. In particular a uniformly bounded total supply
+constant for such a covering would prove the original logarithmic
+lower bound. For finite data this follows by taking a fixed large
+$T$ in (2)--(3). Establishing such a covering for arbitrary admissible
+histories remains open. Particles that pass near the same moving
+level boundary at different times can be different labels; the
+Jacobian bounds at separate times do not control their union.
+\end{document}
