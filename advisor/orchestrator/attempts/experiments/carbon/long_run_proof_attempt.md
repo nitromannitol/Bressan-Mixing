@@ -175,3 +175,11 @@ $$\frac{d}{ds} M_q^{\mathrm{Lag}}(s, z) \;=\; \Big(\partial_s\widetilde{\rho}_{s
    $|D\widetilde{\Phi}_1(\check{w}) e_2| \le \frac{\lambda_0^{-1}}{\ell(1)} + 2\lambda_0^{-1}\ell(1)\int_0^1 \frac{|D_y\check{v}|_{\mathrm{op}}}{\ell(\tau)^2}\,d\tau$ (`explaining horocycle intermediate collapse \min_\tau \ell(\tau) \le \sqrt{2/M}`).
 3. **Isolation Stress-Tests (`Theorem 61.3`):**
    Rescaled telescoping dipoles have $|\Omega_0^* \cap B(0, 1)| \ge \frac{\pi}{64}$, and 3-way grazing / dead-water splitters all force $M_{\mathrm{HL}}(\widetilde{S}_{\check{v}}) \gtrsim \lambda_0^2\ln(1/\epsilon)$.
+
+## 24. Phase 65 Allard Cancellation, $\Lambda = 1$ Vacuity Filter (`\mathcal{Q}_{\log}(s)` & `\mathcal{I}(s)`), & Universal Bi-Contact Density Lemma
+1. **Allard First-Variation Tangential Cancellation & Hard Saturation (`Phase 65 Theorem 1.1`):**
+   Cancels $\eta_\rho(\tau\cdot D_y\check{v}\,\tau)$ identically in `(1.2)`; $\eta_0(z) = \exp(-2\sqrt{|z|^2 + 1/16})$ + hard saturation $\Theta$ sets $\Theta'(u_\rho) \equiv 0$ on $d_\Gamma \le \frac{\rho}{2}$, self-normalization $D_\rho$ caps mass per $\rho$-ball at $\le e^5$, and fixed-vertex polygon $\Gamma_\rho^{\mathrm{poly}}(s)$ sets $\kappa \equiv 0$ on open chords.
+2. **$\Lambda = 1$ Linear-Saddle Vacuity Filter (`Parent Discovery`):**
+   Unweighted $\widetilde{\mathcal{W}}(0) - \widetilde{\mathcal{W}}(1)$ drops by $(1 - e^{-1}) 8 M\ln M$ even at $\Lambda = 1$ on $\check{v} = (-x_1, +x_2)$ (`and single-shell \sum \mathcal{E}_k has vacuous K \le C\Lambda K if y \in \widetilde{\Phi}_s(A_k^*) is dropped`), whereas **quadratic** $\mathcal{Q}_{\log}(s) = \int_{\rho_{\min}}^1 \ln_+(\frac{\widetilde{A}_\rho(s)}{8\pi\lambda_0^{-1}})\,\frac{d\rho}{\rho}$ and `Theorem 61.1(2)`'s $\mathcal{I}(s)$ (`or double-sum \sum_{4 \le j \le k < K} \mathcal{E}_{k, j}(s)`) have LHS $\asymp K^2$ vs. RHS $\asymp \Lambda K$, yielding non-vacuous $K \lesssim \Lambda$!
+3. **Universal Bi-Contact Density Lemma (`Unifying 4^K Micro-Checkerboards`):**
+   In any ball $B(z_0, R)$ with $L_{\mathrm{ball}} = \mathcal{H}^1(\partial^*\widetilde{E}^* \cap B(z_0, R)) \ge 800\pi R$, $\ge \frac{1}{2} L_{\mathrm{ball}}$ lies within $r_* = \frac{400\pi R^2}{L_{\mathrm{ball}}}$ of **both** $K_1 \subset F_{2\Lambda}$ and $K_0 \subset F_{2\Lambda}$.

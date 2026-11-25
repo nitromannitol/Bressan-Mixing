@@ -95,3 +95,9 @@ Advancing Theorem AY.1's 3D/4D harmonic potential framework alongside operator-t
      - If one had a Lusin–Lipschitz bound $|E_L^c| \le \frac{C(\lambda)\,\mathcal{E}(v)}{\log L}$ (or even ANY decay $|E_L^c| \le \omega(L) \to 0$ at unit action!), then optimizing $L$ in Theorem BE.2 would IMMEDIATELY prove an unbounded lower bound on $\mathcal{E}(b)$ for ALL $0 < \lambda \le 1$ (and full $\log(1/\varepsilon)$ at $M = 1$!).
      - However, Crippa–De Lellis's $p > 1$ Lusin–Lipschitz estimate relies on $g(u) = \int_0^1 M(|D_x v_t|)(X_t(u))\,dt$, which **fails weak-$(1, 1)$ at $p = 1$**: on the unit-action sweeping step shear $u(t, y) = \mathbf{1}_{y > t}$ smoothed at scale $\delta \ll \varepsilon$, $g(u) = \Theta(\log(1/\delta)) \to \infty$ everywhere on $\mathbb{T}^2$, even though the endpoint map $X_1(x, y) = (x + y, y)$ is globally $2$-bi-Lipschitz!
      - Likewise, two natural shortcuts for weighted/Rellich extensions were tested and ruled out: (i) the weighted-$L$ pair kernel $W_{\text{pair}}(u, w) = \frac{1}{2}(L(u)^2 + L(w)^2)$ fails (`probe_link4_tiny_delta_and_weightedL.py`: a single high-$L$ point acts as a super-hub short-circuiting $\mathbb{T}$, blowing up as $\Theta(\log N)$ even for `L_step`); (ii) 3D Rellich multipliers $\mathbf{F} = R^{-p}(x, r)/R$ either blow up the boundary term $F_x(x, \varepsilon)/\varepsilon$ ($p < 1$) or lose $\log(1/\varepsilon)$ in $\int\alpha(0)$ ($p = 1$). $\square$
+
+
+---
+
+## Checkpoint 59 — 2026-11-25
+
