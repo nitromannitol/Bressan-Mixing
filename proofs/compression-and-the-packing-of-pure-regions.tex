@@ -169,5 +169,84 @@ have curved sides, so (7) provides no iteration for general flows.
 A uniform signed loss in (1) on every subinterval of action at most
 one, with $\mu_t$ carried through all subintervals, would imply the
 full conjecture from (5) by partitioning into at most $1+A$ pieces.
-That finite-action estimate for arbitrary flows remains open.
+The following test disproves that proposed loss bound even for a
+single smooth incompressible shear.
+
+\paragraph{5. Two independent scales in the pinhole test.}
+For every $0<\kappa<1/2$, every $\eta>0$ and arbitrarily large
+even integers $n$, there are $\epsilon\downarrow0$, actual colors
+prepared from the initial band at uniformly bounded action, and a
+smooth area-preserving shear of action at most $\eta$ for which
+\[
+ \Ip^{\dd x}_{\epsilon,\kappa}(E)
+   -\Ip^{\dd x}_{\epsilon,\kappa}(ZE)
+       \ \ge\ c_\kappa\log n-O_\kappa(1).                        \tag{8}
+\]
+The same lower bound holds for the decrease from the original band
+through the entire bounded-action history. Here the material mass
+is area throughout. The scale at which purity enters the functional
+can be much smaller than the separation between rows of pinholes.
+
+Write $h=1/n$, choose an integer $m\ge n$, and put
+$\ell=1/m$, $d=1/(100nm)$. In the row $I_k=(kh,(k+1)h)$ keep
+the original color except in squares of half-side $d$ centered
+at $(j\ell,y_k)$ for $0\le j<m$, $y_k=(k+1/2)h$.
+Give these squares the other color. The resulting $F$ has
+area $1/2$ and $P(F)\le2+8nmd<3$. Testing the two pure sets
+$F,F^c$ therefore gives
+\[
+          \Ip^{\dd x}_{\epsilon,\kappa}(F)
+                    \ge c_\kappa\big(\log(1/\epsilon)-\log6\big).
+\]
+Fix a smooth $B$ compactly supported in $(-1,1)$ with $B(v)=2+2v$
+on $[-1/2,1/2]$. Use $Z_t(x,y)=(x+t f(y),y)$ with
+$f(y)=\ell\sum_k B((y-y_k)/d)$, interpreted periodically.
+Its cost is $n\ell\int|B'|$. Choose $m$ large enough that this is
+at most $\eta$. On the middle interval of length $d$ of each row's
+pinhole band, $f$ is affine and runs through two complete periods
+of the horizontal grid. Thus for every fixed $x$, the vertical
+section of $ZF$ sees the color of the pinholes on a set of length
+at least $2d^2/\ell$ in that row. The original row color occupies
+at least $h-2d$ there. Set
+$\rho=h^{-1}\min(2d^2/\ell,h-2d)>0$. Either color $D$ in $ZF$
+has at least $\rho h$ on every vertical line in every row.
+
+For any set $\Omega$ of finite perimeter, with $t=|\Omega|$ and
+$P=P(\Omega)$, this gives
+\[
+                    |\Omega\cap D|\ge\rho(t-hP).                 \tag{9}
+\]
+Indeed along almost every vertical line each row interval is either
+full, empty, or contributes at least one to the variation of the
+slice inside that row. The last kind of interval accounts for at
+most $h$ of mass per unit of variation, and every full interval
+contains at least $\rho h$ of $D$. Integrate by slicing in $x$.
+
+Put $L=\log(1/\epsilon)$. A cell with $t/P\le 2h$ contributes
+at most $t c_\kappa(L-\log(n/2))$ for $L>\log n$. By (9) a cell
+with $t/P>2h$ has minority fraction at least $\rho/2$. Hence
+its weight per unit area is at most $c_\kappa-\gamma$ for some
+$\gamma=\gamma(\kappa,n,m)>0$. Every positive-weight cell has
+logarithm at most $L+C_\kappa$ by the equal total color areas.
+Now choose $L$ sufficiently large depending on $\gamma,n,\kappa$
+that $(c_\kappa-\gamma)(L+C_\kappa)\le c_\kappa(L-\log(n/2))$.
+Summing disjoint areas gives exactly that last upper bound, without
+the factor $t$, for $\Ip^{\dd x}_{\epsilon,\kappa}(ZF)$.
+
+The finite-perimeter preparation cited above approximates $F$ to
+area error below $\epsilon^3$ at cost uniformly bounded in $n,m,L$.
+This error persists through the shear and (3) gives (8) for the true
+colors. The original band itself has the same required lower bound
+by (5). More quantitatively, fix $\eta$ and take $m$ the smallest
+admissible integer above $n$ and $n\int|B'|/\eta$. Then
+$\rho=1/(5000nm)$, and for large $n$ one may take
+$\gamma=\kappa\rho-\rho^2$. Thus $L=C_{\kappa,\eta}n^2\log n$
+with a sufficiently large constant suffices. The loss is at least
+$c'_\kappa\log\log(1/\epsilon)-O_{\kappa,\eta}(1)$.
+A disk of radius $\epsilon\ll h$ in the lower half-band,
+away from the pinhole rows, has white area at most $\epsilon^3$
+after the true flow. Thus these endpoints fail the original
+fixed-fraction disk condition. Equation (7) remains valid for its
+square input cells. The unrestricted initial packing in (8) can use
+the two entire perforated color regions.
 \end{document}
