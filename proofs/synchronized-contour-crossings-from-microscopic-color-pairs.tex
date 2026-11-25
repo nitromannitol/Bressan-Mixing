@@ -1,0 +1,179 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=.94in,vmargin=.80in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\dd}{\,d}
+\begin{document}
+\begin{center}
+{\Large\bfseries Synchronized contour crossings from microscopic color pairs}\\[3pt]
+24 November 2026
+\end{center}
+
+Carbon's Section 39 calls for actual coarse-pair motion when many
+finer pairs cross a velocity level. The
+\href{simultaneous-record-growth-on-one-velocity-contour.pdf}{contour
+accounting argument} places a substantial share of a hypothetical
+counterexample's progress on such common contours. We test how much
+can already occur in a short interval of an original every-disk mixer.
+
+\paragraph{Result.}
+For arbitrarily large $n$ there are smooth incompressible flows from
+the prescribed half-band, with both color fractions at least $1/16$
+in every terminal $\varepsilon$-disk. Run them backwards and sample
+$x$ by uniform terminal area and $x'$ by uniform area in
+$B(x,\varepsilon)$. Keep pairs from opposite deep original colors.
+On an interval $I$ the integral of their actual fractional progress
+through successful dyadic separation bands is at least $cn$ times
+the gradient action on $I$. This holds for both first and last passage
+through the uniform thresholds in $(r/2,3r/4)$.
+
+In fact at each of at least $n-C$ successive radii, the arc weight
+in the contour accounting formula is bounded below by an absolute
+constant on the same macroscopic segment of each regular level in
+one shear transition. The contributing segments make angles
+$\pi/4+O(\theta)$, and cross within arclength $\theta r$ of the
+same marked point at each radius. One can take
+$\theta=2^{-n/2}$. All these pairs start at distances comparable
+to $\varepsilon$, independently of the radius they later cross.
+The backward preparation and the shear that completes all those
+crossings have combined action tending to zero. The final backward
+unmixing stage has action $O(\log(1/\varepsilon))$.
+
+\paragraph{Thin strips with a simultaneous half-turn.}
+Work in coordinates of period one about the seam $y=0$.
+Set $h=2^{-8n}$, $H=2^{-6n}$, $\varepsilon=16h$ and
+$r_*=2^{-7n}$. Use every dyadic radius $r_* \le r\le H/64$.
+Inside alternating vertical strips of width $h$, supported within
+$|y|<H$, make the following simultaneous turns. Adjacent odd
+strips remain stationary. In each even strip use reference coordinates
+$(\xi,\eta)$ about its center, scaling the physical half-width
+$h/2$ and height $H$ to one. In $(-1,1)^2$ let $s$ be the distance
+to the horizontal segment $[-1/4,1/4]\times\{0\}$. Its positive
+level curves are stadiums; their enclosed areas are
+$a(s)=s+\pi s^2$. On the relevant levels use Hamiltonian $a(s)$.
+Each level has period one, since the derivative of enclosed area
+with respect to this Hamiltonian is one. Central symmetry gives
+the antipodal map at time $1/2$. A point with $|\xi|\le1/8$
+and $\eta>0$ starts at level $s=\eta$ and never leaves
+$|\eta_{\rm current}|\le\eta$. This property controls its
+intermediate separation from its stationary partner.
+
+For clarity this construction has smooth realizations of uniform
+gradient cost in reference coordinates. Replace $a(s)$ by
+$G(a(s))$ with $0\le G'\le1$, equal to one on all levels
+$r_*/(10H)\le s\le1/16$ and zero near $s=0$ and $s\ge1/4$,
+with $\int |G''|\le2$. Subtract its exterior constant.
+The velocity is Lipschitz for each fixed $n$: the stadium joins have
+matching tangents, and the distance gradient is Lipschitz away from
+the central segment. The $L^1$ norm of the Hessian is bounded
+uniformly in $n$. Indeed $a(s)$ is convex with bounded gradient
+on the support, so the total Hessian there is bounded by its
+Laplacian integral on a slightly larger stadium, hence by its
+boundary flux. The term $|G''(a)||\nabla a|^2$ has bounded integral
+by coarea, the bounded level perimeters and $\int|G''|\le2$.
+Mollify the cut-off Hamiltonian in space within its support margin.
+This preserves the uniform Hessian bound, and uniform velocity
+convergence gives uniform trajectory convergence on the turn by
+the fixed-$n$ Lipschitz estimate. Choose the error below $h/100$
+in physical distance for the full history. The support remains
+inside the even strip. Time changes flat at the joins give smooth
+velocities. Linear conjugation to a strip costs at most $CH^2$
+per turn (area times the condition number); summing costs $CH^2/h$.
+In particular the central positive starting heights $u$ used below
+end at height $-u+O(h)$, with $|y(t)|\le u+O(h)$ throughout.
+
+\paragraph{The pulse and the genuine records.}
+Apply a horizontal tilt $b=(F(y),0)$ for one parameter-time unit,
+where $F(y)=y$ on $|y|\le H/2$, is supported on $|y|<H$ and
+has total variation $O(H)$. Next use a smooth step shear of
+total variation two with horizontal speeds $-1/2,+1/2$ on the two
+sides of $0$, outside a transition of width $o(h)$. Put the opposite
+transition near $y=1/2$. Let $p$ be its displacement parameter,
+increasing from zero to $2H$; use $0<p<\theta r_*/100$ for $I$.
+Smooth time changes preserve the integrated rates and the action.
+
+At scale $r$ take moving points in the central horizontal part
+$|\xi|\le1/8$ of an even strip with starting height
+$r/5\le u\le 21r/100$. Take partners in a central substrip of the
+neighboring odd strip with initial height in $[u-h/16,u+h/16]$.
+These starting separations are comparable to $h$ and less than
+$\varepsilon$. During the turn their distance is at most $2u+Ch$.
+After the turn the vertical difference is $v=2u+O(h)>0$
+and the horizontal difference $e=O(h)$, oriented from the moving
+point to the stationary one. On $I$ the difference after the tilt
+and pulse is
+\[
+                         (e+v+p,\ v).
+\]
+Its norm belongs strictly to $(r/2,3r/4)$, and its $p$ derivative
+is bounded below by an absolute positive constant. It exceeds the
+maximum during the turn. On the tilt the norm is the norm of an
+affine segment in the tilt parameter, hence its maximum is attained
+at an end and its terminal part is increasing. Thus the gap on $I$
+is its true running maximum. It keeps increasing until crossing $r$
+before $p=2H$, so these times also realize the future minimum before
+the first $r$ hit. Its angle differs from $\pi/4$ by $O(\theta)$
+since $h/r_*\ll\theta$.
+
+\paragraph{Returning to the original half-band.}
+After $p=2H$ reverse the pulse, the tilt and the turns exactly.
+The ensuing map is the identity. To finish the backward flow,
+move the binary digit of $x$ at weight $h$ up to weight $1/2$
+by adjacent digit swaps, implemented by the smooth rectangle
+half-turns in the
+\href{duration-spread-under-every-clock-in-a-smooth-mixer.pdf}{duration
+test}. Finally make a quarter-turn about $(1/2,1/2)$ inside the
+unit square, equal off arbitrarily small area to
+$(x,y)\mapsto(1-y,x)$. The
+\href{preparing-a-set-of-finite-perimeter.pdf}{square Hamiltonian}
+used for half-turns has quarter-turn symmetry and gives this map in
+a quarter-period on its retained levels. Total global cost is
+$O(\log(1/h))$. Choose the total area of labels missing any ideal
+global endpoint below $\delta_n$, arbitrarily small. For this
+backward flow $Y$ the forward flow is $X_t=Y_{1-t}\circ Y_1^{-1}$.
+Its terminal coloring differs from the alternating vertical
+$h$-stripes on area at most $\delta_n$. In a square of side
+$\varepsilon$ inside each observation disk, each ideal color
+occupies at least $\varepsilon(\varepsilon/2-2h)$. Taking
+$\delta_n<\varepsilon^2/100$ gives the stated fractions.
+
+For original backward labels with $x$-coordinate in $[1/4,1/2]$,
+the promoted digit puts the new $x$-coordinate within $h$ of
+$x/2$ (even strip) or $1/2+x/2$ (odd strip). The quarter-turn
+makes this their original height. Away from the exceptional
+labels, and restricting to a smaller fixed interval such as
+$[0.30,0.45]$, both are deep in opposite original colors; their
+original distance is bounded below by a fixed positive constant.
+
+\paragraph{A common contour mark.}
+Fix any point $z$ with horizontal coordinate in $[0.32,0.43]$
+and height in the rising shear transition, at a regular level
+strictly between the two plateaus. At each scale restrict the
+even-strip centers to within $\theta r/4$ of $z_1$.
+There are at least $c\theta r/h$ such strips. For each selected
+pair the short chord crosses the chosen horizontal level exactly
+once. Before the tilt both horizontal coordinates were within
+$Ch$ of the strip center. At the crossing the linear interpolation
+of the tilt displacements equals $z_2$, and the interpolated
+pulse displacement has magnitude at most $p/2$. Hence the crossing
+is within arclength $\theta r$ of $z$ for every one of these pairs.
+
+Their product-sampling mass is at least $c\theta r^2$: the moving
+labels occupy area at least $c\theta r^2$ and each has at least
+$ch^2$ partner area in its $\varepsilon$-disk. The loss from either
+global exceptional endpoint is at most $2\delta_n$ by the marginals.
+Choose $\delta_n\ll\theta r_*^2$ as well. The arc density of
+the \href{simultaneous-record-growth-on-one-velocity-contour.pdf}{actual
+record formula} is $2w/(\theta r^2)$, with $w$ the radial growth
+divided by the component-speed difference. Here $w\ge c$ and
+there is a unique separating contour along the chord. Its weight
+at every such $z$ is therefore at least $c$ per radius, for
+$a.e.$ parameter time in $I$. Integrating against
+$|\nabla b_1|$, this fixed horizontal segment sees at least a
+fixed fraction of the pulse's gradient action. Summing the radii
+proves the $cn$ ratio. The cost through completion of the witnessed
+records is $O(H^2/h+H)=o(1)$. The high ratio uses action on $I$;
+the much smaller absolute amount of record progress there does
+not supply the logarithm required over the whole flow.
+\end{document}
