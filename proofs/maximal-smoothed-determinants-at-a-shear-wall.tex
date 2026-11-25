@@ -1,0 +1,141 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[margin=.85in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\T}{\mathbb T^2}
+\newcommand{\dd}{\,d}
+\title{Maximal smoothed determinants at a shear wall}
+\author{Referee check of the determinant estimate proposed for Step 4}
+\date{25 November 2026}
+\begin{document}
+\maketitle
+Let $P_r$ be periodic Gaussian smoothing with multiplier
+$\exp(-2\pi^2r^2|k|^2)$, as in Neon's
+\texttt{probe\_det\_max\_2d.py}.
+For each integer $J\ge1$ and budget $M>0$ there is a smooth
+divergence-free velocity $v$ on the unit torus with $\|Dv\|_1=M$ and
+\[
+ \int_\T \max_{1\le j\le J}
+       \sqrt{|\det(P_{r_j}Dv)(z)|}\dd z\ \ge c M\sqrt J ,
+ \qquad r_j=(2\pi L^j)^{-1}.
+\]
+Here $L\ge2$ is a fixed power of two. In particular even a geometric
+list of smoothing radii suffices to disprove the asserted bound.
+The same conclusion holds for either sign of the determinant after
+taking the corresponding positive part. Wall smoothing and the
+perturbations below are spatially smooth for each finite $J$.
+
+\paragraph{Construction.}
+Use coordinates $(x,y)\in\T$, represented locally by $-1/2<y<1/2$.
+Start with $(H(y),0)$, where $H'$ is a unit-mass smooth nonnegative
+bump in $|y|<r_J/100$ minus a translate centered at $1/2$. Its
+periodic primitive exists and $\|H'\|_1=2$. For $r_j\le y\le 2r_j$,
+Gaussian smoothing gives $P_{r_j}H'(y)\ge b/r_j$ with absolute $b>0$.
+Indeed the first bump samples the Gaussian at distances at most
+$2.01 r_j$ and all copies of the negative bump are bounded by its
+Gaussian tails at distance at least $1/2-2.01 r_j$. Choose $L$ large
+enough for this statement, independently of $J$.
+
+Fix nonnegative smooth $\chi$ compactly supported in $(1,2)$, equal
+to one on $[5/4,7/4]$. Set $\alpha=a/J$ for a fixed small $a>0$.
+Add the velocities $v_j=(\partial_y\psi_j,-\partial_x\psi_j)$ with
+\[
+ \psi_j=\alpha r_j\cos(x/r_j)\chi(y/r_j).
+\]
+These are periodic in $x$ and extended smoothly by zero off their
+respective $y$ strips. Each costs at most $C_\chi\alpha$ in
+$L^1$ gradient, by its strip width and its gradient bound
+$C_\chi\alpha/r_j$. The total velocity thus costs at most
+$2+C_\chi a$ and at least one by the distant return jump.
+
+\paragraph{Lower bound on each strip.}
+All entries of $Dv_i$ have one horizontal frequency $L^i$.
+The horizontal Gaussian multiplier and the vertical $L^\infty$
+contraction give
+\[
+ \|P_{r_j}Dv_i\|_\infty\le C_\chi(\alpha/r_i)
+                   \exp[-r_j^2/(2r_i^2)].
+\]
+At $i=j$, the lower-left entry equals
+$(\alpha/r_j)e^{-1/2}\cos(x/r_j)$ times the one-dimensional periodic
+Gaussian average of $\chi(y/r_j)$. That average has a fixed positive
+lower bound throughout $5r_j/4\le y\le7r_j/4$. Use
+$|\cos(x/r_j)|\ge3/4$ on a fixed fraction of each horizontal period.
+Relative to $\alpha/r_j$ the sum of bounds for $i\ne j$ is at most
+\[
+ C_\chi\left((L-1)^{-1}
+         +\sum_{m\ge1}L^m\exp[-L^{2m}/2]\right).
+\]
+Choose $L$ once so this is less than half the lower bound for the
+selected entry. With $B=\sum_i P_{r_j}Dv_i$ we now have
+$|B_{21}|\ge c_\chi\alpha/r_j$ and $|B|\le C'_\chi\alpha/r_j$.
+The determinant of the full matrix is exactly
+$\det B-(P_{r_j}H')B_{21}$. The quadratic error is bounded by
+$(C'_\chi\alpha/r_j)^2$, so choosing $a$ sufficiently small leaves
+absolute value at least $c\alpha/r_j^2$, of sign opposite to
+$\cos(x/r_j)$. Each of its two signs occupies area at least $c r_j$
+in this strip. The strips are disjoint. Integrating the square roots,
+summing $J\sqrt{\alpha}=\sqrt{aJ}$ and rescaling the velocity to
+action $M$ proves the claim.
+
+\paragraph{Test along genuine mixing histories.}
+One might try to evaluate these same smoothed quantities at the actual
+particles in a low-action stage. They still have an unbounded integral,
+even on both members of the prescribed opposite-color pairs, during a
+smooth identity loop for which all partial maps are as close to the
+identity in $C^1$ as desired.
+
+For the normalized field just built choose a smooth time factor $h$
+of integral zero, $\int_0^1|h|=1$, supported away from the endpoints,
+with uniformly arbitrarily small primitive. For example, differentiate
+a fixed compactly supported cutoff times a rapidly oscillating sine,
+then normalize by the total variation. For $h(t)v$ the flow is the
+autonomous flow of $v$ evaluated at the primitive time. After choosing
+the oscillation frequency for this finite $J$ all particles stay within
+$r_J/100$ of their initial positions, the flow returns to the identity,
+and the $C^1$ closeness holds by smooth dependence on autonomous time.
+Action is $M$. For $z$ starting in the smaller strips
+$1.4r_j\le y\le1.6r_j$, $|\cos(x/r_j)|\ge0.9$, the previous lower bound
+applies at its trajectory and the same scale throughout. Smoothing the
+time-dependent gradient introduces the factor $|h(t)|$ after taking the
+square root of the determinant.
+
+Take an incompressible mixer of the horizontal half-band with fraction
+$\kappa=1/4$ and terminal disk radius $\epsilon\le r_J/100$. For example
+use the smooth \href{the-fourier-energy-of-one-transported-sine.pdf}{stripe
+preparation}. Its terminal coupling $\mu$ takes one particle from the
+transported central quarter-band and one white neighbor within
+$\epsilon$, with normalization by disk area, symmetrized. It has mass
+$m\ge\kappa/4$ by the mixing assumption. Prefix the reverse motion by
+the above identity loop and translate the velocity template by a free
+$p\in\T$. Neither the pairing nor the original terminal coloring changes.
+For each pair $(z,w)$, the set of translations which put $z$ in the
+smaller $j$th strip and favorable cosine interval has area $\ge c r_j$.
+Because $d(z,w)\le\epsilon$, both trajectories then satisfy the
+determinant lower bound at $r_j$ for the entire loop. These translation
+sets are disjoint over $j$ for fixed $z$. Averaging first in $p$ gives
+a translation on which the integral against $\mu$ of the smaller of the
+two particle measurements is at least $c m M\sqrt J$. A particle
+measurement here is $\max_j\int_0^1\sqrt{|\det(P_{r_j}D(h(t)v))(X_t z)|}
+\dd t$. Thus the witnessing scale can be held fixed in time for either
+particle.
+
+The actual final stretch on the loop is zero. The unsigned travel
+cost also has a uniform bound. Choose the primitive so small that
+$v\circ X_t-v$ has Lipschitz constant at most $M$ for all $t$,
+possible by smoothness for each $J$. The relative travel of two
+labels is bounded by $|v(z)-v(w)|+M d(z,w)$, by integration against
+$|h|$. The two-point disk estimate for a smooth field gives
+$|v(z)-v(w)|\le C d(z,w)(\mathcal M|Dv|(z)+\mathcal M|Dv|(w))$
+using disk averages of the periodic extension up to radius one.
+Its weak $(1,1)$ bound yields
+$\int\log(1+C\mathcal M|Dv|)\le C'M(1+|\log M|)$ for $0<M\le1/2$
+by layer cake. This bounds the mean log travel for all area-marginal
+pairings up to the same order (and also for subprobability pairings
+whose marginals are bounded by area). For instance $M=J^{-1/4}$
+gives divergent modeled determinant cost alongside vanishing real
+unsigned travel cost. The example concerns the proposed determinant
+majorant. It does not settle the small-action stretching bound or the
+original conjecture.
+\end{document}
