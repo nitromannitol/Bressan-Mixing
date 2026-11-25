@@ -1,0 +1,205 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=.92in,vmargin=.8in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Separation at individual times in a moving region}}
+\setlength{\emergencystretch}{1.6em}
+\newcommand{\T}{\mathbb T^2}
+\newcommand{\dd}{\,d}
+\begin{document}
+\begin{center}
+{\Large\bfseries Separation at individual times in a moving region}\\[3pt]
+25 November 2026
+\end{center}
+
+Carbon's Section 49 obtains a local gradient budget while a coarse
+pair remains active. We determine what such a budget rules out for
+the actual trajectories using the spatial $BV$ renormalization theorem
+used in the project's \href{qualitative-cost.pdf}{qualitative mixing
+bound}. Each pair may enter, approach, and separate on its own time
+interval. The center can move arbitrarily, and only the gradient
+inside the moving neighborhood is charged.
+
+\paragraph{Uniform local bound.}
+Consider a smooth torus flow with an ambient solution of the
+continuity equation $\beta\le\rho\le\beta^{-1}$, and a continuous
+center $c(t)$. Here the density transported from uniform initial
+area is admissible under the compression assumption. On any observation
+interval $I$ take $0<R\le 1/64$ and set
+\[
+  E=R^{-2}\int_I\int_{B(c(t),8R)}|D b(t,x)|\dd x\dd t .
+\]
+Take a finite measure $\mu$ of pairs of trajectories carrying
+individual intervals $[\sigma,\tau]\subset I$. Suppose that at each
+time the two marginals of the \emph{active} pairs are at most $B$
+times area, separately. Count only pairs satisfying on their
+respective intervals
+\[
+ x(t),y(t)\in \overline B(c(t),R),\qquad
+ d(x(\sigma),y(\sigma))\le\delta R,\qquad
+ d(x(\tau),y(\tau))\ge aR ,
+ \quad 0<a\le1 .
+\]
+For fixed $E_0,B,\beta,a$, uniformly for $E\le E_0$, their total mass
+satisfies
+\[
+                  \mu(\mathrm{counted})/R^2
+                       \le \omega_{E_0,B,\beta,a}(\delta),
+             \qquad \omega_{E_0,B,\beta,a}(\delta)\longrightarrow0.
+                                                                    \tag{1}
+\]
+Here and below it suffices that the density bounds hold almost
+everywhere in time, using one-sided limits for a cohort present on a
+closed interval of positive length. Alternatively impose them at all
+times. No bound on velocity outside the larger ball is used. The
+original reverse-flow pair measure is admissible with $B=\lambda^{-2}$.
+We prove the assertion for $\delta<a/4$.
+
+\paragraph{Selecting a common observation time.}
+Suppose a sequence has $\delta\to0$ and counted mass
+$\ge\theta R^2$, with $\theta>0$. Restrict or scale to mass exactly
+$\theta R^2$, normalize pair mass by $R^2$, and use units of length
+$R$. Denote normalized mass by $\widehat\mu$. Reparametrize time
+monotonically to $[0,1]$ with clock proportional to
+$|I|^{-1}+R^{-2}\int_{B(c(t),8R)}|Db|$. In this time the normalized
+gradient integral is bounded by $1+E_0$ at each time. In the
+instantaneous translated spatial chart divide the physical velocity
+by $R$ and apply the time change. The $L^2$ oscillation of this
+velocity about its instantaneous mean on the radius-eight ball
+is at most $C(1+E_0)$ by the planar $W^{1,1}$ Sobolev--Poincar\'e
+inequality. Relative velocities are independent of the chosen
+translation. Thus for $d_*(t)=d(x(t),y(t))/R$,
+\[
+ \int\int_\sigma^\tau |\dot d_*(t)|^2\dd t\dd\widehat\mu
+                  \le C B(1+E_0)^2 .                              \tag{2}
+\]
+This uses only the bounds on the currently active marginals.
+
+More than half the mass has individual energy at most
+$H=1+4CB(1+E_0)^2/\theta$ after increasing the absolute constant.
+Stop each at its first subsequent distance $a$. Between the last
+previous hit of $a/2$ and that stop the distance stays at least $a/2$
+and time length is at least $a^2/(4H)$ by Cauchy--Schwarz. Integration
+in time gives one instant $t_*$ with mass $\ge p_0>0$ active and at
+distance $\ge a/2$, where $p_0$ depends only on the fixed parameters
+and $\theta$. The instant can be chosen in the interiors of these
+intervals. In particular all these pairs have stayed in the tube
+since their respective births. This step also bounds the supremum
+of the normalized counted mass for each $\delta<a/4$: apply (2) and
+Cauchy--Schwarz to the untrimmed distance gain, using duration at
+most one, to obtain $\widehat\mu(\mathrm{counted})\le
+CB(1+E_0)^2/(a-\delta)^2$.
+
+\paragraph{Removing the unknown translation.}
+Split this cohort at a median birth time $t_0<t_*$. Half, called
+the earlier cohort, is present throughout $[t_0,t_*]$. The other
+half is born there and is observed at $t_*$. A tie can be divided by
+splitting measure weights. Use as origin the barycenter of the first
+endpoints of the earlier cohort. Use continuous lifts along the
+given center; all endpoints are within one normalized unit of the
+lifted center on the relevant intervals. This barycenter is absolutely
+continuous. Its velocity equals the average velocity of those endpoints,
+and its position stays within one unit of the original center.
+The difference of its normalized velocity and the mean used in (2)
+is at most $C\sqrt{B/p_0}(1+E_0)$, by the marginal bound and
+Cauchy--Schwarz. In the new coordinates the later endpoints stay in
+$B(0,2)$ while alive. The transformed velocity $w_n$ on $B(0,5)$
+has uniformly bounded $L^\infty_t L^2_x$ norm and uniformly bounded
+$L^\infty_t L^1_x$ spatial gradient. These facts only use the physical
+radius-eight ball. Rescale $[t_0,t_*]$ linearly to $[0,1]$, which
+can only decrease these velocity bounds.
+
+At the common observation time cover $B(0,2)$ by finitely many
+fixed cells of diameter $<a/16$. Some ordered cell pair contains
+the endpoints of a subcohort of mass bounded below by a fixed $p_1>0$.
+Pass to a subsequence with the same ordered cells. Their closures
+have distance $\ge a/2-a/8$. All these pairs are in the later cohort.
+
+\paragraph{Births at vanishing separation.}
+Define $u_n(t)$ to be the signed difference of the two marginal
+densities of this final subcohort, counting each pair only from its
+birth onward. It is supported in $\overline B(0,2)$ and uniformly
+bounded. Extend it by zero before time zero and by its terminal value
+after time one. Extend $w_n$ by zero and the transformed ambient
+density $\rho_n$ constantly on the two added intervals. Locally
+$\partial_t\rho_n+\operatorname{div}(w_n\rho_n)=0$ and
+$\beta\le\rho_n\le\beta^{-1}$. The signed density satisfies
+\[
+ \partial_t u_n+\operatorname{div}(w_n u_n)=s_n,\qquad
+ \langle s_n,\phi\rangle=
+     \int[\phi(\sigma,x(\sigma))-\phi(\sigma,y(\sigma))]
+                                                    \dd\widehat\mu ,
+\]
+with the last integral on the selected subcohort in normalized
+coordinates. Hence for every time subinterval the source tested there
+has absolute value $\le\theta\delta\|\nabla_x\phi\|_\infty$.
+This estimate accommodates simultaneous births, including time zero.
+There are no removals before the common observation time.
+
+We give the limit argument because the birth times may concentrate.
+For every smooth compactly supported spatial test, its integral
+against $u_n(t)$ has a modulus bounded by $C_\phi(|t-s|+\delta)$
+from the equation, the local $L^2$ bound on $w_n$, and the source
+estimate. The same holds without the $\delta$ term for $\rho_n$.
+On compact subballs these tests therefore have subsequential uniform
+limits in time; a countable dense set suffices. Extract also
+$w_n\rightharpoonup^* w$ in local $L^\infty_t L^2_x$ with
+$w\in L^1_t BV_{\rm loc}$ by lower semicontinuity of the spatial
+variation on every time interval. To pass the fluxes, mollify $w_n$
+in space at radius $h$. The local $L^1$ approximation error is
+$O(h)$ uniformly, hence also after multiplication by either bounded
+density. For fixed $h$, transfer convolution onto the product of
+the density and a smooth test. The smoothed products converge
+uniformly on the test support by the preceding weak spatial convergence
+and finite approximation of the compact family of translated test
+kernels. Weak convergence of velocities now suffices. Sending $h$
+to zero gives, locally in the fixed cylinder,
+\[
+ \partial_t u+\operatorname{div}(wu)=0,\qquad
+ \partial_t\rho+\operatorname{div}(w\rho)=0,\qquad
+             \beta\le\rho\le\beta^{-1}.
+\]
+The bounds, support of $u$, and the extensions before and after the
+observation interval pass to the limit.
+
+Apply the local spatial-$BV$ renormalization theorem to
+$\rho(1,w)$ and $u(1,w)$, with bounded signed ratio $u/\rho$.
+It gives the same continuity equation for $u^2/\rho$. The local
+form follows by a compactly supported space-time cutoff equal to
+one on a smaller cylinder, as in
+\href{qualitative-cost.pdf}{the repository's qualitative proof}.
+The source terms of the localized fluxes vanish there. See
+\href{https://people.sissa.it/~bianchin/Papers/Linear_Transport/weak_Bressan_conj_master.pdf}
+{Bianchini and Bonicatto, Theorems 9.6 and 11.6 and Proposition 9.8}.
+A spatial test equal to one on $B(0,5/2)$ and supported in $B(0,4)$
+shows that $\int u^2/\rho$ is constant in time; its flux is supported
+in $\overline B(0,2)$. The initial value is zero. On the terminal
+extension, however, a fixed smooth test equal to one on the first
+chosen cell and zero on the second has integral at least $p_1$
+against $u$. This contradiction proves (1). Only the signed
+difference had to satisfy a homogeneous limiting equation.
+
+\paragraph{Consequence for a family of smaller regions.}
+Suppose a parent region has allowed space-time action $E_p R_p^2$.
+In it take child tubes of radii $R_i$, including their eightfold
+enlargements, of space-time overlap at most $H_0$ and with
+$\sum_i R_i^2\le C_0R_p^2$. Count pair excursions as in (1) from
+$\delta R_i$ to $aR_i$ in each, with the same active marginal bound.
+For children of scaled action $\le M$, total counted mass is at most
+$C_0\omega_{M,B,\beta,a}(\delta)R_p^2$. The other children have
+$\sum R_i^2\le H_0 E_p R_p^2/M$. If each child's assigned total
+mass is at most $C_1R_i^2$ (for example, bounded-density disjoint
+labels assigned at a common time inside the child), the full count
+is therefore bounded by
+\[
+ R_p^2\left[C_0\omega_{M,B,\beta,a}(\delta)+C_1H_0E_p/M\right].
+\]
+Taking $M$ large and then $\delta$ small gives $o(R_p^2)$ for fixed
+parent bounds. A single parent-sized tube already has (1) without
+this extra mass assumption. Applying the result to Carbon's general
+hierarchy still requires proving that the relevant pair excursions
+occupy child tubes with these joint budget, area and overlap bounds,
+or have target distance comparable to the capped parent radius.
+A budget in a much larger parent alone does not give this conclusion.
+\end{document}
