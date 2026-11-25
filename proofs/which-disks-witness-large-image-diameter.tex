@@ -1,0 +1,168 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=.94in,vmargin=.80in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Which disks witness large image diameter in a mixer}}
+\newcommand{\T}{\mathbb T^2}
+\newcommand{\dd}{\,d}
+\begin{document}
+\begin{center}
+{\Large\bfseries Which disks witness large image diameter in a mixer?}\\[3pt]
+24 November 2026
+\end{center}
+
+Neon's checkpoint 25 uses the diameter of the image of most of
+a disk, with the observation radius selected at each center.
+This audit checks the fixed $1/16$ discarded fraction even when
+the mixing fraction is smaller, and tests whether any one radius
+can capture the conclusion.
+
+Let $Q_F(x,r)$ be the infimum of the diameters of $F(G)$ for
+measurable $G\subset B_r(x)$ of area at least $15|B_r|/16$.
+All maps below are smooth and distances are on the unit torus.
+Using strict instead of weak inequalities at the cutoff has no
+effect on our estimates, by the margins in the overlap bounds.
+
+\paragraph{The implication needed for the full lower bound.}
+Let $F=X_1^{-1}$ for any original mixer, $\epsilon<1/8$. Then
+\[
+ \left|\left\{x:\sup_{j\ge0}
+  \frac{Q_F(x,2^{1-j}\epsilon)}{2^{1-j}\epsilon}
+                      >\frac1{128\epsilon}\right\}\right|
+                                \ge\lambda\kappa/8 .            \tag{1}
+\]
+Write $L=1/(128\epsilon)$ and call centers outside the braces good.
+For each good center take retained sets in its nested disks of radii
+$r_j=2^{1-j}\epsilon$ with image diameter at most $(L+\eta)r_j$,
+$\eta>0$. Successive retained sets intersect in positive area
+since the lost parent fraction is at most $1/16$ and the child
+has one quarter the parent area. Chaining these intersections
+and passing down to $x$ by continuity shows that the image of
+the outer retained set is within $2(L+\eta)r_0$ of $Fx$.
+For centers at distance at most $\epsilon$ the outer disks overlap
+in a ball of radius $3\epsilon/2$ about a midpoint. Their retained
+sets therefore intersect. Two good centers in such a pair satisfy
+$d(Fx,Fy)\le8(L+\eta)\epsilon$. Let $\eta\downarrow0$.
+The original deep-blue and white neighbor measure has mass at
+least $\lambda\kappa/4$, endpoint marginals at most area, and
+$d(Fx,Fy)\ge1/8$. At least one endpoint is outside the good set,
+proving (1). In particular the agent's proposed weak estimate
+after taking the supremum would imply the conjecture. The
+missing step is its bound by the velocity-gradient action.
+
+The static strong $L^1$ estimate in that checkpoint follows from
+$|\{M_{1/16}^{\rm quant}(u)>t\}|\le C|\{u>t\}|$: select disjoint
+witness disks with fivefold dilates covering the centers and
+integrate in $t$. A multiplicative comparison of
+$\int\log(1+\sup_r Q_F/r)$ to the infimum of $\int\log W$ for
+$d(Fx,Fy)\le W(x)W(y)d(x,y)$ needs an additive normalization.
+The identity has $W=1$, whereas area forces $Q_{\rm id}(x,r)\ge c r$.
+This issue does not affect the large thresholds in (1).
+
+\paragraph{The reference point changes the fixed-radius answer.}
+If one measures distance from $Fx$ itself rather than a diameter
+after discarding points, already at $r=\epsilon$ a fraction $1/8$
+of neighbors witness distance $\ge c\lambda\kappa$ for a set
+of centers of area $\ge c\kappa$. To see this, let $p(x)$ be the
+terminal blue fraction in its disk. It varies by at most
+$4d(x,y)/\epsilon$, by the symmetric difference of translated
+disks. Call a point a witness if the opposite color fraction in
+its own disk is at least $1/8$. For any $B_\epsilon(x)$ containing
+a point $y$ with $1/4\le p(y)\le3/4$, the points of
+$B_{\epsilon/32}(y)$ are witnesses. Otherwise $p$ is everywhere
+above $3/4$ or everywhere below $1/4$ in the connected disk.
+At least $\kappa|B_\epsilon|$ points there have the opposite color
+to that majority, by the prescribed fractions at $x$. They are
+witnesses. Thus each $B_{2\epsilon}(x)$ contains at least
+$c\kappa\epsilon^2$ witness area. Integrating gives $c'\kappa$
+total area. Remove the terminal image of the two initial
+interfaces' width-$a$ neighborhood, of area at most $4a/\lambda$.
+Take $a=c''\lambda\kappa$ to retain at least half the witnesses.
+For each remaining point all opposite-color neighbors originated
+at distance at least $a$ from its own original position.
+
+\paragraph{No common radius for the image diameter of most of a disk.}
+There are full smooth incompressible mixers, with fixed
+$\kappa=1/128$, $\epsilon_n=2^{-n/2}$ for even $n\to\infty$,
+and action comparable to $n$, such that for $F_n=X_1^{-1}$,
+\[
+       \sup_{0<r\le1/4}
+          |\{x:Q_{F_n}(x,r)>2r\}|\le C/n.                     \tag{2}
+\]
+Above $C 2^{-n}/n$ the bad area can even be made arbitrarily small
+at every radius. Together (1) and (2) show why the choice of
+radius can matter even in a mixer of logarithmic cost.
+
+Divide into $n$ columns of width $s=1/n$ and $n$ rows. In column
+$i$, $1\le i\le n$, prescribe an active set of vertical strips
+of period $\ell_i=s2^{-(n+i)}$ and duty fraction $w=1/64$.
+Write $A_*$ for the union of active strips. Each column contains
+a whole number of periods. The ideal map is the translation
+$(0,1/2)$ on the active set and the identity elsewhere. This
+is a vertical shear. We now realize it off arbitrarily small
+area at action $O(n)$.
+
+Let $S_*$ consist of the first fraction $w$ of every column.
+Construct a smooth area-preserving map $P$ taking $A_*$ to
+$S_*$ up to arbitrary area error. In a tile of column $i$ the
+vertical strips in $S_*$ are determined by six zero leading
+binary digits of the horizontal coordinate in tile units.
+Move these six positions down by $n+i$ positions using at most
+$6(n+i)$ adjacent bit transpositions, which gives $A_*$;
+use the inverse sequence for $P$. An adjacent digit exchange
+interchanges the two middle quarters in each corresponding
+dyadic vertical block. Split its height into squares matched
+to the quarter width, and exchange the two adjacent squares
+with arbitrarily small area error at cost $C$ times their area
+by the \href{preparing-a-set-of-finite-perimeter.pdf}{smooth
+rectangle half-turn construction}. Three half-turns implement
+the exchange as a translation on each square off arbitrarily
+small area. Thus one digit exchange costs $Cs^2$ per tile,
+uniformly in the digit position. Add the area errors over the
+finite word using area preservation. Use exact translates of
+the same smooth motion in each tile of a column, supported in
+its interior. In particular $P$ commutes exactly with vertical
+translation by $1/2$. Its action is $O(n)$ over all tiles.
+
+Use a vertical shear $S$ of displacement $1/2$ on $S_*$ and
+zero on its complement, except in smooth monotone transition
+bands of arbitrarily small total area. Its action is $n$.
+The desired map is $P^{-1}SP$, realized by those three flows
+in order. On the complement of an exceptional set $E$ of
+arbitrarily small area it agrees exactly with the ideal translation
+specified by $A_*$. Indeed the middle shear is constant there
+after $P$, and $P^{-1}$ commutes with the half translation.
+The same exceptional-area assertion holds for its inverse since
+$S^{-1}$ has opposite displacement and $-1/2=1/2$ on the circle.
+Smooth time concatenation gives total action between $n$ and
+$Cn$ and determinant identically one.
+
+For any horizontal interval the discrepancy of its active
+length from $w$ times its length is at most $C\ell_1$: all full
+columns contribute exactly their fraction, and at most two end
+columns have incomplete periods (the bound also holds within one
+column). Integrate on horizontal disk chords. On each chord
+the original half-band has constant color, so the ideal
+translation flips that color on a fraction $w$ up to this chord
+error. The final blue fraction lies between $w-C\ell_1/\epsilon_n$
+and $1-w+C\ell_1/\epsilon_n$, with additional error
+$|E|/(\pi\epsilon_n^2)$ for the smooth inverse. Taking $|E|$
+sufficiently small proves the original every-disk hypothesis.
+
+Finally discard centers at which some disk has exceptional
+fraction greater than $1/64$; the fivefold covering argument
+bounds their area by $C|E|$. At all other centers a disk with
+ideal active fraction at most $1/32$, or inactive fraction at
+most $1/32$, retains more than $15/16$ with one common translation.
+If $r\ge C_0\ell_1$ all disks have active fraction at most $1/32$
+by the chord estimate. For smaller $r$ ignore the $O(nr)$ area
+within $r$ of a column boundary. In one remaining column with
+$r\ge C_0\ell_i$ its own chord estimate again gives active
+fraction at most $1/32$. In each other column both translations
+can be seen only within horizontal distance $r$ of a strip edge,
+occupying fraction at most $C\min(1,r/\ell_i)$. The sum of
+these fractions over $\ell_i>r/C_0$ is bounded by a constant
+since the periods are geometric. Column areas equal $1/n$, and
+$nr\le Cn\ell_1\ll 1/n$. This proves (2) by taking $|E|\ll1/n$.
+\end{document}
