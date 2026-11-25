@@ -1,0 +1,141 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=.94in,vmargin=.80in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Compression and restarts in the disk induction}}
+\newcommand{\T}{\mathbb T^2}
+\newcommand{\dd}{\,d}
+\begin{document}
+\begin{center}
+{\Large\bfseries Compression and restarts in the disk induction}\\[3pt]
+24 November 2026
+\end{center}
+
+Carbon's disk induction lifts the full flow, subtracts a moving
+disk center, and charges only the action in the observed disk.
+Its proposed restart with the same one-time Jacobian bounds is
+false even for small action. There is a depth-independent
+formulation under the original bounded-compression hypotheses.
+
+\paragraph{A small-action example.}
+Let $h_w(x)=wH(x/w)$ in a short horizontal coordinate patch,
+extended by zero. Choose $H$ smooth and compactly supported,
+$H(0)=0$, $H'(0)=1$, $-1/2\le H'\le1$. For example choose
+$H'$ even, equal to one near zero, with two wider negative
+bumps of the required compensating integral; integrating
+from the left gives $H(0)=0$. Let
+$X_t(x,y)=(x+c(t)h_w(x),y)$, where $c$ goes smoothly from
+zero to $-1/2$ and then to one, with flat joins.
+All determinants lie in $[1/2,2]$. At the stationary label
+$x=0$ the transition map from the time $s$ with $c(s)=-1/2$
+to the time $t$ with $c(t)=1$ has determinant four. Translating
+and rescaling both ends by the same spatial factor leaves this
+number unchanged. The Eulerian gradient action is
+$\int |c'|\dd t\int |h_w'|\dd x=O(w)$ by changing variables
+back to the label. Thus a small budget cannot restore the
+claimed unchanged restart bound.
+
+\paragraph{An invariant density for all local clocks.}
+For an original flow with $\lambda\le\det DX_t\le\lambda^{-1}$
+write $\rho_t=\lambda\det DX_t^{-1}$, so
+$\lambda^2\le\rho_t\le1$. Then
+$(X_tX_s^{-1})_\#(\rho_s\dd x)=\rho_t\dd x$ for every $s,t$,
+also in reversed time. This is the transported-density method
+used in the \href{variance-under-compression.pdf}{variance estimates}.
+An originally area-bounded pair measure may be multiplied
+once by $\lambda^2$ at the chosen initial time to have both
+marginals bounded by $\rho_s\dd x$. All later marginal bounds
+are by $\rho_t\dd x$ with no further factors. Between any
+two physical times the determinant is the ratio of the two
+densities along a trajectory, hence lies in
+$[\lambda^2,\lambda^{-2}]$ at every depth.
+
+Here is the rule on a lifted disk. On a time interval $I=[s,t]$
+let $L$ be its spatial scaling factor and its moving center
+satisfy $C'(v)=|B(C(v),L/2)|^{-1}\int_{B(C(v),L/2)}b(v,z)\dd z$. Use a smooth
+increasing time change $v=v(\tau)$ and the affine frame
+$Y_v(z)=(z-C(v))/L$. The restarted flow is
+$Y_v X_{v,s}Y_s^{-1}$ on the lift, with density
+$\widehat\rho_\tau=\rho_v\circ Y_v^{-1}$ in
+$[\lambda^2,1]$. For any selected pair submeasure $\nu$ at
+time $s$ in a common lifted coordinate patch, use
+\[
+        \widehat\nu=L^{-2}(Y_s\times Y_s)_\#\nu .
+\]
+Either new marginal is bounded by $\widehat\rho_0\dd x$;
+the factor $L^{-2}$ exactly cancels the area dilation in the
+pushed marginal. If confined to $B(0,2/5)$ its mass is less
+than one. Its subsequent transport has the corresponding
+$\widehat\rho_\tau$ marginal bounds. Marginal bounds need
+no estimate on derivatives of $\rho$. The transformed velocity
+has zero mean on $B(0,1/2)$ and its action there is precisely
+\[
+ \widehat A=L^{-2}\int_I\int_{B(C(v),L/2)}|D b(v,z)|\dd z\dd v .
+\]
+All statements iterate by substitution, including the product
+of the inverse squared spatial factors in the measure. The
+common lift is automatic for a sufficiently small embedded
+tube with both endpoints confined, by continuity of the lift.
+For a subdisk in an already local estimate, its budget must
+come from the charged parent domain: containment or an explicit
+bound on its part outside is needed.
+
+\paragraph{What is lost at a time cut.}
+Take consecutive dyadic shell sizes and first-hit windows from
+the last hit of $r/2$ to the first hit of $r$, with initial gap
+strictly less than $r/2$. Consider only those windows entirely
+in $I$ for confined pairs. All but at most the first such window
+per pair are valid windows for the flow restarted at $s$. Indeed
+the gap at $s$ is strictly below the first attained radius
+(the first hit is after $s$), hence strictly below half every
+subsequent radius. The later last-half hits and first-full hits
+are the same in both clocks. The exception cannot be dropped:
+a gap can start below $r/2$, be $3r/4$ at the time cut, return
+below $r/2$, and then reach $r$ for the first time. Such a history
+is realized by smooth horizontal shears and their reversals
+on two small packets at nearby distinct heights.
+
+Consequently if $N_I$ is the original count integrated over
+$\nu$, and $\widehat N_I$ the restarted count for
+$\widehat\nu$ at the transported radii, then
+\[
+           N_I\le L^2\widehat N_I+\|\nu\| .
+\]
+Use $r/L$ as the transported shell size and $\epsilon/L$
+for an additive distance regularizer if one was used. A
+non-dyadic $L$ transports the dyadic lattice to a shifted
+dyadic lattice; it does not change its common ratio. An
+induction may take its supremum over these shifts or choose
+dyadic $L$ from the outset. On a stopped block whose action
+is at least $a L^2$, the additive mass is at most $C/a$
+times its action, by the marginal bound and confinement.
+On a collection of truncated final blocks no such amortization
+follows merely from an upper bound on their budgets.
+
+\paragraph{Escape from the moving disk.}
+For $0<\alpha<\beta<1/2$, consider labels that start inside
+$B(C(s),\alpha L)$ and reach distance $\beta L$ on $I$.
+For any initial submeasure bounded by $\rho_s\dd x$, write $m$
+for their mass. Up to first escape their positions are in the
+larger moving disk and their relative speed is
+$|b(v,z)-C'(v)|$. The transported submeasure of the still moving
+labels has density at most one and mass at most $m$. By
+Cauchy--Schwarz and the scale-invariant planar disk
+Sobolev--Poincar\'e inequality,
+\[
+ (\beta-\alpha)Lm\ \le\ \sqrt m\int_I
+       \|b-C'\|_{L^2(B(C,L/2))}\dd v
+     \ \le\ C\sqrt m\,L^2\widehat A .
+\]
+In particular $m/L^2\le C\widehat A^2/(\beta-\alpha)^2$.
+This estimate persists at every recursion depth. Comparing it
+to an original unweighted area costs at most the single density
+lower bound $\lambda^{-2}$.
+
+The density rule and the time-cut estimate verify part of the
+disk induction for arbitrary compressible flows. To obtain a
+contraction one still needs estimates on the total normalized
+weight of the disks and on crossings assigned to intervals
+whose local budget was never exhausted.
+\end{document}
