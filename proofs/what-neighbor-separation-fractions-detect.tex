@@ -1,0 +1,185 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=.83in,vmargin=.79in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\T}{\mathbb T^2}
+\newcommand{\dd}{\,d}
+\title{What neighbor separation fractions detect}
+\author{Referee audit of Neon's Section 64 and Step 4}
+\date{25 November 2026}
+\begin{document}
+\maketitle
+Neon's Section 64 tests the fraction of a particle's neighbors that
+end far from it. Its floor $10^{-8}$ already caps its logarithm by
+$8\log 10$. Removing the floor and letting each particle choose its
+own observation radius still permits a bounded logarithm on actual
+smooth mixers of ordinary logarithmic cost. A different use of the
+same separation fractions exactly characterizes the missing uniform
+stretch bound up to absolute constants. We also check two qualifications
+about the prescribed good set and the integral cutoff in Step 4.
+
+\paragraph{A fixed positive neighbor fraction characterizes stretching.}
+Let $d$ be torus distance and $D$ any continuous pseudometric on $\T$.
+The two examples are $D(u,w)=d(W_1u,W_1w)$ and the unsigned arc distance
+$D(u,w)=\int |v(t,W_tu)-v(t,W_tw)|\dd t$.
+Fix $0<\epsilon<1/4$ and $\eta=1/100$. For each $u$ let $Q(u)$ be
+the supremum over $0<r\le1$ of the upper $(1-\eta)$-quantile of
+$D(u,w)/(r+\epsilon)$ for $w$ uniform on $B_r(u)$.
+Here the quantile is the least $L$ for which the fraction strictly
+above $L$ is at most $\eta$. It suffices to use rational radii and $1$:
+ball indicators converge in area, and a strict threshold with excess
+mass $>\eta$ persists under a sufficiently small change of radius.
+In particular $Q$ is Borel. Set
+\[
+ K_D=\sup_{\pi\in\Pi(dx,dx)}
+      \int \log\!\left(1+\frac{D(u,w)}{d(u,w)+\epsilon}\right)\dd\pi.
+\]
+With absolute constants,
+\[
+         c K_D\le \int_{\T}\log(1+Q(u))\dd u\le C K_D.              \tag{1}
+\]
+For the endpoint metric $K_D$ differs from Neon's positive logarithmic
+stretch functional by at most $\log 2$. For the arc it is exactly
+Neon's functional.
+
+For $a=d(u,w)>0$ put $r=\min(2a,1)$. If $2a\le1$, a ball of radius
+$r/4$ centered at a geodesic midpoint lies inside both radius-$r$
+balls, and its area is at least $|B_r|/16$ by the Euclidean lift.
+If $2a>1$, the radius-one balls are the full torus. The two exceptional
+fractions cannot cover this intersection. A common comparison point
+gives $D(u,w)\le (Q(u)+Q(w))(r+\epsilon)$ by the triangle inequality.
+Taking logarithms and using both marginals proves the left inequality.
+For the converse, symmetric Kantorovich duality gives continuous $g\ge0$
+with $\log(1+D/(d+\epsilon))\le g(u)+g(w)$ and $2\int g$ arbitrarily
+close to $K_D$. In any $B_r(u)$, outside a fraction at most $\eta$,
+$g(w)\le\eta^{-2}(M\sqrt{g}(u))^2$, by Markov's inequality, where $M$
+is the centered ball maximal operator on the torus. Since $d(u,w)\le r$,
+\[
+ \log(1+Q(u))\le g(u)+\eta^{-2}(M\sqrt g(u))^2 .
+\]
+The strong $L^2$ maximal inequality gives the right inequality of (1).
+Consequently Step 4 for the endpoint is equivalent to a uniform
+bound on the mean of this logarithm on small-action stages. It requires a fixed excess fraction at each
+particle's chosen radius. The excess fraction need not approach one.
+
+\paragraph{The collision deficit on an actual smooth mixer.}
+For arbitrarily large $J$ let $F$ be the inverse of the smooth endpoint in
+\href{what-one-scale-of-entropy-sees-in-a-half-band-mixer.pdf}{the adjacent-digit exchange construction}.
+It is the endpoint of a reversed smooth incompressible flow of action
+$\Theta(J)$. Its forward flow mixes the original half-band in every
+disk of radius $L2^{-J}$ for a fixed sufficiently large $L$, with
+$\kappa=1/4$. Hence the endpoint stretching functional of $F$ at that
+resolution is at least $cJ$ by the terminal short-pair bound.
+Nevertheless,
+\[
+ \int_{\T}\sup_{0<r\le1/4}
+  -\log\!\left(\frac{|\{w\in B_r(u): d(Fu,Fw)<r\}|}{|B_r(u)|}\right)
+  \dd u \le C.                                                     \tag{2}
+\]
+The same bound holds with the distance threshold increased arbitrarily.
+Thus (2) bounds the strongest version of Section 64's collision
+logarithm with $R\ge r$, even with zero floor.
+
+Indeed, write $h=2^{-J}$ and $y=(2j+b)h+s$ with $b\in\{0,1\}$ and
+$0\le s<h$. The ideal inverse is $(x,y)\mapsto(x,jh+s+b/2)$.
+In $B_r(u)$ restrict the horizontal difference to $<r/2$ and take
+vertical differences of length at most $r/2$, inside the same
+bit parity and without wrapping across $y=0$. If $r\le8h$, one side
+of the point within its own $h$-stripe has length at least $h/2$,
+so a vertical interval of length at least $r/16$ is available there.
+This piece moves by translation. If $r>8h$, take an interval of length
+$r/2$ pointing into $[0,1]$. Its same-parity part has length
+at least $r/4-h\ge r/8$. On that part the new vertical difference is
+at most $r/4+h/2$, since the new coordinate is
+$y/2+b/2+(s-bh)/2$. These rectangles lie in the initial ball and
+their ideal images are within distance $r$ of the center's image.
+The ideal retained fraction is at least $c_0=1/(16\pi)$.
+
+The cited smooth construction agrees with the ideal inverse outside
+a set $E$ of measure $\delta\le2J\,2^{-5J}$ and has Lipschitz constant
+$L_F\le(C2^{5J})^{2J}$. Area preservation transfers the error bound
+to the inverse. Off $E\cup\{M\mathbf1_E>c_0/2\}$, the retained
+fraction is at least $c_0/2$ at every radius. The exceptional set has
+measure $O(\delta)$ by weak type $(1,1)$. Even there the fraction is
+at least $\max(1,L_F)^{-2}$ by taking the concentric smaller ball.
+Thus the left side of (2) is at most
+$\log(2/c_0)+O(\delta\log(2+L_F))$. This bound and (1) concern
+the very same maps. They distinguish the mean logarithm of a small
+remaining close fraction from the mean logarithm of a large
+separation factor on a fixed fraction. The construction leaves open
+Neon's uniform bound for small-action stages.
+
+\paragraph{Keeping Neon's prescribed base set.}
+Lemma 2.3 by itself produces a filtration with a free choice of
+base. Here is a witness estimate for the specific base
+$G=\{\mathcal M_{\rm tube}(1;u)\le\Lambda\}$, $\Lambda=1/16$.
+For each $g\in G$ and $0<R\le1/4$, a set of initial points $z$ of
+area at least $\pi R^2(4/9-(\sqrt2+2)\Lambda)>\pi R^2/5$ satisfies
+\[
+   z\in B_{2R/3}(g),\qquad D_{\rm arc}(g,z)\le R/3 .               \tag{3}
+\]
+This estimate requires no compression hypothesis. To prove it, stop
+each such initial path when its accumulated arc relative to $g$ hits
+$R/3$, or at the final time. Before its stop it stays inside
+$B_R(W_tg)$. On the stopped trajectory put
+$m_z(t)=\min_{0\le s\le t}\det DW_s(z)\le1$.
+As long as the path is active, $m_z(t)\dd z$ is carried to a
+density at most one. The total loss of weight up to the stops is at
+most $\int\!\int_{B_R(W_tg)}(\mathrm{div}\,v)^-\le\sqrt2\pi R^2\Lambda$:
+the running minimum decreases only when it equals the determinant,
+whose derivative is the determinant times the divergence.
+The ball integral of the absolute velocity difference to its center,
+integrated in time, is at most $(2\pi/3)R^3\Lambda$ by the polar
+integral in Lemma 3.1 (integrate in time before bounding the smaller
+concentric ball integrals). Thus the total remaining weight at stops
+reaching the threshold is at most $2\pi R^2\Lambda$, by division by
+$R/3$ and monotonicity of $m_z$. Subtract both losses from the
+initial mass $4\pi R^2/9$ to obtain (3).
+
+For the stage action $B\le10^{-5}$ the arc bound on $G$ holds for
+all initial distances. For $d\le1/8$ use Lemma 3.2, applying its
+bootstrap through the final time also when the tube maximum equals
+its threshold early. For $d>1/8$ use $R=1/12$. For one good center
+the time integral of its velocity difference to the spatial mean
+is at most $2R\Lambda/3+B/(\pi R^2)$ by the same polar bound and
+$\|v-\bar v\|_1\le\|Dv\|_1$ (average the translation inequality).
+Twice this quantity is less than $1/16$. Hence
+$D_{\rm arc}(g,g')\le d(g,g')/2$ for every $g,g'\in G$.
+
+To fix the base in an arbitrary near-optimal arc dual potential $f$
+from (1), take $u\notin G$, $g\in G$, $s=d(u,g)+\epsilon$ and
+$R=\min(s,1/4)$. The witnesses (3) occupy a fixed fraction of
+$B_{\min(2s,1)}(u)$ since $s<1$, and each is within $2s$ of $u$.
+Among them choose $z$ with $f(z)\le C(M\sqrt f(u))^2$ as above.
+By the arc triangle inequality and (3),
+\[
+ \log(1+D_{\rm arc}(u,g)/s)\le C+f(u)+C(M\sqrt f(u))^2 .
+\]
+Consequently the log potential assigning $\log(3/2)$ to $G$ and
+$C+2f+C(M\sqrt f)^2$ on its complement, with $C$ sufficiently large,
+dominates every pair cost by the maximum of its two values. Its
+$\log(3/2)$ sublevel is exactly $G$ and its integral is
+$O(1+K_{\rm arc})$. This justifies qualitative equivalence with the
+prescribed-base formulation. The factor two from unrestricted duality
+alone does not supply that conclusion.
+
+For endpoint stretching the corresponding prescribed base is at
+$L=3/2$. Taking $L=1/2$ literally in the endpoint analogue fails
+even for the stationary flow: $G$ is then the entire torus and
+$d(u,w)>(d(u,w)+\epsilon)/2$ whenever $d(u,w)>\epsilon$.
+For an endpoint dual the same witness proof works because on (3)
+$d(W_1g,W_1z)\le d(g,z)+D_{\rm arc}(g,z)\le R$, and two good
+endpoints satisfy $(d(W_1g,W_1g')+\epsilon)/(d(g,g')+\epsilon)
+\le3/2$. Use $L=e^t$ for endpoint stretch and $L=e^t-1$ for arcs.
+
+Finally the arc may exceed the torus diameter. For every coupling
+the part of its logarithmic cost above $\log(1+1/\epsilon)$ has
+integral at most $2\lambda^{-2}B$: pointwise the excess is at most
+$D_{\rm arc}$, and integrating the two velocities relative to their
+spatial mean gives the bound by compression and the translation
+inequality. A truncated filtration therefore also suffices, by
+integrating its truncated pair bound and adding this tail.
+Neither this correction nor (3) supplies the missing bound on
+the mean in (1).
+\end{document}
