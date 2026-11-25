@@ -18,9 +18,9 @@ estimate directly for arbitrary smooth velocities. We also prove
 the localized estimate needed when the evaluation point lies
 in a set of small relative area. Finally we track the costs for
 all threshold levels when the cutoff is allowed to depend on the
-second particle. These statements concern the advection and birth
-terms. The contribution of repeated doublings inside the same
-high-potential region is still open.
+second particle. We then use these estimates in the time-dependent argument,
+including simultaneous births. The contribution of long runs of
+doublings inside the same high-potential region is still open.
 
 \paragraph{A spatial inequality with an area restriction.}
 Let $R$ range over a finite interval of dyadic radii $R\le 1/1024$.
@@ -173,4 +173,267 @@ the coarser potential at the actual birth. These calculations
 justify the spatial estimates behind the proposed repair.
 They give no bound on the number of successive doublings while
 the same fine pair stays in a region of large coarser potential.
+\paragraph{Time evolution and the remaining contribution.}
+Here are details of how the spatial bounds apply to genuine
+first-hit intervals. We use all coarser scales in the observation
+potential. Fix a smooth flow, $B\ge1$ bounding the density of
+transported area, and a symmetric initial pair measure $\mu$
+with both marginals bounded by area. Its mass is at most one.
+Select finitely many consecutive dyadic radii $r\le1/1024$.
+For any pair starting at distance strictly below $r/2$ and
+reaching $r$, take the interval from its last hit of $r/2$
+before the first hit of $r$ to that first hit. These half-open
+intervals are disjoint for each pair. Count their total mass by
+$N$. Write $x,y$ for the two positions at time $t$ and
+$A=\int_0^1\int g$. On each interval give the pair a bill $b_r$
+starting from zero with rate
+\[
+   \dot b_r=C_0[(\tilde k_r*g)(x)+(\tilde k_r*g)(y)].
+\]
+Use a fixed sufficiently large numerical $C_0$. Let $f_r(t)$ be
+the first marginal of active pairs weighted by $e^{-b_r}$.
+Write $J$ for the summed integral of $1-e^{-b_r}$ at interval
+ends. Symmetry gives $J=2C_0\int_0^1\int g W$.
+Also $\sum f_r\le B$ and
+\[
+                       J\le N\le C(J+B A).                    \tag{4}
+\]
+Indeed the integrated relative speed divided by $r$ is at least
+$1/2$ on each interval. The contribution of a small level loop
+$P<r$ is bounded in expectation by $CBP^2/r$ per unit level
+and time, by the two marginals. Sum $r>P$ and use coarea.
+If no such loop separates the endpoints at a given level where
+the indicators differ, a curve of length at least $r$ meets
+their segment. An arc of length $cr$ in the $2r$-neighborhood
+of an endpoint charges that level to $\dot b_r$ as above.
+Windows with terminal bill below a small numerical constant must
+therefore spend a fixed amount on the small loops. On the others
+$1-e^{-b_r}$ is bounded below. This proves (4).
+
+Let $dM_r(t,x)$ denote first-endpoint mass born at radius $r$,
+and $U_{>r}=\sum_{R>r} k_R*f_R$. Use the post-jump value for
+\[
+ H=\sum_r\int U_{>r}(t,x)\dd M_r(t,x).
+\]
+Here and below an argument at an atom of a birth measure uses
+right-continuous active intervals. Put
+$P_0(t)=\sum_r\int f_r U_{>r}$; then $0\le P_0(t)\le CB$
+by ordering the two radii and using $\sum_{r<R} f_r\le B$.
+Let $D_f,D_c$ be the continuous damping contributions to this
+quantity from the finer and coarser factors, respectively.
+Damping either marginal includes the first-endpoint bill as
+well as the second-endpoint bill. Integrating its evolution
+with (1) at $\theta=1$ gives
+\[
+               D_f+D_c\le C_B(A+J+N)+H .                     \tag{5}
+\]
+To see this, each birth in the coarser factor costs at most $CB$
+per unit mass since the finer marginals sum to at most $B$.
+A birth in the finer factor costs at most its post-jump $U_{>r}$.
+At any simultaneous jump remove all exiting mass first, then
+add births in order from coarser to finer. The removal can only
+decrease $P_0$, and at each addition the newly constructed
+marginals are bounded by their post-jump values. Start the
+account from zero before any time-zero births. Away from atoms
+the bilinear product rule gives the same birth bounds,
+including for continuous singular birth measures. The smooth
+transport term is the difference of the two endpoint velocities
+against $\nabla k_R$, bounded in absolute value by (1).
+
+There is also quadratic damping. When both $|x-z|$ and $|y-z|$ are less than $1/16$,
+for $r<R$ one has
+\[
+ k_R(x-y)[\tilde k_R(x-z)+\tilde k_r(y-z)]
+                  \ge c\tilde k_R(x-z)\tilde k_r(y-z).
+\]
+If $|y-z|\le 2\max(R,|x-z|)$, compare $k_R(x-y)$ with
+$\tilde k_R(x-z)$. Otherwise compare it with $\tilde k_r(y-z)$
+using the cubic tail and $R\ge r$. Both comparisons are
+inside the plateau of the narrow cutoff. Thus the off-diagonal
+products in $W^2$ are controlled by the first-endpoint parts
+of $D_c+D_f$. The terms with a far source contribute at most
+$C B W$ since $\sum_R\int_{|x-z|\ge1/16} f_R(x)\tilde k_R(x-z)
+\dd x\le CB$. Diagonal products are bounded by $CBW$ since
+each convolution is at most $CB$. With (4)--(5) this yields
+\[
+                \int_0^1\int g W^2\le C_B(A+J+H).
+\]
+Applying $W\le L+W^2/(4L)$ with $L$ sufficiently large gives,
+for every $\nu>0$,
+\[
+                         J\le C_{B,\nu} A+\nu H .             \tag{6}
+\]
+
+\paragraph{Runs and simultaneous threshold crossings.}
+For each test pair let $m_t$ be its running maximum distance
+and monitor $V(t)=\sum_R \chi(m_t/R)(k_R*f_R)(t,x_t)$ at its
+first endpoint. The smooth cutoff decreases from one on $[0,1/2]$
+to zero on $[1,\infty)$. At a birth of radius $r$, all coarser
+terms have cutoff one, since $m_t\le r$. Assign a birth with
+$U_{>r}\ge S$ to its unique level $\sigma=2^jS$ with
+$\sigma\le U_{>r}<2\sigma$. Split marked births at that level
+into runs whenever $V$ drops below $\sigma/4$ between them,
+including its one-sided limits. Discard the first $L_j$ births
+of each run in defining $H_{\rm long}$, the summed $U_{>r}$
+of those left. Low births below $S$ are also omitted.
+
+Each new run after a drop consumes at least $\sigma/4$ of
+positive variation of $V$ clipped between $\sigma/4$ and
+$\sigma/2$. The same holds for the first run starting the
+account from zero. For the continuous part of this variation,
+damping, exits and the varying cutoff can only decrease $V$.
+The advection and birth terms contribute with evaluation point
+in $\{\sum_R k_R*f_R\ge\sigma/4\}$. For positive clipped
+jumps use the same gate evaluated after the jump: if clipping
+increases, the post-jump value exceeds $\sigma/4$, and the
+total increase is at most the positive birth contribution.
+With finitely many radii each monitored function has bounded
+variation, from the transport equation with finite birth,
+exit and damping measures and smooth kernels. The scalar
+chain rule for its continuous part, or approximation by smooth
+nondecreasing clips, justifies these bounds. The test marginal
+at each deterministic time is at most $B$. Thus (3) and its
+birth version apply after integration over the test pairs,
+including atoms of the source measures. Dependence of the
+original cutoff on the test pair only reduces the positive
+upper bounds.
+
+In particular the total weight of the first $L_j$ births in all
+runs is at most a numerical constant times the summed $L_j$-weighted
+positive clipped variations integrated over $\mu$. By (3) and
+the birth estimate this is at most
+\[
+ C_B\sum_j L_j e^{-c\sigma_j/B}(A+J+N)
+       + C_B(S^{-1}+\delta)(J+D_f+H).
+\]
+Choose $S=S(B)$ large and $\delta=\delta(B)>0$ small. Equations
+(4)--(5) then absorb the resulting $H$ coefficient into $H/2$.
+Low births contribute at most $SN$. Consequently
+$H\le C_B(A+J)+2H_{\rm long}$. Combining with (6) and using
+an arbitrarily small $\nu$ gives
+\[
+ \boxed{\quad J\le C_{B,\tau} A+\tau H_{\rm long}
+                                    \qquad\text{for every }\tau>0.\quad}   \tag{7}
+\]
+The constant is independent of the number of radii and of
+the pair measure. Runs surviving this estimate have more than
+$\max(1,\lfloor\delta\sigma_j\rfloor)$ distinct marked births
+on the same pair. Its running separation grows by at least
+$2^{L_j-1}$ between the first and $(L_j+1)$st such births
+(the previous shells were hit and the current half-shell was
+reached). Throughout the intervening time $V\ge\sigma_j/4$.
+The area of $\{\sum_R k_R*f_R\ge\sigma_j/4\}$ at every fixed
+time is at most $C e^{-c\sigma_j/B}$ by the BMO and mean bounds.
+
+\paragraph{Which velocity levels can supply a long run?}
+Carbon's subsequent level-curve test proposes removing curves
+shorter than a fixed large multiple of the fine gap. The
+quadratic damping above allows that multiple to grow exponentially
+with the observed threshold. There are constants $a=a(B)>0$
+and $c_*>0$ with the following improvement of (7).
+
+For every birth counted by $H_{\rm long}$ at radius $2r$ and
+threshold $\sigma$, inspect its preceding successful $r$-window
+for the same pair. For energies $s$ between the two endpoint
+values of a scalar component $v_i(t,\cdot)$, count the energy
+only if no level curve of perimeter $\le p_*=r e^{a\sigma}$
+has a small enclosed disk separating the endpoints. Ignore
+critical values in this test. Let $G_{r,\sigma}$ denote the
+sum over the two components of the counted level lengths in
+$s$, integrated over that window in time. Keep a marked birth
+only if $G_{r,\sigma}\ge c_* r$. Write $H_{\rm large}$ for
+its contribution, summed with its original birth weight.
+Then for every $\tau>0$,
+\[
+                    J\le C_{B,\tau} A+\tau H_{\rm large}.     \tag{8}
+\]
+It suffices to use thresholds above a fixed constant depending
+on $B$. If the finite interval of tested radii is used, a long
+birth has an earlier smaller marked birth, so its predecessor
+radius is always present. Its predecessor window lies between
+the preceding marked birth and the present one, including when
+the marked births are at adjacent radii. Throughout the interior
+of this window $V(t)\ge\sigma/4$ and $m_t\ge r/2$; hence the
+contributing kernels have radii $R>r/2$.
+
+At each such time remove from $V$ all radii $R\le 8p_*$.
+Their total is at most $C B(1+a\sigma)$ by counting dyadic
+scales and bounding each convolution by $CB$. For large $S(B)$
+and small $a(B)$ at least $\sigma/8$ remains. In particular
+$8p_*$ is smaller than the largest retained radius. The
+oscillation estimate for the remaining coarser sum gives
+$W(z)\ge c\sigma$ for all $z$ within $3p_*$ of the endpoint,
+enlarging $S(B)$ if necessary. Every curve of perimeter
+$P\le p_*$ whose disk separates the endpoints lies entirely
+in this ball since it meets the chord of length at most $r$.
+All counted energy levels must have a curve of perimeter
+$>p_*$ meeting the chord, by the signed-crossing argument in
+(2). Such a curve has an arc of length $c p_*$ in this same
+high-potential ball. The endpoint difference in a component
+is exactly the integral over separating scalar levels. Thus
+if $G_{r,\sigma}<c_*r$, a fixed multiple of $r$ must be supplied
+by levels with a separating small disk, since the gap grows
+from $r/2$ to $r$. For example $c_*=1/8$ suffices.
+
+To bound the weights of the discarded births, fix a regular
+level loop $\Gamma$ at time $t$, put $P=\mathcal H^1(\Gamma)$
+and $w_\Gamma=\inf_{z\in\Gamma}W(t,z)$. A contributing pair
+for this loop has $\sigma\le C w_\Gamma$ and original birth
+weight $<2\sigma$. For each $r$ the same pair accounts for
+at most one marked birth (the one at $2r$), so this weight is
+bounded before integrating the pair marginal, even though
+different pairs may be assigned different thresholds.
+If $P<r$, an endpoint is inside the small disk and the weighted
+charge divided by $r$ is at most $C B w_\Gamma P^2/r$.
+The sum over $r>P$ costs $C B w_\Gamma P$.
+If $r\le P\le p_*$, the endpoint is in the $r$-neighborhood
+of the loop of area at most $CPr$, by an arc-length cover.
+The charge at this radius is at most $CB w_\Gamma P$.
+All such radii satisfy $P e^{-Ca w_\Gamma}\le r\le P$, so
+there are at most $C(1+a w_\Gamma)$ of them. Integration
+in the level and in time bounds the entire discarded birth mass
+with its weight by
+\[
+        C_B\int_0^1\int g(W+aW^2)
+            \le C_B(A+J)+a C_B H.                             \tag{9}
+\]
+Births at bounded thresholds also cost at most $C_B N$.
+The bounds preceding (7) gave $H\le C_B(A+J)+2H_{\rm long}$.
+Choose $a$ still smaller so the last term of (9), including this
+factor of two, absorbs into $H$. Using (6) now gives (8).
+
+For a retained birth, there is a deterministic time-integrated
+cost inside its predecessor window $I$:
+\[
+        \int_I\int g\ \ge c r^2 e^{a\sigma}.
+\]
+Indeed a counted regular level contains at least $p_*$
+of boundary length; integrate this lower bound by coarea over
+the $c_*r$ counted levels and times. A length $c p_*$ of that
+boundary is already inside $\{W\ge c\sigma\}$, so the same
+cost lower bound holds there up to a numerical factor. This
+is a per-window bound. Overlap between windows belonging to
+different material pairs still prevents summing it to obtain
+the conjecture. The final test below applies to these retained births.
+
+\paragraph{Connection to the original problem.}
+Suppose there were full mixers with $A_n=o(\log(1/\epsilon_n))$,
+with fixed compression and color fractions. The
+\href{localizing-a-single-translation-at-unit-action.pdf}{horizontal
+translation and localization argument} produces smooth flows
+of action at most one, a translation $s_n e_1$, a symmetric
+coupling (the translation graph and its transpose, equally
+weighted), and stretch at least $1/(32\epsilon_n)$ on mass
+$c_{\kappa,\lambda}/(1+A_n)$. Localize with arbitrarily small
+displacement so all the relevant distances are below $1/1024$.
+Choose the finite radii for each $n$ down to its initial gap.
+These pairs supply $N\gtrsim
+\log(1/\epsilon_n)/(1+A_n)\to\infty$. Thus $J\to\infty$ by (4)
+and $H_{\rm large}/J\to\infty$ by (8). Any fixed bounded range
+of thresholds contributes only $O(N)=O(J+1)$ to this last
+numerator. The missing bound must therefore address arbitrarily
+large thresholds and arbitrarily long runs together. The argument
+does not decide whether their combined contribution stays bounded
+by a constant times $1+J$.
+
 \end{document}
