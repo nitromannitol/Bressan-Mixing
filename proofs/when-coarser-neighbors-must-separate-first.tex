@@ -1,0 +1,117 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=.94in,vmargin=.80in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={When coarser neighbors must separate first}}
+\setlength{\emergencystretch}{1.4em}
+\newcommand{\T}{\mathbb T^2}
+\newcommand{\dd}{\,d}
+\newcommand{\ind}{\mathbf1}
+\begin{document}
+\begin{center}
+{\Large\bfseries When coarser neighbors must separate first}\\[3pt]
+25 November 2026
+\end{center}
+
+Neon's escape cascade asks whether, at a fixed action, particle pairs
+can separate by arbitrarily large factors on vanishing length scales.
+A moving-region compactness estimate imposes a time order as well as
+a spatial condition. A fine pair that succeeds must typically see
+an independently sampled coarser neighbor complete a much larger
+excursion before the fine pair first reaches its own target. We
+give the precise probability and its scope.
+
+\paragraph{Global estimate with a stopping deadline.}
+Let $Y_t$ be a smooth flow starting at identity, with Jacobian in
+$[\beta,\beta^{-1}]$ and total action $A$. Let $\nu$ be a pair
+measure with both initial marginals bounded by $B$ times area.
+Keep any submeasure of pairs $(z,w)$ initially at distance at most
+$\delta r$ which subsequently reach $br$, $0<b\le1$. Write $\tau$
+for their first hit of $br$. Draw $u$ uniformly in $B(z,r)$ given
+$(z,w)$. Fix $D>1$, $(D+1)r\le1/64$, and $M>0$. The mass of triples
+in which $d(Y_tu,Y_tz)\le Dr$ for every $0\le t\le\tau$ is at most
+\[
+ \frac{(D+1)^2}{\pi}\,
+ \omega_{M,B/\beta,\beta,b/(D+1)}\!\left(\frac{\delta}{D+1}\right)
+                         + \frac{64\pi B}{\beta}\frac{A}{M}.      \tag{1}
+\]
+Here $\omega$ is the
+\href{separation-at-individual-times-in-a-moving-region.pdf}
+{modulus for individual start and finish times in a moving region}.
+In particular if $A$ is bounded, the bound optimized over $M$ tends
+to zero with $\delta$, independently of the observation radius, the
+specific flow, and the chosen submeasure. This is an absolute mass
+bound. When the fine successes have mass bounded below it is also a
+vanishing conditional failure probability.
+
+To prove (1) fix $u$ and use the center $c_u(t)=Y_tu$ and radius
+$R=(D+1)r$. Its scaled action is
+$E_u=R^{-2}\int_0^1\int_{B(Y_tu,8R)}|Db|$.
+Fubini and compression give
+$\int_\T E_u\dd u\le64\pi\beta^{-1}A$.
+Before the first hit the two fine endpoints are within $br$ of each
+other. If the coarser neighbor stays nearby, both remain in its
+radius-$R$ region on that entire pair-specific interval. The active
+marginals are bounded by $B/\beta$ times area. When $E_u\le M$ their
+mass with $z\in B(u,r)$ is at most $R^2\omega$ by the local estimate.
+When $E_u>M$ use instead $\nu\{z\in B(u,r)\}\le B\pi r^2$ at the
+common initial time. Integrate over $u$ and divide by $\pi r^2$,
+the normalizing factor in the independent draw. This proves (1).
+
+\clearpage
+\paragraph{A joint family of temporally ordered excursions.}
+Suppose a sequence of such fixed-budget flows has $r_0\to0$ and
+$\delta_n\to0$ with pair mass at least $p>0$ going from
+$\delta_n r_0$ to $r_0$. Fix a depth $k$, an arbitrary factor $T>2$,
+and a loss $0<\eta<p$. There exist finite constants
+$L_1,\ldots,L_k>2T$ depending only on the fixed data, so that with
+$r_j=L_jr_{j-1}$ the following occurs for all sufficiently late
+members of the sequence. Starting with the fine pair $(z,w_0)$,
+draw $w_j$ independently and uniformly in $B(z,r_{j-1})$ conditional
+on $z,w_0$, $1\le j\le k$. On joint mass at least $p-\eta$, every
+pair $(z,w_j)$ reaches $r_j$, and for each $j<k$,
+\[
+ \text{first hit of } r_{j+1}\text{ by }(z,w_{j+1})
+       \ <\ \text{first hit of } r_j/T\text{ by }(z,w_j).        \tag{2}
+\]
+Consequently their final crossing windows from $r_j/T$ to $r_j$
+are pairwise disjoint in time, with the coarsest first. The same
+base particle works for all these independently sampled partners.
+The radii for a given depth are constant multiples of $r_0$.
+
+Indeed for a proposed $L_{j+1}$ use (1) with $r=r_j$, $b=1/T$ and
+$D=L_{j+1}$, and failure tolerance $\eta/k$. First choose $M$,
+then a sufficiently small initial ratio. Starting with any
+$L_k>2T$, work backwards, choosing $1/L_j$ below the required
+ratio for the next step and $L_j>2T$. For $j=0$ the required ratio
+comes from $\delta_n\to0$. The coarsest radii meet the torus size
+restrictions because the finite constants are fixed before $n$.
+Now expose the partners forwards. Restrict to earlier successes
+each time. The $z$ marginal is always at most $B$, and before
+restriction a fresh partner marginal is bounded by $B$ because the
+uniform disk convolution preserves constants. Thus the projected
+current pair meets (1)'s hypotheses. Outside the exceptional mass
+the next partner exceeds $L_{j+1}r_j$ by the first hit of $r_j/T$,
+so its first equality occurs strictly earlier. Summing the losses
+proves (2). If $\nu$ has mass larger than $p$, it can be restricted
+to mass $p$ first. No independence after retaining successes is asserted.
+
+The sum of the global actions integrated over these disjoint windows
+is at most $A$ for each retained tuple. In particular, for any $m\le k+1$,
+at most $m$ of the windows can use more than $A/m$ each. This still
+allows different base particles to use different times. An estimate
+for one common time partition does not automatically sum over their
+individual windows.
+
+\paragraph{Relation to the logarithmic conjecture.}
+Every original mixer has a fixed mass of reverse pairs initially
+within $\epsilon$ that eventually reach $1/8$. For any allowed $r$
+with $br\le1/8$, (1) applies directly with initial ratio $\epsilon/r$,
+$B=1$ and $\beta=\lambda^2$. The first term has a qualitative modulus
+for fixed $M$. The argument cannot keep the second term small at a
+growing action while using that same fixed $M$. Likewise (2) is
+a necessary condition for positive-mass escape at one common scale
+and a bounded budget. The number of ordered excursions alone does
+not give a logarithmic lower bound for all original flows.
+\end{document}
