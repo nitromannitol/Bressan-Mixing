@@ -1,0 +1,199 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=.94in,vmargin=.8in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Slow and fast pair separation in an every-disk mixer}}
+\newcommand{\T}{\mathbb T^2}
+\newcommand{\dd}{\,d}
+\newcommand{\one}{\mathbf 1}
+\begin{document}
+\begin{center}
+{\Large\bfseries Slow and fast pair separation in an every-disk mixer}\\[3pt]
+24 November 2026
+\end{center}
+
+We test the proposed moment at the end of
+\href{pair-separation-in-the-presence-of-coarser-pairs.pdf}
+{the preceding audit of Carbon's cross-scale interaction}. We use the
+actual product of nearby opposite-color particles in a smooth mixer
+of the prescribed half-band. A collection of slowly separating pairs
+can be visited by many different batches of faster pairs.
+
+In reverse time let $\pi$ be area on every image of an initially
+deep-blue particle ($1/8<y<3/8$), times area divided by
+$|B_\epsilon|$ on its white neighbors at distance less than $\epsilon$.
+For each pair set $R=\min(1/64,\max(\epsilon,\max_{s\le t}d_s))$,
+$w=\partial_t\log R$, and assign the dyadic radius
+$r_j=2^{-j}$ with $r_j/2<R\le r_j$.
+Let $f_m$ be the sum of both endpoint marginals in shell $m$ and
+use $Q_j=\sum_{m<j}K_m*f_m$, where
+$K_m(z)=1/(r_m|z|)$ for $|z|\le12r_m$, cut off before $18r_m$
+as in the preceding audit. Put $q=\max(Q_j(x),Q_j(y))$ at the
+current endpoints. Write $q^+$ for the same expression if only
+pairs with $w>0$ are allowed to contribute to the coarser $f_m$.
+
+\paragraph{Theorem.}
+There are absolute $c,\kappa,C>0$ such that for every integer
+$J\ge1$ there are arbitrarily small $\epsilon$, and smooth
+incompressible mixers at fraction $\kappa$ in every radius-$\epsilon$
+disk, with $L=\log(1/\epsilon)$ and
+\[
+ A\le C L,\qquad
+ \int\!\!\int_{\{q^+\ge cJ\}}w\dd t\dd\pi\ge c L,\qquad
+ \int\!\!\int wq\dd t\dd\pi\ge c^2 J L .                      \tag{1}
+\]
+In particular the suggested $O(1+L+A)$ bound for the last integral
+fails even when its coarser pairs are required to be actively
+growing. The examples expend logarithmic action.
+
+\paragraph{Squares and the initial material.}
+Work about $o=(1/4,1/4)$. Choose $J$ square tiles of sides
+$l_j=2^{-8}64^{1-j}$, centered at $o+(3l_j/4,0)$. Their interiors
+are disjoint. Take a dyadic $s\le l_J/1024$ dividing all tile
+coordinates and fill their complement by tiles of side $s$.
+One such tile immediately to the left of $o$ serves to process
+many other small tiles. Choose as batches every tile inside
+$[1/16,1/8]\times[1/8,3/8]$, a box of fixed positive area.
+For each tile of side $l$ call its concentric square of side
+$a=l/4$ its core.
+
+Prepare the upper half of each tile blue and its lower half white.
+Assign the initial deep-blue material to include the upper half
+of \emph{every} core. This prescription uses only $1/32$ of the
+torus there. To implement it, subdivide on a common dyadic grid
+of side at most $s/8$ aligning all boundaries. Allocate the
+remaining deep-blue pixels among the other blue pixels until the
+total is $1/4$. Permute the initial pixels of the three materials
+to the prescribed pixels by adjacent swaps. A central half-turn
+of two adjacent pixels swaps them. Its smooth area-preserving
+realization agrees off arbitrarily small area and its cost is
+bounded independently of this error, as in the
+\href{preparing-a-set-of-finite-perimeter.pdf}{rectangle construction}.
+There are finitely many swaps depending only on $J,s$. We absorb
+their cost in $C_J$, fixing $s$ for each $J$.
+
+\paragraph{Mixing schedule.}
+For each batch tile $T$ choose a fixed smooth area-preserving
+flow with endpoint $H_T$ translating $T$ onto the processing
+tile. A center path in the left half of the construction and
+a cutoff linear stream function, equal to the translation on the
+whole moving tile and zero past distance $2s$ from its center,
+do this while fixing neighborhoods of all the large tiles.
+All these motions and their inverses have finite total action
+$C_J$ and finite Lipschitz constants depending only on $J$.
+
+Choose a very small dyadic $b$, let $\epsilon=2b$, and on each
+core prescribe $N_l=\log_2(a/b)$ steps of the
+\href{mixing-in-a-row-of-squares.pdf}{local smooth Baker motion}.
+On each retained branch one step stretches horizontally by two,
+contracts vertically by two, and translates into the correct
+half of the core. Throughout the step the retained particles
+follow the common linear strain or their branch's translation.
+The whole operation is supported in its tile and costs $Cl^2$
+per step, uniformly in the discarded collar area.
+
+In forward time process the batches successively by $H_T$, the
+$N_s$ steps at the processing tile, and $H_T^{-1}$. Their net
+map acts only in $T$ and is the translated Baker motion there.
+Later process the cores of all remaining tiles within their own
+tiles. To keep the large pairs actively growing during the batch
+visits in \emph{reverse} time, prescribe an additional motion
+in each large tile. During the reverse batch stage use the
+linear strain $(u,v)\mapsto(e^{-\delta t}u,e^{\delta t}v)$
+about its center, parametrized increasingly through $0\le t\le1$.
+Fix a small $\delta>0$. Use the quadratic stream function with
+a cutoff which retains the strain on a neighborhood of the core
+and its slightly expanded image. Undo this extra motion immediately
+after the reverse batch stage. Equivalently, in forward time the
+large tiles undergo an excursion returning to the identity before
+their Baker motions. Their cost is $C\delta\sum l_j^2$. Their
+supports are disjoint from all batch translations. Smooth the
+time changes with strictly positive speed inside the batch stage.
+
+The core of side $a$ finishes with bands of height $b$, blue in
+their upper halves. Complete the mixing in every tile outside its
+core by the \href{different-separation-times-in-an-every-disk-mixer.pdf}
+{color balancing on the surrounding $8$-by-$8$ grid}: equalize
+adjacent cell fractions to within $1/6$ of $1/2$ by a fixed
+number of sweeps, then distribute each cell's fraction equally
+among its four children down to side $b$. Each subdivision uses
+a bounded number of cyclic shifts implemented by rectangle
+half-turns. The suffix fixes all cores and costs at most
+$C\sum l^2(1+N_l)\le C(1+L)$, summed over the entire tiling.
+The ideal elementary motions and their smooth versions preserve
+area. For this finite construction choose all area errors with
+sum arbitrarily small relative to $b^2$ and $s^2$. Every $b$-cell
+then has at least $b^2/4$ of each true color. A radius-$2b$ disk
+contains its center's entire cell, so $\kappa=1/128$
+works. The cost of the Baker steps obeys the same $C(1+L)$ bound.
+
+\paragraph{What the actual product measure sees.}
+In every image band, take a blue point in the middle half
+horizontally, at height between $.74b$ and $.78b$ above the band
+bottom. Take white partners offset down by $.48b$ to $.50b$ and
+horizontally by at most $b/32$. The two points share every inverse
+branch, and in reverse the translations preserve their difference,
+while the linear steps contract the horizontal difference and
+expand the vertical one. They begin less than $\epsilon$ apart
+and finish these steps with vertical gap between $.48a$ and $.50a$.
+Their distance is nondecreasing through these inverse steps. The
+blue endpoint then lies in the prescribed upper half of the core.
+The selected product mass is at least $c l^2$ in each tile of
+side $l$. Discard pairs touching a collar error or a color error
+at either endpoint. Bounded marginals, area preservation on the
+branches, and arbitrarily small total errors preserve this bound
+in every tile after reducing $c$. These are restrictions of the
+specified $\pi$.
+
+In reverse, all the chosen large pairs unwind before any batch
+visits the processing tile. Their record then equals their current
+gap. During the batch stage the gentle strain makes their records
+strictly increase almost everywhere. Their radii remain between
+$.11 l_j$ and $2l_j$ and below the record cap in actual distance.
+Their endpoints stay within $l_j$ of any point of the processing
+tile. Thus their contributions there use the exact part of $K_m$
+and are each at least $(2l_j^2)^{-1}$ per unit of endpoint mass.
+
+Fix a batch. Until its own processing in reverse its selected
+pairs have maximum separation at most $K_J\epsilon$. Indeed the
+suffix fixes them, other tiles' net operations return them to
+their positions, and while another batch visits the processing
+tile these particles are outside that tile's Baker support.
+Only the finitely many smooth translations and their inverses can
+temporarily increase their gap, and their Lipschitz bounds are
+independent of $b$. During their own inverse Baker steps both
+endpoints stay in the processing tile; their record radius there
+is at most $4s$ for sufficiently small $b$. Every large pair is
+therefore in a strictly coarser shell. The retained mass $c l_j^2$
+of each such tile gives $q^+\ge c'J$ throughout this batch's
+processing up to times of measure zero. Its final gap is at least
+$.48s/4$, so the increase in log record during these steps is at
+least $\log(.12s/(K_J\epsilon))$ for each retained batch pair.
+Take $b$ small enough that this is at least $L/2$ and $C_J\le L$.
+The batch tiles cover fixed area and each supplies mass at least
+$cs^2$. This proves (1), including the universal action constant.
+
+\paragraph{An estimate using the smaller of the two growth rates.}
+There is a related interaction bound for \emph{all} histories.
+Let $\alpha,\beta$ denote pairs, $x_\alpha,x_\beta$ any of their
+respective endpoints, and assume the sum of endpoint marginals is
+bounded by $H$. At each time sum only when $\beta$ is in a coarser
+shell, with radius $r_{m(\beta)}$. Then
+\[
+ \int_0^1\!\!\iint_{\beta\ {\rm coarser}}
+ K_{m(\beta)}(x_\alpha-x_\beta)\min(w_\alpha,w_\beta)
+    \dd\pi(\alpha)\dd\pi(\beta)\dd t
+ \le C H\int\!\!\int w_\beta\dd\pi(\beta)\dd t
+ \le C H\|\pi\| L .                                             \tag{2}
+\]
+Here the left side denotes the two pair integrals and one time
+integral, with any choice or finite sum over endpoints. For each
+coarser pair the spatial integral over finer endpoints is bounded
+by $H\|K_m\|_1\le CH$. The record is monotone and its log increase
+is at most $L$. In particular comparable growth rates contribute
+at most a fixed multiple of the right side of (2). A rapid
+increase beside many much slower pairs accounts for (1).
+Bounding the cost of such growth in an arbitrary flow is still
+necessary to resolve the conjecture by this argument.
+\end{document}
