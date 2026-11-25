@@ -1,0 +1,174 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=.92in,vmargin=.8in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Rescaling advection of the selected pair density}}
+\newcommand{\T}{\mathbb T^2}
+\newcommand{\dd}{\,d}
+\begin{document}
+\begin{center}
+{\Large\bfseries Rescaling advection of the selected pair density}\\[3pt]
+24 November 2026
+\end{center}
+
+Carbon's Section 34.2 asserts a gain of the largest retained radius
+in a spatial $L^1$ estimate for relative advection. A sequence of
+smooth, incompressible, small-action flows violates the estimate
+even using the quantile selector, the good endpoints, and successful
+first-hit windows. The estimate concerns intermediate small-budget
+flows; the counterexample does not mix the original band at small cost.
+
+\paragraph{The tested claim.}
+Use $r_j=2^{-j}$ and $R_i=2^{-i}$. The kernel is
+$k_u(d)=(ud)^{-1}(1+d/u)^{-3/2}\Phi_0(4d)$ with a nonincreasing
+smooth cutoff equal to one for $4d\le1/2$ and zero for $4d\ge1$.
+The damping kernel uses the wider cutoff $\Phi_0(2d)$.
+From each center $\xi$ use the least $j$ within additive one
+of the maximum of $\log(1+Q_{r_j}(\xi)/r_j)$, where $Q_s$ is
+the smallest diameter containing the images of $15/16$ of the
+disk's initial area. Sample both labels uniformly and independently
+in its selected disk. Shell $i$ uses only $j\ge i+3$, good labels
+of the worker's Section 30.1, and the interval between the last
+hit of $R_i/2$ before the first hit of $R_i$ and that first hit.
+The weighted first endpoint density $f_{t,i}$ carries factor
+$e^{-B_i}$, where $\dot B_i$ on the window is a fixed numerical
+multiple of the sum of the two wider-kernel convolutions with
+$g=|Db|$ at the endpoints. Windows at different radii are disjoint
+for each sampled pair. Write $J_*$ for the time integral of $g$
+against the sum of the wider-kernel convolutions with $f_{t,i}$
+over the worker's fine radii, including its fixed normalization.
+
+For the first included index $q=q_{\rm med}(\sigma)$, put $r=R_q$.
+With $\eta=\int g$, the asserted inequality at compression one is
+\[
+ \int_0^1\int_\T
+ \left|\sum_{i\ge q}\int f_{t,i}(x)\nabla k_{R_i}(x-y)
+                    \cdot(b(t,x)-b(t,y))\dd x\right|\dd y\dd t
+            \le C(rJ_*+\sqrt r\,\eta).                          \tag{1}
+\]
+Below $\eta$ is a fixed arbitrarily small positive constant,
+$J_*$ stays bounded, and the left side is bounded away from zero.
+
+\paragraph{The flow.}
+Fix a small numerical $\delta>0$, then $0<\theta\ll\delta$,
+then a dyadic $a>0$ sufficiently small in terms of both. All
+are independent of the integer $L\to\infty$ through powers of
+two. Set $r=a/L$, $u=\delta r$, and $w=\theta r$. Use a horizontal
+shear whose full displacement alternates between $+r$ and $-r$
+in successive horizontal strips of height $1/(2L)$. Interpolate
+smoothly and monotonically within distance $w$ of the seams,
+using opposite signed copies of a fixed profile at alternating
+seams. The mean displacement is zero.
+
+Run $3/8$ of this shear, pause it, perform the test motion described
+next and its exact inverse, then finish the shear. The final map
+is exactly the full shear. Above each seam tile a strip of heights
+$3r$ to $4r$ by squares of side $r$ (the reciprocal of $r$ is an
+integer). Inside each square use a smooth compactly supported
+stream function equal to a linear function on its concentric
+half-square. Its velocity there is $c_0 r e_2$ during a unit
+parameter stroke, for a fixed small $c_0>0$. Use translates of
+one rescaled smooth cutoff. The test map and its partial maps
+have Lipschitz constant below $2$ by taking $c_0$ small. We
+measure on those half-squares during the outgoing test stroke.
+All velocities have spatial mean zero.
+
+The shear contributes $4Lr$ to the action and the test and return
+cost at most $CLr$. Thus $\eta\asymp a$ and is independent of
+$L$ by exact replication. After smooth time changes at the joins,
+one may impose $\|g(t)\|_1\le3\eta/2$ by allocating time to each
+stroke in proportion to its action and using a smooth flat-ended
+temporal profile of mean one and maximum below $3/2$. The
+time integral of $\|g(t)\|_\infty$ is bounded by a constant
+depending only on $\theta$ and the profiles. Consequently all
+maps have a common Lipschitz bound $K$ independent of $L,a$.
+Also $B_i\le C_\theta$ on every window since the damping kernels
+have uniformly bounded spatial integrals.
+
+\paragraph{Successful pairs for the actual selector.}
+Take centers at height between $u$ and $2u$ above each seam.
+A dyadic disk radius in $[8u,16u]$ gives fixed proportions above
+$1/8$ on both flat plateaus. On the final image a set containing
+$15/16$ must meet both pieces and have diameter at least $r$,
+for $\delta$ small. Hence for the selected radius $s$,
+$Q_s/s\ge c/\delta$. Every disk satisfies $Q_s\le2s+2r$.
+Disks at these centers with $s<u/2$ lie entirely on one plateau.
+Together these facts give $u/2\le s\le C u$. Fix $\delta$ so
+small that $Cu<2^{-13}r$. The transition region occupies less
+than $1/64$ of every such disk by the choice of $\theta/\delta$.
+If either plateau accounted for at most $1/32$, the other would
+contain more than $15/16$ and $Q_s\le2s$, a contradiction.
+
+Take pairs from opposite flat plateaus in these selected disks.
+They have integrated mass at least $cLu$ over the chosen centers.
+Both labels see zero gradient throughout their histories: the probe
+is away from the seam and they are on flat shear plateaus. They
+pass the good-strain test with both flow derivatives equal to the
+identity. They also satisfy the earlier version requiring
+$j\ge q+12$ and at most $1/64$ exceptional disk area.
+At the shear pause their distance is within $2s$ of $3r/4$.
+It stays there throughout the test motion and at the end exceeds
+$r$. During each shear segment the horizontal difference varies
+monotonically with the same signed increment; after reaching
+$r/2$ the distance increases until the pause and then through
+the final shear. Thus their successful $q$-windows contain the
+entire test stroke. The associated $f_{t,q}$ mass is at least
+$c_\theta Lu=c_{\theta,\delta}a$ for every time of that stroke.
+
+In addition, \emph{all} active endpoint densities for $i\ge q$ in
+the test stroke are supported within $r/3$ of some seam. Indeed
+the two initial labels have separation at most $2r_j\le R_i/4$.
+If both start on the same plateau, their separation stays below
+$R_i$: the shear first translates both equally, the test has
+Lipschitz constant below two and is undone, and the final shear
+translates both equally. If the initial segment meets a transition,
+both heights lie within $w+R_i/4<r/3$ of that seam, and the
+test fixes them. Any opposite-plateau pair must also meet such a
+transition along its initial segment. This proves the support
+assertion. In particular $b(t,x)=0$ at all sources during the test.
+At every time $\sum_{i\ge q}\int f_{t,i}\le1$ by the disjoint
+windows and the total sampled mass one.
+
+\paragraph{Measuring the signed advection.}
+On the half-squares just above a given seam all its sources have
+the same sign of vertical kernel derivative because the kernels
+are decreasing. For any one of its selected scale-$r$ sources $x$,
+a half-square above it, within horizontal distance $2r$, has
+area $r^2/4$. On this square the distance is comparable to $r$
+and the absolute vertical kernel derivative is at least $c/r^3$.
+Multiplication by $c_0 r$ and integration over the half-square
+therefore gives at least a fixed positive constant per unit
+source mass, in stroke parameter time. Summing same-seam
+contributions gives at least $c_{\theta,\delta}' a$.
+
+Other seams may cancel part of this. Whenever the test square belongs
+to another seam the distance from $x$ exceeds $1/(3L)$ for $a$
+small. For $R_i\le r$ the absolute derivative, including the cutoff,
+is bounded there by $C\sqrt r\, d^{-7/2}$ on its support.
+Integration over all such test points, multiplication by the speed
+$c_0 r$, and the unit total source mass bound the possible
+cancellation by $C r^{3/2} L^{3/2}=C a^{3/2}$. Taking $a$ small
+enough leaves a lower bound $c_{\theta,\delta}'a/2$ on the left
+of (1). The parameter speed integrates to one, so time changes
+preserve this bound.
+
+Finally $J_*\le C(1+\log(2K))$ uniformly. For a sampled pair from
+radius $r_j$ a successful radius must satisfy $8r_j\le R_i
+\le2K r_j$. At each such radius, integrating $e^{-B_i}\dot B_i$
+gives at most one, and the first-endpoint contribution defining
+$J_*$ is at most a fixed multiple of this. Integrate against the
+original unit center-and-pair sampling law. Choose $\sigma$ for
+each $L$ so that $q_{\rm med}(\sigma)=\log_2(1/r)$, which is
+possible since $Q_{\max}(\eta)$ is fixed and the worker's
+additional integer index is the floor of a positive linear function
+of $\sigma$. Now the right side of (1) tends to zero.
+
+The gradient of the interaction kernel has one more inverse
+length than the kernel itself. Integration against Lebesgue
+area in the observation variable does not give the claimed extra
+power of the shell radius. The counterexample is to the global
+norm in (1). An estimate restricted to observations whose total
+coarser density actually exceeds $\sigma$ would require a separate
+argument.
+\end{document}
