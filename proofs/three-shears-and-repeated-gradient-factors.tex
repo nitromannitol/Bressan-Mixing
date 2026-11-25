@@ -1,0 +1,203 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=.93in,vmargin=.85in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Three shears and repeated gradient factors}}
+\newcommand{\T}{\mathbb T}
+\newcommand{\dd}{\,d}
+\begin{document}
+\begin{center}
+{\Large\bfseries Three shears and repeated gradient factors}\\[3pt]
+24 November 2026
+\end{center}
+
+Carbon's Section 32.4 bounds the product of two successive
+difference quotients in $L^1$ by the product of the two shear
+costs for an initially fixed shift. We test the next stroke,
+including actual finite displacements. All velocities below can
+be smooth, incompressible and zero mean on the flat unit torus.
+
+\paragraph{The third stroke.}
+Apply the vertical, horizontal and vertical shears with smooth
+periodic displacement profiles $a,b,c$, respectively. Write
+$A=\|a'\|_1$, $B=\|b'\|_1$, $C=\|c'\|_1$.
+For an anchor and any partner, at each stroke define $D_i$ as
+the absolute difference in that stroke's displacement divided by
+the circular gap in the coordinate on which it depends, plus a
+regularizer $\epsilon>0$ in this denominator. Then
+\[
+   |\{D_1D_2D_3>t\}|\ \le\ C_0\sqrt{ABC/t}.                    \tag{1}
+\]
+Here area is on the anchors, and the partner can be selected
+measurably as a function of the anchor. The same exceptional area
+works simultaneously for all partners and regularizers.
+
+Indeed write the anchor as $(x,y)$ and $Y=y+a(x)$. In the area
+coordinates $(x,Y)$ the three factors are bounded by
+$M|a'|(x)$, $M|b'|(Y)$, $M|c'|(x+b(Y))$, where $M$ is the
+uncentered circular maximal operator. This follows by integrating
+along a shortest coordinate arc. At fixed $Y$, the measure where
+the first and third upper bounds have product greater than $v$ is
+at most $C_0\sqrt{AC/v}$, by the weak $(1,1)$ bound and a union
+bound with thresholds $\sqrt{Av/C}$ and $\sqrt{Cv/A}$.
+Integrate with $v=t/M|b'|(Y)$ and use
+$\int_\T\sqrt{M|b'|}\le C_0\sqrt B$ by the layer cake formula.
+Zero costs follow directly.
+
+The exponent $1/2$ is sharp even for fixed initial shifts.
+For small $s>0$, choose $a'$ and $c'$ to equal $s^{-1}$ on
+$[-s,s]$, supported there and in adjoining intervals in
+$[-4s,4s]$ after adding compensating smooth collars, with zero
+integral and bounded $L^1$ norms. Take
+$b(Y)=d_s\sin(2\pi n_sY)$ with $d_s\le s/8$ and
+$2\pi n_s d_s=1$. Subtract additive means from $a,c$ if necessary.
+For $|x|<s/2$ and $\cos(2\pi n_sY)>1/2$ the product of the three
+infinitesimal displacement slopes is at least $1/(2s^2)$.
+These anchors have area $s/3$. The initial horizontal tangent has
+nonzero active component at every stroke there. The relevant
+components are $1$, $a'(x)$ and $1+b'(Y)a'(x)$.
+Use a fixed horizontal input shift $(h,0)$ and $\epsilon=h^2$.
+As $h\downarrow0$ the three difference quotients tend pointwise
+to the corresponding slopes in absolute value. Thus for some
+$h$ common to all anchors, area at least $s/4$ has product
+at least $1/(4s^2)$. The $L^1$ integral diverges as $s\to0$
+with bounded costs, as does the weak $L^p$ size for any $p>1/2$.
+Fixed positive rescaling of all profiles makes the total budget
+arbitrarily small, with the lower-bound constant adjusted.
+
+\paragraph{What survives signing and averaging.}
+For an arbitrary fixed shift $(h,k)$ use periodic real lifts
+of the displacements. The third stroke's signed vertical increment,
+integrated over $y$ at fixed $x$, equals
+\[
+ \int_\T [c(x+h+b(Y))-c(x+b(Y))]\dd Y .
+\]
+Indeed in its first term one can translate $Y$ by
+$k+a(x+h)-a(x)$. The $L^1(\dd x)$ norm of this column average
+is at most $|h|C$ for a shortest lift of $h$. The large product
+therefore survives taking absolute values before averaging, while
+the signed column average has a uniform bound. A geometric mixer
+tests the colors of individual particles within each small disk.
+
+\paragraph{Any finite number of alternating strokes.}
+For $K$ such shears of profiles $f_i$, put $n=\lceil K/2\rceil$
+and $A_i=\|f_i'\|_1$. The endpoint map $F$ obeys
+\[
+       \left(\int_{\T^2}\|DF\|_{\rm op}^{1/n}\right)^n
+              \le \prod_{i=1}^K(1+A_i).                          \tag{2}
+\]
+For consecutive strokes the two coordinates at which the profiles
+are evaluated are independent uniform coordinates under area.
+In fact at the end of the first stroke of the pair these are
+exactly the two coordinates in possibly reversed order. Each
+two-factor product $(1+|f_i'|)(1+|f_{i+1}'|)$ thus has integral
+$(1+A_i)(1+A_{i+1})$. Group successive disjoint pairs with a
+possible last singleton and apply H\"older to the $n$ groups.
+The chain rule and the shear matrix norm bound $1+|f_i'|$ give (2).
+
+For every fixed $K$ the exponent in (2) cannot be increased.
+Start with vertical strokes at odd indices, each with the above
+large positive slope $1/s$ on $[-s,s]$. At even indices use smooth
+periodic approximations to triangular waves of amplitude at most
+$s/(8K)$ and slopes of absolute value one except on a set of
+length $<s/(8K)$. Such waves are obtained by repeating the
+piecewise linear wave at large integer frequency with amplitude
+inversely proportional to frequency, followed by a sufficiently
+narrow positive convolution. All costs are bounded independently
+of $s$. Start with $|x|<s/2$. The horizontal displacement across
+all even strokes stays below $s/8$. Excluding all exceptional even
+coordinates costs area at most $s/8$ by area preservation. Along
+the retained trajectories the horizontal tangent starts at $(1,0)$.
+Before each odd stroke its components $(U,V)$ satisfy $|V|\le2|U|$.
+The odd stroke gives $|V+U/s|\ge |U|/(2s)$; the next even stroke,
+when present, gives new horizontal component of magnitude at least
+half the new vertical magnitude for $s<1/8$. Induction gives
+$\|DF\|_{\rm op}\ge c_K s^{-n}$ on area at least $s/2$.
+
+\paragraph{Testing local deformation in a genuine every-disk mixer.}
+Fix any increasing continuous $\Psi:[0,\infty)\to[0,\infty)$
+with $\Psi(0)=0$ and $\Psi(t)/t\to0$ as $t\to\infty$.
+Given any $\xi>0$, for arbitrarily small $\epsilon$ there are
+smooth alternating shears mixing the original half-band at fixed
+fraction $1/4$ in every radius-$\epsilon$ disk. Their action is of
+order $\log(1/\epsilon)$. Outside a set of labels of area $<\xi$,
+the velocity gradient vanishes along each trajectory at every time.
+Moreover, with $X_t$ the flow, write
+\[
+ D(z)=\sup_{s,t\in[0,1]}
+       \|DX_t(z)(DX_s(z))^{-1}\|_{\rm op},\qquad
+ G(z)=\int_0^1|Db(t,X_tz)|\dd t.
+\]
+Then the same examples satisfy $\int\Psi(D-1+G)<\xi$.
+
+To see this, compose the two integer torus shears of slopes one,
+giving the symmetric matrix $P=\left(\begin{smallmatrix}2&1\\1&1
+\end{smallmatrix}\right)$ (vertical stroke first). After $j$
+iterations the ideal blue set has parallel alternating stripes
+with normal $k=(0,1)P^{-j}$, of period $1/|k|$. The symmetric
+hyperbolic matrix has $|k|$ between constant multiples of
+$((3+\sqrt5)/2)^j$, by diagonalization. The color discrepancy
+from $1/2$ on any disk of radius $\epsilon<1/4$ is at most
+$2/(\pi\epsilon |k|)$, by integrating chords parallel to $k$.
+Take $\epsilon=100/|k|$ for sufficiently large $j$.
+
+Implement each of the $2j$ ideal strokes by a smooth periodic
+profile approximating the staircase $\lfloor m y\rfloor/m$ on
+$[0,1)$, interchanging $x,y$ for a vertical stroke. Across
+disjoint intervals about its jumps interpolate monotonically
+with smooth flat ends, including the downward jump at the seam.
+Use a nonnegative temporal cutoff of unit integral. Its exact
+cost is $2(1-1/m)$, and its spatial derivative vanishes outside
+the jump intervals. Let their total length at stroke $i$ be
+$\delta_i$, each chosen as small as needed after $m$ is fixed.
+Area preservation shows that labels entering any of these strips
+at the start of its stroke have total area at most $\sum_i\delta_i$.
+The transverse coordinate is fixed throughout that stroke.
+Outside the union of these label sets every local derivative stays
+the identity throughout the construction. The final position error
+relative to $P^j$ is at most $\tau=2^{2j}/m$ there, since the
+ideal endpoint shears have Lipschitz constants at most two.
+The blue areas of the actual and ideal sets differ in symmetric
+difference by at most $\sum_i\delta_i+C|k|\tau$. Indeed a good
+label's final color can disagree with the ideal color at its true
+position only within distance $\tau$ of a stripe boundary.
+Choose $m$ sufficiently large and then the $\delta_i$ sufficiently
+small to make this error $<\epsilon^2/100$. This proves the disk
+claim and gives the stated cost.
+
+For the integral requirement proceed through the strokes in order.
+After any fixed smooth prefix both its supremum relative derivative
+and accumulated gradient are uniformly bounded by some finite $M$.
+During the next stroke the relative derivative from any earlier
+time is at most $M(1+|f_i'|)$ and the additional gradient integral
+is $|f_i'|$, evaluated at the stroke's fixed transverse coordinate.
+The two-dimensional determinant is one, so the operator norm of
+the inverse matrix equals that of the matrix. This also covers
+all reversed subintervals. Off the new strips $D-1+G$ for the
+prefix stays unchanged. On them the integral of
+$\Psi((2M+2)(1+|f_i'|))$ can be made arbitrarily small by shrinking
+$\delta_i$. Indeed for fixed $M$ and any $\alpha>0$ the integrand
+is bounded by $C_{M,\alpha}+\alpha |f_i'|$, and $\int|f_i'|\le2$.
+Use area preservation and allow an increase below $\xi/(2j+1)$
+at each step, taking also $\sum_i\delta_i<\xi$. This proves the
+assertion, including for $\Psi(u)=u^p$ with any $0<p<1$.
+
+The exceptional area may also be taken below $|B_\epsilon|/100$.
+Then every terminal $\epsilon$-disk contains at least a fifth of
+its area in each color whose particles saw zero gradient throughout.
+In the actual nearby deep-blue/white product measure (white neighbors
+weighted by $\dd y/|B_\epsilon|$), both marginals are bounded by
+area. At least $1/16-2\xi$ of this measure therefore consists of
+pairs with zero gradient on both histories, terminal gap at most
+$\epsilon$ and original gap at least $1/8$.
+
+The \href{shear-directions.pdf}{boundary-distance estimate} gives
+the original logarithmic lower bound for these shear flows with
+arbitrarily many switches. The example shows that sublinear moments
+of actual local deformation over the entire history can be arbitrarily
+small even when every disk is mixed. Distances between distinct
+particles can grow while the local derivative at both particles is
+the identity. Bounding that growth for general velocities varying in
+both coordinates remains necessary for Carbon's trajectory approach.
+\end{document}
