@@ -171,4 +171,60 @@ power of the shell radius. The counterexample is to the global
 norm in (1). An estimate restricted to observations whose total
 coarser density actually exceeds $\sigma$ would require a separate
 argument.
+
+\paragraph{The weighted sum proposed in Carbon's Section 35.1.}
+The same periodic shear example tests the subsequent claim with
+observation density $w_t(y)=\mathcal N(X_t^{-1}y)$, where
+\[
+ \mathcal N(z)=\sum_j\frac{|E_j\cap B_{2^{-j}}(z)|}{|B_{2^{-j}}|}
+\]
+and $E_j$ is the set of centers choosing radius $2^{-j}$.
+In this example $w_t\ge1/2$ \emph{everywhere}. To check it, take
+any center more than $8r$ from every seam. Disks of radius at
+most $4r$ are translated rigidly by the final map, and on larger
+disks $Q_s\le2s+2r\le(5/2)s$. Thus the supremum of its log
+quantiles is at most $\log(7/2)$. At $s=1/4$ one has
+$Q_s\ge\sqrt{15/16}\,s$ by area preservation: a set of diameter
+$D$ lies in a disk of radius $D$ about any of its points.
+Consequently $j=2$ is already within additive one of the supremum
+and is the least allowed index. The omitted centers have total
+area $O(Lr)=O(a)$, which can be made smaller than half the area
+of a radius-$1/4$ disk. The $j=2$ term alone gives the claim for
+every label, and the Jacobian is one.
+
+Write $\mathcal A_{q'}$ for the relative advection using all
+indices $i\ge q'$. For \emph{each} $Q_{\max}(\eta)\le q'\le q$,
+the integral of $|\mathcal A_{q'}|$ over the outgoing test and
+its central half-squares is at least $c_{\theta,\delta}a$,
+independently of $L$. Indeed increasing the largest retained
+radius does not introduce arbitrarily distant sources. A
+successful radius $v$ has initial separation $\le v/4$ and
+maximum separation $\le \max(2(v/4+3r/4),v/4+2r)$, from the
+initial shear, the test's Lipschitz bound, its undoing and the
+final shear. Thus $v\ge8r$ is impossible and the only possible
+new dyadic radii are $2r,4r$. At these radii any successful
+pair must meet a shear transition along its initial segment or
+start in one, since the test alone cannot double the largest
+initial separation twice. Hence each source is within
+$w+v/4\le w+r$ of its seam, below the testing heights $3r$ to
+$4r$ relative to that seam. All new same-seam contributions
+have the same favorable sign. For the other seams the preceding
+integrated cancellation bound merely replaces $\sqrt r$ by
+$2\sqrt r$, still summing over total source mass at most one.
+Take $a$ small enough for this bound too.
+
+Carbon's claimed weighted bound at $\sigma$ is a fixed multiple
+of $(1+\sigma)2^{-m(\sigma)/2}\eta^{1/2}(\eta^{1/2}+J_*)$
+at compression one. Taking $q_{\rm med}(\sigma)=q\to\infty$
+sends this expression to zero, contradicting the weighted
+lower bound just proved. The proposed summation in Section
+35.1(2) also fails separately. On its fixed sequence
+$\sigma_d=2^d K_*$, its left side is
+$16\sum_d\int_0^1\int w_t|\mathcal A_{q_{\rm med}(\sigma_d)}|$.
+The number of indices with $q_{\rm med}(\sigma_d)\le q$ tends
+to infinity, and each such term is bounded below by a fixed
+multiple of $a$. Its claimed upper bound $1+J_*/8$ stays
+bounded. The summands here are the full spatial norms specified
+in Section 35.1. An argument counting distinct entries into high
+sets would need to retain that additional restriction.
 \end{document}
