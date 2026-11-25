@@ -1,0 +1,260 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=.94in,vmargin=.80in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A uniform escape rate in an every-disk mixer}}
+\newcommand{\T}{\mathbb T^2}
+\newcommand{\dd}{\,d}
+\begin{document}
+\begin{center}
+{\Large\bfseries A uniform escape rate in an every-disk mixer}\\[3pt]
+24 November 2026
+\end{center}
+
+We strengthen the \href{a-staggered-strip-mixer-with-fixed-radius-escape-control.pdf}
+{staggered implementation of Neon's Section 27.2}. Both the
+maximum speed and the single-radius escape rate can be bounded
+by absolute constants independently of the final mixing scale.
+The actual gradient action is logarithmic. The construction
+uses the original horizontal half-band, a smooth velocity,
+unit Jacobian at all times and every terminal observation disk.
+
+\paragraph{Statement.}
+There exist absolute $C,c>0$ and smooth incompressible flows
+$X_t$, on the unit torus for $0\le t\le1$, with
+$\epsilon_n\downarrow0$, such that:
+\begin{itemize}
+\item Every $\epsilon_n$-disk has at least fraction $1/16$ of
+each original color at time one.
+\item $\|v\|_\infty\le C$, and for all $0\le u<v'\le1$,
+$0<r<1/4$ and every coupling $\mu$ with marginals bounded by
+area at time $u$,
+\[
+ \mu\{d(x,y)\le r/2,\ d(X_{v',u}x,X_{v',u}y)\ge r\}
+                                         \le C(v'-u).          \tag{1}
+\]
+\item The action $\int_0^1\int_{\T}|Dv|$ lies between
+$c\log(1/\epsilon_n)$ and $C\log(1/\epsilon_n)$.
+\end{itemize}
+Thus the speed bound and (1), even on all intervals and for all
+couplings, permit arbitrarily fine geometric mixing. The
+estimate controls one radius at a time.
+
+\paragraph{Scales and clocks.}
+Fix a large absolute constant $C_0$ and a sufficiently small
+dyadic $a_0>0$. For $j=1,\ldots,n$ set
+\[
+ a_j=2^{-j}a_0,\qquad w_j=2^{-\lfloor j/2\rfloor},\qquad
+ W_j=C_0(j+1)^2 a_j .
+\]
+Take $a_0$ small enough that $W_j<w_j/100$ for all $j$.
+At stage $j$ use columns of width $w_j$ and cutoff transition
+width $W_j$. An individual column performs the eight-shear
+word of the cited construction at cell size $a_j$. The smooth
+displacement profile $f$ of a slot has common absolute seam
+width $d\ll a_n$, $|f|\le 3a_j$, $|f'|\le C a_j/d$ and mean zero
+over a period.
+Choose its primitive $P$ with $|P|\le Ca_j^2$. The local
+horizontal stream function is $\chi P$ and the vertical velocity
+is $(0,\chi f)$. Here $\chi$ is the column cutoff, extended by
+zero, equal to one at distances above $W_j$ from the boundary.
+Its first two derivatives are $O(W_j^{-1})$ and $O(W_j^{-2})$.
+Denote by $G_j$ the full word without any column cutoffs: it is
+the same smooth periodic map on the entire torus.
+
+Let $l(x)=d_{\mathbb T^1}(x,0)$. A column with center $p$ runs
+its word from $T_j+l(p)$ for duration $w_j$, allocating equal
+smooth slots. Set $T_1=0$ and $T_{j+1}=T_j+20 w_j$.
+Near each column boundary at $b$, a second word of duration
+$w_j$ begins at $T_j+l(b)+3w_j$. It is supported in
+$d_{\mathbb T^1}(x,b)<5W_j$ and will correct the cutoff error.
+At a given stage any time interval of length $\Delta$ meets at
+most $C(1+\Delta/w_j)$ column words and at most that many
+correction words. This follows by counting equally spaced
+points on the two monotone halves of $l$. The full duration
+is bounded by an absolute constant since $\sum_j w_j<\infty$.
+
+If two boxes (a column or a correction strip, of full height)
+from different stages meet, the distance between their centers
+is at most $2w_j$ for the earlier stage $j$. The Lipschitz
+delay and the gap $20w_j$ ensure their time intervals are
+disjoint in the stated stage order. At a fixed stage any
+overlapping column and correction boxes likewise run in that
+order, since their center delays differ by at most $w_j$.
+Boxes of the same type at a stage have disjoint interiors.
+Consequently simultaneously active words have disjoint supports.
+Words on disjoint boxes commute at all parameter times; ordering
+the finite collection by stage and then type therefore gives
+the same terminal map. One may see this by partitioning time
+at all word endpoints and commuting the disjoint pieces.
+A particle meets at most one column and one correction word per
+stage. Indeed it stays in a word's box throughout that word if
+it starts inside, as other active boxes are disjoint and the
+motion vanishes near its boundary. Consecutive boxes visited
+along its trajectory must meet at the location where it waited
+between them. Their order is therefore nondecreasing in stage
+and type. This argument includes stationary particles in the
+interiors of active boxes. Shared boundary points have no
+effect on the marginal estimates.
+
+\paragraph{Exact correction of a stage.}
+For this paragraph synchronize all columns at stage $j$, as
+permitted by the preceding ordering. Let $F$ be their combined
+endpoint map, using the cutoff $\chi$ that is one except near
+the column boundaries and zero close to each. For one boundary
+let $\beta$ equal one within $3W_j$, vanish outside $5W_j$, and
+have the same derivative bounds as $\chi$. Let $F_\beta$ use
+the word with product cutoff $\beta\chi$, and $G_\beta$ the
+word with cutoff $\beta$ alone. Run $F_\beta^{-1}$ followed by
+$G_\beta$ in that boundary's assigned correction interval.
+Each constituent word or its inverse moves every point by at
+most $C a_j$, including intermediate times. This follows from
+the eight displacements and the $O(a_j^2/W_j)$ correction in a
+horizontal slot. Take $C_0$ so large that even four such travels
+are less than $W_j/2$.
+
+For a starting point within $2W_j$ of a boundary we have
+$F_\beta=F$ and $G_\beta=G_j$ on its history because
+$\beta=1$ there. The correction therefore sends $F(x)$
+to $G_j(x)$. If the initial distance to every boundary exceeds
+$2W_j$, the original history sees $F=G_j$. In tracing
+$F_\beta^{-1}$ from its endpoint and running $G_\beta$ forward,
+all points stay farther than $W_j$ from this boundary, so the
+two localized words have identical velocities there and cancel.
+Other boundaries cannot intrude by the separation of the strips.
+Thus each full stage has endpoint map exactly $G_j$ on every
+label, including the collars.
+
+First use the smooth quarter-turn and the finitely many dyadic
+stripe refinements from the cited construction to prepare
+vertical stripes of width $a_0$, to any prescribed area error.
+This takes bounded action, speed and instantaneous
+$\|Dv(t)\|_1$ on an initial time interval of fixed length,
+since $a_0$ is fixed. The composition $G_n\cdots G_1$ agrees,
+off area at most $C\sum_j d/a_j$, with the ideal band shears:
+on each slot agreement fails only in a transverse $d$-band,
+and each map preserves area. The verified eight-shear word
+takes stripe width $2a_j$ to $a_j$. For
+$\epsilon_n=D_0 a_n$, the terminal blue fraction in any disk
+differs from $1/2$ by at most $C/D_0$ plus the total area
+error divided by $\pi\epsilon_n^2$, by integrating along
+horizontal chords. Choose fixed $D_0$ large and then all
+tolerances sufficiently small. This proves the mixing claim.
+
+\paragraph{Uniform costs of the corrections.}
+The true action of a single correction word is $O(W_j)$.
+Indeed each strip has that order of area, is wider than
+$100a_j$ for large $C_0$, and integration of $|f'|$
+over whole transverse periods and boundary periods gives
+an order-one mean. The cutoff derivatives cost at most
+$C(a_j/W_j+a_j^2/W_j^2)$ times the strip area per slot.
+There are a bounded number of slots per word. Smooth temporal
+bumps with height at most $C/w_j$ give total instantaneous
+gradient norm of all correction velocities at most
+$C\sum_j W_j/w_j<\infty$, since at most $C$ strips per stage
+are active together. Their speed and the column speed are
+uniformly bounded by $C\sup_j a_j/w_j$ on the disjoint boxes.
+The main action per column at stage $j$ is comparable to $w_j$,
+using a horizontal slot on its uncut interior for the lower
+bound. Its $1/w_j$ columns give order one per stage. Thus
+the true action is of order $n$.
+
+\paragraph{Escape in an arbitrary interval.}
+Fix a time interval of length $\Delta$, a radius $r$ and a
+coupling as in (1). On a successful pair stop when its distance
+first attains $r$. Its gain is at least $r/2$. The preparation
+and correction velocities can be charged by their bounded
+instantaneous gradient norms. Namely for any velocity $b$ and
+any pair submeasure with area-bounded marginals and distance at
+most $r$, $\int |b(x)-b(y)|\dd\mu\le Cr\int |Db|$ by the
+single-scale coarea estimate in the cited construction. All
+transported marginals remain bounded by area. Integration up
+to the pair-dependent stop and Markov's inequality charge
+the pairs getting more than $r/8$ from these velocities by
+$C\Delta$ area.
+
+The main column cutoff terms (including the horizontal slot's
+transverse correction $-\chi'P$) have relative speed at most
+$C r a_j/(w_j W_j)$ per active endpoint in a stage-$j$ slot,
+up to the oscillating band difference of the principal shear.
+This follows from the derivatives of the cutoff and primitive.
+When endpoints are in different boxes use the vanishing at
+their separating boundaries; the bound applies to each
+endpoint separately. Each particle encounters at most one
+main word per stage, so the integrated modulation is at most
+$C r\sum_j a_j/W_j<r/16$ by choice of $C_0$.
+
+Write $d_*=\max(r,d)$ and $b_j=a_j\min(1,\Delta/w_j)$.
+For the remaining part of the main shear, the relative
+displacement from stage $j$ is at most
+$C b_j\min(1,r/d)$ per endpoint. This uses both the size of
+the shift and the derivative bound inside the smoothed bands;
+there are only eight slots per visited word. Since
+$b_{j+2}\le b_j/2$ and $b_j$ is nonincreasing, the sum with
+$b_j\le c d_*$ can be made less than $r/16$ by a small absolute
+$c$. A remaining contribution therefore requires a seam encounter
+at a stage with
+\[
+             a_j>c d_*,\qquad w_j/a_j<\Delta/(c d_*) .
+\]
+At such a slot an endpoint must have started within
+$C[d_*+(a_j^2/W_j)\min(1,\Delta/w_j)]$ of a seam in its
+transverse coordinate. The enlargement allows the transverse
+drift in a horizontal slot. A vertical slot has none.
+Use the fixed beginning of the slot's intersection with the
+observation interval: any endpoint in the active box stayed
+there throughout this intersection. At a fixed such beginning
+the area of the bands in the column is bounded by the displayed
+width times $C w_j/a_j$, by counting seams. By the delay
+count, summing both marginal bounds over slots costs at most
+a constant times
+\[
+ d_*\sum_{j\ {\rm eligible}}\left(\frac{w_j}{a_j}
+                    +\frac{\Delta}{a_j}\right)
+ +\sum_j(w_j+\Delta)\frac{a_j}{W_j}\min(1,\Delta/w_j)
+                         \le C\Delta .
+\]
+Indeed $w_j/a_j$ doubles every two levels, $1/a_j$ doubles
+at each level, and $\sum a_j/W_j$ is finite. This proves (1)
+for the assembled schedule. Rescale its bounded time horizon
+(including preparation) to unit time; all reported constants
+remain absolute. Smooth temporal bumps supported inside the
+slots give the stated smoothness at every join.
+
+\paragraph{What the moving-tube test detects.}
+Neon's checkpoint 27 proposes a local condition on a single
+nonnegative space-time measure $\mathfrak m$. A tube with
+square cross-section of side $4R$ has center moving at the
+spatial mean velocity on that square. If area $m$ starting
+in its central $R/4$-disk reaches distance $R$ from the center,
+the proposed condition requires at least $cR\sqrt m$ in that
+tube. On these very flows, every measure meeting this condition
+has mass at least $c' n$. This part uses its simultaneous
+application to disjoint space-time regions.
+
+Indeed take the first horizontal slot in every stage-$j$
+column. Work farther than $2W_j$ from its sides and choose
+seams where the displacement goes from zero to $+a_j$.
+Use an even smoothing kernel. At a seam height the mean
+displacement on a square of side $4R$ with $R=a_j/16$ is
+exactly $a_j/2$, by reflection symmetry across the seam.
+The center stays at that height and moves horizontally with
+this mean. Use a closed interval strictly inside the slot
+carrying at least three quarters of its parameter time.
+A fixed fraction of the central $R/4$-disk starts on flat
+plateaus, at distance above $d$ from the seam. Its relative
+horizontal travel by the end is at least $3a_j/8$, so it
+escapes. In the interior of the column choose centers separated
+horizontally by $4a_j$ and vertically by $16a_j$ at the chosen
+seams. There are at least $c w_j/a_j^2$ disjoint tubes, each
+requiring mass $c a_j^2$. Intersecting word times in other
+columns or stages have disjoint boxes, and these tubes stay
+strictly inside their boxes. The sum is at least $c w_j$ per
+column, hence $c n$ over all stages. Conversely the actual
+gradient measure of mass $O(n)$ satisfies the local condition
+by the square Sobolev--Poincar\'e inequality and integration up
+to first escape. This verifies both orders on a smooth flow
+with the uniform bound (1).
+
+\end{document}
