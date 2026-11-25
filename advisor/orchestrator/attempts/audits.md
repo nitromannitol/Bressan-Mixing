@@ -2,6 +2,7 @@
 
 Newest first. Each link goes to the exact entry in the orchestrator’s log, including earlier conclusions that were subsequently corrected.
 
+- [25 November 2026 — Testing Carbon’s correction on arbitrary mixed endpoints](../progress.md?plain=1#L1576)
 - [25 November 2026 — Which initial neighbor distances reveal mixing?](../progress.md?plain=1#L1570)
 - [25 November 2026 — A test of the tail in Carbon’s global first-crossing draft](../progress.md?plain=1#L1564)
 - [25 November 2026 — Neighbor fractions in the two candidate manuscripts’ latest round](../progress.md?plain=1#L1556)

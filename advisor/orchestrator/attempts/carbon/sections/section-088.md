@@ -14,3 +14,7 @@
 
 **Proof.**
 *(1)–(2)* Proved in `Sections 2–4` of `candidate-proof.md` and `Phase 45 Theorem 45.1`. *(3)* In each of $N_{\mathrm{super}} \asymp (J R_{q_1})^{-1}$ super-strips, the $4^{J-1}$ steps integrate to $\frac{1}{8} R_{q_1}$ on $\{W_s^{\mathrm{strad}} > \Lambda\}$ (`\mathcal{J}_{\mathrm{strad}} \asymp J^{-1}`), while Baker preparation of $4^{j-1}$ batches of area $\frac{1}{4} R_{q_j}$ across $2(J - j) + 5$ octaves from $|z - w| < \varepsilon$ costs $N_{\mathrm{super}}\sum_{j=1}^J 4^{j-1}(2(J - j) + 5)R_{q_j} \asymp J$, giving $\mathcal{J}_{\mathrm{strad}}(u; \Lambda)/\mathbf{B}(u) \asymp J^{-2} \asymp \Lambda^{-2}$. $\square$
+
+
+---
+

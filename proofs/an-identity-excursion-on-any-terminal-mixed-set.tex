@@ -1,0 +1,254 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=.84in,vmargin=.77in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\T}{\mathbb T^2}
+\newcommand{\dd}{\,d}
+\newcommand{\eps}{\varepsilon}
+\title{The perimeter tail after an identity excursion on any mixed endpoint}
+\author{Referee audit of the low-cost quantifier in Carbon's Section 88}
+\date{25 November 2026}
+\begin{document}
+\maketitle
+Fix the original mixing and compression constants $\kappa,\lambda$.
+Let $X_t$ be \emph{any} admissible smooth mixer at scale $\eps$, let
+$J=\log_2(1/\eps)$, and take $J$ sufficiently large. Append a smooth
+incompressible motion that returns every point to its original position.
+The final map, all-time Jacobian bounds, terminal colors, and original
+deep-blue/white pair measure $\mu$ are unchanged. In reverse time this
+motion comes first. The following estimates refer to that added interval,
+with crossing windows and clock damping always defined on the
+\emph{full} modified history as in (2.6) and (3.7) of the candidate.
+
+\paragraph{Result.}
+For any $J^{-1}\le b\le J$ there is such an excursion of action
+between $c b$ and $C b$ for which
+\[
+  \mathcal J_{\rm strad}^{\rm excursion}(c_1J)\ge c_2 b,\qquad
+  \int_{\rm excursion} W^{\rm strad}\,
+     \mathbf1_{\{W^{\rm strad}>c_1J\}}\dd P\ge c_3 bJ.              \tag{1}
+\]
+Here $\dd P$ denotes the sum of arclength on the level boundaries
+integrated in scalar velocity value, coordinate and time as in (4.5).
+The $c_i>0$ may depend on $\kappa,\lambda$. There is a pair set $A$
+of mass $O(8^{-\lfloor J/10\rfloor}/b)$ such that all pairs outside
+$A$ have exactly their former windows, velocities along those windows,
+and damped clocks after the excursion (up to time reparametrization).
+Their windows never meet the excursion. The total exact damped clock
+contributed during the excursion by \emph{all} pairs and radii is
+$O(J8^{-\lfloor J/10\rfloor}/b)=o(1)$.
+
+For example $b=J^{-1/2}$ makes the added action tend to zero while the
+perimeter integral in (1) grows at least as $\sqrt J$. With $b$ a
+sufficiently large fixed constant, the excursion alone violates the
+upper bound in (5.1) evaluated at the modified flow's own threshold,
+regardless of the original endpoint. The modified total cost includes
+the entire cost of $X_t$. These observations do not exhibit a mixer
+satisfying the small-total-cost hypothesis of (5.1).
+
+\paragraph{Choice of scales and motion.}
+Use the incompressible excursion from
+\href{the-global-straddling-tail-on-long-level-curves.pdf}{the long-level-curve audit}.
+Its ingredients and the modifications are as follows. Take
+$n=\lfloor J/10\rfloor$, a dyadic $a$ within a factor two of $8^{-n}/b$,
+$r_i=a8^{-(i-1)}$ for $1\le i\le n$, and $s=r_n$. Then
+$\eps\ll s\ll a$, $s/a^2\asymp b$, and $aJ=o(b)$ uniformly in the
+stated range. The tested horizontal rows $y_j$ are spaced by $4a$
+in a fixed interval of the torus. At each row and scale put a
+source square of side $l=r_i/64$ centered at $(r_i,y_j+3r_i/16)$.
+Its transport corridor $|x-r_i|<r_i/32$, $|y-y_j|<3r_i/4$ is disjoint
+from those of other row-scale pairs. All positions below may be
+translated by one common vector.
+
+Locally exchange binary digits of the vertical coordinate within
+each source square to place the bit of physical width
+$h=2^{-\lfloor J\rfloor}\in[\eps,2\eps)$ in first place. For large
+$J$ this divides every $l$. This is the compact smooth square
+exchange in the cited audit, with the exceptional area chosen as
+small as desired independently of its action $O(l^2\log(l/h))$.
+Inside the central square of side $l/16$, old points of the two
+parities land in two disjoint disks of radius $l/12$ at heights
+$l/4$ and $3l/4$ in the source square, off the smoothing exception.
+Indeed their new height equals half their old height plus $0$ or
+$l/2$, up to an error $O(h)$. Move one receiving disk to the opposite
+side of its row, and move both out to heights $y_j\pm3r_i/8+O(l)$.
+Pause there, perform the measuring stroke and its inverse, then open
+to $y_j\pm9r_i/16+O(l)$ before undoing the preparations. All disk
+translations have compact support in the given corridors. Pairs
+received in different disks of the same source square have yet to
+reach $r_i$ before the pause, stay between $0.72r_i$ and $0.79r_i$
+there, and first reach $r_i$ after the pause.
+
+The measuring stroke has base velocity $(F(y),0)$ with steps of
+height $d=\gamma s$, of transition width $w/100$, $w=s/64$, increasing
+at rows spaced by $4a$ in a half-torus and reflected on the other half.
+Choose the fixed $\gamma>0$ small enough that $\|F'\|_\infty\le1/4$.
+In each tested row its middle levels have a deformed arc of length
+$\asymp1/a$ confined in a box of size $2w$. Equation (2) of the cited
+audit gives the smooth divergence-free perturbation realizing it.
+The entire perturbation in that row, including its vertical component
+and the correction making it periodic, is supported at normalized
+stroke time $\theta$ in
+\[
+ |x-\theta v_j|\le w,\qquad y_j-w\le y\le y_j+2a,
+\]
+where $v_j$ is its middle step value. On this height interval
+$|F(y)-v_j|\le d/2$. The two tested domains both contain flat cores
+of width $>1/3$, and their common perimeter is at most $2+C\sigma/a$
+with the oscillation parameter $\sigma$ fixed sufficiently small.
+Their area-to-perimeter widths thus exceed $32a$. All pairs in
+different receiving disks straddle the tested domain, meet both
+chord tests and have $e^{-b_q^{\rm cf}}\ge c$: during opening,
+a velocity supported on one translating disk contributes at most
+$C$ to its normalized clock by chord coarea, and during the measuring
+leg both endpoints and their joining segment see only the base
+velocity, whose total variation along the segment is $d$.
+The cited stroke estimates give action $O(d/a^2)$, and the middle
+levels on the deformed arcs alone give a matching lower bound,
+independent of labels. The preparation costs $O(aJ)$ including
+the return. No auxiliary terminal mixer is used here.
+
+\paragraph{Using only the given terminal colors.}
+Write $D=X_1(\{1/8<y<3/8\})$. Its area is at least $\lambda/4$.
+For every $z\in D$, the area of white partners in $B_\eps(z)$ is
+at least $\kappa\pi\eps^2$. Take $\alpha=\pi\kappa/8$.
+The part of the disk with $|u_y|<\alpha\eps$ has area at most
+$4\alpha\eps^2$. Thus ordered deep-blue/white pairs $(z,z+u)$
+with $|u_y|\ge\alpha\eps$ have $\mu$-mass at least
+$\lambda\kappa/16$, including the factor $1/(2\pi\eps^2)$ in $\mu$.
+
+Translate the entire template by a vector uniform on the torus.
+For each such fixed pair and each source square, $z$ is uniform
+in its local coordinates under this translation. Require it to
+lie in the central square of side $l/32$; then its partner also
+lies in the central $l/16$ square for $J$ large. Require the first
+point in an even $h$-stripe and the second in an odd one. On each
+complete period of length $2h$ the fraction of vertical positions
+giving this order is $|u_y|/(2h)\ge\alpha/4$, for either sign of
+$u_y$ because $|u_y|\le h$. A fixed fraction of the central interval
+is covered by complete periods. The probability of both requirements
+is therefore at least $c_\kappa l^2$. Tonelli shows that the expected
+mass $m_{ji}$ of marked ordered pairs for this square is at least
+$c_{\kappa,\lambda}r_i^2$. The loss to smoothing can be made smaller
+than half that bound in each square, uniformly in translation, by
+the marginal area bounds. Always $m_{ji}\le C r_i^2$.
+
+It suffices to choose one translation for which
+$\sum_{j,i}m_{ji}/r_i^2\ge c_{\kappa,\lambda} n/a$.
+Since the quantity per row is at most $Cn$, at least
+$c_{\kappa,\lambda}/a$ rows have
+$\sum_i m_{ji}/r_i^2\ge c_{\kappa,\lambda}n$.
+On each such row all its marked first endpoints at scale $r_i$
+are within $2r_i$ of every point on the deformed arc. The kernel
+in (4.4) is at least $1/(2r_i^2)$ there and the damping and width
+tests above hold. Thus the straddling stack exceeds $c_1J$ upon
+choosing $c_1$ small. Each good row supplies length $\gtrsim1/a$
+over middle velocity levels of total range $d/2$ on the normalized
+outward leg. Summing proves (1).
+
+\paragraph{Which actual windows can change.}
+The preparation and its undoing act in a union of corridors of
+area $O(a^{-1}\sum_i r_i^2)=O(a)$. Outside these corridors the paths
+start the measuring stroke at their original positions. If the
+unperturbed shear can enter a moving perturbation support then its
+initial height is in the row's height interval and its horizontal
+coordinate satisfies $|x|\le w+d/2$ in template coordinates:
+indeed the unperturbed horizontal position is $x+\theta F(y)$.
+The union of these initial bad rectangles has area $O(w+d)=O(s)$.
+All other labels follow the base shear throughout the stroke by ODE
+uniqueness, retrace it on the return and see the identity on the
+preparation intervals. Let $A$ consist of pairs with either label
+in the two exceptional spatial sets. Their mass is $O(a)$ by the
+two original marginal bounds. Any remaining pair starts within
+$\eps$ and has separation at most $(1+\|F'\|_\infty)\eps<2\eps$
+throughout. It never reaches the smallest lower threshold
+$R_{Q_\eps+1}\ge2\eps$, so none of its windows changes.
+
+Each member of $A$ contributes at most $1$ of damped clock per
+scale on the entire history, since the integral is $1-e^{-b_q}$.
+The total on the added interval is therefore $O(Ja)$, and even
+the total change in the exact final sum relative to the old history
+is bounded in absolute value by $O(Ja)$. In forward time, perform
+the time reverse of this identity excursion after the original
+mixer, making the joins smooth by reparametrization. The appended
+maps preserve area, so the all-time Jacobian bounds are inherited.
+The ordered pair measure is precisely the one used above.
+
+\paragraph{The threshold in Lemma 5.1.}
+The total action is $B'=B+\Theta(b)$, including the positive cost
+of the added stroke. Carbon chooses
+$\Lambda_0=(e-1)\lambda\kappa J/(1024e B')$.
+For a large enough constant $b=b(\lambda,\kappa)$ this is at most
+$c_1J$, and $c_3 bJ$ exceeds the proposed upper bound
+$(e-1)\lambda\kappa J/(256e)$. The left side of (5.1) is exactly
+the layer integral above $\Lambda_0$, hence at least the contribution
+(1). If there were a sequence of sublogarithmic mixers, adding this
+fixed action would preserve its sublogarithmic asymptotics. This is
+a conditional statement. No such sequence is used in the construction.
+
+\paragraph{Effect of discarding a small pair set.}
+For a fixed threshold define $T_H(\rho)$ as the infimum of this
+full high-layer integral for history $H$ after removing up to $\rho$
+mass of initial pairs and computing (4.4) from the remaining ones.
+The individual windows and clocks depend only on the history and
+the two particles. On the complement of $A$ the old and new
+histories give identical restricted stacks on the old time
+interval and no stack on the new one. Positivity therefore gives,
+in both directions,
+\[
+   T_{H'}(\rho+\mu(A))\le T_H(\rho),\qquad
+   T_H(\rho+\mu(A))\le T_{H'}(\rho).
+\]
+Indeed remove $A$ in addition to any near-minimizing deletion
+for the other history. The threshold is held fixed in these comparisons.
+The mass lower bound for genuine deep-blue/white neighbors survives
+any fixed deletion $\rho<\lambda\kappa/8$. The shell count and
+nonnegative coarea bounds of Theorem 4.5 still apply to those retained
+pairs, with a smaller coefficient in the count. Bounding the resulting
+tail under the full hypotheses remains open.
+
+\paragraph{Checking Carbon's subsequent Section 89 correction.}
+Section 89 replaces each pair's smoothed kernel on the boundary by
+$\mathbf1_{B(x,2r)}(y)/(rL)$ where
+$L=\mathcal H^1(\partial V\cap B(x,2r))\ge2r$ on selected levels.
+This replacement repairs the loss exhibited above. Integrating over
+arclength gives exactly $1/r$. Integration in level and time therefore
+gives $4\int\widehat W\dd P$ equal to the exact damped clock, also on
+any time subinterval. Each shell contributes at most $C_\lambda$
+pointwise to $\widehat W$, by the marginal density bound on a ball of
+radius $2r$ and the bound $1/(rL)\le 1/(2r^2)$. Consequently on the
+\emph{entire} added excursion
+\[
+   \int \widehat W\dd P=O(Ja),\qquad
+   \int \widehat W^2\dd P=O_\lambda(J^2a)=o(1).                  \tag{2}
+\]
+In particular even its quadratic statistic passes this test.
+
+For completeness, a weaker moment estimate than a quadratic bound
+linear in action would suffice for the full conjecture. Retain any
+measurable family $\mathcal F$ of genuine pair--shell entries of total
+mass $N=\sum_q\mu(\mathcal F_q)\ge\alpha J$ for fixed $\alpha>0$,
+and compute $H=\widehat W_{\mathcal F}$ from only those entries.
+Carbon's thin-domain and short-chord estimates still charge at most
+$C_\lambda B'$ of the entries because all charge terms are nonnegative.
+Each remaining entry has damped clock at least $1-e^{-1}$. Thus
+$N\le C_\lambda B'+C\int H\dd P$ for \emph{every} such family.
+When $B'/J$ is sufficiently small, $m=\int H\dd P\ge c_\alpha J$.
+By coordinate coarea $P_{\rm tot}=\int1\dd P\le2B'$. For any convex
+increasing $\Phi$ with $\Phi(0)=0$, Jensen gives
+\[
+ \frac1J\int\Phi(H)\dd P
+ \ \ge\ \frac{m}{J}\,
+         \frac{\Phi(m/P_{\rm tot})}{m/P_{\rm tot}}
+ \ \ge\ c_\alpha
+         \frac{\Phi(c_\alpha J/(2B'))}{c_\alpha J/(2B')}.
+\]
+On a hypothetical sublogarithmic sequence this diverges uniformly
+over all these families for every fixed superlinear $\Phi$. It would
+therefore suffice to bound $\int H\log(1+H)\dd P$ by $CJ$ for one
+family of mass at least $\alpha J$ per flow; similarly a bound
+$\int H^2\dd P\le CJ$ would suffice. Such a uniform moment bound
+has not been established.
+
+\end{document}
