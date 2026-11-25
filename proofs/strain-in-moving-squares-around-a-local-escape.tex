@@ -1,0 +1,151 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=.94in,vmargin=.85in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\fint}{\mathop{\mathrm{avg}}}
+\newcommand{\dd}{\,d}
+\newcommand{\sym}{\operatorname{sym}}
+\begin{document}
+\begin{center}
+{\Large\bfseries Strain in moving squares around a local escape}\\[4pt]
+24 November 2026
+\end{center}
+Neon's checkpoint 34 infers a lower bound on the largest radius of a
+square with appreciable normalized action in a hypothetical cascade.
+Its localization proof passes from confinement of most labels in a
+disk to confinement of escaping pairs. A partner can begin outside
+that disk, and exceptional trajectories can still escape. Here the
+last, coarser separation event proves a stronger radius bound directly.
+Both marginals enter the estimate. The local statement allows bounded
+compression and uses only symmetric strain.
+
+\paragraph{An estimate at every intermediate radius.}
+Let $X_t$ be a smooth flow from the identity on the flat unit torus
+with transported Lebesgue density at most $B$. Write
+$S=(Db+Db^\top)/2$. Fix $0<r$, a target separation $q\le1/8$,
+and a center $x$. Sample $y$ uniformly in $B_r(x)$ and $z$
+uniformly in $B_r(y)$. Suppose that with probability $m>0$,
+$d(X_t y,X_t z)\ge q$ at some time $t$. For every
+$16r\le D\le q$ consider the side-$D$ square centered at $c(t)$,
+where $c(0)=x$. Use Neon's center velocity $c'=a$ from the
+rigid approximation on this square, or the area mean velocity
+with the corresponding rigid rotation. Then
+\[
+       D^{-2}\int_0^1\int_{Q_D(c(t))}|S|\dd w\dd t
+                     \ge c_B\sqrt m\,\frac rD .                    \tag{1}
+\]
+The same conclusion holds for an arbitrary measure of successful pairs
+of mass $p$, supported initially on $B_{2r}(x)^2$ with each initial
+marginal density at most one, on replacing $\sqrt m\,r$ by $\sqrt p$.
+All radii in (1) have their own prescribed center paths.
+
+\paragraph{Proof.}
+Multiply the restricted sampling law by $|B_r|$. Its mass is
+$p=m\pi r^2$. The unrestricted first marginal density is then
+$\mathbf1_{B_r(x)}$ and the second is its convolution with the
+normalized radius-$r$ disk. Hence both restricted marginal densities
+are at most one, and their supports lie in $B_{2r}(x)$. After transport
+either density $\rho$ satisfies $\|\rho\|_\infty\le B$ and
+$\|\rho\|_1=p$.
+
+Write $J$ for rotation by a right angle. On a square the standard
+rigid approximation used to define Neon's center satisfies
+\[
+ \int_{Q_D}|b(w)-a-\omega J(w-c)|\dd w
+                    \le C D\int_{Q_D}|S|\dd w.                     \tag{2}
+\]
+For completeness the disk proof by averaging longitudinal velocity
+differences in \href{almost-isometries-and-pair-doublings.pdf}
+{Almost isometries and the times of pair separation} applies on the
+square as well. It uses convexity, bounded diameter after rescaling,
+scalar covariance and a nondegenerate quadratic-form norm. Replacing
+the translation of a rigid approximation by the mean changes the
+left bound by at most a factor of two since the centered rotation
+has mean zero.
+
+Here is the localized weighted consequence needed for the moving
+center. Cut off the residual field
+$b-a-\omega J(w-c)$ by a smooth function supported inside $Q_D$
+and equal to one on $B_{D/4}(c)$, with derivative bounded by $C/D$.
+Extend the product $f$ by zero to the plane. Equation (2) gives
+$\|\sym Df\|_1\le C\int_{Q_D}|S|$. The identity
+$\Delta f=2\operatorname{div}(\sym Df)-\nabla\operatorname{tr}(\sym Df)$
+and the gradient of the planar fundamental solution give
+\[
+ |f(w)|\le C\int |\sym Df(v)|\,|w-v|^{-1}\dd v .
+\]
+For every center $v$, integrating $|w-v|^{-1}$ against a density
+of mass at most $p$ and height at most $B$ gives at most $C\sqrt{Bp}$.
+Split at distance $\sqrt{p/B}$ to see this directly. Apply this
+bound to the restriction of either transported density to the
+lifted disk. We obtain
+\[
+ \int_{B_{D/4}(c)} |b-a-\omega J(w-c)|\rho(w)\dd w
+                        \le C\sqrt{Bp}\int_{Q_D(c)}|S|.            \tag{3}
+\]
+
+Both endpoints begin at distance at most $D/8$ from $c(0)$. By the
+triangle inequality, at the pair's successful time an endpoint has
+distance at least $q/2$ from $c(t)$. Its radial coordinate must
+therefore traverse from $D/8$ to $D/4$. During this traversal its
+radial speed in absolute value is bounded by the residual speed in
+(3), since the rotation is tangential. Integrate over the pair
+measure and allow both endpoints on the upper-bound side. Time
+integration of (3) yields $pD/8\le C\sqrt{Bp}\iint_{Q_D(c(t))}|S|$,
+as asserted. This counts passages at different times with no
+assumption of simultaneous escape.
+
+\paragraph{A payment away from the center.}
+There is also a center rule giving (1) with the integral restricted to
+$D/8<d(w,c(t))<D/2$. Evolve $c$ by the area mean velocity on
+$D/4<d(w,c)<D/3$. Cover the compact annulus
+$D/5\le d(w,c)\le2D/5$ by finitely many overlapping disks whose
+closures lie in the larger open annulus, obtained by scaling a fixed
+connected cover. Use the disk version of (2). On each overlap along
+a spanning tree, the $L^1$ difference of the two rigid motions is
+bounded by the sum of the two local errors. The norm on each fixed
+open overlap controls the coefficients of an affine function by
+finite-dimensional norm equivalence after rescaling. Thus a single
+rigid motion has $L^1$ error at most $CD$ times the strain integral
+in the larger annulus on the entire compact annulus. Replacing its
+translation at $c$ by the specified area mean preserves this bound,
+since the annulus used for averaging is centered. Cut off this
+residual inside the compact annulus with cutoff one throughout
+$D/4\le d(w,c)\le D/3$. The same argument as (3) bounds the weighted
+residual on that smaller ring. Each successful pair pays radial travel
+at least $D/12$ there. This proves the claim for symmetric strain
+and counts no action from $B_{D/8}(c(t))$. Applied after a
+\href{long-histories-around-simultaneous-contour-crossings.pdf}
+{simultaneous contour crossing}, this also bounds future off-center
+\emph{symmetric} strain whenever the contributing pair mass and later
+separation meet the hypotheses.
+
+\paragraph{Checking Neon's radius cutoff.}
+Write $r=R_J$, $q=R_{J+1}$. Let $p_*(y)$ be the probability of
+escape to $q$ for a uniform $z\in B_r(y)$. Suppose a set $G$ and
+number $P>0$ obey the checkpoint's density hypotheses
+\[
+ \|p_*-\mathbf1_G\|_1\le24\gamma P,\quad
+ \int_G\fint_{B_r(x)}\mathbf1_{G^c}\dd y\dd x\le48\gamma P,
+ \quad |G|\ge(1-19\gamma)P .
+\]
+Then $m(x)=\fint_{B_r(x)}p_*(y)\dd y$ satisfies
+$\int_G(1-m(x))\dd x\le72\gamma P$ by Fubini. Thus $m(x)\ge1/2$
+off a subset of $G$ of measure at most $144\gamma P$.
+Given $0<h\le1/16$, request $q/r\ge32/h$ when specifying the
+cascade's ratios. Taking $D=2r/h$ yields $D\le q/16<1/64$.
+At each remaining $x$ the normalized symmetric-strain action at
+this specific radius is at least $c_B h$. Hence the supremum of
+bad radii for any threshold up to $c_B h$ exceeds $r/h$.
+This gives linear dependence on $h$ and controls every intermediate
+radius by (1). It does not require a new compactness argument for the
+smaller-scale pair of radii.
+
+The upstream existence and density of Neon's proposed cascade are
+hypotheses in this application. Neon derives them for incompressible
+flows. Formula (1) also holds for compressible flows whenever the
+stated local escape occurs. A sum of these costs over many centers
+or scales would require control of overlap of the moving squares.
+The logarithmic lower bound for the original mixer remains open.
+\end{document}
