@@ -1,0 +1,82 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=1in,vmargin=.9in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\begin{document}
+\begin{center}
+{\Large\bfseries Sparse shuffles of the original half-band}\\[3pt]
+24 November 2026
+\end{center}
+
+Neon's checkpoint 22 proposes that $1/\delta$ random translates
+of a rearrangement acting on a fraction $\delta$ of the torus
+and moving each label by at most $\delta$ can mix the original
+half-band. Even distinct, adaptively chosen rearrangements cannot
+do this. No smoothness of the individual steps is needed.
+
+Let the $i$th map on the unit torus have the form
+$x\mapsto x+c_i+d_i(x)$ modulo $\mathbb Z^2$, where $c_i$ is a
+common translation, $d_i$ vanishes off a set of area $p_i$, and
+$|d_i|\le s_i$. Assume the pushforward of initial area at each
+step has density in $[\lambda,\lambda^{-1}]$. Use measurable lifts
+of the stated displacement increments. If every final disk of
+radius $\epsilon<1/16$ contains fractions at least $\kappa$ of
+both colors, then for some $c_{\lambda,\kappa}>0$
+\[
+                          \sum_i p_i s_i\ge c_{\lambda,\kappa}.
+                                                                    \tag{1}
+\]
+Further, suppose a template $d_i$ and $c_i$ may depend on all
+previous choices, but the actual displacement is
+$c_i+d_i(x-\xi_i)$ with $\xi_i$ uniform on the torus independently
+of the past and the current template. If the mixing event has
+probability $q$, then
+\[
+               \mathbb E\sum_i p_i s_i^2\ge c_{\lambda,\kappa}q.
+                                                                    \tag{2}
+\]
+These estimates assume precisely the given small displacement
+outside the common translation. They cover discontinuous
+area-preserving permutations of parcels.
+
+To prove them, first fix an outcome attaining mixing and subtract
+any common translation from the final positions. The translated
+blue set is still mixed. Integrate its disk lower bound over all
+centers of height between $11/16$ and $13/16$. These disks lie
+in the band of heights $5/8$ to $7/8$. Fubini shows that at least
+$\kappa/8$ of area in this latter band is blue. Its original
+labels have measure at least $\lambda\kappa/8$. Each came from
+the lower half, at circle distance at least $1/8$ in the vertical
+coordinate. Thus the first and second moments of the net
+displacement, after any common translation, are each bounded
+below by a positive constant on this outcome.
+
+Subtract $\sum_i c_i$. If $X_{i-1}$ is the position before step
+$i$, the triangle inequality and compression give an upper bound
+$\sum_i\int |d_i(X_{i-1}(a))|\,da\le
+\lambda^{-1}\sum_i p_i s_i$ for the first moment. A shifted
+template has the same bound. This proves (1).
+
+For (2) subtract the outcome-dependent common translation
+$\sum_i(c_i+\int d_i)$, integrating each template over uniform
+area. For each fixed label the residual increments are martingale
+differences: conditionally on the past and template,
+$X_{i-1}(a)-\xi_i$ is uniform. Their conditional second moments
+are at most $\int|d_i|^2\le p_i s_i^2$. Orthogonality of different
+increments bounds the expected squared length of their vector
+sum by the expected sum of these bounds. Integrate in the label.
+The torus displacement is at most the lifted length, and mixing
+gives the preceding lower bound on that same second moment for
+every successful outcome. This proves (2).
+
+In particular for $p_i,s_i\le\delta$, any successful history
+needs at least $c_{\lambda,\kappa}\delta^{-2}$ steps. A fixed
+step count with mixing probability at least one half under the
+independent translations needs at least
+$c'_{\lambda,\kappa}\delta^{-3}$. Local scrambling within the
+selected boxes cannot supply the proposed global mixing in
+$1/\delta$ steps. These bounds address Neon's proposed sparse
+process; neither gives the logarithmic action estimate for an
+arbitrary continuous velocity.
+\end{document}
