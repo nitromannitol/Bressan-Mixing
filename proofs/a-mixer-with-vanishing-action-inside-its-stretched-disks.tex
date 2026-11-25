@@ -1,0 +1,168 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=.94in,vmargin=.82in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A mixer with vanishing action inside its stretched disks}}
+\setlength{\emergencystretch}{1.4em}
+\newcommand{\T}{\mathbb T^2}
+\newcommand{\dd}{\,d}
+\begin{document}
+\begin{center}
+{\Large\bfseries A mixer with vanishing action inside its stretched disks}\\[3pt]
+25 November 2026
+\end{center}
+
+Carbon's Section 44 retains disjoint material subsets so their action
+can be summed. We test how far action confined to the material itself
+can go, using fixed positive color fractions and the original mixing
+hypothesis. The construction distinguishes material images of initial
+disks from Eulerian neighborhoods surrounding moving particles.
+
+\paragraph{Result.}
+There are radii $r\downarrow0$ and smooth incompressible mixers of the
+original half-band satisfying the $1/32$-mixing condition in every
+radius-$r$ disk. In the reversed history $Y_t$, a collection of
+disjoint initial radius-$r$ disks $B_i$ has total area at least
+$1/18$. Each contains two groups of area greater than $3|B_i|/256$
+ending deep in opposite original colors, at mutual distance at least
+$1/4$. For \emph{any} prescribed $\zeta>0$ the histories can be chosen
+so that, for their reverse velocity $b$,
+\[
+              \sum_i\int_0^1\int_{Y_t(B_i)} |Db(t,z)|\dd z\dd t
+                         <\zeta .                                \tag{1}
+\]
+All particles in the two selected groups accumulate zero trajectory
+gradient. The complete flow has action of order $1/r$; (1) concerns
+where that action is paid. There is no change to the prescribed
+terminal mixing fraction when $\zeta$ is decreased.
+
+\paragraph{The shear and the initial observation disks.}
+Use $d=1/(2n)$ and $r=4d/5$ with $n$ large and even. The seams are the
+vertical circles $x=kd$. A smooth periodic horizontal-coordinate
+profile $V(x)$ alternates between the plateau values zero and $1/2$
+on consecutive strips; make it monotone across each transition
+$|x-kd|<\sigma$. The second stage of the reverse flow will be the
+vertical shear $(x,y)\mapsto(x,y+h(t)V(x))$ with $h$ increasing
+from zero to one. Its action is exactly $n$, independent of the
+transition width $\sigma$, because the spatial variation of $V$
+is $2n(1/2)$. Smooth cutoff functions allow all time profiles to
+be flat at their endpoints.
+
+Take every fourth seam around the full horizontal circle, and row
+heights spaced $3r$ apart in each of $[1/8,3/8]$ and $[5/8,7/8]$.
+The disks are disjoint. Their total area tends to $\pi/30>1/18$
+since the horizontal spacing is $5r$ and the total row interval
+length is $1/2$. Only the central seam meets a disk. Its neighbors are at
+distance $d=5r/4$ from the center. In each disk choose compact
+rectangles with horizontal offsets in $[0.4r,0.6r]$ and
+$[-0.6r,-0.4r]$, respectively, and with vertical offset at most
+$r/10$. They have the claimed fixed areas and lie on opposite plateaus.
+
+\paragraph{Moving the two tips of each seam segment.}
+Use local coordinates at a chosen disk. Before applying the shear
+transport its top point $(0,r)$ straight down to $(0,w)$, and its
+bottom point $(0,-r)$ straight up to $(0,-w)$, where
+$0<\delta<w/10$ and $w\ll r$. A moving divergence-free field of
+support radius $\delta$ about $(0,p(t))$ effects either transport.
+For the convention $b=(\partial_y\psi,-\partial_x\psi)$ use
+\[
+     \psi(t,x,y)=-p'(t)x\,\chi\big((x,y-p(t))/\delta\big),
+\]
+where the smooth radial cutoff equals one near the origin and
+vanishes outside the unit disk. The center travels at speed $p'$.
+The horizontal velocity vanishes on the whole seam, so the seam is
+invariant and its height map preserves order. The spatial integral
+of $|Db|$ is at most $C\delta |p'|$ by differentiating this formula.
+Run the preparations in disjoint neighborhoods of the chosen disks,
+or in successive intervals. Their entire action is at most
+$C\delta/r$. The two rectangles stay fixed.
+
+Write $P$ for the resulting map. By order preservation and invariance
+of the seam under the diffeomorphism and its inverse, the \emph{whole}
+intersection of $P(\overline B_i)$ with its central seam is the
+vertical segment of length $2w$ between the transported tips.
+The preparation acts only within $\delta$ of the central seam.
+Points off its support stay fixed, and points in it cannot cross
+into another seam neighborhood. Thus no other seam meets
+$P(\overline B_i)$. By compactness for these finitely many disks,
+choose $\sigma>0$ so small that throughout the central $\sigma$-strip
+the image of each disk lies within $2w$ of its own row height.
+Also avoid every other transition strip. The bound follows simply
+by taking a convergent subsequence if it fails for arbitrarily
+small $\sigma$. No bound on curvature is assumed.
+
+\paragraph{The gradient actually seen by the disks.}
+During the shear the horizontal coordinate of every label is fixed.
+The vertical cross-section of an image is translated at each $x$,
+so its length is unchanged. Since $|Db|=h'|V'|$, a single selected
+disk sees shear action at most $4w\int_{\rm central\ strip}|V'|
+=2w$. Including the \emph{entire} preparation gives
+\[
+             \sum_i\int_0^1\int_{Y_t(B_i)} |Db|
+                   \le C(\delta/r+w/r^2).
+\]
+Choose first $w$ and then $\delta$ sufficiently small to obtain (1).
+The selected rectangles translate rigidly by opposite plateau
+choices, one by zero and one by $1/2$. The chosen rows imply they
+end in the two deep strips, and their torus distance is at least
+$1/2-r/5$. Each cross-pair starts at distance less than $2r$,
+and in fact a fixed positive fraction of the product pairs starts
+within $r$ by using smaller rectangles at offsets $\pm0.42r$.
+The area of each full rectangle is $0.04r^2>3\pi r^2/256$.
+For each disk separately the action inside its moving material is
+at most $C\delta r+2w$. Preparations for other disks have disjoint
+supports and cannot meet its image. Incompressibility identifies this
+cost with the integral over the disk of the accumulated trajectory
+gradient. Thus for any prescribed $s,\eta>0$ we can also arrange
+that the fraction of each disk accumulating gradient above $s$
+is at most $\eta$, by ensuring $C\delta r+2w\le s\eta\pi r^2$.
+
+\paragraph{Mixing on every disk in the original problem.}
+Let $A$ be the initial horizontal half-band and set
+$X_t=Y_{1-t}\circ Y_1^{-1}$. Its terminal color at label $z$ is
+$\mathbf{1}_A(Y_1(z))$. For the ideal, discontinuous plateau shear, at
+almost every height $y$ exactly one parity of strips has each color.
+In a radius-$r$ test disk centered at height $y_0$, each horizontal
+chord for $|y-y_0|\le r/4$ has length $L$ between $\sqrt{15}r/2$
+and $2r<2d$. It occupies at most $d$ of either parity since it fits
+in an interval of one full period. Thus its intersection with each
+color has length at least $L-d$, giving ideal area at least
+$(\sqrt{15}/2-5/4)r^2/2$ per color. These counts use periodic
+coordinates and apply also to disks meeting coordinate cuts.
+
+The actual terminal color agrees with the ideal color except within
+horizontal-coordinate distance $\tau=\max(\sigma,\delta)$ from some
+seam. Indeed outside those strips the preparation fixes the point
+and the shear profile takes the exact plateau value. With
+$\tau<r/2000$, a test disk meets at most four such strips, losing at
+most $16\tau r$ of either color. The remaining area exceeds
+$\pi r^2/32$. Time reversal preserves smoothness, incompressibility
+and total action. The shear alone costs $n$, so this family satisfies
+the conjectured bound with room to spare.
+
+\paragraph{Fixed material enlargements.}
+The same conclusion holds with $Y_t(B_i)$ in (1) replaced by
+$Y_t(L B_i)$ for any fixed $L\ge1$, with total selected area
+bounded below by a positive constant depending on $L$.
+Space the selected centers by at least $6Lr$ in each direction,
+using a fixed integer multiple of the seam spacing horizontally.
+In each enlarged disk pinch the two endpoints of \emph{every}
+vertical seam chord longer than $2w$ to offsets $\pm w$ from
+the row height. Shorter chords, including tangencies, already fit
+in that interval. Different seams are separated by $d$, and
+different enlarged disks have positive clearance. Take $\delta$
+small enough that the disjoint preparations on these chords leave
+all the marked rectangles fixed. Each enlarged disk meets
+$O(1+L)$ seams. Its preparations cost at most
+$C(1+L)Lr\delta$. By compactness choose one $\sigma$ working on
+all chords, avoiding all nonintersecting seams. The shear cost inside
+each enlarged image is at most $C(1+L)w$. First taking $w$ small,
+then $\delta$, then $\sigma$, proves the assertion. The every-disk
+color estimate is identical.
+
+These examples test a lower bound that charges specified stretched
+groups to the material carried from their own neighborhoods. A
+surrounding Eulerian region can contain other material, and a
+global estimate can count action there.
+\end{document}
