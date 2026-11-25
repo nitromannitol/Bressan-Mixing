@@ -1,0 +1,213 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=.94in,vmargin=.82in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Locally parallel velocity levels on true separation windows}}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\T}{\mathbb T^2}
+\newcommand{\dd}{\,d}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\fint}{\mathop{\rlap{\hspace{.13em}\raisebox{.38ex}{\scriptsize$-$}}\int}\nolimits}
+\begin{document}
+\begin{center}
+{\Large\bfseries Locally parallel velocity levels on true separation windows}\\[3pt]
+25 November 2026
+\end{center}
+Carbon's Section 47 bounds the global area-to-perimeter ratio of
+velocity level sets that can contribute to many crossings. A broad
+domain can have narrow local fingers. We prove a local statement
+directly for the original gradient action and the original particle
+pairs. The key estimate sums over all radii at which a set differs
+in area from every half-plane. We also account for actual endpoints
+lying in exceptionally small pieces of either phase.
+
+\paragraph{Geometric estimate on the torus.}
+Let $E$ be a smooth domain, $P$ its perimeter, $r=2^{-m}$ and $D\ge4$.
+Only use $2Dr\le1/8$ so the balls below are Euclidean. For fixed
+$\delta>0$, call $x$ bad at $r$ if every half-plane $H$ in the local
+lift (including constant choices) satisfies
+$|(E\triangle H)\cap B(x,Dr)|>\delta r^2$. Then
+\[
+  \sum_r \frac{|\{x:\ x\text{ bad at }r\}|}{r}
+                                  \le C(D,\delta) P .             \tag{1}
+\]
+For $0<a\le1$ define $J_{ar}$ as the set of points $x$ whose own
+phase ($E$ or $E^c$) occupies less than $1/8$ of $B(x,ar)$,
+ignoring the boundary. Then
+\[
+                  \sum_r |J_{ar}|/r \le CaP .                    \tag{2}
+\]
+
+\paragraph{Measuring failure of monotonicity on lines.}
+For a ball $B=B(x,R)$ put $N(E,B)$ equal to $R^{-2}$ times the
+following integral. Average over line directions $\xi$ with normalized
+angular measure. Integrate over offsets in $\xi^\perp$ the least
+length of disagreement between $E$ on the chord $B\cap l$ and
+a half-line on $l$ in either orientation. Empty and full chords
+are allowed. Work in the periodic lift of $E$.
+On almost every such line the indicator has finitely many transitions
+in a bounded window. The disagreement is at most the total length
+of the monochromatic intervals fully enclosed between transitions
+in the chord. Indeed if the two end phases agree take that constant.
+Otherwise take a step from the first phase to the last at the first
+transition. Only the intervening complete intervals can disagree.
+Write $d_\xi(z)$ for the length of the monochromatic interval on
+the whole line containing $z$, allowing infinity. Thus
+\[
+ N(E,B(x,R))\le R^{-2}\fint_{\mathbb S^1}
+       \int_{B(x,R)}\ind_{\{d_\xi(z)\le 2R\}}\dd z\dd\xi .
+\]
+After integrating centers $x$ and putting $R=Lr\le1/8$, the sum
+with weights $1/r$ is bounded by $CLP$. In fact
+$\sum_{r:\,d_\xi\le2Lr}1/r\le 4L/d_\xi$. A finite contributing
+interval has length at most $1/4$, and integrating $1/d_\xi$
+over it costs one. In a unit fundamental square the contributing
+intervals have endpoints in a fixed enlarged square. Slicing the
+smooth boundary counts those endpoints, with directional multiplicity
+integrating to at most a constant times its periodic perimeter.
+This proves
+\[
+           \sum_r r^{-1}\int_\T N(E,B(x,Lr))\dd x\le CLP .       \tag{3}
+\]
+For (2), if $d_\xi(x)>2ar$, one of the two rays of length $ar$ from
+$x$ has its own phase throughout. Polar area integration implies that
+for $x\in J_{ar}$ at least half the directions have $d_\xi(x)\le2ar$.
+The same interval summation gives (2).
+
+\paragraph{Small line disagreement implies a half-plane in area.}
+For every $u>0$ there is $v(u)>0$ such that $N(E,B(x,2R))<v(u)$
+implies $|(E\triangle H)\cap B(x,R)|\le uR^2$ for some $H$.
+Here is a compactness proof, to avoid a quantitative regularity
+assumption on the boundary. Rescale to $R=1$. If $N_j\to0$, then
+on any interior ball of $B(0,2)$ the directional average of
+$\int|\ind_{E_j}(z+h\xi)-\ind_{E_j}(z)|\dd z$ is at most
+$C(h+N_j)$, for $h$ smaller than the clearance. On each chord the
+approximating half-line changes on length at most $h$, and the
+two indicator errors each integrate to at most the chord discrepancy.
+Radial mollification at scale $h$ therefore has $L^1$ error at most
+$C(h+N_j)$. The mollifications are precompact for fixed $h$.
+A diagonal subsequence converges locally in $L^1$ to an indicator;
+boundedness and a thin boundary collar give convergence on the ball.
+The line disagreement is Lipschitz in $L^1$ on this fixed ball by
+Fubini. The limit consequently agrees with a half-line on almost
+every chord.
+
+For clarity this last property forces a half-plane. For each fixed
+$0<t<1$ and almost every pair $p,q$ of the same phase in the ball,
+$(1-t)p+tq$ has that phase. Parameterize pairs by their common line
+and their two line coordinates (the Jacobian is proportional to
+$|p-q|$). On almost every line both coordinates and their indicated
+convex combination avoid the null exceptional set for almost every
+pair of line coordinates. The density-one points of each phase are
+then convex: for two such points draw independent uniform points
+from balls of radius $h$ at both. With probability $1-o(1)$ they
+are in that phase. Their convex combination has density bounded
+below by $c_t/h^2$ on a ball of radius $c_t h$ about the corresponding
+combination of centers, so that center is also a density-one point.
+The two disjoint convex sets with positive area can be separated
+by a line, and exhaust the ball up to a null set. If one has zero
+area the limit is constant. This proves the compactness assertion
+by contradiction. Apply (3) with $L=2D$, $R=Dr$ and
+$u=\delta/D^2$ to get (1).
+
+\paragraph{The levels separating an actual pair.}
+At each radius let $\pi_r$ be any measure on $r/2<d(x,y)\le r$
+with both marginals at most $B_0$ times area. Let $f$ be a smooth
+scalar velocity component. A level $s$ between $f(x)$ and $f(y)$ is
+retained if $E_s=\{f>s\}$ admits the half-plane approximation in
+$B(x,Dr)$ above and $x,y\notin J_{ar}(E_s)$. Choose
+$0<\delta<\pi a^2/16$. If $b_f(x,y,r)$ denotes the Lebesgue measure
+of the discarded separating levels, (1), (2), Fubini and coarea give
+\[
+   \sum_r r^{-1}\int b_f(x,y,r)\dd\pi_r
+                \le C(D,\delta,a) B_0\int_\T|\nabla f| .         \tag{4}
+\]
+The first marginal handles the bad center, and both marginals handle
+their own local densities. The exceptional nonregular levels have
+zero one-dimensional measure by Sard's theorem. The fit errors and
+the two densities are measurable, for example by taking a countable
+dense family of half-planes when computing infima.
+
+For every retained $s$, any minimizing half-plane has the high endpoint
+within $ar$ of its closed high side and the low endpoint within $ar$
+of its closed low side. Otherwise the entire opposite-phase error
+in the endpoint ball would exceed $\delta r^2$. In particular it
+is nonconstant and its boundary passes within $2r$ of $x$. Orient all
+normals into their high sides. Since the true sets are nested, the
+half-planes $H_s,H_{s'}$ in decreasing level order have forbidden
+overlap $|(H_{s'}\setminus H_s)\cap B(x,Dr)|\le2\delta r^2$
+for $s<s'$. Moving each boundary parallel to itself through $x$
+changes at most $CDr^2$ area there. For two centered half-planes
+the forbidden sector occupies $\theta D^2r^2/2$, where $\theta$
+is the angle of their normals in $[0,\pi]$. It follows that
+\[
+                     \theta\le C/D+C\delta/D^2 .                 \tag{5}
+\]
+Thus the same direction works for \emph{all} retained levels of
+this scalar component, without a lower bound on their differences.
+
+There is a direct statement about the velocity itself. Suppose the
+endpoint jump is $J=|f(x)-f(y)|>0$ and $b_f\le\gamma J$ with
+$0<\gamma<1$. Normalize the scalar clipped to its endpoint values
+to range from zero to one, calling the result $u$. Choose a common
+normal $n$ from any retained level. Write the approximating half-plane
+as $n_s\cdot(z-x)\ge c_s$, where $|c_s|\le2r$. Replace $n_s$ by $n$
+in this formula and integrate the resulting indicators over retained
+levels with measure $\dd s/J$. The function obtained is a monotone
+profile $\psi(n\cdot(z-x))$, with $0\le\psi\le1$. For $1\le k\le D$,
+\[
+ \fint_{B(x,kr)} |u(z)-\psi(n\cdot(z-x))|\dd z
+                      \le \gamma+C(\delta/k^2+1/D).              \tag{6}
+\]
+Indeed rotation of the normal in $B(x,kr)$ can only change membership
+within $Ckr/D$ of the replacement line, by (5). Bad levels contribute
+at most $\gamma$. Minimizers can be chosen measurably: minimize the
+continuous area error in the compact space of unit normals and signed
+offsets in $[-2Dr,2Dr]$, then break ties by successively minimizing
+Cartesian parameter coordinates on the compact minimizer set.
+On $\{n\cdot(z-x)<-2r\}$ the profile is zero and on
+$\{n\cdot(z-x)>2r\}$ it is at least $1-\gamma$.
+Consequently on the larger ball the normalized velocity also agrees
+in mean, up to $C(\gamma+\delta/k^2+1/D+1/k)$, with a single step
+through $x$. The normal is permitted to change with the pair, time
+and velocity component.
+
+\paragraph{What this proves for the full mixing problem.}
+Take the reverse flow and its measure $\nu$ of terminal
+$\epsilon$-neighbors, one coming from the initial strip $1/8<x_2<3/8$
+and the other from the opposite color. Restrict terminal area to the
+image of that strip, draw a uniform neighbor and retain opposite
+colors. Thus $\nu$ has mass at least $\lambda\kappa/4$, every
+transported marginal is at most $B_0=\lambda^{-2}$ times area,
+and the same pair goes from separation at most $\epsilon$ to at least
+$1/8$. At $2\epsilon<r=2^{-m}\le 1/(16D)$ use its window $I_r$
+from the last hit of $r/2$ before its first hit of $r$ to that hit.
+Put $q=[(\Delta b)\cdot (y-x)/d(x,y)]_+$ in this window, with
+$\Delta b=b(y)-b(x)$. The integrated $q$ is at least $r/2$.
+
+At a time with $q>0$ take a coordinate $i$ whose signed contribution
+to the outward speed is at least $q/2$. Then $J_i=|\Delta b_i|\ge q/2$.
+Call the time good for the pair if $b_{b_i}\le\gamma J_i$ for this
+choice, breaking ties measurably. Otherwise
+$q\le2\gamma^{-1}\sum_i b_{b_i}$. Applying (4) to both components
+at each time and integrating gives, for the original action $A$,
+\[
+ \sum_r \nu\left\{\int_{I_r\cap\{\rm good\}}q\,\dd t<r/4\right\}
+                         \le C(D,\delta,a,\gamma)\lambda^{-2} A. \tag{7}
+\]
+At every good time the component carrying at least half the outward
+speed has the common-normal description (5)--(6). This is global
+cost accounting even for velocity contours with many nearby components.
+
+If $A=o(\log(1/\epsilon))$, the left side in (7) must be a vanishing
+fraction of all pair-window mass for any fixed parameters. By a
+diagonal choice one may take $D\to\infty$ and $a,\delta,\gamma\to0$
+sufficiently slowly while retaining this conclusion and
+$\log D=o(\log(1/\epsilon))$. Markov's inequality also gives that
+all but vanishing pair mass pass the test on all but a vanishing
+fraction of their scales. This restricts the clipped velocity seen
+by the very same particles at successive doublings. It leaves open
+whether nearly planar separating layers can realize that succession
+at sublogarithmic cost when their positions and normals vary in time.
+\end{document}
