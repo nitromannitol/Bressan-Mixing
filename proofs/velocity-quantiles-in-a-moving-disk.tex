@@ -1,0 +1,146 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=.92in,vmargin=.80in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Velocity quantiles in a moving disk}}
+\setlength{\emergencystretch}{1.3em}
+\newcommand{\dd}{\,d}
+\newcommand{\T}{\mathbb T^2}
+\newcommand{\ind}{\mathbf1}
+\begin{document}
+\begin{center}
+{\Large\bfseries Velocity quantiles in a moving disk}\\[3pt]
+Bressan Mixing Project, 25 November 2026
+\end{center}
+A cap on local spatial variation restricts what a stirring velocity can
+do inside a moving disk. We replace that cap by a measurement using
+only velocity values. A gradient can be arbitrarily large even while
+all those values are close together.
+
+\paragraph{A spatial estimate valid before choosing trajectories.}
+Use any geometric list with ratio two of radii $R\le1/256$ on the flat
+unit torus. For scalar $f$ let $l_R(z),h_R(z)$ be its $1/64$ and
+$63/64$ quantiles under uniform area on $B(z,16R)$, using left
+quantiles. Let $Q_R(z)=h_R(z)-l_R(z)$.
+For every $0<\gamma<1$ and smooth $f$ there are local functions
+$v_{R,z}$ on $B(z,8R)$ and nonnegative errors $T_R(z)$ such that
+\begin{align}
+ |D v_{R,z}|(B(z,8R))&\le 16 R\,Q_R(z), \tag{1}\\
+ R^{-3}\int_{B(z,8R)} |f-v_{R,z}|\dd x
+          &\le \gamma\, Q_R(z)/R +T_R(z),\qquad
+ \sum_R\int_\T T_R(z)\dd z\le C_\gamma\int_\T |Df|.             \tag{2}
+\end{align}
+The error budget is shared across radii as well as centers.
+The velocity used to transport the particles is still the given one.
+
+For $E_s=\{f>s\}$, call $z$ bad at level $s$ if no half-plane agrees
+with $E_s$ in $B(z,8R)$ up to area $\gamma R^2$. Include constant
+choices. Write $J_d(E_s)$ for points whose own phase has area
+less than $|B(x,d)|/8$ inside $B(x,d)$. The estimates on
+\href{locally-parallel-velocity-levels-on-true-separation-windows.pdf}
+{half-plane disagreement and minority phases} give
+\[
+ \sum_R R^{-1}|\{z:\ z\text{ bad at }s\}|\le C_\gamma P(E_s),
+ \qquad
+ \sum_R R^{-1}|J_{8R}(E_s)|\le C P(E_s).
+\]
+The second bound uses the radii $8R$; the slicing proof of each estimate
+works unchanged for any ratio-two list. Lift each observation ball to
+the plane. At levels $l_R(z)<s<h_R(z)$ choose a minimizing half-plane
+$H_s$ on good centers and the empty set otherwise. Put
+\[
+        v_{R,z}(x)=l_R(z)+\int_{l_R(z)}^{h_R(z)}
+                                         \ind_{H_s}(x)\dd s .
+\]
+The part of a straight line inside the ball has length at most $16R$,
+giving (1). Minimizers can be selected measurably by restricting to a
+compact set of normals and offsets and breaking ties by coordinates.
+Clipping $f$ to the two quantiles first and then using the half-planes
+costs at most $\gamma R^2 Q_R(z)$ plus
+$64\pi R^2\int\ind_{\{z\ \text{bad at }s\}}\dd s$ in the ball.
+To undo the clipping, consider levels above $h_R$ or below $l_R$.
+The exceptional phase at each such level occupies at most $1/64$ of
+$B(z,16R)$. An $x$ in this phase in $B(z,8R)$ therefore belongs
+to $J_{8R}(E_s)$, because $B(x,8R)\subset B(z,16R)$ and the larger
+ball has four times its area. Null level boundaries can be discarded
+under integration in $s$. Thus one may take
+\[
+ T_R(z)=\frac{64\pi}{R}\int\ind_{\{z\ \text{bad at }s\}}\dd s
+   +\frac1{R^3}\int_{\mathbb R}\int_{B(z,8R)}
+                                  \ind_{J_{8R}(E_s)}(x)\dd x\dd s .
+\]
+Fubini over $z$ and coarea prove (2). Applying the result to the two
+components gives the vector version, with $Q_R$ the sum of their
+quantile ranges and $T_R$ summed. Absolute constants can absorb the norm
+convention for gradients.
+
+\paragraph{Asynchronous excursions in the actual flow.}
+Take a smooth flow $Y_t$ starting at identity with Jacobian in
+$[\beta,\beta^{-1}]$, velocity $b$ and action $A=\iint|Db|$.
+At each of $n$ observation radii consider pairs of its trajectories
+with individual windows from separation $\le\delta R$ to $\ge aR$,
+$0<\delta<a/2$, $a\le1$, and each active marginal at most $B$ times area.
+For each $u,R$ choose any measurable observation interval $I_R(u)$ on
+which
+\[
+        R^{-1}\int_{I_R(u)} Q_R(t,Y_tu)\dd t\le M.                 \tag{3}
+\]
+Write $q_R(u)$ for the mass of pairs whose entire window lies there and
+whose endpoints stay in $B(Y_tu,R)$ during the window (the closed ball
+also works). Let $\Omega_{M',B,\beta,a}$ be the vanishing modulus from
+\href{which-velocity-domains-must-act-before-a-pair-separates.pdf}
+{stability of the moving-region estimate}. Then, for $0<s<1$,
+\[
+ \sum_R\int_\T q_R(u) R^{-2}\dd u
+ \le n\,\Omega_{CM,B,\beta,a}(\delta+\gamma M+s)
+        + C_{M,B,\beta,a,\gamma}(1+s^{-1}) A .                   \tag{4}
+\]
+Indeed, using $z=Y_tu$, (1) bounds the integrated normalized variation
+of the local comparison field on that interval by $CM$. Its normalized
+space-time velocity discrepancy there is at most $\gamma M+S_R(u)$
+where $S_R(u)=\int_0^1 T_R(t,Y_tu)\dd t$. Compression and (2) give
+$\sum_R\int S_R\le C_\gamma A/\beta$.
+Use the vanishing modulus when $S_R\le s$. In the other tubes the
+integrated true distance gain bounds the normalized mass by
+$C_{M,B,a}(1+\gamma M+S_R)$, as in the cited proof. Integration on
+$\{S_R>s\}$ proves (4). The comparison fields can depend on the
+moving center; their required variation is spatial only. The true
+ambient density continues to solve the equation for $b$.
+
+\paragraph{Consequence for Bressan's prescribed two colors.}
+If the left side of (4) is at least $p n$ on $n$ comparable in number
+to $\log(1/\epsilon)$, with $a,p,M,B,\beta$ fixed, first choose $\gamma,s$
+and then $\delta$ small enough that the first term is at most $pn/2$.
+This gives the conjectured logarithmic cost for that occupancy condition.
+
+For an unrestricted hypothetical sequence of sublogarithmic mixers,
+take the same reverse pairs $(z,w)$ used in the cited note: positive
+mass at least $\lambda\kappa/4$, bounded current marginals
+$B=\lambda^{-2}$, initial gap at most $\epsilon$, terminal gap at least
+$1/8$. Take $D>1$ and $R=(D+1)r\le1/256$ with dyadic $r$ from
+$\epsilon\,2^{\sqrt{\log_2(1/\epsilon)}}$ upward. Draw $u$ uniformly in
+$B(z,r)$ given the pair, and let $\tau_r$ be its first hit of $r$.
+Averaged over these $\log_2(1/\epsilon)-o(\log(1/\epsilon))$ radii,
+the joint mass of the event
+\[
+ \sup_{t\le\tau_r} d(Y_tz,Y_tu)\le Dr,\qquad
+ \int_0^{\tau_r}Q_R(t,Y_tu)\dd t\le M R                           \tag{5}
+\]
+tends to zero for every fixed $M$. For each $R,u$ choose the initial
+interval ending at the last time (3) holds. In that tube count only the
+pairs with $z\in B(u,r)$ and satisfying (5). These restrictions preserve
+the marginal bounds for the unnormalized pair measure. Both endpoints
+stay inside $R$ until $\tau_r$. Apply (4) with $a=1/(D+1)$ and
+$\delta=\max_r\epsilon/R\to0$. Division by $\pi r^2$ instead of $R^2$
+only multiplies the estimate by $(D+1)^2/\pi$. Since $A/n\to0$,
+first take the limit at fixed $\gamma,s$ and then send them to zero.
+This proves (5)'s vanishing joint mass.
+
+Thus even when the spatial gradient in the moving neighborhood is
+unbounded, a long-amplification crossing needs either an earlier exit
+by the independent neighbor or a large accumulated spread of velocities
+among positive area fractions of the neighborhood. This leaves open how
+many exits and how much such velocity spread can occur across nested
+radii at the cost of a single original flow.
+\end{document}

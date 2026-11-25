@@ -50,18 +50,28 @@ summed over transported pair measures with both marginals bounded by
 $B$ times area, is at most $CBL A$, where $A=\iint |Db|$.
 The same bound holds for the two \emph{absolute} errors separately.
 
-For any smooth flow $Y_t$ of lower Jacobian bound $\beta$ define
+For action in a moving ball one can improve $L$ to
+$H(L)=1+\log^+ L$. This is the local velocity analogue of Neon's
+componentwise pair-difference estimate AK.1. Let
+$\bar e_R(t,z)$ be the mean of $e_R$ on $B(z,8R)$ and use
 \[
- J_R(u)= R^{-3}\int_0^1\int_{B(Y_tu,8R)} |e_R(t,x)|\dd x\dd t .
+ J_R(u)= R^{-3}\int_0^1\int_{B(Y_tu,8R)}
+                |e_R(t,x)-\bar e_R(t,Y_tu)|\dd x\dd t ,
+ \qquad \sum_R\int_\T J_R(u)\dd u\le C H(L) A/\beta .           \tag{2}
 \]
-Fubini, (1), and $|\{u:Y_tu\in B(x,8R)\}|\le64\pi R^2/\beta$
-give
-\[
-                    \sum_R\int_\T J_R(u)\dd u\le C L A/\beta .    \tag{2}
-\]
-This is a bound on the discrepancy throughout the moving neighborhoods,
-including points that neither member of the observed pair visits.
-
+Here $Y_t$ has lower Jacobian bound $\beta$. The mean is added to the
+retained velocity in this particular tube, leaving its spatial variation
+unchanged. To prove (2), for a single component $\mathbf1_U$ subtract its
+ball mean and integrate its absolute deviation over the ball and over
+all centers, dividing by $R^3$. Comparing with zero costs $C|U|/R$,
+including the subtraction of the mean. The spatial $BV$ Poincar\'e
+inequality on the ball bounds its mean deviation integral by
+$CR|D\mathbf1_U|(B)$, yielding $CP(U)$ after integrating centers.
+For $R\ge |U|/P(U)$ the former estimates sum geometrically to $CP(U)$.
+Between $|U|/(LP(U))$ and $|U|/P(U)$ there are $O(H(L))$ radii, each
+costing $CP(U)$. Sum over components and integrate in level and time,
+using compression in the center variable. This proves (2) even though
+the error is measured throughout the neighborhood.
 \paragraph{Stability of the moving-region estimate.}
 Fix $M,B,\beta>0$ and $0<a\le1$. Suppose the true velocity $b$
 has an ambient continuity-equation density in $[\beta,\beta^{-1}]$.
@@ -138,7 +148,7 @@ of $Y_tu$ during their window. For $0<\delta<a/2$ and $0<s<1$,
 \[
  \sum_R\int_\T \frac{q_R(u)}{R^2}\dd u
  \le n\Omega_{M,B,\beta,a}(\delta+s)
-       + C_{M,B,\beta,a}(1+s^{-1}) L A.                          \tag{3}
+       + C_{M,B,\beta,a}(1+s^{-1}) H(L) A.                          \tag{3}
 \]
 The center intervals can be chosen measurably and separately at every
 radius using the whole history, including the pair counts.
@@ -154,7 +164,7 @@ $J_R(u)\le s$ use the vanishing modulus instead. Integrate and use
 In particular, if the left side is at least $p n$ for fixed $p>0$
 on windows of sufficiently large amplification, first choose $s$
 and then $\delta$ small depending only on the fixed data.
-It follows that $A\ge c_{p,M,B,\beta,a}n/L$.
+It follows that $A\ge c_{p,M,B,\beta,a}n/H(L)$.
 For fixed $L$ and a fixed fraction of the mixing scales this is the
 logarithmic cost. The occupancy hypothesis counts moving neighborhoods
 of the actual flow and is an additional requirement.
@@ -167,7 +177,7 @@ band $1/8<y<3/8$, and $w$ uniformly in $B(z,\epsilon)$, retaining white
 neighbors. This measure $\nu$ has mass at least $\lambda\kappa/4$,
 both initial marginals at most area, and both current marginals at most
 $\beta^{-1}$ times area, $\beta=\lambda^2$. Every retained pair reaches
-distance $1/8$. Set $L=\sqrt{N/(1+A)}\to\infty$.
+distance $1/8$. Set $L=\exp(\sqrt{N/(1+A)})\to\infty$.
 Fix $D>1$ and $M<\infty$. Use dyadic radii
 $\epsilon\,2^{\sqrt N}\le r\le1/[64(D+1)]$, a list of $N-o(N)$
 radii. Let $\tau_r$ be the first hit of $r$ by $(z,w)$.
@@ -188,7 +198,7 @@ neighbor. The area-to-perimeter cutoff in that velocity is $L R$ with
 $L$ diverging, and $M$ is any fixed budget.
 
 For the proof take a number $s_N\downarrow0$ with
-$LA/(Ns_N)\to0$, e.g.\ $s_N=((1+A)/N)^{1/4}$.
+$H(L)A/(Ns_N)\to0$, e.g.\ $s_N=((1+A)/N)^{1/4}$.
 By (2) the mean area of $\{u:J_R(u)>s_N\}$ tends to zero.
 The triple marginal of $u$ is bounded by area. For any other $u$
 stop its tube at the last time with $E_R(u,t)\le M$. Conditional
