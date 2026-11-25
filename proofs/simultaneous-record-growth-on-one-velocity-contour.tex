@@ -1,0 +1,223 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=.95in,vmargin=.83in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\dd}{\,d}
+\newcommand{\T}{\mathbb T^2}
+\begin{document}
+\begin{center}
+{\Large\bfseries Simultaneous record growth on one velocity contour}\\[3pt]
+24 November 2026
+\end{center}
+
+Carbon's Section 39 asks whether many coarser pairs can actually be
+moving apart when finer separations grow. We apply its randomized
+thresholds directly to the distance along successful trajectories.
+This represents genuine progress on velocity contours. It yields
+a necessary condition for a counterexample under the original
+bounded-compression and every-disk hypotheses.
+
+\paragraph{Statement.}
+Let $A=\iint|D b|>0$ on the unit torus and let the evolving
+pair measure have both marginals bounded by $B$ times area.
+Use any finite set of dyadic radii $r\le1/64$. Count a success
+when the initial gap is at most $r/2$ and the pair reaches $r$.
+The gap is torus distance, optionally plus a fixed positive
+regularizer. Let $N$ be the pair-integrated count and $K=N/A$.
+Choose an arc precision $0<\theta\le1/4$. There are constants
+depending only on $B$ such that, if $\theta K$ is sufficiently
+large, at least half of the total success mass (counted as
+fractional progress in the proof) occurs in the following situation:
+\begin{itemize}
+\item A pair at scale $r$ is moving outwards at its running maximum,
+at gap between $r/2$ and $3r/4$. Its segment crosses a regular
+level contour $\Gamma$ of one component of the instantaneous
+velocity, in the direction that advances its separation.
+\item At the same time there is a point $z\in\Gamma$, at intrinsic
+arclength distance at most $\theta r$ from that crossing, with
+other genuinely increasing, successful pairs at both finer and
+coarser radii. There are at least $c_B\theta K$ distinct radii in
+\emph{each} direction; the finer ones are $\le2^{-c_B\theta K}r$
+and the coarser ones are $\ge2^{c_B\theta K}r$.
+Every such pair crosses this very component of this same level,
+within arclength $\theta s$ of $z$ at its own radius $s$.
+The chords, oriented from first to second endpoint, can all be
+required to lie in one angular sector of width $\pi/4$ with the
+same sign of the selected velocity-component difference.
+\item At each time the possible $z$ used here occupy area at
+most $C_B e^{-c_B\theta K}$. All the partner pairs at distinct
+radii are different since their instantaneous gap bands are disjoint.
+\end{itemize}
+Alternatively the conclusion holds with each sampled pair at its last
+passage of the current gap before reaching its target. These two
+representations need not use the same times.
+
+\paragraph{Exact progress from the randomized levels.}
+For a successful pair let $d(t)$ be its gap and $\tau_r$ the first
+$r$ hit. For $t\le\tau_r$ put $D(t)=\max_{u\le t}d(u)$.
+Then the time density
+\[
+ p_r(t)=\frac4r {\bf1}_{\{r/2<D(t)<3r/4\}}D'(t)
+\]
+integrates to one, extending by zero beyond $\tau_r$. This is
+exactly the time distribution of the first hit of a uniform level
+in $(r/2,3r/4)$. It follows by the fundamental theorem for the
+absolutely continuous monotone function $D$, or the one-dimensional
+change of variables. Where $p_r>0$, one has $D=d$ and $D'=d'>0$
+almost everywhere. The running maximum is locally constant off the
+contact set; two absolutely continuous functions have equal
+derivatives almost everywhere on their equality set. With
+$D_r(t)=\min_{t\le u\le\tau_r}d(u)$ the same proof gives the
+last-passage version of Carbon's threshold. It is increasing,
+is absolutely continuous, starts at or below $d(0)$, ends at $r$ at
+$\tau_r$, and changes only on contact with $d$.
+The following accounting uses either one throughout. At each time
+one pair contributes to at most one radius.
+
+\paragraph{Allocating progress to an oriented crossing.}
+At a contributing time use the unique short lift between the first
+and second endpoints $x,y$. Write $e=(y-x)/|y-x|$. Zero physical
+gap cannot contribute positive derivative for a smooth flow.
+Then $d'=e\cdot(b(y)-b(x))$. Choose deterministically a component
+$i$ with $e_i(b_i(y)-b_i(x))\ge d'/2$. Put
+$w=d'/|b_i(y)-b_i(x)|$, so $0<w\le2$. Distribute the rate
+$(4/r)w\dd a$ over levels $a$ strictly between $b_i(x)$ and
+$b_i(y)$. Its integral is exactly $p_r(t)$.
+
+For almost every such level, both the full level of $b_i$ and its
+restriction to the segment are regular. Its intersections with the
+segment are finite and transverse. Give them signs according to
+crossing from below to above, oriented from $x$ to $y$. The signed
+sum is the sign of $b_i(y)-b_i(x)$. Choose one connected level
+component with net crossing of that sign and one crossing of that
+sign on it. For example, take the earliest qualifying intersection
+along the segment. These choices are measurable: at regular values
+the finite transversal intersections persist in local charts, and
+components of a compact regular level persist on a neighborhood
+of its value. Fubini discards the exceptional parameters. If the
+chosen component has length $P<r$, it is a contractible simple
+closed curve. A nonzero net crossing forces one endpoint to lie
+in its enclosed disk, of area at most $C P^2$ by planar
+isoperimetry (use the small lift). For this component its charge
+at radius $r$ is at most $C B P^2/r$ by the marginal bounds.
+Sum over dyadic $r>P$, then integrate over levels and time.
+Component coarea bounds the total short-curve contribution by
+$C_B A$. This works for arbitrary subfamilies, with no regularity
+assumption on the pair measure.
+
+For $P\ge r$, distribute the charge uniformly on the arc of
+length $2\theta r$ centered at the chosen crossing on its curve.
+For a regular point $z$ of that level define $w_{i,r}(t,z)$ by
+integrating the density $2w/(\theta r^2)$ of this charge against
+the pair measure, only for those choices whose arc contains $z$.
+Take it zero on critical points. Coarea in the reverse direction
+now gives
+\[
+ N=N_{\rm short}+\sum_{i=1}^2\int_0^1\int_{\T}
+       |\nabla b_i(t,z)|\sum_r w_{i,r}(t,z)\, dz\, dt,
+ \qquad 0\le N_{\rm short}\le C_B A .                         \tag{1}
+\]
+In particular every weight here uses an actual outward velocity
+difference. The component of the contour and the point $z$
+are common to all radii in the inner sum for a given $i$.
+The mass in (1) may sample an interval at more than one level
+or time; its integrated contribution per success is exactly one.
+
+\paragraph{Number, separation and spatial extent of the radii.}
+Let $f_{t,r}$ be the first marginal density of the contributing
+record pairs before the component and level choices. Then
+$\sum_r f_{t,r}\le B$. Every paid point $z$ lies within distance
+$(3/4+\theta)r\le r$ of the first endpoint. Thus
+\[
+  0\le w_{i,r}(t,z)\le \frac{4}{\theta r^2}
+                      \int_{B(z,r)}f_{t,r}(x)\dd x\le C_B/\theta .
+\]
+Put $V_t(z)=\sum_r r^{-2}\int_{B(z,r)} f_{t,r}$. Its mean and
+BMO norm are at most $C_B$. In a testing disk of radius $D$,
+the sum for $r\le D$ has average at most $C_B$ by Fubini on the
+doubled disk and the bound on $\sum f_{t,r}$. The $r>D$ terms
+oscillate by at most $C B D/r$ apiece using the area of the
+symmetric difference of two translated disks. The geometric sum
+is bounded. The global John--Nirenberg inequality gives
+$|\{V_t>H\}|\le C_B e^{-c_B H}$.
+
+Fix $(i,t,z)$. Sort its nonnegative weights from coarse to fine.
+The total weight of indices for which the strictly coarser prefix is
+at most $T$ is at most $T+C_B/\theta$. Omitting the $L$ immediately
+coarser dyadic positions increases this bound to
+$T+(L+1)C_B/\theta$ (missing radii have weight zero). The analogous
+bound holds for the finer suffix. Apply both bounds in (1).
+Since $\sum_i\iint |\nabla b_i|\le\sqrt{2}A$, the total discarded
+charge is at most
+\[
+ C_B A+2\sqrt2 A\,[T+(L+1)C_B/\theta].
+\]
+Take $T=cK$, $L=\lfloor c_B\theta K\rfloor$ with sufficiently
+small constants. For $\theta K$ large this discards at most
+$N/2$. On a retained index both distant sums exceed $T$,
+so each contains at least $c_B\theta K$ distinct positive radii.
+For the directional assertion, disintegrate each weight into eight
+fixed sectors of the direction $e$, with the coordinate axes among
+the sector boundaries. Apply the identical prefix and suffix tests
+separately to each sector. The discarded upper bound increases by
+at most eight before choosing the small constants. Since
+$e_i(b_i(y)-b_i(x))>0$, the sign of the component difference then
+agrees across the retained sector; ties on its edges are assigned
+consistently.
+Also $V_t(z)\ge\theta T/4$, proving the area claim.
+For instance $\theta=K^{-1/2}$ confines the curve marks to
+a vanishing fraction of their radius while preserving
+$\gtrsim_B\sqrt K$ witnesses on each side.
+More generally use $H$ equal angular sectors, with $H$ divisible
+by four. Set $T=cK/H$ and $L=\lfloor c_B\theta K/H\rfloor$.
+This gives $c_B\theta K/H$ distant radii on either side and an
+area bound $C_B e^{-c_B\theta K/H}$ when $\theta K/H$ is large.
+One may thus have both relative arc error and angular error
+$O(K^{-1/4})$ while retaining $\gtrsim_B\sqrt K$ witnesses in
+each direction. The scale gap is still exponential in $\sqrt K$.
+
+\paragraph{Application to the original flow.}
+In the reversed every-disk mixer use close terminal pairs whose
+initial points are macroscopically separated; their mass is bounded
+below in terms of the fixed mixing and compression fractions.
+For completeness, take the blue material initially at height
+between $1/8$ and $3/8$. Its terminal area is at least $\lambda/4$.
+Each such terminal blue point $x$ has red area
+at least $\kappa\pi\varepsilon^2$ in $B(x,\varepsilon)$.
+Use pair density
+\[
+ {\bf1}_{\rm deep\ blue}(x){\bf1}_{\rm red}(y)
+ {\bf1}_{d(x,y)<\varepsilon}/(\pi\varepsilon^2).
+\]
+Both marginals are bounded by area at the terminal time;
+compression bounds them uniformly at every reversed time. These
+pairs succeed at all dyadic radii between $2\varepsilon$ and $1/64$.
+Thus $N\ge c_{\kappa,\lambda}\log(1/\varepsilon)$ for small
+$\varepsilon$. One may require both colors to come from separated
+interior strips of the initial coloring. The pair mass just constructed
+is at least $m_1=\kappa\lambda/4$. Remove red endpoints whose original
+positions lie within $a$ of either color interface. Their terminal area
+is at most $4a/\lambda$, so taking $a=\lambda m_1/16$ retains at least
+$3m_1/4$. Denote these two transported core sets by $C_1(t),C_2(t)$
+in reversed time. Both endpoints are within $r$ of every charged $z$
+at radius $r$, hence in this application the exact weights also obey
+\[
+ w_{i,r}(t,z)\le\frac{4B}{\theta r^2}
+     \min_{j=1,2}|C_j(t)\cap B(z,r)| .
+\]
+Thus on either side of the scale gap in the statement, the sum of the
+smaller core-area fractions exceeds $c_B\theta K$. In particular the
+material interface lies within $2^{-c_B\theta K}r$ of a retained
+point at scale $r$, by a positive finer weight and the connectedness
+of that smaller disk.
+
+A sequence violating the proposed lower bound would
+have $K\to\infty$ and hence all the simultaneous witnesses above.
+The outstanding issue is to bound the total duration and gradient
+payment of such configurations over a whole flow. With pairs prepared
+at several initial gaps, instantaneous alignment is possible for
+smooth shear, as in the
+\href{signed-advection-of-record-pairs-in-a-single-shear.pdf}{signed-advection
+test}.
+\end{document}
