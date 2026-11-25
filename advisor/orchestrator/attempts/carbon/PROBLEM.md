@@ -19,3 +19,5 @@ Develop ideas and proofs independently. Record your own precise claims, complete
 Use independent reasoning and existing local working files. The project owner has stopped all web searching, browsing, and external literature lookup for every research worker and assistant.
 
 The project owner prioritizes settling the entire original conjecture. Use your own mathematics to attempt a complete proof under exactly the displayed hypotheses or to construct a sequence meeting them that violates the logarithmic lower bound. Work on the missing argument itself. Record new deductions or constructions and any gap that survives checking. For a proposed counterexample, verify the prescribed half-band, the same fixed compression and mixing fractions, every final disk, and the full cost along the same sequence. Continue locally.
+
+The current first priority is a complete standalone candidate proof of the displayed conjecture. Write the end-to-end argument in candidate-proof.md with the justification for each indispensable step. Identify any unproved step explicitly and continue working on it. Preserve failed attempts and corrections in research.md.
