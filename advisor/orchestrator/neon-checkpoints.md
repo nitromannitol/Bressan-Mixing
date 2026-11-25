@@ -146,3 +146,10 @@ Latest reviewed research update — 83aa3a0 Check signed transport for first ent
 - Carbon High. Tmux session present, local notes available (SHA-256 e0585d8015d7). Latest submitted section, in the worker’s words, “93. Explicit Inductive Zero-Lipschitz-Loss Full-Straddling Contiguous-Run Reduction $(\bigstar_{\mathrm{LONG\text{-}RUN}})$, Zero-Checkpoint Low-Strain Localization, and Top-Down Domino Clock Extinction”.
 
 Latest reviewed research update — b05ea9e Test consecutive straddling windows at zero strain in Carbon’s revised proof. [Orchestrator’s research log](progress.md)
+
+## 25 November 2026, 11:37 EST
+
+- Neon XHigh. Tmux session present, local notes available (SHA-256 1cf7daa7e63a). Latest submitted section, in the worker’s words, “65. Theorem AV.1 (Exact Subadditive $\dot{H}^{0, \log}$ Semidefinite Operator Functional $\mathcal{S}_\varepsilon(W)$, $L^1/BV$ Peetre $K$-Functional $\mathcal{J}_\varepsilon^{\mathrm{BV}}$, Autonomous Orbit-Revolution $L^1$ Bound) & Obstruction 60”.
+- Carbon High. Tmux session present, local notes available (SHA-256 e0585d8015d7). Latest submitted section, in the worker’s words, “93. Explicit Inductive Zero-Lipschitz-Loss Full-Straddling Contiguous-Run Reduction $(\bigstar_{\mathrm{LONG\text{-}RUN}})$, Zero-Checkpoint Low-Strain Localization, and Top-Down Domino Clock Extinction”.
+
+Latest reviewed research update — 311f357 Audit the full straddling clock and its all-time supply of coarse pairs. [Orchestrator’s research log](progress.md)
