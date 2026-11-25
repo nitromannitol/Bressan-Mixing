@@ -1,0 +1,121 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=.93in,vmargin=.83in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Fixed-cost exceptional area for every-disk mixers}}
+\newcommand{\T}{\mathbb T^2}
+\newcommand{\dd}{\,d}
+\begin{document}
+\begin{center}
+{\Large\bfseries Fixed-cost exceptional area for every-disk mixers}\\[3pt]
+24 November 2026
+\end{center}
+
+Neon's Checkpoint 28 tests whether a fixed-cost flow admits a
+Lipschitz restriction outside a small exceptional set. Spatial
+localization transfers the exceptional area directly to a lower
+bound for the original mixing cost. For an exactly incompressible
+input it is possible to retain exactly incompressible test flows.
+
+Fix any disk $D$ of radius $1/16$ on the unit torus. For a map $Z$
+let $p(Z,L)$ be the infimum of $|\T\setminus G|$ over measurable
+sets $G$ where $Z$ is globally $L$-Lipschitz (torus distances).
+Let $p_{a,\beta}(L)$ be the supremum of $p(Z_1,L)$ over smooth
+flows supported in $D$ with action at most $a>0$ and determinants
+in $[\beta,1/\beta]$ at every time. For an original every-disk
+mixer with parameters $\lambda,\kappa,\epsilon$ and action $M>0$,
+\[
+ p_{a,\beta}(1/(32\epsilon))
+          \ \ge\ c_{\lambda,\kappa}\min\{1,a/M\},
+ \quad
+ \beta=\begin{cases}1&\lambda=1,\\ \lambda^2/2&0<\lambda<1.
+ \end{cases}                                                    \tag{1}
+\]
+The same statement holds if any fixed positive bound is imposed on
+the maximum displacement of each test flow throughout its evolution.
+
+\paragraph{One displacement in a full mixer.}
+For the reversed map $F_1=X_1^{-1}$, the image under $X_1$ of
+the deep band $1/8<x_2<3/8$ has area at least $\lambda/4$.
+In every radius-$\epsilon$ disk centered there, at least fraction
+$\kappa$ comes from the other original color. Hence some vector
+$|h|\le\epsilon$ has $d(F_1(x+h),F_1(x))\ge1/8$ on area at
+least $\lambda\kappa/4$. Splitting the displacement into its two
+coordinate steps, translating starts of the second step, and using
+the triangle inequality produces a single coordinate shift
+$s e$, $0<s\le\epsilon$, with output gap at least $1/16$ on
+area at least $\lambda\kappa/8$. A good set with Lipschitz
+constant $1/(32\epsilon)$ must miss an endpoint of every such pair.
+
+\paragraph{An exactly area-preserving spatial localization.}
+When $\lambda=1$, change to a translating frame to subtract the
+spatial mean of the reversed velocity. This changes neither pair
+distances nor action. Write this mean-zero periodic velocity as
+$v=\nabla^\perp\psi$. Choose a square $Q\Subset D$ of side $w$
+with $w^2\asymp\min(1,a/M)$ and $w^2 M\le a/4$. Constants
+here depend only on $D$. A smooth cutoff $0\le\chi\le1$ equals
+one on $Q$ and has support in $Q$ together with a narrow exterior
+collar. For a corner $p$ of $Q$ and $\ell=w/2^k$, use the
+velocity
+\[
+        v_\ell(t,x)=\nabla_x^\perp
+          [\ell^2\chi(x)\psi(t,(x-p)/\ell)] .
+\]
+It is supported in $D$ and divergence free. Inside $Q$ its action
+is exactly $w^2 M$ by periodic integration. In the collar, the
+leading term of $Dv_\ell$ has norm at most $\|D v\|_\infty$.
+Choose the collar area so its time integral there is below $a/4$.
+The remaining terms are bounded by constants times
+$\ell\|D\chi\|_\infty\|v\|_\infty+
+\ell^2\|D^2\chi\|_\infty\|\psi\|_\infty$.
+With this collar fixed, take $k$ large; the total action is below
+$a$. Also $\|v_\ell\|_\infty\to0$. For starts in the central
+half-side square, both endpoints of the shift $\ell s e$
+follow exact copies of the original flow throughout: their
+displacement in the lift is at most $\ell\int\|v_t\|_\infty\dd t$
+until exiting $Q$, so an exit is impossible for large $k$.
+This central square consists of whole periods. A set of starts
+of area at least $w^2\lambda\kappa/32$ therefore has output
+gap at least $\ell/16$. For large $k$ all lifted output gaps of
+these pairs are smaller than the injectivity radius. Each such
+start or its translate must lie outside any good set, and area
+is translation invariant. This proves (1) for $\lambda=1$.
+
+For $\lambda<1$ the reversed one-time determinants lie in
+$[\lambda^2,\lambda^{-2}]$. Apply the smooth local change of
+clock in the \href{localizing-a-single-translation-at-unit-action.pdf}
+{single-translation localization} with the same choice of $w$.
+Its collar determinant factor lies in $[1/2,3/2]$. The collar
+action can be made less than $a/2$ by choosing first its width
+and then the repeat period. Its displacement is arbitrarily
+small, and the central square gives the same marked pairs.
+This proves (1) with the displayed compression bound.
+
+\paragraph{Quantitative consequence and size of the target.}
+If $p_{a,\beta}(L)\le\omega(L)\to0$ at a single fixed budget
+$a$, then for sufficiently small $\epsilon$,
+\[
+                  M\ge c_{\lambda,\kappa}\,
+                         a/\omega(1/(32\epsilon)).
+\]
+In particular a bound $C(\log L)^{-\alpha}$ gives the exponent
+$\alpha$ directly, and $\alpha=1$ gives the full logarithmic
+lower bound for the corresponding compression class. If the
+hypothesis is phrased with Neon's local pair quantile, use its
+Lipschitz restriction at threshold $L/20$. No time partition or
+rounding of the number of slices is needed here.
+
+Conversely, even for $\beta=1$, at every sufficiently large $L$
+one has the unconditional lower bound
+\[
+                   p_{a,1}(L)\ge c\min\{1,a/\log L\}.
+\]
+Indeed the \href{a-uniform-escape-rate-in-an-every-disk-mixer.pdf}
+{smooth every-disk examples} have fixed $\kappa=1/16$,
+$\epsilon_n=D_0a_0 2^{-n}$ and $M_n\le C\log(1/\epsilon_n)$.
+Take the first $n$ with $1/(32\epsilon_n)\ge L$ and use (1)
+and monotonicity. The same lower example applies to all larger
+permitted compression classes. A matching upper bound at fixed
+budget for all smooth flows remains open.
+\end{document}
