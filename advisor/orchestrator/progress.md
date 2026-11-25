@@ -67,3 +67,7 @@ The post-shutdown process check at 16:17 EST confirmed that the last Mac Astra s
 ## 25 November 2026 at 19:56 UTC
 
 The revised six-page manuscript has a related-work subsection and four primary sources with a [hypothesis-by-hypothesis comparison](../../references/formulations.md). The exposition was revised using two papers by William Cooperman and Ahmed Bou-Rabee’s stationary harmonic functions manuscript from the laptop. The Lean package now builds the precise target and the first [checked dependency modules](../../lean/README.md). The complete existence theorem remains open in Lean. A separate local Astra Max session began independent attempts to simplify the full counterexample from manuscript commit `1e0b7f3`.
+
+## 25 November 2026 at 20:00 UTC
+
+Lean checks the [complete schedule endpoint identity](../../lean/Bressan/ScheduleEndpoint.lean), the [measure-preserving balancing shift](../../lean/Bressan/RepairCyclic.lean), the composition error estimate, and the [passage from the finite-scale construction to the asymptotic counterexample](../../lean/Bressan/Conclusion.lean). The finite-scale smooth-flow existence statement remains open in Lean. Astra’s [independent attempts](https://github.com/nitromannitol/Bressan-Mixing/blob/research/astra-simplification/advisor/astra-simplification/attempts.md) are on their own research branch.
