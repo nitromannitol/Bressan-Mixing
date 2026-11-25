@@ -97,3 +97,10 @@ Latest reviewed research update — b3c9b96 Verify the entropy-rate bound and te
 - Carbon High. Tmux session present, local notes available (SHA-256 728bf311a175). Latest submitted section, in the worker’s words, “87. Chord-Fat Adjacent-Bystander Ribbon Audit $b_\varepsilon^{\mathrm{bys}}$ & 5-Line Bellman-Free Pointwise Coarse-Stack Lock $(\bigstar_{\mathrm{POINTWISE\text{-}LOCK}})$ Upgrading `Theorem 4.5` and `Lemma 5.1`”.
 
 Latest reviewed research update — b3c9b96 Verify the entropy-rate bound and test it throughout a logarithmic-cost mixer. [Orchestrator’s research log](progress.md)
+
+## 25 November 2026, 10:35 EST
+
+- Neon XHigh. Tmux session present, local notes available (SHA-256 ec95fb9dc7a2). Latest submitted section, in the worker’s words, “63. Theorem AU.1 (6-Line Exponential-Kernel Single-Scale Entropy Production Bound) & Obstruction 58 (Referee's Smooth Incompressible Adjacent-Bit-Swap Mixer)”.
+- Carbon High. Tmux session present, local notes available (SHA-256 728bf311a175). Latest submitted section, in the worker’s words, “87. Chord-Fat Adjacent-Bystander Ribbon Audit $b_\varepsilon^{\mathrm{bys}}$ & 5-Line Bellman-Free Pointwise Coarse-Stack Lock $(\bigstar_{\mathrm{POINTWISE\text{-}LOCK}})$ Upgrading `Theorem 4.5` and `Lemma 5.1`”.
+
+Latest reviewed research update — cde0dc5 Test time accumulation of original-color entropy on an every-disk mixer. [Orchestrator’s research log](progress.md)
