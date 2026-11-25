@@ -1,0 +1,83 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{microtype}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[citecolor=PineGreen,colorlinks=true,linkcolor=RoyalBlue,urlcolor=BrickRed]{hyperref}
+\hypersetup{pdftitle={A counterexample to Bressan's mixing conjecture},pdfauthor={Ahmed Bou-Rabee and William Cooperman}}
+
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\cA}{\mathcal{A}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem*{conjecture}{Conjecture}
+\numberwithin{equation}{section}
+
+\title{A counterexample to Bressan's mixing conjecture}
+\author{Ahmed Bou-Rabee}
+\author{William Cooperman}
+
+\begin{document}
+
+\begin{abstract}
+We give a counterexample to Bressan's mixing conjecture on the flat torus $\T^2$. For each $J$ we construct a smooth area-preserving flow that mixes the half-band $\{0<y<1/2\}$ at a scale $\epsilon_J$, where $\epsilon_J\to0$. The cost of its velocity field $b$ is $\int_0^1\int_{\T^2}|Db|=o(\log(1/\epsilon_J))$. The key step exchanges two vertical strips and later exchanges them back. This lets one sequence of shears separate pairs of particles at several scales. A final rearrangement of the two colors inside dyadic squares of vanishing total area gives the mixing condition in every disk.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{s.intro}
+
+Let $\T^2=\R^2/\Z^2$ be the flat unit torus. We write $|\cdot|$ for Lebesgue measure on $\T^2$ and $(x,y)$ for its points. Let $b\colon[0,1]\times\T^2\to\R^2$ be a smooth velocity field. Its \textbf{flow} is the family of maps $X_t\colon\T^2\to\T^2$, $t\in[0,1]$, given by
+\[
+\partial_tX_t(p)=b(t,X_t(p)),\qquad X_0(p)=p\,.
+\]
+Let $D$ denote the derivative in the spatial variables. The \textbf{cost} of $b$ is the space-time $L^1$ norm of its spatial gradient:
+\[
+\cA(b)\coloneqq\int_0^1\int_{\T^2}|Db(t,p)|\,dp\,dt\,.
+\]
+The flow is \textbf{area-preserving} if $\det DX_t=1$ on $\T^2$ for every $t\in[0,1]$.
+
+The set to be mixed is the half-band
+\[
+E_0\coloneqq\{(x,y)\in\T^2:0<y<1/2\}\,.
+\]
+We think of $E_0$ and its complement as two colors. Let $\kappa\in(0,1/2)$ and $\epsilon>0$. A measurable set $A\subset\T^2$ is \textbf{$\kappa$-mixed at scale $\epsilon$} if every disk $B\subset\T^2$ of radius $\epsilon$ satisfies
+\[
+|A\cap B|\geq\kappa|B|\qquad\text{and}\qquad|B\setminus A|\geq\kappa|B|\,.
+\]
+
+In his work on the cost of rearrangements, Bressan proposed the following lower bound.
+
+\begin{conjecture}[{Bressan \cite[Conjecture~1]{bressan}}]
+Let $\kappa\in(0,1/2)$ and $\lambda\in(0,1]$. There are $c>0$ and $\epsilon_0>0$, depending only on $\kappa$ and $\lambda$, with the following property. Let $b$ be a smooth velocity field on $[0,1]\times\T^2$ whose flow satisfies $\lambda\leq\det DX_t\leq\lambda^{-1}$ on $\T^2$ for every $t\in[0,1]$. If $X_1(E_0)$ is $\kappa$-mixed at scale $\epsilon\in(0,\epsilon_0)$, then
+\[
+\cA(b)\geq c\log(1/\epsilon)\,.
+\]
+\end{conjecture}
+
+The logarithm is natural. A flow that halves the length scale of a configuration at a fixed cost reaches scale $2^{-k}$ after $k$ steps, at a cost of order $k$. The conjecture asserts that, up to a constant factor, no flow mixes $E_0$ more cheaply. We show that the conjecture is false.
+
+\begin{theorem}\label{thm:main}
+There are smooth velocity fields $b^{(J)}$ on $[0,1]\times\T^2$ with area-preserving flows $X^{(J)}_t$, and radii $\epsilon_J\to0$, such that $X^{(J)}_1(E_0)$ is $1/(64\pi)$-mixed at scale $\epsilon_J$ for every $J$, and
+\[
+\lim_{J\to\infty}\frac{\cA(b^{(J)})}{\log(1/\epsilon_J)}=0\,.
+\]
+\end{theorem}
+
+Area-preserving flows satisfy the hypothesis of the conjecture for every $\lambda\in(0,1]$. A set that is $\kappa$-mixed at scale $\epsilon$ is also $\kappa'$-mixed at scale $\epsilon$ for every $\kappa'<\kappa$. Theorem~\ref{thm:main} therefore disproves the conjecture for every $\kappa\leq1/(64\pi)$ and every $\lambda\in(0,1]$.
+
+We describe the construction backward in time, starting from the final configuration and ending at the half-band. Consider pairs of particles a small horizontal distance apart. A shear $(x,y)\mapsto(x,y+f(x))$ moves the two particles of a pair by different vertical amounts. A quarter-turn of a square containing both particles turns this vertical separation into a horizontal one. To use the same shears again at a larger scale, we exchange two vertical strips. This moves half of a column across the line where the next shears begin. Later we exchange the strips back. While the strips are exchanged, the particles in the moved half acquire a vertical translation relative to those left behind. We place the strips and order the exchanges so that the operations on smaller squares go on during this time. In this way one sequence of shears separates pairs of particles at several scales.
+
+At the last scale, most pairs differ in height by nearly $1/2$. The boundary of $E_0$ consists of the two circles $\{y=0\}$ and $\{y=1/2\}$. Unless a pair lies near this boundary, one of its particles is in $E_0$ and the other is not. Running the construction forward, we find that $X_1(E_0)$ contains exactly one particle of each such pair. Hence most small squares contain a definite fraction of both colors. To obtain the mixing condition in every disk of radius $\epsilon_J$, we cover the remaining squares by dyadic squares and redistribute the two colors inside each of them. The total area of these dyadic squares tends to zero as $J\to\infty$, so the extra cost is negligible compared with $\log(1/\epsilon_J)$.
+
+Section~2 defines the maps of the construction and proves a lemma about their composition. Section~3 shows that the composition mixes the half-band. Section~4 realizes it by smooth flows and proves Theorem~\ref{thm:main}.
+
+\subsection*{Use of artificial intelligence}
+AI agents carried out the mathematical work in this paper and drafted it without human involvement. Gemini~4 Neon and Gemini~4 Carbon worked on the problem independently. A Codex agent coordinated their work. It developed the construction that Carbon proposed, tested the maps on finite grids, and sent gaps back to the agents. Separate AI agents checked the resulting proof. Claude Opus~5.5 wrote the first draft of this exposition.

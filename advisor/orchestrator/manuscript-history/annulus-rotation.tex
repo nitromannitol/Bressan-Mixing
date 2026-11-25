@@ -1,0 +1,131 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\T}{\mathbb T}
+\newtheorem{theorem}{Theorem}
+\title{Separating two initially close sets in the plane}
+\author{Ahmed Bou-Rabee}
+\author{William Cooperman}
+\date{November 25, 2026}
+\begin{document}
+\begin{abstract}
+Two sets of unit area can be matched by a rotation moving each point a
+distance at most $\varepsilon$, and then separated by a smooth incompressible
+flow until every point of one is at distance at least one from every point
+of the other. The integral of the spatial variation of the velocity is
+$O(L/\log L)$, where $L=\log(1/\varepsilon)$. This contradicts the second
+conjecture of Bressan on the cost of rearrangements.
+\end{abstract}
+\maketitle
+\section{Separation in the plane}
+Bressan~\cite[Conjecture 2]{bressan} asked whether separating two
+$\varepsilon$-close sets of unit measure by distance one costs at least
+$c|\log\varepsilon|$. Initial closeness means that some
+measure-preserving map between the sets displaces every point by at most
+$\varepsilon$. At the terminal time the distance bound must hold for
+every pair of points in the two images. We use the parallel bands
+constructed in~\cite{bands}.
+
+\begin{theorem}
+For every sufficiently small $\varepsilon>0$ there are bounded open sets
+$X,Y\subset\mathbb R^2$ of area one and a rotation $R$ with $Y=RX$ and
+$|Rz-z|\le\varepsilon$ on $X$. There is a smooth divergence-free velocity
+$f$ supported in a fixed annulus, whose time-one map $P$ satisfies
+\[
+  |Pz-Pw|\ge1\quad(z\in X,\ w\in Y),\qquad
+  \int_0^1\int_{\mathbb R^2}|D_z f|\,dz\,dt
+     \le C\frac{L}{\log L},\qquad L=\log(1/\varepsilon).
+\]
+\end{theorem}
+
+\begin{proof}
+Write $Q=(0,1)\times\T$ with $\T=\mathbb R/\mathbb Z$. For integers
+$B=J=n\ge8$ divisible by four put $h=n^{-n}$. Let $E$ be the union of
+the open lower halves of the horizontal strips of height $h$ in $Q$, and
+let $A$ be the open lower half of $Q$. For any $\eta>0$ the parallel-band
+construction gives a smooth area-preserving map $F$ with
+\[
+ |E\mathbin\triangle F^{-1}(A)|<\eta,\qquad
+ \int_0^1\int_Q|Dc|\le Cn,
+\]
+where $c$ is the velocity taking fine bands to coarse ones.
+Here we use the construction on the cylinder.
+Each square turn and each rectangle turn is compactly supported in its
+open tile. For a shear of displacement $s$ on a vertical strip, use a
+smooth interval cutoff supported inside the strip, equal to one off thin
+edge collars and of total variation two. Its agreement and cost estimates
+are the same as in~\cite{bands}. There are finitely many operations, so
+$c$ vanishes in a common neighborhood of the two boundary circles of $Q$.
+Opening the vertical seam in this way preserves the estimates above.
+
+Put $T(x,y)=(x,y+h/2)$ and $a=1/32$. Write
+$U_0=(a,1/2-a)$ and $U_1=(1/2+a,1-a)$ for arcs of $\T$,
+and let
+\[
+ S=E\cap F^{-1}((0,1)\times U_0)
+       \cap T^{-1}F^{-1}((0,1)\times U_1).
+\]
+This open set has area at least $1/2-\eta-4a$. Indeed, $T$ exchanges
+the two fine colors off their boundaries. Discarding the points of $E$
+which $F$ sends to the wrong half, together with the points whose
+partners $F T$ sends to the wrong half, costs at most
+$|E\mathbin\triangle F^{-1}(A)|$. Removing the angular collars costs at
+most $4a$, since both $F$ and $T$ preserve area. Set $\eta=1/32$.
+The area of $S\cap\{x<s\}$ varies continuously from zero to $|S|$ as
+$s$ runs from zero to one. Choose $s$ so this open subset $S'$ has
+area $1/64$.
+
+Use the area-preserving parametrization
+\[
+ \Phi(x,y)=\sqrt{1+x/\pi}\,(\cos 2\pi y,\sin 2\pi y)
+\]
+of a round annulus. The derivatives through order two of $\Phi$ and the
+first derivative of its local inverse are uniformly bounded. Push $c$
+forward by $\Phi$ and extend by zero across the boundary collars. The
+resulting field $v$ is smooth and divergence-free. The chain rule and
+the radial boundary condition give, at each time,
+\[
+  \int_{\mathbb R^2}|Dv|\le C\int_Q(|Dc|+|c|)
+       \le C'\int_Q|Dc|.
+\]
+The last inequality follows by integrating $\partial_x c$ from $x=0$.
+Dilate the annulus by eight and use $f(t,z)=8v(t,z/8)$.
+This multiplies the action by $64$.
+
+Take $X=8\Phi(S')$ and $Y=8\Phi(TS')$. Both have area one.
+The map from $X$ to $Y$ is rotation by $\pi h$; its displacement is
+at most $16\pi h$ since $|\Phi|<2$. After the flow, the angles of
+the undilated points belong to $2\pi U_0$ and $2\pi U_1$. Their
+circular angular distance is at least $4\pi a$ and both radii are
+at least one. The Euclidean distance after dilation is therefore at
+least $16\sin(2\pi a)>1$, for every pair of points.
+
+Choose the least multiple of four $n\ge8$ with $16\pi n^{-n}\le
+\varepsilon$. Then for $n>8$,
+$(n-4)\log(n-4)<L+\log(16\pi)\le n\log n$.
+It follows that $n=O(L/\log L)$, as required.
+\end{proof}
+
+\subsection*{Related work}
+The disk-mixing problem on the torus is Conjecture~1 of~\cite{bressan}.
+The parallel-band construction of~\cite{bands} answers that question
+for the prescribed initial half-band. To obtain separation in the plane
+we keep only the matched pairs whose images land in the interiors of
+opposite coarse bands. This gives the pointwise condition of Conjecture~2
+even if the discarded material meets both terminal sets.
+
+\subsection*{Use of artificial intelligence}
+AI agents carried out the mathematical work and drafted this note without
+human involvement. A GPT-6.2 Astra agent at maximum reasoning effort
+proposed the annular construction. Codex coordinated the independent
+mathematical checks and prepared the text.
+
+\begin{thebibliography}{2}
+\bibitem{bressan} A. Bressan, \emph{A lemma and a conjecture on the cost
+of rearrangements}, Rend. Sem. Mat. Univ. Padova \textbf{110} (2003), 97--102.
+\bibitem{bands} A. Bou-Rabee and W. Cooperman, \emph{Mixing a half-band
+into parallel bands by a sweep of shears}, accompanying manuscript.
+\end{thebibliography}
+\end{document}

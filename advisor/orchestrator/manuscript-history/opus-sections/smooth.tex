@@ -1,0 +1,136 @@
+\section{Smooth realization and proof of the theorem}\label{cost}
+
+The construction composes finitely many area-preserving maps of three kinds: half-turns of rectangles, quarter-turns of squares and shears. We call these maps ideal. Below we show that exchanges of strips and cyclic shifts of rectangles are compositions of half-turns. In this section, we realize each ideal map by the flow of a smooth divergence-free velocity field. The realization agrees with the ideal map outside a set whose area can be made arbitrarily small, and its cost does not depend on this area. We then add up the costs and prove Theorem~\ref{thm:main}. Throughout, $C$ denotes an absolute constant that may change from line to line, and $|M|$ is the Frobenius norm of a matrix $M$. The action of a velocity field $b$ on a time interval $I$ is $\int_I\|Db(t)\|_{L^1}\,dt$.
+
+\begin{lemma}\label{l.rotation}
+Let $Q$ be an open rectangle with side lengths $w_1$ and $w_2$, and let $\eta>0$. There is a smooth divergence-free velocity field, compactly supported in $Q$, with the following two properties. Its flow at time one agrees with the half-turn of $Q$ about its center outside a set of area less than $\eta$. Its action on $[0,1]$ is at most $C\max(w_1,w_2)^2$. If $Q$ is a square, the same holds for the quarter-turns of $Q$ in either direction.
+\end{lemma}
+
+\begin{proof}
+We first treat the square $(-1,1)^2$. For a positive integer $p$, let
+\[
+ H_p(x,y)=\tfrac12\bigl(x^{2p}+y^{2p}\bigr)^{1/p}
+ \qquad\text{and}\qquad
+ K_p=\{H_p<\tfrac12\}=\{x^{2p}+y^{2p}<1\}.
+\]
+The function $H_p$ is half the square of the $\ell^{2p}$ norm. So it is convex, smooth off the origin and homogeneous of degree two. The sets $K_p$ increase to $(-1,1)^2$ as $p\to\infty$. Each partial derivative of $H_p$ is at most $(x^{2p}+y^{2p})^{1/(2p)}$ in absolute value, so $|\nabla H_p|\le\sqrt2$ on $K_p$.
+
+By homogeneity, $\{H_p<E\}=\sqrt{2E}\,K_p$, which has area $2E|K_p|$. Let $E>0$. Euler's identity $z\cdot\nabla H_p(z)=2H_p(z)$ shows that $\nabla H_p$ does not vanish on the level curve $\{H_p=E\}$. This curve bounds a convex set. The Hamiltonian field $X_p=(-\partial_yH_p,\partial_xH_p)$ moves counterclockwise around it with speed $|\nabla H_p|$. By the coarea formula, every level curve has the same period
+\[
+ \int_{\{H_p=E\}}\frac{d\mathcal H^1}{|\nabla H_p|}=\frac{d}{dE}\bigl|\{H_p<E\}\bigr|=2|K_p|.
+\]
+The quarter-turn $\Theta(x,y)=(-y,x)$ preserves $H_p$, so it commutes with the flow of $X_p$. Let $z$ lie on a level curve. Then the four arcs from $\Theta^kz$ to $\Theta^{k+1}z$, for $k=0,1,2,3$, take the same time. So at time $|K_p|/2$ the flow equals $\Theta$, and at time $|K_p|$ it equals the half-turn $\Theta^2=-I$.
+
+Fix $0<E_0<E_1<\frac12$, and choose a smooth function $G$ on $[0,\infty)$ with the following properties. We require $0\le G'\le1$, with $G'=1$ on $[E_0,E_1]$ and $G'=0$ on $[0,E_0/2]$ and on $[\frac{2E_1+1}{4},\infty)$. On each of the two remaining intervals, $G'$ is monotone, so that $\int|G''|=2$. Let $b=G'(H_p)X_p$ be the Hamiltonian field of $G(H_p)$. This field is smooth and divergence-free, and it vanishes outside a compact subset of $K_p\setminus\{0\}$. The factor $G'(H_p)$ is constant on each level curve. So, on each level curve where $G'=1$, the field $b$ moves points exactly as $X_p$ does. Hence the flow of $b$ at time $|K_p|/2$ agrees with $\Theta$ on $\{E_0\le H_p\le E_1\}$, and the flow at time $|K_p|$ agrees with the half-turn there. The complement of this set in $(-1,1)^2$ has area
+\[
+ 4-|K_p|+\bigl(2E_0+1-2E_1\bigr)|K_p|.
+\]
+This area is less than $\eta$ if $p$ is large, $E_0$ is small and $E_1$ is close to $\frac12$.
+
+Next, we bound $\|Db\|_{L^1}$ uniformly in $p$, $E_0$ and $E_1$. Since $X_p=\Theta\nabla H_p$, we have
+\[
+ Db=G'(H_p)\,\Theta D^2H_p+G''(H_p)\,X_p\otimes\nabla H_p ,
+\]
+and $|X_p\otimes\nabla H_p|=|\nabla H_p|^2$. Let $U=\{E_0/2<H_p<\frac12\}$, which contains the support of $G'(H_p)$. Off the origin, $D^2H_p$ is positive semidefinite by convexity, so $|D^2H_p|\le\mathrm{tr}\,D^2H_p=\Delta H_p$. The divergence theorem on $U$ gives
+\[
+ \int_U|D^2H_p|\le\int_U\Delta H_p
+ =\int_{\partial K_p}|\nabla H_p|\,d\mathcal H^1-\int_{\{H_p=E_0/2\}}|\nabla H_p|\,d\mathcal H^1
+ \le\sqrt2\,|\partial K_p|\le8\sqrt2 .
+\]
+The boundary term from the excised neighborhood of the center is nonpositive, and it vanishes as $E_0\to0$. The last inequality holds because a convex subset of $[-1,1]^2$ has perimeter at most $8$. For the same reason, every level curve of $H_p$ in $K_p$ has length at most $8$. So the coarea formula gives
+\[
+ \int|G''(H_p)|\,|\nabla H_p|^2
+ =\int_0^{1/2}|G''(E)|\int_{\{H_p=E\}}|\nabla H_p|\,d\mathcal H^1\,dE
+ \le8\sqrt2\int|G''|\le16\sqrt2 .
+\]
+Hence $\|Db\|_{L^1}\le24\sqrt2$. The fields $\frac12|K_p|\,b$ and $|K_p|\,b$, run for unit time, give the quarter-turn and the half-turn. Since $|K_p|\le4$, their actions are at most $C$. Replacing $b$ by $-b$ reverses the direction of rotation and keeps the action.
+
+Now let $Q$ have center $z_0$. Let $A(z)=z_0+Lz$ with $L=\mathrm{diag}(w_1/2,w_2/2)$, and set $\tilde b(z)=L\,b(A^{-1}z)$. The flow of $\tilde b$ is the flow of $b$ conjugated by $A$. The half-turn commutes with $L$, so the flow of $\tilde b$ is the half-turn of $Q$ outside a set of area $\det L$ times the area of the exceptional set for $b$. Since $D\tilde b(z)=L\,Db(A^{-1}z)\,L^{-1}$, the field $\tilde b$ is divergence-free, and
+\[
+ \int_Q|D\tilde b|\le\det L\,\|L\|\,\|L^{-1}\|\int|Db|=\tfrac14\max(w_1,w_2)^2\int|Db| .
+\]
+If $Q$ is a square, then $L$ is a multiple of the identity and commutes with $\Theta$. So the same argument gives the quarter-turns.
+\end{proof}
+
+Next, we compose half-turns to exchange pieces of a rectangle. The composition of the half-turns about two points $c$ and $c'$, the one about $c$ first, is the translation by $2(c'-c)$. Let $Q=[a_0,a_0+a]\times[c_0,c_0+c]$, and for $0\le s<t\le a$ write $Q[s,t]=[a_0+s,a_0+t]\times[c_0,c_0+c]$.
+
+\begin{lemma}\label{l.halfturns}
+\begin{enumerate}
+\item Let $0<\ell\le a/2$. Apply the half-turn of $Q$, and then the half-turns of $Q[0,\ell]$, $Q[\ell,a-\ell]$ and $Q[a-\ell,a]$. This composition translates $Q[0,\ell]$ onto $Q[a-\ell,a]$ and $Q[a-\ell,a]$ onto $Q[0,\ell]$. It fixes $Q[\ell,a-\ell]$ pointwise.
+\item Let $0<t<a$. Apply the half-turn of $Q$, and then the half-turns of $Q[0,t]$ and $Q[t,a]$. This composition translates $Q[0,a-t]$ by $t$ and $Q[a-t,a]$ by $t-a$ in the first coordinate. So it is the cyclic shift of $Q$ by $t$ in the first coordinate.
+\end{enumerate}
+In both cases, the composition preserves the second coordinate. The same statements hold with the two coordinates exchanged.
+\end{lemma}
+
+\begin{proof}
+The half-turn of $Q$ maps $Q[s,t]$ onto $Q[a-t,a-s]$.
+
+In~(i), it maps $Q[0,\ell]$ onto $Q[a-\ell,a]$, maps $Q[a-\ell,a]$ onto $Q[0,\ell]$, and maps $Q[\ell,a-\ell]$ onto itself. The second half-turn applied to $Q[\ell,a-\ell]$ has the same center as the first, so this piece is fixed. On $Q[0,\ell]$, the composition is the translation by twice the difference of the centers of $Q[a-\ell,a]$ and $Q$, which is $a-\ell$. By symmetry, $Q[a-\ell,a]$ is translated by $\ell-a$.
+
+In~(ii), the half-turn of $Q$ maps $Q[0,a-t]$ onto $Q[t,a]$ and $Q[a-t,a]$ onto $Q[0,t]$. The difference of the centers of $Q[t,a]$ and $Q$ is $t/2$, and the difference of the centers of $Q[0,t]$ and $Q$ is $(t-a)/2$. So the two translations are by $t$ and $t-a$.
+
+All the centers lie on the horizontal line through the center of $Q$, so every translation is horizontal.
+\end{proof}
+
+Next, we compare a composition of realized maps with the composition of the ideal maps. In the following lemma, all maps are area-preserving bijections of the domain, defined outside sets of area zero.
+
+\begin{lemma}\label{l.errors}
+Let $T_1,\dots,T_n$ and $\Phi_1,\dots,\Phi_n$ be area-preserving bijections. Suppose that $\Phi_i=T_i$ outside a set $E_i$ for each $i$. Let $T=T_n\circ\dots\circ T_1$ and $\Phi=\Phi_n\circ\dots\circ\Phi_1$. Then $\Phi=T$ outside a set $U$ with $|U|\le\sum_i|E_i|$. Moreover, $|\Phi(A)\triangle T(A)|\le2\sum_i|E_i|$ for every measurable set $A$.
+\end{lemma}
+
+\begin{proof}
+Let $U=\bigcup_i(T_{i-1}\circ\dots\circ T_1)^{-1}(E_i)$. Each preimage has area $|E_i|$, so $|U|\le\sum_i|E_i|$. Let $z\notin U$. By induction on $i$, suppose that $\Phi_{i-1}\circ\dots\circ\Phi_1(z)$ and $T_{i-1}\circ\dots\circ T_1(z)$ are the same point $z'$. Since $z\notin U$, the point $z'$ lies outside $E_i$, so $\Phi_i(z')=T_i(z')$. Hence $\Phi(z)=T(z)$.
+
+Now let $A$ be measurable. If $z\in A\setminus U$, then $\Phi(z)=T(z)$. Since $\Phi$ and $T$ are injective, we get $\Phi(A)\triangle T(A)\subset\Phi(A\cap U)\cup T(A\cap U)$. This set has area at most $2|U|$.
+\end{proof}
+
+We realize inverses of ideal maps in the obvious way. Let $b$ be a velocity field on $[0,1]$ whose time-one map $\Phi$ agrees with an ideal map $T$ outside a set $E$. Then the field $-b(1-t,\cdot)$ has time-one map $\Phi^{-1}$, and its action equals that of $b$. Moreover, $\Phi^{-1}=T^{-1}$ outside $\Phi(E)$, which has the same area as $E$. So we can reverse a finite sequence of realized operations by reversing their order and the signs of their velocities. This does not change the action or the total area of the exceptional sets.
+
+To concatenate operations, let $\theta\colon[0,1]\to[0,1]$ be a smooth increasing bijection such that every derivative of $\theta$ of order at least one vanishes at $0$ and at $1$. Let $b_1,\dots,b_n$ be smooth velocity fields on $[0,1]$. For $t\in[(k-1)/n,k/n]$, write $s=nt-k+1$ and set
+\[
+ b(t,\cdot)=n\,\theta'(s)\,b_k\bigl(\theta(s),\cdot\bigr).
+\]
+This field is smooth on $[0,1]\times$ the domain, because it vanishes to infinite order in time at each junction $t=k/n$. Over the $k$-th interval, its flow is the time-one map of $b_k$. The substitution $s'=\theta(s)$ shows that the action of $b$ is the sum of the actions of the fields $b_k$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $J$ be large, and let $B$ be the power of two chosen at the end of the proof. The ideal map consists of the operations of the half-band construction in reverse order, followed by the dyadic rearrangements. By Lemma~\ref{l.halfturns}, every operation is a composition of finitely many half-turns, quarter-turns and shears, or the identity. We realize each half-turn and quarter-turn by Lemma~\ref{l.rotation}. Each odd shear has a displacement with two jumps. We replace each jump by a smooth monotone transition across an arbitrarily thin strip. The resulting smooth shear agrees with the odd shear outside these strips, and its action is at most $2\Delta\rho$. None of these cost bounds depends on the area of the exceptional sets. So we may choose the exceptional sets with total area less than $h^2/64$. We prove three claims.
+
+\medskip\noindent\textbf{Claim 1.} The operations of the half-band construction, in reverse order, have total action at most $C(B+J)$.
+
+Consider an exchange of two strips $L$ and $H$ of equal width at radius $\rho$. We cut the region containing them into rows of height $2R\rho$. In each row, we apply Lemma~\ref{l.halfturns}(i) to the rectangle spanned by $L$, the gap between the strips and $H$. This exchanges $L$ and $H$ by horizontal translations. It fixes the gap and preserves the vertical coordinate. Each row lies in a rectangle of width and height $O(R\rho)$, so by Lemma~\ref{l.rotation} its four half-turns cost $O((R\rho)^2)$. The rows covering the height of the domain number $O(1/(R\rho))$, so one exchange costs $O(R\rho)$. A column of quarter-turns of squares of side $O(R\rho)$ costs $O(R\rho)$ for the same reason. There are $S/(4R)$ columns at radius $\rho$. So the exchanges, their inverses and the quarter-turns at one radius cost $\frac{S}{4R}\cdot O(R\rho)=O(1)$. We sum this over the radii and add the $O(P)$ shears, each of action at most $2\Delta\rho$. This bounds the action of the half-band construction by $C(B+J)$. Reversing the order of the operations and the signs of their velocities gives the same bound.
+
+\medskip\noindent\textbf{Claim 2.} The dyadic rearrangements have total action at most $C\delta\log(1/h)$.
+
+Let $s$ be the side of a parent square. Each balancing shift in this square is a cyclic shift, in one coordinate, of a rectangle contained in it. By Lemma~\ref{l.halfturns}(ii), each such shift is a composition of three half-turns of rectangles contained in the parent square. By Lemma~\ref{l.rotation}, each of these half-turns costs at most $Cs^2$. So the three balancing shifts of a parent square cost at most $Cs^2$, whatever the amounts of the shifts. A zero shift is the identity and costs nothing. Hence the cost at one depth is at most $C$ times the total area of the parent squares that need a nonzero shift. By the cell area estimate, this area is at most $8\delta$ at each depth. There are at most $C\log(1/h)$ depths, which proves the claim.
+
+\medskip\noindent\textbf{Claim 3.} At time one, each color occupies at least a fraction $1/(64\pi)$ of every disk of radius $\epsilon=2h$.
+
+By Lemma~\ref{l.errors}, the realized and ideal final maps agree outside a set of area less than $h^2/64$. For each color, the realized and ideal final color sets therefore have symmetric difference of area less than $h^2/32$. Combined with the cell area estimate for the ideal map, this shows that each grid square of side $h$ contains area at least $h^2/16$ of each color. Every point of a grid square lies within distance $\sqrt2\,h<2h$ of the center of that square. So a disk of radius $2h$ contains the grid square containing its center. The disk has area $4\pi h^2$, so each color occupies at least a fraction $(h^2/16)/(4\pi h^2)=1/(64\pi)$ of it.
+
+\medskip
+Let $b^{(J)}$ be the concatenation of all the realized operations, reparametrized as above to the time interval $[0,1]$. This velocity field is smooth and divergence-free, so its flow has Jacobian identically one at all times. By Claims~1 and~2,
+\[
+ \cA(b^{(J)})\le C(B+J)+C\delta\log(1/h).
+\]
+Take
+\[
+ B=2^{\lceil\log_2(J\sqrt{\log(J+2)})\rceil},
+\]
+so that $J\sqrt{\log(J+2)}\le B<2J\sqrt{\log(J+2)}$. For $J$ large, the construction applies with this $B$. Moreover, $\delta\le CJ/B\le C/\sqrt{\log(J+2)}$, which tends to zero. The mixing scale is
+\[
+ \epsilon=4/P=B^{-(J+1)},
+\]
+so $\log(1/\epsilon)=(J+1)\log B$ and $\log(1/h)=\log(2/\epsilon)\le2\log(1/\epsilon)$. Since $B\ge J$ and $B+J\le3J\sqrt{\log(J+2)}$, we obtain
+\[
+ \frac{\cA(b^{(J)})}{\log(1/\epsilon)}
+ \le C\frac{B+J}{(J+1)\log B}+C\frac{J}{B}
+ \le C\frac{\sqrt{\log(J+2)}}{\log J}+\frac{C}{\sqrt{\log(J+2)}}
+ \longrightarrow0 .
+\]
+By Claim~3, the mixing fraction equals $1/(64\pi)$ along the whole sequence.
+\end{proof}
+
+\begin{thebibliography}{1}
+\bibitem{bressan} A. Bressan, \emph{A lemma and a conjecture on the cost of rearrangements}, arXiv:math/0302228 (2003).
+\end{thebibliography}
+\end{document}

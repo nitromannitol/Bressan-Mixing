@@ -1,0 +1,111 @@
+\section{Construction}\label{sec:construction}
+
+Fix integers $J\ge2$ and $B\ge64$, with $B$ a power of two, and set
+\[
+R_j=B^j\quad(1\le j\le J),\qquad P=4BR_J,\qquad S=P\Bigl(1-\frac4B\Bigr)=P-16R_J .
+\]
+We scale the unit torus up by the factor $P$. A point $(x,y)$ of $(\mathbb R/P\mathbb Z)^2$ represents the point $(\rho x,\rho y)$ of the unit torus, where $\rho=1/P$. Normalized area is $P^{-2}\,dx\,dy$. All intervals are half-open. We ignore their boundaries, which have measure zero. An interval $A$ of the $x$-axis also denotes the vertical strip $A\times\mathbb R/P\mathbb Z$ above it. For each $j$, the number $4R_j$ divides both $P$ and $S=4R_J(B-4)$. So $[0,S)$ is the union of the columns $[e-4R_j,e)$ with $e=4R_j,8R_j,\ldots,S$. Each of these columns is a stack of $P/(4R_j)$ squares of side $4R_j$.
+
+\subsection*{Shears}
+Let $\Delta=2B$. For each odd integer $t$, the \emph{shear at index $t$} is the map
+\[
+\sigma_t(x,y)=
+\begin{cases}
+(x,\,y+\Delta) & \text{if } t<x<P-P/B,\\
+(x,\,y) & \text{otherwise.}
+\end{cases}
+\]
+It translates the strip $(t,P-P/B)$ upwards and fixes the rest of the torus. From one shear to the next, the left edge of the translated region moves two units to the right. The right edge stays at $P-P/B=S+12R_J$.
+
+\subsection*{Quarter-turns and exchanges}
+Let $o_j=2R_1+2R_2+\cdots+2R_{j-1}$, so that $o_1=0$. Fix a scale $R=R_j$ and a column $I=[e-4R,e)$ with $e\in\{4R,8R,\ldots,S\}$. To this column we attach two indices,
+\[
+u=e+o_j,\qquad v=u+2R,
+\]
+and two strips of width $2R$: the right half $L=[e-2R,e)$ of $I$, and
+\[
+H=\Bigl[v+\frac{8R}{B},\ v+\frac{8R}{B}+2R\Bigr).
+\]
+The \emph{quarter-turn} of $I$ rotates each square $[e-4R,e)\times[4Rk,4Rk+4R)$, $k\in\mathbb Z$, counterclockwise by $\pi/2$ about its center. If the center is $(c_1,c_2)$, this rotation is the map $(x,y)\mapsto(c_1-(y-c_2),\,c_2+(x-c_1))$. The \emph{exchange} of $L$ and $H$ is the map
+\[
+(x,y)\mapsto
+\begin{cases}
+(x+d,\,y) & \text{if } x\in L,\\
+(x-d,\,y) & \text{if } x\in H,\\
+(x,\,y) & \text{otherwise,}
+\end{cases}
+\qquad d=v+\frac{8R}{B}-(e-2R)=o_j+4R+\frac{8R}{B}.
+\]
+The strip $L$ lies to the left of $e\le u$, and $H$ lies to the right of $v$. So the two strips are disjoint, and the exchange is an area-preserving involution. Each column $I$ contributes two steps:
+\begin{enumerate}
+\item at index $u$, the quarter-turn of $I$, followed by the exchange of $L$ and $H$;
+\item at index $v$, the same exchange again, which puts the two strips back in place.
+\end{enumerate}
+
+\subsection*{Order of the operations}
+Let $T=S+o_J+2R_J$. This is the index $v$ of the last column $[S-4R_J,S)$ at the largest scale. The construction is the composition of the following maps, taken for $t=1,2,\ldots,T$ in turn. At odd $t$, apply the shear $\sigma_t$. At even $t$, first carry out step~2 for every column with $v=t$, in increasing order of $R$. Then carry out step~1 if some column has $u=t$. By the next lemma, there is at most one such column, and no step falls on an odd index. So this order is well defined.
+
+\begin{lemma}\label{lem:indices}
+For every scale $R=R_j$ and every column $I=[e-4R,e)$ at that scale:
+\begin{enumerate}
+\item the indices $u$ and $v$ are even, and no other column at any scale has the same index $u$;
+\item the strips $I$, $L$ and $H$ lie in $[0,P-P/B)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) The numbers $R$, $e$ and $o_j$ are even, and hence so are $u$ and $v$. Two columns at the same scale have different $e$, and so different $u$. Now take a column at a smaller scale $R_i$, $i<j$, with right edge $e'$ and index $u'=e'+o_i$. Both $e$ and $e'$ are multiples of $4R_i$. For $i<k<j$, the number $2R_k$ is a multiple of $2BR_i$, and hence of $4R_i$. Therefore
+\[
+u-u'\equiv o_j-o_i=2R_i+\sum_{i<k<j}2R_k\equiv 2R_i\pmod{4R_i},
+\]
+so $u\neq u'$.
+
+(2) We have $o_j=2(B+\cdots+B^{j-1})<2B^j/(B-1)=2R/(B-1)$. The column $I$ starts at $e-4R\ge0$, and $L\subset I$. Since $e\le S$ and $R\le R_J$, the right end of $H$ satisfies
+\[
+v+\frac{8R}{B}+2R=e+o_j+4R+\frac{8R}{B}<S+\Bigl(4+\frac8B+\frac2{B-1}\Bigr)R_J<S+12R_J=P-\frac PB. \qedhere
+\]
+\end{proof}
+
+\subsection*{The delay}
+At index $u$, the left edge of the translated region has passed the right edge $e$ of $I$ by $o_j$. Since $o_{i+1}=o_i+2R_i$, this delay is the sum of the gaps $v-u=2R_i$ over the smaller scales $R_i$, $i<j$. It ensures that every exchange made at a smaller scale inside $I$ has been undone before $I$ is turned. Indeed, a column $[e'-4R_i,e')\subset I$ with $i<j$ has $e'\le e$, so its second exchange takes place at index
+\[
+e'+o_i+2R_i=e'+o_{i+1}\le e+o_j=u .
+\]
+Equality holds only when $i=j-1$ and $e'=e$. This is why step~2 comes before step~1 at a common index. Moreover, because $e\le u$, no shear after index $u$ moves $I$.
+
+\subsection*{The gap}
+For odd $t$ with $u<t<v$, the strip $L$ lies in $[0,e)$ with $e\le u<t$. By Lemma~\ref{lem:indices}, $H$ lies in $(v,P-P/B)\subset(t,P-P/B)$. So each of the $R$ shears between $u$ and $v$ translates $H$ and fixes $L$. Figure~\ref{fig:exchange} shows these positions.
+
+The left edge of $H$ is a further $8R/B$ to the right of $v$. This gap keeps $H$ clear of every strip used at a smaller scale up to index $v$. Take a column at a scale $R'=R_i$ with $i<j$, with right edge $e'$ and indices $u'\le v$ and $v'=u'+2R'$. Its strips $I'$ and $L'$ lie to the left of $e'\le u'\le v$. Its strip $H'$ ends at
+\[
+v'+\frac{8R'}{B}+2R'=u'+4R'+\frac{8R'}{B}\le v+\frac{4R}{B}+\frac{8R}{B^2}<v+\frac{8R}{B},
+\]
+because $R'\le R/B$ and $B>2$. So all of these strips lie to the left of $H$.
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}[x=0.9cm,y=0.72cm,font=\small]
+  \fill[black!12] (1.85,0) rectangle (3.7,.68);
+  \fill[black!12] (7.4,0) rectangle (9.25,.68);
+  \draw (0,0) rectangle (3.7,.68);
+  \draw (1.85,0) -- (1.85,.68);
+  \draw (7.4,0) rectangle (9.25,.68);
+  \draw[<->] (3.8,.34) -- (7.3,.34);
+  \node[above] at (1.85,.68) {$I$};
+  \node at (2.775,.34) {$L$};
+  \node at (8.325,.34) {$H$};
+  \node[below] at (0,0) {$e-4R$};
+  \node[below] at (3.7,0) {$e$};
+  \draw[dashed] (5.45,-.08) -- (5.45,1.10);
+  \node[below] at (5.45,-.08) {$t$};
+  \draw (7.0,0) -- (7.0,-.08);
+  \node[below] at (7.0,-.08) {$v$};
+  \draw[->] (5.58,.98) -- (9.3,.98);
+  \node[above] at (7.45,.98) {translated upwards};
+\end{tikzpicture}
+\caption{Positions at an odd index $t$ with $u<t<v$. The shear at index $t$ translates the region $t<x<P-P/B$, which contains $H$ but not $L$. The left edge of $H$ lies a distance $8R/B$ to the right of $v$. The shaded strips are exchanged at index $u$ and exchanged back at index $v$. As a result, the particles that start in $L$ receive the vertical translations that the $R$ shears between $u$ and $v$ would have applied to $H$.}
+\label{fig:exchange}
+\end{figure}
+
+\subsection*{Physical operations}
+The index $t$ only orders the operations. The physical operations are the quarter-turns and the vertical shears. The flow in the last section carries out each of them in its own interval of time, in the order above. The flow does not perform the exchanges; they serve the analysis. Each exchange made at index $u$ is undone at index $v$. In between, it changes which particles the shears translate, as shown in Figure~\ref{fig:exchange}. Next we compare the composition defined above with a composition of quarter-turns and vertical shears alone.

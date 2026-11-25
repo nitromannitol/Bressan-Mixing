@@ -1,0 +1,93 @@
+\section{Mixing of the half-band}\label{sec:pairs}
+
+In this section we show that the ideal map $W$ mixes the half-band $E_0$ in reverse. After a small rearrangement, the set $W^{-1}(E_0)$ and its complement each fill a fixed fraction of every square of side $2/P$. To see this, we pair each point with the point one unit to its right and follow both points through the construction. At each scale, the rotation of a column turns a vertical separation of the two points into a horizontal one. The positive translation that follows turns it back into a vertical separation that is larger by the factor $B$. After the largest scale, most pairs are separated vertically by nearly half a period, and so they lie on opposite sides of the boundary of the half-band.
+
+We measure lengths in units of $\rho$. The torus of side one becomes $[0,P)^2$, and area becomes $P^{-2}\,dx\,dy$. A pair is an ordered pair $(z,z')$ of points of the torus. We call $z$ its first member and $z'$ its second member. We write $x(z)$ and $y(z)$ for the horizontal and vertical coordinates of $z$.
+
+\subsection{Separation of pairs}
+
+Let $A$ be the union of the left halves $[2k,2k+1)\times[0,P)$ of the strips $[2k,2k+2)\times[0,P)$ contained in $[0,S)\times[0,P)$. Let $\mu$ be the image of area on $A$ under the map $z\mapsto(z,z+e_1)$. So $\mu$ pairs $(x,y)$ with $(x+1,y)$, and its total mass is $S/(2P)$. The first members of these pairs are distributed according to area on $A$, and the second members according to area on $A+e_1$. Therefore, for every measurable set $F$, the measure of the pairs whose first member lies in $F$ is at most the area of $F$, and the same holds for second members. Let $\Phi$ be an area-preserving map, and apply it to both members of every pair. The resulting measure on pairs has the same two bounds. We use this with $\Phi$ equal to the composition of the maps of Section~\ref{sec:construction} up to some stage.
+
+\medskip\noindent\textbf{Claim 1.} Each pair of $\mu$ reaches the rotation of its column at the finest scale $R_1=B$ with the same horizontal coordinates as at the start. At that point the vertical difference of its members is $\pm2B$ modulo $P$.
+
+\begin{proof}
+The columns at scale $R_1$ are the finest. Every coarser column is rotated only after all of its subcolumns. So no rotation moves the pair before this one, and only translations and odd shears act on it. At every scale, the intervals $L$ and $H$ have ends in $2\Z$, so each of them is a union of strips $[2k,2k+2)$. Hence each translation moves both members of the pair by the same amount. The odd shear at the midpoint $t=2k+1$ of the strip moves exactly one member, by $2B$. Every other odd shear moves both members or neither.
+\end{proof}
+
+\medskip\noindent\textbf{Claim 2.} Let $I=[e-4R,e)$ be a column at scale $R$, and suppose that the rotation of $I$ and its two translations have been applied. Then every point of $I\times[0,P)$ stays fixed until the column at the next larger scale containing $I$ is rotated. If $R=R_J$, the point stays fixed for the rest of the construction.
+
+\begin{proof}
+Only rotations change horizontal coordinates, so the point stays in $I\times[0,P)$ until a later rotation meets $I$. The columns inside $I$ have already been rotated. The partitions into columns are nested across scales. Therefore the later rotations and positive translations that meet $I$ are exactly those of the columns containing $I$. A later odd shear acts at a position $t$ with $t>e+o_j\ge e$, so it acts to the right of $I$. For the same reason, the interval $H$ of a later negative translation lies strictly to the right of $I$, even when its column lies to the left of $I$.
+\end{proof}
+
+The next lemma is the induction step. Recall that $4R$ divides $P$ at every scale, so the rows $[b,b+4R)$ with $b\in4R\Z$ are well defined on the torus.
+
+\begin{lemma}\label{lem:induction}
+Let $I=[e-4R,e)$ be a column at scale $R$. Let $(z,z')$ be a pair whose members both lie in $I\times[0,P)$ just before $I$ is rotated, and suppose that
+\begin{equation}\label{eq:induction}
+y(z')-y(z)\equiv 2\sigma R+\eta \pmod P,\qquad \sigma\in\{-1,1\},\quad |\eta|\le 8R/B.
+\end{equation}
+Suppose also that $y(z)$ lies at distance more than $8R/B$ from $2R\Z$. Then, after the rotation of $I$ and its two translations, the horizontal coordinates of the two members lie in opposite halves of $I$, and
+\[
+y(z')-y(z)\equiv 2\sigma' BR+\eta' \pmod P,\qquad \sigma'\in\{-1,1\},\quad |\eta'|\le 8R.
+\]
+At the moment $I$ is rotated, the pairs that satisfy \eqref{eq:induction} but violate the condition on $y(z)$ have measure at most $8/B$ times the area of $I\times[0,P)$.
+\end{lemma}
+
+\begin{proof}
+The rotation of $I$ sends a point $(x,y)$ in the row $[b,b+4R)$, where $b\in4R\Z$, to
+\[
+\bigl(e-(y-b),\; b+x-(e-4R)\bigr).
+\]
+Let $b$ and $b'$ be the rows of $z$ and $z'$. Choose a lift with $y(z')=y(z)+2\sigma R+\eta$. Since $|2\sigma R+\eta|<4R$, the two rows are equal or adjacent in this lift, so $|b'-b|\le4R$.
+
+The new horizontal coordinates are $e-(y(z)-b)$ and $e-(y(z')-b')$. Modulo $4R$, the number $y(z')-b'$ equals $y(z)-b+2\sigma R+\eta$. By hypothesis $y(z)-b$ lies at distance more than $8R/B\ge|\eta|$ from $0$, $2R$ and $4R$. So exactly one of $y(z)-b$ and $y(z')-b'$ lies in $[0,2R)$, and the new horizontal coordinates lie in opposite halves of $I$.
+
+The new vertical coordinates differ by $(b'-b)+(x(z')-x(z))$. Both old horizontal coordinates lie in $I$, which has width $4R$, so this difference has absolute value at most $8R$. Exactly one of the two members then receives the positive translation by $2BR$. This gives the stated form with $|\eta'|\le8R$.
+
+For the last statement, the first members of the exceptional pairs lie in the set of points of $I\times[0,P)$ within $8R/B$ of $2R\Z$ in the vertical coordinate. In each row of height $4R$, this set has height $32R/B$, so its area is $8/B$ times the area of $I\times[0,P)$. The first members are distributed with density at most area, which gives the bound.
+\end{proof}
+
+At the next scale $BR$, the error bound $8R$ equals $8(BR)/B$. By Claim~2, the members of the pair do not move until the column of scale $BR$ that contains $I$ is rotated, and both members lie in that column. So the conclusion of Lemma~\ref{lem:induction} is its hypothesis at the next scale.
+
+\begin{corollary}\label{cor:half}
+Outside a set of pairs of $\mu$ of measure at most $8J/B$, the vertical difference of $W(z)$ and $W(z')$ is congruent to $P/2+\eta$ modulo $P$, with $|\eta|\le8R_J$. On the torus of side one, $W(z)$ and $W(z')$ are separated vertically by a distance within $2/B$ of $1/2$.
+\end{corollary}
+
+\begin{proof}
+By Claim~1, every pair of $\mu$ satisfies \eqref{eq:induction} at scale $R_1$ with $\eta=0$. Its two members lie in one column of width $4B$, because each strip $[2k,2k+2)$ lies in one such column. We apply Lemma~\ref{lem:induction} at each of the $J$ scales. For each column rotation, the lemma bounds the measure of the discarded pairs by an absolute quantity: $8/B$ times the area of the column. This bound holds whatever the relation between the pairs discarded at different rotations. At each scale, the columns cover $[0,S)\times[0,P)$, whose area is $S/P\le1$. So the discarded pairs have total measure at most $8J/B$.
+
+Consider a retained pair after the rotation at the top scale $R_J$. Its vertical difference is $2\sigma'BR_J+\eta$ with $|\eta|\le8R_J$, and $2BR_J=P/2$. Since $-P/2\equiv P/2$ modulo $P$, the difference is $P/2+\eta$. By Claim~2, neither member moves afterward. Finally, $8R_J/P=2/B$.
+\end{proof}
+
+\subsection{Colors after reversal}
+
+Color the set $E\coloneqq W^{-1}(E_0)$ blue and its complement white. Extend $\mu$ to a measure $\bar\mu$ by also pairing each point $(x,y)$ of the left half of a strip in the omitted region $S\le x<P$ with $(x+1,y)$. Let $D$ be the measure under $\bar\mu$ of the pairs whose members have the same color.
+
+\medskip\noindent\textbf{Claim 3.} $D\le(8J+10)/B$.
+
+\begin{proof}
+On the torus of side one, $E_0$ is a horizontal band of height $1/2$. Take a pair retained in Corollary~\ref{cor:half}. If $W(z)$ lies at vertical distance more than $2/B$ from both boundary lines of $E_0$, then $W(z)$ and $W(z')$ lie on opposite sides of $E_0$. In that case $z$ and $z'$ have opposite colors. The points within vertical distance $2/B$ of the two boundary lines form a set of area $8/B$. Since $W$ preserves area, the pairs whose first member $W(z)$ lies in this set have measure at most $8/B$. The pairs discarded in Corollary~\ref{cor:half} add at most $8J/B$. The pairs in the omitted strip add at most $2/B$.
+\end{proof}
+
+Tile the torus by the dyadic squares $[2k,2k+2)\times[2m,2m+2)$. On the torus of side one, these have side $h=2/P$, and we call them grid squares. Both members of each pair of $\bar\mu$ lie in the same grid square. For a grid square $Q$, let $d_Q$ be the measure of the same-color pairs in $Q$, and let $p_Q\coloneqq|Q\cap E|/h^2$. In $Q$, the first members of the pairs fill the left half of $Q$ and the second members fill the right half, each with density equal to area. So the pairs in $Q$ have total measure $h^2/2$, and distinct pairs use disjoint sets of points. Each pair with opposite colors supplies one blue point and one white point. Hence
+\[
+h^2\min(p_Q,1-p_Q)\ge h^2/2-d_Q .
+\]
+Call $Q$ \emph{bad} if $\min(p_Q,1-p_Q)<1/4$, and \emph{good} otherwise. A bad square has $d_Q>h^2/4$. Summing over the bad squares shows that their total area is at most $4D$. We set $\delta\coloneqq4(8J+10)/B\ge4D$.
+
+\begin{proposition}\label{prop:fractions}
+Suppose that $B>32(8J+10)$, so that $\delta<1/8$. Then there are disjoint dyadic squares of total area at most $8\delta$ with the following property. Rearrange $E$ inside each of these squares by cyclic translations, as described below, and leave it unchanged elsewhere. Then every grid square contains area at least $h^2/8$ of each color.
+\end{proposition}
+
+The parameters chosen in Section~\ref{sec:smooth} satisfy $B>32(8J+10)$ once $J$ is large.
+
+\begin{proof}
+Every bad grid square has more than half of its area in bad squares. Among the dyadic squares of side at least $h$, take the maximal ones with this property. They are disjoint, and together they cover every bad square. Each of them has more than half of its area in bad squares, so their union has area at most $2\delta<1/4$. In particular, the whole torus is not one of them.
+
+Replace each selected square by its parent, and keep the parents that are maximal under inclusion. The kept squares are disjoint, cover every bad square, and have total area at most $8\delta<1$. Let $Q'$ be a kept square. Then $Q'$ is the parent of a maximal selected square, so at most half of its area lies in bad squares. Each good square contains each color on at least a quarter of its area. Hence each color occupies at least $1/8$ of $Q'$.
+
+Let $w$ be the side of $Q'$. For $s\in[0,w)$, translate $E\cap Q'$ horizontally by $s$, cyclically within $Q'$. Let $f(s)$ be the blue area that lands in the left half of $Q'$. The function $f$ is continuous. Each point of $Q'$ lands in the left half for half of the values of $s$, so the average of $f$ equals half of the blue area of $Q'$. Therefore some shift $s$ attains this average, and we apply that shift. Now each of the two halves of $Q'$ carries half of its blue area. By the same argument, translate each half vertically, cyclically within that half, so that its blue area is split equally between its upper and lower quarters. Each of the four children of $Q'$ now has the same fraction of each color as $Q'$.
+
+Repeat this procedure inside each child, and continue down to side $h$. Every grid square inside $Q'$ then has the color fractions of $Q'$, so each color occupies at least $h^2/8$ of it. The grid squares outside the kept squares are good and unchanged, so each color occupies at least $h^2/4$ of each of them.
+\end{proof}

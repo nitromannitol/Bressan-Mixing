@@ -1,0 +1,48 @@
+\label{sec:map}
+The exchange of the strips $L$ and $H$ at the opening index $u$ of a pair and the same exchange at its restoring index $v$ would cancel if nothing happened in between. In fact, $R$ shears act between them. The next lemma shows that the only effect of this interaction is a vertical translation of the two strips. For a vertical strip $A$ and $d\in\R$, let $C_A(d)$ translate $A$ vertically by $d$ and fix every point outside $A$. Every such map, like every shear, has the form $(x,y)\mapsto(x,y+f(x))$, so any two of these maps commute. We compose maps from right to left, so an operation carried out later stands further to the left. Let $\Phi$ be the final map of the construction.
+
+\begin{lemma}\label{lem:map}
+Modify the construction as follows. For each pair $(j,e)$, with opening index $u$ and restoring index $v$, keep the quarter-turn at $u$, replace the exchange of $L$ and $H$ that follows it by $C_L(2BR_j)\,C_H(-2BR_j)$, and delete the exchange at $v$. Keep the shears at the odd indices and all remaining operations in their original order. Let $\Psi$ be the final map of the modified composition. Then $\Psi=\Phi$ almost everywhere.
+\end{lemma}
+
+The lemma concerns only final maps. The action bound of Section~\ref{cost} is proved for the original composition, with all of its exchanges.
+
+\begin{proof}
+We use one general fact. Suppose that $f$ maps a set $S$ onto itself and fixes every point outside $S$, and that $g$ does the same for a set $S'$. If $S\cap S'$ has measure zero, then $fg=gf$ almost everywhere. A quarter-turn maps its column onto itself. An exchange maps the union of its two strips onto itself, and $C_A(d)$ maps $A$ onto itself. The sets below are bounded by vertical lines, so two of them can share at most a line, which is a null set.
+
+Fix a pair $(j,e)$ and write $R=R_j$. Its indices are $u=e+o_j$ and $v=u+2R$. Let $Q$ be its quarter-turn and $D$ the exchange of $L$ and $H$, so that $D^2$ is the identity. The map $D$ is carried out at $u$ immediately after $Q$, and again at $v$.
+
+\medskip\noindent\textbf{Claim 1.} \emph{Let $r=R_i<R$. The indices $u$ and $v$ are both congruent to $o_i+2r$ modulo $4r$. Consequently, no operation of a pair at scale $R$ is carried out after the opening exchange of a pair at scale $r$ and before its restoring exchange. Moreover, the intervals $[u',v']$ of distinct pairs at the same scale are disjoint.}
+
+The numbers $e$, $2R$ and $2R_k$ for $i<k<j$ are multiples of $4r$. By the definition of the offsets, $o_j-o_i-2r$ is a sum of the numbers $2R_k$ with $i<k<j$. Hence $u=e+o_j\equiv o_i+2r$ and $v=u+2R\equiv u$ modulo $4r$. A pair at scale $r$ has a right endpoint $e'\in4r\Z$ and indices $u'=e'+o_i$ and $v'=u'+2r$. Among the numbers in $[u',v']$, only $v'$ is congruent to $o_i+2r$ modulo $4r$. So an operation at scale $R$ is carried out either outside $[u',v']$ or at the index $v'$. In the second case, the order fixed in the construction carries out the restoring exchange at scale $r$ first. This holds whether the operation at scale $R$ opens its pair or restores it. Finally, let $e'<e''$ be right endpoints at scale $r$. Then $e''\geq e'+4r$, so $v'=e'+o_i+2r<e''+o_i=u''$.
+
+\medskip\noindent\textbf{Claim 2.} \emph{Let $r=R_i<R$. Every quarter-turn and every exchange at scale $r$ carried out after $D$ at $u$, and no later than $D$ at $v$, modifies only points of $\{e\leq x<v+8R/B\}$. This region meets neither $L$, which lies in the column with right endpoint $e$, nor $H$, which lies in $\{x\geq v+8R/B\}$. Hence each such operation commutes with $D$, with $C_L(d)$ and with $C_H(d)$.}
+
+We prove the left bound first. The pair at scale $r$ with right endpoint $e$ is restored at the index $e+o_i+2r$, and $e+o_i+2r\leq e+o_j=u$. If equality holds, this restoration precedes $Q$ and $D$ at $u$, by Claim~1. Pairs at scale $r$ with smaller right endpoints are restored earlier still. So the operation belongs to a pair at scale $r$ whose right endpoint $e'$ satisfies $e'\geq e+4r$. The column of its quarter-turn and the first strip of its exchange lie in $\{x\geq e'-4r\}\subset\{x\geq e\}$. The second strip of its exchange lies to the right of the opening index $e'+o_i$, which exceeds $e$. If the list of pairs at scale $r$ ends at $S$, the operations it omits are simply absent, so the bound still holds.
+
+For the right bound, an operation at scale $r$ carried out at an index $t\leq v$ modifies nothing to the right of $x=t+4r+8r/B$. Since $4r+8r/B<8R/B$, this line lies strictly to the left of $x=v+8R/B$. The case $t=v$ is the case of a restoration at scale $r$ that shares its index with the restoration of the pair $(j,e)$. By Claim~1, such a restoration is carried out before $D$, so the bound has to cover it, and it does.
+
+In the modified composition, the translations at the opening index of a pair at scale $r$ act on the two strips of the exchange they replace. So the same bounds apply to them.
+
+\medskip\noindent\textbf{Claim 3.} \emph{We remove the pairs one at a time, as in the lemma, in order of decreasing scale and in any order within a scale. None of these removals changes the final map off a null set.}
+
+Suppose that every pair at a scale larger than $R$, and perhaps some other pairs at scale $R$, have already been removed. Call the resulting composition $\Phi'$, and assume that $\Phi'=\Phi$ almost everywhere. In $\Phi'$, let $A_1,\dots,A_m$ be the operations carried out after $D$ at $u$ and before $D$ at $v$, listed in order.
+
+We first identify these operations. A pair at a larger scale now contributes only a quarter-turn and two translations, all at its opening index. By Claim~1, applied with $R$ as the smaller scale, this index lies outside $(u,v)$, and if it equals $v$, then $D$ is carried out first. By the disjointness in Claim~1, no other pair at scale $R$ contributes an operation in between. The operations of pairs at smaller scales that share the index $u$ are restorations, and they precede $Q$. Hence each $A_k$ is either a shear $U_t$ at an odd index $t\in(u,v)$ or a quarter-turn or exchange at a smaller scale. Every operation of the second kind satisfies Claim~2, including the restorations at the index $v$.
+
+Next we compute. Since $D^2$ is the identity,
+\begin{equation*}
+D\,A_m\cdots A_1\,D\,Q=(DA_mD)\cdots(DA_1D)\,Q\,.
+\end{equation*}
+If $A_k$ has a smaller scale, then $DA_kD=A_k$ by Claim~2. Now let$A_k=U_t$. For each odd $t\in(u,v)$, we have $L\subset\{x<t\}$ and $H\subset\{t<x<P-P/B\}$. So, by the definition of $U_t$, conjugating by $D$ adds $\Delta$ to the vertical displacement of $U_t$ on $L$ and subtracts $\Delta$ on $H$:
+\begin{equation*}
+D\,U_t\,D=U_t\,C_L(\Delta)\,C_H(-\Delta)\,.
+\end{equation*}
+The extra translations $C_L(\Delta)$ and $C_H(-\Delta)$ commute with every shear, because both are maps of the form $(x,y)\mapsto(x,y+f(x))$. They commute with every operation at a smaller scale by Claim~2. So we may move all of them to the right of $A_1$, that is, to the point just after $Q$. Since $u$ is even and $v=u+2R$, the interval $(u,v)$ contains exactly $R$ odd indices. Therefore
+\begin{equation*}
+D\,A_m\cdots A_1\,D\,Q=A_m\cdots A_1\,C_L(R\Delta)\,C_H(-R\Delta)\,Q=A_m\cdots A_1\,C_L(2BR)\,C_H(-2BR)\,Q
+\end{equation*}
+almost everywhere. The left side is the part of $\Phi'$ from $Q$ through $D$ at $v$. The right side is the same part after the pair $(j,e)$ has been removed as in the lemma. No other operation changes, so the two final maps agree almost everywhere. Removing every pair in this way turns $\Phi$ into $\Psi$, which proves the lemma.
+\end{proof}
+
+Claim~2 compares the sets on which the maps act. It says nothing about the trajectories of a flow that realizes them. When an exchange is realized by a flow, its trajectories at intermediate times may pass through the region between its two strips. This does not affect Lemma~\ref{lem:map}, which compares only final maps.
