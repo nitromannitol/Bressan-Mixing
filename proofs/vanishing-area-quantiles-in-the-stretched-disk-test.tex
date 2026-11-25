@@ -1,0 +1,189 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=.93in,vmargin=.8in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Vanishing area quantiles in the stretched-disk test}}
+\setlength{\emergencystretch}{1.4em}
+\newcommand{\T}{\mathbb T^2}
+\newcommand{\dd}{\,d}
+\begin{document}
+\begin{center}
+{\Large\bfseries Vanishing area quantiles in the stretched-disk test}\\[3pt]
+25 November 2026
+\end{center}
+
+Carbon's Sections 42.1--42.2 seek to charge the full number $m$ of
+scale doublings times the area of each selected disk when more than
+$m^{-2}$ of its pairs qualify at one distant target. We test the
+geometric bound for arbitrary smooth flows, including the first-hit
+and velocity-level requirements at that target.
+
+\paragraph{Result.}
+Fix a small action $a>0$ and any sequence $p_m>0$ tending to zero.
+For all sufficiently large $m$ there are smooth incompressible flows
+on the unit torus with action exactly $a$, dyadic radii $R=2^m r\le
+\min(1/32,16a)$, and pairwise disjoint initial radius-$r$ disks $B_i$
+such that
+\[
+       \frac{m}{a}\sum_i |B_i|\longrightarrow\infty .
+                                                                  \tag{1}
+\]
+In each disk more than $p_m$ of independent uniform pairs end at
+distance greater than $R$. They pass from $R/2$ to $R$ through
+their true first-hit windows under a horizontal shear. Regular
+velocity levels carrying at least four fifths of the velocity
+difference are curves of length one; all the labels on their
+pullbacks within the initial disk have accumulated trajectory
+gradient $S>(m\ln2)/2$, where $S(z)=\int|Db(t,Y_tz)|_{\rm op}\dd t$.
+Nevertheless the fraction of labels with such high $S$ in each
+selected disk is at most $1/64$.
+
+In particular the example passes Carbon's small-area condition on
+the high-strain set, genuinely crosses long contours in its
+bad-strain classification, and retains terminal separation. The
+inequality $\sum_i m|B_i|\le C a$ fails with these hypotheses even
+for one class of equal initial and target radii. It gives no
+counterexample to Bressan's original fixed-fraction mixing assertion.
+
+\paragraph{Preparation of a small fraction.}
+We use the project's \href{../astra/small-fraction.md}{dyadic marked-square
+construction}, also derived in
+\href{dispersion-of-material-disks.pdf}{Dispersion of material disks}.
+In a unit square, for $q$ small and $J$ levels, a smooth incompressible
+map of cost at most $C q J$ sends pieces from each of two root squares
+(at heights $1/2\pm1/8$) into a marked square of side at least
+$(3/4)q2^{-J}$ in every level-$J$ cell. All operations are supported
+inside the unit square. To recall the cost, in each parent of side
+$s$ split each of its two marked squares into four separated
+subsquares by localized horizontal and vertical shears of total
+cost $Cq^2s^2$. Leave fractional clearances $2^{-j-3}$ at level
+$j$, whose retained side factors have product at least $3/4$.
+Transport the eight pieces to the designated sites of the children
+along paths of length $Cs$ using translating solenoidal fields
+supported at radius $O(qs)$. This costs $Cqs^2$ per parent and
+$Cq$ per level. The cited construction gives the smooth cutoffs and
+separated paths for this operation.
+
+Rescale inside a square of dyadic side $d$ in a torus chart and run
+the map backwards. Action scales by $d^2$. Take $R=8d$,
+$r=2^{-m}R$, and choose $J$ with $r/6<d2^{-J}\le r/3$
+(up to equality at the lower endpoint). Then $J=m+O(1)$.
+A radius-$r$ disk inside the square contains the whole fine cell
+of its center. Consequently each disk sends a fraction at least
+$c_0 q^2$ to \emph{each} of the two root squares. Every particle
+of the disk remains inside the original side-$d$ square throughout
+this preparation and every distance remains below $R/4$.
+
+Set $q=D\sqrt{p_m}$ for a sufficiently large absolute $D$.
+For all sufficiently large $m$ this is in the permitted small-$q$
+range. Choose $d$ as the largest dyadic side below
+\[
+             c\,\min\{a,\ 1/256,\ \sqrt{a/(mq)}\}
+\]
+with $c$ a fixed sufficiently small constant. The preparation costs
+at most $a/3$ and the shear below costs at most $a/3$. At the same time,
+for fixed $a$,
+\[
+                         m d^2/a\longrightarrow\infty           \tag{2}
+\]
+since both $m$ and $1/q$ tend to infinity.
+
+\paragraph{Charging the target window with long, high-strain levels.}
+Let $y_*$ be the central height of the square. Use the shear
+$(x,y)\mapsto (x+h(t)v(y),y)$ with $h$ increasing from $0$ to
+$2R$. The periodic smooth profile is $1/2$ just above a transition
+of width $w$ around $y_*$ and $-1/2$ just below; the opposite
+transition is well outside the square. Its spatial variation is two.
+Make the central transition strictly increasing on its interior and
+$v'\ge c_1/w$ on the preimages of the middle four fifths of its
+range. Such a smooth rescaled ramp is obtained by integrating a fixed
+positive bump. Take $w$ so small that the root squares lie on opposite
+plateaus, the entire central strip has torus area less than
+$\pi r^2/100$, and $2Rc_1/w>(m\ln2)/2$.
+
+In every initial disk, area preservation implies that at most $1/100$
+of its mass can lie in the central strip after preparation. A fraction
+at least $0.49$ is on one plateau, and a fraction at least $c_0q^2$
+is on the opposite plateau by the root-square property. Their product
+exceeds $p_m$ by the choice of $D$. For each such oriented pair the
+terminal horizontal displacement difference is $2R$ up to its
+initial horizontal offset at the start of the shear, which is at
+most $d$. Distances in the relevant lifts agree with torus distances.
+They end beyond $R$, with no earlier $R$ hit during preparation.
+The last lower hit before the first full hit occurs in the shear.
+
+For any time of positive shear speed, every horizontal velocity level
+in the middle four fifths lies strictly between the plateau velocities.
+The pair's chord crosses its long horizontal component; the component
+in the central strip has length one. At each point of the pulled-back
+level within the initial disk, the label keeps that same height
+throughout the full shear and accumulates at least $2R c_1/w$ gradient.
+There is a nonempty regular level arc inside the initial disk, by
+continuity between the two interior labels and the nonzero slope
+in the transition. The entire arc is on the high-strain side of
+Carbon's test. The integrated width of the contributing velocity
+levels is at least $0.8\int h'(t)\dd t$ over any subinterval of the
+shear. Since the pair's speed difference is $h'$, traversing the
+shell from $R/2$ to $R$ requires $\int h'\ge R/2$. With Carbon's
+$2/R$ normalization the bad, long-contour charge on the window is
+at least $0.8>1/3$. A regularizer $e<r/100$ in the gap still gives
+more than $1/3$, even if one only counts the portion with physical
+distance between $R/2$ and $R-e$.
+
+The shear action is $4R$. If necessary append a smooth shear and its
+reverse of the remaining action to obtain exactly $a$. The endpoint
+is unchanged and the earlier first hits remain valid. All pieces
+can use time profiles flat at the joins. The geometry and the
+integrated charges are unchanged by a smooth increasing change of clock.
+
+\paragraph{Selecting the thin disks.}
+Choose disjoint round disks on a grid of pitch $3r$ in the middle
+half of the square; their total area is at least $c d^2$.
+Incompressibility gives $\int_\T S\le a$ for the complete flow.
+Thus $|\{S>(m\ln2)/2\}|\le 2a/(m\ln2)$. Discard disks where this
+set takes up more than a $1/64$ fraction. Their total area is at most
+$128a/(m\ln2)=o(d^2)$ by (2). This proves (1). The argument also
+gives an area $\gtrsim d^2$ of available centers if all centers
+in the middle half of the square are used: integrate the same bad
+fraction by Fubini and apply Markov's inequality.
+
+\paragraph{Necessary dependence on the pair fraction.}
+More quantitatively, a uniform lower bound of the form
+$a\ge c\sum_i m|B_i|\omega(p)$ under these geometric hypotheses
+requires $\omega(p)\lesssim\sqrt p$ as $p\downarrow0$.
+Indeed keep $p$ fixed and small, choose $q=D\sqrt p$ and then
+take $m$ so large that $d^2\asymp a/(mq)$. The area discarded
+by the thinness test is $O(qd^2)$, leaving
+$\sum_i m|B_i|\ge c'a/\sqrt p$. This is a necessary dependence;
+a general matching lower bound with that weight is unproved.
+
+For the particular confined hierarchy used here the square-root
+dependence can also be read from the action. Suppose a parent square
+of side $s$ is active on an interval during which its velocity is
+supported in its interior. If a set of initial area at least $p s^2$
+is moved a distance at least $cs$ throughout that group between the
+endpoints, incompressibility gives
+\[
+ cs\,|H|\le\int_H\!\int |b(t,Y_tz)|\dd t\dd z
+       \le\sqrt{|H|}\int\|b(t)\|_{L^2(\mathrm{parent})}\dd t
+       \le C\sqrt{|H|}\int\!\int_{\mathrm{parent}} |Db|.
+\]
+Here the group $H$ stays in the parent, and zero boundary trace
+gives the planar Sobolev estimate. This costs at least
+$c'\sqrt p\,s^2$. At each level of the marked-square construction
+a marked child packet undergoes such a transport with
+$p\asymp q^2$. Parents have disjoint interiors at that level and
+successive levels use disjoint times. Thus the $O(mq d^2)$
+preparation cost has the matching order for these operations.
+
+The example tests an inference from a single successful distant
+quantile to an unweighted bill for every intermediate scale.
+It does not impose the original near-extremal weighted sum at the
+start of Carbon's reduction or its particular optimizing radius
+selector. A proof can still use those additional data. With both
+groups instead occupying a fixed positive fraction, the project's
+\href{two-groups-separated-at-the-terminal-time.pdf}{terminal selection
+argument} obtains a different disk condition directly from the
+original conjecture; its general cost bound remains open.
+\end{document}
