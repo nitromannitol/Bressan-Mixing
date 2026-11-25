@@ -19,3 +19,7 @@
 
 **Proof.**
 *(1)–(3)* Proved in `Theorem 4.5` of `candidate-proof.md`, `Phase 46 Theorems 46.1–46.2`, and `Phase 52 Theorems 1.1–1.3`. *(4)* Proved in `Phase 46 Theorem 46.3`. $\square$
+
+
+---
+

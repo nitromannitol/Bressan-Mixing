@@ -1,0 +1,164 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=.84in,vmargin=.75in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\dd}{\,d}
+\newcommand{\eps}{\varepsilon}
+\title{First entrants across a stationary coarse density}
+\author{Referee test of signed cancellation after Carbon's Section 91}
+\date{25 November 2026}
+\begin{document}
+\maketitle
+Fix the half-band and the symmetric terminal coupling $\mu$ in (2.3)
+of the candidate. All flows below are smooth and incompressible on the
+unit flat torus, and mix the prescribed band in every $\eps$-disk with
+fraction $1/4$. In reverse time write $R_p=2^{-p}$,
+$I_p(z,w)$ for the open last passage from $R_p/2$ to the first hit of
+$R_p$, and $\nu_{t,p}$ for the first-endpoint marginal of pairs in
+$I_p$ weighted by Carbon's damped clock. For the smooth kernels of
+Phase 46.3, write
+\[
+ F_k(t,x)=\sum_{p=12}^k K_p*\nu_{t,p}(x),\qquad
+ 0\le K_p\le C R_p^{-2}\mathbf1_{B(0,4R_p)},\quad
+ K_p\ge (2R_p^2)^{-1}\ \text{on }B(0,2R_p).
+\]
+
+\paragraph{Claim.}
+There are mixers at $\eps=2^{-100m}$, of action $O(m)$, and an interval
+of the flow on which every coarse marginal $\nu_{t,p}$ through $P=65m$
+is stationary and has zero creation, loss and damping. Put $q=75m$.
+A set of genuine deep-blue/white pairs of $\mu$-mass at least
+$c\,2^{-60m}$ has the following property. Within the \emph{same}
+window $I_q$ its first endpoint moves from $F_q\le C$ to
+$F_P\ge c m$. The material transport of the stationary prefix $F_P$,
+integrated with its sign over \emph{the whole} superlevel set,
+vanishes at each time and each threshold. In particular, first entry
+by actual pairs gaining separation cannot be bounded locally in time
+by that signed integral and the coarse shell-entry measure alone.
+The mass lower bound here tends to zero; the example supplies no
+counterexample to the required macroscopic estimate.
+
+\paragraph{Placement.}
+Use the placement of
+\href{an-identity-excursion-on-any-terminal-mixed-set.pdf}{the mixed-endpoint excursion},
+with $n=10m$, $a=8^{-n}$, $r_i=a8^{-(i-1)}$ and $s=r_n=8a^2$.
+The terminal coloring is the smoothed integer-shear mixer of
+\href{the-global-straddling-tail-on-long-level-curves.pdf}{the global straddling audit}.
+Its reverse endpoint agrees off an arbitrarily small set with a torus
+automorphism of vertical frequency at least $H/\eps$ for fixed large $H$.
+Thus the terminal deep-blue set is within that error of the preimage
+of the original middle quarter, and white within that error of the
+preimage of the original white half.
+Use translated coordinates for the placement and use reverse time.
+Rows $y_j$ have spacing $4a$. Preparation and opening are supported
+in disjoint corridors
+\[
+ |x-r_i|<r_i/32,\qquad |y-y_j|<3r_i/4.
+\]
+In at least $c/a$ rows, the marked pairs have total mass
+$\sum_i m_{ji}/r_i^2\ge cn$ after weighting each scale as indicated.
+At the pause they straddle the row at distance between $0.72r_i$ and
+$0.79r_i$, with damping bounded below. They open beyond $r_i$ after
+the pause and their first hits lie after it. Their first endpoints
+are within $2r_i$ of every point of $B((0,y_j),s/8)$. These are the
+placement estimates in the cited mixed-endpoint proof. Keep its
+opening and return, replacing its measuring stroke by the shear below.
+At every time of the preparation every label has displacement $O(a)$.
+
+\paragraph{A shear in the unused strip.}
+Take a fixed smooth cutoff $\eta$, equal to one for $|x/s|\le 1/16$
+and supported where $|x/s|<1/2$. Write $M=R_q/\eps=2^{25m}$.
+During the measuring interval apply the map
+\[
+ (x,y)\longmapsto (x,y+\theta A(x)),\qquad
+ A(x)=\eta(x/s)(4a+2Mx),
+\]
+where $\theta$ increases smoothly from zero to one and then returns
+to zero. It is supported away from all placement corridors. Its action
+is $O(a+Ms)=O(a)$. Smooth time changes at the joins give a smooth
+incompressible excursion with the original endpoint. The terminal
+mixer costs $O(m)$ and its preparation and return cost $O(am)$.
+
+Every pair touched by this shear started outside all preparation
+corridors, including its partner, since their initial horizontal
+separation is at most $\eps$ and the nearest corridor has
+$x\ge31s/32$. The horizontal coordinate of each touched particle
+was unchanged before the shear. More formally, every preparation
+corridor maps into itself and all others are fixed. The entire pair's
+separation during the shear is at most
+$C\eps(1+a/s)=O(2^{-70m})<R_P/2$ for large $m$. This includes pairs
+straddling the edge of its support. Such pairs cannot enter a window
+of index $p\le P$. All other pairs stay fixed. Both endpoints of
+any such pair outside the support strip lie in the same connected
+exterior of every regular nonzero velocity-level boundary. If an
+unmoved endpoint lies inside the strip, its original neighbor is
+also outside the preparation corridors, so the same small-separation
+bound applies. Thus during this stroke there is no damping, entry
+or exit for the tracked coarse marginals. The parked marked pairs
+retain their original global windows, including the subsequent opening.
+In particular $F_P$ is stationary and $F_P\ge c n$ on
+$B((0,y_j),s/8)$ for every good row. For each $k>0$ and each instant
+of the stroke, incompressibility gives
+\[
+ \int_{\{F_P>k\}}u\cdot\nabla F_P\dd x
+   =\int_{\mathbb T^2}u\cdot\nabla(F_P-k)_+\dd x=0.             \tag{1}
+\]
+The coarser carriers themselves have zero velocity. Hence (1) is
+also the integral of the full signed relative-velocity transport of
+the coarse prefix. The identity holds for any threshold by the
+Lipschitz chain rule.
+
+\paragraph{Visitors during their own first passage.}
+In each good row use deep-blue launch points with
+$|x|<s/32$ and $y-y_j\in[-2.02a,-1.98a]$. Pair each with white
+terminal points offset by
+$\Delta x\in[0.65\eps,0.70\eps]$ and $|\Delta y|<0.1\eps$.
+This partner rectangle lies in the required disk. On each vertical
+line the ideal colors have period at most $\eps/H$. Integrating in
+$y$ gives a fixed positive deep-blue proportion in each launch
+rectangle and a fixed positive white proportion in each partner
+rectangle, uniformly in its center. The global smoothing error
+may be chosen $o(\eps^2)$, which preserves both proportions.
+Thus the ordered mass in (2.3) is at least $csa$ per good row,
+hence at least $cs$ in total. Both particles remain in the affine
+part of the shear. Their squared separation is exactly
+$(\Delta x)^2+(\Delta y+2M\theta\Delta x)^2$ on its outward pass.
+At $\theta=0.4$ it is the square of a distance strictly between
+$0.50R_q$ and $0.57R_q$. When the first endpoint reaches $y_j$,
+$0.48<\theta<0.52$ since $Ms=o(a)$. Its separation is then still
+below $0.75R_q$ and strictly above $R_q/2$. The distance is increasing
+between these instants and on to the first hit of $R_q$ before
+$\theta=1$. It was at most $\eps$ throughout the preparation.
+Both observations therefore belong to the true global $I_q$.
+
+At $\theta=0.4$ the first endpoint is at distance at least $0.35a$
+from every row in the vertical coordinate. The carriers contributing
+to $F_P$ lie within the preparation corridors or their $\eps$-neighborhoods:
+a pair outside these neighborhoods never grew to $R_P/2$ before this
+measurement. A neighbor initially just outside a corridor is stationary.
+Every such carrier is at Euclidean distance at least $ca$ from the
+observed point: a corridor of size $r_i\ll a$ lies near a row and
+a corridor of size $r_i\gtrsim a$ lies at horizontal distance
+$\gtrsim a$. Moreover an active coarse window has $R_p\le Ca$ by
+the displacement bound. Only a bounded number of coarse kernels
+can contribute, each by $O(1)$ using the area marginal bound.
+For $P<p\le q$ the whole kernel ball lies well inside the affine
+part of the shear since $4R_P=o(s)$. All carriers there had both
+endpoints in that part before the shear and have separation
+$\le C M\eps=C R_q$. Membership in $I_p$ requires $R_p\le 2C R_q$,
+so again only a bounded number of indices contribute. This proves
+$F_q\le C$ at the first observation. At the second the first endpoint
+is inside $B((0,y_j),s/8)$ and $F_q\ge F_P\ge cn$. In particular a
+threshold comparable to $m$ is crossed during $I_q$ even for the
+stationary coarse prefix.
+
+\paragraph{Scope of cancellation.}
+Carbon withdrew its earlier dismissal of the small radii based on a
+positive Sobolev majorant. The new example distinguishes the signed
+balance for a whole superlevel set from the transport seen by the
+specific pairs that first enter it. On a time slice with stationary
+density, entrants and departures can cancel exactly. A bound averaged
+against first entrants would involve their own moving weight; the
+whole-set integration by parts leading to (1) provides no such bound.
+\end{document}
