@@ -18,6 +18,8 @@ The construction temporarily exchanges two strips so the same vertical shears ca
 
 In 2003, Alberto Bressan studied the cost of sorting a row of black and white books. Exchanging two adjacent blocks costs their combined length. He proved a logarithmic lower bound for sorting books mixed at scale $\varepsilon$ and asked whether the same bound holds for stirring a fluid on the torus. In 2008, Gianluca Crippa and Camillo De Lellis proved the bound when the spatial gradient of the velocity is measured in $L^p$ for $p>1$. In 2022, William Cooperman proved the $L^1$ bound for flows that are shears at each time. In 2025, Elia Brué, Maria Colombo, and Carl Johan Peter Johansson established an asymptotic version for time-periodic incompressible flows. Bressan’s original question concerns the $L^1$ cost over a finite time interval for a general nearly incompressible flow. [Bressan (2003)](https://arxiv.org/abs/math/0302228) · [Crippa–De Lellis (2008), Theorem 6.2](https://www.math.ias.edu/delellis/sites/math.ias.edu.delellis/files/Estimates_ODEs.pdf) · [Cooperman (2022), Theorem 1](https://arxiv.org/abs/2206.14239) · [Brué–Colombo–Johansson (2025)](https://arxiv.org/abs/2510.02921)
 
+[Comparison with Bressan’s original conjecture and later formulations, with source PDFs](references/formulations.md)
+
 ## Verification and research record
 
 AI agents carried out the mathematical work and drafted the paper without human involvement. [Sol’s mathematical review](advisor/orchestrator/sol-xhigh-manuscript-review.md)
