@@ -1,0 +1,223 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=.88in,vmargin=.74in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={One shear across many active separation scales}}
+\setlength{\emergencystretch}{1.4em}
+\newcommand{\T}{\mathbb T^2}
+\newcommand{\dd}{\,d}
+\begin{document}
+\begin{center}
+{\Large\bfseries One shear across many active separation scales}\\[3pt]
+25 November 2026
+\end{center}
+
+Carbon's Section 42.2 bounds the material area crossing one velocity
+level curve at a single radius $R$, after dividing by $R$. We test
+summing over the radii. The same regular level can simultaneously cut
+positive-area groups at every radius, with true outward motion inside
+their first-crossing windows. All the starting observation disks can
+have the \emph{same} radius and be disjoint across the entire test.
+
+\paragraph{Statement.}
+For every $n$ there is a smooth incompressible flow mixing the original
+half-band in every disk of radius $2r$, with fixed mixing fraction
+$1/4$ and $r\downarrow0$. Observe its reverse flow $Y_t$ from the
+identity. At $n$ successive dyadic target radii $R$, with
+$R/r\ge 2^{n+10}$, there are distinct material disks initially of
+radius $r$ and two groups in each disk, each of area at least
+$c\pi r^2$. At the end of reversal one group is deep in the original
+blue half-band and one deep in the original white half-band.
+For each $R$ the sum of the initial disk areas at that radius lies
+between $cR$ and $CR$. Constants are independent of $n$.
+
+There is an interval with positive action on which the following hold
+simultaneously. Within each disk every pair formed from its two groups
+is in the open interval between its last hit of $R/2$ before its first
+hit of $R$, and that first hit. Its separation $d_t$ grows with
+$d_t'\ge c h'(t)>0$, and $\int_\T |D b(t)|\le C h'(t)$.
+For each velocity value in a fixed interval of regular values, all the
+cross-group chords meet the same horizontal component of its level set. If $\nu$ is initial area on deep-blue
+labels times the uniform $2r$-neighbor kernel restricted to deep-white
+partners (colors defined by $Y_1$), then on that interval
+\[
+  \sum_R \int_{\mathcal P_R} \frac{d_t'}{R}\dd\nu
+                  \ \ge\ c n \int_\T |D b(t)|.                  \tag{1}
+\]
+Here $\mathcal P_R$ contains the indicated cross-group pairs, oriented
+blue to white; each pair is counted at just one radius. The common
+interval can be chosen at constant unit shear speed after rescaling
+time, or velocity values can be normalized by the common speed $h'$.
+
+\paragraph{Planar placement.}
+Use a horizontal chart interval of fixed dyadic length, say $1/4$,
+and radii $R=2^{-8},2^{-9},\ldots,2^{-7-n}$.
+Write $R_{\min}$ for the smallest radius and choose the dyadic
+$r=2^{-n-12}R_{\min}$. Tile the interval at each level with
+dyadic columns of width $R$ centered at $c$. In unsheared chart
+coordinates each open cell has two lobes near $y=\pm R/4$ and
+a connecting stem at $x=c$. Its cross-section is
+$|x-c|<w_R(y)/2$ for $|y|<0.26R$. Choose an even smooth positive
+width away from the end caps, at most $0.08R$, equal to $0.07R$
+for $0.23R\le |y|\le0.25R$, and at most $R_{\min}/1000$
+for $|y|\le0.21R$. Round the ends in the remaining cap region.
+The cells are pairwise disjoint even across scales. A smaller cell
+has height at most $0.13R$, so it meets only the stem heights of a
+larger one. Every coarser midpoint is a boundary of the finer
+column grid, while a finer cell stays within the middle tenth of
+its own column. Apply the same chart shear $(x,y)\mapsto(x+y,y)$
+to all the cells. Disjointness persists, and each new cell has
+diameter less than $0.81R$.
+
+In each sheared cell choose $N_R\asymp(R/r)^2$ initial round disks
+of radius $r$ on the same mesh of pitch $3r$ in the upper lobe,
+with a sufficiently small absolute proportionality constant.
+The plateau in the upper lobe contains a parallelogram with both
+dimensions comparable to $R$. It supplies the asserted number even
+with the clearance $r$ from the boundary. For their targets split
+the unsheared cell in the transverse coordinate $(x-c)/w_R(y)$
+into $N_R$ parallel longitudinal ribbons with small gaps. In each
+ribbon take a smooth disk of exact area $\pi r^2$ running from one
+lobe to the other. Explicitly take an even transverse width profile
+proportional to $w_R(y)/N_R$, around the ribbon's center graph,
+rounding caps symmetrically beyond $|y|=0.25R$ and leaving clearance
+at the cell ends. Multiplying the transverse widths by a single
+factor sets the area exactly: the available area before this
+adjustment is at least $cR^2/N_R>\pi r^2$. Each target retains a
+fixed fraction of its area in each of the two plateau bands.
+Shear the targets by the same chart map. There are $1/(4R)$ cells
+at each scale, giving the stated area count. All distances here are
+well inside the injectivity radius, including for cells close to a
+chart edge when read in a lift.
+
+\paragraph{Realizing the disks by a smooth flow.}
+We recall the area correction explicitly. In a planar open cell
+diffeomorphic to a disk, two finite configurations of compact smooth
+disks of corresponding equal areas can be matched by a compactly
+supported smooth incompressible isotopy. First choose an ordinary
+ambient isotopy matching the disks. For example shrink them in
+disjoint neighborhoods to tiny disks, move the shrunken disks along
+paths between their centers, and undo the shrinking of the target
+disks. The simultaneous center configurations can be joined without
+collisions by moving points one at a time through auxiliary sites.
+Charts on the disks and collars (or planar smooth Schoenflies) supply
+the shrinkings, extended by smooth vector fields on their disjoint
+neighborhoods. Compact paths give a common positive clearance.
+
+For its endpoint $f$ write $\omega$ for planar area. The compact
+two-form $f^*\omega-\omega$ has a compact primitive $\alpha$ in the
+cell because its integral is zero. In a chart identifying the cell
+with $\mathbb R^2$, for a compact coefficient $g(x,y)$ subtract
+$\chi(x)\int g(u,y)\dd u$ before taking the $x$-primitive, with
+$\chi$ smooth compact of integral one. The subtracted term has a
+compact $y$-primitive since $\iint g=0$. This gives a linear choice
+of primitive smooth in parameters. Its period on each source boundary
+vanishes by equal area. Subtract the differential of a smooth function
+extending the boundary primitives on disjoint collars, so that
+$\alpha$ vanishes on boundary tangents. The vector field defined by
+$\iota_X(\omega+s(f^*\omega-\omega))=-\alpha$ is then tangent to
+each source boundary. Its time-one map $k$ preserves these disks and
+satisfies $k^* f^*\omega=\omega$ by differentiation. Finally join the
+identity to $f\circ k$ by the ordinary isotopies just constructed.
+For each map $f_t$ on that path apply the same primitive and area
+correction to $f_t^*\omega-\omega$, with no boundary condition this
+time. The corrections are identity at both endpoints since the form
+difference vanishes there. This makes the whole isotopy area-preserving,
+with fixed endpoints and support in the cell. All charts and operations
+are on compact subregions for the finite configurations used here.
+Apply this construction in the disjoint cells and concatenate smoothly.
+During the entire preparation each material disk stays in its own
+cell, hence below diameter $0.81R$.
+
+\paragraph{A common shear inside the first-hit windows.}
+Now apply $(x,y)\mapsto(x+h(t)v(y),y)$, where $h$ increases smoothly
+from zero to $2R_{\max}$. The smooth periodic $v$ is $1/2$ above
+$y=R_{\min}/100$ and $-1/2$ below $y=-R_{\min}/100$ within our
+chart. Interpolate strictly monotonically across the middle transition
+with nonzero derivative at the preimages of $[-1/4,1/4]$. Use a
+second reversed transition far from the chart. Then
+$\int_0^1 |v'|=2$ over the spatial period. Use a common interval
+with $0<h<R_{\min}/16$ and $h'=1$; its length may shrink with $n$.
+Smooth reparametrization away from this interval fits all pieces
+in unit time.
+
+Choose a point in each plateau lobe of the same ribbon. With the
+upper point first, its vertical coordinate difference from the lower
+is between $0.46R$ and $0.50R$. Its horizontal coordinate difference
+after the chart shear is between $0.38R$ and $0.58R$. Throughout the
+observation interval the additional horizontal separation is $h$.
+Thus $R/2<d_t<R$ and $d_t'=h'\Delta x_t/d_t\ge c h'$.
+The preceding preparation stayed below $R$ for every pair, and after
+the probe this shear continues monotonically to a separation greater
+than $R$, without returning to $R/2$. All these pairs started
+at distance at most $2r$. Consequently their \emph{global} first hits
+and last lower hits have the required ordering. Each chord crosses
+every regular horizontal level in the middle transition corresponding
+to values in $[-1/4,1/4]$. The entire material disk during the probe
+has diameter less than $0.81R+R_{\min}/16<R$.
+
+\paragraph{Ensuring the original colors and terminal mixing.}
+Finish the reversed history by undoing the shear and the preparation,
+then applying a vertical shear $Z(x,y)=(x,y+f_M(x))$.
+For the ideal circle-valued displacement $Mx\bmod 1$, each fixed
+measurable label set of positive area sends an asymptotic fraction
+$|I|$ to any fixed height interval $I$ as the integer $M\to\infty$.
+For rectangles this follows by counting full horizontal periods for
+each height, with error at most $2/M$ in horizontal length. Finite
+rectangle approximation proves it for measurable sets. Take the
+finite list of label preimages of the upper and lower plateau pieces
+under the finished preparation. Use the two interior intervals
+$[1/8,3/8]$ and $[5/8,7/8]$. Choosing $M$ sufficiently large for
+this list retains a fixed fraction of each plateau piece for the
+prescribed upper-blue and lower-white groups, respectively.
+
+The same ideal shear puts the original blue fraction within $C/(Mr)$
+of $1/2$ in every terminal disk of radius $2r$ for the forward flow
+$Z^{-1}$, by the horizontal chord discrepancy bound integrated in
+height. Replace the real sawtooth representative of $Mx\bmod1$ by
+a smooth periodic real function agreeing with it except on strips
+of arbitrarily small total area. Choose this error smaller than a
+fixed small fraction of the least plateau-preimage area and of $r^2$,
+and take $Mr$ large. Both the retained area fractions and the
+every-disk mixing claim follow. The smooth vertical shear is generated
+by a smooth velocity. Reversing the complete history and restarting
+with identity gives a smooth forward incompressible flow with endpoint
+$Z^{-1}$ and the specified reverse history. It satisfies exactly the
+original compression and mixing assumptions.
+
+Each oriented product of the retained groups has $\nu$-mass at least
+$c r^2$, since all its partners are within $2r$ and the neighbor
+kernel has density $1/(4\pi r^2)$. Summing their genuine radial
+velocity contributions proves (1). The same construction gives
+$\sum_R R^{-1}\sum_{i\ {\rm at}\ R}|B_i|\ge cn$ on each of the
+common regular level curves. Thus even using the disjoint original
+observation disks and charging actual signed separation fails to give
+a uniform instantaneous estimate after summation over radii.
+
+The shared observation interval has displacement $O(R_{\min})$.
+For these designated windows the total subsequent normalized growth
+of each pair under the monotone shear, up to its hit of $R$, is at
+most one. Their integrated contribution over that part is bounded
+by the total pair mass. The preparation and the final fine shear
+carry their own action. This example leaves the lower bound on the
+action of the complete mixing history open.
+
+\paragraph{Cost of the preparation in these cells.}
+For the chosen preparation the cells are invariant. In fact any
+incompressible preparation leaving them invariant pays at least
+$c/R_{\min}$ action to move the indicated round disks into the ribbons.
+At level $R$ a cell sends at least $cR^2$ area from its upper lobe
+to its lower one. Every such label travels at least $0.4R$ vertically
+while inside the stem $|y|<0.2R$. At each stem height the cross-section
+is one interval of width at most $R_{\min}/1000$. The integral of
+vertical velocity over this interval vanishes by the divergence theorem
+on the part of the invariant cell below the cut, since velocity is
+tangent on its boundary. The one-dimensional Poincar\'e inequality
+therefore gives $\int_{\rm stem}|b_y|\le C R_{\min}\int_{\rm stem}|Db|$.
+Integrating the label travel and using incompressibility proves a cost
+of at least $cR^3/R_{\min}$ per cell. The cells are disjoint, and there
+are $1/(4R)$ at each level, proving the assertion already at the
+largest fixed $R$. Thus the explicitly prepared multi-radius alignment
+is expensive over its full history, even before the final mixing shear.
+\end{document}
