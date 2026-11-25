@@ -13,3 +13,10 @@ Latest reviewed research update — ce3644f Test the logarithmic-energy rate on 
 - Carbon High. Tmux session present, local notes available (SHA-256 b87a73e387bb). Latest submitted section, in the worker’s words, “80. Zero-Strain `Adversary MR` Stress-Test, Midpoint Tree Elimination of Depths $d \le D_{\max}(\ell)$, Two-Half Midpoint Fault-Collar Localization, and $2^d$-Free Depth-Band Closure on a Single History”.
 
 Latest reviewed research update — ce3644f Test the logarithmic-energy rate on the prescribed smooth tracer at bounded preparation cost. [Orchestrator’s research log](progress.md)
+
+## 25 November 2026, 09:01 EST
+
+- Neon XHigh. Tmux session present, local notes available (SHA-256 9ccde45446a8). Latest submitted section, in the worker’s words, “61. Sharp $O(\sqrt{\kappa}\log(1/\varepsilon))$ Smooth Divergence-Free Hierarchical Dipole-Dust Mixer on Fixed Half-Band $E_0$ (Theorem AT.1), Exact Refutation of All $\kappa$-Free Bounds & the Pair-Free $(X, Y)$-PDE, & Auxiliary Scope Record of the Eccentric-Circle Conveyor (Obstruction 56)”.
+- Carbon High. Tmux session present, local notes available (SHA-256 7cfa6142b035). Latest submitted section, in the worker’s words, “81. Decoy-Gradient Audit & Static-Cell Local Action Trees $\mathcal{T}(Q^+)$, Half-Band $(1, 0)$-Essential Foliation, Curvature-Free Active-Arc Collar Law $(\bigstar_{\mathrm{CURVED\text{-}LIGHT}})$, and Interface-Hugging Slip-Ring Elimination”.
+
+Latest reviewed research update — d63618e Record Carbon’s independent correction to the dyadic crossing count. [Orchestrator’s research log](progress.md)

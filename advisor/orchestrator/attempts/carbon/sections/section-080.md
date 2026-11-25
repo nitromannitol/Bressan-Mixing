@@ -13,3 +13,7 @@
 
 **Proof.**
 *(1)* Verified directly on stepped runways $a_k, c_m$ (`|E_{\mathrm{bad}}| < 2^{-8}|Q_{\mathrm{mid}}|`). *(2a)* Sum $2^d|E_*(m(U_{d, j}); \sigma_\ell)|$ over $0 \le d \le D_{\max}(\ell)$ and use $\frac{1}{4} R_q \le \frac{2\eta(W)}{2^{M_0} R_q}$. *(2b)* Apply `Theorem 78.1(1)` forward on $W^+$ (`d_{t_*} \le \frac{3}{4} R_q \implies \frac{7}{8} R_q > \frac{9}{8}|z_2 - z_1|`) and backward on $W^-$ (`d_{t_*} > \frac{3}{4} R_q \implies \frac{1}{2} R_q < \frac{35}{64} R_q < \frac{7}{8}|z_2 - z_1|`). *(2c)* Sum $\eta(U_{d, j})$ over $1 \le j \le 2^d$ to $< 2\eta_m$ and apply Markov at $2 M$. $\square$
+
+
+---
+
