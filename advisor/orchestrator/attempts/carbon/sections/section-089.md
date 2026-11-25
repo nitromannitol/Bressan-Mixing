@@ -23,3 +23,7 @@
 
 **Proof.**
 *(1)* $\int_{\partial U_\nu} \frac{\mathbf{1}_{B(x_1, 2 R_q)}(y)}{R_q L_\nu(x_1, q)}\,d\mathcal{H}^1(y) = \frac{1}{R_q}$ identically whenever $w_\nu \ge 32 R_q$ and $\Delta\mathbf{1}_{U_\nu} = 1$; Tonelli gives the exact dual identity and Markov on $\{\widehat{W}_s^{\mathrm{strad}, \le Q_\varepsilon - m_\Lambda} > \frac{1}{2}\Lambda\}$ gives the tail bound. *(2)* For $12 \le p \le q$ and $y \in B(x_q, 2 R_q) \cap B(x_p, 2 R_p)$, $|x_q - x_p|_{\mathbb{T}^2} < 2 R_q + 2 R_p \le 4 R_p \implies \frac{1}{R_p L_\nu(x_p, p)} \le \frac{1}{2 R_p^2} \le \widetilde{K}_p(x_q - x_p)$. *(3)* Direct evaluation of $\|\partial_{y_1} u_2\|_{L^1}$ and $\|\partial_{y_2} u_1\|_{L^1}$ across $k = 0, \dots, 4^{J-1} - 1$. $\square$
+
+
+---
+
