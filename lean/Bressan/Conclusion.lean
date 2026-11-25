@@ -69,7 +69,7 @@ theorem counterexample_of_finite_construction (h : FiniteConstruction) : Counter
     unfold cost
     apply intervalIntegral.integral_nonneg (by norm_num)
     intro t _
-    exact integral_nonneg (fun _ => norm_nonneg _)
+    exact integral_nonneg (fun _ => gradientSize_nonneg _)
   · have hpos := (radius_mem n).1
     have hsmall := (radius_mem n).2
     have hl : 0 < Real.log (1 / radius n) := Real.log_pos (by rw [lt_div_iff₀ hpos]; linarith)

@@ -146,10 +146,11 @@ theorem cycle_preimage_left (a w t : ℝ) (Y : Set ℝ) (ht : t ∈ Icc a (a+w))
 /-- A genuine measure-preserving bijection on the plane, equal to the
 identity outside the specified rectangle and moving exactly half its
 blue area into the left half of that rectangle. -/
-theorem balanced_cycle (E : Set (ℝ × ℝ)) (hE : MeasurableSet E) (hfin : volume E ≠ ∞)
+theorem balanced_cycle_with_cut (E : Set (ℝ × ℝ)) (hE : MeasurableSet E) (hfin : volume E ≠ ∞)
     (Y : Set ℝ) (hY : MeasurableSet Y) (a w : ℝ) (hw : 0 ≤ w)
     (box : E ⊆ Ioc a (a+2*w) ×ˢ Y) :
     ∃ e : (ℝ × ℝ) ≃ᵐ (ℝ × ℝ),
+      (∃ (t : ℝ) (ht : t ∈ Icc a (a+2*w)), e = cycleEquiv a (2*w) t Y hY ht) ∧
       MeasurePreserving e volume volume ∧
       (∀ p ∉ Ioc a (a+2*w) ×ˢ Y, e p = p) ∧
       volume.real ((e '' E) ∩ (Ioc a (a+w) ×ˢ Y)) = volume.real E / 2 := by
@@ -157,7 +158,7 @@ theorem balanced_cycle (E : Set (ℝ × ℝ)) (hE : MeasurableSet E) (hfin : vol
   have ht' : t ∈ Icc a (a+2*w) := ⟨ht.1, by linarith [ht.2]⟩
   let e := cycleEquiv a (2*w) t Y hY ht'
   have he : MeasurePreserving e volume volume := horizontalCycle_preserving _ _ _ _ hY ht'
-  refine ⟨e,he,fun p hp => cycle_fixes_outside _ _ _ _ p hp,?_⟩
+  refine ⟨e,⟨t,ht',rfl⟩,he,fun p hp => cycle_fixes_outside _ _ _ _ p hp,?_⟩
   have hpre : e ⁻¹' (Ioc a (a+w) ×ˢ Y) = Ioc t (t+w) ×ˢ Y := cycle_preimage_left a w t Y ht
   have restore : E ∩ (Ioc t (t+w) ×ˢ Y) = E ∩ (Ioc t (t+w) ×ˢ univ) := by
     ext p
@@ -169,5 +170,15 @@ theorem balanced_cycle (E : Set (ℝ × ℝ)) (hE : MeasurableSet E) (hfin : vol
   have hvol := he.measure_preimage_equiv ((e '' E) ∩ (Ioc a (a+w) ×ˢ Y))
   rw [preimage_inter, e.injective.preimage_image, hpre, restore] at hvol
   exact ((congrArg ENNReal.toReal hvol).symm).trans half
+
+theorem balanced_cycle (E : Set (ℝ × ℝ)) (hE : MeasurableSet E) (hfin : volume E ≠ ∞)
+    (Y : Set ℝ) (hY : MeasurableSet Y) (a w : ℝ) (hw : 0 ≤ w)
+    (box : E ⊆ Ioc a (a+2*w) ×ˢ Y) :
+    ∃ e : (ℝ × ℝ) ≃ᵐ (ℝ × ℝ),
+      MeasurePreserving e volume volume ∧
+      (∀ p ∉ Ioc a (a+2*w) ×ˢ Y, e p = p) ∧
+      volume.real ((e '' E) ∩ (Ioc a (a+w) ×ˢ Y)) = volume.real E / 2 := by
+  obtain ⟨e,_,facts⟩ := balanced_cycle_with_cut E hE hfin Y hY a w hw box
+  exact ⟨e,facts⟩
 
 end Bressan.Repair

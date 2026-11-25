@@ -33,8 +33,16 @@ structure IncompressibleFlow where
     (fderiv ℝ (trajectory t) p).toLinearMap.det = 1
   preservesArea : ∀ t ∈ Icc (0 : ℝ) 1, MeasurePreserving (trajectory t) volume volume
 
+/-- The Frobenius norm of the spatial differential, in the two Euclidean
+coordinate directions, as used in the manuscript. -/
+def gradientSize (L : Plane →L[ℝ] Plane) : ℝ :=
+  Real.sqrt (∑ i : Fin 2, ‖L (EuclideanSpace.single i (1 : ℝ))‖ ^ 2)
+
+theorem gradientSize_nonneg (L : Plane →L[ℝ] Plane) : 0 ≤ gradientSize L :=
+  Real.sqrt_nonneg _
+
 def cost (X : IncompressibleFlow) : ℝ :=
-  ∫ t in (0 : ℝ)..1, ∫ p in unitCell, ‖fderiv ℝ (X.velocity t) p‖
+  ∫ t in (0 : ℝ)..1, ∫ p in unitCell, gradientSize (fderiv ℝ (X.velocity t) p)
 
 def mixed (A : Set Plane) (κ ε : ℝ) : Prop :=
   ∀ p : Plane,

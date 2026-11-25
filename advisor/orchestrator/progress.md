@@ -1724,3 +1724,7 @@ Lean checks the [complete schedule endpoint identity](../../lean/Bressan/Schedul
 ## 25 November 2026 at 20:15 UTC
 
 The local Astra Max session found an exact refinement into parallel bands after five rounds of simplification. The [four-page proof](../../proofs/sweeping-parallel-bands.pdf) removes the pair estimate and dyadic repair. A fresh external Sol xhigh reviewer confirmed the theorem and identified a domain correction for the sublevel-area formula. The corrected paper, [referee report](parallel-bands-review.md), and finite checks are available. Work on the shared smooth rotation primitive and the complete Lean proofs continues.
+
+## 25 November 2026 at 20:18 UTC
+
+The [guarded schedule mass estimate](../../lean/Bressan/PairsMass.lean) and [recursive repair word on the torus](../../lean/Bressan/RepairTerminal.lean) now refer to actual measurable maps. The [smooth shear](../../lean/Bressan/ShearFlow.lean) meets the original flow equation, periodicity, all-time area preservation and the uniform Frobenius gradient bound, with an arbitrarily small exceptional area. The two-flow construction is in [Concatenation.lean](../../lean/Bressan/Concatenation.lean). These are checked intermediate theorems. The rotation flow and assembly remain in progress.
