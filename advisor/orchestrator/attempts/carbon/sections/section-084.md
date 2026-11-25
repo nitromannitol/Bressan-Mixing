@@ -8,3 +8,7 @@
 
 **Proof.**
 Proved completely from first principles in `Theorem 4.5` of `candidate-proof.md`. $\square$
+
+
+---
+
