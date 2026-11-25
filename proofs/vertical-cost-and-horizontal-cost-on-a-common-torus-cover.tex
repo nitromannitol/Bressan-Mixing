@@ -1,0 +1,147 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=.97in,vmargin=.8in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{1.3em}
+\newcommand{\T}{\mathbb T^2}
+\newcommand{\dd}{\,d}
+\newcommand{\fr}[1]{\left\{#1\right\}}
+\begin{document}
+\begin{center}
+{\Large\bfseries Vertical and horizontal stirring costs on a common torus cover}\\[4pt]
+25 November 2026
+\end{center}
+Neon's checkpoint 36 gives a smooth candidate with bounded vertical
+cost and quadratic logarithmic horizontal cost. Intermediate inverse
+iterates introduce extra cuts. We retain all of them and verify
+mixing in every disk. We also prove a matching lower bound for
+arbitrary words on the same type of cover from the ordinary
+$L^1$ costs, with unrestricted order and number of stages.
+
+\paragraph{A lower bound for the whole family.}
+Write $\{u\}\in[0,1)$ for fractional part. Fix a positive integer
+$m$. On the unit torus consider arbitrary compositions of
+\[
+ H_p(x,y)=(x+p y,y),\quad p\in m\mathbb Z,\qquad
+ V_q(x,y)=(x,y+q\{x\}),\quad q\in m^{-1}\mathbb Z
+\]
+modulo one. Each map and its inverse preserve area, including
+when $V_q$ has a jump. Constant translations can occur between stages.
+Put $A=\sum |p|$ and $B=\sum |q|$. Replace the ideal stages by smooth
+area-preserving shears agreeing with them off strips of total area
+$\eta$, summed over stages. Suppose the smooth word takes the original
+horizontal half-band to a set with both fractions at least $\kappa$
+in every disk of radius $\varepsilon$. Then
+\[
+ \frac{\kappa}{32}-\eta
+      \ \le\ \varepsilon
+       \left[1+2(B+\sqrt{AB})\exp(2\sqrt{AB})\right].               \tag{1}
+\]
+In particular if $\eta\le\kappa/64$ and $B$ stays bounded above by
+a fixed positive constant, $AB\ge c\log^2(1/\varepsilon)$ for
+sufficiently small $\varepsilon$ depending on the fixed bounds.
+This holds uniformly in $m$. If the profiles have the specified
+slopes on the complements of the return strips, the physical
+horizontal and vertical gradient actions are at least $(1-\eta)A$
+and $(1-\eta)B$. Thus (1) implies the same lower cost order for
+those smooth implementations. It includes an arbitrary number of
+very weak vertical stages.
+
+To prove (1), invert the ideal word. Under the covering
+$\Pi_m(x,y)=(x,my\bmod1)$ each stage induces an integer linear
+torus automorphism, up to a translation. Hence just before any
+inverse vertical stage the horizontal coordinate is a circle
+character $\{n_i\cdot z+c_i\}$ in the terminal position $z$, where
+$n_i$ is a nonzero integer row. More precisely it is the first row
+of the product $P_i$ of ordinary physical shear matrices in the
+preceding inverse stages. This follows by conjugating their linear
+parts by $\operatorname{diag}(1,m)$, or multiplying the induced
+integer matrices on the cover. The vertical coordinate after the
+whole inverse word is therefore exactly
+\[
+ Y_2(z)=z_2+c+\sum_i q_i'\{n_i\cdot z+c_i\}\pmod1 ,
+                  \qquad \sum_i |q_i'|=B .                         \tag{2}
+\]
+The signs are those of the inverse stages.
+
+For $AB>0$, conjugate the physical shear matrices by
+$\operatorname{diag}((B/A)^{1/4},(A/B)^{1/4})$. The sums of the
+absolute horizontal and vertical coefficients in these coordinates
+are each $\sqrt{AB}$. Thus the conjugate of \emph{every partial product}
+has operator norm at most $E=\exp(2\sqrt{AB})$, by $1+s\le e^s$.
+Consequently $|(n_i)_1|\le E$ and $|(n_i)_2|\le\sqrt{A/B}\,E$.
+For any $h$ the area integral of
+$|\{n_i\cdot(z+h)+c_i\}-\{n_i\cdot z+c_i\}|$ is
+$2t(1-t)\le2|n_i\cdot h|$, with $t=\{n_i\cdot h\}$, because a
+nonzero integer character sends uniform area to uniform circle
+measure. Apply this to (2) and use the triangle inequality for
+circle distance. For $|h|\le\varepsilon$ the mean vertical
+separation of these inverse neighbors is bounded by the right side
+of (1). For $B=0$ the height difference is simply $h_2$; for
+$A=0$ every row is $(1,0)$ and the same bound follows directly.
+
+For the smooth inverse, take uniform $z$ and independent uniform
+$h$ in $B_\varepsilon(0)$. The area of points sent into the middle
+quarter-band is $1/4$; each such point has at least fraction
+$\kappa$ of neighbors sent outside the half-band. Their vertical
+circle separation is at least $1/8$. Replacing the smooth inverse
+by the ideal inverse changes the expected separation by at most
+$\eta$: the two maps agree off an exceptional area at most $\eta$
+by area preservation and induction through the stages, and either
+endpoint can be exceptional, at loss at most $1/2$ per pair.
+This proves (1).
+
+\paragraph{Checking the upper construction with every cut included.}
+For an integer $K\ge2$ set $m=K$. Use the word
+$(H_K V_{1/K})^K V_1$ from the checkpoint, applied from right to
+left. The repeated block induces $M=\left(\begin{smallmatrix}
+2&1\\1&1\end{smallmatrix}\right)$ on the cover. At a fixed terminal
+horizontal coordinate $x$ the horizontal coordinate after inverting
+$j$ blocks is
+\[
+ u_j(y)=\{a_j x-f_j y\},\qquad f_j=K F_{2j},
+\]
+where $F_0=0,F_1=1$ are the Fibonacci numbers and $a_j=(M^{-j})_{11}$.
+This uses $(M^{-j})_{12}=-F_{2j}$. Inverting one block subtracts
+$u_j/K$ from the height. The preparation $V_1$ then subtracts
+$u_K$, so the exact original height on that line is
+\[
+ f_Ky-a_Kx+h_x(y)\pmod1,\qquad
+ h_x(y)=y-K^{-1}\sum_{j=1}^K u_j(y).                               \tag{3}
+\]
+In particular the intermediate sawtooth cuts need not coincide with
+cuts of $u_K$. On \emph{any} interval $I$, of length at most one,
+\[
+ \operatorname{Var}_I h_x\le |I|+
+       K^{-1}\sum_{j=1}^K(2f_j |I|+1)
+       \le 1+|I|+ C f_K |I|/K.
+\]
+On a full period of $f_K y$, freezing $h_x$ at its initial value
+gives exactly half of each color. Unfreezing can alter membership
+only when the frozen phase is within the oscillation of $h_x$ of
+an interface. The affected length is at most four times that
+oscillation divided by $f_K$. Sum the variations over the periods
+and allow at most two partial periods. The discrepancy from half
+the length in $I$ is at most $C(|I|/K+1/f_K)$ uniformly in $x$.
+Vertical slicing of any $\varepsilon$-disk gives a fractional error
+$\le C(1/K+1/(\varepsilon f_K))$.
+
+Take $K=\lceil\tfrac12\log_\phi(1/\varepsilon)\rceil$,
+$\phi=(1+\sqrt5)/2$. Then $\varepsilon f_K\gtrsim K$.
+For each fixed $\kappa<1/2$ and sufficiently small $\varepsilon$,
+the ideal error is at most $(1/2-\kappa)/2$. Use smooth periodic
+sawtooths of total variation less than two, of slope one away from
+a return strip, equal to the fractional part there. They can be
+made by prescribing derivative one minus a smooth nonnegative
+unit-mass bump inside the seam strip and fixing the additive
+constant. Choose the sum of the widths of all return strips below
+$\pi\varepsilon^2(1/2-\kappa)/2$. The smooth and ideal final colors
+differ on at most that area. This proves the required fractions on
+every disk. Flat-ended shear clocks give a smooth incompressible
+isotopy with horizontal cost below $2K^2$ and vertical cost below
+$4$. Combined with (1), these orders are sharp in the specified
+family when the vertical cost is bounded and the return strips
+are small. The argument for (1) uses the common cover to retain
+(2); general smooth velocities have no such formula.
+\end{document}
