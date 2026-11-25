@@ -226,6 +226,40 @@ lift, away from the null set of nondifferentiability. Diagonal
 pairs give zero. Now apply (4) with $V$ and the projected measure
 of $|S b_t|$. The lower bound uses $R-m\le V$.
 
+\paragraph{At zero cutoff the comparison itself is compression independent.}
+For each fixed smooth flow set the costs to zero on diagonal pairs
+when $h=0$. Then
+\[
+ \arc_0\le C\oscill_0+C\Psi(C A),
+ \qquad
+ \sup_\pi\int\log(1+V/m)\dd\pi\le C\oscill_0+C\Psi(C A_S).        \tag{5}
+\]
+No quantitative Jacobian hypothesis is needed. To see why the cutoff
+matters, in (4) with $h=0$ use $b_t$ directly and $e_0=0$. The local
+$1/d$ potentials of the gradient or strain project to $\nu_G$ without
+any small-radius error. The rest of (4) is unchanged for distinct
+labels on a genuinely bi-Lipschitz set.
+
+For the good sets, let $h\downarrow0$ in the dual construction.
+For this fixed flow all $c_h$ are bounded by some finite $D$,
+by smooth invertibility at all times. Clip the nonnegative feasible
+potentials to $D$; this preserves feasibility. Extract a weak-star
+limit $f$ of a sequence with dual error tending to zero, giving
+$2\int f\le\oscill_0$. For distinct Lebesgue points $x,y$ of $f$,
+average the feasible inequalities on the product of two disjoint
+small balls, take the weak-star limit, and then shrink both balls.
+The costs converge uniformly there and the zero-cutoff cost is
+continuous off the diagonal. Thus $c_0(x,y)\le f(x)+f(y)$ on
+every such pair, including pairs charged by singular couplings.
+The closure of the Lebesgue points where $f\le s/16$ is
+$e^{s/8}$-bi-Lipschitz for the entire trajectory, again by continuity
+off the diagonal. Its complement has area at most $|\{f>s/16\}|$.
+The same tail integration now uses just the weak bound for
+$\mathcal M\nu_G$ and proves (5).
+The contracting core in the example below incurs an unregularized
+log distance range of at least $\log(r/\delta)$ on the indicated
+annular reflection pairs. A fixed cutoff hides that range.
+
 \paragraph{Sharp loss when compression deteriorates.}
 Fix any $h\in(0,1/16]$. There are smooth flows of action at most one
 with two-sided compression parameter $\beta\downarrow0$ for which
