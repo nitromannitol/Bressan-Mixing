@@ -17,3 +17,7 @@
 
 **Proof.**
 Verified line-by-line from `Proposition 4.4(1)` (`with L_{\mathrm{tor}} = 2^{12}\tilde{\ell}` and $c_0 = \frac{\ln 2}{26880}$ so $\frac{\ln 2}{6720} = 4 c_0 \implies \exp(-4 c_0\lambda^2\Lambda^{(m)}) = \theta_m^4$) and `Phase 48 Theorems 48.1–48.3`. $\square$
+
+
+---
+

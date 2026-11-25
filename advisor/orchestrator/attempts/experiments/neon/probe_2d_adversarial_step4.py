@@ -33,12 +33,34 @@ def exact_K_eps(p, dist, n):
     r, c = linear_sum_assignment(-C)
     return float(np.mean(C[r, c]))
 
-def fast_M_mix_and_eig(p, L_mat, n_restarts=4):
-    """Fast scalar L^infty lower bound for Q_eps(f o W^{-1}) - Q_eps(f) + top eigenvalue check."""
+def fast_M_mix_and_eig(p, L_mat, n_restarts=4, fast_only=False):
+    """Fast scalar L^infty lower bound for Q_eps(f o W^{-1}) - Q_eps(f)."""
     T = L_mat[np.ix_(p, p)] - L_mat
     N = T.shape[0]
-    evals, evecs = np.linalg.eigh(T)
     best = 0.0
+    if fast_only:
+        # Ultra-fast power-like ascent from 3 deterministic/random seeds (no eigh!)
+        n = int(round(math.sqrt(N)))
+        ix = np.arange(N) // n
+        iy = np.arange(N) % n
+        seeds = [
+            np.where(iy < n // 2, 1.0, -1.0),
+            np.where(ix < n // 2, 1.0, -1.0),
+            np.where(((ix + iy) % n) < n // 2, 1.0, -1.0),
+        ]
+        for f0 in seeds:
+            f = f0.copy()
+            for _ in range(12):
+                g = T @ f
+                fn = np.where(g >= 0, 1.0, -1.0)
+                if np.array_equal(fn, f):
+                    break
+                f = fn
+            val = float(f @ (T @ f)) / N
+            if val > best:
+                best = val
+        return best, 0.0
+    evals, evecs = np.linalg.eigh(T)
     for k in range(1, min(n_restarts, N) + 1):
         f = np.where(evecs[:, -k] >= 0, 1.0, -1.0)
         for _ in range(25):
@@ -198,7 +220,7 @@ def greedy_beam_search(n, budget, dist, L_mat, moves, objective="K", beam_w=4, s
                 if objective == "K":
                     val = exact_K_eps(pn, dist, n)
                 else:
-                    val, _ = fast_M_mix_and_eig(pn, L_mat, n_restarts=2)
+                    val, _ = fast_M_mix_and_eig(pn, L_mat, fast_only=True)
                 # Rank by marginal gain per unit cost (with slight bias toward total score)
                 ratio = (val - sc) / max(c, 1e-9)
                 nh = dict(hist)
@@ -232,18 +254,20 @@ def main():
         Sp_step, Sd_step = exact_sdp_S_eps(p_step, L_mat)
 
         # Optimize K_eps (Step 4)
-        sample_k = 80 if n <= 12 else 45
-        beam_w = 4 if n <= 12 else 3
+        sample_k = 50 if n <= 12 else 25
+        beam_w = 3 if n <= 12 else 2
         valK, costK, pK, histK = greedy_beam_search(n, budget, dist, L_mat, moves, objective="K", beam_w=beam_w, sample_k=sample_k, rng=rng)
         # Optimize M_mix (Theorem AV.1)
         valM, costM, pM, histM = greedy_beam_search(n, budget, dist, L_mat, moves, objective="M", beam_w=beam_w, sample_k=sample_k, rng=rng)
+        valM_full, _ = fast_M_mix_and_eig(pM, L_mat, n_restarts=6)
+        valM = max(valM, valM_full)
         Sp_M, Sd_M = exact_sdp_S_eps(pM, L_mat)
         K_of_pM = exact_K_eps(pM, dist, n)
 
-        print(f"\nn={n:2d} (log n={math.log(n):.2f}, |moves|={len(moves)}):")
-        print(f"  StepShear(cost=1.0)  : K_eps={K_step:.4f} | M_mix={M_step:.4f} | S_eps in [{Sp_step:.4f}, {Sd_step:.4f}]")
-        print(f"  Adv-2D max K_eps     : K_eps={valK:.4f} (cost={costK:.3f}, ratio/step={valK/K_step:.3f}) | moves={histK}")
-        print(f"  Adv-2D max M_mix     : M_mix={valM:.4f} (cost={costM:.3f}, ratio/step={valM/M_step:.3f}) | S_eps in [{Sp_M:.4f}, {Sd_M:.4f}] | K_eps={K_of_pM:.4f} | moves={histM}")
+        print(f"\nn={n:2d} (log n={math.log(n):.2f}, |moves|={len(moves)}):", flush=True)
+        print(f"  StepShear(cost=1.0)  : K_eps={K_step:.4f} | M_mix={M_step:.4f} | S_eps in [{Sp_step:.4f}, {Sd_step:.4f}]", flush=True)
+        print(f"  Adv-2D max K_eps     : K_eps={valK:.4f} (cost={costK:.3f}, ratio/step={valK/K_step:.3f}) | moves={histK}", flush=True)
+        print(f"  Adv-2D max M_mix     : M_mix={valM:.4f} (cost={costM:.3f}, ratio/step={valM/M_step:.3f}) | S_eps in [{Sp_M:.4f}, {Sd_M:.4f}] | K_eps={K_of_pM:.4f} | moves={histM}", flush=True)
 
 if __name__ == "__main__":
     main()

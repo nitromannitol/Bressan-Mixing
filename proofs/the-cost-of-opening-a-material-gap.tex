@@ -1,0 +1,124 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[margin=.88in]{geometry}
+\newcommand{\dd}{\,d}
+\title{The cost of opening a gap between material faces}
+\author{Referee note on Carbon's Section 97 and Phase 48, Theorem 48.2}
+\date{25 November 2026}
+\begin{document}
+\maketitle
+Two wide patches can separate normally through many scales with zero strain on
+both patches and unit flow Jacobian. When the facing boundaries remain graphs
+over a common interval, the fluid entering between them gives a logarithmic
+lower bound on the gradient action inside the gap. The weight of this bound
+is the square of the length of the common interval.
+
+\paragraph{Material graphs under bounded compression.}
+Work in a translating Cartesian chart of the flat torus. Write $u$ for
+velocity relative to the chart. Fix an interval $I=(-L/2,L/2)$ and let
+\[
+ S(t)=\{(x,y): x\in I,\ a(t,x)<y<c(t,x)\},\qquad h=c-a>0 .
+\]
+Assume the graph pieces are material throughout the observation interval
+$[t_0,t_1]$. Thus $f_t+u_1(t,x,f) f_x=u_2(t,x,f)$ for $f=a,c$.
+Assume $u_1(t,x,a)=0$, as happens on a rigidly translating lower patch
+in its own frame. There is no tangential condition on the upper face.
+Let $\phi(x)=L/2-|x|$, $P=\int_I\phi=L^2/4$, and set
+\[
+ H(t)=P^{-1}\int_I\phi h\dd x,\qquad
+ K=\sup_{t\in[t_0,t_1]}\frac{\sup_{x\in I}h(t,x)}{H(t)} .
+\]
+Suppose the flow from the prescribed initial time has Jacobian between
+$\lambda$ and $\lambda^{-1}$. Then
+\begin{equation}
+ \int_{t_0}^{t_1}\int_{S(t)}|D u|_{\rm op}\dd x\dd y\dd t
+ \ \ge\ \frac{\lambda^2 L^2}{4K}
+ \left(\left|\log\frac{H(t_1)}{H(t_0)}\right|
+                  -2\log\frac1\lambda\right)_+ .
+ \label{slot}
+\end{equation}
+This applies to nonmonotone openings and closings. It requires no estimate
+on the derivatives of the two graphs.
+
+\paragraph{Proof.}
+Transport initial Lebesgue measure by the full flow. Its density $\rho$ in
+the chart satisfies $\lambda\le\rho\le\lambda^{-1}$ and the continuity
+equation with velocity $u$. Set $m(t,x)=\int_a^c\rho\dd y$ and
+$F(t,x)=\int_a^c\rho u_1\dd y$. The two material boundary conditions
+cancel the endpoint terms in the Leibniz rule, giving $m_t+F_x=0$.
+Consequently $M(t)=\int_I\phi m\dd x$ satisfies
+$M'=\int_I\phi' F\dd x$. Since the horizontal velocity vanishes at the
+lower face,
+\[
+ |F(t,x)|\le\lambda^{-1}h(t,x)
+       \int_{a(t,x)}^{c(t,x)}|\partial_yu_1(t,x,y)|\dd y .
+\]
+Use $M\ge\lambda P H$, $|\phi'|\le1$ and
+$|\partial_y u_1|\le |D u|_{\rm op}$ to obtain
+\[
+ |(\log M)'| \le \frac{K}{\lambda^2 P}\int_{S(t)}|D u|_{\rm op}.
+\]
+At either endpoint $\lambda \le M/(P H)\le\lambda^{-1}$.
+Integration gives (\ref{slot}). For finitely many such observations
+with spacetime overlap at most $n$, the sum of the right sides of
+(\ref{slot}) is at most $n$ times the full action, by integration of
+the sum of the gap indicators. For reverse trajectories one can transport
+the original density along the reversed history and retain its original
+bounds, even though the relative flow Jacobian has bounds involving
+$\lambda^2$.
+
+\paragraph{Parallel incompressible faces.}
+In a frame with stationary bottom $y=0$, take a horizontal top $y=g(t)$.
+If the horizontal velocity vanishes on both faces, the sharper estimate is
+\begin{equation}
+ \int_{S(t)}|D u|_{\rm op}
+ \ \ge\ \frac{L^2}{2}\frac{|g'(t)|}{g(t)} .
+ \label{parallel}
+\end{equation}
+Indeed $\rho=1$ gives $F_x=-g'$, so
+$\int_I |F|\ge |g'| L^2/4$ by minimizing the integral of the absolute
+value of an affine function over its constant term. A function vanishing
+at both ends of a vertical segment has supremum bounded by half its total
+variation. Hence $|F|\le (g/2)\int_0^g|\partial_yu_1|\dd y$, proving
+(\ref{parallel}).
+
+\paragraph{Two rigid patches opening through arbitrarily many scales.}
+Take $0<L<1/16$ and a smooth nondecreasing $g$ from $d$ to $D$ with
+$0<d<D\le L/4$, flat at the time endpoints. In a coordinate square
+centered at the origin choose smooth bounded cutoffs $\chi,\theta$ equal
+to one on $[-3/4,3/4]$ and supported in $(-2,2)$. Choose a smooth
+$H_0$ equal to zero on $(-\infty,1/4]$ and one on $[3/4,\infty)$.
+Use the compactly supported stream function
+\[
+ \psi(t,x,y)=-g'(t)\,x\,\chi(x/L)\,\theta(y/L)\,H_0(y/g(t)),
+ \qquad u=(\partial_y\psi,-\partial_x\psi).
+\]
+Extend by zero on the torus. On neighborhoods of
+$I\times[-L/4,0]$ and $I\times[g(t),g(t)+L/4]$ the velocities are
+respectively $0$ and $(0,g'(t))$. These material rectangles have
+pointwise zero accumulated strain. Points with the same horizontal
+coordinate on the two faces increase their separation by the factor
+$D/d$, which can be arbitrarily large. The whole flow preserves area.
+
+The order of (\ref{parallel}) is attained. To see the upper bound write
+$A=x\chi(x/L)$ and $B=\theta(y/L)H_0(y/g)$. The one-dimensional bounds
+$\|A\|_1\lesssim L^2$, $\|A'\|_1\lesssim L$, $\|A''\|_1\lesssim1$ and
+$\|B\|_1\lesssim L$, $\|B'\|_1\lesssim1$,
+$\|B''\|_1\lesssim L^{-1}+g^{-1}$ follow by scaling the fixed cutoffs.
+The three second derivatives give
+$\int|D u|\lesssim |g'|(L+L^2/g)$, hence full action
+$\lesssim L^2\log(D/d)$ since $g\le L/4$.
+
+\paragraph{Scope of the correction.}
+Section 97.1(2) infers excessive strain on a tracked endpoint from relative
+normal displacement across a thin buffer. The two rectangles disprove this
+kinematic implication even with incompressibility and wide rigid patches.
+The compensating deformation occurs between the faces. Estimate
+(\ref{slot}) quantifies that mechanism under the original compression
+hypothesis. Application to Carbon's Lemma 5.1 would require producing
+material gaps of sufficient total squared span, with controlled aspect
+ratios and spacetime overlap, from the actual crossing pairs. The
+candidate supplies no such implication. This example tests a local
+inference and makes no claim of every-disk mixing.
+\end{document}
