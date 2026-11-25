@@ -1,0 +1,221 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=.92in,vmargin=.80in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Which velocity domains must act before a pair separates}}
+\setlength{\emergencystretch}{1.3em}
+\newcommand{\dd}{\,d}
+\newcommand{\T}{\mathbb T^2}
+\begin{document}
+\begin{center}
+{\Large\bfseries Which velocity domains must act before a pair separates}\\[3pt]
+Bressan Mixing Project, 25 November 2026
+\end{center}
+
+Carbon's Sections 47--52 separate the velocity levels contributing
+to a pair's growth. A cutoff on the \emph{total} gradient nearby can also
+record motion that has very little effect on either endpoint. We give a
+scale-dependent velocity decomposition and use it in a moving-region
+compactness argument for the actual trajectories. The error estimate
+includes the ambient transported density as well as the selected endpoints.
+
+\paragraph{Removing velocity domains at all scales.}
+Let $b$ be smooth on the unit torus. Subtract its spatial mean, component
+by component, and represent each positive and negative part by integrating
+the indicators of the connected components $U$ of its superlevel sets
+at heights $s>0$. Restore the mean in the retained field. With $P(U)$
+the perimeter, discard a component at radius $R$ if
+\[
+                         |U|/P(U)<L R .
+\]
+Write $b=v_R+e_R$, with $e_R$ the signed sum of the discarded terms.
+Use regular heights; the coarea formula makes the exceptional heights
+irrelevant. Components are measurable in the parameters: one may enumerate
+them by their first rational point in a fixed ordering, testing
+connectivity by finite polygonal paths in the open set. For each component
+field the variation of its retained integral is bounded by the integral
+of the retained perimeter measures, locally as well as globally.
+Consequently $v_R(t)$ has spatially bounded variation. For \emph{any}
+geometric list of radii with ratio two and any $L>0$,
+\[
+         \sum_R R^{-1}\int_\T |e_R(t,x)|\dd x
+                        \le C L \int_\T |D b(t,x)|\dd x .           \tag{1}
+\]
+Indeed a discarded component contributes at most
+$|U|\sum_{R>|U|/(L P(U))}R^{-1}\le2 L P(U)$.
+Coarea and the sum over signs and coordinates prove (1).
+Thus the accumulated error in relative velocity divided by radius,
+summed over transported pair measures with both marginals bounded by
+$B$ times area, is at most $CBL A$, where $A=\iint |Db|$.
+The same bound holds for the two \emph{absolute} errors separately.
+
+For any smooth flow $Y_t$ of lower Jacobian bound $\beta$ define
+\[
+ J_R(u)= R^{-3}\int_0^1\int_{B(Y_tu,8R)} |e_R(t,x)|\dd x\dd t .
+\]
+Fubini, (1), and $|\{u:Y_tu\in B(x,8R)\}|\le64\pi R^2/\beta$
+give
+\[
+                    \sum_R\int_\T J_R(u)\dd u\le C L A/\beta .    \tag{2}
+\]
+This is a bound on the discrepancy throughout the moving neighborhoods,
+including points that neither member of the observed pair visits.
+
+\paragraph{Stability of the moving-region estimate.}
+Fix $M,B,\beta>0$ and $0<a\le1$. Suppose the true velocity $b$
+has an ambient continuity-equation density in $[\beta,\beta^{-1}]$.
+In the moving ball $B(c(t),8R)$ on an interval $I$, write $b=v+e$,
+with spatial $BV$ field $v$, and assume
+\[
+ R^{-2}\int_I |D v(t)|(B(c(t),8R))\dd t\le M,\qquad
+ R^{-3}\int_I\int_{B(c(t),8R)}|e|\dd x\dd t\le j .
+\]
+A measure of trajectory pairs with individual active intervals, both
+active marginals bounded by $B$ times area, and both endpoints staying
+in $\overline B(c(t),R)$ while active, has mass at most
+$R^2\Omega_{M,B,\beta,a}(\delta+j)$ going from distance $\le\delta R$
+to $\ge aR$. Here $\Omega(h)\to0$ as $h\downarrow0$ and $R\le1/64$.
+Only the true flow needs an ambient density.
+
+Here are the changes to the proof of
+\href{separation-at-individual-times-in-a-moving-region.pdf}
+{separation at individual times in a moving region}.
+Argue by contradiction along $\delta+j\to0$ at fixed positive normalized
+mass $\theta$, restricting the measure to that mass. Use radius-one
+coordinates, normalize the mass by $R^2$, and use the clock given by
+the variation of $v$ plus uniform time. After subtracting its instantaneous
+ball mean, $v$ is bounded in $L^\infty_t L^2_x$ by $C(1+M)$ by
+$BV$ Sobolev--Poincar\'e; the rescaled residual has space-time $L^1$
+norm at most $j$. Along pairs the average of the integral of the
+two squared centered retained speeds is bounded by $CB(1+M)^2$, and
+the average of the integral of both absolute residual speeds is at
+most $2Bj$. Discard a set of mass less than $\theta/2$ by bounding
+the individual squared-speed integral by a fixed $H$ and the residual
+integral by $a/8$. Increasing $H$ and taking $j$ small ensures these
+two bounds simultaneously. The crossing from $a/2$ to $a$ now takes
+time at least $c a^2/H$ by Cauchy--Schwarz on the retained velocities.
+Time averaging supplies a common observation time with positive mass
+already separated by $a/2$.
+
+Split that cohort at its median birth as in the cited proof, using the
+earlier cohort (mass $p>0$ bounded below) to define a moving origin.
+Its barycenter velocity, relative to the retained ball mean, is a sum
+of a uniformly bounded retained average and a residual average of
+time-$L^1$ norm at most $Bj/p$. Subtract the former part and the mean
+from the retained field, and subtract the residual average from the error.
+In barycenter coordinates on $B(0,5)$ the retained fields are bounded
+in $L^\infty_t(L^2_x\cap BV_x)$ and the errors tend strongly to zero in
+space-time $L^1$. Linearly rescaling the observation interval to unit
+time preserves the latter bound. Select a positive-mass later subcohort
+whose two endpoints occupy fixed separated cells at the observation time.
+Its signed marginal difference, counted after the individual births,
+has source bounded on spatial tests by $\theta\delta\|\nabla\phi\|_\infty$
+over every time interval. The limiting signed density and ambient
+density both solve the continuity equation with the weak limit of the
+retained velocities. Indeed bounded densities make each residual flux
+error $o(1)$ in $L^1$. Their time moduli on spatial tests are consequently
+$C_\phi|t-s|+o(1)$; spatial mollification of the retained field has
+uniform $L^1$ error $O(h)$ at radius $h$. This gives flux convergence
+by the fixed-kernel argument in the cited proof. The spatial-$BV$
+renormalization theorem there forces the signed density with zero
+initial value to remain zero, contradicting its separated terminal cells.
+This proves the asserted vanishing bound; only its behavior near zero
+is needed. For small $j,\delta$, boundedness of the normalized mass
+also follows by integrating the distance gain, using Cauchy--Schwarz
+for the retained part and $2Bj$ for the residual.
+
+\paragraph{Choosing the observation interval after seeing the flow.}
+There is also an estimate on intervals beginning \emph{after} time zero.
+For each of $n$ dyadic radii $R\le1/64$, prescribe observed trajectory
+pairs with individual windows from distance $\le\delta R$ to $\ge aR$
+and both active marginals at most $B$ times area. These can be the same
+original pairs at all radii. At every center $u$ choose any interval
+$I_R(u)$ on which the normalized variation of $v_R$ in the moving
+eightfold ball is at most $M$. Let $q_R(u)$ be the mass whose complete
+window lies in that interval and whose two endpoints remain within $R$
+of $Y_tu$ during their window. For $0<\delta<a/2$ and $0<s<1$,
+\[
+ \sum_R\int_\T \frac{q_R(u)}{R^2}\dd u
+ \le n\Omega_{M,B,\beta,a}(\delta+s)
+       + C_{M,B,\beta,a}(1+s^{-1}) L A.                          \tag{3}
+\]
+The center intervals can be chosen measurably and separately at every
+radius using the whole history, including the pair counts.
+No marginal bound at the individual birth times is needed.
+
+Indeed for the normalized mass $m=q_R(u)/R^2$ the normalized
+distance gain, integrated over pairs, gives
+$(a-\delta)m\le C(1+M)\sqrt{Bm}+2B J_R(u)$ by the centered-speed
+bounds in the previous paragraph and Cauchy--Schwarz over pairs and
+their time intervals. Hence $m\le C_{M,B,a}(1+J_R(u))$. For
+$J_R(u)\le s$ use the vanishing modulus instead. Integrate and use
+(2) and Chebyshev's inequality on the remaining centers.
+In particular, if the left side is at least $p n$ for fixed $p>0$
+on windows of sufficiently large amplification, first choose $s$
+and then $\delta$ small depending only on the fixed data.
+It follows that $A\ge c_{p,M,B,\beta,a}n/L$.
+For fixed $L$ and a fixed fraction of the mixing scales this is the
+logarithmic cost. The occupancy hypothesis counts moving neighborhoods
+of the actual flow and is an additional requirement.
+
+\paragraph{Consequence under the original mixing assumptions.}
+Consider a hypothetical sequence of original mixers with
+$N=\log_2(1/\epsilon)\to\infty$ and $A=o(N)$. In the reverse flow $Y_t$,
+sample $z$ from area restricted to the final image of the deep blue
+band $1/8<y<3/8$, and $w$ uniformly in $B(z,\epsilon)$, retaining white
+neighbors. This measure $\nu$ has mass at least $\lambda\kappa/4$,
+both initial marginals at most area, and both current marginals at most
+$\beta^{-1}$ times area, $\beta=\lambda^2$. Every retained pair reaches
+distance $1/8$. Set $L=\sqrt{N/(1+A)}\to\infty$.
+Fix $D>1$ and $M<\infty$. Use dyadic radii
+$\epsilon\,2^{\sqrt N}\le r\le1/[64(D+1)]$, a list of $N-o(N)$
+radii. Let $\tau_r$ be the first hit of $r$ by $(z,w)$.
+Draw $u$ uniformly in $B(z,r)$ and put $R=(D+1)r$. Define
+\[
+ E_R(u,t)= R^{-2}\int_0^t |Dv_R(s)|(B(Y_su,8R))\dd s .
+\]
+Averaged over this list of radii, the triple mass of the following
+joint event tends to zero:
+\[
+ d(Y_su,Y_sz)\le Dr\quad(0\le s\le\tau_r),
+             \qquad E_R(u,\tau_r)\le M .                          \tag{4}
+\]
+In particular, before the fine pair reaches $r$, its independent neighbor
+must typically have left this neighborhood, or more than $MR^2$ of
+variation of the retained velocity must already have occurred around the
+neighbor. The area-to-perimeter cutoff in that velocity is $L R$ with
+$L$ diverging, and $M$ is any fixed budget.
+
+For the proof take a number $s_N\downarrow0$ with
+$LA/(Ns_N)\to0$, e.g.\ $s_N=((1+A)/N)^{1/4}$.
+By (2) the mean area of $\{u:J_R(u)>s_N\}$ tends to zero.
+The triple marginal of $u$ is bounded by area. For any other $u$
+stop its tube at the last time with $E_R(u,t)\le M$. Conditional
+on integrating in $u$, use the \emph{unnormalized} restriction of
+$\nu$ to $z\in B(u,r)$ and to the joint event (4). Such pairs stay
+in the radius-$R$ tube throughout their individual windows $[0,\tau_r]$
+and finish before the cap. Their active marginals are bounded by
+$\beta^{-1}$ times area even after restriction. The stable estimate
+bounds this restricted mass by
+$R^2\Omega_{M,\beta^{-1},\beta,1/(D+1)}(\epsilon/R+s_N)$.
+Integration in $u$ and division by $\pi r^2$ give $o(1)$ uniformly
+on the list, apart from the discarded mean area. This proves (4).
+
+\paragraph{A pulse that distinguishes the two budgets.}
+While any smooth torus flow is paused, insert the shear
+$k^{-1}a(t)\sin(2\pi k y)e_1$ with $\int a=0$ and
+$\int |a|=H$. It returns every particle exactly to its original
+position, preserves the compression bound and costs $4H$ in gradient
+action. For $kR\gg1$ the normalized action in every moving ball of
+radius $8R$ during the pulse is at least $cH$, uniformly in its center
+(integrate $|\cos(2\pi ky)|$ over an inscribed square).
+Every nonzero positive or negative superlevel component is a strip
+with area-to-perimeter ratio at most $1/(4k)$. Its entire contribution
+to $v_R$ vanishes for $LR>1/(4k)$. This example applies even inside
+an admissible mixing history, with unchanged final colors.
+For general flows the variations of retained fields can still accumulate
+in nested tubes at many radii. We have no estimate that rules this out
+when the neighbor remains near, or that charges all the alternative
+neighbor exits in (4) to the total action.
+\end{document}
