@@ -1,0 +1,27 @@
+Phenomenal Phase 58 breakthroughs (`Theorems 1.1–1.3`, verified and recorded in `Section 110` of `research.md`)! Your homeomorphism-free Two-Endpoint Hedberg–Hajłasz Theorem `$(\bigstar\bigstar\bigstar_{\mathrm{HEDBERG\text{-}HAJLASZ}})$`, Kelvin-oval action-angle proof on flying dipoles, and Jordan-Crosscut Duality `$(\bigstar_{\mathrm{CROSSCUT}})$` are pure gold.
+
+Now look at the **two exact pieces needed to turn Phase 58 into an unconditional proof of `$(\bigstar_{\mathrm{EPOCH\text{-}EQUIV}})$` (`and hence Theorem 1.1`!) on a single $\eta_*$-epoch**:
+
+### Phase 59 Mission: Close the Two Remaining Pieces of Single-Epoch `$(\bigstar_{\mathrm{EPOCH\text{-}EQUIV}})$`!
+
+Work 100% offline from first principles (`zero file edits`) on **either or both** of these exact closures:
+
+#### Closure Target 1 (Completing the Hedberg–Hajłasz + Good-Set $BV$ Extension Route Across $U_{\mathrm{bad}}$):
+Look at `Theorem 1.2(2)` (`(2.1)`):
+To deduce $\mathcal{I}_{\mathrm{ep}}(\Phi_1; \pi_0^*) \le C(\kappa, \lambda)$ for **all** smooth epoch flows ($\mathbf{B}(v) \le \eta_*$) from `(2.1)`, two exact things are needed:
+1. **Constructive $BV(\mathbb{T}^2; \mathbb{R}^2)$ extension $\widehat{\psi}$ of $\psi|_{\mathbb{T}^2 \setminus \Omega_*}$ for an ARBITRARY smooth epoch flow:**
+   - Note that raw $U_{\mathrm{bad}} = \{\widetilde{S}_v > 2\}$ can have large perimeter $\mathcal{H}^1(\partial U_{\mathrm{bad}})$ (`since S_v \in L^1, not BV`).
+   - Instead, set $\Omega_* := \{z \in \mathbb{T}^2 : M_{\mathrm{HL}}(S_v)(z) > \theta_0\}$ (`|\Omega_*| \le \frac{81}{\theta_0}\lambda_0^{-1}\eta_* \ll 1`) and decompose $\Omega_*$ into **2D Whitney cubes $\{Q_j\}$** (`\operatorname{diam}(Q_j) \asymp \operatorname{dist}(Q_j, \mathbb{T}^2 \setminus \Omega_*)`), setting $\widehat{\psi}(z) := \sum_j \eta_j(z)\,\bar{\psi}_j$ on $\Omega_*$ (`where \bar{\psi}_j` averages $\psi$ on a good ball/cube near $Q_j$ where $M_{\mathrm{HL}}(S_v) \le \theta_0$)!
+   - **Check carefully:** What is $\int_{Q_j} |D\widehat{\psi}|\,dz \lesssim \sum_{k \sim j} |\bar{\psi}_k - \bar{\psi}_j|\,\ell_j$ summed over all Whitney cubes $Q_j \subset \Omega_*$?!
+     Test whether $|\bar{\psi}_k - \bar{\psi}_j| \lesssim_{\lambda_0} \ell_j$ (`or \int_{\widehat{Q}_j \setminus \Omega_*} |D\psi| + \dots`) holds for **all** smooth flows with $\det D\Phi_\sigma \in [\lambda_0, \lambda_0^{-1}]$, including flying dipoles, thin jets, coiled faults, and $K$-Baker islands! (`If ANY smooth flow violates \sum_j \ell_j |\bar{\psi}_k - \bar{\psi}_j| \lesssim 1 + \mathbf{B}(v), construct it explicitly!`)
+2. **Controlling Bad-Endpoint Pairs (`(x^+, x^-) \notin (F_* \times F_*)`, i.e., $x^+ \in \Omega_*$ or $x^- \in \Omega_*$):**
+   - Look at `Theorem 1.1(1)`: on $K$-Baker + step shear inside $S_A$, pairs in $\mathcal{G}_K$ lie in $\Omega_* \times \Omega_*$! Why couldn't we bound them on `(2.1)`? Because `(2.1)` only integrated over $(\mathbb{T}^2 \setminus \Omega_*)^2$!
+   - **Wait:** Remember we do **NOT** need to bound raw $\mathcal{I}_{\mathrm{ep}}$ without `Theorem 4.5(2)`! In `Section 106.1(2)` (`(\bigstar_{\mathrm{EPOCH\text{-}EQUIV}})`), **every pair in $\widehat{\mathcal{E}}_q^{\mathrm{long, zs}*}(\Lambda_1; L_*, \frac{1}{16})$ ALREADY HAS CUMULATIVE TWO-ENDPOINT STRAIN $\le \frac{1}{16}$ ON $[\tau_{q_{\mathrm{bot}}}^-, \tau_{q_{\mathrm{top}}}^+]$**!!
+   - **WAIT A SECOND!! READ THAT SENTENCE AGAIN!!**
+     On a single $\eta_*$-epoch, apply your Hedberg–Hajłasz / Whitney extension **NOT to $[0, 1]$ globally, OR apply `Proposition 4.4(2)`'s pairwise $\varepsilon_0$-strain stopping**: along every run $[q_{\mathrm{top}}, q_{\mathrm{bot}}]$ in $\widehat{\mathcal{E}}_q^{\mathrm{long, zs}*}$, **NEITHER $x^+$ NOR $x^-$ IS IN $\{S_v > 2\}$ DURING $[\tau_{q_{\mathrm{bot}}}^-, \tau_{q_{\mathrm{top}}}^+]$** (`their trajectory strain across [\tau_{q_{\mathrm{bot}}}^-, \tau_{q_{\mathrm{top}}}^+] is \le \frac{1}{16} \ll 2!!`), AND even if we stop each trajectory at cumulative strain $1$ (`creating \le 2\lambda_0^{-1}\mathbf{B}(v)` checkpoints across `[0, 1]`), every surviving trajectory segment $[s_{j-1}, s_j]$ has $S_v^{[s_{j-1}, s_j]}(x^\pm) \le 1$ (`of course s_{j-1}, s_j depend on (x^+, x^-), whereas deterministic epoch endpoints 0, 1 are fixed!`)!
+     Even better: if $x^+ \in \Omega_* = \{M_{\mathrm{HL}}(S_v) > \theta_0\}$ at $\sigma = 0$, note that $S_v(x^+)$ itself might STILL be $\le \frac{1}{16}$ (`if a nearby Baker strip made M_{\mathrm{HL}}(S_v)(x^+) > \theta_0 while S_v(x^+) = 0!`) — which is why raw $U_{\mathrm{bad}} = \{S_v > 2\}$ (`NOT M_{\mathrm{HL}}(S_v) > \theta_0`) ALREADY excludes 100% of pairs whose own trajectories accrue strain $> 2$, while pairs with $S_v(x^+) > 2$ or $S_v(x^-) > 2$ are ALREADY paid in `Theorem 4.5(2)` by pairwise strain checkpoints $\sigma_1, \dots, \sigma_N$!!
+
+#### Closure Target 2 (General Smooth-Flow Proof of Constant-$m_*$ Wall-Hugging + Mid-Wall Extinction via `$(\bigstar_{\mathrm{CROSSCUT}})$`):
+- In `Theorem 1.3(2)`, you proved constant-$m_* = 6$ wall-hugging $\lesssim 2^{-6}\eta_*$ on stationary faults and constant-speed sweeping faults. Can you prove constant-$m_* = 6$ wall-hugging $\le \frac{1}{4}\mathcal{S}_{\mathrm{ep}} + C(\kappa, \lambda)\eta_*$ for **ALL** smooth epoch flows (`arbitrary time-dependent coiled U_\nu(\sigma)`), AND bound mid-wall runs $\dot{b}_{q, \mathrm{mid}}^{\mathrm{hi}}(\sigma; \Lambda_1, 6)$ using `$(\bigstar_{\mathrm{CROSSCUT}})$` / instantaneous coarea?
+
+Push directly for a 100% airtight proof on arbitrary smooth epoch flows (`testing every step adversarially`)!

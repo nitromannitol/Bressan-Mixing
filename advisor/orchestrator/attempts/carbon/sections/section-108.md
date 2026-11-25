@@ -17,3 +17,7 @@
 
 **Proof.**
 Proved from first principles in `Phase 57 Theorems 1.1–1.3` and verified against symmetric wide-belt and local $K$-Baker test maps. $\square$
+
+
+---
+
