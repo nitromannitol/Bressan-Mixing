@@ -1,0 +1,165 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=.93in,vmargin=.80in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={How many neighbors witness large stretch?}}
+\newcommand{\T}{\mathbb T^2}
+\newcommand{\dd}{\,d}
+\begin{document}
+\begin{center}
+{\Large\bfseries How many neighbors witness large stretch?}\\[3pt]
+24 November 2026
+\end{center}
+
+Neon's checkpoint 23 moves a dense array of small parcels to test
+the maximum stretch from each observer. The slowly decaying velocity
+in the draft acts in other parcels' lanes. We use disjoint supports,
+obtain the sharp Lorentz-space threshold for its proposed one-sided
+estimate, and compare the surviving positive-fraction test directly
+to the two-marginal target.
+
+\paragraph{Pointwise witnesses at vanishing cost.}
+Let $F$ be the final map of a smooth area-preserving flow and put
+$M_F(x)=\sup_{y\ne x}d(Fx,Fy)/d(x,y)$. There is a sequence of such
+flows with $\int\log^+ M_F\to\infty$ while simultaneously
+\[
+       \int_0^1 \|Db(t)\|_{L^{2,q}}\dd t\longrightarrow0
+                      \qquad\hbox{for every fixed }1<q\le\infty .
+                                                                    \tag{1}
+\]
+In particular the time integrals of the $L^2$ and $L^1$ gradient
+norms tend to zero. The flow starts from the identity.
+
+Take even $m\to\infty$ and a grid of $m^2$ centers, one at the
+mid-height of each grid cell. In row $j$ and column $i$, give
+the center horizontal coordinate $(i+(j+1/2)/m)/m$. The vertical
+lanes through the centers are separated by $1/m^2$. One at a
+time translate each center vertically through distance $1/2$.
+Choose outer radius $a=m^{-5}$, $T=e^m$, and inner radius
+$h=a e^{-T}$. At center speed $V\ge0$ use a stream function
+$V z_1\chi(|z|)$ in moving coordinates $z$, choosing the sign to
+give upward translation. Use a smooth cutoff equal to one inside
+$h$, zero outside $a$, with
+$|\chi'|\le C/(T|z|)$ and $|\chi''|\le C/(T|z|^2)$ between.
+A fixed smooth cutoff of $\log(|z|/h)/T$ gives these estimates.
+The inner disk translates exactly. Each swept support is in its
+own lane. Smooth nonnegative temporal speed profiles with integral
+$1/2$ yield a smooth flow after concatenation.
+
+The spatial gradient is zero off the intervening annulus and
+bounded there by $CV/(T |z|)$. In decreasing rearrangement its
+upper bound is $CV T^{-1}\min(h^{-1},s^{-1/2})$ for area parameter
+$s\le C a^2$, and zero above. Integration of
+$(s^{1/2}|Db|^*(s))^q\dd s/s$ gives norm at most
+$C_q V T^{1/q-1}$, including the supremum case. Summing all
+strokes proves (1). The swept supports occupy area $O(m^2 a)$.
+Every observer off them is stationary, and within $2/m$ of an
+initial center transported through $1/2$. It follows that
+$M_F\ge cm$ there. Every point of that center's inner disk can
+also witness the stretch, so taking the essential supremum does
+not repair it.
+
+For the original colors, each grid cell receives a whole inner disk
+from the opposite initial half. It fits in the destination cell
+because $m$ is even and $h<1/(2m^2)$. The rest includes a fixed
+fraction of stationary area of the cell's initial color: at most
+$C m$ vertical lanes of width $2a$ meet the cell. Consequently every
+disk of radius $2/m$ contains positive areas of both colors. On
+the deep part of each half the transported minority area tends to
+zero, since it lies in the swept supports. Thus the every-disk
+hypothesis with fixed positive fractions is essential here.
+
+\paragraph{Endpoint for maximum stretch.}
+Conversely, if $\det DX_t\ge\lambda$ on the torus, then
+\[
+                \int_\T \log^+ M_{X_1}\dd x
+                    \le C_\lambda\int_0^1\|Db(t)\|_{L^{2,1}}\dd t .
+                                                                    \tag{2}
+\]
+Here is a direct proof. For $G=|Db|$ let
+$D_G(x)=\int_0^\infty(M\mathbf1_{\{G>t\}}(x))^{1/2}\dd t$
+with $M$ the disk maximal operator (allowing the entire torus).
+By its weak $(1,1)$ bound and integration of the distribution
+function, $\int (M\mathbf1_E)^{1/2}\le C |E|^{1/2}$. Hence
+$\int D_G\le C\int_0^\infty |\{G>t\}|^{1/2}\dd t
+=C'\|G\|_{L^{2,1}}$.
+
+For any $x,y$ at distance $r$,
+$|b(x)-b(y)|/r\le C D_G(x)$. Indeed compare both values to
+the average on the lifted radius-$r$ disk about their midpoint.
+Polar segment integration gives a bound for the difference
+by the integrals of $G(z)/|z-x|$ and $G(z)/|z-y|$ within
+$B_{2r}(x)$ in a lift. At each level set $E$ of $G$ either
+kernel integral over that ball is at most
+$C|E\cap B_{2r}(x)|^{1/2}$ by radial rearrangement. Dividing
+by $r$ gives the asserted maximal-function bound. At large torus
+radii the lifted balls meet only a bounded number of fundamental
+domains, with the same estimate. Apply the difference bound along
+the two trajectories to the a.e. derivative of their log distance.
+The upper bound uses only $X_t x$, so the partner supremum can
+be taken before integrating in $x$. Change of variables proves (2).
+Together (1)--(2) distinguish $q=1$ from every larger Lorentz
+index at exponent two.
+
+\paragraph{Positive-fraction witnesses and the two-marginal test.}
+For a smooth torus map $F$ and $0<\tau<1/2$ let $L_\tau(x)$ be
+the supremum over $0<r\le1/4$ of the upper $\tau$-tail quantile
+of $d(Fx,Fy)/r$ for $y$ uniform in $B_r(x)$. The quantile is the
+least number exceeded on at most a fraction $\tau$. Define
+\[
+ S(F)=\sup_{\pi}\int\log^+\frac{d(Fx,Fy)}{d(x,y)}\dd\pi(x,y),
+\]
+where both marginals are uniform area and diagonal cost is set
+to zero. Uniformly over smooth maps,
+\[
+ \int\log^+ L_\tau\le C(1+\tau^{-1})S(F),\qquad
+ S(F)\le C_\tau+2\int\log^+ L_\tau.                            \tag{3}
+\]
+To prove the second bound first, take $r=C_\tau' d(x,y)$ with
+$C_\tau'$ large. Two radius-$r$ disks at that separation have
+intersection area greater than $2\tau\pi r^2$. When $r\le1/4$,
+some $z$ in the intersection is a good witness for both upper
+quantile bounds, meaning $d(Fx,Fz)\le r L_\tau(x)$ and
+$d(Fy,Fz)\le r L_\tau(y)$. The triangle inequality gives
+stretch $\le2C_\tau'\max(1,L_\tau(x))\max(1,L_\tau(y))$.
+Larger initial separations have a constant bound by torus diameter.
+Taking logarithms and integrating gives the assertion.
+
+For the first bound regularize the ratio in $S$ by replacing its
+denominator by $d(x,y)+\xi$, $\xi>0$. Its positive logarithm is
+a continuous symmetric cost, with value zero when the numerator
+vanishes. Kantorovich duality on the compact torus and symmetrizing
+the two dual functions give a continuous potential $u\ge0$
+such that the regularized cost is at most $u(x)+u(y)$ and
+$2\int u\le S(F)+\xi$. Nonnegativity follows by testing the
+diagonal. In a radius-$r$ disk the logarithm of the positive
+stretch with denominator $r+\xi$, clipped below at zero, is
+therefore bounded by $u(x)+u(y)$. The supremum of the upper
+$\tau$-quantiles of $u(y)$ has integral at most $C\|u\|_1/\tau$:
+its level set above $t$ lies where $M\mathbf1_{\{u>t\}}\ge\tau$.
+Integrate the weak maximal inequality in $t$. Let $\xi\downarrow0$;
+for each disk the quantile of the ratio increases to the unregularized
+one, and supremum over disks commutes with this increasing limit.
+This proves (3). Measurability also follows by testing rational
+radii and levels: the measure of a fixed superlevel set inside a
+moving disk is continuous in its radius, and strict exceedance
+of the allowed tail fraction persists under small changes.
+
+For the compact moving parcels above $S(F)\to0$. Indeed
+$|b(x)-b(y)|/d(x,y)\le C(MG(x)+MG(y))$ by comparing dyadically
+telescoping ball averages at the endpoints. Both marginals remain
+bounded under transport, and the $L^2$ maximal inequality bounds
+the time-integrated charge by $C\int\|Db\|_2\to0$. Thus the
+upper-quantile logarithm tends to zero in integral for every
+fixed positive $\tau$, although the essential supremum diverges.
+
+In a genuine mixer apply the quantile test to the reverse flow.
+For every terminal point from the original deep-blue band, a
+fraction at least $\kappa$ of its $\epsilon$-neighbors is white,
+and all those original separations are at least $1/8$. This puts
+$L_\tau\ge1/(8\epsilon)$ on area at least $\lambda/4$ for every
+$\tau<\kappa$. The unresolved issue is controlling (3) for a
+general bounded-action stage with only the spatial $L^1$ gradient
+available. The dense-parcel example does not contradict that bound.
+\end{document}
