@@ -2,6 +2,7 @@
 
 Newest first. Each link goes to the exact entry in the orchestrator’s log, including earlier conclusions that were subsequently corrected.
 
+- [25 November 2026 — A test of the tail in Carbon’s global first-crossing draft](../progress.md?plain=1#L1564)
 - [25 November 2026 — Neighbor fractions in the two candidate manuscripts’ latest round](../progress.md?plain=1#L1556)
 - [25 November 2026 — Can the original colors accumulate enough entropy change?](../progress.md?plain=1#L1550)
 - [25 November 2026 — Following the same pairs through their first crossings](../progress.md?plain=1#L1542)

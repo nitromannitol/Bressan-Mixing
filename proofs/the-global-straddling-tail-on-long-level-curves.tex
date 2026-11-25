@@ -1,0 +1,284 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=.84in,vmargin=.78in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\T}{\mathbb T^2}
+\newcommand{\dd}{\,d}
+\newcommand{\eps}{\varepsilon}
+\title{The global straddling tail on long velocity-level curves}
+\author{Referee audit of Carbon's Section 88}
+\date{25 November 2026}
+\begin{document}
+\maketitle
+In the revised manuscript each pair has just one window per radius on
+the whole reverse history. Inside this window the two endpoints must
+straddle the velocity domain being charged, whose width and local
+chords are tested. We check the proposed tail estimate with all these
+conditions imposed, on the pair measure defined by the actual terminal
+colors.
+
+\paragraph{Result.}
+There exist smooth incompressible half-band mixers satisfying the original
+every-disk hypothesis with $\kappa=1/4$, all-time Jacobian equal to one, and $B_n=\iint |Db_n|_{\mathrm{op}}\asymp
+\log(1/\eps_n)\asymp n$, such that at thresholds tending to infinity
+\[
+      \mathcal J_{\mathrm{strad}}(b_n;c_1n)\ge c_2 B_n .           \tag{1}
+\]
+Both constants are positive and independent of $n$. In particular no
+decay to zero of $\mathcal J_{\mathrm{strad}}/B$ as a function of
+threshold alone holds for all such mixers. This tests the suggested
+integrable power bound when imposed on all mixers. The small-cost
+hypothesis in the actual Lemma 5.1 is essential to this distinction.
+
+\paragraph{The scales and a divergence-free measuring stroke.}
+For all large integers $n$ let $a=2^{-3n-\lceil\log_2 n\rceil}$,
+$r_i=a8^{-(i-1)}$ for $1\le i\le n$, $s=r_n$ and $\eps=s^2$.
+All these dyadic radii belong to Carbon's range $[2^{-Q_\eps},2^{-12}]$.
+Put $d=s/1000$ and $w=s/64$. On the vertical circle choose ascending
+steps centered at $y_j=4a(j+1/2)$ between $0$ and $1/2$ and
+descending steps at $1-y_j$. Let $F(y)$ increase by $d$ across each
+ascending step, be constant between steps, and satisfy $F(1-y)=F(y)$.
+Use a fixed smooth rescaled transition strictly increasing in its
+interior, of width $w/100$. Start at value zero. Only ascending rows
+$3/16<y_j<5/16$ will be tested; their number is comparable to $1/a$
+and their step ranges are disjoint. Write $v_j$ for the midpoint
+velocity of step $j$. During the outward stroke let $0\le\theta\le1$;
+the local perturbation at row $j$ travels horizontally with center
+$c_j=\theta v_j$. In normalized stroke time the base velocity is
+$(F(y),0)$.
+
+Use local coordinates $(X,Z)=(x-c_j,y-y_j)$. Let $P$ be a smooth
+diffeomorphism equal to a quarter-turn on the disk of radius $w/2$
+and the identity outside the disk of radius $w$ (rotate by a smooth
+radial cutoff angle). Choose the sign so $P_2(X,Z)=X$ on the inner
+disk. Choose cutoffs $\chi,\beta$ on the line, supported in
+$(-1/4,1/4)$ and equal to one on $[-1/8,1/8]$. Put
+\[
+ T(X,Z)=(X-h_0\chi(X/w)\beta(Z/w)\sin(kZ),Z),\qquad
+ \phi(X,Z)=P_2(T(X,Z)).
+\]
+Here $h_0=cw$, with fixed $c<1/100$ small enough that
+$c\|\chi'\|_\infty\|\beta\|_\infty<1/2$. Then $T$ is a smooth
+diffeomorphism, $|\phi_X|\le C$, $|\phi_{XX}|\le C/w$ and
+$|\phi_Z|\le C(1+h_0 k)$, with absolute $C$ independent of $k$.
+The local change in horizontal speed is
+$p(X,y)=F(y_j+\phi(X,y-y_j))-F(y)$ on this patch, extended by zero.
+It has support $|X|,|y-y_j|\le w$ and satisfies
+\[
+ |p|\le d,\quad |p_X|\le C d/w,\quad |p_{XX}|\le C d/w^2,
+ \quad |p_y|\le C(d/w)(1+h_0 k).
+\]
+
+To give the velocity zero divergence with a periodic stream function
+for the perturbation, set $m(X)=\int p(X,y)\dd y$. Choose a smooth
+nonnegative bump $\eta_j$ of integral one in $(y_j+a,y_j+2a)$
+by rescaling a fixed bump, and put
+$g_j(X,y)=p(X,y)-m(X)\eta_j(y)$. Its vertical mean vanishes.
+Use the velocity
+\[
+ U_\theta(x,y)=(F(y),0)+\sum_j
+    \left(g_j(x-c_j,y),\;
+           -\int_{0}^{y}\partial_Xg_j(x-c_j,z)\dd z\right).
+                                                                    \tag{2}
+\]
+The sum runs over tested rows. These compact perturbations have
+disjoint vertical supports, also for their primitives. The correcting
+term in horizontal speed has amplitude $O(dw/a)<d/10$ for large $n$.
+It is supported on a plateau. Run (2) with factor $\dot\theta$ in
+physical time, first increasing $\theta$ and then decreasing it along
+the same path to zero. The increasing leg is used in the tail.
+The return is its exact inverse. All maps preserve area.
+
+Choose $k=\sigma/(ah_0w)$, with $\sigma>0$ a sufficiently small
+fixed constant specified by the perimeter bound below. For every
+regular level $\tau$ in the middle half of step $j$'s value range,
+the superlevel of the horizontal component of $U_\theta$ is the
+original slab with its first boundary deformed by $(P\circ T)^{-1}$
+in the row's patch (in these coordinates the coordinate map is
+first $T$, then $P$). Indeed the plateau corrections are smaller
+than $d/10$, and all other raw perturbations take values in other
+step ranges. The other bounding circle stays straight. If
+$F(y_j+z_\tau)=\tau$ in the tested step then $|z_\tau|<w/100$.
+On $|Z|<w/8$ the curve includes the whole graph
+$X=z_\tau+h_0\sin(kZ)$; its length is at least $c' h_0kw=c'\sigma/a$
+by integrating $|h_0k\cos(kZ)|$. This part lies within a box of
+side $2w$. The total length of the two boundary curves is at most
+$2+Cw(1+h_0k)$. To see this, the inverse quarter-turn deformation
+has a bounded Lipschitz norm and alters only a segment of length
+$O(w)$; $T^{-1}$ has Lipschitz norm at most $C(1+h_0k)$ there.
+Both slab areas exceed $1/3$ for all large $n$ since the unperturbed
+widths exceed $3/8-O(w)$ and the area change is $O(w^2)$.
+Choose $\sigma$ so $C\sigma<1/200$; then the area of either slab
+divided by its perimeter exceeds $32a$ for all large $n$. For the middle half of the step the two
+curves are noncontractible and there are no other components.
+Carbon's decomposition (3.1) selects the smaller slab with a sign.
+
+The stroke has action $O(n)$. In fact the base shear costs $O(d/a)$.
+Per row, integrating the displayed derivative estimates on a patch of
+area $O(w^2)$ bounds the gradient of $p$ by $Cdw(1+h_0k)$ in $L^1$.
+For the correction use $|m|\le Cdw$, $|m'|\le Cd$ and
+$|m''|\le Cd/w$. Thus $\|\partial_Xg_j\|_1\le Cdw$, and the
+$y$-derivative of the correction has $L^1$ norm $O(dw^2/a)$.
+The $X$-derivative of the vertical velocity has magnitude at most
+$Cd/w$ on a rectangle of width $2w$ and height $O(a)$, by integrating
+$|\partial_{XX}g_j|$ in $y$. Its $L^1$ norm is $O(ad)$.
+The $y$-derivative is $-\partial_Xg_j$. Summing over $O(1/a)$
+rows and both legs costs at most $C(d/a+d/a^2)=O(n)$.
+
+\paragraph{Preparing actual neighboring labels.}
+We give the details that make these \emph{global first} windows.
+For every tested row and radius $r=r_i$ use a source square of side
+$l=r/64$ centered at $(r,y_j+3r/16)$. The vertical transport corridors
+$|x-r|<r/32$, $|y-y_j|<3r/4$ are disjoint across all tested indices:
+radii differ by a factor eight, and row centers by $4a$.
+Write $h=\eps/16$. Inside the square use the compactly supported
+incompressible digit exchanges in the
+\href{what-one-scale-of-entropy-sees-in-a-half-band-mixer.pdf}{entropy audit}
+to move the bit of row width $h$ to the first position in the vertical
+coordinate. The cost is $O(l^2\log(l/h))$ and the exceptional area can
+be arbitrarily small at this cost. During this operation the square
+is invariant, so no pair in it reaches $r/2$.
+
+Here are the labels and masses explicitly. In square coordinates
+counted from its bottom, the ideal new vertical coordinate of an
+old point at height $y$ is $y/2+bl/2+O(h)$, with $b$ the selected
+bit. The horizontal coordinate stays fixed. Thus the two parities
+in a central square of side $l/16$ go into disks of radius $l/12$,
+at heights $l/4$ and $3l/4$ and on the central vertical line.
+There are at least $c(l/h)^2$ disjoint pairs of $h$-tiles there
+in successive even and odd rows of the same column. Use disks
+of radius $h/10$ in the tile interiors. Points from paired disks
+are within $\eps$.
+
+As the last reverse operation, after undoing all preparations and
+test motions, append the smooth area-preserving map $Y$ in the
+\href{the-fixed-threshold-tail-in-the-full-collar-candidate.pdf}{fixed-threshold audit}.
+It agrees outside an arbitrarily small set with a power of
+$\left(\begin{smallmatrix}1&1\\1&2\end{smallmatrix}\right)$ whose
+second-row vertical frequency first exceeds $H/\eps$, for a fixed large
+$H$, and costs $O(\log(1/\eps))$. Integration over vertical chords
+gives fixed positive fractions of deep-blue and white preimages in
+\emph{each} $h/10$ disk, and fractions between $1/4$ and $3/4$ of
+the half-band preimage in every $\eps$-disk. The ideal discrepancy
+in area is $O(\eps R/H)$ in a disk of radius $R$; take the total
+smoothing error much smaller than $h^2$.
+Use deep-blue points of one tile disk and white points of its partner.
+The ordered mass in the actual symmetric terminal measure, whose
+density on these pairs is $1/(2\pi\eps^2)$, is at least
+$c(l/h)^2 h^4/\eps^2\ge c' r^2$ in each source square. The local
+digit-exchange error can be chosen to lose at most half this lower
+bound, by the area bound on each marginal.
+
+Move the lower receiving disk down by $3r/8$, leaving the upper disk
+in place. The centers are now within $l/2$ of heights
+$y_j\pm3r/16$. Next move the two disks outward by $3r/16$ each, to
+within $l/2$ of $y_j\pm3r/8$. Carry out the common measuring stroke
+and its return here. Afterward move both disks out by another
+$3r/16$ each. All such moves are smooth incompressible translations
+on the disks, with support in moving disks of radius $l/5$, using a
+cutoff of the linear Hamiltonian. The supports stay in the stated
+corridors and each move costs $O(lr)$ by rescaling. The initial
+downward move starts at center distance $l/2$ from the other disk
+and moves away. Perform individual moves sequentially when estimating
+their clocks. Undo the transports and digit exchanges in reverse
+order before $Y$.
+
+Before separation starts the pair distance is $<0.4 r$. It passes
+$r/2$ while opening to the pause, is between $0.72r$ and $0.79r$
+through the measuring stroke and its return, and exceeds $r$ for
+the first time after the pause. Indeed on the measuring leg the endpoints follow the base horizontal
+shear exactly. Their heights are fixed on the two plateaus, and their
+horizontal positions relative to the moving patch center lie at
+$r+O(l+d)$, outside the support $|x-c_j|\le w$ of both perturbation
+components. This verifies the asserted paths by uniqueness of the
+ODE, including the return. Their relative horizontal shift has magnitude
+at most $d$. They are consequently
+active throughout the outward stroke in Carbon's global window
+from the last $r/2$ preceding the first $r$.
+
+Their damping $e^{-b_q^{\rm cf}}$ is bounded below by an absolute
+constant there. During an opening pulse for one of their own disks
+the integral of absolute signed-domain indicator differences over
+all coordinate levels is at most the total variation of the velocity
+along the joining chord. Indeed each separating signed domain uses a
+distinct intersection of this segment with a level curve, counting
+over the domains at a fixed level. One-dimensional coarea then
+gives the bound. The chord meets a translating disk over length
+$O(l)$, with gradient $O(|\dot z|/l)$ for center displacement $z$.
+Integrating over its moves and multiplying by $4/r$ costs $O(1)$.
+Pulses in other corridors leave both endpoints in the connected
+exterior of the support and contribute zero. During the measuring
+leg their whole joining segment also stays outside the local patch
+and its correction, because all its horizontal positions relative to
+$c_j$ equal $r+O(l+d)$. No other row acts there. Along that segment
+the velocity is the straight base shear with total variation $d$ in
+the horizontal component and zero in the vertical component. Thus
+the clock gains at most $4d/r$ by the same coarea argument. Both endpoints in every marked group
+remain inside the flat cores of the two respective slabs for every
+level in the tested middle half of that step. These cores, after excluding the
+width-$2w$ row containing the deformed boundary, have width $>1/3$ for large $n$.
+A full straight chord of a periodic flat slab through any interior
+point has length at least its width. Both local chord quantiles
+therefore exceed $32r$ in the actual domains.
+
+\paragraph{Tracing the perimeter counted by Section 88.}
+At each regular level in a tested row, \emph{all} the marked pairs
+from that row straddle the same signed domain at all $n$ radii. Each
+point of the oscillatory part of the first contour is within $2r$
+of all the first endpoints at that row's scale $r$: horizontal
+difference is $r+O(l+d+w)$ after subtraction of the common
+translation $c_j$, and vertical difference is at most
+$3r/8+l+w$. More explicitly the horizontal error is at most
+$l+d+w$, which gives the claimed $2r$ bound even at $r=s$.
+The kernel $K_q$ on this ball is at least
+$1/(2r^2)$. The damped, selected mass is at least a constant times
+$r^2$, so the domain-specific stack (4.4) exceeds $c n$ throughout
+this entire length. Select the middle half of each step's value
+range to avoid endpoint critical values. Integrating over actual
+velocity levels $\dot\theta\dd\tau$, over the increasing leg, and
+over the $\asymp1/a$ tested rows proves
+\[
+ \mathcal J_{\mathrm{strad}}(b_n;c_1n)
+       \gtrsim (1/a)\,(1/a)\,d\asymp n .
+\]
+The local preparations and their inverses cost at most
+$C a^{-1}\sum_i r_i^2(1+\log(1/\eps))=O(a\log(1/\eps))$.
+The stroke and $Y$ therefore give total action $O(n)$. The tested
+portion of the coarea integral alone gives the matching lower bound.
+The total reverse endpoint is $Y$; converting to forward time
+preserves action and incompressibility. Smooth time changes flat at the joins
+give a smooth velocity on the closed time interval.
+
+The high part of Carbon's perimeter layer integral is therefore
+at least $c n^2$ (threshold times its tail). In comparison, the
+\emph{exact} total normalized damped clock over all pairs and all
+tested dyadic radii is at most $(Q_\eps-11)\|\mu_{\rm hb}\|=O(n)$,
+since each completed shell contributes $1-e^{-b_q}\le1$. In this
+example the length being charged lies near the pairs' first
+endpoints, on the very boundary they straddle. Most of that length
+is confined to a small box away from their joining segments.
+This identifies a loss in the perimeter majorization even after
+removal of all block resets. The \href{the-fixed-threshold-tail-in-the-full-collar-candidate.pdf}{earlier
+marked-arc identity} restricts arclength to an arc of length $2r$
+about the actual segment intersection and exactly recovers the clock.
+The present example does not refute the lower bound of
+Theorem 4.5 or the restricted Lemma 5.1.
+
+\paragraph{A simpler bounded-compression check.}
+The first version of the test used vertical motion and allowed a small
+change of area. Widen the smooth transition of $F$ to $s/16$ with
+$|F'|<1/10$, choose $\xi$ supported in $|x|<s/16$ of amplitude
+at most $s/100$ and total variation $1/(10^4 a)$, and take
+$(x,y)\mapsto(x,y+\theta f(x,y))$, $f=F(y-\xi(x))$, followed by
+its exact inverse. The determinant is $1+\theta f_y$; the gradient
+of the Eulerian vertical velocity times this determinant has norm
+$|\dot\theta||\nabla f|$. Each tested level is exactly a pair of
+graphs translated vertically by $\theta\tau$, each of length
+$L=\int\sqrt{1+\xi'^2}\asymp1/a$. Per leg the action is
+$L\int|F'|\asymp d/a^2$. Marked endpoints are outside the corrugation
+and straddle those same graphs with relative displacement at most $d$.
+This gives (1) already with $\lambda=1/2$ and the same preparations.
+Construction (2) supplies the area-preserving case.
+
+\end{document}
