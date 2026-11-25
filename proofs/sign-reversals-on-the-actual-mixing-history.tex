@@ -1,0 +1,240 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.94in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newcommand{\T}{\mathbb T^2}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\A}{\mathcal A}
+\title{Sign reversals on the actual mixing history}
+\author{Bressan mixing project, audit of Neon XHigh's Checkpoint 46}
+\date{25 November 2026}
+\begin{document}\maketitle
+Fix $0<\kappa<1/2$ and $0<\lambda\le1$. We use Neon's quadratic
+two-point bound in AP.2(iv) to test the effect of choosing the signs
+of real velocity pulses. All pairs start from the same disk-neighbor
+law. The successful signs can be identified after their complete
+motion. Write $N=\log(1/\ep)$.
+
+\begin{theorem}
+Run a stirring protocol in reverse order from the observation time.
+Before pulse $j$ choose a smooth velocity $v_j(t,x)$, possibly
+depending on the signs already seen. Run either $v_j$ or $-v_j$
+with equal conditional probabilities. Write
+$a_j=\int\|D v_j\|_1dt$, and assume $\sum_j a_j\le A$ on every
+history. The number of pulses is finite. The following alternatives
+are allowed.
+\begin{enumerate}
+\item Each pulse is a genuine shear, in any torus-compatible direction,
+with displacement $U_j$ constant along its direction. Its two endpoints
+are $x\mapsto x\pm U_j(x)$, with $\|DU_j\|_1\le a_j$.
+\item Each velocity has zero spatial mean at each time and
+$L_j=\int\|Dv_j\|_\infty dt\le1$. Put
+$E=\sup_{\rm histories}\sum_j L_j a_j/\ep$.
+\end{enumerate}
+In the shear case put $E=0$. Let $Y$ denote the full reverse map.
+Success requires that the forward movie obtained by reversing the
+realized path has the original all-time compression and
+$Y^{-1}(E_0)$ mixes every $\ep$-disk at fraction $\kappa$, for the
+original half-band $E_0$. Then for $A>0$,
+\[
+ \mathbb P(\mathrm{success})\le
+ \exp\!\left(-\frac{[c_{\lambda,\kappa}N-C_\lambda(1+A+E)]_+^2}
+                    {C_\lambda A}\right).                         \tag{1}
+\]
+A translated half-band chosen on each successful history is allowed.
+In case 2 any given smooth mixer can be put in the class, with
+$E\le A$, by subtracting its spatial mean in a translating frame
+and dividing its actual reverse velocity into blocks with $L_j\le\ep$.
+The all-positive history then reproduces its mixing up to translation.
+The sign experiments use the same gradient cost as that history
+when the velocities have been fixed in advance.
+\end{theorem}
+
+\paragraph{A scalar observation shared by all signs.}
+Draw $x$ uniformly on $\T$ and $y$ uniformly in $B_\ep(x)$. Both
+marginals are area. After each reverse prefix, push this same plan
+forward to $\pi$. Let $F$ be its average of
+$\ell(d)=\frac12\log(1+d^2/\ep^2)$. Initially $F\le\frac12\log2$.
+On success at least $m=\lambda\kappa/4$ of the pairs go from distance
+at most $\ep$ to distance at least $1/8$: integrate over first points
+in $Y^{-1}$ of the middle quarter of the blue band and retain white
+neighbors. Hence $F_{\rm end}-F_0\ge mN-C$. Stop the process
+after the first completed prefix with either pushed marginal exceeding
+$D=\lambda^{-2}$ times area. Every update before stopping starts
+with marginals at most $D$. A successful movie never stops for this
+reason since its reverse-prefix Jacobians are ratios of forward
+Jacobians. This argument also covers adaptive choices of the pulses.
+
+\paragraph{Two estimates for spatial displacements.}
+For a smooth periodic vector $U$, a pair of current points $x,y$,
+and $s=d(x,y)>0$, put $B=|U(x)-U(y)|/s$, with $B=0$ on the diagonal.
+With $a=\|DU\|_1$ one has
+$\pi\{B>t\}\le\min(1,CDa/t)$. Indeed the difference quotient is
+bounded by $C(M|DU|(x)+M|DU|(y))$: average the two radial
+fundamental-theorem estimates over the lens of the two lifted
+balls of radius $s$, and sum concentric dyadic annuli. The lens
+has area comparable to $s^2$. The disk maximal operator has the
+weak $(1,1)$ bound by disjoint-ball covering; only boundedly many
+periodic copies enter. Layer integration gives
+\[
+ \int\log(1+B^2)d\pi\le C D a,\qquad
+ \int\log(1+B)d\pi\le \Psi(C D a),\quad
+ \Psi(u)=\log(1+u)+u\log(1+1/u).
+                                                                    \tag{2}
+\]
+For the first integrate $2t/(1+t^2)$ against $CDa/t$. For the
+second integrate $(1+t)^{-1}$ against $\min(1,CDa/t)$.
+In particular $\Psi(C D a)^2\le C_D a$ for all $a>0$.
+
+Write $F_+,F_-$ for the two possible new observations from the same
+pair law. For now suppose the endpoint lifts are $x\pm U(x)$.
+Take a shortest lifted difference $h$ and write $w=U(x)-U(y)$.
+Torus distances after either sign are at most $|h\pm w|$. Concavity
+of the logarithm and $\tfrac12(|h+w|^2+|h-w|^2)=|h|^2+|w|^2$
+give
+\[
+       (F_++F_-)/2-F\le C D a.                                    \tag{3}
+\]
+The logarithm is applied separately to each of the two true endpoints.
+It is also important to bound \emph{both signs of an individual
+increment}. For $G=x+U$, a possible decrease is bounded by applying
+the second estimate of (2) at the end to the displacement of $G^{-1}$.
+The increase is bounded directly at the start because
+$\sqrt{\ep^2+d(Gx,Gy)^2}/\sqrt{\ep^2+s^2}\le 1+B$.
+For shears the inverse has the same gradient cost and preserves area.
+Thus $|F_\pm-F|\le\Psi(C_D a_j)$ in case 1.
+
+\paragraph{True counterfactuals for arbitrary smooth velocities.}
+In case 2 write the two lifts as $x+U_\pm(x)$ and put
+$V=(U_+-U_-)/2$, $W=(U_++U_-)/2$. A completed
+or partial signed pulse has $\|DG\|_{\rm op},\|DG^{-1}\|_{\rm op}\le e$
+by Gr\"onwall. Its pushed marginals have density at most $e^2D$.
+The variational equation, followed by change of variables, gives
+$\|D U_\pm\|_1+\|D(G_\pm^{-1}-\mathrm{id})\|_1\le C a_j$,
+so again $|F_\pm-F|\le\Psi(C_D a_j)$. Indeed $DG-I$ is the integral
+of $Dv(t,G_t)DG_t$, and the inverse bound follows either by reversing
+the pulse or by change of variables. All comparisons use periodic
+displacements in their flow lifts.
+Furthermore $\|W\|_1\le C L_j a_j$. In the two displacement integrals
+the unadvected terms $\pm v_j(t,x)$ cancel. Bounding the residuals
+by $\|Dv_j(t)\|_\infty\|G_{\pm,t}-\mathrm{id}\|_1$ in the lift,
+one uses $\|G_{\pm,t}-\mathrm{id}\|_1\le e^2\int\|v_j\|_1dt
+\le C a_j$, by Poincar\'e. The function
+$h\mapsto\frac12\log(1+d(h,0)^2/\ep^2)$ is globally
+$1/\ep$-Lipschitz. Replacing the two endpoints by $x\pm V(x)$
+therefore costs at most $2D\|W\|_1/\ep$ in their average. The
+shortest-lift calculation (3) requires no invertibility of those
+two comparison maps. It gives drift at most
+$C_D(a_j+L_j a_j/\ep)$ for the actual maps.
+
+\paragraph{Concentration and deterministic signs.}
+Given the past, the centered increment takes opposite values, of
+absolute size $|F_+-F_-|/2\le\Psi(C_Da_j)$. Its conditional exponential
+moment at $t>0$ is at most $\exp(t^2\Psi(C_Da_j)^2/2)$ by the
+hyperbolic-cosine inequality. After stopping use zero increments.
+Multiplication of the conditional bounds gives an exponential
+supermartingale. Since $\sum\Psi(C_Da_j)^2\le C_D A$ on every path,
+optimizing $t$ yields (1) after subtracting the total drift from the
+required increase. For predetermined costs the denominator in (1)
+can more precisely be replaced by $C\sum_j\Psi(C_Da_j)^2$.
+
+There is also a deterministic statement. On the actual chosen history set
+$d_j=(F_++F_-)/2-F$ and $o_j=(F_+-F_-)/2$, evaluated
+\emph{before} choosing its sign $\sigma_j$. Every successful
+history satisfies
+\[
+ \sum_j\sigma_j o_j\ge mN-C_D(1+A+E),\qquad
+ \sum_j o_j^2\le C_D A.                                           \tag{4}
+\]
+Thus if $A=o(N)$ and $E\le A$, any sign law giving that particular
+protocol a success probability bounded below is separated from
+independent fair signs. More precisely if success has probability
+$p>0$ under another law, its relative entropy with respect to the
+fair sign law is at least $p\log(1/\mathbb P_{\rm fair}(\mathrm{success}))
+-\log 2$ by the two-event entropy inequality. These conclusions
+also hold for sharp shear fronts with no bound on their largest
+spatial derivative and no restriction on how often the directions change.
+A particular deterministic velocity may choose all the favorable signs.
+Bounding their total signed contribution in (4) by physical action
+is still open.
+
+\section*{Which increments do the work on real opposite-color pairs?}
+The signed test gives a deterministic conclusion for the very pairs
+that witness mixing, without any randomness. Fix a successful movie
+and any reverse partition with endpoint lifts $G_j(x)=x+U_j(x)$.
+Assume $V=\sum_j\|DU_j\|_1$ is finite. For shear pulses $V\le A$,
+regardless of front thickness; for arbitrary smooth blocks with
+$L_j\le1$, $V\le CA$. The conclusion also applies to a prescribed
+coarser partition with its own value of $V$.
+
+Take only the genuine deep-blue and white terminal neighbors used
+above. They form one subplan of mass at least $m$ throughout the
+whole experiment; its marginals at each reverse time are at most
+$D$ times area. Just before each pulse use $h_j$ for a shortest
+lifted difference, $s_j=|h_j|$ and
+$w_j=U_j(x_j)-U_j(y_j)$. For $0<\eta\le1/2$, define the signed sum
+\[
+ T_\eta=\sum_{j:\ s_j<1/4,\ |w_j|\le\eta s_j}
+                 \frac{h_j\cdot w_j}{\ep^2+s_j^2}.
+\]
+If $V=o(N)$, then with $\eta=\exp[-c_{\kappa,\lambda}N/(1+V)]$
+and $N$ sufficiently large, a set of these actual pairs of mass
+at least $m/2$ satisfies $T_\eta\ge N/2$. Each such pair needs
+at least $N/(2\eta)$ pulses in the displayed sum. This counts
+signed net growth over the history of each individual pair.
+
+Indeed, the exact increase in $\ell$ over all pulses is at least
+$N-C$ on every retained pair. With $a=\|DU_j\|_1$ and
+$B=|w_j|/s_j$, the positive increases on $B>\eta$ are at most
+$\log(1+B)$. Their integral over the subplan is at most
+$C_D a(1+\log(1/\eta))$ by (2)'s tail, including the boundary
+term $\log(1+\eta)\pi\{B>\eta\}$. On $s_j\ge1/4$ and $B\le\eta$
+the positive increase is at most $4|w_j|$. Its integral is
+$O_D(a)$ by subtracting the spatial mean of the displacement and
+using Poincar\'e on each marginal. On the remaining short chords,
+$|h_j+w_j|<3/8$ is the exact torus distance and Taylor's formula
+differs from the displayed signed term by at most $C B^2$.
+The integral of $B^2\mathbf1_{B\le1/2}$ is $O_D(a)$ from (2).
+Thus there is a nonnegative per-pair error with total integral
+$\le C_D V(1+\log(1/\eta))$ such that
+$N-C\le T_\eta+\mathrm{error}$ pointwise. With $c_{\kappa,\lambda}$
+sufficiently small, Markov's inequality proves the assertion.
+Each summand is at most $\eta$.
+
+For completeness the midpoint drift in the shear sign experiment
+also has an absolute bound $|d_j|\le C_Da_j$. On short chords with
+$B\le1/2$ the two Taylor linear terms cancel. On longer chords
+with $B\le1/2$ both distances stay at least $s_j/2$ by the torus
+triangle inequality, so either change is at most $C|w_j|$.
+On $B>1/2$ the mass is at most $C_Da_j$. For a decrease use the
+inverse displacement at the true new pair, which has the same
+weak tail and bounded marginals. Integrating $\log(1+B_{\rm inv})$
+on that restricted mass costs at most $C_Da_j$, by splitting its
+layer integral at one. The increase has the same bound directly.
+In the general signed-pulse case, when $L_j\le1/4$ the centered
+comparison field $V$ from the proof has $\|DV\|_\infty<1/2$, so only
+the short Taylor and long chord estimates are needed before adding
+the centering error. For $L_j>1/4$, the global $1/\ep$ Lipschitz
+bound on $\ell$ and $\|U_\pm\|_1\le C a_j$ already cost
+$C_D L_j a_j/\ep$. Thus the same absolute drift bound holds with
+the stated centering error in case 2.
+
+\paragraph{A check on Neon's translating-front example.}
+For the simultaneous shear $b=(f(y-ct),g(x-ct))$, subtraction of
+$(c,c)$ in the translating frame gives the autonomous field
+$(f(y)-c,g(x)-c)$. When $|c|>\max(\|f\|_\infty,\|g\|_\infty)$, each
+coordinate is strictly monotone in a lift. Put $B$ equal to that
+maximum. Each coordinate has speed in $[|c|-B,|c|+B]$ in magnitude,
+so on an interval of length $T$ a change of variable gives
+\[
+ \int_0^T |Db(t,X_t a)|\,dt
+ \le \frac{1+(|c|+B)T}{|c|-B}
+                (\operatorname{TV}f+\operatorname{TV}g).
+\]
+This proves a uniform Lipschitz bound for the endpoint and inverse
+for Neon's stated fast sweeps ($c=4,8$ and $B\le1/8$),
+independently of the front thickness. A centered finite difference
+on the checker's fixed $128$ by $128$ grid alone cannot verify a
+uniform derivative bound. The monotonicity argument does not apply
+to its stationary saddle at $c=0$.
+\end{document}
