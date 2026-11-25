@@ -1,0 +1,154 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=.85in,vmargin=.76in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\dd}{\,d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\T}{\mathbb T^2}
+\newcommand{\ind}{\mathbf1}
+\title{Two-color tests for Neon's logarithmic operator}
+\author{Referee audit of Section 65 and the revised Step 4}
+\date{25 November 2026}
+\begin{document}
+\maketitle
+On the unit flat torus let $L=\tfrac12\log((1-\Delta)/(1-\eps^2\Delta))$
+and $Q(f)=\langle f,Lf\rangle$. For a smooth volume-preserving $W$ write
+$Uf=f\circ W^{-1}$, $T=U^*LU-L$, and
+\[
+ S(W)=\inf\big\{\int\mu : \mu\in L^1,\ \mu\ge0,\ T\preceq M_\mu\big\},
+ \qquad H(W)=\sup_{f:\T\to\{-1,1\}}\langle f,Tf\rangle.
+\]
+Here the order is the quadratic form order; constants show $H(W)\ge0$.
+Since $L1=0$, $H(W)$ is four times the supremum of
+$Q(\ind_{W(E)})-Q(\ind_E)$ over measurable colors $E$.
+The area-preserving part of AV.1 admits the uniform comparison
+\[
+ H(W)\le S(W)\le
+ \tfrac12(1+\sinh(\pi/2))H(W)
+ +\tfrac12(\sinh(\pi/2)-1)H(W^{-1}).                         \tag{1}
+\]
+Consequently, on any class closed under time reversal, a uniform
+upper bound on the two-color increase is equivalent up to a numerical
+constant to the full semidefinite bound. The color is allowed to
+vary across tests. Establishing either bound on arbitrary small-action
+stages remains open.
+
+\paragraph{Passing between the matrix and the continuum.}
+The resolvent representation of AV.1 writes $L=\log(1/\eps) I-C$
+with $C=\tfrac12\int_1^{\eps^{-2}}(t-\Delta)^{-1}\dd t$.
+Each resolvent is convolution with the integral of the torus heat
+kernel against $e^{-ts}\dd s$. Its nonnegative kernel has integral
+$1/t$, so $C$ has an $L^1$ kernel. The identity terms cancel under
+unitary conjugation. Hence $T$ has a real symmetric kernel $K$
+integrable on $\T\times\T$, with uniformly bounded absolute row
+integrals for each fixed $\eps$.
+
+For refining finite dyadic partitions let $K_j$ be the average of
+$K$ on each product of cells, and $T_j$ the corresponding operator.
+Then $\|K_j-K\|_1\to0$. Put
+$e_j(x)=\int |K_j(x,y)-K(x,y)|\dd y$. The inequality
+$2|f(x)f(y)|\le f(x)^2+f(y)^2$ yields
+$-M_{e_j}\preceq T-T_j\preceq M_{e_j}$. The infima defining $S$
+for $T_j$ and $T$ thus differ by at most $\|K_j-K\|_1$.
+
+For cells $D_i$ of positive measure, set
+$A_{il}=\int_{D_i\times D_l}K_j$. The finite dual minimizes
+$\sum_i m_i$ under $m_i\ge0$ and $\operatorname{diag}(m)-A\succeq0$.
+Any feasible continuum density gives feasible $m_i=\int_{D_i}\mu$
+by testing cellwise constants. Conversely, $\mu=m_i/|D_i|$ on
+each cell dominates $T_j$ by Jensen, since $T_j$ sees only the cell
+averages. Strict feasibility by a large constant gives finite
+semidefinite duality, with primal
+$\sup_{\|v_i\|\le1}\sum A_{il}\langle v_i,v_l\rangle$ over real
+Euclidean vectors. This also justifies the continuum vector-field
+interpretation by approximation: bounded fields can be averaged in
+each cell and their kernel integral changes by at most $\|K_j-K\|_1$.
+Complex tests give the same value by realification.
+
+\paragraph{Rounding a vector field to colors.}
+Write $v_i=r_i u_i$ with $0\le r_i\le1$, $\|u_i\|=1$, using an
+arbitrary direction at $r_i=0$. For a standard Gaussian vector $g$,
+the signs of $g\cdot u_i$ and $g\cdot u_l$ disagree with probability
+$\arccos(\langle u_i,u_l\rangle)/\pi$, by rotational symmetry in
+their plane. Their correlation $c_{il}$ therefore satisfies
+$\langle u_i,u_l\rangle=\sin(\pi c_{il}/2)$.
+With $d$ independent Gaussian vectors, multiply the $d$ signs at
+cell $i$ and multiply by $r_i$ to get a random $h_i\in[-1,1]$.
+Then $\mathbb E(h_i h_l)=r_i r_l c_{il}^{d}$.
+Realize $h_i$ exactly as the cell average of a binary function
+by assigning the fraction $(1+h_i)/2$ of $D_i$ the value $+1$.
+Atomlessness and the block kernel make the binary quadratic form
+for $T_j$ equal to $\sum A_{il}h_i h_l$, diagonal blocks included.
+
+Expand $\sin(\pi c/2)$ in its absolutely convergent power series.
+Positive coefficients have total $(\sinh(\pi/2)+1)/2$; negative
+coefficients have absolute total $(\sinh(\pi/2)-1)/2$.
+Each positive term is bounded using the binary supremum for $T_j$,
+and each negative term by that for $-T_j$. Each supremum differs
+from its $\pm T$ counterpart by at most $\|K_j-K\|_1$.
+Finally $-T$ is unitarily conjugate to the corresponding increment
+for $W^{-1}$ and $U$ maps binary functions onto binary functions.
+This proves (1). It makes no inference from the numerical rank of a
+finite-grid optimizer.
+
+\paragraph{The proposed two-density extension under bounded compression.}
+Neon also proposes the functional
+\[
+ V_\eps(\rho,E)=\iint_{\T\times\T}
+ \frac{|\ind_E(x)-\ind_E(y)|^2}{(d(x,y)+\eps)^2}\rho(x)\rho(y)\dd x\dd y .
+\]
+For every fixed $0<\lambda<1$ and every fixed positive action budget,
+a smooth stage within that budget, starting at density one and ending
+at density $\rho$, has
+\[
+ V_\eps(\rho,W(E))-V_\eps(1,E)
+ =\pi\big((1-\alpha^2)^{-1/2}-1\big)\log(1/\eps)+O_\alpha(1)       \tag{2}
+\]
+for some fixed $\alpha>0$. Here $E$ is a terminal mixed set obtained
+from the prescribed half-band by a smooth incompressible preparation;
+both $E$ and $W(E)$ mix in every $\eps$-disk with fraction $1/4$.
+This tests the subinterval upper bound in the new proposal. Its
+terminal lower bound survives.
+
+Indeed take the stage
+$W_t(x,y)=(x+\alpha t\sin(2\pi x)/(2\pi),y)$ for $0\le t\le1$.
+Its Jacobian is $1+\alpha t\cos(2\pi x)$ and its integrated
+operator-norm velocity gradient is $2\alpha/\pi$, by differentiating
+the Eulerian velocity and changing variables. Choose $\alpha$ small
+enough for the stipulated budget and both Jacobian inequalities.
+At $W=W_1$, $\rho(W(x,y))=(1+\alpha\cos(2\pi x))^{-1}$. Thus
+$\int\rho^2=(1-\alpha^2)^{-1/2}$, by the elementary circle integral.
+Smooth increasing time changes join the two stages without changing
+their action.
+
+For preparation use the smooth area-preserving shear construction in
+the \href{the-fixed-threshold-tail-in-the-full-collar-candidate.pdf}{fixed-threshold audit}:
+the inverse endpoint agrees off area $o(\eps^2)$ with an integer
+cat-map power whose second-row vertical frequency $b$ first exceeds
+$\eps^{-2}$. The preparation costs $O(\log(1/\eps))$. The ideal
+half-band sign is periodic of mean zero with period $1/b$ on every
+vertical line. Composing with $W^{-1}$ only changes the horizontal
+phase. Integrating on each vertical chord of a disk of radius $\eps$
+gives discrepancy $O(\eps/b)$ in area. The smoothing error, before
+and after the stage, is $o(\eps^2)$, giving the claimed disk bounds.
+
+Write $g=\ind_E-1/2$ or $\ind_{W(E)}-1/2$ in the corresponding
+coordinates, and $K_\eps(x,y)=(d(x,y)+\eps)^{-2}$.
+The discordance is $1/2-2g(x)g(y)$. For the ideal pattern the vertical
+primitive of $g$ has sup norm $O(1/b)$. Integration by parts in the
+second point's vertical coordinate, since $\rho$ is independent of it,
+bounds the integrated correlation term by $O_\alpha(1/(b\eps))$:
+$\int|\nabla_y K_\eps(x,y)|\dd y\le C/\eps$. The distance is Lipschitz
+across the torus cut locus, which suffices for this integration.
+Restoring the smooth coloring changes the functional by
+$o(\eps^2)O_\alpha(\log(1/\eps))$. Finally the constant discordance
+term is
+\[
+ \tfrac12\iint K_\eps(x,y)\rho(x)\rho(y)\dd x\dd y
+ =\pi\log(1/\eps)\int\rho^2+O_\alpha(1).
+\]
+This follows by subtracting $\rho(x)$ from $\rho(y)$, using the fixed
+Lipschitz bound and integrating in polar coordinates. Subtract the
+same identity for $\rho=1$ to obtain (2).
+\end{document}
