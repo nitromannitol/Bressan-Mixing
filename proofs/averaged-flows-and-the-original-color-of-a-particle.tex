@@ -1,0 +1,173 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=.95in,vmargin=.83in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\T}{\mathbb T^2}
+\newcommand{\dd}{\,d}
+\newcommand{\sym}{\operatorname{sym}}
+\setlength{\emergencystretch}{1.4em}
+\begin{document}
+\begin{center}
+{\Large\bfseries Averaged flows and the original color of a particle}\\[4pt]
+25 November 2026
+\end{center}
+Neon's moving-square argument uses a velocity fitted to rigid motions.
+The project also uses averaged momentum to move many centers under
+bounded compression. Ordinary averaged momentum sees an apparent
+translation when the density is asymmetric inside a rigid rotation.
+Here a divergence-free correction to the mass flux makes the two
+constructions compatible. This gives a quantitative color test for
+the entire original conjecture.
+
+\paragraph{Color test.}
+Use the reverse flow $Y_t=X_{1-t}X_1^{-1}$ of an original mixer.
+Its initial labels are uniformly distributed, its velocity is $b$ in
+reverse time, and its transported density $\rho$ obeys
+$B^{-1}\le\rho\le B$ with $B=\lambda^{-2}$. Write
+$S=\sym Db$ and $\mathcal S=\iint |S|$. At any $16\varepsilon<R<1/32$,
+the averaged velocity $U_R$ below has flow $C_R$ starting at the
+identity. Besides the exact identity $(C_R(t))_\# dx=k_R*\rho_t\,dx$,
+it satisfies
+\[
+ \iint|b-U_R|\le C_B R \mathcal S,\qquad
+ \iint|\sym D U_R|\le C_B \mathcal S .                                  \tag{1}
+\]
+Define $E_0=\{0<x_2<1/2\}$. The area of terminal labels for which
+the averaged reverse flow assigns the wrong original color obeys
+\[
+ \big|\{x:\mathbf1_{E_0}(C_R(1,x))\ne\mathbf1_{E_0}(Y_1 x)\}\big|
+ \ \ge\ \kappa\left[1-C_B R-
+              \frac{C_B \mathcal S}{\log(R/(8\varepsilon))}\right].       \tag{2}
+\]
+For any $0<d<1/8$, one can also require \emph{both} final reverse
+positions to be at least $d$ from the two original interfaces, at
+additional loss at most $8Bd$ on the right. Each such pair of
+positions for the same label is then at least $2d$ apart.
+
+\paragraph{A velocity reproducing rigid motions.}
+Choose a smooth radial probability kernel with
+$k_R(z)=R^{-2}k(z/R)$ supported on $R/4<|z|<R/3$.
+Use $J(x,y)=(-y,x)$ and set
+\[
+ L_R(z)=-\int_{|z|}^{\infty}s k_R(s)\dd s,\qquad
+ h=k_R*\rho,\quad F=L_R*\rho,\quad
+ \Omega=\tfrac12\operatorname{curl}(k_R*b).
+\]
+Use periodic convolution and extend $L_R$ by zero outside the outer
+disk. It is constant near zero and $\nabla L_R(z)=zk_R(z)$. Put
+\[
+         hU_R=k_R*(\rho b)+ J\nabla(\Omega F).                     \tag{3}
+\]
+The correction has zero divergence and the convolved exact
+continuity equation gives $\partial_t h+\operatorname{div}(hU_R)=0$.
+Since $h_0=1$ and the fields are smooth, the claimed pushforward
+identity follows, including the uniform density bounds.
+
+At any center $x$ consider the affine rigid field $l(w)=a+\omega J(w-x)$.
+If $b=l$ on the annulus sampled by $k_R$ in a neighborhood of that
+center, then $\Omega=\omega$. At the center the momentum term is
+$ha-\omega J\nabla F$, so (3) gives $U_R(x)=a$. In that neighborhood
+$U_R=l$ and $DU_R=\omega J$. This computation is local in $b$ even
+though $F$ can depend on density in the interior disk.
+
+Let $D_R(x)=\{R/8<d(w,x)< R/2\}$ and
+$e_R(x)=R^{-2}\int_{D_R(x)}|S|$. The disk rigid approximation
+and finite connected annulus cover in
+\href{strain-in-moving-squares-around-a-local-escape.pdf}
+{Strain in moving squares around a local escape} give one affine
+rigid field $l$ with
+\[
+  \int_{R/6<d(w,x)<5R/12}|b-l|\dd w\le C R^3 e_R(x).
+\]
+For every $x'$ within $R/16$ of $x$ the kernel annulus at $x'$
+is inside this smaller ring. Applying (3) to the residual $b-l$
+and adding back the exactly reproduced field gives
+\[
+ |U_R(x')-l(x')|\le C_B R e_R(x),\qquad
+ |DU_R(x')-Dl|\le C_B e_R(x).                                    \tag{4}
+\]
+For details, derivatives of order $j$ of $h$ and $F$ have uniform
+bounds $C_{j,B}R^{-j}$ and $C_{j,B}R^{2-j}$, respectively.
+For the residual, derivatives of $\Omega$ of order $j=0,1,2$
+are at most $C R^{-j}e_R(x)$ by moving $j+1$ derivatives to the
+kernel. The residual momentum and its derivative have bounds
+$C_B R e_R(x)$ and $C_B e_R(x)$. Use $h\ge B^{-1}$ in the
+quotient. This proves (4) without any density derivative bound.
+
+In particular $|\sym DU_R|\le C_B e_R$, which integrates to (1).
+For the velocity error use a rigid fit to $b$ on the whole $B_R(x)$.
+The same kernel argument at $x$ for $U_R$ and $U_{R/2}$ gives
+$|U_R(x)-U_{R/2}(x)|\le C_B R^{-1}\int_{B_R(x)}|S|$. Integrate
+in space, sum down the dyadic radii and use $U_{R/2^n}\to b$
+for the fixed smooth flow. This proves the other estimate in (1).
+
+\paragraph{How far a whole microscopic disk can spread.}
+With $c(t)=C_R(t,x)$ put $H(x)=C_B\int_0^1 e_R(t,c(t))\dd t$.
+By the pushforward identity and Fubini, $\int H\le C_B \mathcal S$.
+While a second center lies within $R/16$ of $c$, (4) bounds
+the logarithmic rate of increase of their distance by $C_B e_R(t,c)$.
+Indeed their relative radial velocity from the fitted rotation is
+zero, and the derivative error integrates along the straight chord.
+The same proof works up to distance $R/8$, by fitting on the larger
+annulus $R/16<d(w,c)<3R/4$ and taking $e_R$ with this enlargement
+in $H$. Its mean bound is unchanged up to a fixed factor.
+If $H(x)<\log(R/(8\varepsilon))$, the
+\emph{entire} disk $B_\varepsilon(x)$ remains inside
+$B_{R/8}(C_R(t,x))$ at every time. The exceptional area is at most
+$C_B \mathcal S/\log(R/(8\varepsilon))$. The proof stops at the first
+exit of each neighbor and uses the same $H(x)$ for all neighbors.
+
+Also discard centers whose averaged endpoint lies within $R/8$
+of either interface. Their area is at most $C B R$ by compression
+of $C_R$. On each remaining disk the predicted color is constant.
+The true coloring on that disk has at least fraction $\kappa$ of
+each color by the original hypothesis. Thus at least fraction
+$\kappa$ there is predicted incorrectly. Integrate the disk fractions
+over their centers. Uniform disk averaging preserves total area, giving
+(2). At either endpoint map the original interface strip of width $d$
+has preimage area at most $4Bd$. This proves the deep-color assertion.
+
+\paragraph{Where the fine radii must carry large strain.}
+Define the exposure at radius $s$ by
+\[ H_s(x)=C_B\int_0^1 e_s(t,C_s(t,x))\dd t,\]
+with the enlarged annulus above and a sufficiently large fixed
+constant. Then
+\[
+ \int_\T H_s\dd x\le C_B \mathcal S,\qquad
+ \sup_t |\partial_s C_s(t,x)|\le e^{H_s(x)}-1.                    \tag{5}
+\]
+To check (5), differentiate
+(3) in the radius at a fixed spatial point. It annihilates a fixed
+local rigid field under this differentiation. For the residual the
+bounds used in (4) gain one inverse power of $s$ under one radius
+derivative, by the rescaled kernel formulas. Thus
+$|\partial_s U_s|\le C_B e_s$. The variational equation for
+$V=\partial_s C_s$ has forcing $\partial_s U_s(C_s)$ and linear
+part $DU_s(C_s)V$. Its rotational part drops out of the derivative
+of $|V|$. Integrating $\partial_t |V|\le C_B e_s(1+|V|)$ with
+$V(0)=0$ proves the result. All radius differentiations are at
+positive radii for a fixed smooth physical flow.
+
+For that flow $C_s\to Y$ uniformly as $s\downarrow0$ by smoothness
+and uniform convergence $U_s\to b$. Integrating (5) in radius, a
+label with $H_s(x)\le\tfrac12\log(1/s)$ for all $0<s<R$ obeys
+$\sup_t d(C_R(t,x),Y_t x)\le 2\sqrt R$. Consequently each deep
+mismatch in (2) has, when $R<d^2$, some $s<R$ with
+$H_s(x)>\tfrac12\log(1/s)$. At any single such radius the area
+of this event is at most $2C_B \mathcal S/\log(1/s)$ by (5).
+This identifies an obstruction concerning the union of large-strain
+events at different averaging radii on the same label space.
+
+\paragraph{Consequence for a proposed counterexample.}
+If $\mathcal S=o(\log(1/\varepsilon))$, fix $0<\beta<1$ and a sufficiently
+small $R_0(B)>0$. Uniformly for every $R\in[\varepsilon^\beta,R_0]$,
+a fixed positive fraction depending on $B,\kappa$ of the labels get
+the wrong deep original color, despite (1). In particular for
+$R=\sqrt\varepsilon$ the space-time $L^1$ velocity error tends to
+zero and the endpoint position error stays macroscopic on that
+fraction. Conversely it would suffice to show that for each original
+mixer one radius in $[\sqrt\varepsilon,R_0]$ yields color error
+below $\kappa/2$ (with $R_0$ chosen so $C_B R_0<1/4$).
+No estimate here supplies such a radius uniformly in the mixer.
+\end{document}
