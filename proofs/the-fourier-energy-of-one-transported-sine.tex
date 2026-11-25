@@ -151,4 +151,91 @@ by $C/(ne)+C\eta/e^2$. Taking $e=D_\kappa/N$ proves the every-disk
 assertion. The preceding shear preparation pays order $p\asymp\log N$.
 Controlling the tail by the accumulated cost from the initial sine,
 under unrestricted motion, remains open.
+\paragraph{Even bounded preparation permits a large logarithmic-energy rate.}
+One might try to prove (1) by controlling a smooth average over many
+cutoffs instead. For a radial cutoff $\chi$ equal to one on $|z|\le1/4$
+and supported in $|z|<3/8$, write
+\[
+ B_e(f)=\iint K_e(x-y)|f(x)-f(y)|^2\dd x\dd y,\qquad
+ K_e(z)=\chi(z)/(|z|+e)^2 .
+\]
+For arbitrarily small $e$ the prescribed sine can be prepared by a smooth
+incompressible history of action at most an absolute constant so that
+$B_e(f)\le C$, yet a horizontal shear $b=(v(y),0)$ with
+$\|Db\|_1=2$ gives right derivative at the start of that shear
+at least $c\log(1/e)$. Here the derivative is with respect to shear
+displacement time. One may stop the preparation smoothly and test the
+autonomous shear from its endpoint; equivalently, take a small finite
+increment and smoothly reparametrize it. This tests the estimate even
+when its putative coefficient can depend locally boundedly on both
+the previous action and the current energy.
+
+Use the \href{prepared-log-besov-obstruction.pdf}{binary strip construction}
+starting at outer scale $h_0=2^{-k_0}$, fixed sufficiently small.
+Its ideal endpoint $g$ has horizontal square waves in the strips
+$h/2<|y|<h$, $h=h_0,h_0/2,\ldots$, $h\ge2^L e$, and the original
+half-band elsewhere. Its shear uses $v=1$ on the positive strips and
+$v=0$ on the negative ones. The cited construction proves
+$B_e'(g)\ge c_1\log(1/e)$ for sufficiently small $e$.
+Its proof gives an absolute positive contribution on every used scale;
+reducing the fixed $h_0$ only changes the lower threshold for
+$\log(1/e)$. The affine change $g\mapsto 2g-1$ multiplies
+this derivative by four.
+
+First perform central half-turns of the two rectangles
+$(0,1)\times(0,1/4)$ and $(0,1)\times(-1/4,0)$.
+The ideal post-turn sine on $|y|<1/4$ is
+$\operatorname{sgn}(y)\cos(2\pi y)$. Its sign still gives the
+original half-band. These ideal maps admit smooth incompressible
+approximations agreeing outside arbitrarily small area at uniformly
+bounded action, by the
+\href{preparing-a-set-of-finite-perimeter.pdf}{rectangle half-turn construction}.
+Now apply the binary strip preparation to this scalar. At scale $h$ it
+only permutes tiles inside $|y|<h$, at cost $Ch$. One may choose the
+permutation to fix both central rows as tiles, since their colors are
+to stay in place and the two outer rows contain the necessary color
+counts. Restore the orientation on each fixed tile by one further
+half-turn if needed. This adds at most $Ch$ since there are $O(1/h)$
+tiles of diameter $O(h)$. Thus the inner rows are fixed pointwise by
+each completed ideal stage. On each active strip the ideal resulting
+scalar $f$ differs from $2g-1$ by at most $C h_0^2$. At all other
+heights it depends only on $y$.
+
+For this shear the derivative for any bounded scalar is
+\[
+ -2\iint \partial_1K_e(x-y)\,[v(x_2)-v(y_2)] f(x)f(y)\dd x\dd y.
+\]
+An entire horizontal slice on which the scalar is constant contributes
+zero when paired with any other slice, by periodic integration in its
+horizontal coordinate. Thus for both $f$ and $2g-1$ only pairs of
+active strips remain. Replacing one product by the other costs at most
+\[
+ C h_0^2 \int |\nabla K_e(z)|
+       \|v(\cdot+z_2)-v\|_{L^1(\mathbb T)}\dd z
+ \le C' h_0^2\|v'\|_1(1+\log(1/e)).
+\]
+The last estimate follows from $|z|\,|\nabla K_e|$ integrated in
+polar coordinates. Fix $h_0$ small enough to retain a fixed positive
+multiple of the binary lower bound.
+
+For the energy itself, take as background the post-turn sine, which
+has bounded variation. Each strip correction has $L^1$ norm $O(h)$
+and variation $O(1)$: its $O(1/h)$ tiles have perimeter $O(h)$ and
+the ideal scalar on each tile is a translated or reflected portion
+of the background with derivative bounded by $2\pi$. All smaller
+stages leave this strip alone. Hence
+$\|f(\cdot+z)-f\|_1\le C|z|(1+\log(1/|z|))$ at small $|z|$ by
+summing $\min(h,|z|)$. Since $|f|\le1$, the squared increment
+integrates to at most twice the absolute increment. Radial integration
+gives $B_e(f)\le C$ independently of $e$.
+
+Finally at each fixed $e$ make the total area error of all the true
+smooth motions arbitrarily small. All ideal and true maps preserve
+area, so their agreement errors add through the finite preparation.
+The two scalar functionals just used are continuous in $L^1$ on
+$|f|\le1$, with bounds $C\|K_e\|_1$ and
+$C\|v\|_\infty\|\nabla K_e\|_1$ respectively. Thus both estimates
+hold for true transported sines. The cost of all stages stays bounded.
+This failure concerns the local rate. It leaves (1) open.
+
 \end{document}
