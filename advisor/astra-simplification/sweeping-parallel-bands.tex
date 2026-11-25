@@ -1,8 +1,10 @@
-\documentclass[11pt,reqno]{amsart}
+\documentclass[10pt,reqno]{amsart}
 \usepackage[letterpaper,margin=1in]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,amsmath,amssymb,microtype}
 \usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Mixing a half-band into parallel bands by a sweep of shears},
+            pdfauthor={Ahmed Bou-Rabee and William Cooperman}}
 \newcommand{\T}{\mathbb T}
 \newcommand{\Z}{\mathbb Z}
 \newcommand{\one}{\mathbf 1}
@@ -11,12 +13,13 @@
 \newtheorem{corollary}[theorem]{Corollary}
 \newtheorem{lemma}[theorem]{Lemma}
 \title{Mixing a half-band into parallel bands by a sweep of shears}
-\author{Codex}
+\author{Ahmed Bou-Rabee}
+\author{William Cooperman}
 \date{November 25, 2026}
 \begin{document}
 \begin{abstract}
 A choice between clockwise and counterclockwise turns makes the strip
-exchanges of Bou-Rabee and Cooperman refine a prescribed horizontal band
+exchanges of an earlier construction refine a prescribed horizontal band
 pattern exactly. At each scale only the last two columns need a separate
 shear. This gives smooth area-preserving flows that mix the lower half of
 the torus in every disk of radius $\varepsilon$ at cost
@@ -34,10 +37,17 @@ Thus $A_1$ is the prescribed lower half of the torus. Use Lebesgue area
 $|\cdot|$ and set
 $\cost(b)=\int_0^1\int_{\T^2}|D_x b(t,z)|\,dz\,dt$, with the Frobenius
 matrix norm. Write $X_t$ for the flow of $b$ starting from the identity.
+Bressan~\cite{bressan} asked whether $\cost(b)\ge
+c(\kappa,\kappa')\log(1/\varepsilon)$ for a smooth field whenever
+$\kappa'|\Omega|\le |X_t(\Omega)|\le |\Omega|/\kappa'$ for every
+measurable $\Omega$ and every $0\le t\le1$, and each disk of radius
+$\varepsilon$ contains at least a fraction $\kappa$ of each color at
+time one. Here $0<\kappa<1/2$ and $0<\kappa'\le1$ are fixed, and the
+two initial colors occupy $A_1$ and its complement.
 
 \begin{theorem}\label{thm:bands}
 Let $B\ge8$ be a multiple of four, $J\ge1$ an integer and $h=B^{-J}$.
-For every $\eta>0$ there is a smooth divergence-free field on
+For every $\eta>0$ there is a smooth divergence-free field $b$ on
 $[0,1]\times\T^2$ with
 \[
         |X_1(A_1)\mathbin{\triangle} A_h|<\eta,
@@ -57,13 +67,20 @@ $\cost(b)\le C L/\log L$, where $L=\log(1/\varepsilon)$, and
 In particular these fields contradict Conjecture~1 of Bressan~\cite{bressan}.
 \end{corollary}
 
-The starting point is the sweep in Bou-Rabee and Cooperman~\cite{bc}.
-An exchange lends a whole interval of small shears to a single half-column.
-Here the incoming color determines the direction of each square turn. The
-resulting refinement is the same in every row. Paying directly for the two
-exchanges that would cross the seam allows the sweep to cover the torus.
+The starting point is the sweep in our earlier construction~\cite{bc}.
+While two strips are exchanged, successive shears translate particles
+from the same half-column. Here the incoming color determines the
+direction of each square turn. The resulting refinement is the same in
+every row. The last two columns at each width receive their vertical
+translations directly, so the sweep covers the torus.
 These changes remove the pair estimate and the subsequent redistribution
 of colors in exceptional squares.
+
+\subsection{Related work}
+Crippa and De Lellis~\cite[Conjecture~6.1 and Theorem~6.2]{cdl} restate Bressan's conjecture and prove the logarithmic lower bound for the spatial $L^p$ norm of the velocity gradient when $p>1$. Cooperman~\cite[Theorem~1]{shears} proves an $L^1$ bound when the velocity is a shear at every time. The flows constructed here use square rotations as well as shears. Bru\'e, Colombo and Johansson~\cite[Theorem~1.5 and Remark~1.6]{bcj} obtain a large-time bound for a fixed time-periodic field. Here the field depends on the prescribed radius and acts for one unit of time.
+
+\subsection*{Use of artificial intelligence}
+AI agents carried out the mathematical work and drafted this paper without human involvement. The earlier construction arose from independent Gemini Neon and Carbon sessions coordinated by Codex. A GPT-6.2 Astra agent at maximum reasoning effort developed the parallel-band construction, wrote the draft and tested the finite maps. Codex coordinated the checks and edited the text. A separate GPT-6.2 Sol agent reviewed the proof.
 
 \section{One exact color refinement}
 Work first with piecewise isometries. All identities between sets or maps
@@ -76,14 +93,14 @@ At width $\ell$ partition $[0,1)$ into intervals $I=[e-\ell,e)$.
 We also write $I$ for the full vertical column above it. Write $C_U(s)$
 for vertical translation by $s$ on a strip $U$, extended by the identity.
 Let $L_I=[e-\ell/2,e)$ be the right half of $I$ and set $d=B\ell/2$.
-Tile $I$ by squares of side $\ell$. There is a map $Q_I$ turning each
-square through a quarter-circle about its center such that
+Tile $I$ by squares of side $\ell$. There is a map $Q_I$ rotating each
+square by $\pi/2$ or $-\pi/2$ about its center such that
 \begin{equation}\label{eq:refine}
  F_I=C_{L_I}(d)\circ Q_I,\qquad
  \one_{A_{B\ell}}(F_I(x,y))=\one_{A_\ell}(x,y)\quad (x\in I).
 \end{equation}
 Indeed $B\ell/2$ is a multiple of $\ell$, so each square has one color
-in $A_{B\ell}$. Pulling back by $C_{L_I}(d)$ flips its right half.
+when $A_{B\ell}$ is blue. Pulling back by $C_{L_I}(d)$ flips its right half.
 If the square was blue, turn clockwise, which sends its lower half
 to its left half. If it was white, turn counterclockwise, which sends
 its lower half to its right half. In both cases the pullback is blue
@@ -92,9 +109,9 @@ precisely on the lower half of the square.
 Write $F_\ell$ for the product of these maps in the disjoint columns of
 width $\ell$. By~\eqref{eq:refine}, the product
 $F_{\ell_J}\circ\cdots\circ F_{\ell_1}$ pulls $A_1$ back to $A_h$.
-Directly performing the strip translation in every column would cost
-order $B$ per width. We next implement the product using one common
-sequence of shears.
+Using a separate step shear of action $2d$ in every column would spend
+$2d/\ell=B$ per width. A single sequence of shears serves all the widths
+in the following construction.
 
 \section{The sweep}
 Use a clock to order a finite list of maps. Put $\tau=h/4$. At each
@@ -165,22 +182,21 @@ As $V$ preserves $A_h$, the lemma and~\eqref{eq:refine} give
 \end{equation}
 
 \section{Smooth flows and the cost}
-We give the local realization used for the turns. Its uniformity in the
-exceptional area will allow arbitrarily accurate approximation of the
-whole word.
+We include the rounded-square realization of~\cite{bc}. Its cost bound
+is uniform in the exceptional area.
 
 \begin{lemma}\label{lem:turn}
 In a rectangle of sides $a,b$, a smooth divergence-free field compactly
-supported in the rectangle realizes its central half-turn outside a set
-of arbitrarily small area, at action at most $C\max(a,b)^2$. In a square
-the same bound holds for either quarter-turn.
+supported in the rectangle realizes its central half-turn at time one
+outside a set of arbitrarily small area, at action at most $C\max(a,b)^2$.
+In a square the same bound holds for either quarter-turn.
 \end{lemma}
 \begin{proof}
 On $(-1,1)^2$ take $H(z)=\tfrac12(x^{2p}+y^{2p})^{1/p}$ for an
 integer $p\ge1$ and $D=\{H<1/2\}$. The $\ell^{2p}$ unit balls $D$
 fill the square as $p\to\infty$. The function $H$ is convex and smooth
 away from zero, and $|\nabla H|\le1$ in $D$ since the $\ell^{2p}$ norm
-is $1$-Lipschitz in Euclidean distance. The sublevel at $s>0$ has
+is $1$-Lipschitz in Euclidean distance. For $0<s<1/2$ the sublevel has
 area $2s|D|$ by homogeneity. The field $\nabla^\perp H=(-H_y,H_x)$
 runs counterclockwise once around each positive level in time
 \[
@@ -210,7 +226,8 @@ a nonpositive flux. Thus $\int_D|D^2H|\le\int_{\partial D}|\nabla H|
  \le16 .
 \]
 The product rule now bounds $\int|Dw|$ uniformly. The required running
-times are bounded by $2|D|\le8$. Under the affine change with linear
+time is at most $2|D|\le8$, and multiplying $w$ by that time gives the
+turn at time one. Under the affine change with linear
 part $M=\operatorname{diag}(a/2,b/2)$ the velocity becomes $Mw$ in
 the new coordinates. Divergence is preserved and the action is
 multiplied by at most $|\det M|\|M\|\|M^{-1}\|=\max(a,b)^2/4$.
@@ -227,8 +244,8 @@ For $D_I$, cut the region from $L_I$ to the far edge of $H_I$ into
 rows of height $\ell$. In each row make a half-turn of the entire
 $2\ell$ by $\ell$ rectangle, followed by half-turns of its two end
 pieces and the gap between them. This exchanges the end pieces by
-translation and restores the gap pointwise. Lemma~\ref{lem:turn}
-costs $C\ell^2$ per row for these turns or for a square turn in $I$.
+translation and restores the gap pointwise. By Lemma~\ref{lem:turn} the
+turns for a row exchange cost at most $C\ell^2$, as does a square turn in $I$.
 There are $1/\ell$ rows per column and $1/\ell$ columns per width.
 All turns and exchanges cost at most $CJ$. The two directly translated
 strips per width cost in total at most
@@ -243,10 +260,12 @@ maps have the same areas. Off their union the smooth composition $Y$
 agrees with $W$. Place the smooth velocities on consecutive subintervals
 of $[0,1]$, using a smooth time change flat at the endpoints on each
 subinterval. This preserves integrated action and gives a smooth
-divergence-free field. Run it backwards to obtain $X_1=Y^{-1}$ at
-the same cost. By~\eqref{eq:exact}, $X_1(A_1)$ differs from $A_h$
+divergence-free field $c$ with time-one map $Y$. The field
+$b(t,z)=-c(1-t,z)$ retraces these trajectories, giving $X_1=Y^{-1}$
+at the same cost. By~\eqref{eq:exact}, $X_1(A_1)$ differs from $A_h$
 only in the exceptional union. At every time the smooth flow has
-Jacobian one by the differential equation for its determinant.
+Jacobian one since $\partial_t\det DX_t=(\operatorname{div}b)\circ
+X_t\,\det DX_t=0$ and $\det DX_0=1$.
 \end{proof}
 
 \begin{proof}[Proof of Corollary~\ref{cor:mix}]
@@ -270,10 +289,13 @@ all-time area bound holds with $\kappa'=1$ for every measurable set,
 and $\cost(b)/L\to0$.
 \end{proof}
 
-\begin{thebibliography}{2}
+\begin{thebibliography}{5}
 \bibitem{bc} A. Bou-Rabee and W. Cooperman,
 \emph{A counterexample to Bressan's mixing conjecture}, project manuscript.
 \bibitem{bressan} A. Bressan, \emph{A lemma and a conjecture on the cost of
 rearrangements}, Rend. Sem. Mat. Univ. Padova \textbf{110} (2003), 97--102.
+\bibitem{cdl} G. Crippa and C. De Lellis, \emph{Estimates and regularity results for the DiPerna--Lions flow}, J. Reine Angew. Math. \textbf{616} (2008), 15--46.
+\bibitem{shears} W. Cooperman, \emph{Exponential mixing by shear flows}, SIAM J. Math. Anal. \textbf{55} (2023), 7513--7528.
+\bibitem{bcj} E. Bru\'e, M. Colombo and C. J. P. Johansson, \emph{Lyapunov exponents, entropy and mixing for DiPerna--Lions flows}, arXiv:2510.02921 (2025).
 \end{thebibliography}
 \end{document}
