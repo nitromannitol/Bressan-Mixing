@@ -1,0 +1,144 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.95in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\dd}{\,d}
+\title{Side-edge excursions and the area required by disk mixing}
+\author{Bressan mixing project, audit of Carbon Section 78.2}
+\date{25 November 2026}
+\begin{document}\maketitle
+Fix $0<L,\Delta<1/16$ and $0<\delta<\Delta/8$ in a chart
+of the unit flat torus. Write $Q=[-L/2,L/2]\times[-\delta,\delta]$.
+Carbon uses degree and an area bound to force a large horizontal
+excursion on a side of $Q$ if its upper and lower edges separate
+normally by $\Delta$. This implication is valid. We test its cost
+on actual smooth histories.
+
+For every sufficiently small $r>0$ there is a smooth incompressible
+flow $X$ starting at the identity with
+\[
+ X_1(x,\pm\delta)=(x,\pm(\delta+\Delta/2)),\quad |x|\le L/2,
+ \qquad A=\iint|D b|\le C r(L+\Delta).
+                                                                    \tag{1}
+\]
+On \emph{every} original vertical fiber in $Q$, all but length
+$Cr$ of the labels are stationary for the entire history.
+All but area $Cr(L+\Delta)$ of the torus is stationary.
+Nevertheless, if
+$s(x)=\max_{|y|\le\delta}|X_1^1(x,y)-x|$, then
+\[
+ |\{x\in[-L/2,L/2]:s(x)<a\}|
+ \le \frac{2a}{1-2\delta/(2\delta+\Delta)}.                       \tag{2}
+\]
+Thus even a fixed positive fraction of vertical sections with
+large excursions can coexist with vanishing physical action.
+Each point on the two long edges has precisely zero final horizontal
+displacement.
+
+\paragraph{The degree estimate on subrectangles.}
+For $x_1<x_2$, apply the boundary homotopy in Carbon's argument
+to $[x_1,x_2]\times[-\delta,\delta]$. The image contains
+\[
+ (x_1+s(x_1),x_2-s(x_2))
+        \times(-\delta-\Delta/2,\delta+\Delta/2)
+\]
+whenever the horizontal interval is nonempty. In fact the straight
+homotopy to the affine vertical dilation stays above, below, left or
+right of any point of this open rectangle on the respective edges.
+Degree one implies inclusion. Comparing areas gives
+$s(x_1)+s(x_2)\ge(1-2\delta/(2\delta+\Delta))(x_2-x_1)$, also
+when the horizontal interval is empty. Apply this inequality
+to the diameter of the sublevel set to obtain (2).
+
+\paragraph{Moving an entire segment.}
+Let $S=[-L/2,L/2]\times\{y_0\}$. Choose a smooth radial cutoff
+$0\le\chi\le1$, equal to one on the half-unit disk and zero
+outside the unit disk. Move a center $(c(t),y_0)$ horizontally
+from $(-3L/4,y_0)$ to $(3L/4,y_0)$ with smooth nonnegative speed.
+With $J(a,b)=(-b,a)$, use the Hamiltonian
+\[
+   H(t,z)=-c'(t)(z_2-y_0)\,
+            \chi((z-(c(t),y_0))/r),\qquad b=J\nabla H .
+\]
+Denote this operation by $C$. A label on $S$ stays on the axis.
+Its relative coordinate $u=(X_t^1-c(t))/r$ satisfies
+$u'=(c'/r)(\chi(u,0)-1)$. It begins above one. Until it first
+reaches one the label is fixed, so the passage of the center
+guarantees entry. Subsequently $u\in[1/2,1]$ by monotonicity and
+uniqueness at $u=1/2$. At the end, the whole original segment is
+inside the radius-$r$ disk about $(3L/4,y_0)$.
+
+Next move that disk vertically by $d$ using a Hamiltonian
+$v(t)(z_1-3L/4)\chi((z-c_{\rm vert}(t))/(3r))$ with center
+velocity $(0,v(t))$. Its flow agrees with rigid translation by
+$d e_2$ on the collected segment. Denote ordinary translation by
+$d e_2$ by $T_d$. Finally implement $T_d C^{-1} T_{-d}$ by the
+horizontally translated-in-height, time-reversed first velocity.
+On every $z\in S$ the endpoint is exactly
+$T_d C^{-1}T_{-d} T_d C(z)=T_d z$. All pulses may have clocks
+flat at their endpoints.
+
+Perform this construction at $y_0=\delta$ with $d=\Delta/2$ and
+at $y_0=-\delta$ with $d=-\Delta/2$. The two swept neighborhoods
+are disjoint. Each consists of thin neighborhoods of two horizontal
+segments and their right-hand vertical connector. The connector
+is at distance $L/4$ from $Q$ and each displaced horizontal segment
+is at distance $\Delta/2$ from $Q$. Thus on every vertical fiber
+of $Q$ the initially affected labels have total length $O(r)$.
+The swept neighborhoods have total area $O(r(L+\Delta))$.
+A velocity pulse with center speed $U$ is supported in a disk of
+radius $O(r)$ and has gradient bounded by $C|U|/r$. Integrating
+in space and along the center paths gives (1). All calculations
+take place in one chart and extend smoothly by zero to the torus.
+
+\paragraph{What happens to the same mechanism under the original disk test.}
+A concatenation of these translating disk pulses which actually mixes
+the original half-band in every $\varepsilon$-disk pays
+$A\ge c_\kappa\log(1/\varepsilon)$ for small $\varepsilon$.
+Radii, directions, center paths, order, and the number of visits
+can be arbitrary. Simultaneous pulses in pairwise disjoint support
+disks are allowed. Here is a direct verification which distinguishes
+positive-area mixing from the side trace in (1).
+
+For a pulse of radius $a$ and instantaneous translation speed $U$,
+its velocity equals the translation vector on $B_{a/2}$, vanishes
+outside $B_a$, and has Lipschitz constant at most $C|U|/a$.
+Also $\|Db\|_1\ge c a|U|$: integrate the absolute radial derivative
+from radius $a/2$ to $a$ on every ray, with radial area weight
+at least $a/2$. For two current points $p,q$, this gives
+\[
+ \frac{|b(p)-b(q)|}{d(p,q)+\varepsilon}
+ \le \frac{C|U|}{a}(\mathbf1_{B_a}(p)+\mathbf1_{B_a}(q)).
+\]
+Integrating against any pair law with both marginals bounded by
+area yields $C a|U|\le C'\|Db\|_1$. For disjoint simultaneous
+supports sum this inequality; their physical gradient norms add.
+Translation of the entire frame has no relative velocity or
+gradient cost.
+
+At the end of an actual mixer, sample a point in the image of
+$1/8<y<3/8$ and a white neighbor in its radius-$\varepsilon$ disk,
+with product area divided by the disk area. The resulting mass
+is at least $\kappa/4$, with both marginals dominated by area.
+Run the actual flow in reverse. Marginal domination persists,
+$ d_0\le\varepsilon$ and $d_1\ge1/8$ on every pair. Almost
+everywhere the absolute derivative of $\log(d_t+\varepsilon)$
+is bounded by the displayed relative-speed ratio. Integrating over
+the same pairs and the actual history gives
+\[
+ \frac{\kappa}{4}\log\frac{1/8+\varepsilon}{2\varepsilon}
+       \le C A .
+\]
+This proof uses the spatial profile of each translating pulse.
+An arbitrary smooth patch with an arbitrarily sharp internal velocity
+jump need not obey the required Lipschitz-to-action comparison.
+
+The low-cost excursion can occur inside a successful history for
+the original colors: run (1), retrace it, and then apply any of the
+explicit smooth \href{which-band-pulses-realize-the-discrete-cat-mixer.pdf}
+{every-disk shear mixers}. The additional action tends to zero.
+Degree controls what happens on side traces in that history.
+Obtaining a logarithmic charge for arbitrary smooth fields from the
+positive-area disk condition remains open.
+\end{document}
