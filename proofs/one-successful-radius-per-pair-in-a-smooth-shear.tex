@@ -1,0 +1,107 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=.98in,vmargin=.9in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\dd}{\,d}
+\begin{document}
+\begin{center}
+{\Large\bfseries One successful radius per pair in a smooth shear}\\[4pt]
+25 November 2026
+\end{center}
+Carbon's Section 40.3 argues that a uniform distortion bound and at
+most two successful scales for each pair bound its pointwise sum
+of smooth kernels. This inference is false for admissible pair
+measures. Here every pair succeeds at exactly one radius. There
+are arbitrarily many simultaneous contributions along a full
+periodic line, throughout a fixed time interval, with one uniformly
+Lipschitz incompressible flow. The integrated count does obey the
+desired bound in this example and more generally at bounded distortion.
+
+\paragraph{The velocity and pair measure.}
+Use coordinates $(x,y)$ on the unit torus with signed height near
+zero. Fix a small $\delta>0$. Choose a smooth odd periodic $v$ equal
+to $3y$ for $|y|\le\delta$, zero outside $|y|<2\delta$, with
+$\|v'\|_\infty\le C$ by scaling a fixed profile. The velocity
+$(v(y),0)$ gives $X_t(x,y)=(x+t v(y),y)$, $0\le t\le1$.
+It is area preserving and its distortion and inverse distortion are
+bounded independently of $\delta$. Its action $A=\int|v'|$ is
+comparable to $\delta$ and the spatial gradient norm is constant
+in time. In particular $A$ can be taken arbitrarily small.
+
+Fix $n\ge1$, a dyadic top radius $r_1\le\delta/32$ comparable to
+$\delta/32$, and $r_j=2^{1-j}r_1$ for $1\le j\le n$. Choose a
+regularization $0<e<r_n/1000$. For each $r_j=r$, couple the area
+of the horizontal strip $-.24 r<y<-.22 r$ to its translate by
+$(0,.44 r)$. Add its transpose. All the first strips and their
+images are disjoint up to null boundaries across all radii,
+so this symmetric pair measure has both marginals at most area.
+If Carbon's cutoff $Q_{\max}(A)$ is imposed, all selected radii
+are below its upper length cutoff, and $e$ may be as small as
+needed for its lower one.
+
+In either ordering, the regularized distance of these partners
+is $d_t=.44 r\sqrt{1+9t^2}+e$. Exactly one dyadic radius satisfies
+$d_0\le R/2$, $\max_t d_t\ge R$, namely $R=r$. On
+$1/3\le t\le2/5$ the distance is strictly between $.62r$ and
+$.70r$ and increases strictly. The pairs are therefore inside their
+true last-half-to-first-full windows, and are making outward first
+and last passages there. The same interval works for all randomized
+lower thresholds $\alpha\in(1/2,.60]$. Almost every separating
+level of $v$ between the endpoints contains a noncontractible
+horizontal circle between them. Every contributing level component
+of a regular value has length one, so the entire outward change on
+the window passes the long-level-curve test.
+
+\paragraph{The pointwise quantity in the proposed argument.}
+For an active radius write $f_{t,r}$ for the first marginal density
+after the weight $e^{-H_r}$ of Carbon's Section 37, with fixed
+rate prefactor and kernel bounded above by
+$Cr(r+d(0,z))^{-3}$. These kernels have uniformly bounded integral.
+Thus $0\le H_r\le C\|v'\|_\infty$ on every window, uniformly
+in $r,n$. On the time interval above $f_{t,r}\ge c>0$ throughout
+the transported first strip. The strip fills every horizontal
+coordinate and stays at its original heights. The smooth kernel
+$\widetilde k_r$ used to define $W_{t,r}$ is at least $c/r^2$ on
+the disk of radius $r/2$. At any $z$ with $|z_2|<r_n/100$,
+this disk contains area at least $cr^2$ of the strip, for every $r$.
+Consequently
+\[
+     W_t(z)=96\sum_r (\widetilde k_r*f_{t,r})(z)\ge c n
+       \qquad (|z_2|<r_n/100,\quad 1/3\le t\le2/5).
+\]
+On this positive-area set $|Db|=3$. Every cited constant is
+independent of $n$. For $d_t/r$ in the indicated range even
+the instantaneous fractional record rate $d_t'/r$ is bounded
+away from zero at every selected radius. This example disproves
+the general pointwise inference in Section 40.3. That section's
+particular binary wave could still have a bound from a separate
+property of its velocity or coupling.
+
+\paragraph{What survives after time integration.}
+By Fubini, integrating $|Db|W_t$ in time and space equals a fixed
+multiple of the integral over pairs and active radii of the damped
+rate $e^{-H_r}\dd H_r$, using symmetry for the two endpoints.
+Each window contributes at most a fixed constant. Here the window
+mass is $2(.02)\sum_j r_j=O(\delta)$, so the integral is $O(A)$.
+
+More generally suppose each pair has at most $L$ successful radii.
+In the initial coordinates of the interval, the
+\href{almost-isometries-and-pair-doublings.pdf}{fixed-distortion estimate}
+gives a common set on which the flow is at most $5/4$-Lipschitz
+at all times, with exceptional area $\le C_B\iint|\operatorname{sym} Db|$.
+Success requires an actual distance to at least double, also for
+the regularized definition. At least one endpoint then starts in
+the exceptional set. Marginal bounds give participating pair mass
+at most $C_B\iint|\operatorname{sym} Db|$. Thus the integrated count and the
+integrated damped charge are both at most $C_B L\iint|\operatorname{sym} Db|$.
+This argument leaves the pointwise overlap unrestricted.
+
+The example uses Carbon's class of general pair measures with
+initial separations adapted to the selected radii. This shear
+preserves the original horizontal colors, so it supplies no
+counterexample to Bressan's conjecture. For a hypothetical fast
+mixer the integrated bound still forces some of the same pairs to
+complete many doublings. A large pointwise sum alone cannot certify
+that this has happened.
+\end{document}
