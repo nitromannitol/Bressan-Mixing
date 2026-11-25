@@ -85,7 +85,12 @@ def main():
             source = workspace / name
             if source.is_file() and not source.is_symlink():
                 save(target / name, source.read_bytes())
-    candidates = ["# Standalone candidate proofs", "", "The target is the full lower bound for the initial half-band at fixed compression and mixing fraction. Each entry below tracks the corresponding worker’s submission.", ""]
+    candidates = [
+        "# Standalone candidates for the full conjecture", "",
+        "The [guarded parking manuscript](../../../proofs/guarded-parking-and-every-disk-mixing.pdf) gives a complete candidate counterexample for the prescribed half-band in every terminal disk. "
+        "It develops Carbon’s proposed mechanism with a revised schedule. [Internal referee notes](../guarded-parking-referee-notes.md)", "",
+        "The two independent workers’ submissions toward the proposed lower bound are archived below.", "",
+    ]
     for agent, label in (("neon", "Neon XHigh"), ("carbon", "Carbon High")):
         relative = f"{agent}/candidate-proof.md"
         if (root / relative).is_file():

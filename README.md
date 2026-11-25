@@ -2,7 +2,9 @@
 
 Color the bottom half of a square blue and the top half white. Identify opposite edges so that a particle leaving one side reenters on the other. Stir for one unit of time. How much stirring does it take for **every** disk of a given radius to contain at least a fixed proportion of each color?
 
-Bressan measures cost by integrating the magnitude of the spatial velocity gradient over the square and over time. A uniform translation costs nothing. If the area of every moving patch can grow or shrink only by a fixed factor, he conjectured that the cost grows at least as fast as the logarithm of the reciprocal of the disk radius. **The general finite-time conjecture remains open.** [Bressan’s original paper, Conjecture 1](https://arxiv.org/abs/math/0302228)
+Bressan measures cost by integrating the magnitude of the spatial velocity gradient over the square and over time. A uniform translation costs nothing. If the area of every moving patch can grow or shrink only by a fixed factor, he conjectured that the cost grows at least as fast as the logarithm of the reciprocal of the disk radius. [Bressan’s original paper, Conjecture 1](https://arxiv.org/abs/math/0302228)
+
+**25 November 2026.** This branch contains a complete candidate counterexample to the general finite-time conjecture. It uses a moving shear and timed exchanges of strips, then repairs the remaining deficient squares. The manuscript derives smooth area-preserving flows with a fixed proportion of both colors in every terminal disk and action growing strictly slower than the conjectured logarithm. It has undergone internal mathematical audits. External peer review is outstanding. [Five-page manuscript](proofs/guarded-parking-and-every-disk-mixing.pdf) · [Referee notes](advisor/orchestrator/guarded-parking-referee-notes.md) · [Numerical check and control](advisor/orchestrator/attempts/experiments/referee/check_guarded_parking.py)
 
 The research record includes unsuccessful arguments, the counterexamples that ruled them out, the numerical programs, and independent reviews. [Index of attempts](advisor/research-attempts.md) · [Current research status](STATUS.md)
 
