@@ -6,3 +6,14 @@ import Bressan.RepairTerminal
 import Bressan.ShearFlow
 import Bressan.SmoothRectangles
 import Bressan.Concatenation
+import Bressan.PairsFinite
+import Bressan.RepairApproximation
+import Bressan.FlowList
+import Bressan.SmallRadii
+import Bressan.StripeDisks
+import Bressan.Bands
+import Bressan.EdgeShear
+import Bressan.ChordMixing
+import Bressan.EnergyCutoff
+import Bressan.RoundedFlow
+import Bressan.Periodization
