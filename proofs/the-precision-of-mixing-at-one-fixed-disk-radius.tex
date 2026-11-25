@@ -1,0 +1,164 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.92in]{geometry}
+\usepackage{amsmath,amssymb,microtype}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\T}{\mathbb T^2}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,d}
+\newcommand{\one}{\mathbf1}
+\title{The precision of mixing at one fixed disk radius}
+\author{Bressan mixing project, audit of Neon's Theorem AT.1}
+\date{25 November 2026}
+\begin{document}\maketitle
+Write $A=\int_0^1\int_{\T}|D_xb|$ for the action of a smooth stirring
+of the original horizontal half-band, with all-time Jacobians in
+$[\lambda,\lambda^{-1}]$. Write $E$ for the terminal blue set.
+Fix the single observation radius $R=1/8$, let $D_R$ be its normalized
+disk kernel on the torus, and put
+\[
+        \delta(E)=\|D_R*(\one_E-1/2)\|_{L^2(\T)} .
+\]
+The original conjecture for all fixed $\lambda,\kappa$ is equivalent
+to the following estimate at this one radius, for all fixed $\lambda$:
+\[
+             \log(1/\delta(E))\le C_\lambda(1+A).                 \tag{1}
+\]
+It is also equivalent to the version with supremum error over centers.
+The qualitative statement $\inf_{A\le M}\delta(E)>0$ holds
+unconditionally for every finite $M$ and fixed $\lambda$.
+In particular the upper bound $C_0\sqrt\kappa\log(1/\eps)+C_1$
+claimed in Neon's Section 61 cannot hold with universal $C_0,C_1$
+on its full stated parameter range. Set $\eps=1/8$ and send
+$\kappa$ to $1/2$. The claim would give bounded-action incompressible
+histories with $\delta(E)\le1/2-\kappa\to0$. This objection does
+not address the small-$\kappa$ construction in that section.
+
+\paragraph{Why this particular disk detects binary colors.}
+For a nonzero lattice vector $k$, its multiplier is $m(z)$ at
+$z=2\pi R |k|=(\pi/4)\sqrt n$, $n=|k|^2\in\mathbb N$, with
+\[
+ m(z)=\frac{2}{\pi}\int_{-1}^1(1-t^2)^{1/2}e^{izt}\dd t.
+\]
+There exist absolute $c>0,N_0$ such that
+\[
+                 |m(2\pi R|k|)|\ge c|k|^{-5/2}
+                   \quad (|k|\ge N_0).                             \tag{2}
+\]
+For completeness, the two endpoints of the integral give, for
+a constant $a>0$ and $\phi=z-3\pi/4$,
+\[
+ m(z)=a z^{-3/2}\big[\cos\phi-(3/8z)\sin\phi+O(z^{-3/2})\big].
+\]
+At the right endpoint put $u=1-t$. The amplitude there is
+$\sqrt2 u^{1/2}(1-u/4+O(u^2))$. Subtract the half-line model
+$\sqrt2 u^{1/2}e^{-u}(1+3u/4)$ using a smooth partition at the
+endpoints. The residual at zero is $O(u^{5/2})$ with third derivative
+$O(u^{-1/2})$; tails and the interior are smooth. Three integrations
+by parts bound the residual transform by $O(z^{-3})$. The model
+transform is the sum of
+$\sqrt2\Gamma(3/2)(1+iz)^{-3/2}$ and
+$(3\sqrt2/4)\Gamma(5/2)(1+iz)^{-5/2}$, multiplied by $e^{iz}$.
+Expand and add the conjugate endpoint to get the displayed formula.
+
+If (2) failed along $|k|\to\infty$, some sequence would have
+$z^{5/2}|m(z)|\to0$. The expansion first puts $z$ within $O(1/z)$
+of $t=\pi(j+1/4)$ for an integer $j$, and then gives
+$z=t-3/(8z)+o(1/z)$ by expanding the cosine at its zero.
+Consequently the integers $n-(4j+1)^2$ would tend to $-12/\pi^2$,
+strictly between $-2$ and $-1$. This proves (2) without assuming
+anything about finitely many low modes.
+
+For $f=\one_E-1/2$ with $|\int f|\le1/4$, a fixed amount $b>0$
+of its squared Fourier mass lies at $|k|\ge N_0$, independently
+of $E$. Otherwise strong $L^2$ convergence to a trigonometric
+polynomial follows along a subsequence by finite dimensionality
+and the vanishing tail. That continuous polynomial takes values
+only in $\{-1/2,1/2\}$ almost everywhere, hence everywhere, and
+so is constant on the torus, contradicting the mean bound.
+For $\delta=\delta(E)\le1/4$ the mean bound holds. Parseval and
+(2) put at most $c^{-2}N^5\delta^2$ of the squared mass at
+$N_0\le |k|\le N$. Thus at $N=\lfloor c_1\delta^{-2/5}\rfloor$
+at least $b/2$ lies above $N$, for small $c_1$ and small $\delta$.
+The case $\delta=0$ is excluded by the same argument.
+
+At this radius, the qualitative claim follows by the project's
+\href{qualitative-cost.pdf}{compactness theorem for endpoint maps}.
+At bounded action the inverse maps are precompact in measure, since
+the reversed flows have the same action and compression parameter
+$\lambda^2$. Composing their maps with the half-band indicator
+preserves subsequential strong $L^1$ compactness. Indeed approximate
+the indicator by continuous functions in $L^1$ and use the uniform
+pushforward density bound. A sequence with $\delta\to0$ would then
+have a binary strong limit with $\delta=0$, which was just excluded.
+
+\paragraph{From precision to a counterexample under the original conditions.}
+For the frequencies above $N$, averaging the squared translation
+increment of $f$ over $h\in[-1/N,1/N]^2$ multiplies the squared
+coefficient by $2(1-\prod_i\operatorname{sinc}(2\pi k_i/N))\ge1$,
+since some $|k_i|>N/\sqrt2$. Thus for one shift $h$ the disagreement
+area is at least $b/2$. Its two orientations have equal area. Pairing
+$x$ with $x+h$ supplies an opposite-color matching of mass at least
+$b/4$ with both marginals bounded by area and all gaps at most
+$r=\sqrt2/N$. The
+\href{amplifying-short-matchings.pdf}{short-matching amplification
+theorem} converts a violation of (1) into an original counterexample
+with fixed mixing fraction $1/512$ and compression parameter
+$\lambda^2$, since $\log(1/r)=(2/5)\log(1/\delta)+O(1)$ and the
+matching mass is bounded below. Equivalently, the original conjecture
+implies (1) by the same theorem's necessary inequality
+$m\log(1/r)\le C_\lambda(1+A)$.
+
+\paragraph{From any true mixer to high precision at radius $1/8$.}
+Start with any original $\eps$-mixer of action $A$. Use the eight
+sheets with base coordinates $(u\bmod1,v)$ and physical coordinates
+$(v,u/8)$ from
+\href{a-single-fourier-coefficient.pdf}{the conditional sheet-exchange
+construction}. The permutation $H$ shifting by four sheets exchanges
+the two original colors. The construction realizes $H^E$ (apply $H$
+precisely over the base set $E$), up to arbitrarily small area error,
+at action $C(1+A)$, all-time compression parameter $\lambda^2$, and
+with exactly area-preserving endpoint. Its other ingredients are
+cellwise cyclic shifts and unconditional permutations of these eight
+sheets, each at bounded total action independently of the smoothing
+accuracy.
+
+Take a dyadic base-square side $h\in[2\eps,4\eps)$. Every square
+$Q$ has blue fraction $p_Q\in[\gamma,1-\gamma]$,
+$\gamma=\pi\kappa/16$, by its centered test disk. As in the cited
+construction, choose a cyclic shift in each $Q$ so that
+$M=E\triangle P(E)$ occupies fraction
+$d_Q=2p_Q(1-p_Q)\in[\gamma,1/2]$. This is attained since it is
+the mean over shifts and the fraction varies continuously. A
+commutator with $P$ implements $H^M$. Choose an integer
+$K\ge2$ with $(1-\gamma)^K<1/2$. In each $Q$ some $K$ local
+translates of $M$ cover more than half of $Q$, by averaging over
+independent shifts. When all shifts coincide the union covers only
+$d_Q\le1/2$. The union fraction is continuous on the connected
+space of shift tuples, by translation continuity in $L^1$. Choose
+a tuple giving \emph{exactly} half the area in that cell. Choices
+are independent across cells. Let $S$ be the union of these masks.
+
+The cited eight-sheet permutation word realizes $H^S$ with
+$O(K^2)$ conditional operations, including on overlaps of masks.
+In particular the number of operations depends only on $\kappa$.
+Each physical cell of size $h\times h/8$ on each sheet is now
+ideally exactly half blue. Smooth realizations can disagree from
+this endpoint on area at most $h^2$ at the same action bound.
+Areas of disagreement add under composition because the ideal and
+real endpoints preserve area. The resulting actual smooth flow from
+the original half-band has cost $C_\kappa(1+A)$ and the stated
+compression. The cells cut by a radius-$R$ circle lie inside its
+$2h$-neighborhood of area $O_R(h)$, and all whole cells contribute
+zero discrepancy. Thus $\|D_R*(\one_{E'}-1/2)\|_\infty\le C_R h$
+for its actual endpoint $E'$. Applying even the supremum-error
+version of (1) yields the original bound for sufficiently small
+$\eps$. When $\lambda=1$ both transfers preserve exact
+incompressibility.
+
+\paragraph{The sharp fixed-fraction lower bound is still missing.}
+The argument proves qualitative divergence of the action as disk
+errors vanish and transfers the requested logarithmic rate in either
+direction. It supplies no uniform proof of (1). In particular it
+does not turn a counterexample to Neon's stated upper bound into a
+counterexample to the original lower bound.
+\end{document}
