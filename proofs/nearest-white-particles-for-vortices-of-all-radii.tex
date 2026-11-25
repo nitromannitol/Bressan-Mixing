@@ -1,0 +1,173 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\T}{\mathbb T^2}
+\title{Nearest white particles for vortices of all radii}
+\author{Bressan mixing project, audit of Carbon High's circular faults}
+\date{25 November 2026}
+\begin{document}\maketitle
+Carbon's Section 69.2 considers successive rotations of disks with
+different centers. We estimate actual half-band mixing allowing
+arbitrarily many centers, radii and changes of sign. The argument
+uses the nearest-target angular estimate from the earlier project
+note \emph{Mixing by moving vortices}, now with a different travel
+penalty at each observation radius.
+
+\begin{theorem}
+On the unit flat torus take a smooth velocity built from smooth
+periodic shears and circular vortices, possibly with moving centers,
+as in the earlier note. A vortex has velocity
+$\Omega(t,|x-c|)J(x-c)$ supported in a disk of radius at most $1/16$;
+$J$ rotates by ninety degrees. A shear is $g(t,n\cdot x)Jn$ with
+periodic lift and unit $n$. Finitely many constituents may act
+concurrently. Put $V=\int\sum_i\|D b_i\|_1dt$. If the original
+half-band ends with both color fractions at least $\kappa$ in every
+$\eps$-disk, then
+\[
+      \log(1/\eps)\le C_\kappa(1+V)^3 .
+\]
+There is no restriction on the radii where the vortex profiles change.
+In particular this is a lower bound on physical action for arbitrarily
+many successive vortices or shears with only one constituent active
+at each instant. The bound for global shears alone is already
+logarithmic by the nearest-target estimate. Carbon's unresolved
+coupled-shear crossing bound concerns more general particle pairings.
+\end{theorem}
+
+\paragraph{Costs below an observation scale.}
+Suppress time from the notation. Write each vortex as a superposition
+of infinitesimal rigid disk rotations
+$-\Omega'(R)J(x-c)\mathbf1_{|x-c|<R}\,dR$.
+Their charge is $|\Omega'(R)|R^2\,dR$; its integral is bounded by
+$C\|D b_i\|_1$ using the off-diagonal entry $r\Omega'(r)/2$
+of the symmetric gradient in polar frames. Their integrated speed
+costs at most $C|\Omega'(R)| R^3\,dR$.
+Take the dyadic radii $8\eps\le r\le1/32$, with count $n$.
+For large $N=\log(1/\eps)$ this is comparable to $N$.
+Let $v_r(t,x)$ denote the sum of the absolute speeds of the rotation
+components with $R<8r$ (the integrals are in $R$).
+A dyadic geometric sum gives
+\[
+              \sum_r r^{-1}\iint v_r\le C V.                       \tag{1}
+\]
+Indeed $\sum_{r>R/8} R/r\le16$. For an original white label $p$
+set $W_r(t,p)=\int_0^t v_r(s,X_s p)ds$ and
+$E(p)=\sum_r W_r(1,p)/r$.
+
+\paragraph{The colors at both ends.}
+Pair each terminal point in the image of $1/8<y<3/8$ with every white
+neighbor in its $\eps$-disk, using product area divided by disk area.
+The mass is at least $m=\kappa/4$. Both marginals at every time are
+bounded by area by incompressibility. By (1) discard pairs whose
+white label has $E(p)>H=C_\kappa V$, choosing the constant to leave
+mass $\ge m/2$. Use the surviving blue marginal in original coordinates,
+denoted $\mu$. For each radius minimize
+\[
+              F_r(t,a)=\inf_p \big(d(X_t a,X_t p)+W_r(t,p)\big)
+\]
+over all white labels with $E(p)\le H$. Implement this first with
+a common finite target list. Increasing lists can approximate every
+eligible terminal position together with its finite vector of terminal
+weights: take a countable dense subset of their joint image in the
+corresponding product space and choose preimages.
+
+Use the clipped observation
+$\ell_r(F)=\max(0,\min(\log 2,\log(F/r)))$, extended by zero at $F=0$.
+Initially it equals $\log2$ for every deep-blue label. In the limit
+of the lists, at the terminal time a retained actual pair $(a,p)$
+has $F_r(1,a)\le\eps+W_r(1,p)$. At all except at most $2H$ radii
+this is below $r$, since $\sum_r W_r(1,p)/r\le H$.
+Consequently the total decrease, summed in $r$ and integrated in $\mu$,
+is at least $c_\kappa n-C_\kappa V$. This uses the same real pairs at
+all radii. The bound passes from the finite observations by bounded
+convergence.
+
+\paragraph{Removing small rotations from the derivative.}
+For a finite list, differentiate along the blue particle at a time
+with $r<F_r<2r$ and take a minimizing white particle, at current
+positions $x,p$ respectively (we use $p$ also for its position).
+Write $d=d(x,p)<2r$ in its shortest lift. The derivative of the
+penalty at $p$ pays for the small rotations there. Their contribution
+to the decrease of $\ell_r$ is at most $v_r(t,x)/r$, after adding
+that penalty. By (1) their total charge to all observers and radii is
+$O(V)$. The other fields contribute at most their absolute radial
+velocity difference divided by $F_r$. The clipping levels have
+zero derivative there almost everywhere; finite minima of absolutely
+continuous functions permit the branch differentiation.
+It remains to sum the large rotations and shears.
+
+\paragraph{A ray with scale-dependent target weights.}
+At one time and one base point $z$ on a shear line or a rotation
+circle consider observers $x=z+se$, $e$ a fixed unit normal.
+Use eligible lifts of targets on the opposite side. On the ray
+segment in question every eligible target has $|x-p|\ge s$.
+These lifts and their admissibility do not depend on $r$.
+Let $p_0$ be one of these targets nearest to $z$,
+$d_0=|z-p_0|$, and $w_r=W_r(t,p_0)$. An empty collection contributes
+zero. For finite lists a nearest lift exists. Define
+$f_r(s)=\inf_{p\ \mathrm{eligible}}(|z+se-p|+W_r(t,p))$.
+If the chosen global minimizer is eligible it also minimizes here.
+Then $s\le f_r(s)\le s+d_0+w_r$. At differentiability points its
+derivative $f_r'$ equals the normal component of the unit chord to
+any minimizer. Its tangential component in absolute value, divided
+by $f_r$, is $G_r=\sqrt{1-(f_r')^2}/f_r$. Hence
+\[
+        G_r^2\le\frac{2}{s^2}\left(1-\frac{s f_r'}{f_r}\right).
+\]
+Only $r<f_r<2r$ contributes. There $s<2r$ and $d_0<4r$ by the
+triangle inequality. Put $b_r=d_0+w_r$. If $b_r>r/2$, the integral
+of $G_r$ on the contributing set is at most two since $f_r>r$.
+If $b_r\le r/2$ then $s\ge r/2$. Over any interval
+$[l,u]\subset[r/2,2r]$ inside the ray,
+\[
+ \int_l^u(1-s f_r'/f_r)\frac{ds}{s}
+      =\log\frac{f_r(l)/l}{f_r(u)/u}\le 2 b_r/r .
+\]
+Cauchy--Schwarz bounds the integral of $G_r$ by $C\sqrt{b_r/r}$.
+Use the whole intersection of $[r/2,2r]$ with the ray in this
+estimate. Summing, the $d_0$ term costs a numerical constant by
+$\sum_{r>d_0/4}\sqrt{d_0/r}\le C$ (and vanishes for $d_0=0$).
+Most importantly, the \emph{same} $p_0$ works throughout this sum
+even though the minimizing targets can change. Thus
+\[
+       \sum_r\int_{\rm contributing}G_r\,ds
+           \le C(1+\sqrt{nH})                                  \tag{2}
+\]
+by $\sum_r w_r/r\le H$. Taking any subset of the indicated
+radii or observers only decreases the left side.
+
+\paragraph{Integration over lines and circles.}
+For a shear, express the speed difference as the integral of
+$|g'|$ between the two normal coordinates of the chord.
+Use $z=x\pm se$ on this normal segment, exchange the $x$ and
+$s$ integrals, and integrate the two half-rays for fixed $z$.
+Any contributing minimizer is on the opposite side of the line
+through $z$. The radial velocity difference divided by $F_r$
+therefore integrates over all radii and observers to at most
+$C(1+\sqrt{nH})\|D b_i\|_1$ by (2). Translation of $x$ to $z$
+preserves periodic area.
+
+For a fixed large disk rotation retain only $r\le R/8$. Endpoints
+both inside or both outside have zero radial velocity difference.
+For straddling chords write $x=z+se$ on the interior or exterior
+normal ray from the circle point $z$ nearest to $x$. Then
+$s\le d<2r\le R/4$. The absolute radial velocity difference is
+$|\Omega'(R)|\,|x-c|$ times the absolute tangential unit chord
+component: if only $p$ lies inside, use $J(x-p)\cdot(x-p)=0$.
+The speed coefficient is at most $2|\Omega'(R)|R$, and the normal
+area Jacobian relative to $ds\,d\ell(z)$ is at most two. Eligible
+lifts for the exterior ray are inside that disk; for the interior
+ray they are outside. Distances are at least $s$ throughout the
+ray segment $0<s<R/4$. The short chords use the same Euclidean
+chart. Apply (2), then integrate over the circle of length $2\pi R$
+and over $R$. Summing in time and fields bounds the remaining total
+decrease by $C(1+\sqrt{nH})V$.
+
+Combining endpoints and derivatives gives
+$n\le C_\kappa(1+V+\sqrt n\,V^{3/2})$. Solving this scalar
+inequality proves the theorem. The loss comes from summing
+$\sqrt{W_r(t,p_0)/r}$ at the common reference target on each ray.
+A logarithmic action bound for general smooth velocities remains open.
+\end{document}
