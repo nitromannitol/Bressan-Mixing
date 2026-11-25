@@ -1,0 +1,178 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=.94in,vmargin=.82in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\T}{\mathbb T^2}
+\newcommand{\dd}{\,d}
+\begin{document}
+\begin{center}
+{\Large\bfseries Long separation histories around simultaneous contour crossings}\\[3pt]
+24 November 2026
+\end{center}
+
+The common-contour test allows a short shear pulse to advance many
+previously positioned pairs at once. We combine Neon's duration
+argument with Carbon's actual record test to put long, individual
+histories on \emph{all} the pairs in a simultaneous configuration.
+The argument charges an interruption to the smallest interval in a
+binary tree that contains the whole doubling. The resulting time-cut
+estimate uses only the fixed-distortion theorem and symmetric strain.
+
+\paragraph{A time-cut estimate with a buffer of records.}
+On the torus let the flow have bounded compression, let the pair
+marginals at all times be bounded by $B$ times area, and enlarge
+$B$ to control the two-time Jacobians and their reciprocals.
+For each pair consider its consecutive successful dyadic radii
+$r\le1/64$ in a finite consecutive grid: its initial gap is at
+most $r/2$ and its distance reaches $r$. Use the window from its
+first $r/2$ hit to its first $r$ hit. Write $N$ for the integrated
+number of windows, $S=\iint|\operatorname{sym}Db|$, and
+$A=\iint|Db|$. The pair measure can be arbitrary with the displayed
+marginal bounds. For any partition into $n$ time bins and every
+integer $L\ge0$, discard at most
+\[
+             C_B S\,(\lceil\log_2 n\rceil+2L)                  \tag{1}
+\]
+of the integrated count to obtain windows that, together with
+their $L$ preceding and $L$ following successful doublings for
+that same pair, lie entirely within a single bin. Endpoint
+coincidences do not incur a cut loss.
+
+Indeed on an interval $I$ the \href{almost-isometries-and-pair-doublings.pdf}
+{fixed-distortion estimate} with distortion tolerance $1/4$ gives
+a common good set of $I$-initial positions with exceptional area
+at most $C_B S_I$. For any eligible window $J_r\subset I$, the
+separation at the left endpoint of $I$ was at most $r/2$, and the
+separation reaches $r$ in $I$. One endpoint must therefore lie
+in the exceptional set at the start of $I$. The mass of the
+\emph{union} of all participating pairs in $I$ is at most $C_B S_I$.
+
+Recursively bisect the ordered list of bins by number until reaching
+single bins. Assign a cut window to the smallest tree node containing
+it. The window straddles the node's internal cut in its strict
+interior: a window ending at or starting on that cut would fit
+inside a child. A pair can have at most one such window at a node,
+by disjoint interiors. Its mass is bounded by the union estimate.
+Summing nodes of one depth charges at most $C_B S$, proving the
+first term in (1). The uncut windows of any one pair inside one bin
+are consecutive. Delete its first and last $L$ there. This costs
+at most $2L$ times the bin's participating mass; summing proves (1).
+The same proof on a chosen ordered binary tree gives the sharper
+cut cost $C_B\sum_I S_I$ over its internal nodes.
+
+\paragraph{Applying (1) to actual growth.}
+Take $K=N/A$ large and choose a sufficiently small fixed
+$\delta_B>0$. Let $\log n\le\delta_B K$ and
+$L=\lfloor\delta_B K\rfloor$. For every surviving window at
+radius $r$ in $I_j=[s_j,t_j]$, the pair satisfies
+\[
+ d(s_j)\le2^{-L-1}r,\qquad
+       \max_{u\in I_j,\ u\ge\tau_r}d(u)\ge2^Lr .              \tag{2}
+\]
+These are first passages of the same pair. A positive fraction
+arbitrarily close to one can be retained in (1) by taking
+$\delta_B$ small. Moreover the participating pairs in each bin
+have total mass at most $C_B S_{I_j}$ even though they can supply
+many records. For equal-action bins $a_j=A/n$ this holds in
+particular with $n$ of order $\exp(\delta_B K)$.
+
+Apply the \href{simultaneous-record-growth-on-one-velocity-contour.pdf}
+{common-contour formula} only to the surviving family. Each such
+window still contributes exactly one unit of fractional progress
+per pair, by sampling first or last passage of a uniform threshold
+between $r/2$ and $3r/4$. At time $u$ and on a regular component of
+a velocity level, the density of the resulting charge is
+$w_{i,r}(u,z)$ against $|\nabla b_i(u,z)|\dd z\dd u$.
+Short curves have total cost $C_B A$. The charge for one contributing
+pair, spread on a curve arc of length $2\theta r$ through its
+oriented chord crossing, has density at most $4/(\theta r^2)$.
+
+There is also a bin-dependent spatial bound for all the radii
+retained in the final contour test. Put
+\[
+                 \rho_j=2^{-L/2}\sqrt{a_j},\qquad
+                 a_j=\int_{I_j}\int_{\T}|Db| .
+\]
+Remove from its charge all $r\ge\rho_j$ at cost at most
+$C_B A/\theta$, where $0<\theta\le1/4$. To see this, subtract
+the time-dependent spatial mean velocity by a common translation.
+The sum of the two path lengths on $I_j$ has $L^2$ norm on pair
+labels at most $C_B a_j$, by Minkowski, marginal compression,
+and the planar Sobolev--Poincaré inequality. In (2) that sum is at
+least $c 2^Lr$. The total relevant pair mass for $r$ is therefore
+at most $C_B a_j^2/(2^{2L}r^2)$, giving at a fixed mark
+\[
+                 w_{i,r}\le C_B a_j^2/(\theta\,2^{2L}r^4).
+\]
+Its sum over $r\ge\rho_j$ is at most $C_B/\theta$ by a geometric
+series. Integrating against the component gradients proves the bound.
+Zero-action bins carry no charge.
+
+Now at each $(i,u,z)$ sort the remaining weights by radius within
+angular sectors, as in the common-contour proof. Each individual
+weight is at most $C_B/\theta$. With $H$ equal angular sectors
+($4\mid H$), discard indices without at least $cK/H$ total weight
+both on coarser and on finer radii beyond $c_B\theta K/H$ intervening
+dyadic positions. The two end sums per sector cost at most
+$2[cK/H+(1+c_B\theta K/H)C_B/\theta]$ at each mark. For
+$\theta=K^{-1/4}$ and $H$ comparable to $K^{1/4}$, choosing the
+constants small and $K$ large leaves at least $N/2$ of the original
+progress including all earlier losses. Thus every one of the
+$\gtrsim_B\sqrt K$ finer and coarser witnesses at such a point
+is on the same connected velocity contour, has an angular and
+relative arc tolerance $O(K^{-1/4})$, satisfies (2) in the
+\emph{same} bin, and has radius below $\rho_j$. The usual BMO
+area estimate still bounds possible marks at each time by
+$C_B e^{-c_B\sqrt K}$.
+
+\paragraph{Future payment in an outer annulus.}
+For a positive surviving weight $w=w_{i,r}(u,z)$ (also within
+a restricted sector if desired), and every
+$4r\le D\le2^{L-2}r$, there is a specific moving annulus
+\[
+ \mathcal A_D(v)=\{D/2<d(y,C(v))<D\},\quad
+ C(u)=z,\qquad C'(v)=\frac{1}{|\mathcal A_D(v)|}\int_{\mathcal A_D(v)}b(v,y)\dd y ,
+\]
+satisfying
+\[
+        \int_u^{t_j}\int_{\mathcal A_D(v)}|Db(v,y)|\dd y\dd v
+                              \ge c_B D r\sqrt{\theta w}.       \tag{3}
+\]
+The annulus is defined from its starting point, radius and velocity
+field independently of which pairs receive the charge.
+Indeed the contributing pair mass $p$ is at least
+$\theta r^2 w/4$. Both endpoints currently lie in $B(z,r)$.
+By (2) they will reach separation at least $4D$ before the
+bin ends. At least one must pass from the inner to the outer
+edge of the moving annulus. On that passage the integrated
+relative speed inside the annulus is at least $D/2$, by the
+Lipschitz radial coordinate. Integrate over the $p$ pairs,
+allowing both endpoints on the upper-bound side. Their two
+restricted transported marginals have density bounded by $B$
+and mass at most $p$, so their $L^2$ norms are at most $\sqrt{Bp}$.
+The planar Sobolev--Poincaré bound on the fixed-shape rescaled
+annulus gives
+\[
+ (D/2)p\le2\sqrt{Bp}\int_u^{t_j}
+     \|b-C'\|_{L^2(\mathcal A_D(v))}\dd v
+     \le C_B\sqrt p\int_u^{t_j}\int_{\mathcal A_D(v)}|Db|.
+\]
+This proves (3). The largest allowed $D$ is embedded since
+$2^Lr$ is itself a success on the chosen grid. At that largest
+radius the payment is at least $c_B2^Lr^2\sqrt{\theta w}$.
+
+\paragraph{The original problem.}
+Use the fixed positive mass of terminally close pairs of deep
+opposite colors supplied by every terminal disk, as constructed
+in the cited contour proof, and reverse the flow. Then
+$N\ge c_{\kappa,\lambda}\log(1/\varepsilon)$ and $B$ is fixed.
+In a counterexample sequence $K\to\infty$. A common contour
+occurrence now forces substantial previous and subsequent
+expansion for each participating pair on both sides of the
+scale gap, inside the bin containing the occurrence, for every
+partition of the stated size. Formula (3) concerns future action away
+from the current center. The annuli for different marks,
+times and radii may overlap. Adding their lower bounds without
+a multiplicity estimate would not prove the conjecture.
+\end{document}
