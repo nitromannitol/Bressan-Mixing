@@ -18,3 +18,7 @@
 
 **Proof.**
 Proved from first principles in `Phase 64 Theorems 1.1–1.3` together with the explicit Steiner opposite-normal cancellation and multi-stage Lagrangian ball integrations above. $\square$
+
+
+---
+

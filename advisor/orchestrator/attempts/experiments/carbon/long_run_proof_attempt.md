@@ -159,3 +159,19 @@ $$\frac{d}{ds} M_q^{\mathrm{Lag}}(s, z) \;=\; \Big(\partial_s\widetilde{\rho}_{s
    $\widetilde{\mathcal{W}}(s) = \int_{\rho_{\min}}^1 \frac{\widetilde{T}_\rho(s)}{\rho^2}\,d\rho$ drops by $\ge 4\lambda_0 M_0\ln(\frac{\lambda_0^2 M_0}{4\pi}) - \lambda_0 M_0$; before taking absolute values inside `(2.8)`, uncollided opposite normals cancel to $-2\rho\kappa(\check{v}\cdot\nu)$ (`arclength change`), localizing net $\widetilde{T}_\rho$ loss strictly to medial-axis sheet collisions!
 3. **Multi-Stage Cantor & Pixel-Row Folding Audits (`Phase 64 Theorem 1.3 + Parent`):**
    Non-rotated $B^k$-Cantor stepcase blows up $M_{\mathrm{HL}}(\widetilde{S}_v) \gtrsim B^k$ at $R_k = 2 B^{-2k}$, while $K$-stage domino + macro-saddle pixel-row folding ($[0, 2^K]\times[0, 2^{-K}] \to [0, 1]^2$) deposits $+\ln 2$ per stage on $99\%$ of $B_{\mathbb{R}^2}(z_0, 1) \setminus S_0$, forcing $M_{\mathrm{HL}}(\widetilde{S}_v)(z_0) \gtrsim \log_2 M$.
+
+## 22. Phase 60-MC Ahlfors Stopping Cure, Single-Unit-Ball Filament Stripping (`Open Lemma 60.2*`), & Convex Nearest-Point Contraction
+1. **Jordan-Loop Ahlfors Stopping Radius (`Theorem 60.1`):**
+   $\tilde{\rho}(x) = \sup\{r \le \rho(x) : \mathcal{H}^1(\partial^*\widetilde{E}^* \cap B(x, r)) \ge \frac{1}{2} r\}$ cures isolated-dot macro-radius overestimation in 6 lines via even circle-boundary intersection + radial coarea.
+2. **Reduction to `Open Lemma 60.2*` & Convex Nearest-Point Contraction (`Theorem 60.2 + Parent`):**
+   Reduces connected-tube extrusion to single-unit-ball filament stripping ($\gamma_* \subset B(0, 1) \cap \{M_{\mathrm{HL}}(\widetilde{S}_{\check{v}}) \le 6\Lambda\}$, $|\Omega_0^* \cap B(0, 1)| \le \epsilon \implies \epsilon \ge c_0 e^{-C_1\Lambda}$). At least $\frac{3}{4}$ of the $2^{k-3}$ disjoint $2^{-k}$-balls in `(60.2b)` (`\Sigma_K \le \frac{3\pi}{4}\Lambda K`) have $90\%$ of their area in $E_2^*$; $\mathcal{L}_{E_2^*}(s)$ drops from $\ge \frac{1}{5}\ln(\frac{1}{2048\epsilon})$ to $0$ with zero $\partial E_2^*$ flux and universal $\frac{r}{\theta}$ ray contraction (`proved for arbitrary compact K from (y_2 - y_1)\cdot(p_2 - p_1) \ge 0`).
+3. **Top-Down Truncation vs. Concentrated Hinge (`Theorem 60.3`):**
+   Top-down truncation removes empty-halo $L\log L$, but a $10^{-10} d$ concentrated accordion hinge shows naive zeroing deletes the radius-$d$ halo needed at coarse shells.
+
+## 23. Phase 61-MC Referee Catch on $\mathcal{L}_{E_2^*}(0)$, Single-Scale Shell Drop $\mathcal{E}_k(s)$, & QR Moving-Frame Slip Identity `(61.2a)`
+1. **Referee Catch & Single-Scale Shell Cure (`Theorem 61.1`):**
+   Unweighted $\mathcal{L}_{E_2^*}(0) < \frac{1}{12}$ is $O(1)$, whereas $\mathcal{E}_k(s) := 2^k \int_{A_k^*} \psi_k(d_s(\widetilde{\Phi}_s(\check{w})))\,d\check{w}$ has $\mathcal{E}_k(0) > \frac{1}{4}$ and $\mathcal{E}_k(1) = 0$ for every $k \in \{4, \dots, K-1\}$, summing to $> \frac{K - 4}{4} \asymp \ln(1/\epsilon)$, and 2D lens Riesz averaging removes the $y$-endpoint micro-ripple singularity (`(61.1c)`).
+2. **QR Moving-Frame Slip Identity (`Theorem 61.2`):**
+   $|D\widetilde{\Phi}_1(\check{w}) e_2| \le \frac{\lambda_0^{-1}}{\ell(1)} + 2\lambda_0^{-1}\ell(1)\int_0^1 \frac{|D_y\check{v}|_{\mathrm{op}}}{\ell(\tau)^2}\,d\tau$ (`explaining horocycle intermediate collapse \min_\tau \ell(\tau) \le \sqrt{2/M}`).
+3. **Isolation Stress-Tests (`Theorem 61.3`):**
+   Rescaled telescoping dipoles have $|\Omega_0^* \cap B(0, 1)| \ge \frac{\pi}{64}$, and 3-way grazing / dead-water splitters all force $M_{\mathrm{HL}}(\widetilde{S}_{\check{v}}) \gtrsim \lambda_0^2\ln(1/\epsilon)$.
