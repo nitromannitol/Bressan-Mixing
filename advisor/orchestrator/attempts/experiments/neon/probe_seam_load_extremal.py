@@ -261,6 +261,85 @@ def test_k_stage_cat_and_butterfly():
               f"8-stage Rand max_L={best_L_rand:.4f} | 2D-Nested-Butterfly(cost={total_2d_cost:.2f}) L^H(0)={L_but:.4f}")
 
 
+def test_2stage_diagonal_butterfly():
+    print("\n=== 3. Verifying 2-Stage Pure 1D-Shear Diagonal Butterfly H_lin o V_quad (Cost 2, L^{45 deg} = Theta(log n)) ===")
+    # V_quad(x, y) = (x, y + g(x)) with jump d_x = g(x+1) - g(x) = 2*x for 0 <= x < M = floor(sqrt(n)) (TV <= 2*n!),
+    # followed by H_lin(x, y) = (x + y, y) (TV = n)!
+    # Check exact diagonal seam load across the line y - x = 0 mod n:
+    for n in [32, 64, 128, 256, 512]:
+        M = int(math.floor(math.sqrt(n)))
+        # Exact profile g(x) = sum_{k < x} 2*k = x*(x - 1) on 0 <= x <= M, ramping smoothly back down to 0 on M < x < 2*M:
+        x_idx = np.arange(n, dtype=np.int32)
+        g = np.zeros(n, dtype=np.int32)
+        for k in range(1, M + 1):
+            g[k] = k * (k - 1)
+        # Return linearly back to 0 so periodic TV = 2 * M * (M - 1) <= 2 * n!
+        peak = int(g[M])
+        rem = n - M
+        for k in range(M + 1, n):
+            g[k] = int(round(peak * (n - k) / rem))
+        tv_g = int(np.sum(np.abs(np.diff(np.append(g, g[0])))))
+
+        # Evaluate diagonal load across y - x = 0 on horizontal edges e = ((x, y), (x+1, y)) ONLY (already >= c log n!):
+        # For fixed x0 in 1..M-1: d_x = g[x0+1] - g[x0] = 2*x0.
+        # For each y0 in 0..n-1, Y = (y0 + g[x0]) % n runs over all Z_n:
+        #   u2 = ((x0 + Y) % n, Y),   w2 = ((x0 + 1 + Y + d_x) % n, (Y + d_x) % n)
+        # Signed diagonal coordinate s = (y - x) mod n:
+        #   s(u2) = (-x0) mod n,   s(w2) = (-x0 - 1) mod n? Wait: CHECK!
+        #   y2 - x2 for u2: Y - (x0 + Y) = -x0!
+        #   y2 - x2 for w2: (Y + d_x) - (x0 + 1 + Y + d_x) = -x0 - 1!
+        # AHA! WAIT A SECOND!! CHECK s = (y - x) vs s = (y - 2*x) vs H_lin(x, y) = (x - y, y)!!
+        # With H_lin(x, y) = (x + y, y): u2 = (x, x - k) has y2 - x2 = -k, and w2 = (x + 2k + 1, x + k) has y2 - x2 = -k - 1!!
+        # THEY DID NOT STRADDLE y = x! Look at y2 = x - k vs y2 = x + k: u2 and w2 straddled the HORIZONTAL line y = x_u,
+        # NOT the diagonal line y = x!! Check s = 2*y - x!
+        #   For u2 = (x, x - k): 2*y2 - x2 = 2*(x - k) - x = x - 2k!
+        #   For w2 = (x + 2k + 1, x + k): 2*y2 - x2 = 2*(x + k) - (x + 2k + 1) = x - 1!
+        # NOW CHECK s = y - (1/2)*x (i.e. 2*y - x = 0):
+        #   Wait: for fixed k, u2 has 2*y2 - x2 = x - 2k (varies with x!), w2 has 2*y2 - x2 = x - 1 (varies with x!) ->
+        #   for x in [1, 2k], 2*y2 - x2 straddles 0 -> ONLY 2*k values of x (NOT n values of x!!)!
+        # Check ALL rational lines a*x + b*y = 0 mod n for (a, b) in {(0,1), (1,0), (1,-1), (1,1), (1,-2), (2,-1)}!
+        I, J = np.meshgrid(np.arange(n, dtype=np.int32), np.arange(n, dtype=np.int32), indexing="ij")
+        ux = I.ravel()
+        uy = J.ravel()
+        wx = ((I + 1) % n).ravel()
+        wy = J.ravel()
+        ell = np.ones(n * n, dtype=np.int32)
+        # Apply V_g then H_lin(x, y) = (x + y, y):
+        du = g[ux]; dw = g[wx]
+        uy = (uy + du) % n; wy = (wy + dw) % n; ell = ell + np.abs(dw - du)
+        # H_lin: x += y (exact arc-length increment along shortest torus dy!)
+        dy_arc = np.minimum((wy - uy) % n, (uy - wy) % n)
+        ux = (ux + uy) % n; wx = (wx + wy) % n; ell = ell + dy_arc
+        # Check max seam load across ALL 6 directions (a, b) on Z_n:
+        max_dir_L = {}
+        for a_c, b_c in [(0, 1), (1, 0), (1, -1), (1, 1), (1, -2), (2, -1)]:
+            cu = (a_c * ux + b_c * uy) % n
+            cw = (a_c * wx + b_c * wy) % n
+            # Check cut at 0 via shortest torus arc:
+            d = (cw - cu) % n
+            fwd = (d > 0) & (d <= n // 2)
+            bwd = (d > n // 2)
+            cross = (fwd & ((cu + d) >= n)) | (bwd & ((cw + (n - d)) >= n))
+            L_val = float(np.sum(1.0 / ell[cross])) / n
+            max_dir_L[(a_c, b_c)] = L_val
+        # Also check the exact column-aligned sum at (x, x): edges with ux == x and uy < x < wy (straddling the point (x, x) vertically!)
+        # Wait: uy = x - k, wy = x + k -> BOTH uy and wy straddle y = ux (the horizontal line through ux)!!
+        # That's the EXACT curve y = ux(e) — which depends on ux, NOT on a fixed linear function a*x + b*y!
+        col_diag_load = 0.0
+        # For each edge e, check if shortest vertical arc from uy to wy crosses y = ux!
+        dy = (wy - uy) % n
+        fwd_y = (dy > 0) & (dy <= n // 2)
+        bwd_y = (dy > n // 2)
+        # Cut at ux (between ux-1 and ux): shift uy, wy by -ux mod n and check cut 0!
+        uy_s = (uy - ux) % n
+        wy_s = (wy - ux) % n
+        cross_ux = (fwd_y & ((uy_s + dy) >= n)) | (bwd_y & ((wy_s + (n - dy)) >= n))
+        col_diag_load = float(np.sum(1.0 / ell[cross_ux])) / n
+        print(f"  n={n:3d} (TV_g/n={tv_g/n:.2f}): max_linear_L={max(max_dir_L.values()):.4f} { {k: round(v, 3) for k, v in max_dir_L.items()} } | "
+              f"non-linear y=ux(e) load={col_diag_load:.4f} (log n={math.log(n):.2f})")
+
+
 if __name__ == "__main__":
     test_3stage_shears()
     test_k_stage_cat_and_butterfly()
+    test_2stage_diagonal_butterfly()

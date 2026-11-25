@@ -1,0 +1,239 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=.82in,vmargin=.79in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\T}{\mathbb T^2}
+\newcommand{\dd}{\,d}
+\title{What dyadic grid edges detect in a smooth mixer}
+\author{Referee audit of Neon's strip-shift experiments}
+\date{25 November 2026}
+\begin{document}
+\maketitle
+Neon's experiments measure relative travel along nearest-neighbor edges
+of square grids. We test the smooth version in which the grid origin
+is averaged over all phases. Even the supremum over \emph{every}
+dyadic mesh can miss most of the logarithmic stretching of an optimal-order
+half-band mixer. A single explicit non-dyadic mesh detects it on the
+same flow.
+
+\paragraph{Result.}
+Write $W_t$ for the reverse flow, $v$ for its velocity, and
+$A(u,w)=\int_0^1|v(t,W_tu)-v(t,W_tw)|\dd t$ for relative travel.
+For a unit coordinate vector $e$ put
+\[
+ E_e(r)=\int_{\T}\log(1+A(u,u+re)/r)\dd u .
+\]
+For $r=1/n$ this is exactly the phase average of the normalized
+$n$-by-$n$ grid statistic for that axis, using the true continuous
+time integral. Let $J$ tend to infinity through powers of two,
+$\epsilon=D2^{-J}$ for a sufficiently large fixed $D$. There are
+smooth incompressible forward flows mixing the original half-band
+with fraction $1/4$ in every $\epsilon$-disk, of action $\Theta(J)$,
+for which
+\[
+ \sup_{m\ge1}\max_{e=e_1,e_2} E_e(2^{-m})\le C\log(2+J),
+ \qquad E_{e_2}(2^{-J}/3)\ge cJ.                                  \tag{1}
+\]
+The upper bound concerns an average followed by a supremum over meshes.
+The supremum inside the spatial integral can be large. No assertion
+about a supremum over grid origins is needed.
+
+\paragraph{Mix at different stripe widths in adjacent columns.}
+Split the torus into $M=J$ vertical columns of width $1/M$. Assign
+one distinct depth $j=J,\ldots,2J-1$ to each. In the forward flow,
+in column $j$ move the first binary digit of the vertical coordinate
+to position $j$ by interchanging adjacent digits $k,k+1$ for
+$k=1,\ldots,j-1$. All columns start together. Each stage uses the
+\href{what-one-scale-of-entropy-sees-in-a-half-band-mixer.pdf}
+{smooth two-half-turn construction}: two middle rows of width
+$R=2^{-(k+1)}$ in each period $4R$ are exchanged, using upright
+$R$-by-$2R$ dominoes and their constituent squares. Ideal completed
+stages leave the horizontal coordinate unchanged. While $k<J$
+the same stage runs globally; later the tile sides are aligned
+with the column boundaries. The fields vanish near the individual
+tile boundaries, so switching off whole columns at their assigned
+depth gives a smooth incompressible flow. In reverse time the
+columns enter in decreasing order of depth; the final stages
+are common.
+
+The cost is $O(J)$ by the tile action bound. Each of the first $J-1$
+global exchanges has action bounded below by an absolute constant:
+on a fixed positive fraction of each active tile the velocities
+of the homogeneous turn have magnitude comparable to $R$ for a
+fixed normalized time. Poincar\'e on its zero-boundary velocity gives
+a lower bound $cR^2$ per tile. Use exceptional fraction at most
+$\sigma=2^{-30J}$ per stroke. The area of labels that ever miss an
+ideal completed half-turn is at most $\delta=4J\sigma$ in either
+direction by area preservation (discard all transition-layer labels).
+In column $j$ the ideal terminal color is alternating vertical-coordinate
+bits at stripe width $h_j=2^{-j}$. On every vertical chord the area
+discrepancy per unit horizontal width is at most $2h_j$.
+Integrating across any $\epsilon$-disk gives error at most
+$4\epsilon 2^{-J}+\delta$ from half its area, proving the disk claim.
+
+\paragraph{Uniform control at arbitrarily fine meshes.}
+A single smooth stroke on tiles of size $R$ has integrated supremum
+speed $O(R)$, independent of smoothing; the full reverse trajectory
+has absolute length $O(1)$. Also
+$\log(1+\sup_{u\ne w}A(u,w)/d(u,w))=O(J\log(C/\sigma))$.
+Indeed the cited construction bounds the Lipschitz constants of
+all partial stroke maps by $C/\sigma$. For its cutoff, the integrated
+spatial Lipschitz norm of a stroke's velocity is at most
+$C(p+1/\sigma)$ with $p=\lceil C/\sigma\rceil$ in the rounded-square
+gauge; the Hessian of the half squared gauge is $O(p)$ by differentiation,
+the cutoff derivative is $O(1/\sigma)$, and the aspect ratios are bounded.
+Summing these bounds times the preceding flow Lipschitz constants for
+at most $4J$ strokes proves the claim. Thus pairs with either endpoint
+in the discarded set contribute $O(\delta J\log(C/\sigma))=O(1)$
+uniformly in the mesh.
+
+Fix $r=2^{-m}$. Pairs of horizontal neighbors that start in distinct
+columns have mass at most $\min(1,Mr)$ and contribute at most
+$\min(1,Mr)\log(1+C/r)=O(1+\log M)$ using the absolute length bound.
+For vertical pairs in column $j$ with $m\ge j$, discard those crossing
+an initial stripe edge of width $h_j$. Their total mass is at most
+\[
+  M^{-1}\sum_{J\le j\le\min(m,2J-1)}2^{j-m}
+  \le (2/M)\,2^{-(m-(2J-1))_+}.
+\]
+Multiplying by $\log(1+C/r)$ costs $O(1)$ uniformly, including when
+$m\gg 2J$. If $m<j$ a vertical shift by $r$ preserves the selected
+bit and its within-stripe residue exactly, since $r$ is a multiple of
+$2h_j$.
+
+\paragraph{Arc estimate on the remaining pairs.}
+We claim $\int_{\rm remaining} A(u,u+re)\dd u\le CJr$.
+The stages with $R<r$ contribute $Cr$ by the geometric series of
+supremum speeds. In a coarser stage ($R\ge r$), the inputs to that
+stage for a remaining active pair have relative vector from
+$\{(r,0),(0,r),(0,r/2)\}$, except on a set of initial area $O(r/R)$.
+Here and below vectors can be interpreted in local torus lifts.
+To verify this, horizontal inputs have identical vertical coordinate
+and keep their original horizontal separation after every complete
+exchange. For vertical inputs consider the initial parent interval
+of length $2^{-k}=2R$ before the reverse interchange of $k,k+1$.
+At stage start the selected bit of a participating column has been
+moved to position $k+1$ (or was already there). Within a parent
+with lower edge $y_0$, writing $y-y_0=(2l+b)h_j+s$, $0\le s<h_j$,
+its new height is $y_0+l h_j+s+bR$. This includes $j=k+1$.
+Pairs in the same parent and the same initial stripe have difference
+$r$. When the initial shift is a multiple of $2h_j$ their difference
+is $r/2$. Initial pairs across parent boundaries occupy at most
+$r/(2R)$ of the area. Throughout this argument a completed stage
+restores the horizontal coordinate on good labels. For column-specific
+stages a remaining pair has both endpoints in the same active or
+inactive column; in an inactive column the contribution is zero.
+The exceptional parent pairs cost $O(r)$ by the supremum speed bound.
+
+Here is a bound for the velocities on the two strokes of one stage.
+In stroke-start coordinates define $V_t(z)$ on each active rectangle
+as the velocity of the uncut homogeneous Hamiltonian at the position
+of $z$ under its homogeneous motion, extended by that formula to the
+whole rectangle. Set it to zero off the rectangles. It agrees with the
+actual velocity seen by all retained labels. In normalized stroke time
+its integrated spatial total variation is bounded by $C$, uniformly in
+$p$, the smoothing and the stage. Indeed the homogeneous partial map
+and its inverse are uniformly Lipschitz, as proved by the sector-area
+angle parametrization in the cited construction. On a unit tile the
+velocity has bounded magnitude and bounded spatial variation on every
+fixed enlargement: the half squared gauge is convex and its gradient
+bounded there, so the integral of the norm of its Hessian is bounded by
+the integral of the trace, hence by the flux of the gradient on an
+enclosing circle. This remains valid at the origin by approximation.
+Composition with the homogeneous Lipschitz map preserves the bound
+by change of variables; its image stays inside a fixed enlargement.
+The jump from extension by pieces is controlled by the bounded
+velocity times tile perimeter. Rescaling gives $CR^2$ per tile
+and there are $O(R^{-2})$ tiles. Time reparametrization preserves
+the integrated bound.
+
+For each allowed fixed vector $z$ at the start of the first stroke,
+area preservation and the translation inequality for $BV$ functions
+give $\int |V_t(x+z)-V_t(x)|\dd x\le |z|\,|DV_t|(\T)$.
+Restricting to any participating subset only decreases this upper
+bound. Before the second stroke, inputs within the same cell of the
+first piecewise half-turn acquire relative vector $z$ or $-z$.
+Pairs in different cells have first input within distance $r$ of
+the tile grid, of area $O(r/R)$ by the total grid length $O(1/R)$
+(all boundaries lie on a uniform grid). These cost $O(r)$.
+The translation inequality applies to the finite set of remaining
+vectors also for the second stroke. Each stage thus contributes
+$O(r)$ in the mean arc integral, proving the claim. Jensen's
+inequality applied to $A\mathbf1_{\rm remaining}/r$ gives the
+$O(\log(2+J))$ term in (1).
+
+In fact the order $\log J$ is attained. Each of the $J-1$ common
+stages activates half the area. Consequently a fixed positive fraction
+of labels is active on at least $(J-1)/4$ of these stages, by averaging
+and the bound $J-1$ on the count. Take a sufficiently small horizontal
+dyadic shift: outside an arbitrarily small area the two inputs are
+in the same column and the same tile at the start of each of these
+finitely many strokes whenever one is active. This follows by continuity
+of each smooth stage-start map and the null preimages of tile boundaries.
+Discard the two smoothing exceptions as well. On good pairs each
+completed stage restores the horizontal difference $(r,0)$, and the
+first antipodal half-turn of any common active stage changes it to
+$(-r,0)$ in the same local lift, costing at least $2r$ of relative
+travel. Thus $E_{e_1}(r)\ge c\log J$ for all sufficiently fine dyadic
+meshes in this example.
+
+\paragraph{A mesh that detects the terminal stretching.}
+For the ideal full inverse in column $j$, the formula above with the
+entire circle as parent is $F(y)=lh_j+s+b/2$ where
+$y=(2l+b)h_j+s$. At $r_*=2^{-J}/3$ the fraction of vertical
+translations $y\mapsto y+r_*$ changing $b$ is at least $1/3$
+in every column: modulo two, the shift measured in $h_j$ units is
+$1/3$, $2/3$ or $4/3$. Remove wrapping at $y=1$ (mass at most $r_*$)
+and both smoothing exceptions. For all remaining changed bits,
+$d(F(y+r_*),F(y))\ge1/2-r_*/2-h_j$ by the same formula.
+Their relative arc must be at least this final distance minus $r_*$,
+proving the lower bound in (1). Alternatively the column-dependent
+dyadic radius $h_j$ flips the bit everywhere off a null set and gives
+order $J$ after spatial averaging. The upper bound for dyadic meshes
+does not extend to either selection. The example tests which data
+could establish a lower bound from mixing; it leaves the unit-action
+upper bound of Step 4 open.
+
+\paragraph{What terminal mixing forces for arbitrary flows.}
+For the inverse endpoint $F=X_1^{-1}$ of any original admissible
+mixer, put $P_e(s)=|\{u:d(F(u+se),F(u))\ge1/16\}|$.
+If $z$ is uniform and $h$ is independently uniform in $B_\epsilon(0)$,
+the probability that $z$ comes from $1/8<y<3/8$ and $z+h$ is white
+is at least $\lambda\kappa/4$ by the Jacobian lower bound and the
+disk condition. Their preimages are at distance at least $1/8$.
+Insert the intermediate point $z+h_1 e_1$ and apply the triangle
+inequality, then translate $z$ in the second leg. Each coordinate
+of $h$ has density at most $2/(\pi\epsilon)$. It follows that
+\[
+ \frac1{2\epsilon}\int_{-\epsilon}^{\epsilon}
+       (P_{e_1}(s)+P_{e_2}(s))\dd s\ \ge\ \pi\lambda\kappa/16 .
+\]
+So a positive fraction of actual axis offsets reveals macroscopic
+separation in every mixer. Example (1) shows why sampling only the
+powers of two can miss it. A universal cost bound for the detected
+separation remains to be proved.
+
+\paragraph{A four-by-four check of the greedy experiment.}
+For a band $B$ the exact increment in $n^2\Phi$ sums
+$\log(1+1/\ell_e)$ over edges with exactly one endpoint in $B$.
+Adding the loads of the two bounding seams uses
+$1/\ell_e$ and also counts edges crossing both seams. On $n=4$
+start at identity and apply a vertical shift by $-1$ in columns
+$[0,1)$, a horizontal shift by $-1$ in rows $[1,2)$, then a
+horizontal shift by $-1$ in rows $[0,2)$. Enumerating the 32
+oriented nearest-neighbor edges with the script's shortest-arc
+tie convention gives the two seam-load arrays
+\[
+ (2/3,2/3,11/24,5/4),\qquad(7/8,25/24,21/16,55/48).
+\]
+The unique maximum sum chooses vertical band $[2,3)$.
+The counts of separated edges at $\ell=1,2,3,4$ there are
+$(5,4,3,2)$, giving gain $6.39693$ before normalization.
+Vertical band $[0,2)$ instead counts $(4,5,6,1)$ and gives
+$6.74915$. Thus the exact updates are consistent with the arc
+definition, but this next-move selection is heuristic. The separate
+nested-box experiment records the running maximum of endpoint
+Manhattan distance after each box map; this update alone gives
+no upper bound on total relative travel between those samples.
+\end{document}
