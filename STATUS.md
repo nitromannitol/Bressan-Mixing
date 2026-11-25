@@ -1,5 +1,7 @@
 # Bressan mixing research status
 
+**25 November 2026, candidate counterexample.** A complete manuscript constructs smooth incompressible flows from the prescribed half-band with a fixed fraction of each color in every final disk and a claimed action of order smaller than log(1/ε). It revises Carbon's parking construction, proves an exact scheduling identity, and repairs the remaining deficient cells. Three internal reviews found no gap. External mathematical review is outstanding. [Manuscript](proofs/guarded-parking-and-every-disk-mixing.pdf) · [Audit and exact-grid test](advisor/orchestrator/progress.md#25-november-2026--a-complete-candidate-counterexample-for-the-prescribed-half-band-in-every-disk)
+
 **25 November 2026.** Both independent workers are pursuing standalone proofs of the full conjecture. The new archive contains their written attempts, including failed arguments, retractions, and experimental scripts. The unrestricted bound remains open. [Proof-attempt archive](advisor/orchestrator/attempts/README.md) · [Dated audit findings](advisor/orchestrator/progress.md)
 
 **24 November 2026.** The independent Neon XHigh and Carbon High workers are active in separate local tmux workspaces. They started from the same conjecture statement. The orchestrator checks their written arguments and publishes verified results on this branch. The unrestricted finite-time lower bound remains open. [Current research log](advisor/orchestrator/progress.md)

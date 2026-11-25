@@ -1,29 +1,21 @@
-# Scratch Notes: Long-Run Exclusion & Alternating V/H Audit
+# Scratch Notes: Active Audit Log & Verified Global Constraints
 
-## 1. Wavevector Invariance Audit on Alternating / Recycled Steepened Staircases
-Consider a steepened shear $T(y_1, y_2) = (y_1, y_2 + 2^L y_1)$ (`vertical jump slope 2^L`, action $2^L$ across unit area):
-- If $E$ consists of stripes with wavevector $k = R^{-1}(\cos\theta, \sin\theta)$, then $T(E)$ has wavevector
-  $$(D T)^{-\top} k = R^{-1}\begin{pmatrix} \cos\theta - 2^L\sin\theta \\ \sin\theta \end{pmatrix}.$$
-- Although choosing $\tan\theta = 2^{-L}$ reduces $|(D T)^{-\top} k|$ by $2^{-L}$, achieving coherent tilted stripes of horizontal period $2^L R$ across width $2^L R$ starting from $2^L$ cells of width $R$ cannot be done by local $R \times R$ rotations: along every vertical line $y_1 = c$, $T$ acts as a rigid vertical translation $y_2 \mapsto y_2 + 2^L c$, which preserves 1D vertical slice period!
-- Thus if vertical slices $y_1 = c$ have period $R_{q_{J-1}}$, after ANY vertical shear $y_2 \mapsto y_2 + V(y_1)$ they still have vertical slice period $R_{q_{J-1}}$. Merging $2^L$ layers into period $2^L R_{q_{J-1}}$ still costs $\Omega(L)$ per stage (`so \Omega(J L) = \Omega(\log_2(1/\varepsilon))` total).
+## 1. Verified Constants & Retracted Pitfalls
+- **Tower base (`Section 99.1(3)`):** With $c_0 = \frac{\ln 2}{26880}$, set $\Lambda_1 \ge 10^6\lambda^{-2}$ (`\theta_0^{1/2} < 2^{-18}`, normalized tower sum $< 2^{-17} \ll 1$).
+- **Damped $\widehat{\mathcal{E}}_q^{\mathrm{zs}*}$ prefactor (`Section 102.1(3)`):** $e^{-2/3}(1 - e^{-2/3}) = 0.2498199809 < \frac{1}{4}$, so use prefactor **$5$** (`4.00288238 < 5`).
+- **Conditional survival (`Section 102.1(2)`):** Never multiply $(1 - p_j)$ across stages unless $p_j$ is proved conditionally on surviving all previous stages; for unconditional losses use union bound $1 - \sum_j p_j$.
+- **Retracted `Phase 54 Theorem 1.2`:** Leaf pairing is bipartite (`U_0^+ \cap U_0^- = \emptyset`), $8 + (J - 1)L < n \implies R_{q_J} > \varepsilon$, and $2 B R_{q_1} = 2^{L - 7} \in \mathbb{Z} \equiv 0 \pmod 1$. `(5.1)` is NOT refuted even for abstract $\mu \in \Pi_{\le 1}(\mathbb{T}^2)$.
 
-## 2. Non-Circular Triangular Tower Gate $G_q(y; s, \ell, \tau, \nu)$
-In `Theorem 4.5(2)`, set $\Lambda^{(0)} := \Lambda_1 \ge 3680\lambda^{-2}$, $\theta_m := \exp(-\frac{\ln 2}{26880}\lambda^2\Lambda^{(m)})$, $\Lambda^{(m+1)} := \theta_m^{-1/2}\Lambda^{(m)}$, and at shell $q \in \{12, \dots, Q_\varepsilon\}$ define:
-$$W_{s, [q_\nu, q - 1]}^{\mathrm{lo}}(y) \;:=\; \sum_{p = q_\nu}^{q - 1} (K_p * \nu_{s, p}^{\mathrm{lo}})(y),$$
-$$G_q(y; s, \ell, \tau, \nu) \;:=\; \mathbf{1}_{\{\widehat{U}_{s, \le q - 1}^{\mathrm{lo}}(y) \le \Lambda_1\}} \;\lor\; \mathbf{1}_{\{\forall m \ge 0,\; \mathcal{H}^1(\partial U_\nu \cap \{W_{s, [q_\nu, q - 1]}^{\mathrm{lo}} > \frac{1}{2}\Lambda^{(m)}\}) \le \theta_m \mathcal{H}^1(\partial U_\nu)\}}.$$
-Because $W_{s, [q_\nu, q - 1]}^{\mathrm{lo}}$ depends solely on $p \le q - 1$, the induction in $q$ is strictly triangular (`zero circularity`). Moreover, letting $q_{\max} \in \{11, \dots, Q_\varepsilon\}$ be the largest index where the second indicator holds on $(s, \ell, \tau, \nu)$, we have $\widehat{U}_{s, \le q_{\max} - 1}^{\mathrm{lo}}(y) \le W_{s, [q_\nu, q_{\max} - 1]}^{\mathrm{lo}}(y)$, so
-$$\int_{\partial U_\nu} \sum_{q = 12}^{Q_\varepsilon} \widehat{w}_{s, q}^{\mathrm{lo}}(y)\,G_q(y; s, \ell, \tau, \nu)\,d\mathcal{H}^1(y) \;\le\; \Big(\tfrac{1}{2}\Lambda_1 + \tfrac{1}{2}\sum_{m=0}^\infty \theta_m^{1/2}\Lambda^{(m)} + 2\pi\lambda_0^{-1} + \Lambda_1 + 2\pi\lambda_0^{-1}\Big)\mathcal{H}^1(\partial U_\nu) \;\le\; (2\Lambda_1 + 4\pi\lambda_0^{-1})\mathcal{H}^1(\partial U_\nu).$$
-Consequently, **every** slice $(s, \ell, \tau, \nu)$ contributing to $\dot{b}_q^{\mathrm{hi}}$ violates the tower bound at some $m \ge 0$:
-$$\mathcal{H}^1\Big(\partial U_\nu \cap \big\{W_{s, [q_\nu, q - 1]}^{\mathrm{lo}} > \tfrac{1}{2}\Lambda^{(m)}\big\}\Big) \;>\; \theta_m\,\mathcal{H}^1(\partial U_\nu),$$
-while in every square $Q$ of side $\ell_\nu = R_{q_\nu}$, $|\{y \in Q : W_{s, [q_\nu, q - 1]}^{\mathrm{lo}}(y) > \frac{1}{2}\Lambda^{(m)}\}| < 7\theta_m^4 \ell_\nu^2$.
+## 2. The Referee's Global $64(\varepsilon + h)V$ Fubini Law (`Section 102.1(4)`)
+For any 1D ramp $S(x_1)$ of variation $V = \int_{\mathbb{T}^1}|S'(u)|\,du$:
+- Every $(z, w) \in P_{\mathrm{hb}}$ (`|z - w| < \varepsilon \le \frac{1}{32}` at $s = 0$, $|\Psi_1(z)_2 - \Psi_1(w)_2|_{\mathbb{T}^1} \ge \frac{1}{8}$ at $s = 1$) keeping transverse residual excursion $< h$ and relative longitudinal residual $< \frac{1}{16}$ satisfies $\int_{z_1 - (\varepsilon + h)}^{z_1 + (\varepsilon + h)}|S'(u)|\,du \ge \frac{1}{32}$, so Fubini gives `mass <= 64(\varepsilon + h) V`!
+- Let's check what happens on `Phase 49`'s $u_{L_{\mathrm{run}}}^{\mathrm{steep}}$ / $\widetilde{u}_{L_{\mathrm{run}}}^{\mathrm{zg}}$ when completed all the way to $R_{q_1} \asymp 1$ (`h \asymp R_{q_1}`):
+  - If ONE super-pipeline runs from $R_{q_J} \sim \varepsilon$ ALL THE WAY TO $R_{q_1} \asymp 1$, then $(L_{\mathrm{run}} + 6) J \asymp \log_2(1/\varepsilon)$!
+  - Since $L_{\mathrm{run}} = \lfloor\frac{1}{3}\log_2\log_2(1/\varepsilon)\rfloor$, that forces $J \asymp \frac{\log_2(1/\varepsilon)}{\log\log(1/\varepsilon)} \gg (\log_2(1/\varepsilon))^{1/3} = 2^{L_{\mathrm{run}}}$, so $\mathbf{B}_{\mathrm{ramp}} \asymp 2^{L_{\mathrm{run}}} \ll J \ll L_{\mathrm{run}} J \asymp \log_2(1/\varepsilon)$ STILL holds when $J \asymp \frac{\log_2(1/\varepsilon)}{\log\log(1/\varepsilon)}$ (`because h = R_{q_1} \asymp 1` and $V \asymp 2^{L_{\mathrm{run}}} \ge 1$ readily satisfies $64(\varepsilon + h) V \ge 1$ once $h \asymp 1$, PROVIDED $I_{\mathrm{coal}}$ moves points transversely across width $h \asymp R_{q_1} \asymp 1$ at the top level $j = 1$, paying $\mathbf{B}_{\mathrm{coal}} \asymp L_{\mathrm{run}} J \asymp \log_2(1/\varepsilon)$!).
 
-## 3. Exact Resolution of the $90^\circ$-Square-Rotation Steepened Recycling Test
-Let $n := \log_2(1/\varepsilon)$, fix run length $L \ge 1$, and consider recycling pairs across $J \approx n / L$ steepened staircase levels:
-1. Ramp cost across unit area is $\mathbf{B}_{\mathrm{ramp}} \gtrsim 2^L$.
-2. At the end of level $j + 1$, each pair has vertical separation $\Delta y_2^{(j+1)}$ inside a strip $I_{j, b}$ of horizontal width $\frac{1}{2} R_j$. Rotating squares $Q_m$ of side $\frac{1}{2} R_j \times \frac{1}{2} R_j$ by $90^\circ$ (`cost O(R_j) per node = O(J) total`) breaks a fraction $\gtrsim \frac{\Delta y_2^{(j+1)}}{R_j}$ of pairs straddling horizontal cell boundaries $\partial Q_m$.
-   - For a macroscopic fraction $(1 - \frac{\Delta y_2^{(j+1)}}{R_j})^J \ge c_0$ of pairs to survive $J$ levels, one needs $\frac{\Delta y_2^{(j+1)}}{R_j} \lesssim \frac{1}{J}$.
-   - Stretching $|\Delta x_1'|$ from $\Delta y_2^{(j+1)} \lesssim \frac{R_j}{J}$ up to $\sim R_j$ before level $j$'s ramp requires $\ge \log_2(c J)$ gap octaves per level (`total gap shell-mass \gtrsim J \log_2 J`!).
-3. Minimizing total cost over ALL $L \ge 1$:
-   $$\min_{L \ge 1}\!\left(2^L + \frac{n}{L}\log_2\!\left(\frac{n}{L} + 2\right)\right) \;\gtrsim\; n \;=\; \log_2\!\left(\frac{1}{\varepsilon}\right)$$
-   with **zero $\log\log$ loss**, because for $L \le \log_2 n$ we have $\frac{n}{L}\log_2(\frac{n}{L}) \ge \frac{n}{\log_2 n}(\log_2 n - \log_2\log_2 n) \sim n$, while for $L > \log_2 n$ we have $2^L > n$!
-4. Moreover, for sets (`X_{1-s}(E_0)`), $90^\circ$ cell rotations without Baker coarsening leave stripe thickness at $\le R_{q_J} \sim \varepsilon$, which cannot match the macroscopic half-band $E_0$ (`perimeter 2`) at $s = 1$.
+## 3. Adversarial Comparison: Undamped $\mathcal{W}_\varepsilon(s)$ vs. Damped Bipartite Swap Coupling
+- **Optimal Transport $\mathcal{W}_\varepsilon(s) := \min_{\gamma \in \Pi(\mu_s^+, \mu_s^-)} \iint \ln\max(\varepsilon, |x - y|_{\mathbb{T}^2})\,d\gamma(x, y)$:**
+  - Satisfies $\mathcal{W}_\varepsilon(0) = -M_*\ln(1/\varepsilon)$, $\mathcal{W}_\varepsilon(1) \ge -3\ln 2\cdot M_*$ (`using complete set separation \operatorname{dist}(\Psi_1(U^+), \Psi_1(U^-)) = \frac{1}{8}!`), both marginals $\le \lambda_0^{-1}$ (`immune to tentacle-tip retraction on D_{\mathrm{set}}!`), and $\frac{d}{ds}\mathcal{W}_\varepsilon \equiv 0$ on tangential continuous ribbons (`immune to \widetilde{u}^{\mathrm{zg}}!`).
+  - *Adversarial catch on undamped $(\frac{d}{ds}\mathcal{W}_\varepsilon)_+$:* Broken Blue/White dashes $[2 m R_p, (2 m + 1) R_p]$ at $K$ concentric scales around $\{x_1 = 0\}$ oscillated vertically by $\pm\delta$ (`\delta \ll \varepsilon`) cause $\mathcal{W}_\varepsilon(s)$ to oscillate by $\pm K\delta$, so $\int_0^1 (\frac{d}{ds}\mathcal{W}_\varepsilon)_+\,ds$ overcounts neutral oscillations without per-pair $e^{-b_q^{\mathrm{cf}}}$ damping.
+- **Why Event-Triggered Bipartite Swaps Combine Both Strengths:**
+  - Between swaps, pairs follow Lagrangian trajectories $(z, w)$ with full exponential damping $e^{-b_q^{\mathrm{cf}}(s, z, w)}$ (`immune to broken-dash neutral oscillations!`) and both marginals $\le \lambda_0^{-1}$ (`immune to tentacle-tip retraction!`), while complete set separation at $s = 1$ makes every bipartite swap preserve $|\Psi_1(z) - \Psi_1(w)| \ge \frac{1}{8}$.

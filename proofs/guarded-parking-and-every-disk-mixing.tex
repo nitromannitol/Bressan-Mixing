@@ -1,0 +1,100 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.94in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\T}{\mathbb T}
+\newcommand{\cA}{\mathcal A}
+\begin{document}
+\title{A candidate counterexample by a moving shear and guarded strip exchanges}
+\author{Bressan mixing project}
+\date{25 November 2026}
+\maketitle
+\noindent Carbon's geometric report 00720 proposed using one advancing sequence of vertical shear pulses at many spatial scales. Its original schedule failed the two endpoint tests. This manuscript gives a replacement schedule with a delay for each scale, an unused interval beyond each moving front, and an explicit cost to repair the final color in every disk.
+
+\begin{theorem}
+Let $E_0=\{(x,y)\in\T^2:0<y<1/2\}$. There are smooth flows $X^{(J)}_t$ from the identity on the unit flat torus, preserving area at every time, and radii $\epsilon_J\to0$, for which every radius-$\epsilon_J$ disk contains at least a fraction $1/(64\pi)$ of each of $X^{(J)}_1(E_0)$ and its complement, while
+\[
+ \frac{\int_0^1\int_{\T^2}|D_x b^{(J)}(t,x)|\,dx\,dt}
+ {\log(1/\epsilon_J)}\longrightarrow 0 .
+\]
+\end{theorem}
+
+\section{Scales, pulses and exchanges}
+Take $J\ge2$ and a power of two $B\ge64$, both integers. All coordinates in the schedule below are measured in units of $\rho=1/P$, where
+\[
+ R_j=B^j\quad(1\le j\le J),\qquad P=4 B R_J,\qquad
+ S=P(1-4/B).
+\]
+Thus each coordinate has period $P$, physical area is normalized to one, and the active strip $[0,S)\times\T$ consists of whole columns of width $4R_j$ for every $j$. We use half-open intervals, ignoring their null boundaries. Write $o_j=\sum_{i=1}^{j-1}2R_i$ and let the cursor coordinate $t$ run through the integers from $1$ to $T=S+o_J+2R_J$. This coordinate orders operations. Each elementary operation will occupy its own time interval in the smooth flow.
+
+At each odd $t$ perform a vertical shear, translating the region $t<x<P-P/B$ by $\Delta=2B$ vertically, with the complement fixed. At each scale $R=R_j$, for each $e=4R,8R,\ldots,S$ carry out the following operations.
+\begin{enumerate}
+\item At $u=e+o_j$, rotate every $4R$ square in the column $I=[e-4R,e)$ counterclockwise by a quarter-turn. Then transpose the right half $L=[e-2R,e)$ with
+\[
+ H=[v+8R/B,v+8R/B+2R),\qquad v=u+2R .
+\]
+The transposition translates these strips horizontally, with $y$ unchanged, and fixes everything else.
+\item At $v$ apply the very same transposition to restore the strips.
+\end{enumerate}
+Every opening or restoration occurs at an even integer. When times coincide, restore in order of increasing radius, then perform any opening. Distinct scales cannot open simultaneously, as shown below. All horizontal intervals above fit in $[0,P-P/B)$, since $o_j< 2R/(B-1)$ and the furthest right endpoint is at most $S+(4+8/B+2/(B-1))R_J<P-P/B$. The vertical rows close up since $4R$ divides $P$.
+
+\section{The endpoint word}
+We verify precisely what the schedule does to particles. A vertical translation prescribed on a whole column is called a column translation below. All such translations commute with one another.
+
+\begin{lemma}
+The endpoint map of the schedule is identical almost everywhere to this simpler list of operations. Keep the odd cursor pulses. At the opening of each $(j,e)$ keep the rotation, immediately add $2BR$ vertically in $L$ and subtract $2BR$ vertically in $H$. Omit its restoring operation. The action estimate in Section~\ref{cost} uses the original schedule.
+\end{lemma}
+\begin{proof}
+Put $r=R_i<R=R_j$. The opening and restoration times of an $R$ event both equal $o_i+2r$ modulo $4r$, since $e$, $2R$, and $2R_k$ for $i<k<j$ are multiples of $4r$. Therefore no larger event occurs strictly inside a smaller waiting interval. At a larger opening, any simultaneous smaller restorations have already finished. At a larger restoration they are executed first. At a fixed scale waiting intervals are disjoint.
+
+Consider the $R$ wait from $u$ to $v$. During it every finer rotation or exchange after the large opening and up to its restoration has its entire modified horizontal support disjoint from $I$ and $H$. For the left bound, the finer batch ending at $e$ has already restored by $u$, as $e+o_i+2r\le e+o_j$. Every subsequent finer batch has end $e'\ge e+4r$, hence a source starting at $e'-4r\ge e$. If the list ends at $S$, the omitted events only remove operations. Finer destinations lie ahead of their openings. For the right bound a finer operation at cursor $t\le v$ modifies nothing to the right of $t+4r+8r/B$, which is strictly less than $v+8R/B$. These bounds apply to a transposition's two strips, to a quarter-turn's column, and to the column translations on its two strips in the simpler list.
+
+Eliminate the transposition pairs starting at the largest radius, in any order within a radius. A larger pair already eliminated has left an instantaneous operation at its opening. Such an operation never falls strictly inside the current wait. At a coincident endpoint the smaller restoration precedes a larger opening. The only intervening spatial operations that can fail to commute with the two identical transpositions are consequently the odd pulses themselves. At every such pulse the past strip $L$ is to the left of the cursor, and $H$ is strictly between the cursor and the return line. Conjugating the pulse by the transposition adds $\Delta$ on $L$ and subtracts $\Delta$ on $H$ relative to the original pulse. These two corrections commute with all intervening finer operations by the support bounds, and with every other column translation. There are exactly $R$ odd pulses in $(u,v)$. In symbols, for the strip transposition $D$, the odd pulse $U_t$ satisfies $D U_t D=U_t C_L(+\Delta)C_H(-\Delta)$, with $C$ denoting vertical column translation. Moving their corrections to just after the quarter-turn gives the asserted $\pm2BR$. This argument concerns equality of endpoint maps, so support of intermediate trajectories during one transposition is immaterial.
+\end{proof}
+
+\section{The leaf matching}
+In each strip $[2k,2k+2)\subset[0,S)$ pair $(x,y)$ in its left half with $(x+1,y)$. Give these ordered pairs physical area measure on their first coordinate. Their mass is $S/(2P)$ and both marginals are bounded by area. After any common area-preserving map both marginal bounds persist. Distances and errors in this section are in units of $\rho$.
+
+In the simpler word, each elementary pair enters the rotation at $R_1$ with vertical difference $2B=2R_1$. Indeed each even-aligned column boundary of a parking correction contains whole leaf strips on its two sides. Before the leaf's first rotation those corrections shift its two points identically. The odd cursor pulse at its midpoint separates the pair by $2B$. Other odd pulses shift the two points equally. No coarser rotation touching its first rotation column has taken place, because each coarser column opens after its last child does.
+
+More generally after any rotation a pair from that column stays horizontally within it until its next ancestor rotates. Rotations are the only horizontal changes in the simpler word. Finer rotations within the column have already finished and later finer columns are disjoint. At other levels the column partitions are nested. After the rotation and the immediately following column translation, the resulting vertical difference is unchanged up to the next ancestor rotation. Odd pulses are ahead of this past column, negative correction strips are farther ahead, and positive correction strips in other subsequently opened columns are disjoint until the ancestor opens. The same reasoning applies after the last rotation. For a completed subcolumn whose ancestor covers it but has not opened, coarser disjoint columns may already have opened elsewhere.
+
+Suppose a retained pair enters the square rotations at scale $R$ in the same horizontal column with a signed vertical difference, modulo $P$, of the form $\pm2R+\eta$ with $|\eta|\le 8R/B$. This includes the exact leaf value. The rotation sends a point with row starting at $b\in4R\mathbb Z$ to horizontal coordinate $e-(y-b)$ and vertical coordinate $b+x-(e-4R)$. If $\eta=0$, the two resulting horizontal coordinates lie in opposite halves, apart from boundaries. In general discard a pair if they land in the same half. For this to occur the first $y$ modulo $4R$ must be within $8R/B$ of a half-row boundary (at $0$ or $2R$ modulo $4R$). This occupies at most $8/B$ of the row. As $|\pm2R+\eta|<4R$, the original rows of the pair coincide or are neighbors in an appropriate vertical lift. The two new vertical coordinates then differ by at most $8R$ in that lift, since both old horizontal coordinates lie in the same width-$4R$ column. Exactly one of the two points now receives the positive correction $2BR$. This yields the next induction hypothesis, with $R$ replaced by $BR$ and error at most $8R$.
+
+For any one opening the discarded mass is at most $(8/B)$ times its physical column area, by domination of the first marginal at that time. This estimates absolute mass and allows arbitrary dependence across openings. At a fixed radius the areas of the opening columns sum to $S/P$, so the total discarded mass through all $J$ scales is at most $8J/B$. At the top $2BR_J=P/2$, so outside this exceptional mass the terminal vertical difference is within $8R_J/P=2/B$ of half a period in physical units.
+
+\section{Reversal from the prescribed half-band}
+Denote the ideal endpoint map by $W$. Reverse its schedule from the prescribed half-band. Its new terminal color is $E=W^{-1}(E_0)$. A retained leaf pair is opposite-colored unless the vertical coordinate of the far first endpoint is within $2/B$ of a boundary of $E_0$. This collar has physical area at most $8/B$, and the first marginal there is bounded by area. Thus, when we include the missing strip and count all leaf dominoes on the torus, the mass of ordered left-to-right pairs failing the opposite-color test is $D\le (8J+10)/B$. The missing strip contributes $2/B$ to this mass.
+
+Tile the physical torus by dyadic squares of side $h=2/P$. The two points of each leaf pair lie in the same such square, with both marginals bounded by area. In a square $Q$ let $d_Q$ be the mass of failing pairs and $p_Q=|Q\cap E|/h^2$. Each successful pair supplies one point of each color. The two marginals on the near side occupy disjoint half-squares, so together they are bounded by area. Consequently
+\[
+ h^2\min(p_Q,1-p_Q)\ge h^2/2-d_Q .
+\]
+The squares having minority fraction below $1/4$ have total area at most $4D=:\delta$.
+
+For $\delta<1/2$ repair these bad squares as follows. In the dyadic tree down to side $h$ take the maximal squares with more than half their area in bad squares. Their union has area at most $2\delta$ and covers every bad square. Take their parents and keep the inclusion-maximal parents. These disjoint squares cover all bad squares, have total area at most $8\delta$, and each has at least half its area in good squares. Each parent therefore contains at least $1/8$ of each color. In a selected parent cyclically translate $x$ within its width until the two equal columns have the same blue mass. The translated half-interval mass is continuous and its average over shifts is half the total, so such a translation exists. In each column cyclically translate $y$ to divide its blue mass equally between the two rows. The four children now have the parent's fractions. Repeat in these squares down to side $h$. All other good squares retain their fractions. Every terminal square contains at least $h^2/8$ of each color.
+
+\section{Realization and cost}\label{cost}
+We detail the smooth realization because small errors in the final disk areas must be allowed independently of any enormous operation count. On a reference square $(-1,1)^2$ use
+\[
+ H_p(x,y)=\tfrac12(x^{2p}+y^{2p})^{1/p},\qquad K_p=\{H_p<1/2\}.
+\]
+Its energy sublevel area is $2E|K_p|$. Coarea gives period $2|K_p|$ on every regular orbit. Fourfold rotational symmetry gives the exact Euclidean quarter-turn in one quarter of this period, and the exact half-turn in half of it. Use the Hamiltonian $G(H_p)$ with $G'=1$ on retained energies, $0\le G'\le1$, and $G'=0$ near zero and near and above $1/2$, with $\int |G''|\le2$. Then the field is smooth and compactly supported in the square. By taking $p$ large and trimming arbitrarily thin energy collars, the endpoint agrees exactly with the desired turn outside arbitrarily small area. On $K_p$, $|\nabla H_p|\le C$ uniformly, and convexity and the divergence theorem give $\int_{K_p}|D^2H_p|\le\int_{K_p}\Delta H_p\le C$ (the deleted center contributes a vanishing boundary term). The level perimeters are uniformly bounded by convexity. Coarea gives $\int |G''(H_p)||\nabla H_p|^2\le C\int |G''|$. Thus the action of the smooth turn is uniformly bounded. Affine conjugation gives a rectangle half-turn at cost at most $C\max(w,h')^2$ for width $w$ and height $h'$, since the action scales by at most determinant times condition number. These bounds allow either rotation direction.
+
+For a strip transposition, tile vertically by rows of height $2R\rho$. In each row rotate the rectangle spanning $L$, the middle gap, and $H$ by a half-turn, then half-turn the three resulting subrectangles separately. The end strips have the same width. This exchanges them by pure horizontal translations, fixes the middle, and restores $y$ throughout. The bounding width is $O(R\rho)$, so the whole height costs $O(R\rho)$. The column of quarter-turns costs the same. There are $S/(4R)$ columns at that radius, so all parking, restoration and rotation together cost $O(1)$ per radius. Each odd pulse has a smooth shear realization with gradient action at most $2\Delta\rho$, obtained by smoothing its two jumps and preserving its exact values away from arbitrarily thin strips. There are $O(P)$ pulses. The action of the original schedule and of its reverse is $O(B+J)$, with an absolute constant. Reversal here uses the negatives of the velocities in reverse chronological order.
+
+A cyclic coordinate shift in a rectangle is a whole half-turn followed by half-turns on two subrectangles, exchanging their order and preserving the transverse coordinate. In a parent of side $s$ the three balancing shifts therefore cost $Cs^2$, uniformly over the chosen shifts. The sum of the areas repaired at each depth is at most $8\delta$, so the total extra action is $O(\delta\log(1/h))$.
+
+For fixed $J,B$ the complete list of ideal operations (reverse parking schedule, then dyadic repair) is finite. Each can be realized by a smooth incompressible flow whose endpoint agrees with the ideal map outside arbitrarily small area at the cost above. This applies to inverse operations as well because their endpoints preserve area. Choose the sum of all disagreement areas below $h^2/64$. Their preimages under the preceding ideal maps have the same areas. Off this union the actual and ideal final maps agree on labels, and the symmetric difference of the terminal colors has area at most twice the sum. Thus each $h$ square contains at least $h^2/16$ of either actual color. Any disk of radius $\epsilon=2h$ contains the square of its center, and each color fraction in the disk is at least $1/(64\pi)$. Time reparametrizations flat at every join place all operations in $[0,1]$ with the same integrated gradient action and yield a smooth divergence-free velocity field.
+
+Finally take $B=2^{\lceil\log_2(J\sqrt{\log(J+2)})\rceil}$ for all sufficiently large $J$. Then $\delta=O(J/B)\to0$, $\epsilon=4/P=B^{-(J+1)}$, and
+\[
+ \frac{\cA}{\log(1/\epsilon)}\le
+ C\frac{B+J}{(J+1)\log B}+C\frac{J}{B}
+ \ \longrightarrow\ 0 .
+\]
+Both the mixing fraction and the all-time Jacobian, identically one, are fixed along this sequence.
+\end{document}
