@@ -1,0 +1,168 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=.94in,vmargin=.84in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Advection where many separation scales are present}}
+\newcommand{\dd}{\,d}
+\begin{document}
+\begin{center}
+{\Large\bfseries Advection where many separation scales are present}\\[3pt]
+24 November 2026
+\end{center}
+
+We test a possible localization of Carbon's Section 34.2 after
+the \href{rescaling-advection-of-the-selected-pair-density.pdf}
+{global estimate failed}. Fix any sufficiently large threshold
+$\sigma$. There are smooth incompressible flows of action
+$\eta\downarrow0$ for which the claimed bound fails even when
+the observation point is restricted to the set where the retained
+potential exceeds $\sigma$. The same flows realize genuine
+fine-pair entries at points of coarser potential greater than
+$\sigma$.
+
+Use the definitions of the cited note: the quantile selector
+of a disk, the good endpoints, their weighted first marginals
+$f_{t,i}$ on successful windows, and the kernels $k_{R_i}$ of
+Carbon's Section 32.3. With $q_*=Q_{\max}(\eta)+m(\sigma)$,
+$r_*=2^{-q_*}$, let $\Psi=\sum_{i\ge q_*} k_{R_i}*f_{t,i}$
+and let $\mathcal A$ be the corresponding signed relative
+advection in (1) of the cited note. We obtain
+\[
+ \int_0^1\int_{\{\Psi>\sigma\}}|\mathcal A|\dd y\dd t
+       \ge c_\sigma\eta,\qquad
+        r_*J_*+\sqrt{r_*}\,\eta \le C_\sigma\eta^{3/2}.          \tag{1}
+\]
+Constants may depend strongly on the fixed threshold.
+
+\paragraph{Nested strips below the observation region.}
+Take $R>0$ dyadic tending to zero. For a finite integer $J$ to
+be chosen put $v_i=8^{-i}R$, $0\le i<J$, and $l=v_{J-1}$.
+Use signed height $z$ about zero in one torus chart in the vertical
+coordinate. In the strip $|z+16v_i|<2v_i$ use a horizontal shear
+with total displacement $v_i P((z+16v_i)/v_i)$.
+Here $P$ is a smooth odd bump supported in $(-2,2)$, equal to
+$+1$ on $[\theta,1]$ and $-1$ on $[-1,-\theta]$, bounded by one.
+Use fixed smooth monotone transitions on either side. Take
+fixed small $\delta$ and then $\theta\ll\delta$. The strips are
+disjoint. Their total shear profile $F$ satisfies
+$|F(z)|\le |z|/14$ on its support and vanishes elsewhere.
+
+Run $3/8$ of this total shear. While it is paused, tile $0<z<l$
+by squares of side $l$ and apply in each square the smooth test
+motion of the cited note: a compactly supported stream function
+whose velocity is $c_0 l e_2$ on its central half-square.
+Undo the motion exactly. Its maps, including all intermediate
+ones, have Lipschitz constant at most $6/5$ by choosing $c_0$ small.
+Next run a separate horizontal shear with profile
+$hP((z-2l)/h)$, $h=l/128$. Finally finish the original strips'
+shears. The final map is the horizontal shear with the indicated
+sum of displacements. All velocities have mean zero. We measure
+advection during the outgoing test motion.
+
+The action satisfies $cR\le\eta\le CR$, uniformly in $J$. Indeed
+the variation of each strip profile is $O(v_i)$ and that of the
+largest is at least $2R$. The probe and its inverse cost $O(l)$.
+Time can be allocated in proportion to the actions of the strokes,
+using smooth time profiles as in the preceding note to obtain
+$\|g(t)\|_1\le3\eta/2$, $g=|Db|$. The time integral of
+$\|g\|_\infty$ is at most $C_\theta$ independent of $J,R$: all
+negative-height shears run simultaneously on disjoint strips.
+Therefore the flow maps have a uniform Lipschitz bound $K_\theta$
+and all damping weights on active windows are $\ge c_\theta>0$.
+
+\paragraph{Lower bounds on the actual selected marginals.}
+Consider centers $\xi$ at height between $\delta v_i$ and
+$2\delta v_i$ above the seam $z=-16v_i$. A dyadic sampling radius
+in $[8\delta v_i,16\delta v_i]$ sees two flat plateaus of proportions
+above $1/8$ whose final positions are separated by at least $v_i$.
+Thus the selected disk radius $s$ satisfies $Q_s/s\ge c/\delta$,
+where $Q_s$ uses the $15/16$ quantile. For disks at this center
+$Q_s\le C(s+v_i)$: the magnitude of $F$ in the disk is at most
+$(s+17v_i)/14$ and the small positive-height shear has amplitude
+at most $v_i$. Small disks of radius below $\delta v_i/2$ lie in
+a single plateau. Hence $\delta v_i/2\le s\le C\delta v_i$.
+Choose $\delta$ small enough that $s<2^{-13}v_i$. The transition
+region then occupies less than $1/64$ of this disk by choice of
+$\theta/\delta$. Either plateau must occupy more than $1/32$,
+since otherwise the other would contain $15/16$ and $Q_s\le2s$.
+The corresponding opposite-plateau pairs both have zero gradient
+on their paths and are in a successful $v_i$ window throughout
+the test and positive-height strokes. Their distances on that
+pause are between $3v_i/4-2s$ and $3v_i/4+2s$, and subsequently
+they pass $v_i$. This also checks the selection variant requiring
+$j\ge\log_2(1/v_i)+12$ and at most $1/64$ bad disk area.
+
+Fix now any observation point $y$ of height between $0$ and $3l$.
+Restrict the preceding centers horizontally to within $v_i$
+of its first coordinate. The selected opposite-plateau pairs
+give $f_{t,\log_2(1/v_i)}$ mass at least
+$c_\theta\delta v_i^2$ at distances between $10v_i$ and $22v_i$
+of $y$. All these kernels are inside the constant cutoff for
+$R$ sufficiently small. Thus each retained strip contributes at
+least a fixed $c_1>0$ to $\Psi(t,y)$, independently of $R,J$.
+Since $Q_{\max}(\eta)=\lceil\log_2(1/(16\eta))\rceil$ and
+$\eta\asymp R$, choosing $J$ sufficiently large in terms of
+$m(\sigma),\sigma,c_1$ ensures there are more than $\sigma/c_1$
+retained strips. This fixes $l/R>0$ as $R\downarrow0$.
+
+There are also actual entrants from the positive-height stroke
+at scale $h$. Use centers between $\delta h$ and $2\delta h$
+above its seam. Their disks obey $Q_s\le C(s+h)$ since any
+negative-height point in such a disk has $|F|\le s/14$.
+The same two-plateau argument and the disjoint probe support
+give a mass at least $c h$ of selected pairs crossing $h/2$
+and then $h$ for the first time during that stroke, with both
+endpoints between heights $0$ and $3l$. All the contributing
+strips above have radii strictly larger than $h$ and are still
+in their windows. Thus $U_{t,<\log_2(1/h)}>\sigma$ at those
+entries, with $U$ the worker's coarser potential.
+
+\paragraph{Sign and size of the measured advection.}
+During the test, all active sources for $v=R_i\le r_*$ lie below
+the observation strip and have zero velocity. To check this, any
+candidate pair starts at distance at most $v/4$. If one endpoint
+starts at nonnegative height near the probe, the other can only
+have been affected in the negative strips at depth at most $v/4$,
+where $|F|\le v/56$. Their distance is strictly below $v/2$
+throughout the prefix to the end of the test, by the $6/5$
+Lipschitz bound during that motion. They cannot yet be in the
+successful window. The same conclusion holds for pairs outside
+the local chart untouched by the initial shear. Since the test
+preserves its strip and is supported in its interior, no negative
+source enters it. Moreover all active sources lie within
+$O(R+r_*)=O(R)$ of zero, since the initial shear has moved only
+labels in that neighborhood and the initial gaps are at most $r_*/4$.
+Consequently all relevant short vertical differences to the probe
+have the same sign.
+
+Every kernel is radially decreasing. On the test half-squares
+the relative advection from every source has the same sign in
+the vertical test velocity. For each selected size-$l$ source
+the half-square above it nearest in horizontal coordinate has
+area $l^2/4$, lies in $\{\Psi>\sigma\}$, and has vertical
+kernel derivative of magnitude $\ge c/l^3$. Its speed $c_0 l$
+therefore produces at least $c$ per unit source mass in parameter
+time. The size-$l$ sources have total mass at least $c_\theta\delta l$
+by integrating over all horizontal positions of their centers.
+Time changes preserve the integrated estimate. This proves the
+lower bound in (1).
+
+Finally $J_*\le C_\theta R$. All radii contributing to $J_*$
+are at most $16\eta=O(R)$ and their sampling centers are within
+$O(R)$ of zero if they have a successful pair, since outside
+that neighborhood the whole motion is stationary. Their total
+center mass is $O(R)$. Each sampled pair can contribute at only
+$O(1+\log K_\theta)$ dyadic radii by its initial gap and the
+Lipschitz bound. At each one the full integral of
+$e^{-B_i}\dot B_i$ is at most one. The wider-kernel first-endpoint
+part defining $J_*$ is bounded by this quantity up to a fixed
+factor. Since $r_*=O_\sigma(R)$ this proves the upper bound in (1).
+
+The positive mass $ch$ of actual entries scales with $\eta$ for
+fixed $\sigma$. The example invalidates the proposed extra
+power of $\eta$ even after spatial localization. It does not
+disprove an order-$\eta$ charge at fixed threshold, or bound
+the successive entries required for a proof of the original
+mixing conjecture.
+\end{document}
