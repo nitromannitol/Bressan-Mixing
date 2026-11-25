@@ -156,4 +156,85 @@ disjoint cells preserve their initial color masses. The preparation,
 the periodic copy, and approximation through overlapping sites above
 are what give a statement about the actual half-band and every disk.
 The unrestricted logarithmic lower bound for these pulses remains open.
+\section*{Permanent confinement for incompressible stirring}
+There is a stronger conclusion for $\lambda=1$. From any incompressible
+input as above one can make a smooth incompressible movie supported
+strictly inside the unit square $Q=(0,1)^2$ at all times, starting
+from its horizontal half-square. Every dyadic square in $Q$ of a
+common side $h\asymp\eps/L$ ends with both color fractions at least
+$c_\kappa>0$. Here $L$ can be any sufficiently large dyadic integer
+with $L\ge C_\kappa(1+A)$. The action is at most
+\[
+ C_\kappa\left(1+A+\log L+
+             \frac{1+A}{L}\log\frac{L}{\eps}\right).              \tag{1}
+\]
+Periodic continuation therefore passes the original test in every
+disk of radius $2h$. The flow never crosses a side of $Q$. In
+particular take $L$ dyadic of order $C_\kappa(1+A)(1+N)$.
+If $A=o(N)$, the resulting action is $o(N)$ and the new mixing
+depth is $N+O(\log(2+N))$. Disjoint rescaled copies can now be run
+one at a time after an initial arrangement of the two colors.
+
+\paragraph{Closing the periodic field at the boundary.}
+In the preceding mean-zero frame take $u=L^{-1}v(t,Lx)$ and
+$H_L=L^{-2}H(t,Lx)$. Choose a smooth cutoff $\chi$ supported in
+$Q$, equal to one on $Q'=[1/L,1-1/L]^2$, with derivatives bounded
+by $CL$ and $CL^2$. Use $\nabla^\perp(\chi H_L)$; the same product
+rule bounds its action by $CA$, and it is incompressible.
+Compare with the unrestricted periodic copy. The area of its labels
+which start outside $Q'$ or ever leave $Q'$ is at most
+$C(1+A)/L$. The initial boundary layer costs $O(1/L)$.
+For each side of $Q'$ entry or exit mass is at most the integral
+of $|u\cdot n|$ on that side over time. Indeed sweep the side back
+by the inverse flow; the absolute area Jacobian of this map of
+(time, arclength) is $|u\cdot n|$, by incompressibility.
+This counts tangencies and repeats harmlessly by the area formula.
+On every vertical or horizontal period slice the integral of $|v|$
+is bounded by $\|v\|_1+\|Dv\|_1$, by one-dimensional integration
+in the transverse variable. The scaled side flux integrated in
+time is therefore $O(A/L)$. On all remaining labels the two
+motions coincide, and the terminal colors from the same ideal
+stripes differ on area $O((1+A)/L)$.
+
+\paragraph{Preparing stripes at logarithmic cost in one square.}
+Starting from the lower half, use $\log_2 L$ binary tile permutations
+from the quarter-turn construction in
+\emph{Stretch tails on the same mixing pairs}. Take a fine dyadic grid
+with at least $2L$ rows. A binary stage shifts the old top color digit
+one place down the vertical index. All stages are supported inside the
+square, each costs $O(1)$, and their agreement with the ideal fine-cell
+permutations can have area error as small as desired. This gives the
+periodic stripe input just used. Its error stays equally small under
+the cutoff flow.
+
+\paragraph{Repairing the actual cells that lost color.}
+Fix a dyadic $h\in[4\eps/L,8\eps/L)$. Each $h$-cell contains a disk
+of radius $\eps/L$, so in the ideal periodic outcome each color has
+fraction at least $p=\kappa\pi/64$ there. After the cutoff and
+preparation the cells with a fraction below $p/2$ have total area
+$\delta\le C_\kappa(1+A)/L$ by the terminal area error.
+Choose $L$ large enough that $\delta<1/4$.
+Cover the bad fine cells by parents of the maximal dyadic squares
+having bad density greater than $1/2$. Keep inclusion-maximal parents.
+They are disjoint, have total area at most $8\delta$, and each has
+both color fractions at least $p/4$ from its good cells.
+Within any such parent, a cyclic horizontal shift puts half its blue
+area in each vertical half, by the intermediate value theorem and
+averaging. Two cyclic vertical shifts, one in each half, put a quarter
+in each child. These operations are realized off arbitrarily small
+area by boundedly many interior rectangle half-turns, with action
+$O(\text{parent area})$. Recurse down to side $h$. Summed over the
+levels the action is $O(\delta\log(1/h))$. Outside the chosen
+parents the fine cells were already good. The accumulated smoothing
+error for these finitely many operations can be made below $ph^2/8$,
+so every final cell has both fractions at least $p/8$. A disk of radius
+$2h$ contains the whole grid cell of its center, also across periodic
+seams. This proves (1) and the disk assertion.
+
+The argument supplies the original prescribed colors and all terminal
+disks in a setting where previously a packed cell could start with
+an arbitrary pair distribution. In the bounded-compression case a
+spatial cutoff of the velocity can change the Jacobian on the boundary
+layer. The proof with overlapping sites above controls the Jacobian
+at those labels also.
 \end{document}
