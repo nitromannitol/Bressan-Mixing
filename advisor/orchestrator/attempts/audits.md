@@ -2,6 +2,7 @@
 
 Newest first. Each link goes to the exact entry in the orchestrator’s log, including earlier conclusions that were subsequently corrected.
 
+- [25 November 2026 — Net endpoint gains inside Carbon’s small-action epochs](../progress.md?plain=1#L1624)
 - [25 November 2026 — A sharp two-parameter test of Neon’s optimal logarithmic transport](../progress.md?plain=1#L1618)
 - [25 November 2026 — Two-color tests for Neon’s operator and a mixed-to-mixed compression counterexample](../progress.md?plain=1#L1612)
 - [25 November 2026 — A sharp exponential estimate for the groups supplying Carbon’s full straddling test](../progress.md?plain=1#L1606)

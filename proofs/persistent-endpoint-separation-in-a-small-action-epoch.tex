@@ -1,0 +1,140 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=.85in,vmargin=.76in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\dd}{\,d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf1}
+\title{Persistent endpoint separation in a small-action epoch}
+\author{Referee audit of Carbon's Phase 53 and Neon's endpoint test}
+\date{25 November 2026}
+\begin{document}
+\maketitle
+Let $B=\iint|D u|_{\rm op}$ and work in reverse time with the original
+deep-blue/white terminal coupling $\mu$. Its mass lies between
+$\lambda\kappa/4$ and $1/2$, its two transported marginals are bounded
+by $\lambda^{-2}$ times area, and its pairs go from distance at most
+$\eps$ to distance at least $1/8$. Write $R_q=2^{-q}$,
+$12\le q\le\lfloor\log_2(1/(4\eps))\rfloor$, and let $J$ denote the
+number of these indices. Fix any epoch budget $\eta>0$, however small.
+Partition time at deterministic boundaries
+$0=t_0<\dots<t_N=1$ into equal-action epochs, with
+$N\le1+B/\eta$ and action at most $\eta$ each.
+
+\paragraph{What an actual counterexample would force.}
+Suppose $B/J\to0$ at fixed $\lambda,\kappa$.
+Put $t=\lfloor(J/(1+B))^{1/6}\rfloor$.
+For all large $J$ there is a common interval of $t$ consecutive
+scale indices such that, outside pair mass $O_{\lambda,\eta}(t^{-2})$,
+every pair makes all these doublings inside a single epoch. The
+epoch may depend on the pair. At its start the pair is below half
+the smallest radius. At its end, and at \emph{every later epoch
+boundary}, it is at least the largest radius apart. The total
+gradient integrated along both trajectories across the selected
+windows and the gaps between them is at most $1/t$.
+In particular the endpoint separation ratio in that epoch exceeds
+$2^t$. No epoch with identical start and end maps supplies any such
+doubling.
+
+At each of these scales at least $1-1/t$ of the pair's normalized
+\emph{radial advance} can be charged to high densities on actual
+velocity-level boundaries. The contributions use only genuine
+outward record motion, straddling pairs and thick domains and chords.
+This remains true for $t$ successive rounds in which the boundary
+density is rebuilt from retained pairs and scale indices. In a
+separate aggregate conclusion there is at least one epoch carrying
+$\gtrsim_{\lambda,\kappa}J/N$ retained pair-shell mass with the
+endpoint and first-passage properties. The common interval need
+not account for all this mass in that particular epoch.
+
+\paragraph{Assign a shell using net endpoint changes.}
+For each pair set $d_j=d(t_j)$ and assign radius $R_q$ to
+$m(q)=1+\max\{j:d_j<R_q\}$. The set is nonempty and excludes $N$.
+As radii grow, their assigned epochs are nondecreasing. In each
+nonempty group discard the finest index. For every remaining $q$,
+$d_{m-1}<R_q/2$ (strictly below the finest radius before deletion)
+and every sampled distance from $t_m$ onward is at least the
+coarsest radius of the group. Take $\alpha_q$ as the last time
+within this epoch when $d\le R_q/2$, and $\beta_q$ as the first
+subsequent hit of $R_q$. The open intervals $I_q=(\alpha_q,\beta_q)$
+are ordered fine to coarse, since the first hit of the next lower
+threshold after $\alpha_q$ cannot be later than its last hit.
+More explicitly, at adjacent radii $\beta_{q+1}\le\alpha_q$ because
+$d(\alpha_q)=R_{q+1}$ and $\alpha_{q+1}<\alpha_q$.
+These new windows are selected using endpoint samples; they need
+not equal the global first hits in the candidate. The measures
+and densities below are rebuilt on these new windows.
+
+Split also at every $1/t$ of accumulated two-endpoint strain.
+The integrated number of such cuts is at most $C_\lambda tB$.
+Mark the index containing a cut, or separate adjacent indices
+when a cut falls in a gap (including a common window endpoint).
+Include epoch-group breaks. This creates at most
+$C(N+\#\text{strain cuts})$ marked indices or gaps per pair,
+including the discarded finest indices. Any interval avoiding those
+marks has the stated strain and endpoint properties.
+
+\paragraph{Counting outward radial work.}
+On a window put $M_q(s)=\max_{\alpha_q\le v\le s} d(v)$.
+It is absolutely continuous, and its increase is exactly $R_q/2$.
+When $\dot M_q>0$, one has $d=M_q$ and $\dot d=\dot M_q$ almost
+everywhere. On the uniquely lifted short chord let $n$ point from
+the second endpoint to the first. In the candidate's signed
+decomposition of velocity superlevels let
+\[
+ g_{\ell,\nu,\tau}
+ =\left[n_\ell\epsilon_\nu
+  (\ind_{U_\nu}(x_1)-\ind_{U_\nu}(x_2))\right]_+,
+ \qquad G=\sum_{\ell,\nu}\int g_{\ell,\nu,\tau}\dd\tau.
+\]
+Then $G\ge\dot d$ and $g$ is at most the original straddling
+indicator. Assign normalized work
+$(2/R_q)(\dot M_q/G)g_{\ell,\nu,\tau}\dd\tau\dd s$, taken as zero
+where $\dot M_q=0$. Its integral over all channels is exactly one
+per pair-shell. The narrow-domain or thin-chord contribution,
+integrated over all pairs and shells, is $\le C_\lambda B$.
+Indeed its integrand is bounded by the raw one in (3.12a--b) before
+Markov. Those estimates sum the dyadic geometric series over radii
+selected by the width or the chord and apply the marginal bounds
+at each time. They still apply to these windows and any subfamily.
+
+For thick contributions distribute this work on the observed
+boundary inside $B(x_1,2R_q)$ using uniform arclength divided by
+its actual length $\ge2R_q$. For any retained family $F$ of
+pair-shells write $H_F$ for the resulting density relative to
+the coarea measure $P$ (coordinate, time, velocity value, component
+and boundary point). Its total low-density charge is bounded:
+\[
+   \int_{\{H_F\le t\}}H_F\dd P\le tP(\mathrm{all})\le 2tB .
+\]
+There is no cost from angular oscillation alone or from moving two
+particles without increasing their record separation. Each boundary
+contribution is made by a genuine straddling channel at that same
+time and on that same component.
+
+\paragraph{Selection and estimates.}
+Start with the assigned shells after the finest-index deletions.
+For $t$ rounds remove from the current family every pair-shell for
+which thin work plus work at $H_F\le t$ exceeds $1/t$.
+The mass removed in each round is at most
+$t(C_\lambda+2t)B$, by the preceding two inequalities and Markov.
+Thus the total mass of removed indices and marks, counting gaps
+as positions, is $O_\lambda(t^3 B+N)$ including strain cuts.
+The surviving mass is at least
+$J\mu(\mathrm{all})-O_\lambda(t^3B+N)$, apart from marked cuts,
+which may also be removed. Averaging over the $N$ epochs proves
+the aggregate statement; the radial density at a time in this
+epoch only involves windows assigned to this epoch.
+
+Choose a common start index uniformly among the $J-t+1$ possible
+starts. Each removed index or marked gap affects at most $t+1$
+starts. Fubini bounds the expected exceptional pair mass by
+$C_\lambda t(t^3B+N)/(J-t+1)=O_{\lambda,\eta}(t^{-2})$.
+Some start attains this bound. Every surviving pair-shell passed
+the test at all $t$ rounds; the last test uses the density of the
+family entering the last round. This proves the claims.
+The implication is necessary for a sublogarithmic sequence. An
+upper bound excluding this many persistent endpoint separations
+in general low-cost epochs remains unproved.
+\end{document}
