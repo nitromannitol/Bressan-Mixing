@@ -1,0 +1,264 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\setlength{\emergencystretch}{1.4em}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newcommand{\T}{\mathbb T^2}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,d}
+\title{Opposite crossings of two moving velocity contours}
+\author{Bressan mixing project}
+\date{25 November 2026}
+\begin{document}\maketitle
+Carbon's alternating horizontal and vertical crossings and Neon's
+fixed-action pair estimate lead to the following test on the full
+time-dependent problem. It uses contours of two actual velocity
+components at different times. Tangencies, changes of coordinates
+in time and nonconstant Jacobians are allowed.
+
+\paragraph{Counting at the observation resolution.}
+Use the smooth velocity $b$ generating one stage in the direction
+under consideration. Let $Y_t$ start at the identity at the stage
+start, write $Y_{t,s}=Y_tY_s^{-1}$, and put $a=\iint |Db|$.
+For $s<t$ take one regular level component $\gamma$ of
+$b_k(s,\cdot)=u$ and one component $\eta$ of $b_i(t,\cdot)=v$,
+where $i,k\in\{1,2\}$. Orient both as level curves. Count the
+transverse intersections of
+\[
+                        Y_s^{-1}\gamma,\quad Y_t^{-1}\eta
+\]
+in stage-start coordinates, with their orientation signs. Discard
+$|D|$ crossings of the predominant sign, where $D$ is the algebraic
+intersection number, and match every remaining positive crossing
+to a negative crossing on this same pair of components. For $0<h<1/4$
+charge a matched pair at distance $d$ by
+\[
+ w_h(d)=
+ \begin{cases}
+ 0&d=0,\\
+ (d/h)(1+\log(h/d))&0<d<h,\\
+ 1&d\ge h.
+ \end{cases}
+\]
+Minimize the sum over the choices of discarded crossings and the
+matching. Sum over components and indices, then integrate in
+$u,v,s,t$, $s<t$. Denote the result by $E_h$. Regular levels
+and transverse finite intersections suffice by Sard's theorem and
+the area formula for the pair of scalar functions. Measurability
+also follows by local continuation of regular preimages and taking
+the minimum over finitely many choices. The untapered number is
+integrable for each fixed smooth stage by the area formula.
+
+\begin{theorem}
+For every stage and every positive measure $\pi$ with both marginals
+bounded by area,
+\[
+ \int\log^+\frac{d(Y_{\rm end}x,Y_{\rm end}y)+h}{d(x,y)+h}\dd\pi
+ \le C\Psi(C(a+a^2+E_h)).                                       \tag{1}
+\]
+Here $\Psi(q)=\log(1+q)+q\log(1+1/q)$ for $q>0$ and $\Psi(0)=0$.
+For any mixer satisfying the original half-band, every-disk and
+all-time compression hypotheses, put $N=\log(1/\eps)$ and let $A$
+be its full physical action. Run it backward and partition it into
+$K=\max(1,\lceil A\rceil)$ intervals of equal action. Then
+\[
+            c_{\lambda,\kappa}N
+              \le C_{\lambda,\kappa} K+
+                       \sum_{I}\log(1+E_{\eps}(I)).                \tag{2}
+\]
+In particular a uniform bound on the average of these logarithms
+implies the original lower bound. If $A=o(N)$, the geometric mean
+of $1+E_\eps(I)$ must be at least $\exp(c_{\lambda,\kappa}N/K-C_{\lambda,\kappa})$.
+\end{theorem}
+
+\paragraph{An exact signed second-order term.}
+On the trajectory from $z$ write $F_t=DY_t(z)$, $J_t=\det F_t$,
+$F_{t,s}=F_tF_s^{-1}$, $B_t=Db(t,Y_tz)$ and
+$C_t=B_t-\operatorname{tr}(B_t)\mathrm{Id}$. Differentiating
+$F_{t,s}J_s$ in $s$ gives $-J_s F_{t,s}C_s$, hence
+\[
+ F_t=J_t\mathrm{Id}+\int_0^t J_sF_{t,s}C_s\dd s .
+\]
+Inserting this in $F_{\rm end}-\mathrm{Id}=\int B_tF_t\dd t$ gives
+\[
+ D U=\int J_tB_t\dd t+
+        \int_{s<t} J_s B_t F_{t,s} C_s\dd s\dd t,\qquad
+                 U(z)=\widetilde Y_{\rm end}(z)-z.                \tag{3}
+\]
+The lift displacement $U$ is periodic. The first term has $L^1$
+norm at most $a$ by changing variables. Crucially the columns of
+$Db-\operatorname{tr}(Db)\mathrm{Id}$ are $J\nabla b_2$ and
+$-J\nabla b_1$, with $J$ counterclockwise rotation by $\pi/2$.
+Thus the $(i,l)$ entry of the second integrand is, up to a fixed
+column sign,
+\[
+ \det D_z\big(b_k(s,Y_sz),\, b_i(t,Y_tz)\big),\quad k=3-l .
+\]
+Indeed in time-$s$ coordinates the determinant is the gradient
+of $b_i(t,\cdot)\circ Y_{t,s}$ dotted with $J\nabla b_k(s,\cdot)$.
+Pulling it back to $z$ multiplies it by exactly $J_s$.
+No incompressibility approximation occurs in (3).
+
+As a signed measure in $z$, this determinant times area is the
+integral in $u,v$ of the signed unit point masses at the crossings
+above. This is the signed area formula, applicable against any
+smooth test. For each component pair the absolute algebraic
+intersection number is the absolute determinant of its two
+winding vectors. One elementary verification parametrizes the
+oriented circles by $p,q$ and applies the degree formula to
+$(\alpha,\beta)\mapsto p(\alpha)-q(\beta)$ on the product torus.
+The induced integer matrix has columns the winding vector of $p$
+and minus that of $q$. Both $Y_s$ and $Y_t$ are isotopic to the
+identity, and the initial winding vectors have lengths at most the
+respective \emph{physical} perimeters at their observation times.
+Consequently the integrated mass of discarded crossings is bounded
+by $C a^2$ by coarea at each time. All the remaining terms in (3)
+occur in signed pairs of point masses in the same stage-start chart.
+
+\paragraph{Why close opposite crossings cost less.}
+Let $P_r$ be convolution with the torus heat kernel at time $r^2$.
+Its gradient has $L^1$ norm $\le C/r$ by periodizing the planar
+Gaussian. The $L^1$ cost of smoothing a signed pair of unit masses
+is at most $C\min(1,d/r)$ by translation and the gradient bound.
+Fix the matching chosen with $h$ throughout. If $\int_{\rm pairs}$
+denotes its full summation and integration, (3) yields
+\[
+ \|D P_r U\|_1\le C\left(a+a^2+\int_{\rm pairs}\min(1,d/r)\right).
+\]
+The semigroup law gives
+$\|\partial_r P_r U\|_1=2r\|\Delta P_r U\|_1
+ \le C\|D P_{r/\sqrt2} U\|_1$.
+Integrating to $h$ and using
+$h^{-1}\int_0^h\min(1,d/r)\dd r=w_h(d)$ proves
+\[
+             \|D P_hU\|_1+h^{-1}\|U-P_hU\|_1
+                            \le C(a+a^2+E_h).                     \tag{4}
+\]
+
+For a smooth periodic vector field $V$ the two-point Poincar\'e
+estimate bounds $|V(x)-V(y)|/d(x,y)$ by
+$C(\mathcal M|DV|(x)+\mathcal M|DV|(y))$, with the ball maximal
+operator. It follows by telescoping ball averages down to each
+endpoint and comparing the two largest averages in a common ball.
+Use periodic lifts for distances comparable to the torus size.
+Writing $V=P_h U$, $R=U-V$, the ratio in (1) is bounded above by
+one plus these maximal functions and $(|R(x)|+|R(y)|)/h$.
+The integral of $\log(1+C\mathcal M|DV|)$ against area is at most
+$\Psi(C\|DV\|_1)$ by integrating the weak $(1,1)$ tail
+$\min(1,C\|DV\|_1/t)$ against $\dd t/(1+t)$.
+For $R$ use Jensen's inequality and (4). The marginal bounds and
+subadditivity of $\log(1+t)$ give (1).
+
+\paragraph{Testing the original colors.}
+At the terminal time pair every point from the image of
+$1/8<y<3/8$ with its white neighbors at distance at most $\eps$,
+using product area divided by the disk area. This measure has
+mass at least $\lambda\kappa/4$ and marginals bounded by area.
+When pulled backward, each marginal density throughout is at most
+$\lambda^{-2}$ by the original two-time Jacobian ratio.
+Every retained pair ends the reverse history at distance at least
+$1/8$. Telescope its regularized logarithmic gains and apply (1)
+at $h=\eps$ with the current pair distribution at each stage start.
+The reverse velocity has the original physical action. For $a\le1$,
+$\Psi(C(a+a^2+E))\le C'(1+\log(1+E))$. This proves (2),
+including the harmless constant from the initial and terminal gaps.
+
+\paragraph{Failure of a uniform unsigned bound at unit action.}
+Choose in an embedded disk
+$b(t,x)=c\,p(t)\delta^{-2}\beta(|x|/\delta)Jx$ where $\beta=1$
+on $[0,1/2]$ and vanishes on $[1,\infty)$. The smooth clock $p$
+equals one on an interval of fixed length, then retraces its motion
+with opposite sign. Choose $c>0$ to give action one, independent
+of $\delta$. The endpoint map is the identity. For times $s<t$ in
+the plateau the starting-label positions in the core undergo exact
+rotations with relative angle $c(t-s)/\delta^2$. For a subset
+of the time triangle of area bounded below uniformly, the sine
+of this angle has magnitude at least $1/2$. Use $k=i=1$.
+In the core each observed component is a linear function of the
+label with gradient length $c/\delta^2$. Take both levels between
+$c/(100\delta)$ and $c/(50\delta)$. The two lines have a unique
+intersection inside the radius-$\delta/4$ disk, by solving the
+two linear equations. Every opposite-sign intersection of the
+same two components lies outside the radius-$\delta/2$ core.
+Both physical components are contractible since their levels are
+nonzero and the velocity vanishes off the disk. Hence this crossing
+must be matched, with charge one for $h\le\delta/4$. Integrating
+in the two levels and two times gives $E_h\ge c'/\delta^2$ even
+for a history which returns every particle to its start. This
+disproves uniform control of the per-time-pair count at unit action.
+
+\paragraph{A signed test at all radii on the original colors.}
+There is a version retaining cancellation across the full history.
+Use a single reverse stage, label $z$ at the terminal observation
+time, and let $\mathcal R_{il}$ be the signed measure given by the
+second term of (3), with the indicated entry sign and all levels and
+times included. It has zero total mass entrywise by the signed area
+formula for two periodic real-valued functions. Fix $H=1/16$ and set
+\[
+ m(d)=\int_0^H w_h(d)\dd h
+ =\begin{cases}
+ d[1+\log(H/d)+\tfrac12\log^2(H/d)],&0<d<H,\\
+ H,&d\ge H,\\
+ 0,&d=0 .
+ \end{cases}
+\]
+For every original mixer with small $\eps$ there is a continuous
+vector field $\Omega$ on the terminal torus satisfying
+\[
+ \|\Omega\|_\infty\le C,\qquad
+ |\Omega(z)-\Omega(z')|\le C m(d(z,z')),\qquad
+ \sum_{l=1}^2\int \Omega_l\,d\mathcal R_{2l}
+        \ge c_{\kappa,\lambda}\log(1/\eps)-C(1+A).                \tag{5}
+\]
+In particular a sublogarithmic mixer must produce this large
+\emph{signed} contribution from its actual reverse history. Any
+matching of the total positive and negative records of each of
+these two entries, even allowing matching across different times
+and different contours, must pay at least the right side of (5)
+up to a constant when distances cost $m(d)$.
+
+Indeed for every $2\eps<h<H$ all $h$-disks have white fraction at
+least $\kappa/4$. Integrate white area in $\eps$-disks with centers
+in the concentric $(h-\eps)$-disk and use Fubini to see this.
+Use the same terminal deep-blue observers as before paired with
+uniform white neighbors in their $h$-disk (density restricted from
+uniform disk area). Write the endpoints as $(x,x+\xi)$ and the
+pair law as $\pi_h$. It has mass at least $\lambda\kappa/16$ and
+both marginals are bounded by area. Let $\sigma=\pm1$ be the sign
+of the lifted difference of inverse heights from $x$ to $x+\xi$.
+Its magnitude is at least $1/8$ by the circular initial separation.
+Define a vector density $\omega_h$ by integration against a test
+vector field $\varphi$:
+\[
+ \int \omega_h\cdot\varphi
+ =\int\sigma\int_0^1 \xi\cdot\varphi(x+\theta\xi)\dd\theta\,d\pi_h .
+\]
+Translation for each fixed $\xi,\theta$ and domination by unrestricted
+disk product area give $\|\omega_h\|_\infty\le h$. Its divergence
+$\rho_h$ is the difference of the signed endpoint marginals,
+so $\|\rho_h\|_\infty\le2$. Testing the lifted periodic displacement
+$U_2$ gives $\int\omega_h\cdot\nabla U_2\ge(1/8-h)\lambda\kappa/16$.
+
+Replace $\omega_h$ by the continuous vector field
+\[
+ Q_h=P_h\omega_h-\int_0^{h^2}\nabla e^{t\Delta}\rho_h\dd t .
+\]
+It has the same divergence, hence the same pairing with $\nabla U_2$.
+The periodic heat kernel derivatives of order one and two have
+$L^1$ norms at most $Ct^{-1/2}$ and $Ct^{-1}$. Thus
+$\|Q_h\|_\infty\le Ch$. For two points at distance $d<h$, the first
+term changes by at most $Cd$; for the integral use the minimum of
+$Ct^{-1/2}$ and $Cdt^{-1}$, splitting at $d^2$. This gives
+$|Q_h(z)-Q_h(z')|\le Ch w_h(d)$ at every distance. Now take
+$\Omega=\int_{2\eps}^H Q_h\dd h/h$; joint measurability follows
+from the explicit disk-pair formula. Integration gives the
+asserted modulus and the logarithmic lower bound on
+$\int\Omega\cdot\nabla U_2$. The first term of (3) costs at most
+$CA$, proving (5).
+
+For the reversible example the first term of (3) cancels exactly
+between the forward and reverse portions and $DU=0$, so
+$\mathcal R_{il}=0$. The unsigned divergence exhibited above
+disappears in this signed test. Controlling (5) by the original
+action in arbitrary mixing histories remains open.
+\end{document}
