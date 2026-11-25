@@ -1,0 +1,140 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\setlength{\emergencystretch}{1.3em}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,d}
+\title{Winding in the signed contour test}
+\author{Bressan mixing project}
+\date{25 November 2026}
+\begin{document}\maketitle
+Consider (5) in \emph{Opposite crossings of two moving velocity
+contours}. In the reverse flow $Y$ let $\Delta(x,\xi)$ be the
+difference of the \emph{lifted} final vertical coordinates from $x$
+to $x+\xi$, where $x$ is a terminal deep-blue observer and $x+\xi$
+is a terminal white neighbor, $|\xi|<h$. The particle law $\pi_h$
+is product area restricted to these pairs, divided by $\pi h^2$.
+Its lifted displacement difference is $\Delta-\xi_2$. The signed
+field used there gives exactly
+\[
+ \int\Omega\cdot\nabla U_2
+   =\int_{2\eps}^{1/16}\int\operatorname{sign}(\Delta)
+                     (\Delta-\xi_2)\dd\pi_h\,\frac{\dd h}{h},       \tag{1}
+\]
+where $U=\widetilde Y_{\rm end}-\mathrm{id}$.
+With $A$ the full gradient action, the difference between (1) and
+the pairing with the signed two-time contour term is bounded by $CA$.
+We test (1) on Neon's signed shear protocols and the original colors.
+
+\begin{theorem}
+There are smooth incompressible torus mixers of action $A\asymp n$
+at $\log(1/\eps)\asymp n$, with both color fractions at least $1/4$
+in every $\eps$-disk, for which (1) and the signed contour pairing
+are both at least $c n^{3/2}$. In particular an $O(1+A)$ bound on
+the original signed pairing is false even on successful mixers.
+
+Replacing the sign by $(8\Delta)^{-1}$ in the very same particle
+test gives a bounded continuous field with the same uniform modulus
+of continuity as before. Its pairing with $\nabla U_2$ is between
+$c_{\lambda,\kappa}\log(1/\eps)-C$ and $C\log(1/\eps)$ on every
+admissible mixer. This removes the excess from winding. The action
+bound on the corrected signed two-time term is still open.
+\end{theorem}
+
+\paragraph{A family of lifts of one torus word.}
+Use $H(x,y)=(x+y,y)$ and $V(x,y)=(x,y+x)$ modulo one,
+$L=VH=\left(\begin{smallmatrix}1&1\\1&2\end{smallmatrix}\right)$,
+$\Lambda=(3+\sqrt5)/2$. Construct the reverse flow. In each of $n$
+rounds use a horizontal shear with periodic displacement $\{y\}$,
+then a vertical shear with periodic displacement
+$f_{\theta_j}(u)=\{u+\theta_j\}-\theta_j$, where the phases are
+independent uniform in $[0,1]$. Curly brackets denote fractional
+part. All choices implement the same ideal torus word $L^n$ off
+discontinuities. Each lift may differ by an integer across its
+seam. At round $j=1,\ldots,n$ the horizontal coordinate entering
+the vertical shear equals $w_j\cdot x$ modulo one,
+$w_j=(L^j)^T e_1$. Put $v=(L^n)^T e_2$. The ideal criterion on
+the colors is $\{v\cdot x\}\in(1/8,3/8)$ and
+$\{v\cdot(x+\xi)\}\in(1/2,1)$, independent of all phases.
+
+For fixed $x,\xi$ the lifted height difference is
+\[
+ \Delta=\xi_2+\sum_{j=1}^n(p_j-B_j),\qquad
+ p_j=\{w_j\cdot\xi\},\quad B_j\sim{\rm Bernoulli}(p_j)
+ \quad\text{independently}.
+\]
+Indeed the jump is crossed precisely when
+$\{w_j\cdot x+\theta_j\}\ge 1-p_j$.
+The centered sum $S$ has variance $V_*=\sum p_j(1-p_j)$ and
+fourth moment at most $3V_*^2+V_*$ by independence and
+$|p_j-B_j|\le1$. If $V_*\ge cn$ then
+$\mathbb E|S|\ge(\mathbb E S^2)^{3/2}/(\mathbb E S^4)^{1/2}
+\ge c'\sqrt n$, by H\"older's inequality.
+
+\paragraph{A positive fraction of true opposite-color pairs.}
+Uniformly for $\Lambda^{-n/4}\le h\le1/16$, let $\xi$ be uniform
+in the radius-$h$ disk. For an interval $I$ on the circle and
+integer $w\ne0$, the probability $\{w\cdot\xi\}\in I$ differs
+from $|I|$ by at most $C/(|w| h)$. Integrate the bounded periodic
+primitive of $\mathbf1_I-|I|$ in direction $w/|w|$ over the disk.
+Here $|w_j|\asymp\Lambda^j$, $|v|\asymp\Lambda^n$.
+Let $G$ consist of shifts with $\{v\cdot\xi\}\in[3/8,5/8]$.
+For each $j\ge\lceil n/2\rceil$ the event
+$G\cap\{p_j\in[1/32,31/32]\}$ has probability at least
+$1/4-1/16-o(1)$, by the union bound. Summing in $j$ gives
+$\mathbb E_\xi[\mathbf1_G V_*]\ge c n$.
+Since $V_*\le n/4$, a fixed positive fraction of shifts belong to
+$G$ with $V_*\ge c'n$. For each such shift all $x$ with
+$\{v\cdot x\}\in[3/16,5/16]$ are eligible and form area $1/8$.
+For these pairs $\mathbb E_\theta|\Delta|\ge c\sqrt n-h$.
+Thus the ideal expectation of the inner integral in (1) is at
+least $c\sqrt n$ at each indicated $h$ for large $n$. The other
+eligible pairs give nonnegative terms since $|\Delta|\ge1/8>h$.
+
+\paragraph{Smooth implementation on every disk.}
+Replace each sawtooth by a smooth periodic displacement agreeing
+with it off an interval of width $\eta$, bounded by two and with
+variation bounded above and below by absolute positive constants.
+For example convolve the periodic displacement with a symmetric
+smooth kernel of radius $\eta/2$; on its affine part this reproduces
+it exactly. Give the shears smooth disjoint time pulses of integral
+one. For each choice of the phases all lifted trajectories from
+outside an initial exceptional set of area at most $2n\eta$
+agree with their ideal lifts at every completed stroke. This follows
+by removing the preimages of the seams under the ideal area-preserving
+prefixes. For fixed $\xi$ the area of pairs losing at least one
+endpoint is at most $4n\eta$. The ideal inner integrand is at most
+$n+2$, so dropping these pairs costs at most $C n^2\eta$, uniformly
+in $h,\theta$. The remaining pairs retain their colors and lifts.
+Set $\eps=D/|v|$ for a large absolute $D$. The ideal image coloring
+in the forward problem is $\{x:\{v\cdot x\}\in(0,1/2)\}$.
+Its discrepancy from half in any $\eps$-disk is at most $C/D$ by
+the same primitive estimate. Take $2n\eta\le\pi\eps^2/16$.
+Every smooth realization then meets the claimed disk test, with
+$A\asymp n$ and all-time Jacobian one. It is the time reversal of
+the constructed word that stirs the prescribed initial colors.
+The range $\Lambda^{-n/4}\le h\le1/16$ is contained in the integral
+in (1) for large $n$ and has logarithmic length comparable to $n$.
+Averaging (1) over phases therefore gives at least $c n^{3/2}$.
+At least one deterministic choice attains this bound. Subtracting
+the one-time term, whose absolute value is at most $CA$, proves
+the claim about the actual signed contour pairing.
+
+\paragraph{Removing winding from the witness.}
+For all genuine pairs $|\Delta|\ge1/8$ by the circular distance
+of their original heights. Use $q=(8\Delta)^{-1}$ in the chord
+current. It is bounded in absolute value by one and measurable.
+All estimates for the current, its divergence, and the smoothed
+field $Q_h$ in the earlier proof used only this bound, the
+domination by product disk area and the endpoint density bounds.
+In particular $\|\Omega\|_\infty\le C$ and the modulus at distance
+$d<H=1/16$ is $Cd[1+\log(H/d)+\tfrac12\log^2(H/d)]$. The new
+integrand is exactly $1/8-q\xi_2$, hence lies in $[1/8-h,1/8+h]$.
+The pair masses lie between $\lambda\kappa/16$ and one for
+$2\eps<h<H$. This proves both estimates on the new pairing.
+Identity (3) of the earlier note still separates the one-time
+term of size at most $CA$ from the signed two-time intersections.
+The example rules out a direct action estimate for (1). It
+satisfies the conjectured logarithmic cost.
+\end{document}
