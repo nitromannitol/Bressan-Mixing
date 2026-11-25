@@ -1,0 +1,126 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=.83in,vmargin=.77in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\dd}{\,d}
+\newcommand{\eps}{\varepsilon}
+\title{The small scales in the convective bound of Phase 46}
+\author{Referee note on Carbon's Section 90, part 4}
+\date{25 November 2026}
+\begin{document}
+\maketitle
+Carbon's multiscale report, Theorem 46.3, gives a Sobolev upper bound
+for transport into a region of high coarse-scale density. The report
+concludes that only entries of new particle pairs into crossing windows
+remain to be estimated. We test the inference from its displayed bound.
+Fix the mixing fraction $\kappa$ and all-time compression constant $\lambda$.
+Write $J=\log_2(1/\eps)$, $Q=\lfloor J-2\rfloor$,
+$R_p=2^{-p}$, and use reverse time $t$.
+For a coupled pair let $I_p$ be its last passage from distance $R_p/2$
+to its first hit of $R_p$. Carbon's measure $\nu_{t,p}$ is the
+first-particle marginal of the prescribed terminal opposite-color
+coupling in that open passage, weighted by $e^{-b_p(t)}$ for its
+accumulated straddling clock. With the report's nonnegative smooth
+kernel $K_p\ge 1/(2R_p^2)$ on $B(0,2R_p)$, put
+\[
+ H_q(t)=\left\{\sum_{p=12}^q K_p*\nu_{t,p}>\Lambda/2\right\},
+ \qquad
+ G_q(t,y)=\sum_{p=12}^q
+       \frac{|H_q(t)\cap B(y,4R_p)|^{1/2}}{R_p}.
+\]
+The right-hand side for the convective term is a constant times
+$S_q=\int |D u(t,y)|_{\rm op}G_q(t,y)\dd y\dd t$.
+
+\paragraph{Result.}
+Given \emph{any} eligible smooth mixer, add a smooth incompressible
+excursion preserving its exact endpoint map and its compression bounds.
+For any budget $1\le b\le J$, the excursion costs $O(b)$, and for all
+large $J$, all $0\le\Lambda\le c_{\kappa,\lambda}J$, and all integers
+$\lceil 0.8J\rceil\le q\le Q$, it gives
+\[
+ S_q^{\rm excursion}\ \ge\ c bJ,
+ \qquad
+ \sum_{q=\lceil 0.8J\rceil}^Q S_q^{\rm excursion}\ \ge\ c bJ^2.\tag{1}
+\]
+The total genuine damped clock mass of the excursion across all shells
+is $o(1)$. In particular a logarithmic-cost original mixer and $b=J$
+give $S_Q/\int |Du|\gtrsim J$. On a hypothetical sequence of
+sublogarithmic mixers a sufficiently large \emph{fixed} $b$ already
+gives a divergent ratio while preserving sublogarithmic cost. This
+also holds at Carbon's adaptive threshold $c_*J/\int |Du|$, by
+choosing the fixed $b$ large enough. The estimate concerns the
+positive Sobolev majorant. It gives no lower bound for the signed
+convective derivative.
+
+\paragraph{Preparation from the endpoint.}
+Use only the placement and opening stages of the earlier
+\href{an-identity-excursion-on-any-terminal-mixed-set.pdf}{mixed-endpoint excursion},
+with $n=\lfloor J/10\rfloor$, $a=8^{-n}$,
+$r_i=a8^{-(i-1)}$ for $1\le i\le n$, and $s=r_n$.
+Here $\log_2(1/s)=6n-3$.
+We recall the precise conclusions used. In rows spaced $4a$ apart,
+one compactly supported square rearrangement and translations per
+row and scale move positive masses of the actual terminal deep-blue/white
+pairs into small disks near $(r_i,y_j\pm 3r_i/8)$ in translated
+coordinates. The corridors have $|x-r_i|<r_i/32$.
+For one choice of translation there is a row $j$ such that its
+marked pair masses $m_i$ satisfy $\sum_i m_i/r_i^2\ge c_{\kappa,\lambda}n$.
+This is the translation average of the fixed original coupling in
+the cited proof. At the pause each pair at scale $r_i$ has
+separation in $(0.72 r_i,0.79r_i)$, has damping bounded below by a
+positive constant, and is in its global first window once the disks
+subsequently open to heights $y_j\pm9r_i/16$.
+All preparatory and return motions together cost $O(aJ)$.
+They have support in corridors of total area $O(a)$.
+These conclusions are independent of the choice of motion performed
+at the pause provided the marked endpoints, clock and later opening
+are preserved.
+
+\paragraph{Motion at the pause.}
+Let $o=(0,y_j)$ in translated coordinates and $h=s/128$.
+Place a nonzero smooth compactly supported divergence-free field
+$V((y-o)/h)$ in $B(o,h)$, for example a rotated gradient of a smooth
+bump in the unit disk. Run it with a smooth time factor of zero
+integral, first positive and then negative. Its final map is the
+identity by the autonomous flow law. The time integral of the
+absolute factor can be prescribed arbitrarily. Since
+$\int|D[V((y-o)/h)]|_{\rm op}\dd y=h\int |DV|_{\rm op}$,
+choose the factor to spend exactly $b$ action. The motion stays
+inside that disk for its entire duration. Complete the subsequent
+opening and reverse the preparations, with smooth time changes at the
+joins. This excursion is first in reverse time.
+
+The disk is disjoint from every marked corridor. All marked endpoints
+remain fixed during the insertion. For each regular nonzero scalar
+velocity level, its boundary is supported in $B(o,h)$, and the connected
+complement of that closed disk contains both endpoints. Thus no constituent
+level domain separates the pair there, so the clock increment is zero.
+The global first-passage windows at the pause continue to contain the
+whole inserted interval. Every marked first endpoint at scale $r_i$
+lies within $2r_i$ of \emph{every} point of $B(o,s/8)$, by its stated
+coordinates and the disk tolerances of the placement. Consequently, for
+$q\ge6n-3$ the smoothed prefix on that ball is at least
+$c\sum_i m_i/r_i^2\ge c_{\kappa,\lambda}n$ throughout the pause.
+Reducing $c_{\kappa,\lambda}$ in the threshold gives
+$B(o,s/8)\subset H_q(t)$.
+
+For $y\in B(o,h)$ and $p\ge6n+3$, the ball $B(y,4R_p)$ fits
+inside $B(o,s/8)$. Each such term in $G_q(t,y)$ equals $4\sqrt\pi$.
+For the stated $q$ there are at least $cJ$ of them. Integrating over the
+inserted field gives (1). Finally, labels outside the corridors and inserted
+disk never move during the entire excursion. The marginal bounds give
+mass $O(a+h^2)$ to pairs with at least one moving label. Other pairs start
+at distance at most $\eps$, below every tracked lower radius, and create
+no clock there. Each affected pair contributes at most $1$ per shell to
+the damped clock, giving $O(J(a+h^2))=o(1)$ in total.
+
+\paragraph{Consequence for the proof.}
+The geometric summation in Theorem 46.3 for radii larger than
+$|H_q|^{1/2}$ is compatible with (1). Below that length the omitted
+terms can dominate the total action even for a single $q$. Section 90's
+elimination of convective entry therefore requires an additional estimate
+on the actual transport or its cancellation. The identity excursion
+leaves the original mixing lower bound and the normalized-clock
+form of Lemma 5.1 open.
+\end{document}

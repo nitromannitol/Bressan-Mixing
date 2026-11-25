@@ -2,6 +2,7 @@
 
 Newest first. Each link goes to the exact entry in the orchestrator’s log, including earlier conclusions that were subsequently corrected.
 
+- [25 November 2026 — The convective estimate in Carbon’s Phase 46 leaves a logarithmic loss](../progress.md?plain=1#L1588)
 - [25 November 2026 — Carbon’s revised candidate and recovery of the phase reports it cites](../progress.md?plain=1#L1582)
 - [25 November 2026 — Testing Carbon’s correction on arbitrary mixed endpoints](../progress.md?plain=1#L1576)
 - [25 November 2026 — Which initial neighbor distances reveal mixing?](../progress.md?plain=1#L1570)
