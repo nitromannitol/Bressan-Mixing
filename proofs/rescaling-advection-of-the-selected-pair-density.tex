@@ -227,4 +227,103 @@ multiple of $a$. Its claimed upper bound $1+J_*/8$ stays
 bounded. The summands here are the full spatial norms specified
 in Section 35.1. An argument counting distinct entries into high
 sets would need to retain that additional restriction.
+
+\paragraph{The pair-dependent radius cutoff in Section 36.1.}
+At each source radius $v$ the subsequent argument inserts the factor
+\[
+                 \chi(\mathcal M_t(\zeta,\zeta')/v),
+\]
+where $\mathcal M_t$ is the running maximum observer-pair
+separation and $\chi=1$ on $[0,1/2]$, with $0\le\chi\le1$.
+It then bills the relative-advection term by Section 35.1(2).
+The large observation disks used to test Section 35 need not
+survive this cutoff. We now test it with actual small selected disks.
+
+In the periodic construction above, after undoing the test stroke
+and before completing the original shear, run a second horizontal
+shear at each height $z_0=7r/2$ above a main seam, with displacement
+$hP((z-z_0)/h)$, $h=r/128$. Here $P$ is the smooth odd
+two-plateau bump from the
+\href{advection-where-many-separation-scales-are-present.pdf}
+{nested-strip test}. The extra variation is $O(Lh)$ and its
+integrated spatial Lipschitz norm is bounded by a constant
+depending only on its fixed profile. Thus the action still satisfies
+$\eta\asymp a$, independently of $L$ by periodic replication,
+and $J_*$ is still bounded by the successful-radius count above.
+The base shear is constant on these secondary strips.
+The original centers near each main seam still select
+$s\asymp\delta r$: their old small test disks have the same two
+flat plateaus, and the global upper bound increases only from
+$2s+2r$ to $2s+2r+2h$. The same active main-seam source mass
+therefore persists throughout the outgoing stroke.
+
+For observer centers of height $z_0+[\delta h,2\delta h]$ the
+second bump instead gives $s\asymp\delta h$ by the two-plateau
+test. Indeed disks of radius below $r$ see a constant contribution
+from the main shear and have $Q_s\le2s+2h$; larger disks have
+$Q_s/s\le 2+(2r+2h)/r$. A test disk of radius
+$[8\delta h,16\delta h]$ has $Q_s/s\ge c/\delta$, and disks
+with $s<\delta h/2$ are translated by the final map.
+Restrict these centers horizontally so that the plateau
+translation during the initial stroke places them in the middle
+third, horizontally, of a test square. This retains a fixed
+fraction of the horizontal length. For a sufficiently small
+fixed test speed, both labels from every selected observer disk
+lie in a common constant-velocity part of the outgoing stroke
+throughout. Up to its end both have undergone identical
+translations. The running maximum of their separation is at most
+$2s<r/2$, and the radius cutoff is identically one at all
+$v\ge r$. One can also restrict the observers to the two opposite
+flat parts of their secondary bump, which retains a fixed fraction
+and makes them genuine successful finer pairs later. Their
+integrated sampling mass is at least $cL\delta h=c' a$.
+
+At test time all active sources still lie at the main seams,
+including for the changed terminal selector. No pair initially
+on one main plateau can have reached $v/2$ during the prefix
+since it starts at distance at most $v/4$ and the test has
+Lipschitz constant below $6/5$. Thus its successful window cannot
+have begun. No $v\ge8r$ can be successful: after the test and its
+undoing the shear displacement difference is at most $2r+2h$;
+during the probe the same prefix bound as before applies. Every
+active source lies within $w+v/4\le w+r$ of its main seam. For
+each tested first endpoint $y$, take original scale-$r$ source
+centers within horizontal distance $r$ of it and in the original
+height range $[\delta r,2\delta r]$ relative to its own seam.
+They furnish weighted source mass at least $c_{\theta,\delta}r^2$
+at horizontal distance at most $2r$ from $y$ and with vertical
+gap comparable to $r$. Their contribution to the advection in
+stroke parameter is at least $c_{\theta,\delta}'>0$ in absolute
+value. All same-seam sources have its sign, irrespective of
+the other values of the nonnegative radius cutoff.
+
+The cancellation from other seams is $O(a^{3/2})$ pointwise.
+Indeed a source from any active radius has moved a distance
+$O(r)$ from its sampling center $\xi$, including the initial
+sampling offset. For other seams its distance from $y$ is
+at least $1/(3L)$, so is comparable to $d(y,\xi)$. The
+absolute kernel gradient times the probe speed is bounded by
+$C r^{3/2}d(y,\xi)^{-7/2}$. A sampled pair occupies at most
+one active radius at any time and all weights are at most one.
+Integrating back over the uniform centers costs at most
+$C r^{3/2}\int_{d(y,\xi)>1/(4L)}d(y,\xi)^{-7/2}\dd\xi
+\le C a^{3/2}$. Choose $a$ sufficiently small.
+
+For each first source index $q'\in[Q_{\max}(\eta),q]$ the
+global absolute relative advection, now tested under the actual
+observer-pair law with its individual radius cutoffs, is
+therefore at least $c a$ integrated in time. The number of
+thresholds of Section 36.1 with $q_{\rm med}(\sigma_\ell)\le q$
+tends to infinity at fixed $a$, whereas $J_*$ stays bounded.
+Thus the summed global advection estimate used in the first
+line of its Part 2 proof fails even with its new radius cutoff.
+A multiplier bounded by one also need not preserve cancellation
+in a signed sum across radii.
+
+Section 36.1 additionally clamps the potential below and above
+two positive thresholds. Its final displayed inequality counts
+entries and re-entries into high potential. The test above
+refutes the stated global estimate used to prove it; it does
+not refute that final counting inequality. A direct control
+would have to use information lost on taking the global norms.
 \end{document}
