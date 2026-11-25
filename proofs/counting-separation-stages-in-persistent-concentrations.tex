@@ -1,0 +1,169 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=.91in,vmargin=.8in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Counting separation stages in persistent concentrations}}
+\newcommand{\dd}{\,d}
+\begin{document}
+\begin{center}
+{\Large\bfseries Counting separation stages in persistent concentrations}\\[3pt]
+24 November 2026
+\end{center}
+
+The previous \href{persistent-neighbors-through-successive-doublings.pdf}
+{persistent-neighbor estimate} forced a large weighted total of
+interactions. An exceptionally small set of entries with very large
+weights could in principle account for such a total. We test this
+possibility by deleting individual stages inside the argument. The
+result counts how many of the original separation doublings must
+take place in a persistent concentration.
+
+\paragraph{Definitions.}
+Follow the original terminal deep-blue and white neighbor measure
+$\nu$ backwards. Its mass is at least $\lambda\kappa/4$, and
+both transported marginal densities are at most $\lambda^{-2}$.
+For each pair $\alpha$ write $t_j$ for entry to the stage with
+dyadic radius $r_j$, in \emph{increasing} order, $1\le j\le N$.
+The first time is zero; exit from the stage occurs at the first
+hit of $2r_j$. We use the same scale range as the
+\href{level-curves-and-advection-across-separation-scales.pdf}
+{advection estimate}, so every pair completes $N=\log_2(1/\epsilon)+O(1)$
+stages. Stage count means integration of counting measure in $j$
+against $\dd\nu(\alpha)$. Write $A=\int |Db|$.
+
+Choose any measurable family $\mathcal F$ of stages, allowing the
+choice to depend on the complete history of each individual pair.
+For a fine stage $(\alpha,j)$ and integer $m\ge1$, consider the
+interval $D_j=[t_{j-m},t_j]$ if $j>m$. For an independent pair
+$\beta$, use a coarser stage $I_{\beta,R}$ only if it belongs to
+$\mathcal F$, has $R>r_j$, and contains $D_j$. The contribution
+for coarse endpoint $x_\beta$ and fine endpoint $y_\alpha$ is
+\[
+        \min_{t\in D_j} e^{-B_{\beta,R}(t)}
+                     k_R(d(x_\beta(t),y_\alpha(t))).
+\]
+As before $k_R(d)=(Rd)^{-1}(1+d/R)^{-3/2}$ and $B_{\beta,R}$
+integrates $k_R*|Db|$ at both endpoints since coarse-stage entry.
+Let $G_m^{\mathcal F}(\alpha,j)$ be the integral in $\beta$ and
+sum over all eligible coarse stages and four endpoint choices.
+Set it to zero for $j\le m$. Endpoints of intervals may be included;
+positive-time simultaneous hits have zero independent-pair mass.
+
+\paragraph{The count estimate.}
+Uniformly in $m\ge1$, $K\ge0$, and $\mathcal F$, one has
+\[
+ \#_\nu\{(\alpha,j)\in\mathcal F:G_m^{\mathcal F}(\alpha,j)\le K\}
+                  \le C_\lambda (m+K)A.                         \tag{1}
+\]
+To prove it let $\mathcal S$ be the family on the left and
+$T=\#_\nu\mathcal S$. Keep just these full stages when forming
+all weighted endpoint densities $f_R$, their potential $P$,
+and $J=\int |Db|W$, $W=\sum k_R*f_R$. We retain both endpoints
+of each selected stage. Their densities still sum to at most
+$H=2\lambda^{-2}$. The stage identity integrates
+$e^{-B}\dot B$ from entry to exit, so $cT\le J\le T$.
+Summing the advection bound, quadratic damping, and stage jumps
+now gives
+\[
+             T^2\le C_\lambda A(A+T+B_{\mathcal S}),            \tag{2}
+\]
+where $B_{\mathcal S}$ charges the coarser selected densities at
+selected entries. Indeed the integral at a new endpoint against
+all finer selected densities is $\le H\|k_R\|_1\le CH$,
+and the initial potential is zero since any stage active at time
+zero has the same radius. The differentiation along independent
+pair histories uses a fixed zero-or-one coefficient per stage,
+so deletion introduces no changes inside an interval.
+
+For each retained coarse stage and any independent observer
+endpoint write
+\[
+ h(t)=e^{-B_{\beta,R}(t)} k_R(d(x_\beta(t),y_\alpha(t))).
+\]
+The starting value plus total positive variation, integrated over
+all observer pairs and retained coarse stages, is $\le C_\lambda(A+T)$.
+The initial kernel charges $CH$ per coarse entry. The relative
+advection bound of the cited persistent-neighbor proof integrates
+to $C_\lambda(A+J)$ since it permits the unrestricted observer
+density at every radius. No observer restriction is needed here.
+
+Subtract $\min_{D_j}h$ from the value at a billed entry whenever
+the coarse stage contains $D_j$. Charge the difference to positive
+variation over $D_j$. If $j\le m$ or $D_j$ starts before the coarse
+stage, charge the initial coarse value and variation up to $t_j$
+instead. At most $m$ such initial values occur per fixed coarse
+stage and observer pair. All billed variation intervals inside it
+overlap at most $m$ times, even when only a subset of entries is
+retained, since the original fine-stage clock supplies $D_j$.
+Consequently
+\[
+ B_{\mathcal S}\le \int_{\mathcal S}G_m^{\mathcal S}\dd\#_\nu+
+                 C_\lambda m(A+T)\le KT+C_\lambda m(A+T).
+\]
+Here nonnegativity and $\mathcal S\subset\mathcal F$ give the last
+inequality. Combining with (2) and solving the scalar quadratic
+proves (1).
+
+\paragraph{Geometry and duration of the compulsory stages.}
+Use $\mathcal F$ equal to all stages. There are at most
+$C_\lambda(m+K)A$ exceptions to the following statement. At one
+endpoint the persistent contribution is greater than $K/2$.
+For every $t\in D_j$ the density from radii larger than $r_j$ at
+that endpoint is therefore greater than $K/2$. Its oscillation on
+a ball of radius $3r_j$ is at most $C_\lambda$ by the
+\href{spatial-resolution-of-first-separation-events.pdf}{kernel
+translation estimate}, whose dyadic sum also holds for this fixed
+multiple of the radius. The endpoint distance up to $t_j$ is at
+most $r_j$. Hence when $K>4C_\lambda$, throughout the preceding
+$m$ doublings, the radius-$r_j$ balls about \emph{both} fine
+endpoints lie in
+\[
+ E_t=\{z:W_{\rm all}(t,z)>K/4\},\qquad
+                          |E_t|\le C_\lambda e^{-c_\lambda K}.
+\]
+The exponential bound is the spatial kernel estimate for bounded
+endpoint marginals, with no time regularity assumed. Here
+$W_{\rm all}$ includes all stages. At each time, the $D_j$ of one
+observer pair overlap at most $m$ in their interiors. If $\rho$
+is any absolutely continuous probability measure on time, Fubini
+and the marginal bound thus give
+\[
+ \int\sum_{\{j:G_m^{\rm all}(\alpha,j)>K\}}\rho(D_j)\dd\nu(\alpha)
+                          \le C_\lambda m e^{-c_\lambda K}.     \tag{3}
+\]
+This applies both to ordinary time and to the normalized global
+action clock $\rho(\dd t)=\|Db(t)\|_1\dd t/A$.
+
+In particular if $A=o(N)$, choose $m,K$ comparable to $\sqrt{N/A}$
+with $m$ an integer. Then a fraction tending to one of all true
+entries has the stated property, although the area available at any
+instant is exponentially small in $\sqrt{N/A}$. Alternatively both
+$m$ and $K$ may be taken proportional to $N/A$ with a sufficiently
+small constant depending on $\lambda,\kappa$, retaining at least
+half of the original entry mass.
+
+\paragraph{Iteration and separation in both time and radius.}
+Starting with all stages, remove the stages with
+$G_m^{\mathcal F}\le K$ from the current family and repeat. By
+(1), $d$ rounds remove at most $C_\lambda d(m+K)A$ stage mass.
+For a stage surviving $d$ rounds one can successively choose
+$d$ witness stages of strictly increasing radii. At each choice
+the coarse stage is present throughout the $m$ earlier doublings
+of the preceding fine pair and survived the preceding round.
+One can even require each new radius to exceed the previous one
+by a factor $2^{\lfloor c_\lambda K\rfloor}$ when $K$ is large.
+Indeed at the last fine entry each individual coarser radius
+contributes at most $C_\lambda$ after summing the choices of
+endpoints, by its kernel integral and the marginal cap. Discard
+the first $\lfloor c_\lambda K\rfloor$ candidate radii at each
+choice and positive integrated weight remains. Choose away from
+null sets of simultaneous hits. The successive $m$-doubling
+windows so obtained are ordered backwards in time with disjoint
+interiors, since each next coarse stage has already started by
+the beginning of the preceding window.
+
+This is a necessary condition on the actual pair histories of
+any counterexample. The estimates do not bound how much separation
+may take place inside those moving exceptional regions.
+\end{document}
