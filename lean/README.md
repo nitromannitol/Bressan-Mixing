@@ -2,7 +2,9 @@
 
 The theorem `Bressan.counterexample : Bressan.Counterexample` constructs smooth, area-preserving periodic flows of the prescribed half-band and radii tending to zero. Every terminal disk contains at least a fraction $1/(64\pi)$ of each color, while the integrated spatial gradient divided by the logarithm of the inverse radius tends to zero. The declaration `Bressan.no_logarithmic_lower_bound` proves the contradiction. [Top-level proofs](Bressan/Counterexample.lean) · [Definition of the conjectured bound](Bressan/Statement.lean)
 
-The stronger theorem `Bressan.all_small_radii` gives a flow for every sufficiently small radius, a minority fraction of at least one quarter, and convergence of the disk densities uniformly to one half. The field may depend on the radius. [All-radius statement](Bressan/ChordCorollary.lean)
+The stronger theorem `Bressan.all_small_radii` gives a flow for every sufficiently small radius, a minority fraction of at least one quarter, and convergence of the disk densities uniformly to one half. For a prescribed scale $\varepsilon$ and tolerance $\delta$, one flow also achieves error at most $\delta$ simultaneously for all radii in $[\varepsilon,1/2]$. With $M=\log(1/(\varepsilon\delta))$ its cost is $O(M/\log M)$. [Joint accuracy theorem](Bressan/ConsequencesAccuracy.lean) The field may depend on the prescribed scale and tolerance. [All-radius statement](Bressan/ChordCorollary.lean)
+
+The theorem `Bressan.Consequences.superpolynomial_accuracy` chooses one family with cost $o(\log(1/\varepsilon))$ and disk error eventually below every fixed power of $\varepsilon$, uniformly on the same interval of radii. [Proof](Bressan/ConsequencesSuperpolynomial.lean)
 
 ## Build and verify
 
@@ -16,6 +18,8 @@ import Bressan
 #print axioms Bressan.counterexample
 #print axioms Bressan.no_logarithmic_lower_bound
 #print axioms Bressan.all_small_radii
+#print axioms Bressan.Consequences.joint_accuracy
+#print axioms Bressan.Consequences.superpolynomial_accuracy
 LEAN
 ```
 

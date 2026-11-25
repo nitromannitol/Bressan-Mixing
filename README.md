@@ -12,11 +12,13 @@ $$
 \int_0^1\!\int_{\mathbb T^2}|D_x b(t,x)|\,dx\,dt \le C\frac{L}{\log L}.
 $$
 
-As $\varepsilon\downarrow0$, the time-one color fractions tend to one half uniformly over **all disks** of radius $\varepsilon$. In particular, a fixed minority fraction of $1/4$ works as $\varepsilon\downarrow0$, while the ratio of the cost to Bressan’s proposed lower bound tends to zero.
+As $\varepsilon\downarrow0$, the time-one color fractions tend to one half uniformly over **all disks** of radius $\varepsilon$. In particular, a fixed minority fraction of $1/4$ works as $\varepsilon\downarrow0$, while the ratio of the cost to Bressan’s proposed lower bound tends to zero. More precisely, for each fixed $q>0$ a single flow achieves density error at most $\varepsilon^q$ on all disks with radii between $\varepsilon$ and $1/2$, at cost $O_q(L/\log L)$.
 
 The construction uses vertical shears at several scales. Choosing the direction of each square turn according to its incoming color makes the ideal rearrangement produce parallel horizontal bands. Two direct translations at the end of each scale handle the seam. Smooth area-preserving flows approximate these operations to arbitrarily small area error at the same uniform cost. [Four-page proof](proofs/sweeping-parallel-bands.pdf) · [Mathematical review and numerical checks](advisor/orchestrator/parallel-bands-review.md)
 
 Lean proves the counterexample and its every-radius form. The declarations are `Bressan.counterexample`, `Bressan.no_logarithmic_lower_bound` and `Bressan.all_small_radii`. [Formal proof](lean/Bressan/Counterexample.lean) · [Statements and build instructions](lean/README.md)
+
+One can also choose a single family whose disk density error eventually falls below every fixed power of $\varepsilon$, uniformly over the same radius interval, while the action remains $o(L)$. [Lean proof of superpolynomial accuracy](lean/Bressan/ConsequencesSuperpolynomial.lean)
 
 The earlier six-page proof separates pairs of particles at several scales and redistributes color in exceptional squares. It already gives a counterexample for a sequence of radii. [Six-page proof (PDF)](proofs/mixing-a-half-band-on-the-torus.pdf) · [LaTeX source](proofs/mixing-a-half-band-on-the-torus.tex)
 

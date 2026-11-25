@@ -4,6 +4,8 @@ On 25 November 2026 a fresh GPT-6.2 Sol xhigh session on a separate machine rece
 
 The orchestrator independently reran the physical sweep with $B=8,J=2$, $B=12,J=2$ and $B=8,J=3$. It found zero wrong-color cells in all three grids, including all 16,777,216 cells of the largest. At $B=8,J=2$, forcing all square turns in the same direction produced 131,072 wrong-color cells. Wrapping all exchanges across the seam produced 32,768 wrong-color cells and 528 monochromatic finest squares. [Finite sweep code and simplification attempts](https://github.com/nitromannitol/Bressan-Mixing/tree/research/astra-simplification/advisor/astra-simplification)
 
+The prescribed-accuracy corollary was added after this review. It applies the same construction at scale $\varepsilon\delta$ and uses the uniform disk estimate for all $r\ge\varepsilon$ up to the injectivity radius. [Corollary and Lean proof](../../lean/Bressan/ConsequencesAccuracy.lean)
+
 ## Referee report
 
 The theorem and corollary follow for every stated \(B,J,\eta\), with the claimed smooth divergence-free fields. The disk estimate is uniform over all centers, and the fields contradict Conjecture 1 for Bressan’s prescribed half-band. I found one domain overstatement in the turn lemma. Its correction leaves the proof intact.
