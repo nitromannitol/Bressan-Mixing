@@ -1,0 +1,141 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[margin=.85in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\dd}{\,d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\T}{\mathbb T^2}
+\title{Simultaneous first passages of transported white mass}
+\author{Referee audit of Carbon's Section 98}
+\date{25 November 2026}
+\begin{document}
+\maketitle
+Let $X$ be the flow of the prescribed blue half-band and let $D$ denote the
+initial white half. Fix a nonnegative smooth kernel $\chi$ of unit integral
+supported in the unit disk, and periodize $\chi_r=r^{-2}\chi(\cdot/r)$.
+In reverse time, the transported white mass measured at a blue label $b$ is
+\[
+ M_r(s,b)=\int_D\chi_r\big(X_{1-s}(b)-X_{1-s}(w)\big)\dd w .
+\]
+This is Carbon's smooth scale deficit with its original material density.
+Differentiation gives precisely its velocity-difference identity by the
+chain rule. The gradient of the kernel has integral zero.
+
+\paragraph{Test on an actual mixed endpoint.}
+Take $\lambda=2^{-10}$, $\kappa=1/16$, $\theta=\lambda\kappa/16$ and
+$\eps=2^{-J}$ with $J$ sufficiently large. There is a smooth history of action
+$O(J)$ obeying the stipulated Jacobian bounds and both color tests in every
+terminal $\eps$-disk. In its first reverse stage, of action at most two, there
+is a set of deep-blue labels of initial area at least $1/40$,
+therefore of terminal area at least $\lambda/40$, with the following property.
+For all these labels and all dyadic $4\eps\le r\le 2^{-12}$, the measured
+mass crosses from $2\theta$ to $\theta$. Each interval from the last hit
+of $2\theta$ before the first hit of $\theta$ contains the same interval
+of time. On this common interval each mass drops by at least $\theta/3$
+net. Both thresholds lie below Carbon's stated mixed-end lower bound
+$9\lambda\kappa/64$.
+
+\paragraph{Preparation from the original half-band.}
+Write $S=[0,3/8)$ for an interval in the first coordinate. Set
+\[
+ p=\theta/2,\qquad p'=(4-3p)/5,\qquad \alpha=1/128,\qquad a=\eps^4 .
+\]
+Divide the circle into cells of length $a$. Make the first fraction $p$ of
+each cell in $S$ white and the first fraction $p'$ of each other cell white,
+extending the stripes through the full vertical circle. This gives ideal
+white area $1/2$ and perimeter $O(1/a)$. The
+\href{preparing-a-set-of-finite-perimeter.pdf}{half-band preparation theorem}
+applied to the blue complement gives a smooth incompressible preparation
+of cost $O(J)$ and total color discrepancy at most $\eps^5$.
+At the end of preparation the blue area outside the slab over $S$ is at most
+$(1-p')5/8+\eps^5=1/8+3p/8+\eps^5$. The material initially in the deep
+strip $1/8<y<3/8$ has area $1/4$, all blue. Removing the portion outside
+$S$ and two boundary strips of width $1/24$ leaves at least $1/40$ of its
+initial area for large $J$. Retain these labels.
+
+\paragraph{A smooth compressible final stage.}
+First define an increasing piecewise affine circle map $F$ fixing zero.
+In $S$, assign slopes $w=2\kappa\alpha/p=1/(2\lambda)$ on ideal white
+and $v=\alpha(1-2\kappa)/(1-p)$ on ideal blue. The mean slope on each
+cell is $\alpha$ and the image white fraction there is $2\kappa$. Outside
+$S$ use constant slope $(1-3\alpha/8)/(5/8)$, giving total degree one.
+Every slope belongs to $[\lambda,\lambda^{-1}]$. Smooth the derivative by
+positive periodic convolution, integrate, and fix the value at zero, giving
+a smooth lift $G$ with the same slope bounds. The smoothing scale can be
+chosen so that $\|G-F\|_\infty\le\eps^{10}$ in matching lifts.
+Use $G_t=(1-t){\rm id}+tG$, $0\le t\le1$, acting only in the first
+coordinate. Every Jacobian has the required bounds. A change of variable
+from Eulerian position to the input coordinate gives the exact stage action
+\[
+ \int_0^1\!\int_{\T}|D u_t|_{\rm op}
+  =\int_0^1\!\int_0^1 |\partial_t G_t'(x)|\dd x\dd t
+  =\int_0^1 |G'(x)-1|\dd x\le 2.
+\]
+Smooth increasing time changes flat at the joins fit both stages in $[0,1]$.
+
+\paragraph{Every terminal disk.}
+For the ideal map and coloring, each horizontal chord of a terminal
+$\eps$-disk traverses cells of white fractions $2\kappa$ or $p'$,
+with an error bounded by $Ca$ in white length relative to integrating
+the piecewise constant fraction. Indeed within each of the two slabs
+only the end cells may be partial, including at the circle seam. Disk
+discrepancy is therefore $O(a\eps)$. Replacing $F$ by $G$ shifts the
+stripe boundaries by at most $\eps^{10}$, changing area by
+$O(\eps^{10}/a)$. The preparation exception adds at most
+$\lambda^{-1}\eps^5$. These errors are $o(\eps^2)$, uniformly in the disk.
+Both ideal fractions lie strictly between $\kappa$ and $1-\kappa$. This
+establishes both required disk inequalities for the actual history.
+
+\paragraph{The measured mass on every radius in the test.}
+In the ideal stage the horizontal period of a cell in the image of $S$ is
+$m_t a$, $m_t=1-t+t\alpha$. Each such cell carries exactly $pa$ white
+material per unit vertical length. Its mean transported white density is
+$p/m_t$. All the selected centers lie at distance at least
+$m_t/24-O(a)-2\eps^{10}$ from the two edges of the image slab,
+which exceeds $2^{-12}$ for large $J$. Thus all the kernels under test
+see only this periodic medium. Subtracting the cell mean leaves a
+one-dimensional measure with a periodic primitive bounded by $2pa$,
+since its positive and negative parts on each cell have mass at most $pa$.
+Integration by parts against $\chi_r$ gives an error at most
+$2pa\|\partial_1\chi\|_1/r$. In applying this calculation to an actual
+retained center use its position at the end of preparation as input to
+both comparison maps. Smoothing moves this center and every sampled
+point by at most $\eps^{10}$. In the material integral this costs
+$O_\chi(\eps^{10}/r^3)$. Replacing the actual prepared white set by the
+ideal set costs $O_\chi(\eps^5/r^2)$ because the preparation preserves
+area. Uniformly over the stage, selected labels and radii, we obtain
+\[
+ M_r=\frac{p}{m_t}+O_\chi(a/r+\eps^{10}/r^3+\eps^5/r^2)
+      =\frac{p}{m_t}+o(1).
+\]
+
+In reverse order $m_t$ increases from $\alpha$ to $1$. The common
+comparison decreases strictly from $p/\alpha$ to $p=\theta/2$.
+Use the two reverse times at which it equals $7\theta/4$ and
+$5\theta/4$. For large $J$ the error is less than $\theta/24$.
+Every actual observable stays above $\theta$ through the second time,
+stays below $2\theta$ from the first time through the end of the stage,
+and drops by at least $\theta/3$ between them. It starts above $2\theta$
+and finishes below $\theta$. Continuity gives the asserted common
+subinterval of the first passages. These observations are also seen by
+Carbon's terminal coupling: each retained terminal center sees at least
+a $\kappa$ fraction white in its $\eps$-disk, so its orientated half of
+the symmetric pair measure gives mass at least $\kappa\lambda/80$.
+
+\paragraph{Consequence for the candidate.}
+Summing the actual signed drops on the common interval across labels and
+radii gives a lower bound of order $J$ at fixed $\lambda,\kappa$.
+The identity and the spatial mean-zero of each gradient kernel are
+compatible with all these drops having the same sign.
+This rules out a uniform charge to the stage action for those first
+passages, including for centers selected by the original terminal pair law.
+For any prescribed positive stage budget $\eta$, take a fixed nonempty
+subinterval strictly inside the common interval of length at most
+$\eta/2$ in the interpolation parameter. Its action is at most $\eta$,
+and the comparison value drops by a fixed positive amount depending on
+$\eta$. The uniform error tends to zero, so the signed sum on this
+subinterval still grows linearly in $J$. The construction spends $O(J)$ on preparation. The possibility of charging
+these passages to earlier forward motion is exactly what the local test
+leaves open.
+\end{document}
