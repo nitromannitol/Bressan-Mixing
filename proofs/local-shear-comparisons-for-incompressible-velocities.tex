@@ -1,0 +1,187 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=.92in,vmargin=.8in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Local shear comparisons for incompressible velocities}}
+\newcommand{\dd}{\,d}
+\newcommand{\T}{\mathbb T^2}
+\begin{document}
+\begin{center}
+{\Large\bfseries Local shear comparisons for incompressible velocities}\\[3pt]
+Bressan Mixing Project, 25 November 2026
+\end{center}
+
+A velocity component whose levels look flat need not by itself be a
+shear: the velocity can point straight across the approximating line.
+For a divergence-free velocity we recover tangential shears, together
+with a field with controlled Lipschitz norm, in the whole observation
+disk. Both comparisons may change at every time. This gives an explicit
+inverse-logarithmic bound for large separation within the measured
+tubes when the comparison error is small.
+
+\paragraph{Spatial comparison.}
+Fix $0<\theta<1/4$ and dyadic radii $R\le1/512$. For a smooth
+divergence-free velocity $b$ on the torus, let $Q_R(z)$ be the sum of the
+two componentwise $1/64$ to $63/64$ quantile ranges on $B(z,32R)$.
+In $B(z,8R)$ there is a reference $u_{R,z}$ consisting of a
+spatial constant, an integral of smooth tangential shears with profiles
+$f_\alpha$, and a Lipschitz field $H$. The following bounds hold with absolute $C$:
+\begin{align}
+ \operatorname{osc}_{B(z,8R)}u_{R,z}
+  + \int\operatorname{Var}(f_\alpha)\dd\alpha
+  + R\operatorname{Lip}(H)
+       &\le C Q_R(z),                                           \tag{1}\\
+ R^{-3}\int_{B(z,8R)}|b-u_{R,z}|\dd x
+       &\le C\theta Q_R(z)/R+T_R(z),\qquad
+ \sum_R\int_\T T_R(z)\dd z\le C_\theta\int_\T|Db| .             \tag{2}
+\end{align}
+The shear integral is a superposition with nonnegative parameter
+measure $\alpha$, allowing signs in the profiles. Each shear is
+constant on lines parallel to its velocity. The bound (1) is
+independent of the accuracy parameter.
+
+Apply the \href{velocity-quantiles-in-a-moving-disk.pdf}
+{velocity-quantile estimate} at radius $2R$, with error parameter a
+sufficiently small multiple of $\theta^4$. Use coordinates $(x-z)/R$,
+so the working ball is $B(0,16)$. Its local reference is exactly a
+constant $c$ plus an integral of vector fields $e_i\mathbf1_H$, one
+per retained height for each component. Constant half-planes may be
+included in $c$. The parameter mass of nonconstant terms is bounded
+by $Q=Q_R(z)$. Write the sum of their tangential parts as $S$ and their
+normal parts as $N$. The former is a superposition of step shears.
+The latter is curl-free since $n\mathbf1_{\{n\cdot x>d\}}$ is the
+gradient of $(n\cdot x-d)_+$. Use these same half-planes on the
+entire plane. Both fields are bounded by $Q$ and have variation
+at most $CQ$ on $B(0,16)$. The residual $g=b-c-S-N$ has
+$\|g\|_{L^1(B(0,16))}\le\theta^4 Q/2+R T_R^0(z)$, with
+$\sum_R\int T_R^0\le C_\theta\int|Db|$. Constants in the first
+term are absorbed in the initial choice of parameter.
+
+If $R T_R^0>\theta^4 Q/2$, use $u=c$. Its normalized spatial
+$L^1$ error in these coordinates is at most $C\theta^{-4} R T_R^0$.
+Otherwise mollify $S,N$ at radius $\theta$, denoting the results by
+$S_\theta,N_\theta$. The $L^1$ cost on $B(0,14)$ is at most
+$C\theta Q$ by spatial variation. Mollifying a step shear leaves a
+smooth shear of profile variation at most the original jump.
+Since $\operatorname{div}N=-\operatorname{div}g$ on $B(0,16)$,
+\[
+ \|\operatorname{div}N_\theta\|_{L^\infty(B(0,14))}
+       \le C\theta^{-3}\|g\|_{L^1(B(0,16))}\le C\theta Q .
+\]
+Let $\chi$ be a fixed smooth cutoff equal to one on $B(0,12)$ and
+supported in $B(0,14)$. Set
+$H=N_\theta-\nabla\Delta^{-1}(\chi\operatorname{div}N_\theta)$
+using the planar fundamental solution. Its gradient kernel $O(1/|x|)$
+is integrable on bounded disks, so the subtracted vector has
+supremum norm at most $C\theta Q$ on $B(0,12)$. There $H$ has zero
+curl and zero divergence, hence harmonic components and supremum norm
+at most $CQ$. Interior harmonic estimates give $\|DH\|_\infty\le CQ$
+on $B(0,8)$. Use $u=c+S_\theta+H$. This proves (1)--(2) after rescaling,
+with $T_R=C(1+\theta^{-4})T_R^0$. If $Q=0$ the constant choice also
+works. All constructions preserve measurability, using measurable
+minimizers for the half-plane fits and the fixed cutoff and kernels.
+
+\paragraph{A dynamical estimate on a single tube.}
+Use length units $R$, pair mass units $R^2$, and a moving tube with
+inner radius one. Let $u$ be a time-dependent reference on the
+eightfold disk as in (1). Suppose that on an interval $I$ the time
+integral of its oscillation, total profile variation, and the
+Lipschitz norm of its remaining part is at most $M$ in these units.
+Write $j=\int_I\int_{B(c(t),8)}|b-u|$ in the same units
+(in physical coordinates this integral is divided by $R^3$).
+Count pairs of true trajectories with individual intervals
+$[\sigma,\tau]\subset I$ on which they stay in the inner disk,
+starting at distance $\le\delta$ and reaching $a$, $0<a\le1$.
+Both active marginals are assumed at most $B$ times area at each time.
+For $\delta+j$ small enough in terms of $a$, their normalized mass obeys
+\[
+                  m\le \frac{C_a B(1+M)^2}
+                                    {\log(c_a/(\delta+j))}.       \tag{3}
+\]
+No equation for an ambient density is needed in this single-tube step.
+The reference can be defined in the continuous local lift along $c(t)$;
+relative velocities are unchanged by a common translation.
+
+Discard pairs integrating more than $a/8$ absolute error at their
+two endpoints. This costs at most $16Bj/a$ in mass by the active
+marginals. For a remaining pair, between the last hit of $a/2$ before
+its first hit of $a$ and the latter hit, the time integral of the
+reference oscillation is at least $3a/8$. A common grid in the
+cumulative oscillation clock of increments at most $a/8$ therefore
+meets the interior of each such crossing. It has $C_a(1+M)$ nodes.
+At one assigned grid time the two endpoints are separated by at
+least $a/2$. Split the pairs at that time according to a finite
+partition of the inner disk into cells of diameter $a/16$, using
+the two ordered cells. Within a group every first endpoint is now
+at least $a/4$ from every second endpoint. Reverse its past up to
+that common time. The reversed group starts together and stops
+individually when the original birth is reached, at distance
+$\le\delta$ from its own partner.
+
+Here is the estimate for such a group, including individual deadlines.
+Fix $H_0=a/8$ and $h_0=\delta+j>0$. For every target (second endpoint)
+let $W_t$ be its accumulated absolute speed discrepancy from the
+reversed reference, starting at the common time. Take the minimum
+$L_t$ of $H_0$ and $h_0+W_t(P)+|Z_t-P_t|$ over a common finite
+list of targets $P$ still alive, for every alive observer $Z$.
+Removing a target can only decrease $\log(H_0/L_t)$.
+It starts at zero. During continuous evolution $W'_t$ pays for the
+target error, and the integrated observer error divided by $h_0$ is
+at most $Bj/h_0$. The integrated positive logarithmic growth from
+the Lipschitz term is at most $\pi B M$ since all observers lie in
+the unit disk. For each shear it is at most $CB$ times the time
+integral of its profile variation. Indeed the normal-segment estimate
+in the \href{tracking-global-shears-along-the-particles-that-mix.pdf}
+{weighted shear comparison} integrates its gradient only on segments
+between the observer and its normal projection towards the chosen
+target. These segments lie in the threefold disk, where
+the integral of the shear gradient is bounded by six times the
+profile variation. The same ray estimate applies on any subset of
+each ray, so using just alive observers is valid. Integrate in the
+shear parameter. These bounds control the integral over observer
+labels of their supremum of $\log(H_0/L_t)$ up to their deadline.
+
+To pass from finite lists to each matched target, extend stopped paths
+and weights constantly past their deadline and take a countable dense
+list in the space of these continuous paths, continuous weights and
+deadline times, using uniform norms. At every time strictly before
+the matched deadline, sufficiently close approximants are still alive.
+Taking the increasing-list limit and then approaching the individual
+deadline from below gives a supremum at least
+$\log(H_0/(h_0+\delta+W_{\rm stop}))$. Since the integral of $W_{\rm stop}$
+over the group is at most $Bj$, its mass times
+$\log(H_0/(h_0+\delta))$ is at most $CB(M+j/h_0)$.
+The argument also applies to smooth shear superpositions by integration
+of the individual angular bounds. The spatially mollified comparisons
+above have integrable local Lipschitz norms on capped intervals.
+Summing over the $C_a(1+M)$ groups, including the ordered cells,
+and restoring the discarded mass proves (3). A coarse bound valid for
+arbitrary $j$ and $\delta<a/2$ is $m\le C_a B(M+j)$: integrate the
+true distance gain using the reference oscillation, the active first
+marginal in the unit disk, and both endpoint errors.
+
+\paragraph{Consequence for original incompressible stirring.}
+For each of $n$ dyadic radii give each material center $Y_tu$ an
+arbitrary observation interval with $\int Q_R(t,Y_tu)\dd t/R\le M$.
+Count the physical mass $q_R(u)$ of original pairs completing the
+above excursions in their own windows inside that interval. Put
+$S_R(u)=\int T_R(t,Y_tu)\dd t$, so $\sum_R\int S_R\dd u\le C_\theta A$
+by incompressibility and (2). Where $S_R\le s$, (1)--(2) give a
+normalized reference budget $CM$ and discrepancy $j\le C\theta M+s$.
+Where $S_R>s$, use the coarse bound and Chebyshev's inequality.
+For small $\delta+C\theta M+s$ this yields
+\[
+ \sum_R\int_\T q_R(u)R^{-2}\dd u
+ \le \frac{C_{a}B(1+M)^2 n}{\log(c_a/(\delta+C\theta M+s))}
+           +C_{a,B,M,\theta}(1+s^{-1}) A .                       \tag{4}
+\]
+It applies to the actual reverse pairs of the band and the opposite
+color. Thus a positive normalized occupancy on order $\log(1/\epsilon)$
+radii in such intervals forces logarithmic cost for sufficiently large
+fixed amplification and fixed $M$. This supplies a direct estimate
+on the trajectories, with a rate in the measured local error; the
+spatial exceptional term depends on the accuracy. Whether unrestricted
+incompressible mixers have that occupancy, and how to handle an
+arbitrary compressible local normal component, remain open.
+\end{document}
