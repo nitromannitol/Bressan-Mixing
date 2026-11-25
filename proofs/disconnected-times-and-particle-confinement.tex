@@ -1,0 +1,232 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=.94in,vmargin=.82in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Disconnected observation times and particle confinement}}
+\newcommand{\T}{\mathbb T^2}
+\newcommand{\dd}{\,d}
+\begin{document}
+\begin{center}
+{\Large\bfseries Disconnected observation times and particle confinement}\\[3pt]
+24 November 2026
+\end{center}
+
+Neon's Y.1(iii) sums the co-moving displacements of an initial
+packet on disjoint time intervals while charging the original
+moving squares on those intervals. We test the interpretation
+on which starting the packet in the core is sufficient. On a
+smooth incompressible flow with constant spatial gradient cost
+in time, this version can overcount the entire available charge
+by an arbitrarily large factor. We give a bound allowing both
+disconnected intervals and partially observed packets.
+
+\paragraph{An explicit collection of escaping packets.}
+Use $k^2=m$ equally spaced centers $p_i$ in a fixed small
+square with spacing $d\asymp1/k$. Let $R=d/16$. The nominal
+squares have side $4R$, start at $p_i$, and move by their
+own mean velocities. Choose $z_0$ a fixed positive distance
+from the source square, all inside one torus chart. Choose
+$\rho>0$ very small after $k$. The source packets
+$A_i=B(p_i,\rho)$ start inside the nominal cores.
+
+In the preparation stage send all packet centers to
+$z_0+\alpha(p_i-z_0)$ by following the straight homothety
+with smooth nonincreasing factor from one to $\alpha=5\rho/d$.
+The centers are always at least $5\rho$ apart. A translating
+disk at $p(t)$ is realized by the divergence-free velocity
+whose stream function is linear with gradient giving $p'(t)$
+on $B(p(t),\rho)$, multiplied by a smooth cutoff vanishing
+outside $B(p(t),2\rho)$. Its speed is at most $C|p'|$,
+and its spatial gradient integral at most $C\rho|p'|$.
+The supports are disjoint and the chosen packets translate
+exactly. Independently of its location, a nominal square's
+center moves by at most $C m\rho^2/R^2$ over this preparation:
+average the speed over its square, use the area of the $m$
+supports, and integrate the maximum center speed in time.
+Take $\rho$ small enough that this is below $R/10$. All
+nominal squares remain disjoint and far from the targets.
+
+At the end, all $m$ disks fit in $B(z_0,D)$ for
+$D=C_0 k\rho$ with a fixed sufficiently large $C_0$.
+Apply another translating plug, now of core radius $D$, whose
+center moves over a distance $D$. It moves all the packets
+together, is supported away from every nominal square, and
+costs at most $C D^2$. The nominal squares are stationary
+during this pulse. Take the observation times $E$ to be a
+short initial idle interval and the pulse interval, omitting
+the preparation. Each of the $m$ rewards proposed in Y.1(iii)
+is at least
+\[
+       |A_i|^{-1/2}\int_{A_i}|\Delta_{\rm pulse}(x)|\dd x
+                      = \sqrt\pi\,\rho D .
+\]
+All packing weights may be taken equal to one. During $E$ the
+maximum multiplicity of nominal squares is one.
+
+For an exact smooth constant-action clock, choose the stage
+profiles flat at the joins and add a fixed smooth nonzero
+divergence-free velocity in a distant disk, disjoint from all
+supports and nominal squares throughout. Its entire action is
+at most $D^2$. The instantaneous spatial gradient norm of
+the sum is positive and smooth: the translating profiles have
+disjoint supports, fixed motion directions and nonnegative
+smooth speed factors. Reparametrize by normalized cumulative
+action, writing $M$ for total action. Then $M|E|$ equals the
+action expended during the selected intervals, at most $C D^2$.
+The ratio of the summed reward to $M|E|$ is therefore at least
+$c m\rho/D\ge c'k$. Preparation cost can be arbitrarily large
+relative to the pulse without affecting this ratio. The same discrepancy can occur on a genuine mixer, as follows.
+
+\paragraph{Keeping the original every-disk hypothesis.}
+After the pulse undo it and undo the preparation, in reverse
+order outside the distant auxiliary disk. There the endpoint
+is exactly the identity. Put the auxiliary disk in the interior
+of the original blue half-band, so its evolution also leaves
+that color set unchanged. Now append the smooth eight-shear
+stripe schedule in the
+\href{a-single-flow-test-for-the-exceptional-area.pdf}{single-flow
+test}, with its finite number of time slots and fixed fraction
+$1/16$ in every terminal $\epsilon$-disk. Keep the auxiliary
+velocity active to retain a positive smooth cost rate. To
+separate it from this schedule, reserve a disk of radius $r$
+around its center $z_*$, with $r$ chosen after the schedule.
+In each slot take a local stream function for the shear and
+subtract its value at $z_*$. Subtract the perpendicular
+gradient of this function times a spatial cutoff equal to one
+on $B(z_*,r)$ and zero outside $B(z_*,2r)$. The modified
+smooth shear vanishes on the reserved disk and agrees with
+the original outside the larger disk. Support the auxiliary
+velocity inside $B(z_*,r/2)$ and scale its amplitude so its
+action on the entire pre-normalized history is at most $D^2$.
+
+The fraction of labels of the original incompressible stripe
+schedule ever entering $B(z_*,2r)$ is at most $C(r^2+rV)$,
+where $V=\int\|b_t\|_\infty\dd t$ for that schedule.
+Indeed subdivide time into at most $1+V/r$ intervals with
+integrated speed at most $r$. At each left edge a visiting
+label must lie in $B(z_*,3r)$, of preimage area $9\pi r^2$.
+The modified and original histories agree on all other labels.
+The terminal color discrepancy in area is at most twice this
+bound, by area preservation. Choose $r$ to make it less than
+$\pi\epsilon^2/32$. Every terminal disk then has both fractions
+at least $1/32$. Because the spatial modifications in each
+shear slot are fixed, each instantaneous gradient cost is a
+constant times its smooth nonnegative slot profile. The
+disjoint auxiliary velocity again gives a strictly positive
+smooth total rate. The cost clock and the overcount on $E$
+are exactly as above, regardless of the appended mixer's cost.
+We can take $k\to\infty$ and $\epsilon\downarrow0$ together.
+These flows satisfy the original hypotheses; it is the
+unconfined observation inequality that fails on them.
+
+\paragraph{A confinement bound with label-dependent observation.}
+Let $A$ have initial area $m>0$ with $\sqrt m\le C R$. The
+center $c(t)$ follows the mean velocity on its nominal square
+$Q(t)$ of side $4R$. At time $t$ observe any measurable
+$A_t\subset A$ of area $m_t$. Choose an enlarged square $P(t)$
+containing $Q(t)$ and the current positions of the observed
+labels, using the whole torus if necessary. Squares larger
+than an embedded chart may always be replaced by the torus.
+The initial label measure transported to time $t$ has density
+at most $B$ under the bounded-compression hypotheses. Then
+\[
+ \frac{1}{\sqrt m}\int_{A_t}|b(t,X_t x)-c'(t)|\dd x
+       \le C_B\sqrt{m_t/m}\int_{P(t)}|Db(t,w)|\dd w .
+\]
+Indeed subtract the mean of $b$ on $P(t)$. Cauchy--Schwarz
+bounds the first difference by
+$\sqrt{B m_t/m}\,\|b-\bar b_P\|_{L^2(P)}$. The mean on
+$Q$ differs from that on $P$ by at most
+$|Q|^{-1/2}\|b-\bar b_P\|_{L^2(P)}$. Its multiplier
+$m_t/\sqrt m$ is at most $C R\sqrt{m_t/m}$.
+The planar Sobolev--Poincar\'e inequality finishes the
+proof with a constant independent of the side ratio of $P,Q$.
+
+For finitely or countably many disjoint observed intervals
+per label, each net co-moving displacement in a continuous
+lift is bounded by the integral of relative speed there.
+Integrating, summing in the packet index $i$, and applying
+Tonelli gives a valid total charge
+\[
+ C_B\int_0^1\int_{\T}|Db(t,w)|
+       \sum_i y_i\sqrt{m_{i,t}/m_i}\,{\bf1}_{P_i(t)}(w)
+                                                  \dd w\dd t .
+\]
+\paragraph{Using the nominal square with observations at the endpoints.}
+For genuine small-scale separation growth a local observable
+also permits particles to leave and return between observations.
+Take $R<1/16$. In the chart centered at the origin set
+$P_R(u)=\chi(|u|/R)u$, using a smooth cutoff equal to one for
+$|u|\le R$ and zero for $|u|\ge 3R/2$. Extend by zero on the
+torus. Its Lipschitz bound is absolute. Replace each net
+displacement on an observed interval $[a,b]$ by
+\[
+ P_R(X_b x-c(b))-P_R(X_a x-c(a)).
+\]
+It is bounded in norm by
+$C\int_a^b {\bf1}_{B(c(t),3R/2)}(X_t x)
+                      |b(t,X_t x)-c'(t)|\dd t$.
+Consequently the preceding weighted packing bound holds with
+$P_i(t)$ there replaced by the \emph{nominal} square, and
+$m_{i,t}$ counting only currently observed labels in the
+support of the derivative of the cutoff map. The proof is the
+chain rule, followed by the same Cauchy--Schwarz and disk or
+square Sobolev estimate. This formulation is valid for arbitrary
+excursions and returns during the observed intervals.
+
+In particular, suppose both endpoints of a particle pair are
+in $B(c(a),R)$ at time $a$ and both in $B(c(b),R)$ at time $b$.
+Their two clipped displacements differ by the change of their
+chart separation vector. By the reverse triangle inequality,
+the sum of the two displacement norms is at least the absolute
+change of the true torus gap. Adding a constant regularizer
+does not affect this change. Thus the nominal tube really does
+pay for a doubling observed at its two ends, regardless of the
+particles' intervening paths. This is a local chart displacement;
+a lift winding around the torus outside the observed square
+need not be recorded. In the counterexample the collective
+pulse has zero clipped displacement in every source square.
+
+\paragraph{The cost of windows visiting a disk and leaving its collar.}
+For Carbon's full crossing windows there is a quantitative
+way to discard excursions, even when a label makes repeated
+visits. On a tube interval $I$ use the outer disk $B(c(t),L/2)$
+and let $E$ be its gradient action. Assume the center speed
+satisfies the local relative velocity estimate
+$\|b-c'\|_{L^2(B(c,L/2))}\le C_B\int_{B(c,L/2)}|Db|$,
+as for disk-mean centers. Fix $0<a<b_0<1/2$. Consider true
+extended record windows of radii $r\le (b_0-a)L/8$,
+as in the \href{completed-doublings-under-many-time-cuts.pdf}
+{time-cut estimate}. Count a window if during its intersection
+with $I$ at least one endpoint visits $B(c,aL)$ and at some
+time either endpoint reaches the exterior of $B(c,b_0L)$.
+Use both original marginals bounded at all times by $B$.
+The integrated count $S$, summed over all these shell radii,
+satisfies
+\[
+ S\le C_B\min\left\{\frac{E}{b_0-a},
+                    \frac{E^2}{(b_0-a)^2 L^2}\right\}.       \tag{1}
+\]
+Indeed the pair gap stays at most $r$ throughout an extended
+window. The first endpoint therefore crosses the annulus
+from $(a+(b_0-a)/8)L$ to $(b_0-(b_0-a)/8)L$, or in reverse
+order. The integral of its relative speed inside that annulus
+is at least $3(b_0-a)L/4$ per counted window. At each time
+the selected first-endpoint density has mass at most $S$
+and is bounded by $2B$ because extended windows overlap at
+most twice per pair. Integrating relative speed over these
+densities gives upper bounds $C_B L E$ by area and $C_B\sqrt S E$
+by Cauchy--Schwarz. Both yield (1), even if a given pair
+contributes many distinct windows at different times.
+
+Thus on every stopped block with $E\le\eta L^2$ the cost of
+replacing an inner-disk visit by outer-disk confinement, for
+windows fully in that block, is at most
+$C_B\eta E/(b_0-a)^2$ in integrated count. In particular the
+local time-cut theorem continues to apply to complete windows
+visiting a smaller disk if (1) is added for the ones that leave
+its collar. This accounts for excursions during the extension
+back to the preceding half-radius. Across many tube sizes
+the sum of the actual local actions still requires control.
+\end{document}
