@@ -1,0 +1,138 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[margin=.86in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\T}{\mathbb T^2}
+\newcommand{\dd}{\,d}
+\newcommand{\eps}{\varepsilon}
+\title{The sharp signed change of logarithmic Fourier energy in a shear}
+\author{Referee audit of Neon's Theorem AV.1 and its proposed time decomposition}
+\date{25 November 2026}
+\begin{document}
+\maketitle
+On the flat torus put $L=\frac12\log((1-\Delta)/(1-\eps^2\Delta))$
+and $Q(f)=\langle f,Lf\rangle$. Let $S(W)$ denote the supremum of the
+increase of $Q$ under $f\mapsto f\circ W^{-1}$ over real Hilbert-space-valued
+functions with pointwise norm at most one. This is the dual form of Neon's
+semidefinite functional. For $0<u,\eps\le2^{-12}$,
+\[
+ \sup_{\substack{W(x,y)=(x+g(y),y)\\ \mathrm{TV}(g)\le2u}} S(W)
+ \ \asymp\ u\left(1+\log\frac{1}{\max(u,\eps)}\right).
+ \tag{1}
+\]
+A real scalar suffices for the lower bound. It also holds for the indicator
+of an actual smooth image of the prescribed half-band, with both colors
+occupying at least $1/5$ of every $\eps$-disk throughout the shear.
+The shear used has a numerical bi-Lipschitz bound at all times.
+
+\paragraph{Frequency decomposition and the upper bounds.}
+For horizontal frequency $k$, put $A_k=\sqrt{1+4\pi^2 k^2}$,
+$B_k=\sqrt{\eps^{-2}+4\pi^2 k^2}$, and
+$P_k(z)=(e^{-A_kz}-e^{-B_kz})/z$ for $z>0$.
+Apart from a constant multiplier on the mode, its energy is
+\[
+ \frac12\int_0^\infty P_k(z)\int_{\mathbb T}|h(y+z)-h(y)|^2\dd y\dd z.
+ \tag{2}
+\]
+This follows by integrating $(1-\cos(2\pi l z))P_k(z)$ at vertical
+frequency $l$, or by differentiating that integral in $l$ first.
+After shearing, $h(y)$ acquires phase $e^{-2\pi i k g(y)}$. The absolute
+change of the squared difference is bounded by
+$(|h(y)|^2+|h(y+z)|^2)\min(2,2\pi|k|\,|g(y+z)-g(y)|)$.
+Bound the interval increment of $g$ by $z$ times the forward maximal
+average of $|Dg|$ at the left endpoint for the first summand, and use the
+backward maximal average at the right endpoint for the second. Rescaling
+by $A_k z$ and bounding the exponential difference by $e^{-A_kz}$ gives
+a weight $C\min(m,1+\log^+m)$ for a maximal average $m$, by splitting
+the integral $\int_0^\infty e^{-s}\min(2,sm)\dd s/s$ at $2/m$.
+Parseval summed over $k$ leaves at most the integral of the two weights.
+The one-dimensional maximal weak $(1,1)$ bound gives distribution
+$\le\min(1,Cu/t)$ for either $m$ at level $t$ (with the numerical constant
+also covering periodic intervals longer than one). Integrating below and
+above one gives $Cu(1+\log(1/u))$. This verifies the part of AV.1 used here.
+
+For the cutoff-dependent upper bound write
+\[
+ L=\log(1/\eps)I-C_\eps,\qquad
+ C_\eps=\tfrac12\int_1^{\eps^{-2}}(t-\Delta)^{-1}\dd t .
+\]
+For any smooth incompressible stage with velocity $v$, the identity term is
+constant on transported functions. At each time the absolute derivative
+of the convolution energy with kernel $K$ of $C_\eps$ is bounded by
+$\int |\nabla K(z)|\int|v(x)-v(x-z)|\dd x\dd z$ for tests of norm at
+most one. This follows by differentiating in particle coordinates. Use the
+periodized Euclidean heat-kernel representation of the resolvent, lift the
+$z$ integration to $\mathbb R^2$, and use
+$\int|v(x)-v(x-z)|\dd x\le |z|\int |Dv|_{\rm op}$. For the Euclidean
+heat kernel $p_s$, $\int |z||\nabla p_s(z)|\dd z=2$. Integrating this
+against $e^{-ts}\dd s$ and then $\dd t/2$ bounds the derivative by
+$2\log(1/\eps)\int|Dv|_{\rm op}$. Truncation and smoothing justify the
+calculation for bounded measurable tests. Apply to the straight shear
+of action $\mathrm{TV}(g)$ and take the smaller upper bound.
+
+\paragraph{A signed contribution from each frequency.}
+Use the dyadic integers $4\le k\le(32\max(u,\eps))^{-1}$, whose count is
+comparable to the parenthesis in (1). Let
+$I_k=[1/(8k),3/(16k)]$. All the intervals $I_k,-I_k$ are disjoint.
+Choose a smooth $g$ equal to $u$ on all $I_k$ and zero on all $-I_k$,
+monotonically joining the plateaus near zero and returning to zero
+away from these bands. The joining width can be comparable to
+$1/\max k$, hence $\|g'\|_\infty\le C$ and $\mathrm{TV}(g)=2u$.
+
+On $I_k$ set $f(x,y)=\cos(2\pi kx-\pi/2)$ and on $-I_k$ set
+$f(x,y)=\cos(2\pi kx)$. Elsewhere set $f=0$. The two bands at $k$
+have Fourier coefficients at $+k$ of modulus $1/2$ with phases
+$-\pi/2$ and zero, and conjugate coefficients at $-k$. The original
+cross term has zero real part. After the shear the phase on $I_k$
+is $-\pi/2-2\pi ku$, so the real cross term is negative with magnitude
+$\frac14\sin(2\pi ku)\ge cku$. In (2) every interaction between these
+two bands therefore has positive energy change. Interactions within
+one band or with its zero complement have zero change. Distinct
+horizontal frequencies are orthogonal. Restrict the lower estimate in
+(2) to $y\in-I_k$, $y+z\in I_k$ with no period wrap. There
+$1/(4k)\le z\le3/(8k)$, $A_kz$ is uniformly bounded and $B_kz\ge8$,
+so $P_k(z)\ge ck$. The set integrated in $(y,z)$ has area $|I_k|^2$.
+Its contribution is at least $ck\cdot ku\cdot |I_k|^2\ge c' u$.
+Summing proves (1). The sign here is the actual change of the quadratic
+form. No absolute value was taken inside the lower estimate.
+
+\paragraph{A reachable mixed color with the same increase.}
+Let $p=1/2+f/4$. It has mean $1/2$, lies in $[1/4,3/4]$, and
+its increase of $Q$ is $1/16$ that of $f$ because $L1=0$.
+In each dyadic square of side $h\asymp (u\eps)^4$ take a slab of area
+equal to the integral of $p$ there. This gives a binary target with
+perimeter $O(1/h)$. The \href{preparing-a-set-of-finite-perimeter.pdf}
+{half-band preparation theorem} produces a smooth incompressible motion
+to within area $h$ of it, with action $O(1+\log(1/h))$. Denote the
+prepared color by $E$. For $\eps\le u$ its preparation costs $O(\log(1/\eps))$.
+
+To compare increments, the identity part of $L$ cancels separately for
+each test under every shear. For the remaining convolution,
+$\|K\|_1=\log(1/\eps)$ and $\|\nabla K\|_1\le C/\eps$ since
+$\|\nabla p_s\|_1\le C/\sqrt{s}$ and the resolvent integral above
+gives $\int_1^{\eps^{-2}} Ct^{-1/2}\dd t$. For the ideal binary set the
+discrepancy against $p$ has zero integral in each cell, retaining this
+property in the shear coordinates on its image. Each image cell has
+diameter $O(h)$ throughout. In either cross term of the difference of the
+two convolution energies, convolution of a bounded factor is $C/\eps$-Lipschitz.
+Subtract its value at one point of each cell. The resulting total error is
+$O(h/\eps)$, and the exceptional area adds $O(h\log(1/\eps))$. The implicit
+choice of $h$ can be made with a sufficiently small numerical prefactor,
+so the error is smaller than half the lower bound. Finally the cell images
+meeting a disk boundary lie in an annulus of area $O(\eps h+h^2)$.
+Every whole cell has both fractions at least $1/4$. Accounting also for
+the area-$h$ preparation error proves the asserted $1/5$ disk bounds.
+
+\paragraph{What time subdivision can lose.}
+With $\eps=u^2$, a single stroke of action $2u$ can have positive
+energy increment $\gtrsim u\log(1/u)$. Alternating this stroke and its
+exact reverse $\lfloor1/u\rfloor$ times, with smooth reparametrizations
+at joins, has bounded added action and identical start and end colors.
+Its accumulated positive increments are $\gtrsim\log(1/u)$, even for
+the same fixed binary color transported throughout the experiment.
+Consequently a linear action bound for the sum of positive increments on
+arbitrary subdivisions cannot close AV.1. A uniform bound on the net
+increment over a whole small-action interval is still open for general
+two-dimensional velocities.
+\end{document}
