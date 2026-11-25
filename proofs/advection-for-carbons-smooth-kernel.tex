@@ -1,0 +1,176 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=.94in,vmargin=.78in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Advection for Carbon's smooth kernel}}
+\newcommand{\T}{\mathbb T^2}
+\newcommand{\dd}{\,d}
+\begin{document}
+\begin{center}
+{\Large\bfseries Advection for Carbon's smooth kernel}\\[3pt]
+24 November 2026
+\end{center}
+
+Carbon's Section 37 replaces its earlier singular kernel after the
+failure of the small-radius gain. We verify the new advection
+estimate directly for arbitrary smooth velocities. We also prove
+the localized estimate needed when the evaluation point lies
+in a set of small relative area. Finally we track the costs for
+all threshold levels when the cutoff is allowed to depend on the
+second particle. These statements concern the advection and birth
+terms. The contribution of repeated doublings inside the same
+high-potential region is still open.
+
+\paragraph{A spatial inequality with an area restriction.}
+Let $R$ range over a finite interval of dyadic radii $R\le 1/1024$.
+Use Carbon's kernels
+\[
+ k_R(z)=\phi(4|z|)\frac{R}{(R^2+|z|^2)^{3/2}},\qquad
+ \tilde k_R(z)=\phi(2|z|)\frac{R}{(R^2+|z|^2)^{3/2}},
+\]
+where $\phi$ is smooth, nonincreasing, equal to one up to $1/2$
+and zero at and above one. Distances are on the unit torus.
+Take $0\le f_R$, $\sum_R f_R\le B$, $0\le h_R(x,y)\le B$,
+and write $W=\sum_R\tilde k_R*f_R$. Split $y$ into the core
+$|y-x|\le R$ (indexed by $D=R$) and annuli
+$D/2<|y-x|\le D$, $D=2^mR$, $m\ge1$. Retain any sets of $y$
+in these pieces, allowed to depend on $R,D,x$, of area at most
+$C_0\theta D^2$, $0<\theta\le1$. Write $G_R(x)$ for their
+union. For a smooth vector field $v$ and $g=|Dv|$,
+\begin{align}
+ T_G&=\sum_R\int f_R(x)\int_{G_R(x)} h_R(x,y)
+       |\nabla k_R(x-y)|\,|v(x)-v(y)|\dd y\dd x \notag\\
+    &\le C\sqrt\theta\left(B\int gW+B^2\int g\right).       \tag{1}
+\end{align}
+Constants may depend on $C_0$ and the fixed cutoff. At $\theta=1$
+this proves the global advection upper bound in Section 37.1.
+The gain here comes from an area restriction on every relevant
+annulus. It does not involve the absolute value of the radii.
+
+\paragraph{Proof of (1).}
+Apply the layer-cake formula separately to each scalar component
+of $v$, and coarea at regular levels. At a regular level each
+boundary component is a smooth embedded circle $\Gamma$ of length
+$P$. For $P<1/4$ it bounds a small contractible disk $E$ of area
+at most $CP^2$ and diameter at most $CP$. For the larger curves we will count the occurrence of a
+crossing, allowing the segment to meet the same curve repeatedly.
+
+For a fixed pair in a dyadic piece $D$, consider the disk
+$B_{2D}(x)$, or the entire torus for $2D\ge1/2$. Subtract the
+signed indicators of the contractible components of length
+$P<D$ whenever $D<1/4$. For $D\ge1/4$ subtract those with
+$P<1/4$. Put $d_0=\min(D,1/4)$. For the remaining contribution
+one has the pointwise bound
+\[
+ C\sum_{P\ge d_0}
+ \frac{\mathcal H^1(\Gamma\cap B_{3D}(x))}{D}
+ \ +\ C\sum_{P<d_0}|1_E(x)-1_E(y)| .                       \tag{2}
+\]
+Indeed the original indicator difference is at most one. If a
+small disk separates the endpoints its contribution on the right
+already suffices. If no small disk separates the endpoints and
+the indicator differs, a larger level curve must meet the segment.
+To see this, its signed sum of level crossings is nonzero, and
+every small curve has zero net crossings. This argument requires
+no bound on the number of intersections of the larger curve.
+An arc of length $cD$ on any such curve meeting the segment then
+lies within distance $2D$ of $x$, since $P\ge d_0\ge D/2$
+for nonempty pieces of the kernel. Equivalently, we may use the
+indicator of the existence of a larger curve with
+$\operatorname{dist}(x,\Gamma)\le |x-y|$. Tangencies follow by
+approximation or by using a nearby path.
+
+For a given curve with $P\ge R$ and
+$u=\operatorname{dist}(x,\Gamma)\le1/4$, first suppose
+$u\le P$. Contributions charged to this curve require
+$|x-y|\ge u$ if a segment crosses, or if its disk indicator
+differs. On each annulus $|\nabla k_R|\le CR/D^4$.
+The total $y$ integral, without $h_R$, is bounded by
+$C\theta R/\max(R,u)^2$. A nearest point of the curve and an
+arc of length $c\max(R,u)$ about it give
+\[
+  \int_\Gamma \tilde k_R(x-z)\dd\mathcal H^1(z)
+                  \ge cR/\max(R,u)^2 .
+\]
+Choose the fixed arc fraction sufficiently small that the wider
+cutoff stays above $1/2$ even for $u$ near $1/4$.
+If $u>P$, a relevant curve has $P<1/4$ and $x$ is outside its
+small disk (the inradius of a disk bounded by a curve of length
+$P$ is at most $P/2$). For a segment crossing with $D\le P$
+one would have $u\le D\le P$, which is impossible. In the
+other pieces the curve was subtracted and only $y\in E$ counts.
+Then $|x-y|\asymp u$ and the retained area is bounded by
+$C\min(P^2,\theta u^2)\le C\sqrt\theta P u$. Its integral is
+at most $C\sqrt\theta P R/u^3$, bounded by
+$C\sqrt\theta\int_\Gamma\tilde k_R(x-z)\dd\mathcal H^1(z)$
+using a nearest arc of length $cP$. Curves farther than $1/4$
+cannot separate endpoints on the kernel support. These bounds,
+integrated in $x$ against $B f_R(x)$, give the $gW$ term.
+
+For $P<R$, bound both densities by $B$. If $x\in E$ the charge
+at radius $R$ is at most $CB^2\theta P^2/R$. Summing $R>P$
+costs at most $CB^2\theta P$. If $y\in E$, eligible $x$ at
+annulus $D$ occupy area $CD^2$; at each such $x$ the retained
+area in $E$ is at most $C\min(P^2,\theta D^2)$. Sum first over
+$P<R\le D$ using $\sum R\le2D$. The resulting bound is
+\[
+ CB^2\sum_{D>P}\min(P^2/D,\theta D)\le CB^2\sqrt\theta P
+\]
+by splitting at $P/\sqrt\theta$. Integrating in the level proves
+(1), since the component variations sum to at most $C\int g$.
+
+\paragraph{Summing Carbon's high thresholds.}
+Set $U_{>D}=\sum_{R>D} k_R*f_R$, allowing a common upper cutoff
+on the radii within any threshold test. Let $E_\sigma$ denote
+where the sum over its retained radii exceeds $\sigma$. For a
+point $y$ in this set and an annulus about $x$ of size $D$,
+either its fine sum (radii $\le D$) exceeds $\sigma/2$ or its
+coarse sum does. The first alternative occupies at most
+$CD^2 e^{-c\sigma/B}$ in that annulus. Indeed every partial sum
+has BMO norm $CB$: on a disk of radius $D$, the smaller kernels
+have average $CB$ by $\sum f_R\le B$, splitting sources at $2D$
+and using the tail $CD/|z|^3$ farther away. The larger kernels
+have oscillation $CB$ since $\|\nabla k_R\|_1\le C/R$.
+The local John--Nirenberg inequality for the fine sum now applies.
+In the second alternative the same oscillation estimate gives
+$U_{>R}(x)\ge c\sigma$ if $\sigma\ge C B$; here $U_{>R}$
+can include all coarser radii. For a small loop $P<R$ with one
+endpoint inside, every $z\in\Gamma$ is at distance $CD$ of $y$.
+Thus also $W(z)\ge c\sigma$ throughout that loop. The constants
+are uniform in the annulus index, including distant annuli.
+
+Take thresholds $\sigma_j=2^j S$ and weights
+$L_j=\max(1,\lfloor\delta\sigma_j\rfloor)$, $j\ge0$. One has
+$\sum_{c\sigma_j\le u} L_j\le C(S^{-1}+\delta)u$.
+With arbitrary further pair cutoffs valued in $[0,1]$,
+the total of the advection integrals whose $y$ lies in
+$E_{\sigma_j}$, multiplied by $L_j$, is bounded by
+\begin{align}
+ C_B\sum_j L_j e^{-c\sigma_j/B}\int g(1+W)
+ &+C_B(S^{-1}+\delta)\left[\int gW\right.\notag\\
+ &\left.\qquad +\sum_R\int U_{>R}(x) f_R(x)
+                          (\tilde k_R*g)(x)\dd x\right].      \tag{3}
+\end{align}
+Constants in the exponential may decrease. For the fine
+alternative apply (1). For the coarse alternative and $P\ge R$,
+sum the allowable weights at $x$ before applying the large-curve
+bound at $\theta=1$. For $P<R$, use the small-curve bound at
+$\theta=1$. For a fixed curve restrict the sum to levels with
+$c\sigma_j\le\inf_\Gamma W$, which bounds its weighted charge by
+$C_B(S^{-1}+\delta)\int_\Gamma W\dd\mathcal H^1$. Coarea gives
+(3). The last sum is controlled by the part of the proposed
+depletion term in which the finer source is damped.
+
+A birth at $x$ with coarse kernel $k_R(x-y)$ in place of
+$|\nabla k_R|\,|v(x)-v(y)|$ obeys the corresponding estimate
+per unit birth mass. In the fine alternative the annular
+contributions are $C B e^{-c\sigma_j/B} R/D$, summable over $D$.
+In the coarse alternative the summed weights are at most
+$C(S^{-1}+\delta) U_{>R}(x)$ and the kernel has bounded integral.
+Thus the remaining weighted birth charge involves the value of
+the coarser potential at the actual birth. These calculations
+justify the spatial estimates behind the proposed repair.
+They give no bound on the number of successive doublings while
+the same fine pair stays in a region of large coarser potential.
+\end{document}
