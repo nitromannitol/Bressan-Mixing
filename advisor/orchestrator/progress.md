@@ -71,3 +71,7 @@ The revised six-page manuscript has a related-work subsection and four primary s
 ## 25 November 2026 at 20:00 UTC
 
 Lean checks the [complete schedule endpoint identity](../../lean/Bressan/ScheduleEndpoint.lean), the [measure-preserving balancing shift](../../lean/Bressan/RepairCyclic.lean), the composition error estimate, and the [passage from the finite-scale construction to the asymptotic counterexample](../../lean/Bressan/Conclusion.lean). The finite-scale smooth-flow existence statement remains open in Lean. Astra’s [independent attempts](https://github.com/nitromannitol/Bressan-Mixing/blob/research/astra-simplification/advisor/astra-simplification/attempts.md) are on their own research branch.
+
+## 25 November 2026 at 20:15 UTC
+
+The local Astra Max session found an exact refinement into parallel bands after five rounds of simplification. The [four-page proof](../../proofs/sweeping-parallel-bands.pdf) removes the pair estimate and dyadic repair. A fresh external Sol xhigh reviewer confirmed the theorem and identified a domain correction for the sublevel-area formula. The corrected paper, [referee report](parallel-bands-review.md), and finite checks are available. Work on the shared smooth rotation primitive and the complete Lean proofs continues.

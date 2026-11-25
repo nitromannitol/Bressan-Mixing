@@ -14,6 +14,10 @@ $$
 
 The construction temporarily exchanges two strips so the same vertical shears can separate pairs of particles at several scales. Running the motion backwards mixes the prescribed half-band in most small squares. A final rearrangement redistributes the colors in the exceptional squares at a cost that still grows more slowly than the conjectured lower bound.
 
+## A shorter construction
+
+A four-page proof chooses the direction of each square rotation so the half-band becomes evenly spaced parallel bands. This removes the exceptional-square correction. For every sufficiently small radius $\varepsilon$, the cost is $O(L/\log L)$, where $L=\log(1/\varepsilon)$, and the color fractions tend uniformly to one half over all disks of that radius. [Parallel-band proof (PDF)](proofs/sweeping-parallel-bands.pdf) · [LaTeX source](proofs/sweeping-parallel-bands.tex) · [Independent mathematical review](advisor/orchestrator/parallel-bands-review.md)
+
 ## History
 
 In 2003, Alberto Bressan studied the cost of sorting a row of black and white books. Exchanging two adjacent blocks costs their combined length. He proved a logarithmic lower bound for sorting books mixed at scale $\varepsilon$ and asked whether the same bound holds for stirring a fluid on the torus. In 2008, Gianluca Crippa and Camillo De Lellis proved the bound when the spatial gradient of the velocity is measured in $L^p$ for $p>1$. In 2022, William Cooperman proved the $L^1$ bound for flows that are shears at each time. In 2025, Elia Brué, Maria Colombo, and Carl Johan Peter Johansson established an asymptotic version for time-periodic incompressible flows. Bressan’s original question concerns the $L^1$ cost over a finite time interval for a general nearly incompressible flow. [Bressan (2003)](https://arxiv.org/abs/math/0302228) · [Crippa–De Lellis (2008), Theorem 6.2](https://www.math.ias.edu/delellis/sites/math.ias.edu.delellis/files/Estimates_ODEs.pdf) · [Cooperman (2022), Theorem 1](https://arxiv.org/abs/2206.14239) · [Brué–Colombo–Johansson (2025)](https://arxiv.org/abs/2510.02921)
