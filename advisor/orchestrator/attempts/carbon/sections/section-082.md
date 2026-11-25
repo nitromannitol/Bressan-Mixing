@@ -21,3 +21,7 @@
 
 ### 82.2 Remark 82.2 (Mirror-Pair Audit of Nested Neighborhoods in `Theorem 81.2(1)` Bullet 3)
 In the third bullet of `Theorem 81.2(1)`, the lower bound $\mathcal{H}^1(\partial X_t(E_0) \cap \mathcal{N}_{2^{p_0 + 2} R_k}(\partial U_\nu)) \gtrsim_{\kappa, \lambda, B_0} \mathcal{H}^1(\partial U_\nu)$ across heavy collars $k \in \mathcal{K}_{\mathrm{heavy}}$ holds as written, **but the neighborhoods $\mathcal{N}_{2^{p_0 + 2} R_k}(\partial U_\nu)$ are nested around $\partial U_\nu$ (`not disjoint collars C_k(\partial U_\nu)`)**, so one must **not** sum those lengths across $k$ to claim $\mathcal{H}^1(\partial X_t(E_0)) \gtrsim (\#\mathcal{K}_{\mathrm{heavy}})\mathcal{H}^1(\partial U_\nu)$ at a frozen time $t$: indeed, placing $\partial X_t(E_0) = \partial U_\nu = \{x_1 = 0\}$ (`length 1`) and pairing each collar $C_k^+ \subset \{x_1 > 0\} \cap X_t(A_0)$ with its mirror image $-C_k^+ \subset \{x_1 < 0\} \setminus X_t(E_0)$ (`subsequently folded within \varepsilon at t = 1`) populates $\Theta_k \asymp 1$ across all $k$ at frozen time $t$ while $\mathcal{H}^1(\partial X_t(E_0)) = 2 = O(1)$ (`though over time s \ge 1 - t along \{x_1 = 0\}, e^{-b_q^{\mathrm{cf}}}-depletion still caps \overline{\Theta}_{\mathrm{hb}} = O(1)`).
+
+
+---
+
