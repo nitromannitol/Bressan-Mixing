@@ -134,6 +134,83 @@ copies by (3). The estimate still permits a long velocity level
 curve to have very many material crossings. Controlling the
 weighted sum over those crossings remains open.
 
+\paragraph{Normal stretching at an actual material intersection.}
+For the joint estimate (3) the material test can also be imposed
+at a point hit by the actual transported segment, and the velocity
+levels can be required to contribute positive net radial growth.
+Here are the details for arbitrary smooth flows in the translated
+coupling. Orient $\Gamma$ as part of the boundary of a scalar
+superlevel set, and write
+\[
+ m_t(z)=|\det DF_t^{-1}(z)|\,
+       |n_\Gamma(z)\cdot DF_t(F_t^{-1}z)e_1|\qquad (z\in\Gamma).
+\]
+For every measurable piece $L\subset\Gamma$ the original
+horizontal segments meeting $F_t^{-1}L$ have starting area
+at most $s\int_L m_t(z)\dd\mathcal H^1(z)$. This is the same
+area formula as above restricted to $L$: the material normal
+length element equals $|\det DF_t^{-1}|DF_t^{\mathsf T}n_\Gamma$
+in physical arclength coordinates. Tangential intersections
+make no contribution to this area bound.
+
+At a separating level one can choose a curve whose signed
+intersection agrees in sign with the net indicator change.
+The material segment then has a crossing of this curve of that
+same sign. After screening the small physical curves as in the
+preceding proof, require that such a curve with nonzero correctly
+signed intersection obey the aggregate material test (2) and
+have at least one same-sign material crossing point $z$ with
+\[
+               m_t(z)>r/(s\sigma^2).                            \tag{4}
+\]
+This means that the actual material interval contains a point
+with past integrated velocity gradient at least
+$\log(r/s)-2\log\sigma-\log B$: Gronwall bounds its
+$|DF_t e_1|$ by the exponential of that integral, while
+$|\det DF_t^{-1}|\le B$. The crossing can be taken at a regular
+point of the scalar velocity level lying on the specified
+closed physical curve. This distinguishes a normal component of
+the directional derivative from large total projected length
+elsewhere on that curve.
+
+To estimate excluded levels at which a sign-compatible curve
+fails the aggregate test, charge them by the earlier geometric
+series for $T$. For the other newly excluded levels charge a
+sign-compatible curve whose same-sign material intersections
+fail (4). The restricted area formula bounds the charge by a
+constant times
+\[
+ \sum_{\sigma}\sum_{r}
+ \frac{\sigma s}{r}
+    \int_\Gamma m_t(z)
+    \mathbf1_{\{s\sigma^2m_t(z)\le r\}}\dd\mathcal H^1(z)
+       \le C\sum_\sigma P/\sigma \le C P/S
+\]
+per curve, time and level. This uses nonnegative terms, so radius-
+and pair-dependent selections may be dropped. Coarea costs
+$C A/S$ in total. One may apply the same exclusion to either
+orientation of the translation.
+
+For precision about the sign of the velocity contribution,
+write $h_t$ for the short lifted difference of the two trajectories
+on the window. It never vanishes there. Express
+$\frac{d}{dt}|h_t|=(h_t/|h_t|)\cdot\Delta v_t$ by integrating
+the two signed differences of superlevel indicators against
+the corresponding coordinates of $h_t/|h_t|$. Its full integral
+is $r/2$. Each excluded scalar level costs at most one in absolute
+value in this expression. If the positive net radial contribution
+from the levels passing all the tests is less than $r/8$, at
+least $3r/8$ in absolute integrated levels has been removed.
+Bill these levels to the small-physical-curve, small-total-
+projection or small-intersection-derivative estimates above.
+The first is bounded by the quadratic-damping estimate (9) in
+the companion note, with its small coefficient chosen as there;
+the other two cost $C A/S$. This proves (3) with the remaining
+births required to have at least $r/8$ of \emph{net} radial
+growth on levels satisfying both (2) and (4). Neither the two
+intersection points in physical space nor the material labels
+for distinct windows need coincide.
+
 \paragraph{Testing the length bound without its time windows.}
 There is no uniform unit-order bound for the right side of (1)
 at bounded action. In fact both $P$ and $T/P$ can grow exponentially
