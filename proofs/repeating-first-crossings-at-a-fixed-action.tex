@@ -1,0 +1,152 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=.95in,vmargin=.82in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{1.4em}
+\newcommand{\T}{\mathbb T^2}
+\newcommand{\dd}{\,d}
+\begin{document}
+\begin{center}
+{\Large\bfseries Repeating first crossings at a fixed action}\\[4pt]
+25 November 2026
+\end{center}
+Carbon's Section 41 needs to treat flows of vanishing action. We show
+on the original torus that a large ratio of first-crossing count to
+action survives at a fixed positive action. The combined flow returns
+to the identity, obeys exactly the original two-sided Jacobian bounds,
+and preserves the global first-hit windows used to measure the count.
+There is no change of spatial scale or resolution.
+
+\paragraph{Replication lemma.}
+Let a smooth flow $X$ from the identity have gradient action $a>0$
+and Jacobians in $[B^{-1},B]$. A symmetric measure $\mu$ on pairs
+has both marginals bounded by area. For each pair consider successful
+radii $r$ with initial regularized separation $d_0+e\le r/2$
+and $\max_t(d_t+e)\ge r$, where $e\ge0$ is fixed. Use a finite
+dyadic grid. Let $H$ be the integrated count, or the integral of
+nonnegative scores on these successful windows that are unchanged
+under space translation and increasing time reparametrization.
+For the latter claim each score must depend only on the local velocity
+and the two trajectories between the \emph{last} lower hit and the first
+full hit, with its rate integral restarted at the lower hit. This
+includes Carbon's damped smooth-kernel charge on a successful
+window, also with randomized lower level $\alpha r$, $1/2<\alpha<1$.
+It excludes scores whose eligibility depends on the history of other
+pairs. For a score defined only on a restricted set of such windows,
+the same lower bound holds for the unrestricted score in the new flow.
+
+For each integer $M\ge1$ there is another smooth flow of action
+$2Ma$, ending at the identity, and an admissible symmetric coupling
+such that its integrated count or score on the same grid is at least
+\[
+                         (1-C_B Ma)M H.                           \tag{1}
+\]
+Its pair mass can be bounded by $C_B Ma$. In particular take a fixed
+$a_*>0$ sufficiently small depending only on $B$. If $a\le a_*/4$,
+$M=\lfloor a_*/(2a)\rfloor$ gives action in $[a_*/2,a_*]$
+and preserves at least a fixed fraction of $H/a$ as score per action.
+For $a\in(a_*/4,a_*]$ the original flow already has comparable action.
+If an identity endpoint is also required in this latter case, a single
+forward and backward copy gives action $2a$ (thus a fixed-factor
+enlargement of the testing range is sufficient).
+
+\paragraph{Proof.}
+Discard pairs with no success. On each remaining pair the unregularized
+distance at some time is at least twice its initial value.
+The \href{almost-isometries-and-pair-doublings.pdf}{fixed-distortion
+estimate} supplies a good set with exceptional area $\le C_B a$
+on which distances expand by at most $5/4$ throughout the flow.
+Diagonal pairs never succeed at a positive eligible radius.
+At least one endpoint of each remaining pair is exceptional, so the
+remaining measure $\nu$ has mass $m\le C_B a$. Its common marginal
+density $f$ satisfies $0\le f\le1$.
+
+Choose $M$ independent uniform translations $z_i$ of the torus.
+In block $i$ apply the flow $X_t(\cdot-z_i)+z_i$ and then traverse
+the same flow backwards. A time change flat at the joins makes this
+a smooth flow. All blocks start and end at identity, so at every
+intermediate time the Jacobian is that of exactly one translated
+copy at its corresponding time. Tag block $i$ with the translated
+pair measure $\nu_i$ and density $f_i(x)=f(x-z_i)$.
+
+For a tagged pair $(x,y)$ delete its tag if either input point
+is exceptional for \emph{any} earlier translated block. Otherwise its
+distance throughout all earlier blocks is at most $5d_0/4$,
+including their reversed halves. Thus every eligible radius is
+unreached before the tag's own block, since $5d_0/4+e<r$.
+The block starts at the original regularized distance. The last
+hit of $\alpha r$ before the first full hit occurs on the forward
+part of that block, and the trajectories and velocity there are
+exact translates with a changed clock. At equality with the initial
+lower level the initial block boundary itself is available as a hit.
+Every selected window is therefore a genuine global first-hit
+window with its original score.
+
+Thin each retained tag by the additional factor
+\[
+       w_i(x,y)=\left[1+\sum_{j\ne i}(f_j(x)+f_j(y))\right]^{-1}.
+\]
+The sum of the resulting measures is symmetric and admissible.
+Indeed $w_i\le1/\sum_j f_j(x)$ wherever that sum is positive,
+and likewise for $y$. The first marginal density is bounded by
+$\sum_i f_i(x)/\sum_j f_j(x)=1$; deletion can only decrease it.
+The mass bound follows even before thinning. Additivity in the
+pair measure permits all the retained tagged scores to be counted.
+
+Condition on $z_i$ and one of its pair labels.
+The probability of deletion is at most $2(M-1)C_B a$, by independent
+translations of the earlier exceptional sets.
+The expected loss $1-w_i$ is at most $2(M-1)m$ by the uniform
+means of the other densities. These bounds apply to each fixed
+tagged pair irrespective of how large its score is. Integration
+and expectation yield (1) for some deterministic choice of translations.
+All full Jacobian bounds hold for every choice.
+
+\paragraph{Why the torus test reaches the original conjecture.}
+For the reverse of an original mixer, terminal labels $x$ uniform
+on the torus and partners uniform in $B_\varepsilon(x)$ have a
+submeasure of mass at least $\lambda\kappa/4$ that reaches separation
+$1/8$: take $x$ from the transported middle quarter-band and its
+partner from the opposite color. Symmetrize this submeasure.
+Its marginals stay bounded by a constant depending only on $\lambda$.
+Divide by that constant whenever area-bounded marginals are required.
+Each such pair generates order $\log(1/\varepsilon)$ total log growth.
+
+Partition reverse time into $n=\max(1,\lceil A/a_*\rceil)$ equal-action
+bins, where $A$ is the original action. For each pair the sum of the
+positive endpoint log ratios in those bins dominates the total log
+ratio. In one bin the positive log ratio is at most a numerical
+constant times one plus the number of its successful dyadic radii
+up to $1/16$. This follows by counting between twice the starting
+gap and the smaller of the ending gap and $1/16$; the torus diameter
+bounds the cost of the upper cutoff. One may use $e=\varepsilon$
+in every gap, incurring only fixed endpoint constants. The lower
+end of the grid can be taken below $e$. Summation charges the
+additive ones at most $C n$. Thus a sublogarithmic sequence forces
+unbounded total count in fixed-budget torus tests: if $A\ge a_*/4$
+some bin of action between $a_*/4$ and $a_*$ has unbounded count
+along the relevant subsequence. If $A<a_*/4$, (1) gives a fixed-budget
+test with unbounded count. Two-time compression in a bin uses a
+constant depending only on $\lambda$, including reversed time.
+A final reversal can be appended to any unreplicated test to obtain
+a loop. Append, if needed, one smooth horizontal shear and its reverse
+of the missing action to reach exactly $2a_*$, with determinant one
+in this final block. All earlier first passages are preserved.
+A uniform finite bound on count for these fixed-budget loops would therefore prove the original logarithmic inequality.
+
+\paragraph{Consequence for the coarse-radius estimate.}
+At testing budget $a'\in[a_*/4,2a_*]$, the
+\href{the-coarse-radius-cutoff-for-weighted-displacements.pdf}
+{corrected weighted displacement sum} above $16a'$ is at most
+$C a'(1+|\log a_*|)$ when the new weight has mass $O(a')$
+and the stated exponential tail. This is $O_{a_*}(a')$,
+uniformly in the original small action and in resolution.
+Equation (1) allows such a test on the full torus even for genuinely
+small-action data, preserving their successful windows. It does
+not assert proximity to the old normalized supremum with the
+same sharp constant, and does not transport additional hypotheses
+of a confined-disk extremizer. A uniform bound on the count of
+the remaining fine-scale crossings is open. The identity endpoint
+is used only for the auxiliary first-passage test.
+\end{document}
