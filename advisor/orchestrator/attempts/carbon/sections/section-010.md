@@ -1,0 +1,20 @@
+## 10. Dated Checkpoint #2 (2026-11-24): Synthesis of Completed Arguments and Exact Unresolved Steps
+
+### 10.1 Inventory of Unconditionally Proved Results
+1. **Unconditional Orlicz–Zygmund & Spatial-Entropy Mixing Theorems (Theorem 8.2):** $\int_0^1 \|Db(t)\|_{L(\log L)^\alpha} dt \ge c_0 \lambda^3 \kappa (\log(1/\varepsilon))^\alpha$ for all $\alpha \in [0, 1]$, and $\int_0^1 \|Db(t)\|_{L^1}(1 + \mathrm{Ent}_1(|Db(t)|)) dt \ge c_0' \lambda^3 \kappa \log(\frac{1}{16\varepsilon})$, proving Bressan’s conjecture unconditionally whenever spatial concentration entropy $\mathrm{Ent}_1(|Db(t)|)$ is bounded (including all Depauw cellular and smooth alternating shear cascades), and recovering the sharp linear $(p - 1)$ prefactor in $W^{1, p}$ as $p \to 1^+$.
+2. **Unconditional Mixing Bounds for Non-Commuting Shear Protocols & Pinched Autonomous Flows (Theorems 5.1, 8.4(2), 9.2):** Full $c \log(1/\varepsilon)$ $L^1_t W^{1,1}_x$ lower bound for up to $O(\log(1/\varepsilon))$ alternating $BV$ shears ($\frac{\log(1/\varepsilon)}{\log\log(1/\varepsilon)}$ for $(\log(1/\varepsilon))^p$ shears), and $c \varepsilon^{-1}$ lower bound for non-vanishing autonomous divergence-free flows.
+3. **Complete Atlas of Sharp Counterexamples Eliminating Naive Routes:**
+   - Jacobian determinant bounds $\lambda \le \det DX_t \le \lambda^{-1}$ are indispensable (Proposition 4.1: $O(1)$-cost $\varepsilon$-mixing without $\det DX_t$ bounds).
+   - Static time-1 Jacobian integrals fail (Theorem 5.2: $\inf \int_{\mathbb{T}^2} \log |DX_1|_{\mathrm{op}} \, dx = 0$ among smooth area-preserving $\varepsilon$-mixing diffeomorphisms).
+   - Perimeter $\mathcal{H}^1(\partial E_1)$ (Proposition 2.1(2)), foliation leaf-logarithm $\int_0^1 \log \mathcal{H}^1(\Gamma_1(s)) \, ds$ (Theorem 9.1(2a)), Radon–Crofton line-crossing logarithm (Theorem 9.1(2b)), and single-scale oscillation logarithm $\log(V_{4\varepsilon}(1)/V_{4\varepsilon}(0))$ (Proposition 6.1 & Theorem 9.3, up to area $\frac{1}{\log(1/\varepsilon)}$) **all** blow up by $\asymp \log(1/\varepsilon)$ at $O(1)$ $L^1_t W^{1,1}_x$ cost.
+   - Instantaneous time derivatives of both $\mathcal{Q}_\varepsilon$ (Proposition 4.3(1)) and $\mathcal{I}_\varepsilon$ (Proposition 8.3) suffer a sharp $\log(1/\varepsilon)$ (or $(\log(1/\varepsilon))^{1-\alpha}$) blowup at single time slices.
+   - Unweighted $\mathcal{Q}_\varepsilon$ and full-density $\mathcal{Q}_\varepsilon^{\mathrm{Lag}}$ fail unit-budget telescoping when $\lambda < 1$ (Proposition 7.1), cured completely by the half-density functional $\mathcal{Q}_\varepsilon^{(1/2)}(\rho_t, \mathbf{1}_{E_t})$ (Proposition 7.2).
+
+### 10.2 Exact Convergent Unresolved Steps for Full $L^1_t W^{1,1}_x$ Conjecture
+Two dual unit-budget hypotheses—each surviving **every** counterexample in our atlas and supported by all numerical tests up to $N = 1024$ and $M = 1024$ non-commuting steps—independently imply Bressan’s full conjecture:
+- **Unresolved Step I (Eulerian Half-Density Multiscale Unit-Budget Bound — Proposition 7.2(3)):** Prove that if $\Phi_s$ ($s \in [0, 1]$) satisfies $\det D\Phi_s \in [\lambda^2, \lambda^{-2}]$, $\rho, \Phi_{1\#}\rho \in [\lambda, \lambda^{-1}]$, and $\int_0^1 \|D_x v(s)\|_{L^1(\mathbb{T}^2)} \, ds \le 1$, then $\mathcal{Q}_\varepsilon^{(1/2)}(\Phi_{1\#}\rho, \mathbf{1}_{\Phi_1(E)}) - \mathcal{Q}_\varepsilon^{(1/2)}(\rho, \mathbf{1}_E) \le C_{**}(\lambda)$ (even for $\lambda = 1$, i.e., $\mathcal{Q}_\varepsilon(\mathbf{1}_{\Phi_1(E)}) - \mathcal{Q}_\varepsilon(\mathbf{1}_E) \le C_*$).
+- **Unresolved Step II (Lagrangian Lusin–Logarithmic Unit-Budget Bound — Theorem 8.4(1)):** Prove that if $\Phi_s$ ($s \in [0, 1]$) satisfies $\lambda_0 \le \det D\Phi_s \le \lambda_0^{-1}$ and $\int_0^1 \|D_x v(s)\|_{L^1(\mathbb{T}^2)} \, ds \le 1$, there exists $G_\varepsilon \in L^1(\mathbb{T}^2)$ with $\|G_\varepsilon\|_{L^1(\mathbb{T}^2)} \le C_*(\lambda_0)$ such that $|\Phi_1(\xi) - \Phi_1(\eta)|_{\mathbb{T}^2} + \varepsilon \le (|\xi - \eta|_{\mathbb{T}^2} + \varepsilon) e^{G_\varepsilon(\xi) + G_\varepsilon(\eta)}$ for all $\xi, \eta \in \mathbb{T}^2$.
+
+
+---
+

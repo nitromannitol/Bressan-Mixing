@@ -1,0 +1,59 @@
+"""Mirror the two independent workers' written submissions into the research branch."""
+import argparse
+from pathlib import Path
+import re
+
+
+def save(path, data):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    if not path.exists() or path.read_bytes() != data:
+        path.write_bytes(data)
+
+
+def journal(source, target):
+    data = source.read_bytes()
+    headings = list(re.finditer(rb"^#{2,3} (\d+)\. ([^\r\n]+)", data, re.M))
+    if not headings:
+        raise ValueError(f"No numbered sections in {source}")
+    sections = []
+    catalog = ["# Research journal", "", "Sections appear in submission order. Later entries include corrections to earlier claims. Each link opens the worker’s full text.", ""]
+    for i, heading in enumerate(headings):
+        start = heading.start() if i else 0
+        end = headings[i + 1].start() if i + 1 < len(headings) else len(data)
+        section = data[start:end]
+        filename = f"section-{int(heading[1]):03d}.md"
+        title = heading[2].decode().strip().replace("[", r"\[").replace("]", r"\]")
+        catalog.append(f"- [Section {int(heading[1])}](sections/{filename}) — {title}")
+        path = target / "sections" / filename
+        save(path, section)
+        sections.append(path)
+    if len(set(sections)) != len(sections) or b"".join(s.read_bytes() for s in sections) != data:
+        raise ValueError(f"Section archive differs from {source}")
+    save(target / "journal.md", ("\n".join(catalog) + "\n").encode())
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--repo", type=Path, required=True)
+    parser.add_argument("--workers", type=Path, required=True)
+    parser.add_argument("--experiments", type=Path, action="append", nargs=2, metavar=("GROUP", "DIR"), default=[])
+    args = parser.parse_args()
+    root = args.repo / "advisor/orchestrator/attempts"
+    for agent in ("neon", "carbon"):
+        workspace = args.workers / f"bressan-independent-{agent}"
+        target = root / agent
+        journal(workspace / "research.md", target)
+        for name in ("PROBLEM.md", "assessment-current.md", "assessment-latest.md", "candidate-proof.md"):
+            source = workspace / name
+            if source.is_file() and not source.is_symlink():
+                save(target / name, source.read_bytes())
+    for group, folder in args.experiments:
+        if group.as_posix() not in ("neon", "carbon", "carbon-geometric", "carbon-multiscale"):
+            raise ValueError(f"Unknown experiment group {group}")
+        for script in sorted(folder.glob("*.py")):
+            if script.is_file() and not script.is_symlink():
+                save(root / "experiments" / group / script.name, script.read_bytes())
+
+
+if __name__ == "__main__":
+    main()

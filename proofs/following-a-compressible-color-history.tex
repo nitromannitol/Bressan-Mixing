@@ -1,0 +1,217 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.92in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{1.4em}
+\newcommand{\T}{\mathbb T^2}
+\newcommand{\dd}{\,d}
+\title{The cost of following the colors with an incompressible flow}
+\author{Bressan mixing project, audit of Carbon's Section 79.2}
+\date{25 November 2026}
+\begin{document}\maketitle
+Fix $0<\lambda<1$, $0<\kappa<1/2$. There are
+$\varepsilon\downarrow0$ and smooth torus flows from the original
+half-band, with all-time Jacobians in $[\lambda,\lambda^{-1}]$,
+whose blue area is exactly $1/2$ at every time. Their full gradient
+action is $O_{\kappa,\lambda}(\log(1/\varepsilon))$ and their final
+coloring satisfies the original test on every $\varepsilon$-disk.
+After an incompressible preparation they execute a single
+bounded-compression motion of action $O(1)$, during which every
+$\varepsilon$-disk continues to have both required color fractions.
+Any smooth incompressible velocity whose transported blue sets follow
+these blue sets throughout that last motion, even up to symmetric
+difference of area $\varepsilon^2$, must spend at least
+$c_{\kappa,\lambda}/\varepsilon$ action on that motion alone.
+
+Exact smooth incompressible realizations of the prescribed color
+path do exist. Thus this is an action obstruction even if only the
+two colors are to be followed, all density variations within a
+color are free to change, and arbitrary time-dependent translations
+cost nothing. Carbon discussed a derivative loss in one candidate
+density correction. The estimate here applies to every incompressible
+competitor meeting the specified color-tracking condition.
+
+\paragraph{Preparing actual stripes from the prescribed half-band.}
+Use $H(x,y)=(x+y,y)$ and $V(x,y)=(x,y+x)$ modulo one, and
+$C=VH=\bigl(\begin{smallmatrix}1&1\\1&2\end{smallmatrix}\bigr)$.
+A smooth time-one periodic shear can agree with each of these maps
+except on a strip of arbitrarily small area $w$: replace the lifted
+displacement $\{y\}$ or $\{x\}$ by a periodic smoothing of the
+sawtooth equal to it away from that strip. The variation is at most
+two. Use disjoint smooth time pulses of unit integral. After $p$
+rounds, all but area $2pw$ of the initial labels agree modulo one
+with the ideal word at every completed stroke, by taking preimages
+of the seam strips under the area-preserving ideal prefixes.
+The true transported set $E$ therefore satisfies
+\[
+   |E\triangle E^0|\le\eta,\qquad
+   E^0=\{(x,y):\{k_1x+k_2 y\}\in(0,1/2)\},\qquad
+   (k_1,k_2)=e_2^T C^{-p},
+\]
+with arbitrary prescribed $\eta>0$ at fixed $p$. For example the
+discrepancy in image area is at most $4pw$, which suffices. The
+preparation action is at most $4p$. Here $n=|k_2|$ grows comparably
+to $((3+\sqrt5)/2)^p$ and $|k_1|/n$ is bounded, by diagonalizing
+$C^{-1}$. Both the true set and the ideal set have area $1/2$.
+This is the smooth torus-word construction used in
+\href{winding-in-the-signed-contour-test.pdf}{Winding in the signed
+contour test}. Only the actual smooth flow is used below.
+
+\paragraph{One small vertical adjustment.}
+Write $\varphi=2\pi(k_1x+k_2y)$. Take
+\[
+ c=\frac{\int_E\cos(2\pi x)\sin\varphi\dd x\dd y}
+          {\int_E\sin\varphi\dd x\dd y},\qquad
+ f(x)=\cos(2\pi x)-c .
+\]
+On $E^0$ the denominator is $1/\pi$ and the numerator is zero by
+vertical periodicity. Thus $|c|\le C\eta$ for small $\eta$.
+Increase $a$ smoothly from zero to a fixed $a_0>0$ and apply
+\[
+ T_a(x,y)=\left(x,\ y-\frac{a}{2\pi k_2} f(x)\cos\varphi\right).
+\]
+Its Jacobian is $1+a f(x)\sin\varphi$. Choose $a_0$ small depending
+only on $\kappa,\lambda$, so these maps are smooth diffeomorphisms
+and satisfy the required two-sided bounds. The choice of $c$ gives
+$|T_a(E)|=1/2$ for every $a$. The preparation is incompressible,
+so the same Jacobian bounds apply to the composed flow.
+The Eulerian velocity satisfies
+$b_t(T_a z)=(0,-a'f(x)\cos\varphi/(2\pi k_2))$. The derivative of
+this expression in $z$ has norm $O(|a'|)$, because $|k_1|/n=O(1)$.
+The matrices $DT_a$ and their inverses are uniformly bounded.
+Time integration gives $O(a_0)$ action, and each label moves at most
+$C a_0/n$ during this stage.
+
+\paragraph{Checking the disk test and the coarse color change.}
+Let $q_a^0=\mathbf1_{T_a(E^0)}$. At each fixed $x$ this indicator
+has vertical period $1/n$, with vertical mean
+\[
+                    m_a(x)=\tfrac12+\frac a\pi f(x).
+\]
+Indeed the phase in period-one units maps by
+$s\mapsto s-a f(x)\cos(2\pi s)/(2\pi)$; the length between the
+two image endpoints of the blue interval is $1/2+a f(x)/\pi$.
+The symmetric difference between $T_a(E)$ and $T_a(E^0)$ has area
+at most $C\eta$. Integrating $q_a^0-m_a(x)$ along any vertical chord
+costs at most $2/n$ in absolute value. Every disk of radius
+$\varepsilon$ therefore has true blue fraction between
+\[
+      \min m_a - C/(n\varepsilon)-C\eta/\varepsilon^2
+        \quad\hbox{and}\quad
+      \max m_a + C/(n\varepsilon)+C\eta/\varepsilon^2 .
+\]
+First choose $a_0$ with $2a_0/\pi<(1/2-\kappa)/3$, then take
+$\varepsilon=D_\kappa/n$ for a sufficiently large constant, and
+$\eta=n^{-4}$. The original disk inequalities hold throughout the
+last stage for all sufficiently large $p$. Its true color
+$q_a=\mathbf1_{T_a(E)}$ has first horizontal Fourier coefficient
+within $C\eta$ of $a/(2\pi)$, by integrating the ideal vertical
+mean against $e^{-2\pi i x}$.
+
+\paragraph{A lower bound for every incompressible competitor.}
+Let $\tilde q_t$ be the indicator of any color transported by a
+smooth divergence-free velocity $u_t$ on this stage. Suppose
+$\|\tilde q_t-q_{a(t)}\|_1\le e$ at all times. Set
+$F(t)=\int e^{-2\pi i x}\tilde q_t(x,y)\dd x\dd y$ and
+$U(t)=\int u_{t,1}$. Incompressibility and periodicity give
+$\int_0^1 u_{t,1}(x,y)\dd y=U(t)$ at every $x$. Testing the transport
+equation with $e^{-2\pi i x}$ gives
+\[
+ F'(t)+2\pi i U(t) F(t)
+   =-2\pi i\int e^{-2\pi i x}
+        (\tilde q_t-m_{a(t)}(x))(u_{t,1}-U(t))\dd x\dd y .          \tag{1}
+\]
+The periodic vertical primitive of $q_a^0-m_a$ has absolute value
+at most $2/n$. Its contribution on the right of (1) is bounded by
+$C n^{-1}\|\partial_y u_{t,1}\|_1$ by integration by parts in $y$.
+The remaining difference of indicators is supported on area at most
+$e+C\eta$. Cauchy--Schwarz and the two-dimensional Sobolev--Poincar\'e
+inequality $\|u_{t,1}-U(t)\|_2\le C\|Du_t\|_1$ bound its
+contribution by $C\sqrt{e+C\eta}\|Du_t\|_1$. Multiplication by
+$\exp(2\pi i\int^t U)$ removes the free drift, so
+\[
+  \big||F(t_1)|-|F(t_0)|\big|
+  \le C(n^{-1}+\sqrt{e+C\eta})\int_{t_0}^{t_1}\|Du_t\|_1\dd t .
+\]
+The left side is at least $a_0/(2\pi)-2(e+C\eta)$. With
+$e\le\varepsilon^2$ this proves the stated inverse-scale lower bound.
+This argument also accommodates any monotone time change traversing
+the same color path.
+
+\paragraph{Existence of exact incompressible competitors.}
+The true color at each time has two disjoint smooth essential
+boundary circles, each homologous to the horizontal circle. Orient
+both in this homology class and take left unit normals. The integrals
+of the prescribed normal velocity on the two circles are equal by
+constancy of blue area. Subtract a constant vertical velocity of this
+common size; its normal integral is exactly that size on each circle.
+The remaining normal velocity on each curve now has a smooth periodic
+primitive in oriented arclength. Prescribe these two primitives as
+the traces of a streamfunction. Extend them smoothly in disjoint
+tubular neighborhoods, using normal projection and cutoffs, and
+add the constant vertical drift to the rotated gradient. The data
+vary smoothly on a compact time interval, so at fixed $p$ this
+can be done smoothly in time, taking the additive constants at
+smoothly transported base points. The resulting velocity has
+the prescribed normal speed on both boundaries. Its flow transports
+the exact color sets, by tangential reparametrization and uniqueness
+of the smooth flow. Concatenating with the original incompressible
+preparation gives a competitor from the same half-band.
+
+\paragraph{Matching the last endpoint with arbitrary intermediate colors.}
+Even if only the two endpoints of the last stage are prescribed, its
+least incompressible action tends to infinity along this sequence.
+The same conclusion holds for endpoint errors $o(1)$ in area. No rate
+is asserted for this weaker requirement. Indeed the colors at the
+beginning converge weak-star to $1/2$ and those at the end to
+$1/2+(a_0/\pi)\cos(2\pi x)$. For smooth tests this follows by
+integration against the vertical primitive above and the $O(\eta)$
+area error. Density gives the claim for $L^1$ tests.
+
+Suppose a subsequence of incompressible shortcuts has bounded action.
+Translate coordinates by the time integral of each velocity's spatial
+mean. This leaves the action unchanged and only translates the final
+color. Pass to a subsequence for which those terminal torus translations
+converge. Rescale the last stage to $[0,1]$. Use the increasing clock
+$ds/dt=(1+\|Du_t\|_1)/(1+A)$, where $A$ is its action, and divide
+the translated velocities by $ds/dt$. The resulting mean-zero fields
+$v_j$ are bounded in $L^\infty_s BV_x$ and in $L^\infty_s L_x^2$ by
+Sobolev--Poincar\'e. Extract a weak-star limit $v$ in the latter space.
+Lower semicontinuity of spatial variation on every time interval gives
+$v\in L^1_s BV_x$, and $\operatorname{div}v=0$.
+
+For each smooth spatial test, its integral against the transported
+indicators $q_j$ is uniformly Lipschitz in time, since $0\le q_j\le1$
+and $\sup_s\|v_j\|_1$ is bounded. Diagonal extraction gives weak
+spatial convergence to $q$ uniformly in time against each smooth
+test, including at the endpoints. To pass the flux to the limit,
+mollify $v_j$ in space at radius $r$. The flux error against a
+fixed smooth test $\zeta$ is $O_\zeta(r)$ by the uniform variation
+bound. At fixed $r$, transfer the mollification to $q_j\nabla\zeta$.
+The smoothed products converge uniformly by the preceding convergence
+on the compact family of translated test kernels multiplied by
+$\nabla\zeta(s,\cdot)$. Weak-star convergence of $v_j$ then suffices.
+Sending $r$ to zero gives $\partial_s q+\operatorname{div}(vq)=0$.
+
+Extend $v$ by zero at both ends and $q$ by its weak endpoint values.
+The extensions still solve the equation by weak continuity.
+Ambrosio's renormalization theorem for divergence-free $BV$ velocities
+(L.~Ambrosio, \emph{Transport equation and Cauchy problem for $BV$
+vector fields}, Invent. Math. 158 (2004), 227--260) applied to
+$(q-1/2)^2$ says its spatial integral is constant. It vanishes on the
+initial extension. On the final extension the translated cosine
+profile gives a strictly positive integral, a contradiction.
+Thus bounded-action incompressible shortcuts from the same prepared
+color cannot reproduce even a terminal first horizontal Fourier
+coefficient bounded away from zero in modulus. This places no
+restriction on a competitor merely asked to pass the disk test,
+which the prepared input already passes.
+
+The construction satisfies the conjectured logarithmic cost on its
+own history: the preparation uses $2p$ shears each of variation
+bounded below by an absolute constant. It disproves a uniform
+incompressible replacement that tracks the Eulerian color history
+at comparable action. A replacement required to match only a
+terminal mixing condition is a separate possibility. The original
+lower bound for arbitrary histories remains open.
+\end{document}

@@ -1,5 +1,7 @@
 # Bressan mixing research status
 
+**25 November 2026.** Both independent workers are pursuing standalone proofs of the full conjecture. The new archive contains their written attempts, including failed arguments, retractions, and experimental scripts. The unrestricted bound remains open. [Proof-attempt archive](advisor/orchestrator/attempts/README.md) · [Dated audit findings](advisor/orchestrator/progress.md)
+
 **24 November 2026.** The independent Neon XHigh and Carbon High workers are active in separate local tmux workspaces. They started from the same conjecture statement. The orchestrator checks their written arguments and publishes verified results on this branch. The unrestricted finite-time lower bound remains open. [Current research log](advisor/orchestrator/progress.md)
 
 For arbitrary smooth flows of bounded compression and total symmetric strain $M$, discarding an area of at most $C_\lambda M/\eta$ leaves a single set whose pair distances stay within relative error $\eta$ at every time, for $0<\eta\le1/4$. This verifies and strengthens Neon's small-cost estimate. An application bounds the changes in pair separation on every common partition of time. Every original mixer forces logarithmically many changes if the observation times can be selected separately for each pair. [Proof and test of the remaining step](proofs/almost-isometries-and-pair-doublings.pdf)
