@@ -1,0 +1,164 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=.94in,vmargin=.83in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Mixing by translations on most particle paths}}
+\newcommand{\T}{\mathbb T^2}
+\newcommand{\dd}{\,d}
+\begin{document}
+\begin{center}
+{\Large\bfseries Mixing by translations on most particle paths}\\[3pt]
+24 November 2026
+\end{center}
+
+Neon's grid shifts, Carbon's good-particle selection, and the
+\href{doublings-observed-from-a-moving-particle.pdf}{localized
+alternating shears} suggest testing whether the full half-band can
+mix at all when almost every material particle experiences zero
+velocity gradient. We implement linear permutations of the cells
+of a square grid by smooth incompressible flows. The construction
+works for the prescribed band and every terminal disk, with action
+comparable to the conjectured lower bound.
+
+\paragraph{A full mixer with undeformed particles.}
+Fix $0<\kappa<1/2$. There exist $\epsilon_n\downarrow0$ and smooth
+area-preserving torus flows $X_t$ taking $0<y_2<1/2$ to an
+$(\epsilon_n,\kappa)$-mixed set, with
+\[
+  A_n=\int_0^1\int_\T |D b|\dd x\dd t\asymp_\kappa
+                      \log(1/\epsilon_n).
+\]
+For all $n$ sufficiently large there is a set $G_n$ of measure
+at least $1-4e^{-n^2}$ such that $D b(t,X_t x)=0$ and $DX_t(x)=I$
+for every $x\in G_n$ and time $t$. Every terminal observation disk
+has an $O(e^{-n^2})$ fraction outside $X_1(G_n)$. Furthermore, for
+every fixed $1\le p<\infty$,
+\[
+ \int_\T\!\left(\sup_{0\le t\le1}
+                 \log^+\|DX_t(x)\|_{\rm op}\right)^p\dd x
+                         \longrightarrow 0.                   \tag{1}
+\]
+The same conclusion holds for the reversed flow. The action
+integrates the velocity gradient on the entire torus, including
+the thin transition regions.
+
+\paragraph{Smooth realization of the grid operations.}
+Partition the unit torus into $m^2$ square cells of side $1/m$, with
+$m$ even. A core consists of points whose two fractional
+coordinates $\{m x_i\}$ lie in $(\rho,1-\rho)$, with $0<\rho<1/8$.
+For row $j$ use the horizontal displacement $[j]_m/m$, where
+$[j]_m$ is its representative in $[-m/2,m/2)$. Define a smooth
+periodic real function equal to this displacement on the core
+row interval and interpolate monotonically between consecutive
+values within the intervening bands. Use one fixed smooth monotone
+transition rescaled to width $2\rho/m$, flat at its ends.
+The horizontal stroke is the velocity $(F(y_2),0)$ times a smooth
+nonnegative time profile of integral one, supported in the
+interior of its allotted time. Its action is
+$\int_0^1|F'|=2(1-1/m)$, and
+$\|F'\|_\infty\le C m/\rho$. The vertical stroke uses the
+identical profile in the first coordinate.
+
+Each stroke takes every core bijectively to another core by a
+translation. During a horizontal stroke the row coordinate stays
+fixed, so its particle sees zero gradient even if it passes through
+the transition bands for the other coordinate. At the end of
+the stroke both fractional coordinates regain their starting
+values. The corresponding statement holds for a vertical stroke.
+On the cell indices the two operations and their ordered product are
+\[
+ H(i,j)=(i+j,j),\qquad V(i,j)=(i,i+j),\qquad
+ M=VH=\begin{pmatrix}1&1\\1&2\end{pmatrix}\pmod m .
+\]
+A succession of $n$ cycles has action $4n(1-1/m)$. The union
+$G$ of the initial cores has $|G|=(1-2\rho)^2$, $X_1(G)=G$,
+and the derivative of every partial cycle on its material core
+labels is the identity. On arbitrary labels the operator norm of
+the derivative of any one stroke or partial stroke is at most
+$1+C m/\rho$. For $n$ cycles the supremum of the logarithm is at
+most $2n\log(1+C m/\rho)$. The same bounds hold on reversing the
+order and signs of the strokes, starting at the terminal cores.
+
+\paragraph{Verification on every disk.}
+Write $w=(M^{-n})^{\mathsf T}e_2\in\mathbb Z^2$ using the indicated
+integer lift and Euclidean norm, and put $q=|w|$. Since $M$ is a
+symmetric hyperbolic matrix and $e_2$ has nonzero projection on
+both eigendirections, $q\asymp ((3+\sqrt5)/2)^n$. A terminal core
+in cell $k\in(\mathbb Z/m\mathbb Z)^2$ is blue exactly when
+$w\cdot k/m\pmod1\in[0,1/2)$. Indeed its inverse cell is $M^{-n}k$
+modulo $m$, and $m$ is even. Compare with the continuous
+stripes $w\cdot x\pmod1\in[0,1/2)$. A discrepancy on a core can
+occur only when the circular distance from $w\cdot x$ to $0$
+or $1/2$ is at most $\sqrt2 q/m$.
+
+For any bounded one-periodic $f$ with $0\le f\le1$ and mean
+$\bar f$, and any embedded disk $D=B_\epsilon$, one has
+\[
+ \left|\frac1{|D|}\int_D f(w\cdot x)\dd x-\bar f\right|
+                  \le C/(q\epsilon).                         \tag{2}
+\]
+Indeed a periodic primitive of $f-\bar f$ has absolute value
+at most one; integration on the chords of the disk parallel to
+$w$ incurs endpoint error at most $2/q$ per chord. Apply (2)
+to the stripe indicator and to the two thin exceptional phase
+bands. Also $D$ meets at most $C(1+m\epsilon)^2$ grid cells,
+each losing at most $4\rho/m^2$ to the core complement. The
+blue fraction thus differs from $1/2$ by at most
+\[
+       C\big((q\epsilon)^{-1}+q/m
+                     +\rho(1+(m\epsilon)^{-1})^2\big).
+\]
+Take $m$ the least even integer at least $q^2$, $\rho=e^{-n^2}$
+and $\epsilon_n=D_\kappa/q$ with fixed $D_\kappa$ sufficiently
+large. For all large $n$ the bound is less than $1/2-\kappa$.
+It applies at every center. The fraction of the disk outside the
+core union is $O(\rho)$ uniformly. Finally (1) follows from
+$4\rho [2n\log(1+C m/\rho)]^p\to0$, in both directions. Since
+one may reduce $\rho$ further for any fixed grid and number of
+strokes, the exceptional area can be prescribed arbitrarily small.
+
+\paragraph{Lower bound for arbitrary sequences of these affine grid operations.}
+The same tests allow a uniform lower bound in the model itself.
+At each stroke allow any modular slope $a$, either orientation,
+and a common integer grid translation. For a horizontal operation
+the displacement on the flat part of row $j$ is $(aj+c)/m$ modulo
+one; the vertical version is analogous. A spatially uniform
+translation by a grid vector may likewise be inserted at zero
+action. Use any smooth real lifts and interpolations with the
+same core widths $\rho\le c_0\kappa$, where $c_0$ is a sufficiently
+small absolute constant. Assume the transitions are realized as
+shears as above. Represent $a$ by an integer of absolute value
+at most $m/2$. The action of the stroke is at least $|a|$. To
+see this, change signs if necessary so $0\le a\le m/2$. Differences
+between successive real plateau values are $a/m+k_j$, $k_j$
+integers with $\sum_j k_j=-a$. The total variation is at least
+their summed absolute value. Moving a unit from a larger to a
+smaller $k_j$ cannot increase that sum if they differ by two or
+more, by convexity. Its minimum is thus attained at $a$ entries
+equal to $-1$ and $m-a$ equal to zero. This gives $2a(1-a/m)
+\ge a$.
+
+The integer matrix $P$ of the total operation, prior to reduction
+modulo $m$, therefore satisfies $|w|\le\prod_i(1+|a_i|)\le e^A$
+for $w=(P^{-1})^{\mathsf T}e_2$, since an elementary shear and
+its inverse have norm at most $1+|a_i|$. The terminal criterion on
+cores is again $w\cdot k/m$ in a half period, with one common phase
+shift. Mixing forces $m\epsilon\ge(1-2\rho)/2$, as a smaller disk
+fits inside a single monochromatic core. If $|w|\epsilon$ were
+smaller than a sufficiently small absolute constant, a disk
+centered at a phase in the middle of a blue stripe would have
+every core point blue: throughout this disk phase error is at
+most $|w|\epsilon+\sqrt2|w|/m<1/4$. The remaining area fraction
+is at most $C\rho(1+(m\epsilon)^{-1})^2<\kappa$. This contradicts
+every-disk mixing and proves
+\[
+                   A\ge \log(1/\epsilon)-C.
+\]
+The proof uses the affine action on all grid indices at each
+stroke. Arbitrary smooth flows and even arbitrary row-dependent
+grid translations have no such common matrix. The examples
+establish that a proof for them must accommodate severe
+finite-distance rearrangement of the colors when essentially
+every individual particle preserves its infinitesimal lengths.
+\end{document}
