@@ -1,0 +1,159 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=.83in,vmargin=.76in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\dd}{\,d}
+\newcommand{\eps}{\varepsilon}
+\title{Consecutive straddling windows at zero endpoint strain}
+\author{Referee audit of Carbon's Section 92}
+\date{25 November 2026}
+\begin{document}
+\maketitle
+Section 92 restricts attention to consecutive first passages, little
+strain at both endpoints, and a coarse density built only from scales
+compatible with the width of the straddled velocity domain. We test all
+three restrictions together in the prescribed half-band problem.
+Set $\eps=2^{-100m}$, $a=2^{-30m}$, $s=8a^2$, and $R_q=2^{-q}$.
+
+\paragraph{Claim.}
+There are smooth incompressible mixers attaining mixing fraction
+$1/4$ in every $\eps$-disk and with action $O(m)$. During a reversible
+excursion costing $O(ma)$ in these mixers, a family of actual
+deep-blue/white terminal pairs of mass at least $c\eps s/a$ has the
+following properties for every integer $70m\le q\le85m$.
+\begin{itemize}
+\item The entire global first-passage window $I_q$ occurs during
+one increasing shear. Both endpoints see exactly zero velocity gradient
+throughout the whole run. Their local deformation matrices are the
+identity on every subinterval of the run.
+\item During every window the pair straddles a velocity domain with
+width and both chord lengths bounded below by fixed constants.
+Section 92's width-compatible coarse density at its first endpoint
+exceeds $cm$. Its own damped clock accrues at least $1-e^{-2}$ in each
+window.
+\item At the same times the \emph{actual} normalized straddling
+density $\widehat W$ of Section 89, on every regular contributing
+velocity-level boundary, is at most $C2^{-15m}$. This bounds the
+density over all shells and all pairs, including those outside the
+test family.
+\end{itemize}
+Thus even sampling inside the run with the pair's own damped
+straddling clock can yield many false positives for a test of high
+normalized density. The family here has vanishing mass. The original
+estimate asks for control of the aggregate in the low-cost regime.
+
+\paragraph{The stopping argument.}
+For a given pair the first window at radius $R_{q+1}$ ends no later
+than the last departure from $R_{q+1}$ before the first hit of $R_q$.
+Thus the windows are ordered and disjoint. Integrating the strains
+at both endpoints against the terminal coupling gives at most
+$\lambda^{-2}B$ by its two marginal bounds and the backward Jacobian
+bound. Cutting at each successive $\delta$ of cumulative pair strain
+therefore costs at most $\lambda^{-2}B/\delta$ checkpoints in mean.
+For a run, remove any window containing a checkpoint and split at
+the remaining checkpoints in gaps. For each cut the short residual
+pieces cost at most $2L$ additional indices if only pieces of length
+greater than $L$ are kept. Uncut long pieces already qualify.
+This gives the claimed order $O(L\lambda^{-2}B/\delta)$
+in addition to the original short runs. The example tests what is
+left even when this argument deletes no window from the tested run.
+
+\paragraph{Preparation.}
+Use the row and scale placement of
+\href{an-identity-excursion-on-any-terminal-mixed-set.pdf}{the mixed-endpoint excursion}
+with $n=10m$, $r_i=a8^{-(i-1)}$, $s=r_n$.
+Use the terminal coloring of
+\href{the-global-straddling-tail-on-long-level-curves.pdf}{the global straddling audit}:
+the backward endpoint is a smooth area-preserving map agreeing outside
+a set of area $o(\eps^2)$ with a torus automorphism of vertical
+frequency at least $H/\eps$, for fixed large $H$. Its construction
+costs $O(m)$ and gives the claimed every-disk condition.
+Coordinates below include the common translation used in the placement.
+All preparation, opening and return motions are in the disjoint
+corridors $|x-r_i|<r_i/32$, $|y-y_j|<3r_i/4$ spaced $4a$ in
+the row index. At the pause, for at least $c/a$ rows the marked
+first endpoints at scale $r_i$ have masses $m_{ji}$ with
+$\sum_i m_{ji}/r_i^2\ge cm$. Those endpoints are within $2r_i$
+of every point of $B((0,y_j),s/8)$. Their pairs are in $I_{-\log_2 r_i}$
+with damping bounded below, provided the subsequent opening occurs
+as in the placement proof. The preparation and its undoing cost $O(ma)$.
+
+\paragraph{Two flat velocity plateaus.}
+During the pause shear by $(x,y)\mapsto(x,y+D\,f(x))$.
+Here $D$ increases smoothly from zero to $s/64$ and returns to zero,
+strictly monotonically away from the joins and the turn. Take $f=1$
+on the left half-circle and $f=0$ on the right, with monotone smooth
+transitions of total width $O(\eta)$ around $0$ and $1/2$,
+where $\eta=\eps^4$. The whole excursion is reversible, preserves
+the endpoint and costs just $O(s)$ beyond the placement.
+Each nontrivial regular superlevel of $f$ is a vertical strip of
+width $1/2+O(\eta)$; its complement is the other strip. The width
+parameter (area divided by perimeter) is at least $1/5$ on either
+side for large $m$. Every full chord through a point in either strip
+has length at least the strip width in the periodic lift. These
+observations apply to either orientation of the signed domain.
+The preparation corridors lie entirely in the zero plateau. All
+parked marked pairs retain their original global windows and clocks,
+since no velocity level separates them during the shear. Their
+contributions to the unfiltered measures $\nu_{t,p}$ therefore remain
+unchanged. The lower scale index $p_\nu$ in Section 92 equals $12$
+for every nontrivial regular level. The prefix through any $q\ge70m$
+on the indicated balls is at least $cm$, using the parked masses and
+$K_p\ge(2R_p^2)^{-1}$ on $B(0,2R_p)$.
+
+\paragraph{The same genuine pairs at all radii.}
+In each good row take deep-blue first endpoints with
+$x\in[\eps/4,\eps/3]$, $|y-y_j|<s/40$. Choose white partners with
+horizontal offset in $[-0.70\eps,-0.65\eps]$ and vertical offset
+of magnitude less than $0.1\eps$. Both endpoints lie on flat
+plateaus on opposite sides and in none of the preparation corridors.
+The partner rectangle is inside the original coupling disk.
+The ideal coloring has vertical period at most $\eps/H$; integration
+on vertical lines gives a fixed deep-blue fraction in each source
+rectangle and a fixed white fraction in each partner rectangle.
+The smoothing error $o(\eps^2)$ preserves those lower bounds,
+uniformly in the center. After the coupling normalization by
+$2\pi\eps^2$ the ordered mass is at least $c\eps s$ per good row.
+
+Only the second endpoint moves. The distance is $\sqrt{(\Delta x)^2+(\Delta y+D)^2}$.
+For the chosen radii it first increases from $R_q/2$ to $R_q$
+after an initial change of at most $O(\eps)$ and before the peak
+displacement. All previous preparation kept the pair fixed.
+During each entire window the stationary endpoint is inside its good
+ball and the pair straddles every intermediate regular level.
+The signed strip decomposition has one separating strip at almost
+every intermediate value, giving $\dot b_q=4\dot D/R_q$ there.
+Distance increases by $R_q/2$, so $D$ increases by at least $R_q/2$
+and $b_q\ge2$ at exit. The next doubling has its own clock. All
+sampled endpoints stay inside the interiors of the same two flat
+plateaus throughout the sequence.
+
+\paragraph{Upper bound on the actual normalized density.}
+For any shell and any level, normalization by the arclength
+$L(x,p)\ge2R_p$ bounds its contribution at a boundary point $y$ by
+the mass of active straddling first endpoints in $B(y,2R_p)$ divided
+by $2R_p^2$. Pairs with either endpoint in a transition have total
+mass $O(\eta)$ at each time by the marginal area bounds. Summing
+over all shells down to $R_Q\ge4\eps$ bounds this part by
+$C\eta/\eps^2$.
+
+Every other straddling pair has endpoints on opposite plateaus.
+No preparation crosses either interface or affects its
+$2\eps$-neighborhood. Such a pair started next to one of the two
+interfaces and stayed there in horizontal coordinate. At measurement
+time its separation lies in $[D-\eps,D+\eps]$. When $D\gg\eps$
+only a bounded number of consecutive shell radii can be active,
+all comparable to $D$. Its first endpoint is in an $O(\eps)$-wide
+vertical strip. The first marginal in each ball of radius $2R_p$
+is therefore at most $C\eps R_p$. Adding the bounded number of
+terms yields, everywhere on every boundary,
+\[
+ \widehat W\ \le\ C\left(\frac{\eps}{D}
+                            +\frac{\eta}{\eps^2}\right).
+\]
+On the windows tested above $D\ge R_{85m}/2-\eps$, which proves
+the claim. This example uses one common macroscopic velocity domain
+and has no recursive promotions. It explains how Section 92's
+width-compatible visit test can greatly exceed the tail in Lemma 5.1.
+\end{document}
