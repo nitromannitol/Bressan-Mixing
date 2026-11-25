@@ -1,0 +1,156 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=.93in,vmargin=.82in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The cost of moving opposite-color pairs through intermediate separations}}
+\newcommand{\T}{\mathbb T}
+\newcommand{\dd}{\,d}
+\begin{document}
+\begin{center}
+{\Large\bfseries Opposite-color pairs in transit}\\[3pt]
+24 November 2026
+\end{center}
+
+Neon's Section 27.2 tests the conjecture with an instantaneous
+exchange of parcels. We quantify the cost of any continuous
+implementation using only the positions of the original colors.
+We give smooth flows that attain the bound and mix every disk.
+
+\paragraph{What every mixer must transport.}
+Use the unit torus, the initial blue band $0<y<1/2$ and a smooth
+flow $X_t$ with $\lambda\le\det DX_t\le1/\lambda$.
+Assume every terminal $\epsilon$-disk has at least a fraction
+$\kappa$ of each color, with $\epsilon<1/32$. Give terminal pairs
+$(u,v)$ the measure
+\[
+ \dd\nu=\mathbf1_{\{u\in X_1(\{1/8<y<3/8\}),\
+   v\ {\rm white},\ d(u,v)<\epsilon\}}
+             \frac{\dd u\dd v}{\pi\epsilon^2}.
+\]
+Its mass is at least $\lambda\kappa/4$ by the disk hypothesis.
+Both marginals are bounded by area. Let $h_t$ be the circle
+distance between the vertical coordinates of $X_tX_1^{-1}u$ and
+$X_tX_1^{-1}v$. Put
+\[
+ m(t)=\nu\{1/32<h_t<1/16\},\qquad
+ g(t)=\|D_x b(t)\|_1,\qquad A=\int_0^1 g(t)\dd t .
+\]
+Then, with constants depending only on $\lambda,\kappa$,
+\[
+  \int_0^1\sqrt{m(t)}\,g(t)\dd t\ge c_{\lambda,\kappa},
+  \qquad
+  A\ge \frac{c_{\lambda,\kappa}}{\sqrt{\sup_t m(t)}}.        \tag{1}
+\]
+In particular every mixer for which $\sup_t m(t)\le
+K/\log^2(1/\epsilon)$ satisfies the conjectured lower bound with
+constant $c_{\lambda,\kappa}/\sqrt K$. The same conclusion holds
+if that hypothesis is imposed on the mean of $m(t)$ for the
+probability measure $g(t)\dd t/A$.
+
+Indeed $h_0\ge1/8$ and $h_1\le\epsilon$ for every pair. Clipping
+the absolutely continuous function $h_t$ to $[1/32,1/16]$ shows
+that its variation inside this interval is at least $1/32$.
+The speed of $h_t$ is bounded by the difference in the two vertical
+velocities in absolute value. Subtract their common spatial mean.
+At time $t$ the two marginals restricted to the indicated distances
+each have mass $m(t)$ and density at most $\lambda^{-2}$ by change of
+variables. Each has density of $L^2$ norm at most
+$\lambda^{-1}\sqrt{m(t)}$. The planar Sobolev--Poincar\'e bound
+$\|b_2-\overline b_2\|_2\le Cg(t)$ and Cauchy--Schwarz now bound
+the pair integral of the speed by $C\lambda^{-1}\sqrt{m(t)}g(t)$.
+Integrate over time and use the lower bound on pair mass. Jensen's
+inequality gives the assertion about the action-weighted mean.
+
+\paragraph{Sharpness on the prescribed initial band.}
+Fix $0<\kappa<1/2$. For every sufficiently small dyadic $s=1/n$
+and $0<\epsilon\le s$, there is a smooth incompressible flow with
+the stated mixing fractions and
+\[
+ \sup_t m(t)\le Cs^2,\qquad
+ A\le C_\kappa\big(s^{-1}+1+\log(s/\epsilon)\big).            \tag{2}
+\]
+The occupancy upper bound holds for the full uniform measure on
+terminal neighbors within distance $\epsilon$, of either color,
+with the same normalization. Taking $\epsilon=2^{-n}$ in
+(1) and (2) gives
+\[
+ A\asymp_\kappa\log(1/\epsilon),\qquad
+ \sup_t m(t)\asymp_\kappa 1/\log^2(1/\epsilon).
+\]
+
+Divide the torus into squares of side $s$. In every other column
+exchange each cell in the lower half with the cell exactly half
+a torus height above it. Perform these remote exchanges one at a
+time. To exchange the two ends of a column segment with $d=n/2$
+edges, apply adjacent interchanges along edges $1,2,\ldots,d$
+and then $d-1,\ldots,1$. This transposes the two end cells and
+restores all interior cells to their places. At an intermediate
+step, either an end cell is travelling along the segment, or one
+end cell has already arrived and the other is on its return trip.
+All intervening cells are displaced by at most one cell from
+their locations just before the remote exchange. This assertion
+follows by tracing the two indicated lists of adjacent edges.
+Cells previously transferred by half a torus count as already at
+their new locations.
+
+Implement an adjacent interchange by a smooth incompressible
+\href{preparing-a-set-of-finite-perimeter.pdf}{rectangle half-turn}
+of their union. The motion stays inside that rectangle, costs
+$Cs^2$ and agrees at the end with the exact half-turn except on
+arbitrarily small area. Use smooth time changes at the joins.
+The motion has at most $Cn^3$ interchanges, hence costs at most
+$C/s$. At every time, outside a set of labels of area at most
+$Cs^2+\xi$, the vertical displacement from the initial position
+is within $5s$ of $0$ or $1/2$ modulo one. Indeed discard the
+two end cells of the current remote exchange, the two cells in
+the currently moving rectangle, and any earlier smoothing errors.
+Each remaining point is in a cell at most one row away from
+its preceding assigned row, including a possible completed half
+translation. Its within-cell position adds at most $s$ of error.
+Area preservation lets the errors from all completed swaps sum
+to any prescribed $\xi>0$, uniformly over prefixes. At the end
+of the coarse exchanges no end cells are in transit.
+
+The ideal colors now alternate in columns of width $s$ in each
+half of the torus, with the stripe colors reversed in the upper
+half. To halve a stripe width $w$, take each consecutive pair
+of stripes of total width $2w$ and swap its middle two half-stripes.
+Use half-turns of squares of width $w$ in that central column,
+tiled vertically so that no square straddles height $1/2$.
+These disjoint half-turns cost at most $C$ in total. Every label
+moves vertically by at most $w$ during that stage. After $k$
+successive halvings the additional vertical travel in the sense
+of displacement from the start of refinement, including at
+intermediate times, is bounded by $2s$. The ideal color has stripe
+width $w=s2^{-k}$. Summing the area errors over this finite
+construction gives terminal error at most $\xi$ after choosing all
+tolerances small enough.
+
+On every horizontal chord of a terminal disk the ideal blue length
+differs from half the chord length by at most $w$. The reversal
+at height $1/2$ preserves this bound, and periodic chords may
+be lifted. Integration gives error at most $2\epsilon w$ in each
+disk. Choose $k$ least such that $2\epsilon w\le
+(1/2-\kappa)\pi\epsilon^2/2$, and take
+$\xi<\min(s^2,(1/2-\kappa)\pi\epsilon^2/2)$.
+The true color meets the requirement in every disk. The cost
+of refinement is at most $C_\kappa(1+\log(s/\epsilon))$.
+
+For every time, including the endpoint, the vertical displacement
+of each retained label is within $7s$ of the two-element subgroup
+$\{0,1/2\}$ of the circle. Exclude from the terminal pair measure
+the labels exceptional at the observed time or the endpoint.
+Both terminal marginals are bounded by area and the flow preserves
+area, so the loss is at most $Cs^2$. Subtracting terminal from
+observed displacements for both labels shows that the observed
+vertical difference of a terminal neighbor pair is within
+$28s+\epsilon$ of this subgroup. For $s$ sufficiently small
+this excludes the whole interval $(1/32,1/16)$ of circle
+distances. This proves (2).
+
+Thus keeping only a small mass of exchanging particles in transit
+has a sharp cost on actual mixing flows. For general flows the
+mass at intermediate separations can be large. Estimate (1)
+in that regime gives only a fixed positive cost.
+\end{document}
