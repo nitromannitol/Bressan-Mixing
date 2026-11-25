@@ -1,0 +1,175 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\setlength{\emergencystretch}{1.3em}
+\newcommand{\T}{\mathbb T}
+\newcommand{\dd}{\,d}
+\title{Unsigned seam tension at strict distance records}
+\author{Bressan mixing project, audit of Neon's running-maximum experiment}
+\date{25 November 2026}
+\begin{document}\maketitle
+On the flat unit torus let $d_t=d(X_tz,X_tz')$,
+$R_t=\max_{u\le t}d_u$, and $D_h(r)=\sqrt{r^2+h^2}$.
+Neon's Checkpoint 48 maximizes
+\[
+  \int \log\frac{D_h(R_1)}{D_h(d_0)}\dd\pi
+\]
+over pair laws with both marginals equal to normalized area.
+Its discrete probe counts inverse distances at new records. We test
+the continuum version with the extra restriction that the endpoints
+straddle the active shear. For every fixed $0<\lambda<1$ there exist
+smooth histories with $\lambda\le\det DX_t\le\lambda^{-1}$, gradient
+action at most one, and $h\downarrow0$, for which every maximizing
+law satisfies
+\[
+ \int_0^1 |p'(t)|\int_{\{d_t=R_t,\ \dot d_t>0\}}
+ \frac{|\chi(y)-\chi(y')|}{D_h(d_t)}\dd\pi\dd t
+ \ \ge c_\lambda\log(1/h).
+\]
+Here $p'$ is the amplitude of a horizontal shear, $\chi$ its profile
+in label coordinates, and its spatial gradient costs $2|p'|$ per unit
+time. The record objective itself stays bounded. This tests a possible
+absolute-value majorant for the derivative of the record objective.
+
+\paragraph{A row optimization.}
+Write $P=1/8$, $B=1/2-P$, and $a(y)=d(y,\{0,1/2\})$. For a relative
+horizontal translation $P$ and fixed vertical gap $r$, the largest
+unregularized log gain is
+\[
+ F(r)=\max_{0\le l\le B}\frac12\log
+  \frac{r^2+(l+P)^2}{r^2+l^2},\qquad
+ l_* = \min\{B,(\sqrt{P^2+4r^2}-P)/2\}.
+\]
+Indeed an initial unsigned horizontal gap $l$ permits a final gap
+at most $\min(1/2,l+P)$. For $l>B$ the bound is dominated by
+starting at $B$ and ending at $1/2$. For $0\le l\le B$ the bound
+is attained in the direction of translation. Differentiation gives
+the maximizer. The same argument works for every translation $0<p\le P$,
+and its maximum strictly increases with $p$ for $r>0$: from any optimal
+offset for $p<P$ use the same offset at $P$ if it lies below $B$,
+and otherwise use $B$ to reduce the denominator. The cutoff $D_h$
+simply replaces $r$ with $\sqrt{r^2+h^2}$ in this calculation.
+
+$F$ is positive, decreasing and convex on $(0,1/2]$.
+On the free branch it equals $\operatorname{arsinh}(P/(2r))$.
+On the capped branch $r\ge\sqrt{B/2}>B$, the second derivative of
+$\frac12\log(r^2+1/4)-\frac12\log(r^2+B^2)$ is nonnegative:
+the first term has nonnegative second derivative for $r\le1/2$,
+and the subtracted term has nonpositive second derivative for $r\ge B$.
+The derivatives agree at the join by stationarity in $l$.
+For heights in opposite half-bands the shorter vertical arc crosses a
+seam, so $r\ge a(y)+a(y')$. Consequently
+\[
+ F(r)\le W(y)+W(y'),\qquad W(y)=\tfrac12F(2a(y)).
+\]
+Equality is attained by reflecting heights about the nearest seam
+and translating each horizontal row by the optimal oriented offset.
+This defines a coupling with area marginals. Put $I=2\int W(y)\dd y<\infty$.
+
+\paragraph{The history.}
+Choose a smooth circle field $g$ equal to $y$ on a fixed neighborhood
+of zero in signed coordinates. Write $G_s$ for its flow. Let $\chi$
+be the indicator of $(0,1/2)$ rounded monotonically across symmetric
+collars $a(y)<h^4$ about the two seams. Take
+\[
+ X_t(x,y)=(x+p(t)\chi(y),G_{s(t)}(y)).
+\]
+First $p$ makes $m$ round trips between $0$ and $h=c_0/(2m)$,
+with smooth increasing and decreasing strokes flat at the joins;
+$s'=L|p'|$ on this prefix. Next keep $p=0$ and return $s$ smoothly
+to zero. Finally increase $p$ from zero to $P$ with $s=0$.
+Here $L>4/P+4$ is fixed. Choose $c_0>0$ sufficiently small that
+$\alpha=\|g'\|_\infty Lc_0$ satisfies $e^{-\alpha}\ge\lambda$,
+$\alpha<F(1/2)/4$ and $e^\alpha<2$.
+The determinant is $G'_{s(t)}(y)\in[e^{-\alpha},e^\alpha]$.
+The Eulerian velocity at height $Y$ is
+$(p'\chi(G_{s}^{-1}Y),s'g(Y))$. The integral of its gradient norm
+is at most $2(P+c_0)+2Lc_0\int|g'|$, at most one upon decreasing
+$c_0$. These choices are independent of $m$.
+
+\paragraph{Near saturation of the row bound.}
+Call a height outside the smoothing collars a plateau height. Write
+$A=\log(D_h(R_1)/D_h(d_0))$. For two plateau heights in the same
+half-band $A\le\alpha$. For opposite plateau heights, the final
+monotone stroke contributes at most $F(r)$. Before that stroke,
+$d_t\le e^\alpha d_0+h$, including the reset. Hence
+$D_h(d_t)/D_h(d_0)\le e^\alpha+1$. Choose a fixed $r_0>0$ with
+$F(r_0)>\log 3$. For $r\le r_0$ this transient gain is at most
+$F(r)$; for $r\ge r_0$ its log is at most
+$\log(e^\alpha+h/r_0)<F(1/2)$ for all sufficiently small $h$.
+It follows that $A\le W(y)+W(y')$ on all plateau pairs.
+
+For a maximizing $\pi$ (which exists by continuity and compactness)
+we have
+\[
+ \int_{\rm plateau\ pairs}(W(y)+W(y')-A)\dd\pi
+       \le C h(1+|\log h|).
+\]
+Indeed the reflecting competitor attains at least $I-Ch(1+|\log h|)$:
+off the collars the endpoint cutoff loses at most
+$\log(1+h/(2a))$, and on them the missed ideal gain has integral
+$O(h^4|\log h|)$. For an arbitrary law, pairs touching a collar
+have mass $O(h^4)$ and gain at most $C+|\log h|$, while $W\ge0$.
+Integration proves the claim and also bounds the optimal record
+objective above by $I+O(h^4|\log h|)$.
+
+\paragraph{Which pairs every optimizer uses.}
+Restrict the first height to $y=a\in[\sqrt h,d_*]$ on the positive
+side of zero. For fixed large $K$ and then sufficiently small fixed
+$d_*>0$, same-band plateau pairs and opposite-band plateau pairs
+with $r>Ka$ have deficit at least one. For the first assertion use
+$W(y)\to\infty$ and $A\le\alpha$. For opposite bands with $r$ above
+a small fixed threshold use $A\le F(r)$ and $W(y)\to\infty$.
+Below that threshold use $a(y')\le r$, $F(u)=\log(P/u)+O(1)$ near
+zero, and $W(y)+W(y')-F(r)\ge\frac12\log(r/a)-C$.
+Thus, except for mass $O(h(1+|\log h|))$ including collars, these
+pairs are on opposite plateaus near zero, with $a\le r\le Ka$.
+Call them good. The first marginal gives
+\[
+ \int_{\rm good}\frac{1}{a}\dd\pi
+ \ge\log(d_*/\sqrt h)-O(\sqrt h(1+|\log h|)).
+\]
+
+For each fixed pair of heights every optimizer attains the maximal
+gain over horizontal offsets almost surely. To see this, keep its
+joint law of heights and choose a maximizing horizontal difference
+for each pair of heights, with the first horizontal coordinate uniform.
+Both marginals remain area. A measurable maximizing choice exists
+by continuous dependence on the compact offset circle (one may take
+the least maximizing representative in $[0,1]$). A strict loss on
+a set of positive mass would therefore contradict optimality.
+
+For good pairs, the optimal final-stroke gain exceeds $\log 3$
+already by testing zero initial horizontal offset, after shrinking
+$d_*$ so $Kd_*$ is small. The earlier prefix and reset are bounded
+by $\log 3$, and the maximal final-stroke gain strictly increases
+with displacement. Hence every optimizer uses the optimal oriented
+offset at $P$ on good pairs. It lies on the free branch and satisfies
+\[
+ 0\le l=\frac{\sqrt{P^2+4(r^2+h^2)}-P}{2}
+ \le (r^2+h^2)/P\le 2r^2/P.
+\]
+The moving upper row is ahead of the other by $l$ initially.
+
+\paragraph{Strict records on both strokes.}
+Choose $d_*$ still smaller so both good heights stay inside the
+region where $G_s(y)=e^s y$ throughout the prefix. For a good pair,
+$d_t^2=(l+p(t))^2+e^{2s(t)}r^2$. Since $h\le r^2$, at every time
+of nonzero stroke speed,
+\[
+ \tfrac12(d_t^2)'=(l+p)p'+L e^{2s} r^2|p'|
+     \ge (L-2/P-1)r^2|p'|>0.
+\]
+Thus $d_t=R_t$ and $\dot d_t>0$ during both directions of every
+stroke. Also $D_h(d_t)\le C r\le CK a$, and the difference in
+$\chi$ equals one. Integrating the good pairs and then
+$\int_{\rm prefix}|p'|=c_0$ proves the asserted divergence.
+
+The actual horizontal contribution to the logarithmic derivative
+on these pairs contains the projection $(l+p)/(d_t^2+h^2)$,
+which stays bounded there. Counting each strict record with inverse
+distance discards precisely this small horizontal projection.
+The histories use a small vertical expansion and have no terminal
+every-disk mixing requirement. They leave both Neon's proposed
+bound on the record objective and the original mixing conjecture open.
+\end{document}
