@@ -87,3 +87,4 @@ Sections appear in submission order. Later entries include corrections to earlie
 - [Section 83](sections/section-083.md) — Scale-Matched Super-Cell vs. Sub-Cell Stack Split Defeating Sequential/Nested Cell Arrays, and Whitney-Stripe Audit of Multi-Scale Eulerian $L^2$ Mixing Energies
 - [Section 84](sections/section-084.md) — Bellman-Free High-Stack Gradient Reduction $(\bigstar_{\mathrm{STACK}})$ Closing Bounded-Stack Regions Unconditionally & Sharpening `Lemma 5.1` in `candidate-proof.md`
 - [Section 85](sections/section-085.md) — All-Sub-Logarithmic Sub-Cell Active-Light Closure, Discrete-IVT Bullseye Shrinkage, Sequential Ribbon Audit, Exact Dual Identity $(\bigstar_{\mathrm{DUAL}})$, and Pinball-Immune $\log_+|\nabla\widetilde{\phi}_t|$ Law
+- [Section 86](sections/section-086.md) — Referee Counterexample Audit Refuting the Universal Fixed-Threshold Version of `Lemma 5.1` & Scale-Filtered Low-Total-Action Resolution in `candidate-proof.md`

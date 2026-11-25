@@ -25,3 +25,7 @@
 
 **Proof.**
 *(1)–(2)* Verified in `Section 3.3` and `Proposition 4.4(3)` of `candidate-proof.md`, and from $\frac{1}{2}\cdot 2^{-p_0} \le \frac{1}{4}\theta_0$ in `(3.8)`. *(3)* Stopping right-continuous $t \mapsto \hat{\nu}(\{\hat{\omega} \in \mathcal{F}_r : b(\hat{\omega}) \le t\}) \ge \delta_*$ deletes $\le 2\delta_*$ per step; evaluate $(\bigstar_{\mathrm{DUAL}})$ across families (i)–(vi). $\square$
+
+
+---
+
