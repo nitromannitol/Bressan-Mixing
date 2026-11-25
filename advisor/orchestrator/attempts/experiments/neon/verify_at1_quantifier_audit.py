@@ -45,29 +45,41 @@ def audit_bessel_zeros():
     assert float(np.min(diff)) > 1.19 and float(np.max(diff)) < 1.22
     assert float(np.min(dist_to_int)) > 0.19
 
-    # Also verify directly min_{1 <= m <= 100000} |J_1((pi/4)*sqrt(m))| > 0:
+    # Also verify directly min_{1 <= m <= 100000} |J_1((pi/4)*sqrt(m))| > 0 (scales like c * m^{-3/4}):
     ms = np.arange(1, 100001, dtype=np.float64)
     vals = np.abs(j1(0.25 * math.pi * np.sqrt(ms)))
     min_idx = int(np.argmin(vals))
-    print(f"  min_{{1 <= m <= 10^5}} |J_1((pi/4)*sqrt(m))| = {vals[min_idx]:.6e} at m={min_idx + 1}")
-    assert vals[min_idx] > 1e-4
+    scaled_min = float(np.min(vals * (ms ** 0.75)))
+    print(f"  min_{{1 <= m <= 10^5}} |J_1((pi/4)*sqrt(m))| = {vals[min_idx]:.6e} at m={min_idx + 1} (min |J_1|*m^(3/4) = {scaled_min:.4f} > 0)")
+    assert vals[min_idx] > 1e-5 and scaled_min > 0.05
 
-    # Rigorous explicit analytic tail proof check for ALL n >= 5 via exact Sturm/Hankel bound:
-    # From Watson (Bessel Functions, Sec. 15.53) / Olver: for J_1, the asymptotic series for j_{1,n}
-    # satisfies (with beta = (n + 1/4)*pi):
-    #   beta - 3/(8*beta) - 3/(128*beta^3) < j_{1,n} < beta - 3/(8*beta)  ?
-    # Wait: let's check exact sign of the beta^{-3} term in McMahon's expansion for nu = 1!
-    # McMahon: j_{nu, n} = beta - (mu - 1)/(8*beta) - 4*(mu-1)*(7*mu-31)/(3*(8*beta)^3) - ...
-    # For nu = 1: mu = 4*nu^2 = 4, mu - 1 = 3, 7*mu - 31 = -3!
-    # So -4*(3)*(-3)/(3 * 512 * beta^3) = +12 / (512 * beta^3) = +3 / (128 * beta^3) > 0!
+    # Exact self-contained Prufer-phase elementary bound for ALL n >= 5:
+    # From u'' + (1 - 3/(4x^2)) u = 0 (u = sqrt(x) J_1(x)), theta'(x) = 1 - 3/(4x^2) sin^2(theta),
+    # integrating [j_{1,n}, infty) with one IBP on cos(2 theta) gives:
+    #   |(beta_n - j_{1,n}) - 3/(8 j_{1,n})| <= 3/(16 j_{1,n}^2) + 3/(32 j_{1,n}^3).
+    # Multiplying by (16/pi^2)(beta_n + j_{1,n}) yields for ALL n >= 5 (j_{1,n} >= 16.4706):
+    #   (4n+1)^2 - (4 j_{1,n}/pi)^2 in (1.17, 1.28) => NEVER an integer!
+    j5 = zs[4]
+    err_prufer = (16.0 / (math.pi ** 2)) * (2.0 * j5 + 0.5) * (3.0 / (16.0 * j5**2) + 3.0 / (32.0 * j5**3))
+    shift_prufer = (16.0 / (math.pi ** 2)) * (3.0 / 8.0) * (0.5 / j5)
+    lo_all = 12.0 / (math.pi ** 2) - err_prufer
+    hi_all = 12.0 / (math.pi ** 2) + shift_prufer + err_prufer
+    print(f"  Self-contained Prufer bound for ALL n >= 5: (4n+1)^2 - (4 j_1,n/pi)^2 in [{lo_all:.4f}, {hi_all:.4f}] (strictly in (1.17, 1.28)!)")
+    assert 1.17 < lo_all and hi_all < 1.28
+
+    # Check n = 1, 2, 3, 4 individually:
+    for idx in range(4):
+        print(f"  n = {idx+1}: (4n+1)^2 - (4 j_1,n/pi)^2 = {diff[idx]:.8f} (strictly in (1.19, 1.22))")
+        assert 1.19 < diff[idx] < 1.22
+
+    # Check consistency of Prufer bound against scipy zeros for n = 5..N:
     beta = (ns + 0.25) * math.pi
-    mc1 = beta - 3.0 / (8.0 * beta)
-    mc2 = mc1 + 3.0 / (128.0 * beta**3)
-    err1 = zs - mc1
-    err2 = zs - mc2
-    print(f"  McMahon check n=5: j - mc1 = {err1[4]:.3e} (>0), j - mc2 = {err2[4]:.3e} (<0)")
-    print(f"  max |j - mc1| * beta^3 over n=5..{N}: {float(np.max(np.abs(err1[4:]) * beta[4:]**3)):.6f} (limit 3/128 = {3/128:.6f})")
-    assert np.all(err1[4:] > 0) and np.all(err1[4:] < 4.0 / (128.0 * beta[4:]**3))
+    prufer_main = 3.0 / (8.0 * zs)
+    prufer_rem = 3.0 / (16.0 * zs**2) + 3.0 / (32.0 * zs**3)
+    actual_err = np.abs((beta - zs) - prufer_main)
+    max_ratio = float(np.max(actual_err[4:] / prufer_rem[4:]))
+    print(f"  Prufer remainder verification n=5..{N}: max |err| / bound = {max_ratio:.6f} (strictly < 1!)")
+    assert max_ratio < 0.25
 
 
 def audit_baker_discrepancy():
