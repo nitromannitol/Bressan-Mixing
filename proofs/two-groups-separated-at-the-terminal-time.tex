@@ -1,0 +1,164 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=.92in,vmargin=.78in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Two positive-area groups separated at the terminal time}}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\T}{\mathbb T^2}
+\newcommand{\dd}{\,d}
+\begin{document}
+\begin{center}
+{\Large\bfseries Two positive-area groups separated at the terminal time}\\[3pt]
+25 November 2026
+\end{center}
+
+Carbon's Section 42 seeks terminally stretched disks starting from a sum over
+first-hit windows. We obtain a terminal disk statement directly from any
+hypothetical sequence violating the original conjecture. It retains a
+fixed area fraction in both groups, even when all of their particles
+are required to accumulate very little strain compared with the number
+of scales crossed.
+
+\paragraph{Necessary configuration.}
+Fix the compression and mixing fractions of the original half-band problem.
+Suppose a sequence mixes at $\epsilon\downarrow0$ with action
+$o(\log(1/\epsilon))$. Fix any $a>0$. There are smooth torus flows $Y$
+with action exactly $a$, identity initial map and Jacobians in
+$[\lambda^2,\lambda^{-2}]$, measurable sets $E$ of disk centers, dyadic
+radii $r(x)\le1/8$ and integers $m(x)$ with
+\[
+ |E|\le C_\lambda a,\qquad \inf_E m\longrightarrow\infty,\qquad
+ \int_E m(x)\dd x\longrightarrow\infty.                         \tag{1}
+\]
+There are numbers $\delta\downarrow0$ and an absolute $c>0$.
+For every selected $B=B(x,r(x))$ there are compact sets $U,V\subset
+\overline B$, each of initial area at least $c|B|$. Writing $F=Y_1$,
+$d$ for torus distance, $b$ for the velocity of $Y$, and
+$S(z)=\int_0^1 |D b(t,Y_t z)|_{\rm op}\dd t$, they satisfy
+\[
+ \inf_{u\in U,v\in V} d(Fu,Fv)\ \ge\ c\,2^{m(x)}r(x),
+ \qquad \sup_{U\cup V} S \le \delta m(x).                       \tag{2}
+\]
+The fraction of $\{S>\delta m(x)\}$ in every concentric disk of
+radius at most $1/8$ is at most a fixed small constant.
+Each group has area at least $\lambda^2 c|B|$ at every time.
+The selected disks can overlap.
+
+\paragraph{An endpoint estimate with an area quantile.}
+For a smooth map $F$ consider concentric disks $B_j(x)$ of radii
+$r_j=2^{-j}$, $j\ge3$. Draw two independent uniform points $u,v$ in
+the disk and define $q_j(x)$ as the least number with
+$\Pr(d(Fu,Fv)>q_j)\le p$, where $p=1/64$.
+Put $L(x)=\max(1,\sup_j q_j(x)/r_j)$.
+These quantities are measurable by integration of level indicators.
+They are bounded for each smooth map. For every $x,y$,
+\[
+ d(Fx,Fy)\le C d(x,y)(L(x)+L(y)).                                \tag{3}
+\]
+Indeed each $B_j(x)$ has a subset of relative area at least $1-p$ with
+images within $L(x)r_j$ of one target point, by averaging over the
+first draw. Consecutive such subsets intersect since the child has
+one quarter of the parent area. Their target points approach $Fx$ by
+continuity (the target points may be taken as images of disk points).
+Summing consecutive target distances bounds the distance from $Fx$
+to each image in the outer subset by $4L(x)r_j$. If $0<d(x,y)\le1/16$,
+choose a dyadic $r_j\in[d(x,y),2d(x,y)]$. The two disks overlap in a
+disk of radius at least $r_j/2$, so their outer subsets intersect.
+Larger initial distances are covered by the torus diameter.
+This adapts the \href{which-disks-witness-large-image-diameter.pdf}
+{nested-disk intersection argument} to arbitrary stages. In particular
+for every pair measure of mass at most one whose marginals are bounded by area,
+\[
+ \int \log^+\frac{d(Fu,Fv)}{d(u,v)}\dd\mu
+          \le C+2\int_\T \log L(x)\dd x .                        \tag{4}
+\]
+Set the integrand to zero on the diagonal.
+
+\paragraph{Passage from the original problem.}
+Restrict terminal area to the image of the initial strip $1/8<y<3/8$.
+From each such terminal point draw a uniform $\epsilon$-neighbor,
+retaining it if it is white. The resulting pair measure has mass at least
+$\lambda\kappa/4$ and both marginals bounded by area. Every retained pair
+goes from distance at most $\epsilon$ to at least $1/8$ in reversed time.
+Split this reverse flow into $n=\max(1,\lceil A/a\rceil)$ equal-action
+stages, $A$ the original action. The Jacobian ratio between any
+two times lies in $[\lambda^2,\lambda^{-2}]$, also after reversal.
+Each transported marginal is bounded by $\lambda^{-2}$ times area.
+The sum of positive endpoint log ratios of the stages dominates the
+total log ratio, pair by pair. Thus one stage, with its input pair
+measure multiplied by $\lambda^2$, has left side in (4) at least
+$c_{\lambda,\kappa}\log(1/(8\epsilon))/n$, which diverges. Its action
+is at most $a$. Append a horizontal smooth shear followed by its
+reverse with the missing action, flatly reparametrizing the
+pieces at their joins. The added maps have determinant one and
+compose to the identity. Hence the endpoint map $F$ is unchanged
+and the action equals $a$. Equation (4) gives $\int\log L\to\infty$.
+
+\paragraph{Selecting the disks and removing high-strain particles.}
+Where $L>8$, choose the first $j$ with $q_j/r_j>L/2$ and set
+$m=\lfloor\log_2 L\rfloor-2$. On the other centers set $m=0$.
+Write $H=\int_\T m\to\infty$. Each chosen disk has pair probability
+greater than $p$ of terminal distance $>D=2^m r_j$.
+The \href{almost-isometries-and-pair-doublings.pdf}
+{fixed-distortion theorem} supplies a set of complement area
+at most $C_\lambda a$ on which $F$ increases distances by at most $5/4$.
+For $m\ge3$ each selected disk therefore has complement fraction
+at least $p/2$. The area of their centers is at most $C_\lambda a$
+by the weak maximal inequality.
+
+Fix $\beta=p/256$. Let $T(x)$ be the supremum, over concentric disks of
+radii at most $1/8$, of the upper $\beta$-quantile of $S$, using
+the same upper-tail convention as for $q_j$.
+If $T(x)>t$, the centered maximal function of $\mathbf1_{\{S>t\}}$ exceeds
+$\beta$ at $x$. Rational radii suffice for this strict inequality
+by continuity of disk integrals in radius. The disk covering inequality
+followed by layer integration gives $\int T\le C\beta^{-1}\int S
+\le C_\lambda a/\beta$.
+Take $\delta=H^{-1/3}$, and retain only centers with $m\ge H^{1/3}$
+and $T\le\delta m$. The discarded integral of $m$ is at most
+$H^{1/3}+\delta^{-1}\int T=o(H)$. This proves (1) and the asserted
+concentric density bound.
+
+To extract compact separated groups in the actual torus metric, embed
+each circle as a Euclidean circle of radius $1/(2\pi)$ in a separate
+coordinate plane. Chord distance on the resulting product is between
+$(2/\pi)d$ and $d$. Some one of the four scalar coordinates of the
+embedded terminal point then differs between the two draws by more
+than $D/\pi$ with probability at least $p/4$. Its distribution is
+atomless, since $F$ is a diffeomorphism and every coordinate level has
+zero area. Remove its lower and upper $\gamma=p/32$ tails temporarily.
+The probability that either draw lies in a removed tail is at most
+$4\gamma<p/4$, so the two quantile cutoffs are at least $D/\pi$ apart.
+Take $U,V$ to be the original lower and upper closed tails restricted
+to $\overline B\cap\{S\le\delta m\}$. Each retains relative area
+at least $\gamma-\beta$. The scalar coordinate is $1$-Lipschitz in
+torus distance. This proves (2).
+
+\paragraph{Common separation times and enclosing circles.}
+The continuous function $h(t)=\min_{U\times V} d(Y_tu,Y_tv)$
+starts at most $2r$ and ends at least $D/\pi$. For every dyadic
+$s$ strictly between these bounds there is a last time $t_s$ with
+$h(t_s)=s$. These times strictly increase with $s$, and every
+cross-group pair stays at least $s$ apart throughout $[t_s,1]$.
+Thus the same positive-area groups work simultaneously for all these
+terminal separation thresholds. The pair realizing the minimum may change.
+
+There is also a constraint outside the selected disk. Use the planar lift
+of $F$, and any radius $\rho\ge r$ with $2\pi\rho\,e^\sigma\le D/\pi$
+and $\rho\le1/4$. The image of the enclosing circle is a Jordan curve
+bounding a closed domain containing points separated by at least $D/\pi$.
+Its length is at least $2D/\pi$ by projection onto the line of their displacement.
+On $\{S\le\sigma\}$ Gronwall gives $\|DF\|_{\rm op}\le e^\sigma$.
+Consequently on \emph{each} such circle,
+\[
+ \int_{\partial B(x,\rho)\cap\{S>\sigma\}}\|DF\|_{\rm op}\,
+                      d\mathcal H^1\ \ge\ D/\pi .
+\]
+In particular for $\sigma=\delta m$ the high-strain set meets every
+enclosing circle up to radius $\min(1/4,D e^{-\delta m}/(2\pi^2))$,
+despite having small area fraction in every concentric disk up to $1/8$.
+A uniform bound on the integral in (1) for configurations satisfying
+(2) would prove the conjecture. The circle inequality alone controls
+image length and supplies no such bound on the velocity-gradient action.
+\end{document}
