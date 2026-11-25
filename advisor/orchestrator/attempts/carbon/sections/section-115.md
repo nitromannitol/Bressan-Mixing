@@ -19,3 +19,7 @@
 
 **Proof.**
 Proved from first principles in `Phase 61 Theorems 1.1–1.4`. $\square$
+
+
+---
+

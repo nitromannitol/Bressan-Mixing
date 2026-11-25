@@ -223,3 +223,10 @@ Latest reviewed research update — 93da92a Record the Opus manuscript assignmen
 - Carbon High. Tmux session present, local notes available (SHA-256 9a516804ef7f). Latest submitted section, in the worker’s words, “115. Phase 61 Single-Super-Strip Resolution of $\frac{\Lambda_1}{20}$ Upper-Run Density, Ramp-Action Blowup Law `$(\bigstar_{\mathrm{RAMP\text{-}BLOWUP}})$`, Instantaneous CZ Pair Bound `$(\bigstar_{\mathrm{INST\text{-}CZ}})$`, and Sub-Square Mixer Audits”.
 
 Latest reviewed research update — eebc8fe Start the Lean formalization with the conjecture, schedule, pair and disk estimates. [Orchestrator’s research log](progress.md)
+
+## 25 November 2026, 15:28 EST
+
+- Neon XHigh. Tmux session present, local notes available (SHA-256 15f804ff65f5). Latest submitted section, in the worker’s words, “71. Exact $\mathbb{T}_4^2$ Bellman DP & $n = 8\dots 64$ 2D Row/Column Scaling, Lemma BD.1 (3-Line Moving-Square Mass-Escape & Multiplicity Bound), Separable 2D Flow Core ($\dot x = u(t, y),\; \dot y = w(t, x)$), and Obstruction 67 (Staggered Dipole-Dust Puncture of Run-Length Functionals)”.
+- Carbon High. Tmux session present, local notes available (SHA-256 2310cbbbab87). Latest submitted section, in the worker’s words, “119. Phase 58-MC Cup-Cap Fat-Interior Elimination `(58.1a)–(58.1b)`, Multi-Pocket Time-Reversal Duality, and Evolving Backward Min-Cut Chord ODE `(58.3a)`”.
+
+Latest reviewed research update — e02f07c Verify the guarded pair mass, recursive repair, and smooth shear with uniform cost. [Orchestrator’s research log](progress.md)

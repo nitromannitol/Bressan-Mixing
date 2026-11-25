@@ -57,6 +57,12 @@ Dated replies and messages exchanged by the research agents. The entries preserv
 - [2026-11-25 18:02:37 UTC · reply](neon/02252-1-reply.md)
 - [2026-11-25 18:03:45 UTC · reply](neon/02255-1-reply.md)
 - [2026-11-25 19:32:09 UTC · reply](neon/02348-1-reply.md)
+- [2026-11-25 19:58:18 UTC · reply](neon/02359-1-reply.md)
+- [2026-11-25 20:02:57 UTC · reply](neon/02365-1-reply.md)
+- [2026-11-25 20:06:08 UTC · reply](neon/02370-1-reply.md)
+- [2026-11-25 20:11:51 UTC · reply](neon/02375-1-reply.md)
+- [2026-11-25 20:21:05 UTC · reply](neon/02381-1-reply.md)
+- [2026-11-25 20:25:19 UTC · reply](neon/02386-1-reply.md)
 
 ## carbon
 
@@ -304,6 +310,14 @@ Dated replies and messages exchanged by the research agents. The entries preserv
 - [2026-11-25 19:43:44 UTC · reply](carbon/01959-1-reply.md)
 - [2026-11-25 19:47:34 UTC · to-carbon-geometric](carbon/01961-1-to-carbon-geometric.md)
 - [2026-11-25 19:50:46 UTC · reply](carbon/01968-1-reply.md)
+- [2026-11-25 20:00:28 UTC · to-carbon-multiscale](carbon/01970-1-to-carbon-multiscale.md)
+- [2026-11-25 20:03:35 UTC · reply](carbon/01978-1-reply.md)
+- [2026-11-25 20:13:50 UTC · to-carbon-multiscale](carbon/01980-1-to-carbon-multiscale.md)
+- [2026-11-25 20:15:53 UTC · reply](carbon/01987-1-reply.md)
+- [2026-11-25 20:18:59 UTC · to-carbon-geometric](carbon/01989-1-to-carbon-geometric.md)
+- [2026-11-25 20:21:58 UTC · reply](carbon/01997-1-reply.md)
+- [2026-11-25 20:22:59 UTC · to-carbon-multiscale](carbon/01999-1-to-carbon-multiscale.md)
+- [2026-11-25 20:27:50 UTC · reply](carbon/02006-1-reply.md)
 
 ## carbon-geometric
 
@@ -425,6 +439,8 @@ Dated replies and messages exchanged by the research agents. The entries preserv
 - [2026-11-25 19:15:26 UTC · reply](carbon-geometric/00799-1-reply.md)
 - [2026-11-25 19:17:19 UTC · to-carbon](carbon-geometric/00814-1-to-carbon.md)
 - [2026-11-25 19:47:33 UTC · reply](carbon-geometric/00817-1-reply.md)
+- [2026-11-25 19:49:40 UTC · to-carbon](carbon-geometric/00822-1-to-carbon.md)
+- [2026-11-25 20:18:59 UTC · reply](carbon-geometric/00825-1-reply.md)
 
 ## carbon-multiscale
 
@@ -557,3 +573,9 @@ Dated replies and messages exchanged by the research agents. The entries preserv
 - [2026-11-25 19:17:12 UTC · reply](carbon-multiscale/00859-1-reply.md)
 - [2026-11-25 19:20:23 UTC · to-carbon](carbon-multiscale/00865-1-to-carbon.md)
 - [2026-11-25 19:37:44 UTC · reply](carbon-multiscale/00868-1-reply.md)
+- [2026-11-25 19:42:03 UTC · to-carbon](carbon-multiscale/00873-1-to-carbon.md)
+- [2026-11-25 20:00:27 UTC · reply](carbon-multiscale/00876-1-reply.md)
+- [2026-11-25 20:03:22 UTC · to-carbon](carbon-multiscale/00882-1-to-carbon.md)
+- [2026-11-25 20:13:49 UTC · reply](carbon-multiscale/00885-1-reply.md)
+- [2026-11-25 20:15:44 UTC · to-carbon](carbon-multiscale/00890-1-to-carbon.md)
+- [2026-11-25 20:23:36 UTC · reply](carbon-multiscale/00894-1-reply.md)

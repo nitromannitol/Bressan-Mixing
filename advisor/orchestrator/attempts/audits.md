@@ -2,6 +2,9 @@
 
 Newest first. Each link goes to the exact entry in the orchestrator’s log, including earlier conclusions that were subsequently corrected.
 
+- [25 November 2026 at 20:18 UTC](../progress.md?plain=1#L1728)
+- [25 November 2026 at 20:15 UTC](../progress.md?plain=1#L1724)
+- [25 November 2026 at 20:00 UTC](../progress.md?plain=1#L1720)
 - [25 November 2026 at 19:56 UTC](../progress.md?plain=1#L1716)
 - [25 November 2026 — Independent Sol xhigh review of the published paper](../progress.md?plain=1#L1712)
 - [25 November 2026 — Preparation of the manuscript](../progress.md?plain=1#L1706)
