@@ -1,5 +1,5 @@
 \documentclass[10pt,reqno]{amsart}
-\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[letterpaper,hmargin=1in,vmargin=0.85in]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,amsmath,amssymb,microtype}
 \usepackage[hidelinks]{hyperref}
@@ -111,22 +111,22 @@ time-one map $P$,
  |Pz-Pw|\ge1\quad(z\in X,\ w\in Y),\qquad
  \A(f)\le C\frac{L}{\log L}.
 \]
-A single horizontal strip of width one separates the two terminal sets.
+The sets can be chosen so that $P(X)\subset\{y<-1/2\}$ and $P(Y)\subset\{y>1/2\}$, with $\|f\|_\infty\le C$.
 \end{theorem}
 \begin{proof}
-Fix $a=1/32$ and $\lambda_0=16$. Take the least admissible $n$ such that
+Fix $a=1/64$ and $\lambda_0=32$. Take the least admissible $n$ such that
 $h=n^{-n}\le\varepsilon/(4\lambda_0)$. Choose an odd multiple $d$ of $h/2$
 in $[\varepsilon/(2\lambda_0),\varepsilon/\lambda_0]$.
 Such multiples are spaced by $h$. Let $T(z)=z+(0,d)$ and put
 $\lambda=\varepsilon/d\in[\lambda_0,2\lambda_0]$. On the torus $T$
 exchanges the fine colors, up to their boundaries.
 
-Let $F=G^{-1}$ for the flow of Lemma~\ref{lem:speed} with $\eta=1/32$.
-Set $U_0=(a,1/2-a)$ and $U_1=(1/2+a,1-a)$ in $\T$. In the open unit
-square keep only those $z\in A_h$ for which the height of $Fz$ belongs
+Let $F=G^{-1}$ for the flow of Lemma~\ref{lem:speed} with $\eta=1/64$.
+Set $U_0=(a,1/2-a)$ and $U_1=(1/2+a,1-a)$ in $\T$. In $(0,1)\times(1/3,2/3)$ keep only those $z\in A_h$ for which the height of $Fz$ belongs
 to $U_0$ and the height of $F(Tz)$ belongs to $U_1$, computed modulo
-one. This open set $S$ has area at least $1/2-\eta-4a$.
-Indeed, the blue seeds sent to the wrong half and the white partners
+one. This open set $S$ has area at least $1/6-h/4-\eta-4a>1/16$ for small $h$.
+The interval $(1/3,2/3)$ contains blue length at least $1/6-h/4$ by the periodic primitive bound.
+The blue seeds sent to the wrong half and the white partners
 sent to the wrong half account together for at most
 $|A_h\mathbin\triangle F^{-1}(A_1)|$. The two height
 collars removed from each target half cost another $4a$, since $T$ and
@@ -135,13 +135,11 @@ $F$ preserve area. Boundaries have measure zero.
 
 Lift the time-reversed velocity to $u$ on $\mathbb R^2$.
 Trajectories from $S$ and $TS$ stay in a fixed box by Lemma~\ref{lem:speed}.
-For small $\varepsilon$ both $d$ and the travel bound are below $1/2$.
-Thus both lifted terminal heights lie in $(-1/2,2)$. For each seed the
-first height belongs to $U_0+k$ and the second to $U_1+j$, for integers
-$k,j\in\{-1,0,1\}$. Some fixed pair of these intervals retains an open
-part of $S$ of area at least $|S|/9>1/36$. By cutting this part at a
-vertical line we can take an open subset $S'$ of area exactly
-$\lambda^{-2}$, since the area to the left varies continuously.
+For small $\varepsilon$ the travel bound is at most $9/32$ and $d<1/32$.
+Thus both lifted trajectories stay at heights strictly between zero and one.
+Their terminal heights lie in $U_0$ and $U_1$, respectively.
+By cutting $S$ at a vertical line we take an open subset $S'$ of area
+exactly $\lambda^{-2}$, since the area to the left varies continuously.
 Take a stream function $\psi(t,0)=0$ with
 $\nabla^\perp\psi=u$, and a smooth compactly supported cutoff $\chi$
 equal to one on a neighborhood of that box. The field
@@ -153,14 +151,25 @@ the product gives
 \[
  \A(\widetilde u)\le C\big(\A(v)+V(v)\big)\le Cn .
 \]
-Every lifted height in $U_0+\mathbb Z$ has distance at least $2a$ from
-every height in $U_1+\mathbb Z$, including those in different unit
-squares. Finally put $X=\lambda S'$, $Y=\lambda TS'$ and
-$f(t,z)=\lambda\widetilde u(t,z/\lambda)$. The two sets have area one,
-the initial translation is exactly $(0,\varepsilon)$, and the terminal
-two terminal height intervals are separated by a gap of at least $2a\lambda\ge1$. The dilation multiplies the action by
-$\lambda^2\le4\lambda_0^2$. Minimality of $n$ gives $n=O(L/\log L)$.
+Put $D(z)=\lambda(z-(0,1/2))$, $X=D(S')$, $Y=D(TS')$, and
+$f(t,z)=\lambda\widetilde u(t,D^{-1}z)$.
+The two sets have area one and the initial translation is exactly
+$(0,\varepsilon)$. The terminal heights are below $-\lambda a$ and
+above $\lambda a$, respectively, with $\lambda a\ge1/2$. The bounded
+dilation preserves a uniform speed bound and multiplies the action by
+$\lambda^2\le4\lambda_0^2$.
+Minimality of $n$ gives $n=O(L/\log L)$.
 \end{proof}
+
+The sets may also be taken compact. By inner regularity, $S$ contains
+a compact subset of area greater than $\lambda^{-2}$. Cutting this subset
+by a closed half-plane gives a compact subset of the desired area.
+In each fixed dimension $m>2$, take its product with $[0,1]^{m-2}$,
+and the same product for its translate. Use the velocity
+$(\theta(w)f(t,z),0)$, where $\theta$ is smooth, compactly supported and
+one on the cube. Its divergence is zero. Its action is bounded by
+$C_m(\A(f)+\int_0^1\int |f|)$, and the latter integral is bounded by the
+fixed support and speed.
 
 \subsection*{Related work}
 Bressan~\cite[Conjecture 2]{bressan} allows any measure-preserving
@@ -175,7 +184,8 @@ AI agents carried out the mathematical work and drafted this paper without
 human involvement. A GPT-6.2 Astra agent at maximum reasoning effort
 developed the speed estimate and the separation construction. Codex
 coordinated the independent checks and prepared the text. A GPT-6.2 Sol
-agent checked a second proof using a fixed annulus.
+agent reviewed the bounded-speed and exact-translation arguments and also
+checked a second proof using a fixed annulus.
 
 \begin{thebibliography}{2}
 \bibitem{bressan} A. Bressan, \emph{A lemma and a conjecture on the cost
