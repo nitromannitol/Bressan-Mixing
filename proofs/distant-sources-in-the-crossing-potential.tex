@@ -1,0 +1,137 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=.94in,vmargin=.82in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Distant sources in the crossing potential}}
+\newcommand{\dd}{\,d}
+\newcommand{\ind}{\mathbf 1}
+\begin{document}
+\begin{center}
+{\Large\bfseries Distant sources in the crossing potential}\\[3pt]
+24 November 2026
+\end{center}
+
+Carbon's November 24 commutator report isolates sources at
+distances greater than any fixed power of the stack height times
+their own radius. Two spatial estimates apply even to those
+sources. The first transfers a high stack to intermediate sources
+while preserving a finer stack at the original point. The second
+controls the total fine crossing cost charged to gradient outside
+a high coarse stack. Neither estimate uses future flow data.
+
+Write $k_R(u)=R/(R^2+|u|^2)^{3/2}$ for dyadic radii in a finite
+range and $0\le F_R\le B$ for the coarse densities at a fixed
+time. For a subset of radii $I$ let $U_I(x)=\sum_{R\in I}k_R*F_R(x)$;
+write $U$ for the full sum. All claims hold on the plane or the
+flat torus (with its distance). The kernel has integral at most
+$2\pi$. The proof uses the geometric decay of its spatial tail.
+In a normalized disk the densities can be extended by zero.
+
+\paragraph{A common physical cutoff for the middle third.}
+Fix a point $x$ and any interval of radii with total potential
+$V$ there. For $V\ge C B$ there are two radii $t_+>t_-$ and a
+collection of middle contributions $(r,y)$ of total weight
+at least $V/5$, where weight is $k_r(x-y)F_r(y)\dd y$, such that
+\begin{align*}
+ &t_-<r<t_+,\qquad |x-y|\le t_+/32,\\
+ &\sum_{R\ge t_+}(k_R*F_R)(y)\ge V/4,\\
+ &\sum_{R\le r/32}\int_{|w-x|\le r/8} k_R(x-w)F_R(w)\dd w
+                                                    \ge V/4 .
+\end{align*}
+All sums here use the original interval. A mark may have
+$|y-x|/r$ arbitrarily large.
+
+To prove it, partition the ordered radii into three consecutive
+ranges of weight $V/3+O(B)$ at $x$, using the single-radius
+bound $2\pi B$. Take $t_+$ to be the smallest radius of the
+top range and $t_-$ the largest of the bottom. For any $s>0$,
+\[
+ \sum_{R\le s}\int_{|w-x|>s/H} k_R(x-w)F_R(w)\dd w
+              \le C B(1+\log H),\qquad H\ge1.                 \tag{1}
+\]
+Indeed the integral without $B$ is at most
+$2\pi\min(1,HR/s)$, summable geometrically for $R<s/H$.
+Taking $s=t_+$, $H=32$, discards only $O(B)$ of the entire
+middle range. On the retained marks, for $R\ge t_+$ the kernel
+at $y$ is at least $(1+1/32)^{-3}$ times its value at $x$,
+by the triangle inequality in the denominator. At the bottom,
+remove the at most six radii $r/32<R\le t_-$, each of weight
+$O(B)$. By (1) with $s=r$, $H=8$, removing bottom mass
+from outside $B(x,r/8)$ costs only another $O(B)$. Increasing
+the absolute threshold for $V/B$ proves all three assertions.
+
+\paragraph{An exponentially small aggregate charge outside the coarse stack.}
+Suppose $0\le f_r\le B$ are fine densities and restrict them to
+points $x$ with $U_{R\ge16r}(x)\ge 2T$. For $z$ with $U(z)\le T$,
+and $T\ge C B$, one has
+\[
+ W_{\rm fine}(z):=\sum_r\int k_r(x-z) f_r(x)
+     \ind_{\{U_{R\ge16r}(x)\ge 2T\}}\dd x
+       \le C B\,\frac{U(z)}{T}\,e^{-cT/B}.                  \tag{2}
+\]
+In particular this bounds each grain of gradient directly after
+the fine marginal has been integrated. No uniform outside bill
+for each individual pair is needed.
+
+Choose $L=2^{\lfloor c_0T/B\rfloor}\ge16$ with $c_0$ small.
+At each retained $x$, removing $16r\le R<Lr$ costs at most $T/4$.
+Put $d=|x-z|$. Terms with
+$(R^2+|w-x|^2)^{1/2}\ge 32d$ contribute at most
+$(1+1/32)^3 U(z)$ in total, by kernel comparison. Thus weight
+at least $T/2$ remains with $R\ge Lr$,
+$R<32d$ and $|w-x|<32d$. On this set $|w-z|<33d$ and
+\[
+                    k_r(x-z)\le C(r/R) k_R(w-z).
+\]
+Multiply the remaining coarse sum by $k_r(x-z)f_r(x)$, integrate
+in $x$, and sum in $r$. After the comparison, use
+$\int k_R(x-w) f_r(x)\dd x\le 2\pi B$, and then
+$\sum_{r\le R/L}r/R\le 2/L$. The result is
+$(T/2)W_{\rm fine}(z)\le C B U(z)/L$, proving (2).
+The same proof works for a fixed ratio strictly larger than one
+in place of two, by changing the constants.
+
+\paragraph{Cutoffs and damping bills.}
+For a fixed outer cutoff equal to one on $|u|\le d_0$ and
+between zero and one elsewhere, the difference between a
+truncated and untruncated stack at any point is at most
+$CB\sum_R R/d_0\le C B R_{\max}/d_0$. This is $O(B)$ for the
+radii and outer disk cutoffs in Carbon's report. Apply the
+uncut estimates with this additive slack and use any slightly
+smaller numerical fractions in the first assertion. For (2)
+the high-to-low ratio retains a fixed gap. Truncating the
+fine charging kernel can only decrease the outside charge.
+If just the first endpoint is known to have a high coarse stack
+and the second endpoint is within $r$, then both values of
+$U_{R\ge16r}$ differ by at most $CB$: indeed
+$\|\nabla k_R\|_1\le C/R$ and the sum of $r/R$ converges.
+The bounds apply to either endpoint.
+
+For example, restrict the fine pairs to successful windows on
+which their coarse stack at radii $R\ge16r$ stays above $2T$.
+At a given time their undamped active marginal at each radius
+is bounded by $B$. Let $b^{\rm out}$ denote the portion of
+Carbon's two-endpoint kernel bill from points with coarse stack
+below $T$. Integrating (2) against $g=|Db|$ in space and time
+and using both marginals gives
+\[
+     \sum_r\int b^{\rm out}_r(\text{end})\dd\mu
+                      \le C B e^{-cT/B}\iint g .
+\]
+Consequently the total mass of these windows with outside bill
+$>1/2$ is at most twice the right side. On the remaining
+windows with total bill at least one, the inside bill is at
+least $1/2$, and its damped integral is at least
+$e^{-1/2}(1-e^{-1/2})$. This supplies an aggregate replacement
+for the proposed pointwise distant-gradient comparison. In
+particular it does not compare a dimensionless coarse potential
+to a bare inverse-area kernel.
+
+The estimates preserve the outer and inner spatial tests without
+a cutoff on $|y-x|/r$, and remove the large outside bill at an
+exponentially small cost in mass. Summing the number of restarted
+time blocks attached to these middle contributions and controlling
+the base-level induction coefficient are still necessary for the
+full mixing bound.
+\end{document}
