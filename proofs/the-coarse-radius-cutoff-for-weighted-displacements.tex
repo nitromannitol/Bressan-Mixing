@@ -1,0 +1,125 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=.95in,vmargin=.83in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{1.3em}
+\newcommand{\dd}{\,d}
+\begin{document}
+\begin{center}
+{\Large\bfseries The coarse-radius cutoff for weighted displacements}\\[3pt]
+25 November 2026
+\end{center}
+Carbon's Section 41.3 attempts to eliminate all scales $R\ge16\eta$
+at cost $O(\eta)$, where $\eta$ is the gradient action (we take
+unit compression in the example). Its proof sums the integral of a
+nonnegative density over displacement superlevel sets. We compute
+the actual bound from its two estimates and test it on a smooth
+incompressible flow.
+
+\paragraph{The sum.}
+Let $H_R$ be a displacement superlevel set with $|H_R|\le
+C_0\eta^2/R^2$. Let $N\ge0$ have mass $m>0$ and satisfy
+$|\{N>s\}|\le C_0m e^{-c_0s}$ for $s\ge s_0$ with fixed constants.
+These are the estimates for $\mathcal N_h$ used in Section 41.3,
+where $m\le C_0\eta$. For dyadic radii and any $R_0>0$,
+\[
+ \sum_{R\ge R_0}\int_{H_R}N
+ \le C m\left(1+\log^+\frac{\eta}{R_0\sqrt m}\right).            \tag{1}
+\]
+Indeed write $a=C_0\eta^2/R^2$. For $a\le m$, integrate the
+layer-cake bound $\min(a,C_0m e^{-c_0s})$ above $s_0$ to get
+$Ca(1+\log(m/a))$, including the contribution below $s_0$.
+For $a>m$ use the mass bound $m$. Starting at
+$R\asymp\eta/\sqrt m$, the former bounds sum to $Cm$ by geometric
+decay. The number of remaining terms is at most
+$C(1+\log^+(\eta/(R_0\sqrt m)))$. This proves (1).
+In particular $R\gtrsim\sqrt\eta$ costs $O(\eta)$ whenever
+$m\le C_0\eta$: if $m\ll\eta$ use
+$m\log(\eta/m)\le C\eta$. At $R_0=16\eta$ and $m\asymp\eta$
+the bound is $O(\eta\log(1/\eta))$.
+
+\paragraph{Sharpness for actual displacement superlevel sets.}
+Embed a disk of radius $2\ell$ in the unit flat torus. In coordinates
+$z$ about its center choose the smooth time-independent velocity
+$b(z)=\chi(|z|/\ell)Jz$, with $J$ rotation by a right angle,
+$\chi=1$ on $[0,1]$ and $\chi=0$ on $[2,\infty)$.
+It has zero mean, divergence zero, and action $\eta=c_\chi\ell^2$
+during $0\le t\le1$. On the whole inner disk the time-one
+map is exact rotation through one radian. Therefore
+$|X_1z-z|\ge c\ell$ on $\ell/2<|z|<\ell$.
+This is valid also for the path maximum or integrated path length.
+
+Take $h_1$ to be the indicator of $5\ell/8<|z|<7\ell/8$, of mass
+$m\asymp\ell^2\asymp\eta$. It is an admissible marginal density
+for a symmetric sub-area coupling, for example the diagonal one.
+A local average $N=K_s*h_1$ with a unit-mass disk kernel of radius
+$s<\ell/32$ has $0\le N\le1$, total mass $m$, and support in the
+rotation annulus. This is also the single-scale version of
+$\mathcal N_h=\sum_j K_j*(h_1\mathbf1_{E_j})$. Consequently for
+$H_R=\{|X_1z-z|\ge R/8\}$ one has $\int_{H_R}N=m$ for every
+$16\eta\le R\le c\ell$. Their sum is at least
+$c'\eta\log(1/\eta)$ as $\ell\downarrow0$. Both numerical premises
+used for (1) hold with absolute constants in this example.
+The example tests the proposed use of the distribution estimates;
+the weights are not claimed to arise from a near-extremizing
+crossing family.
+
+\paragraph{Testing the same step on genuinely separating pairs.}
+The loss can also occur on a marginal supported entirely on labels
+with an unbounded number of actual successes above $16\eta$.
+For $n\to\infty$, put $\ell=e^{-n^2}$ and embed a square of side
+$s=\ell/(10\sqrt n)$ centered at distance $3\ell/4$ from the
+rotation center. Before rotating, perform the local
+\href{duration-spread-under-every-clock-in-a-smooth-mixer.pdf}
+{smooth digit exchanges} inside this square. In square coordinates
+pair each point to the point with the binary height digit of weight
+$h=2^{-n}s$ flipped and all other coordinates fixed. This is an
+area-preserving involution. The $n-1$ adjacent digit exchanges
+promote this digit to weight $s/2$; the ideal final gap is $s/2$
+and the initial gap is $h$. Each exchange costs at most $Cs^2$
+and all particles stay in the square. The cited smoothed swaps
+implement every ideal endpoint off a set of total area at most
+$s^2/100$, by choosing the seam errors for these finitely many
+stages. Remove bad labels and their partners, preserving symmetry.
+The resulting coupling has mass $m\asymp s^2$ and first marginal
+density $h_1\le1$. Every pair completes at least $n-O(1)$ true
+dyadic doublings, at radii between $h$ and $s/2$. A regularization
+smaller than $h/100$ changes this count by at most a fixed constant.
+
+Follow these swaps by the preceding rotation with smooth flat-ended
+clocks. The total action $\eta$ is between $c\ell^2$ and
+$C(\ell^2+ns^2)\le C'\ell^2$. The whole square moves a distance
+at least $c\ell$, even accounting for the preliminary swaps.
+Unmodified labels in a small neighborhood of the square undergo
+the same rigid rotation. Thus the support of $N=K_h*h_1$ is in
+$H_R$ for every $16\eta\le R\le c\ell$. In particular,
+\[
+ \sum_{R\ge16\eta}\int_{H_R}N
+       \ge c m\log(1/\ell)\ge c' n\eta .
+\]
+All the stated successful dyadic radii themselves exceed $16\eta$
+for large $n$, since $2^{-n}s/\ell^2\to\infty$. Their integrated
+count on this family is of order $nm\asymp\eta$ (before and after
+rotation the pair gap never exceeds $2s$). This example puts the
+loss on a small marginal with long real histories, without realizing
+the near-extremality assumed in the final thin-throat reduction.
+
+\paragraph{Implication for the proof.}
+In the split proposed in Section 41.3, the term
+$|H_R|\log(R/\eta)$ sums by the given upper bound to $O(1)$ from
+$R\asymp\eta$, since at the first few radii $\eta^2/R^2$ has
+fixed size. Using the small mass of $N$ improves this to (1).
+This leaves the interval from order $\eta$ to order $\sqrt\eta$
+when $m\asymp\eta$. Its cost is negligible compared to a candidate
+count $K_*\eta$ if $\log(1/\eta)=o(K_*)$, and it is bounded by a
+fixed multiple of $\eta$ on any fixed budget range away from zero.
+
+Rigid rotation preserves all distances between points of the inner
+disk. Large individual displacements there can therefore account
+for many terms of this upper estimate even for pairs with no
+separation growth. Controlling genuine pair separation, or first
+justifying a lower budget cutoff for the exact family to which
+the sum is applied, could still remove the loss. The example
+does not refute the proposed bound on genuine crossings.
+\end{document}
