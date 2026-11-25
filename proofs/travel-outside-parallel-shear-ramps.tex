@@ -1,0 +1,141 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[margin=.86in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\T}{\mathbb T^2}
+\newcommand{\dd}{\,d}
+\newcommand{\eps}{\varepsilon}
+\title{How much travel is required outside parallel shear ramps?}
+\author{Referee check of Carbon's Phase 49 construction}
+\date{25 November 2026}
+\begin{document}
+\maketitle
+Split any genuine half-band mixer, in reverse time, into
+$u(s,x,y)=(0,g_s(x))+v(s,x,y)$. Translations can first be removed
+by a translating frame. Neither summand needs to act on disjoint time
+intervals. Put
+\[
+ V=\int_0^1{\rm TV}(g_s)\dd s,\qquad
+ D=\int_0^1\!\int_{\T}|v|\dd x\dd y\dd s.
+\]
+Under the original all-time Jacobian bounds and every-disk test,
+there is $c=c(\kappa,\lambda)>0$ such that for sufficiently small $\eps$,
+\begin{equation}
+       \eps V\le c\quad\Longrightarrow\quad D\ge\frac{c}{1+V}.       \tag{1}
+\end{equation}
+This tests the two types of motion in the proposed construction. It
+allows arbitrary behavior of the remaining field $v$.
+
+\paragraph{A bound for each cohort on the true history.}
+Write $Z_s$ for the reverse trajectories starting at terminal labels,
+$\mu$ for the symmetric measure on terminal pairs at distance less
+than $\eps$ with one member from the initial deep blue band
+$1/8<y<3/8$ and the other initially white. Use density
+$1/(2\pi\eps^2)$ on each orientation. Every disk contains white
+fraction $\kappa$ and the deep band has terminal area at least
+$\lambda/4$, so $\mu_0\ge\lambda\kappa/4$. Both terminal marginals
+are dominated by Lebesgue area, and both current marginals are at
+most $\lambda^{-2}$ times area. On every pair the final reverse
+vertical separation on the circle is at least $1/8$.
+
+Set $H(z)=\sup_{0\le t\le1}|\int_0^t v_1(s,Z_s z)\dd s|$ and
+$Y(z)=\int_0^1 v_2(s,Z_s z)\dd s$. These signed integrals are on the
+lift. Let $A_h$ be the pairs $(z,w)$ with $H(z),H(w)\le h$ and
+$|Y(z)-Y(w)|\le1/16$. For $\eps\le1/32$ and $0<h\le1/8$,
+\begin{equation}
+                 \mu(A_h)\le 64(\eps+h)V.                           \tag{2}
+\end{equation}
+Indeed throughout the reverse path the horizontal positions of these
+two labels lie in the circle interval of radius $h+\eps$ about $z_1$.
+Their ramp speeds differ in absolute value by at most the variation
+of $g_s$ on that interval. Reaching the final vertical separation
+requires cumulative absolute ramp-speed difference at least
+$1/8-\eps-1/16\ge1/32$. Thus the interval carries at least $1/32$
+of the measure $\int_0^1 |g_s'|\dd s\,\dd x$. Integrate over the first
+marginal and use Fubini. This gives (2) without a conditional
+independence assumption about successive steps.
+
+Markov's inequality and the two current marginal bounds give
+\[
+ \mu_0\le64(\eps+h)V+2\lambda^{-2}D/h+32\lambda^{-2}D.
+\]
+Choose $h=\mu_0/[256(1+V)]$. If $\eps V\le\mu_0/256$, the
+first term is at most $\mu_0/2$. Rearranging proves (1), after
+decreasing $c$. In particular a claimed cohort of mass $p>0$ can
+have both transverse excursions bounded by $h$ and relative signed
+longitudinal contribution at most $1/16$ only if
+$h+\eps\ge p/(64V)$ when $V>0$.
+
+\paragraph{Consequences for the stated merger scales.}
+If at time $s$ the remaining velocity is supported in disjoint strips
+of widths at most $w(s)$ and vanishes on their lateral edges, integration
+from an edge gives $\int |v(s)|\le w(s)\int |Dv(s)|_{\rm op}$.
+Thus under the same hypotheses
+\[
+  \int_0^1 w(s)\|Dv(s)\|_1\dd s\ge c/(1+V).
+\]
+This last inequality requires the strip hypothesis throughout the
+remaining part of the history. In Phase 49.1, with $n=\log_2(1/\eps)$,
+$L=\lfloor(\log_2 n)/3\rfloor$, $J=2^{L+1}$, the biggest listed fine
+strip has width $R_{q_1}=2^{-n+O((L+6)J)}=2^{-n+o(n)}$.
+The report assigns $V=O(J)$ to parallel ramps. Its fine strips alone
+with $O(n)$ merger action cannot account for the full mixing. A
+completion or further macroscopic stages must provide the missing
+travel. The report explicitly permits such a completion; its effect
+on the purported surviving pairs must be checked as well. Formula (2)
+remains applicable to those pairs even if unrelated labels travel
+arbitrarily far. None of these estimates excludes a cohort on which
+endpoint gradients vanish while the remaining velocity translates it.
+
+\paragraph{Sharpness, including every terminal disk.}
+For integer $N\ge2$ start the prescribed band with a vertical shear
+whose profile agrees with $-Nx$ modulo one outside narrow return
+strips. Use the centered periodic sawtooth, smoothed by convolution
+with an even mollifier. Its total variation is at most $2N$ and can
+be made at least $N$. The ideal signed color now has wavevector
+$(N,1)$. With the sign convention that an inverse shear changes the
+transported phase, the next horizontal shear has profile $-y$ modulo
+$1/N$, giving wavevector $(N,N+1)$. Alternate directions from here,
+replacing one frequency by the sum of the two, using displacements
+modulo the reciprocal of the unchanged frequency. The
+\href{how-far-a-dominant-fourier-mode-can-move.pdf}{stripe calculation}
+gives variation at most two per added shear and amplitudes bounded
+by half the reciprocal of its active frequency. Since these
+frequencies at least double every two steps, their reciprocals sum
+to $O(1/N)$. Use the initial shear as the only ramp and count all
+later strokes in $v$. Time reversal gives the same split and bounds.
+
+For $N\ll1/\eps$ stop at $|k|\ge C_\kappa/\eps$. The ideal disk
+discrepancy from half area is $O(\eps/|k|)$ by integration on parallel
+chords. Each stroke can agree with the ideal phase outside a set
+so small that their total area is $o(\eps^2)$, preserving the disk
+test for the smooth half-band. The actual flow has determinant one.
+Thus $V\asymp N$, $D\lesssim1/N$, and total gradient action
+$O_\kappa(N+\log(1/\eps))$. Taking $1\ll N\ll\log(1/\eps)$ realizes
+the scale of (1) at logarithmic total cost.
+
+\paragraph{A numerical correction to the same report.}
+For its nondecreasing high and low clocks $b_{\rm hi},b_{\rm lo}$,
+if $b_{\rm hi}(1)\ge2/3$ and $b_{\rm lo}(1)<2/3$, the chain rule gives
+\[
+ \int e^{-b_{\rm hi}-b_{\rm lo}}\dd b_{\rm hi}
+   > e^{-2/3}(1-e^{-2/3})
+   =\tfrac14-(e^{-2/3}-\tfrac12)^2<\tfrac14 .
+\]
+The constant on the right is the infimum given just these hypotheses:
+smooth disjoint pulses can accrue all the low clock first to just
+below $2/3$, then exactly $2/3$ of the high clock. Thus the coefficient
+$4$ in Phase 49.3(1) does not follow. Its reciprocal constant
+$[e^{-2/3}(1-e^{-2/3})]^{-1}$ or the simpler $5$ suffices.
+
+\paragraph{Relation to the original problem.}
+The project already controls \emph{true every-disk mixing} for arbitrary
+sequences of global shears by its
+\href{tracking-global-shears-along-the-particles-that-mix.pdf}{nearest-target estimate},
+without a dominant Fourier mode. The more recent frequency argument
+specifically controls the change of that mode when present at each
+switch. Estimate (1) concerns the complementary motion in a parallel-ramp
+description of a general flow. It gives no bound on how efficiently an
+unrestricted complementary motion can produce mixing across all scales.
+\end{document}
