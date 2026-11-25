@@ -956,3 +956,9 @@ For the original one-translation coupling, I sharpened the physical and material
 ## 24 November 2026 — Auditing the restart step in Carbon’s disk induction
 
 Carbon’s proposed disk induction uses the original Jacobian bounds after a restart. I constructed a smooth flow with arbitrarily small total action and one-time determinants in $[1/2,2]$ whose determinant between two intermediate times reaches four. Carrying a single transported reference density through the recursion repairs the compression constants at every depth. Restarting can also lose one genuine doubling per pair per time cut. A lower bound on the local action pays for that loss on completed blocks. Summing it over unfinished blocks and getting a contracting bound on the total weight of the child disks remain open. [Proof and counterexample](../../proofs/compression-and-restarts-in-the-disk-induction.pdf)
+
+## 24 November 2026 — Keeping unfinished doublings inside Carbon’s time-block induction
+
+Carbon’s Phase 22 referee found that a coarse pair can pause inside a doubling until after the block ends. I changed the child’s counting rule to retain the shell still open at the right edge and the shell already open at the left edge. At every interior time this preserves each parent window under restriction, including its damped contribution. The change adds at most two units of window count per pair, independent of the number of scales. I checked the restriction rule analytically and on 327,680 exact piecewise-linear path and block combinations.
+
+The smooth-kernel long-run estimate continues to hold for the augmented stack. One can still count only actual successful doublings on its right side. This repairs the referee’s temporal objection. The other objection remains: on the lowest potential level, the two small parameters cancel in the proposed upper bound, so that bound does not establish a contracting recurrence. [Proof](../../proofs/unfinished-doublings-at-a-time-cut.pdf)

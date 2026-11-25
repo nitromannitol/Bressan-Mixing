@@ -1,0 +1,142 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hmargin=.92in,vmargin=.82in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Unfinished doublings at a time cut}}
+\newcommand{\dd}{\,d}
+\begin{document}
+\begin{center}
+{\Large\bfseries Unfinished doublings at a time cut}\\[3pt]
+24 November 2026
+\end{center}
+
+Carbon's Phase 22 referee identified a time dependence in the disk
+induction. A coarse pair may pass the half-radius, pause while fine
+pairs double, and reach its full radius after the observation block
+ends. The original stack on this block can then contain a contribution
+absent from the restarted stack. The following change makes that
+comparison valid and preserves the global long-run reduction.
+
+\paragraph{The window rule.}
+Write $d(t)$ for the continuous pair separation, optionally plus a
+fixed distance regularizer. Fix a finite dyadic lattice of radii.
+On $I=[s,t]$, skip $r$ if $d(s)\ge r$. Otherwise let $v$ be the
+first time in $I$ with $d(v)=r$. If it exists, use it. If it does
+not exist, use $v=t$ provided $d(t)>r/2$, and skip $r$ otherwise.
+Take $u$ to be the last time in $[s,v]$ at which $d\le r/2$,
+or $s$ if this set is empty. Retain $[u,v)$ when $u<v$. The usual
+successful windows (initial gap $\le r/2$, full radius attained)
+are included unchanged. All formulas below also hold with strict
+initial eligibility in the usual windows. Time atoms for births
+use the post-birth value, and an observation at the right end of
+a block can use the left trace when appropriate.
+
+There are at most two extra windows per pair. A completed window
+failing the usual initial test must have $r/2\le d(s)<r$, which
+selects a single radius. An unfinished window must have
+$r/2<d(t)\le\max_I d<r$, also selecting a single radius. The
+windows at all radii have disjoint interiors and are ordered by
+increasing radius. In fact reaching $r$ is necessary before the
+start in the interior of a window at $2r$; an unfinished radius
+has no successor. At equality the half-open convention resolves
+the shared endpoint.
+
+\paragraph{Exact restriction of every overlapping window.}
+Compute these windows on a parent interval and again on
+$[a,b]\subset I$. If the parent interval $[u,v)$ for radius $r$
+overlaps $(a,b)$ for positive time, the child contains the window
+\[
+                  [\max(a,u),\min(b,v)).
+\]
+Indeed $d(a)<r$ because before $v$ the parent has not reached
+$r$. If the parent reaches $r$ by $b$, the child's first hit is
+the same. Otherwise $b$ lies in the active parent window or is
+the parent's unfinished endpoint, and $d(b)>r/2$. The child
+uses its unfinished window. After $u$ and before $v$ the gap
+stays strictly above the half-radius. If $u\ge a$ the same last
+half-hit is selected, except for a window already active at the
+common left endpoint, where both rules use that endpoint. If
+$u<a$, the child starts at $a$. This proves the assertion.
+At a birth time inside the block the right traces obey the same
+inclusion. Births exactly at the right edge belong to the next
+block. Recomputing on any descendant interval gives the same
+restriction of the original window.
+
+Let $h_r\ge0$ be the damping rate on a window, as in Section 37.
+Weight active pairs at time $z$ by $\exp(-\int_u^z h_r)$, and
+write $J_I$ for the sum of $1-\exp(-\int_u^v h_r)$ at window
+ends, integrated against a symmetric pair measure $\mu$ of mass
+$m$. Then for the original and augmented rules on the same block,
+\[
+  J_I^{\rm orig}\le J_I^{\rm aug}\le J_I^{\rm orig}+2m,
+  \qquad
+  N_I^{\rm orig}\le N_I^{\rm aug}\le N_I^{\rm orig}+2m ,
+\]
+where $N$ counts windows with unit weight. This is one payment
+per pair and block, independent of the number of scales. At any
+interior observation time the child's damping weight for a retained
+parent window is at least the parent's, since its accumulated
+integral starts later. This remains true if the child uses a
+smaller nonnegative rate. Thus the child's augmented endpoint
+marginals dominate the corresponding parent contributions of the
+selected pairs, radius by radius. The same holds after a common
+positive convolution. For a moving frame one compares at the
+transported radii and regularizer. A narrower child observation
+kernel requires separate control of the omitted spatial tail.
+This proof only compares pairs actually retained under spatial
+confinement.
+
+\paragraph{What the change costs in the long-run estimate.}
+On the torus use the kernels, marginal density bound $B$, energy
+$A$, birth potential $H$, and clipped runs from the
+\href{advection-for-carbons-smooth-kernel.pdf}{smooth-kernel estimate}.
+Compute all stacks, births, and damping with the augmented rule.
+Their summed active marginal is still bounded by $B$, by disjointness.
+In (4) of that estimate we now have
+$J\le N\le C_B(J+A)+2m$. The product evolution (5) applies
+verbatim: each window has one birth, one exit and the same
+continuous damping. Time-zero births are charged in the same
+coarse-to-fine order. The new terminal exits decrease the product.
+In particular
+\[
+ \int gW^2\le C_B(A+J+H+m),\qquad
+ J\le C_{B,\nu} A+\nu(H+m)\quad(\nu>0).
+\]
+The second inequality follows by $W\le L+W^2/(4L)$ and absorption.
+The spatial advection and birth estimates used in counting runs
+require only the marginal bound, the nonincreasing cutoff as
+the running gap increases, and the product estimate. At a birth
+of radius $r$ the running gap is at most $r$, even for a window
+already active at the left edge. Hence all coarser cutoffs there
+equal one, as before. The same clipped-variation summation gives
+\[
+ H\le C_B(A+J+m)+2H_{\rm long}^{\rm aug},
+\]
+where the first $L_j=\max(1,\lfloor\delta 2^j S\rfloor)$
+births per run at level $2^j S$ are removed. Enlarge the constant
+$S(B)$ if necessary to ensure $L_j\ge4$ at every level.
+
+In fact the surviving \emph{counted births} can all be usual
+successful births. A completed initial exception is the pair's
+first window. An unfinished birth, if retained after the first
+$L_j$ in its run, has an immediately preceding marked birth in
+the same run. This predecessor is a usual successful birth,
+occurs after the first $\lfloor L_j/2\rfloor$ marked births,
+and has at least half the terminal birth's weight, since both
+sit in the same dyadic potential range. Each pair makes this
+transfer at most once. Write $H_{\rm good}$ for the weight
+of usual successful births after the first $\lfloor L_j/2\rfloor$
+marks in each run, still measuring the stack with augmented
+coarse windows. Then $H_{\rm long}^{\rm aug}\le3H_{\rm good}$.
+Combining the inequalities gives, for every $\tau>0$,
+\[
+             J^{\rm aug}\le C_{B,\tau} A+\tau(m+H_{\rm good}).
+\]
+All constants are uniform in the number of radii. On the
+original unit-mass problem the additive mass is harmless.
+The argument repairs the dependence on future success in the
+window comparison. It leaves the total weight of the spatially
+selected child blocks, and the coefficient at the lowest
+potential threshold in Carbon's induction, to be bounded.
+\end{document}
