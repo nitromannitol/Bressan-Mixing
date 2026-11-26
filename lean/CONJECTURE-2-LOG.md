@@ -49,3 +49,15 @@ Merged from the workers and proved, with axioms `propext`, `Classical.choice` an
 `band_speed` follows Step 2 of Section 2 of the companion paper as written. Each ticket of the existing diary of tiles is realized by one flow: the quarter turns of a column run at the same time in all its rows, each row padded with stationary flows to a common speed bound, and so do the half-turns of the exchanges; strip translations run alone. The ideal word is unchanged, so the existing identity, area error and cost bound apply. The integral of the speed is at most $B+192J+2$.
 
 `Bressan.band_theorem` now depends only on `propext`, `Classical.choice` and `Quot.sound`. The four frozen inputs left are `localization`, `time_change`, `first_refinement` and `product_flow`. The library builds.
+
+## 26 November 2026: the first refinement, the change of time and the products
+
+Merged and proved, with axioms `propext`, `Classical.choice` and `Quot.sound` only: `first_refinement` (modules `SpeedRefinementShear.lean`, `SpeedRefinementRounds.lean`, `SpeedRefinementIdentity.lean`), `time_change`, and `product_flow` (module `SeparationDimensionFlow.lean`).
+
+`first_refinement` follows Step 1 of Section 2 of the companion paper. One smoothed shear of the torus, with profile $1/4-\frac12w(nx)$ for a periodic smoothed window $w$, translates the left halves of the columns by $1/4$ and the right halves by $-1/4$ outside a set of small area, with speed at most $1/4$ and cost at most $n$. Then three rounds of quarter turns of side $1/n$ run at the same time in all squares concerned: the library's backward flows realize clockwise turns, so the squares of the middle rows receive three clockwise turns, a counterclockwise turn. The colour identity is checked point by point off the grid lines. The integral of the speed is at most $1/4+24/n$ and the cost at most $n+384\pi$.
+
+`time_change` follows Step 4: the majorant of the speed is $g=\sigma+\delta$, and the new clock is the smooth inverse of the normalized primitive of $g$. `rescale` uses that the time-one map of a realized flow is a bijection of the plane, which follows from the bijectivity of the induced map of the torus and the equivariance of the trajectories (`Bressan.Speed.Rescale.trajectory_bijective`); Step 3 of the paper uses this without comment.
+
+`product_flow` indexes the planar flows by the value $c=\theta(w)$: the flows of $c\,f$ depend continuously on $(c,z)$ by Grönwall's inequality, are injective and preserve area, so the product map sends Borel sets to Borel sets and preserves volume by slicing.
+
+The only frozen input left is `localization`. The library builds.
