@@ -42,7 +42,7 @@ where $|D_xb|$ is the Frobenius norm of the spatial derivative. For $0<\kappa<\n
 Let $0<\kappa<\nf12$ and $0<\kappa'\leq1$. There is $c(\kappa,\kappa')>0$ with the following property. Let $b$ be a smooth velocity field on $[0,1]\times\T^2$ whose flow satisfies $\kappa'|\Omega|\leq|X_t(\Omega)|\leq|\Omega|/\kappa'$ for every measurable set $\Omega\subset\T^2$ and every $t\in[0,1]$. If $0<\varepsilon<\nf14$ and $X_1(A_1)$ is $\kappa$-mixed at scale $\varepsilon$, then $\cost(b)\geq c(\kappa,\kappa')\log(1/\varepsilon)$.
 \end{conjecture}
 
-\citet{bressan} also proved the analogous bound for sorting a row of black and white books that is mixed at scale $\varepsilon$, when a block of black books may be exchanged with an adjacent block of white books at a cost equal to their combined length. \citet*[Theorem~6.2]{cdl} proved the conjecture with the $L^1$ norm of $D_xb$ in space replaced by the $L^p$ norm, for every $p>1$ and with a constant that also depends on $p$. \citet[Theorem~1]{shears} proved a version of the conjecture for velocities that are a shear at each time. It was unclear whether the conjecture holds for general flows.
+\citet{bressan} also proved the analogous bound for sorting a row of black and white books that is mixed at scale $\varepsilon$, when a block of black books may be exchanged with an adjacent block of white books at a cost equal to their combined length. \citet*[Theorem~6.2]{cdl} proved the conjecture with the $L^1$ norm of $D_xb$ in space replaced by the $L^p$ norm, for every $p>1$ and with a constant that also depends on $p$. \citet*[Corollary~1.2]{hsss} proved it with the $L^1$ norm replaced by the norm of the local Hardy space $h^1$, which contains $L^p$ for every $p>1$. They also proved the analogue of the conjecture for compositions of quarter turns of squares~\citep*[Theorem~7.1]{hsss}, where the turn of a square of side $2r$ costs $r^2$. \citet[Theorem~1]{shears} proved a version of the conjecture for velocities that are a shear at each time. It was unclear whether the conjecture holds for general flows.
 
 We show that the conjecture fails, even for area-preserving flows. Write $L=\log(1/\varepsilon)$. Roughly, a cost of order $L/\log L$ suffices to mix $A_1$ with its complement at scale $\varepsilon$. For $d>0$ with $\nf1d$ an integer, let
 \begin{equation*}
@@ -85,7 +85,7 @@ In Section~\ref{sec:smooth} we replace each rotation and each translation by a s
 In Section~\ref{sec:accuracy} we show that one field can control the fraction of $X_1(A_1)$ at all radii at once (Corollary~\ref{cor:accuracy}): for $0<\delta\leq1$ and $M=\log(1/(\varepsilon\delta))$, there is a field of cost $O(M/\log M)$ such that this fraction is within~$\delta$ of one half in every disk of every radius between~$\varepsilon$ and~$\nf12$.
 
 \subsection{Related work}
-\citet*{bcj} proved a lower bound on the mixing scale at large times for a fixed divergence-free velocity field that is periodic in time. The flows constructed here depend on $\varepsilon$ and act for unit time.
+\citet*[Section~6]{hsss} showed that the singular-integral estimate behind their bound fails for the $L^1$ norm, for a vertical shear whose velocity jumps across a vertical line, and proposed a discrete problem with slides of strips and quarter turns of the torus. \citet*{bcj} proved a lower bound on the mixing scale at large times for a fixed divergence-free velocity field that is periodic in time. The flows constructed here depend on $\varepsilon$ and act for unit time.
 
 \subsection{Formalization}
 The folder \texttt{lean} of the repository \url{https://github.com/nitromannitol/Bressan-Mixing} contains a Lean~4 proof of Theorem~\ref{thm:bands} and of Corollaries~\ref{cor:mix} and~\ref{cor:accuracy}, stated for flows whose Jacobian equals one at every time. Its README lists every difference between the formal statements and those of this paper, as well as the further consequences proved only in Lean.
@@ -191,7 +191,7 @@ Apply Theorem~\ref{thm:bands} with $\eta=h^2$ and $B=J=n$, where $n$ is chosen a
 
 For example, $\delta=\varepsilon^q$ with a fixed $q>0$ gives $M=(1+q)L$, so one field of cost $O_q(L/\log L)$ makes the fraction of $X_1(A_1)$ within~$\varepsilon^q$ of one half in every disk of radius between~$\varepsilon$ and~$\nf12$.
 
-\begin{thebibliography}{6}
+\begin{thebibliography}{7}
 \bibitem[Bressan(2003)]{bressan}
 A.~Bressan.
 \newblock A lemma and a conjecture on the cost of rearrangements.
@@ -211,6 +211,11 @@ W.~Cooperman.
 G.~Crippa and C.~De~Lellis.
 \newblock Estimates and regularity results for the {D}i{P}erna--{L}ions flow.
 \newblock \emph{J. Reine Angew. Math.}, 616:15--46, 2008.
+\bibitem[Had{\v{z}}i{\'c} et~al.(2018)Had{\v{z}}i{\'c}, Seeger, Smart, and Street]{hsss}
+M.~Had{\v{z}}i{\'c}, A.~Seeger, C.~K. Smart, and B.~Street.
+\newblock Singular integrals and a problem on mixing flows.
+\newblock \emph{Ann. Inst. H. Poincar\'e C Anal. Non Lin\'eaire}, 35(4):921--943, 2018.
+
 \end{thebibliography}
 
 \end{document}
