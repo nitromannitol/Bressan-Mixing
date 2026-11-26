@@ -1,4 +1,4 @@
-import Bressan.PlaneODEBasic
+import Bressan.PlaneODEVariation
 
 /-! # Flows of velocity fields on the plane
 
@@ -64,7 +64,8 @@ theorem flow_continuous {f Ψ : ℝ → Plane → Plane} (hf : BoundedLipschitz 
 theorem flow_area {f Ψ : ℝ → Plane → Plane} (hf : BoundedLipschitz f)
     (hdiv : ∀ t ∈ Icc (0:ℝ) 1, ∀ p, divergence (f t) p = 0) (hΨ : IsFlow f Ψ) :
     ∀ t ∈ Icc (0:ℝ) 1, ∀ Ω : Set Plane, MeasurableSet Ω → volume (Ψ t '' Ω) = volume Ω := by
-  sorry
+  obtain ⟨K, hK⟩ := hf.lipschitz
+  exact flow_volume_image hf.smooth hK hdiv hΨ.1 hΨ.2
 
 /-- A trajectory moves by at most the bound on the speed times the elapsed time. -/
 theorem displacement_le {f Ψ : ℝ → Plane → Plane} (hΨ : IsFlow f Ψ) {V : ℝ}
