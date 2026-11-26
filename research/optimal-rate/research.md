@@ -1415,7 +1415,355 @@ Using $2\log 3 < 3$, $\frac{2 A_{\mathrm{area}}}{Q} L_0 \le \frac{\kappa}{16} L_
 
 ---
 
-## 6. Summary of Results and Open Gaps (2026-11-26 14:35 EST)
+### 5.8 Exponentially Stronger Multi-Phase Bound for $S_V + S_H + R$ and Arbitrary Rational Shear Directions (Q2, Items 1–3) (2026-11-26 16:40 EST) [PROVED]
+
+In Corollary 3.4, summing Theorem 3.3 over $m$ phases with alternating shear directions lost a linear additive term $+m$ because each phase carried $M_{C,q} = 1 + A_{\mathrm{area}, q}$ (the "$+1$" coming from the initial pure-shear segment $r = 0$ prior to a trajectory's first turn visit). Consequently, Corollary 3.4 broke down once $m \gtrsim L/\log L$. Separating the single initial segment $a = 0$ from the post-turn segments $a \ge 1$ — bounding $a = 0$ directly by the 1D Hardy–Littlewood maximal function on $\mathbb T$ (which removes BOTH the "$+1$" and the dyadic factor $K_\varepsilon$) and restricting the checkpoint weak-$(1,1)$ argument of Step 5 to the post-turn segment space $\mathcal P_q^+$ of exact measure $A_{\mathrm{area}, q}$ — yields an **exponential** upgrade in $m$: exact $\Omega(L/\log L)$ persists up to **any polynomial number of direction-switching phases $m \le L^K$** (with arbitrarily many interleaved tiny shears and turns inside each phase), and bounds strictly stronger than $\Omega(\sqrt{L})$ hold up to $m \le \exp(o(\sqrt{L}))$.
+
+Define the binary-entropy function $\Phi : [0,\infty)^2 \to [0,\infty)$ by
+$$
+\Phi(a, b) := a\log\!\left(1 + \frac{b}{a}\right) + b\log\!\left(1 + \frac{a}{b}\right) \qquad (a, b > 0),
+\qquad \Phi(a, 0) := \Phi(0, b) := 0.
+$$
+Because $f(x) := \Phi(1, x) = \log(1 + x) + x\log(1 + 1/x)$ satisfies $f'(x) = \log(1 + 1/x) > 0$ and $f''(x) = -\frac{1}{x(x+1)} < 0$ on $(0, \infty)$ with $\lim_{x\to 0^+} f(x) = 0$, its perspective $\Phi(a, b) = a f(b/a)$ is continuous, symmetric, nondecreasing in each variable, positively $1$-homogeneous, and jointly concave — hence **superadditive** ($\sum_q \Phi(a_q, b_q) \le \Phi(\sum_q a_q, \sum_q b_q)$) — on $[0, \infty)^2$. Moreover, since $\log(1 + t) \le t$ for $t \ge 0$, we have $\Phi(a, b) \le a\big(1 + \log(1 + b/a)\big)$ for $a > 0$ and $\Phi(a, b) \le b\big(1 + \log(1 + a/b)\big)$ for $b > 0$.
+
+**Theorem 5.11 (Exponentially sharpened $m$-phase bound for arbitrary rational shears + convex bi-Lipschitz maps).** *Let $\kappa\in(0, 1/2)$, $0\le\delta\le\kappa/8$, and $0<\varepsilon<\kappa/16$, with $K_\varepsilon := \lceil\log_2(1/\varepsilon)\rceil$. Suppose $F = F_m\circ\cdots\circ F_1$ consists of $m \ge 1$ phases, where each phase $F_q$ is a finite composition of Type C convex bi-Lipschitz maps ($i\in\mathcal C_q$, cost $\widetilde A_{C,q} = \sum_{i\in\mathcal C_q} c(f_i)$ and swept area $A_{\mathrm{area}, q} := \sum_{i\in\mathcal C_q}|\Omega_i| \le \frac18\widetilde A_{C,q}$ as in Theorem 3.1) and arbitrary BV shears along a single primitive rational direction $e_q = k_q^\perp/|k_q|$ ($j\in\mathcal S_q$, total $L^1$ cost $A_{S,q} := \sum_{j\in\mathcal S_q}|k_q|\operatorname{TV}(G_j)$ as in Theorem 3.3). Set $\widetilde A_C := \sum_{q=1}^m \widetilde A_{C,q}$, $A_{\mathrm{area}} := \sum_{q=1}^m A_{\mathrm{area}, q} \le \frac18\widetilde A_C$, and $A_S := \sum_{q=1}^m A_{S,q}$.*
+
+1. *(Pair-stretching inequality.) For $\Psi := F^{-1}$ and any positive Borel measure $\pi$ on $\mathbb T^2\times\mathbb T^2$ with both marginals $\le\mathrm{Leb}$, supported off the measure-zero union of preimages of all $\partial\Omega_i$ and shear discontinuity lines,*
+   $$
+   \iint_{\mathbb T^2\times\mathbb T^2}\log\frac{d_\varepsilon(\Psi u, \Psi v)}{d_\varepsilon(u, v)}\,d\pi(u, v)
+   \ \le\ \widetilde A_C + 2\,\Phi\!\big(A_{\mathrm{area}},\, 4(2 + 4 K_\varepsilon) A_S\big) + \sum_{q=1}^m \Phi(1,\, 6 A_{S, q})
+   $$
+   $$
+   \ \le\ \widetilde A_C + 2\,\Phi\!\big(A_{\mathrm{area}},\, 4(2 + 4 K_\varepsilon) A_S\big) + \Phi(m,\, 6 A_S).
+   \tag{5.23}
+   $$
+2. *(Mixing cost lower bound.) If $|F(A_1)\triangle E| \le \delta$ for a set $E$ that is $\kappa$-mixed at scale $\varepsilon < (\kappa/16)^2$ ($L = \log(1/\varepsilon)$), then*
+   $$
+   \widetilde A_C + A_S \ \ge\ \frac{\kappa L}{16\big(9 + 2\log(1 + 28 L) + 6\log(1 + m/6)\big)} - 1.
+   \tag{5.24}
+   $$
+   *In particular:*
+   - *for any fixed $K > 0$ and $m \le L^K$ direction-switching phases (with arbitrarily many tiny shears and turns per phase), $\widetilde A_C + A_S = \Omega_{\kappa, K}(L/\log L)$;*
+   - *for any $\alpha\in(1/2, 1)$ and $m \le \exp(L^{1-\alpha})$, $\widetilde A_C + A_S = \Omega_\kappa(L^\alpha) \gg \sqrt{L}$;*
+   - *(per-phase threshold) for any $\theta > 0$, writing $m_{\mathrm{tiny}}(\theta) := |\{q : 0 < A_{S,q} < \theta\}|$ and $A_S^{\mathrm{tiny}}(\theta) := \sum_{q : A_{S,q} < \theta} A_{S,q}$,*
+     $$
+     \frac{\kappa}{16} L \ \le\ \widetilde A_C + 2\,\Phi(A_{\mathrm{area}}, 28 L A_S) + 6 A_S\!\left(1 + \log\!\left(1 + \frac{1}{6\theta}\right)\right) + \Phi\!\big(m_{\mathrm{tiny}}(\theta),\, 6 A_S^{\mathrm{tiny}}(\theta)\big),
+     \tag{5.25}
+     $$
+     *so any composition in $S_V + S_H + R$ beating $\Omega(L/\log L)$ must place shear cost $\Omega_\kappa(L / \log(1 + m_{\mathrm{tiny}}))$ into $m_{\mathrm{tiny}} = L^{\omega(1)}$ phases of individual shear cost $< L^{-K}$ for every $K > 0$.*
+
+*(Remark: Note that a smooth time-varying single-direction shear $b(t, z) = e_q G(t, k_q\cdot z)$ has time-one map equal to a single discrete shear along $e_q$ of cost $\le \operatorname{cost}(b)$, so Theorem 5.11 applies equally to smooth single-direction shears per phase. Note also that phases with $A_{S, q} = 0$ contribute $\Phi(1, 0) = 0$ and need not be counted in $m$. Unlike Carbon's Theorem 2.5 in `refs/carbon-notes.md`, which counts every individual shear and parallel vortex layer in $N$, Theorem 5.11 allows an arbitrary number of shears and convex turns inside each of the $m$ phases.)*
+
+*Proof.* By telescoping $\log\frac{d_\varepsilon(\Psi u, \Psi v)}{d_\varepsilon(u, v)}$ across $\Psi = F_1^{-1}\circ\cdots\circ F_m^{-1}$ with the area-preserving pushforward measures $\pi_q$ (each still having both marginals $\le\mathrm{Leb}$ and supported off the null set of phase $q$), and using superadditivity of $\Phi$ on $[0, \infty)^2$ to combine the post-turn terms and (for the second inequality) $\sum_{q=1}^m \Phi(1, 6 A_{S,q}) \le \Phi(m, 6 A_S)$, it suffices to prove (5.23) for a single phase ($m = 1$, dropping the subscript $q$).
+
+Follow the reversal and trajectory decomposition of Theorem 3.3 (Steps 2–5 of Theorem 1.1 with coordinate $s(z) := k\cdot z\bmod 1 \in \mathbb T$ and measure $\mu_I := \sum_{j\in I\cap\mathcal S}|k|\,|DG_j|$, $\mu_{\mathrm{all}}(\mathbb T) = A_S$). For $(u, v)\in\operatorname{supp}(\pi)$, separate the $a = 0$ pure-shear segment from $a \ge 1$:
+$$
+\log\frac{d_\varepsilon(\Psi u, \Psi v)}{d_\varepsilon(u, v)}
+= \sum_{a=1}^M \log\frac{d_\varepsilon(u_{t_a}, v_{t_a})}{d_\varepsilon(u_{t_a-1}, v_{t_a-1})}
++ \log\frac{d_\varepsilon(u_{t_1-1}, v_{t_1-1})}{d_\varepsilon(u_0, v_0)}
++ \sum_{a=1}^M \log\frac{d_\varepsilon(u_{t_{a+1}-1}, v_{t_{a+1}-1})}{d_\varepsilon(u_{t_a}, v_{t_a})}.
+$$
+- *Type C sum:* By Theorem 3.1, the $\pi$-integral of the first sum is at most $\widetilde A_C$.
+- *Initial pure-shear segment ($a = 0$):* Throughout $T_0 = \{1, \dots, t_1 - 1\}$, neither $u$ nor $v$ enters any $\Omega_i$, so $s_0 := k\cdot u_0\bmod 1$ and $s'_0 := k\cdot v_0\bmod 1$ are constant and neither is a discontinuity point of any $G_j$. Let $\delta_0 := d_{\mathbb T}(s_0, s'_0) \in [0, 1/2]$. If $\delta_0 = 0$, the relative shift is $0$ and the $a = 0$ term vanishes. If $\delta_0 > 0$, let $\gamma_0 \subset \mathbb T$ be a shortest open arc of length $\delta_0$ between $s_0$ and $s'_0$. Every point $s\in\gamma_0$ satisfies $d_{\mathbb T}(s, s_0) < \delta_0$, so $\gamma_0 \subset B_{\delta_0}(s_0) := \{s\in\mathbb T : d_{\mathbb T}(s, s_0) < \delta_0\}$ (which has length $|B_{\delta_0}(s_0)| = 2\delta_0$ for all $\delta_0\in(0, 1/2]$). Since $s_0, s'_0$ are continuity points of every $G_j$, the net relative shift along $e$ satisfies
+  $$
+  \Delta_0 := \left|\sum_{j\in T_0\cap\mathcal S}\big(G_j(s_0) - G_j(s'_0)\big)\right|
+  \ \le\ \frac{1}{|k|}\mu_{\mathrm{all}}(\gamma_0)
+  \ \le\ \frac{1}{|k|}\mu_{\mathrm{all}}\big(B_{\delta_0}(s_0)\big).
+  $$
+  Since $\delta_0 \le |k|\,d(u_0, v_0) \le |k|\,d_\varepsilon(u_0, v_0)$ and $d_\varepsilon(u_{t_1-1}, v_{t_1-1}) \le d_\varepsilon(u_0, v_0) + \Delta_0$, defining the centered 1D maximal function $(M_{\mathbb T}\mu_{\mathrm{all}})(s) := \sup_{0 < r \le 1/2}\frac{\mu_{\mathrm{all}}(B_r(s))}{2r}$ gives
+  $$
+  \log\frac{d_\varepsilon(u_{t_1-1}, v_{t_1-1})}{d_\varepsilon(u_0, v_0)}
+  \ \le\ \log\!\left(1 + \frac{\Delta_0}{d_\varepsilon(u_0, v_0)}\right)
+  \ \le\ \log\!\big(1 + 2\,(M_{\mathbb T}\mu_{\mathrm{all}})(s_0)\big).
+  $$
+  For every $\lambda > 0$, the set $E_\lambda := \{s\in\mathbb T : (M_{\mathbb T}\mu_{\mathrm{all}})(s) > \lambda\}$ is open (by inner regularity of $\mu_{\mathrm{all}}$ on $B_{1/2}(s)$ when $r = 1/2$). Any compact $K \subset E_\lambda$ is covered by finitely many open arcs $B_{r_1}(s_1), \dots, B_{r_\ell}(s_\ell)$ ($r_j\in(0, 1/2]$) with $\mu_{\mathrm{all}}(B_{r_j}(s_j)) > 2\lambda r_j$; greedily selecting a pairwise disjoint subcollection in nonincreasing order of radius, every $B_{r_i}(s_i)$ lies in the $3$-dilation $\{z\in\mathbb T : d_{\mathbb T}(z, s_{j_p}) < 3 r_{j_p}\}$ (of measure $\min(1, 6 r_{j_p}) \le 6 r_{j_p}$) of some selected $B_{r_{j_p}}(s_{j_p})$, so $|K| \le \sum_p 6 r_{j_p} < \frac{3}{\lambda}\sum_p \mu_{\mathrm{all}}(B_{r_{j_p}}(s_{j_p})) \le \frac{3 A_S}{\lambda}$. Hence $|E_\lambda| \le \min(1, 3 A_S/\lambda)$. Since $\pi_1 \le \mathrm{Leb}_{\mathbb T^2}$ and $u\mapsto k\cdot u\bmod 1$ pushes $\mathrm{Leb}_{\mathbb T^2}$ forward to $\mathrm{Leb}_{\mathbb T}$, integrating over $\lambda \in (0, \infty)$ (splitting at $\lambda = 3 A_S$ when $A_S > 0$) yields
+  $$
+  \iint \log\frac{d_\varepsilon(u_{t_1-1}, v_{t_1-1})}{d_\varepsilon(u_0, v_0)}\,d\pi(u, v)
+  \ \le\ \int_0^\infty \frac{2}{1 + 2\lambda}\min\!\left(1,\, \frac{3 A_S}{\lambda}\right)d\lambda
+  \ =\ \log(1 + 6 A_S) + 6 A_S\log\!\left(1 + \frac{1}{6 A_S}\right)
+  \ =\ \Phi(1,\, 6 A_S).
+  $$
+- *Post-turn pure-shear segments ($a \ge 1$):* In Step 4 of Theorem 3.3, every $a \in \{1, \dots, M\}$ has $t_a \ge 1$, so $t_a = \tau_r(u)$ with $r \ge 1$ or $t_a = \tau_{r'}(v)$ with $r' \ge 1$. Charging each $a \ge 1$ to the corresponding post-turn segment $(u, r)$ ($1 \le r \le m(u)$) or $(v, r')$ ($1 \le r' \le m(v)$) bounds the third sum by $\widetilde F_S^+(u) + \widetilde F_S^+(v)$, where $\widetilde F_S^+(u) := \sum_{r=1}^{m(u)} \log(1 + 4 Y_\varepsilon(u, r))$. Restricting to $\mathcal P^+ := \{(u, r) : u\in\mathbb T^2\setminus\mathcal N,\ 1\le r\le m(u)\}$, which has measure $\nu(\mathcal P^+) = \int_{\mathbb T^2} m(u)\,du = \sum_{i\in\mathcal C}|\Omega_i| = A_{\mathrm{area}}$, Step 5 of Theorem 3.3 gives $\nu(\{(u, r)\in\mathcal P^+ : Y_\varepsilon(u, r) > \lambda\}) \le \min(A_{\mathrm{area}}, B_S/\lambda)$ where $B_S := (2 + 4 K_\varepsilon) A_S$. Splitting the layer-cake integral at $\lambda_0 = B_S/A_{\mathrm{area}}$ (trivial if $A_{\mathrm{area}} = 0$ or $A_S = 0$) gives
+  $$
+  \int_{\mathcal P^+} \log\big(1 + 4 Y_\varepsilon(u, r)\big)\,d\nu(u, r)
+  \ \le\ \int_0^\infty \frac{4}{1 + 4\lambda}\min\!\left(A_{\mathrm{area}},\, \frac{B_S}{\lambda}\right)d\lambda
+  \ =\ \Phi(A_{\mathrm{area}},\, 4 B_S).
+  $$
+  Since both marginals of $\pi$ are $\le\mathrm{Leb}$, $\iint (\widetilde F_S^+(u) + \widetilde F_S^+(v))\,d\pi \le 2\,\Phi(A_{\mathrm{area}}, 4(2 + 4 K_\varepsilon)A_S)$.
+
+Summing the three parts proves (5.23). For (5.24), apply (5.23) to the scale-$\varepsilon$ matching $\pi$ from Step 1 of Theorem 1.1 ($\pi(\mathbb T^2\times\mathbb T^2) > \kappa/8$, $d_\varepsilon(u, v) = \varepsilon$, $d_\varepsilon(\Psi u, \Psi v) \ge \kappa/16$), noting that $\varepsilon < (\kappa/16)^2 < 1/1024$ implies $\log\frac{\kappa}{16\varepsilon} > \frac12 L$, $L > 6.93$, and $4(2 + 4 K_\varepsilon) < 24 + \frac{16}{\log 2} L < 28 L$. Writing $A := \widetilde A_C + A_S$ and using monotonicity and $1$-homogeneity of $\Phi$ with $A_{\mathrm{area}} \le A \le A + 1$, $A_S \le A + 1$, $m \le m(A + 1)$:
+$$
+\frac{\kappa}{16} L
+\ \le\ A + 2(A + 1)\,\Phi(1, 28 L) + (A + 1)\,\Phi(m, 6)
+\ \le\ (A + 1)\Big(9 + 2\log(1 + 28 L) + 6\log\!\big(1 + m/6\big)\Big),
+$$
+giving (5.24). Finally, for (5.25), split $\sum_{q=1}^m \Phi(1, 6 A_{S, q})$ at $A_{S, q} \ge \theta$ vs. $0 < A_{S, q} < \theta$: on $A_{S,q} \ge \theta$, $\Phi(1, 6 A_{S,q}) \le 6 A_{S,q}(1 + \log(1 + \frac{1}{6 A_{S,q}})) \le 6 A_{S,q}(1 + \log(1 + \frac{1}{6\theta}))$; on $0 < A_{S,q} < \theta$, superadditivity gives $\sum_{0 < A_{S,q} < \theta} \Phi(1, 6 A_{S,q}) \le \Phi(m_{\mathrm{tiny}}(\theta), 6 A_S^{\mathrm{tiny}}(\theta))$. $\square$
+
+---
+
+## 6. Q1: Breaking the Rank-2 Localization Barrier via Weighted $L^2(W)$ Heat-Flow Telescoping (2026-11-26 16:40 EST)
+
+In Theorem 2.5, our unconditional bound $M(\varepsilon) \ge c_0(\log^*(1/\varepsilon))^{1/48}$ lost a tower recursion $W_{k+1} \le A_0 \cdot 2^{5 W_k}$ for exactly two reasons (see `research.md` §2.2 Step 3, eq. (2.9) and `I_r2,bdd`, `I_sw`):
+1. **Rank-2 localization blowup (`I_r2,bdd`):** The uniform bound $\|\phi_i\|_{L^\infty} \le \frac{80 M_1}{\gamma^{5/2}\sigma_k^2}$ carried an explicit factor $\sigma_k^{-2}$, forcing $N_k = B_k^2 \gtrsim \sigma_k^{-4}$ inner pigeonhole scales!
+2. **Space-time direction switching (`I_sw`):** Bounding $\|\partial_{t'}\tilde\zeta_q + \bar b\cdot\nabla_z\tilde\zeta_q\|_{L^2}$ crudely by $\frac{1}{\tau_k} + \frac{M_1}{\sigma_k}$ forced $N_k \gtrsim \tau_k^{-2} + \sigma_k^{-2}$.
+
+We now **completely eliminate obstruction (1)** — and simultaneously replace the crude $L^2$ switching penalty in (2) by the exact **$L^1$ space-time switching flux** $\Sigma_{\mathrm{sw}}(\tau_k, \sigma_k)$ — via a scale-invariant weighted $L^2(W)$ heat-flow telescoping inequality (**Lemma 6.1**). As a consequence (**Theorem 6.2**), $\Sigma_{\mathrm{sw}}$ is proved to be the **sole** remaining obstruction behind the tower $\log^*$ in Ambrosio's commutator framework: any smooth divergence-free flow with $\Sigma_{\mathrm{sw}}(\tau, \sigma) \le \mathrm{poly}(M_1)$ satisfies $\operatorname{cost}(b) \ge c(\log L)^{1/48}$ (bypassing the entire tower hierarchy), and any flow with $\Sigma_{\mathrm{sw}}(\tau, \sigma) \le \mathrm{poly}(M_1, \log(2/\min(\tau, \sigma)))$ satisfies $\operatorname{cost}(b) \ge c(\log\log L)^{1/48}$ — with no $W^{1,p}$, shear, or vortex hypothesis.
+
+### 6.1 Scale-Invariant Weighted $L^2(W)$ Heat-Flow Telescoping [PROVED]
+
+For any $\sigma > 0$, define the Poisson-type kernel on $\mathbb R^2$ and its $\mathbb Z^2$-periodization on $\mathbb T^2$:
+$$
+\Phi_\sigma(y) := \frac{1}{\pi\sigma^2\big(1 + |y|^2/\sigma^2\big)^2} \qquad (y\in\mathbb R^2),
+\qquad
+\Phi_\sigma^{\mathrm{per}}(y) := \sum_{n\in\mathbb Z^2} \Phi_\sigma(y - n) \qquad (y\in\mathbb T^2).
+\tag{6.1}
+$$
+Recall the 2D periodic heat semigroup $(P_a f)(x) := (f *_x p_a^{(2D)})(x)$ ($a > 0$), solving $\partial_a(P_a f) = \Delta(P_a f)$ on $\mathbb T^2$, and write $u_s := P_{s^2} u$.
+
+**Lemma 6.1 (Weighted $L^2(W)$ heat-flow telescoping).**
+1. *(Kernel properties.) For every $\sigma > 0$, $\Phi_\sigma^{\mathrm{per}}\in C^\infty(\mathbb T^2)$ is strictly positive, satisfies $\int_{\mathbb T^2}\Phi_\sigma^{\mathrm{per}} = 1$,*
+   $$
+   |\nabla\Phi_\sigma^{\mathrm{per}}| \ \le\ \frac{2}{\sigma}\Phi_\sigma^{\mathrm{per}},
+   \qquad
+   |\Delta\Phi_\sigma^{\mathrm{per}}| \ \le\ \frac{8}{\sigma^2}\Phi_\sigma^{\mathrm{per}},
+   \tag{6.2}
+   $$
+   *dominates the heat kernel $p_{t_0}^{(2D)} \le 3\,\Phi_\sigma^{\mathrm{per}}$ for every $t_0\in[\frac14\sigma^2, \sigma^2]$, and satisfies $\Phi_\sigma^{\mathrm{per}} \le (\tilde\sigma/\sigma)^2\Phi_{\tilde\sigma}^{\mathrm{per}}$ for every $\tilde\sigma \ge \sigma > 0$. Consequently, for any nonzero finite positive Borel measure $\mu$ on $\mathbb T^2$, the weight $W := \mu * \Phi_\sigma^{\mathrm{per}} \in C^\infty(\mathbb T^2)$ satisfies*
+   $$
+   W > 0, \qquad |\nabla W| \ \le\ \frac{2}{\sigma} W, \qquad |\Delta W| \ \le\ \frac{8}{\sigma^2} W \qquad \text{on } \mathbb T^2,
+   \tag{6.3}
+   $$
+   *with $\int_{\mathbb T^2} W = \mu(\mathbb T^2)$.*
+2. *(Harnack, heat preservation, commutator, and weighted telescoping.) Let $\sigma > 0$ and let $W\in C^\infty(\mathbb T^2)$ satisfy (6.3). Then:*
+   - *(a) For every $x\in\mathbb T^2$ and $y\in\mathbb R^2$,*
+     $$
+     e^{-2|y|/\sigma} W(x) \ \le\ W(x - y) \ \le\ e^{2|y|/\sigma} W(x),
+     \qquad
+     |W(x - y) - W(x)| \ \le\ \frac{2|y|}{\sigma} e^{2|y|/\sigma} W(x).
+     \tag{6.4}
+     $$
+   - *(b) For every $a > 0$, $e^{-8a/\sigma^2} W \le P_a W \le e^{8a/\sigma^2} W$ everywhere on $\mathbb T^2$.*
+   - *(c) For every $0 < b \le \sigma^2/16$ and every $f\in L^\infty(\mathbb T^2)$ with $\|f\|_{L^\infty}\le 1$,*
+     $$
+     \big|P_b(W f)(x) - W(x)(P_b f)(x)\big| \ \le\ \frac{20\sqrt{b}}{\sigma}\,W(x) \qquad \forall\, x\in\mathbb T^2.
+     \tag{6.5}
+     $$
+   - *(d) For every $u\in L^\infty(\mathbb T^2)$ with $0 \le u \le 1$ and every scale sequence $\frac{\sigma}{100} \ge s_0 > s_1 > \dots > s_N > 0$ with $s_{j+1} \le \frac12 s_j$ ($j = 0, \dots, N-1$),*
+     $$
+     \sum_{j=0}^{N-1} \int_{\mathbb T^2} W(x)\,\big(u_{s_{j+1}}(x) - u_{s_j}(x)\big)^2\,dx \ \le\ 2\int_{\mathbb T^2} W(x)\,dx,
+     \tag{6.6}
+     $$
+     *and for every $s > 0$ and $h\in\mathbb R^2$, $\int_{\mathbb T^2} W(x)\big(u_s(x - h) - u_s(x)\big)^2\,dx \le \frac{|h|^2}{s^2}\int_{\mathbb T^2} W(x)\,dx$.*
+
+*Proof.*
+**Part 1.** Substituting $u = r^2/\sigma^2$ in polar coordinates gives $\int_{\mathbb R^2}\Phi_\sigma(y)\,dy = \int_0^\infty (1+u)^{-2}\,du = 1$. Writing $t := |y|/\sigma \ge 0$, direct differentiation gives
+$$
+\nabla\Phi_\sigma(y) = -\frac{4 y/\sigma^2}{1 + t^2}\,\Phi_\sigma(y),
+\qquad
+\Delta\Phi_\sigma(y) = \frac{8(2 t^2 - 1)}{\sigma^2(1 + t^2)^2}\,\Phi_\sigma(y).
+$$
+Since $\frac{4 t}{1 + t^2} \le 2$ and $-1 \le \frac{2 t^2 - 1}{(1 + t^2)^2} \le \frac13$ for all $t \ge 0$, we have $|\nabla\Phi_\sigma| \le \frac{2}{\sigma}\Phi_\sigma$ and $|\Delta\Phi_\sigma| \le \frac{8}{\sigma^2}\Phi_\sigma$ on $\mathbb R^2$. Because $\Phi_\sigma(y) = O(|y|^{-4})$, the periodized series $\Phi_\sigma^{\mathrm{per}}$ and its derivatives converge uniformly on $\mathbb T^2$, yielding $\int_{\mathbb T^2}\Phi_\sigma^{\mathrm{per}} = 1$ and (6.2) by the triangle inequality. For $t_0\in[\frac14\sigma^2, \sigma^2]$, put $r := 4 t_0/\sigma^2 \in [1, 4]$ and $x := |y|^2/(4 t_0) \ge 0$: the ratio $G_{t_0}(y)/\Phi_\sigma(y) = \frac{1}{r} e^{-x}(1 + r x)^2$ attains its maximum on $[0, \infty)$ at $x = 2 - 1/r$, with value $4 r e^{-2 + 1/r} \le 16 e^{-7/4} < 2.79 < 3$; summing over $\mathbb Z^2$ gives $p_{t_0}^{(2D)} \le 3\,\Phi_\sigma^{\mathrm{per}}$. For $\tilde\sigma \ge \sigma$, $\frac{\Phi_\sigma(y)}{\Phi_{\tilde\sigma}(y)} = \frac{\tilde\sigma^2}{\sigma^2}\big(\frac{1 + |y|^2/\tilde\sigma^2}{1 + |y|^2/\sigma^2}\big)^2 \le \frac{\tilde\sigma^2}{\sigma^2}$, which sums to $\Phi_\sigma^{\mathrm{per}} \le (\tilde\sigma/\sigma)^2\Phi_{\tilde\sigma}^{\mathrm{per}}$. Convolving a positive finite measure $\mu$ with $\Phi_\sigma^{\mathrm{per}}$ preserves (6.2) and gives (6.3).
+
+**Part 2.**
+- *(a)* Along $\gamma(\theta) = x - \theta y$ ($\theta\in[0, 1]$), $|\frac{d}{d\theta}\log W(\gamma(\theta))| \le \frac{2|y|}{\sigma}$, giving $e^{-2|y|/\sigma} W(x) \le W(x - y) \le e^{2|y|/\sigma} W(x)$. Using $1 - e^{-\xi} \le e^\xi - 1 \le \xi e^\xi$ for $\xi = 2|y|/\sigma \ge 0$ gives (6.4).
+- *(b)* For any $\epsilon > 0$, set $v_\epsilon(t, x) := e^{8t/\sigma^2} W(x) - (P_t W)(x) + \epsilon t$ on $[0, a]\times\mathbb T^2$. Using (6.3), $\partial_t v_\epsilon - \Delta v_\epsilon = e^{8t/\sigma^2}(\frac{8}{\sigma^2} W - \Delta W) + \epsilon \ge \epsilon > 0$, while $v_\epsilon(0, \cdot) \equiv 0$. A minimum of $v_\epsilon$ on $[0, a]\times\mathbb T^2$ cannot occur at $t > 0$ (where $\partial_t v_\epsilon \le 0$ and $\Delta v_\epsilon \ge 0$), so $v_\epsilon \ge 0$ everywhere; sending $\epsilon\to 0^+$ yields $P_a W \le e^{8a/\sigma^2} W$. The same argument applied to $(P_t W)(x) - e^{-8t/\sigma^2} W(x) + \epsilon t$ gives $P_a W \ge e^{-8a/\sigma^2} W$.
+- *(c)* By (6.4) and $\|f\|_{L^\infty}\le 1$, putting $\alpha := \frac{4\sqrt{b}}{\sigma} \in (0, 1]$ and substituting $\rho = 2\sqrt{b}\,r$ in polar coordinates,
+  $$
+  \big|P_b(W f)(x) - W(x)(P_b f)(x)\big|
+  \le \int_{\mathbb R^2} G_b(y)\,\big|W(x - y) - W(x)\big|\,dy
+  \le W(x)\,\alpha \int_0^\infty 2 r^2 e^{-r^2 + \alpha r}\,dr.
+  $$
+  Since $\alpha \le 1$, substituting $r = s + \frac12$ gives $\int_0^\infty 2 r^2 e^{-r^2 + r}\,dr = 2 e^{1/4}\int_{-1/2}^\infty (s^2 + s + \frac14)e^{-s^2}\,ds \le 2 e^{1/4}\big(\frac{3\sqrt{\pi}}{4} + \frac12 e^{-1/4}\big) = \frac{3\sqrt{\pi}}{2} e^{1/4} + 1 < 4.5 < 5$, whence the RHS is $\le 5\alpha W(x) = \frac{20\sqrt{b}}{\sigma} W(x)$.
+- *(d)* Fix any $0 < s_2 < s_1 \le \frac{\sigma}{100}$, set $a := \frac{s_1^2 - s_2^2}{2} \in (0, \frac{s_1^2}{2}) \subset (0, \frac{\sigma^2}{16}]$, and put $v := P_a u_{s_2}$ so that $0 \le v \le 1$ and $u_{s_1} = P_a v$. By self-adjointness of $P_a$ on $L^2(\mathbb T^2)$ and (6.5) (with $b = a$, $f = u_{s_2}$, $20\sqrt{a}/\sigma \le \frac{20}{\sqrt{2}}\frac{s_1}{\sigma} < \frac{15 s_1}{\sigma}$),
+  $$
+  \int_{\mathbb T^2} W u_{s_2} u_{s_1}
+  = \int_{\mathbb T^2} P_a(W u_{s_2})\,v
+  = \int_{\mathbb T^2} W v^2 + \int_{\mathbb T^2}\big(P_a(W u_{s_2}) - W P_a u_{s_2}\big)\,v
+  \ \ge\ \int_{\mathbb T^2} W v^2 - \frac{15 s_1}{\sigma}\int_{\mathbb T^2} W.
+  $$
+  By Jensen's inequality $(P_a v)^2 \le P_a(v^2)$, self-adjointness of $P_a$, and Part 2(b) (noting $8a/\sigma^2 \le 4 s_1^2/\sigma^2 \le 4\cdot 10^{-4}$, so $e^{8a/\sigma^2} - 1 \le \frac{5 s_1^2}{\sigma^2} \le \frac{s_1}{\sigma}$),
+  $$
+  \int_{\mathbb T^2} W u_{s_1}^2
+  \le \int_{\mathbb T^2} (P_a W)\,v^2
+  \le e^{8a/\sigma^2}\int_{\mathbb T^2} W v^2
+  \le \int_{\mathbb T^2} W v^2 + \frac{s_1}{\sigma}\int_{\mathbb T^2} W.
+  $$
+  Combining the two inequalities in $\int W(u_{s_2} - u_{s_1})^2 = \int W u_{s_2}^2 + \int W u_{s_1}^2 - 2\int W u_{s_2} u_{s_1}$ yields
+  $$
+  \int_{\mathbb T^2} W(u_{s_2} - u_{s_1})^2 \ \le\ \int_{\mathbb T^2} W u_{s_2}^2 - \int_{\mathbb T^2} W u_{s_1}^2 + \frac{32 s_1}{\sigma}\int_{\mathbb T^2} W.
+  $$
+  Summing over $j = 0, \dots, N-1$ with $s_{j+1} \le \frac12 s_j$ (so $\sum_{j=0}^{N-1} s_j \le 2 s_0 \le \frac{\sigma}{50}$ and $\frac{32}{\sigma}\sum s_j \le \frac{32}{50} < 1$) and using $0 \le u_s \le 1$ proves (6.6). Finally, since $|\nabla u_s(x)| \le \|\nabla p_{s^2}^{(2D)}\|_{L^1(\mathbb T^2)} \le \frac{\sqrt{\pi}}{2s} < \frac{1}{s}$ everywhere, $|u_s(x - h) - u_s(x)| \le |h|/s$ pointwise, which immediately gives $\int W(u_s(\cdot - h) - u_s)^2 \le \frac{|h|^2}{s^2}\int W$. $\square$
+
+---
+
+### 6.2 Eliminating the Rank-2 Localization Blowup in Theorem 2.5: $\Sigma_{\mathrm{sw}}$ as the Sole Tower Obstruction [PROVED]
+
+Let $b$ be any smooth divergence-free velocity field on $[0, 1]\times\mathbb T^2$ with $\operatorname{cost}(b) = M_0$, transformed as in Step 1 of Theorem 2.5 into a field (still denoted $b$) in $C_c^\infty((0, 1)\times\mathbb T^2; \mathbb R^2)$ supported in $[1/8, 7/8]\times\mathbb T^2$ with $\int_{\mathbb T^2} b(t, x)\,dx \equiv 0$, $\int_{\mathbb R}\|D_x b(t)\|_{L^1}\,dt = M_0$, and $\|D_x b(t)\|_{L^1} \le M_1 := 2(M_0 + 1)$ for all $t\in\mathbb R$. Keep the $M_1$-dependent constants $K, Q, \gamma, R_0, J, C_{\mathrm{step}}, \sigma_0$ of Theorem 2.5 Step 2–3. For any outer scales $(\tau, \sigma) \in (0, \sigma_0]^2$:
+- let $\bar A_{\tau,\sigma} := D_x b *_t p_{\tau^2}^{(1D)} *_x p_{\sigma^2}^{(2D)}$, and let $\{S_{\mathrm{zero}}\cup S_{\mathrm{r2}}, S_1, \dots, S_Q\}$ with indicators $\zeta_0, \dots, \zeta_Q$ be the directional partition of $\mathbb R\times\mathbb T^2$ defined from $\bar A_{\tau,\sigma}$ in Theorem 2.5 Step 4;
+- set $\hat\zeta_q := \zeta_q *_{t,x} p_{\tau^2}^{(1D)} p_{\sigma^2}^{(2D)}$ ($q = 0, \dots, Q$) and $b_\sigma := b *_x p_{\sigma^2}^{(2D)}$;
+- define the **outer-scale space-time direction-switching flux** of $b$ at scales $(\tau, \sigma)$ by
+  $$
+  \Sigma_{\mathrm{sw}}(\tau, \sigma) \ :=\ \sum_{q=0}^Q \int_{-1/2}^{3/2}\int_{\mathbb T^2} \Big|\partial_s\hat\zeta_q(s, z) + b_\sigma(s, z)\cdot\nabla_z\hat\zeta_q(s, z)\Big|\,dz\,ds.
+  \tag{6.7}
+  $$
+*(Note that $\Sigma_{\mathrm{sw}}(\tau, \sigma)$ depends only on $b$ and $(\tau, \sigma)$, preserves cancellations along streamlines of $b_\sigma$, and equals $O(M)$ independently of $(\tau, \sigma)$ for $M$-phase flows whose shear direction switches $M$ times in $t$.)*
+
+**Theorem 6.2 (Scale-free rank-2 localization and flux-controlled collapse of the $\log^*$ tower — Q1).** *Let $\varepsilon \in (0, 1/64)$ ($L = \log(1/\varepsilon)$) and let $b$ be a smooth divergence-free velocity field on $[0, 1]\times\mathbb T^2$ with $\operatorname{cost}(b) = M_0$ ($M_1 = 2(M_0 + 1)$) whose flow makes $X_1(A_1)$ $\frac14$-mixed at scale $\varepsilon$. Define the outer scales $\{(\tau_k, \sigma_k)\}_{k=0}^J$ inductively starting from $\sigma_0 = \tau_0 = \frac{1}{1000(R_0 + 2)}$ by setting, with $y_k := \min(\tau_k, \sigma_k)$,*
+$$
+\rho_k := \frac{y_k^2}{10^5(Q + 1) M_1}, \qquad
+B_k := \left\lceil 10^{12}(Q + 1)^2 (R_0 + 2)^4 M_1^2 + \frac{10^{10} M_1 (R_0 + 2)^2}{\gamma^{5/2}} + 10^6\big(1 + \Sigma_{\mathrm{sw}}(\tau_k, \sigma_k)\big)\right\rceil,
+$$
+$$
+N_k := B_k^2, \qquad
+s_{k, 0} := \frac{\rho_k}{100}, \qquad
+s_{k, j+1} := \frac{s_{k, j}}{B_k C_{\mathrm{step}}} \quad (0\le j < N_k),
+$$
+$$
+\sigma_{k+1} := \frac{s_{k, N_k}}{C_{\mathrm{step}}}, \qquad
+\tau_{k+1} := \frac{y_k\, s_{k, N_k}^2}{10^6 (Q + 1) M_1^2 B_k}.
+\tag{6.8}
+$$
+*Then $32\varepsilon > \sigma_J$, and $W_k := \log_2(1/y_k)$ satisfies the scale recursion*
+$$
+W_{k+1} \ \le\ 5 W_k + 3 B_k^2 \log_2(B_k C_{\mathrm{step}}) \qquad (0 \le k < J),
+\tag{6.9}
+$$
+*where $B_k \le 10^{39} M_1^8 + 10^6\Sigma_{\mathrm{sw}}(\tau_k, \sigma_k)$ is **completely free of any $\sigma_k^{-2}$ rank-2 blowup**. In particular:*
+1. *(Uniform / polynomial switching flux $\implies$ $(\log L)^{1/48}$.) If $\sup_{\tau, \sigma\in(0,\sigma_0]} \Sigma_{\mathrm{sw}}(\tau, \sigma) \le \Lambda$ for some $\Lambda \ge 0$, then*
+   $$
+   \log_2\log_2\frac{1}{32\varepsilon} \ \le\ 4\cdot 10^{280} M_1^{48} + 3\log_2(1 + \Lambda).
+   \tag{6.10}
+   $$
+   *Hence for every smooth divergence-free flow with $\sup_{\tau,\sigma\in(0,\sigma_0]}\Sigma_{\mathrm{sw}}(\tau,\sigma) \le C_0 M_1^p$ (any fixed $C_0 \ge 1, p \ge 0$), $\operatorname{cost}(b) \ge c_{C_0, p}\,(\log L)^{1/48}$ for an explicit constant $c_{C_0, p} > 0$.*
+2. *(Polylogarithmic switching flux $\implies$ $(\log\log L)^{1/48}$.) If $\Sigma_{\mathrm{sw}}(\tau, \sigma) \le C_0 M_1^p\big(\log_2\frac{2}{\min(\tau,\sigma)}\big)^q$ for all $(\tau,\sigma)\in(0,\sigma_0]^2$ (any fixed $C_0 \ge 1, p \ge 0, q > 0$), then $\operatorname{cost}(b) \ge c_{C_0, p, q}\,(\log\log L)^{1/48}$ for an explicit constant $c_{C_0, p, q} > 0$.*
+
+*Proof.* Assume for contradiction that $32\varepsilon \le \sigma_J$. Exactly as in Theorem 2.5 Step 3, choose $k^* \in \{0, \dots, J - 1\}$ with $\mathcal M(\tau_{k^*+1}, \sigma_{k^*+1}) - \mathcal M(\tau_{k^*}, \sigma_{k^*}) \le M_1/J$, and drop the subscript $k^*$, writing $\tau = \tau_{k^*}$, $\sigma = \sigma_{k^*}$, $y = y_{k^*}$, $\rho = \rho_{k^*}$, $B = B_{k^*}$, $N = N_{k^*}$, $\sigma' = \sigma_{k^*+1}$, $\tilde\sigma := (R_0 + 2)\sigma \le 10^{-3}$, and $\widehat H_q(s, z) := \partial_s\hat\zeta_q(s, z) + b_\sigma(s, z)\cdot\nabla_z\hat\zeta_q(s, z)$.
+
+**Step 1 (Combined normalized weight and weighted pigeonhole selection).**
+Define on $[-1, 2]\times\mathbb T^2$:
+$$
+W_{\mathrm{raw}}(s, z) := \big(|D_x b(s, \cdot)|_F *_x \Phi_{\tilde\sigma}^{\mathrm{per}}\big)(z),
+\qquad
+W_{\mathrm{sw}}(s, z) := \mathbf 1_{[-1/2, 3/2]}(s)\sum_{q=0}^Q \big(|\widehat H_q(s, \cdot)| *_x \Phi_\rho^{\mathrm{per}}\big)(z),
+$$
+$$
+\widetilde W(s, z) := 1 + \frac{1}{M_1} W_{\mathrm{raw}}(s, z) + \frac{1}{1 + \Sigma_{\mathrm{sw}}(\tau, \sigma)} W_{\mathrm{sw}}(s, z).
+$$
+Since $\rho < \sigma < \tilde\sigma$, Lemma 6.1(1) implies that for every fixed $s\in[-1, 2]$, $\widetilde W(s, \cdot)\in C^\infty(\mathbb T^2)$ satisfies (6.3) at scale $\rho$, with $\widetilde W \ge 1$ everywhere and
+$$
+\int_{-1}^2\int_{\mathbb T^2} \widetilde W(s, z)\,dz\,ds
+\ =\ 3 + \frac{M_0}{M_1} + \frac{\Sigma_{\mathrm{sw}}(\tau, \sigma)}{1 + \Sigma_{\mathrm{sw}}(\tau, \sigma)}
+\ \le\ 5.
+$$
+Applying Lemma 6.1(2d) at scale $\rho$ to $u(s, \cdot)$ on the chain $\frac{\rho}{100} = s_{k^*, 0} > s_{k^*, 1} > \dots > s_{k^*, N} > 0$ (which satisfies $s_{k^*, j+1} \le \frac12 s_{k^*, j}$) and integrating over $s\in[-1, 2]$ gives $\sum_{j=0}^{N-1}\int_{-1}^2\int_{\mathbb T^2}\widetilde W(s, z)(u_{s_{k^*, j+1}} - u_{s_{k^*, j}})^2\,dz\,ds \le 10$. Choose $j^* \in \{0, \dots, N-1\}$ attaining at most the average $10/N$, and set
+$$
+s_{\mathrm{hi}} := s_{k^*, j^*}, \qquad
+\delta := \frac{s_{\mathrm{hi}}}{B}, \qquad
+R := s_{k^*, j^*+1} = \frac{\delta}{C_{\mathrm{step}}}, \qquad
+\tau_{\mathrm{in}} := \frac{y\, R^2}{10^6 (Q + 1) M_1^2 B}.
+$$
+Observe that $32\varepsilon \le \sigma_J \le \sigma' < R < \delta < s_{\mathrm{hi}} \le \frac{\rho}{100} < 10^{-7} y$, $\tau_{k^*+1} \le \tau_{\mathrm{in}} < \frac{\delta R}{10^6(Q+1)K M_1^2}$ (since $R = \delta/(10^6(Q+1)K M_1)$), $\delta \le \min(\frac{\gamma}{32}\sigma, \frac{\sigma}{10 R_0})$ (since $Q \ge 1/\gamma$ and $B \ge 10^{12}$), and $\mathcal M(\tau_{\mathrm{in}}, \sigma') - \mathcal M(\tau, \sigma) \le M_1/J$.
+
+For every $h \in B_\delta(0)$ ($|h| < \frac{\rho}{100}$), splitting $u_R(\cdot, \cdot - h) - u_R = (u_{s_{\mathrm{hi}}}(\cdot, \cdot - h) - u_{s_{\mathrm{hi}}}) + (u_R - u_{s_{\mathrm{hi}}})(\cdot, \cdot - h) - (u_R - u_{s_{\mathrm{hi}}})$ and applying Lemma 6.1(2a, 2d) (using $e^{|h|/\rho} \le e^{1/100} < \sqrt{2}$ and $N = B^2$) yields
+$$
+\big\|u_R(\cdot, \cdot - h) - u_R\big\|_{L^2(\widetilde W;\, [-1,2]\times\mathbb T^2)}
+\ \le\ \frac{\delta}{s_{\mathrm{hi}}}\sqrt{5} + (1 + \sqrt{2})\sqrt{\frac{10}{N}}
+\ <\ \frac{10}{B}.
+\tag{6.11}
+$$
+Moreover, since $\partial_t u_R = -(b u) *_x \nabla p_{R^2}^{(2D)}$ with $\|b(r)\|_{L^2}\le \sqrt{2}\,M_1$ and $\|\nabla p_{R^2}^{(2D)}\|_{L^2(\mathbb T^2)} \le \frac{1}{4\sqrt{\pi} R^2} + \sum_{n\ne 0}\|\nabla G_{R^2}(\cdot - n)\|_{L^\infty([-1/2,1/2]^2)} \le \frac{1}{2 R^2}$ (as $R < 10^{-7}$), we have
+$$
+\|\partial_t u_R\|_{L^\infty(\mathbb R\times\mathbb T^2)} \ \le\ \frac{\sqrt{2}\,M_1}{2 R^2} \ <\ \frac{M_1}{R^2},
+\qquad
+\|w - u_R\|_{L^\infty(\mathbb R\times\mathbb T^2)}
+\ \le\ \frac{\sqrt{2}\,M_1}{2 R^2}\cdot\frac{2\tau_{\mathrm{in}}}{\sqrt{\pi}}
+\ \le\ \frac{M_1 \tau_{\mathrm{in}}}{R^2}.
+\tag{6.12}
+$$
+
+**Step 2 (Energy identity, LHS, and unchanged error terms).**
+Form $v = u_R$, $w = v *_t p_{\tau_{\mathrm{in}}^2}^{(1D)}$, $\bar b = b *_t p_{\tau_{\mathrm{in}}^2}^{(1D)}$, $A_{\mathrm{fine}}$, $\tilde\zeta_q = \zeta_q *_{t,x} \Psi$, and identity (2.8) exactly as in Theorem 2.5 Steps 4–5. Since $\widetilde W \ge 1$ everywhere and $u(s) \equiv u(1)$ on $[1, 2]$, the pigeonhole bound gives $\|u_R(1) - u_{s_{\mathrm{hi}}}(1)\|_{L^2(\mathbb T^2)} \le \frac{\sqrt{10}}{B}$, so $\|w_\delta^{(q)}(3/2) - w(3/2)\|_{L^2(\mathbb T^2)} \le \frac{10}{B}$ and $\frac{10(Q+1)}{B} < 10^{-11}$, keeping $\mathrm{LHS} > 0.11 > 0.10$ exactly as in Theorem 2.5 Step 6. By our scale inequalities above, the bounds $|\mathrm{I}_G|, |\mathrm{I}_{\mathrm{reg}}|, |\mathrm{I}_{\mathrm{tail}}|, |\mathrm{I}_{\mathrm{zero}}|, |\mathrm{I}_{\mathrm{r2,err}}| < 0.001$ and $|\mathrm{I}_{\mathrm{r1}}| < 0.006$ of Theorem 2.5 Step 7 hold verbatim. It remains only to bound $\mathrm{I}_{\mathrm{r2, bdd}}$ and $\mathrm{I}_{\mathrm{sw}}$.
+
+**Step 3 (Scale-free bound on $\mathrm{I}_{\mathrm{r2, bdd}}$).**
+In the Rank-2 core ($S_{\mathrm{r2}}$) of Theorem 2.5 Step 7, partition $B_{R_0\sigma}(x)$ into disjoint Borel subsets $E_i^* \subset x + P(B_{\sigma_1/2}(\tilde y_i))$. On each $x + P(B_{\sigma_1}(\tilde y_i))$, keeping the localized mass $m_i + \frac{4}{\gamma^{3/2}} e_i \le \frac{5}{\gamma^{3/2}}\int_{B_{(R_0+2)\sigma}(x)} |A_{\mathrm{fine}}(t', \zeta)|_F\,d\zeta$ in Lemma 2.2(2) gives
+$$
+\|\phi_i\|_{L^\infty(x + P(B_{\sigma_1}(\tilde y_i)))}
+\ \le\ \frac{80}{\gamma^{5/2}\sigma^2}\int_{B_{(R_0+2)\sigma}(x)} |A_{\mathrm{fine}}(t', \zeta)|_F\,d\zeta.
+$$
+For every $z\in B_{R_0\sigma}(x)$ and $\zeta\in B_{(R_0+2)\sigma}(x)$, we have $d(z, \zeta) \le (2 R_0 + 2)\sigma < 2\tilde\sigma$, so $\Phi_{\tilde\sigma}^{\mathrm{per}}(z - \zeta) \ge \Phi_{\tilde\sigma}(z - \zeta) \ge \frac{1}{25\pi\tilde\sigma^2}$. Moreover, by Lemma 6.1(2b) applied to $\Phi_{\tilde\sigma}^{\mathrm{per}}$ at $a = \sigma'^2$ (noting $8\sigma'^2/\tilde\sigma^2 < \log 2$), $p_{\sigma'^2}^{(2D)} *_x \Phi_{\tilde\sigma}^{\mathrm{per}} \le 2\,\Phi_{\tilde\sigma}^{\mathrm{per}}$. Hence, uniformly for all $z\in B_{R_0\sigma}(x)$ and all $i$,
+$$
+\|\phi_i\|_{L^\infty(x + P(B_{\sigma_1}(\tilde y_i)))}
+\ \le\ \frac{80}{\gamma^{5/2}}\cdot 25\pi(R_0 + 2)^2 \cdot 2\,\Big(\big(|D_x b| *_t p_{\tau_{\mathrm{in}}^2}^{(1D)}\big)(t', \cdot) *_x \Phi_{\tilde\sigma}^{\mathrm{per}}\Big)(z)
+\ =\ \frac{4000\pi(R_0 + 2)^2}{\gamma^{5/2}}\,W_{\mathrm{fine}}(t', z),
+$$
+where $W_{\mathrm{fine}}(t', z) := \int_0^1 p_{\tau_{\mathrm{in}}^2}^{(1D)}(t' - s)\,W_{\mathrm{raw}}(s, z)\,ds$. Because this bound is independent of $(t, x)$ and $i$, integrating $(t, x)$ out first uses $\int_{\mathbb R} p_{\tau^2-\tau_{\mathrm{in}}^2}^{(1D)}(t-t')\,dt = 1$ and $\int_{B_{R_0\sigma}(z)} p_{t_0}^{(2D)}(x-z)\,dx \le 1$, yielding (with $\int_{B_1}|y||\nabla\phi^{(0)}(y)|\,dy \le 12$)
+$$
+|\mathrm{I}_{\mathrm{r2, bdd}}|
+\ \le\ \frac{96000\pi(R_0 + 2)^2}{\gamma^{5/2}} \sup_{|h|\le\delta} \int_{-1/2}^{3/2}\int_{\mathbb T^2} W_{\mathrm{fine}}(t', z)\,\big|w(t', z - h) - w(t', z)\big|\,dz\,dt'.
+$$
+For any $|h| \le \delta$, replace $w(t', \cdot)$ by $u_R(t', \cdot)$ and then $u_R(t', \cdot)$ by $u_R(s, \cdot)$ inside $W_{\mathrm{fine}}(t', z) = \int_0^1 p_{\tau_{\mathrm{in}}^2}^{(1D)}(t' - s) W_{\mathrm{raw}}(s, z)\,ds$ using (6.12):
+- the two time-shift errors total at most $\frac{2 M_1\tau_{\mathrm{in}}}{R^2} M_0 + \frac{2 M_1}{R^2}\cdot\frac{2\tau_{\mathrm{in}}}{\sqrt{\pi}} M_0 \le \frac{5 M_1^2\tau_{\mathrm{in}}}{R^2} < \frac{M_1}{B}$;
+- the main term satisfies, via $W_{\mathrm{raw}} \le M_1 \widetilde W$, Cauchy–Schwarz, $\iint \widetilde W \le 5$, and (6.11),
+  $$
+  \int_0^1\int_{\mathbb T^2} W_{\mathrm{raw}}(s, z)\,\big|u_R(s, z - h) - u_R(s, z)\big|\,dz\,ds
+  \ \le\ M_1 \sqrt{5}\,\big\|u_R(\cdot, \cdot - h) - u_R\big\|_{L^2(\widetilde W)}
+  \ \le\ \frac{23 M_1}{B}.
+  $$
+Hence $|\mathrm{I}_{\mathrm{r2, bdd}}| \le \frac{96000\pi(R_0 + 2)^2}{\gamma^{5/2}}\cdot\frac{24 M_1}{B} < \frac{8\cdot 10^6 M_1(R_0 + 2)^2}{\gamma^{5/2} B} < 0.001$ (by definition of $B = B_{k^*}$).
+
+**Step 4 (Flux-controlled bound on $\mathrm{I}_{\mathrm{sw}}$).**
+Decompose $\mathrm{I}_{\mathrm{sw}} = -\sum_{q=0}^Q \int_{-1/2}^{3/2}\int_{\mathbb T^2} (\partial_{t'}\tilde\zeta_q + \bar b\cdot\nabla_z\tilde\zeta_q)\big((w_\delta^{(q)})^2 - w^2\big)\,dz\,dt'$ into four pieces:
+1. *Replacing $\tilde\zeta_q$ by $\hat\zeta_q$:* For any $0 < a \le \frac14 T$ and $0 < b \le \frac14 S$, integrating $\partial_s p_s = \Delta p_s$ over $[T-a, T]$ and $[S-b, S]$ using $\|\partial_t^2 p_s^{(1D)}\|_{L^1} \le s^{-1}$, $\|\partial_t^3 p_s^{(1D)}\|_{L^1} < 2 s^{-3/2}$, $\|\Delta G_s\|_{L^1} \le 2 s^{-1}$, and $\|\nabla\Delta G_s\|_{L^1} < 4 s^{-3/2}$ gives
+   $$
+   \|\partial_{t'}\tilde\zeta_q - \partial_{t'}\hat\zeta_q\|_{L^\infty} \le \frac{4\tau_{\mathrm{in}}^2}{\tau^3} + \frac{3\sigma'^2}{\tau\sigma^2},
+   \qquad
+   \|\nabla_z\tilde\zeta_q - \nabla_z\hat\zeta_q\|_{L^\infty} \le \frac{7\sigma'^2}{\sigma^3} + \frac{4\tau_{\mathrm{in}}^2}{\tau^2\sigma}.
+   $$
+   Since $\tau_{\mathrm{in}}, \sigma' < \frac{\rho}{100} = \frac{y^2}{10^7(Q+1)M_1}$, each fraction is $\le \frac{1}{10^{14}(Q+1)^2 M_1^2}$. Multiplying by $\iint (1 + |\bar b|) \le 3 M_1$ and summing over $q$ contributes $< 10^{-10}$.
+2. *Replacing $\bar b\cdot\nabla_z\hat\zeta_q$ by $\bar b_\sigma\cdot\nabla_z\hat\zeta_q$:* Writing $\bar b(t', z) - \bar b_\sigma(t', z) = \int_{\mathbb R^2} G_{\sigma^2}(y)\int_0^1 D_x\bar b(t', z - s y)y\,ds\,dy$ and substituting $h = s y$ yields pointwise $|\bar b(t', z) - \bar b_\sigma(t', z)| \le \int_{\mathbb R^2} K_\sigma(h)\,|D_x\bar b(t', z - h)|_F\,dh$, where $K_\sigma(h) := \int_0^1 \frac{|h|}{s^3} G_{\sigma^2}(h/s)\,ds = \frac{1}{2\pi|h|} e^{-|h|^2/(4\sigma^2)}$. Split $K_\sigma$ at $|h| \le r$ vs. $|h| > r$ with $r := \sigma/\sqrt{B}$, noting $\|\nabla_z\hat\zeta_q\|_{L^\infty} \le \|\nabla G_{\sigma^2}\|_{L^1} = \frac{\sqrt{\pi}}{2\sigma} < \frac{1}{\sigma}$:
+   - *Near part ($|h| \le r$):* $\int_{|h|\le r} K_\sigma(h)\,dh \le r = \frac{\sigma}{\sqrt{B}}$; multiplying by $|\nabla_z\hat\zeta_q| \le \frac{1}{\sigma}$ and $|(w_\delta^{(q)})^2 - w^2| \le 1$ and summing over $q$ contributes at most $\frac{(Q + 1) M_1}{\sqrt{B}}$.
+   - *Far part ($|h| > r$):* Using $e^{-x}(1 + 4x)^2 \le 16 e^{-7/4} < 4$ and Lemma 6.1(1), for $|h| > \sigma/\sqrt{B}$ we have $K_\sigma(h) \le \frac{\sqrt{B}}{2\pi\sigma} e^{-|h|^2/(4\sigma^2)} \le 2\sqrt{B}\,\sigma\,\Phi_\sigma(h) \le 2\sqrt{B}\,\sigma\,(R_0 + 2)^2\Phi_{\tilde\sigma}(h)$. Multiplying by $|\nabla_z\hat\zeta_q| \le \frac{1}{\sigma}$ cancels $\sigma$ and bounds the integrand by $4\sqrt{B}\,(R_0 + 2)^2 W_{\mathrm{fine}}(t', z)\,|w_\delta^{(q)} - w|$. By Step 3's bound $\sup_{|h|\le\delta}\iint W_{\mathrm{fine}}|w(\cdot - h) - w| \le \frac{24 M_1}{B}$, summing over $q$ contributes at most $\frac{96(Q + 1)(R_0 + 2)^2 M_1}{\sqrt{B}}$.
+   By our choice $B \ge 10^{12}(Q + 1)^2(R_0 + 2)^4 M_1^2$, both parts together contribute $< 0.0001$.
+3. *Removing $p_{\tau_{\mathrm{in}}^2}^{(1D)}$ to pass to $\widehat H_q(s, z)\big(((u_R)_\delta^{(q)}(s, z))^2 - u_R(s, z)^2\big)$:*
+   - In the $\partial_{t'}\hat\zeta_q$ term, replacing $w$ by $u_R$ via (6.12) and $\|\partial_{t'}\hat\zeta_q\|_{L^\infty} < 1/\tau$ incurs at most $(Q+1)\cdot\frac{2}{\tau}\cdot\frac{4 M_1\tau_{\mathrm{in}}}{R^2} \le \frac{8}{10^6 M_1 B} < 10^{-5}$.
+   - In the $\bar b_\sigma\cdot\nabla_z\hat\zeta_q$ term, write $\bar b_\sigma(t', z) = \int_{1/8}^{7/8} p_{\tau_{\mathrm{in}}^2}^{(1D)}(t' - s)\,b_\sigma(s, z)\,ds$ (since $\operatorname{supp}(b)\subset[1/8, 7/8]\times\mathbb T^2$). Replacing $\nabla_z\hat\zeta_q(t', z)$ by $\nabla_z\hat\zeta_q(s, z)$ (via $\|\partial_t\nabla_z\hat\zeta_q\|_{L^\infty} \le \frac{1}{2\tau\sigma}$), replacing $w(t', \cdot)$ by $u_R(s, \cdot)$ (via (6.12), error $\le \frac{4 M_1}{R^2}(\tau_{\mathrm{in}} + |t'-s|)$), and integrating $t'\in[-1/2, 3/2]$ (tail $1 - \int_{-1/2}^{3/2} p_{\tau_{\mathrm{in}}^2}^{(1D)}(t'-s)\,dt' \le 2 e^{-1/(16\tau_{\mathrm{in}}^2)} \le 32\tau_{\mathrm{in}}^2$ for $s\in[1/8, 7/8]$) incurs at most
+     $$
+     (Q + 1)\left(\frac{M_1\tau_{\mathrm{in}}}{\tau\sigma} + \frac{13 M_1^2\tau_{\mathrm{in}}}{\sigma R^2} + \frac{50 M_1\tau_{\mathrm{in}}^2}{\sigma}\right) \ <\ 0.0002
+     $$
+     by our choice $\tau_{\mathrm{in}} = \frac{y R^2}{10^6(Q + 1) M_1^2 B}$.
+4. *Bounding $-\sum_{q=0}^Q \int_{-1/2}^{3/2}\int_{\mathbb T^2}\widehat H_q(s, z)\big(((u_R)_\delta^{(q)})^2 - u_R^2\big)\,dz\,ds$:*
+   Split $\widehat H_q = (\widehat H_q - \widehat H_q *_x p_{\rho^2}^{(2D)}) + \widehat H_q *_x p_{\rho^2}^{(2D)}$.
+   - *Smoothing error:* Using $\|\nabla_z\partial_s\hat\zeta_q\|_{L^\infty} \le \frac{1}{2\tau\sigma}$, $\|\nabla_z\hat\zeta_q\|_{L^\infty} \le \frac{1}{\sigma}$, and $\|D_z^2\hat\zeta_q\|_{L^\infty} \le \|D^2 G_{\sigma^2}\|_{L^1} \le \frac{2}{\sigma^2}$, we have $\sum_{q=0}^Q \|\nabla_z\widehat H_q\|_{L^1([-1/2,3/2]\times\mathbb T^2)} \le (Q+1)(\frac{1}{\tau\sigma} + \frac{M_1}{\sigma} + \frac{3 M_1}{\sigma^2}) \le \frac{5(Q+1) M_1}{y\sigma}$, so $\sum_{q=0}^Q \|\widehat H_q - \widehat H_q *_x p_{\rho^2}^{(2D)}\|_{L^1} \le \sqrt{\pi}\,\rho\,\frac{5(Q+1) M_1}{y\sigma} \le \frac{5\sqrt{\pi}}{10^5} < 0.0001$.
+   - *Smoothed main term:* By Lemma 6.1(1), $|\widehat H_q *_x p_{\rho^2}^{(2D)}| \le 3(|\widehat H_q| *_x \Phi_\rho^{\mathrm{per}})$. Using $|((u_R)_\delta^{(q)})^2 - u_R^2| \le 2\int_{B_1}\phi^{(q)}(y)|u_R(\cdot - \delta y) - u_R|\,dy$, Cauchy–Schwarz in $(s, z)$ for each $q$, discrete Cauchy–Schwarz over $q = 0, \dots, Q$, $W_{\mathrm{sw}} \le (1 + \Sigma_{\mathrm{sw}}(\tau, \sigma))\,\widetilde W$, and (6.11), the smoothed main term is at most
+     $$
+     6\sup_{|h|\le\delta} \left(\sum_{q=0}^Q \iint |\widehat H_q| *_x \Phi_\rho^{\mathrm{per}}\right)^{1/2} \left(\iint W_{\mathrm{sw}}\,\big(u_R(\cdot - h) - u_R\big)^2\right)^{1/2}
+     \ \le\ \frac{60\,\big(1 + \Sigma_{\mathrm{sw}}(\tau, \sigma)\big)}{B}
+     \ <\ 0.0001.
+     $$
+
+Combining Parts 1–4 gives $|\mathrm{I}_{\mathrm{sw}}| < 0.0006 < 0.001$. Summing all bounds on the right-hand side of (2.8) yields $|\mathrm{RHS}| < 0.013 < 0.10 < \mathrm{LHS}$, a contradiction. Thus $32\varepsilon > \sigma_J$.
+
+**Step 5 (Scale recursion (6.9) and corollaries).**
+As in Theorem 2.5 Step 2, $Q + 1 \le 3\cdot 10^{10} M_1^2$, $R_0 + 2 \le 20 M_1^{1/2}$, $\gamma^{-5/2} \le 6\cdot 10^{25} M_1^5$, and $C_{\mathrm{step}} \le 10^{21} M_1^4$, giving $B_k \le 10^{39} M_1^8 + 10^6\Sigma_{\mathrm{sw}}(\tau_k, \sigma_k)$ and $\tau_{k+1} < \sigma_{k+1}$ (so $y_{k+1} = \tau_{k+1}$). Taking $\log_2$ of (6.8) gives $\log_2(1/s_{k,0}) \le 2 W_k + \log_2(10^{18} M_1^3)$, $\log_2(1/s_{k, N_k}) = \log_2(1/s_{k,0}) + B_k^2\log_2(B_k C_{\mathrm{step}})$, and
+$$
+W_{k+1} = W_k + 2\log_2(1/s_{k, N_k}) + \log_2\big(10^6(Q + 1) M_1^2 B_k\big)
+\ \le\ 5 W_k + 3 B_k^2\log_2(B_k C_{\mathrm{step}})
+$$
+(using $B_k \ge 10^{32} M_1^6$), proving (6.9).
+- *Claim 1:* Put $\bar B := 10^{39} M_1^8(1 + \Lambda) \ge B_k$ and $R_{\mathrm{rec}} := 3\bar B^2\log_2(\bar B C_{\mathrm{step}})$. Iterating $W_{k+1} \le 5 W_k + R_{\mathrm{rec}}$ gives $\log_2\frac{1}{32\varepsilon} < W_J \le 5^J(W_0 + R_{\mathrm{rec}}) \le 5^J\cdot 4(\bar B C_{\mathrm{step}})^3$. Taking $\log_2$ (for $\varepsilon < 1/64$) yields $\log_2\log_2\frac{1}{32\varepsilon} \le J\log_2 5 + 2 + 3\log_2(10^{60} M_1^{12}(1 + \Lambda)) \le 4\cdot 10^{280} M_1^{48} + 3\log_2(1 + \Lambda)$, proving (6.10); setting $\Lambda = C_0 M_1^p$ and absorbing the $-1$ offset via Proposition 1.2 Step 1 of `earlier/research.md` gives $\operatorname{cost}(b) \ge c_{C_0, p}(\log L)^{1/48}$.
+- *Claim 2:* Using $W_k \ge 10$, we have $\log_2(2/y_k) \le 2 W_k$, so $B_k \le A_2 W_k^q$ with $A_2 := 10^{39} M_1^8 + 10^6 C_0 2^q M_1^p$, and (6.9) yields $W_{k+1} \le A_3 W_k^\alpha$ with $\alpha := 2q + 1 > 1$ and $A_3 := 5 + 3 A_2^2(\log_2(A_2 C_{\mathrm{step}}) + q)$. Iterating $\log_2 W_{k+1} \le \alpha\log_2 W_k + \log_2 A_3$ gives $\log_2 W_J \le \alpha^J(\log_2 W_0 + \frac{\log_2 A_3}{2q})$; taking $\log_2$ twice on $\log_2\frac{1}{32\varepsilon} < W_J$ yields $\log_2\log_2\log_2\frac{1}{32\varepsilon} \le J\log_2(2q + 1) + O_{C_0, p, q}(\log M_1)$, whence $\operatorname{cost}(b) \ge c_{C_0, p, q}(\log\log L)^{1/48}$. $\square$
+
+---
+
+### 6.3 Numerical Verification of Theorem 5.11 and Lemma 6.1 [NUMERICAL]
+
+We verified Theorem 5.11 and Lemma 6.1 in `scripts/test_phase_and_weighted_l2.c` (`clang -O2 -lm`):
+1. **Theorem 5.11 (1D maximal bound & multi-phase compositions):** Across 5 extreme BV measures on $\mathbb T$ ($A = 10^{-4}$ to $10^2$: single point masses, multiscale spikes, uniform + dense jumps), the exact discrete integral $\int_{\mathbb T}\log(1 + 2 M_{\mathbb T}\mu)\,ds$ satisfied $\mathrm{LHS}/\Phi(1, 6 A) \in [0.1568, 0.6737] \le 1.0$. On random interleaved multi-phase $S_V + S_H + R$ compositions ($m \in \{2, 10, 40\}$ phases, $6$ moves per phase, $50{,}000$ close pairs at $\varepsilon = 10^{-4}$), Monte-Carlo pair-stretching stayed at ratio $\le 0.0019$ of (5.23).
+2. **Lemma 6.1 (pointwise kernel bounds, Riesz far-part bound, and 2D weighted $L^2(W)$ heat-flow telescoping):** Across $\sigma \in \{0.2, 0.05, 0.01\}$, we verified $\max(|\nabla\Phi_\sigma|\sigma/\Phi_\sigma) = 2.0000 \le 2$, $\max(|\Delta\Phi_\sigma|\sigma^2/\Phi_\sigma) = 8.0000 \le 8$, $\max(G_{t_0}/\Phi_\sigma) = 2.7804 \le 3$ ($t_0\in[\frac14\sigma^2, \sigma^2]$), and $\max(K_\sigma^{\mathrm{far}}/(2\sqrt{B}\sigma\Phi_\sigma)) = 0.2496 \le 1$. On a $256\times 256$ periodic FFT grid across $24$ combinations of $(\sigma, W, u)$ (point-mass spike, line measure, double-vortex weight; multiscale stripes, fine checkerboard, random $0/1$, spike-aligned disk), Claim 2(b) had zero violation ($0.000\times 10^0$), Claim 2(c) had max commutator ratio $0.0294 \le 1.0$, and Claim 2(d) had max telescoping ratio $0.0406 \le 1.0$.
+
+---
+
+## 7. Summary of Results and Open Gaps (2026-11-26 16:40 EST)
 
 | Goal (`brief.md`) | Main proved results in `research.md` | Sharpness / remaining gap |
 |---|---|---|
