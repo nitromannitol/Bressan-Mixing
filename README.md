@@ -53,6 +53,10 @@ Lemma 4 of the paper makes each rotation smooth. For an integer $p\geq1$, the le
 
 Bressan (2003) proved the analogue of Conjecture 1 for sorting a row of black and white books that is mixed at scale $\varepsilon$, when a block of black books may be exchanged with an adjacent block of white books at a cost equal to their combined length. Crippa and De Lellis (2008, Theorem 6.2) proved Conjecture 1 with the $L^1$ norm of $D_xb$ in space replaced by the $L^p$ norm, for every $p>1$ and with a constant that also depends on $p$. Cooperman (2023, Theorem 1) proved a version of Conjecture 1 for velocities that are a shear at each time, that is, for which all the vectors $b(t,\cdot)$ are parallel at each time. Brué, Colombo and Johansson (2025, Theorem 1.5 and (1.16)) proved, for a fixed divergence-free velocity field that is periodic in time and lies in $W^{1,p}$ for some $p>1$, a lower bound on the mixing scale at large times. The flows above use rotations of squares and rectangles as well as shears, and they depend on $\varepsilon$.
 
+## Open question
+
+The optimal rate is open. The cost of mixing at scale $\varepsilon$ must tend to infinity as $\varepsilon\to0$ ([proof](history/proofs/qualitative-cost.pdf)), but no explicit rate of growth is known, and the flows above cost $O(L/\log L)$. [Working notes](research/optimal-rate/research.md) on this question are in progress.
+
 ## Formalization
 
 The Lean 4 proof in [lean/](lean/README.md) proves Theorem 1 and Corollaries 2 and 5 of the paper on Conjecture 1 and Theorems 1 and 2 of the paper on Conjecture 2; its flows on the torus have Jacobian one at every time. It derives that Conjecture 1 fails for such flows with the fraction $\kappa=1/(64\pi)$, and that Conjecture 2 fails in every dimension $m\geq2$ with $\kappa'=1$, in the reading in which the constant depends only on $m$ and $\kappa'$. The file [lean/Challenge.lean](lean/Challenge.lean), which imports only Mathlib, states Theorem 1 and Corollaries 2 and 5 of the paper on Conjecture 1, the failure of Conjecture 1 in two forms, a consequence of Corollary 5 that is not in that paper, Theorems 1 and 2 of the paper on Conjecture 2, and the failure of Conjecture 2 in three forms: in the plane, in every dimension $m\geq2$, and as the negation of the conjecture. The [comparator](https://github.com/leanprover/comparator) checks that the library proves exactly these eleven statements, using no axioms other than `propext`, `Classical.choice` and `Quot.sound`. The [Lean README](lean/README.md) lists every difference between the formal statements and the papers. The remark in the paper on Conjecture 2 that $X$ can be taken compact is not formalized.
@@ -66,6 +70,7 @@ The Lean 4 proof in [lean/](lean/README.md) proves Theorem 1 and Corollaries 2 a
 | [proofs/stronger-gradient-norms.md](proofs/stronger-gradient-norms.md) | A note on mixing at sublogarithmic cost when the $L^1$ norm of the gradient is replaced by an Orlicz norm |
 | [lean/](lean/README.md) | The Lean proof, its coverage and how to check it |
 | [references/](references/README.md) | Local copies of the cited papers, and a [comparison](references/formulations.md) of Bressan's two conjectures with Corollary 2 of the paper on Conjecture 1, Theorem 1 of the paper on Conjecture 2, and the formulations of Crippa and De Lellis (2008), Cooperman (2023), and Brué, Colombo and Johansson (2025) |
+| [research/optimal-rate/](research/optimal-rate/research.md) | Working notes on the optimal rate of the cost of mixing |
 | [history/](history/README.md) | Lower bounds for restricted classes of flows, arguments that failed, and earlier drafts |
 
 The LaTeX source of each paper is next to its PDF.
