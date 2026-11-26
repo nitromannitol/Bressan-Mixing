@@ -68,3 +68,6 @@ import Bressan.TurnsPairs
 import Bressan.TurnsTheorem
 import Bressan.TurnsStripes
 import Bressan.TurnsConstruction
+import Bressan.TurnsPairsWeakBasic
+import Bressan.TurnsPairsWeakArcs
+import Bressan.TurnsPairsWeakCount
