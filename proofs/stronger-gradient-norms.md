@@ -48,7 +48,7 @@ $$
 \big|D\big(\chi(H)\nabla^\perp H\big)\big|\leq|\chi'(H)|\,|\nabla H|^2+|D^2H|\leq C/\mu .
 $$
 
-Running this field for the time of a quarter turn or a half-turn, at most eight, and moving it to a rectangle with ratio of sides at most two by an affine map, multiplies the pointwise gradient by a bounded factor. The resulting rotation agrees with the exact rotation outside a set whose area is $O(\mu)$ times the area of the rectangle.
+Running this field for the time of a quarter turn or a half turn, at most eight, and moving it to a rectangle with ratio of sides at most two by an affine map, multiplies the pointwise gradient by a bounded factor. The resulting rotation agrees with the exact rotation outside a set whose area is $O(\mu)$ times the area of the rectangle.
 
 For a vertical translation of a strip by $s$, smooth the indicator function of the strip across collars of width $\mu$ at its two edges. The field agrees with the translation outside the collars, which have area $O(\mu)$. Its pointwise gradient is at most $C|s|/\mu\leq C/\mu$, since $|s|\leq1/2$, and its cost is still at most $2|s|$.
 
