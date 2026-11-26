@@ -97,7 +97,7 @@ structure IncompressibleFlow where
   preservesArea : ∀ t ∈ Icc (0 : ℝ) 1, MeasurePreserving (trajectory t) volume volume
 
 /-- The Frobenius norm of the spatial differential, in the two Euclidean
-coordinate directions, as used in the manuscript. -/
+coordinate directions, as in the papers. -/
 def gradientSize (L : Plane →L[ℝ] Plane) : ℝ :=
   Real.sqrt (∑ i : Fin 2, ‖L (EuclideanSpace.single i (1 : ℝ))‖ ^ 2)
 
@@ -116,7 +116,8 @@ def finalColor (X : IncompressibleFlow) : Set Plane := X.trajectory 1 '' halfBan
 
 def fraction : ℝ := 1 / (64 * Real.pi)
 
-/-- The existence assertion from the paper, for the prescribed half-band and fraction. -/
+/-- The existence assertion of the paper on Conjecture 1, for the prescribed half-band and
+fraction. -/
 def Counterexample : Prop :=
   ∃ (X : ℕ → IncompressibleFlow) (ε : ℕ → ℝ),
     (∀ n, ε n ∈ Ioo 0 (1/4 : ℝ)) ∧ Tendsto ε atTop (𝓝 0) ∧
@@ -178,28 +179,29 @@ def AllRadiusBandCorollary : Prop :=
 
 end Bressan.Chord
 
-/-! ## Stripes, divergence and Theorem 1 of the four-page paper
+/-! ## Stripes, divergence and Theorem 1 of the paper on Conjecture 1
 
-For `1/d` a positive integer, the four-page paper writes `A_d = {0 ≤ y mod d < d/2}` and the
-companion paper writes `A_d = {0 < y mod d < d/2}`. Both are lifted to the plane as `ℤ²`-periodic
-sets. The area of a `ℤ²`-periodic set on the torus is the area of its part in `[0,1)²`. -/
+For `1/d` a positive integer, the paper on Conjecture 1 writes `A_d = {0 ≤ y mod d < d/2}` and the
+paper on Conjecture 2 writes `A_d = {0 < y mod d < d/2}`. Both are lifted to the plane as
+`ℤ²`-periodic sets. The area of a `ℤ²`-periodic set on the torus is the area of its part in
+`[0,1)²`. -/
 namespace Bressan
 
 open scoped symmDiff
 
-/-- The stripes `{0 ≤ y mod d < d/2}` of the four-page paper, lifted to the plane. -/
+/-- The stripes `{0 ≤ y mod d < d/2}` of the paper on Conjecture 1, lifted to the plane. -/
 def lowerStripes (d : ℝ) : Set Plane := {p | Int.fract (p 1 / d) < 1/2}
 
-/-- The stripes `{0 < y mod d < d/2}` of the companion paper, lifted to the plane. -/
+/-- The stripes `{0 < y mod d < d/2}` of the paper on Conjecture 2, lifted to the plane. -/
 def stripes (d : ℝ) : Set Plane := {p | Int.fract (p 1 / d) ∈ Ioo 0 (1/2 : ℝ)}
 
 /-- The divergence of a vector field on the plane at a point, the trace of its differential. -/
 def divergence (f : Plane → Plane) (p : Plane) : ℝ :=
   LinearMap.trace ℝ Plane (fderiv ℝ f p).toLinearMap
 
-/-- Theorem 1 of the four-page paper. There is `C` such that for every multiple of four `B ≥ 8`,
-every integer `J ≥ 1` and every `η > 0` some smooth divergence-free flow carries `A_1` to within
-area `η` of `A_h`, where `h = B^{-J}`, at cost at most `C (B + J)`. -/
+/-- Theorem 1 of the paper on Conjecture 1. There is `C` such that for every multiple of four
+`B ≥ 8`, every integer `J ≥ 1` and every `η > 0` some smooth divergence-free flow carries `A_1` to
+within area `η` of `A_h`, where `h = B^{-J}`, at cost at most `C (B + J)`. -/
 def BandTheorem : Prop :=
   ∃ C > (0:ℝ), ∀ B J : ℕ, 8 ≤ B → 4 ∣ B → 1 ≤ J → ∀ η > (0:ℝ), ∃ X : IncompressibleFlow,
     (∀ t ∈ Icc (0:ℝ) 1, ∀ p, divergence (X.velocity t) p = 0) ∧
@@ -209,7 +211,7 @@ def BandTheorem : Prop :=
 
 end Bressan
 
-/-! ## Bressan's second conjecture and the companion paper
+/-! ## Bressan's second conjecture and the paper on Conjecture 2
 
 Bressan's Conjecture 2 concerns two sets `X, Y ⊂ ℝ^m` of unit measure and a measure-preserving map
 `φ : X → Y` with `|x - φ(x)| ≤ ε`. If the flow `Ψ_t` of a smooth velocity field `f` on
@@ -218,8 +220,9 @@ Bressan's Conjecture 2 concerns two sets `X, Y ⊂ ℝ^m` of unit measure and a 
 `∫₀ᵀ ∫ |D_x f| ≥ c |log ε|`. Bressan did not state the range of `ε` or what `c` depends on. The
 proposition `Conjecture2` takes `c` depending only on `m` and `κ'` and requires the bound for every
 `ε ∈ (0,1)`. For `ε ≥ 1 + √m` the bound fails trivially, since two translates of a unit cube at
-distance `ε` are already separated by the zero field. The theorem `separation_bound_fails` refutes the bound for arbitrarily small `ε`, so it also
-refutes the reading in which the bound is required only for `ε` below some `ε₀(m, κ')`. -/
+distance `ε` are already separated by the zero field. The theorem `separation_bound_fails` refutes
+the bound for arbitrarily small `ε`, so it also refutes the reading in which the bound is required
+only for `ε` below some `ε₀(m, κ')`. -/
 namespace Bressan.Separation
 
 open scoped symmDiff ENNReal
@@ -271,11 +274,11 @@ structure PlaneFlow where
 /-- The closed square `[-R, R]²`. -/
 def box (R : ℝ) : Set Plane := {p | |p 0| ≤ R ∧ |p 1| ≤ R}
 
-/-- Theorem 1 of the companion paper. There are `C` and a box such that for every sufficiently
-small `ε > 0` there are a bounded open set `X` of area one and a smooth divergence-free velocity
-field `f`, supported in the box, whose time-one map `P` carries `X` below the line `y = -1/2` and
-`Y = X + (0, ε)` above the line `y = 1/2`, with speed at most `C` and total variation at most
-`C L / log L`, where `L = log (1/ε)`. -/
+/-- Theorem 1 of the paper on Conjecture 2. There are `C` and a box such that for every
+sufficiently small `ε > 0` there are a bounded open set `X` of area one and a smooth
+divergence-free velocity field `f`, supported in the box, whose time-one map `P` carries `X` below
+the line `y = -1/2` and `Y = X + (0, ε)` above the line `y = 1/2`, with speed at most `C` and total
+variation at most `C L / log L`, where `L = log (1/ε)`. -/
 def SeparationTheorem : Prop :=
   ∃ C > (0:ℝ), ∃ R > (0:ℝ), ∃ ε₀ > (0:ℝ), ∀ ε ∈ Ioo 0 ε₀, ∃ (X : Set Plane) (F : PlaneFlow),
     IsOpen X ∧ Bornology.IsBounded X ∧ volume X = 1 ∧
@@ -287,9 +290,9 @@ def SeparationTheorem : Prop :=
     totalVariation 1 F.velocity ≤
       ENNReal.ofReal (C * Real.log (1/ε) / Real.log (Real.log (1/ε)))
 
-/-- Theorem 2 of the companion paper. There is `C` such that for every multiple of four `n ≥ 8`
-and every `η > 0` some smooth divergence-free flow on the torus carries `A_1` to within area `η` of
-`A_{n^{-n}}` at cost at most `C n`, with speed at most `1/4 + C/n` at every time. -/
+/-- Theorem 2 of the paper on Conjecture 2. There is `C` such that for every multiple of four
+`n ≥ 8` and every `η > 0` some smooth divergence-free flow on the torus carries `A_1` to within area
+`η` of `A_{n^{-n}}` at cost at most `C n`, with speed at most `1/4 + C/n` at every time. -/
 def SpeedTheorem : Prop :=
   ∃ C > (0:ℝ), ∀ n : ℕ, 4 ∣ n → 8 ≤ n → ∀ η > (0:ℝ), ∃ X : IncompressibleFlow,
     (∀ t ∈ Icc (0:ℝ) 1, ∀ p, divergence (X.velocity t) p = 0) ∧

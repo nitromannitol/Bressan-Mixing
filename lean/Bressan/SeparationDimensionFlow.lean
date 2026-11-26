@@ -2,7 +2,7 @@ import Bressan.PlaneODE
 
 /-! # Products of planar flows with a cube
 
-Auxiliary results for the end of Section 3 of the companion paper. The space `ℝ^(k+2)` is
+Auxiliary results for the end of Section 3 of the paper on Conjecture 2. The space `ℝ^(k+2)` is
 identified with `ℝ² × ℝ^k` by a linear equivalence that preserves volume. For a smooth field `f`
 on the plane supported in a box and a smooth function `θ` on `ℝ^k`, the flow of
 `(θ(w) f(t,z), 0)` acts on the slice `w = const` by the flow of `θ(w) f`. Its maps are continuous

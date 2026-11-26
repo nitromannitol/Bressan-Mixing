@@ -8,7 +8,7 @@ open scoped Topology ENNReal symmDiff
 namespace Bressan.Chord
 open Bressan.Repair
 
-/-- The finite-scale theorem of the four-page paper, for a single flow at
+/-- The finite-scale theorem of the paper on Conjecture 1, for a single flow at
 each choice of parameters and a constant independent of the error tolerance. -/
 def FiniteBandConstruction : Prop :=
   ∃ C > (0:ℝ), ∀ B J : ℕ, 8 ≤ B → 4 ∣ B → 0 < J → ∀ η : ℝ, 0 < η →

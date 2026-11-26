@@ -3,7 +3,7 @@ import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 
 /-! # A smooth cutoff on the plane, and estimates on boxes
 
-Section 3, Step 3 of the companion paper. The cutoff `χ(p) = b(p₁) b(p₂)` is the product of a
+Section 3, Step 3 of the paper on Conjecture 2. The cutoff `χ(p) = b(p₁) b(p₂)` is the product of a
 smooth function `b` of one variable that equals one on `[-3,3]` and vanishes off `(-4,4)`. Its
 rotated gradient `∇^⊥χ = (-b(p₁) b'(p₂), b'(p₁) b(p₂))` is divergence-free. We also compare the
 Frobenius norm with the operator norm, and bound the integral of a `ℤ²`-periodic function over the

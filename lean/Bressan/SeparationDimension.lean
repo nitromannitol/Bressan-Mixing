@@ -3,8 +3,8 @@ import Bressan.SeparationDimensionFlow
 
 /-! # Bressan's Conjecture 2 in every dimension
 
-End of Section 3 of the companion paper. Write a point of `ℝ^(k+2)` as `(z, w)` with `z ∈ ℝ²` and
-`w ∈ ℝ^k`. The products of `X` and `Y` with the unit cube `[0,1]^k` have measure one, the
+End of Section 3 of the paper on Conjecture 2. Write a point of `ℝ^(k+2)` as `(z, w)` with `z ∈ ℝ²`
+and `w ∈ ℝ^k`. The products of `X` and `Y` with the unit cube `[0,1]^k` have measure one, the
 translation by `(0, ε)` in the second coordinate matches them, and the velocity field
 `(θ(w) f(t,z), 0)`, where `θ` is a smooth compactly supported function equal to one on the cube, is
 divergence-free and moves the points of the products as `f` moves their first two coordinates. Its
@@ -150,8 +150,8 @@ theorem restPart_add_single {k : ℕ} (x : Space (k+2)) (ε : ℝ) :
     simp at this
   simp [this]
 
-/-- The conclusion of Bressan's Conjecture 2 fails in every dimension `m ≥ 2` with `κ' = 1` for every
-constant `c > 0` at arbitrarily small `ε`. -/
+/-- The conclusion of Bressan's Conjecture 2 fails in every dimension `m ≥ 2` with `κ' = 1` for
+every constant `c > 0` at arbitrarily small `ε`. -/
 theorem separation_bound_fails_dimension :
     ∀ m : ℕ, 2 ≤ m → ∀ c > (0:ℝ), ∀ ε₀ > (0:ℝ), ∃ ε ∈ Ioo 0 ε₀, ¬ SeparationBound m 1 c ε := by
   intro m hm c hc ε₀ hε₀

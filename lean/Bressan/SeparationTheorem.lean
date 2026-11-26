@@ -3,14 +3,14 @@ import Bressan.SeparationReversal
 import Bressan.SeparationSelection
 import Bressan.SeparationLocalization
 
-/-! # Theorem 1 of the companion paper and Bressan's Conjecture 2
+/-! # Theorem 1 of the paper on Conjecture 2 and the failure of Bressan's Conjecture 2
 
-Section 3 of the companion paper. Let `n` be a multiple of four, `h = n^{-n} ≤ ε/128`, `ρ` an odd
-multiple of `h/2` in `[ε/64, ε/32]` and `λ = ε/ρ ∈ [32, 64]`. The flow `Φ` of the time reversal of
-the field of Theorem 2 has speed at most `9/32`, and the selected open set `S` has area more than
+Section 3 of the paper on Conjecture 2. Let `n` be a multiple of four, `h = n^{-n} ≤ ε/128`, `ρ` an
+odd multiple of `h/2` in `[ε/64, ε/32]` and `λ = ε/ρ ∈ [32, 64]`. The flow `Φ` of the time reversal
+of the field of Theorem 2 has speed at most `9/32`, and the selected open set `S` has area more than
 `1/16`. The trajectories of `Φ` from `S` and from `S + (0,ρ)` stay in the box `[-2,2]²`, where the
-localized field agrees with the reversed field, so the flow `Ψ` of the localized field follows
-them. A vertical line cuts `S` into an open set `S₁` of area `λ⁻²`, and the dilation by `λ` about
+localized field agrees with the reversed field, so the flow `Ψ` of the localized field follows them.
+A vertical line cuts `S` into an open set `S₁` of area `λ⁻²`, and the dilation by `λ` about
 `(0, 1/2)` gives `X` of area one, `X + (0, ε)` the dilation of `S₁ + (0, ρ)`, and the field `f`. -/
 noncomputable section
 open Set MeasureTheory Filter

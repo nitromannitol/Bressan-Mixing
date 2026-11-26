@@ -2,7 +2,7 @@ import Bressan.SpeedBandsRows
 import Bressan.BandsTileBudget
 import Bressan.BandsTileBounds
 
-/-! # The speed of the flow of Theorem 1 of the four-page paper
+/-! # The speed of the flow of Theorem 1 of the paper on Conjecture 1
 
 Each ticket of the diary is realized with the rows of its column running at the same time. A shear
 ticket translates a strip by `2B/P`. An opening turns the squares of its column, then exchanges two

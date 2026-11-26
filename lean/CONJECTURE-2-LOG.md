@@ -1,4 +1,4 @@
-# Log of the formalization of the companion paper
+# Log of the formalization of the paper on Conjecture 2
 
 This log records the formalization of *Mixing at bounded speed and separating nearby sets in the plane* and of the failure of Bressan's Conjecture 2: what is frozen, what is proved, the results of the build, of the axiom check and of the comparator, and the open problems. Builds run on the Linux machine work-comp against the compiled Mathlib at commit `81a5d257c8e410db227a6665ed08f64fea08e997` with Lean 4.32.0.
 
@@ -9,14 +9,14 @@ This log records the formalization of *Mixing at bounded speed and separating ne
 - `Bressan.lowerStripes`, `Bressan.stripes` and `Bressan.divergence`.
 - `Bressan.BandTheorem`, Theorem 1 of the paper *A counterexample to Bressan's mixing conjecture*, with the paper's strict bound $<\eta$ and its stripes $\{0\leq y\bmod d<d/2\}$.
 - `Bressan.Separation.SeparationBound` and `Bressan.Separation.Conjecture2`, Bressan's Conjecture 2. The constant depends only on $m\geq2$ and $\kappa'>0$, and the bound is required for every $\varepsilon\in(0,1)$. The total variation is an element of $[0,\infty]$, so that a field with a divergent integral does not satisfy the bound vacuously.
-- `Bressan.Separation.PlaneFlow`, `Bressan.Separation.box` and `Bressan.Separation.SeparationTheorem`, Theorem 1 of the companion paper.
-- `Bressan.Separation.SpeedTheorem`, Theorem 2 of the companion paper.
+- `Bressan.Separation.PlaneFlow`, `Bressan.Separation.box` and `Bressan.Separation.SeparationTheorem`, Theorem 1 of the paper on Conjecture 2.
+- `Bressan.Separation.SpeedTheorem`, Theorem 2 of the paper on Conjecture 2.
 
 While writing these statements a precedence error was found and corrected before the first commit: in Lean `f '' A ∆ B` means `f '' (A ∆ B)`, so every image is now parenthesized, as in `(X.trajectory 1 '' stripes 1) ∆ stripes d`.
 
 **Compared theorems.** `Bressan.band_theorem`, `Bressan.Separation.speed_theorem`, `Bressan.Separation.separation_theorem`, `Bressan.Separation.separation_bound_fails` and `Bressan.Separation.not_conjecture2` were added to [Challenge.lean](Challenge.lean), [Solution.lean](Solution.lean), [comparator.json](comparator.json), [scripts/Axioms.lean](scripts/Axioms.lean) and the axiom step of the [Lean build workflow](../.github/workflows/lean.yml), which now expects ten lines.
 
-**Skeleton.** The proofs of the ten compared theorems are complete except for 28 frozen inputs, each stated with its final statement and proved by `sorry`. They are listed in the [README](README.md#the-companion-paper). `band_theorem` depends on two of them (`divergence_free` and `cell_error`); the four theorems on the companion paper depend on all of them.
+**Skeleton.** The proofs of the ten compared theorems are complete except for 28 frozen inputs, each stated with its final statement and proved by `sorry`. They are listed in the [README](README.md#how-the-formal-proof-of-the-paper-on-conjecture-2-follows-the-paper). `band_theorem` depends on two of them (`divergence_free` and `cell_error`); the four theorems on Conjecture 2 depend on all of them.
 
 **Build.** `lake build Bressan` and `lake build Challenge Solution` succeed. The only declarations that use `sorry` are the 28 frozen inputs.
 
@@ -26,7 +26,7 @@ While writing these statements a precedence error was found and corrected before
 
 **Open problems.**
 
-- Prove the 28 frozen inputs. The hardest are `band_speed`, which needs the flows of Theorem 1 of the paper to run the quarter turns of a column, and the half-turns of an exchange, at the same time in all rows; `first_refinement`, which needs a new exact identity for the slow first refinement; and `flow_area`, which needs the differentiability of the flow of a field on the plane in its initial point (Mathlib has existence and uniqueness of solutions, but not this).
+- Prove the 28 frozen inputs. The hardest are `band_speed`, which needs the flows of Theorem 1 of the paper on Conjecture 1 to run the quarter turns of a column, and the half-turns of an exchange, at the same time in all rows; `first_refinement`, which needs a new exact identity for the slow first refinement; and `flow_area`, which needs the differentiability of the flow of a field on the plane in its initial point (Mathlib has existence and uniqueness of solutions, but not this).
 
 ## 26 November 2026: every dimension
 
@@ -46,7 +46,7 @@ Proved, with axioms `propext`, `Classical.choice` and `Quot.sound` only, the sev
 
 Merged from the workers and proved, with axioms `propext`, `Classical.choice` and `Quot.sound` only: `band_speed` (modules `SpeedBandsFlows.lean`, `SpeedBandsRows.lean`, `SpeedBandsTickets.lean`); `divergence_free`, `cell_error`, `halfBand_stripes_null`, `transport_error`, `speed_append`, `rescale`; `selection`, `dilation`, `vertical_cut`, `parameters`, `odd_multiple`, `reversed_cost`, `reversed_divergence`; `volume_product`.
 
-`band_speed` follows Step 2 of Section 2 of the companion paper as written. Each ticket of the existing diary of tiles is realized by one flow: the quarter turns of a column run at the same time in all its rows, each row padded with stationary flows to a common speed bound, and so do the half-turns of the exchanges; strip translations run alone. The ideal word is unchanged, so the existing identity, area error and cost bound apply. The integral of the speed is at most $B+192J+2$.
+`band_speed` follows Step 2 of Section 2 of the paper on Conjecture 2 as written. Each ticket of the existing diary of tiles is realized by one flow: the quarter turns of a column run at the same time in all its rows, each row padded with stationary flows to a common speed bound, and so do the half-turns of the exchanges; strip translations run alone. The ideal word is unchanged, so the existing identity, area error and cost bound apply. The integral of the speed is at most $B+192J+2$.
 
 `Bressan.band_theorem` now depends only on `propext`, `Classical.choice` and `Quot.sound`. The four frozen inputs left are `localization`, `time_change`, `first_refinement` and `product_flow`. The library builds.
 
@@ -54,7 +54,7 @@ Merged from the workers and proved, with axioms `propext`, `Classical.choice` an
 
 Merged and proved, with axioms `propext`, `Classical.choice` and `Quot.sound` only: `first_refinement` (modules `SpeedRefinementShear.lean`, `SpeedRefinementRounds.lean`, `SpeedRefinementIdentity.lean`), `time_change`, and `product_flow` (module `SeparationDimensionFlow.lean`).
 
-`first_refinement` follows Step 1 of Section 2 of the companion paper. One smoothed shear of the torus, with profile $1/4-\frac12w(nx)$ for a periodic smoothed window $w$, translates the left halves of the columns by $1/4$ and the right halves by $-1/4$ outside a set of small area, with speed at most $1/4$ and cost at most $n$. Then three rounds of quarter turns of side $1/n$ run at the same time in all squares concerned: the library's backward flows realize clockwise turns, so the squares of the middle rows receive three clockwise turns, a counterclockwise turn. The colour identity is checked point by point off the grid lines. The integral of the speed is at most $1/4+24/n$ and the cost at most $n+384\pi$.
+`first_refinement` follows Step 1 of Section 2 of the paper on Conjecture 2. One smoothed shear of the torus, with profile $1/4-\frac12w(nx)$ for a periodic smoothed window $w$, translates the left halves of the columns by $1/4$ and the right halves by $-1/4$ outside a set of small area, with speed at most $1/4$ and cost at most $n$. Then three rounds of quarter turns of side $1/n$ run at the same time in all squares concerned: the library's backward flows realize clockwise turns, so the squares of the middle rows receive three clockwise turns, a counterclockwise turn. The colour identity is checked point by point off the grid lines. The integral of the speed is at most $1/4+24/n$ and the cost at most $n+384\pi$.
 
 `time_change` follows Step 4: the majorant of the speed is $g=\sigma+\delta$, and the new clock is the smooth inverse of the normalized primitive of $g$. `rescale` uses that the time-one map of a realized flow is a bijection of the plane, which follows from the bijectivity of the induced map of the torus and the equivariance of the trajectories (`Bressan.Speed.Rescale.trajectory_bijective`); Step 3 of the paper uses this without comment.
 
@@ -72,6 +72,14 @@ Merged and proved, with axioms `propext`, `Classical.choice` and `Quot.sound` on
 - `lake env lean scripts/Axioms.lean` prints eleven lines, each `depends on axioms: [propext, Classical.choice, Quot.sound]`.
 - The pinned comparator on `comparator.json`, with the eleven theorems, prints `Your solution is okay!`; the nanoda kernel and the Lean kernel accept the solution.
 
-**Gaps and differences found while proving the inputs.** None of the frozen statements was false or had to be changed, and no step of the papers was found wrong. Step 3 of Section 2 of the companion paper uses without comment that the time-one map of the flow on the torus is a bijection of the plane; it follows from the bijectivity of the induced map of the torus and the equivariance of the trajectories (`Bressan.Speed.Rescale.trajectory_bijective`). The differences between the formal proof and the paper's proof are listed in the [README](README.md#how-the-formal-proof-of-the-companion-paper-follows-the-paper).
+**Gaps and differences found while proving the inputs.** None of the frozen statements was false or had to be changed, and no step of the papers was found wrong. Step 3 of Section 2 of the paper on Conjecture 2 uses without comment that the time-one map of the flow on the torus is a bijection of the plane; it follows from the bijectivity of the induced map of the torus and the equivariance of the trajectories (`Bressan.Speed.Rescale.trajectory_bijective`). The differences between the formal proof and the paper's proof are listed in the [README](README.md#how-the-formal-proof-of-the-paper-on-conjecture-2-follows-the-paper).
 
-**Open problems.** The remark at the end of Section 3 of the companion paper that $X$ can be taken compact is not formalized. The GitHub workflows on the pull request stay queued: the self-hosted runner did not pick them up while this work was done.
+**Open problems.** The remark at the end of Section 3 of the paper on Conjecture 2 that $X$ can be taken compact is not formalized. The GitHub workflows on the pull request stay queued: the self-hosted runner did not pick them up while this work was done.
+
+## 26 November 2026: the two papers named separately
+
+The two papers are now treated as separate results. This log, the [README](README.md) and the docstrings of [Statement.lean](Bressan/Statement.lean), [Challenge.lean](Challenge.lean) and the modules of the proof name them *the paper on Conjecture 1* (*A counterexample to Bressan's mixing conjecture*) and *the paper on Conjecture 2* (*Mixing at bounded speed and separating nearby sets in the plane*), or by title. The docstrings that called the first of them the four-page paper were corrected as well. Only comments changed; no statement or proof changed, and `Challenge.lean` remains a verbatim copy of `Statement.lean` followed by the eleven statements.
+
+## 26 November 2026: development notes kept in this log
+
+The [README](README.md), the docstrings and the comments of [Challenge.lean](Challenge.lean) now state only the mathematics, the coverage and the differences between the formal statements and the papers. Removed from the README: the account of the skeleton and of the order of the proofs, the status column of the table of inputs (every entry was "proved"), the links to the review and to this log, the provenance of the fraction $1/(64\pi)$, and the description of the files of the first version as an attempt; those files are now described by what they prove. Three docstrings that referred to the manuscript, to Lean releases and to "the paper" without saying which were reworded. No statement or proof changed.

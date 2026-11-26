@@ -1,8 +1,8 @@
 import Bressan.Statement
 import Bressan.Parameters
 
-/-! The last limit in the paper. It is enough to construct the flows at the
-explicit dyadic parameters below with a constant uniform in the parameters. -/
+/-! The final limit. It is enough to construct the flows at the explicit dyadic
+parameters below with a constant uniform in the parameters. -/
 noncomputable section
 open Filter Set MeasureTheory
 open scoped Topology

@@ -6,8 +6,8 @@ import Bressan.RepairFlowColor
 /-! # Flows with a known time-one map on the torus, and their speed
 
 A `Realized` flow is an area-preserving flow on the torus together with the measure-preserving
-bijection of the torus that its time-one map induces. The companion paper measures the speed of a
-velocity field `v` by `𝒱(v) = ∫₀¹ sup_z |v(t,z)| dt`. Here the speed is bounded by a smooth
+bijection of the torus that its time-one map induces. The paper on Conjecture 2 measures the speed
+of a velocity field `v` by `𝒱(v) = ∫₀¹ sup_z |v(t,z)| dt`. Here the speed is bounded by a smooth
 nonnegative function `σ` of time, `|v(t,z)| ≤ σ(t)` for `0 ≤ t ≤ 1`, and `𝒱(v)` is bounded by the
 integral of `σ`. Concatenation adds both the costs and these integrals. -/
 noncomputable section

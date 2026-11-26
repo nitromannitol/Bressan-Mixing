@@ -3,7 +3,7 @@ import Bressan.SpeedFlows
 
 /-! # The time reversal of a flow on the torus
 
-Section 3, Step 3 of the companion paper uses the lift to the plane of the time reversal
+Section 3, Step 3 of the paper on Conjecture 2 uses the lift to the plane of the time reversal
 `u(t,z) = -v(1-t,z)` of the field `v` of Theorem 2. Its flow `Φ` exists because `u` is smooth and
 periodic. By uniqueness of solution curves, `Φ_1` inverts the time-one map of `v`, so it projects
 to the inverse `F = G⁻¹` of the map `G` of the torus, and it is continuous. -/

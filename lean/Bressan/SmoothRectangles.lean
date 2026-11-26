@@ -6,11 +6,11 @@ open scoped Classical
 
 namespace Bressan.Smooth
 
-/-- Version-neutral form of `ite_pos'` (avoids deprecation churn across Lean releases). -/
+/-- An `if` expression whose condition holds equals its first branch. -/
 theorem ite_pos' {p : Prop} [Decidable p] (h : p) {α : Sort*} {x y : α} :
     (if p then x else y) = x := by simp [h]
 
-/-- Version-neutral form of `ite_neg'`. -/
+/-- An `if` expression whose condition fails equals its second branch. -/
 theorem ite_neg' {p : Prop} [Decidable p] (h : ¬p) {α : Sort*} {x y : α} :
     (if p then x else y) = y := by simp [h]
 

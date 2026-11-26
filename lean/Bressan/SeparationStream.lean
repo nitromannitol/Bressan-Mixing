@@ -2,7 +2,7 @@ import Bressan.Statement
 
 /-! # The stream function of a divergence-free field on the plane
 
-Section 3, Step 3 of the companion paper. For a smooth field `u(t, ·)` on the plane, put
+Section 3, Step 3 of the paper on Conjecture 2. For a smooth field `u(t, ·)` on the plane, put
 `ψ(t,p) = ∫₀¹ (u₂(t,sp) p₁ - u₁(t,sp) p₂) ds`. It is smooth in `(t,p)`, by differentiation under the
 integral sign, and if `u(t, ·)` is divergence-free then `∂₁ψ = u₂` and `∂₂ψ = -u₁`, that is,
 `∇^⊥ψ = u`, since the integrand of the derivative is the derivative in `s` of

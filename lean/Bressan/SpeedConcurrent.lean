@@ -6,7 +6,7 @@ If the velocity of a flow vanishes off an open set `U`, its trajectories fix eve
 and its maps at times in `[0,1]` are injective, then they also map `U` into itself. Two such flows
 with disjoint sets run at the same time: the sum of the velocities has the composition of the
 trajectories as its flow. Its cost is at most the sum of the costs, and its speed at each time is
-the larger of the two speeds. This is the concurrency step of the companion paper (Section 2,
+the larger of the two speeds. This is the concurrency step of the paper on Conjecture 2 (Section 2,
 Steps 1 and 2). -/
 noncomputable section
 open Set MeasureTheory Filter
