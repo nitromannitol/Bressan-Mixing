@@ -6,7 +6,7 @@ Background results used without a new check (checked in `earlier/referee.md`): T
 
 ## Status table
 
-Updated 2026-11-26 13:35 EST, against `research.md` as of 13:24 (840 lines). Line numbers in this table refer to that version. "Fixed" means that the fix has been made in `research.md` and I have checked the revised text. (Entries 1 and 2 were first stamped 13:40 and 13:55 by mistake. They were written at about 13:20 and 13:24.)
+Updated 2026-11-26 13:28 EST, against `research.md` as of 13:24 (840 lines). Line numbers in this table refer to that version. "Fixed" means that the fix has been made in `research.md` and I have checked the revised text. (Entries 1 and 2 were first stamped 13:40 and 13:55 by mistake. They were written at about 13:20 and 13:24.)
 
 | Claim (location in `research.md`) | Verdict | One line |
 |---|---|---|
@@ -301,3 +301,64 @@ Not checked as a proof. One factual remark on item 3, the cat map.
 - #17 concerned exact realization of $C^B$ as a time-one map, which is impossible, since $C^B$ acts nontrivially on $H_1(\mathbb T^2)$.
 - The collar version is fine. The Dehn twist $(x,y)\mapsto(x+y,y)$ agrees, outside the collar $\{1-\eta<y<1\}$, with the time-one map of the periodic field $(G(y),0)$, where $G(y)=y$ on $[0,1-\eta]$ and $G$ returns smoothly to $0$ on $[1-\eta,1]$. Its cost is $\operatorname{TV}(G)\approx2$.
 - The baker map $T_B$ has no such realization at cost $O(B)$ on record (#17, second part).
+
+## Entry 3 — 2026-11-26 13:28 EST (snapshot of `research.md` as of 13:24, 840 lines: revisions after Entry 1, and new Proposition 3.2b, Corollary 3.6b and §4.3)
+
+### 25. Revisions to Theorem 2.5: all three fixed
+
+- **Step 1** (line 228). The new density is $\rho(r)=\frac12+\int(|D_x\hat b|_F^2+\frac14)^{1/2}dz$.
+  - It is smooth in $r$, because the square root is taken of a quantity $\ge\frac14$.
+  - It satisfies $\|D_x\hat b(r)\|_{L^1}<\rho(r)\le1+\|D_x\hat b(r)\|_{L^1}$, so $D\in[1,1+M_0]$.
+  - $\|D_xb(\tilde s)\|_{L^1}=\alpha'D\|D_x\hat b\|_{L^1}/\rho\le2D\le M_1$.
+  - $\alpha$ is constant near the ends, so $b\in C_c^\infty((0,1)\times\mathbb T^2)$, and the total cost is still $M_0$.
+
+  Fixed.
+- **Step 6, $t'=3/2$** (lines 390–399).
+  - The one-sided tail is $e^{-1/(16\tau_{\rm in}^2)}\le16\tau_{\rm in}^2\le\frac1{2B}$, using $\tau_{\rm in}<\delta\le\frac1{1000B}$.
+  - The three-term split gives $\frac{0.71+2.45+1}{B}<\frac5B$.
+  - The sum over $q$ is at most $5(Q+1)/B\le5\cdot10^{-6}$.
+  - The $t'=3/2$ term is at most $0.5+5\cdot10^{-6}-a(1-a)\approx0.329<0.34$.
+  - The pointwise bound $w^{(q)}_\delta(3/2)\in[a,1-a]$ still holds, since $\frac1{2B}<10^{-6}$.
+
+  Fixed.
+- **Step 7, Scheffé error piece** (line 458).
+  - $\tilde F(e,m)=e(1+\log(1+m/e))$ is jointly concave, positively $1$-homogeneous, nondecreasing in each variable, and dominates $e(1+\log^+(m/e))$.
+  - Superadditivity over $i$ and Jensen for the finite measure $\mu$ follow from these properties.
+  - The bound $\sqrt2(1+\log(1+\sqrt{J/2}))J^{-1/2}\le10J^{-1/4}$ holds for all $J\ge1$. The maximum of the left side times $J^{1/4}$ is below $2.2$.
+  - The constant $2\cdot\frac23\cdot12\cdot315\cdot581\cdot4\approx1.2\cdot10^7\le10^8$ is unchanged.
+
+  Fixed.
+
+Theorem 2.5 is now **Correct** as written.
+
+### 26. Proposition 3.2: fixed
+
+Line 556 now gives $\|\nabla\psi\|_{L^1}\le2\|D^2\psi\|_{L^1}$ and $\|\psi\|_{L^1}\le2\sqrt2\|D_xb\|_{L^1}$. Line 543 states the equivalence in the tolerant form. Point (2) of the remark (line 598) is labelled [HEURISTIC].
+
+### 27. Proposition 3.2b (lines 574–597): Correct
+
+- *Poincaré along chords.* For $v\in C_c^\infty(B_r(c))$, integrating $\partial_1v$ from both ends of the horizontal chord through $z$ gives $2|v(z)|\le\int_{\rm chord}|\partial_1v|$. Integrating over the chord, whose length is at most $2r$, gives $\int_{B_r}|v|\le r\int_{B_r}|\partial_1v|\le r\int_{B_r}|Dv|_F$.
+- *Mean displacement.* $\int d(\Phi_kz,z)\,dz\le r_k\operatorname{cost}(v_k)$ by area preservation. The triangle inequality along the composition gives $\int d(Yz,z)\le\sum_kr_k\operatorname{cost}(v_k)$.
+- *Lower bound.* The averaging gives $|S_0\cap E^c|\ge\kappa/4$ and $|S_1\cap E|\ge\kappa/4$, using $B_\varepsilon(x)\subset S_0$ for $x\in S_0'$ when $\varepsilon<\frac1{16}$. The sets $S_0\cap(Y(A_1)\setminus E)$ and $S_1\cap(E\setminus Y(A_1))$ are disjoint. The margins are $\operatorname{dist}(S_0,A_1^c)=\operatorname{dist}(S_1,A_1)=\frac1{16}$. This gives $\frac1{16}\cdot\frac{3\kappa}8$.
+- *Remarks.*
+  - The bound $\sum\operatorname{cost}(v_k)\ge3\kappa/(128r_{\max})$ does not depend on $\varepsilon$. So for small disks of fixed radius it gives a constant, not growth in $L$. The parenthetical remark about $r_{\max}\le(\log L)/L$ is correct.
+  - The proof is the Poincaré argument of `earlier/research.md` Proposition 1.2 Step 1, localized to disks. Elementary.
+
+### 28. Corollary 3.6b (lines 754–764): Correct
+
+- *Cost.* Each mollified shear $z\mapsto z+G_{k,\mu}(k_k\cdot z)e_k$ is the time-one map of a smooth steady single shear. So it is of Type $S_1$ in Theorem 3.5, with cost $|k_k|\|G_{k,\mu}'\|_{L^1}\le|k_k|\operatorname{TV}(G_k)$.
+- *Convergence.* $\int d(f_{k,\mu}^{-1}z,f_k^{-1}z)\,dz\le\|G_{k,\mu}-G_k\|_{L^1(\mathbb T)}\to0$.
+- *Induction.* $\|h\circ F_\mu^{-1}-h\circ F^{-1}\|_{L^1}\to0$, by the split at line 760 with continuous approximants of $\tilde h$, which are uniformly continuous, and area preservation. Hence $|F_\mu(A_1)\triangle F(A_1)|\to0$.
+- *Conclusion.* Since $\delta<\kappa/8$ strictly, Corollary 3.6 applies to $F_\mu$ for small $\mu$. The quantities $A_C$, $A_{\rm Lip}$ and $N_C$ are unchanged.
+- *Consequence.* For compositions of BV shears in arbitrary rational directions, interleaved in any order, together with convex isometries,
+$$\tfrac\kappa8\log^+\frac{\min(\kappa/32,N_C^{-1/2})}{\varepsilon}\le9+11A_S+23A_C.$$
+  So total cost $o(L)$ forces $N_C\ge\varepsilon^{-2+o(1)}$ turns. This answers part of Q2, items 1–2: with arbitrarily many direction switches, a construction cheaper than $L$ must use about $\varepsilon^{-2}$ localized turns, as `refs/sweeping-parallel-bands.tex` does. Whether $L/\log L$ is optimal in this model remains open; Corollary 3.4 settles it only when the number of direction switches is counted in the cost.
+
+### 29. §4.3 [NUMERICAL]
+
+I did not rerun `scripts/test_q2_q3_bounds.c`. My own tests of Proposition 4.1 agree: for the cellular flow the ratio is $\le0.03$.
+
+### 30. Still open from Entry 2
+
+- Corollary 3.6, line 750: the hypothesis "cost $o(L/K)$" (item 21).
+- §4.2, line 820: the reading of Corollary 4.2 (item 23).
