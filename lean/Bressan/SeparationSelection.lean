@@ -16,6 +16,8 @@ open scoped symmDiff
 namespace Bressan.Separation
 open Bressan.Repair Bressan.Chord
 
+namespace Selection
+
 /-- The points of the torus whose height, in `[0,1)`, lies in `T`. -/
 def heightSet (T : Set ℝ) : Set Torus := {x | (AddCircle.measurableEquivIco 1 0 x.2 : ℝ) ∈ T}
 
@@ -115,6 +117,10 @@ theorem isOpen_fract_mem {f : Plane → ℝ} (hf : Continuous f) {a b : ℝ} (ha
       constructor <;> linarith
   rw [this]
   exact isOpen_iUnion fun k => isOpen_Ioo.preimage hf
+
+end Selection
+
+open Selection
 
 /-- The selected set of the companion paper. -/
 theorem selection {Φ₁ : Plane → Plane} (hΦ : Continuous Φ₁) (M : Torus ≃ᵐ Torus)
