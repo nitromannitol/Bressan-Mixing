@@ -2,7 +2,7 @@
 
 Bressan (2003) conjectured that mixing the lower half of the torus at scale $\varepsilon$ costs at least a constant times $\log(1/\varepsilon)$, where the cost is the $L^1$ norm of the spatial gradient of the velocity, integrated in time. The paper *A counterexample to Bressan's mixing conjecture* by Ahmed Bou-Rabee and William Cooperman shows that this is false. This note shows that the conjecture also fails when the $L^1$ norm is replaced by the Orlicz norm of a Young function $\Phi$ with $\Phi(s)=o(s\log\log s)$. It uses the construction of the paper and recalls the properties of that construction that it needs. [Paper](sweeping-parallel-bands.pdf)
 
-A GPT-6.2 Astra session at maximum reasoning effort found the argument. The project log records that an independent reviewer checked the smoothing bounds and the Orlicz-norm estimate; no report of that check is in the repository. The note is not formalized in Lean. The argument first appeared in a [manuscript of 25 November 2026](../history/advisor/astra-strengthening/2026-11-25-strengthening.pdf), which also treats the planar field of the companion paper on Bressan's second conjecture.
+A GPT-6.2 Astra session at maximum reasoning effort found the argument. The project log records that an independent reviewer checked the smoothing bounds and the Orlicz-norm estimate; no report of that check is in the repository. The note is not formalized in Lean. The argument first appeared in a [manuscript of 25 November 2026](../history/advisor/astra-strengthening/2026-11-25-strengthening.pdf), which also treats the planar field of the paper on Conjecture 2 on Bressan's second conjecture.
 
 ## The statement
 

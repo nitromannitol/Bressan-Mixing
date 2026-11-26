@@ -87,7 +87,7 @@ Exchanging two strips and exchanging them back after a sequence of shears, and t
 In Section~\ref{sec:accuracy} we show that one field can control the fraction of $X_1(A_1)$ at all radii at once (Corollary~\ref{cor:accuracy}): for $0<\delta\leq1$ and $M=\log(1/(\varepsilon\delta))$, there is a field of cost $O(M/\log M)$ such that this fraction is within~$\delta$ of one half in every disk of every radius between~$\varepsilon$ and~$\nf12$.
 
 \subsection{Related work}
-\citet*{bcj} proved a lower bound on the mixing scale at large times for a fixed divergence-free velocity field that is periodic in time. The flows constructed here depend on $\varepsilon$ and act for unit time. In a companion paper~\citep{planar} we use the construction of Theorem~\ref{thm:bands} to disprove a second conjecture of \citet{bressan}, on separating two nearby sets in the plane.
+\citet*{bcj} proved a lower bound on the mixing scale at large times for a fixed divergence-free velocity field that is periodic in time. The flows constructed here depend on $\varepsilon$ and act for unit time.
 
 \subsection{Formalization}
 The folder \texttt{lean} of the repository \url{https://github.com/nitromannitol/Bressan-Mixing} contains a Lean~4 proof of Theorem~\ref{thm:bands} and of Corollaries~\ref{cor:mix} and~\ref{cor:accuracy}, stated for flows whose Jacobian equals one at every time. Codex agents and a Claude Opus agent wrote the formal proof. Its README lists every difference between the formal statements and those of this paper, as well as the further consequences proved only in Lean.
@@ -194,15 +194,10 @@ Apply Theorem~\ref{thm:bands} with $\eta=h^2$ and $B=J=n$, where $n$ is chosen a
 For example, $\delta=\varepsilon^q$ with a fixed $q>0$ gives $M=(1+q)L$, so one field of cost $O_q(L/\log L)$ makes the fraction of $X_1(A_1)$ within~$\varepsilon^q$ of one half in every disk of radius between~$\varepsilon$ and~$\nf12$.
 
 \begin{thebibliography}{6}
-\bibitem[Bou-Rabee and Cooperman(2026a)]{bc}
+\bibitem[Bou-Rabee and Cooperman(2026)]{bc}
 A.~Bou-Rabee and W.~Cooperman.
 \newblock A counterexample to {B}ressan's mixing conjecture, earlier version.
 \newblock Manuscript, 2026. \url{https://github.com/nitromannitol/Bressan-Mixing/blob/main/history/proofs/mixing-a-half-band-on-the-torus.pdf}.
-
-\bibitem[Bou-Rabee and Cooperman(2026b)]{planar}
-A.~Bou-Rabee and W.~Cooperman.
-\newblock Mixing at bounded speed and separating nearby sets in the plane.
-\newblock Manuscript, 2026. \url{https://github.com/nitromannitol/Bressan-Mixing/blob/main/proofs/separating-close-sets-in-the-plane.pdf}.
 
 \bibitem[Bressan(2003)]{bressan}
 A.~Bressan.

@@ -1,6 +1,6 @@
 # References
 
-This folder holds local copies of the four papers that the paper *A counterexample to Bressan's mixing conjecture* cites, and a note that compares Bressan's two conjectures with Corollary 2 of that paper and with Theorem 1 of its companion paper *Mixing at bounded speed and separating nearby sets in the plane*.
+This folder holds local copies of the four papers that the paper *A counterexample to Bressan's mixing conjecture* cites, and a note that compares Bressan's two conjectures with Corollary 2 of that paper and with Theorem 1 of the paper *Mixing at bounded speed and separating nearby sets in the plane*.
 
 Bressan (2003) conjectured that mixing the lower half of the unit torus by a smooth flow of bounded compression, until every disk of radius $\varepsilon$ contains a fixed fraction of each color, costs at least a constant times $|\log\varepsilon|$. The cost is the space-time integral of the norm of the spatial gradient of the velocity. Bressan proved a discrete analogue of the bound, and the other three papers proved versions of it under additional hypotheses. The paper *A counterexample to Bressan's mixing conjecture* constructs, for every sufficiently small $\varepsilon$, an area-preserving flow that mixes at scale $\varepsilon$ at cost $O(\log(1/\varepsilon)/\log\log(1/\varepsilon))$. [Paper](../proofs/sweeping-parallel-bands.pdf)
 
