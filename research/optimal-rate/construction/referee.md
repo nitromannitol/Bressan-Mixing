@@ -12,7 +12,7 @@ Background results used without a new check:
 
 ## Status table
 
-Updated 2026-11-26 18:27 EST, against `research.md` as of 18:23 (1182 lines). Rows for §§1–3 keep the 17:05 line numbers (§3 moved down by 2 lines; Lemma 3.1 is now at line 399, Theorem 3.2 at line 433). No construction of cost $o(L/\log L)$ and no lower bound for general flows has been claimed.
+Updated 2026-11-26 18:47 EST, against `research.md` as of 18:45 (1365 lines). Rows for §§1–3 keep the 17:05 line numbers (§3 moved down by 2 lines; Lemma 3.1 is now at line 399, Theorem 3.2 at line 433). No construction of cost $o(L/\log L)$ and no lower bound for general flows has been claimed.
 
 | Claim (location in `research.md`) | Verdict | One line |
 |---|---|---|
@@ -35,6 +35,8 @@ Updated 2026-11-26 18:27 EST, against `research.md` as of 18:23 (1182 lines). Ro
 | Theorem 6.2 (lines 1020–1070) | **Correct** | Pure vertical and horizontal shears: $\frac\kappa8L_0\le47+44\sqrt{c_Vc_H}+\frac\kappa8\log(1+\max)$, matched up to constants by the unbalanced cat maps $(H_{1/k}V_k)^r$. A sharp form of Cooperman's theorem; new. |
 | **Theorem 6.3** (lines 1076–1123) | **Correct** | Half-turns plus vertical shears plus horizontal shears of total cost $c_H$, with any number of switches: cost $\gtrsim L^{2/3}/(1+c_H)^{1/3}$. This beats order $\sqrt L$ when $0<c_H=o(\sqrt L)$; for $c_H=0$, `turns-and-shears` already gives $L/\log L$, as now stated. Claim 2 fixed (Entry 6). |
 | Theorem 6.4 (lines 1129–1155) | **Correct** | Pure vertical and horizontal shears at one fixed scale: stretching $\le m(47+\log(1+\max/m))+44\sqrt{c_Vc_H}$, for any number of switches. |
+| Theorem 7.1 (lines 1196–1281) | **Correct** | Pure vertical and horizontal shears, any number of switches, all scales: stretching $\le m(51+\log(1+2Lc_{\max}/m))+24\sqrt{mL}(c_Vc_H)^{1/4}$, plus an adaptive bound (7.2) in terms of the distribution of final distances. |
+| **Corollary 7.2** (lines 1287–1333) | **Correct** | $K$ rounds of arbitrary turn blocks alternating with mixed-direction shear blocks: cost $>\kappa L/(147456K)$. So order $L$ for $K=O(1)$, where only order $\sqrt L$ was known; and any $o(L/\log L)$ composition needs $\Omega(L/M)$ alternations. New. |
 
 ## Entries
 
@@ -455,3 +457,61 @@ Only fixes in response to Entry 5.
 - Claim 2 now reads "$1+\min(c_V,c_H)=\Omega_\kappa(L_0^2/M_{\rm tot}^3)$". Correct.
 - The statement (line 1103) and the overview (line 956) now record that $c_H=0$ is covered by Theorem 1 of `refs/turns-and-shears.tex`, and polynomially many switches by Theorem 4.1 / Theorem 5.11 of `refs/neon-notes.md`. They identify the new range as $0<\min(c_V,c_H)=o(\sqrt{L_0})$ with arbitrarily many switches and no quarter turns.
 - This closes item 24; Theorem 6.3 is now **Correct**.
+
+## Entry 7 — 2026-11-26 18:47 EST (snapshot of `research.md` as of 18:45, 1365 lines)
+
+New: §7 (lines 1186–1365). No construction of cost $o(L/\log L)$ and no lower bound for general flows is claimed. Corollary 7.2 is a new lower bound of order $L$ in part of the discrete model.
+
+### 28. Theorem 7.1 (lines 1196–1281): Correct
+
+*Part 1.*
+- Pairs are sorted into bands by final distance, with ratio $R=(1/(16\varepsilon))^{1/Q}$.
+- On $B_q$, $d_\varepsilon(Fz,Fw)=d'\in[4\rho_q,4R\rho_q)$ with $\rho_q\in[\varepsilon,\frac1{16})$. So $\log^+\le\log(4R)+\log^+\frac{\rho_q}{\max(d,\varepsilon)}$, and (6.10) applies to $F^{-1}$ and $(F\times F)_\#(\pi\llcorner B_q)$.
+- The bottom band costs $\log4$ and the top band $\log(8\sqrt2)$.
+- Concavity of $t\mapsto t\log(1+c/t)$ over $Q+1$ pieces gives $m(50+L/Q+\log(1+(Q+1)c_{\max}/m))+(Q+1)X$.
+- Optimizing over $Q$:
+  - Case 1 is trivial ($E\le mL\le\sqrt{mLX}$).
+  - Case 2 takes $Q=\lceil L\rceil$.
+  - Case 3: when $Q=\lceil t\rceil=k$, the convex function $\frac tk+\frac{k+1}t$ on $[k-1,k]$ is $\le\frac72$, and $\frac72\sqrt{44}=7\sqrt{11}<24$.
+- *Minor:* in Case 3, the first subcase claims "$t\ge Q$" when $Q=\lceil L\rceil$. That fails if $\lceil L\rceil=\lceil t\rceil$, but then the second subcase applies. Please assign ties to the second subcase.
+
+*Part 2.*
+- On shell $S_j\subset B_q$: $d'\in[4\rho_q2^{j-a_q},8\rho_q2^{j-a_q})$. So the block costs $m_q(50+\log(1+c/m_q))+2X$, using $(\log2)\sum(j-a_q)s_j\le X$.
+- By maximality, $a_{q+1}\in\mathcal J_+$ and $T_q>\tau$.
+- The three bounds on $Q$ hold:
+  - $Q\le J_{\rm occ}$;
+  - $(Q-1)\tau<M_1$, since the ranges $\{a_q+1,\dots,a_{q+1}\}$ are disjoint and $j-a_q\le j-j_{\min}$;
+  - Cauchy–Schwarz with $T_q\le\Delta_q\tilde m_q$ gives $(Q-1)\sqrt\tau<\sqrt{m\Delta_J}$, and $\sqrt{176\log2}<12$.
+
+*Novelty.* An all-scales version of Theorem 6.4. New as far as I can tell.
+
+### 29. Corollary 7.2 (lines 1287–1333): Correct
+
+*The matching and the factorization.*
+- The matching of mass $\kappa/8$ gives $E_\varepsilon(\tilde\pi,F^{-1})\ge\frac\kappa8\log\frac\kappa{16\varepsilon}$.
+- The telescoping inequality $\log^+\prod\le\sum\log^+$ over the factors of $F^{-1}$ uses push-forward measures with marginals $\le\mathrm{Leb}$.
+
+*The turns.*
+- A half-turn ($-I$) and a quarter turn ($J$) preserve $\mathbb Z^2$. So inside $Z_i$ each turn agrees with a torus isometry, and only pairs straddling $\partial Z_i$ stretch, by at most $\log(1+D_i/\operatorname{dist}(z,\partial Z_i))$.
+- The inner level sets have perimeter $2(s_1+s_2)-8\ell\le2\sqrt2D_i$, and $\int_0^{1/2}\log(1+1/x)\,dx=\frac32\log\frac32+\frac12\log2\approx0.9548$. So each turn gives $<3D_i^2$, doubled for the two orders: $6D_i^2$.
+- This is the crossing-pair computation of Lemma 2.2. It holds at every scale at once, because it bounds the log-ratio of distances and not a moving-disk energy.
+
+*The shear blocks.*
+- (7.1) with $m=\kappa/8$ gives $24\sqrt{\kappa L/8}=6\sqrt{2\kappa L}$.
+- Jensen over the $K$ blocks, and Hölder with exponents $(2,4,4)$: $\sum(c_{V,r}c_{H,r})^{1/4}\le\sqrt K(c_Vc_H)^{1/4}$. This gives (7.3).
+
+*(7.4).*
+- $1+ab\le(1+a)(1+b)$ and $\log(1+x)\le x$.
+- In the stated range of $K$, the term $\frac\kappa8K(51+\log(1+16L/\kappa))\le\frac{\kappa L}{32}$.
+- The two alternatives and $72\cdot4096=294912$ are checked.
+
+*Scope and novelty.*
+- The turn blocks may contain any number of turns of any sizes, and the shear blocks any number of direction switches. What is limited is only the number $K$ of alternations between the two kinds of block.
+- For $K=O(1)$ the bound is of order $L$. Even for $K=2$ ($S_2\circ R_1\circ S_1$), previously only order $\sqrt L$ was known (Theorem 5.8 of `refs/neon-notes.md`). Theorem 5.11 there needs single-direction phases, and Theorem 1 of `refs/turns-and-shears.tex` needs a single shear direction.
+- The sweeping-bands construction alternates shears and turns at every label, so $K$ is of order $1/\tau\gg L$ there. There is no conflict with the upper bound.
+- New as far as I can tell. Item 5 of the list of necessary conditions follows. For $K$ beyond the stated range, $K\gtrsim L/\log L\ge L/M$ when $M=\omega(\log L)$, which item 1 guarantees.
+
+### 30. §7.3 [NUMERICAL] and §7.4 [HEURISTIC]
+
+- I recompiled and reran `scripts/verify_sec7.c` (in my scratchpad, under $1$ s). Every number in §7.3 reproduces: $0$ violations, the ratios $0.541550$, $1.000000$, $0.977378$, $0.186209$, and the four Monte Carlo values $0.1337,2.0148,0.1046,2.1920$ with the stated right-hand sides.
+- §7.4 is labelled heuristic. I did not check it.

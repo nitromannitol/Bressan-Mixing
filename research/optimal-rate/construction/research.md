@@ -1180,3 +1180,186 @@ We record four concrete structural findings from our Section 6 investigation of 
 2. **Single-start multi-scale reference sets $\widetilde A_t^{(1)}, \dots, \widetilde A_t^{(Q)}$:** Replacing the averaged moving disks $D_t^{(q)}(c)$ of Theorem 5.8 by a single complementary pair $(\widetilde A_t^{(q)}, \widetilde B_t^{(q)})$ starting from $(A_1, A_1^c)$ (pushing through shears and coarse turns $D_k \ge \rho_q$, freezing at tiny turns $D_k < \rho_q$) still satisfies two-set disjointness at $t = 1$ and completely eliminates the factor $Q$ on pure shears ($\widetilde A_t^{(1)} = \cdots = \widetilde A_t^{(Q)}$). Nevertheless, even for signed increments, $\sum_{q=1}^Q \Delta\Phi_q$ can still reach $\Theta(Q A_S)$ when scale-$\rho_q$ stripes are prepared in $\widetilde A_t^{(q)}$ and refined simultaneously by a global cat map $C^M$ ($e^{cM} = \rho_q/\delta_q$), showing that removing the $Q$-fold shear multiplicity requires coupling the dynamics across bands rather than treating each band's shear increment statically.
 3. **Why no instantaneous derivative bound can prove all-scales Conjecture M' or resetting-disk bounds:** On both the $45^\circ$-tilted measure of Proposition 5.2 Part 1 ($m = 1/4, c\to 0$) and the cross $E = ([0, m/2]\times\mathbb T)\cup(\mathbb T\times[0, m/2])$ ($c\ll m$), the ratio $E(\pi, F)/c$ diverges as $\Omega(\log(m/c))$ and $\frac{d}{dt}\sum_j \mathcal E_j|_{t=0} = \Omega(\log(1/c))$ (mirroring the HSSS §6.2 singular-integral obstruction), ruling out any purely instantaneous $\frac{d}{dt} E \le C\|D_x b\|_1$ or $\le C\sqrt{m}\|D_x b\|_1$ proof of Conjecture M'.
 4. **Why conveyor-belt local cat maps and binary checkerboard cascades fail to beat $O(L/\log L)$:** Inside a localized square $Q = [0, s]^2$ of area $a = s^2$, one $e$-folding of a local cat map costs $4 s = 4\sqrt{a}$, i.e., $4/\sqrt{a}$ per unit area — strictly worse than a global cat map ($4$ per unit area) — so pipelining $1/a$ parcels through a localized cat map gives total $(\text{area}\times\text{log-stretch}) \le \frac{\sqrt{a}}{4} A_S \le \frac{1}{4} A_S$. Likewise, the exact checkerboard doubling cascade $C_d\to C_{d/2}$ ($V_d$ of cost $2$ + $H_d$ of cost $1$, total cost $3$ per doubling) requires distinct period-$d/2^r$ shifts at every scale $r$ and cannot be shared across $J$ scales by $O(J)$ exchanges without re-incurring the $4/\sqrt{a}$ local shear cost.
+
+---
+
+## Section 7 — All-Scales Pair-Stretching for Arbitrary Pure $S_V + S_H$ and $K$-Round Balanced $S_V + S_H + R$ Lower Bounds (2026-11-26 18:44 EST)
+
+In Sections 5–6 we narrowed the open window in the discrete Hadžić–Seeger–Smart–Street model $S_V + S_H + R$ (vertical BV shears + horizontal BV shears + axis-parallel rectangle half-turns and square quarter-turns) using single-scale anisotropic moving disks. Here we upgrade the single-scale pure-$S_V + S_H$ estimate (Theorem 6.4) to an **all-scales pair-stretching inequality** for arbitrary pure $S_V + S_H$ compositions with arbitrarily many ($m_{\mathrm{sw}} = \infty$) direction switches, and deduce an explicit **$K$-round lower bound in the full balanced symmetric model $S_V + S_H + R$**:
+- **Theorem 7.1 `[PROVED]`:** For every pure $S_V + S_H$ composition ($m_{\mathrm{sw}} = \infty$ switches, costs $c_V, c_H$), every pair measure $\pi$ of mass $m \in (0, 1]$ with $\pi_1, \pi_2 \le \mathrm{Leb}$, and every $\varepsilon \in (0, 1/16)$ ($L = \log(1/\varepsilon)$), we prove both a universal all-scales bound (7.1) of order $m\log(1 + 2 L c_{\max}/m) + \sqrt{m L}\,(c_V c_H)^{1/4}$ (beating the naive $O(L\sqrt{c_V c_H})$ dyadic sum by a square root in $L$ and $\sqrt{c_V c_H}$), and an adaptive greedy shell-partition bound (7.2) that removes $\sqrt{L}$ completely whenever the final-distance shell distribution has $O(1)$ first log-moment $M_1(\pi)$ (such as the exponentially decaying profile of Proposition 5.2 Part 1).
+- **Corollary 7.2 `[PROVED]`:** For any $K$-round interleaving $F = R_K\circ S_K\circ\cdots\circ R_1\circ S_1\circ R_0$ ($K \ge 1$) of $K$ arbitrary pure $S_V + S_H$ blocks ($m_{\mathrm{sw}} = \infty$ switches) and $K + 1$ arbitrary turn blocks (multiscale half-turns and quarter-turns, arbitrary $N_C = \infty$ turns, total cost $A_R = \sum D_i^2$), mixing at scale $\varepsilon < (\kappa/16)^2$ forces $A_R + c_V + c_H > \frac{\kappa L}{147{,}456\,K}$ whenever $K \le \frac{L}{4(51 + \log(1 + 16 L/\kappa))}$. In the **full balanced symmetric model** ($c_V \sim c_H \sim A_{\mathrm{qtr}}$, $m_{\mathrm{sw}} = \infty$, $J_{\mathrm{occ}} = \sqrt{L}$), where previously even $K = 2$ rounds ($S_2 \circ R_1 \circ S_1$) only had the $\Omega(\sqrt{L})$ bound of `refs/neon-notes.md` Theorem 5.8, this proves **$\Omega(L)$ for $K = O(1)$**, **$\Omega(L^{2/3})$ for $K \le L^{1/3}$**, and strictly beats $\Omega(\sqrt{L})$ for all $K = o(\sqrt{L})$. Consequently, any $o(L/\log L)$ composition of cost $M$ must have at least $K = \Omega(L/M) = \omega(\log L)$ turn-shear alternations ($K = \Omega(\sqrt{L})$ if $M = O(\sqrt{L})$).
+
+---
+
+### 7.1 All-Scales Pair-Stretching for Arbitrary Pure $S_V + S_H$ ($m_{\mathrm{sw}} = \infty$ Switches) [PROVED]
+
+**Theorem 7.1 (Universal and adaptive all-scales pair-stretching for pure $S_V + S_H$).** *Let $F = f_N\circ\cdots\circ f_1$ be any finite composition of vertical BV shears (total cost $c_V$) and horizontal BV shears (total cost $c_H$) — or smooth vertical/horizontal shear flows — with arbitrary $m_{\mathrm{sw}} = \infty$ direction switches, and set $c_{\max} := \max(c_V, c_H)$. Let $\pi$ be any positive Borel measure on $\mathbb T^2\times\mathbb T^2$ of mass $m := \pi(\mathbb T^2\times\mathbb T^2)\in(0, 1]$ with $\pi_1, \pi_2 \le \mathrm{Leb}$. Then for every $\varepsilon \in (0, 1/16)$ ($L := \log(1/\varepsilon) > \log 16$):*
+1. *(Universal all-scales bound)*
+   $$
+   E_\varepsilon(\pi, F) := \iint_{\mathbb T^2\times\mathbb T^2} \log^+\frac{d_\varepsilon(Fz, Fw)}{d_\varepsilon(z, w)}\,d\pi(z, w)
+   \ \le\ m\left(51 + \log\!\left(1 + \frac{2 L c_{\max}}{m}\right)\right) + 24\sqrt{m L}\,(c_V\,c_H)^{1/4}.
+   \tag{7.1}
+   $$
+2. *(Adaptive greedy shell-partition bound)* *Set $J_0 := \lceil\log_2(1/(16\varepsilon))\rceil \ge 1$, define the final-distance dyadic shells $S_j := \{(z, w) : 4\varepsilon\,2^{j-1} \le d(Fz, Fw) < \min(1/4,\, 4\varepsilon\,2^j)\}$ and masses $s_j := \pi(S_j)$ for $1\le j\le J_0$, and let $\mathcal J_+ := \{j\in\{1,\dots,J_0\} : s_j > 0\}$, $J_{\mathrm{occ}} := |\mathcal J_+|$. If $J_{\mathrm{occ}} \ge 1$, set $j_{\min} := \min\mathcal J_+$, $j_{\max} := \max\mathcal J_+$, $\Delta_J := j_{\max} - j_{\min}$, and $M_1(\pi) := \sum_{j=j_{\min}}^{j_{\max}} (j - j_{\min}) s_j$; if $J_{\mathrm{occ}} = 0$, set $\Delta_J := 0$ and $M_1(\pi) := 0$. Then*
+   $$
+   \begin{aligned}
+   E_\varepsilon(\pi, F)
+   \ \le\ &m\left(50 + \log\!\left(1 + \frac{2 L c_{\max}}{m}\right)\right) \\
+   &\ +\ \min\!\Big(44(2 J_{\mathrm{occ}} + 1)\sqrt{c_V\,c_H},\ 132\sqrt{c_V\,c_H} + 2(\log 2) M_1(\pi),\ 132\sqrt{c_V\,c_H} + 12\sqrt{m\,\Delta_J}\,(c_V\,c_H)^{1/4}\Big).
+   \end{aligned}
+   \tag{7.2}
+   $$
+
+*Proof.* Put $X := 44\sqrt{c_V c_H} \ge 0$. Since $d(Fz, Fw) \le 1/\sqrt{2} < 1$ on $\mathbb T^2$, we have $\log^+\frac{d_\varepsilon(Fz, Fw)}{d_\varepsilon(z, w)} \le \log\frac{1}{\sqrt{2}\,\varepsilon} < L$ everywhere, hence $E_\varepsilon(\pi, F) \le m L$.
+
+**Part 1 (Proof of (7.1)).** First fix any integer $Q \ge 1$. Since $\varepsilon < 1/16$, we have $4\varepsilon < 1/4$ and $R := (1/(16\varepsilon))^{1/Q} > 1$. Set $r_q := 4\varepsilon R^q$ ($q = 0, 1, \dots, Q$; so $r_0 = 4\varepsilon$ and $r_Q = 1/4$) and partition $\mathbb T^2\times\mathbb T^2$ according to $d' := d(Fz, Fw)$ into $B_{\mathrm{bot}} := \{d' < 4\varepsilon\}$, $B_q := \{r_{q-1} \le d' < r_q\}$ ($q = 1, \dots, Q$), and $B_{\mathrm{top}} := \{d' \ge 1/4\}$, with masses $m_{\mathrm{bot}} + \sum_{q=1}^Q m_q + m_{\mathrm{top}} = m$.
+- On $B_{\mathrm{bot}}$: $d_\varepsilon(Fz, Fw) < 4\varepsilon \le 4 d_\varepsilon(z, w)$, so the contribution is at most $m_{\mathrm{bot}}\log 4 \le 50 m_{\mathrm{bot}}$.
+- On $B_q$ ($1 \le q \le Q$): put $\rho_q := \frac{1}{4} r_{q-1} \in [\varepsilon, 1/16)$. Then $4\rho_q \le d(Fz, Fw) < 4 R\rho_q$ and $d_\varepsilon(Fz, Fw) = d(Fz, Fw)$, so
+  $$
+  \log^+\frac{d_\varepsilon(Fz, Fw)}{d_\varepsilon(z, w)}
+  \ \le\ \log(4 R) + \log^+\frac{\rho_q}{\max(d(z, w), \varepsilon)}.
+  $$
+  Applying Theorem 6.4 (6.10) at scale $\rho_q\in(0, 1/16]$ to the inverse pure-$S_V + S_H$ composition $F^{-1}$ (which has identical costs $c_V, c_H$) and the pushed-forward measure $\tilde\pi_q := (F\times F)_\#(\pi\llcorner B_q)$ (mass $m_q$, marginals $\le\mathrm{Leb}$), and noting $\log 4 + 47 < 50$ and $\log R = \frac{1}{Q}\log\frac{1}{16\varepsilon} < \frac{L}{Q}$, bounds the $B_q$ integral by $m_q\big(50 + L/Q + \log(1 + c_{\max}/m_q)\big) + X$ (with $0\log(1 + c/0) := 0$ when $m_q = 0$).
+- On $B_{\mathrm{top}}$: put $\rho_{\mathrm{top}} := 1/16$. Then $d(Fz, Fw) \ge 4\rho_{\mathrm{top}}$ and $d_\varepsilon(Fz, Fw) \le \frac{1}{\sqrt{2}} = 8\sqrt{2}\,\rho_{\mathrm{top}}$. Applying Theorem 6.4 (6.10) to $F^{-1}$ and $\tilde\pi_{\mathrm{top}} := (F\times F)_\#(\pi\llcorner B_{\mathrm{top}})$, and noting $\log(8\sqrt{2}) + 47 < 49.43 < 50$, bounds the $B_{\mathrm{top}}$ integral by $m_{\mathrm{top}}\big(50 + \log(1 + c_{\max}/m_{\mathrm{top}})\big) + X$.
+
+The function $t \mapsto t\log(1 + c_{\max}/t)$ is concave and nondecreasing on $[0, \infty)$, so summing over the $Q + 1$ pieces $m_1, \dots, m_Q, m_{\mathrm{top}}$ (whose sum is $m' \le m$) gives $\sum_{q=1}^Q m_q\log(1 + c_{\max}/m_q) + m_{\mathrm{top}}\log(1 + c_{\max}/m_{\mathrm{top}}) \le m'\log(1 + (Q + 1)c_{\max}/m') \le m\log(1 + (Q + 1)c_{\max}/m)$. Summing all pieces therefore yields, for every integer $Q \ge 1$,
+$$
+E_\varepsilon(\pi, F)
+\ \le\ m\left(50 + \frac{L}{Q} + \log\!\left(1 + \frac{(Q + 1) c_{\max}}{m}\right)\right) + (Q + 1) X.
+$$
+Now optimize $Q$ in three cases (using $L > \log 16 > 2.77$, whence $\lceil L\rceil \ge 3$ and $\lceil L\rceil + 1 < L + 2 < 2 L$):
+- *Case 1 ($X \ge m L$):* The trivial bound gives $E_\varepsilon(\pi, F) \le m L \le \sqrt{m L X} = \sqrt{44}\sqrt{m L}(c_V c_H)^{1/4} < 7\sqrt{m L}(c_V c_H)^{1/4}$, which is strictly smaller than the right-hand side of (7.1).
+- *Case 2 ($X = 0$):* Choosing $Q := \lceil L\rceil$ gives $L/Q \le 1$ and $Q + 1 < 2 L$, hence $E_\varepsilon(\pi, F) \le m\big(51 + \log(1 + 2 L c_{\max}/m)\big)$.
+- *Case 3 ($0 < X < m L$):* Put $t := \sqrt{m L / X} > 1$ and $Q := \min(\lceil L\rceil, \lceil t\rceil) \ge 2$, so $Q + 1 \le \lceil L\rceil + 1 < 2 L$. If $Q = \lceil L\rceil$ (so $t \ge Q \ge 3$), then $m L / Q \le m$ and $(Q + 1) X \le \frac{4}{3} Q X \le \frac{4}{3} t X = \frac{4}{3}\sqrt{44}\sqrt{m L}(c_V c_H)^{1/4} < 9\sqrt{m L}(c_V c_H)^{1/4}$. If instead $Q = \lceil t\rceil =: k \ge 2$ (so $k - 1 < t \le k$), then the convex function $g(t) := \frac{t}{k} + \frac{k + 1}{t}$ on $[k - 1, k]$ attains its supremum at the endpoints: $\max\big(2 + \frac{k + 1}{k(k - 1)},\, 2 + \frac{1}{k}\big) = 2 + \frac{k + 1}{k(k - 1)} \le \frac{7}{2}$ (attained at $k = 2$). Hence
+  $$
+  m\frac{L}{Q} + (Q + 1) X
+  \ =\ \sqrt{m L X}\left(\frac{t}{k} + \frac{k + 1}{t}\right)
+  \ <\ \frac{7}{2}\sqrt{44}\sqrt{m L}\,(c_V\,c_H)^{1/4}
+  \ =\ 7\sqrt{11}\sqrt{m L}\,(c_V\,c_H)^{1/4}
+  \ <\ 24\sqrt{m L}\,(c_V\,c_H)^{1/4}.
+  $$
+Combining the three cases proves (7.1).
+
+**Part 2 (Proof of (7.2)).** Notice first that $J_0 + 1 = \lceil\log_2(1/(16\varepsilon))\rceil + 1 < \frac{L}{\log 2} - 2 < 2 L$ since $\frac{1}{\log 2} < 2$. If $J_{\mathrm{occ}} = 0$, only $B_{\mathrm{bot}}$ and $B_{\mathrm{top}}$ carry mass, so the $B_{\mathrm{bot}}$ and $B_{\mathrm{top}}$ bounds from Part 1 immediately give $E_\varepsilon(\pi, F) \le m\big(50 + \log(1 + c_{\max}/m)\big) + X$, which satisfies (7.2). Similarly, if $X = 0$ and $J_{\mathrm{occ}} \ge 1$, applying Theorem 6.4 (6.11) on each occupied shell $S_j$ ($j \in \mathcal J_+$, $\rho_j = \varepsilon 2^{j-1} < 1/16$) together with $B_{\mathrm{bot}}$ and $B_{\mathrm{top}}$ and concavity over the $J_{\mathrm{occ}} + 1 \le J_0 + 1 < 2 L$ pieces gives $E_\varepsilon(\pi, F) \le m\big(50 + \log(1 + 2 L c_{\max}/m)\big)$, proving (7.2).
+
+Assume now $J_{\mathrm{occ}} \ge 1$ and $X > 0$, and set $\tau := X / \log 2 > 0$. Construct greedy blocks $I_q = \{a_q, a_q + 1, \dots, b_q\}$ ($q = 1, \dots, Q$) inductively as follows: set $a_1 := j_{\min}$; given $a_q \in \mathcal J_+$, let $b_q \in [a_q, j_{\max}]$ be the largest integer satisfying
+$$
+\sum_{j = a_q}^{b_q} (j - a_q) s_j \ \le\ \tau
+$$
+(well-defined since the $j = a_q$ term is $0 \le \tau$); if $b_q = j_{\max}$, stop with $Q := q$, otherwise set $a_{q+1} := b_q + 1$. Note that whenever $b_q < j_{\max}$, maximality of $b_q$ forces $s_{b_q + 1} > 0$ (otherwise adding $j = b_q + 1$ would not increase the sum), so $a_{q+1} = b_q + 1 \in \mathcal J_+$ for every $1 \le q \le Q - 1$, and moreover
+$$
+T_q \ :=\ \sum_{j = a_q + 1}^{a_{q+1}} (j - a_q) s_j \ >\ \tau \qquad (1 \le q \le Q - 1).
+$$
+Set $B_q := \bigcup_{j = a_q}^{b_q} S_j$ (mass $m_q := \sum_{j = a_q}^{b_q} s_j > 0$) and $\rho_q := \varepsilon 2^{a_q - 1} \in (0, 1/16)$. On every shell $S_j \subset B_q$, we have $4\rho_q \le d(Fz, Fw) < 8\cdot 2^{j - a_q}\rho_q$, so
+$$
+\log^+\frac{d_\varepsilon(Fz, Fw)}{d_\varepsilon(z, w)}
+\ \le\ \log 8 + (j - a_q)\log 2 + \log^+\frac{\rho_q}{\max(d(z, w), \varepsilon)}.
+$$
+Integrating over $B_q$, applying Theorem 6.4 (6.10) to $F^{-1}$ and $(F\times F)_\#(\pi\llcorner B_q)$ at scale $\rho_q$, and using $\log 8 + 47 < 50$ together with $(\log 2)\sum_{j = a_q}^{b_q}(j - a_q) s_j \le (\log 2)\tau = X$, gives
+$$
+\iint_{B_q} \log^+\frac{d_\varepsilon(Fz, Fw)}{d_\varepsilon(z, w)}\,d\pi
+\ \le\ m_q\left(50 + \log\!\left(1 + \frac{c_{\max}}{m_q}\right)\right) + 2 X.
+$$
+Summing over $B_{\mathrm{bot}}, B_1, \dots, B_Q, B_{\mathrm{top}}$ and using concavity over the $Q + 1 \le J_{\mathrm{occ}} + 1 \le J_0 + 1 < 2 L$ pieces yields
+$$
+E_\varepsilon(\pi, F)
+\ \le\ m\left(50 + \log\!\left(1 + \frac{2 L c_{\max}}{m}\right)\right) + (2 Q + 1) X.
+$$
+We now bound $Q$ in three ways:
+1. Each $a_q$ is a distinct element of $\mathcal J_+$, so $Q \le J_{\mathrm{occ}}$ and $(2 Q + 1) X \le 44(2 J_{\mathrm{occ}} + 1)\sqrt{c_V c_H}$.
+2. The summation ranges $\{a_q + 1, \dots, a_{q+1}\}$ ($1 \le q \le Q - 1$) are **pairwise disjoint** subsets of $\{j_{\min} + 1, \dots, j_{\max}\}$, and on each we have $j - a_q \le j - j_{\min}$, so
+   $$
+   (Q - 1)\tau \ <\ \sum_{q=1}^{Q-1} T_q \ \le\ \sum_{j = j_{\min} + 1}^{j_{\max}} (j - j_{\min}) s_j \ =\ M_1(\pi),
+   $$
+   giving $Q \le 1 + M_1(\pi)/\tau$ and $(2 Q + 1) X \le 3 X + 2(\log 2) M_1(\pi) = 132\sqrt{c_V c_H} + 2(\log 2) M_1(\pi)$.
+3. Setting $\Delta_q := a_{q+1} - a_q$ and $\tilde m_q := \sum_{j = a_q + 1}^{a_{q+1}} s_j$, we have $T_q \le \Delta_q\,\tilde m_q$, $\sum_{q=1}^{Q-1}\Delta_q = a_Q - a_1 \le \Delta_J$, and $\sum_{q=1}^{Q-1}\tilde m_q \le m$. By Cauchy–Schwarz,
+   $$
+   (Q - 1)\sqrt{\tau} \ <\ \sum_{q=1}^{Q-1}\sqrt{T_q} \ \le\ \sum_{q=1}^{Q-1}\sqrt{\Delta_q\,\tilde m_q} \ \le\ \sqrt{m\,\Delta_J},
+   $$
+   giving $Q \le 1 + \sqrt{m\,\Delta_J / \tau}$ and $(2 Q + 1) X \le 3 X + 2\sqrt{X\log 2}\sqrt{m\,\Delta_J} = 132\sqrt{c_V c_H} + \sqrt{176\log 2}\,\sqrt{m\,\Delta_J}\,(c_V c_H)^{1/4}$, where $\sqrt{176\log 2} < 11.05 < 12$.
+
+Taking the minimum of the three bounds establishes (7.2). $\square$
+
+---
+
+### 7.2 $K$-Round Balanced Symmetric $S_V + S_H + R$ Lower Bound [PROVED]
+
+**Corollary 7.2 ($K$-round lower bound in full balanced $S_V + S_H + R$).** *Let $\kappa \in (0, 1/2)$, $0 \le \eta \le \kappa/8$, and $\varepsilon \in (0, (\kappa/16)^2)$ ($L := \log(1/\varepsilon)$). Let*
+$$
+F \ =\ R_K \circ S_K \circ \cdots \circ R_1 \circ S_1 \circ R_0 \qquad (K \ge 1)
+$$
+*be an interleaving of $K$ arbitrary finite compositions $S_r$ of vertical and horizontal BV shears (with arbitrary $m_{\mathrm{sw}} = \infty$ direction switches, vertical costs $c_{V, r}$, horizontal costs $c_{H, r}$, totals $c_V := \sum_{r=1}^K c_{V, r}$, $c_H := \sum_{r=1}^K c_{H, r}$, $A_S := c_V + c_H$) and $K + 1$ arbitrary finite compositions $R_r$ of axis-parallel rectangle half-turns and square quarter-turns (arbitrary $N_C = \infty$ turns at arbitrary scales, total squared-diameter cost $A_R := \sum_{r=0}^K \sum_{i\in R_r} D_i^2$). If $|F(A_1)\triangle E| \le \eta$ for a set $E\subset\mathbb T^2$ that is $\kappa$-mixed at scale $\varepsilon$, then*
+$$
+\frac{\kappa}{8}\log\frac{\kappa}{16\varepsilon}
+\ \le\ 6 A_R + \frac{\kappa}{8} K\left(51 + \log\!\left(1 + \frac{16 L A_S}{\kappa K}\right)\right) + 6\sqrt{2\kappa K L}\,(c_V\,c_H)^{1/4}.
+\tag{7.3}
+$$
+*In particular, for every $K$ satisfying $1 \le K \le \frac{L}{4\big(51 + \log(1 + 16 L/\kappa)\big)}$,*
+$$
+A_R + c_V + c_H \ >\ \frac{\kappa L}{147{,}456\, K},
+\tag{7.4}
+$$
+*and more sharply either $A_R + \frac{\kappa}{48}(c_V + c_H) > \frac{\kappa L}{384}$ or $\sqrt{c_V\,c_H} > \frac{\kappa L}{294{,}912\, K}$. (If the turn blocks also include arbitrary localized moves of Lemma 2.2, the same inequalities hold with $6 A_R$ replaced by $\widetilde A_{\mathrm{loc}}$.)*
+
+*Proof.* By the scale-$\varepsilon$ matching construction of Theorem 2.3 Step 1 (`refs/turns-and-shears.tex`, proof of Theorem 1), there exists a positive Borel measure $\pi$ on $\mathbb T^2\times\mathbb T^2$ with $\pi_1, \pi_2 \le \mathrm{Leb}$, $\pi(\mathbb T^2\times\mathbb T^2) > \kappa/8$, and $d_\varepsilon(u, v) = \varepsilon$ while $d_\varepsilon(F^{-1} u, F^{-1} v) \ge \kappa/16 > \varepsilon$ for $\pi$-a.e. $(u, v)$. Rescaling $\tilde\pi := \frac{\kappa/8}{\pi(\mathbb T^2\times\mathbb T^2)}\,\pi$ preserves $\tilde\pi_1, \tilde\pi_2 \le \mathrm{Leb}$, fixes the exact mass $m := \tilde\pi(\mathbb T^2\times\mathbb T^2) = \kappa/8$, and gives
+$$
+E_\varepsilon(\tilde\pi, F^{-1}) \ \ge\ \frac{\kappa}{8}\log\frac{\kappa}{16\varepsilon}.
+$$
+Factor $F^{-1} = R_0^{-1}\circ S_1^{-1}\circ R_1^{-1}\circ\cdots\circ S_K^{-1}\circ R_K^{-1}$. Since every map preserves area, pushing $\tilde\pi$ forward step by step maintains mass $m = \kappa/8$ and marginals $\le\mathrm{Leb}$, and subadditivity of $(\sum_j \alpha_j)^+ \le \sum_j \alpha_j^+$ yields
+$$
+E_\varepsilon(\tilde\pi, F^{-1})
+\ \le\ \sum_{r=0}^K \sum_{i\in R_r} E_\varepsilon(\mu_{r, i},\, f_i^{-1}) \ +\ \sum_{r=1}^K E_\varepsilon(\nu_r,\, S_r^{-1}).
+$$
+For each turn $f_i$ on an open axis-parallel rectangle $Z_i$ of sides $0 < s_2 \le s_1 \le 1$ and diagonal $D_i = \sqrt{s_1^2 + s_2^2}$, $f_i^{-1}$ agrees on $Z_i$ with an exact torus isometry and fixes $\mathbb T^2\setminus Z_i$, so only crossing pairs stretch. For $z\in Z_i$ and $w\notin Z_i$, $d(z, w) \ge \operatorname{dist}(z, \mathbb T^2\setminus Z_i) = \operatorname{dist}_{\mathbb R^2}(z, \partial Z_i)$ and $d(f_i^{-1} z, z) \le D_i$, so $\log^+\frac{d_\varepsilon(f_i^{-1} z, w)}{d_\varepsilon(z, w)} \le \log\big(1 + D_i/\operatorname{dist}_{\mathbb R^2}(z, \partial Z_i)\big)$. Since the inner parallel set $\{\operatorname{dist}_{\mathbb R^2}(z, \partial Z_i) = \ell\}$ ($0 < \ell < s_2/2 \le D_i/2$) has perimeter $2(s_1 + s_2) - 8\ell \le 2\sqrt{2}\,D_i$, the coarea formula gives
+$$
+\int_{Z_i} \log\!\left(1 + \frac{D_i}{\operatorname{dist}_{\mathbb R^2}(z, \partial Z_i)}\right) dz
+\ \le\ 2\sqrt{2}\,D_i \int_0^{D_i/2} \log\!\left(1 + \frac{D_i}{\ell}\right) d\ell
+\ =\ 2\sqrt{2}\,D_i^2\left(\frac{1}{2}\log 3 + \log\frac{3}{2}\right)
+\ <\ 3 D_i^2.
+$$
+Doubling for the two crossing orders and using $\mu_{r,i,1}, \mu_{r,i,2} \le \mathrm{Leb}$ gives $E_\varepsilon(\mu_{r,i}, f_i^{-1}) \le 6 D_i^2$, so all turns contribute at most $6 A_R$.
+
+Since $\varepsilon < (\kappa/16)^2 < 1/16$, applying Theorem 7.1 (7.1) with $m = \kappa/8$ to each inverse pure-shear block $S_r^{-1}$ (which has costs $c_{V, r}, c_{H, r}$ and $c_{\max, r} \le c_{V, r} + c_{H, r}$) and noting $24\sqrt{\frac{\kappa}{8} L} = 6\sqrt{2\kappa L}$ yields
+$$
+\sum_{r=1}^K E_\varepsilon(\nu_r,\, S_r^{-1})
+\ \le\ \frac{\kappa}{8}\sum_{r=1}^K \left(51 + \log\!\left(1 + \frac{16 L c_{\max, r}}{\kappa}\right)\right) + 6\sqrt{2\kappa L}\sum_{r=1}^K (c_{V, r}\,c_{H, r})^{1/4}.
+$$
+By Jensen's inequality (concavity of $t\mapsto\log(1 + \alpha t)$), $\sum_{r=1}^K \log(1 + 16 L c_{\max, r}/\kappa) \le K\log(1 + 16 L A_S / (\kappa K))$. By Hölder's inequality with exponents $(2, 4, 4)$, $\sum_{r=1}^K (c_{V, r} c_{H, r})^{1/4} \le K^{1/2}(\sum c_{V, r})^{1/4}(\sum c_{H, r})^{1/4} = \sqrt{K}\,(c_V c_H)^{1/4}$. Combining these bounds proves (7.3).
+
+Finally, since $\varepsilon < (\kappa/16)^2$, we have $\frac{\kappa}{8}\log\frac{\kappa}{16\varepsilon} > \frac{\kappa}{16} L$. Using $1 + \frac{16 L}{\kappa}\frac{A_S}{K} \le (1 + \frac{16 L}{\kappa})(1 + \frac{A_S}{K})$ and $\log(1 + x) \le x$ gives $\frac{\kappa}{8} K\log(1 + \frac{16 L A_S}{\kappa K}) \le \frac{\kappa}{8} K\log(1 + \frac{16 L}{\kappa}) + \frac{\kappa}{8} A_S$. For $K \le \frac{L}{4(51 + \log(1 + 16 L/\kappa))}$, the term $\frac{\kappa}{8} K(51 + \log(1 + 16 L/\kappa))$ is at most $\frac{\kappa}{32} L$, so (7.3) implies
+$$
+\frac{\kappa}{32} L \ <\ 6 A_R + \frac{\kappa}{8} A_S + 6\sqrt{2\kappa K L}\,(c_V\,c_H)^{1/4}.
+$$
+Hence either $6 A_R + \frac{\kappa}{8} A_S > \frac{\kappa}{64} L$ (giving $A_R + \frac{\kappa}{48} A_S > \frac{\kappa L}{384}$ and $A_R + A_S > \frac{\kappa L}{384} > \frac{\kappa L}{147{,}456 K}$ since $\kappa/8 < 6$ and $K \ge 1$), or $6\sqrt{2\kappa K L}\,(c_V c_H)^{1/4} > \frac{\kappa}{64} L$, which squares to $\sqrt{c_V c_H} > \frac{\kappa L}{294{,}912 K}$ ($72\cdot 4096 = 294{,}912$) and therefore $A_S \ge 2\sqrt{c_V c_H} > \frac{\kappa L}{147{,}456 K}$. This proves (7.4). $\square$
+
+**Complete list of proved necessary conditions for an $o(L/\log L)$ composition in $S_V + S_H + R$.** Combining Theorem 4.1, Theorem 5.1, Theorem 6.3, Corollary 7.2, and `refs/neon-notes.md` Corollary 3.6b, any composition $F \in S_V + S_H + R$ mixing at scale $\varepsilon$ with total cost $M = o(L/\log L)$ must simultaneously satisfy:
+1. $c_V + c_H = \omega(\log L)$, $A_{\mathrm{area}} = \omega(\log L)$, $J_{\mathrm{occ}} = \omega(\log L)$, and $S_{\mathrm{eff}}(c_V + c_H) = \Omega(L)$ (Theorem 5.1);
+2. $m_{\mathrm{sw}} = L^{\omega(1)}$ shear direction switches (Theorem 4.1);
+3. $N_C \ge \varepsilon^{-2 + o(1)}$ tiny turns (`refs/neon-notes.md` Cor 3.6b);
+4. Either $1 + \min(c_V, c_H) = \Omega(L^2/M^3)$ or $A_{\mathrm{qtr}} = \Omega(L/(M\log L))$ (Theorem 6.3);
+5. At least $K = \Omega(L/M) = \omega(\log L)$ turn-shear alternations ($K = \Omega(\sqrt{L})$ if $M = O(\sqrt{L})$) (Corollary 7.2).
+
+---
+
+### 7.3 Numerical Verification of Section 7 [NUMERICAL]
+
+All checks were executed in `scripts/verify_sec7.c` (`clang -O2 -Wall -Wextra -lm`, zero warnings):
+1. **Theorem 7.1 algebraic and greedy-partition checks (`Test 1`):**
+   - Across $50{,}000$ random $(m, c_V, c_H, \varepsilon)$ tuples (including $c_V = 0$ and $c_H = 0$ boundary cases): `0` violations of (7.1), $\max\text{ratio} = 0.541550$, and $7\sqrt{11} = 23.216374 < 24$.
+   - Across $3{,}000$ random multi-scale dyadic shell profiles (uniform, sparse, exponentially decaying, and clustered bursts): `0` violations of $Q \le \min(J_{\mathrm{occ}},\, 1 + M_1/\tau,\, 1 + \sqrt{m\Delta_J/\tau})$ ($\max\text{ratio} = 1.000000$), `0` violations of total excess $\le Q\tau$ ($\max\text{ratio} = 0.977378$), and $\sqrt{176\log 2} = 11.045085 < 12$.
+2. **Corollary 7.2 algebraic and inversion checks (`Test 2`):**
+   - Across $50{,}000$ random $K$-round tuples ($L\in[300, 3\cdot 10^6]$, $\kappa\in(0.01, 0.49)$): `0` violations of the Jensen and $(2, 4, 4)$-Hölder sums ($\max\text{ratio} = 1.000000$).
+   - Across $16{,}216$ active trials satisfying (7.3) near the critical threshold $M_{\mathrm{crit}} = \frac{\kappa L}{147{,}456 K}$ (shear-dominated, turn-dominated, and mixed): `0` violations of (7.4) or of the refined disjunction ($\max M_{\mathrm{crit}}/M = 0.186209$).
+3. **Direct Monte Carlo evaluation of $E_\varepsilon(\pi, F)$ on multi-scale pair measures (`Test 3`, $\varepsilon = 10^{-6}$, $40{,}000$ pairs each):**
+   - `Cat^3` ($c_V = c_H = 6$) on $45^\circ$-tilted measure ($m = 1/4$): $E = 0.1337 \le \mathrm{rhs}_{(7.1)} = 123.63$ ($r = 0.00108$), $\mathrm{rhs}_{(7.2)} = 806.72$ ($r = 0.00017$) [$J_{\mathrm{occ}} = 9, M_1 = 0.429$].
+   - `Cat^3` on uniform log-scale dust $\pi^*$ ($m = 1$): $E = 2.0148 \le \mathrm{rhs}_{(7.1)} = 274.63$ ($r = 0.00734$), $\mathrm{rhs}_{(7.2)} = 857.44$ ($r = 0.00235$) [$J_{\mathrm{occ}} = 16, M_1 = 7.443$].
+   - `T_8^2` ($c_V = 32, c_H = 0.5$) on $45^\circ$-tilted measure ($m = 1/4$): $E = 0.1046 \le \mathrm{rhs}_{(7.1)} = 104.00$ ($r = 0.00101$), $\mathrm{rhs}_{(7.2)} = 543.07$ ($r = 0.00019$) [$J_{\mathrm{occ}} = 9, M_1 = 0.377$].
+   - `T_8^2` on uniform log-scale dust $\pi^*$ ($m = 1$): $E = 2.1920 \le \mathrm{rhs}_{(7.1)} = 236.20$ ($r = 0.00928$), $\mathrm{rhs}_{(7.2)} = 595.83$ ($r = 0.00368$) [$J_{\mathrm{occ}} = 16, M_1 = 7.970$].
+
+---
+
+### 7.4 Obstructions Diagnosed While Attacking the Remaining Unconditional Gap [HEURISTIC]
+
+We briefly record two sharp obstructions found while trying to remove the $K$-dependence from Corollary 7.2 and the $\sqrt{L}$-factor from Theorem 7.1:
+1. **Complete obstruction for isotropic radial-average functionals $\mathcal F_\phi(A) := \int_\varepsilon^{1/4}\frac{dr}{r}\int_A \phi\!\big(\fint_{B_r(z)}\mathbf 1_{A^c}\big)\,dz$:** On a turn of diameter $D$, the annulus $4\pi r D$ only changes the average by $\lesssim D/r$, so $\phi(\theta) = \theta^p$ with $p > 1/2$ DOES achieve $O(D^2)$ per turn (avoiding the $O(D\rho)$ loss of Proposition 5.3 for $\phi = \mathbf 1_{\{\theta > 0\}}$). However, any $\phi$ with $\phi'(\theta) > 0$ on some $(0, \theta_0)$ (including every $\theta^p$, $p\in(0, 1]$) still loses $\Omega(L)$ on a single jump shear via the Hadžić–Seeger–Smart–Street §6.2 singular-integral mechanism; conversely, hard thresholds $\phi(\theta) = \mathbf 1_{\{\theta \ge \alpha\}}$ ($\alpha > 0$) fail on shears by van der Corput alignment.
+2. **Exact obstruction for cost-$r_j$ shear epochs (non-instantaneous dyadic-scale charging):** After removing global translations from each shear ($\|f_k - \mathrm{id}\|_\infty \le \frac{1}{4}\operatorname{cost}(f_k)$) and subdividing each shear to cost $\le \varepsilon$ (leaving the map and cost unchanged while ensuring every distance doubling is gradual: $2 r_j \le d_{\tau_{r+1}} \le \frac{5}{2} r_j$), on any turn-free cost-$r_j$ epoch $B_{j, q}$ every point moves by $\le \frac{1}{2} r_j$ regardless of $m_{\mathrm{sw}} = \infty$, so both coordinates stay inside $B_{4 r_j}$ of their epoch start and a static epoch weight $W_{j, q}(z)\in[0, 2]$ has $\int W_{j, q} = 8 c(B_{j, q})$. The exact remaining obstacle is **non-separating pairs**: a pair $(u, v)$ staying at distance $r_j$ on the same side of a jump at $x = 0$, or aligned vertically ($x(u) = x(v)$) under a linear vertical shear $g(x) = c x$, remains inside $B_{6 r_j}(0)$ and accumulates $W_{j, q} = 1$ on all $c/r_j$ epochs without ever crossing scale $r_j$. Overcoming this requires a charging scheme tied to the *actual separation event* (or directional distance crossing), not merely proximity to high-variation regions.

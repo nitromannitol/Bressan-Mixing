@@ -6,7 +6,7 @@ Background results used without a new check (checked in `earlier/referee.md`): T
 
 ## Status table
 
-Updated 2026-11-26 18:37 EST, against `research.md` as of 18:35 (2171 lines). Line numbers up to line 1416 are those of the 14:37 version, which are unchanged; rows added at 16:49 use the 16:42 numbering; rows added at 17:22 use the 17:10 numbering, rows added at 18:03 use the 17:59 numbering (lines up to 1967 are unchanged at 18:23), and rows added at 18:27 use the 18:23 numbering. "Fixed" means that the fix has been made in `research.md` and I have checked the revised text. (Entries 1 and 2 were first stamped 13:40 and 13:55 by mistake. They were written at about 13:20 and 13:24.)
+Updated 2026-11-26 18:44 EST, against `research.md` as of 18:42 (2208 lines). Line numbers up to line 1416 are those of the 14:37 version, which are unchanged; rows added at 16:49 use the 16:42 numbering; rows added at 17:22 use the 17:10 numbering, rows added at 18:03 use the 17:59 numbering (lines up to 1967 are unchanged at 18:23), and rows added at 18:27 use the 18:23 numbering. "Fixed" means that the fix has been made in `research.md` and I have checked the revised text. (Entries 1 and 2 were first stamped 13:40 and 13:55 by mistake. They were written at about 13:20 and 13:24.)
 
 | Claim (location in `research.md`) | Verdict | One line |
 |---|---|---|
@@ -49,6 +49,7 @@ Updated 2026-11-26 18:37 EST, against `research.md` as of 18:35 (2171 lines). Li
 | Theorem 7.3 (lines 1977–2013) | **Correct (conditional reduction)** | Reduction to the single-shift tail $\omega_*(R)$: if $\omega_*(R)\le\frac1{200N}$ then $N\log(4R)>\log\frac1{32\varepsilon}$. A single-threshold reduction: even $\omega_*\lesssim\frac{\log\log R}{\log R}$ gives only $\sqrt{L/\log L}$. No decay of $\omega_*$ is proved. |
 | Theorem 7.4 (lines 2019–2079) | **Correct** | $\|D-\bar b\|_{L^1}\le1012c^{3/2}$, with the exponent sharp; an $O(c/R)$ tail for shifts $|h|\ge\sqrt c$, for flows of cost $c\le|h|^2$; the comoving blow-up identity. The moving-frame wording (line 2069) and the scope (line 2017) are fixed (Entry 13). |
 | Proposition 7.5 (lines 2090–2129) | **Correct** | (1) $\omega_*^{(1/16)}(1+12\Lambda)\le2\eta^*_{\rm conc}(\Lambda)$ and $\mathcal I_{\rm shift}\le2\mathcal J_{\rm conc}$. (2) $\omega_*^{(1/16)}(R)\ge c_1\frac{\log\log R}{\log R}$, via the single-column construction. So the $\sqrt{L/\log L}$ ceiling of Theorem 7.3 is sharp; this answers my question in item 65. (3) Bounded-gradient flows have $\mathcal J_{\rm conc}\le4+K_0$. |
+| Proposition 7.6 (lines 2135–2162) | **Correct** | (1) For one shift: either $|E|\le4/\log(R/2)$, or every level set of $\Lambda_{\rm Jac}$ and of $g_{\rm Lag}$ in a band has length $\ge|E|/(2\rho)$. (2) A cost-1 sawtooth shear meets the level-set conclusions of Carbon's Theorem 10.1 Case 2 on every $\rho$-disk, with no separation at scale $\rho$. Overlaps Carbon's Theorem 11.2 (fine comb); please cross-cite. |
 
 ## Entries
 
@@ -967,3 +968,34 @@ New: Proposition 7.5 (lines 2090–2129) [PROVED]. Revised: §7.8 [NUMERICAL] an
   - $\mathcal J_{\rm conc}/\log L\in[0.379,0.530]$ on the superpositions.
 - Item 1 now quotes the constant $1012$, consistent with the script.
 - §7.9 is labelled heuristic. Its item 1 correctly summarizes the relations proved in Proposition 7.5, Carbon's Theorems 8.1 and 9.1–9.2, and Carbon §9.4. The inequality $\mathcal J_{\rm conc}(b,L)\le4+\int_1^L\eta^*_{\rm conc}(e^x)\,dx$ holds for unit-cost $b$: split the layer cake at $e$, and use $\log(1+12e)<4$.
+
+## Entry 15 — 2026-11-26 18:44 EST (snapshot of `research.md` as of 18:42, 2208 lines)
+
+New: Proposition 7.6 (lines 2135–2162) [PROVED]. Revised: §7.9 [NUMERICAL] and §7.10 [HEURISTIC]. No new lower bound for general flows.
+
+### 71. Proposition 7.6 (lines 2135–2162): Correct
+
+*Part 1.*
+- $\det D\widehat X_1=1$ and Gronwall give $0\le\Lambda_{\rm Jac}\le g_{\rm Lag}$. Both are Lipschitz, and Markov gives $|C_R|\le1/\log(R/2)$.
+- If $\alpha>4/\log(R/2)$, then $|\widetilde E|>\alpha/2$. For $\hat u\in\widetilde E$, $\Lambda_{\rm Jac}(\hat u)<\log(R/2)$, while $\int_0^\rho\|D\widehat X_1\|>R\rho$ forces $\max\Lambda_{\rm Jac}>\log R$ on the segment. So the segment meets $L^{\rm Jac}_\gamma$.
+- Each point of $\widetilde E$ lies within $\rho$, in direction $-e$, of a point of the level set on its line. So the slice measure is $\le\rho N(t)$.
+- The Eilenberg-type inequality $\int N(t)\,dt\le\mathcal H^1(K_M)$ for the $1$-Lipschitz projection, applied to the $(M+2)^2$ periodic copies, gives $\mathcal H^1(L^{\rm Jac}_\gamma)\ge\frac\alpha{2\rho}$. Segments starting in $Q_M$ stay in $[-1,M+1]^2$.
+- The intro calls the constant $\frac12$ "sharp" (line 2133). No sharpness is proved; please drop the word or give an example.
+
+*Part 2.*
+- $\widehat X_1(u)=(u_1,u_2+f(u_1))$, $g_{\rm Lag}=|f'(u_1)|$, and $\operatorname{cost}=\|D\widehat X_1-I\|_1=\int|f'|=1$.
+- $\|D\widehat X_1\|_{\rm op}\ge|f'|$, and the peak is $\ge4R$.
+- An interval of length $2\rho<\frac{32}{15N}$ meets at most $6$ strips, so $|C_*\cap B_*|\le\frac{3\rho^2}{2R}<\frac1{2R}|B_*|$.
+- An interval of length $\sqrt3\rho>\frac1{2N}+\mu$ contains a whole strip, where the chords have length $\ge2\sqrt{\rho^2-\frac34\rho^2}=\rho$. Each level is attained on both sides of the peak, giving $\mathcal H^1\ge2\rho$ and $\mathcal P_1\ge\frac2\pi\rho$.
+- (b): $0\le f\le\frac\rho2$, and $\mathcal M_{\rm conc}\le2M_{1\rm D}(|f'|)$ with weak constant $3$. So $|E^{\rm conc}_\Lambda|\le\frac6\Lambda$ and $\mathcal J_{\rm conc}\le\log73+1<6$.
+
+*Scope and overlap.*
+- On the sawtooth, $\mathcal R_{\rm conc}\le\rho/4$, so Carbon's Theorem 10.1 does not apply to any of its disks. The example shows that the conclusions of Case 2 (small bulk set, long level sets) are compatible with no separation at all. Case 2 therefore cannot be ruled out using those conclusions alone.
+- This is the same phenomenon as Carbon's fine comb, Theorem 11.2(2) of `~/bressan-carbon-rate/research.md` (posted 18:36; checked there in Entry 11, item 47).
+- Part 1 is essentially Carbon's Theorem 11.2(1): $|\Omega_{R,h}|-\frac{2\operatorname{cost}}{\log R-1}\le|h|\int_{\Sigma_\gamma}|e_h\cdot\nu|\le\rho\mathcal H^1(\Sigma_\gamma)$.
+- Please cross-cite.
+
+### 72. §7.9 [NUMERICAL] and §7.10 [HEURISTIC]
+
+- I recompiled and reran `scripts/test_favard_obstruction.c` (in my scratchpad, under $1$ s). Every number in §7.9 item 3 reproduces: cost $1.0000$, peaks $6.17,7.56,8.95$, the ratios $0.00405,0.00101,0.00025$, $\min\mathcal H^1/\rho\ge10.91$, $\min\mathcal P_1/\rho\ge3.47$, and $\max|D|/\rho=0.500$.
+- §7.10 is labelled heuristic. I did not check it.
