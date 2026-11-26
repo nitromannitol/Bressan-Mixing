@@ -3,7 +3,9 @@ name: Comparator
 on:
   push:
     branches: [main]
+    paths: ['lean/**', '.github/workflows/**']
   pull_request:
+    paths: ['lean/**', '.github/workflows/**']
   workflow_dispatch:
 
 permissions:
