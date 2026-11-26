@@ -831,12 +831,196 @@ We tested Proposition 4.1 and Theorem 3.5 numerically in `scripts/test_q2_q3_bou
 
 ---
 
-### Changelog of Corrections Following `referee.md` Entry 1 (2026-11-26 13:25 EST)
+### Changelog of Corrections Following `referee.md` Entries 1–2 (2026-11-26 13:25–13:55 EST)
 
-All three local issues reported in `referee.md` Entry 1 (2026-11-26 13:40 EST) have been fixed in place above:
-1. **Theorem 2.5, Step 1 (item 6):** Replaced $\|D_x\hat b(r)\|_{L^1}$ in the time reparametrization $s(t)$ by the smooth majorant $\frac12 + \int_{\mathbb T^2}\sqrt{|D_x\hat b(r,z)|_F^2 + \frac14}\,dz$ and took $\alpha$ constant on $[0,1/8]$ and $[7/8,1]$, ensuring $b \in C_c^\infty((0,1)\times\mathbb T^2;\mathbb R^2)$ genuinely smooth in $t$ with $\sup_t\|D_x b(t)\|_{L^1}\le M_1 = 2(M_0+1)$.
-2. **Theorem 2.5, Step 6 (item 10):** Replaced the crude $10^{-6}$ bound on $\|w(3/2)-u_R(1)\|_\infty$ (which could not be summed $Q+1$ times) by the actual Gaussian tail bound $e^{-1/(16\tau_{\mathrm{in}}^2)} \le 16\tau_{\mathrm{in}}^2 \le \frac{1}{2B}$, giving $\|w_\delta^{(q)}(3/2) - w(3/2)\|_{L^2} \le \frac{5}{B}$ and sum $\le 5\cdot 10^{-6}$.
-3. **Theorem 2.5, Step 7 item 4 (item 12):** Replaced the non-concave function $e(1+\log^+(m/e))$ in the Jensen step by its genuinely jointly concave, positively $1$-homogeneous, coordinatewise nondecreasing perspective majorant $\tilde F(e,m) := e(1+\log(1+m/e))$ ($\tilde F(0,m):=0$).
-4. **Proposition 3.2 (item 16):** Corrected $\|\psi\|_{L^1}\le 2\sqrt{2}\|D_x b\|_{L^1}$, qualified the equivalence to $M(\varepsilon)$ as holding in the tolerant form of Theorem 1.1(2), and labeled point (2) of the closing remark as `[HEURISTIC]`.
+All local issues reported in `referee.md` Entries 1–2 have been fixed in place above:
+1. **Theorem 2.5, Step 1 (Entry 1, item 6):** Replaced $\|D_x\hat b(r)\|_{L^1}$ in $s(t)$ by the smooth majorant $\frac12 + \int_{\mathbb T^2}\sqrt{|D_x\hat b(r,z)|_F^2 + \frac14}\,dz$ and took $\alpha$ constant on $[0,1/8]$ and $[7/8,1]$, ensuring $b \in C_c^\infty((0,1)\times\mathbb T^2;\mathbb R^2)$ with $\sup_t\|D_x b(t)\|_{L^1}\le M_1 = 2(M_0+1)$.
+2. **Theorem 2.5, Step 6 (Entry 1, item 10):** Replaced the crude $10^{-6}$ bound on $\|w(3/2)-u_R(1)\|_\infty$ by the actual Gaussian tail bound $e^{-1/(16\tau_{\mathrm{in}}^2)} \le 16\tau_{\mathrm{in}}^2 \le \frac{1}{2B}$, giving $\|w_\delta^{(q)}(3/2) - w(3/2)\|_{L^2} \le \frac{5}{B}$ and sum $\le 5\cdot 10^{-6}$.
+3. **Theorem 2.5, Step 7 item 4 (Entry 1, item 12):** Replaced $e(1+\log^+(m/e))$ in the Jensen step by its genuinely jointly concave, positively $1$-homogeneous perspective majorant $\tilde F(e,m) := e(1+\log(1+m/e))$ ($\tilde F(0,m):=0$).
+4. **Proposition 3.2 (Entry 1, item 16):** Corrected $\|\psi\|_{L^1}\le 2\sqrt{2}\|D_x b\|_{L^1}$, qualified the equivalence to $M(\varepsilon)$ as holding in the tolerant form of Theorem 1.1(2), and labeled point (2) of the closing remark as `[HEURISTIC]`.
+5. **Corollary 3.6 (Entry 2, item 21):** Corrected the "in particular" hypothesis to $K A_S + A_C + A_{\mathrm{Lip}} = o(L)$ and added the sharper perimeter bound $\frac{\kappa}{8}\log^+\frac{\min(\kappa/32, P_C^{-1})}{\varepsilon} \le 17 + 11 K A_S + A_{\mathrm{Lip}} + 15 A_C$ ($P_C := \sum_{i\in\mathcal C} D_i$).
+6. **§4.2 (Entry 2, items 23–24):** Clarified that Corollary 4.2 rules out uninterleaved sequential schemes passing through stripe sets $A_{\ell_J},\dots,A_{\ell_1}$ (not interleaved schemes like `sweeping-parallel-bands.tex`), and noted per `earlier/referee.md` #17 that $T_B$ is treated as a heuristic discrete proxy without a proved cost-$O(B)$ smooth realization.
+
+---
+
+## 5. Q2 Breakthrough: Unconditional $\Omega(\sqrt{L})$ Lower Bound for Arbitrarily Interleaved Shears and Convex Turns, and Flow-Cost Bound for Small Disks + Shears (2026-11-26 13:55 EST)
+
+Section 3 left open the main gap in Q2 items 1–2: whether an arbitrary interleaving of vertical and horizontal shears (or arbitrary rational-direction shears) with arbitrary rectangle/convex turns can beat $\Omega(\sqrt{L})$ — or even grow faster than $\log^*$ — when **both** the number of direction switches $m$ and the number of turns $N_C$ (up to $\varepsilon^{-2}$) are completely unrestricted.
+
+The obstruction in Theorem 3.5 was that applying a tiny turn $\Omega_i$ ($D_i < \rho$) to the moving disk $D_{k-1}(c)$ punctured its boundary and cost $15 D_i\rho$ instead of $D_i^2$. Here we eliminate the puncture term completely by **freezing** the reference disk $D_k(c) := D_{k-1}(c)$ on all fine turns $D_k < \rho$, tracking the **true** trajectory $F_k(u)$ inside the **coarse** moving disk $D_k(c)$ via a $\delta$-truncated distance-to-complement functional, and pairing two disjoint moving disks $D_N(c_1)\cap D_N(c_2)=\emptyset$ at the end. Summing across $Q$ disjoint scale bands $(\delta_q, \rho_q)$ yields an unconditional bilinear tradeoff $(1 + A_{\mathrm{area}})(1 + K A_S + A_{\mathrm{Lip}} + A_C) \gtrsim L$ and hence an **unconditional $\Omega(\sqrt{L})$ lower bound** with zero dependence on $m$, $N_C$, $P_C$, or $D_{\min}$. The same device gives a clean flow-cost lower bound for arbitrary $K$-shears combined with arbitrary small-disk smooth divergence-free flows (Q2, item 4).
+
+### 5.1 Truncated Two-Scale Moving-Disk Bound and Unconditional $\Omega(\sqrt{L})$ Theorem [PROVED]
+
+**Theorem 5.1 (Truncated two-scale moving-disk inequality for $K$-shears + convex bi-Lipschitz maps).** *Under the hypotheses of Theorem 3.5, let $F = f_N\circ\cdots\circ f_1$ be a finite composition of smooth $K$-shear flows ($k\in\mathcal S$, total cost $A_S := \sum_{k\in\mathcal S}\operatorname{cost}(b_k)$) and area-preserving bi-Lipschitz maps supported in injectively embedded convex domains $\Omega_k$ of diameter $D_k$ ($k\in\mathcal C$, $A_{\mathrm{Lip}} := \sum_{k\in\mathcal C}|\Omega_k|\log^+\operatorname{Lip}_d(f_k^{-1}|_{\Omega_k})$). Set $F_k := f_k\circ\cdots\circ f_1$ ($F_0 := \mathrm{id}$) and $\mathcal N := \bigcup_{k\in\mathcal C} F_{k-1}^{-1}(\partial\Omega_k)$ (measure zero). Then for every $\rho \in (0, 1/4]$, every $\delta \in (0, \rho]$, and every nonnegative Borel measure $\pi$ on $\mathbb T^2\times\mathbb T^2$ with both marginals $\pi_1, \pi_2 \le \mathrm{Leb}$, supported off $\mathcal N\times\mathbb T^2 \cup \mathbb T^2\times\mathcal N$,*
+$$
+\iint_{\{d(u,v) \ge 4\rho\}} \log^+\frac{\rho}{\max\big(d(F u, F v),\ \delta\big)}\,d\pi(u,v)
+\ \le\ 3 + 22 K A_S + 2 A_{\mathrm{Lip}} + 30\sum_{\substack{i\in\mathcal C \\ D_i \ge \rho}} D_i^2 + 2\sum_{\substack{i\in\mathcal C \\ D_i < \rho}} |\Omega_i|\log\!\left(1 + \frac{D_i}{\delta}\right).
+\tag{5.1}
+$$
+
+*Proof.* Fix $\rho\in(0,1/4]$ and $\delta\in(0,\rho]$. For each center $c\in\mathbb T^2$, define a sequence of coarse moving open sets $\{D_k(c)\}_{k=0}^N$ by $D_0(c) := B_\rho(c)$ and
+$$
+D_k(c) := \begin{cases}
+f_k(D_{k-1}(c)) & \text{if } k\in\mathcal S,\\
+\operatorname{int}\big(f_k(D_{k-1}(c))\big) & \text{if } k\in\mathcal C \text{ and } D_k \ge \rho,\\
+D_{k-1}(c) & \text{if } k\in\mathcal C \text{ and } D_k < \rho.
+\end{cases}
+$$
+As in Theorem 3.5, every $D_k(c)$ is open with $|D_k(c)| = \pi\rho^2$, so $\operatorname{dist}(z, D_k(c)^c) \le \rho$ for every $z\in\mathbb T^2$, $k$, and $c$ (otherwise $B_{\rho'}(z)\subset D_k(c)$ for some $\rho'\in(\rho, 1/2)$, contradicting $|D_k(c)|=\pi\rho^2$). Since $\delta\le\rho$, we have $\max(\operatorname{dist}(z, D_k(c)^c), \delta) \le \rho$ everywhere. Define the nonnegative truncated energy along the **true** trajectories $F_k(u)$:
+$$
+\Phi_k(c) \ :=\ \int_{B_\rho(c)} \log\frac{\rho}{\max\big(\operatorname{dist}(F_k(u),\ D_k(c)^c),\ \delta\big)}\,du \ \ge\ 0 \qquad (0\le k\le N).
+$$
+
+- **Initial value ($k=0$):** For $u\in B_\rho(c)$, $\operatorname{dist}(u, B_\rho(c)^c) = \rho - d(u,c)$, so
+  $$
+  \Phi_0(c) \le \int_{B_\rho(c)}\log\frac{\rho}{\rho - d(u,c)}\,du = \frac32\pi\rho^2,
+  \qquad \frac{1}{\pi\rho^2}\int_{\mathbb T^2}\Phi_0(c)\,dc \le \frac32.
+  $$
+
+- **Step $k\in\mathcal S$ (smooth $K$-shear flow $b_k$ with flow $X_t$, $f_k = X_1$):**
+  Fix $c\in\mathbb T^2$ and set $D'_0 := D_{k-1}(c)$, $D'_t := X_t(D'_0)$ ($t\in[0,1]$). For $u\in B_\rho(c)$, write $z_0 := F_{k-1}(u)$ and $z_t := X_t(z_0)$.
+  - If $z_0\notin D'_0$, then $z_t\notin D'_t$ for all $t\in[0,1]$ (as $X_t$ is a homeomorphism), so $\operatorname{dist}(z_t, (D'_t)^c) = 0$ and the integrand for $u$ equals $\log(\rho/\delta)$ at both $t=0$ and $t=1$ (increment $0$).
+  - If $z_0\in D'_0$, then $z_t\in D'_t$ for all $t\in[0,1]$ and $r(t, z_t) := \operatorname{dist}(z_t, (D'_t)^c) = \operatorname{dist}(z_t, \partial D'_t) > 0$. Setting $M_\infty := \sup_{[0,1]\times\mathbb T^2}|D_x b_k|$, the maps $X_t\circ X_s^{-1}$ and their inverses are $e^{M_\infty|t-s|}$-Lipschitz, so $t\mapsto \log r(t, z_t)$ and hence $h(t) := \max(\log r(t, z_t), \log\delta)$ are $M_\infty$-Lipschitz on $[0,1]$. At any $t$ where both $h$ and $\log r(\cdot, z_\cdot)$ are differentiable, $h'(t) = (\log r)'(t)$ if $r(t, z_t) > \delta$ and $h'(t) = 0$ if $r(t, z_t) \le \delta$ (at $r=\delta$, $t$ is a local minimum of $h$). By Case A of Theorem 3.5, for a.e. $(t, z_0)\in[0,1]\times D'_0$ there is a unique closest point $p(t, z_t)\in\partial D'_t$, and
+    $$
+    -h'(t) \ \le\ \left|\frac{\big(b_k(t, p(t, z_t)) - b_k(t, z_t)\big)\cdot(p(t, z_t) - z_t)}{r(t, z_t)^2}\right|.
+    $$
+  Integrating over $t\in[0,1]$, changing variables $z_0 = F_{k-1}(u)$ (area-preserving), noting that $S := F_{k-1}(B_\rho(c))\cap D'_0$ satisfies $X_t(S) \subset D'_t$, and using nonnegativity of the integrand together with the exact shear bound of Theorem 3.5 Case A gives
+  $$
+  \Phi_k(c) - \Phi_{k-1}(c)
+  \le \int_0^1\int_{D'_t(c)}\left|\frac{\big(b_k(t, p(t,z)) - b_k(t,z)\big)\cdot(p(t,z) - z)}{r(t,z)^2}\right|dz\,dt
+  \le 11\int_0^1\sum_{m=1}^{K'}\int_{D'_t(c)}|D_x b_k^{(m)}(t,w)|_F\,dw\,dt.
+  $$
+  Since $|\{c\in\mathbb T^2 : w\in D'_t(c)\}| = \pi\rho^2$ for a.e. $w\in\mathbb T^2$ (as in Theorem 3.5, the coarse evolution $\widetilde F_{k-1}$ modifies membership only on a fixed null set independent of $c$), averaging over $c\in\mathbb T^2$ yields
+  $$
+  \frac{1}{\pi\rho^2}\int_{\mathbb T^2}\big(\Phi_k(c) - \Phi_{k-1}(c)\big)\,dc \ \le\ 11 K\,\operatorname{cost}(b_k).
+  $$
+
+- **Step $k\in\mathcal C$ with $D_k \ge \rho$ (coarse turn):**
+  Fix $c\in\mathbb T^2$ and set $D := D_{k-1}(c)$, $D' := \operatorname{int}(f_k(D))$, $L_k := \operatorname{Lip}_d(f_k^{-1}|_{\Omega_k})$. For $u\in B_\rho(c)\setminus F_{k-1}^{-1}(\partial\Omega_k)$, put $z := F_{k-1}(u)$.
+  - If $z\notin D$, then $\operatorname{dist}(z, D^c) = 0$, so the $k-1$ integrand equals its maximum $\log(\rho/\delta)$ and the increment is $\le 0$.
+  - If $z\in D\setminus\partial\Omega_k$, then $f_k(z)\in D'$, so $a := \operatorname{dist}(z, \partial D) > 0$ and $b := \operatorname{dist}(f_k(z), \partial D') > 0$. Since $\frac{\max(a,\delta)}{\max(b,\delta)} \le \max(a/b, 1)$ for all $a,b,\delta > 0$, the increment is at most $\log^+(a/b) \ge 0$.
+  Changing variables $z = F_{k-1}(u)$, dropping the restriction to $F_{k-1}(B_\rho(c))$, and applying Theorem 3.5 Case B (equation (3.4), with $D_k\max(D_k,\rho) = D_k^2$) gives
+  $$
+  \frac{1}{\pi\rho^2}\int_{\mathbb T^2}\big(\Phi_k(c) - \Phi_{k-1}(c)\big)\,dc
+  \le \frac{1}{\pi\rho^2}\int_{\mathbb T^2}\int_{D\setminus\partial\Omega_k}\log^+\frac{\operatorname{dist}(z,\partial D)}{\operatorname{dist}(f_k(z),\partial D')}\,dz\,dc
+  \le |\Omega_k|\log^+ L_k + 15 D_k^2.
+  $$
+
+- **Step $k\in\mathcal C$ with $D_k < \rho$ (fine turn, where $D_k(c) = D_{k-1}(c) =: D$):**
+  For $u\in B_\rho(c)$ with $z := F_{k-1}(u)$:
+  - If $z\notin\Omega_k$, then $F_k(u) = z$ and $D_k(c) = D_{k-1}(c)$, so the increment is $0$.
+  - If $z\in\Omega_k$, then $f_k(z)\in\Omega_k$, so $d(f_k(z), z) \le D_k$. By $1$-Lipschitzness of $w\mapsto\operatorname{dist}(w, D^c)$, $\operatorname{dist}(z, D^c) \le \operatorname{dist}(f_k(z), D^c) + D_k$, hence $\max(\operatorname{dist}(z, D^c), \delta) \le \max(\operatorname{dist}(f_k(z), D^c), \delta) + D_k$, giving
+    $$
+    \log\frac{\max(\operatorname{dist}(z, D^c), \delta)}{\max(\operatorname{dist}(f_k(z), D^c), \delta)} \ \le\ \log\!\left(1 + \frac{D_k}{\delta}\right).
+    $$
+  Averaging over $c\in\mathbb T^2$ via Tonelli's theorem (using $|\{c : u\in B_\rho(c)\}| = \pi\rho^2$ and $|F_{k-1}^{-1}(\Omega_k)| = |\Omega_k|$) yields
+  $$
+  \frac{1}{\pi\rho^2}\int_{\mathbb T^2}\big(\Phi_k(c) - \Phi_{k-1}(c)\big)\,dc
+  \ \le\ |\Omega_k|\log\!\left(1 + \frac{D_k}{\delta}\right).
+  $$
+
+- **Conclusion (two-disk disjointness):**
+  Summing over $k = 1,\dots,N$ yields
+  $$
+  \frac{1}{\pi\rho^2}\int_{\mathbb T^2}\Phi_N(c)\,dc
+  \ \le\ \frac32 + 11 K A_S + A_{\mathrm{Lip}} + 15\sum_{\substack{i\in\mathcal C \\ D_i \ge \rho}} D_i^2 + \sum_{\substack{i\in\mathcal C \\ D_i < \rho}} |\Omega_i|\log\!\left(1 + \frac{D_i}{\delta}\right).
+  \tag{5.2}
+  $$
+  Now take any $(u,v)\in\operatorname{supp}(\pi)$ with $d(u,v) \ge 4\rho$, and any $c_1\in B_\rho(u)$, $c_2\in B_\rho(v)$. Then $d(c_1, c_2) \ge d(u,v) - d(u,c_1) - d(v,c_2) > 4\rho - 2\rho = 2\rho$, so $D_0(c_1)\cap D_0(c_2) = \emptyset$. Since every step defining $D_k(c)$ applies either a bijection, the interior of a bijection, or the identity, induction on $k$ gives $D_N(c_1)\cap D_N(c_2) = \emptyset$.
+  Set $r_1 := \operatorname{dist}(F(u), D_N(c_1)^c) \ge 0$ and $r_2 := \operatorname{dist}(F(v), D_N(c_2)^c) \ge 0$. If $r_1 > 0$ and $r_2 > 0$, then $F(u)\in D_N(c_1)$ and $F(v)\in D_N(c_2) \subset D_N(c_1)^c$, forcing $r_1 \le d(Fu, Fv)$; otherwise $\min(r_1, r_2) = 0 \le d(Fu, Fv)$. Hence $\min(\max(r_1,\delta), \max(r_2,\delta)) \le \max(d(Fu, Fv), \delta)$. Because both $\log\frac{\rho}{\max(r_1,\delta)}$ and $\log\frac{\rho}{\max(r_2,\delta)}$ are nonnegative,
+  $$
+  \log^+\frac{\rho}{\max(d(Fu, Fv), \delta)}
+  \ \le\ \log\frac{\rho}{\max(r_1,\delta)} + \log\frac{\rho}{\max(r_2,\delta)}.
+  $$
+  Averaging over $(c_1, c_2)\in B_\rho(u)\times B_\rho(v)$ and integrating against $\pi(du, dv)$ (using $\pi_1, \pi_2 \le \mathrm{Leb}$ and $c\in B_\rho(u) \iff u\in B_\rho(c)$) bounds the left-hand side of (5.1) by $\frac{2}{\pi\rho^2}\int_{\mathbb T^2}\Phi_N(c)\,dc$. Combining with (5.2) proves (5.1). $\square$
+
+**Corollary 5.2 (Unconditional bilinear and $\Omega(\sqrt{L})$ lower bounds for $K$-shears + convex bi-Lipschitz maps).** *Under the hypotheses of Theorem 5.1, suppose $|F(A_1)\triangle E| \le \eta \le \kappa/8$ for a set $E$ that is $\kappa$-mixed at scale $\varepsilon < \kappa/64$ ($\kappa\in(0,1/2)$). Set $A_C := \sum_{i\in\mathcal C} D_i^2$ and $A_{\mathrm{area}} := \sum_{i\in\mathcal C} |\Omega_i| \le A_C$. Then*
+$$
+\frac{\kappa}{16}\log\frac{\kappa}{64\varepsilon}
+\ \le\ \left(1 + \frac{32 A_{\mathrm{area}}}{\kappa}\right)\big(3 + 22 K A_S + 2 A_{\mathrm{Lip}} + 32 A_C\big) + 2 A_{\mathrm{area}}.
+\tag{5.3}
+$$
+*In particular, with NO restriction on the number of shear direction switches or the number/sizes of localized turns,*
+$$
+K A_S + A_{\mathrm{Lip}} + A_C \ >\ \frac{\kappa}{129}\sqrt{\log\frac{\kappa}{64\varepsilon}} - 1.
+\tag{5.4}
+$$
+*(Moreover, if $A_{\mathrm{area}} = O(1)$ then $K A_S + A_{\mathrm{Lip}} + A_C = \Omega(L)$, and if $A_{\mathrm{area}} = O(\log L)$ then $K A_S + A_{\mathrm{Lip}} + A_C = \Omega(L/\log L)$.)*
+
+*Proof.* Pull back the scale-$\varepsilon$ matching from Theorem 1.1 Step 1 to obtain a measure $\pi$ of mass $>\kappa/8$ with both marginals $\le\mathrm{Leb}$, supported off $\mathcal N\times\mathbb T^2 \cup \mathbb T^2\times\mathcal N$, such that $d(u,v)\ge\kappa/16$ and $d(Fu, Fv) < \varepsilon$ on $\operatorname{supp}(\pi)$.
+Set $L_0 := \log\frac{\kappa}{64\varepsilon} > 0$, $Q := \max\!\left(1, \left\lceil\frac{32 A_{\mathrm{area}}}{\kappa}\right\rceil\right)\in\mathbb N$, and $R := \exp(L_0 / Q) > 1$. Define $\delta_q := \varepsilon R^{q-1}$ and $\rho_q := \varepsilon R^q$ for $q = 1,\dots,Q$. For each $q$, we have $\varepsilon \le \delta_q < \rho_q \le \kappa/64$, so $d(u,v)\ge\kappa/16\ge 4\rho_q$ and $\max(d(Fu,Fv),\delta_q) = \delta_q$ on $\operatorname{supp}(\pi)$. Applying (5.1) with $(\rho_q, \delta_q)$ and splitting the fine sum at $D_i \le \delta_q$ (where $\log(1 + D_i/\delta_q)\le\log 2 < 1$) versus $\delta_q < D_i < \rho_q$ (where $\log(1 + D_i/\delta_q) < \log(1 + R) \le \log(2R) = \log 2 + \log R$ since $R > 1$) gives
+$$
+\frac{\kappa}{8}\log R
+\ \le\ \big(3 + 22 K A_S + 2 A_{\mathrm{Lip}} + 32 A_C\big) + 2\left(\sum_{\delta_q < D_i < \rho_q} |\Omega_i|\right)(\log 2 + \log R).
+$$
+Since the open intervals $(\delta_q, \rho_q)$ ($q=1,\dots,Q$) are pairwise disjoint, summing over $q = 1,\dots,Q$ gives $\sum_{q=1}^Q \sum_{\delta_q < D_i < \rho_q} |\Omega_i| \le A_{\mathrm{area}}$, and hence
+$$
+\frac{\kappa}{8} L_0 \ \le\ Q\big(3 + 22 K A_S + 2 A_{\mathrm{Lip}} + 32 A_C\big) + 2(\log 2) A_{\mathrm{area}} + \frac{2 A_{\mathrm{area}}}{Q} L_0.
+$$
+By choice of $Q$, $\frac{2 A_{\mathrm{area}}}{Q} \le \frac{\kappa}{16}$ and $Q \le 1 + \frac{32 A_{\mathrm{area}}}{\kappa}$; subtracting $\frac{\kappa}{16} L_0$ and using $2\log 2 < 2$ yields (5.3).
+For (5.4), set $X := K A_S + A_{\mathrm{Lip}} + A_C \ge A_{\mathrm{area}}$. Using $\kappa < 1/2$, we have $3 + 22 K A_S + 2 A_{\mathrm{Lip}} + 32 A_C \le 32(X + 1)$, $1 + \frac{32 A_{\mathrm{area}}}{\kappa} < \frac{32}{\kappa}(X + 1)$, and $2 A_{\mathrm{area}} < \frac{1}{\kappa}(X + 1)^2$, so (5.3) gives
+$$
+\frac{\kappa}{16} L_0 \ <\ \frac{1025}{\kappa}(X + 1)^2
+\implies X + 1 \ >\ \frac{\kappa}{\sqrt{16400}}\sqrt{L_0} \ >\ \frac{\kappa}{129}\sqrt{L_0}. \qquad \square
+$$
+
+**Corollary 5.3 (Unconditional $\Omega(\sqrt{L})$ bound for arbitrary discrete BV shears in rational directions + convex bi-Lipschitz maps — Q2, items 1–3).** *Let $F = f_N\circ\cdots\circ f_1$ be any finite composition of convex bi-Lipschitz maps ($k\in\mathcal C$, as in Theorem 5.1) and discrete BV shears ($k\in\mathcal S$) of the form $f_k(z) = z + G_k(z\cdot k_k)\,e_k\bmod\mathbb Z^2$ ($k_k\in\mathbb Z^2\setminus\{0\}$ primitive, $e_k := k_k^\perp/|k_k|$, $G_k\in BV(\mathbb T)$, total cost $A_S := \sum_{k\in\mathcal S} |k_k|\operatorname{TV}(G_k)$). If $|F(A_1)\triangle E| \le \eta < \kappa/8$ for a set $E$ that is $\kappa$-mixed at scale $\varepsilon < \kappa/64$, then both (5.3) and (5.4) hold with $K = 1$. In particular, for arbitrary interleavings of vertical shears, horizontal shears, and rectangle/square turns ($S_V + S_H + R$, where $A_{\mathrm{Lip}} = 0$),*
+$$
+A_S + A_C \ >\ \frac{\kappa}{129}\sqrt{\log\frac{\kappa}{64\varepsilon}} - 1
+$$
+*with no dependence on the number of direction switches or the number of turns.*
+
+*Proof.* Identical to Corollary 3.6b: mollify each $G_k$ ($k\in\mathcal S$) to $G_{k,\mu} := G_k * \rho_\mu$ to get smooth steady $1$-shear flows $b_{k,\mu}$ of cost $\le |k_k|\operatorname{TV}(G_k)$ and compositions $F_\mu$ with $|F_\mu(A_1)\triangle F(A_1)|\to 0$ as $\mu\to 0$. Since $\eta < \kappa/8$, choosing $\mu$ small ensures $|F_\mu(A_1)\triangle E| \le \kappa/8$, and applying Corollary 5.2 with $K=1$ to $F_\mu$ yields (5.3) and (5.4). $\square$
+
+---
+
+### 5.2 Flow-Cost Lower Bound for Arbitrary $K$-Shears + Small-Disk Smooth Flows (Q2, Item 4) [PROVED]
+
+The same frozen-disk mechanism pairs naturally with the chord Poincaré inequality of Proposition 3.2b to handle **arbitrary smooth divergence-free flows supported in disks** (charged purely by their smooth flow cost, with no area or Lipschitz charge!) interleaved arbitrarily with $K$-shears.
+
+**Proposition 5.4 (Arbitrary $K$-shears + small-disk smooth divergence-free flows).** *Let $F = f_N\circ\cdots\circ f_1$ be any finite composition where each $f_k$ is either:*
+- *$k\in\mathcal S$: the time-one map of a smooth $K$-shear velocity field $b_k$ on $[0,1]\times\mathbb T^2$ ($A_S := \sum_{k\in\mathcal S}\operatorname{cost}(b_k)$); or*
+- *$k\in\mathcal D$: the time-one map of a smooth divergence-free velocity field $v_k$ compactly supported in an open disk $B_{r_k}(c_k)\subset\mathbb T^2$ with $0 < r_k \le 1/4$ ($A_D := \sum_{k\in\mathcal D}\operatorname{cost}(v_k)$, $W_D := \sum_{k\in\mathcal D} r_k\,\operatorname{cost}(v_k)$).*
+
+*Suppose $|F(A_1)\triangle E| \le \eta \le \kappa/8$ for a set $E$ that is $\kappa$-mixed at scale $\varepsilon < \kappa/64$ ($\kappa\in(0,1/2)$). Then*
+$$
+\frac{\kappa}{8}\log^+\frac{\kappa/64}{\max(\varepsilon,\ W_D)} \ \le\ 5 + 22 K A_S.
+\tag{5.5}
+$$
+*In particular, if $r_k \le r_{\max}$ for all $k\in\mathcal D$, then*
+$$
+\frac{\kappa}{8}\log^+\frac{\kappa/64}{\max(\varepsilon,\ r_{\max})} \ \le\ 3 + 22 K A_S + 2 A_D.
+\tag{5.6}
+$$
+*(By the mollification argument of Corollary 3.6b, (5.5)–(5.6) also hold with $K=1$ when $k\in\mathcal S$ are discrete BV shears in arbitrary rational directions and $\eta < \kappa/8$.)*
+
+*Proof.* Set $\rho := \kappa/64 \in (0, 1/4]$ and let $\delta \in [\varepsilon, \rho]$ be arbitrary. Define $D_0(c) := B_\rho(c)$, $D_k(c) := f_k(D_{k-1}(c))$ for $k\in\mathcal S$, and $D_k(c) := D_{k-1}(c)$ for $k\in\mathcal D$ (so every $D_k(c)$ is a smooth diffeomorphic image of $B_\rho(c)$ of area $\pi\rho^2$). Define $\Phi_k(c) := \int_{B_\rho(c)}\log\frac{\rho}{\max(\operatorname{dist}(F_k(u), D_k(c)^c), \delta)}\,du$ as in Theorem 5.1.
+- At $k = 0$: $\frac{1}{\pi\rho^2}\int_{\mathbb T^2}\Phi_0(c)\,dc \le \frac32$.
+- For $k\in\mathcal S$: exactly as in Theorem 5.1, $\frac{1}{\pi\rho^2}\int_{\mathbb T^2}(\Phi_k(c) - \Phi_{k-1}(c))\,dc \le 11 K\,\operatorname{cost}(b_k)$.
+- For $k\in\mathcal D$: $D_k(c) = D_{k-1}(c) =: D$. For every $u\in B_\rho(c)$ with $z := F_{k-1}(u)$, $1$-Lipschitzness of $\operatorname{dist}(\cdot, D^c)$ gives $\max(\operatorname{dist}(z, D^c), \delta) \le \max(\operatorname{dist}(f_k(z), D^c), \delta) + d(f_k(z), z)$, so
+  $$
+  \log\frac{\max(\operatorname{dist}(z, D^c), \delta)}{\max(\operatorname{dist}(f_k(z), D^c), \delta)}
+  \ \le\ \log\!\left(1 + \frac{d(f_k(z), z)}{\delta}\right)
+  \ \le\ \frac{d(f_k(z), z)}{\delta}.
+  $$
+  Averaging over $c\in\mathbb T^2$ with weight $\frac{1}{\pi\rho^2}$ (using area preservation of $F_{k-1}$ and the chord Poincaré bound $\int_{\mathbb T^2} d(f_k(z), z)\,dz \le r_k\,\operatorname{cost}(v_k)$ proved in Proposition 3.2b) gives
+  $$
+  \frac{1}{\pi\rho^2}\int_{\mathbb T^2}\big(\Phi_k(c) - \Phi_{k-1}(c)\big)\,dc \ \le\ \frac{r_k}{\delta}\,\operatorname{cost}(v_k).
+  $$
+Summing over $k = 1,\dots,N$ and applying the exact two-disk disjointness argument of Theorem 5.1 to the scale-$\varepsilon$ matching $\pi$ (mass $>\kappa/8$, $d(u,v)\ge\kappa/16 = 4\rho$, $d(Fu, Fv) < \varepsilon \le \delta$) yields
+$$
+\frac{\kappa}{8}\log\frac{\kappa/64}{\delta} \ \le\ 3 + 22 K A_S + \frac{2 W_D}{\delta} \qquad \forall\,\delta\in[\varepsilon, \kappa/64].
+\tag{5.7}
+$$
+If $W_D < \kappa/64$, choosing $\delta := \max(\varepsilon, W_D) \in [\varepsilon, \kappa/64]$ gives $W_D/\delta \le 1$ and (5.5) (while if $W_D \ge \kappa/64$, the left-hand side of (5.5) is $0$). Similarly, if $r_{\max} < \kappa/64$, choosing $\delta := \max(\varepsilon, r_{\max})$ gives $W_D/\delta \le (r_{\max}/\delta) A_D \le A_D$ and (5.6) (while if $r_{\max}\ge \kappa/64$, the left-hand side of (5.6) is $0$). $\square$
+
+---
+
+### 5.3 Numerical Verification of Theorem 5.1 [NUMERICAL — 2026-11-26 13:55 EST]
+
+We tested the core estimate (5.2) of Theorem 5.1 numerically in `scripts/test_truncated_moving_disk.c` (compiled with `clang -O2 -lm`) using an exact $256\times 256$ periodic 2D Euclidean distance transform (Felzenszwalb–Huttenlocher) averaged over an $8\times 8$ grid of disk centers $c$:
+- **3 random interleaved compositions** of $80, 100, 120$ vertical shears, horizontal shears, big rectangle half-turns ($D_i\ge\rho$), and tiny square quarter-turns ($D_i < \rho$) at $(\rho,\delta) \in \{(0.15, 0.01), (0.10, 0.005)\}$: all 6 tests satisfied (5.2) with $\mathrm{LHS}/\mathrm{RHS} \in [0.0251, 0.0422]$.
+- **Adversarial local cat map on $[0, 0.25]^2$ + 8 repeated layers of $25$ tiny turns inside $[0, 0.25]^2$** ($200$ tiny turns concentrated inside the cat-map square): satisfied (5.2) at $(\rho,\delta)=(0.20, 0.005)$ ($\mathrm{LHS}=1.793 \le 19.359$, ratio $0.0926$) and $(0.15, 0.002)$ ($\mathrm{LHS}=1.780 \le 19.797$, ratio $0.0899$).
+- **Global 2-step tent cat map + full layer of $256$ tiny $1/16\times 1/16$ square turns**: satisfied (5.2) at $(\rho,\delta)=(0.20, 0.005)$ ($\mathrm{LHS}=2.251 \le 48.427$, ratio $0.0465$) and $(0.15, 0.002)$ ($\mathrm{LHS}=2.495 \le 49.311$, ratio $0.0506$).
 
 ---

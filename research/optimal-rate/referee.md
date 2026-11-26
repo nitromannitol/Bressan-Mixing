@@ -6,7 +6,7 @@ Background results used without a new check (checked in `earlier/referee.md`): T
 
 ## Status table
 
-Updated 2026-11-26 13:28 EST, against `research.md` as of 13:24 (840 lines). Line numbers in this table refer to that version. "Fixed" means that the fix has been made in `research.md` and I have checked the revised text. (Entries 1 and 2 were first stamped 13:40 and 13:55 by mistake. They were written at about 13:20 and 13:24.)
+Updated 2026-11-26 13:47 EST, against `research.md` as of 13:42 (842 lines). Line numbers in this table refer to that version. "Fixed" means that the fix has been made in `research.md` and I have checked the revised text. (Entries 1 and 2 were first stamped 13:40 and 13:55 by mistake. They were written at about 13:20 and 13:24.)
 
 | Claim (location in `research.md`) | Verdict | One line |
 |---|---|---|
@@ -22,10 +22,10 @@ Updated 2026-11-26 13:28 EST, against `research.md` as of 13:24 (840 lines). Lin
 | Theorem 3.3 (lines 608–626) | **Correct** | The coordinate $k\cdot z\bmod1$ replaces $x$, and the factor $|k|$ cancels exactly. The key inequality on each shear segment was tested numerically. New as far as I can tell. |
 | Corollary 3.4 (lines 628–634) | **Correct** | Jensen across the phases. It generalizes `earlier/research.md` Corollary 5.1b. |
 | Theorem 3.5 (lines 644–739) | **Correct** | Every step checked. New as far as I can tell; with no turns it recovers `refs/shear-directions.pdf`. |
-| Corollary 3.6 (lines 741–752) | **Correct; one sentence needs a fix** | Line 750, "cost $o(L/K)$", should read $KA_S+A_C+A_{\rm Lip}=o(L)$ (Entry 2, item 21). Not yet changed. |
-| Corollary 3.6b (lines 754–764) | **Correct** | Mollifying each BV profile does not raise its cost, and $|F_\mu(A_1)\triangle F(A_1)|\to0$ by induction on the number of maps. So arbitrarily interleaved BV shears in any rational directions plus convex maps need $N_C\ge\varepsilon^{-2+o(1)}$ turns at cost $o(L)$. |
-| Proposition 4.1 (lines 770–796) | **Correct** | Checked by hand and on a cellular flow. Probably known in substance; I have no reference. |
-| Corollary 4.2 (lines 798–806) | **Correct** | Its reading in §4.2 (line 820) goes beyond what it proves (Entry 2, item 23). Not yet changed. |
+| Corollary 3.6 (lines 741–754) | **Correct** | The hypothesis of the "in particular" is fixed: it now reads $KA_S+A_C+A_{\rm Lip}=o(L)$. The new perimeter bound $P_C\ge\varepsilon^{-1+o(1)}$ is checked (Entry 4). |
+| Corollary 3.6b (lines 756–766) | **Correct** | Mollifying each BV profile does not raise its cost, and $|F_\mu(A_1)\triangle F(A_1)|\to0$ by induction on the number of maps. So arbitrarily interleaved BV shears in any rational directions plus convex maps need $N_C\ge\varepsilon^{-2+o(1)}$ turns at cost $o(L)$. |
+| Proposition 4.1 (lines 772–798) | **Correct** | Checked by hand and on a cellular flow. Probably known in substance; I have no reference. |
+| Corollary 4.2 (lines 800–808) | **Correct** | Its reading in §4.2 (line 822) is now restricted to schemes without interleaving; fixed. |
 
 ## Entries
 
@@ -362,3 +362,18 @@ I did not rerun `scripts/test_q2_q3_bounds.c`. My own tests of Proposition 4.1 a
 
 - Corollary 3.6, line 750: the hypothesis "cost $o(L/K)$" (item 21).
 - §4.2, line 820: the reading of Corollary 4.2 (item 23).
+
+## Entry 4 — 2026-11-26 13:47 EST (snapshot of `research.md` as of 13:42, 842 lines)
+
+### 31. Corollary 3.6(2), revised (lines 746–754): Correct
+
+- *New perimeter bound.* Take $\rho=\min(\kappa/32,P_C^{-1})$. Then $\sum_iD_i\max(D_i,\rho)\le A_C+\rho\sum_{D_i<\rho}D_i\le A_C+\rho P_C\le A_C+1$. So the right side of (3.1) is at most $\frac32+15+11KA_S+A_{\rm Lip}+15A_C<17+\dots$. Checked.
+- *The "in particular".* It now assumes $KA_S+A_C+A_{\rm Lip}=o(L)$, which closes item 21.
+- *Remark.* Cauchy–Schwarz gives $P_C\le\sqrt{N_CA_C}$. So the perimeter bound with $A_C=o(L)$ already implies $N_C\ge P_C^2/A_C\ge\varepsilon^{-2+o(1)}$. The perimeter form is the stronger of the two statements.
+
+### 32. §4.2, revised (lines 819–822)
+
+- The reading of Corollary 4.2 is now restricted to schemes without interleaving. This closes item 23.
+- Item 3, revised: the statement $\int\log|DX_1|_{\rm op}\le\operatorname{cost}(b)$ is correct, since $\frac{d}{dt}\log|DX_t(x)|_{\rm op}\le|D_xb(t,X_t(x))|_F$, integrated with area preservation. How the claimed "cost $\ge B\log4$ per level" follows from it depends on the area of the conjugated rectangles. It also needs the time-one map to agree with the conjugated turn on a set where both are differentiable. §4.2 is labelled [HEURISTIC], so this is a comment, not a verdict.
+
+No issue is open in `research.md` at this snapshot.
