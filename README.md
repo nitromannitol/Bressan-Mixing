@@ -55,7 +55,7 @@ Bressan (2003) proved the analogue of Conjecture 1 for sorting a row of black an
 
 ## Open question
 
-The optimal rate is open. The cost of mixing at scale $\varepsilon$ must tend to infinity as $\varepsilon\to0$ ([proof](history/proofs/qualitative-cost.pdf)), but no explicit rate of growth is known, and the flows above cost $O(L/\log L)$. [Working notes](research/optimal-rate/research.md) on this question are in progress.
+The optimal rate is open. The cost of mixing at scale $\varepsilon$ must tend to infinity as $\varepsilon\to0$ ([proof](history/proofs/qualitative-cost.pdf)), but no explicit rate of growth is known, and the flows above cost $O(L/\log L)$. The paper [*Mixing by turns and shears*](proofs/turns-and-shears.pdf) proves that $L/\log L$ is optimal among compositions of half turns of rectangles, quarter turns of squares and vertical shears $(x,y)\mapsto(x,y+g(x))$, when a turn costs the square of the longer side of its rectangle and a shear costs the total variation of $g$. [Working notes](research/optimal-rate/research.md) on this question are in progress.
 
 ## Formalization
 
@@ -67,6 +67,7 @@ The Lean 4 proof in [lean/](lean/README.md) proves Theorem 1 and Corollaries 2 a
 | --- | --- |
 | [proofs/sweeping-parallel-bands.pdf](proofs/sweeping-parallel-bands.pdf) | The paper *A counterexample to Bressan's mixing conjecture*, on Conjecture 1 |
 | [proofs/separating-close-sets-in-the-plane.pdf](proofs/separating-close-sets-in-the-plane.pdf) | The paper *Mixing at bounded speed and separating nearby sets in the plane*, on Conjecture 2 and on the speed of the mixing flow |
+| [proofs/turns-and-shears.pdf](proofs/turns-and-shears.pdf) | The paper *Mixing by turns and shears*, on the optimal cost of mixing by compositions of half turns of rectangles, quarter turns of squares and vertical shears |
 | [proofs/stronger-gradient-norms.md](proofs/stronger-gradient-norms.md) | A note on mixing at sublogarithmic cost when the $L^1$ norm of the gradient is replaced by an Orlicz norm |
 | [lean/](lean/README.md) | The Lean proof, its coverage and how to check it |
 | [references/](references/README.md) | Local copies of the cited papers, and a [comparison](references/formulations.md) of Bressan's two conjectures with Corollary 2 of the paper on Conjecture 1, Theorem 1 of the paper on Conjecture 2, and the formulations of Crippa and De Lellis (2008), Cooperman (2023), and Brué, Colombo and Johansson (2025) |
