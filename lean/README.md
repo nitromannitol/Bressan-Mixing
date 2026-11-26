@@ -92,10 +92,10 @@ The proof of Theorem 2 of the companion paper (Section 2) needs bounds on the sp
 | `Bressan.TorusArea.halfBand_stripes_null` | The open and the half-open lower half of the torus differ by a null set. | bookkeeping | frozen |
 | `Bressan.Speed.speed_append` | Running two flows one after the other adds the integrals of their speeds. | §2, Step 4 | frozen |
 | `Bressan.Speed.transport_error` | Area errors add under composition with a measure-preserving bijection of the torus. | §2, Step 3 | frozen |
-| `Bressan.Speed.concurrent` | Two flows whose velocities and motions are localized in disjoint open sets run at the same time, at cost at most the sum. | §2, Steps 1 and 2 | frozen |
-| `Bressan.Speed.half_turn_speed` | The smooth half-turn of a rectangle is localized in the rectangle and has speed at most $8$ times its longest side. | §2, Step 1 | frozen |
-| `Bressan.Speed.quarter_turn_speed` | The smooth quarter turn of a square of side $s$ is localized in the square and has speed at most $8s$. | §2, Step 1 | frozen |
-| `Bressan.Speed.strip_speed` | The smoothed translation of a vertical strip by $k$ has speed at most $\lvert k\rvert$. | §2, Step 2 | frozen |
+| `Bressan.Speed.concurrent` | Two flows whose velocities and motions are localized in disjoint open sets run at the same time, at cost at most the sum. | §2, Steps 1 and 2 | proved |
+| `Bressan.Speed.half_turn_speed` | The smooth half-turn of a rectangle is localized in the rectangle and has speed at most $8$ times its longest side. | §2, Step 1 | proved |
+| `Bressan.Speed.quarter_turn_speed` | The smooth quarter turn of a square of side $s$ is localized in the square and has speed at most $8s$. | §2, Step 1 | proved |
+| `Bressan.Speed.strip_speed` | The smoothed translation of a vertical strip by $k$ has speed at most $\lvert k\rvert$. | §2, Step 2 | proved |
 | `Bressan.Speed.band_speed` | The flow of Theorem 1 of the paper can be chosen with integral of the speed at most $C(B+J)$. | §2, Step 2 | frozen |
 | `Bressan.Speed.first_refinement` | A flow carries $A_1$ to within area $\eta$ of $A_{1/n}$ at cost at most $Cn$, with integral of the speed at most $1/4+C/n$. | §2, Step 1 | frozen |
 | `Bressan.Speed.rescale` | The field $v(t,Nz)/N$ has the same cost, speed divided by $N$, and carries $A_{1/N}$ to $A_{1/(Nd)}$ with the error with which $v$ carries $A_1$ to $A_{1/d}$. | §2, Step 3 | frozen |
