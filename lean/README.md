@@ -64,7 +64,7 @@ For $d=1/k$ with $k$ a positive integer, let $A_d$ be the set of points of the t
 
 ## Results that are not formalized
 
-- The companion paper *Mixing at bounded speed and separating nearby sets in the plane*. It bounds the maximum speed of the mixing flow and disproves Bressan's second conjecture by separating a planar set of area one from its translate by $\varepsilon$. [Paper](../proofs/separating-close-sets-in-the-plane.pdf) · [Review](../reviews/separating-close-sets-in-the-plane.md)
+- The companion paper *Mixing at bounded speed and separating nearby sets in the plane*. It bounds the maximum speed of the mixing flow and disproves Bressan's second conjecture by separating a planar set of area one from its translate by $\varepsilon$. [Paper](../proofs/separating-close-sets-in-the-plane.pdf) · [Review](../history/reviews/separating-close-sets-in-the-plane.md)
 - The extension to Orlicz norms of the gradient slightly stronger than $L^1$. [Note](../proofs/stronger-gradient-norms.md)
 - The first version of the paper. [PDF](../history/proofs/mixing-a-half-band-on-the-torus.pdf) The package still contains the files of an attempt to formalize it: those whose names begin with `Schedule`, `Pairs` or `Repair`, together with `Parameters.lean` and `Conclusion.lean`. The theorem `Bressan.Parameters.counterexample_of_finite_construction` derives `Counterexample` from the hypothesis `Bressan.Parameters.FiniteConstruction`, which asserts the finite-scale estimate of the six-page proof. No declaration in the package proves this hypothesis, so these files do not give a second proof. Some of them supply general lemmas that the four-page proof uses.
 

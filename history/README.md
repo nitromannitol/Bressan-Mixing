@@ -6,7 +6,7 @@ $$\int_0^1\int_{\mathbb T^2}|D_xb(t,x)|\,dx\,dt\geq c(\kappa,\kappa')\log(1/\var
 
 The left side is the cost of $b$. On 22 and 23 November 2026, AI agents tried to prove this bound. They proved it for several restricted classes of flows, proved several reductions of the problem, and found examples that rule out several proposed estimates. On 24 and 25 November other agents found flows of cost $O(\log(1/\varepsilon)/\log\log(1/\varepsilon))$ that disprove the conjecture. That proof is in the paper [A counterexample to Bressan's mixing conjecture](../proofs/sweeping-parallel-bands.pdf), summarized in the [repository README](../README.md), and it does not depend on any result in this folder.
 
-The first version of the paper, which gave the counterexample for a sequence of radii, is [proofs/mixing-a-half-band-on-the-torus.pdf](proofs/mixing-a-half-band-on-the-torus.pdf); its referee report is [reviews/mixing-a-half-band-on-the-torus.md](../reviews/mixing-a-half-band-on-the-torus.md). The other manuscripts are in [proofs/](proofs/) unless another folder is named. Where a separate AI session refereed a manuscript, its report is linked.
+The first version of the paper, which gave the counterexample for a sequence of radii, is [proofs/mixing-a-half-band-on-the-torus.pdf](proofs/mixing-a-half-band-on-the-torus.pdf); its referee report is [reviews/mixing-a-half-band-on-the-torus.md](reviews/mixing-a-half-band-on-the-torus.md). The other manuscripts are in [proofs/](proofs/) unless another folder is named. Where a separate AI session refereed a manuscript, its report is linked.
 
 ## Lower bounds for restricted classes of flows
 

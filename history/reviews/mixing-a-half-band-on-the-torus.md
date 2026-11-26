@@ -1,6 +1,6 @@
 # Review of the first version of “A counterexample to Bressan's mixing conjecture”
 
-This page records how the first version of the paper *A counterexample to Bressan's mixing conjecture* of Ahmed Bou-Rabee and William Cooperman was checked. That version gave the first proof of the counterexample, for a sequence of radii tending to zero. The present version gives a shorter proof, which applies to every sufficiently small radius. [PDF](../history/proofs/mixing-a-half-band-on-the-torus.pdf) · [LaTeX source](../history/proofs/mixing-a-half-band-on-the-torus.tex)
+This page records how the first version of the paper *A counterexample to Bressan's mixing conjecture* of Ahmed Bou-Rabee and William Cooperman was checked. That version gave the first proof of the counterexample, for a sequence of radii tending to zero. The present version gives a shorter proof, which applies to every sufficiently small radius. [PDF](../proofs/mixing-a-half-band-on-the-torus.pdf) · [LaTeX source](../proofs/mixing-a-half-band-on-the-torus.tex)
 
 ## The result
 
@@ -16,7 +16,7 @@ On 25 November 2026 GPT-6.2 Sol at xhigh reasoning effort, run in a new read-onl
 
 The referee read the source at [commit 3c813a8](https://github.com/nitromannitol/Bressan-Mixing/blob/3c813a852c77a67bee5736f500b8f611c5390eee/proofs/mixing-a-half-band-on-the-torus.tex). Its SHA-256 is `040066a4c1ac290083e81932a0458a5adfe3f053bd632683f7c53c06c73cef9f`, computed from that commit; the review record gives no digest. After the review, on the same day, the text was rewritten at [commit 1e0b7f3](https://github.com/nitromannitol/Bressan-Mixing/commit/1e0b7f399262abac493e812bcc99bdbb05f1593e). The rewrite added a section on related work and regrouped the proof from five sections with one lemma into three sections with three lemmas. The construction and its parameters are unchanged: $B\geq64$ is a power of two, the shears have displacement $2B$ in coordinates where the torus has side $4B^{J+1}$, and $B$ is the least power of two at least $J\sqrt{\log(J+2)}$. The repository contains no review of the rewritten text.
 
-The Lean package derives the counterexample from the finite-scale estimate of this version, stated as `Bressan.Parameters.FiniteConstruction`, but no declaration proves that estimate, so the package gives no formal proof of this version. The complete formal proof of the counterexample follows the present version of the paper. [Coverage of the formal proof](../lean/README.md)
+The Lean package derives the counterexample from the finite-scale estimate of this version, stated as `Bressan.Parameters.FiniteConstruction`, but no declaration proves that estimate, so the package gives no formal proof of this version. The complete formal proof of the counterexample follows the present version of the paper. [Coverage of the formal proof](../../lean/README.md)
 
 ## Referee report
 
