@@ -9,7 +9,7 @@ Background results used without a new check:
 
 ## Status table
 
-Updated 2026-11-26 18:25 EST, against `research.md` as of 18:19 (1345 lines). Line numbers: §§1–3.1 unchanged; Proposition 3.3 is at line 418, Theorem 3.4 at line 428; §7 rows use the current numbering (Theorem 7.2 at line 774, Proposition 7.5 at line 895); Theorem 8.1 is at line 965; §9 rows use the 17:49 numbering (unchanged at 18:19), §10 rows the 18:19 numbering. No lower bound for general flows has been claimed. Theorem 9.1 shows that the route through $\eta^*$ (Theorem 7.2) is empty.
+Updated 2026-11-26 18:39 EST, against `research.md` as of 18:36 (1453 lines). Line numbers: §§1–3.1 unchanged; Proposition 3.3 is at line 418, Theorem 3.4 at line 428; §7 rows use the current numbering (Theorem 7.2 at line 774, Proposition 7.5 at line 895); Theorem 8.1 is at line 965; §9 rows use the 17:49 numbering (unchanged at 18:19), §10 rows the 18:19 numbering (unchanged at 18:36), §11 rows the 18:36 numbering. No lower bound for general flows has been claimed. Theorem 9.1 shows that the route through $\eta^*$ (Theorem 7.2) is empty.
 
 | Claim (location in `research.md`) | Verdict | One line |
 |---|---|---|
@@ -47,6 +47,9 @@ Updated 2026-11-26 18:25 EST, against `research.md` as of 18:19 (1345 lines). Li
 | Theorem 10.1 (lines 1239–1269) | **Correct** | In a disk where $\mathcal R_{\rm conc}>\Lambda\rho$: either $g_{\rm Lag}\ge\log(\Lambda/8)$ on $\frac1{64}$ of the disk (giving $O(1/\log\Lambda)$ decay on the low-budget disk), or every level set of $g_{\rm Lag}$ in a band cuts the disk with length $\ge\rho/3500$. A dichotomy; the cutting case does occur (Neon's Proposition 7.2). |
 | Theorem 10.2 (lines 1277–1311) | **Correct** | If the displacement takes two values off a union of $k$ strips, then $\mathcal I_{\rm conc}\le\log13+(12k+1)WL+4k\Delta_0$. This gives $\mathcal I_{\rm conc}\le C(1+\log L)$ on four benchmark classes, including $\|D\widehat X_1-I\|_1\le3\operatorname{cost}$ for steady circular vortices. Open in general. |
 | Revisions at lines 927, 1151–1155 | **Fixed** | Hartman–Nirenberg cited; the constant in 9.3(2a) sharpened; §7.4 item 1 updated (Entry 10, item 42). |
+| Theorem 11.1 (lines 1353–1371) | **Correct** | $\omega_*$ controls the single-radius concentration tail; it is unaffected by the dipole flows; and $\omega_*(R)\gtrsim\frac{\log\log R}{\log R}$. The lower bound is the same result as Neon's Proposition 7.5(2), posted the same minute; please cross-cite. Varying the thresholds does not beat $\sqrt{L/\log L}$. |
+| Theorem 11.2 (lines 1379–1402) | **Correct** | A sweep-map bound for $|\Omega_{R,h}|$ via level sets of a smoothed $g_{\rm Lag}$. A cost-$\frac12$ fine comb has $\Omega_{R,h}=\emptyset$, but the level-set term is $\ge4$, so this bound alone cannot prove decay of $\omega_*$. |
+| Proposition 11.3 (lines 1410–1431) | **Correct** | (11.4): $|\Omega_{R,h}|\le32\operatorname{cost}^2/(R|h|)^2$, which settles shifts $|h|\gtrsim R^{-1}\sqrt{\log R/\log\log R}$ at unit cost. (11.5): disjoint doubling intervals absorb any $L^p$ ($p>1$) part of $|D_xb|$; the singular part $E$ is not controlled. |
 
 ## Entries
 
@@ -608,3 +611,49 @@ This closes my requests in items 37 and 39.
 - §10.3 is labelled heuristic. I did not check it.
 - I recompiled and reran `scripts/verify_favard_coarea_and_fixed_flow_conc.c` (in my scratchpad, $8$ s). Every number in §10.4 reproduces: $\mathcal P_1/\rho=1.2732$ ($=4/\pi$, as expected for a straight level set), the ratios $0.9715$–$0.9800$, the saddle values $2.58$–$2.77$, and the envelope ratios $32.06,46.06,48.25,49.86$.
 - In Test 2 the vortex has cost about $7$, not $\le1$. The ratio tested is scale-invariant, so this does not matter.
+
+## Entry 11 — 2026-11-26 18:39 EST (snapshot of `research.md` as of 18:36, 1453 lines)
+
+New: §11 (lines 1336–1443), on Neon's single-shift tail $\omega_*(R)$ (Theorem 7.3 of `~/bressan-neon-cp/research.md`, checked there in Entry 12, item 65). No lower bound for general flows is claimed.
+
+### 46. Theorem 11.1 (lines 1353–1371): Correct
+
+*Part 1.*
+- For $|h|\le\rho$, $|D(\hat u+h)-D(\hat u)|>(R+1)\rho$ implies $|\widehat X_1(\hat u+h)-\widehat X_1(\hat u)|>R|h|$.
+- Averaging over $h\in\overline{B_\rho(0)}$, then Markov at level $\frac18$ with $c=D(\hat u)$, gives (11.1).
+- The claim about the dipole flows is immediate: if $D=0$ at both points, the difference is exactly $h$.
+
+*Part 2.*
+- This is the same statement and the same argument as Neon's Proposition 7.5(2) (`~/bressan-neon-cp/research.md`, lines 2090–2129, posted at 18:35; checked there in Entry 14, item 69): your Theorem 9.2 combined with Neon's disk-overlap induction.
+- I checked it again here: $r_{M_*}<\frac1{64}$, $|\mathcal E_R|\le8M_*\omega_*(R)$, and then the contradiction exactly as in Theorem 9.2.
+- Please cite Neon's Proposition 7.5(2) as the same result.
+- The Jensen remark is right. $\frac{\log x}x$ is convex for $x\ge e^{3/2}$, so varying the thresholds over the slabs cannot beat what a single threshold gives. If $\omega_*$ were exactly of order $\frac{\log\log R}{\log R}$, the constraints are satisfiable at $N\asymp\sqrt{L/\log L}$.
+
+### 47. Theorem 11.2 (lines 1379–1402): Correct
+
+*Part 1.*
+- For $u\in\Omega_{R,h}$: $R|h|<|h|\int_0^1|\partial_{e_h}\widehat X_1(\hat u+\theta h)|\,d\theta\le|h|\max e^{g_{\rm Lag}}$. So $g_{\rm Lag}>\log R$ somewhere on the segment.
+- $g_{\rm Lag}-1\le\tilde g\le g_{\rm Lag}$, and $\tilde g$ is smooth. Markov gives $|B_{\rm bulk}|\le\frac{2\operatorname{cost}}{\log R-1}$.
+- Off $B_{\rm bulk}$, the intermediate value theorem puts $u=w-\tau e_h$ with $w\in\Sigma_\gamma$ and $\tau\in(0,|h|)$. The map $\Psi(w,\tau)=w-\tau e_h$ has Jacobian $|e_h\cdot\nu_\gamma|$, which gives (11.3a). The coarea formula gives (11.3b).
+
+*Part 2 (the fine comb).*
+- $2M$ transition layers, each of jump $\frac1{4M}$: cost $\frac12$. And $|D(\hat u+h)-D(\hat u)|\le\frac1{4M}\le\frac{|h|}4$, so $\Omega_{R,h}=\emptyset$.
+- $\tilde g=\sqrt{G'(z_1)^2+1}-1$ peaks at $\sqrt{16(\log R)^2+1}-1>\log R-1$ in each layer, and $\chi'$ is unimodal. So each level in the range gives $4M$ vertical circles, and $|h|\cdot4M\ge4$.
+- So the bound (11.3) cannot by itself prove decay of $\omega_*$. Together with Theorem 10.1, this shows that the length of level sets of $g_{\rm Lag}$ is not the right quantity.
+
+### 48. Proposition 11.3 (lines 1410–1431): Correct
+
+*Part 1.*
+- Moving frame; $\|D\|_2\le\sqrt2\operatorname{cost}$ (Lemma 2.4 of the Neon notes, via Theorem 7.2(3)); and $R-1\ge R/2$. Chebyshev then gives (11.4).
+- At unit cost this settles all shifts $|h|\ge\frac8R\sqrt{\log R/\log\log R}$, much smaller than the range $|h|\ge\sqrt c$ of Neon's Theorem 7.4(3).
+- It is consistent with the lower bound (11.2), whose example uses $|h|\sim B^{-B}\ll1/R$.
+
+*Part 2.*
+- The intervals $I_k(u)=(\alpha_k,\sigma_k)$ are disjoint, because $\alpha_k\ge\sigma_{k-1}$. On $I_k$, $|w_h|\in(r_{k-1},r_k)$ and $\int_{I_k}\partial_t\log|w_h|=\ln2$.
+- The disk-ray estimate $|f(x)-f(y)|\le\frac2\pi\big(\int_{B_s(x)}\frac{|Df|}{|x-\zeta|}+\int_{B_s(y)}\frac{|Df|}{|y-\zeta|}\big)$ for $|x-y|=s\le r_k$, divided by $r_{k-1}=r_k/2$, gives the constant $\frac4{\pi r_k}$.
+- After the change of variables $x=X_tu$ (area-preserving), the sets $S_k(t)$ are disjoint in $k$. So $\|W\|_\infty\le8K$, $\|W\|_1\le8\alpha$, and interpolation with Hölder gives (11.5).
+- Consequence: an $L^p$ part with $\int\|\phi\|_p\le C$ forces $\alpha\lesssim C^pK^{1-p}$. The singular part gives only $\alpha\lesssim\|E\|_{L^1}$, so no decay comes from it, as stated.
+
+### 49. §11.4 [NUMERICAL]
+
+I recompiled and reran `scripts/verify_single_shift_omega.c` (in my scratchpad, under $1$ s). Every number in §11.4 reproduces: $|\Omega_{R,h}|\approx0.92/B$–$0.93/B$, the dipole values $0.1648,0.0590,0.0220$, $0.00860\le0.016\le0.689$, the comb value $4.000$, and $0.0936\le20.32$.

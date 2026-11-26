@@ -1333,6 +1333,114 @@ Verified in `scripts/verify_favard_coarea_and_fixed_flow_conc.c` (`clang -O2 -lm
 
 ---
 
+## 11. Testing Theorem 10.1 on Neon's Single-Shift Tail $\omega_*(R)$: Sharp $\frac{\log\log R}{\log R}$ Lower Bound, Exact 1D Sweep-Map Coarea Identity, Fine-Comb Obstruction, and Disjoint-Doubling $L^p$ Absorption (2026-11-26 18:36 EST)
+
+In `refs/neon-notes.md` §7.5 (**Theorem 7.3**), Neon eliminates both $\sup_{0 < \rho \le 1/8}$ and Vitali coverings by reducing general-flow lower bounds to the **single-shift unit-cost tail**
+$$
+\Omega_{R, h}(b) \ :=\ \left\{u \in \mathbb T^2 : \frac{\big|\widehat X_1(\hat u + h) - \widehat X_1(\hat u)\big|}{|h|} > R\right\},
+\qquad
+\omega_*(R) \ :=\ \sup\Big\{\big|\Omega_{R, h}(b)\big| : b\text{ smooth, }\operatorname{div}_x b = 0,\ \operatorname{cost}(b) \le 1,\ 0 < |h| \le \tfrac18\Big\},
+$$
+proving that any quantitative decay $\omega_*(R) \to 0$ yields an unconditional lower bound on $M(\varepsilon)$ (up to $\sqrt{L/\log L}$ at $\omega_*(R) \lesssim \frac{\log\log R}{\log R}$). We test directly whether our Theorem 10.1 dichotomy controls $\omega_*(R)$ and establish three sharp results on $\omega_*(R)$:
+1. **Comparison, dipole immunity, sharp $\Omega(\frac{\log\log R}{\log R})$ lower bound, and $\sqrt{L/\log L}$ convexity ceiling (**Theorem 11.1**):** $\omega_*(R)$ bounds the single-radius concentration tail $\eta_{\mathrm{single}}^*(R + 1) \le 8\,\omega_*(R)$ and is completely immune to Theorem 9.1's dipole gather–swap–ungather flows ($|\Omega_{R, h}(b)| \le 2|\{D\ne 0\}| \to 0$). Conversely, combining our single-column `sweeping-parallel-bands` flow $W_*$ (Theorem 9.2) with Neon's bridge-point induction proves **$\omega_*(R) \ge c_0\frac{\log\log R}{\log R}$** for all $R \ge R_0$, establishing that $\frac{\log\log R}{\log R}$ is the optimal decay rate of $\omega_*(R)$ and (by strict convexity of $x \mapsto \frac{\log x}{x}$ on $[e^{3/2}, \infty)$) that $\sqrt{L/\log L}$ is the exact ceiling of Neon's single-shift reduction (even with slab-dependent thresholds $R_1, \dots, R_N$).
+2. **Exact 1D sweep-map / coarea transfer of Theorem 10.1 to $\Omega_{R, h}(b)$ and fine-comb obstruction (**Theorem 11.2**):** Without any Vitali covering, Theorem 10.1's line-segment mechanism yields the exact constant-$1$ sweep bound $|\Omega_{R, h}(b)| \le \frac{2\,\operatorname{cost}(b)}{\log R - 1} + |h|\int_{\{\tilde g = \gamma\}} |e_h\cdot\nu_\gamma|\,d\mathcal H^1$ for almost every $\gamma \in (\frac12(\log R - 1), \log R - 1)$. However, we prove an explicit unit-cost **fine-comb obstruction**: a benign $1/M$-periodic vertical shear ($M = \lceil 1/|h|\rceil$) with jump $\frac{1}{4 M} \le \frac14|h|$ has $\Omega_{R, h}(b) = \emptyset$ (zero shift stretching), yet forces $|h|\int_{\{\tilde g = \gamma\}}|e_h\cdot\nu_\gamma|\,d\mathcal H^1 \ge 4$. Thus Theorem 10.1's $g_{\mathrm{Lag}}$-level-set length alone **cannot** prove $\omega_*(R) \to 0$.
+3. **Medium-shift $L^2$ elimination down to $|h| \asymp \frac{1}{R}\sqrt{\frac{\log R}{\log\log R}}$ and disjoint-doubling Riesz $L^p$ absorption on ultra-fine shifts (**Proposition 11.3**):** Using $\|D\|_{L^2(\mathbb T^2)} \le \sqrt{2}\,\operatorname{cost}(b)$, we prove $|\Omega_{R, h}(b)| \le \frac{32\,\operatorname{cost}(b)^2}{R^2|h|^2}$ for **all** $h \ne 0$ and $R \ge 2$ (strengthening Neon Theorem 7.4(3)'s $|h| \ge 1$ threshold at unit cost all the way down to $|h| \ge \frac{8}{R}\sqrt{\frac{\log R}{\log\log R}}$), and on the remaining ultra-fine regime $0 < |h| \le \frac{1}{8 R}$ we prove that disjoint dyadic doubling sets $S_1(t), \dots, S_K(t) \subset X_t(\Omega_{R, h}(b))$ absorb **any** $L^1_t L^p_x$ ($p > 1$) component $\phi$ of $|D_x b|_F$ with $K^{-(1 - 1/p)}$ decay, isolating the singular near-rank-1 residual $E$ as the sole remaining term.
+
+---
+
+### 11.1 Comparison, Dipole Immunity, and Sharp $\Omega(\frac{\log\log R}{\log R})$ Lower Bound for $\omega_*(R)$ [PROVED]
+
+**Theorem 11.1 (Properties and sharp lower bound of $\omega_*(R)$).**
+1. *(Single-radius concentration domination and dipole immunity)* *For every $R \ge 1$ and every $\rho \in (0, 1/8]$,*
+   $$
+   \sup_{\operatorname{cost}(b)\le 1} \left|\left\{u \in \mathbb T^2 : \frac{\mathcal R_{\mathrm{conc}}(D; \overline{B_\rho(\hat u)})}{\rho} > R + 1\right\}\right| \ \le\ 8\,\omega_*(R),
+   \tag{11.1}
+   $$
+   *and for any smooth divergence-free flow $b$ and any $h \ne 0$, $|\Omega_{R, h}(b)| \le 2\,|\{u \in \mathbb T^2 : D(u) \ne 0\}|$ (in particular, $|\Omega_{R, h}(b)| < 4000 m^{-5/4} \to 0$ on the counterexample flows of Theorem 9.1).*
+2. *(Sharp lower bound $\omega_*(R) \ge c_0\frac{\log\log R}{\log R}$ and $\sqrt{L/\log L}$ Jensen ceiling)* *There exist absolute constants $c_0 > 0$ and $R_0 > e^2$ such that*
+   $$
+   \omega_*(R) \ \ge\ c_0\,\frac{\log\log R}{\log R} \qquad \forall\, R \ge R_0.
+   \tag{11.2}
+   $$
+   *Consequently, for any variable-threshold extension of `refs/neon-notes.md` Theorem 7.3 choosing $R_1, \dots, R_N \ge R_1^* := \max(R_0, \exp(e^{3/2}))$ across $N$ unit-cost slabs subject to $\sum_{m=1}^N \omega_*(R_m) \le c_1$ and $\sum_{m=1}^N \log(4 R_m) > \log\frac{1}{32\varepsilon}$, strict convexity of $x \mapsto \frac{\log x}{x}$ on $[e^{3/2}, \infty)$ forces $N$ to yield at best $M(\varepsilon) \gtrsim \sqrt{L/\log L}$ from $\omega_*$ alone.*
+
+*Proof.*
+1. Fix $b$ with $\operatorname{cost}(b) \le 1$ and $\rho \in (0, 1/8]$. Whenever $h \in \overline{B_\rho(0)}\setminus\{0\}$ satisfies $|D(\hat u + h) - D(\hat u)| > (R + 1)\rho$, $|h| \le \rho$ gives $|\widehat X_1(\hat u + h) - \widehat X_1(\hat u)| \ge |D(\hat u + h) - D(\hat u)| - |h| > R\rho \ge R|h|$. Averaging over $h \in \overline{B_\rho(0)}$ via Fubini gives $\int_{\mathbb T^2}\frac{|\{\zeta\in\overline{B_\rho(\hat u)} : |D(\zeta) - D(\hat u)| > (R + 1)\rho\}|}{|\overline{B_\rho}|}\,du \le \omega_*(R)$; testing $c = D(\hat u)$ and applying Markov's inequality at level $\frac18$ proves (11.1). For $R \ge 1$, if $u \notin \{D\ne 0\}$ and $u + h \bmod\mathbb Z^2 \notin \{D\ne 0\}$, then $\widehat X_1(\hat u + h) - \widehat X_1(\hat u) = h$, so $u \notin \Omega_{R, h}(b)$, giving $|\Omega_{R, h}(b)| \le 2|\{D\ne 0\}|$.
+2. Let $B \ge 16$ be a multiple of $4$, set $J := B$, $h_B := B^{-B}$, $\rho := 4 h_B$, and let $g$ ($Y = F_{M_*}\circ\dots\circ F_1$ with $M_* = \lceil C_*\rceil$ unit-cost slices, $I_*^\circ, G_{\mathrm{blue}}, G_{\mathrm{white}}$) be the single-column flow constructed in the proof of Theorem 9.2. Fix any $R \ge 1$ with $(4 R)^{M_*}\cdot 8 B^{-B} < \frac{1}{64}$, and define $r_m := (4 R)^m \cdot 2\rho = (4 R)^m \cdot 8 B^{-B}$ ($0 \le m \le M_*$), so $2 r_{m-1} = \frac{r_m}{2 R} \le \frac{r_{M_*}}{2} < \frac{1}{128} < \frac18$. Put $E_m := \{x \in \mathbb T^2 : |\{z\in B_{2 r_{m-1}}(\hat x) : |\widehat F_m(z) - \widehat F_m(\hat x)| > 2 R r_{m-1}\}| > \frac18|B_{2 r_{m-1}}|\}$; averaging over $h = z - \hat x \in B_{2 r_{m-1}}(0)$ and applying Markov gives $|E_m| \le 8\,\omega_*(R)$, so $\mathcal E_R := \bigcup_{m=1}^{M_*} (F_{m-1}\circ\dots\circ F_1)^{-1}(E_m)$ satisfies $|\mathcal E_R| \le 8 M_*\omega_*(R)$.
+   If $8 M_*\omega_*(R) \le \frac{1}{64 B}$, then exactly as in Theorem 9.2 there exist $u \in I_*^\circ$, $\zeta_+ \in B_\rho(u)\cap(G_{\mathrm{blue}}\setminus\mathcal E_R)$, and $\zeta_- \in B_\rho(u)\cap(G_{\mathrm{white}}\setminus\mathcal E_R)$ with $d(\zeta_+, \zeta_-) \le 2\rho = r_0$. By the bridge-point induction of `refs/neon-notes.md` Theorem 7.3 (`|B_{2 r_{m-1}}(\hat x)\cap B_{2 r_{m-1}}(\hat y)| \ge \frac{9}{16}|B_{2 r_{m-1}}| > \frac14|B_{2 r_{m-1}}|` whenever $d(x, y) \le r_{m-1}$), $d(Y\zeta_+, Y\zeta_-) \le r_{M_*} < \frac{1}{64}$, contradicting $\operatorname{dist}_{\mathbb R/\mathbb Z}(Y_2\zeta_+, Y_2\zeta_-) \ge \frac{1}{64}$. Thus $\omega_*(R) > \frac{1}{512 M_* B}$ whenever $(4 R)^{M_*} < \frac{1}{512} B^B$, and choosing the minimal multiple of $4$, $B \ge 16$, with $\frac{1}{512} B^B > (4 R)^{M_*}$ yields (11.2) as in Theorem 9.2.
+   Finally, $f(x) := \frac{\log x}{x}$ satisfies $f''(x) = \frac{2\log x - 3}{x^3} > 0$ on $[e^{3/2}, \infty)$. Putting $x_m := \log R_m \ge e^{3/2}$ and $\bar x := \frac{1}{N}\sum_{m=1}^N x_m$, Jensen's inequality gives $c_1 \ge \sum_{m=1}^N \omega_*(R_m) \ge c_0 N\,\frac{\log\bar x}{\bar x}$, so if $\bar x \asymp L/N \ge e^{3/2}$ then $N^2\log(L/N) \lesssim \frac{c_1}{c_0} L$, which is satisfied already at $N \asymp \sqrt{L/\log L}$. $\square$
+
+---
+
+### 11.2 Exact 1D Sweep-Map Transfer of Theorem 10.1 to $\Omega_{R, h}(b)$ and the Fine-Comb Obstruction [PROVED]
+
+We now answer directly whether Theorem 10.1's $g_{\mathrm{Lag}}$-severing dichotomy controls $\Omega_{R, h}(b)$:
+
+**Theorem 11.2 (1D sweep-map coarea bound on $\Omega_{R, h}(b)$ and fine-comb obstruction).**
+1. *(Exact constant-$1$ sweep-map bound without Vitali covering)* *Let $b \in C^\infty([0, 1]\times\mathbb T^2; \mathbb R^2)$ satisfy $\operatorname{div}_x b \equiv 0$, let $h \in \mathbb R^2\setminus\{0\}$ ($e_h := h/|h|$), and let $R > e^2$. Define the smooth regularized Lagrangian gradient*
+   $$
+   \tilde g(u) \ :=\ \int_0^1 \sqrt{|D_x b(t, X_t u)|_F^2 + 1}\,dt - 1 \ \in\ C^\infty(\mathbb T^2).
+   $$
+   *Then every $u \in \Omega_{R, h}(b)$ satisfies $\int_0^1 \mathbf 1_{\{g_{\mathrm{Lag}}(\hat u + \theta h) > \log(R/2)\}} |\partial_{e_h}\widehat X_1(\hat u + \theta h)|\,d\theta > \frac{R}{2}$, and for almost every $\gamma \in (\frac12(\log R - 1),\, \log R - 1)$ (every regular value of $\tilde g$), the smooth compact $1$-manifold $\Sigma_\gamma := \{w \in \mathbb T^2 : \tilde g(w) = \gamma\}$ (with unit normal $\nu_\gamma = \nabla\tilde g / |\nabla\tilde g|$) satisfies*
+   $$
+   \big|\Omega_{R, h}(b)\big|
+   \ \le\ \frac{2\,\operatorname{cost}(b)}{\log R - 1} \ +\ |h|\int_{\Sigma_\gamma} \big|e_h\cdot\nu_\gamma(w)\big|\,d\mathcal H^1(w),
+   \tag{11.3a}
+   $$
+   *and averaging over $\gamma \in (\frac12(\log R - 1),\, \log R - 1)$ gives*
+   $$
+   \big|\Omega_{R, h}(b)\big|
+   \ \le\ \frac{2\,\operatorname{cost}(b)}{\log R - 1} \ +\ \frac{2\,|h|}{\log R - 1}\int_{\{\frac12(\log R - 1) < \tilde g(u) < \log R - 1\}} \big|e_h\cdot\nabla_u\tilde g(u)\big|\,du.
+   \tag{11.3b}
+   $$
+2. *(Fine-comb obstruction to controlling $\omega_*(R)$ via (11.3a)–(11.3b) alone)* *For every $R > e^2$ and every $h = (|h|, 0)$ with $0 < |h| \le 1/8$, there exists a steady smooth zero-mean vertical shear $b(z) = (0, G(z_1))$ on $\mathbb T^2$ with $\operatorname{cost}(b) = \frac12 \le 1$ such that $\Omega_{R, h}(b) = \emptyset$, while **every** $\gamma \in (\frac12(\log R - 1),\, \log R - 1)$ is a regular value of $\tilde g$ satisfying $|h|\int_{\Sigma_\gamma} |e_h\cdot\nu_\gamma|\,d\mathcal H^1 \ge 4$.*
+
+*Proof.*
+1. For every $u \in \Omega_{R, h}(b)$, $R|h| < |\widehat X_1(\hat u + h) - \widehat X_1(\hat u)| \le |h|\int_0^1 |\partial_{e_h}\widehat X_1(\hat u + \theta h)|\,d\theta$. Since $|\partial_{e_h}\widehat X_1(z)| \le \|D_u\widehat X_1(z)\|_{\mathrm{op}} \le e^{g_{\mathrm{Lag}}(z)} \le \frac{R}{2}$ wherever $g_{\mathrm{Lag}}(z) \le \log(R/2)$, subtracting $\frac{R}{2}$ gives $\int_0^1 \mathbf 1_{\{g_{\mathrm{Lag}}(\hat u + \theta h) > \log(R/2)\}} |\partial_{e_h}\widehat X_1(\hat u + \theta h)|\,d\theta > \frac{R}{2}$, and $\max_{\theta\in[0,1]} e^{g_{\mathrm{Lag}}(\hat u + \theta h)} > R$, i.e. $\max_{\theta\in[0,1]} g_{\mathrm{Lag}}(\hat u + \theta h) > \log R$.
+   For every $a \ge 0$, $a - 1 \le \sqrt{a^2 + 1} - 1 \le a$, so $g_{\mathrm{Lag}}(u) - 1 \le \tilde g(u) \le g_{\mathrm{Lag}}(u)$ everywhere on $\mathbb T^2$, and $\int_{\mathbb T^2}\tilde g(u)\,du \le \int_{\mathbb T^2} g_{\mathrm{Lag}}(u)\,du = \operatorname{cost}(b)$ (with $\tilde g \ge 0$). Put $B_{\mathrm{bulk}} := \{u\in\mathbb T^2 : \tilde g(u) \ge \frac12(\log R - 1)\}$; Markov's inequality gives $|B_{\mathrm{bulk}}| \le \frac{2\,\operatorname{cost}(b)}{\log R - 1}$.
+   By Sard's theorem, almost every $\gamma \in (\frac12(\log R - 1),\, \log R - 1)$ is a regular value of $\tilde g \in C^\infty(\mathbb T^2)$, so $\Sigma_\gamma$ is a finite union of smooth closed curves in $\mathbb T^2$. For every $u \in \Omega_{R, h}(b)\setminus B_{\mathrm{bulk}}$, we have $\tilde g(\hat u) < \frac12(\log R - 1) < \gamma < \log R - 1 < \max_{\theta\in[0,1]} \tilde g(\hat u + \theta h)$, so by the Intermediate Value Theorem there exists $\tau = \theta_* |h| \in (0, |h|)$ such that $w := u + \tau e_h \bmod\mathbb Z^2 \in \Sigma_\gamma$, i.e. $u = \Psi(w, \tau)$ where $\Psi : \Sigma_\gamma\times(0, |h|) \to \mathbb T^2$ is $\Psi(w, \tau) := w - \tau e_h \bmod\mathbb Z^2$. Along $\Sigma_\gamma$ (unit tangent $t_\gamma$, normal $\nu_\gamma = -J t_\gamma$), $|\det D\Psi(w, \tau)| = |\det(t_\gamma(w), -e_h)| = |e_h\cdot\nu_\gamma(w)|$, so the area formula gives $|\Omega_{R, h}(b)\setminus B_{\mathrm{bulk}}| \le |\Psi(\Sigma_\gamma\times(0, |h|))| \le |h|\int_{\Sigma_\gamma}|e_h\cdot\nu_\gamma|\,d\mathcal H^1$, proving (11.3a). Integrating (11.3a) over $\gamma \in (\frac12(\log R - 1),\, \log R - 1)$ via the coarea formula proves (11.3b).
+2. Let $M := \lceil 1/|h|\rceil \ge 8$, $\mu := \frac{1}{16 M\log R} < \frac{1}{64 M}$, and fix an odd smooth nondecreasing profile $\chi \in C^\infty(\mathbb R; [-1/2, 1/2])$ with $\chi(s) = -\frac12$ for $s \le -1$, $\chi(s) = +\frac12$ for $s \ge 1$, $\chi(0) = 0$, and $\chi'$ strictly unimodal on $(-1, 1)$ ($\chi'(0) = 1$, $\chi''(s) > 0$ on $(-1, 0)$, $\chi''(s) < 0$ on $(0, 1)$). Define the $1/M$-periodic odd-shifted profile $G \in C^\infty(\mathbb T)$ by $G(x_1) := \frac{1}{4 M}\chi(\frac{x_1 - j/M}{\mu})$ on $[\frac{j}{M} - \frac{1}{4M}, \frac{j}{M} + \frac{1}{4M}]$ and $G(x_1) := -\frac{1}{4 M}\chi(\frac{x_1 - (j + 1/2)/M}{\mu})$ on $[\frac{j}{M} + \frac{1}{4M}, \frac{j + 1}{M} - \frac{1}{4M}]$ ($0 \le j < M$). Then $b(z) := (0, G(z_1))$ has $\int_{\mathbb T^2} b = 0$, $\operatorname{cost}(b) = 2 M\cdot\frac{1}{4 M} = \frac12$, and $|D(\hat u + h) - D(\hat u)| \le 2\|G\|_{L^\infty} = \frac{1}{4 M} \le \frac14|h|$, so $|\widehat X_1(\hat u + h) - \widehat X_1(\hat u)| \le \frac54|h| < R|h|$ everywhere ($\Omega_{R, h}(b) = \emptyset$). Meanwhile, $\tilde g(z_1, z_2) = \sqrt{G'(z_1)^2 + 1} - 1$ attains $\sqrt{(4\log R)^2 + 1} - 1 > \log R - 1$ at the center of each of the $2 M$ transition layers and $0$ outside them, with $\partial_1\tilde g \ne 0$ at every level $\gamma \in (0, \log R - 1]$; thus $\Sigma_\gamma$ consists of $4 M$ vertical circles $\{z_1 = \text{const}\}\times\mathbb T$ with $\nu_\gamma = \pm e_1$, giving $|h|\int_{\Sigma_\gamma}|e_h\cdot\nu_\gamma|\,d\mathcal H^1 = 4 M |h| \ge 4$. $\square$
+
+---
+
+### 11.3 Medium-Shift $L^2$ Elimination and Disjoint-Doubling Riesz $L^p$ Absorption on Ultra-Fine Shifts [PROVED]
+
+While `refs/neon-notes.md` Theorem 7.4(3) eliminates shifts $|h| \ge \sqrt{c}$ ($= 1$ at unit cost $c = 1$), $L^2$-displacement control eliminates **all** shifts down to $|h| \asymp \frac{1}{R}\sqrt{\frac{\log R}{\log\log R}}$, and on the remaining ultra-fine regime $0 < |h| \le \frac{1}{8 R}$ disjoint doubling times absorb any $L^p$ ($p > 1$) velocity-gradient component:
+
+**Proposition 11.3 (Medium-shift $L^2$ elimination and ultra-fine disjoint-doubling $L^p$ bound).** *Let $b \in C^\infty([0, 1]\times\mathbb T^2; \mathbb R^2)$ satisfy $\operatorname{div}_x b \equiv 0$, with $\Omega_{R, h}(b) = \{u\in\mathbb T^2 : |\widehat X_1(\hat u + h) - \widehat X_1(\hat u)| > R|h|\}$.*
+1. *(Universal $L^2$ shift-tail bound)* *For every $h \in \mathbb R^2\setminus\{0\}$ and every $R \ge 2$,*
+   $$
+   \big|\Omega_{R, h}(b)\big| \ \le\ \frac{32\,\operatorname{cost}(b)^2}{R^2\,|h|^2}.
+   \tag{11.4}
+   $$
+   *In particular, for $\operatorname{cost}(b) \le 1$, $|\Omega_{R, h}(b)| \le \frac{\log\log R}{2\log R}$ for all $|h| \ge \frac{8}{R}\sqrt{\frac{\log R}{\log\log R}}$.*
+2. *(Disjoint-doubling Riesz $L^p$ absorption on ultra-fine shifts)* *Let $R \ge 4$, put $K := \lfloor\log_2 R\rfloor \ge 2$, and let $0 < |h| \le \frac{1}{8 R}$. Set $\alpha := |\Omega_{R, h}(b)|$. Then for every $p \in (1, \infty]$ and every measurable decomposition $|D_x b(t, \zeta)|_F \le \phi(t, \zeta) + E(t, \zeta)$ ($\phi, E \ge 0$) on $[0, 1]\times\mathbb T^2$,*
+   $$
+   \alpha\,K\,\ln 2 \ \le\ 16\,\alpha^{1 - 1/p}\,K^{1/p}\int_0^1 \|\phi(t)\|_{L^p(\mathbb T^2)}\,dt \ +\ 16 K\int_0^1 \|E(t)\|_{L^1(\mathbb T^2)}\,dt
+   \tag{11.5}
+   $$
+   *(with $1/p = 0$ for $p = \infty$).*
+
+*Proof.*
+1. Passing to the zero-mean frame $\tilde b(t, z) = b(t, z + \int_0^t\bar v(s)\,ds) - \bar v(t)$ leaves both $\operatorname{cost}(b)$ and $\widehat X_1(\hat u + h) - \widehat X_1(\hat u)$ unchanged, with $\|D\|_{L^2(\mathbb T^2)} \le \sqrt{2}\,\operatorname{cost}(b)$ (Theorem 7.2(3)), hence $\|D(\cdot + h) - D(\cdot)\|_{L^2(\mathbb T^2)} \le 2\sqrt{2}\,\operatorname{cost}(b)$. For $R \ge 2$, $u \in \Omega_{R, h}(b)$ implies $|D(\hat u + h) - D(\hat u)| > (R - 1)|h| \ge \frac12 R|h|$, so Chebyshev's inequality gives $|\Omega_{R, h}(b)| \le \frac{8\,\operatorname{cost}(b)^2}{(R|h|/2)^2} = \frac{32\,\operatorname{cost}(b)^2}{R^2|h|^2}$.
+2. Put $w_h(t, \hat u) := \widehat X_t(\hat u + h) - \widehat X_t(\hat u)$ and $r_k := 2^k|h|$ ($0 \le k \le K$; note $r_K \le R|h| \le \frac18$). For each $u \in \Omega_{R, h}(b)$, $|w_h(0, \hat u)| = r_0$ and $|w_h(1, \hat u)| > r_K$; defining $\sigma_k(u) := \inf\{t\in[0, 1] : |w_h(t, \hat u)| \ge r_k\}$ and $\alpha_k(u) := \sup\{t\in[0, \sigma_k(u)) : |w_h(t, \hat u)| \le r_{k-1}\}$ ($1 \le k \le K$) produces pairwise disjoint open intervals $I_k(u) := (\alpha_k(u), \sigma_k(u))$ ($0 \le \alpha_1 < \sigma_1 \le \dots \le \alpha_K < \sigma_K < 1$) on which $r_{k-1} < |w_h(t, \hat u)| < r_k$ and $\int_{I_k(u)} \partial_t\log|w_h(t, \hat u)|\,dt = \ln 2$.
+   For $t \in I_k(u)$, the disk-ray estimate of `refs/neon-notes.md` Proposition 4.1 (at $|z - z'| \le r_k$) gives
+   $$
+   \partial_t\log|w_h(t, \hat u)| \ \le\ \frac{|b(t, X_t(u + h)) - b(t, X_t u)|}{r_{k-1}} \ \le\ \frac{4}{\pi r_k}\left(\int_{B_{r_k}(X_t u)}\frac{|D_x b(t, \zeta)|_F}{|\zeta - X_t u|}\,d\zeta + \int_{B_{r_k}(X_t(u + h))}\frac{|D_x b(t, \zeta)|_F}{|\zeta - X_t(u + h)|}\,d\zeta\right).
+   $$
+   Summing over $k = 1, \dots, K$ and integrating over $u \in \Omega_{R, h}(b)$ gives $\alpha K\ln 2 \le \int_0^1\int_{\mathbb T^2} |D_x b(t, \zeta)|_F (W(t, \zeta) + W'(t, \zeta))\,d\zeta\,dt$, where $W(t, \zeta) := \frac{4}{\pi}\sum_{k=1}^K \frac{1}{r_k}\int_{S_k(t)\cap B_{r_k}(\zeta)} |\zeta - x|^{-1}\,dx$ for $S_k(t) := \{X_t u : u\in\Omega_{R, h}(b),\ t\in I_k(u)\}$ (and $W'(t, \zeta)$ with $S'_k(t) := \{X_t(u + h) : u\in\Omega_{R, h}(b),\ t\in I_k(u)\}$). Because $I_1(u), \dots, I_K(u)$ are disjoint and $u \mapsto X_t u$ preserves area, $S_1(t), \dots, S_K(t) \subset X_t(\Omega_{R, h}(b))$ are pairwise disjoint at every $t$, with $\sum_{k=1}^K |S_k(t)| \le \alpha$. Since $\int_{B_{r_k}(0)} |y|^{-1}\,dy = 2\pi r_k$ and $r_k \le \frac18 < \frac12$, we have $\|W(t)\|_{L^\infty(\mathbb T^2)} \le \frac{4}{\pi}\sum_{k=1}^K \frac{2\pi r_k}{r_k} = 8 K$ and $\|W(t)\|_{L^1(\mathbb T^2)} = 8\sum_{k=1}^K |S_k(t)| \le 8\alpha$ (and identically for $W'$). For $\frac1p + \frac1q = 1$ ($1 \le q < \infty$), $\|W(t)\|_{L^q} \le \|W(t)\|_{L^1}^{1/q}\|W(t)\|_{L^\infty}^{1 - 1/q} \le 8\,\alpha^{1 - 1/p} K^{1/p}$; applying Hölder's inequality to $\phi(t)$ and the $L^\infty$ bound $16 K$ to $E(t)$ yields (11.5). $\square$
+
+---
+
+### 11.4 Numerical Verification of Theorems 11.1–11.2 and Proposition 11.3 [NUMERICAL]
+
+Verified in `scripts/verify_single_shift_omega.c` (`clang -O2 -Wall -Wextra -lm`, zero warnings, all assertions passing):
+1. **Theorem 11.1 (`test_theorem_11_1_lower_bound_and_dipoles`):** On the single-column `sweeping-parallel-bands` map $W_*$ across $B \in \{4, 8, 12\}$ ($J = 4$, $h = (0, \frac12 B^{-4})$, $R = \frac14 B^4 \in \{64, 1024, 5184\}$), $|\Omega_{R, h}| = \{0.2305, 0.1158, 0.0777\} \approx 0.93/B \asymp \frac{\log\log R}{\log R}$; on the dipole displacements across $N \in \{16, 64, 256\}$, $|\Omega_{4, h}|$ decayed $0.1648 \to 0.0590 \to 0.0220 \le 2|\{D\ne 0\}|$.
+2. **Theorem 11.2 (`test_theorem_11_2_sweep_and_comb`):** On a unit-cost vertical shear ($R = 12, h = (0.004, 0.002)$), $|\Omega_{12, h}| = 0.00860 \le 4 h_1 = 0.01600 \le \mathrm{RHS}(11.3\mathrm{a}) = 0.6894$; on the fine-comb shear ($M = 250$ teeth of jump $0.001$), $|\Omega_{12, h}| = 0.00000$ while $|h|\int_{\Sigma_\gamma}|e_h\cdot\nu_\gamma|\,d\mathcal H^1 = 4.000$.
+3. **Proposition 11.3 (`test_proposition_11_3_l2_and_riesz_lp`):** At $R = 256$ across $|h| \in \{0.04, 0.08, 0.12\}$, (11.4) bounded $|\Omega_{256, h}| \le \{0.3052, 0.0763, 0.0339\}$; on a smooth cellular hyperbolic strain at ultra-fine shift $|h| = 10^{-5}$, $R = 8$ ($K = 3$), $\alpha = |\Omega_{8, h}| = 0.045$ satisfied $\mathrm{LHS}(11.5) = 0.0936 \le \mathrm{RHS}(11.5) = 20.3156$.
+
+---
+
 ## Changelog of Revisions Following `referee.md`
 
 - **2026-11-26 15:15 EST (`referee.md` Entry 1, item 12):** Revised the heading of §3 and the heading and introductory scope statement of §3.2 to state accurately that Proposition 3.3 and Theorem 3.4 address decompositions at a single spatial scale $\rho$ with fixed shear count $K$ (and do not exclude multiscale decompositions across regions of varying sizes or $K = K(\rho) \to \infty$); also moved the heuristic rate remark formerly at the end of §3.2 into its own subsection §3.4 `[HEURISTIC]`.

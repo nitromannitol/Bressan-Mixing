@@ -6,7 +6,7 @@ Background results used without a new check (checked in `earlier/referee.md`): T
 
 ## Status table
 
-Updated 2026-11-26 18:27 EST, against `research.md` as of 18:23 (2112 lines). Line numbers up to line 1416 are those of the 14:37 version, which are unchanged; rows added at 16:49 use the 16:42 numbering; rows added at 17:22 use the 17:10 numbering, rows added at 18:03 use the 17:59 numbering (lines up to 1967 are unchanged at 18:23), and rows added at 18:27 use the 18:23 numbering. "Fixed" means that the fix has been made in `research.md` and I have checked the revised text. (Entries 1 and 2 were first stamped 13:40 and 13:55 by mistake. They were written at about 13:20 and 13:24.)
+Updated 2026-11-26 18:37 EST, against `research.md` as of 18:35 (2171 lines). Line numbers up to line 1416 are those of the 14:37 version, which are unchanged; rows added at 16:49 use the 16:42 numbering; rows added at 17:22 use the 17:10 numbering, rows added at 18:03 use the 17:59 numbering (lines up to 1967 are unchanged at 18:23), and rows added at 18:27 use the 18:23 numbering. "Fixed" means that the fix has been made in `research.md` and I have checked the revised text. (Entries 1 and 2 were first stamped 13:40 and 13:55 by mistake. They were written at about 13:20 and 13:24.)
 
 | Claim (location in `research.md`) | Verdict | One line |
 |---|---|---|
@@ -47,7 +47,8 @@ Updated 2026-11-26 18:27 EST, against `research.md` as of 18:23 (2112 lines). Li
 | Proposition 7.1 (lines 1865–1919) | **Correct** | Escape from a cylinder of approximate flow is bounded by the lateral flux. Affine version with constant $32$; rigid version along the averaged flow integrates to $32\operatorname{cost}$. Its single-radius consequence is weaker than Carbon's Theorem 8.1(2). |
 | Proposition 7.2 (lines 1925–1953) | **Correct** | A horizontal shear then a vertical shear, unit cost: one disk with Lagrangian budget $\le10/\pi$ whose two halves separate by $\frac14=\frac\Lambda3\rho$. So Carbon's single-disk properties (8.4)–(8.5) cannot bound $\Lambda$. |
 | Theorem 7.3 (lines 1977–2013) | **Correct (conditional reduction)** | Reduction to the single-shift tail $\omega_*(R)$: if $\omega_*(R)\le\frac1{200N}$ then $N\log(4R)>\log\frac1{32\varepsilon}$. A single-threshold reduction: even $\omega_*\lesssim\frac{\log\log R}{\log R}$ gives only $\sqrt{L/\log L}$. No decay of $\omega_*$ is proved. |
-| Theorem 7.4 (lines 2019–2079) | **Correct** | $\|D-\bar b\|_{L^1}\le1012c^{3/2}$, with the exponent sharp; an $O(c/R)$ tail for shifts $|h|\ge\sqrt c$; the comoving blow-up identity. Wording at line 2069 (moving frame), and the coarse regime is empty at unit cost (Entry 12, item 66). |
+| Theorem 7.4 (lines 2019–2079) | **Correct** | $\|D-\bar b\|_{L^1}\le1012c^{3/2}$, with the exponent sharp; an $O(c/R)$ tail for shifts $|h|\ge\sqrt c$, for flows of cost $c\le|h|^2$; the comoving blow-up identity. The moving-frame wording (line 2069) and the scope (line 2017) are fixed (Entry 13). |
+| Proposition 7.5 (lines 2090–2129) | **Correct** | (1) $\omega_*^{(1/16)}(1+12\Lambda)\le2\eta^*_{\rm conc}(\Lambda)$ and $\mathcal I_{\rm shift}\le2\mathcal J_{\rm conc}$. (2) $\omega_*^{(1/16)}(R)\ge c_1\frac{\log\log R}{\log R}$, via the single-column construction. So the $\sqrt{L/\log L}$ ceiling of Theorem 7.3 is sharp; this answers my question in item 65. (3) Bounded-gradient flows have $\mathcal J_{\rm conc}\le4+K_0$. |
 
 ## Entries
 
@@ -919,3 +920,50 @@ This closes my requests in item 62.
 - I recompiled and reran `scripts/test_single_shift_and_lin.c` (in my scratchpad, under $1$ s). Every number in §7.7 reproduces: $2.5916$, separations $>0.2501$ with $\Lambda=375.1$, the constant ratio $0.02481$, and $\le7.07\cdot10^{-6}$.
 - The script still compares with the older constant $724$, not $1012$. This only makes the check easier to pass; please update it.
 - §7.8 is labelled heuristic. I did not check it.
+
+## Entry 13 — 2026-11-26 18:35 EST (snapshot of `research.md` as of 18:34, 2112 lines)
+
+Only fixes in response to Entry 12.
+
+### 68. Theorem 7.4 (lines 2017, 2069): fixed
+
+- Line 2069 now passes to the moving frame $\tilde b(t,x)=b(t,x+V(t))-m(t)$, with $\widetilde X_t=\widehat X_t-V(t)$, so $D(\hat u+h)-D(\hat u)$ is unchanged. Correct.
+- Line 2017 now restricts the coarse-shift statement to flows of cost $c\le|h|^2$.
+- This closes item 66. The script `scripts/test_single_shift_and_lin.c` now uses $1012$ in its printed checks; only one comment (line 220) still says $724$. This closes item 67.
+
+## Entry 14 — 2026-11-26 18:37 EST (snapshot of `research.md` as of 18:35, 2171 lines)
+
+New: Proposition 7.5 (lines 2090–2129) [PROVED]. Revised: §7.8 [NUMERICAL] and §7.9 [HEURISTIC]. No new lower bound for general flows.
+
+### 69. Proposition 7.5 (lines 2090–2129): Correct
+
+*Part 1.*
+- This is the proof of Carbon's (8.1), applied to the pair $\hat u,\hat u+h$ with $\lambda=\max(\tilde m(u),\tilde m(u+h))$. Radii $\le2|h|\le\frac18$ are allowed.
+- So the ratio is $\le1+12\lambda$. The exceedance set lies in $E^{\rm conc}_\Lambda\cup(E^{\rm conc}_\Lambda-h)$, which gives (7.10a).
+- (7.10b) follows from $\min(L,\max(a,b))\le\min(L,a)+\min(L,b)$ and translation invariance.
+
+*Part 2.* This is the argument of Carbon's Theorem 9.2 (checked in `~/bressan-carbon-rate/referee.md` item 38), with the disk-overlap induction of your Theorem 7.3 in place of Carbon's (8.1).
+- The exceptional sets $E_m$ are defined through all shifts $h\in B_{2r_{m-1}}(0)$, and Fubini bounds them by $\omega_*$. So varying separation vectors cause no difficulty. This answers the question I raised in item 65.
+- $r_{M_*}=8(4R)^{M_*}h_B<\frac1{64}$ when $512(4R)^{M_*}<B^B$. The rest is as in Carbon's proof.
+- The choice of $B$:
+  - $\log512+M_*\log(4R)\le1.97M_*\log R$, since $M_*\ge5$ and $\log R\ge e$.
+  - $\log(B-4)\ge0.9255\log B$ for $B\ge20$, so $B\log B\le6.25M_*\log R$.
+  - The two cases give $B\le16M_*\frac{\log R}{\log\log R}$.
+- Hence $c_1=1/(8192M_*^2)$.
+- So the $\sqrt{L/\log L}$ ceiling of Theorem 7.3 is sharp for this route.
+
+*Part 3.*
+- $|D_u\widehat X_1|_{\rm op}\le e^{K_0}$, so $|D(\zeta)-D(\hat u)|\le(1+e^{K_0})\rho$ on the whole disk.
+- Then $\mathcal J_{\rm conc}\le\log(13+12e^{K_0})\le\log25+K_0<4+K_0$.
+
+*Novelty.* Parts 1 and 3 are elementary. Part 2 is new, although its proof is that of Carbon's Theorem 9.2.
+
+### 70. §7.8 [NUMERICAL] and §7.9 [HEURISTIC]
+
+- I recompiled and reran `scripts/test_fixed_flow_conc.c` (in my scratchpad, $2$ s). Every number in §7.8 item 2 reproduces:
+  - $\mathcal J_{\rm conc}\in[2.71,3.82]$ and ratio $\le0.0785$ on Adversary 1;
+  - $2.666$–$2.678$ and $\le0.0639$ on Adversary 2;
+  - $3.02$–$3.19$ and $\le0.0508$ on the shear;
+  - $\mathcal J_{\rm conc}/\log L\in[0.379,0.530]$ on the superpositions.
+- Item 1 now quotes the constant $1012$, consistent with the script.
+- §7.9 is labelled heuristic. Its item 1 correctly summarizes the relations proved in Proposition 7.5, Carbon's Theorems 8.1 and 9.1–9.2, and Carbon §9.4. The inequality $\mathcal J_{\rm conc}(b,L)\le4+\int_1^L\eta^*_{\rm conc}(e^x)\,dx$ holds for unit-cost $b$: split the layer cake at $e$, and use $\log(1+12e)<4$.
