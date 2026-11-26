@@ -9,4 +9,5 @@ import Bressan
 #print axioms Bressan.Separation.speed_theorem
 #print axioms Bressan.Separation.separation_theorem
 #print axioms Bressan.Separation.separation_bound_fails
+#print axioms Bressan.Separation.separation_bound_fails_dimension
 #print axioms Bressan.Separation.not_conjecture2

@@ -27,4 +27,9 @@ While writing these statements a precedence error was found and corrected before
 **Open problems.**
 
 - Prove the 28 frozen inputs. The hardest are `band_speed`, which needs the flows of Theorem 1 of the paper to run the quarter turns of a column, and the half-turns of an exchange, at the same time in all rows; `first_refinement`, which needs a new exact identity for the slow first refinement; and `flow_area`, which needs the differentiability of the flow of a field on the plane in its initial point (Mathlib has existence and uniqueness of solutions, but not this).
-- Formalize the extension to dimensions $m>2$ by products with a cube.
+
+## 26 November 2026: every dimension
+
+The module [SeparationDimension.lean](Bressan/SeparationDimension.lean) proves `Bressan.Separation.separation_bound_fails_dimension`: for every $m\geq2$, every $c>0$ and every $\varepsilon_0>0$ there is $\varepsilon\in(0,\varepsilon_0)$ at which `SeparationBound m 1 c ε` fails. It uses the products with the unit cube $[0,1]^{m-2}$ and two new frozen inputs, `volume_product` and `product_flow`, so there are now 30 frozen inputs. The theorem was added to the comparator check, which now compares eleven theorems, and the axiom step of the Lean build workflow now expects eleven lines. The library builds.
+
+Six workers, each on its own branch and its own build directory on work-comp, are proving the 28 earlier inputs: the flows on the plane (`PlaneODE.lean`), the selection and localization (`SeparationSelection.lean`, `SeparationLocalization.lean`), the bookkeeping on the torus and the operations on flows (`FlowDivergence.lean`, `TorusArea.lean`, `SpeedFlows.lean`, `SpeedTimeChange.lean`, `SpeedRescale.lean`), the concurrency and the elementary flows (`SpeedConcurrent.lean`, `SpeedTiles.lean`), `band_speed` and `first_refinement`.

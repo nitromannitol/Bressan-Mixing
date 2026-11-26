@@ -3,7 +3,7 @@ import Mathlib
 /-!
 # The statements checked by comparator
 
-This file imports only Mathlib. It states, with `sorry` in place of the proofs, the ten theorems
+This file imports only Mathlib. It states, with `sorry` in place of the proofs, the eleven theorems
 that `Solution.lean` proves from the library `Bressan`. The comparator
 (https://github.com/leanprover/comparator) checks that every definition used in these statements is
 identical in the two files, that the proofs in `Solution.lean` use no axioms beyond `propext`,
@@ -58,6 +58,7 @@ the identity and solve the flow equation for `0 ≤ t ≤ 1`.
 * `Bressan.Separation.separation_theorem`: Theorem 1 of the same paper, `SeparationTheorem`.
 * `Bressan.Separation.separation_bound_fails`: for every `c > 0` and every `ε₀ > 0` there is
   `ε ∈ (0, ε₀)` at which the inequality of Bressan's Conjecture 2 fails in the plane with `κ' = 1`.
+* `Bressan.Separation.separation_bound_fails_dimension`: the same in every dimension `m ≥ 2`.
 * `Bressan.Separation.not_conjecture2`: Bressan's Conjecture 2, in the reading `Conjecture2`, is
   false.
 -/
@@ -337,6 +338,9 @@ theorem separation_theorem : SeparationTheorem := sorry
 
 theorem separation_bound_fails :
     ∀ c > (0:ℝ), ∀ ε₀ > (0:ℝ), ∃ ε ∈ Ioo 0 ε₀, ¬ SeparationBound 2 1 c ε := sorry
+
+theorem separation_bound_fails_dimension :
+    ∀ m : ℕ, 2 ≤ m → ∀ c > (0:ℝ), ∀ ε₀ > (0:ℝ), ∃ ε ∈ Ioo 0 ε₀, ¬ SeparationBound m 1 c ε := sorry
 
 theorem not_conjecture2 : ¬ Conjecture2 := sorry
 

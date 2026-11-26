@@ -11,6 +11,7 @@
     "Bressan.Separation.speed_theorem",
     "Bressan.Separation.separation_theorem",
     "Bressan.Separation.separation_bound_fails",
+    "Bressan.Separation.separation_bound_fails_dimension",
     "Bressan.Separation.not_conjecture2"
   ],
   "definition_names": [],
