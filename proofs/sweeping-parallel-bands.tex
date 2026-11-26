@@ -82,18 +82,16 @@ The main step, in Section~\ref{sec:shears}, obtains the translations at all widt
 
 In Section~\ref{sec:smooth} we replace each rotation and each translation by a smooth divergence-free flow. For the rotations we use the Hamiltonian $H(z)=\nf12\|z\|_{2p}^2$ on the square $(-1,1)^2$, where $\|z\|_{2p}=(z_1^{2p}+z_2^{2p})^{\nf1{2p}}$. Its level curves below the level~$\nf12$ all have the same period under the Hamiltonian flow, so after a cutoff the flow at a fixed time is a quarter turn of the square outside a set of small area, at a cost bounded independently of~$p$. Composing these flows proves Theorem~\ref{thm:bands}.
 
-Exchanging two strips and exchanging them back after a sequence of shears, and the smooth rotations of Section~\ref{sec:smooth}, appeared in an earlier version of this paper~\citep{bc}, which gave a counterexample for a sequence of radii. That construction tracked pairs of points through all widths and ended with a rearrangement in squares of small total area. The new step here is the choice of the direction of each quarter turn: it makes the refinement of Section~\ref{sec:refine} exact, so neither the estimate for pairs of points nor the final rearrangement is needed.
-
 In Section~\ref{sec:accuracy} we show that one field can control the fraction of $X_1(A_1)$ at all radii at once (Corollary~\ref{cor:accuracy}): for $0<\delta\leq1$ and $M=\log(1/(\varepsilon\delta))$, there is a field of cost $O(M/\log M)$ such that this fraction is within~$\delta$ of one half in every disk of every radius between~$\varepsilon$ and~$\nf12$.
 
 \subsection{Related work}
 \citet*{bcj} proved a lower bound on the mixing scale at large times for a fixed divergence-free velocity field that is periodic in time. The flows constructed here depend on $\varepsilon$ and act for unit time.
 
 \subsection{Formalization}
-The folder \texttt{lean} of the repository \url{https://github.com/nitromannitol/Bressan-Mixing} contains a Lean~4 proof of Theorem~\ref{thm:bands} and of Corollaries~\ref{cor:mix} and~\ref{cor:accuracy}, stated for flows whose Jacobian equals one at every time. Codex agents and a Claude Opus agent wrote the formal proof. Its README lists every difference between the formal statements and those of this paper, as well as the further consequences proved only in Lean.
+The folder \texttt{lean} of the repository \url{https://github.com/nitromannitol/Bressan-Mixing} contains a Lean~4 proof of Theorem~\ref{thm:bands} and of Corollaries~\ref{cor:mix} and~\ref{cor:accuracy}, stated for flows whose Jacobian equals one at every time. Its README lists every difference between the formal statements and those of this paper, as well as the further consequences proved only in Lean.
 
 \subsection*{Use of artificial intelligence}
-AI agents found, checked and wrote the mathematics of this paper, without human mathematical input. The first author set the goal, which was to prove Bressan's Conjecture~1 as stated, and ran the agents in the following harness. Several agents worked at the same time, each in its own terminal session on one of three computers: Codex agents running GPT-6.2 Astra or GPT-6.2 Sol, Gemini agents running Gemini~4 Carbon or Gemini~4 Neon, and Claude Code agents running Claude Opus~5.5. Each research agent kept a dated record of its claims and arguments in a shared repository, and a coordinating Codex agent assigned problems, checked every claimed step and wrote out the results that survived. A Gemini Carbon session proposed the mechanism of the earlier version, one advancing family of shears used at many scales; its schedule failed, and the coordinating agent submitted a corrected schedule with a complete proof. A GPT-6.2 Astra agent at maximum reasoning effort found the present construction, wrote the first draft and tested the piecewise isometries of Section~\ref{sec:shears} by computer. A separate GPT-6.2 Sol session at xhigh reasoning effort, given only the manuscript and the paper of \citet{bressan}, without web access or contact with the other agents, refereed the proof. A Claude Opus agent rewrote the exposition of this version. The authors take responsibility for the mathematical content and presentation of the paper.
+AI agents found, checked and wrote the mathematics of this paper, without human mathematical input. The first author set the goal, which was to prove Bressan's Conjecture~1 as stated, and ran the agents: Codex agents running GPT-6.2 Astra and GPT-6.2 Sol, Gemini agents running Gemini~4 Carbon and Gemini~4 Neon, and Claude Code agents running Claude Opus~5.5. They worked in separate sessions and recorded their claims in a shared repository, where a coordinating Codex agent checked every claimed step. A GPT-6.2 Astra agent found the construction and tested the piecewise isometries of Section~\ref{sec:shears} by computer. A separate GPT-6.2 Sol session, given only the manuscript and the paper of \citet{bressan}, refereed the proof. A Claude Opus~5.5 agent wrote the exposition. The authors take responsibility for the mathematical content and presentation of the paper.
 
 \section{Refining stripes by quarter turns}\label{sec:refine}
 
@@ -144,7 +142,7 @@ W^{-1}(A_1)=A_h\,.
 
 \section{Smooth flows and the cost}\label{sec:smooth}
 
-In this section we realize each map in the definition of $W$, outside a set of small area, as the time-one map of a smooth divergence-free field, and we prove Theorem~\ref{thm:bands}. The smooth rotations of Lemma~\ref{lem:turn} are those of the earlier version~\citep[Lemma~4.1]{bc}; their cost bound does not depend on the area of the set where they differ from the rotations. In this section $C$ denotes an absolute constant whose value may change from line to line.
+In this section we realize each map in the definition of $W$, outside a set of small area, as the time-one map of a smooth divergence-free field, and we prove Theorem~\ref{thm:bands}. The cost bound for the smooth rotations of Lemma~\ref{lem:turn} does not depend on the area of the set where they differ from the rotations. In this section $C$ denotes an absolute constant whose value may change from line to line.
 
 \begin{lemma}\label{lem:turn}
 There is an absolute constant $C$ with the following property. Let $Z$ be a rectangle with sides $s_1$ and $s_2$, and let $\gamma>0$. Then there is a smooth divergence-free velocity field, compactly supported in $Z$, whose time-one map agrees with the half turn of $Z$ about its center outside a set of area at most $\gamma$, and whose cost is at most $C\max(s_1,s_2)^2$. If $Z$ is a square, the same holds for both quarter turns.
@@ -194,11 +192,6 @@ Apply Theorem~\ref{thm:bands} with $\eta=h^2$ and $B=J=n$, where $n$ is chosen a
 For example, $\delta=\varepsilon^q$ with a fixed $q>0$ gives $M=(1+q)L$, so one field of cost $O_q(L/\log L)$ makes the fraction of $X_1(A_1)$ within~$\varepsilon^q$ of one half in every disk of radius between~$\varepsilon$ and~$\nf12$.
 
 \begin{thebibliography}{6}
-\bibitem[Bou-Rabee and Cooperman(2026)]{bc}
-A.~Bou-Rabee and W.~Cooperman.
-\newblock A counterexample to {B}ressan's mixing conjecture, earlier version.
-\newblock Manuscript, 2026. \url{https://github.com/nitromannitol/Bressan-Mixing/blob/main/history/proofs/mixing-a-half-band-on-the-torus.pdf}.
-
 \bibitem[Bressan(2003)]{bressan}
 A.~Bressan.
 \newblock A lemma and a conjecture on the cost of rearrangements.

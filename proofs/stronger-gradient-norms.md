@@ -2,8 +2,6 @@
 
 Bressan (2003) conjectured that mixing the lower half of the torus at scale $\varepsilon$ costs at least a constant times $\log(1/\varepsilon)$, where the cost is the $L^1$ norm of the spatial gradient of the velocity, integrated in time. The paper *A counterexample to Bressan's mixing conjecture* by Ahmed Bou-Rabee and William Cooperman shows that this is false. This note shows that the conjecture also fails when the $L^1$ norm is replaced by the Orlicz norm of a Young function $\Phi$ with $\Phi(s)=o(s\log\log s)$. It uses the construction of the paper and recalls the properties of that construction that it needs. [Paper](sweeping-parallel-bands.pdf)
 
-A GPT-6.2 Astra session at maximum reasoning effort found the argument. The project log records that an independent reviewer checked the smoothing bounds and the Orlicz-norm estimate; no report of that check is in the repository. The note is not formalized in Lean. The argument first appeared in a [manuscript of 25 November 2026](../history/advisor/astra-strengthening/2026-11-25-strengthening.pdf), which also treats the planar field of the paper on Conjecture 2 on Bressan's second conjecture.
-
 ## The statement
 
 A **finite Young function** is a convex function $\Phi:[0,\infty)\to[0,\infty)$ with $\Phi(0)=0$ and $\Phi(s)\to\infty$ as $s\to\infty$. On the unit torus $\mathbb T^2=(\mathbb R/\mathbb Z)^2$, whose area is one, the Luxemburg norm of a measurable function $g$ is
@@ -94,3 +92,7 @@ The following outline, which is not a complete proof, indicates that changing th
 - A flow supported in a square $Q$ of side $\ell$ that rotates most of $Q$ by a quarter turn moves points an average distance at least $c\ell$, so $\int_0^1\int_Q|b|\geq c\ell^3$. The velocity vanishes on the boundary of $Q$, so the Poincaré inequality gives $\int_0^1\int_Q|b|\leq C\ell\int_0^1\int_Q|Db|$. Summing over the $\ell^{-2}$ squares, the rotations at each level cost at least a constant.
 
 Such a construction therefore costs at least $c(k+B)$. Since $x/\log x$ is increasing for $x\geq e$, the inequality above with $J=k$ gives $L_h/\log L_h\leq k+B$. These bounds concern constructions of this form. The least cost of mixing at scale $\varepsilon$ over all flows on the torus is not known.
+
+## Use of artificial intelligence
+
+A GPT-6.2 Astra agent found the argument of this note, without human mathematical input, and a Claude Opus 5.5 agent wrote the exposition. The authors take responsibility for the mathematical content and presentation of the note.
