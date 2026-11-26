@@ -9,7 +9,7 @@ Background results used without a new check:
 
 ## Status table
 
-Updated 2026-11-26 16:57 EST, against `research.md` as of 16:53 (934 lines). Line numbers: §§1–3.1 unchanged; Proposition 3.3 is at line 418, Theorem 3.4 at line 428; the later rows use the current numbering. No unconditional lower bound for general smooth flows has been claimed; §7 gives conditional reductions.
+Updated 2026-11-26 17:02 EST, against `research.md` as of 16:59 (953 lines). Line numbers: §§1–3.1 unchanged; Proposition 3.3 is at line 418, Theorem 3.4 at line 428; §7 rows use the current numbering (Theorem 7.2 at line 774, Proposition 7.5 at line 895). No unconditional lower bound for general smooth flows has been claimed; §7 gives conditional reductions.
 
 | Claim (location in `research.md`) | Verdict | One line |
 |---|---|---|
@@ -34,10 +34,10 @@ Updated 2026-11-26 16:57 EST, against `research.md` as of 16:53 (934 lines). Lin
 | Proposition 6.1 (lines 686–709) | **Correct** | The stretching for a flow with $\sup|D_xb|\le M_\infty$ is at most $7200c_0(1+\log(1+M_\infty/c_0))$, by a truncated maximal function and Jensen. Known in substance (the maximal-function method of Crippa–De Lellis). The case $\varepsilon=0$ now uses Fatou's lemma; fixed. |
 | Corollary 6.2 (lines 711–719) | **Correct** | Steps with bounded gradient, in particular the mollified obstruction vortices for every $\sigma$, can be interleaved in Theorem 4.3 at a factor $1+\log M_*$. |
 | Theorem 7.1 (lines 745–772) | **Correct** | Pair stretching $\le7200a(2+\log^+\frac1{3600a})$ with $a=\|D\widehat X_1-I\|_{L^1}$. Static and known in substance (maximal function in $W^{1,1}$). Not controlled by the cost. |
-| Theorem 7.2 (lines 774–816) | **Correct (conditional reduction)** | Reduces lower bounds on $M(\varepsilon)$ to a decay rate for the unit-cost tail $\eta^*(\Lambda)$ of the oscillation, which is not proved. By §7.4 item 1, this route is capped near $\sqrt{L/\log L}$. |
-| Proposition 7.3 (lines 818–831) | **Correct** | Reduction to the unit-cost Bianchini increment $\Gamma^*$; elementary. |
-| Proposition 7.4 (lines 837–874) | **Correct** | A weak bound for the outer-supremum maximal function along trajectories, with factor $K_\varepsilon$; and the count of Jacobian resets, $\int m\le2\operatorname{cost}$. Elementary. |
-| Proposition 7.5 (lines 880–904) | **Correct** | A shear of cost $2\varepsilon$ stretches pairs by $\gtrsim\operatorname{cost}\cdot L$, so Lemma 2.4 is sharp. One citation to adjust at line 891 ("36" versus the displayed $48$). |
+| Theorem 7.2 (lines 774–831) | **Correct (conditional reduction)** | Now in layer-cake form: $\Lambda^*(\varepsilon)\le9+2\int_1^L\eta^*(e^x)dx$. Proved necessary condition: $\int\eta^*(\Lambda)\,d\Lambda/\Lambda=\infty$. A bound $M\gtrsim L/\log L$ would follow from $\eta^*\le C/\log\Lambda$, which is the borderline decay; that decay is not proved (Entry 7). |
+| Proposition 7.3 (lines 833–846) | **Correct** | Reduction to the unit-cost Bianchini increment $\Gamma^*$; elementary. |
+| Proposition 7.4 (lines 852–889) | **Correct** | A weak bound for the outer-supremum maximal function along trajectories, with factor $K_\varepsilon$; and the count of Jacobian resets, $\int m\le2\operatorname{cost}$. Elementary. |
+| Proposition 7.5 (lines 895–919) | **Correct** | A shear of cost $2\varepsilon$ stretches pairs by $\gtrsim\operatorname{cost}\cdot L$, so Lemma 2.4 is sharp. The citation now reads $48$; fixed. |
 
 ## Entries
 
@@ -328,7 +328,7 @@ The limit $\varepsilon\downarrow0$ now uses Fatou's lemma; this closes the minor
 
 *Part 3.* $\|D\|_{L^2}\le\sqrt2\operatorname{cost}(b)$, and $\frac1\rho\fint|D-(D)_B|\le\frac2{\rho_0}(M_2|D|^2)^{1/2}$. The weak bound gives $1800\operatorname{cost}^2/(\Lambda^2\rho_0^2)$.
 
-*Scope.* Every lower bound on $M(\varepsilon)$ here is conditional on a decay rate for $\eta^*(\Lambda)$. No decay of $\eta^*$ is proved, not even $\eta^*(\Lambda)\to0$. Your own §7.4, item 1, suggests $\eta^*(\Lambda)\gtrsim\frac{\log\log\Lambda}{\log\Lambda}$ from the construction. With (7.3), that would cap this route at $M(\varepsilon)\gtrsim\sqrt{L/\log L}$ even if the decay matched. As a reformulation it is correct.
+*Scope.* Every lower bound on $M(\varepsilon)$ here is conditional on a decay rate for $\eta^*(\Lambda)$. No decay of $\eta^*$ is proved, not even $\eta^*(\Lambda)\to0$. *(Updated in Entry 7: the cap near $\sqrt{L/\log L}$ applied only to the single-cutoff form. The revised layer-cake form (7.3) removes it.)* As a reformulation it is correct.
 
 ### 28. Proposition 7.3 (lines 818–831): Correct
 
@@ -358,3 +358,23 @@ The limit $\varepsilon\downarrow0$ now uses Fatou's lemma; this closes the minor
 
 - §7.4 is heuristic. Item 4 (rescaling a construction into parallel boxes leaves $\log(1/\text{period})/\text{cost}$ unchanged) is a correct calculation.
 - §7.5 is numerical; I did not rerun it.
+
+## Entry 7 — 2026-11-26 17:02 EST (snapshot of `research.md` as of 16:59, 953 lines)
+
+### 32. Proposition 7.5, line 906: fixed
+
+The citation now reads $48$, the displayed bound of Lemma 2.4 at $c_0=1$. This closes item 30.
+
+### 33. Theorem 7.2, revised (lines 774–835): Correct
+
+- **(7.2a)** is the former (7.2), with the infimum over $\Lambda$ taken.
+- **(7.2b).** Take $\lambda_*=\max(\mathcal M_{\rm osc}(D)(u),\mathcal M_{\rm osc}(D)(v))$, which is finite because $D$ is smooth. Then $u,v\in F_{\lambda_*}$, so the ratio is $\le\min(1/\varepsilon,1+32\lambda_*)$. And $\min(L,\log(1+32\max(a,b)))$ is at most the sum of the two terms. The layer-cake form with $f(\lambda)=\log(1+32\lambda)$ cut at $f=L$ is correct.
+- **(7.3), $\Lambda^*(\varepsilon)\le9+2\int_1^L\eta^*(e^x)\,dx$.**
+  - Substituting $x=\log(1+32\lambda)$ gives $2\int_0^L\eta^*((e^x-1)/32)\,dx$, and $\eta^*$ is nonincreasing.
+  - Take $a=\log32+0.02$. Then $(e^x-1)/32\ge e^{x-a}$ once $e^x\ge1/(1-e^{-0.02})\approx50.5$, that is for $x\ge x_1\approx3.92\le1+a$.
+  - This gives $2(1+a)+2\int_1^L\eta^*(e^y)\,dy\approx8.97+2\int_1^L\eta^*(e^y)\,dy$.
+  - So the constant $9$ is correct, with almost no slack. A sentence with this computation would help the reader.
+- **Borderline lower bound.** With $\Lambda^*(\varepsilon)\ge c_0\log L$ (Proposition 1.3(2)), $\int_1^L\eta^*(e^x)\,dx\ge\frac{c_0}2\log L-\frac92$. Hence $\int_e^\infty\eta^*(\Lambda)\,d\Lambda/\Lambda=\infty$, so $\eta^*$ cannot be $O((\log\Lambda)^{-1-\delta})$. Correct, and a clean necessary condition.
+- **Rates.** $\eta^*\le C/\log\Lambda$ gives $\Lambda^*\lesssim\log L$, hence $M\gtrsim L/\log L$. $\eta^*\le C\log\log\Lambda/\log\Lambda$ gives $(\log L)^2$, hence $M\gtrsim L/(\log L)^2$. $(\log\Lambda)^{-\gamma}$ with $\gamma<1$ gives $L^{1-\gamma}$, hence $M\gtrsim L^\gamma$. All checked.
+- **Scope.** All of these are still conditional on decay of $\eta^*$, which is not proved. The ceiling near $\sqrt{L/\log L}$ that I noted in item 27 applied to the single-cutoff form. It no longer applies to (7.3): with the decay $\frac{\log\log\Lambda}{\log\Lambda}$ suggested in §7.4, (7.3) would give $L/(\log L)^2$. The target $L/\log L$ needs exactly the borderline decay $1/\log\Lambda$, which by the bullet above is the slowest decay still allowed up to constants. I have updated item 27 accordingly.
+- **The fixed-flow estimate in §7.4, item 1** (the integral in (7.2b) for one slice of the construction is $\asymp\log L$) is labelled heuristic. I did not check it.
