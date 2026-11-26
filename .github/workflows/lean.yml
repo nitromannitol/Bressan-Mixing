@@ -9,33 +9,39 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: lean-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build:
     name: Build the formalization and check its axioms
-    runs-on: ubuntu-24.04
+    # A self-hosted Linux runner on the authors' machine Suna.
+    runs-on: [self-hosted, Linux, bressan-lean]
     timeout-minutes: 120
     defaults:
       run:
         working-directory: lean
     steps:
       - uses: actions/checkout@v4
-
-      - name: Install elan
-        run: |
-          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
-          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-
-      - uses: actions/cache@v4
         with:
-          path: ~/.cache/mathlib
-          key: mathlib-${{ hashFiles('lean/lake-manifest.json', 'lean/lean-toolchain') }}
+          # Keep the downloaded Mathlib build in lean/.lake/packages between runs.
+          clean: false
+
+      - name: Set up Lean
+        run: |
+          if ! test -x "$HOME/.elan/bin/lake"; then
+            curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          fi
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
 
       - name: Download the Mathlib cache
         run: lake exe cache get
 
-      - name: Build the library and Solution.lean
+      - name: Build the library and Solution.lean from scratch
         run: |
           set -o pipefail
+          rm -rf .lake/build
           lake build 2>&1 | tee build.log
 
       - name: Check that the library has no sorry and declares no axioms
