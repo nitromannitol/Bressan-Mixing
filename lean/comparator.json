@@ -14,7 +14,11 @@
     "Bressan.Separation.separation_bound_fails_dimension",
     "Bressan.Separation.not_conjecture2",
     "Bressan.Separation.compact_separation_theorem",
-    "Bressan.Separation.compact_separation_bound_fails"
+    "Bressan.Separation.compact_separation_bound_fails",
+    "Bressan.Turns.lower_bound",
+    "Bressan.Turns.construction_cost",
+    "Bressan.Turns.stripes_lower_bound",
+    "Bressan.Turns.pairs_bound"
   ],
   "definition_names": [],
   "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],

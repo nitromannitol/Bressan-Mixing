@@ -13,3 +13,7 @@ import Bressan
 #print axioms Bressan.Separation.not_conjecture2
 #print axioms Bressan.Separation.compact_separation_theorem
 #print axioms Bressan.Separation.compact_separation_bound_fails
+#print axioms Bressan.Turns.lower_bound
+#print axioms Bressan.Turns.construction_cost
+#print axioms Bressan.Turns.stripes_lower_bound
+#print axioms Bressan.Turns.pairs_bound

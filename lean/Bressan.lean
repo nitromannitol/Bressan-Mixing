@@ -58,3 +58,9 @@ import Bressan.SpeedRefinementShear
 import Bressan.SpeedRefinementIdentity
 import Bressan.SeparationStream
 import Bressan.SeparationCutoff
+import Bressan.TurnsBasic
+import Bressan.TurnsStep1
+import Bressan.TurnsPairs
+import Bressan.TurnsTheorem
+import Bressan.TurnsStripes
+import Bressan.TurnsConstruction
