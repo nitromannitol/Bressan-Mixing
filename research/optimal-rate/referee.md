@@ -2,14 +2,302 @@
 
 Independent referee. Line numbers refer to `research.md` as it stood when each entry was written; the snapshot time is given in each entry. Test scripts are in `referee-scripts/`. Verdicts: **Correct**; **Correct after a stated local fix**; **Has a gap**; **False**.
 
-Background results used without a new check (checked in `earlier/referee.md`): Theorem 2.1 of `earlier/research.md` (§2.2, with the mixing-free inequality in the remark after its proof), and Corollary 3.1 (§3.1), with the fix that $\operatorname{Lip}_d$ is taken in the torus distance.
+Background results used without a new check (checked in `earlier/referee.md`): Theorem 2.1 of `earlier/research.md` (§2.2, with the mixing-free inequality in the remark after its proof), Corollary 3.1 (§3.1, with $\operatorname{Lip}_d$ taken in the torus distance), and Proposition 1.2 Step 1 (the uniform bound $\operatorname{cost}(b)\ge c_0(\kappa,\kappa')>0$).
 
 ## Status table
 
-No [PROVED] section of `research.md` has been checked yet.
+Updated 2026-11-26 13:35 EST, against `research.md` as of 13:24 (840 lines). Line numbers in this table refer to that version. "Fixed" means that the fix has been made in `research.md` and I have checked the revised text. (Entries 1 and 2 were first stamped 13:40 and 13:55 by mistake. They were written at about 13:20 and 13:24.)
 
 | Claim (location in `research.md`) | Verdict | One line |
 |---|---|---|
+| §1.2, Theorem 1.1 (lines 22–48), restatement of prior work | **Correct** | It agrees with `earlier/research.md` Theorem 2.1, the remark after it, and Corollary 3.1 with the torus-distance fix. Not new. |
+| Lemma 2.1 (lines 60–113) | **Correct** | Every constant checked: $6$ in (2), and $16+2\pi+40<63$ in (3). Numerically the weak-type ratio is $\le1.12$. Known in substance (Calderón–Zygmund); only the explicit constants are new. |
+| Lemma 2.2 (lines 115–187) | **Correct** | Both parts checked line by line, and tested on five fields. As far as I can tell this quantitative statement is new. |
+| Lemma 2.3 (lines 189–197) | **Correct** | Elementary. |
+| Lemma 2.4 (lines 199–211) | **Correct** | Elementary. |
+| **Theorem 2.5** (lines 213–483) | **Correct** | Every step checked (Entry 1, items 6–14). The three fixes of Entry 1 are made and checked (Entry 3, item 25): the smooth time change (line 228), the tail at $t'=3/2$ (lines 390–399), and the concave function $\tilde F$ (line 458). This gives $\operatorname{cost}(b)\ge10^{-7}(\log^*(1/\varepsilon))^{1/48}-1$ for all smooth divergence-free flows. As far as I can tell it is new. |
+| Theorem 3.1 (lines 502–537) | **Correct** | Constant checked ($2\pi(\frac12\log3+\log\frac32)=5.9992<6$). A direct extension of Theorem 1.1(3). |
+| Proposition 3.2 (lines 545–572) | **Correct** | The constant ($2\sqrt2$), the tolerant form of "equivalent", and the [HEURISTIC] label on point (2) of the remark are all fixed. Not new in substance. |
+| Proposition 3.2b (lines 574–597) | **Correct** | It combines a Poincaré inequality along chords of a disk ($\int_{B_r}|v|\le r\int|Dv|$) with a lower bound on mean displacement. It is elementary, and mixing is needed only at one fixed scale. |
+| Theorem 3.3 (lines 608–626) | **Correct** | The coordinate $k\cdot z\bmod1$ replaces $x$, and the factor $|k|$ cancels exactly. The key inequality on each shear segment was tested numerically. New as far as I can tell. |
+| Corollary 3.4 (lines 628–634) | **Correct** | Jensen across the phases. It generalizes `earlier/research.md` Corollary 5.1b. |
+| Theorem 3.5 (lines 644–739) | **Correct** | Every step checked. New as far as I can tell; with no turns it recovers `refs/shear-directions.pdf`. |
+| Corollary 3.6 (lines 741–752) | **Correct; one sentence needs a fix** | Line 750, "cost $o(L/K)$", should read $KA_S+A_C+A_{\rm Lip}=o(L)$ (Entry 2, item 21). Not yet changed. |
+| Corollary 3.6b (lines 754–764) | **Correct** | Mollifying each BV profile does not raise its cost, and $|F_\mu(A_1)\triangle F(A_1)|\to0$ by induction on the number of maps. So arbitrarily interleaved BV shears in any rational directions plus convex maps need $N_C\ge\varepsilon^{-2+o(1)}$ turns at cost $o(L)$. |
+| Proposition 4.1 (lines 770–796) | **Correct** | Checked by hand and on a cellular flow. Probably known in substance; I have no reference. |
+| Corollary 4.2 (lines 798–806) | **Correct** | Its reading in §4.2 (line 820) goes beyond what it proves (Entry 2, item 23). Not yet changed. |
 
 ## Entries
 
+## Entry 1 — 2026-11-26 13:20 EST (snapshot of `research.md` as of 13:00, 570 lines; line numbers below are those of the 13:15 version, which are unchanged in §§1–3.2)
+
+Revisions made at 13:15 to §2 were taken into account: line 389 (area $0.48$), line 454 (new wording of the Jensen step), line 460, and line 474 ($\log_2(32/\sigma_J)$). The revised wording at line 454 does not repair the Jensen step; see item 12.
+
+### 1. §1.2, Theorem 1.1 (lines 22–48): Correct restatement
+
+Items 1–3 agree with `earlier/research.md` §2.2, the remark after it, and §3.1 with the torus-distance fix of `earlier/referee.md` #10. Nothing new to check.
+
+### 2. Lemma 2.1 (lines 60–113): Correct
+
+- *(1)* $\partial_z(1/(\pi\bar z))=\delta_0$, so $K*\partial_zg=g$. The kernel formula $Tg(z)=-\frac1\pi\int g(\zeta)(\bar z-\bar\zeta)^{-2}d\zeta$ off $\operatorname{supp}g$ follows from $\partial_{\bar\zeta}(\bar z-\bar\zeta)^{-1}=(\bar z-\bar\zeta)^{-2}$. The decay $O(|z|^{-2})$ gives $Tg\in L^2$, and the multiplier identity follows from $\partial_z\leftrightarrow\pi i(\xi_1-i\xi_2)$ and $\partial_{\bar z}\leftrightarrow\pi i(\xi_1+i\xi_2)$.
+- *(2)* The multiplier is even, so $\int\eta\,Tg=\int(T\eta)g$. The bound $\frac1\pi\int_{B_3}|y|^{-1}dy=6$ is right.
+- *(3)* Each piece of the Calderón–Zygmund argument checks:
+  - the good part: $|g_1|\le4\lambda$ and Chebyshev at $\lambda/2$ give $16$;
+  - the exceptional set: $|Q_j^*|=2\pi|Q_j|$;
+  - the kernel difference: $|(\bar z-\bar\zeta)^{-2}-(\bar z-\bar c)^{-2}|\le10r/|z-c|^3$, using $(z-c)^2-(z-\zeta)^2=(\zeta-c)(2(z-c)-(\zeta-c))$;
+  - the bad part: $\int_{2r}^\infty2\pi\rho^{-2}d\rho=\pi/r$, so it contributes $10\|b_j\|_1$, hence $20\|g\|_1$, and $40$ after Chebyshev.
+  The total is $16+2\pi+40<63$. The approximation step for $Tb_j$ off $Q_j^*$ is fine, since the mollified supports stay inside $B_{r_j+\eta}(c_j)$.
+- *Numerics* (`referee-scripts/sec2_lemmas_test.py`, parts A and B). For sums of disk indicators with random phases, $\sup_\lambda\lambda|\{|Tg|>\lambda\}|/\|g\|_1\le1.12$. For $\eta=(1-|z|^2)_+^3$, $\|T\eta\|_\infty/\|\partial_{\bar z}\eta\|_\infty=0.40$.
+- *Novelty.* Weak type $(1,1)$ for this Calderón–Zygmund operator is standard. Only the explicit constants are new.
+
+### 3. Lemma 2.2 (lines 115–187): Correct
+
+*Part 1.*
+- The identity $\partial_z(\chi(f+E_1))=\partial_{\bar z}(\chi E_2)+(\partial_z\chi)(f+E_1)-(\partial_{\bar z}\chi)E_2$ holds; it uses $\partial_z\partial_{\bar z}w=\partial_{\bar z}\partial_zw$. Each term is in $C_c^\infty$, because $f+E_1=\partial_{\bar z}w$ is smooth even though $f$ need not be. So Lemma 2.1(1) gives $\chi(f+E_1)=Z+\Phi$ on $\mathbb C$.
+- The bound $\|\Phi\|_{L^\infty(B_1)}\le\frac2\pi\cdot\frac32(m+\epsilon)\le m+\epsilon$ is right.
+- $g=f-\phi=\operatorname{Re}Z-\operatorname{Re}E_1$ on $B_1$.
+- $g\ge-M_\Phi$ gives $g_-\le|E_1|+\min(|Z|,M_\Phi)$. With the weak type bound and $\lambda_0=\epsilon$ (note $M_\Phi\ge\epsilon$), this gives $\int_{B_1}g_-\le68\epsilon+63\epsilon\log^+(m/\epsilon)$.
+- The mean bound is $|\int\eta g|\le\|T\eta\|_\infty\|E_2\|_1+\|E_1\|_1\le9\epsilon$; both $\eta$ and $\chi E_2$ are in $C_c^\infty$, so Lemma 2.1(2) applies.
+- Then $\int_{B_{1/2}}|f-\phi|\le2\int g_-+9\epsilon\le145\epsilon(1+\log^+(m/\epsilon))$.
+
+This is the right mechanism: weak type $(1,1)$, a one-sided bound from $f\ge0$, and duality.
+
+*Part 2.*
+- *Case A.* Checked $S^{-1}\begin{pmatrix}\lambda&s\\0&-\lambda\end{pmatrix}S=\lambda\operatorname{diag}(1,-1)$, and $|S|_F^2=2+s^2/(4\lambda^2)\le4/\lambda^2$.
+- *Case B.* The average of $\det[e_\theta,M_0e_\theta]$ is $(c-b)/2$, and $|c-b|\ge2\lambda$. $P^{-1}M_0P=\lambda J$, including the sign $\sigma$, and $|P|_F\le\sqrt2/\lambda$.
+- *Complexification.* In both cases $\partial_{\bar\zeta}\tilde w=\tilde f+E_1$ and $\partial_\zeta\tilde w=E_2$, with $|E_1|^2+|E_2|^2=\frac12|\tilde E|_F^2$.
+- *Rescaling.* $\hat m=\lambda m/(4\rho^2)$ and $\hat\epsilon\le e/(\rho^2\gamma)$.
+- *Final bounds.* They follow from the monotonicity of $u\mapsto u(1+\log^+(A/u))$ and from $\lambda\gamma/4\le1$.
+- *Numerics* (parts C and D). On five fields $w$ the construction gives $\|\phi\|_{L^\infty(B_1)}\le m+\epsilon$ and an $L^1$ ratio $\le10^{-3}$. Over $2\cdot10^4$ random matrices, $\|P\|_{\rm op}\sqrt\gamma/2\le0.38$.
+- *Novelty.* I know no explicit statement of this form. It is a quantitative two-dimensional form of the fact that $Dv=fM_0$ with $M_0$ traceless and $\det M_0\neq0$ forces $f$ to be constant.
+
+### 4. Lemma 2.3 (lines 189–197): Correct
+
+$\sigma_2<\sqrt2\gamma$ and $|u_1\cdot v_1|\le\sigma_2/\sigma_1<2\gamma$. The total is $5\gamma+\pi/Q$. Numerically (part E) the ratio is $\le0.36$.
+
+### 5. Lemma 2.4 (lines 199–211): Correct
+
+$\int(g_1(x_2)+a_2)(g_2(x_1)+a_1)\,dx=(a_1+a_2)^2$. The last step uses Minkowski's inequality $(\int|\nabla b_1|)^2+(\int|\nabla b_2|)^2\le(\int|D b|)^2$. Numerically (part F) the ratio is $\le0.11$.
+
+### 6. Theorem 2.5, Step 1 (lines 226–231): Correct; one minor point
+
+- The translation, the identity for the flow of $\hat b$, the cost, and the mixing property are all fine.
+- *Minor (line 228).* $t\mapsto\|D_x\hat b(t)\|_{L^1}$ is Lipschitz but in general not $C^1$, because of the absolute value inside the norm. So $s$ is $C^{1,1}$, and the new $b$ is Lipschitz, not smooth, in $t$. Also, "flat to all orders" does not give compact support in $(0,1)$; for that, $\alpha$ must be constant near $0$ and $1$.
+- Nothing later needs more than this: $b$ bounded, Lipschitz in $t$, smooth in $x$, with $\sup_t\|D_xb(t)\|_1\le M_1$. Every function that is differentiated in $t$ ($w$, $\bar b$, $\tilde\zeta_q$) is convolved in $t$ with a heat kernel.
+- *Fix.* Either say so, or replace $\|D_x\hat b(r)\|_{L^1}$ in $s$ by the smooth majorant $\int(|D_x\hat b|^2+\eta^2)^{1/2}$ with $\eta$ small, and take $\alpha$ constant near the endpoints.
+- With the reparametrized field, $\sup_t\|D_xb(t)\|_1\le2(1+M_0)$ and the total cost is still $M_0$. Both checked.
+
+### 7. Steps 2–3 (lines 233–316): Correct
+
+- *Heat-kernel facts.* Checked: $\int|t|p_s=2\sqrt{s/\pi}$, $\int|\partial_tp_s|=(\pi s)^{-1/2}$, $\int|y|G_s=\sqrt{\pi s}$, $\|\nabla G_s\|_1=\sqrt\pi/(2\sqrt s)$, the Gaussian tails, and periodization.
+- *(2.1).* The semigroup property and Young's inequality.
+- *(2.2).* $(a-b)^2\le a^2-b^2$ for $0\le b\le a$, applied to the Fourier multipliers.
+- *(2.3).* Numerically (part H) for $M_1\in\{2,10,10^3,10^6,10^{12}\}$: $R_0\ge10$, $(R_0+2)^2/3\le0.48R_0^2$, and $e^{R_0^2/2}\le10^{42}M_1^8$.
+- *(2.4).* $\int|(n\cdot y)(a\cdot\nabla\phi^{(q)})|=\big(\int|u|K\eta_1(Ku)du\big)\big(\int|\eta_1'|\big)\le\frac1{2K}\cdot6$.
+- *Outer pigeonhole.* It uses that the terms of a telescoping sum of total at most $M_1$ are nonnegative.
+- *Inner pigeonhole (2.5).* It uses (2.2) and $\int_{-1}^2\|u_s\|^2\le\frac32$.
+- *The bullet list after (2.5).*
+  - $\tau_{k^*+1}\le\tau_{\rm in}$, because $\delta R\ge s_{k^*,N}^2$.
+  - $\delta\le\sigma/B<\tau/(3\cdot10^4)$, because $B\ge3\cdot10^4/\tau$.
+  - $B\ge10^{10}\gamma^{-5/2}\ge32/\gamma$, and $B\ge10^{10}(R_0+2)^2$.
+  - $\mathcal M(\tau_{\rm in},\sigma')\le\mathcal M(\tau_{k^*+1},\sigma')$.
+
+### 8. Step 4 (lines 318–342): Correct
+
+- The pointwise inequality $|A-\langle A,U\rangle_+U|_F^2\le2|A|_F(|A|_F-\langle A,U\rangle)$ holds in all three cases: $\langle A,U\rangle\ge0$, $\langle A,U\rangle<0$, and $U=0$.
+- The Cauchy–Schwarz step in (2.6) uses $\iint\langle A_{\rm fine}(t-s,x-y),U(t,x)\rangle\Psi=|\bar A(t,x)|_F$, so the second factor equals $\mathcal M(\tau_{\rm in},\sigma')-\mathcal M(\tau,\sigma)$.
+- $\bar A$ is traceless, since $\operatorname{tr}D_xb=\operatorname{div}b=0$. This is what makes Lemmas 2.2(2) and 2.3 applicable to $U$.
+- (2.7) follows from $\tilde\zeta_q=\zeta_q*\Psi$, with $(\pi\cdot\frac34)^{-1/2}<1$ and $2/\sqrt3<2$.
+
+### 9. Step 5 (lines 344–376): Correct
+
+- *The equations for $v$ and $w$.* $\partial_tv=-(bu)*\nabla p$ and $G=E_R*p+H$.
+- *Bound on $E_R$.* $\|E_R(t)\|_1\le\sqrt\pi R\|D_xb(t)\|_1$, which integrates in time to at most $2RM_1$.
+- *Bound on $H$.* $H$ has the stated double-integral form. The time integral is restricted to $s\in(0,1)$ because $b(s)=0$ elsewhere, which gives $\|H\|_1\le\frac{8M_1^2\tau_{\rm in}}{\sqrt\pi R}$.
+- *The commutator identity.* $b\cdot\nabla w_\delta-\operatorname{div}((bw)*\phi_\delta)=r_{\phi,\delta}(b,w)$, using $\operatorname{div}\bar b=0$.
+- *(2.8).* Multiplying by $\tilde\zeta_q$, integrating, and subtracting $w^2$ is allowed because $\sum_q\tilde\zeta_q\equiv1$. All signs agree.
+
+### 10. Step 6 (lines 378–397): Correct after a local fix at lines 395–396
+
+- *(2.9)* (lines 380–386) holds. Its three pieces:
+  - $\|\nabla u_{s}\|_2\le\|u\|_2\|\nabla p_{s^2}\|_1\le1/(\sqrt2s)$;
+  - Young's inequality in time applied to $2\|u_R-u_{s_{\rm hi}}\|\mathbf 1_{[-1,2]}$ gives $2\sqrt{3/(2N)}$;
+  - the tail term is at most $2e^{-1/(16\tau_{\rm in}^2)}\le32\tau_{\rm in}^2\le1/B$ (times $\sqrt2$ in $L^2$ over a time interval of length $2$, which still fits in $6/B$).
+- *Time $t'=-1/2$* is fine.
+- *Time $t'=3/2$* (lines 390–396). The pieces are fine: $u_R(1)\in[\frac7{32},\frac{25}{32}]$ from $\|p-(\mathbf 1_{B_\varepsilon}/|B_\varepsilon|)*p\|_1\le\varepsilon\|\nabla p\|_1<\varepsilon/R$; the inequality $x^2\le x-a(1-a)$ on $[a,1-a]$; and $\|u_R(1)-u_{s_{\rm hi}}(1)\|_2\le\sqrt{3/(2N)}$ from $u\equiv u(1)$ on $[1,2]$.
+- **Error (line 395–396).** The displayed inequality before line 395 sums $\|w^{(q)}_\delta(3/2)-w(3/2)\|_{L^2}$ over all $q=0,\dots,Q$. Line 395 bounds each term by $\frac6B+2\cdot10^{-6}$. The sum is then $(Q+1)(\frac6B+2\cdot10^{-6})$, and $(Q+1)\cdot2\cdot10^{-6}\ge8\cdot10^4$ because $Q\ge4\cdot10^{10}$. So the conclusion "at most $0.5+0.01-a(1-a)$" at line 396 does not follow from what is written. The bound $10^{-6}$ for $\|w(3/2)-u_R(1)\|_\infty$ is far too crude to be summed $Q+1$ times.
+- **Fix.** Either of the following repairs it.
+  - (a) Use the actual tail: $\|w(3/2)-u_R(1)\|_\infty\le e^{-1/(16\tau_{\rm in}^2)}\le16\tau_{\rm in}^2\le\frac1{2B}$, the same estimate as in (2.9). Then each term is at most $\frac{6}{B}+\frac1B$, and the sum is at most $7(Q+1)/B\le7\cdot10^{-6}$.
+  - (b) Do not sum the tail at all. Write $w=u_R(1)+e$ with $|e|\le10^{-6}$. Then $\sum_q\int\tilde\zeta_q|e^{(q)}_\delta-e|\le2\cdot10^{-6}$, because $\sum_q\tilde\zeta_q=1$. Only the $u_R(1)$ part is summed over $q$, giving at most $(Q+1)\cdot\frac{3.2}{B}$.
+
+  With either fix the $t'=3/2$ term is at most $0.5+10^{-5}-a(1-a)<0.34$, and $\mathrm{LHS}>0.11$ stands.
+
+### 11. Step 7, items 1–3 (lines 400–415): Correct
+
+- *Switching term.* The bound is $(Q+1)\frac{12}B\big(\frac{\sqrt2}\tau+\frac{4M_1}\sigma\big)$, which is at most the stated $(Q+1)(\frac3\tau+\frac{8M_1}\sigma)\frac6B$. This uses $\|\bar b\|_{L^2([-1/2,3/2]\times\mathbb T^2)}\le2M_1$ and $\|\cdot\|_{L^1}\le\sqrt2\|\cdot\|_{L^2}$.
+- *$G$-term.* Exactly $168\cdot10^{-6}$, by the definitions of $R$ and $\tau_{\rm in}$.
+- *Regularization term.* $96\cdot10^{-6}$. It uses $\|\bar b-\bar b_{\sigma'}\|_1\le\sqrt\pi\sigma'M_0$ and $\sigma'\le\delta/(10^6(Q+1)KM_1)$.
+
+### 12. Step 7, item 4 (lines 416–462): Correct after a local fix at line 454
+
+The following parts are correct.
+- *Tail.* $24(Q+1)KM_1e^{-R_0^2/4}=24\cdot10^{-6}$.
+- *Core comparison of $p^{(2D)}$ with $G$.* $\sum_{n\ne0}G_{t_0}(u-n)\le G_{t_0}(u)$ for $|u|\le(R_0+2)\sigma$. The shift bound has ratio $\le e^{0.067}\cdot2\le4$.
+- *Zero set.* On $S_{\rm zero}$, $|A_{\rm fine}|*\Psi=|A_{\rm fine}|*\Psi-|\bar A|\ge0$, and its integral is at most $\mathcal M(\tau_{\rm in},\sigma')-\mathcal M(\tau,\sigma)$.
+- *Rank-one core.* $A_{\rm fine}=f\,\iota a_q\otimes n_q+\tilde E$ with $|\tilde E|\le|E|+(6\gamma+2\pi/Q)|A_{\rm fine}|$. For fixed $(y,s)$ the change of variables $\zeta=z-s\delta y$ with the shift bound $4$ is legitimate, and $\sum_q\iint_{S_q}\iint f\Psi\le M_1$. Numerically (part H) the total is $0.00358$ for every $M_1$ tested.
+- *Rank-two geometry.*
+  - $\sigma_1=\sqrt\gamma\sigma/8$, and $|P^{-1}(s\delta y)|\le\sigma_1/2$ because $\delta\le\gamma\sigma/32$.
+  - The ellipses satisfy $x+P(B_{4\sigma_1}(\tilde y_i))\subset B_{R_0\sigma+1.125\sigma}(x)$.
+  - At most $315$ grid balls of radius $4\sigma_1$ overlap ($100\pi<315$), and the ellipses of radius $\sigma_1/2$ cover the core.
+  - The bounds $m_i,e_i\le M_1$ hold for each $t'$ because $\sup_t\|D_xb(t)\|_1\le M_1$; this is where Step 1 is used.
+- *Rank-two divergence trick.* $\int\delta^{-1}(\bar b(z)-\bar b(z-\delta y))\cdot\nabla\phi^{(0)}(y)\,dy=0$, which allows $w(z-\delta y)-w(z)$ in place of $w(z-\delta y)$.
+- *Bounded piece.* The constant is $2\cdot\frac2{3\pi}\cdot315\cdot80\cdot\pi\cdot12\sqrt2\approx5.7\cdot10^5\le10^6$. The area factor can be $\pi R_0^2\sigma^2$, smaller than the stated $\pi(R_0+2)^2\sigma^2$, which is harmless.
+
+**Error (line 454).** The Jensen step needs a function $F(e,m)$ such that $\int F(e,m)\,d\mu\le F(\int e\,d\mu,\int m\,d\mu)$ and $\sum_iF(e_i,m_i)\le F(\sum_ie_i,\sum_im_i)$.
+- The 13:00 version named $u\mapsto u(1+\log^+(1/u))$. The 13:15 version names $(m,e)\mapsto e(1+\log^+(m/e))$ and calls it jointly concave. Neither is concave.
+- On the line $e=1$, the second function is $m\mapsto1+\log^+m$, whose slope jumps from $0$ to $1$ at $m=1$. Concretely, $F(1,\frac12)=1$ and $F(1,\frac32)=1+\log\frac32$ have average $1.203>F(1,1)=1$. So Jensen's inequality fails in the needed direction.
+- Numerically (part G) the second difference of $u(1+\log^+(1/u))$ at $u=1$ is $+10^{-3}$.
+
+**Fix.** Replace it throughout by $\tilde F(e,m):=e\,(1+\log(1+m/e))$, the perspective of the concave function $r\mapsto1+\log(1+r)$. This function has all the properties needed:
+- it is jointly concave and positively $1$-homogeneous on $(0,\infty)\times[0,\infty)$, so both inequalities above hold for every finite measure $\mu$;
+- it is nondecreasing in each variable;
+- it dominates the old function: $e(1+\log^+(m/e))\le\tilde F(e,m)\le(1+\log2)\,e(1+\log^+(m/e))$.
+
+Part G confirms numerically that $u(1+\log(1+1/u))$ is concave and dominates $u(1+\log^+(1/u))$. With $\tilde F$, the chain gives
+$$|\mathrm I_{\rm r2,err}|\le C\gamma^{-3/2}e^{(R_0+2)^2/3}\,\tilde F\big(\sqrt2M_1J^{-1/2},M_1\big),\qquad C\approx1.7\cdot10^7,$$
+and $\tilde F(\sqrt2M_1J^{-1/2},M_1)\le\sqrt2M_1J^{-1/2}(1+\log(1+\sqrt J))$. The final arithmetic is unchanged up to a factor less than $2$. Part H gives $\log_{10}|\mathrm I_{\rm r2,err}|\le-11.4$ for every $M_1\ge2$ tested, against the required $-3$.
+
+In the final display ($3\cdot10^{66}M_1^{12}\cdot10^{-70}M_1^{-12}$), $\gamma^{-3/2}\le3\cdot10^{15}M_1^3$ and $e^{(R_0+2)^2/3}\le10^{42}M_1^8$ check.
+
+### 13. Step 7 total and the contradiction (lines 462–463): Correct
+
+The total is $7\times0.001+0.006=0.013<0.11$.
+
+### 14. Step 8 (lines 465–479): Correct
+
+- The bounds on $D_k$, $B_k$, $N_k$ and $B_kC_{\rm step}$ check, with $(R_0+2)^2\le10^3M_1$ and $\gamma^{-5/2}\le6\cdot10^{25}M_1^5$.
+- I checked $W_{k+1}\le A_02^{5W_k}$ numerically in the $\log_2$ domain for $M_1\in\{2,10,10^3,10^6\}$ and $W_k\in[10,10^5]$. The margin is at least $2^{85}$ (part H).
+- The induction $6U_{k+1}\le\operatorname{tow}_2(m+2)$ holds once $\operatorname{tow}_2(m)\ge16$.
+- $m_0\le10^4M_1\le J$, and $\log^*(1/\varepsilon)\le3J+1$.
+- The constant: $\frac12(4\cdot10^{280})^{-1/48}\approx7\cdot10^{-7}\ge10^{-7}$.
+- The typo $\log_2(1/(32\sigma_J))$ is now $\log_2(32/\sigma_J)$ (line 474); fixed.
+- The "in particular" at line 219 follows by combining the bound with Proposition 1.2 Step 1 of `earlier/research.md`, which was checked in `earlier/referee.md` #5. Take $c_0=\min(\frac12\cdot10^{-7},\,c_1/(2\cdot10^7))$.
+
+**Verdict on Theorem 2.5.** Correct after the fixes in items 10 and 12, with the remark of item 6.
+
+**Scope and novelty.**
+- The bound is extremely weak: $(\log^*(1/\varepsilon))^{1/48}$, against the upper bound $L/\log L$. But it is explicit and tends to infinity, which Q1 of `brief.md` asks for. As far as I can tell it is new.
+- `refs/qualitative-cost.pdf` gives no rate. `refs/earlier-attempts.md` lists no explicit bound for general flows.
+- The quantitative estimate of Q.-H. Nguyen for BV vector fields (arXiv:1805.01182, CPAM 2021) is the closest literature I know. Its threshold $\delta_0$ depends on the local representation data of the particular field, not only on $\|Db\|_{L^1}$, so it does not give an explicit mixing bound.
+- The proof is a quantitative version of Ambrosio's renormalization argument in two dimensions. Lemma 2.2 replaces Alberti's rank-one theorem near non-degenerate directions; anisotropic mollifiers handle nearly rank-one directions; and nested pigeonholing over scales supplies the smallness of the commutator.
+
+### 15. Theorem 3.1 (lines 494–533): Correct
+
+- Steps 1, 2, 4, 5 and 6 of Theorem 1.1 use only that each localized move preserves area and fixes the complement of its domain. Axis-parallelism is not used.
+- *Crossing pairs.* $d(z,w)\ge\ell(z)$, because $w\notin\Omega_i$ means no lift of $w$ lies in $\widehat\Omega_i$. And $d(\psi_iz,z)\le D_i$, because both points have lifts in $\widehat\Omega_i$.
+- *Layer cake.* $|\{\ell<t\}|=\int_0^t\mathcal H^1(\partial\widehat\Omega_{i,s})ds\le\pi D_it$, by the coarea formula, Cauchy's monotonicity of perimeter for nested convex sets, and $P\le\pi D$.
+- *Constant.* $|\Omega_i|\le\pi D_ir_{\rm in}$, $v\log(1+1/v)$ is increasing, and $2\pi(\frac12\log3+\log\frac32)=5.9992<6$.
+- *Special cases.* $z\mapsto2c-z$ and $z\mapsto c+J(z-c)$ are isometries of $\mathbb T^2$ ($J\in GL_2(\mathbb Z)$). On $B_{1/4}(c)$ the torus distance equals the lifted Euclidean distance.
+- *Numerics* (part I, 40 random convex polygons). $2\int\log(1+D/\ell)\le0.47\cdot6D^2$, and $|\{\ell<t\}|\le0.91\,\pi Dt$.
+- *Novelty.* A routine extension of Theorem 1.1(3), from axis-parallel rectangles to convex domains. It does answer the "non-axis-parallel turns" item of Q2: such turns do not help as long as all shears are vertical.
+
+### 16. Proposition 3.2 (lines 535–566): Correct after a local fix
+
+- The stream-function localization $b_\alpha=\nabla^\perp(\chi_\alpha\psi)$ and the operator splitting (Taylor expansion, discrete Gronwall, Riemann sums) are correct.
+- **Constant (line 550).** From $\|f\|_1\le\|\partial_1f\|_1+\|\partial_2f\|_1$ for mean-zero $f$, applied to each component of $\nabla\psi$, one gets $\|\nabla\psi\|_{L^1}\le2\|D^2\psi\|_{L^1}$, not $\sqrt2\|D^2\psi\|_{L^1}$. Hence $\|\psi\|_{L^1}\le2\sqrt2\|D_xb\|_{L^1}$. This is harmless, since $C_0$ is not specified.
+- **Interpretation (line 537).** "Equivalent up to an absolute constant factor to $M(\varepsilon)$" holds only in the tolerant form of Theorem 1.1(2). Uniform closeness of $Y$ to $X_1$ gives $|Y(A_1)\triangle X_1(A_1)|\to0$, since $\partial X_1(A_1)$ is smooth. It does not make $Y(A_1)$ itself $\kappa$-mixed. Please state it that way.
+- **Closing remark.** Point (2) is a heuristic, not a proved statement; please label it so. Point (1) is a correct observation: $N$ rotations of one disk by angle $2\pi/N$ each have total flow cost $O(1)$ but $\sum|\Omega_i|\to\infty$.
+- *Novelty.* Not new in substance.
+
+### 17. §2.3 [NUMERICAL]
+
+`scripts/test_rank2_scheffe.c` exists. I did not rerun it. My own tests (parts C and D) agree with its conclusions.
+
+## Entry 2 — 2026-11-26 13:24 EST (snapshot of `research.md` as of 13:15, 788 lines: new §§3.3–4.2)
+
+### 18. Theorem 3.3 (lines 580–598): Correct
+
+- *Shears.* $z\mapsto z+e\,G(k\cdot z)$ is a well-defined, area-preserving bijection of $\mathbb T^2$, with inverse $z\mapsto z-e\,G(k\cdot z)$. Its cost is $|k|\operatorname{TV}(G)$, since $z\mapsto k\cdot z\bmod1$ pushes Lebesgue measure on $\mathbb T^2$ forward to Lebesgue measure on $\mathbb T$.
+- *What is preserved.* Shears preserve $s=k\cdot z\bmod1$ because $k\cdot e=0$. Moves of Type C fix the complement of their domain. So $s$ is constant on each segment between visits.
+- *Segment inequality.* $\delta_a\le|k\cdot(\hat u-\hat v)|\le|k|\,d$. Also $\tilde r_a\le|k|\,d_\varepsilon$, in both cases $|k|\varepsilon\le\frac14$ and $|k|\varepsilon>\frac14$. And $\Delta_a\le\frac1{|k|}\mu_{T_a}(\gamma_a)$ holds at continuity points. Hence $\Delta_a/d_\varepsilon\le\mu_{T_a}(J)/\tilde r_a\le4\mu_{T_a}(J)/|J|$.
+- *Choice of $J$.* When $\tilde r_a<\frac14$ one has $|k|\varepsilon<\frac14$, so $\tilde r_a\ge\varepsilon\ge2^{-K_\varepsilon}$, and $k_0$ lies in $\{1,\dots,K_\varepsilon-2\}$.
+- *Step 5.* It goes through because $|\{z:k\cdot z\bmod1\in J\}|=|J|$.
+- *Numerics* (`referee-scripts/sec3_sec4_test.py`). Random compositions of 40 moves (shears with step-function profiles, and half turns of random rectangles), with $k\in\{(0,1),(1,2),(2,3),(3,-5),(7,4)\}$ and $\varepsilon\in\{10^{-3},2^{-12}\}$. On every pure-shear segment (up to 816 per test), $\Delta_a/d_\varepsilon\le4\mu_{T_a}(J)/|J|$ held. The maximal ratio was exactly $1$ in a dyadic equality case ($\tilde r_a=\varepsilon=2^{-12}$, $|J|=4\tilde r_a$). The integrated bound held with a large margin.
+- *Novelty.* New as far as I can tell. The statement that the constants do not depend on $|k|$ is the point: a change of variables by $SL_2(\mathbb Z)$ would distort distances by a factor depending on $|k|$.
+
+### 19. Corollary 3.4 (lines 600–606): Correct
+
+- The proof telescopes over the phases and applies Theorem 3.3 to each phase, with the push-forward of $\pi$. This needs the null set to be the union over all phases, which has measure zero.
+- Jensen: $\sum_q\frac{M_{C,q}}{M_C}\log(1+cA_{S,q}/M_{C,q})\le\log(1+cA_S/M_C)$.
+- $M_C=m+\sum|\Omega_i|$, and $x\mapsto x(1+\log(1+c/x))$ is monotone.
+- For the "in particular": $m\ge1$ gives $A_S/(m+\widetilde A_C/8)\le X:=m+\widetilde A_C+A_S$, so $\frac\kappa{16}L\le3X(1+\log(1+4(2+4K_\varepsilon)X))$.
+- It generalizes `earlier/research.md` Corollary 5.1b, which had alternating vertical and horizontal phases, to arbitrary rational directions.
+
+### 20. Theorem 3.5 (lines 616–711): Correct
+
+*Construction of the sets $D_k(c)$.*
+- For moves of Type C, $f_k(D\cap\Omega_k)\cup(D\setminus\overline{\Omega_k})$ is open and contained in $f_k(D)$. What remains is contained in $D\cap\partial\Omega_k$, which has measure zero. So $|D_k(c)|=\pi\rho^2$.
+- Membership is propagated for points off $\mathcal N$: $u\in D_0\Rightarrow F(u)\in D_N$, and $v\notin D_0\Rightarrow F(v)\notin D_N$, using bijectivity of $f_k$ and $D_k\subset f_k(D_{k-1})$.
+- (3.2) holds: an open ball of radius $\rho'\in(\rho,\frac12)$ embeds with area $\pi\rho'^2>\pi\rho^2$.
+- $E(B_\rho)=\pi\rho^2(\frac32+\log\frac1\rho)$; I recomputed it.
+
+*Case A* (lines 643–667).
+- The derivative formula for $\log r$ holds where both functions are differentiable, since $r(s,X_sz_0)\le g(s)$ with equality at $s=t$.
+- For one shear, $(b^{(m)}(p)-b^{(m)}(z))\cdot(p-z)=\eta\,(b^{(m)}(z+\alpha n)-b^{(m)}(z))\cdot e$.
+- The pointwise bounds hold: $|s|\le r\le|s|+d$, $d\le2r$, $|\eta|\le\sqrt{r^2-s^2}$, and $r^2-s^2<3|s|d$ for $|s|>d$.
+- For each fixed $s$, the map $z\mapsto w=z+sn$ preserves area. The constant is $4+4\sqrt3=10.93<11$.
+- $t\mapsto E(D_t)$ is Lipschitz, since $|\frac d{dt}\log r|\le M_\infty$ along trajectories.
+- $|\{c:w\in D_t(c)\}|=\pi\rho^2$ for almost every $w$. The modifications by taking interiors happen only where a preimage of $w$ lies on some $\partial\Omega_i$, a null set of $w$ that does not depend on $c$.
+- Averaging along the closed geodesics in direction $e_m$ isolates $D_xb^{(m)}$.
+
+*Case B, region 1* (lines 675–684).
+- $D'\cap\Omega_k=f_k(D\cap\Omega_k)$, and the relative boundaries correspond under the homeomorphism $f_k|_{\Omega_k}$. So $p\in\partial D'\cap\Omega_k$ gives $f_k^{-1}(p)\in\partial D$.
+- If $p\notin\Omega_k$, then $d(z,p)\ge\ell(z)$.
+- The layer-cake bound $\int_{\Omega_k}\log^+(\rho/\ell)\le\pi D_k\min(\rho,r_{\rm in})+\pi D_kr_{\rm in}\log^+(\rho/r_{\rm in})\le\pi D_k\rho(1+e^{-1})<5D_k\rho$ holds.
+
+*Case B, region 2* (lines 685–699).
+- If $D'\neq D$, then $\overline{\Omega_k}$ meets both $D$ and its complement, hence meets $\partial D$ by connectedness.
+- $D'$ and $D$ agree on the open set $\mathbb T^2\setminus\overline{\Omega_k}$, so their boundaries agree there. This gives $\operatorname{dist}(u,\partial D')\ge d_k(u)$ whenever $\operatorname{dist}(u,\partial D')<\operatorname{dist}(u,\partial D)$.
+- Steiner's formula $|\{0<d_k<t\}|=P_kt+\pi t^2$ holds for convex sets.
+- The integral equals $\pi\rho(D_k+\rho)\log(1+D_k/\rho)+\pi D_k\rho\le3\pi D_k\max(D_k,\rho)$ in both cases, $D_k\ge\rho$ and $D_k<\rho$.
+
+*Conclusion* (lines 705–711).
+- Subtracting $\log(1/\rho)$ is legitimate because $|D_N(c)|=\pi\rho^2$.
+- For $d(u,v)\ge2\rho$ and $c\in B_\rho(u)$: $v\notin B_\rho(c)$, $F(u)\in D_N(c)$, $F(v)\notin D_N(c)$, so $\operatorname{dist}(F(u),\partial D_N(c))\le d(F(u),F(v))$.
+- Only the first marginal of $\pi$ is used, through a function of $u$ alone.
+
+*Consistency check.* With no Type C moves and $\rho=\kappa/32$, (3.1) with the matching of Theorem 1.1 gives $\frac\kappa8\log\frac\kappa{32\varepsilon}\le\frac32+11KA_S$. This is the bound of `refs/shear-directions.pdf`.
+
+*Novelty.* The device of averaging Cooperman's distance-to-boundary energy over moving disks, and the resulting bound with localized maps interleaved arbitrarily with $K$-shear flows, are new as far as I can tell.
+
+### 21. Corollary 3.6 (lines 713–724): Correct, with one imprecise sentence
+
+- *Pull-back.* Pulling back the matching of Theorem 1.1 Step 1 gives first marginal $\le\mathrm{Leb}$, $d(u,v)\ge\kappa/16\ge2\rho$, $d(Fu,Fv)<\varepsilon$, and mass $>\kappa/8$.
+- *Part (1).* $D_i\max(D_i,\rho)=D_i^2$.
+- *Part (2).* $\rho\sum_{D_i<\rho}D_i\le\rho\sqrt{N_CA_C}\le\sqrt{A_C}\le\frac12(1+A_C)$, and $15\cdot\frac32<23$.
+- **Line 722, "in particular".** "Cost $o(L/K)$" should read: $KA_S+A_C+A_{\rm Lip}=o(L)$, with $A_C=\sum D_i^2$ the cost of the turns. Under that hypothesis, part (2) gives $\log^+(N_C^{-1/2}/\varepsilon)=o(L)$, that is, $N_C\ge\varepsilon^{-2+o(1)}$.
+- For comparison, the construction of `refs/sweeping-parallel-bands.tex` uses about $h^{-2}\asymp\varepsilon^{-2}$ turns. So the exponent $2$ cannot be lowered for that construction, but no matching statement is claimed.
+
+### 22. Proposition 4.1 (lines 734–760): Correct
+
+- *Stopping time.* $\min(|w(1)|,|h|)\le|w(\tau)|\le\int_0^\tau|b(X_t(u+h))-b(X_t(u))|dt$, and $|X_t(u+h)-X_t(u)|\le2|h|$ for $t\le\tau$.
+- *Averaging lemma.* $B_{|h|}(\frac{z+z'}2)\subset B_{2|h|}(z)\cap B_{2|h|}(z')$. With $\zeta=z+s(y-z)$, $\int_a^1s^{-3}ds\le\frac1{2a^2}$, giving $\frac2\pi\int_{B_{2|h|}(z)}|Dv(\zeta)||\zeta-z|^{-1}d\zeta$.
+- The indicator $t\le\tau(u)$ may be dropped after the pointwise bound, because the integrand is nonnegative.
+- Area preservation of $u\mapsto X_t(u)$ and of $u\mapsto X_t(u+h)$ is used, and $\int_{B_{2|h|}}|y|^{-1}dy=4\pi|h|$, so the constant is $\frac1{|h|}\cdot\frac2\pi\cdot2\cdot4\pi|h|=16$.
+- *Numerics* (part 2 of `sec3_sec4_test.py`). For the cellular flow $\nabla^\perp(a\sin2\pi x\sin2\pi y)$ with $a\in\{0.05,0.3,1\}$ and four shifts $h$, the ratio LHS$/(16\operatorname{cost})$ is $\le0.03$.
+- *Novelty.* It is a single-scale, truncated estimate of Crippa–De Lellis type at $p=1$. The Riesz potential at the single scale $|h|$ is bounded in $L^1$, which is why no maximal function is needed. I expect it is known in substance, but I have no reference.
+
+### 23. Corollary 4.2 (lines 762–770): Correct
+
+- *Area.* $|S_\ell|=\frac12$.
+- *Part (1).* Shifting by $h=(\ell/2,0)$ swaps the two colors of $V_\ell$, preserves $A_\ell$ and preserves $S_\ell$. $|G|\ge\frac12-\frac2{16}$, and the bound is $16\operatorname{cost}\ge\frac38\cdot\frac14$.
+- *Part (2).* The shift by $h=(0,\ell/2)$ changes the color of $A_{B\ell}$ on area exactly $1/B$; the stated $2/B$ is a safe overestimate. It swaps the colors of $A_\ell$ and preserves $S_\ell$. $|G'|\ge\frac18$.
+- **Interpretation in §4.2 (line 795).** "Corollary 4.2 rules out sequential Path II for all smooth divergence-free flows" holds only for schemes that pass, at successive times, through sets within area $1/16$ of $A_{\ell_J},A_{\ell_{J-1}},\dots,A_{\ell_1}$ (or of $V_\ell$ followed by $A_\ell$). For those, the cost is at least $J/512$. It says nothing about schemes like `refs/sweeping-parallel-bands.tex`, where the levels are interleaved and the intermediate images are not stripes. §4.2 is labelled [HEURISTIC], so this is a comment, not a verdict.
+
+### 24. §4.2 [HEURISTIC]
+
+Not checked as a proof. One factual remark on item 3, the cat map.
+- Item 3 claims that $C^B$ is realized outside area $\eta$ by $2B$ smooth periodic shears of total cost about $4B$. This is consistent with `earlier/referee.md` #17.
+- #17 concerned exact realization of $C^B$ as a time-one map, which is impossible, since $C^B$ acts nontrivially on $H_1(\mathbb T^2)$.
+- The collar version is fine. The Dehn twist $(x,y)\mapsto(x+y,y)$ agrees, outside the collar $\{1-\eta<y<1\}$, with the time-one map of the periodic field $(G(y),0)$, where $G(y)=y$ on $[0,1-\eta]$ and $G$ returns smoothly to $0$ on $[1-\eta,1]$. Its cost is $\operatorname{TV}(G)\approx2$.
+- The baker map $T_B$ has no such realization at cost $O(B)$ on record (#17, second part).
