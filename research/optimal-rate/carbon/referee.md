@@ -9,7 +9,7 @@ Background results used without a new check:
 
 ## Status table
 
-Updated 2026-11-26 17:16 EST, against `research.md` as of 17:06 (1027 lines). Line numbers: §§1–3.1 unchanged; Proposition 3.3 is at line 418, Theorem 3.4 at line 428; §7 rows use the current numbering (Theorem 7.2 at line 774, Proposition 7.5 at line 895); Theorem 8.1 is at line 965. No lower bound for general flows has been claimed.
+Updated 2026-11-26 17:55 EST, against `research.md` as of 17:49 (1227 lines). Line numbers: §§1–3.1 unchanged; Proposition 3.3 is at line 418, Theorem 3.4 at line 428; §7 rows use the current numbering (Theorem 7.2 at line 774, Proposition 7.5 at line 895); Theorem 8.1 is at line 965; §9 rows use the 17:49 numbering. No lower bound for general flows has been claimed. Theorem 9.1 shows that the route through $\eta^*$ (Theorem 7.2) is empty.
 
 | Claim (location in `research.md`) | Verdict | One line |
 |---|---|---|
@@ -34,11 +34,16 @@ Updated 2026-11-26 17:16 EST, against `research.md` as of 17:06 (1027 lines). Li
 | Proposition 6.1 (lines 686–709) | **Correct** | The stretching for a flow with $\sup|D_xb|\le M_\infty$ is at most $7200c_0(1+\log(1+M_\infty/c_0))$, by a truncated maximal function and Jensen. Known in substance (the maximal-function method of Crippa–De Lellis). The case $\varepsilon=0$ now uses Fatou's lemma; fixed. |
 | Corollary 6.2 (lines 711–719) | **Correct** | Steps with bounded gradient, in particular the mollified obstruction vortices for every $\sigma$, can be interleaved in Theorem 4.3 at a factor $1+\log M_*$. |
 | Theorem 7.1 (lines 745–772) | **Correct** | Pair stretching $\le7200a(2+\log^+\frac1{3600a})$ with $a=\|D\widehat X_1-I\|_{L^1}$. Static and known in substance (maximal function in $W^{1,1}$). Not controlled by the cost. |
-| Theorem 7.2 (lines 774–831) | **Correct (conditional reduction)** | Now in layer-cake form: $\Lambda^*(\varepsilon)\le9+2\int_1^L\eta^*(e^x)dx$. Proved necessary condition: $\int\eta^*(\Lambda)\,d\Lambda/\Lambda=\infty$. A bound $M\gtrsim L/\log L$ would follow from $\eta^*\le C/\log\Lambda$, which is the borderline decay; that decay is not proved (Entry 7). |
+| Theorem 7.2 (lines 774–831) | **Correct (conditional reduction)** | Now in layer-cake form: $\Lambda^*(\varepsilon)\le9+2\int_1^L\eta^*(e^x)dx$. Proved necessary condition: $\int\eta^*(\Lambda)\,d\Lambda/\Lambda=\infty$. A bound $M\gtrsim L/\log L$ would follow from $\eta^*\le C/\log\Lambda$, which is the borderline decay. Theorem 9.1 now shows $\eta^*\equiv1$, so no decay holds and (7.3) gives nothing (Entries 7 and 9). |
 | Proposition 7.3 (lines 833–846) | **Correct** | Reduction to the unit-cost Bianchini increment $\Gamma^*$; elementary. |
 | Proposition 7.4 (lines 852–889) | **Correct** | A weak bound for the outer-supremum maximal function along trajectories, with factor $K_\varepsilon$; and the count of Jacobian resets, $\int m\le2\operatorname{cost}$. Elementary. |
 | Proposition 7.5 (lines 895–919) | **Correct** | A shear of cost $2\varepsilon$ stretches pairs by $\gtrsim\operatorname{cost}\cdot L$, so Lemma 2.4 is sharp. The citation now reads $48$; fixed. |
 | Theorem 8.1 (lines 965–1002) | **Correct (conditional reduction)** | (8.2): $\Lambda^*(\varepsilon)\le8+2\int_1^L\eta^*_{\rm conc}(e^x)dx$, with the $\frac78$-concentration radius in place of the mean oscillation, so thin sets no longer count. (8.3) holds at one radius and threshold $1$ only. (8.4)–(8.5): one disk with a small Lagrangian budget and two separated sets of relative measure $\ge\frac1{32}$. No decay of $\eta^*_{\rm conc}$ is proved. |
+| Theorem 9.1 with Lemmas 9.1a–b (lines 1033–1096) | **Correct** | Gather tiny disks with traveling dipoles, swap the two gathered blobs, ungather: cost $<\delta$, $D\ne0$ on area $<\delta$, and $\mathcal M_{\rm osc}>\Lambda$ on area $>1-\delta$. Hence $\eta^*\equiv1$, and the reduction (7.3) is empty. New. |
+| Theorem 9.2 (lines 1104–1129) | **Correct** | The sweeping-bands construction restricted to one column of width $1/B$ costs $O(1)$. Iterating (8.1) gives $\eta^*_{\rm conc}(\Lambda)\gtrsim\frac{\log\log\Lambda}{\log\Lambda}$, so (8.2) alone can give at most $M\gtrsim L/(\log L)^2$. New. |
+| Theorem 9.3 (lines 1137–1182) | **Correct** | (1) Rank-one rigidity on $\mathbb T^2$: the periodic case of Hartman–Nirenberg; please cite. (2) The $L^1$ mass of the smaller singular value tends to $0$ on thin annular vortices and on the rounded-square turns as $p\to\infty$. So the construction can be realized with this mass $<\delta$. |
+| Proposition 9.4 (lines 1186–1192) | **Correct** | A sharp shear plus a strain that preserves vertical lines: $\|D\widehat X_1-I\|_{L^1}\le4e^{2M}(M+A_{\rm sh})$, hence $|E^{\rm conc}_\Lambda|=O(1/\Lambda)$. Elementary. |
+| §8 headings (lines 946, 952, 981) | **Fixed** | "Threshold-one" and "witness" replace the overstated wording (Entry 9, item 36). |
 
 ## Entries
 
@@ -448,3 +453,102 @@ Notation (lines 955–961):
 *Novelty.* The ingredients (concentration radius, Campanato-type telescoping, Vitali covering) are standard. The specific reduction is new as far as I can tell.
 
 *§8.2* is labelled heuristic; I did not check it. *§8.3*: the reported numbers are consistent with a direct computation. The strip occupies at most a fraction $2w/(\pi\rho)\approx0.085<\frac18$ of each disk of radius $\rho=0.06$. So $D$ is constant on more than $\frac78$ of each disk, and $\mathcal R_{\rm conc}=0$.
+
+## Entry 9 — 2026-11-26 17:55 EST (snapshot of `research.md` as of 17:49, 1227 lines)
+
+New: §9 (lines 1020–1218). Revised: the §8 headings (lines 946, 952, 981). No lower bound for general flows is claimed. §9 shows that the reduction of Theorem 7.2 is empty, and limits the reduction of Theorem 8.1.
+
+### 36. §8 headings: fixed
+
+"Scale-invariant single-radius rigidity" is now "threshold-one single-radius bound", and "dichotomy" is now "witness". This closes my remarks 2–3 in item 35.
+
+### 37. Lemmas 9.1a–9.1b and Theorem 9.1 (lines 1033–1096): Correct
+
+*Lemma 9.1a.*
+- On $B_1$, $\nabla^\perp\phi_e=e$. So the field $\ell\alpha(t)(\nabla^\perp\phi_e)((x-\gamma(t))/r)$ carries $\overline{B_r(p)}$ rigidly along the segment.
+- It is divergence-free, has spatial mean $0$, and costs $\ell\alpha(t)\,r^{-1}\cdot r^2C_\phi$ per unit time, so $C_\phi r\ell$ in total.
+
+*Lemma 9.1b.* I checked every clearance.
+- Initial centres have $|p_i|\ge L/(2m)\ge10mr$, and target centres have $3r\le|q_i|<3mr$.
+- Seg 1: $\ge76r$. Seg 2: $\ge4r$ from the column of the moving disk.
+- Seg 3: $\ge6r$ from parked disks of the same row. This uses the processing order: right half by increasing $a$, then left half by decreasing $a$.
+- Each path keeps distance $>3r$ from all other disk centres, so its $2r$-tube misses every other disk.
+- The tubes lie in $Q$, since $|x|,|y|\le L/2-36r$. Each path has length $<3L$.
+
+*Theorem 9.1, the gather.*
+- $N=2m^3$ is even, so the grid of centres $\frac{2I-1}{2N}$ is invariant under the shift by $(0,\frac12)$. That shift maps the configuration in $Q_{\alpha,0}$ onto that in $Q_{\alpha,1}$, which gives $\widehat G(z+(0,\frac12))=\widehat G(z)+(0,\frac12)$.
+- The conditions $20m^2r_i\le L_{i+1}$ reduce to $m^{1/4}\ge1000$.
+- Stage costs per quadrant: $\frac32,\frac{15}2,\frac{75}2$ (times $C_\phi m^{-1/4}$), so $186C_\phi m^{-1/4}$ in total.
+
+*The swap.*
+- The three moves keep the parked disk at horizontal distance $4R_3$ from the vertical paths, and $4R_3>2R_3+R_3$.
+- The support has area $<16R_3$, and the cost is $\le2C_\phi R_3(1+8R_3)$.
+
+*The map.*
+- $\widehat X_1=\widehat G^{-1}\widehat S\widehat G$. On the tiny disks of $Q_{\alpha,0}$, $\widehat S$ adds $(0,\frac12)$, and by the shift symmetry this conjugates to $D=(0,\frac12)$. On those of $Q_{\alpha,1}$, $D=(0,-\frac12)$.
+- $D=0$ off $\widehat G^{-1}(U_S)$, a set of area $<2000m^{-5/4}$.
+
+*The oscillation.*
+- Take $\rho=2/N$. Every $\hat u$ is within $1/(\sqrt2N)$ of a grid centre, so a disk of radius $w$ on which $|D|=\frac12$ lies in $B_\rho(\hat u)$.
+- Outside a set of area $<4000m^{-5/4}$ (Fubini and Markov), at least half of $B_\rho(\hat u)$ has $D=0$.
+- The two cases $|\bar c|\ge\frac14$ and $|\bar c|<\frac14$ give $\fint|D-\bar c|\ge\min(\frac18,\frac{w^2}{4\rho^2})=\frac{w^2}{4\rho^2}$. Hence $\mathcal M_{\rm osc}(D)\ge\frac{w^2}{4\rho^3}=\frac14m^{1/2}$.
+- The side claim on $\mathcal M_{\rm conc}$ uses the weak bound with constant $225$ of Proposition 6.1 Step 1, at level $\frac18$. Correct.
+
+*Consequences.* (9.1) $\eta^*\equiv1$ and (9.2) follow.
+- So (7.3) gives only $\Lambda^*(\varepsilon)\le9+2(L-1)$, which is empty: the route through $\eta^*$ is closed.
+- This is consistent with the necessary condition of item 33.
+- It also refutes the heuristic of §7.4 item 1 for $\mathcal M_{\rm osc}$, and that should be marked there.
+
+*Rerun.* I recompiled and reran `scripts/verify_oscillation_and_shear_turning.c` (in my scratchpad, about $3$ s). Every printed number in §9.5 reproduces, for example $C_\phi=39.848$, the fractions $1.000,1.000,0.990,0.973$, and the cost bound $0.1482$ at $m=10^{20}$.
+
+*Novelty.* New as far as I can tell. The mechanism, moving many tiny disks far at small total cost, also shows that no maximal function of $D$ built from averages, without truncation, can decay at unit cost.
+
+### 38. Theorem 9.2 (lines 1104–1129): Correct
+
+*The sublist $W_*$ of `refs/sweeping-parallel-bands.tex` §3.*
+- I checked against Lemma 2 there (lines 119–138) that Steps 1–4 apply to the sublist. For every column $I\subset I_*$, all shears with labels in $(t_1,t_2)$ are kept, because $t_2<2/B$. The other steps only use that the remaining maps form a subset.
+- Every column of $I_*$ has $e\le1/B\le1-2\ell$, so it has exchanges. The exchange partner $P_I$ may lie outside $I_*$. After Step 2 only vertical translations remain, so $W_*(I_*)=I_*$, and (1) of that paper gives $\mathbf 1_{A_1}(W_*z)=\mathbf 1_{A_h}(z)$ on $I_*$.
+
+*Cost.* Shears: $\frac2{B\tau}\cdot2B\tau=4$. Turns: $C_1/B$ per width over $B$ widths. So the total is bounded independently of $B$, and the flow splits into $M_*=\lceil C_*\rceil$ pieces of unit cost.
+
+*The contradiction.*
+- $|(A_1\cap I_*)\setminus S_{\rm int}|=\frac1{32B}$. With $\rho=4h$, the stripe fractions in each disk are $\ge\frac12-\frac1{8\pi}>\frac7{16}$.
+- $|\mathrm{Bad}|<\frac1{16B}$, and Markov leaves a point $u\in I_*^\circ$ whose disk meets both good sets outside $\mathcal E_\Lambda$.
+- Iterating (8.1) over the $M_*$ unit-cost pieces, then letting $\varepsilon\to0$ (legitimate for fixed distinct points), gives $d(Y\zeta_+,Y\zeta_-)\le(1+12\Lambda)^{M_*}8B^{-B}<\frac1{64}$. But the two images are $\ge\frac1{64}$ apart in the vertical direction.
+- The minimal admissible $B$ satisfies $(B-4)\log(B-4)\lesssim M_*\log\Lambda$, which gives (9.3).
+- Integrating, $2\int_1^L\eta^*_{\rm conc}(e^x)\,dx\gtrsim(\log L)^2$.
+
+*Consequence.* With Proposition 1.3, any bound obtained from (8.2) alone is at most $M(\varepsilon)\gtrsim L/(\log L)^2$. This strengthens the necessary condition I noted in item 35 ($\eta^*_{\rm conc}$ cannot decay faster than $1/\log\Lambda$) to the lower bound $\frac{\log\log\Lambda}{\log\Lambda}$. The fixed-flow form at the end of §9.4, which bounds $\int\min(L,\log(1+12\tilde m))$ for each unit-cost flow separately, is not affected. It remains an open target. New.
+
+### 39. Theorem 9.3 (lines 1137–1182): Correct
+
+*Part 1.*
+- (9.4): with $e=Jn$ one has $e\otimes n-n\otimes e=J$. Then $D_xv=JD^2\psi=(\lambda_1-\lambda_2)e\otimes n+\lambda_2J$. Its singular values are $|\lambda_1|$ and $|\lambda_2|$.
+- I checked the Codazzi identities (9.5).
+- The rigidity: if $\lambda_2\equiv0$, the lines in direction $e$ are straight; $\kappa'=-\kappa^2$ and $\lambda_1'=-\lambda_1\kappa$ along them. Boundedness then forces $\kappa=0$, so $D^2\psi$ is constant on whole lines. Two non-parallel such lines would meet, so $e$ is constant. An irrational direction is excluded by density together with $\int D_xv=0$.
+- This is the periodic case of the classical theorem of Hartman and Nirenberg (1959): solutions of $\det D^2\psi=0$ on $\mathbb R^2$ are functions of one linear variable plus affine terms. Please cite it.
+
+*Part 2(a).*
+- The singular values of $\omega(r)Jz$ are $|\omega+r\omega'|$ and $|\omega|$, so $\int|\lambda_2|\le4\pi r_0\mu\omega_0$.
+- $\operatorname{cost}\ge2\pi\int|(r^2\omega)'|\,dr\ge4\pi r_0^2\omega_0$. So even $\frac\mu{r_0}\operatorname{cost}$ bounds it, better than the stated $\frac{2\mu}{r_0}\operatorname{cost}$.
+
+*Part 2(b).*
+- Euler's identities give $M_pz=(\chi+2H_p\chi')\nabla H_p$, $|\nabla H_p|\le1$ and $|z|\ge\sqrt{\alpha_0}$. So $|\lambda_2|\le C_\chi$.
+- Off the diagonal wedges, $\rho^{2p-2}\le p^{-3}$ because $2p-2\ge\frac32p$. Then $|\partial_2H_p|\le p^{-3}$ and $|\partial_{22}H_p|,|\partial_{12}H_p|<p^{-1}$. Testing $u=e_2$ gives $(\sqrt2+\|\chi'\|_\infty)/p$.
+- The 8 wedges have total area $4\delta_p=8\log p/p$. This gives (9.7).
+- (9.8): the affine conjugation has aspect ratio $\le2$, and vertical shears have $\lambda_2=0$. The turn costs in `refs/sweeping-parallel-bands.tex` are uniform in $p$, as also checked in `~/bressan-construct/referee.md` item 1.
+
+*Significance.*
+- The $L^1$ mass of the smaller singular value cannot replace the cost of turning the shear direction: the construction can be realized with this mass $<\delta$.
+- This also bears on Corollary 6.3 of `~/bressan-neon-cp/research.md`, whose phases of rank two at all scales need $|\det U|\ge\gamma$ on almost all gradient mass. By (9.7), the turns with large $p$ fail that badly.
+
+### 40. Proposition 9.4 (lines 1186–1192): Correct
+
+- $b_1=v_1(t,z_1)$, so $\widehat X_{t,1}$ is a one-dimensional flow, and $\partial_{u_2}\widehat X_{t,2}=(\partial_{u_1}\widehat X_{t,1})^{-1}$.
+- In Duhamel's formula for $\partial_{u_1}\widehat X_{1,2}$, the change of variables $\xi=\widehat X_{s,1}(u_1)$ absorbs the Jacobian. This gives $\int|\partial_{u_1}\widehat X_{1,2}|\le Me^{2M}+e^MA_{\rm sh}$.
+- The $L^1$ Poincaré inequality on disks (constant $\le1$ by Acosta–Durán for convex sets, so $2$ is safe), Proposition 6.1 Step 1 and Theorem 8.1(1) give $3600\|D\widehat X_1-I\|_1/\Lambda$.
+- Elementary.
+
+### 41. §9.4 [HEURISTIC] and §9.5 [NUMERICAL]
+
+§9.4 summarizes accurately what §§8–9 prove: the routes through $\eta^*$ and through the $L^1$ mass of $\lambda_2$ are closed; through $\eta^*_{\rm conc}$, at most $L/(\log L)^2$; the fixed-flow form is open. §9.5: rerun, see item 37.

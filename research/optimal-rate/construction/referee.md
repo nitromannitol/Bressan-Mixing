@@ -12,7 +12,7 @@ Background results used without a new check:
 
 ## Status table
 
-Updated 2026-11-26 17:27 EST, against `research.md` as of 17:20 (782 lines). Rows for §§1–3 keep the 17:05 line numbers (§3 moved down by 2 lines; Lemma 3.1 is now at line 399, Theorem 3.2 at line 433). No construction of cost $o(L/\log L)$ and no lower bound for general flows has been claimed yet.
+Updated 2026-11-26 17:50 EST, against `research.md` as of 17:44 (947 lines). Rows for §§1–3 keep the 17:05 line numbers (§3 moved down by 2 lines; Lemma 3.1 is now at line 399, Theorem 3.2 at line 433). No construction of cost $o(L/\log L)$ and no lower bound for general flows has been claimed.
 
 | Claim (location in `research.md`) | Verdict | One line |
 |---|---|---|
@@ -26,8 +26,11 @@ Updated 2026-11-26 17:27 EST, against `research.md` as of 17:20 (782 lines). Row
 | Theorem 4.1 (lines 538–583) | **Correct** | Removes the $+m$ of Theorem 2.3 by a one-dimensional maximal function on the initial segment of each phase: $\widetilde A_{\rm loc}+A_S\gtrsim L/(K\log L)$ for $m\le L^K$. Same device as Neon's Theorem 5.11. |
 | Lemma 4.2 (lines 591–651) | **Correct** | Split $w=w*\phi_\delta+(w-w*\phi_\delta)$: the high part has $L^1$ norm $\le\delta\|D_xw\|_1$, and the low part satisfies the moving-disk estimate with $40+10\sqrt2\sqrt{\log(\rho/\delta)}$ times $M(|D_xw|^2)^{1/2}$. Every constant checked. |
 | Theorem 4.3 (lines 653–683) | **Correct** | $K$-shears plus vortices with macroscopic cores plus $W^{1,2}$ fields charged by $\int\|D_xw\|_{L^2}$: order $\sqrt L$. With vortices at all radii: order $\sqrt{\log L}$. |
-| Theorem 4.4 (lines 689–752) | **Correct after a stated local fix** | (4.9)–(4.11) hold. They remove the core-ratio hypothesis of Neon's Theorem 5.10 (order $\sqrt L$) and give order $L^{1/3}$ for $W^{1,2}$ disk flows. But the claim at line 710 that bounded $KA_S$ forces $A_V+A_{\rm area}=\Omega(L_0)$ does not follow: (4.9) gives only $(1+A_{\rm area})(1+A_V)\gtrsim L_0$ (Entry 2, item 13). |
+| Theorem 4.4 (lines 689–752) | **Correct** | (4.9)–(4.11) hold. They remove the core-ratio hypothesis of Neon's Theorem 5.10 (order $\sqrt L$) and give order $L^{1/3}$ for $W^{1,2}$ disk flows. The overstated consequence at lines 532 and 710 is now the product bound $(1+A_{\rm area})(1+A_V)\gtrsim L_0$; fixed (Entries 2–3, items 13 and 15). |
 | §3 citation note (lines 388–390) | **Fixed** | Now cites the earlier order-$\log L$ bound for vortices (Entry 2, item 9). |
+| Theorem 5.1 (lines 801–840) | **Correct** | Neon's band inequality (5.14) summed over blocks of light dyadic scales: the factor $1+32A_{\rm area}/\kappa$ of Neon's Theorem 5.8 becomes $1+2S_{\rm eff}$, and $S_{\rm eff}\le$ the number of occupied turn scales. |
+| Proposition 5.2 (lines 846–873) | **Correct after a stated local fix** | Part 1 is a genuine counterexample to the agent's own heuristic (1.6). Its constant $\frac1{20}$ should be $\frac1{24}$, since $m\le\frac14$ allows $\sqrt m=\frac12$ (line 861). Part 2: one shear stretches pairs by at most $m\log(1+\frac{4c}m)+4c\log(1+\frac m{4c})$. |
+| Proposition 5.3 (lines 882–918) | **Correct** | The loss of order $D\rho$ for pushing a moving disk through a turn of diameter $D$ is sharp even for the signed averaged increment, for one strip-exchange configuration. The overview sentence at line 793 claims more than that (Entry 3, item 18). |
 
 ## Entries
 
@@ -255,3 +258,88 @@ The note now cites the earlier order-$\log L$ bound for circular vortices from `
 - The run also prints the structured $V+H$ combs with a $2\times2$ deviation of $0.500$, that is, not mixed. §4.4 does not claim otherwise.
 - The grid search is at $N\le64$, where $L/\log L\approx3$. As the text says, it cannot distinguish rates.
 - §4.5 is labelled heuristic. I did not check it.
+
+## Entry 3 — 2026-11-26 17:50 EST (snapshot of `research.md` as of 17:44, 947 lines)
+
+New: §5 (lines 786–947), restricted to the discrete model of vertical shears, horizontal shears and rectangle turns. Revised: lines 532 and 710. No construction of cost $o(L/\log L)$ and no lower bound for general flows is claimed. §5.5 is a heuristic account of why the attempted constructions stall.
+
+### 15. Lines 532 and 710: fixed
+
+Both now state the product bound $(1+A_{\rm area})(1+A_V)=\Omega(\kappa^2L_0)$ for bounded $KA_S$, together with the two one-sided consequences. This closes item 13; Theorem 4.4 is now **Correct**.
+
+### 16. Theorem 5.1 (lines 801–840): Correct
+
+*The bands.*
+- A scale $j$ is heavy if $a_j>\kappa/32$. Heavy scales are left out of all bands.
+- Greedy blocks of light scales: two consecutive blocks have combined area $>\kappa/32$, so a run with $q_\ell$ blocks has $q_\ell\le1+64A_\ell/\kappa$.
+- The number of runs is $\le J_{\rm heavy}+1$, and $\min(1,32a_j/\kappa)=1$ on heavy scales. So $Q\le1+2S_{\rm eff}$.
+- The bands $[\delta_q,\rho_q]$ have ratios $R_q\ge2$, they are disjoint, and $\rho_Q\le\varepsilon2^{K_0}\le\kappa/64$.
+- $\sum_q\log(\rho_q/\delta_q)=(K_0-J_{\rm heavy})\log2$.
+- Turns with $\delta_q<D_i<\rho_q$ lie in the shells of block $B_q$, so their area is $\le\kappa/32$.
+
+*The sums.* I checked (5.14) of `refs/neon-notes.md` (line 1205): the left side $\iint_{\{d(u,v)\ge4\rho\}}\log^+\frac\rho{\max(d(Fu,Fv),\delta)}\,d\pi$ is $\ge\frac\kappa8\log\frac\rho\delta$ on the matching.
+- Coarse turns: $\rho_{q+1}\ge2\rho_q$ and $t=\frac12$ give $24\big(\frac1{1-t}+\frac{t\log(1/t)}{(1-t)^2}\big)=24(2+2\log2)<84$.
+- Tiny turns: $4|\Omega_i|$.
+- In-band turns: $\log(1+D_i/\delta_q)\le\log2+\log R_q$, so they cost $2\log2\,A_{\rm area}$ plus half the left side.
+- $|\Omega_i|\le\frac\pi4D_i^2$ gives $84+(4+2\log2)\frac\pi4<90$.
+- The leftover $\frac{\kappa\log2}{16}(J_{\rm heavy}+1)$ is absorbed by adding $1$ to the factor $3+22KA_S+2A_{\rm Lip}$.
+- The degenerate cases $K_0=0$ and $J_{\rm heavy}=K_0$ are handled correctly.
+
+*The consequence at the end of the statement.* Turns cost $\asymp D_i^2$, so a composition of cost $o(L/\log L)$ has $A_C=o(L)$ and $S_{\rm eff}\le32A_{\rm area}/\kappa=o(L/\log L)$. Then (5.1) forces $A_S=\omega(\log L)$, and so $J_{\rm occ}A_S\gtrsim(1+2S_{\rm eff})(4+22A_S)\gtrsim L$, with $J_{\rm occ}=\omega(\log L)$. Correct.
+
+*Comparison.* Since $2S_{\rm eff}\le64A_{\rm area}/\kappa$, (5.1) recovers Theorem 5.8 of `refs/neon-notes.md` up to a factor $2$ in that term. The gain is the bound $S_{\rm eff}\le J_{\rm occ}$: turns concentrated at few dyadic scales count once per scale. New as far as I can tell.
+
+### 17. Proposition 5.2 (lines 846–873): Correct after a stated local fix
+
+*Part 1.*
+- The pair map $(x,y)\mapsto(-x,y-2x)$ has Jacobian determinant $-1$ and maps $(-\frac m2,-c)\times\mathbb T$ onto $(c,\frac m2)\times\mathbb T$. So both marginals are $\le\mathrm{Leb}$.
+- $u=(-s,y)$ is fixed by $F$, and $v=(s,y+2s)$ moves up by $c/2$.
+- $d(u,v)^2=8s^2$ and $d(Fu,Fv)^2=8s^2+2cs+c^2/4$. Since $\log(1+t)>t/2$, the log-ratio is $>c/(16s)$, and $\int_c^{m/2}\frac c{16s}\,ds=\frac c{16}\log\frac m{2c}$.
+- *Slip* (line 861): "$m\log(1+c/m)+c\sqrt m\le c(1+\sqrt m)\le\frac54c$" needs $m\le\frac1{16}$. The hypothesis $\frac m4\le\frac1{16}$ allows $m$ up to $\frac14$, where $\sqrt m\le\frac12$ gives only $\frac32c$.
+- So the ratio exceeds $\frac1{24}\log\frac m{2c}$, not $\frac1{20}\log\frac m{2c}$. Please either change $\frac1{20}$ to $\frac1{24}$, or assume $m\le\frac1{16}$. The conclusion, that the ratio tends to $+\infty$ as $c/m\to0$, is unaffected.
+- This refutes the agent's own heuristic conjecture (1.6) of §1.3 (line 179), which was never claimed as proved.
+
+*Part 2.*
+- $|g(s(u))-g(s(v))|\le|Dg|(\gamma)=\nu(\gamma)/|k|$ on the shorter arc $\gamma$. Its length is $d_{\mathbb T}(s(u),s(v))\le|k|\,d(u,v)$.
+- Enlarging $\gamma$ slightly gives an open arc containing $s(u)$. So the displacement is $\le d(u,v)\,M^{\rm open}_{\mathbb T}\nu(s(u))$.
+- Passing from $d$ to $d_\varepsilon$ only lowers $\log^+$.
+- $\mu_1=s_\#\pi_1\le\mathrm{Leb}_{\mathbb T}$ with mass $m$, and the weak bound is $4c/\lambda$. The layer cake split at $4c/m$ gives (5.3) exactly.
+
+*Remark on scope.* The upper bound (5.3) and the example of Part 1 agree up to constants when $c\ll m$: both are of order $c\log(m/c)$. For $c\gtrsim m$ no matching example is given, so "exact two-sided" (line 792) should say "two-sided when $c\ll m$". The result is elementary and new as stated.
+
+### 18. Proposition 5.3 (lines 882–918): Correct
+
+*Setup.* $E(D')-E(D)=\int_D\log\frac{r(z)}{r'(f(z))}\,dz$, by the change of variables $w=f(z)$.
+
+*Region B ($|c_2|>\frac14$).*
+- On $P(c)\cap\Omega$ the needed inequality is $\operatorname{dist}(z,\partial(P\cap\Omega))\le r(z)$. It holds because the segment from $z$ to its nearest point of $\partial P$ leaves $P\cap\Omega$.
+- $f(P\cap\Omega)$ is a whole component of $D'(c)$, at distance $\ge a/2>\delta$ from $P\setminus\overline\Omega$. Its boundary therefore lies in $D'(c)^c$.
+- The nearest complement point of a point of $P\setminus\overline\Omega$ stays in $D'(c)^c$, because its reflection has negative first coordinate.
+
+*Region A.*
+- The description $D(c)=B_\rho(c)\setminus\overline{S_{\rm in}}$ (line 897) omits the piece $X(B_\rho(c)\cap S_{\rm in})\subset S_{\rm out}$. That piece is far from $\Omega$ and contributes $0$, so the omission is harmless, but please add it.
+- Case 2, losses inside $\Omega$: $<3D^2=6a^2$, by the computation of Lemma 2.2. Losses outside $\Omega$: only where the nearest point lies in the removed segment $(0,a/2)\times[-\delta/2,\delta/2]$; there $r\ge\frac{15}{32}a$ and the loss is $\le\frac38a^2$.
+- Case 2, gain on the quarter annulus $L_-$, for $c\in B_{\rho/2}(0)$:
+  - $(-a/2,0)\notin D'(c)$, because nearby points inside $\Omega$ are images of slit points.
+  - $r'(z)^2\le r^2-ar/\sqrt2+a^2/4<(r-a/4)^2$ for $r\ge a$ (the margin needs $r>0.905a$).
+  - $r(z)\ge r-a/32$.
+  - So the gain is $>\frac\pi{20}a(\frac\rho4-a)>0.039a\rho$.
+- Case 3 (the annulus of area $4\pi\rho a$): the loss is $\le6a^2+\pi D^2(1+\log(1+\rho/D))+2\pi D\rho$, by Steiner's formula with perimeter $4a<\pi D$.
+  - After the weight $4a/\rho$, the term with the logarithm is $\le8\pi a^2(a/\rho)(1+\log(1+\rho/D))$. Here $x\log(1/x)$ is increasing for $x<1/e$, so it stays below $0.02a^2$ for every $a\le\rho/16000$.
+  - The total is $<35.6a^2<40a^2$.
+- Final arithmetic: $0.00975-47/16000>0.0068$, and $0.0068/\sqrt2>1/250$.
+
+*Scope.*
+- The proposition shows that the bound $O(D\rho)$ for pushing a moving disk through a turn of diameter $D\ll\rho$ (Theorem 3.5 Case B and Theorem 5.8 of `refs/neon-notes.md`) cannot be improved to $O(D^2)$. This holds even for the signed increment averaged over centres, for the particular configuration $X$.
+- $X$ is a strip exchange of two $2\rho\times\delta$ rectangles. The statement does not claim that it arises within a mixing composition of small cost.
+- So it shows that one step of the argument is sharp; it does not show that the functional cannot give more than order $\sqrt L$. The phrase "establishing rigorously why Cooperman's moving-disk functional cannot break $\Omega(\sqrt L)$" (line 793) overstates this. Please weaken it to say that the per-turn estimate is sharp.
+
+### 19. §5.4 [NUMERICAL] and §5.5 [HEURISTIC]
+
+- I recompiled and reran `scripts/verify_sec5.c` and `scripts/test_mini_m_sharp.c` (in my scratchpad, under $1$ s each). Every printed number matches §5.4:
+  - $\max Q/(1+2S_{\rm eff})=0.6499$, with $0.9659$ and $0.7809$;
+  - the ratios $0.213,\dots,0.978$, the maximum $0.3466$ against (5.3), and the maximum $0.3226$ over the $15$ regimes;
+  - $\Delta E/(D\rho)=0.2863$ and $0.2945$;
+  - $0/1024$ and $0/16384$ mismatches for the commutators $T_2,T_3$.
+- The numerical lower bound in Test 1 is about twice the analytic bound $\frac c{16}\log\frac m{2c}$. This is consistent with item 17.
+- §5.5 is labelled heuristic. I did not check it.

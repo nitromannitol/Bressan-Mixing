@@ -529,7 +529,7 @@ In `scripts/verify_wave1.c` (Tests 4 and 4b):
 In this section we prove three sharp new lower-bound theorems closing major gaps in §§2–3 and `refs/neon-notes.md` §§5.6–5.7, and record our Wave 2 exact-grid and structural construction investigation:
 1. **Theorem 4.1 (`+m`-free multi-phase bound):** Responding to `referee.md` Entry 1, item 5, we remove the additive $+m$ penalty from Theorem 2.3 using the 1D maximal function of the full phase variation on each phase's initial segment, preserving the sharp $\Omega(L/(K\log L))$ bound up to $m \le L^K$ arbitrary rational direction switches (and $\Omega(L^\alpha)$ up to $m \le \exp(L^{1-\alpha})$) for arbitrary localized $L\log L$/$W^{1,p}$ ($p>1$) flows, circular vortices, and convex bi-Lipschitz maps.
 2. **Lemma 4.2 & Theorem 4.3 (Breaking the $p = 2$ critical-enstrophy barrier for simultaneous continuous-time flows):** `refs/neon-notes.md` Theorem 5.9 handled simultaneous $K$-shears + $W^{1,p}$ flows only for $p > 2$ and showed (§5.4 item 5) that $p = 2$ is sharp for Cooperman's raw moving-disk functional. By splitting $w = w_{\mathrm{low}} + w_{\mathrm{high}}$ at scale $\delta$ ($w_{\mathrm{low}} = w *_x \phi_\delta$), both $r$ and $\delta$ cancel identically on the inner balls $B_\delta(\tilde z), B_\delta(\tilde p)$, yielding the sharp $\sqrt{\log(\rho/\delta)}$ bound at the critical enstrophy exponent $p = 2$ (Lemma 4.2) and proving an unconditional **$\Omega(\sqrt{L})$** lower bound for simultaneous continuous-time $K$-shears + macroscopic-core radial vortices + $W^{1,2}$ flows (and **$\Omega(\sqrt{\log L})$** even with all-radii moving circular vortices, Theorem 4.3).
-3. **Theorem 4.4 (Core-free $\Omega(\sqrt{L})$ and critical-$W^{1,2}$ $\Omega(L^{1/3})$ for multi-scale disk flows):** Combining Lemma 3.1's radial split at $r_* = \rho_q$ (factoring each coarse circular vortex as $f_k = f_{k,\mathrm{in}}\circ f_{k,\mathrm{out}}$) with Lemma 4.2 simultaneously removes the uniform inner-core-ratio hypothesis $\alpha > 0$ from `refs/neon-notes.md` Theorem 5.10 (retaining $\Omega(\sqrt{L})$ in $K A_S + A_V + A_{\mathrm{area}}$ and $\Omega(L)$ for bounded $K A_S$) and extends multi-scale disk flows down to the critical exponent $p = 2$ at rate $\Omega(L^{1/3})$.
+3. **Theorem 4.4 (Core-free $\Omega(\sqrt{L})$ and critical-$W^{1,2}$ $\Omega(L^{1/3})$ for multi-scale disk flows):** Combining Lemma 3.1's radial split at $r_* = \rho_q$ (factoring each coarse circular vortex as $f_k = f_{k,\mathrm{in}}\circ f_{k,\mathrm{out}}$) with Lemma 4.2 simultaneously removes the uniform inner-core-ratio hypothesis $\alpha > 0$ from `refs/neon-notes.md` Theorem 5.10 (retaining $\Omega(\sqrt{L})$ in $K A_S + A_V + A_{\mathrm{area}}$ and the bilinear tradeoff $(1 + A_{\mathrm{area}})(1 + A_V) = \Omega(\kappa^2 L_0)$ for bounded $K A_S$) and extends multi-scale disk flows down to the critical exponent $p = 2$ at rate $\Omega(L^{1/3})$. *(Revised 2026-11-26 17:45 EST per `referee.md` Entry 2, item 13.)*
 
 ---
 
@@ -707,7 +707,7 @@ $$
   1 + K A_S + A_V + A_{\mathrm{area}} \ >\ \frac{\kappa}{412}\sqrt{L_0},
   \tag{4.10}
   $$
-  *and for any bounded shear budget $K A_S = O(1)$, $A_V + A_{\mathrm{area}} = \Omega(L_0)$.*
+  *and for any bounded shear budget $K A_S = O(1)$, (4.9) gives the bilinear bound $(1 + A_{\mathrm{area}})(1 + A_V) = \Omega(\kappa^2 L_0)$ (so $A_V = \Omega(L_0)$ when $A_{\mathrm{area}} = O(1)$, and $A_{\mathrm{area}} = \Omega(\kappa^2 L_0)$ when $A_V = O(1)$). (Corrected 2026-11-26 17:45 EST per `referee.md` Entry 2, item 13; an earlier wording overstated this as $A_V + A_{\mathrm{area}} = \Omega(L_0)$.)*
 - *(Critical $W^{1,2}$ $\Omega(L^{1/3})$)* *For $L_0 \ge 1$ and $A_{D,p} = A_{\mathrm{Lip}} = 0$ (including arbitrary multi-scale critical-$W^{1,2}$ disk flows + core-free circular vortices + $K$-shears + convex isometries),*
   $$
   1 + K A_S + A_V + A_{D, 2} + A_{\mathrm{area}} + A_C \ >\ \frac{\kappa}{2773}\, L_0^{1/3}.
@@ -780,3 +780,168 @@ We record two further structural obstructions from Wave 2 addressing `brief.md` 
 2. **Skinny elliptic vortices (`refs/elliptic-vortex-approximation.pdf`) as local horizontal shears:**
    - On a horizontal ellipse $E_{a, b}$ of semi-axes $a \gg b$, rotating by tiny angle $\theta = k b/a$ generates an approximate local horizontal shear $(x, y)\mapsto (x - k y,\, y + O(k b^2/a^2) x)$ of horizontal displacement $\Delta x \sim k b$ at smooth flow cost $\Theta(k a b) = \Theta(a\,\Delta x)$, whereas a rigid half-turn costs $\Theta(a^2)$.
    - While this shows why elliptic vortices cannot be approximated by circular vortices + straight shears without losing $\log(a/b)$, it does **not** beat $O(L/\log L)$ for sweeping exchanges: pushing a vertical strip of width $\ell/2$ across a front by $\Delta x = \frac{3}{2}\ell$ requires flux $\Phi \sim \ell$ across the vertical midline, and any skinny ellipse of length $2\ell$ and height $L_y$ has cost-to-flux ratio $\sim (2\ell\Delta x)/(L_y\Delta x) = 2\ell/L_y$, which is minimized at $O(1)$ aspect ratio ($L_y \sim \ell$, matching the $2\ell\times\ell$ rectangle half-turn) and is globally capped by Theorem 1.2 (1.5).
+
+---
+
+## 5. Focused Investigation of the HSSS $S_V + S_H + R$ Model: Adaptive Scale Bounds, Exact Resolution of (1.6), Cooperman Obstructions, and Construction Attempts (2026-11-26 17:45 EST)
+
+Following the supervisor's directive, we narrow all further work strictly to the discrete problem of Hadžić–Seeger–Smart–Street (§6.3 + §7): compositions $F = f_N\circ\cdots\circ f_1$ of vertical BV shears ($S_V$), horizontal BV shears ($S_H$), and rectangle half-turns / square quarter-turns ($R$, or more generally convex isometries/bi-Lipschitz maps), where `refs/neon-notes.md` Theorem 5.8 leaves the optimal cost between $\Omega(\sqrt{L})$ and $O(L/\log L)$.
+
+In this section we establish three new rigorous results directly in $S_V + S_H + R$:
+1. **Theorem 5.1 (Adaptive dyadic-scale strengthening of `refs/neon-notes.md` Theorem 5.8):** Replaces $A_{\mathrm{area}}$ in the bilinear product $A_{\mathrm{area}} A_S$ by the strictly smaller effective scale-area count $S_{\mathrm{eff}} := \sum_{j=1}^{K_0}\min(1, \frac{32 a_j}{\kappa}) \le \min(J_{\mathrm{occ}}, \frac{32 A_{\mathrm{area}}}{\kappa})$. Together with Theorem 4.1, this narrows the open $o(L/\log L)$ window further: any $o(L/\log L)$ composition in $S_V + S_H + R$ must simultaneously have $A_S = \omega(\log L)$, $A_{\mathrm{area}} = \omega(\log L)$, $J_{\mathrm{occ}} = \omega(\log L)$ occupied dyadic turn scales with $J_{\mathrm{occ}} A_S = \Omega(L)$, super-polynomially many $S_V\leftrightarrow S_H$ phase switches $m = L^{\omega(1)}$, and $N_C \ge \varepsilon^{-2+o(1)}$ turns.
+2. **Proposition 5.2 (Refutation of raw (1.6) when $c \ll m$, and sharp corrected single-shear localized inequality):** Proves via an explicit $45^\circ$-tilted pair measure on a single vertical jump shear that raw eq. (1.6) ($m\log(1+c/m) + c\sqrt{m}$) fails by an unbounded factor $\Omega(\log(m/c))$ as $c/m\to 0$, and proves the exact two-sided corrected single-shear bound $m\log(1 + \frac{4 c}{m}) + 4 c\log(1 + \frac{m}{4 c})$.
+3. **Proposition 5.3 (Sharpness of the signed $D\rho$ puncture loss in Cooperman's functional):** Proves via an explicit area-preserving slit involution $X$ that pushing a tiny turn $\Omega$ of diameter $D \ll \rho$ through Cooperman's moving-disk energy incurs $\ge \frac{1}{250} D\rho \gg D^2$ even for the **signed** averaged increment $\frac{1}{\pi\rho^2}\int_{\mathbb T^2}(E(f(X(B_\rho(c)))) - E(X(B_\rho(c))))\,dc$, establishing rigorously why Cooperman's moving-disk functional cannot break $\Omega(\sqrt{L})$ in $S_V + S_H + R$.
+
+We also record our exact-grid commutator tests ($T_2, T_3$) and our systematic construction / summation diagnostics in §§5.4–5.5.
+
+---
+
+### 5.1 Adaptive Dyadic-Scale Strengthening of Theorem 5.8 in $S_V + S_H + R$ [PROVED]
+
+**Theorem 5.1 (Adaptive dyadic-scale bilinear lower bound in $S_V + S_H + R$).** *Let $F = f_N\circ\cdots\circ f_1$ be a finite composition of smooth $K$-shears ($k\in\mathcal S$, total cost $A_S$) and convex bi-Lipschitz maps ($k\in\mathcal C$, total diameter-squared cost $A_C := \sum_{i\in\mathcal C} D_i^2$, $A_{\mathrm{Lip}} := \sum_{i\in\mathcal C}|\Omega_i|\log^+\operatorname{Lip}_d(f_i^{-1}|_{\Omega_i})$, $A_{\mathrm{area}} := \sum_{i\in\mathcal C}|\Omega_i|$), such that $|F(A_1)\triangle E| \le \eta \le \kappa/8$ for a set $E\subset\mathbb T^2$ that is $\kappa$-mixed at scale $\varepsilon < \kappa/64$ ($\kappa\in(0, 1/2)$, $L_0 := \log\frac{\kappa}{64\varepsilon} > 0$). Let $K_0 := \lfloor\log_2\frac{\kappa}{64\varepsilon}\rfloor \ge 0$. For $j = 1,\dots,K_0$, define the dyadic diameter shell $I_j := (\varepsilon 2^{j-1},\, \varepsilon 2^j]$, the shell turn area $a_j := \sum_{i\in\mathcal C,\, D_i\in I_j}|\Omega_i|$, and the effective scale-area count*
+$$
+S_{\mathrm{eff}} \ :=\ \sum_{j=1}^{K_0} \min\!\left(1,\ \frac{32 a_j}{\kappa}\right) \ \le\ \min\!\left(J_{\mathrm{occ}},\ \frac{32 A_{\mathrm{area}}}{\kappa}\right),
+$$
+*where $J_{\mathrm{occ}} := \#\{j\in\{1,\dots,K_0\} : a_j > 0\}$. Then*
+$$
+\frac{\kappa}{16}\log\frac{\kappa}{64\varepsilon}
+\ \le\ \big(1 + 2 S_{\mathrm{eff}}\big)\big(4 + 22 K A_S + 2 A_{\mathrm{Lip}}\big) + 90 A_C.
+\tag{5.1}
+$$
+*By the mollification argument of `refs/neon-notes.md` Corollary 5.3, (5.1) also holds with $K = 1$ for arbitrary finite compositions of discrete vertical and horizontal BV shears (or arbitrary rational BV shears) and convex bi-Lipschitz maps/turns ($A_{\mathrm{Lip}} = 0$ for $R$) whenever $\eta < \kappa/8$. In particular, for $S_V + S_H + R$, any composition of cost $o(L/\log L)$ must occupy $J_{\mathrm{occ}} = \omega(\log L)$ dyadic scales with $J_{\mathrm{occ}} A_S = \Omega(L)$.*
+
+*Proof.* If $K_0 = 0$, then $L_0 < \log 2$, so $\frac{\kappa}{16} L_0 < \frac{\kappa\log 2}{16} < 4 \le (1 + 2 S_{\mathrm{eff}})\cdot 4$, and (5.1) holds trivially. Assume now $K_0 \ge 1$, so $K_0\log 2 > L_0 - \log 2$.
+
+Call $j\in\{1,\dots,K_0\}$ **heavy** if $a_j > \frac{\kappa}{32}$ and **light** if $a_j \le \frac{\kappa}{32}$. Let $J_{\mathrm{heavy}} := \#\{j : a_j > \frac{\kappa}{32}\} \le S_{\mathrm{eff}}$. If $J_{\mathrm{heavy}} = K_0$ (no light scales), then $L_0 < (K_0 + 1)\log 2 = (J_{\mathrm{heavy}} + 1)\log 2 \le (1 + S_{\mathrm{eff}})\log 2$, so $\frac{\kappa}{16} L_0 < 4(1 + 2 S_{\mathrm{eff}})$ trivially.
+
+Assume now that at least one scale is light. Removing the $J_{\mathrm{heavy}}$ heavy indices from $\{1,\dots,K_0\}$ leaves $r \in \{1,\dots,J_{\mathrm{heavy}} + 1\}$ maximal contiguous runs of light indices. Partition each light run $\{u_\ell,\dots,v_\ell\}$ ($\ell = 1,\dots,r$) greedily from left to right into consecutive nonempty blocks $B_{\ell, 1},\dots,B_{\ell, q_\ell}$ by placing as many consecutive indices into each block as possible subject to $\sum_{j\in B_{\ell, s}} a_j \le \frac{\kappa}{32}$. By maximality of each block, every adjacent pair $(B_{\ell, 2t-1}, B_{\ell, 2t})$ within run $\ell$ has combined area $> \frac{\kappa}{32}$, so $\lfloor q_\ell/2\rfloor\cdot\frac{\kappa}{32} < A_\ell := \sum_{j=u_\ell}^{v_\ell} a_j$, giving $q_\ell \le 2\lfloor q_\ell/2\rfloor + 1 \le 1 + \frac{64 A_\ell}{\kappa}$. Summing over $\ell = 1,\dots,r$ gives the total block count
+$$
+Q \ :=\ \sum_{\ell=1}^r q_\ell \ \le\ r + \frac{64}{\kappa}\sum_{j\text{ light}} a_j
+\ \le\ 1 + J_{\mathrm{heavy}} + 2\sum_{j\text{ light}} \frac{32 a_j}{\kappa}
+\ \le\ 1 + 2\sum_{j=1}^{K_0}\min\!\left(1,\ \frac{32 a_j}{\kappa}\right) \ =\ 1 + 2 S_{\mathrm{eff}}.
+$$
+
+List all $Q$ blocks in increasing order as $B_q = \{u'_q,\dots,v'_q\}$ ($q = 1,\dots,Q$, with $u'_q \le v'_q < u'_{q+1}$), and set $\delta_q := \varepsilon 2^{u'_q - 1}$, $\rho_q := \varepsilon 2^{v'_q}$. Then $\varepsilon \le \delta_1 < \rho_1 \le \delta_2 < \cdots < \rho_Q \le \kappa/64$, each band has ratio $R_q := \rho_q/\delta_q = 2^{v'_q - u'_q + 1} \ge 2$ (whence $\rho_{q+1} \ge 2\delta_{q+1} \ge 2\rho_q$ and $\delta_{q+1} \ge \rho_q \ge 2\delta_q$ for every $q < Q$), and
+$$
+\sum_{q=1}^Q \log\frac{\rho_q}{\delta_q} \ =\ (K_0 - J_{\mathrm{heavy}})\log 2 \ >\ L_0 - (J_{\mathrm{heavy}} + 1)\log 2,
+\qquad
+\sum_{\substack{i\in\mathcal C \\ \delta_q < D_i < \rho_q}} |\Omega_i| \ \le\ \sum_{j\in B_q} a_j \ \le\ \frac{\kappa}{32}.
+$$
+Apply eq. (5.14) of `refs/neon-notes.md` Theorem 5.8 at $(\rho_q, \delta_q)$ on the scale-$\varepsilon$ matching $\pi$ and sum over $q = 1,\dots,Q$:
+1. *Coarse-turn sum ($\rho_q \le D_i$):* Since $\rho_{q+1} \ge 2\rho_q$, for each $i\in\mathcal C$ with $q_{\max} := \max\{q : \rho_q \le D_i\}$, $\rho_{q_{\max}-s}/D_i \le 2^{-s}$ ($s\ge 0$). Exactly as in `refs/neon-notes.md` lines 1213–1216 (with $t = 1/2$), $24\sum_{\rho_q\le D_i} D_i\rho_q(1 + \log(D_i/\rho_q)) \le 24(2 + 4/e) D_i^2 < 84 D_i^2$, totalling $\le 84 A_C$.
+2. *Tiny-turn sum ($D_i \le \delta_q$):* Since $\delta_{q+1} \ge 2\delta_q$, for each $i\in\mathcal C$ with $q_{\min} := \min\{q : \delta_q \ge D_i\}$, $D_i/\delta_{q_{\min}+s} \le 2^{-s}$, so $2\sum_{\delta_q\ge D_i}|\Omega_i|\log(1 + D_i/\delta_q) \le 2|\Omega_i|\sum_{s=0}^\infty 2^{-s} = 4|\Omega_i|$, totalling $\le 4 A_{\mathrm{area}}$.
+3. *In-band sum ($\delta_q < D_i < \rho_q$):* Since $R_q \ge 2$, $\log(1 + D_i/\delta_q) < \log(1 + R_q) < \log 2 + \log R_q$, so on band $q$ this sum is at most $2(\log 2)\sum_{\delta_q < D_i < \rho_q}|\Omega_i| + 2\cdot\frac{\kappa}{32}\log\frac{\rho_q}{\delta_q}$. Summing over disjoint bands gives $\le 2(\log 2) A_{\mathrm{area}} + \sum_{q=1}^Q \frac{\kappa}{16}\log\frac{\rho_q}{\delta_q}$.
+
+Combining all terms (noting $84 A_C + (4 + 2\log 2) A_{\mathrm{area}} < 90 A_C$) and subtracting $\sum_{q=1}^Q \frac{\kappa}{16}\log\frac{\rho_q}{\delta_q}$ from the left-hand side $\sum_{q=1}^Q \frac{\kappa}{8}\log\frac{\rho_q}{\delta_q}$ yields
+$$
+\frac{\kappa}{16}\big(L_0 - (J_{\mathrm{heavy}} + 1)\log 2\big)
+\ <\ Q\big(3 + 22 K A_S + 2 A_{\mathrm{Lip}}\big) + 90 A_C.
+$$
+Because $\frac{\kappa\log 2}{16} < 0.022 < 1$ and $J_{\mathrm{heavy}} + 1 \le 1 + S_{\mathrm{eff}} \le 1 + 2 S_{\mathrm{eff}}$, moving $\frac{\kappa\log 2}{16}(J_{\mathrm{heavy}} + 1)$ to the right-hand side and using $Q \le 1 + 2 S_{\mathrm{eff}}$ proves (5.1). $\square$
+
+---
+
+### 5.2 Exact Resolution of (1.6) for Single-Direction Shears: Counterexample for $c \ll m$ and Sharp Corrected Bound [PROVED]
+
+**Proposition 5.2 (Refutation of raw (1.6) when $c \ll m$, and exact localized single-shear bound).**
+1. *(Counterexample to raw eq. (1.6))* *For every $0 < c < m/4 \le 1/16$ and every $\varepsilon\in(0, c)$, let $F(x, y) := (x,\, (y + \frac{c}{2}\mathbf 1_{[0, 1/2)}(x))\bmod 1)$ be the single vertical jump shear of cost $\operatorname{TV}(\frac{c}{2}\mathbf 1_{[0, 1/2)}) = c$. Then there exists a positive Borel measure $\pi$ on $\mathbb T^2\times\mathbb T^2$ of total mass $\frac{m}{2} - c < m$ with both marginals $\pi_1, \pi_2 \le \mathrm{Leb}$ such that*
+   $$
+   \iint_{\mathbb T^2\times\mathbb T^2} \log^+\frac{d_\varepsilon(Fu, Fv)}{d_\varepsilon(u, v)}\,d\pi(u, v) \ >\ \frac{c}{16}\log\frac{m}{2 c},
+   \tag{5.2}
+   $$
+   *so the ratio of the left-hand side to $m\log(1 + c/m) + c\sqrt{m}$ exceeds $\frac{1}{20}\log\frac{m}{2 c} \to +\infty$ as $c/m\to 0$.*
+2. *(Sharp corrected single-shear localized bound)* *Let $F(z) = z + e\,g(k\cdot z)\bmod\mathbb Z^2$ be any rational BV shear ($k\in\mathbb Z^2\setminus\{0\}$ primitive, $e := k^\perp/|k|$, cost $c := |k|\operatorname{TV}(g) > 0$). For every $\varepsilon \ge 0$ ($d_0 := d$) and every positive Borel measure $\pi$ on $\mathbb T^2\times\mathbb T^2$ of total mass $m := \pi(\mathbb T^2\times\mathbb T^2) \in (0, 1]$ with $\pi_1, \pi_2 \le \mathrm{Leb}$, supported off the measure-zero union of discontinuity lines of $F$,*
+   $$
+   \iint_{\mathbb T^2\times\mathbb T^2} \log^+\frac{d_\varepsilon(Fu, Fv)}{d_\varepsilon(u, v)}\,d\pi(u, v)
+   \ \le\ m\log\!\left(1 + \frac{4 c}{m}\right) + 4 c\log\!\left(1 + \frac{m}{4 c}\right).
+   \tag{5.3}
+   $$
+
+*Proof.*
+**Part 1.** Define $\pi$ as the pushforward of Lebesgue measure on $(-m/2, -c)\times\mathbb T$ under $(x, y)\mapsto \big((x, y),\, (-x,\, y - 2 x)\big)\in\mathbb T^2\times\mathbb T^2$ (identifying $\mathbb T$ with $[-1/2, 1/2)$). Clearly $\pi(\mathbb T^2\times\mathbb T^2) = \frac{m}{2} - c < m$, $\pi_1 = \mathbf 1_{(-m/2, -c)\times\mathbb T}\mathrm{Leb}\le\mathrm{Leb}$, and $(x, y)\mapsto(-x, y - 2 x)$ is a bijection $(-m/2, -c)\times\mathbb T \to (c, m/2)\times\mathbb T$ of Jacobian determinant $-1$, so $\pi_2 = \mathbf 1_{(c, m/2)\times\mathbb T}\mathrm{Leb}\le\mathrm{Leb}$. For $s := -x \in (c, m/2)$, $u = (-s, y)\in(-1/2, 0)\times\mathbb T$ is fixed by $F$ while $v = (s, y + 2 s)\in(0, 1/2)\times\mathbb T$ shifts vertically by $+c/2$. Since $2 s < m \le 1/4$ and $2 s + c/2 < 5 m/4 \le 5/16 < 1/2$, we have $d(u, v)^2 = 8 s^2 > 8\varepsilon^2$ and $d(Fu, Fv)^2 = (2 s)^2 + (2 s + c/2)^2 = 8 s^2 + 2 c s + c^2/4 > 8 s^2(1 + \frac{c}{4 s})$. Because $\frac{c}{4 s} \in (0, 1/4)$ and $\log(1 + t) > t/2$ on $(0, 1)$, we obtain $\log\frac{d_\varepsilon(Fu, Fv)}{d_\varepsilon(u, v)} = \frac{1}{2}\log\frac{d(Fu, Fv)^2}{d(u, v)^2} > \frac{c}{16 s}$. Integrating over $s\in(c, m/2)$ yields (5.2). Meanwhile, $m\log(1 + c/m) + c\sqrt{m} \le c(1 + \sqrt{m}) \le \frac{5}{4} c$, so the ratio exceeds $\frac{1}{20}\log\frac{m}{2 c}$.
+
+**Part 2.** Put $s(z) := k\cdot z\bmod 1\in\mathbb T$, $\nu := |k|\,|Dg|$ on $\mathbb T$ ($\nu(\mathbb T) \le c$), and define the 1D open-arc maximal function $M_{\mathbb T}^{\mathrm{open}}\nu(s_0) := \sup\{\frac{\nu(U)}{|U|} : U\subset\mathbb T\text{ open arc with } s_0\in U\}$. By the exact proof of Theorem 4.1 Step 1 (which already passes to open arcs $U_s$ of length $< 1/2$), $|\{s_0\in\mathbb T : M_{\mathbb T}^{\mathrm{open}}\nu(s_0) > \lambda\}| \le \frac{4 c}{\lambda}$ for every $\lambda > 0$.
+
+Fix $(u, v)\in\operatorname{supp}(\pi)$. If $s(u) = s(v)$ then $d(Fu, Fv) = d(u, v)$ and the integrand is $0$. Otherwise, let $\gamma\subset\mathbb T$ be a shortest open arc between $s(u)$ and $s(v)$ of length $\delta := d_{\mathbb T}(s(u), s(v)) \in (0, 1/2]$, so $\delta \le |k|\,d(u, v)$. Extending $\gamma$ past $s(u)$ by any $\eta > 0$ yields an open arc $U_\eta\subset\mathbb T$ containing $s(u)$ and $\gamma$ of length $\delta + \eta$, whence $\frac{\nu(\gamma)}{\delta} = \lim_{\eta\downarrow 0}\frac{\nu(\gamma)}{\delta + \eta} \le M_{\mathbb T}^{\mathrm{open}}\nu(s(u))$. Thus
+$$
+\big|g(s(u)) - g(s(v))\big| \ \le\ \frac{1}{|k|}\nu(\gamma) \ \le\ \frac{\delta}{|k|}\,M_{\mathbb T}^{\mathrm{open}}\nu(s(u)) \ \le\ d(u, v)\,M_{\mathbb T}^{\mathrm{open}}\nu(s(u)),
+$$
+giving $\log^+\frac{d_\varepsilon(Fu, Fv)}{d_\varepsilon(u, v)} \le \log^+\frac{d(Fu, Fv)}{d(u, v)} \le \log(1 + M_{\mathbb T}^{\mathrm{open}}\nu(s(u)))$. Put $\mu_1 := s_\#\pi_1$ on $\mathbb T$; since $s_\#\mathrm{Leb}_{\mathbb T^2} = \mathrm{Leb}_{\mathbb T}$ and $\pi_1 \le \mathrm{Leb}_{\mathbb T^2}$, we have $\mu_1 \le \mathrm{Leb}_{\mathbb T}$ and $\mu_1(\mathbb T) = m$, so $\mu_1(\{M_{\mathbb T}^{\mathrm{open}}\nu > \lambda\}) \le \min(m,\, 4 c/\lambda)$. Writing $\log(1 + y) = \int_0^y \frac{d\lambda}{1 + \lambda}$ and splitting at $\lambda_0 := 4 c / m$ gives
+$$
+\iint \log^+\frac{d_\varepsilon(Fu, Fv)}{d_\varepsilon(u, v)}\,d\pi
+\ \le\ \int_0^{4 c/m} \frac{m}{1 + \lambda}\,d\lambda + \int_{4 c/m}^\infty \frac{4 c}{\lambda(1 + \lambda)}\,d\lambda
+\ =\ m\log\!\left(1 + \frac{4 c}{m}\right) + 4 c\log\!\left(1 + \frac{m}{4 c}\right). \quad\square
+$$
+
+---
+
+### 5.3 Exact Sharpness of the Signed $D\rho$ Puncture Loss in Cooperman's Functional [PROVED]
+
+In `refs/neon-notes.md` Theorem 3.5 Case B and Theorem 5.8, pushing Cooperman's moving-disk energy $E(D) := \int_D \log\frac{1}{\operatorname{dist}(z, \partial D)}\,dz$ through a small turn $f$ of diameter $D \ll \rho$ incurs an upper bound $O(D\rho)$ instead of $O(D^2)$, forcing the $Q$-band splitting that stalls at $\Omega(\sqrt{L})$. One might hope that keeping the **signed** difference $E(f(D(c))) - E(D(c))$ (instead of taking $\log^+$ pointwise) cancels the $D\rho$ term down to $O(D^2)$. We prove this is false: the $D\rho$ puncture loss is sharp even for the signed averaged increment.
+
+**Proposition 5.3 (Sharp signed $D\rho$ puncture lower bound for Cooperman's moving-disk energy).** *Let $\rho\in(0, 1/16]$ and $a\in(0, \rho/16000]$, so the open square $\Omega := (-a/2, a/2)^2\subset\mathbb T^2$ has diameter $D := a\sqrt{2}$. Let $f : \mathbb T^2\to\mathbb T^2$ be the $180^\circ$ half-turn of $\Omega$ about $(0, 0)$ (fixing $\mathbb T^2\setminus\Omega$). Then there exists an explicit area-preserving involution $X : \mathbb T^2\to\mathbb T^2$ such that, setting $D(c) := \operatorname{int}(X(B_\rho(c)))$ and $D'(c) := \operatorname{int}(f(D(c)))$,*
+$$
+\frac{1}{\pi\rho^2}\int_{\mathbb T^2}\Big(E(D'(c)) - E(D(c))\Big)\,dc \ >\ \frac{1}{250}\,D\rho.
+\tag{5.4}
+$$
+
+*Proof.* Identify $\mathbb T^2$ with $[-1/2, 1/2)^2$ and set $\delta := a/16$. Define the two disjoint open rectangles of area $2\rho\delta$
+$$
+S_{\mathrm{in}} := (0, 2\rho)\times(-\delta/2, \delta/2), \qquad
+S_{\mathrm{out}} := (0, 2\rho)\times\left(\frac{1}{2} - \frac{\delta}{2},\ \frac{1}{2} + \frac{\delta}{2}\right)\pmod 1,
+$$
+and let $X$ swap $S_{\mathrm{in}}$ and $S_{\mathrm{out}}$ by vertical translation $(x, y)\mapsto(x, (y + 1/2)\bmod 1)$ while fixing $\mathbb T^2\setminus(S_{\mathrm{in}}\cup S_{\mathrm{out}})$. For every $c\in\mathbb T^2$, $D(c)$ and $D'(c)$ are open sets of area $\pi\rho^2$; write $r(z) := \operatorname{dist}(z, D(c)^c)$ and $r'(z) := \operatorname{dist}(z, D'(c)^c)$. Split $c = (c_1, c_2)\in[-1/2, 1/2)^2$ into two regions:
+
+**Region B ($|c_2| > 1/4$).** Since $\rho \le 1/16$, $B_\rho(c)$ is strictly disjoint from $\overline{S_{\mathrm{in}}}\cup\overline{\Omega}$, so $D(c) = (B_\rho(c)\setminus\overline{S_{\mathrm{out}}}) \cup P(c)$ where $P(c) := X(B_\rho(c)\cap S_{\mathrm{out}}) \subset S_{\mathrm{in}}$. Every point of $B_\rho(c)\setminus\overline{S_{\mathrm{out}}}$ lies at distance $> 1/8 = 2\rho$ from $\overline{\Omega}$ while having $r(z) \le \rho$, so $f$ leaves $r(z)$ unchanged there. On $P(c)\subset S_{\mathrm{in}}$, every point has $r(z) \le \delta/2$, and $D'(c)\cap B_{2\rho}(0) = (P(c)\setminus\overline{\Omega})\cup f(P(c)\cap\Omega)$ separates $P(c)\setminus\overline{\Omega}\subset(a/2, 2\rho)\times(-\delta/2, \delta/2)$ from $f(P(c)\cap\Omega)\subset(-a/2, 0)\times(-\delta/2, \delta/2)$ by distance $\ge a/2 > \delta$. Hence $r'(z) \le r(z)$ on $P(c)\setminus\overline{\Omega}$ and $r'(f(z)) \le \operatorname{dist}(f(z), \partial(f(P(c)\cap\Omega))) = \operatorname{dist}(z, \partial(P(c)\cap\Omega)) \le r(z)$ on $P(c)\cap\Omega$. Thus $E(D'(c)) - E(D(c)) \ge 0$ for every $c$ in Region B.
+
+**Region A ($|c_2| \le 1/4$).** Here $B_\rho(c)\cap\overline{S_{\mathrm{out}}} = \emptyset$, so $D(c) = B_\rho(c)\setminus\overline{S_{\mathrm{in}}}$.
+1. *If $|c| \ge \rho + a$:* Then $B_\rho(c)\cap\Omega = \emptyset$, so $D'(c) = D(c)$ and $E(D'(c)) - E(D(c)) = 0$.
+2. *If $|c| < \rho - a$:* Then $\overline{\Omega}\subset B_\rho(c)$, so $D'(c) = B_\rho(c)\setminus S'$ where $S' := ([-a/2, 0]\cup[a/2, 2\rho])\times[-\delta/2, \delta/2]$.
+   - *Negative part on $D(c)\cap\Omega$:* Let $p(z)\in D(c)^c$ be closest to $z\in D(c)\cap\Omega$. If $p(z)\in\overline{\Omega}$, then $f(p(z))\in D'(c)^c$ and isometry of $f|_{\overline{\Omega}}$ gives $r'(f(z)) \le r(z)$. If $p(z)\notin\overline{\Omega}$, then $p(z)\in D'(c)^c$, $r(z) \ge \operatorname{dist}(z, \partial\Omega)$, and $r'(f(z)) \le d(f(z), z) + r(z) \le D + r(z)$. Hence $\int_{D(c)\cap\Omega}\log^+\frac{r'(f(z))}{r(z)}\,dz \le \int_\Omega\log(1 + \frac{D}{\operatorname{dist}(z, \partial\Omega)})\,dz < 3 D^2 = 6 a^2$ (Lemma 2.2 Step 2).
+   - *Negative part on $D(c)\setminus\Omega$ ($f(z) = z$):* Since $D(c)^c\setminus D'(c)^c = (0, a/2)\times[-\delta/2, \delta/2]$, $r'(z) > r(z)$ requires $p(z)\in(0, a/2)\times[-\delta/2, \delta/2]$. If $x \le 0$ or $x \ge a/2$, the projection $(0, v)$ or $(a/2, v)$ lies in $S'\subset D'(c)^c$ and is closer to $z$ than $(u, v)$ for $u\in(0, a/2)$, so $r'(z) \le r(z)$. Thus $r'(z) > r(z)$ only on $x\in(0, a/2)$, $|y|\ge a/2$, where $r(z) = |y| - \delta/2 \ge \frac{15}{32} a > \frac{a}{3}$ and $r'(z) \le |z - (a/2, \operatorname{sgn}(y)\delta/2)| \le \sqrt{r(z)^2 + a^2/4}$, giving $\log\frac{r'(z)}{r(z)} \le \frac{a^2}{8 r(z)^2}$. Integrating over $x\in(0, a/2)$ and $r\ge a/3$ contributes at most $2\cdot\frac{a}{2}\int_{a/3}^\infty \frac{a^2}{8 r^2}\,dr = \frac{3}{8} a^2$. Thus the total negative part for every $|c| < \rho - a$ is $< 7 a^2$.
+   - *Positive part for $c\in B_{\rho/2}(0)$ (area $\frac{1}{4}\pi\rho^2$):* Consider the left quarter-annulus $L_- := \{(r\cos\theta, r\sin\theta) : a \le r \le \rho/4,\ 3\pi/4 \le \theta \le 5\pi/4\}\subset D(c)\setminus\Omega$. For $z\in L_-$, $\operatorname{dist}(z, \partial B_\rho(c)) > \rho/4 \ge r$, and every $(u, v)\in\overline{S_{\mathrm{in}}}$ ($u\ge 0$, $|v|\le\delta/2$) satisfies $|z - (u, v)| \ge |z - (u, 0)| - \delta/2 \ge r - a/32$, so $r(z) \ge r - a/32$. Meanwhile $(-a/2, 0)\in S'\subset D'(c)^c$, so $r'(z)^2 \le r^2 + a r\cos\theta + a^2/4 \le r^2 - \frac{a r}{\sqrt{2}} + \frac{a^2}{4} < (r - a/4)^2$ (since $r \ge a$ and $\frac{1}{\sqrt{2}} - \frac{1}{2} > \frac{3}{16}$), giving $r'(z) < r - a/4$. Hence $\frac{r(z)}{r'(z)} > 1 + \frac{7 a}{32 r}$ and $\log\frac{r(z)}{r'(z)} > \frac{7 a}{64 r} > \frac{a}{10 r}$ (as $\log(1 + t) > t/2$ on $(0, 1)$). Integrating over $L_-$ gives
+     $$
+     \int_{L_-}\log\frac{r(z)}{r'(z)}\,dz \ >\ \frac{\pi}{2}\int_a^{\rho/4} \frac{a}{10 r}\,r\,dr \ =\ \frac{\pi}{20} a\left(\frac{\rho}{4} - a\right) \ >\ 0.039\,a\rho.
+     $$
+3. *If $\rho - a \le |c| < \rho + a$ (annulus of area $4\pi\rho a$):* Using $f = f^{-1}$, we bound $E(D(c)) - E(D'(c)) = \int_{D'(c)}\log\frac{r'(w)}{r(f(w))}\,dw$ pointwise. On $w\in D'(c)\cap\Omega$, if the closest point $q\in D(c)^c$ to $f(w)$ lies in $\Omega$ then $r'(w) \le r(f(w))$; otherwise $r(f(w)) \ge \operatorname{dist}(f(w), \partial\Omega)$ and $r'(w) \le r(f(w)) + D$, integrating to $< 3 D^2 = 6 a^2$. On $w\in D'(c)\setminus\Omega$, $r'(w) > r(w)$ requires $q\in\Omega$, so $d(w, \Omega) \le r(w) \le \rho$ and $r'(w) \le r(w) + D$, integrating via Steiner's formula ($\mathcal H^1(\partial\Omega) = 4 a < \pi D$) to at most $\int_0^\rho (\pi D + 2\pi s)\log(1 + D/s)\,ds \le \pi D^2(1 + \log(1 + \rho/D)) + 2\pi D\rho$. Multiplying by the annulus weight $\frac{4\pi\rho a}{\pi\rho^2} = \frac{4 a}{\rho}$ yields at worst
+   $$
+   -\frac{4 a}{\rho}\Big(6 a^2 + 2\pi a^2\big(1 + \log(1 + \rho/D)\big) + 2\pi\sqrt{2}\,a\rho\Big) \ >\ -40 a^2
+   $$
+   (since $8\pi\sqrt{2} < 35.6$ and $a/\rho \le 1/16000$).
+
+Summing all regions over $c\in\mathbb T^2$ with weight $\frac{1}{\pi\rho^2}$ gives
+$$
+\frac{1}{\pi\rho^2}\int_{\mathbb T^2}\Big(E(D'(c)) - E(D(c))\Big)\,dc
+\ >\ \frac{1}{4}\cdot 0.039\,a\rho - 7 a^2 - 40 a^2
+\ =\ 0.00975\,a\rho - 47 a^2 \ >\ 0.0068\,a\rho \ >\ \frac{1}{250}\,D\rho,
+$$
+since $a \le \rho/16000$ and $0.0068/\sqrt{2} > 0.0048 > 1/250$. $\square$
+
+---
+
+### 5.4 Numerical Verification of Section 5 and Exact-Grid Commutator Checks [NUMERICAL]
+
+All tests were compiled and run with `clang -O2 -lm` in `scripts/test_mini_m_sharp.c` and `scripts/verify_sec5.c`:
+1. **Theorem 5.1 (adaptive dyadic-scale partition — `scripts/verify_sec5.c`):** Tested across $500$ random $60$-scale turn-area profiles mixing empty, light, and heavy scales ($\kappa = 1/4$): $0$ violations of $Q \le 1 + 2 S_{\mathrm{eff}}$ ($\max Q/(1 + 2 S_{\mathrm{eff}}) = 0.6499$), $\max\text{coarse}/(84 D^2) = 0.9659 \le 1$, $\max\text{tiny}/4 = 0.7809 \le 1$.
+2. **Proposition 5.2 (counterexample to raw (1.6) & sharpness of corrected bound — `scripts/test_mini_m_sharp.c`, `scripts/verify_sec5.c`):**
+   - For $m = 0.25$ and $c \in \{10^{-2}, 10^{-3}, 10^{-4}, 10^{-5}, 10^{-6}\}$, the $45^\circ$-tilted pair integral $E(\pi, F)$ had ratio $E/(m\log(1 + c/m) + c\sqrt{m}) \in \{0.213, 0.403, 0.594, 0.786, 0.978\}$ (growing linearly by $+0.192$ per decade of $1/c$), while the ratio to the proved bound (5.3) stayed $\le 0.3466$ across all $12$ $(m, c)$ pairs tested.
+   - Across $15$ $(m, c)$ regimes spanning $c \ll m$, $m < c < \sqrt{m}$, and $c \gg \sqrt{m}$ on square local cat maps, anisotropic local cat maps ($4:1$ aspect ratio), and $45^\circ$-tilted jumps, the corrected conjecture $m\log(1 + c/m) + c\log(1 + m/c) + c\sqrt{m}$ held everywhere with $\max\text{ratio} = 0.3226$.
+3. **Proposition 5.3 (signed slit-disk Cooperman puncture — `scripts/verify_sec5.c`):** Exact $256\times 256$ periodic 2D EDT averaged over $5\times 5$ centers in $B_{\rho/2}(0)$ ($\rho = 0.16$) gave:
+   - $a = 0.040$ ($D = 0.0566$): $\Delta E = +0.002591$, $\Delta E/(D\rho) = 0.2863$, $\Delta E/D^2 = 0.81$;
+   - $a = 0.025$ ($D = 0.0354$): $\Delta E = +0.001666$, $\Delta E/(D\rho) = 0.2945$ (constant in $D$), $\Delta E/D^2 = 1.33$ (growing as $\rho/D$).
+4. **Exact-grid verification of iterated shear commutators $T_2, T_3$ (`scripts/test_mini_m_sharp.c`):**
+   - $T_2 = S_{\mathrm{stair}}^{-1}\circ H_\ell^{-1}\circ S_{\mathrm{stair}}\circ H_\ell$ ($B = 4$, $N = 32$, $\ell = 1/16$, cost $6 B = 24$): $0 / 1{,}024$ cell mismatches against exact shift $N/2$ on odd half-rows.
+   - $T_3 = (S_{\mathrm{stair}}^V)^{-1}\circ (T_2^H)^{-1}\circ S_{\mathrm{stair}}^V\circ T_2^H$ ($B = 4$, $N = 128$, $\ell = 1/64$, cost $16 B = 64$): $0 / 16{,}384$ cell mismatches against exact shift $N/2$ on odd half-columns.
+
+---
+
+### 5.5 Structural Diagnostics in $S_V + S_H + R$: Why Both $o(L/\log L)$ Constructions and Naive (1.6) Summation Stall [HEURISTIC]
+
+1. **Why naive summation of the corrected localized inequality $E(\pi, F) \lesssim m\log(1 + c/m) + c\log(1 + m/c) + c\sqrt{m}$ does not immediately close $\Omega(L/\log L)$ in $S_V + S_H + R$:**
+   - Partitioning $[0, 1]$ into $K$ epochs of shear cost $c_r = A_S / K$ and merging all turn-hitting pairs inside epoch $I_r$ into a single application of the localized bound gives a false $O(M)$ upper bound on `sweeping-parallel-bands` ($A_S = A_{\mathrm{area}} = M$, $L = M\log M$) because inside epoch $I_r$ of width $1/M$, the $M^{j-1}$ columns of width $\ell_j = M^{-j}$ experience $M^{j-1}$ *distinct* sub-intervals $[t_1, t_2]\subset I_r$ of shear cost $M^{1-j}$ (each with $c/m = M$, summing to $M\log M$ across epochs).
+   - Conversely, applying the localized bound separately to each individual turn $\Omega_k$ of area $m_k$ without grouping simultaneous turns overcounts $\sum_k c_k\sqrt{m_k}$ by $\varepsilon^{-1}$ when $N_C = \varepsilon^{-2}$ tiny turns are followed by a global cat map $C^B$.
+   - Meanwhile, on the Cooperman side, Proposition 5.3 + the sheared-strip freeze example + Arnold's cat map $C^B$ show that all three losses in Theorem 5.1 / Theorem 5.8 ($D_k\rho$ when pushing, $|\Omega_k|\log(D_k/\delta)$ when freezing, and $Q A_S$ across $Q$ bands) are sharp for Cooperman's functional.
+2. **Why iterated commutators and 2D sweeps fail to beat $O(L/\log L)$ in $S_V + S_H + R$:**
+   - Exact $K$-fold commutators $T_K$ (verified for $K = 2, 3$ in §5.4) refine by $B^K$ with zero turns, but satisfy $C_K = 2 C_{K-1} + 4 B = \Theta(2^K B)$ (and any pure $S_V + S_H$ gadget is bounded below by $\Omega(L)$ via Cooperman [2023]).
+   - Attempting to share $S_V + S_H$ shears of cost $B$ across $J$ scales faces a dichotomy: (i) if swapped strips experience only rigid translations inside quadrants (as in the 2D sweep $b = (B\mathbf 1_{\{y>t\}}, B\mathbf 1_{\{x>t\}})$), $V$ and $H$ translations commute and add linearly, giving at most factor $B$ per scale ($O(B + J) = O(L/\log L)$); (ii) if swapped strips undergo internal alternating $V+H$ stretching to gain $e^{cB}$, continuous stretching is globally capped at $\int\log|D^{\mathrm{ac}} F|_{\mathrm{op}}\,dz \le A_S = B$ regardless of arbitrary interleaving with turns, while crossing a jump front of strength $B$ at horizontal shear speed $v$ gives $v$ crossings of factor $1 + B/v$, yielding $v\log(1 + B/v) \le B$.
+   - Replacing the quarter-turn layer $Q_I$ (cost $1$ per scale) with an asymmetric horizontal comb $H_j$ of row height $h_j = h_{j-1}/\sqrt{B}$ and shift $w_j = h_{j-1}/B$ drops the refinement shear cost to $1/\sqrt{B} \ll 1$, **but** $H_j$ is global in $x$ and breaks commutation with coarser vertical exchanges $E_{I'}$, while multi-front ($M$-front) sweeping still forces $M \le B/(2 h_0) = B$ and horizontal cost $\ge 1/(M h_j) \gg 1$.
