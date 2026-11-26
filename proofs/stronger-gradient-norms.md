@@ -1,8 +1,8 @@
 # Mixing at sublogarithmic cost in a stronger norm of the gradient
 
-This note shows that Bressan's mixing conjecture also fails when the $L^1$ norm of the spatial gradient is replaced by an Orlicz norm slightly stronger than $L^1$. It uses the construction of the paper “A counterexample to Bressan's mixing conjecture” by Ahmed Bou-Rabee and William Cooperman, and recalls below the properties of that construction that it needs. [Four-page paper](sweeping-parallel-bands.pdf)
+Bressan (2003) conjectured that mixing the lower half of the torus at scale $\varepsilon$ costs at least a constant times $\log(1/\varepsilon)$, where the cost is the $L^1$ norm of the spatial gradient of the velocity, integrated in time. The paper *A counterexample to Bressan's mixing conjecture* by Ahmed Bou-Rabee and William Cooperman shows that this is false. This note shows that the conjecture also fails when the $L^1$ norm is replaced by the Orlicz norm of a Young function $\Phi$ with $\Phi(s)=o(s\log\log s)$. It uses the construction of the paper and recalls the properties of that construction that it needs. [Paper](sweeping-parallel-bands.pdf)
 
-A GPT-6.2 Astra session at maximum reasoning effort found the argument. The project log records that an independent reviewer checked the smoothing bounds and the Orlicz-norm estimate; no report of that check is in the repository. The note is not formalized in Lean. A longer account, which also treats the planar field of Bressan's second conjecture, is in a [longer manuscript](../history/advisor/astra-strengthening/2026-11-25-strengthening.pdf).
+A GPT-6.2 Astra session at maximum reasoning effort found the argument. The project log records that an independent reviewer checked the smoothing bounds and the Orlicz-norm estimate; no report of that check is in the repository. The note is not formalized in Lean. The argument first appeared in a [manuscript of 25 November 2026](../history/advisor/astra-strengthening/2026-11-25-strengthening.pdf), which also treats the planar field of the companion paper on Bressan's second conjecture.
 
 ## The statement
 
@@ -14,17 +14,21 @@ $$
 
 Let $A_1=\{(x,y)\in\mathbb T^2:0\leq y<1/2\}$ be the lower half of the torus. For a velocity field $b$ on $[0,1]\times\mathbb T^2$ write $X_t$ for its flow and $\mathcal A(b)=\int_0^1\int_{\mathbb T^2}|D_xb(t,z)|\,dz\,dt$ for its cost, with the Frobenius norm.
 
-**Theorem.** There are smooth divergence-free velocity fields $b_\varepsilon$ on $[0,1]\times\mathbb T^2$, defined for every sufficiently small $\varepsilon>0$, with the following properties. The fraction of $X_1(A_1)$ in a disk of radius $\varepsilon$ tends to $1/2$ uniformly over all disks as $\varepsilon\to0$. For every finite Young function $\Phi$ with $\Phi(s)/(s\log\log s)\to0$ as $s\to\infty$,
+**Theorem.** There are smooth divergence-free velocity fields $b_\varepsilon$ on $[0,1]\times\mathbb T^2$, defined for every sufficiently small $\varepsilon>0$, whose flows $X^\varepsilon_t$ have the following properties.
+
+(i) The fraction of $X^\varepsilon_1(A_1)$ in a disk of radius $\varepsilon$ tends to $1/2$ uniformly over all disks as $\varepsilon\to0$.
+
+(ii) For every finite Young function $\Phi$ with $\Phi(s)/(s\log\log s)\to0$ as $s\to\infty$,
 
 $$
 \int_0^1\|D_xb_\varepsilon(t,\cdot)\|_{L^\Phi}\,dt=o\big(\log(1/\varepsilon)\big)\qquad(\varepsilon\to0).
 $$
 
-For example, $\Phi(s)=\int_0^s[\log\log(e^e+t)]^\alpha\,dt$ with $0<\alpha<1$ grows like $s(\log\log s)^\alpha$. If $\Phi(s)=O(s\log\log s)$, the same argument gives the bound $O(\log(1/\varepsilon))$. Whether the cost must be of order $\log(1/\varepsilon)$ for growth $s\log\log s$ is not known.
+For example, $\Phi(s)=\int_0^s[\log\log(e^e+t)]^\alpha\,dt$ with $0<\alpha<1$ grows like $s(\log\log s)^\alpha$. If $\Phi(s)=O(s\log\log s)$, the same argument gives the bound $O(\log(1/\varepsilon))$. For $\Phi(s)=s\log\log s$ it is not known whether $\int_0^1\|D_xb(t,\cdot)\|_{L^\Phi}\,dt$ must be at least a constant times $\log(1/\varepsilon)$ for fields that mix at scale $\varepsilon$.
 
 ## The construction
 
-Fix a multiple of four $n\geq8$ and put $h=n^{-n}$. Theorem 1 of that paper with $B=J=n$ gives a smooth divergence-free field whose flow carries $A_1$ to the horizontal stripes of period $h$, up to an arbitrarily small area, at cost at most $Cn$. Before smoothing, the inverse of its time-one map is a composition of the following area-preserving maps of the torus. Here $\ell$ runs through the column widths $h,nh,\dots,1/n$.
+Fix a multiple of four $n\geq8$ and put $h=n^{-n}$. Theorem 1 of the paper with $B=J=n$ gives a smooth divergence-free field whose flow carries $A_1$ to the horizontal stripes of period $h$, up to an arbitrarily small area, at cost at most $Cn$. Before smoothing, the inverse of its time-one map is a composition of the following area-preserving maps of the torus. Here $\ell$ runs through the widths $h,nh,\dots,1/n$ of the columns into which the paper cuts the torus.
 
 - Rotations by a quarter turn of squares of side $\ell$ about their centers. There are $\ell^{-2}$ of them at each width.
 - Half-turns of rectangles of sides $2\ell\times\ell$, $\ell/2\times\ell$ and $\ell\times\ell$, which exchange two vertical strips of width $\ell/2$ one row at a time. There are at most $8\ell^{-2}$ of them at each width.
@@ -32,13 +36,13 @@ Fix a multiple of four $n\geq8$ and put $h=n^{-n}$. Theorem 1 of that paper with
 
 Every rectangle has sides at least $h/2$, and the ratio of its sides is at most two. Since $J=n\leq\log(1/h)$, the number of maps is at most $C(Jh^{-2}+h^{-1})\leq h^{-4}$ for $h$ small.
 
-The paper realizes each map by a smooth divergence-free field that agrees with it outside a set of small area: a rotation of a rectangle with sides $a$ and $b$ at cost at most $C\max(a,b)^2$ (Lemma 4 of the paper), and a vertical translation of a strip by $s$ at cost at most $2|s|$. The total cost is at most $Cn$ however small the exceptional areas are, and the exceptional areas add under composition because every map preserves area. We choose the exceptional areas as an explicit power of $h$. This also bounds the gradient pointwise.
+The paper realizes each map by a smooth divergence-free field that agrees with it outside a set of small area: a rotation of a rectangle with sides $s_1$ and $s_2$ at cost at most $C\max(s_1,s_2)^2$ (Lemma 4 of the paper), and a vertical translation of a strip by $s$ at cost at most $2|s|$. The total cost is at most $Cn$ however small the exceptional areas are, and the exceptional areas add under composition because every map preserves area. Below we take the exceptional areas to be a power of $h$ and modify the smoothing so that the gradient is also bounded pointwise by a power of $1/h$.
 
 ## Smoothing with a pointwise bound on the gradient
 
 Put $\mu=h^8$.
 
-Lemma 4 of the paper uses the Hamiltonian $H(z)=\tfrac12\|z\|_{2p}^2$ on the square $(-1,1)^2$ and the field $\chi(H)\nabla^\perp H$, where $\chi$ is a smooth function supported in $(0,1/2)$. The unit ball $D=\{H<1/2\}$ of the $\ell^{2p}$ norm contains the square of half-side $2^{-1/(2p)}$, so for $p=\lceil1/\mu\rceil$ it misses only area $O(\mu)$ of $(-1,1)^2$. Away from the origin $|D^2H|\leq Cp$. To see this, assume $\|z\|_{2p}=1$ by homogeneity. The diagonal second derivatives are $(2p-1)z_i^{2p-2}-(2p-2)z_i^{4p-2}$ and the off-diagonal one is $-(2p-2)z_1^{2p-1}z_2^{2p-1}$, and each term is at most $2p$ in absolute value. Take $\chi$ equal to one on $[\mu,1/2-\mu]$, with $|\chi'|\leq C/\mu$ and $\int|\chi'|=2$. The sublevel sets satisfy $|\{H<s\}|=2s|D|$ for $0<s<1/2$, so the levels where $\chi<1$ occupy area $O(\mu)$. The bound of Lemma 4 on the integral of the gradient uses only $\int|\chi'|=2$, so it still holds. Pointwise, since $|\nabla H|\leq1$ on $D$,
+Lemma 4 of the paper uses the Hamiltonian $H(z)=\tfrac12\|z\|_{2p}^2$ on the square $(-1,1)^2$ and the field $\chi(H)\nabla^\perp H$, where $\chi$ is a smooth function supported in $(0,1/2)$. The unit ball $G=\{H<1/2\}$ of the $\ell^{2p}$ norm contains the square of half-side $2^{-1/(2p)}$, so for $p=\lceil1/\mu\rceil$ it misses only area $O(\mu)$ of $(-1,1)^2$. Away from the origin $|D^2H|\leq Cp$. To see this, assume $\|z\|_{2p}=1$ by homogeneity. The diagonal second derivatives are $(2p-1)z_i^{2p-2}-(2p-2)z_i^{4p-2}$ and the off-diagonal one is $-(2p-2)z_1^{2p-1}z_2^{2p-1}$, and each term is at most $2p$ in absolute value. Take $\chi$ equal to one on $[\mu,1/2-\mu]$, with $|\chi'|\leq C/\mu$ and $\int|\chi'|=2$. The sublevel sets satisfy $|\{H<s\}|=2s|G|$ for $0<s<1/2$, so the levels where $\chi<1$ occupy area $O(\mu)$. The bound of Lemma 4 on the integral of the gradient uses only $\int|\chi'|=2$, so it still holds. Pointwise, since $|\nabla H|\leq1$ on $G$,
 
 $$
 \big|D\big(\chi(H)\nabla^\perp H\big)\big|\leq|\chi'(H)|\,|\nabla H|^2+|D^2H|\leq C/\mu .
@@ -82,11 +86,11 @@ The ratio $\Phi(s)/s$ is nondecreasing, because $\Phi$ is convex with $\Phi(0)=0
 
 ## Why this construction gives no better rate
 
-The cost of $b_\varepsilon$ is of order $n$, while $\log(1/h)$ is of order $n\log n$. Another choice of $B$ and $J$ in Theorem 1 of the paper does not change this. If $h=B^{-J}$ and $L_h=\log(1/h)\geq e$, then $L_h/\log L_h\leq B+J$. Lean checks this inequality for every integer $B\geq1$ as `Bressan.Consequences.parameter_price_lower` in [ConsequencesParameterCost.lean](../lean/Bressan/ConsequencesParameterCost.lean). It is a statement about the parameters $B+J$, not about the cost of a flow.
+The cost of $b_\varepsilon$ is at most $Cn$, while $\log(1/h)=n\log n$. Another choice of $B$ and $J$ in Theorem 1 of the paper does not change this. If $h=B^{-J}$ and $L_h=\log(1/h)\geq e$, then $L_h/\log L_h\leq B+J$. Lean checks this inequality for all integers $B\geq1$ and $J\geq0$ as `Bressan.Consequences.parameter_price_lower` in [ConsequencesParameterCost.lean](../lean/Bressan/ConsequencesParameterCost.lean). It is a statement about the parameters $B+J$, not about the cost of a flow.
 
-The following outline, which is not a complete proof, indicates that changing the ratio of refinement from one level to the next does not help either, as long as each level is performed as in the paper. Suppose the stripes are refined in $k$ levels with ratios $b_1,\dots,b_k$. Then $\log(1/h)=\sum_i\log b_i\leq k\log b$ with $b=\max_ib_i$.
+The following outline, which is not a complete proof, indicates that changing the ratio of refinement from one level to the next does not help either, as long as each level is performed as in the paper. Suppose the stripes are refined in $k$ levels with ratios $B_1,\dots,B_k$. Then $\log(1/h)=\sum_i\log B_i\leq k\log B$ with $B=\max_iB_i$.
 
-- At the level with ratio $b$, the strip exchanges in different columns occur at disjoint times. The right half of each column must be translated relative to its left half by an odd multiple of half the coarser period. Summing the absolute increments of the vertical translations over these disjoint times gives a cost at least a constant times $b$.
-- A flow supported in a square $Q$ of side $\ell$ that rotates most of $Q$ by a quarter turn moves points an average distance at least $c\ell$, so $\int_0^1\int_Q|v|\geq c\ell^3$. The velocity vanishes on the boundary of $Q$, so the Poincaré inequality gives $\int_0^1\int_Q|v|\leq C\ell\int_0^1\int_Q|Dv|$. Summing over the $\ell^{-2}$ squares, the rotations at each level cost at least a constant.
+- At the level with ratio $B$, the strip exchanges in different columns occur at disjoint times. The right half of each column must be translated relative to its left half by an odd multiple of half the coarser period. Summing the absolute increments of the vertical translations over these disjoint times gives a cost at least a constant times $B$.
+- A flow supported in a square $Q$ of side $\ell$ that rotates most of $Q$ by a quarter turn moves points an average distance at least $c\ell$, so $\int_0^1\int_Q|b|\geq c\ell^3$. The velocity vanishes on the boundary of $Q$, so the Poincaré inequality gives $\int_0^1\int_Q|b|\leq C\ell\int_0^1\int_Q|Db|$. Summing over the $\ell^{-2}$ squares, the rotations at each level cost at least a constant.
 
-Such a construction therefore costs at least $c(k+b)$. Since $x/\log x$ is increasing for $x\geq e$, the inequality above with $B=b$ and $J=k$ gives $L_h/\log L_h\leq k+b$. These bounds concern constructions of this form. The least cost of mixing at scale $\varepsilon$ over all flows on the torus is not known.
+Such a construction therefore costs at least $c(k+B)$. Since $x/\log x$ is increasing for $x\geq e$, the inequality above with $J=k$ gives $L_h/\log L_h\leq k+B$. These bounds concern constructions of this form. The least cost of mixing at scale $\varepsilon$ over all flows on the torus is not known.
