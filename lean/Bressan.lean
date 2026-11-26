@@ -53,3 +53,6 @@ import Bressan.PlaneODEVariation
 import Bressan.SpeedBandsFlows
 import Bressan.SpeedBandsRows
 import Bressan.SpeedBandsTickets
+import Bressan.SpeedRefinementRounds
+import Bressan.SpeedRefinementShear
+import Bressan.SpeedRefinementIdentity
