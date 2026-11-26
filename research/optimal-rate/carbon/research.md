@@ -675,9 +675,59 @@ We investigated whether the unconditional bound $M(\varepsilon) \ge 10^{-7}(\log
 
 ---
 
+## 6. Pure-Cost Pair-Stretching Bounds for Bounded-Gradient Smooth Steps and Exact Spatially Mollified Obstruction Vortices (2026-11-26 15:31 EST)
+
+In `referee.md` Entry 2 (item 17), the referee noted that the exact obstruction velocity fields $v_\sigma = \sigma\,(u *_x \rho_\sigma)$ ($u = J\nabla((1 - x_1^2/a^2 - x_2^2/b^2)_+)$) of `refs/elliptic-vortex-approximation.pdf` are spatially mollified across the ellipse boundary, so their streamlines are not exact ellipses as in Lemma 4.1. We prove a self-contained $L^1\cap L^\infty$-gradient pair-stretching bound showing that **all** smooth divergence-free steps with uniformly bounded spatial gradient $\|D_x b\|_{L^\infty} \le M_*$ — and in particular the **exact** spatially mollified obstruction fields $v_\sigma$ of `refs/elliptic-vortex-approximation.pdf` uniformly for all $\sigma > 0$ — satisfy the same pure $L^1$-cost bound $O_{M_*}\big(c_0(1 + \log(1 + 1/c_0))\big)$ and can be freely interleaved in Theorem 4.3.
+
+---
+
+### 6.1 $L^1\cap L^\infty$-Gradient Pair-Stretching Proposition and Inclusion of Exact Mollified Obstruction Flows [PROVED]
+
+**Proposition 6.1 (Self-contained pair-stretching bound for $L^\infty$-gradient-bounded smooth flows).** *Let $b \in C^\infty([0,1]\times\mathbb T^2;\mathbb R^2)$ satisfy $\operatorname{div}_x b \equiv 0$, with time-one map $\Phi$, $\Psi := \Phi^{-1}$, $c_0 := \operatorname{cost}(b) > 0$, and $M_\infty := \sup_{t\in[0,1]}\|D_x b(t)\|_{L^\infty(\mathbb T^2)}$ (measured in $|\cdot|_F$). Then for every $\varepsilon \ge 0$ and every positive Borel measure $\pi$ on $\mathbb T^2\times\mathbb T^2$ with both marginals $\le \mathrm{Leb}$,*
+$$
+\iint_{\mathbb T^2\times\mathbb T^2} \log^+\frac{d_\varepsilon(\Psi u, \Psi v)}{d_\varepsilon(u, v)}\,d\pi(u, v)
+\ \le\ 7200\,c_0\left(1 + \log\!\left(1 + \frac{M_\infty}{c_0}\right)\right).
+\tag{6.1}
+$$
+*In particular, for any bounded divergence-free field $u \in L^\infty(\mathbb T^2;\mathbb R^2)$ ($\|u\|_{L^\infty(\mathbb T^2)} \le U_0$), any nonnegative mollifier $\rho_1 \in C_c^\infty(B_1(0))$ of integral $1$ ($\rho_\sigma(y) := \sigma^{-2}\rho_1(y/\sigma)$), and any $\sigma > 0$, the spatially mollified steady field $v_\sigma := \sigma\,(u *_x \rho_\sigma)$ (including the exact obstruction fields of `refs/elliptic-vortex-approximation.pdf` §3) satisfies $\|D_x v_\sigma\|_{L^\infty(\mathbb T^2)} \le U_0\|\nabla\rho_1\|_{L^1(\mathbb R^2)} =: M_*$ independently of $\sigma$, and hence its reversed time-one map $\Psi_\sigma$ satisfies (6.1) with $M_\infty = M_*$ and $c_0 = \operatorname{cost}(v_\sigma)$.*
+
+*Proof.*
+1. *Truncated 2D maximal bound:* For nonnegative $g \in C^\infty(\mathbb T^2)$ (extended $\mathbb Z^2$-periodically to $\mathbb R^2$), set $M_2 g(x) := \sup_{0 < \rho \le \sqrt{2}} \fint_{B_\rho(x)} g(\zeta)\,d\zeta$, which is lower semicontinuous, $\mathbb Z^2$-periodic, and bounded by $\|g\|_{L^\infty(\mathbb T^2)}$. For any $\lambda > 0$ and compact $K \subset \{x\in[0,1]^2 : M_2 g(x) > \lambda\}$, cover $K$ by finitely many balls $B_{\rho_j}(x_j)$ ($x_j\in K$, $0 < \rho_j \le \sqrt{2}$) with $\int_{B_{\rho_j}(x_j)} g > \lambda |B_{\rho_j}(x_j)|$. Sorting by nonincreasing radius and greedily selecting a maximal pairwise disjoint subcollection $\{B_{\rho_{j_q}}(x_{j_q})\}_{q=1}^p$ gives $K \subset \bigcup_{q=1}^p B_{3\rho_{j_q}}(x_{j_q})$ and $\bigsqcup_{q=1}^p B_{\rho_{j_q}}(x_{j_q}) \subset [-\sqrt{2}, 1+\sqrt{2}]^2 \subset [-2, 3]^2$. Since $\int_{[-2,3]^2} g = 25\|g\|_{L^1(\mathbb T^2)}$, we get $|K| < \frac{9}{\lambda}\cdot 25\|g\|_{L^1(\mathbb T^2)} = \frac{225}{\lambda}\|g\|_{L^1(\mathbb T^2)}$, so $|\{x\in\mathbb T^2 : M_2 g(x) > \lambda\}| \le \min(1, \frac{225 a}{\lambda})$ for $a := \|g\|_{L^1(\mathbb T^2)}$. For $0 < a \le N_\infty := \|g\|_{L^\infty(\mathbb T^2)}$, splitting $\int_0^{N_\infty}|\{M_2 g > \lambda\}|\,d\lambda$ at $\lambda_0 := \min(N_\infty, 225 a)$ yields
+   $$
+   \|M_2 g\|_{L^1(\mathbb T^2)} \ \le\ 225\,a\left(1 + \log^+\frac{N_\infty}{225\,a}\right) \ \le\ 225\,a\left(1 + \log\!\left(1 + \frac{N_\infty}{a}\right)\right).
+   $$
+2. *Pointwise velocity difference on $\mathbb T^2$:* For any $v \in C^\infty(\mathbb T^2;\mathbb R^2)$ and $z_1\ne z_2 \in \mathbb T^2$, pick lifts $\hat x, \hat y \in \mathbb R^2$ with $0 < r := |\hat x - \hat y| = d(z_1, z_2) \le \frac{1}{\sqrt{2}}$ ($2r \le \sqrt{2}$). By the ray-averaging inequality (`refs/neon-notes.md` §4.1, lines 780–786) and dyadic decomposition $B_{2r}(\hat x)\setminus\{\hat x\} = \bigsqcup_{m=0}^\infty\{2^{-m}r < |\zeta - \hat x| \le 2^{-m+1}r\}$ (each outer radius $2^{-m+1}r \le \sqrt{2}$),
+   $$
+   \frac{2}{\pi}\int_{B_{2r}(\hat x)}\frac{|Dv(\zeta)|_F}{|\zeta - \hat x|}\,d\zeta \ \le\ \frac{2}{\pi}\sum_{m=0}^\infty \frac{\pi(2^{-m+1}r)^2}{2^{-m}r}\,M_2(|Dv|_F)(\hat x) \ =\ 16\,r\,M_2(|Dv|_F)(z_1),
+   $$
+   hence $|v(z_1) - v(z_2)| \le 16\,d(z_1, z_2)\big(M_2(|Dv|_F)(z_1) + M_2(|Dv|_F)(z_2)\big)$.
+3. *Integration along the reversed flow:* Let $\Psi_t$ be the flow of $\tilde b(t,z) := -b(1-t,z)$ ($\Psi_0 = \mathrm{id}$, $\Psi_1 = \Psi$). Assume first $\varepsilon > 0$. Fix $u,v\in\mathbb T^2$ and put $f(t) := \log d_\varepsilon(\Psi_t u, \Psi_t v)$, which is Lipschitz on $[0,1]$. At any $t\in(0,1)$ where $f'(t)$ exists: if $d(\Psi_t u, \Psi_t v) < \varepsilon$, then $f'(t) = 0$; if $d(\Psi_t u, \Psi_t v) \ge \varepsilon$, pick lifts $\hat w_1, \hat w_2\in\mathbb R^2$ of $\Psi_t u, \Psi_t v$ with $|\hat w_1 - \hat w_2| = d(\Psi_t u, \Psi_t v)$ and let $\hat w_i(s)$ follow the lifted ODE $\frac{d}{ds}\hat w_i(s) = \tilde b(s, \hat w_i(s))$ from $\hat w_i(t) = \hat w_i$. Since $d_\varepsilon(\Psi_{t+h}u, \Psi_{t+h}v) \le \max(|\hat w_1(t+h) - \hat w_2(t+h)|, \varepsilon)$ for all $h > 0$ with equality at $h = 0$, letting $h\downarrow 0^+$ gives
+   $$
+   f'(t) \ \le\ \frac{|\tilde b(t, \Psi_t u) - \tilde b(t, \Psi_t v)|}{d(\Psi_t u, \Psi_t v)} \ \le\ 16\,\Big(M_2(|D_x\tilde b(t)|_F)(\Psi_t u) + M_2(|D_x\tilde b(t)|_F)(\Psi_t v)\Big).
+   $$
+   Integrating $\log^+\frac{d_\varepsilon(\Psi u,\Psi v)}{d_\varepsilon(u,v)} \le \int_0^1 (f'(t))_+\,dt$ against $\pi$ (using area preservation of $\Psi_t$, $\pi_1,\pi_2 \le \mathrm{Leb}$, step 1 with $a(t) := \|D_x\tilde b(t)\|_{L^1(\mathbb T^2)}$, and Jensen's inequality on $[0,1]$ for the concave function $a\mapsto a(1 + \log(1 + M_\infty/a))$) gives (6.1) for $\varepsilon > 0$. The case $\varepsilon = 0$ follows by Fatou's lemma as $\varepsilon\downarrow 0^+$.
+4. *Spatially mollified fields $v_\sigma = \sigma(u *_x \rho_\sigma)$:* Writing $D_x v_\sigma(x) = \sigma\int_{\mathbb R^2} u(x - y)\otimes\nabla\rho_\sigma(y)\,dy = \int_{B_1(0)} u(x - \sigma w)\otimes\nabla\rho_1(w)\,dw$, Minkowski's inequality gives $|D_x v_\sigma(x)|_F \le \int_{B_1(0)} |u(x-\sigma w)|\,|\nabla\rho_1(w)|\,dw \le U_0\|\nabla\rho_1\|_{L^1(\mathbb R^2)} = M_*$ for all $x\in\mathbb T^2$ and $\sigma > 0$. $\square$
+
+**Corollary 6.2 (Inclusion of exact spatially mollified obstruction flows in Theorem 4.3).** *Fix $M_* \ge 1$. In Theorem 4.3, allow each step $f_k$ to be additionally the time-one map of any smooth divergence-free field $b_k$ satisfying $\sup_{t\in[0,1]}\|D_x b_k(t)\|_{L^\infty(\mathbb T^2)} \le M_*$ (including the exact spatially mollified elliptic obstruction flows of `refs/elliptic-vortex-approximation.pdf` for arbitrary $\sigma > 0$), charged solely by its exact $L^1$ cost $a_k := \operatorname{cost}(b_k)$. Setting $C_* := 7200(1 + \log M_*)$, we have*
+$$
+\frac{\kappa}{16} L \ \le\ C_*\,A\left(1 + \log\!\left(1 + \frac{N}{A}\right)\right), \qquad \text{hence} \qquad
+A \ >\ \frac{\kappa L}{32\,C_*\left(1 + \log\!\left(1 + \frac{16\,C_*\,N}{\kappa L}\right)\right)}.
+$$
+
+*Proof.* For $a_k > 0$ and $M_* \ge 1$, $1 + \frac{M_*}{a_k} \le M_*(1 + \frac{1}{a_k})$, so $7200 a_k(1 + \log(1 + M_*/a_k)) \le 7200(1 + \log M_*)\,a_k(1 + \log(1 + 1/a_k)) = C_* a_k(1 + \log(1 + 1/a_k))$ (which also dominates $120 > 48$ from Theorem 4.3). Telescoping and inverting as in Theorem 2.5 yields the bound. $\square$
+
+---
+
+### 6.2 Numerical Verification of Proposition 6.1 on Spatially Mollified Elliptic Obstruction Flows [NUMERICAL]
+
+Verified in `test_mollified_obstruction_vortex` in `scripts/verify_elliptic_convex_and_shear_bianchini.c`: for $H(x) = (1 - x_1^2/a^2 - x_2^2/b^2)_+$ ($a = 1/4, b = 1/16$), $u = J\nabla H$, $\rho_1(y) = \frac{4}{\pi}(1-|y|^2)_+^3$, and $v_\sigma = \sigma(u *_x \rho_\sigma)$ across $\sigma \in \{0.020, 0.008, 0.003\}$, the $L^1$ cost decayed linearly ($\operatorname{cost}(v_\sigma) \in \{0.7815, 0.3674, 0.1480\}$) while $\|D_x v_\sigma\|_{L^\infty(\mathbb T^2)} \in \{32.59, 35.40, 35.84\}$ remained uniformly bounded as $\sigma\downarrow 0$.
+
+---
+
 ## Changelog of Revisions Following `referee.md`
 
 - **2026-11-26 15:15 EST (`referee.md` Entry 1, item 12):** Revised the heading of §3 and the heading and introductory scope statement of §3.2 to state accurately that Proposition 3.3 and Theorem 3.4 address decompositions at a single spatial scale $\rho$ with fixed shear count $K$ (and do not exclude multiscale decompositions across regions of varying sizes or $K = K(\rho) \to \infty$); also moved the heuristic rate remark formerly at the end of §3.2 into its own subsection §3.4 `[HEURISTIC]`.
 - **2026-11-26 15:25 EST (`referee.md` Entry 2, items 17 & 19):**
   1. Clarified the introductory descriptions in §2 (line 160) and §4 (line 478) to state *elliptic vortices with smooth radial profile (comparable to the obstruction vortices of `refs/elliptic-vortex-approximation.pdf`)*, since the fields in `refs/elliptic-vortex-approximation.pdf` are spatially mollified across the ellipse boundary.
   2. In Theorem 5.1 Step 1 (line 634), replaced the $L^1(\mathbb R)$ section bound on $H_0$ by $H_0(u_\perp\frac{k}{|k|} + s e_k) \le \frac{1}{2\pi}\min(m^{-2}, s^{-2}) \implies \|H_0(u_\perp\frac{k}{|k|} + \cdot e_k)\|_{L^1(\mathbb R)} \le \frac{2}{\pi m}$ ($m = \max(|u_\perp|,\varepsilon)$), inserting the factor $\frac{4}{\pi}$ in (5.2) and $\frac{96}{\pi} c_0$ in the $S_{G_2}$ bound of Step 3.
+- **2026-11-26 15:35 EST (`referee.md` Entry 4, item 23):** Replaced "monotone convergence" by "Fatou's lemma" for the limit $\varepsilon\downarrow 0^+$ at the end of Proposition 6.1 Step 3.

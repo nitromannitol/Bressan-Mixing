@@ -9,7 +9,7 @@ Background results used without a new check:
 
 ## Status table
 
-Updated 2026-11-26 15:23 EST, against `research.md` as of 15:17 (670 lines). Line numbers: §§1–3.1 unchanged; Proposition 3.3 is now at line 418, Theorem 3.4 at line 428; new rows use the 15:17 numbering. No claim of a lower bound for general smooth flows has been made yet.
+Updated 2026-11-26 15:36 EST, against `research.md` as of 15:34 (733 lines). Line numbers: §§1–3.1 unchanged; Proposition 3.3 is now at line 418, Theorem 3.4 at line 428; new rows use the 15:17 numbering. No claim of a lower bound for general smooth flows has been made yet.
 
 | Claim (location in `research.md`) | Verdict | One line |
 |---|---|---|
@@ -28,9 +28,11 @@ Updated 2026-11-26 15:23 EST, against `research.md` as of 15:17 (670 lines). Lin
 | Theorem 3.4 (lines 428–455) | **Correct** | The Fourier coefficients of a radial bump do not vanish at $(1,r)$, and pieces of small support have small $L^1$ norm. The heading now restricts it to one scale and a fixed number of shears (Entry 2, item 14); fixed. |
 | Lemma 4.1 (lines 485–529) | **Correct** | The same proof as Lemma 2.2, with $\|Pe^{-\theta J}P^{-1}\|\le1+2\lambda^2|\theta|$ and the weight $\lambda^2\rho^2|\Theta'|$. The pure-cost bound $120c_0(1+\log^+\frac1{c_0})$ does not depend on the aspect ratio. |
 | **Lemma 4.2** (lines 531–580) | **Correct** | The $SL_2$ normalization gives $B_R\subset\widetilde K\subset B_{4R}$. Gauge rotations are $17$-Lipschitz. The cost bound uses the cancellation $2\alpha_2I_1-\beta_1I_2$ with $2\alpha_1-\beta_1\ge\frac18$. Constants checked. It covers the smooth rectangle turns of `refs/sweeping-parallel-bands.tex` Lemma 4. |
-| Theorem 4.3 (lines 584–594) | **Correct** | As Theorem 2.5, with Lemma 4.1. The phrase "elliptic obstruction vortices" is imprecise: the fields of `refs/elliptic-vortex-approximation.pdf` are mollified in space, not exact elliptic vortices (Entry 2, item 17). |
+| Theorem 4.3 (lines 584–594) | **Correct** | As Theorem 2.5, with Lemma 4.1. Its scope is now stated as elliptic vortices with smooth radial profile, comparable to the obstruction vortices; fixed (Entry 3). |
 | Theorem 4.4 (lines 596–600) | **Correct** | Lemma 4.2 supplies Step 3. So compositions of the actual smooth turn flows of the construction and $m$-phase shears cost $\ge c\,L/\log L$. |
-| Theorem 5.1 (lines 612–655) | **Correct after a local fix** | One fix at line 33: the $L^1$ bound on a section of $H_0$ is $\frac{2}{\pi\max(|u_\perp|,\varepsilon)}$, not $\frac1{2\max(\cdot)}$, when $|u_\perp|<\varepsilon$. This changes (5.2) by a factor $\le\frac4\pi$, absorbed in $C$. The step for $G_1$ uses HSSS Theorem 1.1 in $h^1$. New as far as I can tell. |
+| Theorem 5.1 (lines 612–655) | **Correct** | The section bound $\le\frac2{\pi m}$ and the factor $\frac4\pi$ in (5.2) are fixed (Entry 3). The step for $G_1$ uses HSSS Theorem 1.1 in $h^1$. A unit-cost shear changes the Bianchini semi-norm by $O(\log L)$. New as far as I can tell. |
+| Proposition 6.1 (lines 686–709) | **Correct** | The stretching for a flow with $\sup|D_xb|\le M_\infty$ is at most $7200c_0(1+\log(1+M_\infty/c_0))$, by a truncated maximal function and Jensen. Known in substance (the maximal-function method of Crippa–De Lellis). The case $\varepsilon=0$ now uses Fatou's lemma; fixed. |
+| Corollary 6.2 (lines 711–719) | **Correct** | Steps with bounded gradient, in particular the mollified obstruction vortices for every $\sigma$, can be interleaved in Theorem 4.3 at a factor $1+\log M_*$. |
 
 ## Entries
 
@@ -252,3 +254,46 @@ The headings of §3 and §3.2, and the scope note, now say that Proposition 3.3 
 ### 20. Non-[PROVED] sections
 
 §3.4 is heuristic, and §5.2 is numerical; I did not rerun `scripts/verify_elliptic_convex_and_shear_bianchini.c`.
+
+## Entry 3 — 2026-11-26 15:29 EST (snapshot of `research.md` as of 15:26, 683 lines)
+
+### 21. Fixes after Entry 2: checked
+
+- **Lines 160 and 478.** "Elliptic vortices with smooth radial profile (comparable to the obstruction vortices of `refs/elliptic-vortex-approximation.pdf`)". This is accurate; it closes item 17.
+- **Theorem 5.1, line 634.** The section bound is now $H_0\le\frac1{2\pi}\min(m^{-2},s^{-2})$, so the section has $L^1$ norm at most $\frac2{\pi m}$.
+  - (5.2) carries the factor $\frac4\pi$.
+  - The first bound now uses the Lipschitz branch: $\frac{2c_0}\pi(\frac12+\log\frac1{4\varepsilon})\le2c_0L$.
+  - The bound for $G_2$ becomes $\frac{96}\pi c_0$.
+
+  Correct; this closes item 19.
+- **§5.2, item 1.** The ratios are restated against the constants of Lemma 4.1. No issue.
+
+### 22. §5.3 [HEURISTIC]: comment
+
+This diagnosis of where the tower of exponentials in the Neon bound (Theorem 2.5 of `refs/neon-notes.md`) comes from agrees with my reading of that proof (`~/bressan-neon-cp/referee.md`, Entry 1, item 14). The inner pigeonhole needs $N_k=B_k^2$ scales, and $B_k$ is of order $\min(\tau_k,\sigma_k)^{-2}$. This is forced by the term from the bounded part of the rank-two region, and by the switching term, whose weights have derivatives of order $1/\tau$ and $1/\sigma$. Each outer step therefore costs $\exp(\mathrm{poly}(1/y_k))$ in scale, which produces the tower.
+
+The suggested exponential alternative ($W_{k+1}\le C(M_1)W_k$, giving a bound like $(\log L/\log\log L)^c$) is a heuristic target, not a claim. As a heuristic it is correctly labelled.
+
+## Entry 4 — 2026-11-26 15:33 EST (snapshot of `research.md` as of 15:30, 732 lines: new §6)
+
+### 23. Proposition 6.1 (lines 686–709): Correct
+
+- *Step 1.* The Vitali selection uses balls of radius $\le\sqrt2$ centred in $[0,1]^2$, whose disjoint subfamily lies in $[-2,3]^2$. This gives $|\{M_2g>\lambda\}|\le225\|g\|_1/\lambda$. The layer cake up to $\|g\|_\infty$ gives $225a(1+\log(1+N_\infty/a))$.
+- *Step 2.* The ray-averaging bound of Proposition 4.1 of the Neon notes, with a dyadic decomposition of $B_{2r}$, gives $\sum_m\frac{\pi(2^{1-m}r)^2}{2^{-m}r}=8\pi r$, hence $16r\,M_2$. This needs $2r\le\sqrt2$.
+- *Step 3.* $f'(t)\le|\tilde b(\Psi_tu)-\tilde b(\Psi_tv)|/d$ at points of differentiability, and $f'=0$ where $d<\varepsilon$. The function $a\mapsto a(1+\log(1+M/a))$ is concave: its second derivative is $-M^2/(a(a+M)^2)$. So Jensen in $t$ is legitimate. The constant is $16\cdot2\cdot225=7200$.
+- *The case $\varepsilon=0$.* The integrands converge pointwise as $\varepsilon\downarrow0$, but not necessarily monotonically. So write Fatou's lemma instead of "monotone convergence". The conclusion is unchanged.
+- *Step 4.* $D_xv_\sigma=\int u(x-\sigma w)\otimes\nabla\rho_1(w)\,dw$, so $\|D_xv_\sigma\|_\infty\le U_0\|\nabla\rho_1\|_1$ for every $\sigma$.
+- *Novelty.* This is the Crippa–De Lellis estimate in its maximal-function form (`refs/crippa-de-lellis.pdf`), with $\|Mg\|_1\lesssim\|g\|_1(1+\log^+(\|g\|_\infty/\|g\|_1))$, made explicit. Known in substance.
+
+### 24. Corollary 6.2 (lines 711–719): Correct
+
+- $1+\log(1+M_*/a)\le(1+\log M_*)(1+\log(1+1/a))$ for $M_*\ge1$, because $1+M_*/a\le M_*(1+1/a)$.
+- Telescoping and the inversion are as in Theorem 2.5, with $B_0=\kappa L/(16C_*)$.
+- *Scope.* This closes item 17 in a second way. The spatially mollified obstruction fields $v_\sigma$ are now covered for every $\sigma$, with a constant depending on $\log M_*$. Here $M_*=U_0\|\nabla\rho_1\|_1$ depends on the fixed ellipse and mollifier, but not on $\sigma$.
+- *Caveat.* For one step of a general field with $\sup|D_xb|\le M_*$, the bound reduces to $A\gtrsim L/\log M_*$. That is the trivial Lipschitz bound. The content of the corollary is that such steps may be interleaved with vortex families and shears, at the cost of only $\log M_*$ per unit cost.
+
+## Entry 5 — 2026-11-26 15:36 EST (snapshot of `research.md` as of 15:34, 733 lines)
+
+### 25. Proposition 6.1, Step 3 (line 708): fixed
+
+The limit $\varepsilon\downarrow0$ now uses Fatou's lemma; this closes the minor point in item 23. No [PROVED] item is open in `research.md` at this snapshot.
