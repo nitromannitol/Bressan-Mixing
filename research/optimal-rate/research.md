@@ -87,7 +87,7 @@ The proof makes the compactness + renormalization argument of Ambrosio (2004) / 
    |T\eta(z)| = \left|\int_{B_1(0)}\frac{\partial_{\bar\zeta}\eta(\zeta)}{\pi(\bar z - \bar\zeta)}\,d\zeta\right| \le \frac{\|\partial_{\bar z}\eta\|_\infty}{\pi}\int_{B_3(0)}\frac{dy}{|y|} = 6\|\partial_{\bar z}\eta\|_\infty,
    $$
    while for $|z|\ge 2$, $|z-\zeta|\ge 1$ on $B_1(0)$ gives $|T\eta(z)| \le \frac{1}{\pi}\|\partial_{\bar z}\eta\|_\infty |B_1(0)| = \|\partial_{\bar z}\eta\|_\infty$.
-3. Extend $T$ uniquely by $L^2$ isometry to all of $L^2(\mathbb C)$. Fix $g \in C_c^\infty(\mathbb C)$ and $\lambda > 0$. Perform the dyadic Calderón–Zygmund decomposition of $|g|$ on $\mathbb R^2$ at height $\lambda$: start from a dyadic grid of side $2^m$ large enough that $\fint_Q |g| \le \lambda$ on every square $Q$, and repeatedly quadrisect any square with $\fint_Q |g| \le \lambda$, stopping at any subsquare $Q_j$ with $\fint_{Q_j}|g| > \lambda$. Since $g$ is bounded and compactly supported, this terminates in finitely many pairwise disjoint dyadic squares $\{Q_j\}$ such that $\lambda < \fint_{Q_j}|g| \le 4\lambda$, $|g(z)|\le\lambda$ for a.e. $z\notin \Omega := \bigcup_j Q_j$, and $|\Omega| = \sum_j |Q_j| < \frac{1}{\lambda}\|g\|_{L^1}$.
+3. Extend $T$ uniquely by $L^2$ isometry to all of $L^2(\mathbb C)$. Fix $g \in C_c^\infty(\mathbb C)$ and $\lambda > 0$. Perform the dyadic Calderón–Zygmund decomposition of $|g|$ on $\mathbb R^2$ at height $\lambda$: start from a dyadic grid of side $2^m$ large enough that $\fint_Q |g| \le \lambda$ on every square $Q$, and repeatedly quadrisect any square with $\fint_Q |g| \le \lambda$, stopping at any subsquare $Q_j$ with $\fint_{Q_j}|g| > \lambda$. This produces a countable family of pairwise disjoint dyadic squares $\{Q_j\}$ such that $\lambda < \fint_{Q_j}|g| \le 4\lambda$, $|g(z)|\le\lambda$ for a.e. $z\notin \Omega := \bigcup_j Q_j$, and $|\Omega| = \sum_j |Q_j| < \frac{1}{\lambda}\|g\|_{L^1}$.
    Write $g = g_1 + g_2$ with $g_1 := g\mathbf 1_{\mathbb C\setminus\Omega} + \sum_j (\fint_{Q_j} g)\mathbf 1_{Q_j}$ and $g_2 := \sum_j b_j$, where $b_j := (g - \fint_{Q_j} g)\mathbf 1_{Q_j}$.
    - *Good part:* $|g_1|\le 4\lambda$ a.e. and $\|g_1\|_{L^1}\le\|g\|_{L^1}$, so $\|T g_1\|_{L^2}^2 = \|g_1\|_{L^2}^2 \le 4\lambda\|g\|_{L^1}$, whence
      $$
@@ -107,7 +107,7 @@ The proof makes the compactness + renormalization argument of Ambrosio (2004) / 
      $$
      \int_{\mathbb C\setminus Q_j^*} |T b_j(z)|\,dz \le \frac{10 r_j}{\pi}\|b_j\|_{L^1}\int_{2r_j}^\infty \frac{2\pi\rho}{\rho^3}\,d\rho = 10\|b_j\|_{L^1} \le 20\int_{Q_j}|g|.
      $$
-     Summing over $j$ gives $\int_{\mathbb C\setminus\Omega^*} |T g_2|\,dz \le 20\|g\|_{L^1}$, so $|\{z\notin\Omega^* : |T g_2(z)| > \lambda/2\}| \le \frac{40}{\lambda}\|g\|_{L^1}$.
+     Since the $b_j$ have pairwise disjoint supports and $\sum_j \|b_j\|_{L^2}^2 \le \|g\|_{L^2}^2 < \infty$, the series $\sum_j b_j$ converges to $g_2$ in $L^2(\mathbb C)$, so by the $L^2$-isometry of $T$, $\sum_{j=1}^M T b_j \to T g_2$ in $L^2(\mathbb C)$ as $M\to\infty$. Passing to an a.e.-convergent subsequence and applying Fatou's lemma gives $\int_{\mathbb C\setminus\Omega^*} |T g_2|\,dz \le \sum_j \int_{\mathbb C\setminus Q_j^*} |T b_j|\,dz \le 20\|g\|_{L^1}$, so $|\{z\notin\Omega^* : |T g_2(z)| > \lambda/2\}| \le \frac{40}{\lambda}\|g\|_{L^1}$.
    Combining the three estimates yields $|\{|T g| > \lambda\}| \le \frac{16 + 2\pi + 40}{\lambda}\|g\|_{L^1} < \frac{63}{\lambda}\|g\|_{L^1}$. $\square$
 
 ---
@@ -206,7 +206,7 @@ $$
 $$
 \|f\|_{L^2(\mathbb T^2)}^2 \le \big(\|\partial_1 f\|_{L^1} + \|\partial_2 f\|_{L^1}\big)^2 \le 2\|Df\|_{L^1(\mathbb T^2)}^2.
 $$
-Summing over the two components $f = b_1, b_2$ gives $\|b\|_{L^2}^2 \le 2(\|Db_1\|_{L^1}^2 + \|Db_2\|_{L^1}^2) \le 2\|D_x b\|_{L^1}^2$. $\square$
+Summing over the two components $f = b_1, b_2$ and applying Minkowski's integral inequality ($\big(\|Db_1\|_{L^1}^2 + \|Db_2\|_{L^1}^2\big)^{1/2} \le \int_{\mathbb T^2}\big(|\nabla b_1|^2 + |\nabla b_2|^2\big)^{1/2} = \|D_x b\|_{L^1}$) gives $\|b\|_{L^2}^2 \le 2(\|Db_1\|_{L^1}^2 + \|Db_2\|_{L^1}^2) \le 2\|D_x b\|_{L^1}^2$. $\square$
 
 ---
 
@@ -351,7 +351,7 @@ $$
 $$
 We bound $\|G\|_{L^1(\mathbb R\times\mathbb T^2)}$:
 - $E_R(t,\cdot)\equiv 0$ outside $(0,1)$, and for $t\in(0,1)$, $\|E_R(t)\|_{L^1} \le (\int_{\mathbb R^2}|y|G_{R^2}(y)\,dy)\|D_x b(t)\|_{L^1} \le \sqrt{\pi} R M_1$, so $\|E_R *_t p_{\tau_{\mathrm{in}}^2}^{(1D)}\|_{L^1(\mathbb R\times\mathbb T^2)} \le 2 R M_1$.
-- Since $\partial_t v = -(b u)*_x \nabla p_{R^2}^{(2D)}$, for all $\eta\in\mathbb R$ we have $\|\partial_t v(\eta)\|_{L^2} \le \|b(\eta)\|_{L^2}\|\nabla p_{R^2}^{(2D)}\|_{L^1} \le \frac{\sqrt{2}\,M_1}{R}$. Writing $H(t,x) = \iint p_{\tau_{\mathrm{in}}^2}^{(1D)}(t-s)\,p_{\tau_{\mathrm{in}}^2}^{(1D)}(t-r)\,b(s,x)\big(v(r,x) - v(s,x)\big)\,dr\,ds$, Cauchy–Schwarz in $x$ and $|r - s| \le |r - t| + |t - s|$ give
+- Since $\partial_t v = -(b u)*_x \nabla p_{R^2}^{(2D)}$, for all $\eta\in\mathbb R$ we have $\|\partial_t v(\eta)\|_{L^2} \le \|b(\eta)\|_{L^2}\|\nabla p_{R^2}^{(2D)}\|_{L^1} \le \frac{\sqrt{2}\,M_1}{R}$. Writing $H(t,x) = \iint_{\mathbb R^2} p_{\tau_{\mathrm{in}}^2}^{(1D)}(t-s)\,p_{\tau_{\mathrm{in}}^2}^{(1D)}(t-r)\,b(s,x)\big(v(r,x) - v(s,x)\big)\,dr\,ds$, using $b(s,\cdot)\equiv 0$ for $s\notin(0,1)$, applying Cauchy–Schwarz in $x$ ($\|b(s)\|_{L^2}\|v(r)-v(s)\|_{L^2} \le \frac{2 M_1^2}{R}|r-s|$) together with $|r - s| \le |r - t| + |t - s|$, and integrating over $t\in\mathbb R$, $s\in(0,1)$, and $r\in\mathbb R$ gives
   $$
   \|H\|_{L^1(\mathbb R\times\mathbb T^2)} \le \frac{2 M_1^2}{R}\cdot 2\int_{\mathbb R}|u|\,p_{\tau_{\mathrm{in}}^2}^{(1D)}(u)\,du = \frac{8 M_1^2 \tau_{\mathrm{in}}}{\sqrt{\pi} R} \le \frac{5 M_1^2 \tau_{\mathrm{in}}}{R}.
   $$
@@ -1183,7 +1183,7 @@ $$
 \tag{5.13}
 $$
 *By the mollification argument of Corollary 5.3, (5.13) also holds with $K = 1$ for arbitrary finite compositions of discrete BV shears in arbitrary rational directions and convex bi-Lipschitz maps when $\eta < \kappa/8$. In particular, for arbitrary interleavings of $K$-shears (or arbitrary rational BV shears, $K=1$) and convex isometries ($A_{\mathrm{Lip}} = 0$, including $S_V + S_H + R$):*
-- *for **any** bounded shear budget $K A_S = O(1)$ (including $A_S = 0$, recovering HSSS Theorem 7.1), $A_C = \Omega(L)$ (more precisely, $A_C \ge c_\kappa L / (1 + K A_S)$);*
+- *for **any** bounded shear budget $K A_S = O(1)$ (including $A_S = 0$, recovering HSSS Theorem 7.1), $A_C = \Omega(L)$ (more precisely, $A_C \ge \frac{\kappa^2}{11264(1 + K A_S)}\log\frac{\kappa}{64\varepsilon} - \frac{\kappa}{32}$);*
 - *for $K A_S = O(\log L)$ or $A_{\mathrm{area}} = O(\log L)$, $K A_S + A_C = \Omega(L/\log L)$;*
 - *any construction beating $o(L/\log L)$ must satisfy **both** $K A_S = \omega(\log L)$ and $A_{\mathrm{area}} = \omega(\log L)$, with $K A_S \cdot A_{\mathrm{area}} = \Omega(L)$.*
 
