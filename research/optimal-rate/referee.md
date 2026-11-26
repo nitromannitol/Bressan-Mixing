@@ -6,7 +6,7 @@ Background results used without a new check (checked in `earlier/referee.md`): T
 
 ## Status table
 
-Updated 2026-11-26 14:40 EST, against `research.md` as of 14:37 (1429 lines). New rows for §5.7 use the line numbers of that version; the rows for Theorems 5.7–5.8 are shifted by 6 lines from the 14:12 version (Theorem 5.7 at line 1106, Theorem 5.8 at line 1185). Line numbers for §5 refer to that version. Rows for §§1–4 keep the line numbers of the 13:42 version; at 14:12 one remark was added at line 521 and one at line 766, which shifts later lines in §§3–4 by 2 to 5. "Fixed" means that the fix has been made in `research.md` and I have checked the revised text. (Entries 1 and 2 were first stamped 13:40 and 13:55 by mistake. They were written at about 13:20 and 13:24.)
+Updated 2026-11-26 16:08 EST, against `research.md` as of 16:05 (1429 lines; only the summary rows changed since 14:37, so line numbers are unchanged). New rows for §5.7 use the line numbers of that version; the rows for Theorems 5.7–5.8 are shifted by 6 lines from the 14:12 version (Theorem 5.7 at line 1106, Theorem 5.8 at line 1185). Line numbers for §5 refer to that version. Rows for §§1–4 keep the line numbers of the 13:42 version; at 14:12 one remark was added at line 521 and one at line 766, which shifts later lines in §§3–4 by 2 to 5. "Fixed" means that the fix has been made in `research.md` and I have checked the revised text. (Entries 1 and 2 were first stamped 13:40 and 13:55 by mistake. They were written at about 13:20 and 13:24.)
 
 | Claim (location in `research.md`) | Verdict | One line |
 |---|---|---|
@@ -38,7 +38,7 @@ Updated 2026-11-26 14:40 EST, against `research.md` as of 14:37 (1429 lines). Ne
 | Lemma 5.9a (lines 1243–1292) | **Correct** | $(v(p)-v(z))\cdot(p-z)=(\omega(|p|)-\omega(|z|))\det[z,p]$. With $|\det[z,p]|^2\le|z||p|(r^2-s^2)$, the four regions give $39.625+3\rho/\varrho$. |
 | Lemma 5.9b (lines 1294–1339) | **Correct** | A Morrey-type average over $B_{r/2}(m)$, Hölder with $p'<2$, and a Vitali weak-type bound with constant $9$. Constants $8\sqrt{18}<34$ and $32\sqrt{4.5}<68$. |
 | Theorem 5.9 (lines 1341–1365) | **Correct** | The static estimates (Case A, (5.16) with $r_0\ge\rho/2$, and (5.17)–(5.18)) combine in the moving-disk argument. A logarithmic bound for $K$-shears plus radial vortices with core radius $\ge r_0$ plus $W^{1,p}$ fields, $p>2$. |
-| Theorem 5.10 (lines 1367–1416) | **Correct** | Every term checked, including the $Q$ bands and the case $R<2$. (5.22) charges the swept area $A_{\rm area}$ as well as the flow cost. So the summary row (line 1426), "pure-$L^1$ flow-cost bound", should mention the area (Entry 7, item 48). |
+| Theorem 5.10 (lines 1367–1416) | **Correct** | Every term checked, including the $Q$ bands and the case $R<2$. The summary row (line 1426) now says "flow cost plus swept area"; fixed. |
 
 ## Entries
 
@@ -597,3 +597,12 @@ I can confirm only my own check of Theorem 2.5 (Entries 1 and 3). I have not see
 
 - §5.3, item 4, is numerical; I did not rerun it.
 - §5.4, items 4–6, are heuristic. Item 5, that the static Cooperman bound fails for $W^{1,p}$ with $p\le2$ ("needle tip"), is consistent with Lemma 5.9b needing $p>2$, but I did not check the counterexample.
+
+## Entry 8 — 2026-11-26 16:08 EST (snapshot of `research.md` as of 16:05, 1429 lines)
+
+### 51. Summary rows: fixed
+
+- **Line 1426.** Theorem 5.10 is now described as a bound "in flow cost plus swept area ($KA_S+A_V+A_{\rm area}$)". This closes item 48.
+- **Line 1422.** Theorem 2.5 now cites "`referee.md` Entries 1 & 3 and `second-referee-thm25.md`". That file exists in this directory (written 14:13). I read its verdict table. It checks Lemmas 2.1–2.4 and every step of Theorem 2.5 independently, and finds them correct. Before revision it found the same three local fixes as Entry 1 (the smooth time change, the tail at $t'=3/2$, and the non-concave function in the Jensen step). It notes, as I did not, that line 90 of the 13:15 text spoke of finitely many stopping squares where there may be countably many. That point is now fixed (Entry 7, item 44). The citation is accurate, which closes item 49.
+
+No [PROVED] item is open in `research.md` at this snapshot.
