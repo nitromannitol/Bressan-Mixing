@@ -47,3 +47,6 @@ import Bressan.SeparationSelection
 import Bressan.SeparationLocalization
 import Bressan.SeparationTheorem
 import Bressan.SeparationDimension
+import Bressan.SpeedRefinementRounds
+import Bressan.SpeedRefinementShear
+import Bressan.SpeedRefinementIdentity
