@@ -41,3 +41,11 @@ Proved, with axioms `propext`, `Classical.choice` and `Quot.sound` only: `concur
 ## 26 November 2026: flows on the plane
 
 Proved, with axioms `propext`, `Classical.choice` and `Quot.sound` only, the seven inputs of `PlaneODE.lean`: `flow_exists`, `curve_unique`, `flow_continuous`, `flow_area`, `displacement_le`, `boundedLipschitz_of_support`, `boundedLipschitz_of_periodic`. The modules `PlaneODEBasic.lean` (existence by the Picard–Lindelöf theorem of Mathlib, uniqueness, Grönwall bounds) and `PlaneODEVariation.lean` (differentiability of the flow in its initial point through the variational equation, whose solution is obtained from Picard–Lindelöf after composing the linear field with the radial retraction onto a large ball; the determinant of the derivative is one when the field is divergence-free; injectivity; the change of variables formula) carry the proofs. The library builds with 19 frozen inputs left.
+
+## 26 November 2026: the band construction with bounded speed, and most of the bookkeeping
+
+Merged from the workers and proved, with axioms `propext`, `Classical.choice` and `Quot.sound` only: `band_speed` (modules `SpeedBandsFlows.lean`, `SpeedBandsRows.lean`, `SpeedBandsTickets.lean`); `divergence_free`, `cell_error`, `halfBand_stripes_null`, `transport_error`, `speed_append`, `rescale`; `selection`, `dilation`, `vertical_cut`, `parameters`, `odd_multiple`, `reversed_cost`, `reversed_divergence`; `volume_product`.
+
+`band_speed` follows Step 2 of Section 2 of the companion paper as written. Each ticket of the existing diary of tiles is realized by one flow: the quarter turns of a column run at the same time in all its rows, each row padded with stationary flows to a common speed bound, and so do the half-turns of the exchanges; strip translations run alone. The ideal word is unchanged, so the existing identity, area error and cost bound apply. The integral of the speed is at most $B+192J+2$.
+
+`Bressan.band_theorem` now depends only on `propext`, `Classical.choice` and `Quot.sound`. The four frozen inputs left are `localization`, `time_change`, `first_refinement` and `product_flow`. The library builds.

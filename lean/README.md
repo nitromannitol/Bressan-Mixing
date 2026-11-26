@@ -4,7 +4,7 @@
 
 This directory contains a Lean 4 proof of Theorem 1 and Corollaries 2 and 5 of the paper *A counterexample to Bressan's mixing conjecture* by Ahmed Bou-Rabee and William Cooperman, and of the failure of Bressan's Conjecture 1 for area-preserving flows with the mixing fraction $1/(64\pi)$. [Paper](../proofs/sweeping-parallel-bands.pdf) · [LaTeX source](../proofs/sweeping-parallel-bands.tex)
 
-It also contains the formal statements of Theorems 1 and 2 of the companion paper *Mixing at bounded speed and separating nearby sets in the plane* and of Bressan's Conjecture 2, together with a proof of the failure of Conjecture 2 in every dimension $m\geq2$ from 30 inputs that are stated in Lean but not yet proved. These inputs are listed in the section [The companion paper](#the-companion-paper). Until they are proved, `band_theorem` and the five theorems on the companion paper depend on the axiom `sorryAx`, and the comparator check below rejects them. Run with `sorryAx` permitted, the comparator accepted all ten compared theorems of the first milestone, so the statements in the library and in `Challenge.lean` agree. [Companion paper](../proofs/separating-close-sets-in-the-plane.pdf) · [LaTeX source](../proofs/separating-close-sets-in-the-plane.tex) · [Review](../history/reviews/separating-close-sets-in-the-plane.md) · [Log](CONJECTURE-2-LOG.md)
+It also contains the formal statements of Theorems 1 and 2 of the companion paper *Mixing at bounded speed and separating nearby sets in the plane* and of Bressan's Conjecture 2, together with a proof of the failure of Conjecture 2 in every dimension $m\geq2$ from 30 inputs that were first stated in Lean with `sorry` in place of their proofs. These inputs are listed in the section [The companion paper](#the-companion-paper); 26 of them are now proved. Until the other four are proved, the five theorems on the companion paper depend on the axiom `sorryAx`, and the comparator check below rejects them. Run with `sorryAx` permitted, the comparator accepted all ten compared theorems of the first milestone, so the statements in the library and in `Challenge.lean` agree. [Companion paper](../proofs/separating-close-sets-in-the-plane.pdf) · [LaTeX source](../proofs/separating-close-sets-in-the-plane.tex) · [Review](../history/reviews/separating-close-sets-in-the-plane.md) · [Log](CONJECTURE-2-LOG.md)
 
 ## The conjectures
 
@@ -83,22 +83,22 @@ For each compared theorem, this section gives the statement of the paper, the Le
 
 ## The companion paper
 
-The proof of Theorem 2 of the companion paper (Section 2) needs bounds on the speed that the library does not track, the proof of Theorem 1 (Section 3) needs flows on the plane that are not periodic, and the extension to dimensions $m>2$ needs flows on $\mathbb R^m$. The table lists the inputs that are stated in Lean, with their final statements, but proved by `sorry`. Every other step of the two proofs, and the derivation of `separation_bound_fails`, `separation_bound_fails_dimension` and `not_conjecture2`, is proved from these inputs. The proof of `band_speed` will use `concurrent`, `half_turn_speed`, `quarter_turn_speed` and `strip_speed`.
+The proof of Theorem 2 of the companion paper (Section 2) needs bounds on the speed that the library does not track, the proof of Theorem 1 (Section 3) needs flows on the plane that are not periodic, and the extension to dimensions $m>2$ needs flows on $\mathbb R^m$. The table lists the inputs that were stated in Lean with their final statements and proved by `sorry`, and whether each is now proved. Every other step of the two proofs, and the derivation of `separation_bound_fails`, `separation_bound_fails_dimension` and `not_conjecture2`, is proved from these inputs. The proof of `band_speed` will use `concurrent`, `half_turn_speed`, `quarter_turn_speed` and `strip_speed`.
 
 | Input | Statement | Paper | Status |
 | --- | --- | --- | --- |
-| `Bressan.IncompressibleFlow.divergence_free` | The velocity of a flow with Jacobian one is divergence-free for $0\leq t\leq1$. | Liouville's formula | frozen |
-| `Bressan.TorusArea.cell_error` | If the blue set at time one agrees up to a null set with the lift of a measurable set $A$ of the torus, its area distance in $[0,1)^2$ from the lifted stripes of period $1/M$ equals the area distance of $A$ from the stripes on the torus. | bookkeeping | frozen |
-| `Bressan.TorusArea.halfBand_stripes_null` | The open and the half-open lower half of the torus differ by a null set. | bookkeeping | frozen |
-| `Bressan.Speed.speed_append` | Running two flows one after the other adds the integrals of their speeds. | §2, Step 4 | frozen |
-| `Bressan.Speed.transport_error` | Area errors add under composition with a measure-preserving bijection of the torus. | §2, Step 3 | frozen |
+| `Bressan.IncompressibleFlow.divergence_free` | The velocity of a flow with Jacobian one is divergence-free for $0\leq t\leq1$. | Liouville's formula | proved |
+| `Bressan.TorusArea.cell_error` | If the blue set at time one agrees up to a null set with the lift of a measurable set $A$ of the torus, its area distance in $[0,1)^2$ from the lifted stripes of period $1/M$ equals the area distance of $A$ from the stripes on the torus. | bookkeeping | proved |
+| `Bressan.TorusArea.halfBand_stripes_null` | The open and the half-open lower half of the torus differ by a null set. | bookkeeping | proved |
+| `Bressan.Speed.speed_append` | Running two flows one after the other adds the integrals of their speeds. | §2, Step 4 | proved |
+| `Bressan.Speed.transport_error` | Area errors add under composition with a measure-preserving bijection of the torus. | §2, Step 3 | proved |
 | `Bressan.Speed.concurrent` | Two flows whose velocities and motions are localized in disjoint open sets run at the same time, at cost at most the sum. | §2, Steps 1 and 2 | proved |
 | `Bressan.Speed.half_turn_speed` | The smooth half-turn of a rectangle is localized in the rectangle and has speed at most $8$ times its longest side. | §2, Step 1 | proved |
 | `Bressan.Speed.quarter_turn_speed` | The smooth quarter turn of a square of side $s$ is localized in the square and has speed at most $8s$. | §2, Step 1 | proved |
 | `Bressan.Speed.strip_speed` | The smoothed translation of a vertical strip by $k$ has speed at most $\lvert k\rvert$. | §2, Step 2 | proved |
-| `Bressan.Speed.band_speed` | The flow of Theorem 1 of the paper can be chosen with integral of the speed at most $C(B+J)$. | §2, Step 2 | frozen |
+| `Bressan.Speed.band_speed` | The flow of Theorem 1 of the paper can be chosen with integral of the speed at most $C(B+J)$. | §2, Step 2 | proved |
 | `Bressan.Speed.first_refinement` | A flow carries $A_1$ to within area $\eta$ of $A_{1/n}$ at cost at most $Cn$, with integral of the speed at most $1/4+C/n$. | §2, Step 1 | frozen |
-| `Bressan.Speed.rescale` | The field $v(t,Nz)/N$ has the same cost, speed divided by $N$, and carries $A_{1/N}$ to $A_{1/(Nd)}$ with the error with which $v$ carries $A_1$ to $A_{1/d}$. | §2, Step 3 | frozen |
+| `Bressan.Speed.rescale` | The field $v(t,Nz)/N$ has the same cost, speed divided by $N$, and carries $A_{1/N}$ to $A_{1/(Nd)}$ with the error with which $v$ carries $A_1$ to $A_{1/d}$. | §2, Step 3 | proved |
 | `Bressan.Speed.time_change` | A change of time turns a bound $V$ on the integral of the speed into the bound $V+\delta$ on the speed at every time, with the same time-one map and cost. | §2, Step 4 | frozen |
 | `Bressan.Separation.flow_exists` | A smooth field on the plane that is bounded and uniformly Lipschitz for $0\leq t\leq1$ has a flow on $[0,1]$. | §3, Step 3 | proved |
 | `Bressan.Separation.curve_unique` | Its solution curves on $[0,1]$ are determined by their initial points. | §3, Step 3 | proved |
@@ -107,15 +107,15 @@ The proof of Theorem 2 of the companion paper (Section 2) needs bounds on the sp
 | `Bressan.Separation.displacement_le` | A trajectory moves at most the bound on the speed times the elapsed time. | §3, Step 3 | proved |
 | `Bressan.Separation.boundedLipschitz_of_support` | A smooth field that vanishes off a box is bounded and uniformly Lipschitz. | §3, Step 3 | proved |
 | `Bressan.Separation.boundedLipschitz_of_periodic` | A smooth $\mathbb Z^2$-periodic field is bounded and uniformly Lipschitz. | §3, Step 3 | proved |
-| `Bressan.Separation.selection` | The selected set $S$ is open and has area at least $1/6-h/4-\eta-4a$. | §3, Step 2 | frozen |
+| `Bressan.Separation.selection` | The selected set $S$ is open and has area at least $1/6-h/4-\eta-4a$. | §3, Step 2 | proved |
 | `Bressan.Separation.localization` | The cutoff $\nabla^\perp(\chi\psi)$ of the stream function with $\psi(t,0)=0$ agrees with the field on $[-2,2]^2$, vanishes off $[-4,4]^2$, has speed at most $C$ times that of the field, and cost at most $C$ times the cost on the torus plus the speed. | §3, Step 3 | frozen |
-| `Bressan.Separation.dilation` | The dilation $D(z)=\lambda(z-c)$ conjugates a flow on the plane to the flow of $\lambda w(t,D^{-1}z)$, with total variation multiplied by $\lambda^2$. | §3, Step 4 | frozen |
-| `Bressan.Separation.vertical_cut` | A vertical line cuts a bounded measurable set into a part of any prescribed smaller area. | §3, Step 3 | frozen |
-| `Bressan.Separation.parameters` | For small $\varepsilon$ there is a multiple of four $n\geq\max(8,N_0)$ with $n^{-n}\leq\varepsilon/128$ and $n\leq C L/\log L$. | §3, Steps 1 and 4 | frozen |
-| `Bressan.Separation.odd_multiple` | Some odd multiple of $h/2$ lies in $[\varepsilon/64,\varepsilon/32]$ when $h\leq\varepsilon/128$. | §3, Step 1 | frozen |
-| `Bressan.Separation.reversed_cost` | The time reversal of a flow has the same cost. | §3, Step 3 | frozen |
-| `Bressan.Separation.reversed_divergence` | The time reversal of a flow with Jacobian one is divergence-free for $0\leq t\leq1$. | §3, Step 3 | frozen |
-| `Bressan.Separation.volume_product` | The product of a measurable planar set with the unit cube $[0,1]^k$ has the area of the set. | end of §3 | frozen |
+| `Bressan.Separation.dilation` | The dilation $D(z)=\lambda(z-c)$ conjugates a flow on the plane to the flow of $\lambda w(t,D^{-1}z)$, with total variation multiplied by $\lambda^2$. | §3, Step 4 | proved |
+| `Bressan.Separation.vertical_cut` | A vertical line cuts a bounded measurable set into a part of any prescribed smaller area. | §3, Step 3 | proved |
+| `Bressan.Separation.parameters` | For small $\varepsilon$ there is a multiple of four $n\geq\max(8,N_0)$ with $n^{-n}\leq\varepsilon/128$ and $n\leq C L/\log L$. | §3, Steps 1 and 4 | proved |
+| `Bressan.Separation.odd_multiple` | Some odd multiple of $h/2$ lies in $[\varepsilon/64,\varepsilon/32]$ when $h\leq\varepsilon/128$. | §3, Step 1 | proved |
+| `Bressan.Separation.reversed_cost` | The time reversal of a flow has the same cost. | §3, Step 3 | proved |
+| `Bressan.Separation.reversed_divergence` | The time reversal of a flow with Jacobian one is divergence-free for $0\leq t\leq1$. | §3, Step 3 | proved |
+| `Bressan.Separation.volume_product` | The product of a measurable planar set with the unit cube $[0,1]^k$ has the area of the set. | end of §3 | proved |
 | `Bressan.Separation.product_flow` | The field $(\theta(w)f(t,z),0)$ on $\mathbb R^{k+2}$ has a flow that preserves volume and moves the points of the products as $f$ moves their first two coordinates, with total variation at most $C_k$ times the total variation of $f$ plus $\sup|f|\cdot|\mathrm{box}|$. | end of §3 | frozen |
 
 The formal proof follows the companion paper with the following differences in the proof, none of which changes a statement. The flow of Theorem 2 is built from flows on the torus whose time-one maps project to measure-preserving bijections of the torus (`Bressan.Speed.Realized`). The speed is bounded by a smooth function $\sigma$ of time, $|v(t,z)|\leq\sigma(t)$, so the smooth majorant $g$ of Step 4 is $\sigma+\delta$. The map $F=G^{-1}$ of Section 3 is the time-one map of the flow of the time reversal, which exists and is continuous by the inputs on flows in the plane. The cutoff equals one on $[-2,2]^2$, which contains the trajectories from $S$ and from $S+(0,\rho)$, and the final box is $[-320,320]^2$. The parameter $n$ need not be the least admissible multiple of four.
@@ -145,7 +145,7 @@ lake build
 lake env lean scripts/Axioms.lean
 ```
 
-The last command prints the axioms of the eleven compared theorems. Each of the first five depends only on the axioms `propext`, `Classical.choice` and `Quot.sound`. The other six also depend on `sorryAx` until the frozen inputs are proved.
+The last command prints the axioms of the eleven compared theorems. Each of the first six depends only on the axioms `propext`, `Classical.choice` and `Quot.sound`. The other five also depend on `sorryAx` until the frozen inputs are proved.
 
 ## Checking the statements with comparator
 
