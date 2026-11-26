@@ -4,11 +4,11 @@ import Bressan.SignedShear
 
 /-! # Speed of the elementary flows
 
-The smooth rotations of Lemma 4 of the four-page paper move along the level sets of
+The smooth rotations of Lemma 4 of the paper on Conjecture 1 move along the level sets of
 `H(z) = ½ ‖z‖_{2p}²` on the square `(-1,1)²`, with `|∇H| ≤ 1` there, for a time at most `2π`. After
 the affine change of variables onto a rectangle with longest side `s`, the speed is at most a
 constant times `s`. The smoothed translation of a vertical strip by `k` moves at speed at most `|k|`.
-These are the bounds on the elementary flows used in Section 2 of the companion paper. The
+These are the bounds on the elementary flows used in Section 2 of the paper on Conjecture 2. The
 realizations are localized in the periodic copies of the rectangle they turn. -/
 noncomputable section
 open Set MeasureTheory

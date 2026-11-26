@@ -2,10 +2,10 @@ import Bressan.SpeedFlows
 
 /-! # A change of time that bounds the maximum speed
 
-Section 2, Step 4 of the companion paper. If the speed of a flow is bounded by a smooth nonnegative
-function `σ` of time, then `g = σ + δ` is a smooth positive majorant of the speed, and the new time
-`s(t) = ∫₀ᵗ g / ∫₀¹ g` gives a field with the same time-one map and the same cost whose speed is at
-most `∫₀¹ g` at every time. -/
+Section 2, Step 4 of the paper on Conjecture 2. If the speed of a flow is bounded by a smooth
+nonnegative function `σ` of time, then `g = σ + δ` is a smooth positive majorant of the speed, and
+the new time `s(t) = ∫₀ᵗ g / ∫₀¹ g` gives a field with the same time-one map and the same cost whose
+speed is at most `∫₀¹ g` at every time. -/
 noncomputable section
 open Set MeasureTheory Filter
 open scoped ContDiff Topology

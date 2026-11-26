@@ -6,13 +6,13 @@ import Bressan.SeparationCutoff
 
 /-! # Localization and dilation of the reversed flow
 
-Section 3, Steps 1, 3 and 4 of the companion paper. A divergence-free periodic field `u` has a stream
-function `ψ` with `∇^⊥ψ = u` and `ψ(t,0) = 0`, which need not be periodic. For a smooth compactly
-supported cutoff `χ` equal to one on a neighbourhood of the box that contains the relevant
+Section 3, Steps 1, 3 and 4 of the paper on Conjecture 2. A divergence-free periodic field `u` has a
+stream function `ψ` with `∇^⊥ψ = u` and `ψ(t,0) = 0`, which need not be periodic. For a smooth
+compactly supported cutoff `χ` equal to one on a neighbourhood of the box that contains the relevant
 trajectories, the field `∇^⊥(χψ)` agrees with `u` there, has speed at most a constant times that of
-`u`, and has cost at most a constant times the cost of `u` on the torus plus its speed. A dilation by
-`λ` multiplies the speed by `λ` and the cost by `λ²`. A vertical line cuts an open set into a part of
-any prescribed smaller area. -/
+`u`, and has cost at most a constant times the cost of `u` on the torus plus its speed. A dilation
+by `λ` multiplies the speed by `λ` and the cost by `λ²`. A vertical line cuts an open set into a
+part of any prescribed smaller area. -/
 noncomputable section
 open Set MeasureTheory
 open scoped ContDiff ENNReal Topology

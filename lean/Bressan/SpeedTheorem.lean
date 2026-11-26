@@ -5,13 +5,13 @@ import Bressan.SpeedTimeChange
 import Bressan.FlowDivergence
 import Bressan.TorusArea
 
-/-! # Theorem 2 of the companion paper
+/-! # Theorem 2 of the paper on Conjecture 2
 
-Section 2 of the companion paper. Step 1 carries `A_1` to `A_{1/n}` slowly. Step 1 again, rescaled
-by `n`, carries `A_{1/n}` to `A_{1/n²}`. The flow of Theorem 1 of the four-page paper with
-`(B, J) = (n, n - 2)`, rescaled by `n²`, carries `A_{1/n²}` to `A_{n^{-n}}`. The three flows run one
-after the other have cost at most `C n` and speed with integral at most `1/4 + C/n`, and a change of
-time turns this into a bound on the speed at every time. -/
+Section 2 of the paper on Conjecture 2. Step 1 carries `A_1` to `A_{1/n}` slowly. Step 1 again,
+rescaled by `n`, carries `A_{1/n}` to `A_{1/n²}`. The flow of Theorem 1 of the paper on Conjecture 1
+with `(B, J) = (n, n - 2)`, rescaled by `n²`, carries `A_{1/n²}` to `A_{n^{-n}}`. The three flows
+run one after the other have cost at most `C n` and speed with integral at most `1/4 + C/n`, and a
+change of time turns this into a bound on the speed at every time. -/
 noncomputable section
 open Set MeasureTheory
 open scoped symmDiff
@@ -25,7 +25,7 @@ private theorem image_trans (e₁ e₂ : Torus ≃ᵐ Torus) (s : Set Torus) :
 private theorem image_refl (s : Set Torus) : (MeasurableEquiv.refl Torus) '' s = s := by
   simp
 
-/-- Theorem 2 of the companion paper, for a realized flow on the torus. -/
+/-- Theorem 2 of the paper on Conjecture 2, for a realized flow on the torus. -/
 theorem speed_construction : ∃ C > (0:ℝ), ∀ n : ℕ, 4 ∣ n → 8 ≤ n → ∀ η > (0:ℝ),
     ∃ R : Realized,
       volume.real ((R.map '' quotientHalfBand) ∆ quotientStripes (1/((n^n:ℕ):ℝ))) < η ∧
@@ -96,7 +96,7 @@ end Bressan.Speed
 namespace Bressan.Separation
 open Bressan.Repair Bressan.Speed
 
-/-- Theorem 2 of the companion paper. -/
+/-- Theorem 2 of the paper on Conjecture 2. -/
 theorem speed_theorem : SpeedTheorem := by
   obtain ⟨C, hC, H⟩ := speed_construction
   refine ⟨C, hC, fun n hn4 hn8 η hη => ?_⟩

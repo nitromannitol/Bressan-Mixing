@@ -4,7 +4,7 @@ import Bressan.PeriodicQuotient
 
 /-! # Running a flow at a smaller spatial scale
 
-Section 2, Step 3 of the companion paper. For a positive integer `N` the field
+Section 2, Step 3 of the paper on Conjecture 2. For a positive integer `N` the field
 `v_N(t,z) = v(t,Nz)/N` has the flow `z ↦ X_t(Nz)/N`, which projects to the flow of `v` under the map
 `z ↦ Nz` of the torus. The cost is unchanged, the speed is divided by `N`, and stripes of period `d`
 become stripes of period `d/N`. -/

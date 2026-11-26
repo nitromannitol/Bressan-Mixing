@@ -4,8 +4,8 @@ import Bressan.CalendarFit
 
 /-! # The rows of a column run at the same time
 
-The quarter turns of the squares of one column of the construction of Theorem 1 of the four-page
-paper, one row after another, and likewise the half-turns of the rectangles that exchange two
+The quarter turns of the squares of one column of the construction of Theorem 1 of the paper on
+Conjecture 1, one row after another, and likewise the half-turns of the rectangles that exchange two
 strips, are realized with all rows running at the same time. Every square and rectangle lies in its
 own row, so their realizations are localized in disjoint sets. A row turns its square one or three
 times; a row with one turn is padded with two stationary flows, so that all rows have the same

@@ -2,7 +2,7 @@ import Bressan.Counterexample
 import Bressan.FlowDivergence
 import Bressan.TorusArea
 
-/-! # Theorem 1 of the four-page paper in the form of `Bressan.BandTheorem`
+/-! # Theorem 1 of the paper on Conjecture 1 in the form of `Bressan.BandTheorem`
 
 The library proves Theorem 1 as `Bressan.finite_band_construction`, with an area error at most `η`
 and the blue set at time one described as the lift of a measurable set of the torus. This file
