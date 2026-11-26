@@ -1,0 +1,240 @@
+{
+  "renderer": "/home/bill/Dropbox/research/Bressan-Mixing/proofs/animations/sweeping-parallel-bands/render_w.py",
+  "scope": "Finite-example independent check; not the general theorem.",
+  "status": "PASS",
+  "grid": [
+    1024,
+    1024
+  ],
+  "cell_centers_per_endpoint_case": 1048576,
+  "endpoint_case_count": 14,
+  "tracer_sample_count_per_case": 10811,
+  "near_endpoint_alpha": 0.9999999999,
+  "cases": [
+    {
+      "kind": "S",
+      "ell": "0",
+      "e": "0",
+      "direction": -1,
+      "raster_point_endpoint_mismatches": 0,
+      "near_end_raster_mismatches": 0,
+      "near_end_tracer_max_error": 3.1250557697148906e-12
+    },
+    {
+      "kind": "S",
+      "ell": "0",
+      "e": "0",
+      "direction": 1,
+      "raster_point_endpoint_mismatches": 0,
+      "near_end_raster_mismatches": 0,
+      "near_end_tracer_max_error": 3.1250557697148906e-12
+    },
+    {
+      "kind": "Q",
+      "ell": "1/64",
+      "e": "1/64",
+      "direction": -1,
+      "raster_point_endpoint_mismatches": 0,
+      "near_end_raster_mismatches": 0,
+      "near_end_tracer_max_error": 1.4648560142660472e-12
+    },
+    {
+      "kind": "Q",
+      "ell": "1/64",
+      "e": "1/64",
+      "direction": 1,
+      "raster_point_endpoint_mismatches": 0,
+      "near_end_raster_mismatches": 0,
+      "near_end_tracer_max_error": 1.4648560142660472e-12
+    },
+    {
+      "kind": "Q",
+      "ell": "1/8",
+      "e": "1/8",
+      "direction": -1,
+      "raster_point_endpoint_mismatches": 0,
+      "near_end_raster_mismatches": 0,
+      "near_end_tracer_max_error": 1.2402412430390086e-11
+    },
+    {
+      "kind": "Q",
+      "ell": "1/8",
+      "e": "1/8",
+      "direction": 1,
+      "raster_point_endpoint_mismatches": 0,
+      "near_end_raster_mismatches": 0,
+      "near_end_tracer_max_error": 1.2402412430390086e-11
+    },
+    {
+      "kind": "E",
+      "ell": "1/64",
+      "e": "1/64",
+      "direction": -1,
+      "raster_point_endpoint_mismatches": 0,
+      "near_end_raster_mismatches": 0,
+      "near_end_tracer_max_error": 1.1718757908507627e-11
+    },
+    {
+      "kind": "E",
+      "ell": "1/64",
+      "e": "1/64",
+      "direction": 1,
+      "raster_point_endpoint_mismatches": 0,
+      "near_end_raster_mismatches": 0,
+      "near_end_tracer_max_error": 5.859424057064189e-12
+    },
+    {
+      "kind": "E",
+      "ell": "1/8",
+      "e": "1/8",
+      "direction": -1,
+      "raster_point_endpoint_mismatches": 0,
+      "near_end_raster_mismatches": 0,
+      "near_end_tracer_max_error": 9.921881372054742e-11
+    },
+    {
+      "kind": "E",
+      "ell": "1/8",
+      "e": "1/8",
+      "direction": 1,
+      "raster_point_endpoint_mismatches": 0,
+      "near_end_raster_mismatches": 0,
+      "near_end_tracer_max_error": 4.960953869925788e-11
+    },
+    {
+      "kind": "T",
+      "ell": "1/64",
+      "e": "63/64",
+      "direction": -1,
+      "raster_point_endpoint_mismatches": 0,
+      "near_end_raster_mismatches": 0,
+      "near_end_tracer_max_error": 6.250000517127319e-12
+    },
+    {
+      "kind": "T",
+      "ell": "1/64",
+      "e": "63/64",
+      "direction": 1,
+      "raster_point_endpoint_mismatches": 0,
+      "near_end_raster_mismatches": 0,
+      "near_end_tracer_max_error": 6.250111539429781e-12
+    },
+    {
+      "kind": "T",
+      "ell": "1/8",
+      "e": "7/8",
+      "direction": -1,
+      "raster_point_endpoint_mismatches": 0,
+      "near_end_raster_mismatches": 0,
+      "near_end_tracer_max_error": 5.000000413701855e-11
+    },
+    {
+      "kind": "T",
+      "ell": "1/8",
+      "e": "7/8",
+      "direction": 1,
+      "raster_point_endpoint_mismatches": 0,
+      "near_end_raster_mismatches": 0,
+      "near_end_tracer_max_error": 5.000000413701855e-11
+    }
+  ],
+  "focused_finer_support_count": 12,
+  "focused_finer_supports": [
+    {
+      "kind": "Q",
+      "label": "41/256",
+      "left": "9/64",
+      "right": "5/32"
+    },
+    {
+      "kind": "E",
+      "label": "41/256",
+      "left": "19/128",
+      "right": "23/128"
+    },
+    {
+      "kind": "E",
+      "label": "43/256",
+      "left": "19/128",
+      "right": "23/128"
+    },
+    {
+      "kind": "Q",
+      "label": "45/256",
+      "left": "5/32",
+      "right": "11/64"
+    },
+    {
+      "kind": "E",
+      "label": "45/256",
+      "left": "21/128",
+      "right": "25/128"
+    },
+    {
+      "kind": "E",
+      "label": "47/256",
+      "left": "21/128",
+      "right": "25/128"
+    },
+    {
+      "kind": "Q",
+      "label": "49/256",
+      "left": "11/64",
+      "right": "3/16"
+    },
+    {
+      "kind": "E",
+      "label": "49/256",
+      "left": "23/128",
+      "right": "27/128"
+    },
+    {
+      "kind": "E",
+      "label": "51/256",
+      "left": "23/128",
+      "right": "27/128"
+    },
+    {
+      "kind": "Q",
+      "label": "53/256",
+      "left": "3/16",
+      "right": "13/64"
+    },
+    {
+      "kind": "E",
+      "label": "53/256",
+      "left": "25/128",
+      "right": "29/128"
+    },
+    {
+      "kind": "E",
+      "label": "55/256",
+      "left": "25/128",
+      "right": "29/128"
+    }
+  ],
+  "focus_tracers_initial": [
+    [
+      0.09375,
+      0.2
+    ],
+    [
+      0.28125,
+      0.2
+    ]
+  ],
+  "focus_tracers_final": [
+    [
+      0.09375,
+      0.7
+    ],
+    [
+      0.28125,
+      0.2
+    ]
+  ],
+  "focus_tracer_vertical_shifts_mod_1": [
+    0.49999999999999994,
+    0.0
+  ]
+}

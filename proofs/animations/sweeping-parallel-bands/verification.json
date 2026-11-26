@@ -1,0 +1,26 @@
+{
+  "B": 8,
+  "J": 2,
+  "h": "1/64",
+  "tau": "1/256",
+  "grid": [
+    1024,
+    1024
+  ],
+  "events": 468,
+  "event_counts": {
+    "S": 256,
+    "Q": 72,
+    "E": 136,
+    "T": 4
+  },
+  "blue_cells_after_every_endpoint": 524288,
+  "final_cells_differing_from_A1": 0,
+  "inverse_cells_differing_from_Ah": 0,
+  "factorization_point_count": 16384,
+  "factorization_point_mismatches": 0,
+  "V_preserves_Ah_on_checked_points": true,
+  "focused_exchange_shear_count": 16,
+  "focused_exchange_displacement": "1/2",
+  "scope": "Exact checks of this finite example, not a substitute for the general proof."
+}

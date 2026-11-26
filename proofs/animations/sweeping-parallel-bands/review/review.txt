@@ -1,0 +1,80 @@
+Independent mathematical and visual review — Section 3 map W
+
+Reviewed source
+proofs/sweeping-parallel-bands.tex, Sections 2–4; render_w.py;
+animation-notes.txt; verification.json; chapters.json; representative frames
+from every chapter, plus focused quarter-turn, exchange and return midpoints.
+
+Mathematical assessment
+No mathematical blocker found. B=8, J=2, h=1/64 and tau=1/256 are admissible.
+The event list has the prescribed 256 shears, 72 quarter-turn columns,
+136 exchanges and 4 direct boundary translations. Stable sorting puts Q
+before E/T at common labels. The fine and coarse column labels do not
+collide with one another or the half-mesh shear labels. W is correctly
+shown sorting A_h into A_1, with W inverse shown as the mixing direction.
+The last two columns at each width use direct translations, including
+labels larger than 1; the endpoint label 33/32 is correct.
+
+With array rows increasing upward, the np.rot90 signs are correct: lower
+four squares turn clockwise and upper four counterclockwise in each group
+of eight. Shears act upward by 1/32 on x>t. The focused E exchanges
+[1/16,1/8) with [1/4,5/16). Exactly sixteen shears between 5/32 and 7/32
+give displacement 1/2. The finer operations in that window avoid both
+strips.
+
+Independent numerical checks
+For each map kind at each relevant width, in both directions (14 cases),
+checked all 1,048,576 cell centers: the endpoint raster equals inverse
+sampling by the separate point map, with zero mismatches. At alpha=1-1e-10,
+all 14 raster interpolations equal their endpoint permutations. On sampled
+cell centers the tracer interpolation tends to the same endpoint, with
+error below 1e-8. Independently bounded all 12 intervening finer non-shear
+supports inside the gap. Composing the focused exchange window on the
+two displayed tracers returns both to their original x positions and
+changes their heights by (1/2,0), as claimed.
+
+Interpolation
+The square-shell phase has the stated orientation; advancing it by +/-2
+is a quarter-turn and by 4 is a half-turn. Its area element is proportional
+to radius times d(radius) d(phase), so phase translation preserves area.
+The affine rectangular version therefore also preserves area. The E
+interpolation first half-turns the entire 2ell by ell rectangle and then
+its three pieces, giving the exact horizontal exchange at its endpoint
+and restoring the gap. The raster uses inverse sampling and tracers use
+forward phase motion. The inverse E transition correctly traverses this
+chosen motion backward. Finite-resolution interior frames are samples,
+which the on-screen exact-endpoints/illustrative-transitions banner
+accurately distinguishes from the smooth approximation.
+
+Visual assessment
+Every chapter frame is legible at full 1920x1080, with no observed clipped
+text or overlaps. Focus tracers and the two supports are distinguishable.
+The final lower half, inverse direction, and recovered stripes are clear.
+The central mechanism earns its place: the circle remains ahead of the
+shears while the finer maps operate in the gap.
+
+Optional presentation improvements sent to the producer
+1. Explicitly define A_h and A_1 in the opening card: blue is the lower
+half of each period h; A_1 is the lower half of the square.
+2. The focused Q and E chapters last 2 and 3 seconds, respectively. Their
+full explanatory cards need a longer hold for unpaused reading. The
+chapter player mitigates this, but longer focus holds would help.
+
+No repository files were edited by this reviewer. This reviews the finite
+illustration and its implementation; it does not reprove the general theorem.
+
+Confirmation review after presentation changes
+Re-inspected the updated intro, quarter-turn, exchange, lift, continuation
+and reverse frames, plus the timeline source. Both suggestions are resolved:
+A_h and its lower half-periods and the A_1 lower-half-square target are now
+explicit in the opening card. The intro is 12 seconds, focused Q and the
+outward E are each 8 seconds, and the return E is 6 seconds. Stable captions
+keep the explanation visible while the current-operator badge changes. The
+new text fits within its cards and retains the correct mathematical meaning.
+No new issue found. The independent numerical checks were rerun successfully.
+
+Reproducible independent checks
+Script: proofs/animations/sweeping-parallel-bands/review/check_w.py
+Results: proofs/animations/sweeping-parallel-bands/review/results.json
+Run from repository root: python -B proofs/animations/sweeping-parallel-bands/review/check_w.py
+The script accepts --renderer and --report paths if relocated.

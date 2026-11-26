@@ -1,0 +1,101 @@
+[
+  {
+    "key": "intro",
+    "title": "W gathers fine stripes into one half",
+    "summary": "The example uses B=8 and J=2: the two column widths are 1/64 and 1/8.",
+    "start_frame": 0,
+    "start": 0.0,
+    "end_frame": 360,
+    "end": 12.0
+  },
+  {
+    "key": "sweep",
+    "title": "Begin the ordered sweep",
+    "summary": "Apply every map in increasing label order. A shear's label is also the x-position of its left edge.",
+    "start_frame": 360,
+    "start": 12.0,
+    "end_frame": 539,
+    "end": 17.966666666666665
+  },
+  {
+    "key": "turn",
+    "title": "Turn the first coarse column",
+    "summary": "The directions align the half-squares. The right half of this column will next be exchanged.",
+    "start_frame": 539,
+    "start": 17.966666666666665,
+    "end_frame": 779,
+    "end": 25.966666666666665
+  },
+  {
+    "key": "exchange",
+    "title": "Move the right half ahead of the shears",
+    "summary": "E_I exchanges R_I with P_I. The circle and square mark material initially in these two strips.",
+    "start_frame": 779,
+    "start": 25.966666666666665,
+    "end_frame": 1019,
+    "end": 33.96666666666667
+  },
+  {
+    "key": "lift",
+    "title": "Sixteen shared shears supply the lift",
+    "summary": "The circle waits in P_I and rises by 1/2. Intervening finer maps are supported between the two strips.",
+    "start_frame": 1019,
+    "start": 33.96666666666667,
+    "end_frame": 1283,
+    "end": 42.766666666666666
+  },
+  {
+    "key": "return",
+    "title": "Return the lifted material",
+    "summary": "The second E_I brings the circle back to R_I, higher by Delta=1/2. The square returns at its initial height.",
+    "start_frame": 1283,
+    "start": 42.766666666666666,
+    "end_frame": 1463,
+    "end": 48.766666666666666
+  },
+  {
+    "key": "continue",
+    "title": "Continue the same sweep at both widths",
+    "summary": "All quarter turns, exchanges, and shears are shown in the actual order defining W.",
+    "start_frame": 1463,
+    "start": 48.766666666666666,
+    "end_frame": 2719,
+    "end": 90.63333333333334
+  },
+  {
+    "key": "boundary",
+    "title": "Use direct translations at the right edge",
+    "summary": "At each width, the last two columns use a direct translation instead of an exchange.",
+    "start_frame": 2719,
+    "start": 90.63333333333334,
+    "end_frame": 2972,
+    "end": 99.06666666666666
+  },
+  {
+    "key": "result",
+    "title": "The forward map has sorted the stripes",
+    "summary": "W(A_h)=A_1: all the blue fluid lies in the lower half. The mixing direction is the inverse.",
+    "start_frame": 2972,
+    "start": 99.06666666666666,
+    "end_frame": 3212,
+    "end": 107.06666666666666
+  },
+  {
+    "key": "reverse",
+    "title": "Reverse W to mix the lower half",
+    "summary": "Apply inverse maps in reverse order. In this faster run, the blue lower half returns to fine stripes.",
+    "start_frame": 3212,
+    "start": 107.06666666666666,
+    "end_frame": 3878,
+    "end": 129.26666666666668
+  },
+  {
+    "key": "end",
+    "title": "The fine stripes are recovered",
+    "summary": "W inverse(A_1)=A_h. The blue fluid again occupies the lower half of each of 64 stripe periods.",
+    "start_frame": 3878,
+    "start": 129.26666666666668,
+    "end_frame": 4058,
+    "end": 135.26666666666668
+  }
+]

@@ -1,0 +1,92 @@
+{
+  "media": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1920,
+        "height": 1080,
+        "pix_fmt": "yuv420p",
+        "r_frame_rate": "30/1",
+        "nb_frames": "4058"
+      }
+    ],
+    "format": {
+      "duration": "135.266667",
+      "size": "19949262"
+    }
+  },
+  "mp4_atoms": [
+    {
+      "kind": "ftyp",
+      "offset": 0,
+      "size": 32
+    },
+    {
+      "kind": "moov",
+      "offset": 32,
+      "size": 45794
+    },
+    {
+      "kind": "free",
+      "offset": 45826,
+      "size": 8
+    },
+    {
+      "kind": "mdat",
+      "offset": 45834,
+      "size": 19903428
+    }
+  ],
+  "chapter_times_match_frame_count": true,
+  "complete_decode": "PASS",
+  "extracted_frames": 16,
+  "chapter_frame_comparisons": [
+    {
+      "chapter": "intro",
+      "PSNR_dB": 35.32
+    },
+    {
+      "chapter": "sweep",
+      "PSNR_dB": 34.46
+    },
+    {
+      "chapter": "turn",
+      "PSNR_dB": 34.93
+    },
+    {
+      "chapter": "exchange",
+      "PSNR_dB": 35.22
+    },
+    {
+      "chapter": "lift",
+      "PSNR_dB": 34.56
+    },
+    {
+      "chapter": "return",
+      "PSNR_dB": 34.85
+    },
+    {
+      "chapter": "continue",
+      "PSNR_dB": 35.14
+    },
+    {
+      "chapter": "boundary",
+      "PSNR_dB": 39.0
+    },
+    {
+      "chapter": "result",
+      "PSNR_dB": 42.24
+    },
+    {
+      "chapter": "reverse",
+      "PSNR_dB": 40.22
+    },
+    {
+      "chapter": "end",
+      "PSNR_dB": 36.0
+    }
+  ],
+  "player_javascript_syntax": "PASS"
+}

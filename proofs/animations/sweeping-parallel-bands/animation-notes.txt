@@ -1,0 +1,95 @@
+The map W: animation of Section 3 of sweeping-parallel-bands.tex
+
+Idea
+One left-to-right family of shears supplies the translations at two column
+widths. A strip temporarily moved ahead of the shear line gains the required
+vertical displacement before it is exchanged back.
+
+Question answered
+What does the actual ordered composition W do, including the finer maps
+between the two labels of a coarse exchange and the boundary columns?
+
+Value
+The film shows the spatial action and temporal order together. The focus
+on one coarse exchange shows why the shears move the exchanged material,
+while the smaller intervening maps leave it alone.
+
+Parameters and encoding
+Use the admissible example B=8, J=2, h=1/64, tau=h/4=1/256, on the unit
+torus. The two column widths are ell=1/64 and ell=1/8. Blue initially marks
+A_h (64 horizontal periods, with each lower half-period blue). The film
+applies every map in W in increasing label order, including Q_I before
+E_I or the direct translation at their common label. Exchanges occur only
+for e<=1-2ell. The last two columns of each width get direct translations.
+The second part reverses all maps and their order, explicitly labelled
+W inverse. Thus W sorts these stripes, while W inverse mixes a lower half.
+
+Exact versus illustrative
+All map endpoints are exact permutations of a 1024 by 1024 pixel grid.
+Every discontinuity and translation is aligned to this grid. The colored
+set at each endpoint therefore represents its exact union of grid cells,
+up to boundary sets of area zero. The displayed image is resampled to fit
+the video, so mathematical comparisons use the original grid, not the
+resized image. Distinguish computed raster checks from the paper's proof.
+
+The paper defines a discrete composition, not a unique intervening motion.
+Transitions are illustrative piecewise area-preserving motions, sampled
+for display: vertical translations; motion on concentric square boundaries
+for quarter turns; and, for an exchange, a half turn of the entire rectangle
+followed by half turns of its two end pieces and its middle piece. This is
+the decomposition described in Section 4. The movie is not a rendering of
+the smooth approximation or a measurement of its cost. On-screen text
+distinguishes exact map endpoints from illustrative transitions.
+
+Every nontrivial motion is regenerated from the state at the start of the
+current map; interpolation never accumulates resampling error. Endpoint
+updates use exact array permutations.
+
+Validation
+All 468 endpoint maps preserve 524288 blue cells. The final set has zero
+cells differing from A_1; the inverse recovers A_h with zero mismatches.
+The factorization W=F_(ell_J) ... F_(ell_1) V agrees on 16384 dyadic points
+away from boundaries. V translates their heights by integer multiples of h.
+Exactly 16 shears act during the focused exchange, supplying the lift 1/2.
+
+An independent reader checked the source mathematics, map order, support
+intervals, signs, boundary columns, and every chapter's preview. Separate
+checks compare the raster permutation with point maps using unique cell
+identities on all 1048576 cell centers for 14 map/direction cases. All
+comparisons pass, including the interpolation endpoint limits. The two
+focused tracers return to their original x positions with height changes
+(1/2,0), and all 12 finer non-shear events in that interval stay in the gap.
+The review and its reproducible check script are saved in review/.
+
+The review led to explicit opening definitions of A_h and A_1 and longer
+focused chapters: 8 seconds for the quarter turn, 8 for the first exchange,
+and 6 for the return. The final timeline is 4058 frames, or 135.27 seconds.
+
+The finished MP4 decodes completely without errors. Its H.264/yuv420p stream
+is 1920 by 1080 at 30 fps; chapter times agree with its 4058 frames, and the
+moov atom precedes the media data for fast playback and seeking. Inspected
+encoded frames from every chapter and the focused exchange/return. The
+player's JavaScript passes Node's syntax check. Media checks are recorded
+in review/media.json; the video file is approximately 20 MB.
+
+Reproduction
+From the repository root, run:
+  python3 proofs/animations/sweeping-parallel-bands/render_w.py
+Dependencies: Python 3, NumPy, Pillow, Matplotlib, and ffmpeg with libx264.
+No network assets or random inputs are used. Fonts come from Matplotlib.
+Use --frames-only to regenerate chapter previews without encoding a video,
+or --verify-only to run the main numerical checks. Review frames default to
+/tmp/bressan-w-review; --review-dir and --output accept alternative paths.
+For the independent checks, run:
+  python3 -B proofs/animations/sweeping-parallel-bands/review/check_w.py
+Open index.html beside the MP4 for chapter navigation and speed controls.
+The player starts paused and defaults to 0.85x speed; the MP4 itself is 1x.
+
+Artifacts
+render_w.py: event construction, verification, rendering, and chapter data.
+w-animation.mp4: H.264 video, 1920 by 1080, 30 frames/second.
+index.html: local video player with chapters, speeds, and keyboard controls.
+chapters.json: chapter times and explanations.
+verification.json: measured endpoint checks and parameter record.
+poster.png: opening frame.
+review/: independent review, check script, and measured results.

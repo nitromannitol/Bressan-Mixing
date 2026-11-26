@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The map W — a mathematical animation</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f5f1;color:#232b31;font:17px/1.55 system-ui,sans-serif}
+main{max-width:1500px;margin:30px auto;padding:0 24px}h1{font-size:30px;margin:0 0 6px}p{margin:4px 0 18px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:24px}.screen{background:#fff;border:1px solid #d5dbdd;border-radius:10px;overflow:hidden}
+video{display:block;width:100%;max-height:80vh;background:#f7f7f3}.controls{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:12px}
+button,select{font:inherit;border:1px solid #b7c1c7;border-radius:6px;padding:6px 11px;background:white;color:#232b31;cursor:pointer}
+button:hover,button:focus-visible{background:#e3edf3}aside ol{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.chapter{width:100%;text-align:left;display:flex;gap:10px;font-size:15px}.chapter span:first-child{font-variant-numeric:tabular-nums;color:#59656e}
+.chapter.active{background:#dce9f2;border-color:#5f92b7}.summary{padding:0 16px 16px;min-height:80px;font-size:16px}
+.fine{font-size:14px;color:#5c6872}label{font-size:14px}.screen:fullscreen{display:flex;flex-direction:column;justify-content:center;background:#f7f7f3}
+.screen:fullscreen video{max-height:88vh}.screen:fullscreen .summary{display:none}
+@media(max-width:1050px){.layout{grid-template-columns:1fr}aside ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<main><h1>The map W: one sweep, two widths</h1>
+<p>The example uses B = 8 and J = 2. Forward W gathers fine stripes into the lower half; reversing W mixes it.</p>
+<div class="layout"><section class="screen" id="screen">
+<video id="video" controls playsinline preload="metadata" poster="poster.png"><source src="w-animation.mp4" type="video/mp4"></video>
+<div class="controls"><button id="previous">Previous chapter</button><button id="next">Next chapter</button>
+<select id="speed" aria-label="Playback speed"><option value="0.5">0.5×</option><option value="0.85" selected>0.85×</option><option value="1">1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select>
+<label><input id="pause" type="checkbox"> Pause between chapters</label><button id="full">Enlarge</button></div>
+<div class="summary" id="summary"></div></section><aside aria-label="Chapters"><ol id="chapters"></ol></aside></div>
+<p class="fine">Space: play/pause · Left/right: previous/next chapter. Exact discrete map endpoints; illustrative transitions. This is not the smooth approximation from Section 4.</p>
+<p class="fine"><a href="w-animation.mp4" download>Download the video</a> · <a href="chapters.json">Chapter times</a> · <a href="verification.json">Checks of this example</a></p>
+</main><script>
+const chapters=[{"key": "intro", "title": "W gathers fine stripes into one half", "summary": "The example uses B=8 and J=2: the two column widths are 1/64 and 1/8.", "start_frame": 0, "start": 0.0, "end_frame": 360, "end": 12.0}, {"key": "sweep", "title": "Begin the ordered sweep", "summary": "Apply every map in increasing label order. A shear's label is also the x-position of its left edge.", "start_frame": 360, "start": 12.0, "end_frame": 539, "end": 17.966666666666665}, {"key": "turn", "title": "Turn the first coarse column", "summary": "The directions align the half-squares. The right half of this column will next be exchanged.", "start_frame": 539, "start": 17.966666666666665, "end_frame": 779, "end": 25.966666666666665}, {"key": "exchange", "title": "Move the right half ahead of the shears", "summary": "E_I exchanges R_I with P_I. The circle and square mark material initially in these two strips.", "start_frame": 779, "start": 25.966666666666665, "end_frame": 1019, "end": 33.96666666666667}, {"key": "lift", "title": "Sixteen shared shears supply the lift", "summary": "The circle waits in P_I and rises by 1/2. Intervening finer maps are supported between the two strips.", "start_frame": 1019, "start": 33.96666666666667, "end_frame": 1283, "end": 42.766666666666666}, {"key": "return", "title": "Return the lifted material", "summary": "The second E_I brings the circle back to R_I, higher by Delta=1/2. The square returns at its initial height.", "start_frame": 1283, "start": 42.766666666666666, "end_frame": 1463, "end": 48.766666666666666}, {"key": "continue", "title": "Continue the same sweep at both widths", "summary": "All quarter turns, exchanges, and shears are shown in the actual order defining W.", "start_frame": 1463, "start": 48.766666666666666, "end_frame": 2719, "end": 90.63333333333334}, {"key": "boundary", "title": "Use direct translations at the right edge", "summary": "At each width, the last two columns use a direct translation instead of an exchange.", "start_frame": 2719, "start": 90.63333333333334, "end_frame": 2972, "end": 99.06666666666666}, {"key": "result", "title": "The forward map has sorted the stripes", "summary": "W(A_h)=A_1: all the blue fluid lies in the lower half. The mixing direction is the inverse.", "start_frame": 2972, "start": 99.06666666666666, "end_frame": 3212, "end": 107.06666666666666}, {"key": "reverse", "title": "Reverse W to mix the lower half", "summary": "Apply inverse maps in reverse order. In this faster run, the blue lower half returns to fine stripes.", "start_frame": 3212, "start": 107.06666666666666, "end_frame": 3878, "end": 129.26666666666668}, {"key": "end", "title": "The fine stripes are recovered", "summary": "W inverse(A_1)=A_h. The blue fluid again occupies the lower half of each of 64 stripe periods.", "start_frame": 3878, "start": 129.26666666666668, "end_frame": 4058, "end": 135.26666666666668}];
+const video=document.querySelector('#video'),list=document.querySelector('#chapters'),summary=document.querySelector('#summary');
+let active=0,lastTime=0,ignorePause=false;
+const clock=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+chapters.forEach((c,i)=>{const li=document.createElement('li'),button=document.createElement('button');button.className='chapter';button.innerHTML='<span>'+clock(c.start)+'</span><span></span>';button.lastChild.textContent=c.title;button.onclick=()=>jump(i);li.append(button);list.append(li)});
+function indexAt(time){let n=0;chapters.forEach((c,i)=>{if(time>=c.start-.01)n=i});return n}
+function refresh(){active=indexAt(video.currentTime);[...list.querySelectorAll('button')].forEach((b,i)=>b.classList.toggle('active',i===active));summary.textContent=chapters[active].summary}
+function jump(i){i=Math.max(0,Math.min(chapters.length-1,i));ignorePause=true;video.currentTime=chapters[i].start;lastTime=video.currentTime;refresh()}
+document.querySelector('#previous').onclick=()=>jump(active-1);document.querySelector('#next').onclick=()=>jump(active+1);
+document.querySelector('#speed').onchange=e=>video.playbackRate=Number(e.target.value);video.playbackRate=.85;
+document.querySelector('#full').onclick=()=>{const s=document.querySelector('#screen');if(document.fullscreenElement)document.exitFullscreen();else s.requestFullscreen()};
+video.addEventListener('seeked',()=>{lastTime=video.currentTime;ignorePause=false;refresh()});
+video.addEventListener('timeupdate',()=>{const now=video.currentTime;if(document.querySelector('#pause').checked&&!ignorePause&&!video.paused&&now>=lastTime){const crossed=chapters.find((c,i)=>i>0&&c.start>lastTime&&c.start<=now);if(crossed)video.pause()}lastTime=now;refresh()});
+document.addEventListener('keydown',e=>{if(['INPUT','SELECT','BUTTON'].includes(document.activeElement.tagName))return;if(e.code==='Space'){e.preventDefault();video.paused?video.play():video.pause()}if(e.code==='ArrowLeft'){e.preventDefault();jump(active-1)}if(e.code==='ArrowRight'){e.preventDefault();jump(active+1)}});refresh();
+</script></html>
