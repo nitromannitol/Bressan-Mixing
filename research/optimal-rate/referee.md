@@ -6,7 +6,7 @@ Background results used without a new check (checked in `earlier/referee.md`): T
 
 ## Status table
 
-Updated 2026-11-26 17:22 EST, against `research.md` as of 17:10 (1847 lines). Line numbers up to line 1416 are those of the 14:37 version, which are unchanged; rows added at 16:49 use the 16:42 numbering; rows added at 17:22 use the 17:10 numbering. "Fixed" means that the fix has been made in `research.md` and I have checked the revised text. (Entries 1 and 2 were first stamped 13:40 and 13:55 by mistake. They were written at about 13:20 and 13:24.)
+Updated 2026-11-26 18:03 EST, against `research.md` as of 17:59 (1979 lines). Line numbers up to line 1416 are those of the 14:37 version, which are unchanged; rows added at 16:49 use the 16:42 numbering; rows added at 17:22 use the 17:10 numbering, and rows added at 18:03 use the 17:59 numbering (lines up to 1835 are unchanged). "Fixed" means that the fix has been made in `research.md` and I have checked the revised text. (Entries 1 and 2 were first stamped 13:40 and 13:55 by mistake. They were written at about 13:20 and 13:24.)
 
 | Claim (location in `research.md`) | Verdict | One line |
 |---|---|---|
@@ -44,6 +44,8 @@ Updated 2026-11-26 17:22 EST, against `research.md` as of 17:10 (1847 lines). Li
 | **Theorem 6.2** (revised; lines 1626–1795) | **Correct (conditional)** | The weighted pigeonhole removes the factor $\sigma^{-2}$ from the bounded part of the rank-two region. Now stated with admissible partitions and the minimal switching flux $\Sigma^*_{\rm sw}$. The bound becomes $(\log L)^{1/48}$ or $(\log\log L)^{1/48}$ only if $\Sigma^*_{\rm sw}$ is bounded. The unproved remark of item 53 is deleted; fixed. The unconditional bound is still Theorem 2.5. |
 | Proposition 5.12 (lines 1502–1524) | **Correct** | Theorem 3.5 applied to $G^{-1}$, then Chebyshev and a layer-cake integration: the $\varepsilon$-scale stretching under pure $K$-shears is $\le2+(\frac32+11KA_S)(1+\log(1+L))$. An immediate corollary. |
 | Corollary 6.3 (lines 1797–1815) | **Correct (conditional)** | $M$ phases, each a single-direction shear or "rank-two at all scales", have $\Sigma^*_{\rm sw}\le2M$, hence $(\log L)^{1/48}$ when $M\le C_0M_1^p$. The shear phases alone were already covered by Theorems 3.3 and 5.11. No mixing flow with a rank-two phase satisfying the hypothesis is exhibited. |
+| Proposition 7.1 (lines 1865–1919) | **Correct** | Escape from a cylinder of approximate flow is bounded by the lateral flux. Affine version with constant $32$; rigid version along the averaged flow integrates to $32\operatorname{cost}$. Its single-radius consequence is weaker than Carbon's Theorem 8.1(2). |
+| Proposition 7.2 (lines 1925–1953) | **Correct** | A horizontal shear then a vertical shear, unit cost: one disk with Lagrangian budget $\le10/\pi$ whose two halves separate by $\frac14=\frac\Lambda3\rho$. So Carbon's single-disk properties (8.4)–(8.5) cannot bound $\Lambda$. |
 
 ## Entries
 
@@ -796,3 +798,59 @@ No unconditional lower bound for general flows beyond Theorem 2.5 is claimed.
 - §6.4 is labelled heuristic. I did not check the adversary constructions in item 1. Item 2 reports numerics consistent with Proposition 5.12.
 - §7, row Q2 item 1, now states the requirement $m=L^{\omega(1)}$, in the form (5.25). This resolves my request in item 54 (the paragraph headed "Summary row").
 - Row Q1 correctly says that Theorem 6.2 was upgraded after my Entry 9, and that the unconditional bound is still Theorem 2.5.
+
+## Entry 11 — 2026-11-26 18:03 EST (snapshot of `research.md` as of 17:59, 1979 lines)
+
+New: §7 (lines 1836–1966), with Propositions 7.1 and 7.2 [PROVED], §7.1 [HEURISTIC] and §7.4 [NUMERICAL]. The summary is now §8. No new lower bound for general flows is claimed. §7.1 chooses to aim at decay of Carbon's tail $\eta^*_{\rm conc}$ (Carbon Theorem 8.1).
+
+### 60. Proposition 7.1 (lines 1865–1919): Correct
+
+*Part 1.*
+- The cutoff $\phi_t=\phi_0\circ\widetilde Y_t^{-1}$ is transported by the affine field $\tilde b$, so $\frac d{dt}\phi_t(\widehat X_tu)=(b-\tilde b)\cdot\nabla\phi_t$.
+- On $B_\rho(\hat u_0)$, the indicator of escape is $\le\phi_0-\phi_1\circ\widehat X_1$.
+- Area preservation, then dropping the indicator of $\widehat X_t(B_\rho)$, gives the bound.
+- $\nabla\phi_t=M^{-T}(\nabla\phi_0)\circ\widetilde Y_t^{-1}$ produces $M^{-1}(b-\tilde b)$. With $|\nabla\phi_0|\le(1+\epsilon)/\rho$ and $\det M=1$, this gives (7.1).
+
+*Part 2.*
+- $\operatorname{tr}A=0$ gives $\det M=1$. $A$ is bounded by $\|D_xb\|_\infty$ whatever $M$ is, so the solution exists on all of $[0,1]$.
+- The disk Poincaré inequality $\fint_{B_R}|g|\le4R\fint_{B_R}|Dg|_F$ for mean-zero $g$: substitute $z=w+s(y-w)$ in $y$ for $s\ge\frac12$ and in $w$ for $s\le\frac12$. Then $\int_0^1\min(s^{-2},(1-s)^{-2})\,ds=2$.
+- The self-consistent $\dot{\bar\gamma}$ makes $g$ mean-zero, and $Dg=M^{-1}(D_xb-A)M$. So the constant is $\frac{|B_{2\rho}|}{\rho|B_\rho|}\cdot4\cdot2\rho=32$.
+
+*Part 3.*
+- With $M\equiv I$ and $\bar\gamma$ the flow of the averaged field $b_{2\rho}$, which is divergence-free, Part 2's argument gives (7.3a).
+- Integrating over $u_0$ (change of variables by $Y_t^{(2\rho)}$, then Fubini) gives $32\operatorname{cost}(b)$.
+- The last claim: on $\frac78$ of $B_\rho(\hat u_0)$, $|D-(Y_1(\hat u_0)-\hat u_0)|\le2\rho+\rho$.
+
+*Comparison.* The final consequence, $|\{\mathcal R_{\rm conc}>3\rho\}|\le256\operatorname{cost}$ at each single radius, is a weaker form of Carbon's Theorem 8.1(2), $|\{\mathcal R_{\rm conc}>\rho\}|\le128\operatorname{cost}$. That bound is proved by a different argument and checked in `~/bressan-carbon-rate/referee.md` item 35. What is new is the bound (7.3a), stated point by point in $u_0$ along the averaged flow, with the affine version (7.2). This is in the spirit of the approximate-flow cylinders of Bianchini and Bonicatto; the explicit form is new as far as I can tell.
+
+### 61. Proposition 7.2 (lines 1925–1953): Correct
+
+- $b$ is the horizontal shear $f(x_2)$ on $[0,\frac12]$ followed by the vertical shear $g(x_1)$ on $[\frac12,1]$. So $\widehat X_1(u)=(u_1+f(u_2),\,u_2+g(u_1+f(u_2)))$, and $\operatorname{cost}=8\rho+\frac12\le1$.
+- On $A_+$: $f=4\rho$ and $u_1+4\rho\in[3\rho,5\rho]\subset[\frac52\rho,\frac12]$, so $g=\frac14$. On $A_-$: $f=0$ and $u_1\in[-\rho,\rho]$, so $g=0$. The separation is $\ge\frac14+2\rho^2$.
+- $|S|\le4\rho^3\le\frac{4\rho}\pi|B_*|<0.08|B_*|$.
+- $g_{\rm Lag}$ vanishes on $A_\pm$. On $S$ its integral is $\le2\rho\cdot4\rho+4\rho^3\cdot\frac1{2\rho}=10\rho^2$, so $\fint_{B_*}g_{\rm Lag}\le10/\pi$.
+- The conclusion is correctly limited: (8.4)–(8.5) of Carbon's Theorem 8.1(3), in one disk, are compatible with an arbitrarily large $\Lambda$ at Lagrangian budget $O(1)$ and unit cost. This makes rigorous the cutting mechanism of Carbon's heuristic §8.2.
+- The closing remark about a moving dipole is not proved, but it is labelled as a remark.
+
+### 62. §7.1 [HEURISTIC], §7.4 [NUMERICAL], §8
+
+*§7.1.*
+- The list of consequences of a decay $\eta^*_{\rm conc}\le\omega$ follows correctly from Carbon's (8.2) and Proposition 1.3.
+- Carbon's Theorem 9.2 (`~/bressan-carbon-rate/research.md`, lines 1104–1129; checked as Correct in `~/bressan-carbon-rate/referee.md` item 38) now proves $\eta^*_{\rm conc}(\Lambda)\ge c_0\frac{\log\log\Lambda}{\log\Lambda}$. So this route can give at most $M\gtrsim L/(\log L)^2$, as your last bullet anticipates.
+- Carbon's Theorem 9.1 proves $\eta^*\equiv1$. So the inequality $\eta^*_{\rm conc}(\Lambda)\le\eta^*(\Lambda/8)$ quoted in §7.1 is true but empty.
+- I did not check the claims about the two adversaries in §7.1, which are heuristic.
+
+*§7.4.*
+- I recompiled and reran `scripts/test_lagrangian_untangling.c` (in my scratchpad, $36$ s). Items 1–5 reproduce:
+  - $\Lambda|E^{\rm conc}_\Lambda|\le3.16$;
+  - $\max\mathcal M_{\rm conc}\in[5.85,6.16]$;
+  - pointwise ratios $0.0141,0.0162,0.0174$;
+  - ratios $0.680,0.624$;
+  - the dipole costs $3.986\rho$ with separations $0.526,0.513,0.5065$.
+- In item 3 the script measures an escape averaged over radii $r\in[\rho,2\rho]$ (code lines 349–374), not the left side of (7.3a). That average is larger: every point of $B_\rho(\hat u_0)$ that ends outside $B_{2\rho}(Y_1)$ contributes $1$ to it. So the test confirms (7.3a) a fortiori. This is why the printed `avg_esc` values exceed $1$. Please say so in §7.4.
+
+*§8.* Unchanged except the heading and numbering.
+
+### 63. Note on Corollary 6.3 (item 58, scope 2)
+
+Carbon's Theorem 9.3(2b) (checked as Correct in `~/bressan-carbon-rate/referee.md` item 39) shows something about the rounded-square turns $w_p$ of `refs/sweeping-parallel-bands.tex`. Their total gradient mass stays bounded, while the $L^1$ mass of the smaller singular value is $O(\log p/p)$. Since $|\det U|\le|\lambda_2|/|\lambda_1|$, the gradient mass on $\{|\det U|\ge\gamma\}$ is at most $\frac{\sqrt2}\gamma\int|\lambda_2|=O(\frac{\log p}{\gamma p})$. So when $p\gg1/\gamma$, at least for the unmollified field and hence at small mollification scales, almost all of their gradient mass sits where $|\det U|<\gamma$. Such turn phases do not satisfy the rank-two hypothesis of Corollary 6.3. This settles the question I left open in item 58 for those turns.

@@ -1833,7 +1833,139 @@ We record three sharp structural obstructions identified while attacking $\Sigma
 
 ---
 
-## 7. Summary of Results and Open Gaps (2026-11-26 17:10 EST)
+## 7. Method Selection and Quantitative Lagrangian Framework (2026-11-26 17:58 EST)
+
+### 7.1 Comparison of Candidate Methods: Lagrangian Untangling vs. $u$-Aligned Geometric Energies [HEURISTIC]
+
+Section 6.4 item 1 established that inside Ambrosio's $b$-aligned $L^2$-commutator framework, the $\log^*$ tower is genuine: two explicit $O(1)$-cost smooth divergence-free flows (multiscale temporal $V/H$ switching and a steady $M\times M$ spatial $V/H$ checkerboard) force $\Sigma_{\mathrm{sw}}^*(\tau_k, \sigma_k) \gtrsim 1/(J y_k)$ across $J/2$ scales simultaneously without mixing at fine scales. Following the supervisor's directive to change method rather than refine Eulerian commutator bookkeeping, we compare the two candidate directions before committing:
+
+1. **Candidate (b) — $u$-aligned geometric energies (REJECTED).** Every natural $u$-aligned geometric energy encounters an *opposite-horn trap* between localized dipoles and pure shears:
+   - *Hard boundary-distance functionals* (such as Cooperman's $E_{\mathrm{Coop}}(t) = \int_{D_t}\log(1/\operatorname{dist}(z, \partial D_t))\,dz$): immune to Adversary 1 (rapid temporal $V/H$ switching), but **fail** on localized dipoles (even on a flat boundary $\{x_2 = 0\}$, a dipole of support $B_\eta$, speed $1$, and cost $\Theta(\eta)$ yields $|\dot E_{\mathrm{Coop}}| \sim \eta\log(\rho/\eta) \sim L\,\operatorname{cost}$, while on a needle tip it diverges as $\rho/\eta \to \infty$), **fail** on Adversary 2 (steady spatial checkerboard of localized dipoles/vortices), and lose $\sqrt{L}$ on `refs/sweeping-parallel-bands.tex` due to small-turn exterior punctures $D_i\rho$.
+   - *Soft / averaged $u$-aligned energies* (Bianchini semi-norm, Lipschitz-threshold interpolants $E_{\psi_\alpha}$ of §5.4 item 3, soft $\alpha$-density radius $r_\alpha$ of §5.4 item 4, and crosshair distance $r_\times$ of §5.4 item 2): immune to zero-area dipoles, but **fail** on pure shears (the HSSS §6.2 singular integral, van der Corput alignment, and two-comb counterexamples).
+2. **Candidate (a) — Quantifying Bianchini–Bonicatto's (2020) Lagrangian trajectory untangling / approximate-flow cylinders, aimed directly at Carbon's Theorem 7.2 / Theorem 8.1 oscillation tail $\eta_{\mathrm{conc}}^*(\Lambda)$ (CHOSEN).**
+   - *Target reduction (`refs/carbon-notes.md`, Theorem 7.2 — verified `Correct` in `refs/carbon-referee.md` — and Theorem 8.1):* For any smooth divergence-free $b$ on $[0, 1]\times\mathbb T^2$ with lifted displacement $D(\hat u) = \widehat X_1(\hat u) - \hat u$, let $\mathcal R_{\mathrm{conc}}(D; \overline{B_\rho(\hat u)}) := \inf\{R \ge 0 : \exists\, c\in\mathbb R^2,\ |\{\zeta\in\overline{B_\rho(\hat u)} : |D(\zeta)-c|\le R\}| \ge \frac78|B_\rho|\}$, $\mathcal M_{\mathrm{conc}}(D)(u) := \sup_{0<\rho\le 1/8}\mathcal R_{\mathrm{conc}}(D;\overline{B_\rho(\hat u)})/\rho$, and $\eta_{\mathrm{conc}}^*(\Lambda) := \sup_{\operatorname{cost}(b)\le 1} |\{u\in\mathbb T^2 : \mathcal M_{\mathrm{conc}}(D)(u) > \Lambda\}| \le \eta^*(\Lambda/8)$. By Carbon (7.3) and (8.2), the unit-cost stretching functional satisfies $\Lambda^*(\varepsilon) \le 8 + 2\int_1^L \eta_{\mathrm{conc}}^*(e^x)\,dx$ (with **no** $\sqrt{L/\log L}$ cap in the layer-cake form). Consequently, **any** explicit decay $\eta_{\mathrm{conc}}^*(\Lambda) \le \omega(\Lambda) \to 0$ yields an unconditional lower bound for all smooth divergence-free flows:
+     - $\omega(\Lambda) = C(\log\log\log\Lambda)^{-\gamma} \implies M(\varepsilon) \ge c(\log\log L)^\gamma$ (already beats $\log^*(1/\varepsilon)$ unconditionally);
+     - $\omega(\Lambda) = C(\log\log\Lambda)^{-\gamma} \implies M(\varepsilon) \ge c(\log L)^\gamma$;
+     - $\omega(\Lambda) = C(\log\Lambda)^{-\gamma}$ ($\gamma\in(0,1)$) $\implies M(\varepsilon) \ge c L^\gamma$;
+     - $\omega(\Lambda) = C\frac{\log\log\Lambda}{\log\Lambda} \implies M(\varepsilon) \ge c\frac{L}{(\log L)^2}$, matching the unit-cost `sweeping-parallel-bands` example ($\alpha \asymp 1/B \asymp \frac{\log\log\Lambda}{\log\Lambda}$ at $\rho = B^{-B}$, $\Lambda \asymp B^{B-1}$).
+   - *Complete immunity to both §6.4 adversaries, shears, and vortices:*
+     - On **Adversary 1** ($M$ alternating $V/H$ step shears of shift $\frac{1}{2M}$ at $M$ lines, total cost $2$): $|E_\Lambda^{\mathrm{conc}}| \le C/\Lambda$ uniformly in $M$ (numerically $0$ for $\Lambda \ge 8$ at $M = 64, 256$; see §7.4).
+     - On **Adversary 2** (steady background shear plus $M\times M$ spatial $V/H$ checkerboard, cost $O(1)$): $|D_x b|_F \le C$ uniformly in $M$, so $X_1$ is $e^C$-Lipschitz and $|E_\Lambda^{\mathrm{conc}}| = 0$ for all $\Lambda > e^C$, uniformly in $M$.
+     - On pure shears and bounded-gradient radial vortices: $|E_\Lambda^{\mathrm{conc}}| \le C/\Lambda$.
+   - *Structural advantage:* Following trajectories via Bianchini–Bonicatto's cylinders of approximate flow (Proposition 7.1 below) eliminates both the $\sigma^{-1}$ Eulerian partition-of-unity gluing loss and the $\sigma^{-2}$ rank-two localization loss of `refs/explicit-lower-bound.tex` §1.2. At the same time, Proposition 7.2 below proves that no decay bound on $\eta_{\mathrm{conc}}^*(\Lambda)$ can be extracted from a *single* low-budget Vitali ball $B_*$ in Carbon Theorem 8.1(3) in isolation: the proof must exploit the *collective* area $\sum_{j=1}^P |B_{\rho_j}(u_j)| \ge \frac{\alpha}{10}$ of all disjoint Vitali balls together.
+
+We therefore commit to **Candidate (a)** and target quantitative decay bounds on $\eta_{\mathrm{conc}}^*(\Lambda)$ (via the collective Vitali separation problem and Lagrangian trajectory untangling).
+
+---
+
+### 7.2 Scale-Invariant Approximate-Flow Cylinder Lateral-Flux Lemma [PROVED]
+
+The basic quantitative building block from Bianchini–Bonicatto (2020) is controlling the measure of trajectories that escape a smoothly moving approximate-flow cylinder $C(t)$ by the integrated velocity discrepancy across its lateral wall. We record the exact scale-invariant formulation for both affine-deforming ellipses and rigid translating disks.
+
+**Proposition 7.1 (Approximate-flow cylinder lateral-flux bound — 2026-11-26 17:58 EST) [PROVED].** *Let $b \in C^\infty([0, 1]\times\mathbb T^2; \mathbb R^2)$ satisfy $\operatorname{div}_x b \equiv 0$, with lifted flow $\widehat X_t : \mathbb R^2 \to \mathbb R^2$ and lifted displacement $D(\hat u) = \widehat X_1(\hat u) - \hat u$. Fix any $\rho > 0$ and $\hat u_0 \in \mathbb R^2$.*
+1. *(General affine cylinder)* *Let $\bar\gamma : [0, 1] \to \mathbb R^2$ and $M : [0, 1] \to \mathrm{SL}(2, \mathbb R)$ be smooth with $\bar\gamma(0) = \hat u_0$ and $M(0) = I$, and set $A(t) := \dot M(t) M(t)^{-1}$ ($\operatorname{tr} A(t) \equiv 0$) and $C_{2\rho}(t) := \bar\gamma(t) + M(t) B_{2\rho}(0)$. Then*
+   $$
+   \frac{\big|B_\rho(\hat u_0) \setminus \widehat X_1^{-1}\big(C_{2\rho}(1)\big)\big|}{|B_\rho|}
+   \ \le\ \frac{1}{\rho |B_\rho|} \int_0^1 \int_{B_{2\rho}(0)} \Big|M(t)^{-1}\Big(b\big(t, \bar\gamma(t) + M(t) y\big) - \dot{\bar\gamma}(t) - A(t) M(t) y\Big)\Big|\,dy\,dt.
+   \tag{7.1}
+   $$
+2. *(Self-consistent affine average flow)* *If $(\bar\gamma, M)$ solves the globally defined smooth ODE system $\dot{\bar\gamma}(t) = \fint_{B_{2\rho}(0)} b(t, \bar\gamma(t) + M(t) y)\,dy$, $\dot M(t) = A(t) M(t)$ with $A(t) := \fint_{B_{2\rho}(0)} D_x b(t, \bar\gamma(t) + M(t) y)\,dy$ ($\bar\gamma(0) = \hat u_0$, $M(0) = I$), then $\det M(t) \equiv 1$ and*
+   $$
+   \frac{\big|B_\rho(\hat u_0) \setminus \widehat X_1^{-1}\big(C_{2\rho}(1)\big)\big|}{|B_\rho|}
+   \ \le\ 32 \int_0^1 \fint_{B_{2\rho}(0)} \Big|M(t)^{-1}\Big(D_x b\big(t, \bar\gamma(t) + M(t) y\big) - A(t)\Big) M(t)\Big|_F\,dy\,dt.
+   \tag{7.2}
+   $$
+3. *(Rigid translating cylinder and global $L^1$ average)* *Let $Y_t^{(2\rho)} : \mathbb R^2 \to \mathbb R^2$ be the area-preserving flow of the smoothed divergence-free field $b_{2\rho}(t, x) := \fint_{B_{2\rho}(x)} b(t, z)\,dz$. Taking $M(t) \equiv I$ and $\bar\gamma(t) = Y_t^{(2\rho)}(\hat u_0)$ gives, for every $\hat u_0 \in \mathbb R^2$,*
+   $$
+   \frac{\big|B_\rho(\hat u_0) \setminus \widehat X_1^{-1}\big(B_{2\rho}(Y_1^{(2\rho)}(\hat u_0))\big)\big|}{|B_\rho|}
+   \ \le\ 32 \int_0^1 \fint_{B_{2\rho}(Y_t^{(2\rho)}(\hat u_0))} |D_x b(t, z)|_F\,dz\,dt,
+   \tag{7.3a}
+   $$
+   *and integrating over $u_0 \in \mathbb T^2$ gives the scale-invariant bound*
+   $$
+   \int_{\mathbb T^2} \frac{\big|B_\rho(\hat u_0) \setminus \widehat X_1^{-1}\big(B_{2\rho}(Y_1^{(2\rho)}(\hat u_0))\big)\big|}{|B_\rho|}\,du_0
+   \ \le\ 32\,\operatorname{cost}(b).
+   \tag{7.3b}
+   $$
+   *In particular, for every individual radius $\rho \in (0, 1/8]$, $|\{u_0 \in \mathbb T^2 : \mathcal R_{\mathrm{conc}}(D; \overline{B_\rho(\hat u_0)}) > 3\rho\}| \le 256\,\operatorname{cost}(b)$.*
+
+*Proof.*
+1. For any $\epsilon \in (0, 1/4)$, pick a smooth nonincreasing cutoff $\psi_\epsilon \in C^\infty([0, \infty); [0, 1])$ with $\psi_\epsilon(s) = 1$ for $s \le 1$, $\psi_\epsilon(s) = 0$ for $s \ge 2$, and $0 \le -\psi'_\epsilon(s) \le 1 + \epsilon$ on $[1, 2]$. Put $\phi_0(z) := \psi_\epsilon(|z - \hat u_0|/\rho)$ and transport $\phi_0$ by the affine flow $\widetilde Y_t(z) := \bar\gamma(t) + M(t)(z - \hat u_0)$ of $\tilde b(t, x) := \dot{\bar\gamma}(t) + A(t)(x - \bar\gamma(t))$:
+   $$
+   \phi_t(x) \ :=\ \phi_0\big(\widetilde Y_t^{-1}(x)\big) \ =\ \psi_\epsilon\!\left(\frac{|M(t)^{-1}(x - \bar\gamma(t))|}{\rho}\right),
+   \qquad \partial_t\phi_t + \tilde b\cdot\nabla\phi_t \ \equiv\ 0.
+   $$
+   Since $\phi_0 \equiv 1$ on $B_\rho(\hat u_0)$, $\phi_1 \equiv 0$ outside $C_{2\rho}(1)$, and $0 \le \phi_1 \le 1$, we have $\mathbf 1_{B_\rho(\hat u_0)\setminus\widehat X_1^{-1}(C_{2\rho}(1))}(u) \le 1 - \phi_1(\widehat X_1(u)) = \phi_0(\widehat X_0(u)) - \phi_1(\widehat X_1(u))$ for every $u \in B_\rho(\hat u_0)$. Integrating over $u \in B_\rho(\hat u_0)$ and using the fundamental theorem of calculus and area preservation of $\widehat X_t$:
+   $$
+   \big|B_\rho(\hat u_0)\setminus\widehat X_1^{-1}(C_{2\rho}(1))\big|
+   \ \le\ -\int_0^1\int_{\widehat X_t(B_\rho(\hat u_0))} \big(b(t, x) - \tilde b(t, x)\big)\cdot\nabla\phi_t(x)\,dx\,dt.
+   $$
+   Since $\mathbf 1_{\widehat X_t(B_\rho(\hat u_0))} \le 1$ and $\nabla\phi_t(x) = M(t)^{-T}(\nabla\phi_0)(\hat u_0 + M(t)^{-1}(x - \bar\gamma(t)))$ vanishes outside $C_{2\rho}(t)$ with $|\nabla\phi_0(\hat u_0 + y)| \le \frac{1+\epsilon}{\rho}\mathbf 1_{B_{2\rho}(0)}(y)$, changing variables $x = \bar\gamma(t) + M(t) y$ ($\det M(t) = 1$) gives
+   $$
+   \big|B_\rho(\hat u_0)\setminus\widehat X_1^{-1}(C_{2\rho}(1))\big|
+   \ \le\ \frac{1+\epsilon}{\rho}\int_0^1\int_{B_{2\rho}(0)} \Big|M(t)^{-1}\Big(b\big(t, \bar\gamma(t) + M(t) y\big) - \dot{\bar\gamma}(t) - A(t) M(t) y\Big)\Big|\,dy\,dt.
+   $$
+   Letting $\epsilon \downarrow 0$ and dividing by $|B_\rho|$ yields (7.1).
+2. Because $b$ and $D_x b$ are smooth and bounded on $[0, 1]\times\mathbb T^2$, the ODE for $(\bar\gamma, M)$ has smooth coefficients with $|\dot M|_F \le \|D_x b\|_{L^\infty}|M|_F$, hence a unique smooth solution on $[0, 1]$; since $\operatorname{tr} A(t) = \fint_{B_{2\rho}(0)} \operatorname{div}_x b(t, \bar\gamma(t) + M(t) y)\,dy = 0$, Liouville's formula gives $\det M(t) \equiv 1$.
+   We next verify the disk Poincaré inequality: for any $R > 0$ and $g \in C^1(\overline{B_R(0)}; \mathbb R^2)$ with $\fint_{B_R(0)} g = 0$,
+   $$
+   \fint_{B_R(0)} |g(y)|\,dy \ \le\ \fint_{B_R(0)}\fint_{B_R(0)} |g(y) - g(w)|\,dw\,dy
+   \ \le\ \frac{2 R}{|B_R|^2}\int_0^1 \iint_{B_R\times B_R} |D g(w + s(y - w))|_F\,dw\,dy\,ds.
+   $$
+   For $s \in [\frac12, 1]$, substituting $z = w + s(y - w) \in B_R(0)$ ($dz = s^2\,dy$) at fixed $w \in B_R(0)$ bounds the inner integral by $s^{-2}\int_{B_R}|D g|_F$; symmetrically for $s \in [0, \frac12]$, substituting $z = w + s(y - w)$ ($dz = (1 - s)^2\,dw$) at fixed $y \in B_R(0)$ yields $(1 - s)^{-2}\int_{B_R}|D g|_F$. Since $\int_0^1\min(s^{-2}, (1 - s)^{-2})\,ds = 2\int_{1/2}^1 s^{-2}\,ds = 2$, we get $\fint_{B_R(0)} |g(y)|\,dy \le 4 R\fint_{B_R(0)} |D g(z)|_F\,dz$.
+   Apply this on $B_{2\rho}(0)$ ($R = 2\rho$) to $g(y) := M(t)^{-1}\big(b(t, \bar\gamma(t) + M(t) y) - \dot{\bar\gamma}(t) - A(t) M(t) y\big)$. By symmetry of $B_{2\rho}(0)$ ($\fint_{B_{2\rho}(0)} y\,dy = 0$) and the definition of $\dot{\bar\gamma}(t)$, $\fint_{B_{2\rho}(0)} g = 0$, while $D_y g(y) = M(t)^{-1}\big(D_x b(t, \bar\gamma(t) + M(t) y) - A(t)\big) M(t)$. Substituting into (7.1) and using $|B_{2\rho}|/|B_\rho| = 4$ gives $\frac{4}{\rho}\cdot(8\rho) = 32$, proving (7.2).
+3. Setting $M(t) \equiv I$ ($A(t) \equiv 0$) and $\bar\gamma(t) = Y_t^{(2\rho)}(\hat u_0)$ in (7.1) and applying the same Poincaré inequality on $B_{2\rho}(0)$ to $g(y) := b(t, \bar\gamma(t) + y) - b_{2\rho}(t, \bar\gamma(t))$ ($D_y g(y) = D_x b(t, \bar\gamma(t) + y)$) gives (7.3a). Because $\operatorname{div}_x b_{2\rho} \equiv 0$, $Y_t^{(2\rho)}$ preserves Lebesgue measure on $\mathbb T^2$, so integrating (7.3a) over $u_0 \in \mathbb T^2$ and using Fubini yields (7.3b). Finally, if $|B_\rho(\hat u_0)\setminus\widehat X_1^{-1}(B_{2\rho}(Y_1^{(2\rho)}(\hat u_0)))| \le \frac18|B_\rho|$, then for every $\zeta \in B_\rho(\hat u_0)\cap\widehat X_1^{-1}(B_{2\rho}(Y_1^{(2\rho)}(\hat u_0)))$ (a subset of measure $\ge \frac78|B_\rho|$) we have $|D(\zeta) - (Y_1^{(2\rho)}(\hat u_0) - \hat u_0)| \le |\widehat X_1(\zeta) - Y_1^{(2\rho)}(\hat u_0)| + |\zeta - \hat u_0| \le 3\rho$, so $\mathcal R_{\mathrm{conc}}(D; \overline{B_\rho(\hat u_0)}) \le 3\rho$; Markov's inequality on (7.3b) at threshold $\frac18$ gives $|\{\mathcal R_{\mathrm{conc}} > 3\rho\}| \le 256\,\operatorname{cost}(b)$. $\square$
+
+---
+
+### 7.3 Obstruction to Single-Ball Separation in Carbon Theorem 8.1(3) [PROVED]
+
+In `refs/carbon-notes.md` Theorem 8.1(3), Vitali covering of $E_\Lambda^{\mathrm{conc}}(b)$ ($|E_\Lambda^{\mathrm{conc}}(b)| = \alpha > 0$) produces pairwise disjoint closed balls $B_{\rho_1}(u_1), \dots, B_{\rho_P}(u_P)$ of total area $\ge \frac{\alpha}{10}$ such that at least one ball $B_* = \overline{B_\rho(\hat u_0)}$ simultaneously satisfies the average Lagrangian gradient bound $\fint_{B_*} g_{\mathrm{Lag}}(u)\,du \le \frac{10}{\alpha}$ (where $g_{\mathrm{Lag}}(u) := \int_0^1 |D_x b(t, X_t u)|_F\,dt$) and macroscopic separation $\inf_{A_+}\widehat X_{1,i} - \sup_{A_-}\widehat X_{1,i} \ge \frac{\Lambda}{3}\rho$ of two subsets $A_+, A_- \subset B_*$ of measure $\ge \frac{1}{32}|B_*|$. Before building a Lagrangian proof on this dichotomy, we test whether the single-ball properties (8.4)–(8.5) alone can force any upper bound on $\Lambda$. The answer is **no**:
+
+**Proposition 7.2 (Single-ball separation at $O(1)$ Lagrangian budget and unit cost — 2026-11-26 17:58 EST) [PROVED].** *For every $\rho \in (0, 1/16]$, there exists a smooth divergence-free velocity field $b \in C^\infty([0, 1]\times\mathbb T^2; \mathbb R^2)$ with $\operatorname{cost}(b) \le 1$ such that on the ball $B_* := \overline{B_\rho(0)}$:*
+1. $\fint_{B_*} \left(\int_0^1 |D_x b(t, \widehat X_t u)|_F\,dt\right) du \ \le\ \frac{10}{\pi} \ <\ 3.2$ *(independent of $\rho$);*
+2. *there exist measurable subsets $A_+, A_- \subset B_*$ with $|A_+| = |A_-| > 0.46\,|B_*| > \frac{1}{32}|B_*|$ such that*
+   $$
+   \inf_{u\in A_+} \widehat X_{1, 2}(u) - \sup_{u\in A_-} \widehat X_{1, 2}(u) \ >\ \frac{1}{4} \ =\ \frac{\Lambda}{3}\,\rho, \qquad \Lambda := \frac{3}{4\rho} \ \xrightarrow{\rho\to 0}\ \infty.
+   \tag{7.4}
+   $$
+*Consequently, no decay bound $\eta_{\mathrm{conc}}^*(\Lambda) \to 0$ can follow from Carbon Theorem 8.1(3) applied to a single Vitali ball $B_*$ in isolation; any proof must use the collective area $\sum_{j=1}^P |B_{\rho_j}(u_j)| \ge \frac{\alpha}{10}$ of the disjoint Vitali family.*
+
+*Proof.* Fix $\rho \in (0, 1/16]$. Pick $\eta \in C^\infty([0, 1]; [0, \infty))$ supported in $(0, 1/2)$ with $\int_0^{1/2}\eta(t)\,dt = 1$, and set $\eta_1(t) := \eta(t)\mathbf 1_{[0,1/2]}(t)$ and $\eta_2(t) := \eta(t - 1/2)\mathbf 1_{[1/2,1]}(t)$. Choose smooth $1$-periodic functions $f, g \in C^\infty(\mathbb T)$ as follows:
+- $f \in [0, 4\rho]$ satisfies $f \equiv 0$ on $[-1/4, -\rho^2]$, $f$ increases smoothly from $0$ to $4\rho$ on $[-\rho^2, \rho^2]$, $f \equiv 4\rho$ on $[\rho^2, 1/4]$, and $f$ decreases smoothly back to $0$ on $[1/4, 3/4]$; thus $\int_{\mathbb T}|f'| = 8\rho$.
+- $g \in [0, 1/4]$ satisfies $g \equiv 0$ on $[-1/4, \frac32\rho]$, $g$ increases smoothly from $0$ to $\frac14$ on $[\frac32\rho, \frac52\rho]$ with $0 \le g' \le \frac{1}{2\rho}$ (possible since the average slope on $[\frac32\rho, \frac52\rho]$ is $\frac{1}{4\rho}$), $g \equiv \frac14$ on $[\frac52\rho, \frac12]$, and $g$ decreases smoothly back to $0$ on $[\frac12, \frac34]$; thus $\int_{\mathbb T}|g'| = \frac12$.
+
+Define $b(t, x) := \eta_1(t)\,(f(x_2), 0) + \eta_2(t)\,(0, g(x_1))$. Then $b \in C^\infty([0, 1]\times\mathbb T^2; \mathbb R^2)$, $\operatorname{div}_x b \equiv 0$, and $\operatorname{cost}(b) = \int_{\mathbb T}|f'| + \int_{\mathbb T}|g'| = 8\rho + \frac12 \le 1$. Because $b$ is a pure horizontal shear on $[0, 1/2]$ and a pure vertical shear on $[1/2, 1]$, its exact lifted flow is $\widehat X_t(u) = (u_1 + \Theta_1(t)f(u_2),\, u_2)$ on $[0, 1/2]$ and $\widehat X_t(u) = (u_1 + f(u_2),\, u_2 + \Theta_2(t)g(u_1 + f(u_2)))$ on $[1/2, 1]$ (where $\Theta_i(t) := \int_0^t \eta_i(s)\,ds$), so $\widehat X_1(u) = (u_1 + f(u_2),\, u_2 + g(u_1 + f(u_2)))$ and $g_{\mathrm{Lag}}(u) = |f'(u_2)| + |g'(u_1 + f(u_2))|$.
+
+Put $A_+ := \{u\in B_* : u_2 \ge \rho^2\}$, $A_- := \{u\in B_* : u_2 \le -\rho^2\}$, and $S := \{u\in B_* : |u_2| < \rho^2\}$. Since $|S| \le 2\rho\cdot(2\rho^2) = 4\rho^3 \le \frac{1}{4\pi}|B_*| < 0.08|B_*|$, we have $|A_+| = |A_-| = \frac12(|B_*| - |S|) > 0.46|B_*| > \frac{1}{32}|B_*|$.
+- For $u \in A_+$: $u_2 \in [\rho^2, \rho] \subset [\rho^2, 1/4]$, so $f(u_2) = 4\rho$, $u_1 + f(u_2) \in [3\rho, 5\rho] \subset [\frac52\rho, \frac12]$ (as $5\rho \le \frac{5}{16} < \frac12$), hence $g(u_1 + f(u_2)) = \frac14$, $g'(u_1 + f(u_2)) = 0$, and $\widehat X_{1,2}(u) = u_2 + \frac14 \ge \frac14 + \rho^2$.
+- For $u \in A_-$: $u_2 \in [-\rho, -\rho^2] \subset [-1/4, -\rho^2]$, so $f(u_2) = 0$, $u_1 + f(u_2) = u_1 \in [-\rho, \rho] \subset [-1/4, \frac32\rho]$, hence $g(u_1 + f(u_2)) = 0$, $g'(u_1 + f(u_2)) = 0$, and $\widehat X_{1,2}(u) = u_2 \le -\rho^2$.
+
+This gives $\inf_{A_+}\widehat X_{1,2} - \sup_{A_-}\widehat X_{1,2} \ge \frac14 + 2\rho^2 > \frac14$, proving (7.4). Moreover, $f'(u_2) = 0$ on $A_+\cup A_-$ and $g'(u_1 + f(u_2)) = 0$ on $A_+\cup A_-$, so
+$$
+\int_{B_*} g_{\mathrm{Lag}}(u)\,du
+\ \le\ 2\rho \int_{-\rho^2}^{\rho^2} f'(u_2)\,du_2 + |S|\cdot\frac{1}{2\rho}
+\ \le\ 8\rho^2 + 4\rho^3\cdot\frac{1}{2\rho}
+\ =\ 10\rho^2,
+$$
+and dividing by $|B_*| = \pi\rho^2$ yields $\fint_{B_*} g_{\mathrm{Lag}}(u)\,du \le \frac{10}{\pi} < 3.2$. $\square$
+
+*(Remark: In this two-shear example, the global oscillation superlevel set still satisfies $|E_\Lambda^{\mathrm{conc}}(b)| = O(1/\Lambda)$, because only balls within $O(\rho)$ of the vertical shear layer $x_1 \in [\frac32\rho, \frac52\rho]$ experience the $\frac14$ jump. Similarly, a smooth moving dipole of radius $0.4\rho$ translating at speed $\frac12$ separates two sub-balls of $B_\rho$ to distance $\frac12$ with global cost $O(\rho) \to 0$, though its thin wake makes $\fint_{B_\rho} g_{\mathrm{Lag}}$ grow mildly if $b$ is $C^\infty$ flat on the core boundary.)*
+
+---
+
+### 7.4 Numerical Tests of Candidate (a) on Adversaries, Cylinders, and Sweeping [NUMERICAL]
+
+We tested the concentration-radius oscillation $\mathcal M_{\mathrm{conc}}(D)$ and Proposition 7.1 in `scripts/test_lagrangian_untangling.c` (`clang -O2 -Wall -Wextra -lm`):
+1. **Adversary 1 ($M$ alternating smooth $V/H$ step shears of shift $\frac{1}{2M}$ at $M$ lines, total cost $2$):** Across $M \in \{4, 16, 64, 256\}$ (transition width $\delta = 0.05/M$, $64\times 64$ grid of centers), $|E_\Lambda^{\mathrm{conc}}|$ dropped to $0.0000$ for $\Lambda \ge 8$ at $M = 16, 64, 256$ (and $\le 0.0032$ at $\Lambda = 16$, $0.0000$ for $\Lambda \ge 32$ at $M = 4$), with $\Lambda |E_\Lambda^{\mathrm{conc}}| \le 3.16$ across all $M$ — completely immune to high-frequency temporal $V/H$ switching.
+2. **Adversary 2 (steady background shear plus $M\times M$ spatial $V/H$ checkerboard, cost $\le 9.12$):** Across $M \in \{4, 8, 16, 32\}$, $\max \mathcal M_{\mathrm{conc}}(D) \in [5.85, 6.16]$ and $|E_{10}^{\mathrm{conc}}| = 0.0000$ uniformly in $M$ — completely immune to multiscale spatial $V/H$ switching.
+3. **Rigid approximate-flow cylinder bound (7.3a):** On Adversary 2 ($M = 4$) across $\rho \in \{0.1, 0.05, 0.025\}$ ($200$ centers each), the pointwise ratio of cylinder escape to $32\int_0^1 \fint_{B_{2\rho}(Y_t)} |D_x b|_F$ stayed $\le 0.0174 \le 1.0$.
+4. **Unit-cost slice of `sweeping-parallel-bands` ($B \in \{4, 5\}$):** At $\rho = B^{-B}$, $\Lambda \approx B^{B-1}/4$, the active area $\alpha = 1/B$ tracks $\frac{\log\log\Lambda}{\log\Lambda}$ with ratio $0.680$ ($B=4$) and $0.624$ ($B=5$).
+5. **Moving dipole ($C^2$ quintic collar, $r_0 = 0.4\rho$, $v = 0.5$):** Across $\rho \in \{0.04, 0.02, 0.01\}$, global cost scaled strictly as $3.986\,\rho \to 0$ with separation $> 0.506$ ($\Lambda = 39.5, 77.0, 152.0$) on $|A_\pm|/|B_\rho| = 0.0411 > 1/32$.
+
+---
+
+## 8. Summary of Results and Open Gaps (2026-11-26 17:58 EST)
 
 | Goal (`brief.md`) | Main proved results in `research.md` | Sharpness / remaining gap |
 |---|---|---|
