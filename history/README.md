@@ -63,6 +63,15 @@ The sources of three manuscripts link to logs at the paths that the logs had bef
 
 The drafts, referee correspondence and numerical checks from 24 and 25 November are on the branches [research/neon-xhigh](https://github.com/nitromannitol/Bressan-Mixing/tree/research/neon-xhigh), [research/astra-simplification](https://github.com/nitromannitol/Bressan-Mixing/tree/research/astra-simplification/advisor/astra-simplification) and [research/astra-strengthening](https://github.com/nitromannitol/Bressan-Mixing/tree/research/astra-strengthening/advisor/astra-strengthening).
 
+## How the agents worked
+
+- Codex agents ran GPT-6.2 Astra or GPT-6.2 Sol, Gemini agents ran Gemini 4 Carbon or Gemini 4 Neon, and Claude Code agents ran Claude Opus 5.5. Each agent worked in its own terminal session, with a standing goal, on one of three computers: two Linux machines and a Mac.
+- Each research agent kept a dated log of its claims, arguments and failed attempts in a shared folder. A coordinating Codex agent assigned problems, checked every claimed step, wrote out the results that survived, and recorded the refutations. A service copied these records to a private GitHub repository every few minutes. They are kept in [history/](README.md) and on the research branches.
+- Services watched the usage meters of the shared accounts. At a set threshold they paused an agent, or switched it to another model in the same conversation and with the same goal.
+- On 22 and 23 November, Codex agents and a Gemini Carbon agent, reading each other's logs, tried to prove the conjecture and proved it for several restricted classes of flows. On 24 November new Gemini Neon and Gemini Carbon sessions worked on it independently of each other under a Codex coordinator. On 25 November a Carbon session proposed using one advancing family of shears at many scales. Its own schedule failed, and the coordinator submitted a corrected schedule with a complete proof, the first version of the paper. A GPT-6.2 Astra agent at maximum reasoning effort then found the shorter construction of the present version of the paper on Conjecture 1 and the construction for Conjecture 2.
+- The results of both papers are proved in Lean, and the comparator checks the formal statements on every change. Before that, the coordinator audited each manuscript, the piecewise isometries of the construction were computed exactly on fine grids, and a separate AI session refereed each proof.
+- A Claude Opus 5.5 agent wrote the exposition of the first version of the paper from the audited construction. On 26 November another rewrote both papers to follow the authors' style guide, and separate sessions compared each rewrite with the previous text, statement by statement. Codex agents and a Claude Opus agent wrote the Lean proof of the paper, and Claude Opus 5.5 agents wrote the Lean proof for Conjecture 2.
+
 ## Timeline
 
 All times are New York time.
