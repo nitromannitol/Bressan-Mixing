@@ -213,7 +213,7 @@ theorem separation_theorem : SeparationTheorem := by
   · -- The cost.
     rw [Fcost]
     rw [reversed_cost] at wcost
-    refine (mul_le_mul_left' wcost _).trans ?_
+    refine (mul_le_mul_right wcost _).trans ?_
     rw [← ENNReal.ofReal_mul (by positivity)]
     apply ENNReal.ofReal_le_ofReal
     have hL : 0 ≤ Real.log (1/ε) / Real.log (Real.log (1/ε)) := by

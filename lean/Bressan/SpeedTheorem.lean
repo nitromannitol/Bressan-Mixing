@@ -77,7 +77,6 @@ theorem speed_construction : ∃ C > (0:ℝ), ∀ n : ℕ, 4 ∣ n → 8 ≤ n �
     refine (hYs t ht p).trans ?_
     have hn2 : ((n - 2 : ℕ) : ℝ) ≤ n := by exact_mod_cast Nat.sub_le n 2
     have a1 : (1/4 + C₁/n)/(n:ℕ) ≤ 1/(4*n) + C₁/n := by
-      push_cast
       rw [div_le_iff₀ npos]
       field_simp
       nlinarith

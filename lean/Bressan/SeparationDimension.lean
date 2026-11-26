@@ -138,7 +138,7 @@ theorem product_flow (k : ℕ) : ∃ C > (0:ℝ), ∀ (F : PlaneFlow) (R M : ℝ
 theorem planePart_add_single {k : ℕ} (x : Space (k+2)) (ε : ℝ) :
     planePart (x + EuclideanSpace.single 1 ε) = planePart x + EuclideanSpace.single 1 ε := by
   ext i
-  fin_cases i <;> simp [planePart, PiLp.single_apply]
+  fin_cases i <;> simp [planePart]
 
 theorem restPart_add_single {k : ℕ} (x : Space (k+2)) (ε : ℝ) :
     restPart (x + EuclideanSpace.single 1 ε) = restPart x := by
@@ -209,7 +209,7 @@ theorem separation_bound_fails_dimension :
     rw [one_div, Real.log_inv, abs_of_neg (Real.log_neg hεpos (by linarith))]
   have hloglog : 0 < Real.log (Real.log (1/ε)) := lt_of_le_of_lt (by positivity) hbig
   have hq : 0 ≤ C * Real.log (1/ε) / Real.log (Real.log (1/ε)) := by positivity
-  have bound := key.trans (fcost.trans (mul_le_mul_left' (add_le_add Fcost le_rfl) _))
+  have bound := key.trans (fcost.trans (mul_le_mul_right (add_le_add Fcost le_rfl) _))
   rw [← ENNReal.ofReal_add hq (by positivity), ← ENNReal.ofReal_mul hCk.le, hlog,
     ENNReal.ofReal_le_ofReal_iff (by positivity)] at bound
   have e1 : Ck * (C * Real.log (1/ε) / Real.log (Real.log (1/ε))) ≤ c * Real.log (1/ε) / 2 := by
