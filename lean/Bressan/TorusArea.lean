@@ -99,7 +99,7 @@ theorem image_ae_eq {f : Plane → Plane} (hf : Differentiable ℝ f) {s t : Set
     (h : s =ᵐ[volume] t) : f '' s =ᵐ[volume] f '' t := by
   rw [ae_eq_set] at h ⊢
   have key (a b : Set Plane) (hab : volume (a \ b) = 0) : volume (f '' a \ f '' b) = 0 :=
-    measure_mono_null (subset_image_diff f a b)
+    measure_mono_null (by rintro _ ⟨⟨x, hx, e⟩, hy⟩; exact ⟨x, ⟨hx, fun ht => hy ⟨x, ht, e⟩⟩, e⟩)
       (addHaar_image_eq_zero_of_differentiableOn_of_addHaar_eq_zero volume hf.differentiableOn hab)
   exact ⟨key s t h.1, key t s h.2⟩
 
