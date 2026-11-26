@@ -51,7 +51,7 @@ The first version of the paper gives a weaker form of the same conclusion. Its T
 
 ## What the Lean proof covers
 
-The Lean package represents the torus by $\mathbb Z^2$-periodic flows on the plane whose Jacobian is one for $0\leq t\leq1$. The theorem `Bressan.no_logarithmic_lower_bound` states that there are no $C>0$ and $\varepsilon_0>0$ such that, for every such flow and every $\varepsilon<\varepsilon_0$ for which the image at time one of the open set $\{0<x_2<1/2\}$ is $1/(64\pi)$-mixed at scale $\varepsilon$, the cost is at least $C\log(1/\varepsilon)$. This open set differs from $A$ by a set of area zero. The theorem `Bressan.all_small_radii` is Corollary 2 for every radius $r$ with $\log(1/r)\geq4$, with the blue fraction of every disk of radius $r$ within $2/\sqrt{\log(1/r)}$ of one half and at least $1/4$ of each color. Other fixed fractions follow from this bound but are not stated as separate declarations. The theorem `Bressan.finite_band_construction` is Theorem 1, and `Bressan.Consequences.joint_accuracy` is Corollary 5. [Coverage and differences](../lean/README.md) · [Formal statement](../lean/Bressan/Statement.lean)
+The Lean package represents the torus by $\mathbb Z^2$-periodic flows on the plane whose Jacobian is one for $0\leq t\leq1$. The theorem `Bressan.no_logarithmic_lower_bound` states that there are no $C>0$ and $\varepsilon_0>0$ such that, for every such flow and every $\varepsilon<\varepsilon_0$ for which the image at time one of the open set $\{0<x_2<1/2\}$ is $1/(64\pi)$-mixed at scale $\varepsilon$, the cost is at least $C\log(1/\varepsilon)$. This open set differs from $A$ by a set of area zero. The theorem `Bressan.all_small_radii` is Corollary 2 for every radius $r$ with $\log(1/r)\geq4$, with the blue fraction of every disk of radius $r$ within $2/\sqrt{\log(1/r)}$ of one half and at least $1/4$ of each color. Other fixed fractions follow from this bound but are not stated as separate declarations. The theorem `Bressan.band_theorem` is Theorem 1, and `Bressan.Consequences.joint_accuracy` is Corollary 5. The theorems `Bressan.Separation.speed_theorem` and `Bressan.Separation.separation_theorem` are Theorems 2 and 1 of the companion paper, and `Bressan.Separation.separation_bound_fails_dimension` states that the inequality of Conjecture 2 fails with $\kappa'=1$ in every dimension $n\geq2$ for every constant at arbitrarily small $\varepsilon$. [Coverage and differences](../lean/README.md) · [Formal statement](../lean/Bressan/Statement.lean)
 
 ## Two related formulations
 
@@ -82,7 +82,7 @@ Moreover $P(X)\subset\{y<-1/2\}$, $P(Y)\subset\{y>1/2\}$ and $|f|\leq C$. The pa
 | Separation | $|\Psi_T(x)-\Psi_T(y)|\geq1$ for all $x\in X$, $y\in Y$ at some $T>0$ | the same with $T=1$ |
 | Cost | at least $C|\log\varepsilon|$ | at most $CL/\log L$ |
 
-Hence, if $C$ depends only on $n$ and $\kappa'$, the inequality (2.4) fails for all sufficiently small $\varepsilon$. The planar theorem is not part of the Lean proof.
+Hence, if $C$ depends only on $n$ and $\kappa'$, the inequality (2.4) fails for all sufficiently small $\varepsilon$. The Lean proof covers the planar theorem and the extension to every dimension; it does not cover the remark that $X$ can be taken compact.
 
 ## Sources
 

@@ -61,3 +61,17 @@ Merged and proved, with axioms `propext`, `Classical.choice` and `Quot.sound` on
 `product_flow` indexes the planar flows by the value $c=\theta(w)$: the flows of $c\,f$ depend continuously on $(c,z)$ by Grönwall's inequality, are injective and preserve area, so the product map sends Borel sets to Borel sets and preserves volume by slicing.
 
 The only frozen input left is `localization`. The library builds.
+
+## 26 November 2026: all inputs proved
+
+Merged and proved, with axioms `propext`, `Classical.choice` and `Quot.sound` only: `localization` (modules `SeparationStream.lean`, `SeparationCutoff.lean`). The localized field is $\chi u+\psi\nabla^\perp\chi$ with the stream function $\psi(t,z)=\int_0^1(u_2(t,sz)z_1-u_1(t,sz)z_2)\,ds$; it equals $\nabla^\perp(\chi\psi)$ for $0\leq t\leq1$, where $\nabla^\perp\psi=u$. The integral of a periodic function over $[-4,4]^2$ is at most 81 times its integral over the unit cell.
+
+**Results on work-comp, at the merge of the last input.**
+
+- `lake build` (the library and `Solution.lean`) succeeds. No declaration uses `sorry`; the library contains neither `sorry` nor `admit` and declares no axiom.
+- `lake env lean scripts/Axioms.lean` prints eleven lines, each `depends on axioms: [propext, Classical.choice, Quot.sound]`.
+- The pinned comparator on `comparator.json`, with the eleven theorems, prints `Your solution is okay!`; the nanoda kernel and the Lean kernel accept the solution.
+
+**Gaps and differences found while proving the inputs.** None of the frozen statements was false or had to be changed, and no step of the papers was found wrong. Step 3 of Section 2 of the companion paper uses without comment that the time-one map of the flow on the torus is a bijection of the plane; it follows from the bijectivity of the induced map of the torus and the equivariance of the trajectories (`Bressan.Speed.Rescale.trajectory_bijective`). The differences between the formal proof and the paper's proof are listed in the [README](README.md#how-the-formal-proof-of-the-companion-paper-follows-the-paper).
+
+**Open problems.** The remark at the end of Section 3 of the companion paper that $X$ can be taken compact is not formalized. The GitHub workflows on the pull request stay queued: the self-hosted runner did not pick them up while this work was done.
