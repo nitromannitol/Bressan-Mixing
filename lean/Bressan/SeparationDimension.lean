@@ -9,7 +9,8 @@ translation by `(0, ε)` in the second coordinate matches them, and the velocity
 `(θ(w) f(t,z), 0)`, where `θ` is a smooth compactly supported function equal to one on the cube, is
 divergence-free and moves the points of the products as `f` moves their first two coordinates. Its
 total variation is at most a constant depending on `k` times the total variation of `f` plus
-`∫₀¹ ∫ |f|`, which is bounded because `f` is bounded and supported in a fixed box. -/
+`∫₀¹ ∫ |f|`, which is bounded because `f` is bounded and supported in a fixed box. When `X` is
+compact, so are the products. -/
 noncomputable section
 open Set MeasureTheory Filter
 open scoped ContDiff ENNReal Topology
@@ -56,6 +57,16 @@ theorem cube_subset_closedBall (k : ℕ) : cube k ⊆ Metric.closedBall 0 (k + 1
           nlinarith [(hw i).1, (hw i).2])
     _ ≤ Real.sqrt (((k:ℝ) + 1) ^ 2) := Real.sqrt_le_sqrt (by simp; nlinarith)
     _ = k + 1 := Real.sqrt_sq (by positivity)
+
+/-- The unit cube is compact. -/
+theorem isCompact_cube (k : ℕ) : IsCompact (cube k) := by
+  refine Metric.isCompact_of_isClosed_isBounded ?_
+    (Metric.isBounded_closedBall.subset (cube_subset_closedBall k))
+  have : cube k = ⋂ i, (fun w : Space k => w i) ⁻¹' Icc 0 1 := by
+    ext w
+    simp [cube]
+  rw [this]
+  exact isClosed_iInter fun i => isClosed_Icc.preimage (by fun_prop)
 
 /-- The flow of `(θ(w) f(t,z), 0)` for a divergence-free field `f` on the plane, bounded by `M` and
 supported in the box `[-R,R]²`. -/
@@ -150,13 +161,14 @@ theorem restPart_add_single {k : ℕ} (x : Space (k+2)) (ε : ℝ) :
     simp at this
   simp [this]
 
-/-- The conclusion of Bressan's Conjecture 2 fails in every dimension `m ≥ 2` with `κ' = 1` for
-every constant `c > 0` at arbitrarily small `ε`. -/
-theorem separation_bound_fails_dimension :
-    ∀ m : ℕ, 2 ≤ m → ∀ c > (0:ℝ), ∀ ε₀ > (0:ℝ), ∃ ε ∈ Ioo 0 ε₀, ¬ SeparationBound m 1 c ε := by
+/-- The conclusion of Bressan's Conjecture 2 fails for compact sets in every dimension `m ≥ 2`
+with `κ' = 1`, for every constant `c > 0` at arbitrarily small `ε`. -/
+theorem compact_separation_bound_fails :
+    ∀ m : ℕ, 2 ≤ m → ∀ c > (0:ℝ), ∀ ε₀ > (0:ℝ), ∃ ε ∈ Ioo 0 ε₀,
+      ¬ CompactSeparationBound m 1 c ε := by
   intro m hm c hc ε₀ hε₀
   obtain ⟨k, rfl⟩ : ∃ k, m = k + 2 := ⟨m - 2, by omega⟩
-  obtain ⟨C, hC, R, hR, ε₁, hε₁, H⟩ := separation_theorem
+  obtain ⟨C, hC, R, hR, ε₁, hε₁, H⟩ := compact_separation_theorem
   obtain ⟨Ck, hCk, prod⟩ := product_flow k
   set A := Ck * C * (2 * R) ^ 2 with hA
   have Apos : 0 ≤ A := by positivity
@@ -175,12 +187,17 @@ theorem separation_bound_fails_dimension :
   have hε1 : ε < ε₁ := hεlt.trans_le ((min_le_left _ _).trans (min_le_right _ _))
   have hε3 : ε < 1/3 := hεlt.trans_le (min_le_right _ _)
   refine ⟨ε, ⟨hεpos, hε0⟩, fun hb => ?_⟩
-  obtain ⟨X, F, Xopen, -, Xvol, Fdiv, Fsupp, Fdown, Fup, Fspeed, Fcost⟩ := H ε ⟨hεpos, hε1⟩
+  obtain ⟨X, F, Xcpt, Xvol, Fdiv, Fsupp, Fdown, Fup, Fspeed, Fcost⟩ := H ε ⟨hεpos, hε1⟩
   obtain ⟨f, Ψ, fsmooth, Ψ0, Ψsolves, Ψarea, Ψplane, fcost⟩ := prod F R C Fsupp Fdiv Fspeed
   set v : Space (k+2) := EuclideanSpace.single 1 ε with hv
   set X' := {x : Space (k+2) | planePart x ∈ X ∧ restPart x ∈ cube k} with hX'
-  have X'vol : volume X' = 1 := by rw [hX', volume_product Xopen.measurableSet, Xvol]
-  have key := hb X' ((· + v) '' X') (· + v) 1 f Ψ X'vol
+  have X'vol : volume X' = 1 := by rw [hX', volume_product Xcpt.isClosed.measurableSet, Xvol]
+  have X'cpt : IsCompact X' := by
+    have : X' = (Dimension.split k).toHomeomorph ⁻¹' (X ×ˢ cube k) := rfl
+    rw [this]
+    exact (Dimension.split k).toHomeomorph.isCompact_preimage.mpr (Xcpt.prod (isCompact_cube k))
+  have key := hb X' ((· + v) '' X') (· + v) 1 f Ψ X'cpt (X'cpt.image (continuous_add_const v))
+    X'vol
     (by rw [Set.image_add_right, measure_preimage_add_right, X'vol])
     (Set.mapsTo_image _ _)
     ((measurePreserving_add_right volume v).restrict_image_emb
@@ -221,5 +238,18 @@ theorem separation_bound_fails_dimension :
     rw [hA] at this
     nlinarith
   nlinarith
+
+/-- The inequality of Conjecture 2 for all sets implies the inequality for compact sets. -/
+theorem SeparationBound.compact {m : ℕ} {κ' c ε : ℝ} (h : SeparationBound m κ' c ε) :
+    CompactSeparationBound m κ' c ε :=
+  fun X Y φ T f Ψ _ _ => h X Y φ T f Ψ
+
+/-- The conclusion of Bressan's Conjecture 2 fails in every dimension `m ≥ 2` with `κ' = 1` for
+every constant `c > 0` at arbitrarily small `ε`. -/
+theorem separation_bound_fails_dimension :
+    ∀ m : ℕ, 2 ≤ m → ∀ c > (0:ℝ), ∀ ε₀ > (0:ℝ), ∃ ε ∈ Ioo 0 ε₀, ¬ SeparationBound m 1 c ε := by
+  intro m hm c hc ε₀ hε₀
+  obtain ⟨ε, hε, h⟩ := compact_separation_bound_fails m hm c hc ε₀ hε₀
+  exact ⟨ε, hε, fun hb => h hb.compact⟩
 
 end Bressan.Separation

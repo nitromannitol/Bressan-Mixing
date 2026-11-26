@@ -82,7 +82,7 @@ Moreover $P(X)\subset\{y<-1/2\}$, $P(Y)\subset\{y>1/2\}$ and $|f|\leq C$. The pa
 | Separation | $|\Psi_T(x)-\Psi_T(y)|\geq1$ for all $x\in X$, $y\in Y$ at some $T>0$ | the same with $T=1$ |
 | Cost | at least $C|\log\varepsilon|$ | at most $CL/\log L$ |
 
-Hence, if $C$ depends only on $n$ and $\kappa'$, the inequality (2.4) fails for all sufficiently small $\varepsilon$. The Lean proof covers the planar theorem and the extension to every dimension; it does not cover the remark that $X$ can be taken compact.
+Hence, if $C$ depends only on $n$ and $\kappa'$, the inequality (2.4) fails for all sufficiently small $\varepsilon$. The Lean proof covers the planar theorem, the remark that $X$ can be taken compact, and the extension to every dimension, also for compact sets.
 
 ## Sources
 

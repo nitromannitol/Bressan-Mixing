@@ -61,7 +61,23 @@ private theorem follows {u w Φ Ψ : ℝ → Plane → Plane} (hΦ : IsFlow u Φ
   refine ⟨same.symm, ?_, ?_⟩ <;> linarith [abs_le.mp h1, hz.2.2.1, hz.2.2.2]
 
 set_option maxHeartbeats 1000000 in
-theorem separation_theorem : SeparationTheorem := by
+/-- The proof of Theorem 1 for a property `Q` of sets that is preserved by the dilations and that
+some subset of area `m` of every bounded open set of area greater than `m` has. With `Q` the
+property of being open this is Theorem 1; with `Q` the property of being compact it is the remark at
+the end of Section 3 of the paper on Conjecture 2. -/
+private theorem separation_of_cut (Q : Set Plane → Prop)
+    (hQ : ∀ lam : ℝ, 0 < lam → ∀ (c : Plane) (S₁ : Set Plane), Q S₁ → Q {p | lam⁻¹ • p + c ∈ S₁})
+    (cut : ∀ S : Set Plane, IsOpen S → Bornology.IsBounded S → ∀ m : ℝ, 0 ≤ m →
+      ENNReal.ofReal m < volume S → ∃ S₁ ⊆ S, Q S₁ ∧ volume S₁ = ENNReal.ofReal m) :
+    ∃ C > (0:ℝ), ∃ R > (0:ℝ), ∃ ε₀ > (0:ℝ), ∀ ε ∈ Ioo 0 ε₀, ∃ (X : Set Plane) (F : PlaneFlow),
+      Q X ∧ Bornology.IsBounded X ∧ volume X = 1 ∧
+      (∀ t ∈ Icc (0:ℝ) 1, ∀ p, divergence (F.velocity t) p = 0) ∧
+      (∀ t p, p ∉ box R → F.velocity t p = 0) ∧
+      (∀ p ∈ X, F.trajectory 1 p 1 < -1/2) ∧
+      (∀ p ∈ X, 1/2 < F.trajectory 1 (p + EuclideanSpace.single 1 ε) 1) ∧
+      (∀ t ∈ Icc (0:ℝ) 1, ∀ p, ‖F.velocity t p‖ ≤ C) ∧
+      totalVariation 1 F.velocity ≤
+        ENNReal.ofReal (C * Real.log (1/ε) / Real.log (Real.log (1/ε))) := by
   obtain ⟨C₂, hC₂, speedT⟩ := speed_construction
   obtain ⟨C₀, hC₀, loc⟩ := localization
   obtain ⟨C₁, hC₁, param⟩ := parameters
@@ -104,7 +120,7 @@ theorem separation_theorem : SeparationTheorem := by
   have wbl := boundedLipschitz_of_support wsmooth wsupp
   obtain ⟨Ψ, hΨ⟩ := flow_exists wbl
   have fol := fun z hz => follows hΦ hΨ wbl hV speedU wagree (z := z) hz
-  -- A vertical line cuts `S` into an open set of area `λ⁻²`.
+  -- A subset `S₁` of `S` of area `λ⁻²`.
   have Sbounded : Bornology.IsBounded S := by
     refine (Metric.isBounded_closedBall (x := (0:Plane)) (r := 2)).subset fun p hp => ?_
     obtain ⟨a0, a1, b0, b1⟩ := Sbox hp
@@ -112,8 +128,8 @@ theorem separation_theorem : SeparationTheorem := by
     refine (norm_le_coords p).trans ?_
     rw [abs_of_pos a0, abs_of_pos (by linarith)]
     linarith
-  have m_le : ENNReal.ofReal (lam⁻¹ ^ 2) ≤ volume S := by
-    refine le_trans (ENNReal.ofReal_le_ofReal ?_) Svol
+  have m_lt : ENNReal.ofReal (lam⁻¹ ^ 2) < volume S := by
+    refine lt_of_lt_of_le ?_ Svol
     have k8 : (8:ℝ)^8 ≤ ((n^n:ℕ):ℝ) := by
       push_cast
       calc (8:ℝ)^8 ≤ (n:ℝ)^8 := by gcongr
@@ -122,17 +138,17 @@ theorem separation_theorem : SeparationTheorem := by
       rw [div_le_div_iff₀ (by positivity) (by norm_num)]; nlinarith
     have linv : lam⁻¹ ^ 2 ≤ 1/1024 := by
       rw [inv_pow, inv_le_comm₀ (by positivity) (by norm_num)]; nlinarith
-    linarith
-  obtain ⟨xcut, hcut⟩ := vertical_cut Sopen.measurableSet Sbounded (by positivity) m_le
-  set S₁ := S ∩ {p : Plane | p 0 < xcut} with hS₁
-  have S₁open : IsOpen S₁ := Sopen.inter (isOpen_lt (by fun_prop) continuous_const)
+    rw [ENNReal.ofReal_lt_ofReal_iff']
+    constructor <;> linarith
+  obtain ⟨S₁, S₁sub, S₁Q, hcut⟩ := cut S Sopen Sbounded _ (by positivity) m_lt
   -- The dilation.
   set c : Plane := EuclideanSpace.single 1 (1/2 : ℝ) with hc
+  have mem : ∀ p ∈ {p : Plane | lam⁻¹ • p + c ∈ S₁}, lam⁻¹ • p + c ∈ S := fun p hp => S₁sub hp
   obtain ⟨F, Fv, Ft, Fdiv, Fcost⟩ := dilation wsmooth hΨ lampos c
   refine ⟨{p | lam⁻¹ • p + c ∈ S₁}, F, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  · exact S₁open.preimage (by fun_prop)
+  · exact hQ lam lampos c S₁ S₁Q
   · refine (Metric.isBounded_closedBall (x := (0:Plane)) (r := 64 * 3)).subset fun p hp => ?_
-    obtain ⟨a0, a1, b0, b1⟩ := Sbox hp.1
+    obtain ⟨a0, a1, b0, b1⟩ := Sbox (mem p hp)
     rw [Metric.mem_closedBall, dist_zero_right]
     have hq : ‖lam⁻¹ • p + c‖ ≤ 2 := by
       refine (norm_le_coords _).trans ?_
@@ -173,16 +189,16 @@ theorem separation_theorem : SeparationTheorem := by
     exact ⟨bound _ 0 (by norm_num) (by simpa using h0), bound _ (1/2) (by norm_num [abs_of_pos]) h1⟩
   · -- The points of `X` end below `y = -1/2`.
     intro p hp
-    obtain ⟨a0, a1, b0, b1⟩ := Sbox hp.1
+    obtain ⟨a0, a1, b0, b1⟩ := Sbox (mem p hp)
     obtain ⟨same, lo, hi⟩ := fol _ ⟨a0, a1, b0, by linarith⟩
-    have ht := (Sheights _ hp.1).1
+    have ht := (Sheights _ (mem p hp)).1
     rw [Int.fract_eq_self.mpr ⟨lo.le, hi⟩] at ht
     have c1 : c 1 = 1/2 := by rw [hc]; simp
     rw [Ft, same, dilate_coord, c1]
     nlinarith [ht.2]
   · -- The points of `X + (0, ε)` end above `y = 1/2`.
     intro p hp
-    obtain ⟨a0, a1, b0, b1⟩ := Sbox hp.1
+    obtain ⟨a0, a1, b0, b1⟩ := Sbox (mem p hp)
     have single_smul : lam⁻¹ • EuclideanSpace.single (1:Fin 2) ε =
         EuclideanSpace.single (1:Fin 2) (lam⁻¹ * ε) := by
       ext i; simp [PiLp.single_apply]
@@ -196,7 +212,7 @@ theorem separation_theorem : SeparationTheorem := by
       simp
     obtain ⟨same, lo, hi⟩ := fol ((lam⁻¹ • p + c) + EuclideanSpace.single 1 ρ)
       ⟨by rw [q0]; exact a0, by rw [q0]; exact a1, by rw [q1]; linarith, by rw [q1]; linarith⟩
-    have ht := (Sheights _ hp.1).2
+    have ht := (Sheights _ (mem p hp)).2
     rw [Int.fract_eq_self.mpr ⟨lo.le, hi⟩] at ht
     have c1 : c 1 = 1/2 := by rw [hc]; simp
     rw [Ft, shift, same, dilate_coord, c1]
@@ -231,6 +247,34 @@ theorem separation_theorem : SeparationTheorem := by
       _ ≤ 4096 * (C₀ * ((C₂ + 1) * (C₁ * (Real.log (1/ε) / Real.log (Real.log (1/ε)))))) := by
           gcongr
       _ ≤ _ := by nlinarith [mul_nonneg hC₀.le hL]
+
+/-- Theorem 1 of the paper on Conjecture 2. A vertical line cuts the selected open set into an
+open set of the required area. -/
+theorem separation_theorem : SeparationTheorem :=
+  separation_of_cut IsOpen (fun _ _ _ _ h => h.preimage (by fun_prop))
+    (fun S hS hb _ hm hmS => by
+      obtain ⟨x, hx⟩ := vertical_cut hS.measurableSet hb hm hmS.le
+      exact ⟨S ∩ {p | p 0 < x}, inter_subset_left,
+        hS.inter (isOpen_lt (by fun_prop) continuous_const), hx⟩)
+
+/-- Theorem 1 of the paper on Conjecture 2 with `X` compact, as in the remark at the end of
+Section 3 of that paper: the selected open set contains a compact set of the required area. -/
+theorem compact_separation_theorem : CompactSeparationTheorem := by
+  obtain ⟨C, hC, R, hR, ε₀, hε₀, H⟩ := separation_of_cut IsCompact
+    (fun lam hlam c S₁ h => by
+      have : {p : Plane | lam⁻¹ • p + c ∈ S₁} = (fun q => lam • (q - c)) '' S₁ := by
+        ext p
+        constructor
+        · intro hp
+          exact ⟨_, hp, by simp [smul_smul, mul_inv_cancel₀ hlam.ne']⟩
+        · rintro ⟨q, hq, rfl⟩
+          simpa [smul_smul, inv_mul_cancel₀ hlam.ne'] using hq
+      rw [this]
+      exact h.image (by fun_prop))
+    (fun S hS _ _ hm hmS => compact_cut hS hm hmS)
+  refine ⟨C, hC, R, hR, ε₀, hε₀, fun ε hε => ?_⟩
+  obtain ⟨X, F, hX, -, rest⟩ := H ε hε
+  exact ⟨X, F, hX, rest⟩
 
 /-- The conclusion of Bressan's Conjecture 2 fails in the plane with `κ' = 1` for every constant
 `c > 0` at arbitrarily small `ε`. -/

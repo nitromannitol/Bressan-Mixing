@@ -11,3 +11,5 @@ import Bressan
 #print axioms Bressan.Separation.separation_bound_fails
 #print axioms Bressan.Separation.separation_bound_fails_dimension
 #print axioms Bressan.Separation.not_conjecture2
+#print axioms Bressan.Separation.compact_separation_theorem
+#print axioms Bressan.Separation.compact_separation_bound_fails
