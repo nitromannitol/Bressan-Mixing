@@ -15,6 +15,7 @@
 \newtheorem{theorem}{Theorem}
 \newtheorem{corollary}[theorem]{Corollary}
 \newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
 \newtheorem*{conjecture}{Conjecture}
 
 \title[Bressan's mixing conjecture]{A counterexample to Bressan's mixing conjecture}
@@ -75,6 +76,8 @@ The function $y\mapsto\one_{A_h}(x,y)-\nf12$ has a periodic primitive with oscil
 Take $B=J=n$, where $n$ is the least multiple of four with $n\geq8$ and $n^{1-n}\leq\varepsilon$. Then $\nf h\varepsilon\leq\nf1n$, so the right side is at most~$\nf1n$, and $n\to\infty$ as $\varepsilon\to0$. By the minimality of $n$, for $n>8$ we have $(n-5)\log(n-4)<L\leq(n-1)\log n$. Hence $n=O(L/\log L)$, and the field $b_\varepsilon=b$ given by Theorem~\ref{thm:bands} satisfies $\cost(b_\varepsilon)\leq C(B+J)=O(L/\log L)$.
 \end{proof}
 
+The rate $L/\log L$ is optimal for the maps used in the proof. In Section~\ref{sec:optimal} we charge a half turn of a rectangle or a quarter turn of a square the square of the longer side of the rectangle, and a vertical shear $(x,y)\mapsto(x,y+g(x))$ the total variation of~$g$; Section~\ref{sec:smooth} realizes each map of the construction at a cost at most a constant times this charge. The construction costs $O(B+J)$, and every composition of such maps that carries $A_1$ to a set that is $\kappa$-mixed at scale~$\varepsilon$ costs at least $c(\kappa)L/\log L$, with $c(\kappa)>0$, for small~$\varepsilon$ (Proposition~\ref{prop:optimal}). The proof follows the logarithm of the distance between two points: on average over pairs, a turn increases it by at most a constant times its cost, and the shears between two turns increase it by an amount logarithmic in their cost. \citet[Theorem~7.1]{hsss} proved the logarithmic lower bound for quarter turns of squares alone, and \citet{shears} for flows that are a shear at each time; combining turns with vertical shears lowers the optimal rate to exactly $L/\log L$. Whether $L/\log L$ is optimal among all smooth flows is open.
+
 \subsection{Idea of the proof}
 The construction rests on an exact identity that divides the period of the stripes by $B$. Let $\ell>0$ with $\nf1{B\ell}$ an integer. Cut the torus into vertical columns of width~$\ell$ and each column into squares of side~$\ell$. Each square lies in $A_{B\ell}$ or in its complement. Translating the right half of every column vertically by $\nf{B\ell}2$, half a period, carries $A_{B\ell}$ to a set that meets each square in one of its two vertical halves. A quarter turn of each square, in the direction that moves this half to the bottom, then gives $A_\ell$. Doing this at the widths $\ell=\nf1B,\nf1{B^2},\dots,h$ in turn carries $A_1$ to $A_h$. The quarter turns cost $O(\ell^2)$ each and $O(1)$ in total at each width. The vertical translations, however, form a shear whose profile has $\nf2\ell$ jumps of size $\nf{B\ell}2$, so they cost $B$ at each width and $BJ$ in total. In Section~\ref{sec:refine} we state this identity precisely.
 
@@ -91,7 +94,7 @@ In Section~\ref{sec:accuracy} we show that one field can control the fraction of
 The folder \texttt{lean} of the repository \url{https://github.com/nitromannitol/Bressan-Mixing} contains a Lean~4 proof of Theorem~\ref{thm:bands} and of Corollaries~\ref{cor:mix} and~\ref{cor:accuracy}, stated for flows whose Jacobian equals one at every time. Its README lists every difference between the formal statements and those of this paper, as well as the further consequences proved only in Lean.
 
 \subsection*{Use of artificial intelligence}
-AI agents found, checked and wrote the mathematics of this paper, without human mathematical input. The authors set the goal, to prove Bressan's Conjecture~1 as stated, and ran the agents in a loop. Research agents, each in its own session, recorded every claim and its argument in a shared repository. A coordinating agent checked each claimed step, returned every error and gap to the agent that made the claim, and wrote out the results that survived. A separate session, given only the manuscript and the paper of \citet{bressan}, without web access or contact with the other agents, refereed the manuscript, and its objections went back through the same loop. The agents were Codex agents running GPT-6.2 Astra and GPT-6.2 Sol, Gemini agents running Gemini~4 Carbon and Gemini~4 Neon, and Claude Code agents running Claude Opus~5.5. A GPT-6.2 Astra agent found the construction and tested the piecewise isometries of Section~\ref{sec:shears} by computer, a GPT-6.2 Sol session refereed the proof, and a Claude Opus~5.5 agent wrote the exposition. The authors take responsibility for the mathematical content and presentation of the paper.
+AI agents found, checked and wrote the mathematics of this paper, without human mathematical input. The authors set the goal, to prove Bressan's Conjecture~1 as stated, and ran the agents in a loop. Research agents, each in its own session, recorded every claim and its argument in a shared repository. A coordinating agent checked each claimed step, returned every error and gap to the agent that made the claim, and wrote out the results that survived. A separate session, given only the manuscript and the paper of \citet{bressan}, without web access or contact with the other agents, refereed the manuscript, and its objections went back through the same loop. The agents were Codex agents running GPT-6.2 Astra and GPT-6.2 Sol, Gemini agents running Gemini~4 Carbon and Gemini~4 Neon, and Claude Code agents running Claude Opus~5.5. A GPT-6.2 Astra agent found the construction and tested the piecewise isometries of Section~\ref{sec:shears} by computer, a GPT-6.2 Sol session refereed the proof, and a Claude Opus~5.5 agent wrote the exposition. A Gemini~4 Neon agent found the lower bound of Section~\ref{sec:optimal}, and a Claude Opus~5.5 agent checked it and wrote it up. The authors take responsibility for the mathematical content and presentation of the paper.
 
 \section{Refining stripes by quarter turns}\label{sec:refine}
 
@@ -190,6 +193,114 @@ Apply Theorem~\ref{thm:bands} with $\eta=h^2$ and $B=J=n$, where $n$ is chosen a
 \end{proof}
 
 For example, $\delta=\varepsilon^q$ with a fixed $q>0$ gives $M=(1+q)L$, so one field of cost $O_q(L/\log L)$ makes the fraction of $X_1(A_1)$ within~$\varepsilon^q$ of one half in every disk of radius between~$\varepsilon$ and~$\nf12$.
+
+\section{Optimality among turns and shears}\label{sec:optimal}
+
+In this section we show that the construction of Theorem~\ref{thm:bands} is optimal, up to a constant factor, among compositions of the maps from which it is built (Proposition~\ref{prop:optimal}). We write $d$ for the distance on $\T^2$, and $x(z)$ for the horizontal coordinate of a point $z\in\T^2$.
+
+Let $Z\subset\T^2$ be the image of an open rectangle in $\R^2$ with sides parallel to the axes, of lengths $s_1$ and $s_2$ in $(0,1]$; the quotient map $\R^2\to\T^2$ is injective on this rectangle. A \textbf{turn} is the half turn of such a set $Z$ about its center or, if $s_1=s_2$, the rotation of $Z$ about its center by $\nf\pi2$ or $-\nf\pi2$; it fixes every point of $\T^2\setminus Z$, and its cost is $\max(s_1,s_2)^2$. A \textbf{vertical shear} is a map $(x,y)\mapsto(x,y+g(x))$ of $\T^2$, where $g$ is a function of bounded variation on $\R/\Z$, and its cost is the total variation of~$g$. Turns and vertical shears preserve area, and the inverse of each is a turn or a vertical shear of the same cost. A \textbf{composition of turns and vertical shears} is a map $\Phi=\phi_N\circ\dots\circ\phi_1$, given with the list $\phi_1,\dots,\phi_N$, in which each $\phi_k$ is a turn or a vertical shear; its \textbf{cost} is the sum of the costs of $\phi_1,\dots,\phi_N$. By Lemma~\ref{lem:turn}, the proof of Theorem~\ref{thm:bands} realizes each turn by a smooth flow at a cost at most a constant times its cost here, and each vertical translation $T_U(s)$, the vertical shear by $s\one_U$, at a cost at most $2|s|$, the cost of this shear.
+
+The map $W^{-1}$ of Section~\ref{sec:shears} is such a composition, up to a set of measure zero, since each exchange is a composition of half turns of rectangles. The question is whether another composition of turns and vertical shears mixes $A_1$ at a smaller cost.
+
+\begin{proposition}\label{prop:optimal}
+The following statements hold.
+\begin{enumerate}
+\item[(i)] \underline{\emph{Cost of the construction}}: Let $B\geq8$ be a multiple of four, let $J\geq1$ be an integer, and let $h=B^{-J}$. Then there is a composition $\Phi$ of turns and vertical shears of cost at most $2B+15J+3$ such that $|\Phi(A_1)\mathbin{\triangle}A_h|=0$.
+\item[(ii)] \underline{\emph{Lower bound}}: Let $0<\kappa<\nf12$, $0\leq\eta\leq\nf\kappa8$ and $0<\varepsilon<\nf\kappa{16}$, and let $L=\log(1/\varepsilon)$. Let $\Phi$ be a composition of turns and vertical shears whose turns cost $\rho$ and whose vertical shears cost $\sigma$ in total, and assume that $|\Phi(A_1)\mathbin{\triangle}E|\leq\eta$ for a set $E\subset\T^2$ that is $\kappa$-mixed at scale~$\varepsilon$. Then
+\begin{equation*}
+\frac\kappa8\log\frac{\kappa}{16\varepsilon}\leq10\rho+2(1+\rho)\Bigl(1+\log\Bigl(1+\frac{8(1+3L)\sigma}{1+\rho}\Bigr)\Bigr)\,.
+\end{equation*}
+If moreover $\varepsilon<(\nf\kappa{16})^2$, then
+\begin{equation*}
+\rho+\sigma\geq\frac{\kappa L}{32\bigl(6+\log(1+32L)\bigr)}-1\,.
+\end{equation*}
+\item[(iii)] \underline{\emph{Stripes}}: Let $0<h<\nf1{8192}$ with $\nf1h$ an integer, and let $\Phi$ be a composition of turns and vertical shears with $|\Phi(A_1)\mathbin{\triangle}A_h|\leq\nf1{32}$. Then the cost of $\Phi$ is at least
+\begin{equation*}
+\frac{\log(1/(2h))}{128\bigl(6+\log(1+32\log(1/(2h)))\bigr)}-1\,.
+\end{equation*}
+\end{enumerate}
+\end{proposition}
+
+Part~(i) with $B=J=n$ gives a composition of cost at most $17n+3$ that carries $A_1$ to $A_h$ with $h=n^{-n}$, and by part~(iii) every such composition that carries $A_1$ to within area~$\nf1{32}$ of $A_h$ costs at least $cn$ for large~$n$, with an absolute constant $c>0$. In the same way, part~(i) with the parameters chosen in the proof of Corollary~\ref{cor:mix} gives compositions of cost $O(L/\log L)$ that carry $A_1$ to a set that is $\kappa$-mixed at scale~$\varepsilon$, for every fixed $\kappa<\nf12$ and small~$\varepsilon$, and part~(ii) shows that this cost is optimal up to a factor depending only on~$\kappa$. The first inequality in~(ii) also shows that a small cost of the turns forces a large cost of the shears: if $\varepsilon<(\nf\kappa{16})^2$ and $\rho\leq\nf{\kappa L}{320}$, then $\log(1+8(1+3L)\sigma)>\nf{\kappa L}{(64(1+\rho))}-1$, as in the construction, whose turns cost $O(J)$ and shears $2B=2h^{-\nf1J}$.
+
+We prove~(ii) by following the distance between two points under the maps of $\Phi^{-1}$, truncated at~$\varepsilon$: for $z,w\in\T^2$, let $d_\varepsilon(z,w)=\max(d(z,w),\varepsilon)$. Mixing gives a measure on pairs of points, of mass more than $\nf\kappa8$, carried by pairs at distance less than~$\varepsilon$ that $\Phi^{-1}$ carries to pairs at distance at least~$\nf\kappa{16}$, so on average over this measure $\Phi^{-1}$ increases $\log d_\varepsilon$ by more than $\log(\nf\kappa{(16\varepsilon)})$. The next lemma bounds this average increase from above, for every composition and every measure on pairs whose marginals are at most Lebesgue measure; mixing is used only for the lower bound. A turn changes the distance of a pair only if it moves exactly one of the two points, and then by at most the diagonal of its rectangle; few points lie close to the boundary of the rectangle, so the average increase is at most a constant times the cost of the turn. Between two times at which a turn moves one of the points, both points move only vertically, and their distance grows by at most the variation of the shear profiles on an arc of length comparable to their horizontal distance. On average there are at most $1+\rho$ such time intervals per point, and a weak-type estimate for the maximal function of these variations over dyadic arcs, at the $O(L)$ scales between $\varepsilon$ and~$1$, bounds the average of the sum of the logarithms of these growths by $(1+\rho)\bigl(1+\log(1+\nf{8(1+3L)\sigma}{(1+\rho)})\bigr)$.
+
+We say that a measure $\mu$ on $\T^2\times\T^2$ has \textbf{marginals at most Lebesgue measure} if $\mu(F\times\T^2)\leq|F|$ and $\mu(\T^2\times F)\leq|F|$ for every Borel set $F\subset\T^2$.
+
+\begin{lemma}\label{lem:pairs}
+Let $0<\varepsilon<1$ and $L=\log(1/\varepsilon)$. Let $\Phi$ be a composition of turns and vertical shears whose turns cost $\rho$ and whose vertical shears cost $\sigma$ in total, and let $\mu$ be a measure on $\T^2\times\T^2$ with marginals at most Lebesgue measure. Then
+\begin{equation*}
+\int\log\frac{d_\varepsilon(\Phi(z),\Phi(w))}{d_\varepsilon(z,w)}\,d\mu(z,w)\leq10\rho+2(1+\rho)\Bigl(1+\log\Bigl(1+\frac{8(1+3L)\sigma}{1+\rho}\Bigr)\Bigr)\,.
+\end{equation*}
+\end{lemma}
+
+\begin{proof}[Proof of Proposition~\ref{prop:optimal}, assuming Lemma~\ref{lem:pairs}]
+\emph{Part~(i).} We add up the costs of the maps in the definition of $W$ in Section~\ref{sec:shears}. The $\nf1\tau$ shears $S_t$ are the vertical shears by $B\tau\one_{(t,1)}$, of total variation $2B\tau$, so they cost $2B$ in total. Each map $Q_I$ is a composition of quarter turns of the $\nf1\ell$ squares of side~$\ell$ in~$I$, and there are $\nf1\ell$ columns of width~$\ell$, so these quarter turns cost $1$ at each width. As in the proof of Theorem~\ref{thm:bands}, each exchange $E_I$ is the composition, over the $\nf1\ell$ rows of height~$\ell$, of the half turn of a $2\ell\times\ell$ rectangle followed by the half turns of two $\nf\ell2\times\ell$ rectangles and of an $\ell\times\ell$ square, which cost $7\ell^2$ for each row and $7\ell$ for each exchange. Each of the fewer than $\nf1\ell$ columns of width~$\ell$ with $e\leq1-2\ell$ has two exchanges, so the exchanges cost less than $14$ at each width. Finally, the translations $T_{R_I}(\Delta)$ of the last two columns of each width are the vertical shears by $\Delta\one_{R_I}$, of total variation $2\Delta=B\ell$, so they cost $2B\sum_{j=1}^J\ell_j<\nf{2B}{(B-1)}<3$ in total. Replacing each $Q_I$ and each $E_I$ by these turns changes $W$ only on a set of measure zero. Hence $W$ agrees, outside a set of measure zero, with a composition of turns and vertical shears of cost less than $2B+15J+3$. Its inverse $\Phi$ has the same cost, and $|\Phi(A_1)\mathbin{\triangle}A_h|=0$ by~\eqref{eq:exact}.
+
+\emph{Part~(ii).} The band $(\R/\Z)\times[\nf\kappa{16},\nf12-\nf\kappa{16}]$ is the set of points of $A_1$ at distance at least $\nf\kappa{16}$ from $\T^2\setminus A_1$. Let $\mu$ have density $(\pi\varepsilon^2)^{-1}$ with respect to Lebesgue measure on the set of pairs $(z,w)$ such that $d(z,w)<\varepsilon$, $z\in E\cap\Phi(A_1)$, $\Phi^{-1}(z)$ lies in the band and $w\notin E\cup\Phi(A_1)$, and density zero elsewhere. Since $\varepsilon<\nf12$, the disk of radius~$\varepsilon$ about each point has area $\pi\varepsilon^2$, so $\mu$ has marginals at most Lebesgue measure. Since $E$ is $\kappa$-mixed at scale~$\varepsilon$ and $\Phi$ preserves area, the pairs with $d(z,w)<\varepsilon$, $z\in E$ and $w\notin E$ have mass at least $\kappa|E|\geq\kappa(\nf12-\eta)$ for the same density. Among them, those with $z\notin\Phi(A_1)$ or $w\in\Phi(A_1)$ have mass at most $|E\mathbin{\triangle}\Phi(A_1)|\leq\eta$, and those for which $\Phi^{-1}(z)$ lies in $A_1$ but not in the band have mass at most $\nf\kappa8$, the area of $A_1$ outside the band. Hence, by $\eta\leq\nf\kappa8$ and $\kappa<\nf12$,
+\begin{equation*}
+\mu(\T^2\times\T^2)\geq\kappa\Bigl(\frac12-\eta\Bigr)-\eta-\frac\kappa8\geq\frac\kappa4-\frac{\kappa^2}8>\frac\kappa8\,.
+\end{equation*}
+For $\mu$-almost every pair $(z,w)$, we have $d_\varepsilon(z,w)=\varepsilon$, and $\Phi^{-1}(z)$ lies in the band while $\Phi^{-1}(w)\notin A_1$, so that $d_\varepsilon(\Phi^{-1}(z),\Phi^{-1}(w))\geq\nf\kappa{16}>\varepsilon$. The map $\Phi^{-1}=\phi_1^{-1}\circ\dots\circ\phi_N^{-1}$ is a composition of turns and vertical shears whose turns cost $\rho$ and whose vertical shears cost $\sigma$ in total, so Lemma~\ref{lem:pairs}, applied to $\Phi^{-1}$ and~$\mu$, bounds $\mu(\T^2\times\T^2)\log(\nf\kappa{(16\varepsilon)})$ by the right side of the first inequality. Since $\mu(\T^2\times\T^2)>\nf\kappa8$, this gives the first inequality.
+
+For the second, note that the function $\theta\mapsto\theta\bigl(1+\log(1+\nf{\theta_0}\theta)\bigr)$ is increasing on $(0,\infty)$ for every $\theta_0\geq0$, since its derivative is $1+\log(1+\nf{\theta_0}\theta)-\nf{\theta_0}{(\theta+\theta_0)}>0$. Applying this with $\theta_0=8(1+3L)\sigma$ to $\theta=1+\rho\leq1+\rho+\sigma$, and then using $10\rho\leq10(1+\rho+\sigma)$ and $\sigma\leq1+\rho+\sigma$, bounds the right side of the first inequality by $(1+\rho+\sigma)\bigl(12+2\log(9+24L)\bigr)$. If $\varepsilon<(\nf\kappa{16})^2$, then $\nf\kappa{16}>\varepsilon^{\nf12}$, so the left side exceeds $\nf{\kappa L}{16}$, and $L>\log 1024>1$, so $9+24L<1+32L$. Hence $\nf{\kappa L}{16}<(1+\rho+\sigma)\bigl(12+2\log(1+32L)\bigr)$, which is the second inequality.
+
+\emph{Part~(iii).} By the estimate along vertical chords in the proof of Corollary~\ref{cor:mix}, every disk $K$ of radius $2h<\nf14$ satisfies $\bigl||K\cap A_h|-\nf{|K|}2\bigr|\leq h^2=\nf{|K|}{4\pi}$, so $A_h$ is $\nf14$-mixed at scale $2h$. Part~(ii) with $E=A_h$, $\kappa=\nf14$, $\eta=\nf1{32}$ and $\varepsilon=2h<(\nf1{64})^2$ gives the claim.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:pairs}]
+For $z\in\T^2$, let $z_0=z$ and $z_k=\phi_k(z_{k-1})$ for $1\leq k\leq N$, so that $z_N=\Phi(z)$. For each $k$ such that $\phi_k$ is a turn, let $Z_k$ be the set that it turns. For $z\in\T^2$, let $\Lambda(z)$ be the set of $k$ such that $\phi_k$ is a turn and $z_{k-1}\in Z_k$. If $a_1<a_2$ are consecutive elements of $\{0\}\cup\Lambda(z)\cup\{N+1\}$, then every $\phi_k$ with $a_1<k<a_2$ is a vertical shear or a turn that fixes $z_{k-1}$, so $x(z_k)=x(z_{a_1})$ for $a_1\leq k<a_2$. For $z,w\in\T^2$, the times $1,\dots,N$ are the elements of $\Lambda(z)\cup\Lambda(w)$ together with the integers strictly between consecutive elements of $\{0\}\cup\Lambda(z)\cup\Lambda(w)\cup\{N+1\}$, so
+\begin{equation}\label{eq:split}
+\log\frac{d_\varepsilon(\Phi(z),\Phi(w))}{d_\varepsilon(z,w)}=\sum_{k\in\Lambda(z)\cup\Lambda(w)}\log\frac{d_\varepsilon(z_k,w_k)}{d_\varepsilon(z_{k-1},w_{k-1})}+\sum_{a_1<a_2}\log\frac{d_\varepsilon(z_{a_2-1},w_{a_2-1})}{d_\varepsilon(z_{a_1},w_{a_1})}\,,
+\end{equation}
+where the second sum runs over the consecutive elements $a_1<a_2$ of $\{0\}\cup\Lambda(z)\cup\Lambda(w)\cup\{N+1\}$. Step~1 bounds the first sum, and Steps~2 to~4 bound the second.
+
+For each $k$ such that $\phi_k$ is a vertical shear, let $g_k$ be the function that defines it, and let $|Dg_k|$ be the variation measure of $g_k$, that is, the total variation of its distributional derivative, a finite Borel measure on $\R/\Z$ whose total mass is at most the cost of $\phi_k$. Each $g_k$ is continuous outside a countable set, and $|g_k(x_1)-g_k(x_2)|\leq|Dg_k|(\gamma)$ whenever $\gamma$ is an open arc of $\R/\Z$ whose endpoints $x_1$ and $x_2$ are points of continuity of~$g_k$. Since the maps $z\mapsto z_k$ preserve area, the set $\mathcal N$ of points $z$ such that $x(z_k)$ is a point of discontinuity of some $g_j$, for some $k$, has measure zero. Hence $\mu$ gives no mass to the pairs $(z,w)$ with $z\in\mathcal N$ or $w\in\mathcal N$. Below, sums over $k$ of terms that involve $g_k$ run only over the $k$ for which $\phi_k$ is a vertical shear.
+
+\emph{Step 1.} Let $\phi$ be a turn of a set $Z$ with sides $s_1\geq s_2$, and let $\mu_1$ be a measure on $\T^2\times\T^2$ with marginals at most Lebesgue measure. We show that
+\begin{equation*}
+\int\log\frac{d_\varepsilon(\phi(z),\phi(w))}{d_\varepsilon(z,w)}\,d\mu_1(z,w)\leq10s_1^2\,.
+\end{equation*}
+On $Z$, the turn $\phi$ agrees with an isometry of $\T^2$: the half turn $z\mapsto2c-z$ about the center $c$ of~$Z$, or the rotation of $\T^2$ about $c$ by $\nf\pi2$ or $-\nf\pi2$, which is defined because these rotations of $\R^2$ map $\Z^2$ onto itself. Hence the integrand vanishes if $z$ and $w$ both lie in $Z$ or both lie outside~$Z$. If $z\in Z$ and $w\notin Z$, then $d(z,w)\geq\operatorname{dist}(z,\T^2\setminus Z)$ and $d(\phi(z),z)\leq\sqrt2s_1$, and $d_\varepsilon(\cdot,w)$ is $1$-Lipschitz, so
+\begin{equation*}
+\log\frac{d_\varepsilon(\phi(z),w)}{d_\varepsilon(z,w)}\leq\log\Bigl(1+\frac{\sqrt2s_1}{\operatorname{dist}(z,\T^2\setminus Z)}\Bigr)\,.
+\end{equation*}
+By symmetry and the bound on the marginals, the integral is therefore at most twice the integral of the right side over $z\in Z$. For $z\in Z$, $\operatorname{dist}(z,\T^2\setminus Z)$ equals the distance from the corresponding point of the open rectangle to its boundary, since this boundary projects into $\T^2\setminus Z$ and the points of $\R^2$ over $\T^2\setminus Z$ lie outside the open rectangle. This distance is at most $\nf{s_2}2$, and for $0<t\leq\nf{s_2}2$ it is less than $t$ on a set of area $s_1s_2-(s_1-2t)(s_2-2t)\leq4s_1t$. By the layer-cake formula and $\log(1+y)\leq y$,
+\begin{align*}
+\int_Z\log\Bigl(1+\frac{\sqrt2s_1}{\operatorname{dist}(z,\T^2\setminus Z)}\Bigr)dz&\leq s_1s_2\log\Bigl(1+\frac{2\sqrt2s_1}{s_2}\Bigr)+\int_0^{s_2/2}\frac{\sqrt2s_1\cdot4s_1t}{t(t+\sqrt2s_1)}\,dt\\
+&\leq2\sqrt2s_1^2+2s_1s_2<5s_1^2\,.
+\end{align*}
+
+\emph{Step 2.} We bound the terms of the second sum in~\eqref{eq:split} by a maximal function. Let $\mathcal D$ be the finite family of arcs of $\R/\Z$ that consists of $\R/\Z$ and, for each integer $j\geq1$ with $2^{-j}>2\varepsilon$, of the arcs $[i2^{-j},(i+1)2^{-j})$ and $[(i+\nf12)2^{-j},(i+\nf32)2^{-j})$ for $0\leq i<2^j$. There are fewer than $\log_2(1/\varepsilon)\leq\nf{3L}2$ such~$j$, so $\mathcal D$ consists of $\R/\Z$ and fewer than $3L$ partitions of $\R/\Z$. For integers $a_1<a_2$, an arc $J$ and $x\in\R/\Z$, let
+\begin{equation*}
+\omega(a_1,a_2;J)=\sum_{a_1<k<a_2}|Dg_k|(J)\quad\text{and}\quad\omega^*(a_1,a_2;x)=\max_{J\in\mathcal D,\,x\in J}\frac{\omega(a_1,a_2;J)}{|J|}\,,
+\end{equation*}
+where $|J|$ is the length of~$J$. Fix $z,w\notin\mathcal N$ and consecutive elements $a_1<a_2$ of $\{0\}\cup\Lambda(z)\cup\Lambda(w)\cup\{N+1\}$. Assume first that $a_1\in\{0\}\cup\Lambda(z)$, and let $a_3$ be the least element of $\Lambda(z)\cup\{N+1\}$ larger than $a_1$, so that $a_2\leq a_3$. We show that
+\begin{equation}\label{eq:between}
+\log\frac{d_\varepsilon(z_{a_2-1},w_{a_2-1})}{d_\varepsilon(z_{a_1},w_{a_1})}\leq\log\bigl(1+4\omega^*(a_1,a_3;x(z_{a_1}))\bigr)\,.
+\end{equation}
+For $a_1<k<a_2$, the map $\phi_k$ is a vertical shear or a turn that fixes $z_{k-1}$ and $w_{k-1}$. Hence the horizontal coordinates $x_1=x(z_{a_1})$ and $x_2=x(w_{a_1})$ do not change between the times $a_1$ and $a_2-1$, and $z_{a_2-1}$ and $w_{a_2-1}$ are the translates of $z_{a_1}$ and $w_{a_1}$ by the vectors $(0,\sum_{a_1<k<a_2}g_k(x_1))$ and $(0,\sum_{a_1<k<a_2}g_k(x_2))$. Since $d_\varepsilon$ is $1$-Lipschitz in each variable,
+\begin{equation*}
+d_\varepsilon(z_{a_2-1},w_{a_2-1})\leq d_\varepsilon(z_{a_1},w_{a_1})+\Bigl|\sum_{a_1<k<a_2}\bigl(g_k(x_1)-g_k(x_2)\bigr)\Bigr|\,.
+\end{equation*}
+If $x_1=x_2$, this gives~\eqref{eq:between}. Otherwise, let $\gamma$ be a shortest open arc of $\R/\Z$ with endpoints $x_1$ and $x_2$, and let $r=\max(\varepsilon,|\gamma|)$, so that $d_\varepsilon(z_{a_1},w_{a_1})\geq r$. Since $z,w\notin\mathcal N$, the last sum is at most $\omega(a_1,a_2;\gamma)$ in absolute value. If $r\geq\nf14$, let $J=\R/\Z$. Otherwise, let $j\geq1$ be the integer with $2^{-j-2}\leq r<2^{-j-1}$. Then $2^{-j}>2\varepsilon$, and the closure of $\gamma$ is an arc $[x_0,x_0+|\gamma|]$ with $|\gamma|<2^{-j-1}$, so, if $x_0\in[i2^{-j},(i+1)2^{-j})$, it lies in the arc $J=[i2^{-j},(i+1)2^{-j})$ of $\mathcal D$ when $x_0<(i+\nf12)2^{-j}$, and in the arc $J=[(i+\nf12)2^{-j},(i+\nf32)2^{-j})$ of $\mathcal D$ otherwise. In both cases $x_1\in J$ and $|J|\leq4r$, so
+\begin{equation*}
+\log\frac{d_\varepsilon(z_{a_2-1},w_{a_2-1})}{d_\varepsilon(z_{a_1},w_{a_1})}\leq\log\Bigl(1+\frac{\omega(a_1,a_2;J)}{r}\Bigr)\leq\log\Bigl(1+\frac{4\,\omega(a_1,a_3;J)}{|J|}\Bigr)\,,
+\end{equation*}
+which gives~\eqref{eq:between}. If instead $a_1\in\Lambda(w)\setminus\Lambda(z)$, the same argument gives~\eqref{eq:between} with $z$ and $w$ exchanged and with $a_3$ the least element of $\Lambda(w)\cup\{N+1\}$ larger than $a_1$. Distinct $a_1$ give distinct right sides, so the second sum in~\eqref{eq:split} is at most $\Omega(z)+\Omega(w)$, where $\Omega(z)$ is the sum of $\log\bigl(1+4\omega^*(a_1,a_3;x(z_{a_1}))\bigr)$ over the consecutive elements $a_1<a_3$ of $\{0\}\cup\Lambda(z)\cup\{N+1\}$.
+
+\emph{Step 3.} We show that, for every $\lambda>0$,
+\begin{equation*}
+\int_{\T^2}\#\bigl\{a_1:\omega^*(a_1,a_2;x(z_{a_1}))>\lambda\bigr\}\,dz\leq\frac{2(1+3L)\sigma}{\lambda}\,,
+\end{equation*}
+where $a_1<a_2$ runs over the consecutive elements of $\{0\}\cup\Lambda(z)\cup\{N+1\}$. Fix $J\in\mathcal D$. Let $k_0=0$, and for $i\geq1$ let $k_i$ be the least $k>k_{i-1}$ with $\omega(k_{i-1},k+1;J)>\nf{\lambda|J|}2$, as long as there is such a $k\leq N$. Since the sets $\{k_{i-1}+1,\dots,k_i\}$ are disjoint, there are at most $\nf{2\omega(0,N+1;J)}{(\lambda|J|)}$ times $k_i$ with $i\geq1$. If $\omega(a_1,a_2;J)>\lambda|J|$, then $a_1<k_i<a_2$ for some $i\geq1$. Otherwise, for the largest $i$ with $k_i\leq a_1$, the integers strictly between $a_1$ and $a_2$ would lie strictly between $k_i$ and $k_{i+1}$, or after $k_i$ if $k_i$ is the last of these times, and the choice of the times would give $\omega(a_1,a_2;J)\leq\nf{\lambda|J|}2$. For fixed $i$ and $z$, at most one pair of consecutive elements satisfies $a_1<k_i<a_2$, and for it $x(z_{k_i})=x(z_{a_1})$. Since $z\mapsto z_{k_i}$ preserves area, the set of $z$ with $x(z_{k_i})\in J$ has area $|J|$. Hence the number of consecutive elements $a_1<a_2$ with $x(z_{a_1})\in J$ and $\omega(a_1,a_2;J)>\lambda|J|$ has integral over $z$ at most $\nf{2\omega(0,N+1;J)}\lambda$. If $\omega^*(a_1,a_2;x(z_{a_1}))>\lambda$, these conditions hold for some $J\in\mathcal D$. Summing over $J\in\mathcal D$, and using that $\mathcal D$ consists of $\R/\Z$ and fewer than $3L$ partitions of $\R/\Z$ and that $\omega(0,N+1;\R/\Z)\leq\sigma$, gives the claim.
+
+\emph{Step 4.} We integrate~\eqref{eq:split} against~$\mu$. For each $k$ such that $\phi_k$ is a turn, the term of $k$ in the first sum vanishes if $k\notin\Lambda(z)\cup\Lambda(w)$, and the image of $\mu$ under $(z,w)\mapsto(z_{k-1},w_{k-1})$ has marginals at most Lebesgue measure, since $z\mapsto z_{k-1}$ preserves area. By Step~1, the first sum therefore has integral at most $10\rho$. By Step~2, the second sum has integral at most $2\int_{\T^2}\Omega(z)\,dz$. The number of terms of $\Omega(z)$ is $1+\#\Lambda(z)$, and $\int_{\T^2}\#\Lambda(z)\,dz$ is the sum of the areas $|Z_k|$, since $z\mapsto z_{k-1}$ preserves area, so it is at most $\rho$. If $\sigma=0$, then $\Omega=0$. Otherwise, let $\lambda_0=\nf{2(1+3L)\sigma}{(1+\rho)}$. Writing $\log(1+4y)=\int_0^y4(1+4\lambda)^{-1}\,d\lambda$, and bounding the integral over $z$ of the number of terms of $\Omega(z)$ with $\omega^*>\lambda$ by Step~3 for $\lambda\geq\lambda_0$ and by $1+\rho$ for $\lambda<\lambda_0$, we obtain
+\begin{equation*}
+\int_{\T^2}\Omega(z)\,dz\leq\int_0^{\lambda_0}\frac{4(1+\rho)}{1+4\lambda}\,d\lambda+\int_{\lambda_0}^\infty\frac{8(1+3L)\sigma}{\lambda(1+4\lambda)}\,d\lambda\leq(1+\rho)\log(1+4\lambda_0)+1+\rho\,,
+\end{equation*}
+since the second integral equals $8(1+3L)\sigma\log\bigl(1+\nf1{(4\lambda_0)}\bigr)\leq\nf{2(1+3L)\sigma}{\lambda_0}$. Since $4\lambda_0=\nf{8(1+3L)\sigma}{(1+\rho)}$, this proves the lemma.
+\end{proof}
 
 \begin{thebibliography}{7}
 \bibitem[Bressan(2003)]{bressan}
