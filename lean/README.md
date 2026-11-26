@@ -2,7 +2,7 @@
 
 [![Lean build](https://github.com/nitromannitol/Bressan-Mixing/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/nitromannitol/Bressan-Mixing/actions/workflows/lean.yml) [![Comparator](https://github.com/nitromannitol/Bressan-Mixing/actions/workflows/comparator.yml/badge.svg?branch=main)](https://github.com/nitromannitol/Bressan-Mixing/actions/workflows/comparator.yml)
 
-This directory contains a Lean 4 proof of the main theorem of the four-page paper *Mixing a half-band into parallel bands by a sweep of shears* by Ahmed Bou-Rabee and William Cooperman, together with its consequences for disks of every radius. [Paper](../proofs/sweeping-parallel-bands.pdf) · [LaTeX source](../proofs/sweeping-parallel-bands.tex)
+This directory contains a Lean 4 proof of the main theorem of the paper *A counterexample to Bressan's mixing conjecture* by Ahmed Bou-Rabee and William Cooperman, together with its consequences for disks of every radius. [Paper](../proofs/sweeping-parallel-bands.pdf) · [LaTeX source](../proofs/sweeping-parallel-bands.tex)
 
 ## The conjecture and the result
 
@@ -46,7 +46,7 @@ In the table, the blue fraction of a disk $K$ at time one is $|K\cap X_1(H)|/|K|
 ## Differences between the formal statements and the paper
 
 - The paper's flows also preserve area at every time. Bressan's hypothesis then holds for every $\kappa'\in(0,1]$, so the formal statements need no compression constant.
-- The propositions `Counterexample` and `LogLowerBound` use the fraction $1/(64\pi)$, which comes from the earlier six-page proof. The theorem `all_small_radii` gives the fraction $1/4$ and the bound $2/\sqrt L$. For another fixed fraction $\kappa<1/2$ the conclusion follows from that bound, but it is not stated as a separate declaration.
+- The propositions `Counterexample` and `LogLowerBound` use the fraction $1/(64\pi)$, which comes from the first version of the paper. The theorem `all_small_radii` gives the fraction $1/4$ and the bound $2/\sqrt L$. For another fixed fraction $\kappa<1/2$ the conclusion follows from that bound, but it is not stated as a separate declaration.
 - The paper's Corollary 2 holds for every sufficiently small $\varepsilon$. The formal version makes this explicit as $r<1/4$ and $\log(1/r)\geq4$. The formal Corollary 5 assumes $M\geq4$ in place of "$M$ sufficiently large", and does not assume $\varepsilon<1/4$.
 - The formal initial set is the open set $\{0<x_2<1/2\}$ modulo one, while the paper uses $\{0\leq x_2<1/2\}$. The two differ by a set of area zero, which an area-preserving map sends to a set of area zero.
 - The formal velocity and trajectories are smooth for every real $t$. The flow equation and the area conditions are imposed for $0\leq t\leq1$.
@@ -64,9 +64,9 @@ For $d=1/k$ with $k$ a positive integer, let $A_d$ be the set of points of the t
 
 ## Results that are not formalized
 
-- The two-page paper *Mixing at bounded speed and separating translates in the plane*. It bounds the maximum speed of the mixing flow and disproves Bressan's second conjecture by separating a planar set of area one from its translate by $\varepsilon$. [Paper](../proofs/separating-close-sets-in-the-plane.pdf) · [Review](../reviews/separating-close-sets-in-the-plane.md)
+- The companion paper *Mixing at bounded speed and separating nearby sets in the plane*. It bounds the maximum speed of the mixing flow and disproves Bressan's second conjecture by separating a planar set of area one from its translate by $\varepsilon$. [Paper](../proofs/separating-close-sets-in-the-plane.pdf) · [Review](../reviews/separating-close-sets-in-the-plane.md)
 - The extension to Orlicz norms of the gradient slightly stronger than $L^1$. [Note](../proofs/stronger-gradient-norms.md)
-- The earlier six-page proof. [Paper](../proofs/mixing-a-half-band-on-the-torus.pdf) The package still contains the files of an attempt to formalize it: those whose names begin with `Schedule`, `Pairs` or `Repair`, together with `Parameters.lean` and `Conclusion.lean`. The theorem `Bressan.Parameters.counterexample_of_finite_construction` derives `Counterexample` from the hypothesis `Bressan.Parameters.FiniteConstruction`, which asserts the finite-scale estimate of the six-page proof. No declaration in the package proves this hypothesis, so these files do not give a second proof. Some of them supply general lemmas that the four-page proof uses.
+- The first version of the paper. [PDF](../history/proofs/mixing-a-half-band-on-the-torus.pdf) The package still contains the files of an attempt to formalize it: those whose names begin with `Schedule`, `Pairs` or `Repair`, together with `Parameters.lean` and `Conclusion.lean`. The theorem `Bressan.Parameters.counterexample_of_finite_construction` derives `Counterexample` from the hypothesis `Bressan.Parameters.FiniteConstruction`, which asserts the finite-scale estimate of the six-page proof. No declaration in the package proves this hypothesis, so these files do not give a second proof. Some of them supply general lemmas that the four-page proof uses.
 
 ## Building and checking
 

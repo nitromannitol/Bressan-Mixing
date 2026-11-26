@@ -1,322 +1,231 @@
-\documentclass[10pt,reqno]{amsart}
+\documentclass[11pt]{amsart}
 \usepackage[letterpaper,margin=1in]{geometry}
 \usepackage[T1]{fontenc}
-\usepackage{lmodern,amsmath,amssymb,microtype}
-\usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={Mixing a half-band into parallel bands by a sweep of shears},
-            pdfauthor={Ahmed Bou-Rabee and William Cooperman}}
+\usepackage{lmodern,amsmath,amssymb,microtype,nicefrac}
+\usepackage[square]{natbib}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[citecolor=PineGreen,colorlinks=true,linkcolor=RoyalBlue,urlcolor=BrickRed]{hyperref}
+\hypersetup{pdftitle={A counterexample to Bressan's mixing conjecture},pdfauthor={Ahmed Bou-Rabee and William Cooperman}}
+\newcommand{\nf}{\nicefrac}
 \newcommand{\T}{\mathbb T}
 \newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
 \newcommand{\one}{\mathbf 1}
 \newcommand{\cost}{\mathcal A}
 \newtheorem{theorem}{Theorem}
 \newtheorem{corollary}[theorem]{Corollary}
 \newtheorem{lemma}[theorem]{Lemma}
-\title{Mixing a half-band into parallel bands by a sweep of shears}
+\newtheorem*{conjecture}{Conjecture}
+
+\title[Bressan's mixing conjecture]{A counterexample to Bressan's mixing conjecture}
 \author{Ahmed Bou-Rabee}
 \author{William Cooperman}
-\date{November 25, 2026}
+\date{November 26, 2026}
+
 \begin{document}
+
 \begin{abstract}
-A choice between clockwise and counterclockwise turns makes the strip
-exchanges of an earlier construction refine a prescribed horizontal band
-pattern exactly. At each scale only the last two columns need a separate
-shear. This gives smooth area-preserving flows that mix the lower half of
-the torus in every disk of radius $\varepsilon$ at cost
-$O(\log(1/\varepsilon)/\log\log(1/\varepsilon))$. The color fractions
-converge to one half uniformly over the disks.
+Bressan (2003) conjectured that mixing two fluids on the torus to scale $\varepsilon$ in unit time with a smooth, nearly incompressible flow costs at least a constant times $\log(1/\varepsilon)$, where the cost is the integral over space and time of the spatial gradient of the velocity. We show that this is false. For every small $\varepsilon$, a smooth area-preserving flow mixes the lower and upper halves of the torus at scale $\varepsilon$ at a cost of order $\log(1/\varepsilon)/\log\log(1/\varepsilon)$, and the fraction of each fluid in every disk of radius $\varepsilon$ tends to one half. The flow refines horizontal stripes through many scales by quarter turns of squares. A single family of shears, shared by all scales, supplies the vertical translations that every refinement requires.
 \end{abstract}
+
 \maketitle
 
-\section{The half-band and its refinements}
-On $\T^2=(\mathbb R/\Z)^2$ let
-\[
- A_d=\{(x,y): 0\le y\bmod d<d/2\},\qquad d^{-1}\in\mathbb N .
-\]
-Thus $A_1$ is the prescribed lower half of the torus. Use Lebesgue area
-$|\cdot|$ and set
-$\cost(b)=\int_0^1\int_{\T^2}|D_x b(t,z)|\,dz\,dt$, with the Frobenius
-matrix norm. Write $X_t$ for the flow of $b$ starting from the identity.
-Bressan~\cite{bressan} asked whether $\cost(b)\ge
-c(\kappa,\kappa')\log(1/\varepsilon)$ for a smooth field whenever
-$\kappa'|\Omega|\le |X_t(\Omega)|\le |\Omega|/\kappa'$ for every
-measurable $\Omega$ and every $0\le t\le1$, and each disk of radius
-$\varepsilon$ contains at least a fraction $\kappa$ of each color at
-time one. Here $0<\kappa<1/2$ and $0<\kappa'\le1$ are fixed, and the
-two initial colors occupy $A_1$ and its complement.
+\section{Introduction}
+
+How much stirring does it take to mix two fluids? On the torus $\T^2=(\R/\Z)^2$, color the lower half $A_1=\{(x,y):0\leq y<\nf12\}$ blue and its complement white. We write $|E|$ for the area of a set $E\subset\T^2$. A smooth velocity field $b$ on $[0,1]\times\T^2$ has a flow $X_t$, defined by $\partial_tX_t(z)=b(t,X_t(z))$ and $X_0(z)=z$. Following \citet{bressan}, we measure the cost of stirring by
+\begin{equation*}
+\cost(b)=\int_0^1\int_{\T^2}|D_xb(t,z)|\,dz\,dt\,,
+\end{equation*}
+where $|D_xb|$ is the Frobenius norm of the spatial derivative. For $0<\kappa<\nf12$, a set $E\subset\T^2$ is \textbf{$\kappa$-mixed at scale $\varepsilon$} if every disk $K$ of radius $\varepsilon$ satisfies $\kappa|K|\leq|K\cap E|\leq(1-\kappa)|K|$.
+
+\begin{conjecture}[{\citet[Conjecture~1]{bressan}}]
+Let $0<\kappa<\nf12$ and $0<\kappa'\leq1$. There is $c(\kappa,\kappa')>0$ with the following property. Let $b$ be a smooth velocity field on $[0,1]\times\T^2$ whose flow satisfies $\kappa'|\Omega|\leq|X_t(\Omega)|\leq|\Omega|/\kappa'$ for every measurable set $\Omega\subset\T^2$ and every $t\in[0,1]$. If $0<\varepsilon<\nf14$ and $X_1(A_1)$ is $\kappa$-mixed at scale $\varepsilon$, then $\cost(b)\geq c(\kappa,\kappa')\log(1/\varepsilon)$.
+\end{conjecture}
+
+\citet{bressan} also proved the analogous bound for sorting a row of black and white books that is mixed at scale $\varepsilon$, when a block of black books may be exchanged with an adjacent block of white books at a cost equal to their combined length. \citet*[Theorem~6.2]{cdl} proved the conjecture with the $L^1$ norm of $D_xb$ in space replaced by the $L^p$ norm, for every $p>1$ and with a constant that also depends on $p$. \citet[Theorem~1]{shears} proved a version of the conjecture for velocities that are a shear at each time. It was unclear whether the conjecture holds for general flows.
+
+We show that it fails, even for area-preserving flows. Roughly, a cost of order $L/\log L$, where $L=\log(1/\varepsilon)$, suffices to mix the two colors at scale $\varepsilon$. For $1/d$ a positive integer, let
+\begin{equation*}
+A_d=\{(x,y)\in\T^2:0\leq y\bmod d<\nf d2\}
+\end{equation*}
+be the horizontal stripes of period $d$. The main construction carries $A_1$ to very fine stripes.
 
 \begin{theorem}\label{thm:bands}
-Let $B\ge8$ be a multiple of four, $J\ge1$ an integer and $h=B^{-J}$.
-For every $\eta>0$ there is a smooth divergence-free field $b$ on
-$[0,1]\times\T^2$ with
-\[
-        |X_1(A_1)\mathbin{\triangle} A_h|<\eta,
-        \qquad \cost(b)\le C(B+J)
-\]
-for an absolute constant $C$.
+There is an absolute constant $C$ with the following property. Let $B\geq8$ be a multiple of four, let $J\geq1$ be an integer, and let $h=B^{-J}$. Then for every $\eta>0$ there is a smooth divergence-free velocity field $b$ on $[0,1]\times\T^2$ such that
+\begin{equation*}
+|X_1(A_1)\mathbin{\triangle}A_h|<\eta\quad\text{and}\quad\cost(b)\leq C(B+J)\,.
+\end{equation*}
 \end{theorem}
 
+The period $h$ decreases exponentially in $J$, while the cost grows only linearly in $B$ and $J$. With $B$ fixed the cost is at most a constant times $\log(1/h)$, the rate in the conjecture. With $B=J$ the cost is $O(J)$, while $\log(1/h)=J\log J$. Since the flow of a divergence-free field preserves area, the following consequence contradicts the conjecture with $\kappa'=1$ and every fixed $\kappa<\nf12$.
+
 \begin{corollary}\label{cor:mix}
-For every sufficiently small $\varepsilon>0$ there is such a field with
-$\cost(b)\le C L/\log L$, where $L=\log(1/\varepsilon)$, and
-\[
- \sup_{K\text{ disk of radius }\varepsilon}
- \left|\frac{|K\cap X_1(A_1)|}{|K|}-\frac12\right|
- \longrightarrow 0\qquad(\varepsilon\downarrow0).
-\]
-In particular these fields contradict Conjecture~1 of Bressan~\cite{bressan}.
+There are an absolute constant $C$ and, for every sufficiently small $\varepsilon>0$, a smooth divergence-free velocity field $b_\varepsilon$ on $[0,1]\times\T^2$ with flow $X^\varepsilon_t$, such that $\cost(b_\varepsilon)\leq CL/\log L$, where $L=\log(1/\varepsilon)$, and
+\begin{equation*}
+\lim_{\varepsilon\to0}\,\sup_K\left|\frac{|K\cap X^\varepsilon_1(A_1)|}{|K|}-\frac12\right|=0\,,
+\end{equation*}
+where the supremum is over all disks $K$ of radius $\varepsilon$.
 \end{corollary}
 
-The starting point is the sweep in our earlier construction~\cite{bc}.
-While two strips are exchanged, successive shears translate particles
-from the same half-column. Here the incoming color determines the
-direction of each square turn. The resulting refinement is the same in
-every row. The last two columns at each width receive their vertical
-translations directly, so the sweep covers the torus.
-These changes remove the pair estimate and the subsequent redistribution
-of colors in exceptional squares.
-
-\subsection{Related work}
-Crippa and De Lellis~\cite[Conjecture~6.1 and Theorem~6.2]{cdl} restate Bressan's conjecture and prove the logarithmic lower bound for the spatial $L^p$ norm of the velocity gradient when $p>1$. Cooperman~\cite[Theorem~1]{shears} proves an $L^1$ bound when the velocity is a shear at every time. The flows constructed here use square rotations as well as shears. Bru\'e, Colombo and Johansson~\cite[Theorem~1.5 and Remark~1.6]{bcj} obtain a large-time bound for a fixed time-periodic field. Here the field depends on the prescribed radius and acts for one unit of time.
-
-\subsection*{Use of artificial intelligence}
-AI agents carried out the mathematical work and drafted this paper without human involvement. The earlier construction arose from independent Gemini Neon and Carbon sessions coordinated by Codex. A GPT-6.2 Astra agent at maximum reasoning effort developed the parallel-band construction, wrote the draft and tested the finite maps. Codex coordinated the checks and edited the text. A separate GPT-6.2 Sol agent reviewed the proof. Codex agents and an Opus agent produced the accompanying \href{https://github.com/nitromannitol/Bressan-Mixing/blob/main/lean/Bressan/Counterexample.lean}{Lean~4 formalization}.
-
-\section{One exact color refinement}
-Work first with piecewise isometries. All identities between sets or maps
-in this construction are up to boundaries of measure zero.
-The column widths in increasing order are
-\[
- \ell_1=h,\ \ell_2=Bh,\ \ldots,\ \ell_J=1/B .
-\]
-At width $\ell$ partition $[0,1)$ into intervals $I=[e-\ell,e)$.
-We also write $I$ for the full vertical column above it. Write $C_U(s)$
-for vertical translation by $s$ on a strip $U$, extended by the identity.
-Let $L_I=[e-\ell/2,e)$ be the right half of $I$ and set $d=B\ell/2$.
-Tile $I$ by squares of side $\ell$. There is a map $Q_I$ rotating each
-square by $\pi/2$ or $-\pi/2$ about its center such that
-\begin{equation}\label{eq:refine}
- F_I=C_{L_I}(d)\circ Q_I,\qquad
- \one_{A_{B\ell}}(F_I(x,y))=\one_{A_\ell}(x,y)\quad (x\in I).
-\end{equation}
-Indeed $B\ell/2$ is a multiple of $\ell$, so each square has one color
-when $A_{B\ell}$ is blue. Pulling back by $C_{L_I}(d)$ flips its right half.
-If the square was blue, turn clockwise, which sends its lower half
-to its left half. If it was white, turn counterclockwise, which sends
-its lower half to its right half. In both cases the pullback is blue
-precisely on the lower half of the square.
-
-Write $F_\ell$ for the product of these maps in the disjoint columns of
-width $\ell$. By~\eqref{eq:refine}, the product
-$F_{\ell_J}\circ\cdots\circ F_{\ell_1}$ pulls $A_1$ back to $A_h$.
-Using a separate step shear of action $2d$ in every column would spend
-$2d/\ell=B$ per width. A single sequence of shears serves all the widths
-in the following construction.
-
-\section{The sweep}
-Use a clock to order a finite list of maps. Put $\tau=h/4$. At each
-midpoint $t=(k+1/2)\tau$ of the mesh intervals in $[0,1]$, apply
-\[
-                   S_t=C_{(t,1)}(B\tau).
-\]
-For each column $I=[e-\ell,e)$ use the two dates
-\[
-             u=e+\ell/4,\qquad v=e+3\ell/4.
-\]
-At $u$ apply its square turns $Q_I$. When $e\le 1-2\ell$, let $D_I$
-exchange $L_I$ with $H_I=[e+\ell,e+3\ell/2)$ by horizontal translation,
-fixing every other point. Apply $D_I$ immediately after $Q_I$ at $u$,
-and apply $D_I$ again at $v$. In each of the last two columns apply
-$C_{L_I}(d)$ immediately after $Q_I$ instead. Those columns have
-no return event. The clock dates, including those greater than one,
-specify only the order of composition. Denote the complete map by $W$.
-
-\begin{lemma}\label{lem:sweep}
-There is a map $V$ of the form $(x,y)\mapsto(x,y+m(x)h)$ with $m$
-integer-valued such that
-\[
-               W=F_{\ell_J}\circ\cdots\circ F_{\ell_1}\circ V .
-\]
-\end{lemma}
-\begin{proof}
-Fix an exchange of width $\ell$. Its dates lie strictly between $e$ and
-$e+\ell$. Every event date of a coarser width is a multiple of $\ell$,
-since $4$ divides $B$. Events in other columns of the same width occupy
-different such intervals. In particular all column dates are distinct,
-and all are on the $\tau$-mesh, away from the shear midpoints.
-
-An intervening column event thus has width $r\le\ell/B$. At its date $s$
-its turns, strips and translations have horizontal support contained in
-$[s-2r,s+2r]$, by their definitions. Since $u<s<v$ and $2r\le\ell/4$,
-this support is in $[e,e+\ell]$, the gap between $L_I$ and $H_I$.
-It commutes with $D_I$ and with vertical translations on either strip.
-Each intervening $S_t$ fixes $L_I$ and translates $H_I$ by $B\tau$.
-Consequently
-\[
-       D_I S_t D_I=S_t\, C_{L_I}(B\tau)\, C_{H_I}(-B\tau).
-\]
-Conjugate the intervening word by $D_I$. The extra translations commute
-with every intervening factor and can be placed just after $Q_I$.
-There are $(v-u)/\tau$ shear midpoints in the interval, since both dates
-are mesh points and $v<1$ for an exchange. This replaces the two
-exchanges by $C_{L_I}(d) C_{H_I}(-d)$ at $u$. Remove the exchange pairs
-in decreasing order of width. A coarser replacement has its original
-start date, so it never enters a finer exchange interval.
-
-Every remaining $S_t$ acts to the right of $t$. Each $C_{H_I}(-d)$
-also acts to the right of its date $u$. All earlier turns are in columns
-whose right edges precede those dates. Hence these shears commute past
-all preceding turns and vertical translations into the beginning of the
-composition. Their product is $V$, since $B\tau=(B/4)h$ and every
-$d=B\ell/2$ is a multiple of $h$.
-
-What remains is one $F_I$ per column. Columns of different widths are
-disjoint or nested. For a contained finer column ending at $e'\le e$,
-the turn date $e'+r/4$ precedes $e+\ell/4$. Disjoint columns commute,
-so the remaining factors can be grouped in increasing order of width.
+\begin{proof}[Proof of Corollary~\ref{cor:mix}, assuming Theorem~\ref{thm:bands}]
+On every vertical segment the integral of $\one_{A_h}-\nf12$ is at most $\nf h4$ in absolute value, the oscillation of its periodic primitive. Integrating along the vertical chords of a disk $K$ of radius $\varepsilon<\nf14$, lifted to the plane, gives $\bigl||K\cap A_h|-\nf{|K|}2\bigr|\leq\nf{\varepsilon h}2$. Applying Theorem~\ref{thm:bands} with $\eta=h^2$ therefore gives, uniformly over the centers of the disks,
+\begin{equation*}
+\left|\frac{|K\cap X_1(A_1)|}{\pi\varepsilon^2}-\frac12\right|\leq\frac{h}{2\pi\varepsilon}+\frac{h^2}{\pi\varepsilon^2}\,.
+\end{equation*}
+Take $B=J=n$, where $n$ is the least multiple of four with $n\geq8$ and $n^{1-n}\leq\varepsilon$. Then $h/\varepsilon\leq1/n$, so the right side is at most $1/n$, and $n\to\infty$ as $\varepsilon\to0$. By the minimality of $n$, for $n>8$ we have $(n-5)\log(n-4)<L\leq(n-1)\log n$. Hence $n=O(L/\log L)$, and $\cost(b)\leq C(B+J)=O(L/\log L)$.
 \end{proof}
 
-As $V$ preserves $A_h$, the lemma and~\eqref{eq:refine} give
+In Section~\ref{sec:accuracy} we show that a single flow can be accurate at all radii at once: for $0<\delta\leq1$ and $M=\log(1/(\varepsilon\delta))$, one field of cost $O(M/\log M)$ gives blue fraction within $\delta$ of one half in every disk of every radius between $\varepsilon$ and $\nf12$.
+
+\subsection{Idea of the proof}
+The construction rests on an exact identity at a single width $\ell$, with $1/(B\ell)$ an integer. Cut the torus into vertical columns of width $\ell$ and each column into squares of side $\ell$. If the blue set is $A_{B\ell}$, then each square has one color. Translating the right half of every column vertically by $\nf{B\ell}2$, half a period, makes exactly one vertical half of each square blue. A quarter turn of each square, in the direction that moves its blue half to the bottom, then gives $A_\ell$. Doing this at the widths $\ell=1/B,1/B^2,\dots,h$ in turn carries $A_1$ to $A_h$. The quarter turns cost $O(\ell^2)$ each and $O(1)$ in total at each width. The vertical translations, however, form a shear with jumps of size $\nf{B\ell}2$ at $\nf2\ell$ places, which costs $B$ at each width. In Section~\ref{sec:refine} we write the identity down.
+
+The main step, in Section~\ref{sec:shears}, obtains the translations at all widths from one family of vertical shears. In Section~\ref{sec:shears} we compose maps in increasing order of real labels. The shear with label $t$ translates the points to the right of the vertical line through $t$ upward by $B\tau$, where $\tau=\nf h4$ and $t$ runs over the midpoints of a mesh of $[0,1]$ of size $\tau$, so these shears cost $O(B)$ in total. To translate the right half of a column, the composition exchanges it with a strip of the same width, at distance $\ell$ to the right of the column, just after the label passes the column. It exchanges the two strips back after the label has increased by $\nf\ell2$, when the half-column has been translated by $\nf{B\ell}2$. The strip that spent this time in the column misses the same translation, which changes the result only by vertical translations through multiples of $h$, and these leave $A_h$ unchanged. The maps at finer widths that come between an exchange and its reverse act between the two strips, so they commute with the exchange. An exchange is a composition of half-turns of rectangles, and the exchanges cost $O(1)$ at each width. The flow of Theorem~\ref{thm:bands} performs this composition backward.
+
+In Section~\ref{sec:smooth} we replace each rotation by a smooth flow. The level curves of $\nf12\,\|z\|_{2p}^2$ below the level $\nf12$ all have the same period under its Hamiltonian flow, so after a cutoff the flow at a fixed time is a quarter turn of the square, outside a set of small area, at a cost bounded independently of $p$. Composing these flows proves Theorem~\ref{thm:bands}.
+
+The exchange of two strips while shears act between them, and the smooth rotations of Section~\ref{sec:smooth}, appeared in an earlier version of this paper~\citep{bc}, which gave a counterexample for a sequence of radii. That construction followed pairs of particles through all widths and then corrected the colors in a small set of squares. The new step is the choice of the direction of each quarter turn, which makes the refinement exact and removes both the estimate for pairs and the correction.
+
+\subsection{Related work}
+\citet*{bcj} proved, for a fixed divergence-free velocity field that is periodic in time, a lower bound on the mixing scale at large times. The flows constructed here depend on $\varepsilon$ and act for unit time. In a companion paper~\citep{planar} we use the construction of Theorem~\ref{thm:bands} to disprove a second conjecture of \citet{bressan}, on separating two nearby sets in the plane.
+
+\subsection{Formalization}
+A Lean~4 proof of Theorem~\ref{thm:bands} and of Corollaries~\ref{cor:mix} and~\ref{cor:accuracy}, for flows with Jacobian one at every time, is in the folder \texttt{lean} of the repository \url{https://github.com/nitromannitol/Bressan-Mixing}. Codex agents and an Opus agent wrote it. Its README lists every difference between the formal statements and this paper, and the further consequences proved only in Lean.
+
+\subsection*{Use of artificial intelligence}
+AI agents developed the construction, carried out the mathematical work and drafted this paper without human involvement. Independent Gemini Neon and Gemini Carbon sessions, coordinated by Codex, found the construction of the earlier version. A GPT-6.2 Astra agent at maximum reasoning effort found the present construction, wrote the first draft and tested the finite maps. Codex coordinated the checks and edited the text, and a separate GPT-6.2 Sol session refereed the proof. A Claude Opus agent rewrote the exposition of this version. The authors take responsibility for the mathematical content and presentation of the paper.
+
+\section{Refining stripes by quarter turns}\label{sec:refine}
+
+In this section we prove the identity~\eqref{eq:refine}, which expresses the stripes $A_\ell$ in one column as the preimage of $A_{B\ell}$ under a vertical translation composed with quarter turns. Throughout the construction we work with piecewise isometries of the torus, and all identities between sets or maps hold up to sets of measure zero. The widths, in increasing order, are
+\begin{equation*}
+\ell_1=h,\quad\ell_2=Bh,\quad\dots,\quad\ell_J=1/B\,.
+\end{equation*}
+At the width $\ell$, the \textbf{columns} are the sets $I=[e-\ell,e)\times(\R/\Z)$ with $e$ a positive integer multiple of $\ell$ and $e\leq1$. For a vertical strip $U$ and a real number $s$, let $T_U(s)$ translate $U$ vertically by $s$ and fix every other point. Let $R_I=[e-\nf\ell2,e)\times(\R/\Z)$ be the right half of $I$, and put $\Delta=\nf{B\ell}2$. Tile $I$ by squares of side $\ell$. Then there is a map $Q_I$, rotating each of these squares about its center by $\nf\pi2$ or $-\nf\pi2$, such that the map $F_I=T_{R_I}(\Delta)\circ Q_I$ satisfies
+\begin{equation}\label{eq:refine}
+\one_{A_{B\ell}}\bigl(F_I(z)\bigr)=\one_{A_\ell}(z)
+\end{equation}
+for every point $z$ of $I$. Indeed, $\Delta$ is a multiple of $\ell$, so each square lies in $A_{B\ell}$ or in its complement, and pulling $A_{B\ell}$ back by $T_{R_I}(\Delta)$ exchanges the colors on the right half of each square. If the square lies in $A_{B\ell}$, we turn it clockwise, which sends its lower half to its left half. Otherwise we turn it counterclockwise, which sends its lower half to its right half. In both cases the preimage of $A_{B\ell}$ under $F_I$, within the square, is the lower half of the square.
+
+Let $F_\ell$ be the composition of the maps $F_I$ over the disjoint columns $I$ of width $\ell$. By~\eqref{eq:refine}, the composition $F_{\ell_J}\circ\dots\circ F_{\ell_1}$ pulls $A_1$ back to $A_h$. The translation $T_{R_I}(\Delta)$ of one column costs $2\Delta$ when it is realized by a shear, so a separate shear for each column would cost $\nf{2\Delta}\ell=B$ at each width. In the next section a single family of shears serves all the widths.
+
+\section{One family of shears for all widths}\label{sec:shears}
+
+In this section we define a composition $W$ of finitely many piecewise isometries, and we prove that it agrees with $F_{\ell_J}\circ\dots\circ F_{\ell_1}$ up to vertical translations through multiples of $h$ (Lemma~\ref{lem:sweep}). Each map below is assigned a real label. List the maps as $f_1,\dots,f_N$ in increasing order of their labels, with maps of equal label in the order stated, and let $W=f_N\circ\dots\circ f_1$, so that $f_1$ is applied first. A map comes \textbf{before} another if it comes earlier in this list. Labels larger than one are allowed.
+
+Put $\tau=\nf h4$. For each integer $k$ with $0\leq k<1/\tau$, the shear $S_t=T_{(t,1)\times(\R/\Z)}(B\tau)$ has the label $t=(k+\nf12)\tau$. A column $I=[e-\ell,e)\times(\R/\Z)$ has the two labels
+\begin{equation*}
+t_1=e+\nf\ell4\quad\text{and}\quad t_2=e+\nf{3\ell}4\,.
+\end{equation*}
+The quarter turns $Q_I$ have the label $t_1$. If $e\leq1-2\ell$, let $E_I$ exchange $R_I$ with the strip $P_I=[e+\ell,e+\nf{3\ell}2)\times(\R/\Z)$ by horizontal translation, fixing every other point. The exchange $E_I$ comes immediately after $Q_I$ at the label $t_1$, and again at the label $t_2$. In each of the last two columns of each width, those with $e>1-2\ell$, the translation $T_{R_I}(\Delta)$ comes immediately after $Q_I$ instead, and there is no map with the label $t_2$.
+
+\begin{lemma}\label{lem:sweep}
+There is a function $m:[0,1)\to\Z$ such that the map $V(x,y)=(x,y+m(x)h)$ satisfies
+\begin{equation*}
+W=F_{\ell_J}\circ\dots\circ F_{\ell_1}\circ V\,.
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1.} We show that every map between the two exchanges of a column commutes with the exchange, except for the shears. Fix a column $I=[e-\ell,e)\times(\R/\Z)$ with an exchange. Its labels $t_1$ and $t_2$ lie strictly between $e$ and $e+\ell$. Every label of a column of a coarser width is a multiple of $\ell$, since four divides $B$, and the labels of the other columns of width $\ell$ lie in other intervals between consecutive multiples of $\ell$. All labels of columns are therefore distinct and are multiples of $\tau$, so they differ from the labels of the shears. A map that is not a shear and whose label $s$ lies between $t_1$ and $t_2$ therefore belongs to a column of some width $r\leq\ell/B$, and by the definitions above it is supported in $[s-2r,s+2r]\times(\R/\Z)$. Since $2r\leq\nf\ell4$, this set lies in $[e,e+\ell]\times(\R/\Z)$, the gap between $R_I$ and $P_I$. The map therefore commutes with $E_I$ and with every vertical translation of $R_I$ or of $P_I$.
+
+\emph{Step 2.} We remove the exchanges. Every shear $S_t$ with $t_1<t<t_2$ fixes $R_I$ and translates $P_I$ by $B\tau$, so
+\begin{equation*}
+E_IS_tE_I=S_tT_{R_I}(B\tau)T_{P_I}(-B\tau)\,.
+\end{equation*}
+Since $t_1$ and $t_2$ are multiples of $\tau$ and $t_2<1$, exactly $(t_2-t_1)/\tau$ shears have labels between $t_1$ and $t_2$, and $(t_2-t_1)B=\Delta$. We conjugate the maps between the two exchanges by $E_I$. The extra translations commute with these maps, by Step~1 and because the shears are also vertical translations, so we may move them to the label $t_1$, immediately after $Q_I$. The two exchanges are thereby replaced by $T_{R_I}(\Delta)\,T_{P_I}(-\Delta)$ at the label $t_1$. We remove the exchanges in decreasing order of width. A replacement keeps the label $t_1$ of its column, which is a multiple of every finer width, so it never lies between the two labels of a finer exchange.
+
+\emph{Step 3.} We move the remaining shears to the start. Every remaining $S_t$ acts to the right of $t$, and every $T_{P_I}(-\Delta)$ acts to the right of its label $t_1$. Every quarter turn that comes before one of these translations lies in a column whose right edge is smaller than the label of the translation. The translations therefore commute with all quarter turns and vertical translations that come before them, and they move to the beginning of the composition. Their composition is a map $V$ of the stated form, since $B\tau=\nf{Bh}4$ and every $\Delta=\nf{B\ell}2$ is a multiple of $h$.
+
+\emph{Step 4.} What remains is one map $F_I$ for each column. Columns of different widths are disjoint or nested. A finer column contained in $I$ ends at some $e_1\leq e$, and its label $e_1+\nf r4$ is smaller than $e+\nf\ell4$. Maps in disjoint columns commute, so the remaining maps can be grouped in increasing order of width.
+\end{proof}
+
+Since $V$ preserves $A_h$, Lemma~\ref{lem:sweep} and~\eqref{eq:refine} give
 \begin{equation}\label{eq:exact}
-                            W^{-1}(A_1)=A_h .
+W^{-1}(A_1)=A_h\,.
 \end{equation}
 
-\section{Smooth flows and the cost}
-We include the rounded-square realization of~\cite{bc}. Its cost bound
-is uniform in the exceptional area.
+\section{Smooth flows and the cost}\label{sec:smooth}
+
+In this section we realize each map in the definition of $W$ by a smooth flow and prove Theorem~\ref{thm:bands}. The smooth rotations are those of the earlier version~\citep{bc}. The bound on their cost is uniform in the exceptional area.
 
 \begin{lemma}\label{lem:turn}
-In a rectangle of sides $a,b$, a smooth divergence-free field compactly
-supported in the rectangle realizes its central half-turn at time one
-outside a set of arbitrarily small area, at action at most $C\max(a,b)^2$.
-In a square the same bound holds for either quarter-turn.
+There is an absolute constant $C$ with the following property. Let $Z$ be a rectangle with sides $s_1$ and $s_2$, and let $\gamma>0$. Then there is a smooth divergence-free velocity field, compactly supported in $Z$, whose time-one map agrees with the half-turn of $Z$ about its center outside a set of area at most $\gamma$, and whose cost is at most $C\max(s_1,s_2)^2$. If $Z$ is a square, the same holds for both quarter turns.
 \end{lemma}
+
 \begin{proof}
-On $(-1,1)^2$ take $H(z)=\tfrac12(x^{2p}+y^{2p})^{1/p}$ for an
-integer $p\ge1$ and $D=\{H<1/2\}$. The $\ell^{2p}$ unit balls $D$
-fill the square as $p\to\infty$. The function $H$ is convex and smooth
-away from zero, and $|\nabla H|\le1$ in $D$ since the $\ell^{2p}$ norm
-is $1$-Lipschitz in Euclidean distance. For $0<s<1/2$ the sublevel has
-area $2s|D|$ by homogeneity. The field $\nabla^\perp H=(-H_y,H_x)$
-runs counterclockwise once around each positive level in time
-\[
-    \int_{H=s}\frac{d\mathcal H^1}{|\nabla H|}
-        =\frac{d}{ds}|\{H<s\}|=2|D|
-\]
-by coarea. Quarter-turn symmetry gives equal travel times on the four
-successive arcs from a point to its quarter-rotated copies.
+On $(-1,1)^2$ let $H(z)=\nf12\,(z_1^{2p}+z_2^{2p})^{\nf1p}$ for an integer $p\geq1$, and let $G=\{H<\nf12\}$, the unit ball of the $\ell^{2p}$ norm. These balls fill the square as $p\to\infty$. The function $H$ is convex and smooth away from the origin, and $|\nabla H|\leq1$ in $G$, since the $\ell^{2p}$ norm is $1$-Lipschitz for the Euclidean distance. By homogeneity $|\{H<s\}|=2s|G|$ for $0<s<\nf12$. The field $\nabla^\perp H=(-\partial_2H,\partial_1H)$ moves counterclockwise around each level set $\{H=s\}$ with $0<s<\nf12$, and by the coarea formula its period is
+\begin{equation*}
+\int_{\{H=s\}}\frac{d\mathcal H^1}{|\nabla H|}=\frac{d}{ds}|\{H<s\}|=2|G|\,.
+\end{equation*}
+By the symmetry of $H$ under quarter turns, a quarter of this period carries each point to its rotation by $\nf\pi2$.
 
-Choose a smooth cutoff $0\le\chi\le1$ supported in $(0,1/2)$, equal
-to one on $[\alpha,\beta]\subset(0,1/2)$, with $\int|\chi'|=2$.
-The smooth field $w=\chi(H)\nabla^\perp H$ has zero divergence and
-agrees with the level motion on this annulus. Its quarter-period or
-half-period map gives the indicated turn there, with the opposite
-direction obtained from $-w$. Taking $p$ large, then $\alpha$ close to
-zero and $\beta$ close to $1/2$, makes the exceptional area arbitrarily
-small.
+Choose a smooth function $0\leq\chi\leq1$ supported in $(0,\nf12)$, equal to one on an interval $[\alpha,\beta]\subset(0,\nf12)$, with $\int|\chi'|=2$. The field $w=\chi(H)\nabla^\perp H$ is smooth and divergence-free, and on $\{\alpha\leq H\leq\beta\}$ its flow moves along the level sets of $H$ as above. Its flow at one quarter or one half of the period is therefore the quarter turn or the half-turn on this set, and $-w$ gives the opposite direction. Taking $p$ large, then $\alpha$ close to zero and $\beta$ close to $\nf12$, makes the area of the remaining set at most $\gamma$.
 
-Every level in $D$ has length at most $8$ by convexity in $[-1,1]^2$.
-The Hessian is positive semidefinite off zero. Integrating its trace
-over $D$ with a small sublevel removed, the inner boundary contributes
-a nonpositive flux. Thus $\int_D|D^2H|\le\int_{\partial D}|\nabla H|
-\,d\mathcal H^1\le8$. Also
-\[
- \int_D |\chi'(H)|\,|\nabla H|^2
- =\int_0^{1/2}|\chi'(s)|\int_{H=s}|\nabla H|\,d\mathcal H^1\,ds
- \le16 .
-\]
-The product rule now bounds $\int|Dw|$ uniformly. The required running
-time is at most $2|D|\le8$, and multiplying $w$ by that time gives the
-turn at time one. Under the affine change with linear
-part $M=\operatorname{diag}(a/2,b/2)$ the velocity becomes $Mw$ in
-the new coordinates. Divergence is preserved and the action is
-multiplied by at most $|\det M|\|M\|\|M^{-1}\|=\max(a,b)^2/4$.
-The conjugated half-turn is the central half-turn of the rectangle.
+It remains to bound the cost. Every level set of $H$ in $G$ is a convex curve in $[-1,1]^2$, so its length is at most $8$. The Hessian of $H$ is positive semidefinite away from the origin, so $|D^2H|$ is at most its trace. Integrating the trace over $G$ minus a small sublevel set, on whose boundary the flux is nonpositive, gives $\int_G|D^2H|\leq\int_{\partial G}|\nabla H|\,d\mathcal H^1\leq8$. By the coarea formula,
+\begin{equation*}
+\int_G|\chi'(H)|\,|\nabla H|^2=\int_0^{\nf12}|\chi'(s)|\int_{\{H=s\}}|\nabla H|\,d\mathcal H^1\,ds\leq16\,.
+\end{equation*}
+The product rule now bounds $\int|Dw|$ by an absolute constant. The running time is at most $2|G|\leq8$, and multiplying $w$ by the running time gives the rotation at time one. The linear map $z\mapsto(\nf{s_1}2\,z_1,\nf{s_2}2\,z_2)$, followed by a translation, carries the square onto $Z$, and the velocity transforms by the same linear map. Divergence is preserved, and the cost is multiplied by at most $\nf{s_1s_2}4\cdot\nf{\max(s_1,s_2)}{\min(s_1,s_2)}=\nf{\max(s_1,s_2)^2}4$. The half-turn of the square becomes the half-turn of $Z$.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:bands}]
-Realize $C_U(s)$ by smoothing the interval indicator of $U$ in the
-vertical velocity $(0,s\one_U(x))$. Periodic convolution gives agreement
-away from arbitrarily thin edge strips and costs at most $2|s|$.
-The $1/\tau$ shears $S_t$ therefore cost at most $2B$ altogether.
+We first bound the cost of each kind of map in the definition of $W$. A vertical translation $T_U(s)$ of a strip is realized by a smoothing, by periodic convolution in $x$, of the velocity $(0,s\one_U(x))$. This flow agrees with $T_U(s)$ outside arbitrarily thin strips along the edges of $U$, and it costs at most $2|s|$. The $1/\tau$ shears $S_t$ therefore cost at most $2B$ in total. To realize an exchange $E_I$, cut the region from the left edge of $R_I$ to the right edge of $P_I$ into rows of height $\ell$. In each row, a half-turn of the whole $2\ell\times\ell$ rectangle, followed by half-turns of its two end pieces and of the gap between them, exchanges the two end pieces by translation and restores the gap pointwise. By Lemma~\ref{lem:turn}, the half-turns for one row cost at most $C\ell^2$, as does the quarter turn of one square of $I$. There are $1/\ell$ rows in a column and $1/\ell$ columns of each width, so the quarter turns and exchanges cost at most $CJ$ in total. The direct translations in the last two columns of each width cost at most
+\begin{equation*}
+2B\sum_{j=1}^J\ell_j\leq\frac2{1-1/B}\,.
+\end{equation*}
+The total cost is therefore at most $2B+CJ+\nf2{(1-1/B)}\leq C(B+J)$.
 
-For $D_I$, cut the region from $L_I$ to the far edge of $H_I$ into
-rows of height $\ell$. In each row make a half-turn of the entire
-$2\ell$ by $\ell$ rectangle, followed by half-turns of its two end
-pieces and the gap between them. This exchanges the end pieces by
-translation and restores the gap pointwise. By Lemma~\ref{lem:turn} the
-turns for a row exchange cost at most $C\ell^2$, as does a square turn in $I$.
-There are $1/\ell$ rows per column and $1/\ell$ columns per width.
-All turns and exchanges cost at most $CJ$. The two directly translated
-strips per width cost in total at most
-\[
-                    2B\sum_{j=1}^J\ell_j
-                    \le \frac{2}{1-1/B}.
-\]
-
-For the finite list of elementary maps choose the exceptional areas
-with sum less than $\eta$. Their preimages under the preceding ideal
-maps have the same areas. Off their union the smooth composition $Y$
-agrees with $W$. Place the smooth velocities on consecutive subintervals
-of $[0,1]$, using a smooth time change flat at the endpoints on each
-subinterval. This preserves integrated action and gives a smooth
-divergence-free field $c$ with time-one map $Y$. The field
-$b(t,z)=-c(1-t,z)$ retraces these trajectories, giving $X_1=Y^{-1}$
-at the same cost. By~\eqref{eq:exact}, $X_1(A_1)$ differs from $A_h$
-only in the exceptional union. At every time the smooth flow has
-Jacobian one since $\partial_t\det DX_t=(\operatorname{div}b)\circ
-X_t\,\det DX_t=0$ and $\det DX_0=1$.
+We now compose. Choose the exceptional areas of the finitely many smooth flows with sum less than $\eta$. Every map in the list preserves area, so the preimages of these sets under the preceding maps have the same areas, and outside their union the composition $Y$ of the time-one maps of the smooth flows agrees with $W$. Run the smooth velocities on consecutive subintervals of $[0,1]$, each after a smooth change of time that is flat at the ends of its subinterval. This preserves the cost and gives a smooth divergence-free field $g$ with time-one map $Y$. The field $b(t,z)=-g(1-t,z)$ follows the same trajectories backward, so its time-one map is $X_1=Y^{-1}$, at the same cost. By~\eqref{eq:exact}, $X_1(A_1)$ differs from $A_h$ only on the union above. Finally, $\partial_t\det DX_t=(\operatorname{div}b)\circ X_t\,\det DX_t=0$ and $\det DX_0=1$, so the flow has Jacobian one at every time.
 \end{proof}
 
-\begin{proof}[Proof of Corollary~\ref{cor:mix}]
-On any vertical interval the integral of $\one_{A_h}-1/2$ has absolute
-value at most $h/4$, the oscillation of its periodic primitive.
-Integrate this bound along the vertical chords of a disk of radius
-$\varepsilon<1/4$ in a lift of the torus. With $\eta=h^2$ the theorem
-therefore gives, uniformly in the center,
-\[
- \left|\frac{|K\cap X_1(A_1)|}{\pi\varepsilon^2}-\frac12\right|
-       \le \frac{h}{2\pi\varepsilon}
-                 +\frac{h^2}{\pi\varepsilon^2}.
-\]
-Take $B=J=n$, the least multiple of four at least eight with
-$n^{1-n}\le\varepsilon$. Then $h/\varepsilon\le1/n$. As
-$\varepsilon\downarrow0$, minimality gives
-$(n-5)\log(n-4)< L\le(n-1)\log n$ for $n>8$, so
-$n=O(L/\log L)$. This proves the claims. For instance the fixed mixing
-fraction $\kappa=1/4$ works for all sufficiently small radii. The
-all-time area bound holds with $\kappa'=1$ for every measurable set,
-and $\cost(b)/L\to0$.
-\end{proof}
+\section{Accuracy at all radii}\label{sec:accuracy}
 
-\begin{corollary}[Prescribed accuracy]\label{cor:accuracy}
-Let $0<\varepsilon<1/4$ and $0<\delta\le1$. For $M=\log(1/(\varepsilon\delta))$
-sufficiently large there is a single smooth area-preserving flow of action
-at most $CM/\log M$ such that
-\[
- \left|\frac{|K\cap X_1(A_1)|}{|K|}-\frac12\right|\le\delta
- \qquad\text{for every disk $K$ of radius $r\in[\varepsilon,1/2]$.}
-\]
-The constant $C$ is independent of both parameters.
+The fields of Corollary~\ref{cor:mix} are designed for disks of radius $\varepsilon$. Choosing the parameters at a smaller scale gives one field that is accurate at all larger radii.
+
+\begin{corollary}\label{cor:accuracy}
+There is an absolute constant $C$ with the following property. Let $0<\varepsilon<\nf14$ and $0<\delta\leq1$, and assume that $M=\log(1/(\varepsilon\delta))$ is sufficiently large. Then there is a smooth divergence-free velocity field of cost at most $CM/\log M$ whose flow $X_t$ satisfies, for every disk $K$ of radius $r\in[\varepsilon,\nf12]$,
+\begin{equation*}
+\left|\frac{|K\cap X_1(A_1)|}{|K|}-\frac12\right|\leq\delta\,.
+\end{equation*}
 \end{corollary}
-\begin{proof}
-Choose the parameters from Corollary~\ref{cor:mix} at scale
-$\varepsilon\delta$. Thus $h\le\varepsilon\delta/n$, $n\ge8$, and
-the area error is at most $h^2$. A Euclidean disk of radius at most $1/2$ projects onto the torus disk
-of that radius with the same area. The vertical chord estimate
-therefore bounds the displayed error by
-$h/(2\pi r)+h^2/(\pi r^2)\le\delta/(16\pi)+\delta^2/(64\pi)<\delta$.
-\end{proof}
-In particular, taking $\delta=\varepsilon^q$ for any fixed $q>0$ gives
-this accuracy at action $O_q(L/\log L)$ simultaneously at all the stated radii.
 
-\begin{thebibliography}{5}
-\bibitem{bc} A. Bou-Rabee and W. Cooperman,
-\emph{A counterexample to Bressan's mixing conjecture}, project manuscript.
-\bibitem{bressan} A. Bressan, \emph{A lemma and a conjecture on the cost of
-rearrangements}, Rend. Sem. Mat. Univ. Padova \textbf{110} (2003), 97--102.
-\bibitem{cdl} G. Crippa and C. De Lellis, \emph{Estimates and regularity results for the DiPerna--Lions flow}, J. Reine Angew. Math. \textbf{616} (2008), 15--46.
-\bibitem{shears} W. Cooperman, \emph{Exponential mixing by shear flows}, SIAM J. Math. Anal. \textbf{55} (2023), 7513--7528.
-\bibitem{bcj} E. Bru\'e, M. Colombo and C. J. P. Johansson, \emph{Lyapunov exponents, entropy and mixing for DiPerna--Lions flows}, arXiv:2510.02921 (2025).
+\begin{proof}
+Choose $B=J=n$ as in the proof of Corollary~\ref{cor:mix} at the scale $\varepsilon\delta$ in place of $\varepsilon$, so that $h\leq\nf{\varepsilon\delta}n$ with $n\geq8$ and the cost is $O(M/\log M)$, and take the area error $\eta=h^2$. A Euclidean disk of radius at most $\nf12$ projects one-to-one onto the disk of the same radius on the torus. The estimate along vertical chords therefore bounds the left side by $\nf h{(2\pi r)}+\nf{h^2}{(\pi r^2)}\leq\nf\delta{(16\pi)}+\nf{\delta^2}{(64\pi)}<\delta$.
+\end{proof}
+
+Taking $\delta=\varepsilon^q$ for a fixed $q>0$ gives this accuracy at all these radii at cost $O_q(L/\log L)$.
+
+\begin{thebibliography}{6}
+\bibitem[Bou-Rabee and Cooperman(2026a)]{bc}
+A.~Bou-Rabee and W.~Cooperman.
+\newblock A counterexample to {B}ressan's mixing conjecture, earlier version.
+\newblock Manuscript, 2026. \url{https://github.com/nitromannitol/Bressan-Mixing/blob/main/history/proofs/mixing-a-half-band-on-the-torus.pdf}.
+
+\bibitem[Bou-Rabee and Cooperman(2026b)]{planar}
+A.~Bou-Rabee and W.~Cooperman.
+\newblock Mixing at bounded speed and separating nearby sets in the plane.
+\newblock Manuscript, 2026. \url{https://github.com/nitromannitol/Bressan-Mixing/blob/main/proofs/separating-close-sets-in-the-plane.pdf}.
+
+\bibitem[Bressan(2003)]{bressan}
+A.~Bressan.
+\newblock A lemma and a conjecture on the cost of rearrangements.
+\newblock \emph{Rend. Sem. Mat. Univ. Padova}, 110:97--102, 2003.
+
+\bibitem[Bru{\'e} et~al.(2025)Bru{\'e}, Colombo, and Johansson]{bcj}
+E.~Bru{\'e}, M.~Colombo, and C.~J.~P. Johansson.
+\newblock Lyapunov exponents, entropy and mixing for {D}i{P}erna--{L}ions flows.
+\newblock arXiv:2510.02921, 2025.
+
+\bibitem[Cooperman(2023)]{shears}
+W.~Cooperman.
+\newblock Exponential mixing by shear flows.
+\newblock \emph{SIAM J. Math. Anal.}, 55(6):7513--7528, 2023.
+
+\bibitem[Crippa and De~Lellis(2008)]{cdl}
+G.~Crippa and C.~De~Lellis.
+\newblock Estimates and regularity results for the {D}i{P}erna--{L}ions flow.
+\newblock \emph{J. Reine Angew. Math.}, 616:15--46, 2008.
 \end{thebibliography}
+
 \end{document}

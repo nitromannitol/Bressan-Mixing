@@ -1,8 +1,8 @@
 # Mixing at sublogarithmic cost in a stronger norm of the gradient
 
-This note shows that Bressan's mixing conjecture also fails when the $L^1$ norm of the spatial gradient is replaced by an Orlicz norm slightly stronger than $L^1$. It uses the construction of the four-page paper “Mixing a half-band into parallel bands by a sweep of shears” by Ahmed Bou-Rabee and William Cooperman, and recalls below the properties of that construction that it needs. [Four-page paper](sweeping-parallel-bands.pdf)
+This note shows that Bressan's mixing conjecture also fails when the $L^1$ norm of the spatial gradient is replaced by an Orlicz norm slightly stronger than $L^1$. It uses the construction of the paper “A counterexample to Bressan's mixing conjecture” by Ahmed Bou-Rabee and William Cooperman, and recalls below the properties of that construction that it needs. [Four-page paper](sweeping-parallel-bands.pdf)
 
-A GPT-6.2 Astra session at maximum reasoning effort found the argument. The project log records that an independent reviewer checked the smoothing bounds and the Orlicz-norm estimate; no report of that check is in the repository. The note is not formalized in Lean. A longer account, which also treats the planar field of Bressan's second conjecture, is in a [five-page manuscript](../history/advisor/astra-strengthening/2026-11-25-strengthening.pdf).
+A GPT-6.2 Astra session at maximum reasoning effort found the argument. The project log records that an independent reviewer checked the smoothing bounds and the Orlicz-norm estimate; no report of that check is in the repository. The note is not formalized in Lean. A longer account, which also treats the planar field of Bressan's second conjecture, is in a [longer manuscript](../history/advisor/astra-strengthening/2026-11-25-strengthening.pdf).
 
 ## The statement
 
@@ -24,7 +24,7 @@ For example, $\Phi(s)=\int_0^s[\log\log(e^e+t)]^\alpha\,dt$ with $0<\alpha<1$ gr
 
 ## The construction
 
-Fix a multiple of four $n\geq8$ and put $h=n^{-n}$. Theorem 1 of the four-page paper with $B=J=n$ gives a smooth divergence-free field whose flow carries $A_1$ to the horizontal stripes of period $h$, up to an arbitrarily small area, at cost at most $Cn$. Before smoothing, the inverse of its time-one map is a composition of the following area-preserving maps of the torus. Here $\ell$ runs through the column widths $h,nh,\dots,1/n$.
+Fix a multiple of four $n\geq8$ and put $h=n^{-n}$. Theorem 1 of that paper with $B=J=n$ gives a smooth divergence-free field whose flow carries $A_1$ to the horizontal stripes of period $h$, up to an arbitrarily small area, at cost at most $Cn$. Before smoothing, the inverse of its time-one map is a composition of the following area-preserving maps of the torus. Here $\ell$ runs through the column widths $h,nh,\dots,1/n$.
 
 - Rotations by a quarter turn of squares of side $\ell$ about their centers. There are $\ell^{-2}$ of them at each width.
 - Half-turns of rectangles of sides $2\ell\times\ell$, $\ell/2\times\ell$ and $\ell\times\ell$, which exchange two vertical strips of width $\ell/2$ one row at a time. There are at most $8\ell^{-2}$ of them at each width.

@@ -1,196 +1,117 @@
-\documentclass[10pt,reqno]{amsart}
-\usepackage[letterpaper,hmargin=1in,vmargin=0.85in]{geometry}
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,margin=1in]{geometry}
 \usepackage[T1]{fontenc}
-\usepackage{lmodern,amsmath,amssymb,microtype}
-\usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={Mixing at bounded speed and separating translates in the plane},
- pdfauthor={Ahmed Bou-Rabee and William Cooperman}}
+\usepackage{lmodern,amsmath,amssymb,microtype,nicefrac}
+\usepackage[square]{natbib}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[citecolor=PineGreen,colorlinks=true,linkcolor=RoyalBlue,urlcolor=BrickRed]{hyperref}
+\hypersetup{pdftitle={Mixing at bounded speed and separating nearby sets in the plane},pdfauthor={Ahmed Bou-Rabee and William Cooperman}}
+\newcommand{\nf}{\nicefrac}
 \newcommand{\T}{\mathbb T}
-\newcommand{\A}{\mathcal A}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\cost}{\mathcal A}
+\newcommand{\speed}{\mathcal V}
 \newtheorem{theorem}{Theorem}
-\newtheorem{lemma}[theorem]{Lemma}
-\title{Mixing at bounded speed and separating translates in the plane}
+\newtheorem*{conjecture}{Conjecture}
+
+\title[Separating nearby sets]{Mixing at bounded speed and separating nearby sets in the plane}
 \author{Ahmed Bou-Rabee}
 \author{William Cooperman}
-\date{November 25, 2026}
+\date{November 26, 2026}
+
 \begin{document}
+
 \begin{abstract}
-A smooth incompressible flow can mix the lower half of the unit torus at
-scale $\varepsilon$ in unit time with maximum speed $1/4+o(1)$. This speed
-is sharp. Its integrated spatial variation is $O(L/\log L)$, where
-$L=\log(1/\varepsilon)$. We use the bounded travel of this flow to separate
-a planar set of area one from its translate by $\varepsilon$ until a horizontal strip of width one separates their images.
-This contradicts Bressan's second conjecture on the cost of rearrangements.
+Bressan (2003) conjectured that separating two sets of unit area that are $\varepsilon$-close, until every point of one is at distance at least one from every point of the other, costs at least a constant times $\log(1/\varepsilon)$ when the separating flow is nearly incompressible. We show that this is false. A planar set of area one and its translate by $\varepsilon$ can be separated in unit time by a smooth area-preserving flow at a cost of order $\log(1/\varepsilon)/\log\log(1/\varepsilon)$. The flow is a localized and dilated copy of a flow on the torus that mixes the lower half of the torus at sublogarithmic cost with maximum speed $\nf14+o(1)$. This maximum speed cannot be lowered.
 \end{abstract}
+
 \maketitle
 
-\section{A bound on the speed of the mixer}
-On the unit torus let $A_d=\{(x,y):0<y\bmod d<d/2\}$, where $1/d$ is an
-integer. For a velocity $v$ write
-\[
- \A(v)=\int_0^1\int |D_xv|\,dx\,dt,\qquad
- V(v)=\int_0^1\|v(t,\cdot)\|_\infty\,dt .
-\]
-The spatial integral is over the domain of the flow. All velocities below
-are smooth and divergence-free. We use the time-one map of the sweep
-from~\cite{bands}, which sends $A_1$ to within any prescribed area error
-of $A_{B^{-J}}$ at cost $C(B+J)$, for $4\mid B$ and $B\ge8$.
+\section{Introduction}
 
-\begin{lemma}\label{lem:speed}
-Given $4\mid n$, $n\ge8$, and $\eta>0$, there is a velocity $v$ with
-time-one map $G$ on the torus such that
-\[
- |G(A_1)\mathbin\triangle A_{n^{-n}}|<\eta,\qquad
- \A(v)\le Cn,\qquad \sup_{t,z}|v(t,z)|\le 1/4+C/n .
-\]
-\end{lemma}
-\begin{proof}
-First prepare the bands of period $1/n$. Divide each column of width
-$1/n$ in half. Translate its left and right halves vertically by $1/4$
-and $-1/4$, respectively. The jumps of the translated colors in height
-occur at $1/4$ and $3/4$, both grid lines. In each square of side $1/n$
-exactly one vertical half is blue. Turn the square a quarter turn in
-the direction that puts its blue half at the bottom. The ideal result is
-$A_{1/n}$ up to grid lines.
+For a smooth velocity field $v$ on $[0,1]\times\R^2$ or on $[0,1]\times\T^2$, where $\T^2=(\R/\mathbb Z)^2$, we write
+\begin{equation*}
+\cost(v)=\int_0^1\int|D_xv(t,z)|\,dz\,dt\quad\text{and}\quad\speed(v)=\int_0^1\sup_z|v(t,z)|\,dt
+\end{equation*}
+for its cost, with the Frobenius norm, and for the integral of its maximum speed. The integral and the supremum in $z$ are over the plane or the torus, and $|E|$ denotes the area of a set $E$. \citet{bressan} stated two conjectures on the cost of rearranging sets. The first concerns mixing the lower half of the torus, and we disproved it in \citet{bands}. The second concerns separating two nearby sets.
 
-Smooth the vertical step profile by convolution. It retains maximum
-magnitude $1/4$, has variation at most $Cn$, and agrees with the step
-off arbitrarily narrow edge strips. Run all the square turns at once.
-In the rounded-square construction of~\cite[Lemma 4]{bands}, the
-unscaled field is $\chi(H)\nabla^\perp H$ with $|\nabla H|\le1$ on its
-support and running time at most eight. Its rescaling to a tile of
-diameter $a$ therefore has speed integral at most $Ca$ and action at
-most $Ca^2$. The open supports of the square fields are disjoint.
-The entire preparation costs $Cn$ and has $V\le1/4+C/n$.
+\begin{conjecture}[{\citet[Conjecture~2]{bressan}}]
+Let $m\geq2$ and $\kappa'>0$. There is $c(m,\kappa')>0$ with the following property. Let $X,Y\subset\R^m$ be sets of unit measure, and assume that there is a measure-preserving map $\phi:X\to Y$ with $|x-\phi(x)|\leq\varepsilon$ for every $x\in X$. Let $f$ be a smooth velocity field on $[0,T]\times\R^m$ whose flow $\Psi_t$ satisfies $\kappa'|\Omega|\leq|\Psi_t(\Omega)|\leq|\Omega|/\kappa'$ for every measurable set $\Omega$ and every $t\in[0,T]$. If $|\Psi_T(x)-\Psi_T(y)|\geq1$ for all $x\in X$ and $y\in Y$, then
+\begin{equation*}
+\int_0^T\int_{\R^m}|D_xf(t,x)|\,dx\,dt\geq c(m,\kappa')|\log\varepsilon|\,.
+\end{equation*}
+\end{conjecture}
 
-We also need a speed bound for the sweep itself. Each scheduled vertical
-shear has speed integral at most its displacement, so the sweeping
-shears contribute at most $B$. At width $\ell$ the square turns in a
-column run concurrently in its rows. The same is true of each of the
-fixed number of rectangle turns for one exchange. Their speed integral
-per column is at most $C\ell$, since all tile sides are at most
-$2\ell$. Summing over $1/\ell$ columns and $J$ widths gives $CJ$.
-The two direct edge shears per width contribute at most
-$B\sum_\ell\ell=O(1)$. The sweep thus has $V\le C(B+J)$ independently of
-its area error.
+Bressan did not state on what the constant depends. We show that the conjecture fails in every dimension $m\geq2$ with $T=1$ and $\kappa'=1$, even when $Y$ is a translate of $X$. Write $L=\log(1/\varepsilon)$.
 
-For an integer $N$ use the periodic field $v_N(t,z)=v(t,Nz)/N$.
-This leaves the action unchanged and divides $V$ by $N$. Its flow
-projects to the original flow under $z\mapsto Nz$, a map preserving
-normalized torus area. Run the preparation once more with $N=n$ to
-take the bands of period $1/n$ to those of period $1/n^2$. Finish with
-the sweep for $(B,J)=(n,n-2)$ and $N=n^2$. The final target period is
-$n^{-n}$. Choose the three smoothing errors with sum below $\eta$.
-They add under composition because each map preserves area. The
-total action is at most $Cn$ and $V\le1/4+C/n$.
-
-Concatenate with smooth clocks flat at each junction. For the resulting
-velocity $u$ take a smooth positive majorant $g(t)>\|u(t)\|_\infty$ with
-$\int_0^1g\le V(u)+1/n$. Use the new time
-$s(t)=\int_0^t g/\int_0^1g$. The reparametrized speed is at most
-$\int_0^1g$, with the same endpoint and action.
-\end{proof}
-
-Choose the least admissible $n$ with $h=n^{-n}\le\varepsilon^2$ and put
-$\eta=h^2$. Then $n=O(L/\log L)$ for $L=\log(1/\varepsilon)$ by
-minimality. Slicing a disk of radius $\varepsilon$ along vertical chords
-bounds the error in its blue fraction by
-$h/(2\pi\varepsilon)+\eta/(\pi\varepsilon^2)$, as in~\cite{bands}.
-Thus the flows mix at that scale with maximum speed tending to $1/4$.
-Conversely, any blue particle reaching the disk centered at height $3/4$
-has traveled at least $1/4-\varepsilon$ from $A_1$. Positive blue area
-there requires maximum speed at least $1/4-\varepsilon$ in unit time.
-
-\section{Separation in the plane}
 \begin{theorem}\label{thm:separation}
-For every sufficiently small $\varepsilon>0$ there is a bounded open
-set $X\subset\mathbb R^2$ of area one and a divergence-free velocity $f$
-supported in a fixed box such that, for $Y=X+(0,\varepsilon)$ and its
-time-one map $P$,
-\[
- |Pz-Pw|\ge1\quad(z\in X,\ w\in Y),\qquad
- \A(f)\le C\frac{L}{\log L}.
-\]
-The sets can be chosen so that $P(X)\subset\{y<-1/2\}$ and $P(Y)\subset\{y>1/2\}$, with $\|f\|_\infty\le C$.
+There is an absolute constant $C$ with the following property. For every sufficiently small $\varepsilon>0$ there are a bounded open set $X\subset\R^2$ of area one and a smooth divergence-free velocity field $f$ on $[0,1]\times\R^2$, supported in a fixed box, such that the time-one map $P$ of $f$ and the set $Y=X+(0,\varepsilon)$ satisfy $P(X)\subset\{y<-\nf12\}$, $P(Y)\subset\{y>\nf12\}$, $\sup_{t,z}|f(t,z)|\leq C$, and
+\begin{equation*}
+\cost(f)\leq\frac{CL}{\log L}\,.
+\end{equation*}
 \end{theorem}
-\begin{proof}
-Fix $a=1/64$ and $\lambda_0=32$. Take the least admissible $n$ such that
-$h=n^{-n}\le\varepsilon/(4\lambda_0)$. Choose an odd multiple $d$ of $h/2$
-in $[\varepsilon/(2\lambda_0),\varepsilon/\lambda_0]$.
-Such multiples are spaced by $h$. Let $T(z)=z+(0,d)$ and put
-$\lambda=\varepsilon/d\in[\lambda_0,2\lambda_0]$. On the torus $T$
-exchanges the fine colors, up to their boundaries.
 
-Let $F=G^{-1}$ for the flow of Lemma~\ref{lem:speed} with $\eta=1/64$.
-Set $U_0=(a,1/2-a)$ and $U_1=(1/2+a,1-a)$ in $\T$. In $(0,1)\times(1/3,2/3)$ keep only those $z\in A_h$ for which the height of $Fz$ belongs
-to $U_0$ and the height of $F(Tz)$ belongs to $U_1$, computed modulo
-one. This open set $S$ has area at least $1/6-h/4-\eta-4a>1/16$ for small $h$.
-The interval $(1/3,2/3)$ contains blue length at least $1/6-h/4$ by the periodic primitive bound.
-The blue seeds sent to the wrong half and the white partners
-sent to the wrong half account together for at most
-$|A_h\mathbin\triangle F^{-1}(A_1)|$. The two height
-collars removed from each target half cost another $4a$, since $T$ and
-$F$ preserve area. Boundaries have measure zero.
+In particular $|Pz-Pw|\geq1$ for all $z\in X$ and $w\in Y$, and the translation $z\mapsto z+(0,\varepsilon)$ is a measure-preserving map from $X$ to $Y$ that moves every point by $\varepsilon$. Since the cost divided by $L$ tends to zero, no constant $c(2,1)$ exists. At the end of Section~\ref{sec:plane} we show that $X$ can also be taken compact, and that taking products with a cube gives the same result in every dimension $m>2$.
 
+The proof localizes a flow on the torus that mixes at sublogarithmic cost, constructed in \citet[Theorem~1]{bands}. For the localization we also need the trajectories to stay in a bounded region, which is the point of the following bound on the speed. For $1/d$ a positive integer, let $A_d=\{(x,y)\in\T^2:0<y\bmod d<\nf d2\}$ be the horizontal stripes of period $d$.
 
-Lift the time-reversed velocity to $u$ on $\mathbb R^2$.
-Trajectories from $S$ and $TS$ stay in a fixed box by Lemma~\ref{lem:speed}.
-For small $\varepsilon$ the travel bound is at most $9/32$ and $d<1/32$.
-Thus both lifted trajectories stay at heights strictly between zero and one.
-Their terminal heights lie in $U_0$ and $U_1$, respectively.
-By cutting $S$ at a vertical line we take an open subset $S'$ of area
-exactly $\lambda^{-2}$, since the area to the left varies continuously.
-Take a stream function $\psi(t,0)=0$ with
-$\nabla^\perp\psi=u$, and a smooth compactly supported cutoff $\chi$
-equal to one on a neighborhood of that box. The field
-$\widetilde u=\nabla^\perp(\chi\psi)$ has the same trajectories from all
-the selected points. On the fixed support of $\chi$ we have
-$|\psi(t,z)|\le C\|u(t)\|_\infty$ by integration along line segments.
-Covering the support by finitely many unit squares and differentiating
-the product gives
-\[
- \A(\widetilde u)\le C\big(\A(v)+V(v)\big)\le Cn .
-\]
-Put $D(z)=\lambda(z-(0,1/2))$, $X=D(S')$, $Y=D(TS')$, and
-$f(t,z)=\lambda\widetilde u(t,D^{-1}z)$.
-The two sets have area one and the initial translation is exactly
-$(0,\varepsilon)$. The terminal heights are below $-\lambda a$ and
-above $\lambda a$, respectively, with $\lambda a\ge1/2$. The bounded
-dilation preserves a uniform speed bound and multiplies the action by
-$\lambda^2\le4\lambda_0^2$.
-Minimality of $n$ gives $n=O(L/\log L)$.
-\end{proof}
+\begin{theorem}\label{thm:speed}
+There is an absolute constant $C$ with the following property. For every multiple of four $n\geq8$ and every $\eta>0$, there is a smooth divergence-free velocity field $v$ on $[0,1]\times\T^2$ whose time-one map $G$ satisfies
+\begin{equation*}
+|G(A_1)\mathbin{\triangle}A_{n^{-n}}|<\eta\,,\qquad\cost(v)\leq Cn\,,\quad\text{and}\quad\sup_{t,z}|v(t,z)|\leq\frac14+\frac Cn\,.
+\end{equation*}
+\end{theorem}
 
-The sets may also be taken compact. By inner regularity, $S$ contains
-a compact subset of area greater than $\lambda^{-2}$. Cutting this subset
-by a closed half-plane gives a compact subset of the desired area.
-In each fixed dimension $m>2$, take its product with $[0,1]^{m-2}$,
-and the same product for its translate. Use the velocity
-$(\theta(w)f(t,z),0)$, where $\theta$ is smooth, compactly supported and
-one on the cube. Its divergence is zero. Its action is bounded by
-$C_m(\A(f)+\int_0^1\int |f|)$, and the latter integral is bounded by the
-fixed support and speed.
-
-\subsection*{Related work}
-Bressan~\cite[Conjecture 2]{bressan} allows any measure-preserving
-matching with pointwise displacement at most $\varepsilon$ and a nearly
-incompressible flow. Theorem~\ref{thm:separation} gives a translation
-and preserves area at every time. Bressan's Conjecture~1 concerns mixing
-the prescribed half-band on the torus. We use the sweep of~\cite{bands}
-for that problem at a smaller spatial scale after two preparations.
+Let $n$ be the least multiple of four with $n\geq8$ and $h=n^{-n}\leq\varepsilon^2$, and take $\eta=h^2$. Then $n=O(L/\log L)$, and integrating along vertical chords, as in \citet[Corollary~2]{bands}, shows that the fraction of $G(A_1)$ in every disk of radius $\varepsilon$ is within $\nf h{(2\pi\varepsilon)}+\nf{h^2}{(\pi\varepsilon^2)}$ of one half. These flows therefore mix $A_1$ at scale $\varepsilon$ at cost $O(L/\log L)$, with maximum speed tending to $\nf14$. The constant $\nf14$ cannot be lowered. If the time-one map of a flow carries a set of positive area of $A_1$ into the disk of radius $\varepsilon$ centered at height $\nf34$, then some trajectory has length at least $\nf14-\varepsilon$, so the maximum speed is at least $\nf14-\varepsilon$.
 
 \subsection*{Use of artificial intelligence}
-AI agents carried out the mathematical work and drafted this paper without
-human involvement. A GPT-6.2 Astra agent at maximum reasoning effort
-developed the speed estimate and the separation construction. Codex
-coordinated the independent checks and prepared the text. A GPT-6.2 Sol
-agent reviewed the bounded-speed and exact-translation arguments and also
-checked a second proof using a fixed annulus.
+AI agents carried out the mathematical work and drafted this paper without human involvement. A GPT-6.2 Astra agent at maximum reasoning effort found the speed estimate and the separation construction. Codex coordinated the checks and prepared the text. A GPT-6.2 Sol session reviewed the bound on the speed and the separation argument, and it checked a second proof of the separation that uses a fixed annulus. A Claude Opus agent rewrote the exposition of this version. The authors take responsibility for the mathematical content and presentation of the paper.
+
+\section{A bound on the speed}\label{sec:speed}
+
+In this section we prove Theorem~\ref{thm:speed}. For every multiple of four $B\geq8$, every $J\geq1$ and every area error, \citet[Theorem~1]{bands} gives a flow that carries $A_1$ to $A_{B^{-J}}$, up to that area error, at cost $O(B+J)$. Its shears translate some points by a distance of order $B$. We first refine $A_1$ twice by slow motions, and we then run that flow at a small spatial scale, where it is slow.
+
+\begin{proof}[Proof of Theorem~\ref{thm:speed}]
+\emph{Step 1.} We construct a field $v_1$ that carries $A_1$ to $A_{1/n}$, up to a small area, with $\cost(v_1)\leq Cn$ and $\speed(v_1)\leq\nf14+\nf Cn$. Divide each column of width $1/n$ into its two halves, and translate the left halves vertically by $\nf14$ and the right halves by $-\nf14$. The boundaries of the translated blue set then lie at the heights $\nf14$ and $\nf34$, which are lines of the grid of squares of side $1/n$ because four divides $n$. In each of these squares exactly one vertical half is blue. A quarter turn of each square, in the direction that moves its blue half to the bottom, gives $A_{1/n}$ up to the grid lines. A smoothing by convolution of the step profile of the translations has maximum absolute value $\nf14$ and total variation at most $Cn$, and it agrees with the step profile outside arbitrarily thin strips. We run all the quarter turns at the same time. In the construction of \citet[Lemma~4]{bands}, the field on the square $(-1,1)^2$ is $\chi(H)\nabla^\perp H$ with $|\nabla H|\leq1$ on its support, and it runs for time at most eight. Its rescaling to a square of side $r$ therefore contributes at most $Cr$ to $\speed$ and at most $Cr^2$ to the cost. The supports of the fields of different squares are disjoint, so the quarter turns contribute $Cn$ to the cost and $\nf Cn$ to $\speed(v_1)$.
+
+\emph{Step 2.} Let $v_2$ be the field of \citet[Theorem~1]{bands} for parameters $B$ and $J$. We show that it can be chosen with $\speed(v_2)\leq C(B+J)$, independently of the area error. Each vertical shear in its construction contributes to $\speed(v_2)$ at most its displacement, so the shears contribute at most $B$. At the width $\ell$, we run the quarter turns in a column at the same time in all its rows, and likewise the half-turns of rectangles that perform one exchange of strips. This does not change the cost, since the supports of these fields are disjoint. Every square and rectangle has sides at most $2\ell$, so these motions contribute at most $C\ell$ for each column. Summing over the $1/\ell$ columns and the $J$ widths gives $CJ$. The translations of the last two columns at each width contribute at most $B\sum_\ell\ell=O(1)$.
+
+\emph{Step 3.} We compose at smaller scales. For an integer $N$, the field $v_N(t,z)=v(t,Nz)/N$ has $\cost(v_N)=\cost(v)$ and $\speed(v_N)=\speed(v)/N$. Its flow projects to the flow of $v$ under the map $z\mapsto Nz$ of the torus, which carries the area measure to itself. Running Step~1 again with $N=n$ carries $A_{1/n}$ to $A_{1/n^2}$. Finally, the field $v_2$ with $(B,J)=(n,n-2)$, rescaled with $N=n^2$, carries $A_{1/n^2}$ to $A_{n^{-n}}$. Choose the three area errors with sum less than $\eta$; they add under composition because every map preserves area. The three fields have total cost at most $Cn$ and total $\speed$ at most $\nf14+\nf Cn$.
+
+\emph{Step 4.} We change time. Run the three fields on consecutive subintervals of $[0,1]$, after smooth changes of time that are flat at the ends of the subintervals, and call the result $u$. Choose a smooth positive function $g$ with $g(t)>\sup_z|u(t,z)|$ and $\int_0^1g\leq\speed(u)+1/n$, and use the new time $s(t)=\int_0^tg/\int_0^1g$. The reparametrized field has the same time-one map and the same cost, and its maximum speed is at most $\int_0^1g\leq\nf14+\nf{C}{n}$.
+\end{proof}
+
+\section{Separation in the plane}\label{sec:plane}
+
+In this section we prove Theorem~\ref{thm:separation}. Let $h=n^{-n}$. We select points of the stripes $A_h$ whose translates by $\rho$, an odd multiple of $\nf h2$, lie in the complement of $A_h$, and which the flow of Theorem~\ref{thm:speed}, run backward, sends to the lower and upper halves of the torus away from their boundaries. Since the speed is bounded, the lifted trajectories stay in a fixed box, so a cutoff of the stream function localizes the flow in the plane. A dilation by a bounded factor then makes the areas one and the translation $(0,\varepsilon)$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:separation}]
+\emph{Step 1.} We choose the parameters. Put $a=\nf1{64}$ and $\lambda_0=32$. Let $n$ be the least multiple of four with $n\geq8$ and $h=n^{-n}\leq\varepsilon/(4\lambda_0)$. The odd multiples of $\nf h2$ are spaced by $h$, so there is an odd multiple $\rho$ of $\nf h2$ in $[\varepsilon/(2\lambda_0),\varepsilon/\lambda_0]$. Let $\Theta(z)=z+(0,\rho)$ and $\lambda=\varepsilon/\rho\in[\lambda_0,2\lambda_0]$. On the torus, $\Theta$ maps $A_h$ onto the complement of $A_h$, up to their boundaries.
+
+\emph{Step 2.} We select the points. Let $F=G^{-1}$, where $G$ is the time-one map of Theorem~\ref{thm:speed} with $\eta=\nf1{64}$, and let $U_0=(a,\nf12-a)$ and $U_1=(\nf12+a,1-a)$. Let $S$ be the set of points $z\in A_h\cap\bigl((0,1)\times(\nf13,\nf23)\bigr)$ such that the height of $F(z)$ lies in $U_0$ and the height of $F(\Theta z)$ lies in $U_1$, both modulo one. The set $S$ is open, since $F$ and $\Theta$ are continuous and all the conditions are open. We show that $|S|>\nf1{16}$ for small $h$. The interval $(\nf13,\nf23)$ contains blue length at least $\nf16-\nf h4$, by the bound on the periodic primitive of $\one_{A_h}-\nf12$. A point $z\in A_h$ with $F(z)\notin A_1$ lies in $A_h\setminus F^{-1}(A_1)$, and a point $z\in A_h$ with $F(\Theta z)\in A_1$ has $\Theta z\in F^{-1}(A_1)\setminus A_h$. Since $\Theta$ preserves area, these two sets of points have total area at most $|A_h\mathbin{\triangle}F^{-1}(A_1)|<\eta$. The remaining excluded points $z$ are those for which the height of $F(z)$ lies in $(0,a]\cup[\nf12-a,\nf12)$ or the height of $F(\Theta z)$ lies in $[\nf12,\nf12+a]\cup[1-a,1)$. Since $F$ and $\Theta$ preserve area, they have total area at most $4a$. Therefore $|S|\geq\nf16-\nf h4-\eta-4a>\nf1{16}$ for small $h$.
+
+\emph{Step 3.} We lift and localize. Let $u$ be the lift to $\R^2$ of the velocity field whose time-one map is $F$, that is, of the time reversal of the field of Theorem~\ref{thm:speed}. For small $\varepsilon$ every trajectory of $u$ has length at most $\nf{9}{32}$, and $\rho<\nf1{32}$. The trajectories from $S$ and from $\Theta(S)$ therefore stay at heights strictly between zero and one, in a fixed box, and their final heights lie in $U_0$ and in $U_1$, respectively. The area of the part of $S$ to the left of a vertical line varies continuously with the line, so a vertical line cuts $S$ into an open subset $S_1$ of area exactly $\lambda^{-2}\leq\nf1{1024}$. Let $\psi$ be the stream function of $u$, with $\nabla^\perp\psi=u$ and $\psi(t,0)=0$, and let $\chi$ be a smooth compactly supported function equal to one on a neighborhood of the box. The field $\widetilde u=\nabla^\perp(\chi\psi)$ agrees with $u$ on that neighborhood, so it has the same trajectories from the selected points. Integrating $u$ along segments from the origin gives $|\psi(t,z)|\leq C\sup_z|u(t,z)|$ on the support of $\chi$, so $\widetilde u$ has bounded speed. Covering the support of $\chi$ by finitely many unit squares and differentiating the product $\chi\psi$ gives
+\begin{equation*}
+\cost(\widetilde u)\leq C\bigl(\cost(u)+\speed(u)\bigr)\leq Cn\,.
+\end{equation*}
+
+\emph{Step 4.} We dilate. Let $D(z)=\lambda\bigl(z-(0,\nf12)\bigr)$, $X=D(S_1)$, $Y=D(\Theta S_1)$ and $f(t,z)=\lambda\,\widetilde u(t,D^{-1}z)$. The sets $X$ and $Y$ are open and bounded, they have area one, and $Y=X+(0,\lambda\rho)=X+(0,\varepsilon)$. The final heights of the points of $X$ are below $-\lambda a$, and those of the points of $Y$ are above $\lambda a$, with $\lambda a\geq\nf12$. The dilation multiplies the maximum speed by $\lambda\leq2\lambda_0$ and the cost by $\lambda^2\leq4\lambda_0^2$, so $\cost(f)\leq4\lambda_0^2Cn$. Finally, the minimality of $n$ gives $n=O(L/\log L)$, so $\cost(f)\leq CL/\log L$.
+\end{proof}
+
+The sets can also be taken compact. By inner regularity, $S$ contains a compact subset of area greater than $\lambda^{-2}$, and a closed half-plane cuts it into a compact subset of area exactly $\lambda^{-2}$. In a dimension $m>2$, write points as $(z,w)$ with $z\in\R^2$ and $w\in\R^{m-2}$, take the products of $X$ and $Y$ with the cube $[0,1]^{m-2}$, and use the velocity field $(\theta(w)f(t,z),0)$, where $\theta$ is a smooth compactly supported function equal to one on the cube. This field is divergence-free, it moves the points of the products as $f$ moves their first two coordinates, and its cost is at most $C(m)\bigl(\cost(f)+\int_0^1\int|f|\,dz\,dt\bigr)$, where the last integral is bounded because $f$ has bounded speed and a fixed support.
 
 \begin{thebibliography}{2}
-\bibitem{bressan} A. Bressan, \emph{A lemma and a conjecture on the cost
-of rearrangements}, Rend. Sem. Mat. Univ. Padova \textbf{110} (2003), 97--102.
-\bibitem{bands} A. Bou-Rabee and W. Cooperman, \emph{Mixing a half-band
-into parallel bands by a sweep of shears}, accompanying manuscript.
+\bibitem[Bou-Rabee and Cooperman(2026)]{bands}
+A.~Bou-Rabee and W.~Cooperman.
+\newblock A counterexample to {B}ressan's mixing conjecture.
+\newblock Manuscript, 2026.
+\newblock \url{https://github.com/nitromannitol/Bressan-Mixing/blob/main/proofs/sweeping-parallel-bands.pdf}.
+
+\bibitem[Bressan(2003)]{bressan}
+A.~Bressan.
+\newblock A lemma and a conjecture on the cost of rearrangements.
+\newblock \emph{Rend. Sem. Mat. Univ. Padova}, 110:97--102, 2003.
 \end{thebibliography}
+
 \end{document}

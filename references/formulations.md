@@ -2,7 +2,7 @@
 
 Bressan (2003) stated two conjectures on the cost of rearranging sets by smooth flows. Both bound the cost of a velocity field $b$, the space-time integral of the norm of its spatial gradient, from below by a constant times $|\log\varepsilon|$. This note quotes the two conjectures, states the theorems that contradict them, and compares their hypotheses and conclusions. Throughout, $L=\log(1/\varepsilon)$.
 
-## Conjecture 1: mixing a half-band on the torus
+## Conjecture 1: mixing on the torus
 
 Bressan works on the torus $K=\mathbb R^2/\mathbb Z^2$ with coordinates $(x_1,x_2)\in[0,1)^2$ and the set $A=\{0\leq x_2\leq1/2\}$. A smooth vector field $f(t,x)$ on $[0,1]\times K$ has flow $\Psi_t$, and $\hat\Psi=\Psi_1$. Fix $0<\kappa<1/2$. The map $\hat\Psi$ **mixes the set $A$ up to scale $\varepsilon$** if every ball $B_x$ of radius $\varepsilon$ centered at a point $x\in K$ satisfies
 
@@ -21,7 +21,7 @@ Crippa and De Lellis (2008, Section 6) restated the conjecture as their Conjectu
 
 ## The theorem on the torus
 
-Let $\mathbb T^2=\mathbb R^2/\mathbb Z^2$, and color $A_1=\{0\leq x_2<1/2\}$ blue. For a flow $X_t$, the blue fraction of a disk $K$ at time one is $|K\cap X_1(A_1)|/|K|$. The four-page paper *Mixing a half-band into parallel bands by a sweep of shears* proves the following as its Corollary 2. For every sufficiently small $\varepsilon>0$ there is a smooth divergence-free field $b$ on $[0,1]\times\mathbb T^2$, with flow $X_t$, such that
+Let $\mathbb T^2=\mathbb R^2/\mathbb Z^2$, and color $A_1=\{0\leq x_2<1/2\}$ blue. For a flow $X_t$, the blue fraction of a disk $K$ at time one is $|K\cap X_1(A_1)|/|K|$. The paper *A counterexample to Bressan's mixing conjecture* proves the following as its Corollary 2. For every sufficiently small $\varepsilon>0$ there is a smooth divergence-free field $b$ on $[0,1]\times\mathbb T^2$, with flow $X_t$, such that
 
 $$
 \int_0^1\int_{\mathbb T^2}|D_xb(t,x)|\,dx\,dt\leq C\frac{L}{\log L},
@@ -47,7 +47,7 @@ The table compares Conjecture 1 with Corollary 2.
 
 Hence for every $\kappa\in(0,1/2)$, every $\kappa'\in(0,1]$ and every $C>0$, the inequality (2.3) fails for all sufficiently small $\varepsilon$. Conjecture 6.1 of Crippa and De Lellis fails in the same way, since its range $0<\varepsilon<1/4$ contains all small $\varepsilon$.
 
-An earlier six-page proof gives a weaker form of the same conclusion. Its Theorem 1.1 constructs area-preserving flows and radii $\varepsilon_J\to0$ such that the image of the lower half of the torus is mixed at scale $\varepsilon_J$ with fraction $1/(64\pi)$ and the cost divided by $\log(1/\varepsilon_J)$ tends to zero. [Six-page paper](../proofs/mixing-a-half-band-on-the-torus.pdf) · [Review](../reviews/mixing-a-half-band-on-the-torus.md)
+The first version of the paper gives a weaker form of the same conclusion. Its Theorem 1.1 constructs area-preserving flows and radii $\varepsilon_J\to0$ such that the image of the lower half of the torus is mixed at scale $\varepsilon_J$ with fraction $1/(64\pi)$ and the cost divided by $\log(1/\varepsilon_J)$ tends to zero. [Six-page paper](../history/proofs/mixing-a-half-band-on-the-torus.pdf) · [Review](../reviews/mixing-a-half-band-on-the-torus.md)
 
 ## What the Lean proof covers
 
@@ -66,7 +66,7 @@ Brué, Colombo and Johansson (2025, Theorem 1.5 and (1.16)) proved a lower bound
 
 Bressan did not say on which quantities $C$ may depend. The natural reading is that $C$ depends only on $n$ and $\kappa'$.
 
-The two-page paper *Mixing at bounded speed and separating translates in the plane* proves the following as its Theorem 2. For every sufficiently small $\varepsilon>0$ there are a bounded open set $X\subset\mathbb R^2$ of area one and a smooth divergence-free velocity $f$ supported in a fixed box such that, with $Y=X+(0,\varepsilon)$ and $P$ the time-one map of $f$,
+The companion paper *Mixing at bounded speed and separating nearby sets in the plane* proves the following as its Theorem 1. For every sufficiently small $\varepsilon>0$ there are a bounded open set $X\subset\mathbb R^2$ of area one and a smooth divergence-free velocity $f$ supported in a fixed box such that, with $Y=X+(0,\varepsilon)$ and $P$ the time-one map of $f$,
 
 $$
 |Pz-Pw|\geq1\quad\text{for all }z\in X\text{ and }w\in Y,\qquad\int_0^1\int_{\mathbb R^2}|D_xf|\,dx\,dt\leq C\frac{L}{\log L}.
@@ -74,7 +74,7 @@ $$
 
 Moreover $P(X)\subset\{y<-1/2\}$, $P(Y)\subset\{y>1/2\}$ and $|f|\leq C$. The paper also takes $X$ compact and, by taking products with a cube, extends the result to every dimension $n\geq3$. [Paper](../proofs/separating-close-sets-in-the-plane.pdf) · [Review](../reviews/separating-close-sets-in-the-plane.md)
 
-| | Conjecture 2 | Theorem 2 |
+| | Conjecture 2 | Theorem 1 |
 | --- | --- | --- |
 | Sets | $X,Y\subset\mathbb R^n$ of unit measure | $X\subset\mathbb R^2$ open and bounded with area one, $Y=X+(0,\varepsilon)$; products give every $n\geq3$ |
 | Matching | measure-preserving $\varphi$ with $|x-\varphi(x)|\leq\varepsilon$ | the translation by $(0,\varepsilon)$, which preserves area and moves every point by exactly $\varepsilon$ |

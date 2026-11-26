@@ -1,6 +1,8 @@
-# Review of “Mixing a half-band into parallel bands by a sweep of shears”
+# Review of “A counterexample to Bressan's mixing conjecture”
 
-This page records how the four-page paper of Ahmed Bou-Rabee and William Cooperman was checked: by an independent referee, by an exact computation on finite grids, and in Lean. [PDF](../proofs/sweeping-parallel-bands.pdf) · [LaTeX source](../proofs/sweeping-parallel-bands.tex)
+This page records how the paper of Ahmed Bou-Rabee and William Cooperman was checked: by an independent referee, by an exact computation on finite grids, and in Lean. [PDF](../proofs/sweeping-parallel-bands.pdf) · [LaTeX source](../proofs/sweeping-parallel-bands.tex)
+
+On 26 November 2026 a Claude Opus agent rewrote the exposition of the paper and gave it the title above; the version the referee read was titled “Mixing a half-band into parallel bands by a sweep of shears”. The statements, their numbering and the proofs are unchanged. A separate session compared the two versions statement by statement and step by step.
 
 ## The result
 

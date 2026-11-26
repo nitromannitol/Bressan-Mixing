@@ -2,7 +2,7 @@
 
 This folder holds local copies of the four papers that the counterexample to Bressan's mixing conjecture cites or compares with, and a note comparing the conjectures with the theorems of this repository.
 
-Bressan (2003) conjectured that mixing the lower half of the unit torus by a smooth flow of bounded compression, until every disk of radius $\varepsilon$ contains a fixed fraction of each color, costs at least a constant times $|\log\varepsilon|$. The cost is the space-time integral of the norm of the spatial gradient of the velocity. Bressan proved a discrete analogue of the bound, and the other papers below proved versions of it under additional hypotheses. The four-page paper of this repository constructs area-preserving flows that mix at every small scale $\varepsilon$ at cost $O(\log(1/\varepsilon)/\log\log(1/\varepsilon))$. [Paper](../proofs/sweeping-parallel-bands.pdf)
+Bressan (2003) conjectured that mixing the lower half of the unit torus by a smooth flow of bounded compression, until every disk of radius $\varepsilon$ contains a fixed fraction of each color, costs at least a constant times $|\log\varepsilon|$. The cost is the space-time integral of the norm of the spatial gradient of the velocity. Bressan proved a discrete analogue of the bound, and the other papers below proved versions of it under additional hypotheses. The paper of this repository constructs area-preserving flows that mix at every small scale $\varepsilon$ at cost $O(\log(1/\varepsilon)/\log\log(1/\varepsilon))$. [Paper](../proofs/sweeping-parallel-bands.pdf)
 
 ## Local copies
 

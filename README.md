@@ -4,76 +4,69 @@ Ahmed Bou-Rabee and William Cooperman
 
 [![Lean build](https://github.com/nitromannitol/Bressan-Mixing/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/nitromannitol/Bressan-Mixing/actions/workflows/lean.yml) [![Comparator](https://github.com/nitromannitol/Bressan-Mixing/actions/workflows/comparator.yml/badge.svg?branch=main)](https://github.com/nitromannitol/Bressan-Mixing/actions/workflows/comparator.yml)
 
-Color the lower half of the torus $\mathbb T^2=\mathbb R^2/\mathbb Z^2$ blue and the upper half white, and stir for unit time with a smooth velocity field $b(t,x)$. Bressan (2003) measured the cost of stirring by
+Bressan (2003) conjectured that a smooth, nearly incompressible flow that mixes two fluids on the torus down to scale $\varepsilon$ in unit time has cost at least a constant times $\log(1/\varepsilon)$, where the cost is the integral of $|D_xb|$ over space and time. We show that this is false. For every small $\varepsilon$, a smooth area-preserving flow mixes the lower and upper halves of the torus at scale $\varepsilon$ at cost $O(\log(1/\varepsilon)/\log\log(1/\varepsilon))$. The flow refines horizontal stripes by a factor $B$ at each of $J$ scales by rotating squares, and it takes the vertical translations that every refinement needs from a single family of shears. The cost is $O(B+J)$, and the stripes have period $B^{-J}$.
 
-$$\int_0^1\int_{\mathbb T^2}|D_xb(t,x)|\,dx\,dt$$
+[Paper](proofs/sweeping-parallel-bands.pdf) · [LaTeX source](proofs/sweeping-parallel-bands.tex) · [Referee report](reviews/sweeping-parallel-bands.md) · [Lean proof](lean/README.md)
 
-and conjectured that the cost is at least a constant times $\log(1/\varepsilon)$ whenever the flow changes areas by at most a bounded factor and, at time one, every disk of radius $\varepsilon$ contains at least a fixed fraction of each color. We show that the conjecture is false. For every sufficiently small $\varepsilon$, a smooth area-preserving flow mixes the two colors in every disk of radius $\varepsilon$ at cost $O(\log(1/\varepsilon)/\log\log(1/\varepsilon))$.
+## The conjecture
 
-The proof takes four pages: [PDF](proofs/sweeping-parallel-bands.pdf) · [LaTeX source](proofs/sweeping-parallel-bands.tex). A Lean 4 proof of the theorem is in [lean/](lean/README.md).
+Let $\mathbb T^2=\mathbb R^2/\mathbb Z^2$ and $A=\{(x,y)\in\mathbb T^2:0\leq y<1/2\}$. For a smooth velocity field $b$ on $[0,1]\times\mathbb T^2$, let $X_t$ be its flow, so that $\partial_tX_t(z)=b(t,X_t(z))$ and $X_0(z)=z$. For $0<\kappa<1/2$, a set $E\subset\mathbb T^2$ is **mixed at scale $\varepsilon$ with fraction $\kappa$** if every disk $K$ of radius $\varepsilon$ satisfies $\kappa|K|\leq|K\cap E|\leq(1-\kappa)|K|$.
 
-## Where to find things
+Bressan's Conjecture 1 is the following. Let $0<\kappa<1/2$ and $0<\kappa'\leq1$, and assume that $\kappa'|\Omega|\leq|X_t(\Omega)|\leq|\Omega|/\kappa'$ for every measurable set $\Omega$ and every $t\in[0,1]$. If $X_1(A)$ is mixed at scale $\varepsilon$ with fraction $\kappa$, then
+
+$$\int_0^1\int_{\mathbb T^2}|D_xb(t,x)|\,dx\,dt\geq c(\kappa,\kappa')\log(1/\varepsilon)$$
+
+for a constant $c(\kappa,\kappa')>0$.
+
+Bressan (2003) proved the analogous bound for sorting a row of black and white books that is mixed at scale $\varepsilon$, when exchanging two adjacent blocks costs their combined length. Crippa and De Lellis (2008, Theorem 6.2) proved the conjectured bound with the $L^1$ norm of $D_xb$ in space replaced by the $L^p$ norm for some $p>1$. Cooperman (2023, Theorem 1) proved a version of the conjecture for velocities that are a shear at each time. Brué, Colombo and Johansson (2025) proved a bound at large times for a fixed time-periodic velocity.
+
+## The result
+
+Write $L=\log(1/\varepsilon)$.
+
+**Corollary 2** of the paper states the following. There is an absolute constant $C$ such that, for every sufficiently small $\varepsilon>0$, there is a smooth divergence-free velocity field $b$ on $[0,1]\times\mathbb T^2$ with
+
+$$\int_0^1\int_{\mathbb T^2}|D_xb(t,x)|\,dx\,dt\leq\frac{CL}{\log L}$$
+
+and such that $\sup_K\bigl||K\cap X_1(A)|/|K|-1/2\bigr|$ tends to zero as $\varepsilon\to0$, where the supremum is over all disks $K$ of radius $\varepsilon$.
+
+The flow of a divergence-free field preserves area, so Bressan's hypothesis holds with $\kappa'=1$, and $X_1(A)$ is mixed at scale $\varepsilon$ with fraction $\kappa$ for each fixed $\kappa<1/2$ once $\varepsilon$ is small. The cost divided by $\log(1/\varepsilon)$ tends to zero, so no constant $c(\kappa,\kappa')$ exists. Choosing the parameters at the scale $\varepsilon\delta$ gives one flow of cost $O(M/\log M)$, with $M=\log(1/(\varepsilon\delta))$, whose blue fraction is within $\delta$ of one half in every disk of every radius between $\varepsilon$ and $1/2$ (Corollary 5 of the paper).
+
+The same construction disproves Bressan's Conjecture 2, which concerns separating two sets of unit area that are $\varepsilon$-close by a measure-preserving map. For every small $\varepsilon$ there is a bounded open set $X\subset\mathbb R^2$ of area one, and a smooth divergence-free field supported in a fixed box, whose time-one map carries $X$ into $\{y<-1/2\}$ and $X+(0,\varepsilon)$ into $\{y>1/2\}$ at cost $O(L/\log L)$ ([companion paper](proofs/separating-close-sets-in-the-plane.pdf)). The cost remains $o(\log(1/\varepsilon))$ when the $L^1$ norm of $D_xb$ in space is replaced by the Orlicz norm $L^\Phi$ of a Young function with $\Phi(s)=o(s\log\log s)$ ([note](proofs/stronger-gradient-norms.md)).
+
+## Idea of the proof
+
+Fix an integer $B\geq8$ divisible by four and an integer $J\geq1$, and let $A_h=\{(x,y):0\leq y\bmod h<h/2\}$ be the horizontal stripes of period $h=B^{-J}$. Integrating along vertical chords, every disk of radius $\varepsilon$ meets $A_h$ in a fraction within $h/(2\pi\varepsilon)$ of one half. It therefore suffices to carry $A$ onto $A_h$, up to a set of small area, at cost $O(B+J)$. Taking $B=J=n$, with $n$ the least multiple of four such that $n\geq8$ and $n^{1-n}\leq\varepsilon$, gives $h\leq\varepsilon/n$ and $n=O(L/\log L)$.
+
+Stripes of period $B\ell$ become stripes of period $\ell$ in two steps. Cut the torus into columns of width $\ell$ and the columns into squares of side $\ell$, so that each square has one color. Translating the right half of every column vertically by $B\ell/2$, half a period, leaves exactly one vertical half of each square blue. A quarter turn of each square, in the direction that moves its blue half to the bottom, then gives the stripes of period $\ell$. The quarter turns cost $O(\ell^2)$ each and $O(1)$ in total. The translations cost about $B$, since they form a shear with jumps of size $B\ell/2$ at $2/\ell$ places. Repeating both steps at the widths $\ell=1/B,1/B^2,\dots,h$ costs about $BJ$, which for fixed $B$ is a constant times $\log(1/h)$.
+
+The new step obtains the translations at all widths from a single family of vertical shears. These shears translate the part of the torus on one side of a vertical line while the line crosses the torus once. They translate by a total distance $B$, at cost $O(B)$. To translate a half-column, we exchange it with a strip of the same width on the side where the shears act, and we exchange the two strips back once the half-column has moved by $B\ell/2$. The strip that spent this time in the column misses the same translation, which changes the result only by vertical translations through multiples of $h$, and these leave $A_h$ unchanged. Each exchange is a composition of half-turns of rectangles of side at most $2\ell$, and the exchanges cost $O(1)$ at each width. The operations at finer widths that occur between an exchange and its reverse take place between the two strips, so they commute with the exchange. The total cost is $O(B+J)$.
+
+Finally, each rotation is made smooth. For an integer $p$, the level curves of $H(z)=\frac12\|z\|_{2p}^2$ below the level $1/2$ all have the same period under the Hamiltonian flow of $H$. After a cutoff, this flow at a fixed time is the quarter turn of the square outside a set of small area, at a cost bounded independently of $p$. An affine change of variables gives the half-turn of a rectangle with sides $a$ and $b$ at cost $C\max(a,b)^2$ (Lemma 4 of the paper).
+
+## Files
 
 | File | Contents |
 | --- | --- |
-| [proofs/sweeping-parallel-bands.pdf](proofs/sweeping-parallel-bands.pdf) | The four-page proof of the counterexample, with its [LaTeX source](proofs/sweeping-parallel-bands.tex). |
-| [reviews/sweeping-parallel-bands.md](reviews/sweeping-parallel-bands.md) | The referee report on the four-page proof and the exact computations that test the construction. |
-| [lean/README.md](lean/README.md) | The Lean 4 formalization: what it proves, how its statements differ from the paper, and how to build it. |
-| [lean/Challenge.lean](lean/Challenge.lean) | The five formal theorems, stated using only Mathlib. The comparator checks that the library proves exactly these statements. |
-| [proofs/separating-close-sets-in-the-plane.pdf](proofs/separating-close-sets-in-the-plane.pdf) | A two-page proof that the same construction disproves Bressan's second conjecture, on separating two nearby sets in the plane, with its [LaTeX source](proofs/separating-close-sets-in-the-plane.tex). |
-| [reviews/separating-close-sets-in-the-plane.md](reviews/separating-close-sets-in-the-plane.md) | The referee reports on the two-page proof. |
-| [proofs/stronger-gradient-norms.md](proofs/stronger-gradient-norms.md) | A proof that the counterexample persists for some norms of $D_xb$ slightly stronger than the $L^1$ norm. |
-| [proofs/mixing-a-half-band-on-the-torus.pdf](proofs/mixing-a-half-band-on-the-torus.pdf) | The first proof of the counterexample, six pages, for a sequence of radii tending to zero, with its [LaTeX source](proofs/mixing-a-half-band-on-the-torus.tex). |
-| [reviews/mixing-a-half-band-on-the-torus.md](reviews/mixing-a-half-band-on-the-torus.md) | The referee report on the six-page proof. |
-| [references/](references/README.md) | The cited papers, and a [comparison](references/formulations.md) of the theorem with each published statement of the conjecture. |
-| [history/](history/README.md) | The research before the counterexample: lower bounds for restricted classes of flows, arguments that failed, and the logs of the AI agents. |
+| [proofs/sweeping-parallel-bands.pdf](proofs/sweeping-parallel-bands.pdf) | The paper |
+| [proofs/separating-close-sets-in-the-plane.pdf](proofs/separating-close-sets-in-the-plane.pdf) | The companion paper on Bressan's Conjecture 2 and on the speed of the mixing flow |
+| [proofs/stronger-gradient-norms.md](proofs/stronger-gradient-norms.md) | The extension to Orlicz norms |
+| [history/proofs/mixing-a-half-band-on-the-torus.pdf](history/proofs/mixing-a-half-band-on-the-torus.pdf) | The first version of the paper, which gives the counterexample for a sequence of radii |
+| [reviews/](reviews/) | The referee reports on the paper, its first version and the companion paper |
+| [lean/](lean/README.md) | The Lean proof, its coverage and how to check it |
+| [references/](references/README.md) | The cited papers, and a [comparison](references/formulations.md) of the results with each published form of the conjecture |
+| [history/](history/README.md) | The research before the counterexample |
 
-## The theorem
-
-Let $A=\{(x,y)\in\mathbb T^2:0\leq y<1/2\}$ be the lower half of the torus. For a smooth velocity field $b$ on $[0,1]\times\mathbb T^2$, let $X_t$ be its flow, so that $\partial_tX_t(z)=b(t,X_t(z))$ and $X_0(z)=z$. Bressan conjectured the following. Let $0<\kappa<1/2$ and $0<\kappa'\leq1$. Assume that $\kappa'|\Omega|\leq|X_t(\Omega)|\leq|\Omega|/\kappa'$ for every measurable set $\Omega$ and every $t\in[0,1]$, and that every disk $K$ of radius $\varepsilon$ satisfies $\kappa|K|\leq|K\cap X_1(A)|\leq(1-\kappa)|K|$. Then the cost is at least $c(\kappa,\kappa')\log(1/\varepsilon)$ for a constant $c(\kappa,\kappa')>0$.
-
-Write $L=\log(1/\varepsilon)$. Corollary 2 of the paper is the following. There is an absolute constant $C$ such that, for every sufficiently small $\varepsilon>0$, there is a smooth divergence-free field $b$ on $[0,1]\times\mathbb T^2$ with
-
-$$\int_0^1\int_{\mathbb T^2}|D_xb(t,x)|\,dx\,dt\leq\frac{CL}{\log L}\,,$$
-
-and the blue fraction tends to one half uniformly over disks:
-
-$$\sup_K\left|\frac{|K\cap X_1(A)|}{|K|}-\frac12\right|\longrightarrow0\quad\text{as }\varepsilon\to0\,,$$
-
-where the supremum is over all disks $K$ of radius $\varepsilon$. A divergence-free field has an area-preserving flow, so the area condition holds with $\kappa'=1$. Each fixed $\kappa<1/2$ is attained in every disk once $\varepsilon$ is small, while the cost divided by $\log(1/\varepsilon)$ tends to zero. No constant $c(\kappa,\kappa')>0$ therefore exists.
-
-The paper also proves that one flow can be accurate at all radii at once (Corollary 5). For $0<\varepsilon<1/4$ and $0<\delta\leq1$ with $M=\log(1/(\varepsilon\delta))$ large enough, there is a smooth area-preserving flow of cost at most $CM/\log M$ whose blue fraction is within $\delta$ of one half in every disk of every radius between $\varepsilon$ and $1/2$. Taking $\delta=\varepsilon^q$ for a fixed $q>0$ gives this accuracy at cost $O_q(L/\log L)$.
-
-## How the flow is built
-
-Fix an integer $B\geq8$ divisible by four and an integer $J\geq1$, and put $h=B^{-J}$. Let $A_h=\{(x,y):0\leq y\bmod h<h/2\}$ be the horizontal stripes of period $h$. If the blue set is $A_h$, integrating along vertical chords shows that every disk of radius $\varepsilon$ is blue in a fraction within $h/(2\pi\varepsilon)$ of one half. Theorem 1 of the paper gives a smooth area-preserving flow that carries $A$ onto $A_h$, up to an arbitrarily small area, at cost $C(B+J)$. Take $B=J=n$, where $n$ is the least multiple of four with $n\geq8$ and $n^{1-n}\leq\varepsilon$. Then $h/\varepsilon\leq1/n$ and $n=O(L/\log L)$.
-
-The flow is built from a simpler map that refines the stripes one width at a time. For a width $\ell$, cut the torus into vertical columns of width $\ell$ and cut each column into squares of side $\ell$. If the blue set consists of stripes of period $B\ell$, then each square has one color. Translating the right half of every column vertically by $B\ell/2$, half the period, makes exactly one vertical half of each square blue. Rotating each square by a quarter turn, in the direction that moves its blue half to the bottom, gives the stripes of period $\ell$. Doing this for $\ell=1/B,1/B^2,\dots,h$ in turn carries $A$ to $A_h$. At each width the quarter turns cost $O(\ell^2)$ per square and $O(1)$ in total. Translating the half-columns separately, however, costs about $B$ at each width, so $BJ$ in total.
-
-A single family of vertical shears supplies the translations at all widths, and the operations at different widths are interleaved. As a vertical line moves a distance $s$, the shears translate every point on one side of the line vertically by $Bs$. The line crosses the torus once, and these shears cost $O(B)$ in total. To translate the right half of a column, the construction exchanges it with the strip of the same width at distance $\ell$ from the column on the side being translated. It exchanges the two strips back after the line has moved a distance $\ell/2$ inside the gap between them. In the meantime the material from the column is translated by $B\ell/2$. The material moved into the column misses the same translation. The composition therefore differs from the map that refines one width at a time only by vertical translations of vertical strips through multiples of $h$, which leave $A_h$ unchanged. The operations at finer widths that occur between an exchange and its reverse lie inside the gap, so they commute with the exchange. Each exchange is a composition of half-turns of rectangles of side at most $2\ell$, and all exchanges at one width cost $O(1)$. The two columns of each width that end at $x=1-\ell$ and $x=1$ have no room for an exchange and are translated directly, at total cost $O(1)$ over all widths. The total cost is $O(B+J)$.
-
-Each elementary map is then replaced by a smooth flow. For a rectangle with sides $a$ and $b$, a smooth divergence-free field supported in the rectangle performs its half-turn, or the quarter turn of a square, outside a set of arbitrarily small area at cost at most $C\max(a,b)^2$ (Lemma 4). The field is a cutoff of the Hamiltonian flow of $\frac12\|z\|_{2p}^2$, whose level curves all have the same period. A vertical translation of a strip by $s$ is smoothed at cost $2|s|$. Every flow in the composition preserves area, so the composition of the smooth flows agrees with the composition of the elementary maps outside a set whose area is at most the sum of the exceptional areas.
-
-## Earlier results
-
-Bressan (2003) proved a discrete analogue of the conjecture. Suppose a row of black and white books is mixed at scale $\varepsilon$, meaning that every segment of length $\varepsilon$ contains at least a fraction $\kappa$ of each color, and that exchanging two adjacent blocks costs their combined length. Then sorting the row costs at least $C(\kappa)\log(1/\varepsilon)$. He conjectured the same bound for stirring a fluid, as stated above, and he also posed a second conjecture about separating two nearby sets. Crippa and De Lellis (2008, Theorem 6.2) proved the logarithmic lower bound when the $L^1$ norm of $D_xb$ in space is replaced by the $L^p$ norm for some $p>1$. Cooperman (2023, Theorem 1) proved the $L^1$ bound when the velocity is a shear at every time. Brué, Colombo and Johansson (2025) proved a bound at large times for a fixed time-periodic velocity. The flows above use rotations of squares and rectangles as well as shears, and they depend on $\varepsilon$.
-
-## Bressan's second conjecture
-
-Bressan's Conjecture 2 concerns two sets $X$ and $Y$ in $\mathbb R^n$ of unit measure for which there is a measure-preserving map $\phi:X\to Y$ with $|x-\phi(x)|\leq\varepsilon$ for all $x\in X$. If the flow of a smooth velocity field changes areas by at most a bounded factor and if, at some time $T$, the image of every point of $X$ is at distance at least one from the image of every point of $Y$, he conjectured that the cost up to time $T$ is at least $C\log(1/\varepsilon)$. The [two-page paper](proofs/separating-close-sets-in-the-plane.pdf) shows this is false. For every sufficiently small $\varepsilon$ there is a bounded open set $X\subset\mathbb R^2$ of area one, and a smooth divergence-free field supported in a fixed box, whose time-one map carries $X$ into $\{y<-1/2\}$ and $Y=X+(0,\varepsilon)$ into $\{y>1/2\}$, at cost $O(L/\log L)$. The same holds in every dimension at least two, by taking products with a cube. The proof first builds a flow on the torus that mixes as in the theorem above with maximum speed $1/4+o(1)$, and the constant $1/4$ cannot be lowered: some blue particle must reach the disk centered at height $3/4$.
-
-The [note on stronger norms](proofs/stronger-gradient-norms.md) shows that the cost can be measured in the Orlicz norm $\|D_xb(t,\cdot)\|_{L^\Phi}$ for every Young function $\Phi$ with $\Phi(s)=o(s\log\log s)$ as $s\to\infty$, and the integral in time is still $o(\log(1/\varepsilon))$.
+The LaTeX source of each paper is next to its PDF.
 
 ## Formalization
 
-The Lean 4 package in [lean/](lean/README.md) proves the theorem on the torus. Its declaration `Bressan.no_logarithmic_lower_bound` states that no constants $c>0$ and $\varepsilon_0>0$ satisfy $c\log(1/\varepsilon)\leq\text{cost}$ for every smooth area-preserving flow that leaves at least a fraction $1/(64\pi)$ of each color in every disk of radius $\varepsilon<\varepsilon_0$. The declaration `Bressan.all_small_radii` gives, for every sufficiently small radius, a flow of cost $O(L/\log L)$ that leaves at least a fraction $1/4$ of each color in every disk of that radius, with the deviation from one half tending to zero uniformly. Corollary 5 is `Bressan.Consequences.joint_accuracy`. The formal flows are smooth flows on the plane, periodic under $\mathbb Z^2$, with Jacobian one at every time, and the cost uses the Frobenius norm of $D_xb$. The [lean/README.md](lean/README.md) file lists every difference from the paper. The planar theorem and the note on stronger norms are not formalized.
-
-The file [lean/Challenge.lean](lean/Challenge.lean) imports only Mathlib and states these theorems, together with `Bressan.counterexample` and `Bressan.Consequences.superpolynomial_accuracy`, with `sorry` in place of the proofs. The [comparator](https://github.com/leanprover/comparator) checks that the library proves exactly these five statements, using only the axioms `propext`, `Classical.choice` and `Quot.sound`, and that both the Lean kernel and the nanoda kernel accept the proofs. The two badges above show the latest results, on the main branch, of the workflow that builds the package and checks its axioms and of the workflow that runs the comparator. Both run on a self-hosted Linux runner.
+The Lean 4 proof in [lean/](lean/README.md) covers Theorem 1 and Corollaries 2 and 5 of the paper, and the negation of Bressan's Conjecture 1 for area-preserving flows. The companion paper is not yet formalized. The file [lean/Challenge.lean](lean/Challenge.lean) states these theorems using only Mathlib, and the comparator checks that the library proves exactly these statements using only the standard axioms. The [Lean README](lean/README.md) lists every difference between the formal statements and the paper.
 
 ## Use of artificial intelligence
 
-AI agents carried out the mathematical work and drafted the papers without human involvement. The six-page construction arose from independent Gemini Neon and Gemini Carbon sessions coordinated by Codex. A GPT-6.2 Astra agent at maximum reasoning effort developed the four-page construction, wrote the draft and tested the finite maps, and it also developed the planar construction and the speed bound. Codex coordinated the checks and edited the text. Separate GPT-6.2 Sol sessions reviewed each proof; their reports are in [reviews/](reviews/). Codex agents and an Opus agent produced the Lean 4 formalization.
+AI agents developed the construction, carried out the mathematical work and drafted the papers without human involvement. Independent Gemini Neon and Gemini Carbon sessions, coordinated by Codex, found the construction of the first version of the paper. A GPT-6.2 Astra agent at maximum reasoning effort found the construction of the present version and the planar construction, wrote the drafts and tested the finite maps. Codex coordinated the checks and edited the text. Separate GPT-6.2 Sol sessions refereed each proof. Codex agents and an Opus agent wrote the Lean proof, and a Claude Opus agent rewrote the exposition of the papers. The authors take responsibility for the mathematical content and presentation.
 
-## The research before the counterexample
+## Earlier research
 
-From 22 to 23 November 2026, before the counterexample was found, the agents tried to prove the conjecture. They proved the logarithmic lower bound for several restricted classes of flows. These include flows built from a bounded number of shear directions, steady divergence-free flows of mean zero, and a bounded number of successive steady flows. They also recorded many arguments that failed. These results, the failed arguments and the agents' logs are indexed in [history/README.md](history/README.md). The drafts, referee correspondence and numerical checks from the search for the counterexample on 24 and 25 November are on the branches [research/neon-xhigh](https://github.com/nitromannitol/Bressan-Mixing/tree/research/neon-xhigh), [research/astra-simplification](https://github.com/nitromannitol/Bressan-Mixing/tree/research/astra-simplification/advisor/astra-simplification) and [research/astra-strengthening](https://github.com/nitromannitol/Bressan-Mixing/tree/research/astra-strengthening/advisor/astra-strengthening).
+Before the counterexample was found, AI agents spent 22 and 23 November 2026 trying to prove the conjecture. They proved the logarithmic bound for several restricted classes of flows, including steady divergence-free flows of mean zero, and they recorded the arguments that failed. This work is indexed in [history/](history/README.md).
