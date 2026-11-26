@@ -55,7 +55,7 @@ Bressan (2003) proved the analogue of Conjecture 1 for sorting a row of black an
 
 ## Open question
 
-The optimal rate is open. The cost of mixing at scale $\varepsilon$ must tend to infinity as $\varepsilon\to0$ ([proof](history/proofs/qualitative-cost.pdf)), but no explicit rate of growth is known, and the flows above cost $O(L/\log L)$. [Working notes](research/optimal-rate/research.md) on this question are in progress.
+The optimal rate is open. The cost of mixing at scale $\varepsilon$ must tend to infinity as $\varepsilon\to0$ ([proof](history/proofs/qualitative-cost.pdf)), but no explicit rate of growth is known, and the flows above cost $O(L/\log L)$. Proposition 6 of the [paper](proofs/sweeping-parallel-bands.pdf) on Conjecture 1 proves that $L/\log L$ is optimal among compositions of half turns of rectangles, quarter turns of squares and vertical shears $(x,y)\mapsto(x,y+g(x))$, when a turn costs the square of the longer side of its rectangle and a shear costs the total variation of $g$. [Working notes](research/optimal-rate/research.md) on this question are in progress.
 
 ## Formalization
 
