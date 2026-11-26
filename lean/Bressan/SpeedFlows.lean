@@ -66,6 +66,14 @@ theorem transport_error (M₁ M₂ : Torus ≃ᵐ Torus) (h₂ : MeasurePreservi
     (A B C : Set Torus) :
     volume.real ((M₂ '' (M₁ '' A)) ∆ C) ≤
       volume.real ((M₁ '' A) ∆ B) + volume.real ((M₂ '' B) ∆ C) := by
-  sorry
+  set S := M₁ '' A
+  have hmeas : volume.real ((M₂ '' S) ∆ (M₂ '' B)) = volume.real (S ∆ B) := by
+    rw [← Set.image_symmDiff M₂.injective, M₂.image_eq_preimage_symm]
+    exact congrArg ENNReal.toReal ((h₂.symm M₂).measure_preimage_equiv _)
+  calc volume.real ((M₂ '' S) ∆ C)
+      ≤ volume.real (((M₂ '' S) ∆ (M₂ '' B)) ∪ ((M₂ '' B) ∆ C)) :=
+        measureReal_mono (symmDiff_triangle _ _ _)
+    _ ≤ _ := measureReal_union_le _ _
+    _ = _ := by rw [hmeas]
 
 end Bressan.Speed
