@@ -6,7 +6,7 @@ Background results used without a new check (checked in `earlier/referee.md`): T
 
 ## Status table
 
-Updated 2026-11-26 13:47 EST, against `research.md` as of 13:42 (842 lines). Line numbers in this table refer to that version. "Fixed" means that the fix has been made in `research.md` and I have checked the revised text. (Entries 1 and 2 were first stamped 13:40 and 13:55 by mistake. They were written at about 13:20 and 13:24.)
+Updated 2026-11-26 14:02 EST, against `research.md` as of 14:01 (1085 lines). Line numbers for §5 refer to that version; the rows for §§1–4 keep the line numbers of the 13:42 version, which are unchanged up to line 842. "Fixed" means that the fix has been made in `research.md` and I have checked the revised text. (Entries 1 and 2 were first stamped 13:40 and 13:55 by mistake. They were written at about 13:20 and 13:24.)
 
 | Claim (location in `research.md`) | Verdict | One line |
 |---|---|---|
@@ -26,6 +26,12 @@ Updated 2026-11-26 13:47 EST, against `research.md` as of 13:42 (842 lines). Lin
 | Corollary 3.6b (lines 756–766) | **Correct** | Mollifying each BV profile does not raise its cost, and $|F_\mu(A_1)\triangle F(A_1)|\to0$ by induction on the number of maps. So arbitrarily interleaved BV shears in any rational directions plus convex maps need $N_C\ge\varepsilon^{-2+o(1)}$ turns at cost $o(L)$. |
 | Proposition 4.1 (lines 772–798) | **Correct** | Checked by hand and on a cellular flow. Probably known in substance; I have no reference. |
 | Corollary 4.2 (lines 800–808) | **Correct** | Its reading in §4.2 (line 822) is now restricted to schemes without interleaving; fixed. |
+| **Theorem 5.1** (lines 854–935) | **Correct** | Every step checked (Entry 5, item 33). The reference disks are frozen at fine turns while the actual trajectories are followed, and the distance is truncated at $\delta$. A fine turn of diameter $D<\rho$ then costs at most $|\Omega_i|\log(1+D/\delta)$, and the two-disk argument closes the proof. New as far as I can tell. |
+| **Corollary 5.2** (lines 937–965) | **Correct** | It sums (5.1) over $Q\approx32A_{\rm area}/\kappa$ disjoint bands of scales. This gives (5.3), and then $KA_S+A_{\rm Lip}+A_C>\frac\kappa{129}\sqrt{\log\frac\kappa{64\varepsilon}}-1$, with no restriction on direction switches or on turns. The arithmetic was checked numerically. New as far as I can tell. |
+| **Corollary 5.3** (lines 967–975) | **Correct** | It mollifies the BV shears as in Corollary 3.6b. Arbitrary interleavings of vertical and horizontal shears with rectangle turns cost at least $c\sqrt L$. This partly answers Q2, item 1 ($\sqrt L$ against the upper bound $L/\log L$). |
+| Proposition 5.4 (lines 981–1015) | **Correct** | Disk flows are handled by freezing the disks and the Poincaré bound along chords of Proposition 3.2b. |
+| Theorem 5.5 (lines 1017–1051) | **Correct** | The flow of $b$ is followed inside the disks moved by $v$. The extra term is $\|b-v\|_{L^1}/\delta$. |
+| Corollary 5.6 (lines 1053–1066) | **Correct** | $\|w\|_{L^1}\le\frac{2\sqrt{\log(e+\Lambda)}}{\Lambda}\operatorname{cost}(w)$ when $\hat w$ vanishes below frequency $\Lambda$; checked. |
 
 ## Entries
 
@@ -377,3 +383,74 @@ I did not rerun `scripts/test_q2_q3_bounds.c`. My own tests of Proposition 4.1 a
 - Item 3, revised: the statement $\int\log|DX_1|_{\rm op}\le\operatorname{cost}(b)$ is correct, since $\frac{d}{dt}\log|DX_t(x)|_{\rm op}\le|D_xb(t,X_t(x))|_F$, integrated with area preservation. How the claimed "cost $\ge B\log4$ per level" follows from it depends on the area of the conjugated rectangles. It also needs the time-one map to agree with the conjugated turn on a set where both are differentiable. §4.2 is labelled [HEURISTIC], so this is a comment, not a verdict.
 
 No issue is open in `research.md` at this snapshot.
+
+## Entry 5 — 2026-11-26 14:02 EST (snapshot of `research.md` as of 14:01, 1085 lines: new §5)
+
+Claims about larger classes of moves are checked here, ahead of everything except claims about general flows.
+
+### 33. Theorem 5.1 (lines 854–935): Correct
+
+*Construction of the sets.* Each coarse set $D_k(c)$ is obtained by applying the bijections, the interiors of images, or the identity. So it is open, has area $\pi\rho^2$, and satisfies $\operatorname{dist}(z,D_k(c)^c)\le\rho$ for every $z$. The integrand of $\Phi_k$ is therefore in $[0,\log(\rho/\delta)]$.
+
+*Shear step.*
+- Points outside $D_{k-1}(c)$ stay outside, and their integrand stays at its maximum $\log(\rho/\delta)$.
+- For points inside, $h=\max(\log r,\log\delta)$ is Lipschitz in $t$. Its derivative vanishes where $r<\delta$, and $h$ has a local minimum where $r=\delta$, so $-h'\le|(\log r)'|$.
+- The change of variables $z_0=F_{k-1}(u)$ is injective and preserves area, and the integrand is nonnegative, so the restriction to $F_{k-1}(B_\rho(c))$ can be dropped.
+- The static estimate of Theorem 3.5, Case A, then applies at each time to the open set $D'_t$.
+- $|\{c:w\in D'_t(c)\}|=\pi\rho^2$ for almost every $w$, because $D_{k-1}(c)$ is the image of $B_\rho(c)$ under a fixed area-preserving coarse composition, up to a null set independent of $c$.
+
+*Coarse turn ($D_k\ge\rho$).*
+- If $z\notin D$, the old integrand is at its maximum and the increment is $\le0$.
+- If $z\in D\setminus\partial\Omega_k$, then $f_k(z)\in D'$. The inequality $\max(a,\delta)/\max(b,\delta)\le\max(a/b,1)$ holds in all four cases ($a\gtrless b$, $b\gtrless\delta$).
+- Bound (3.4) then gives $|\Omega_k|\log^+L_k+15D_k^2$, since $D_k\max(D_k,\rho)=D_k^2$.
+
+*Fine turn ($D_k<\rho$).* The reference set is frozen. Moving a point by at most $D_k$ changes $\max(\operatorname{dist}(\cdot,D^c),\delta)$ by a factor at most $1+D_k/\delta$. The set of moved points has area $|F_{k-1}^{-1}(\Omega_k)|=|\Omega_k|$.
+
+*Two disks.*
+- $B_\rho(c_1)\cap B_\rho(c_2)=\emptyset$, and disjointness is kept by bijections, by interiors of images, and by the identity.
+- $\min(\max(r_1,\delta),\max(r_2,\delta))\le\max(d(Fu,Fv),\delta)$, and both logarithms are nonnegative.
+- Averaging over $c_1\in B_\rho(u)$ and $c_2\in B_\rho(v)$ uses one marginal for each term. This gives the factor $2$ and the constants $3,22,2,30,2$ of (5.1).
+
+### 34. Corollary 5.2 (lines 937–965): Correct
+
+- *Scales.* $\rho_Q=\varepsilon R^Q=\kappa/64$. So $4\rho_q\le\kappa/16\le d(u,v)$, and $\max(d(Fu,Fv),\delta_q)=\delta_q$ on the support.
+- *Fine terms.* With $|\Omega_i|\le D_i^2$, the fine terms with $D_i\le\delta_q$ cost at most $2|\Omega_i|\log2<2D_i^2$; together with $30\sum D_i^2$ this gives $32A_C$. The fine terms with $\delta_q<D_i<\rho_q$ cost at most $2|\Omega_i|(\log2+\log R)$.
+- *Bands.* The open intervals $(\delta_q,\rho_q)$ are pairwise disjoint, so each turn appears in at most one band.
+- *(5.3).* $2A_{\rm area}/Q\le\kappa/16$, and $Q\le1+32A_{\rm area}/\kappa$. Note the factor $Q$ in front of the cost of shears, coarse turns and Lipschitz maps. That factor is what produces $\sqrt L$ rather than $L$, as §5.4 item 1 explains.
+- *(5.4).* $(\kappa/16)L_0<\frac{1025}\kappa(X+1)^2$ gives $X+1>\kappa\sqrt{L_0}/128.07$.
+- *Numerics* (`referee-scripts/cor52_arith_check.py`). On the whole region $X+1\le\kappa\sqrt{L_0}/129$, the worst ratio of the right side of (5.3) to its left side is $0.984<1$, with all the cost put in $A_C=A_{\rm area}=X$.
+
+### 35. Corollary 5.3 (lines 967–975): Correct
+
+The mollification argument is that of Corollary 3.6b (Entry 3, item 28). It needs $\eta<\kappa/8$ strictly, and it leaves $A_C$, $A_{\rm area}$ and $A_{\rm Lip}$ unchanged.
+
+**Significance.** For arbitrary interleavings of vertical shears, horizontal shears, and rectangle or square turns, this gives $A_S+A_C\ge c\sqrt L$. There is no dependence on the number of direction switches or on the number and sizes of the turns. Together with the upper bound $O(L/\log L)$, which holds in this model, the order lies between $\sqrt L$ and $L/\log L$. As far as I can tell the result is new: `refs/earlier-attempts.md` and `refs/shear-directions.pdf` cover shears alone, and Theorem 1.1 covers a single shear direction.
+
+### 36. Proposition 5.4 (lines 981–1015): Correct
+
+- Disk flows freeze the reference sets.
+- $\log(1+x)\le x$.
+- $\int d(f_kz,z)\,dz\le r_k\operatorname{cost}(v_k)$ is Proposition 3.2b (Entry 3, item 27).
+- (5.7) holds for every $\delta\in[\varepsilon,\kappa/64]$.
+- The two choices $\delta=\max(\varepsilon,W_D)$ and $\delta=\max(\varepsilon,r_{\max})$ give (5.5) and (5.6). When $W_D\ge\kappa/64$ or $r_{\max}\ge\kappa/64$, the left side is $0$.
+
+### 37. Theorem 5.5 (lines 1017–1051): Correct
+
+- *Lipschitz bound.* $|r(t)-r(s)|\le(\|b\|_\infty+\|v\|_\infty)|t-s|$, so $h$ is Lipschitz in $t$.
+- *Derivative.* Where $r>\delta$: $p(s)=\tilde X_s(q_0)\in\partial D_s(c)$ gives $g\ge r$ with equality at $t$, so $r'(t)=(v(p)-b(z))\cdot(p-z)/r$. Splitting $b(z)-v(p)=(v(z)-v(p))+(b(z)-v(z))$ gives the stated bound on $-\partial_th$, because $|p-z|=r>\delta$.
+- *Integration.* The first term is bounded through the static estimate of Case A at each fixed $t$, applied to $D_t(c)=\tilde X_t(B_\rho(c))$, with the same averaging over $c$. The second term averages to $\|b(t)-v(t)\|_{L^1}/\delta$, by Tonelli and area preservation of $X_t$.
+- *Conclusion.* Disjointness of $\tilde X_1(B_\rho(c_i))$ and the two-disk argument give (5.8). The choice of $\delta$ in (5.9) is fine.
+- *Novelty.* It is related in spirit to the result in `refs/earlier-attempts.md` that a small error in the velocity bounds mixing below a coarser scale ("approximating-the-velocity-on-a-grid"). This version, with a $K$-shear field as reference and the error $\|b-v\|_{L^1}$ entering only through the cutoff, appears to be new.
+
+### 38. Corollary 5.6 (lines 1053–1066): Correct
+
+- $\|w-w*p_{s^2}\|_{L^1}\le\sqrt\pi s\|D_xw\|_{L^1}$.
+- $\|w*p_{s^2}\|_{L^2}\le e^{-4\pi^2s^2\Lambda^2}\|w\|_{L^2}=(e+\Lambda)^{-1}\|w\|_{L^2}$, since all modes have $|\xi|\ge\Lambda$.
+- $\|w\|_{L^2}\le\sqrt2\|D_xw\|_{L^1}$ by Lemma 2.4; $w$ has mean zero.
+- $\frac1{2\sqrt\pi}+\sqrt2<2$, together with $(e+\Lambda)^{-1}\le\Lambda^{-1}\sqrt{\log(e+\Lambda)}$.
+- Then (5.8) with the stated $\delta$ gives (5.10).
+
+### 39. §§5.3–5.4
+
+- §5.3 is numerical; I did not rerun the C programs.
+- §5.4 is heuristic. Item 1 is a fair diagnosis: (5.1) charges shears and coarse turns once per band of scales, and a turn of diameter $D$ inside a band costs $|\Omega|\log(1+D/\delta)$. So the band summation cannot beat $\sqrt L$ without a new idea.

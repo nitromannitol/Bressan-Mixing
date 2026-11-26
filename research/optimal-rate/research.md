@@ -519,6 +519,8 @@ $$
 - *$\pm 90^\circ$ quarter-turns of injectively embedded squares at arbitrary angles $\theta_i\in[0,\pi)$ (since $z\mapsto c \pm J(z-c)$ is a global isometry of $\mathbb T^2$);*
 - *arbitrary-angle rotations of open disks $B_{r_i}(c_i)$ of radius $r_i \le 1/4$ (since on $B_{1/4}(c_i)$ Euclidean distance equals torus distance $d$, so every rotation about $c_i$ is an exact $d$-isometry of $B_{r_i}(c_i)$).*
 
+*(Relation to Hadžić–Seeger–Smart–Street [2018], `refs/hadzic-seeger-smart-street.pdf` Theorem 7.1: When $A_S = 0$ — no shears — Theorem 3.1 gives $\frac{\kappa}{16}\log\frac{\kappa}{16\varepsilon} \le \widetilde A_C + 2 M_C \le \frac54\widetilde A_C + 2$, recovering and extending Theorem 7.1 of Hadžić–Seeger–Smart–Street [2018] from $90^\circ$ rotations of axis-parallel squares to arbitrary convex bi-Lipschitz domains; see also Theorem 5.7 below for a direct Bianchini semi-norm extension that additionally tolerates small-cost shears and smooth divergence-free flows.)*
+
 *Proof.* Steps 1, 2, 4, 5, and 6 of Theorem 1.1 (`earlier/research.md` §2.2) use only that each move in $\mathcal C$ preserves area and fixes $\mathbb T^2\setminus\Omega_i$ pointwise (so $x(u_k)$ is constant between visits to $\{\Omega_i\}$, and $\nu(\mathcal P) = 1 + \sum_{i\in\mathcal C}|\Omega_i| = M_C$). It remains only to check Step 3 for a single reversed move $\psi_i = f_{N+1-i}^{-1}$ supported in $\Omega_i$.
 - Pairs with both points outside $\Omega_i$ contribute $0$; pairs with both points inside $\Omega_i$ contribute at most $|\Omega_i|\log^+\operatorname{Lip}_d(\psi_i|_{\Omega_i})$ through the first marginal of $\pi_{i-1}$.
 - For a crossing pair ($z\in\Omega_i, w\notin\Omega_i$), let $\ell(z) := \operatorname{dist}_{\mathbb R^2}(\hat z, \partial\widehat\Omega_i)$ for the unique lift $\hat z\in\widehat\Omega_i$. By injectivity of $\widehat\Omega_i \to \mathbb T^2$, any torus geodesic from $z$ to $w$ lifts to a segment leaving $\widehat\Omega_i$, so $d(z,w) \ge \ell(z)$. Since $\psi_i(\Omega_i) = \Omega_i$, we have $d(\psi_i z, z) \le D_i$, so $\log^+\frac{d(\psi_i z, w)}{d(z, w)} \le \log(1 + \frac{D_i}{\ell(z)})$.
@@ -761,6 +763,8 @@ $$
 $$
 with $\tilde h := h\circ\widetilde F^{-1}\in L^1(\mathbb T^2)$, and approximating $\tilde h$ in $L^1$ by continuous functions shows the second term $\to 0$ as $\mu\to 0$. Taking $h = \mathbf 1_{A_1}$ yields $|F_\mu(A_1)\triangle F(A_1)| \to 0$. Since $\delta < \kappa/8$, choosing $\mu > 0$ small enough ensures $|F_\mu(A_1)\triangle E| \le \kappa/8$, and applying Corollary 3.6 ($K = 1$) to $F_\mu$ gives both bounds with $A_S(F_\mu) \le A_S$. $\square$
 
+*(Relation to Hadžić–Seeger–Smart–Street [2018] §6.3 and Cooperman [2023], `refs/cooperman-shears.pdf`: Section 6.3 of `refs/hadzic-seeger-smart-street.pdf` proposes mixing $\mathbb Z^2/2n\mathbb Z^2$ from $A_0=[1,n]\times[1,2n]$ to the checkerboard using periodic strip slides of shift $1/(2n)$ composed with global $90^\circ$ rotations of the torus. Global $90^\circ$ torus rotations merely conjugate horizontal slides to vertical slides (leaving $N_C = 0$), so this discrete problem is the pure-shear $N_C = 0$ case settled with sharp bound $\ge c n\log n$ slides by Cooperman [2023] Theorem 1, `refs/shear-directions.pdf`, and Theorem 3.5 / Corollary 3.6b above. Combining the moves of §6.3 (horizontal and vertical slides) with the localized square quarter-turns of §7 produces precisely the $S_V + S_H + R$ model analyzed in Section 5 below.)*
+
 ---
 
 ## 4. Q3: Scale-Invariant Displacement Rigidity and Analysis of Mechanisms Beyond Theorem 1.1 (2026-11-26 13:15 EST)
@@ -818,6 +822,7 @@ In `sweeping-parallel-bands.tex`, cost $= O(B + J)$ achieves $L = J\log B$. Any 
   2. *Horizontal-shear conjugation of a vertical sweep ($H^{-1}\circ S_t^V\circ H$):* Produces localized strip shifts, but with $O(1)$ cost of $H$ the shift distance is bounded by the band height, giving no super-polynomial amplification.
   3. *Hyperbolic Baker-map conjugation ($T_B(x,y) = (\{2^B x\}, (y+\lfloor 2^B x\rfloor)/2^B)$, as a heuristic discrete proxy — note per `earlier/referee.md` #17 that no cost-$O(B)$ smooth realization of $T_B$ is proved) and smooth-collar Arnold cat-map conjugation ($C^B$, realized outside area $\eta$ by $2B$ smooth periodic shears of total cost $\approx 4B$):* Both realize vertical/rational shears of exponential TV ($\sim 2^B$ or $\lambda^{2B}$) at cost $O(B)$. However, applying $T_B$ or $C^B$ outside the $J$ levels pays $O(B)$ per level (cost $O(JB)$ for $L \sim JB$, no better than $O(L)$), while running the sweep inside $T_B$ compresses vertical stripe period $p' = 2^{-B}\ell_{j-1}$ and stretches column width $w' = 2^B\ell_j$ in lockstep ($\det DT_B = 1$), so that turning $w'\times w'$ squares inside $T_B$ refines only by the unconjugated slope $B' = p'/w'$, while realizing the conjugated quarter-turns $T_B\circ Q_I\circ T_B^{-1}$ on rectangles of aspect ratio $4^B$ forces Jacobian norm $4^B$ everywhere (hence smooth flow cost $\ge B\log 4$ per level by $\int\log|DX_1|\le\operatorname{cost}(b)$).
   4. *Funneling all columns through a narrow high-slope zone of width $w = B/R$:* Blocked in the rectangle + vertical-shear model by the Visit-Area Lemma (Theorem 2.3 of `earlier/research.md`), which forces rectangle cost $\Omega(\log(R/B))$ per level (matching the extra gain $J\log(R/B)$).
+  5. *Curved, radial, or fractal sweeping fronts $\Gamma(t)$ of length $P(t)$:* Suppose a moving shear discontinuity $\Gamma(t)$ of length $P(t)$ sweeps across $\mathbb T^2$ at normal speed $v_\perp(t)$ (sweeping total area $\int_0^1 P(t) v_\perp(t)\,dt = 1$), carrying tangential velocity jump $U(t)$ (total $L^1$ gradient cost $\int_0^1 P(t) U(t)\,dt = B$). A strip of width $\ell$ parked at normal distance $\ell$ ahead of $\Gamma(t)$ stays ahead of the front for dwell time $\Delta t \approx \ell / v_\perp(t)$ and accumulates tangential shift $\Delta \approx \frac{U(t)}{v_\perp(t)}\ell$. Integrating the local refinement ratio $\Delta / \ell$ over the area element $dA = P(t) v_\perp(t)\,dt$ yields the exact flux conservation law $\int_{\mathbb T^2} (\Delta(z)/\ell)\,dz = \int_0^1 \frac{U(t)}{v_\perp(t)}\,P(t)v_\perp(t)\,dt = \int_0^1 P(t)U(t)\,dt = B$, so curvature or fractal length $P(t) \gg 1$ cancels out and cannot amplify the area-averaged slope beyond $B$.
 - **Path II (Sub-unit cost $o(1)$ per refinement/rotation level across $J$ levels; clarified 2026-11-26 13:45 EST after `referee.md` Entry 2, item 23):**
   Corollary 4.2 rules out **uninterleaved** sequential Path II for **all** smooth divergence-free flows — i.e., any scheme that passes at successive times through sets within area $1/16$ of $A_{\ell_J}, A_{\ell_{J-1}}, \dots, A_{\ell_1}$ (or of $V_\ell$ followed by $A_\ell$) must pay cost $\ge J/512$. (It does not directly rule out interleaved schemes like `sweeping-parallel-bands.tex` whose intermediate states are not stripes.) Moreover, Corollary 3.6 proves that in the arbitrary-direction $K$-shear + convex-turn model, achieving $K A_S + A_C + A_{\mathrm{Lip}} = o(L)$ requires $P_C \ge \varepsilon^{-1+o(1)}$ and $N_C \ge \varepsilon^{-2+o(1)}$ tiny turns.
 
@@ -1014,13 +1019,222 @@ $$
 $$
 If $W_D < \kappa/64$, choosing $\delta := \max(\varepsilon, W_D) \in [\varepsilon, \kappa/64]$ gives $W_D/\delta \le 1$ and (5.5) (while if $W_D \ge \kappa/64$, the left-hand side of (5.5) is $0$). Similarly, if $r_{\max} < \kappa/64$, choosing $\delta := \max(\varepsilon, r_{\max})$ gives $W_D/\delta \le (r_{\max}/\delta) A_D \le A_D$ and (5.6) (while if $r_{\max}\ge \kappa/64$, the left-hand side of (5.6) is $0$). $\square$
 
+**Theorem 5.5 (Continuous $L^1$-velocity stability of $K$-shear mixing bounds — Q1/Q2) [PROVED — 2026-11-26 14:00 EST].** *Let $b$ be any smooth divergence-free velocity field on $[0,1]\times\mathbb T^2$ with flow $X_t$, and let $v$ be any smooth $K$-shear velocity field on $[0,1]\times\mathbb T^2$ (as in Theorem 3.5) with flow $\widetilde X_t$. Then for every $\rho\in(0, 1/4]$, every $\delta\in(0, \rho]$, and every nonnegative Borel measure $\pi$ on $\mathbb T^2\times\mathbb T^2$ with both marginals $\pi_1, \pi_2 \le \mathrm{Leb}$,*
+$$
+\iint_{\{d(u,u')\ge 4\rho\}} \log^+\frac{\rho}{\max\big(d(X_1 u, X_1 u'),\ \delta\big)}\,d\pi(u, u')
+\ \le\ 3 + 22 K\,\operatorname{cost}(v) + \frac{2}{\delta}\|b - v\|_{L^1([0,1]\times\mathbb T^2)}.
+\tag{5.8}
+$$
+*In particular, if $|X_1(A_1)\triangle E| \le \eta \le \kappa/8$ for a set $E$ that is $\kappa$-mixed at scale $\varepsilon < \kappa/64$ ($\kappa\in(0,1/2)$), then*
+$$
+\frac{\kappa}{8}\log^+\frac{\kappa/64}{\max\big(\varepsilon,\ \|b - v\|_{L^1([0,1]\times\mathbb T^2)}\big)} \ \le\ 5 + 22 K\,\operatorname{cost}(v).
+\tag{5.9}
+$$
+
+*Proof.* Set $D_t(c) := \widetilde X_t(B_\rho(c))$ ($t\in[0,1]$, $c\in\mathbb T^2$). Each $D_t(c)$ is open with $|D_t(c)| = \pi\rho^2$, so $r(t, c, u) := \operatorname{dist}(X_t(u), D_t(c)^c) \le \rho$ everywhere. Define $\Phi(t, c) := \int_{B_\rho(c)} \log\frac{\rho}{\max(r(t, c, u), \delta)}\,du \ge 0$, with $\frac{1}{\pi\rho^2}\int_{\mathbb T^2}\Phi(0, c)\,dc \le \frac32$.
+
+Put $M_0 := \|b\|_\infty + \|v\|_\infty$. For any $0 \le s < t \le 1$ and any $q \in D_s(c)^c$, we have $\widetilde X_t(\widetilde X_s^{-1}(q)) \in D_t(c)^c$ and
+$$
+d\big(X_t(u),\ \widetilde X_t(\widetilde X_s^{-1}(q))\big)
+\le d(X_t(u), X_s(u)) + d(X_s(u), q) + d\big(q, \widetilde X_t(\widetilde X_s^{-1}(q))\big)
+\le d(X_s(u), q) + M_0|t - s|.
+$$
+Taking the infimum over $q\in D_s(c)^c$ and interchanging $s, t$ shows $|r(t, c, u) - r(s, c, u)| \le M_0|t - s|$, so $t\mapsto h(t, c, u) := \log\max(r(t, c, u), \delta)$ is $(M_0/\delta)$-Lipschitz on $[0,1]$ uniformly in $(c, u)$.
+
+Fix $(t, c)$ and $u\in B_\rho(c)$ such that $s\mapsto r(s, c, u)$ and $s\mapsto h(s, c, u)$ are differentiable at $t$, and such that $z\mapsto \operatorname{dist}(z, \partial D_t(c))$ is differentiable at $z(t) := X_t(u)$ whenever $z(t)\in D_t(c)$ (which holds for a.e. $(t, c, u)$ by area preservation of $X_t$).
+- If $r(t, c, u) \le \delta$, then $\partial_t h(t, c, u) = 0$ (constant on $\{r < \delta\}$ and local minimum at $r = \delta$).
+- If $r(t, c, u) > \delta$, then $z(t) \in D_t(c)$ and $r(t, c, u) \in (\delta, \rho]\subset(0, 1/4]$, so $z(t)$ has a unique closest boundary point $p \in \partial D_t(c)$ (measurable as $p = z(t) - r\nabla_z r$) joined to $z(t)$ by a unique shortest torus lift vector $p - z(t)\in[-1/4, 1/4]^2$. Setting $q_0 := \widetilde X_t^{-1}(p) \in \partial B_\rho(c)$ and $p(s) := \widetilde X_s(q_0) \in \partial D_s(c)$, the smooth function $g(s) := d(X_s(u), p(s))$ satisfies $g(s) \ge r(s, c, u)$ with equality at $s = t$, so $r'(t) = g'(t) = \frac{(v(t, p) - b(t, z(t)))\cdot(p - z(t))}{r(t)}$. Splitting $b(t, z) - v(t, p) = (v(t, z) - v(t, p)) + (b(t, z) - v(t, z))$ yields
+  $$
+  -\partial_t h(t, c, u)
+  \ \le\ \left|\frac{\big(v(t, p) - v(t, z(t))\big)\cdot(p - z(t))}{r(t)^2}\right| + \frac{|b(t, z(t)) - v(t, z(t))|}{\delta}.
+  $$
+
+Integrating over $t\in[0,1]$, $u\in B_\rho(c)$, and averaging over $c\in\mathbb T^2$ with weight $\frac{1}{\pi\rho^2}$:
+- For the first term, changing variables $z = X_t(u)$ maps $\{u\in B_\rho(c) : r(t,c,u) > \delta\}$ into $D_t(c)$, so dropping the restriction to $X_t(B_\rho(c))$ and applying Theorem 3.5 Case A (since $|\{c : w\in D_t(c)\}| = \pi\rho^2$) bounds it by $11 K\,\operatorname{cost}(v)$.
+- For the second term, Tonelli's theorem ($|\{c : u\in B_\rho(c)\}| = \pi\rho^2$) and area preservation of $X_t$ give $\frac{1}{\delta}\int_0^1\int_{\mathbb T^2}|b(t,z) - v(t,z)|\,dz\,dt = \frac{1}{\delta}\|b - v\|_{L^1([0,1]\times\mathbb T^2)}$.
+
+Thus $\frac{1}{\pi\rho^2}\int_{\mathbb T^2}\Phi(1, c)\,dc \le \frac32 + 11 K\,\operatorname{cost}(v) + \frac{1}{\delta}\|b - v\|_{L^1([0,1]\times\mathbb T^2)}$. Since $D_1(c_1)\cap D_1(c_2) = \widetilde X_1(B_\rho(c_1)\cap B_\rho(c_2)) = \emptyset$ whenever $d(c_1, c_2) > 2\rho$, the two-disk disjointness argument of Theorem 5.1 gives (5.8). Taking $\rho := \kappa/64$ and $\delta := \max(\varepsilon, \min(\kappa/64, \|b - v\|_{L^1}))$ on the scale-$\varepsilon$ matching $\pi$ yields (5.9). $\square$
+
+**Corollary 5.6 ($K$-shears + simultaneous high-frequency divergence-free perturbations) [PROVED — 2026-11-26 14:00 EST].** *Let $b = v + w$ on $[0,1]\times\mathbb T^2$, where $v$ is a smooth $K$-shear velocity field and $w$ is a smooth divergence-free velocity field with $\hat w(t, \xi) = 0$ for all $|\xi| < \Lambda$ (for some $\Lambda \ge 1$ and all $t\in[0,1]$). If $|X_1(A_1)\triangle E| \le \eta \le \kappa/8$ for a set $E$ that is $\kappa$-mixed at scale $\varepsilon < \kappa/64$, then*
+$$
+\frac{\kappa}{8}\log^+\frac{\kappa/64}{\max\!\left(\varepsilon,\ \frac{2\sqrt{\log(e+\Lambda)}}{\Lambda}\right)}
+\ \le\ 3 + 22 K\,\operatorname{cost}(v) + 2\,\operatorname{cost}(w).
+\tag{5.10}
+$$
+
+*Proof.* Fix $t\in[0,1]$ and put $s := \frac{\sqrt{\log(e+\Lambda)}}{2\pi\Lambda} > 0$. Writing $w(t) = (w(t) - w(t) *_x p_{s^2}^{(2D)}) + w(t) *_x p_{s^2}^{(2D)}$:
+- $\|w(t) - w(t) *_x p_{s^2}^{(2D)}\|_{L^1(\mathbb T^2)} \le \sqrt{\pi}\,s\,\|D_x w(t)\|_{L^1(\mathbb T^2)} = \frac{\sqrt{\log(e+\Lambda)}}{2\sqrt{\pi}\,\Lambda}\|D_x w(t)\|_{L^1(\mathbb T^2)}$;
+- since $\widehat{p_{s^2}^{(2D)}}(\xi) = e^{-4\pi^2 s^2 |\xi|^2}$ and $\hat w(t, \xi) = 0$ for $|\xi| < \Lambda$ (in particular $\int_{\mathbb T^2} w(t) = 0$), Plancherel and Lemma 2.4 give $\|w(t) *_x p_{s^2}^{(2D)}\|_{L^1} \le \|w(t) *_x p_{s^2}^{(2D)}\|_{L^2} \le e^{-4\pi^2 s^2\Lambda^2}\|w(t)\|_{L^2} \le \frac{\sqrt{2}}{e+\Lambda}\|D_x w(t)\|_{L^1}$.
+
+Because $\log(e+\Lambda) > 1$ and $\frac{1}{2\sqrt{\pi}} + \sqrt{2} < 2$, summing and integrating over $t\in[0,1]$ gives $\|b - v\|_{L^1([0,1]\times\mathbb T^2)} = \|w\|_{L^1([0,1]\times\mathbb T^2)} \le \frac{2\sqrt{\log(e+\Lambda)}}{\Lambda}\operatorname{cost}(w)$. Applying (5.8) on the scale-$\varepsilon$ matching with $\rho := \kappa/64$ and $\delta := \max(\varepsilon, \frac{2\sqrt{\log(e+\Lambda)}}{\Lambda})$ (when $\delta \le \kappa/64$; trivial otherwise) yields (5.10). $\square$
+
 ---
 
-### 5.3 Numerical Verification of Theorem 5.1 [NUMERICAL — 2026-11-26 13:55 EST]
+### 5.3 Numerical Verification of Theorems 5.1, 5.5 and Corollary 5.6 [NUMERICAL — 2026-11-26 14:01 EST]
 
-We tested the core estimate (5.2) of Theorem 5.1 numerically in `scripts/test_truncated_moving_disk.c` (compiled with `clang -O2 -lm`) using an exact $256\times 256$ periodic 2D Euclidean distance transform (Felzenszwalb–Huttenlocher) averaged over an $8\times 8$ grid of disk centers $c$:
-- **3 random interleaved compositions** of $80, 100, 120$ vertical shears, horizontal shears, big rectangle half-turns ($D_i\ge\rho$), and tiny square quarter-turns ($D_i < \rho$) at $(\rho,\delta) \in \{(0.15, 0.01), (0.10, 0.005)\}$: all 6 tests satisfied (5.2) with $\mathrm{LHS}/\mathrm{RHS} \in [0.0251, 0.0422]$.
-- **Adversarial local cat map on $[0, 0.25]^2$ + 8 repeated layers of $25$ tiny turns inside $[0, 0.25]^2$** ($200$ tiny turns concentrated inside the cat-map square): satisfied (5.2) at $(\rho,\delta)=(0.20, 0.005)$ ($\mathrm{LHS}=1.793 \le 19.359$, ratio $0.0926$) and $(0.15, 0.002)$ ($\mathrm{LHS}=1.780 \le 19.797$, ratio $0.0899$).
-- **Global 2-step tent cat map + full layer of $256$ tiny $1/16\times 1/16$ square turns**: satisfied (5.2) at $(\rho,\delta)=(0.20, 0.005)$ ($\mathrm{LHS}=2.251 \le 48.427$, ratio $0.0465$) and $(0.15, 0.002)$ ($\mathrm{LHS}=2.495 \le 49.311$, ratio $0.0506$).
+1. **Theorem 5.1 (`scripts/test_truncated_moving_disk.c`, `clang -O2 -lm`, $256\times 256$ periodic 2D Euclidean distance transform, $8\times 8$ center grid):**
+   - *3 random interleaved compositions* of $80, 100, 120$ vertical shears, horizontal shears, big rectangle half-turns ($D_i\ge\rho$), and tiny square quarter-turns ($D_i < \rho$) at $(\rho,\delta) \in \{(0.15, 0.01), (0.10, 0.005)\}$: all 6 tests satisfied (5.2) with $\mathrm{LHS}/\mathrm{RHS} \in [0.0251, 0.0422]$.
+   - *Adversarial local cat map on $[0, 0.25]^2$ + 8 repeated layers of $25$ tiny turns inside $[0, 0.25]^2$* ($200$ tiny turns concentrated inside the cat-map square): satisfied (5.2) at $(\rho,\delta)=(0.20, 0.005)$ ($\mathrm{LHS}=1.793 \le 19.359$, ratio $0.0926$) and $(0.15, 0.002)$ ($\mathrm{LHS}=1.780 \le 19.797$, ratio $0.0899$).
+   - *Global 2-step tent cat map + full layer of $256$ tiny $1/16\times 1/16$ square turns*: satisfied (5.2) at $(\rho,\delta)=(0.20, 0.005)$ ($\mathrm{LHS}=2.251 \le 48.427$, ratio $0.0465$) and $(0.15, 0.002)$ ($\mathrm{LHS}=2.495 \le 49.311$, ratio $0.0506$).
+2. **Theorem 5.5 and Corollary 5.6 (`scripts/test_continuous_stability.c`, `clang -O2 -lm`, RK4 flow integration on $192\times 192$ grid, $6\times 6$ center grid):**
+   - Simultaneous smooth $K=2$ shear flow $v(t,z) = (A_{\mathrm{sh}}\sin(2\pi y)\cos(2\pi t),\, A_{\mathrm{sh}}\sin(2\pi x)\sin(2\pi t))$ ($A_{\mathrm{sh}}=0.25$) plus high-frequency cellular flow $w = \nabla^\perp(\frac{A_{\mathrm{cell}}}{2\pi\Lambda}\sin(2\pi\Lambda x)\sin(2\pi\Lambda y)(1+\frac12\cos(2\pi t)))$ at $(\Lambda, A_{\mathrm{cell}}) \in \{(4, 0.04), (8, 0.02)\}$ and $(\rho, \delta)\in\{(0.20, 0.02), (0.12, 0.01)\}$.
+   - Both cases satisfied the high-frequency $L^1$ bound $\|w\|_{L^1} \le \frac{2\sqrt{\log(e+\Lambda)}}{\Lambda}\operatorname{cost}(w)$ ($0.0271 \le 0.6654$ and $0.0137 \le 0.3739$) and all 4 cases satisfied Theorem 5.5 with $\mathrm{LHS}/\mathrm{RHS} \in [0.0495, 0.0519]$.
+3. **Theorem 5.7, Step 2 (`scripts/test_bianchini_iso.c`, `clang -O2 -lm`, Monte Carlo over 36 log-spaced radii $r\in[0.002, 0.25]$):**
+   - Tested the Bianchini semi-norm increment bound $\int_{\delta_0}^{1/4}\frac{1}{r|B_r|}\int_{\mathbb T^2}|f_k(B_r(z))\triangle B_r(f_k(z))|\,dz\,dr \le 26 D_k^2$ on five convex isometries: rotated rectangle half-turns ($37^\circ$ and skinny aspect ratio $8:1$), a $25^\circ$-rotated square quarter-turn, and $60^\circ$ / $180^\circ$ disk rotations ($r = 0.10, 0.05$). All five satisfied the bound with $\mathrm{LHS}/(26 D_k^2) \in [0.0281, 0.1202]$.
+
+### 5.4 Obstructions to Improving $\Omega(\sqrt{L})$ to $\Omega(L/\log L)$ via Modified Cooperman/Bianchini Functionals [HEURISTIC — 2026-11-26 14:01 EST]
+
+We record three concrete barriers encountered when attempting to upgrade Corollary 5.3 from $\Omega(\sqrt{L})$ to $\Omega(L/\log L)$ for arbitrary interleavings of $S_V + S_H + R$:
+1. **Tightness of $\sqrt{L}$ inside (5.1):** If turn areas are distributed uniformly in $\log D$ across $[\varepsilon, \kappa/64]$ with total area $M$ (density $M/L$ per unit $\log D$, as in `sweeping-parallel-bands`), then $\sum_{\delta < D_i < \rho}|\Omega_i|\log(1 + D_i/\delta) \approx \frac{M}{2L}(\log\frac{\rho}{\delta})^2$. Substituting into (5.1) gives $\frac{\kappa}{8} x \le C M + \frac{M}{L} x^2$ for all $x = \log(\rho/\delta)\in[0, L]$, which holds for all $x$ precisely when $M \gtrsim \sqrt{L}$. Thus beating $\sqrt{L}$ requires avoiding the $Q$-fold overcounting of $A_S$ across the $Q$ scale bands.
+2. **Failure of crosshair/rectilinear Cooperman distance $r_\times(z, D) := \min(r_x(z, D), r_y(z, D))$:** Replacing Euclidean distance by horizontal/vertical chord distance eliminates the $D_i\rho$ exterior puncture term on axis-parallel rectangles (reducing it to $O(D_i^2\log(1/D_i))$), **but fails catastrophically on shears**: placing two identical vertical combs of horizontal teeth at $x = 1/2$ and $x = 1/2 + \varepsilon$ (tooth/gap height $\varepsilon/2$) and applying a vertical strip shear of shift $\varepsilon/2$ (cost $\varepsilon$) blocks all gaps simultaneously, increasing $\int_D \log(1/r_\times)\,dz$ by $\Omega(1)$ ($\Delta E_\times/\operatorname{cost} = \Omega(1/\varepsilon)$).
+3. **Failure of Lipschitz-threshold Bianchini–Cooperman interpolants $E_{\psi_\alpha}(A) := \int_0^{1/4}\frac{dr}{r}\int_A \min(\theta(x, r)/\alpha,\, 1)\,dx$ ($\theta(x,r) := \fint_{B_r(x)}\mathbf 1_{A^c}$):** At $\alpha = 1$ this is Bianchini's semi-norm (Hadžić–Seeger–Smart–Street [2018], `refs/hadzic-seeger-smart-street.pdf` §1.3 & §7, where turns cost $O(D_i^2)$ but shears lose $L$ via the singular-integral counterexample of §6.1–6.2); at $\alpha = 0$ it is Cooperman's energy (`refs/cooperman-shears.pdf`, where shears cost $O(1)$ but tiny turns puncture). For every $\alpha > 0$, turns cost $O(D_i^2/\alpha)$, **but shears still lose $\Omega(L)$ independently of $\alpha$**: placing $90^\circ$-phase-shifted periodic holes of density $\sim \alpha$ at scales $2^{-kM}$ ($k=1,\dots,L-1$) on the two sides of a sharp vertical shear $\{x_1 = 0\}$ causes $\theta_L$ to rise while $\theta_L + \theta_R < \alpha$ (inside the ramp $\psi'_\alpha = 1/\alpha$) and fall while $\theta_L + \theta_R > \alpha$ (on the plateau $\psi'_\alpha = 0$), yielding $|\frac{d}{dt} E_{\psi_\alpha}| \ge c L$ independent of $\alpha$.
+
+### 5.5 Generalization of Hadžić–Seeger–Smart–Street (2018) Theorem 7.1 via the Bianchini Semi-Norm [PROVED — 2026-11-26 14:10 EST]
+
+Theorem 7.1 of Hadžić–Seeger–Smart–Street (2018, `refs/hadzic-seeger-smart-street.pdf`) proves $\sum r_i^2 \ge C^{-1}\log(1/\varepsilon)$ for compositions of $90^\circ$ rotations of squares alone using the truncated Bianchini semi-norm
+$$
+\|\mathbf 1_A\|_{B(\delta_0)} \ :=\ \int_{\delta_0}^{1/4} \frac{dr}{r}\int_{\mathbb T^2}\left|\mathbf 1_A(x) - \fint_{B_r(x)} \mathbf 1_A(y)\,dy\right|dx \qquad (\delta_0 \in (0, 1/4)).
+$$
+We extend their Lemmas 7.2–7.3 and Proposition 2.1 to arbitrary **convex isometries** (including arbitrary-angle rectangle half-turns, rotated square quarter-turns, and disk rotations of radius $\le 1/4$) interleaved arbitrarily with rational BV shears and general smooth divergence-free flows, showing that the sharp $\Omega(L)$ lower bound on $A_C$ persists whenever the shear/smooth-flow cost is below a fixed threshold $\frac{\kappa}{16}$.
+
+**Theorem 5.7 (Bianchini semi-norm bound for convex isometries + rational BV shears + smooth flows).** *Let $F = f_N\circ\cdots\circ f_1$ be any finite composition of area-preserving bijections on $\mathbb T^2$ of three types:*
+1. ***Convex isometries ($k\in\mathcal C$):*** *$f_k$ fixes $\mathbb T^2\setminus\Omega_k$ pointwise and maps $\Omega_k$ onto itself isometrically in the torus metric $d$, where $\Omega_k$ is the injective projection of an open bounded convex set $\widehat\Omega_k\subset\mathbb R^2$ of Euclidean diameter $D_k$. Set $A_C := \sum_{k\in\mathcal C} D_k^2$.*
+2. ***Discrete BV shears ($k\in\mathcal S$):*** *$f_k(z) = z + G_k(z\cdot k_k)\,e_k\bmod\mathbb Z^2$ with primitive $k_k\in\mathbb Z^2\setminus\{0\}$, $e_k := k_k^\perp/|k_k|$, $G_k\in BV(\mathbb T)$, and $A_S := \sum_{k\in\mathcal S}|k_k|\operatorname{TV}(G_k)$.*
+3. ***Arbitrary smooth divergence-free flows ($k\in\mathcal F$):*** *$f_k$ is the time-one map of a smooth divergence-free velocity field $b_k$ on $[0,1]\times\mathbb T^2$, with $A_F := \sum_{k\in\mathcal F}\operatorname{cost}(b_k)$.*
+
+*If $|F(A_1)\triangle E| \le \eta \le \kappa/16$ for a set $E$ that is $\kappa$-mixed at scale $\varepsilon \in (0, 1/8)$ ($\kappa\in(0, 1/2)$), then*
+$$
+\left(\frac{\kappa}{8} - \frac{1}{\pi} A_S - A_F\right)\log\frac{1}{8\varepsilon} \ \le\ 1 + 26\,A_C.
+\tag{5.11}
+$$
+*In particular, whenever $\frac{1}{\pi} A_S + A_F \le \frac{\kappa}{16}$ (including the pure convex-isometry case $A_S = A_F = 0$),*
+$$
+A_C \ \ge\ \frac{\kappa}{416}\log\frac{1}{8\varepsilon} - \frac{1}{26}.
+\tag{5.12}
+$$
+
+*Proof.* Set $\delta_0 := 2\varepsilon \in (0, 1/4)$, so $\log\frac{1}{4\delta_0} = \log\frac{1}{8\varepsilon}$.
+
+**Step 1 (Endpoint and tolerance bounds).**
+- *Initial set $A_1$:* For $r\in(0, 1/4)$, $\mathbf 1_{A_1}$ is constant on $B_r(x)$ outside the $r$-neighborhood of $\partial A_1 = \{y=0\}\cup\{y=1/2\}$ (area $4r$), so $\|\mathbf 1_{A_1}\|_{B(\delta_0)} \le \int_{\delta_0}^{1/4}\frac{4r}{r}\,dr \le 1$.
+- *Tolerance:* For any measurable $E_1, E_2\subset\mathbb T^2$, by the triangle inequality and Tonelli's theorem,
+  $$
+  \big|\|\mathbf 1_{E_1}\|_{B(\delta_0)} - \|\mathbf 1_{E_2}\|_{B(\delta_0)}\big|
+  \le \int_{\delta_0}^{1/4}\frac{dr}{r}\int_{\mathbb T^2}\left(|\mathbf 1_{E_1}(x)-\mathbf 1_{E_2}(x)| + \fint_{B_r(x)}|\mathbf 1_{E_1}(y)-\mathbf 1_{E_2}(y)|\,dy\right)dx
+  = 2|E_1\triangle E_2|\log\frac{1}{4\delta_0}.
+  $$
+- *Mixed set $E$:* For every $r\in[2\varepsilon, 1/4]$ and $x\in\mathbb T^2$, every $z\in B_{r-\varepsilon}(x)$ satisfies $B_\varepsilon(z)\subset B_r(x)$ and $|B_\varepsilon(z)\cap E|\ge\kappa\pi\varepsilon^2$. Averaging over $z\in B_{r-\varepsilon}(x)$ and using $r-\varepsilon\ge r/2$ (so $|B_{r-\varepsilon}(x)| = \pi(r-\varepsilon)^2 \ge \frac14|B_r(x)|$) yields $|B_r(x)\cap E| \ge \frac{\kappa}{4}|B_r(x)|$, and symmetrically $|B_r(x)\cap E^c| \ge \frac{\kappa}{4}|B_r(x)|$. Hence $|\mathbf 1_E(x) - \fint_{B_r(x)}\mathbf 1_E| \ge \frac{\kappa}{4}$ everywhere, giving $\|\mathbf 1_E\|_{B(2\varepsilon)} \ge \frac{\kappa}{4}\log\frac{1}{8\varepsilon}$. Since $\eta \le \kappa/16$,
+  $$
+  \|\mathbf 1_{F(A_1)}\|_{B(2\varepsilon)} - \|\mathbf 1_{A_1}\|_{B(2\varepsilon)}
+  \ \ge\ \left(\frac{\kappa}{4} - 2\eta\right)\log\frac{1}{8\varepsilon} - 1
+  \ \ge\ \frac{\kappa}{8}\log\frac{1}{8\varepsilon} - 1.
+  $$
+
+**Step 2 (Convex isometry $k\in\mathcal C$; extending HSSS Lemmas 7.2–7.3).**
+For any area-preserving bijection $u$ on $\mathbb T^2$ and measurable $A\subset\mathbb T^2$, changing variables $x = u(z)$ in $\|\mathbf 1_{u(A)}\|_{B(\delta_0)}$ gives the HSSS Lemma 7.2 bound
+$$
+\big|\|\mathbf 1_{u(A)}\|_{B(\delta_0)} - \|\mathbf 1_A\|_{B(\delta_0)}\big|
+\ \le\ \int_{\delta_0}^{1/4}\frac{1}{r|B_r(0)|}\int_{\mathbb T^2}\big|u(B_r(z))\triangle B_r(u(z))\big|\,dz\,dr.
+$$
+Take $u = f_k$ and split $r\in(\delta_0, 1/4)$ into two ranges:
+- *$r \le \min(D_k, 1/4)$:* If $B_r(z)\cap\Omega_k = \emptyset$, then $f_k(B_r(z)) = B_r(z) = B_r(f_k(z))$. If $B_r(z)\subset\Omega_k$, then $d$-isometry of $f_k|_{\Omega_k}$ gives $f_k(B_r(z))\subset B_r(f_k(z))$, and equality of areas ($\pi r^2$) forces $|f_k(B_r(z))\triangle B_r(f_k(z))| = 0$. Hence the symmetric difference is nonzero only when $\operatorname{dist}(z, \partial\Omega_k) < r$. Inside $\Omega_k$, $\operatorname{dist}(z, \partial\Omega_k) = \ell(z)$ has $|\{\ell < r\}|\le \pi D_k r$ (as in Theorem 3.1); outside $\Omega_k$, Steiner's formula gives $|\{z\notin\overline{\Omega_k} : \operatorname{dist}(z, \Omega_k) < r\}| \le \pi D_k r + \pi r^2 \le 2\pi D_k r$. Using $|f_k(B_r(z))\triangle B_r(f_k(z))|\le 2|B_r(0)|$, this range contributes at most $\int_0^{\min(D_k,1/4)}\frac{2\cdot 3\pi D_k r}{r}\,dr \le 6\pi D_k^2$.
+- *$D_k < r < 1/4$ (when $D_k < 1/4$):* Because $f_k$ fixes $\Omega_k^c$ pointwise and maps $\Omega_k$ onto $\Omega_k$, we have $f_k(B_r(z))\triangle B_r(z) \subset \Omega_k$ for every $z\in\mathbb T^2$.
+  - For $z\in\Omega_k$ (area $|\Omega_k|\le\frac{\pi}{4} D_k^2$), $d(f_k(z), z)\le D_k$ implies $B_r(z)\triangle B_r(f_k(z)) \subset B_{r+D_k}(z)\setminus B_{r-D_k}(z)$ (which embeds isometrically in $\mathbb T^2$ since $r + D_k < 1/2$, with area $4\pi r D_k$). Thus $|f_k(B_r(z))\triangle B_r(f_k(z))| \le |\Omega_k| + 4\pi r D_k \le \frac{17\pi}{4} r D_k$, contributing at most $\int_{D_k}^{1/4}\frac{1}{\pi r^3}\cdot\frac{\pi}{4} D_k^2\cdot\frac{17\pi}{4} r D_k\,dr \le \frac{17\pi}{16} D_k^2$.
+  - For $z\notin\Omega_k$ ($f_k(z)=z$), $|f_k(B_r(z))\triangle B_r(z)| \le |\Omega_k|\le\frac{\pi}{4} D_k^2$, and the set is empty unless $B_r(z)$ meets $\Omega_k$ without containing $\Omega_k$. Fixing $x_0\in\Omega_k$, any such $z$ has $p_1, p_2\in\Omega_k$ with $d(z, p_1) < r \le d(z, p_2)$, so $r - D_k \le d(z, x_0) < r + D_k$ (annulus of area $4\pi r D_k$). This contributes at most $\int_{D_k}^{1/4}\frac{1}{\pi r^3}\cdot 4\pi r D_k\cdot\frac{\pi}{4} D_k^2\,dr \le \pi D_k^2$.
+
+Summing both ranges yields $\big|\|\mathbf 1_{f_k(A)}\|_{B(\delta_0)} - \|\mathbf 1_A\|_{B(\delta_0)}\big| \le \frac{129\pi}{16} D_k^2 < 26 D_k^2$.
+
+**Step 3 (Smooth divergence-free flows $k\in\mathcal F$ and rational BV shears $k\in\mathcal S$; HSSS Proposition 2.1).**
+For any smooth divergence-free velocity field $b$ on $[0,1]\times\mathbb T^2$ with flow $X_t$ and any measurable $A\subset\mathbb T^2$ ($A_t := X_t(A)$, $f_A := \mathbf 1_A - \mathbf 1_{A^c}\in\{\pm 1\}$), note that $|\mathbf 1_{A_t}(z) - \fint_{B_r(z)}\mathbf 1_{A_t}| = \frac12(1 - f_{A_t}(z)\fint_{B_r(z)} f_{A_t})$ everywhere, so changing variables $z = X_t(x)$, $w = X_t(y)$ gives
+$$
+\|\mathbf 1_{A_t}\|_{B(\delta_0)} = \frac12\log\frac{1}{4\delta_0} - \frac12\iint_{\mathbb T^2\times\mathbb T^2} f_A(x) f_A(y)\,H_{\delta_0}\big(d(X_t x, X_t y)\big)\,dx\,dy,
+$$
+where $H_{\delta_0}(s) := \frac{1}{2\pi}(\max(s,\delta_0)^{-2} - 16)_+$ is Lipschitz on $[0,\infty)$ with $H'_{\delta_0}(s) = -\frac{1}{\pi s^3}\mathbf 1_{\{\delta_0 < s < 1/4\}}$ a.e. Differentiating in $t$ (noting that for each fixed $t$, $|\{(x,y): d(X_t x, X_t y)\in\{\delta_0, 1/4\}\}| = 0$) and changing back to $z = X_t(x)$, $w = X_t(y) = z + u$ gives
+$$
+\frac{d}{dt}\|\mathbf 1_{A_t}\|_{B(\delta_0)}
+= \frac{1}{2\pi}\int_{\delta_0 < |u| < 1/4}\int_{\mathbb T^2} f_{A_t}(z) f_{A_t}(z+u)\,\frac{\big(b(t, z+u) - b(t, z)\big)\cdot u}{|u|^4}\,dz\,du.
+$$
+- *General smooth flow $b_k$ ($k\in\mathcal F$):* Using $|f_{A_t}| = 1$ and $\int_{\mathbb T^2}|b_k(t, z+u) - b_k(t, z)|\,dz \le |u|\,\|D_x b_k(t)\|_{L^1(\mathbb T^2)}$ yields
+  $$
+  \big|\|\mathbf 1_{f_k(A)}\|_{B(\delta_0)} - \|\mathbf 1_A\|_{B(\delta_0)}\big|
+  \le \frac{1}{2\pi}\left(\int_{\delta_0 < |u| < 1/4}\frac{du}{|u|^2}\right)\operatorname{cost}(b_k)
+  = \operatorname{cost}(b_k)\,\log\frac{1}{4\delta_0}.
+  $$
+- *Rational BV shear $f_k(z) = z + G_k(z\cdot k_k)\,e_k$ ($k\in\mathcal S$):* Mollify $G_{k,\mu} := G_k * \rho_\mu$ to get the smooth steady shear $b_{k,\mu}(z) = G_{k,\mu}(z\cdot k_k)\,e_k$ with time-one map $f_{k,\mu}$. Writing $u = \alpha n_k + \eta e_k$ ($n_k = k_k/|k_k|$), we have $|(b_{k,\mu}(z+u) - b_{k,\mu}(z))\cdot u| = |\eta|\,|G_{k,\mu}(z\cdot k_k + |k_k|\alpha) - G_{k,\mu}(z\cdot k_k)|$, whose integral over $z\in\mathbb T^2$ is at most $|\eta|\,|\alpha|\,|k_k|\operatorname{TV}(G_k)$. Integrating over $u = (r\cos\theta, r\sin\theta)$ ($\int_0^{2\pi}|\sin\theta\cos\theta|\,d\theta = 2$) gives
+  $$
+  \big|\|\mathbf 1_{f_{k,\mu}(A)}\|_{B(\delta_0)} - \|\mathbf 1_A\|_{B(\delta_0)}\big|
+  \le \frac{2}{2\pi}|k_k|\operatorname{TV}(G_k)\log\frac{1}{4\delta_0}
+  = \frac{1}{\pi}|k_k|\operatorname{TV}(G_k)\log\frac{1}{4\delta_0}.
+  $$
+  Since $|f_{k,\mu}(A)\triangle f_k(A)|\to 0$ as $\mu\to 0$ (as in Corollary 3.6b), Step 1's tolerance bound at fixed $\delta_0 > 0$ passes the same bound to $f_k$.
+
+Summing Steps 2 and 3 over $k = 1,\dots,N$ and combining with Step 1 proves (5.11), and (5.12) follows immediately. $\square$
+
+*(Remark: Together, Corollary 5.3 and Theorem 5.7 map the full $(A_S, A_C)$ parameter plane for the combined Hadžić–Seeger–Smart–Street §6.3 + §7 model $S_V + S_H + R$: small shear cost $A_S \le \frac{\pi\kappa}{16}$ forces $A_C = \Omega(L)$ by Theorem 5.7; bounded turn area $A_{\mathrm{area}} = O(1)$ forces $A_S + A_C = \Omega(L)$ by Corollary 5.3; and unrestricted $(A_S, A_C)$ still forces $A_S + A_C = \Omega(\sqrt{L})$ by Corollary 5.3. Moreover, Theorem 5.8 below eliminates the $Q$-fold overcounting of $A_C$ in Corollary 5.2 completely, extending the $A_C = \Omega(L)$ regime from $A_S \le \frac{\pi\kappa}{16}$ to ANY bounded shear budget $K A_S = O(1)$.)*
+
+### 5.6 Sharpened Bilinear Bound: Eliminating the $Q$-Fold Overcounting of $A_C$ [PROVED — 2026-11-26 14:15 EST]
+
+In Corollary 5.2, coarse turns ($D_i \ge \rho_q$) were charged $30 D_i^2$ on every band $q$ with $\rho_q \le D_i$, producing a quadratic $A_{\mathrm{area}} A_C$ term that only gave $A_C = \Omega(\sqrt{L})$ even when $A_S = O(1)$. Keeping the sharp scale-dependent factor $D_i \rho_q(1 + \log(D_i/\rho_q))$ from Theorem 3.5 Case B and $\log(1 + D_i/\delta_q) \le D_i/\delta_q$ for tiny turns sums both geometrically across all $Q$ bands, making the bound **linear in $A_C$**.
+
+**Theorem 5.8 (Sharp $A_C$-linear bilinear lower bound for $K$-shears + convex bi-Lipschitz maps).** *Under the hypotheses of Corollary 5.2 (smooth $K$-shears + convex bi-Lipschitz maps, $|F(A_1)\triangle E| \le \eta \le \kappa/8$ with $E$ $\kappa$-mixed at scale $\varepsilon < \kappa/64$, $A_C := \sum_{i\in\mathcal C} D_i^2$, $A_{\mathrm{area}} := \sum_{i\in\mathcal C} |\Omega_i| \le A_C$),*
+$$
+\frac{\kappa}{16}\log\frac{\kappa}{64\varepsilon}
+\ \le\ \left(1 + \frac{32 A_{\mathrm{area}}}{\kappa}\right)\big(3 + 22 K A_S + 2 A_{\mathrm{Lip}}\big) + 90\,A_C.
+\tag{5.13}
+$$
+*By the mollification argument of Corollary 5.3, (5.13) also holds with $K = 1$ for arbitrary finite compositions of discrete BV shears in arbitrary rational directions and convex bi-Lipschitz maps when $\eta < \kappa/8$. In particular, for arbitrary interleavings of $K$-shears (or arbitrary rational BV shears, $K=1$) and convex isometries ($A_{\mathrm{Lip}} = 0$, including $S_V + S_H + R$):*
+- *for **any** bounded shear budget $K A_S = O(1)$ (including $A_S = 0$, recovering HSSS Theorem 7.1), $A_C = \Omega(L)$ (more precisely, $A_C \ge c_\kappa L / (1 + K A_S)$);*
+- *for $K A_S = O(\log L)$ or $A_{\mathrm{area}} = O(\log L)$, $K A_S + A_C = \Omega(L/\log L)$;*
+- *any construction beating $o(L/\log L)$ must satisfy **both** $K A_S = \omega(\log L)$ and $A_{\mathrm{area}} = \omega(\log L)$, with $K A_S \cdot A_{\mathrm{area}} = \Omega(L)$.*
+
+*Proof.* First sharpen Case B1 ($k\in\mathcal C$, $D_k \ge \rho$) in Theorem 5.1. By Theorem 3.5 Case B (`research.md` lines 682–696), Region 1 contributes at most $|\Omega_k|\log^+ L_k + \pi(1 + e^{-1}) D_k\rho$, and Region 2 contributes at most $\pi\rho(D_k+\rho)\log(1 + D_k/\rho) + \pi D_k\rho$. Since $D_k\ge\rho$, we have $D_k+\rho\le 2 D_k$ and $\log(1 + D_k/\rho)\le \log 2 + \log(D_k/\rho)$, so Region 1 + Region 2 is at most
+$$
+|\Omega_k|\log^+ L_k + \pi(2 + e^{-1} + 2\log 2) D_k\rho + 2\pi D_k\rho\log\frac{D_k}{\rho}
+\ \le\ |\Omega_k|\log^+ L_k + 12\,D_k\rho\left(1 + \log\frac{D_k}{\rho}\right),
+$$
+using $\pi(2 + e^{-1} + 2\log 2) < 11.8 < 12$ and $2\pi < 12$. Substituting this into (5.2) and applying the two-disk disjointness step of Theorem 5.1 gives, for every $\rho\in(0, 1/4]$ and $\delta\in(0, \rho]$,
+$$
+\iint_{\{d(u,v)\ge 4\rho\}} \log^+\frac{\rho}{\max(d(Fu, Fv), \delta)}\,d\pi
+\ \le\ 3 + 22 K A_S + 2 A_{\mathrm{Lip}} + 24\sum_{\substack{i\in\mathcal C \\ D_i \ge \rho}} D_i\rho\left(1 + \log\frac{D_i}{\rho}\right) + 2\sum_{\substack{i\in\mathcal C \\ D_i < \rho}} |\Omega_i|\log\!\left(1 + \frac{D_i}{\delta}\right).
+\tag{5.14}
+$$
+
+Now let $\pi$ be the scale-$\varepsilon$ matching of Corollary 5.2 (mass $>\kappa/8$, $d(u,v)\ge\kappa/16$, $d(Fu,Fv)<\varepsilon$), and set $L_0 := \log\frac{\kappa}{64\varepsilon} > 0$, $Q := \max\!\left(1, \lceil 32 A_{\mathrm{area}}/\kappa\rceil\right)\in\mathbb N$, and $R := \exp(L_0 / Q) > 1$.
+- If $R < 2$, then $L_0 < Q\log 2 \le (1 + \frac{32 A_{\mathrm{area}}}{\kappa})\log 2$, so $\frac{\kappa}{16} L_0 < \frac{\kappa\log 2}{16} + 2(\log 2) A_{\mathrm{area}} < 3 + 2 A_C$, which immediately implies (5.13).
+- Assume now that $R \ge 2$, and set $t := R^{-1}\in(0, 1/2]$, $\delta_q := \varepsilon R^{q-1}$, $\rho_q := \varepsilon R^q$ ($q = 1,\dots,Q$). Apply (5.14) at $(\rho_q, \delta_q)$ and sum over $q = 1,\dots,Q$:
+  1. *Coarse-turn sum ($\rho_q \le D_i$):* For each $i\in\mathcal C$ with $\{q : \rho_q \le D_i\}\ne\emptyset$, let $q_{\max} := \max\{q : \rho_q \le D_i\}$. For $q = q_{\max} - j$ ($j\ge 0$), $v_j := \rho_q / D_i \le t^j \le 1$. Because $v\mapsto v(1 + \log(1/v))$ is increasing on $(0, 1]$,
+     $$
+     24\sum_{\substack{1\le q\le Q \\ \rho_q \le D_i}} D_i\rho_q\left(1 + \log\frac{D_i}{\rho_q}\right)
+     \le 24 D_i^2 \sum_{j=0}^\infty t^j\big(1 + j\log(1/t)\big)
+     = 24 D_i^2\left(\frac{1}{1-t} + \frac{t\log(1/t)}{(1-t)^2}\right)
+     \le 24\left(2 + \frac{4}{e}\right) D_i^2 < 84 D_i^2
+     $$
+     (using $t\le 1/2$ and $t\log(1/t)\le e^{-1}$). Summing over $i\in\mathcal C$ gives at most $84 A_C$.
+  2. *Tiny-turn sum ($D_i \le \delta_q$):* For each $i\in\mathcal C$ with $\{q : \delta_q \ge D_i\}\ne\emptyset$, let $q_{\min} := \min\{q : \delta_q \ge D_i\}$. For $q = q_{\min} + j$ ($j\ge 0$), $D_i / \delta_q \le t^j$. Using $\log(1 + x) \le x$,
+     $$
+     2\sum_{\substack{1\le q\le Q \\ D_i \le \delta_q}} |\Omega_i|\log\!\left(1 + \frac{D_i}{\delta_q}\right)
+     \le 2|\Omega_i|\sum_{j=0}^\infty t^j = \frac{2}{1-t}|\Omega_i| \le 4|\Omega_i|.
+     $$
+     Summing over $i\in\mathcal C$ gives at most $4 A_{\mathrm{area}}$.
+  3. *In-band sum ($\delta_q < D_i < \rho_q$):* Since the open intervals $(\delta_q, \rho_q)$ are pairwise disjoint and $\log(1 + R) \le \log 2 + \log R$, this sum is at most $2(\log 2) A_{\mathrm{area}} + \frac{2 A_{\mathrm{area}}}{Q} L_0$.
+
+Combining all terms (noting $84 A_C + (4 + 2\log 2) A_{\mathrm{area}} < 84 A_C + 6 A_C = 90 A_C$) yields
+$$
+\frac{\kappa}{8} L_0 \ \le\ Q\big(3 + 22 K A_S + 2 A_{\mathrm{Lip}}\big) + 90 A_C + \frac{2 A_{\mathrm{area}}}{Q} L_0.
+$$
+Since $\frac{2 A_{\mathrm{area}}}{Q}\le\frac{\kappa}{16}$ and $Q\le 1 + \frac{32 A_{\mathrm{area}}}{\kappa}$, subtracting $\frac{\kappa}{16} L_0$ proves (5.13). $\square$
+
+---
+
+## 6. Summary of Results and Open Gaps (2026-11-26 14:15 EST)
+
+| Goal (`brief.md`) | Main proved results in `research.md` | Sharpness / remaining gap |
+|---|---|---|
+| **Q1 (All smooth divergence-free flows)** | **Theorem 2.5** (via **Lemmas 2.1–2.4**, including the new Quantitative Rank-2 Scheffé Lemma): $M(\varepsilon) \ge c_0\big(\log^*(1/\varepsilon)\big)^{1/48}$ unconditionally. **Theorem 5.5 & Corollary 5.6**: continuous $L^1$-velocity stability for $K$-shear approximations and simultaneous high-frequency perturbations $b = v + w$. | First explicit rate $\to\infty$ for all smooth divergence-free flows; breaking the $\log^*$ barrier (toward $\log\log L$, $\log L$, $L^\alpha$, or $L/\log L$) requires escaping Ambrosio's space-time mollifier switching term. |
+| **Q2, Item 1 ($S_V + S_H + R$, combining HSSS §6.3 & §7)** | **Theorem 5.8** (sharpening **Theorem 5.1 & Corollaries 5.2–5.3**): unconditional $A_C$-linear bilinear bound $\frac{\kappa}{16}\log\frac{\kappa}{64\varepsilon} \le (1 + \frac{32 A_{\mathrm{area}}}{\kappa})(3 + 22 A_S) + 90 A_C$, yielding $A_S + A_C \ge c_\kappa\sqrt{L} - 1$ unconditionally, $A_C = \Omega(L)$ for ANY bounded $A_S = O(1)$, and $A_S + A_C = \Omega(L/\log L)$ whenever $A_S = O(\log L)$ or $A_{\mathrm{area}} = O(\log L)$. **Theorem 5.7**: Bianchini semi-norm extension of HSSS (2018) Theorem 7.1 to convex isometries + small-cost shears/smooth flows. **Corollary 3.4**: $m + A_C + A_S \ge c_\kappa L/\log L$. **Corollary 3.6b**: beating $\Omega(L)$ requires $P_C \ge \varepsilon^{-1+o(1)}$ and $N_C \ge \varepsilon^{-2+o(1)}$. | Gap narrowed to $[\sqrt{L},\, L/\log L]$ only when $A_S = \omega(\log L)$, $A_{\mathrm{area}} = \omega(\log L)$, $A_S A_{\mathrm{area}} = \Omega(L)$, $m = \omega(L/\log L)$, and $N_C \ge \varepsilon^{-2+o(1)}$. |
+| **Q2, Item 2 (Finite / arbitrary shear directions + turns)** | **Theorem 3.3 & Corollary 3.4**: $m + \widetilde A_C + A_S \ge c_\kappa L/\log L$ for arbitrary rational directions with constants independent of $|k|$. **Theorem 3.5, Corollaries 3.6–3.6b, Theorem 5.1, Corollaries 5.2–5.3, Theorems 5.7–5.8**: arbitrary interleavings of time-varying $K$-shears or arbitrary rational BV shears ($K=1$) + convex bi-Lipschitz maps satisfy (5.13) and $K A_S + A_{\mathrm{Lip}} + A_C \ge c_\kappa\sqrt{L} - 1$ unconditionally. | Same $[\sqrt{L},\, L/\log L]$ gap in the fully unrestricted regime ($m, N_C$ arbitrary, $K A_S, A_{\mathrm{area}} = \omega(\log L)$). |
+| **Q2, Item 3 (Non-axis-parallel rectangle turns)** | **Theorem 3.1**: exact $\widetilde A_C + A_S \ge c_\kappa L/\log L$ for arbitrary injectively embedded convex bi-Lipschitz domains (including arbitrary-angle rectangle half-turns, square quarter-turns, and disk rotations of radius $\le 1/4$) + vertical shears; combined with arbitrary-direction shears in Theorems 3.3, 3.5, 5.1, 5.7, and 5.8. | **Completely settled** (matches $O(L/\log L)$) for single shear direction; $\Omega(\sqrt{L})$ unconditionally (and $\Omega(L)$ for bounded $A_S$ or $A_{\mathrm{area}}$) with arbitrary shear directions. |
+| **Q2, Item 4 (Small-disk maps charged by smooth flow cost)** | **Proposition 3.2**: radius-$1/4$ disk flows are equivalent up to $C_0$ to the full continuous problem $M(\varepsilon)$ (in tolerant form). **Proposition 3.2b**: pure disk flows of radius $\le r_{\max}$ cost $\ge \frac{3\kappa}{128 r_{\max}}$. **Proposition 5.4 & Theorem 5.5**: arbitrary $K$-shears + small-disk smooth flows satisfy $\frac{\kappa}{8}\log^+\frac{\kappa/64}{\max(\varepsilon, W_D)} \le 5 + 22 K A_S$ and $\frac{\kappa}{8}\log^+\frac{\kappa/64}{\max(\varepsilon, r_{\max})} \le 3 + 22 K A_S + 2 A_D$. | At fixed radius $1/4$, settling Q2 Item 4 is equivalent to settling the Main Goal for general smooth flows. |
+| **Q3 (Mechanisms outside Theorem 1.1)** | **Proposition 4.1 & Corollary 4.2**: exact scale-invariant $L^1$ displacement rigidity for all smooth divergence-free flows, forcing uniform $\Omega(1)$ cost for every individual stripe rotation $V_\ell\to A_\ell$ or period refinement $A_{B\ell}\to A_\ell$. **§4.2 & §5.4**: analysis of checkerboard sweeping, cat/Baker conjugation, curved/fractal sweeping fronts (flux conservation law), crosshair Cooperman (two-comb counterexample), and Lipschitz-threshold Bianchini–Cooperman interpolants (out-of-phase multiscale counterexample extending HSSS §6.2). | No mechanism beating $O(L/\log L)$ found; every natural candidate reduces to $O(L/\log L)$ or degrades to $O(L)$. |
 
 ---
