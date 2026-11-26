@@ -9,7 +9,7 @@ Background results used without a new check:
 
 ## Status table
 
-Updated 2026-11-26 15:36 EST, against `research.md` as of 15:34 (733 lines). Line numbers: §§1–3.1 unchanged; Proposition 3.3 is now at line 418, Theorem 3.4 at line 428; new rows use the 15:17 numbering. No claim of a lower bound for general smooth flows has been made yet.
+Updated 2026-11-26 16:57 EST, against `research.md` as of 16:53 (934 lines). Line numbers: §§1–3.1 unchanged; Proposition 3.3 is at line 418, Theorem 3.4 at line 428; the later rows use the current numbering. No unconditional lower bound for general smooth flows has been claimed; §7 gives conditional reductions.
 
 | Claim (location in `research.md`) | Verdict | One line |
 |---|---|---|
@@ -33,6 +33,11 @@ Updated 2026-11-26 15:36 EST, against `research.md` as of 15:34 (733 lines). Lin
 | Theorem 5.1 (lines 612–655) | **Correct** | The section bound $\le\frac2{\pi m}$ and the factor $\frac4\pi$ in (5.2) are fixed (Entry 3). The step for $G_1$ uses HSSS Theorem 1.1 in $h^1$. A unit-cost shear changes the Bianchini semi-norm by $O(\log L)$. New as far as I can tell. |
 | Proposition 6.1 (lines 686–709) | **Correct** | The stretching for a flow with $\sup|D_xb|\le M_\infty$ is at most $7200c_0(1+\log(1+M_\infty/c_0))$, by a truncated maximal function and Jensen. Known in substance (the maximal-function method of Crippa–De Lellis). The case $\varepsilon=0$ now uses Fatou's lemma; fixed. |
 | Corollary 6.2 (lines 711–719) | **Correct** | Steps with bounded gradient, in particular the mollified obstruction vortices for every $\sigma$, can be interleaved in Theorem 4.3 at a factor $1+\log M_*$. |
+| Theorem 7.1 (lines 745–772) | **Correct** | Pair stretching $\le7200a(2+\log^+\frac1{3600a})$ with $a=\|D\widehat X_1-I\|_{L^1}$. Static and known in substance (maximal function in $W^{1,1}$). Not controlled by the cost. |
+| Theorem 7.2 (lines 774–816) | **Correct (conditional reduction)** | Reduces lower bounds on $M(\varepsilon)$ to a decay rate for the unit-cost tail $\eta^*(\Lambda)$ of the oscillation, which is not proved. By §7.4 item 1, this route is capped near $\sqrt{L/\log L}$. |
+| Proposition 7.3 (lines 818–831) | **Correct** | Reduction to the unit-cost Bianchini increment $\Gamma^*$; elementary. |
+| Proposition 7.4 (lines 837–874) | **Correct** | A weak bound for the outer-supremum maximal function along trajectories, with factor $K_\varepsilon$; and the count of Jacobian resets, $\int m\le2\operatorname{cost}$. Elementary. |
+| Proposition 7.5 (lines 880–904) | **Correct** | A shear of cost $2\varepsilon$ stretches pairs by $\gtrsim\operatorname{cost}\cdot L$, so Lemma 2.4 is sharp. One citation to adjust at line 891 ("36" versus the displayed $48$). |
 
 ## Entries
 
@@ -297,3 +302,59 @@ The suggested exponential alternative ($W_{k+1}\le C(M_1)W_k$, giving a bound li
 ### 25. Proposition 6.1, Step 3 (line 708): fixed
 
 The limit $\varepsilon\downarrow0$ now uses Fatou's lemma; this closes the minor point in item 23. No [PROVED] item is open in `research.md` at this snapshot.
+
+## Entry 6 — 2026-11-26 16:57 EST (snapshot of `research.md` as of 16:53, 934 lines: new §7)
+
+§7 concerns general smooth flows, so it was checked first. It contains no unconditional lower bound for general flows. Theorem 7.2 and Proposition 7.3 are reductions, conditional on a decay rate that is not proved.
+
+### 26. Theorem 7.1 (lines 745–772): Correct
+
+- The displacement $D=\widehat X_1-\mathrm{id}$ is periodic.
+- Step 2 of Proposition 6.1 applied to $D$ gives $d(X_1u,X_1v)\le d(u,v)(1+16M_2|D_uD|(u)+16M_2|D_uD|(v))$, and the same holds for $d_\varepsilon$.
+- The weak bound $225a/\lambda$ and the layer cake give $\log(1+3600a)+3600a\log(1+\frac1{3600a})$.
+- *Novelty.* This is a static statement about the map $X_1$ in $W^{1,1}$: the standard bound of $|f(x)-f(y)|$ by $|x-y|(M|\nabla f|(x)+M|\nabla f|(y))$, with weak type $(1,1)$. Known in substance.
+- *Scope.* It is not controlled by $\operatorname{cost}(b)$: $\|D_u\widehat X_1-I\|_{L^1}$ can be unbounded at bounded cost, as the text itself notes at line 772.
+
+### 27. Theorem 7.2 (lines 774–816): Correct (a conditional reduction)
+
+*Part 1.*
+- The Campanato-type chain is correct: $|(D)_{B_{m+1}}-(D)_{B_m}|\le4\cdot2^{-m}r\Lambda$, giving $|D(\hat u)-(D)_{B_r(\hat u)}|\le8\Lambda r$.
+- The two comparisons with $(D)_{B_{2r}(\hat u)}$ use $\mathcal M_{\rm osc}(D)$ at $u$, with radius $2r\le\sqrt2$. The bound for $v$ uses $\mathcal M_{\rm osc}(D)$ at $v$. Total $32\Lambda r$.
+- (7.2): pairs in $F_\Lambda\times F_\Lambda$ contribute $\le\log(1+32\Lambda)$. The rest has $\pi$-mass $\le2|E_\Lambda|$, with ratio $<1/\varepsilon$.
+
+*Part 2.*
+- (7.3) follows by translating to mean zero, which preserves distances.
+- The four choices of $\Lambda$ ($L^{1/\beta}$, $e^{L^{1/(\gamma+1)}}$, $e^{L/(\log L)^{\gamma+1}}$, $e^{\sqrt L}$) give the stated rates. I checked each, including $\log\log\Lambda\ge\frac12\log L$ and $\log\log\log\Lambda\ge\frac12\log\log L$ for large $L$.
+
+*Part 3.* $\|D\|_{L^2}\le\sqrt2\operatorname{cost}(b)$, and $\frac1\rho\fint|D-(D)_B|\le\frac2{\rho_0}(M_2|D|^2)^{1/2}$. The weak bound gives $1800\operatorname{cost}^2/(\Lambda^2\rho_0^2)$.
+
+*Scope.* Every lower bound on $M(\varepsilon)$ here is conditional on a decay rate for $\eta^*(\Lambda)$. No decay of $\eta^*$ is proved, not even $\eta^*(\Lambda)\to0$. Your own §7.4, item 1, suggests $\eta^*(\Lambda)\gtrsim\frac{\log\log\Lambda}{\log\Lambda}$ from the construction. With (7.3), that would cap this route at $M(\varepsilon)\gtrsim\sqrt{L/\log L}$ even if the decay matched. As a reformulation it is correct.
+
+### 28. Proposition 7.3 (lines 818–831): Correct
+
+- Splitting the time interval into pieces of cost $\le1$, and telescoping, are correct.
+- $\|\mathbf 1_{A_1}\|_{\mathcal B(2\varepsilon)}\le1$.
+- Averaging $|B_\varepsilon(z)\cap E_1|$ over $B_{r-\varepsilon}(x)$ gives $\fint_{B_r}\mathbf 1_{E_1}\in[\frac1{16},\frac{15}{16}]$, hence $\frac1{16}\log\frac1{8\varepsilon}$.
+- $\Gamma^*(\varepsilon)\le\log\frac1{4\varepsilon}$. And $\Gamma^*(\varepsilon)\ge c_1\log L$ by the upper bound $M\le CL/\log L$.
+- An elementary reduction; Theorem 5.1 shows that shears alone contribute $O(\log L)$ to $\Gamma^*$.
+
+### 29. Proposition 7.4 (lines 837–874): Correct
+
+- *Part 1.* $\mathcal H_\varepsilon\le4\max_kh_k$, since $|B_{s_k}|/|B_s|\le4$. Each $\int h_k=\operatorname{cost}(b)$, by area preservation and $\int\fint_{B_s(z)}g\,dz=\int g$, which is also valid on the periodic lift for $s>\frac12$. The union bound over $K_\varepsilon+1$ radii and the layer cake (7.7) are correct.
+- *Part 2.* On each interval, $\partial_tJ=D_xb\,J$ with $\|J\|_{\rm op}\le1+|J-I|_F\le2$, so $1\le2\int|D_xb(t,X_tu)|dt$. The pointwise bound $m(u)\le2\int_0^1|D_xb(t,X_tu)|dt$ and (7.8) follow. Measurability is fine.
+- *Novelty.* Both parts are elementary.
+- *Remark on part 1.* The weak bound carries the factor $K_\varepsilon\asymp L$, so (7.7) is $O(\log(L\operatorname{cost}))$ per point. This is the same loss as the dyadic union in Theorem 2.1 of `refs/discrete-model-notes.md`.
+
+### 30. Proposition 7.5 (lines 880–904): Correct; one citation to adjust
+
+- *The profile.* $G$ is continuous at $\pm\frac14$ (value $\pm\varepsilon/2$), has mean zero, and has total variation $2\varepsilon$.
+- *The pairing.* $T(u_1,u_2)=(-u_1,u_2-2u_1)$ preserves area, so both marginals are $\le\mathrm{Leb}$. The pairs are at distance $2\sqrt2\delta\ge2\sqrt2\varepsilon$; they are not $\varepsilon$-close, which is not needed here.
+- *(7.9).* $\frac{r_1^2}{r_0^2}=1+\frac\varepsilon{2\delta}+\frac{\varepsilon^2}{8\delta^2}$ and $\log(1+x)\ge\frac23x$ for $x\le\frac12$ give $\frac1{12}\operatorname{cost}\log\frac1{8\varepsilon}$.
+- *(7.10).* $\partial_t\log\tilde r_t|_{t=0}=\frac1{8\delta}$.
+- *Significance.* This shows that the bound $c_0(1+\log^+(1/c_0))$ of Lemma 2.4 is sharp for small $c_0$: here $c_0=2\varepsilon$ and the stretch is $\asymp c_0L$. So any pair-stretching bound must be superlinear in the cost for small cost, as Theorem 2.1 and the earlier lemmas already are.
+- *Citation (line 891).* "At $t=1$ the integrated stretch of $\tilde b$ is at most $36$ by Lemma 2.4." The displayed bound of Lemma 2.4 at $c_0=1$ is $24(2+0)=48$, not $36$. The first expression in its proof, $\log25+24\log\frac{25}{24}\approx4.2$, does give $\le36$. Please cite that expression, or write $48$.
+
+### 31. §§7.4–7.5
+
+- §7.4 is heuristic. Item 4 (rescaling a construction into parallel boxes leaves $\log(1/\text{period})/\text{cost}$ unchanged) is a correct calculation.
+- §7.5 is numerical; I did not rerun it.

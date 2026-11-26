@@ -724,6 +724,225 @@ Verified in `test_mollified_obstruction_vortex` in `scripts/verify_elliptic_conv
 
 ---
 
+## 7. Universal Displacement Pair-Stretching, Calderón–Poincaré Oscillation Reduction, and Trajectory Functionals for General Smooth Divergence-Free Flows (2026-11-26 16:51 EST)
+
+By Theorem 3.4, a general smooth divergence-free velocity field cannot be split at a single scale into a bounded number of periodic shears plus small-diameter pieces at bounded cost multiple. We therefore develop direct, decomposition-free tools that apply to **every** smooth divergence-free velocity field $b \in C^\infty([0,1]\times\mathbb T^2;\mathbb R^2)$:
+1. A universal static $W^{1,1}$-displacement pair-stretching inequality (**Theorem 7.1**) depending solely on $\|D_u\widehat X_1 - I\|_{L^1(\mathbb T^2)}$ (with zero $\varepsilon$- or $L^\infty$-dependence, simultaneously unifying Lemmas 2.2, 2.4, 4.1, and steady transverse-drift + sharp-shear flows);
+2. A Lusin / Calderón–Poincaré local oscillation reduction (**Theorem 7.2**) showing that any quantitative decay rate on the superlevel measure $\eta^*(\Lambda)$ of the maximal local Poincaré oscillation of the unit-cost displacement $D(u) = \widehat X_1(u) - u$ (even triple-logarithmic!) directly yields an unconditional lower bound on $M(\varepsilon)$ for all smooth divergence-free flows, together with the dual unit-cost Bianchini reduction (**Proposition 7.3**);
+3. Two trajectory-level weak-$(1,1)$ / segment estimates for arbitrary smooth divergence-free flows (**Proposition 7.4**): placing $\sup_{s\ge\varepsilon}$ outside the time integral reduces the moving-shear-front blowup of Crippa–De Lellis from $\Theta(L)$ to $O(\log L)$, and resetting the relative flow Jacobian whenever $|D_z(X_t\circ X_{\tau_r}^{-1}) - I|_F$ reaches $1$ yields a canonical trajectory partition of total count $\int_{\mathbb T^2} m(u)\,du \le 2\,\operatorname{cost}(b)$;
+4. A sharp small-cost obstruction (**Proposition 7.5**) proving that $1$-homogeneous pair-stretching bounds fail at rate $\Omega(L\,\operatorname{cost}(b))$ even on a single smooth shear of cost $2\varepsilon$ (and instantaneously at rate $\frac18 L\|D_x b\|_{L^1}$ at unit cost), establishing that finite-cost chunking ($\operatorname{cost}(b) = \Theta(1)$) or superlinear cost dependence is strictly necessary.
+
+---
+
+### 7.1 Universal $W^{1,1}$ Displacement Bound, Calderón–Poincaré Oscillation Reduction, and Dual Bianchini Reduction [PROVED]
+
+For any smooth velocity field $b \in C^\infty([0,1]\times\mathbb T^2;\mathbb R^2)$, let $\widehat X_t : \mathbb R^2 \to \mathbb R^2$ be its lifted flow solving $\partial_t\widehat X_t(\hat u) = b(t, \widehat X_t(\hat u))$ with $\widehat X_0(\hat u) = \hat u$. Because $b(t,\cdot)$ is $\mathbb Z^2$-periodic, $\widehat X_t(\hat u + n) - n$ solves the same ODE with initial value $\hat u$ for every $n\in\mathbb Z^2$, so $\widehat X_t(\hat u + n) = \widehat X_t(\hat u) + n$ for all $(t,\hat u)\in[0,1]\times\mathbb R^2$. Consequently, the lifted time-one displacement
+$$
+D(\hat u) \ :=\ \widehat X_1(\hat u) - \hat u
+$$
+is smooth and $\mathbb Z^2$-periodic on $\mathbb R^2$ (hence well-defined in $C^\infty(\mathbb T^2;\mathbb R^2)$), with $D_u D(u) = D_u\widehat X_1(u) - I$.
+
+**Theorem 7.1 (Universal static $W^{1,1}$ displacement pair-stretching bound).** *Let $b \in C^\infty([0,1]\times\mathbb T^2;\mathbb R^2)$ have flow $X_t$ and lifted time-one displacement $D(u) = \widehat X_1(u) - u$, and set $a := \int_{\mathbb T^2} |D_u\widehat X_1(u) - I|_F\,du$. Then for every $\varepsilon > 0$ and every positive Borel measure $\pi$ on $\mathbb T^2\times\mathbb T^2$ with both marginals $\le \mathrm{Leb}$,*
+$$
+\iint_{\mathbb T^2\times\mathbb T^2} \log^+\frac{d_\varepsilon(X_1 u, X_1 v)}{d_\varepsilon(u, v)}\,d\pi(u, v)
+\ \le\ 2\log(1 + 3600\,a) + 7200\,a\log\!\left(1 + \frac{1}{3600\,a}\right)
+\ \le\ 7200\,a\left(2 + \log^+\frac{1}{3600\,a}\right),
+\tag{7.1}
+$$
+*where the middle expression is interpreted as $0$ when $a = 0$.*
+
+*Proof.* If $a = 0$, then $D$ is constant on $\mathbb R^2$, so $d(X_1 u, X_1 v) = d(u, v)$ for all $u,v\in\mathbb T^2$ and the left-hand side vanishes. Assume $a > 0$. For any $u,v\in\mathbb T^2$ with $u\ne v$, choose lifts $\hat u, \hat v \in \mathbb R^2$ such that $|\hat v - \hat u| = d(u, v) \in (0, 1/\sqrt{2}]$. Since $X_1 u = \widehat X_1(\hat u)\bmod\mathbb Z^2$ and $X_1 v = \widehat X_1(\hat v)\bmod\mathbb Z^2$, Proposition 6.1 Step 2 applied to the $\mathbb Z^2$-periodic smooth field $D$ gives
+$$
+d(X_1 u, X_1 v) \ \le\ \big|\widehat X_1(\hat v) - \widehat X_1(\hat u)\big| \ \le\ |\hat v - \hat u| + |D(\hat v) - D(\hat u)|
+\ \le\ d(u, v)\Big(1 + 16\,M_2(|D_u D|_F)(u) + 16\,M_2(|D_u D|_F)(v)\Big).
+$$
+Hence $d_\varepsilon(X_1 u, X_1 v) \le d_\varepsilon(u, v)\big(1 + 16 M_2(|D_u D|_F)(u) + 16 M_2(|D_u D|_F)(v)\big)$ for all $u,v\in\mathbb T^2$, and using $\log(1 + x + y) \le \log(1 + x) + \log(1 + y)$ ($x,y\ge 0$) yields
+$$
+\log^+\frac{d_\varepsilon(X_1 u, X_1 v)}{d_\varepsilon(u, v)}
+\ \le\ \log\big(1 + 16\,M_2(|D_u D|_F)(u)\big) + \log\big(1 + 16\,M_2(|D_u D|_F)(v)\big).
+$$
+By Proposition 6.1 Step 1, $|\{u\in\mathbb T^2 : M_2(|D_u D|_F)(u) > \lambda\}| \le \min(1, \frac{225 a}{\lambda})$ for all $\lambda > 0$. Integrating against $\pi$ ($\pi_1, \pi_2 \le \mathrm{Leb}$) and splitting layer-cake integration at $\lambda_0 := 225 a$ gives
+$$
+\int_{\mathbb T^2}\log\big(1 + 16\,M_2(|D_u D|_F)(u)\big)\,du
+\ \le\ \int_0^{225 a}\frac{16}{1 + 16\lambda}\,d\lambda + \int_{225 a}^\infty \frac{16\cdot 225 a}{\lambda(1 + 16\lambda)}\,d\lambda
+\ =\ \log(1 + 3600\,a) + 3600\,a\log\!\left(1 + \frac{1}{3600\,a}\right).
+$$
+Multiplying by $2$ yields the first inequality in (7.1), and $\log(1 + 3600 a) \le 3600 a$ together with $\log(1 + \frac{1}{3600 a}) \le \log 2 + \log^+\frac{1}{3600 a} < 1 + \log^+\frac{1}{3600 a}$ gives the second. $\square$
+
+For a general smooth divergence-free flow $b$, local hyperbolic or multi-stage stirring inside small regions can make $\|D_u\widehat X_1 - I\|_{L^1(\mathbb T^2)}$ large even when $\operatorname{cost}(b) \le 1$, while $D$ itself remains small outside a small exceptional set. Replacing $M_2(|D_u D|_F)$ by Calderón's maximal local Poincaré oscillation eliminates all interior Jacobian blowup cleanly:
+
+**Theorem 7.2 (Calderón–Poincaré oscillation reduction for $\Lambda^*(\varepsilon)$ and $M(\varepsilon)$ on general smooth divergence-free flows).** *For any zero-mean smooth divergence-free velocity field $b \in C^\infty([0,1]\times\mathbb T^2;\mathbb R^2)$ ($\int_{\mathbb T^2} b(t,z)\,dz = 0$ for all $t\in[0,1]$) with lifted displacement $D(\hat u) = \widehat X_1(\hat u) - \hat u$, define the $\mathbb Z^2$-periodic lower semicontinuous oscillation maximal function*
+$$
+\mathcal M_{\mathrm{osc}}(D)(u) \ :=\ \sup_{0 < \rho \le \sqrt{2}} \frac{1}{\rho}\fint_{B_\rho(\hat u)}\big|D(\zeta) - (D)_{B_\rho(\hat u)}\big|\,d\zeta, \qquad (D)_B := \fint_B D,
+$$
+*and for $\Lambda > 0$ set $E_\Lambda(b) := \{u\in\mathbb T^2 : \mathcal M_{\mathrm{osc}}(D)(u) > \Lambda\}$ and $F_\Lambda(b) := \mathbb T^2\setminus E_\Lambda(b)$. Then:*
+1. *(Pointwise Lipschitz bound on $F_\Lambda(b)$ and layer-cake pair-stretching estimate)* *For all $u,v\in F_\Lambda(b)$ and lifts $\hat u,\hat v\in\mathbb R^2$ with $|\hat v - \hat u| = d(u,v)$, one has $|D(\hat v) - D(\hat u)| \le 32\Lambda\,d(u,v)$. Consequently, for every $\varepsilon \in (0, 1/64)$ and every positive Borel measure $\pi$ on $\mathbb T^2\times\mathbb T^2$ with both marginals $\le \mathrm{Leb}$,*
+   $$
+   \iint_{\mathbb T^2\times\mathbb T^2} \log^+\frac{d_\varepsilon(X_1 u, X_1 v)}{d_\varepsilon(u, v)}\,d\pi(u, v)
+   \ \le\ \inf_{\Lambda > 0}\Big\{2\,\big|E_\Lambda(b)\big|\,L + \log(1 + 32\Lambda)\Big\},
+   \tag{7.2a}
+   $$
+   *and more sharply, without choosing a single cutoff $\Lambda$,*
+   $$
+   \iint_{\mathbb T^2\times\mathbb T^2} \log^+\frac{d_\varepsilon(X_1 u, X_1 v)}{d_\varepsilon(u, v)}\,d\pi(u, v)
+   \ \le\ 2\int_{\mathbb T^2}\min\Big(L,\ \log\big(1 + 32\,\mathcal M_{\mathrm{osc}}(D)(u)\big)\Big)\,du
+   \ =\ 2\int_0^{(e^L - 1)/32}\frac{32\,\big|E_\lambda(b)\big|}{1 + 32\lambda}\,d\lambda.
+   \tag{7.2b}
+   $$
+2. *(Quantitative reduction of $M(\varepsilon)$ to $\eta^*(\Lambda)$ and borderline divergence)* *Define the unit-cost oscillation tail*
+   $$
+   \eta^*(\Lambda) \ :=\ \sup\Big\{\big|E_\Lambda(b)\big| : b\in C^\infty([0,1]\times\mathbb T^2;\mathbb R^2),\ \operatorname{div}_x b = 0,\ \int_{\mathbb T^2} b(t,\cdot) = 0,\ \operatorname{cost}(b) \le 1\Big\}.
+   $$
+   *Then for every $\varepsilon \in (0, 1/64)$ ($L = \log(1/\varepsilon) > 4$),*
+   $$
+   \Lambda^*(\varepsilon) \ \le\ 9 + 2\int_1^L \eta^*(e^x)\,dx.
+   \tag{7.3}
+   $$
+   *In particular, via Proposition 1.3:*
+   - *(Borderline lower bound on $\eta^*$)* *For all sufficiently large $L$, $\int_1^L \eta^*(e^x)\,dx \ge \frac{c_0}{2}\log L - \frac92$, so $\int_e^\infty \frac{\eta^*(\Lambda)}{\Lambda}\,d\Lambda = +\infty$ (in particular, $\eta^*(\Lambda)$ cannot decay as $O((\log\Lambda)^{-(1+\delta)})$ for any $\delta > 0$);*
+   - *if $\eta^*(\Lambda) \le C/\log\Lambda$ ($\Lambda \ge \Lambda_0$), then $\Lambda^*(\varepsilon) \le C'\log L$ and $M(\varepsilon) \ge c\frac{L}{\log L}$ (and if $\eta^*(\Lambda) \le C\frac{\log\log\Lambda}{\log\Lambda}$, then $\Lambda^*(\varepsilon) \le C'(\log L)^2$ and $M(\varepsilon) \ge c\frac{L}{(\log L)^2}$);*
+   - *if $\eta^*(\Lambda) \le C(\log\Lambda)^{-\gamma}$ with $\gamma\in(0,1)$ ($\Lambda \ge \Lambda_0$), then $\Lambda^*(\varepsilon) \le C'_\gamma L^{1-\gamma}$ and $M(\varepsilon) \ge c_\gamma L^\gamma$;*
+   - *if $\eta^*(\Lambda) \le C(\log\log\Lambda)^{-\gamma}$ ($\gamma > 0$, $\Lambda \ge \Lambda_0$), then $\Lambda^*(\varepsilon) \le C'_\gamma\frac{L}{(\log L)^\gamma}$ and $M(\varepsilon) \ge c_\gamma(\log L)^\gamma$;*
+   - *if $\eta^*(\Lambda) \le C(\log\log\log\Lambda)^{-\gamma}$ ($\gamma > 0$, $\Lambda \ge \Lambda_0$), then $\Lambda^*(\varepsilon) \le C'_\gamma\frac{L}{(\log\log L)^\gamma}$ and $M(\varepsilon) \ge c_\gamma(\log\log L)^\gamma$.*
+3. *(A priori elimination of coarse radii $\rho \ge \rho_0$)* *For every zero-mean smooth divergence-free $b$, every $\Lambda > 0$, and every $\rho_0 \in (0, \sqrt{2}]$,*
+   $$
+   \left|\left\{u\in\mathbb T^2 : \sup_{\rho_0 \le \rho \le \sqrt{2}}\frac{1}{\rho}\fint_{B_\rho(\hat u)}\big|D(\zeta) - (D)_{B_\rho(\hat u)}\big|\,d\zeta > \Lambda\right\}\right|
+   \ \le\ \frac{1800\,\operatorname{cost}(b)^2}{\Lambda^2\rho_0^2}.
+   \tag{7.4}
+   $$
+
+*Proof.*
+1. Take $u\ne v \in F_\Lambda(b)$ and lifts $\hat u, \hat v\in\mathbb R^2$ with $r := |\hat v - \hat u| = d(u,v) \in (0, 1/\sqrt{2}]$ (so $2r \le \sqrt{2}$). Put $B_m := B_{2^{-m} r}(\hat u)$ for integers $m\ge 0$. Since $B_{m+1}\subset B_m$ and $|B_m|/|B_{m+1}| = 4$,
+   $$
+   \big|(D)_{B_{m+1}} - (D)_{B_m}\big| \ \le\ \fint_{B_{m+1}}\big|D(\zeta) - (D)_{B_m}\big|\,d\zeta \ \le\ 4\fint_{B_m}\big|D(\zeta) - (D)_{B_m}\big|\,d\zeta \ \le\ 4\,(2^{-m} r)\,\Lambda.
+   $$
+   Because $D$ is continuous at $\hat u$, $(D)_{B_m}\to D(\hat u)$ as $m\to\infty$, so summing over $m\ge 0$ gives $|D(\hat u) - (D)_{B_r(\hat u)}| \le 8\Lambda r$, and symmetrically $|D(\hat v) - (D)_{B_r(\hat v)}| \le 8\Lambda r$. Since both $B_r(\hat u)$ and $B_r(\hat v)$ lie inside $B_{2r}(\hat u)$ ($2r\le\sqrt{2}$, $|B_{2r}(\hat u)|/|B_r| = 4$), we also have $|(D)_{B_r(\hat u)} - (D)_{B_{2r}(\hat u)}| \le 4(2r)\Lambda = 8\Lambda r$ and $|(D)_{B_r(\hat v)} - (D)_{B_{2r}(\hat u)}| \le 8\Lambda r$. By the triangle inequality, $|D(\hat v) - D(\hat u)| \le 32\Lambda r = 32\Lambda\,d(u,v)$.
+   Splitting $\mathbb T^2\times\mathbb T^2$ at any fixed $\Lambda > 0$ into $F_\Lambda(b)\times F_\Lambda(b)$ ($\pi$-measure $\le 1$, integrand $\le \log(1+32\Lambda)$) and $(E_\Lambda(b)\times\mathbb T^2)\cup(\mathbb T^2\times E_\Lambda(b))$ ($\pi$-measure $\le 2|E_\Lambda(b)|$, integrand $\le \log(\frac{1/\sqrt{2}}{\varepsilon}) < L$) proves (7.2a). Moreover, since $D\in C^\infty(\mathbb T^2)$, $\mathcal M_{\mathrm{osc}}(D)$ is finite everywhere ($\le 2\|D_u D\|_{L^\infty}$); applying the Lipschitz bound at $\Lambda = \lambda_* := \max(\mathcal M_{\mathrm{osc}}(D)(u), \mathcal M_{\mathrm{osc}}(D)(v))$ gives pointwise
+   $$
+   \log^+\frac{d_\varepsilon(X_1 u, X_1 v)}{d_\varepsilon(u, v)}
+   \ \le\ \min\big(L,\, \log(1 + 32\lambda_*)\big)
+   \ \le\ \min\Big(L,\ \log\big(1 + 32\,\mathcal M_{\mathrm{osc}}(D)(u)\big)\Big) + \min\Big(L,\ \log\big(1 + 32\,\mathcal M_{\mathrm{osc}}(D)(v)\big)\Big),
+   $$
+   and integrating against $\pi$ ($\pi_1,\pi_2\le\mathrm{Leb}$) with Fubini / layer-cake integration yields (7.2b).
+2. For any smooth divergence-free $b$ on $[0,1]\times\mathbb T^2$ with $\operatorname{cost}(b)\le 1$, subtracting its spatial mean $\bar v(t) := \int_{\mathbb T^2} b(t,z)\,dz$ via $\tilde b(t,z) := b(t, z + \int_0^t\bar v(s)\,ds) - \bar v(t)$ produces a zero-mean smooth divergence-free field of identical cost $\le 1$ whose time-one map $\widetilde X_1(u) = X_1(u) - \int_0^1\bar v(s)\,ds$ preserves all torus distances $d(\widetilde X_1 u, \widetilde X_1 v) = d(X_1 u, X_1 v)$. Taking the supremum of (7.2b) over all unit-cost $b$ and $\pi$, splitting $\lambda\in(0, (e^L-1)/32)$ at $\lambda = e$ (using $\eta^*(\lambda)\le 1$ on $(0, e)$, where $2\int_0^e \frac{32}{1+32\lambda}\,d\lambda = 2\log(1+32e) < 9$), and substituting $\lambda = e^x$ on $(e, e^L)$ ($\frac{32}{1+32\lambda} < \frac{1}{\lambda}$) yields (7.3).
+   Combining (7.3) with $\Lambda^*(\varepsilon) \ge c_0\log L$ (Proposition 1.3(2)) gives $\int_1^L \eta^*(e^x)\,dx \ge \frac{c_0}{2}\log L - \frac92$, proving $\int_e^\infty \frac{\eta^*(\Lambda)}{\Lambda}\,d\Lambda = +\infty$. For the four upper-bound rates, integrate $\eta^*(e^x)$ directly on $[1, L]$ (splitting at $x = \max(e, \log\Lambda_0)$ for the first two, and at $x = \sqrt{L}$ for the last two, since $\log x \ge \frac12\log L$ and $\log\log x \ge \frac12\log\log L$ on $[\sqrt{L}, L]$ for large $L$) and apply Proposition 1.3(1).
+3. By Lemma 2.4 of `refs/neon-notes.md` ($\|b(t)\|_{L^2(\mathbb T^2)} \le \sqrt{2}\|D_x b(t)\|_{L^1(\mathbb T^2)}$), Minkowski's integral inequality, and area preservation of $X_t$, $\|D\|_{L^2(\mathbb T^2)} \le \int_0^1 \|b(t, X_t(\cdot))\|_{L^2(\mathbb T^2)}\,dt = \int_0^1\|b(t)\|_{L^2(\mathbb T^2)}\,dt \le \sqrt{2}\,\operatorname{cost}(b)$. For every $\rho\in[\rho_0, \sqrt{2}]$, Cauchy–Schwarz gives $\frac{1}{\rho}\fint_{B_\rho(\hat u)}|D - (D)_{B_\rho}| \le \frac{2}{\rho_0}(\fint_{B_\rho(\hat u)}|D|^2)^{1/2} \le \frac{2}{\rho_0}(M_2(|D|^2)(u))^{1/2}$. Applying Proposition 6.1 Step 1 to $g := |D|^2$ ($\|g\|_{L^1(\mathbb T^2)} = \|D\|_{L^2(\mathbb T^2)}^2 \le 2\,\operatorname{cost}(b)^2$) at level $\frac14\Lambda^2\rho_0^2$ yields $|\{M_2(|D|^2) > \frac14\Lambda^2\rho_0^2\}| \le \frac{225\cdot 2\,\operatorname{cost}(b)^2}{\Lambda^2\rho_0^2/4} = \frac{1800\,\operatorname{cost}(b)^2}{\Lambda^2\rho_0^2}$. $\square$
+
+We also record the Eulerian counterpart of Proposition 1.3 for the truncated Bianchini seminorm $\|\mathbf 1_E\|_{\mathcal B(\delta_0)} = \int_{\delta_0}^{1/4}\int_{\mathbb T^2}|\mathbf 1_E(x) - \fint_{B_r(x)}\mathbf 1_E(y)\,dy|\,dx\,\frac{dr}{r}$ ($\delta_0\in(0,1/4)$), motivated by Theorem 5.1:
+
+**Proposition 7.3 (Dual unit-cost Bianchini reduction $\Gamma^*(\varepsilon)$).** *For $\delta_0 \in (0, 1/4)$, define*
+$$
+\Gamma^*(\delta_0) \ :=\ \sup\Big\{\big|\|\mathbf 1_{X_1(E)}\|_{\mathcal B(\delta_0)} - \|\mathbf 1_E\|_{\mathcal B(\delta_0)}\big| : b\text{ smooth, }\operatorname{div}_x b = 0,\ \operatorname{cost}(b) \le 1,\ E\subset\mathbb T^2\text{ measurable}\Big\}.
+$$
+*Then for every $\varepsilon \in (0, 1/16)$,*
+$$
+M(\varepsilon) \ \ge\ \frac{\frac{1}{16}\log\frac{1}{8\varepsilon} - 1}{\Gamma^*(2\varepsilon)} - 1,
+\tag{7.5}
+$$
+*and there is an absolute constant $c_1 > 0$ such that $c_1\log L \le \Gamma^*(\varepsilon) \le L$ for all sufficiently small $\varepsilon > 0$.*
+
+*Proof.* Let $b$ be smooth and divergence-free with $X_1(A_1)$ $\frac14$-mixed at scale $\varepsilon\in(0,1/16)$. Put $M := \max(1, \lceil\operatorname{cost}(b)\rceil) \le \operatorname{cost}(b) + 1$ and split $[0,1]$ into $0 = t_0 < t_1 < \dots < t_M = 1$ with $\int_{t_{m-1}}^{t_m}\|D_x b(t)\|_{L^1}\,dt \le 1$. Linearly rescaling each interval $[t_{m-1}, t_m]$ to $[0,1]$ gives smooth divergence-free fields $b_m$ of cost $\le 1$ with time-one maps $X_{t_m}\circ X_{t_{m-1}}^{-1}$, so telescoping gives $\|\mathbf 1_{X_1(A_1)}\|_{\mathcal B(2\varepsilon)} - \|\mathbf 1_{A_1}\|_{\mathcal B(2\varepsilon)} \le M\,\Gamma^*(2\varepsilon) \le (\operatorname{cost}(b)+1)\Gamma^*(2\varepsilon)$. For $A_1$, $\mathbf 1_{A_1}$ is constant on $B_r(x)$ outside distance $r$ of $\partial A_1$ (area $4r$), so $\|\mathbf 1_{A_1}\|_{\mathcal B(2\varepsilon)} \le \int_{2\varepsilon}^{1/4}\frac{4r}{r}\,dr \le 1$. For $E_1 := X_1(A_1)$, every $r\in[2\varepsilon, 1/4]$ and $x\in\mathbb T^2$ satisfy $B_{r-\varepsilon}(x) + B_\varepsilon(0)\subset B_r(x)$ with $|B_{r-\varepsilon}(x)| = \pi(r-\varepsilon)^2 \ge \frac14|B_r(x)|$, so averaging $|B_\varepsilon(z)\cap E_1|\ge\frac14|B_\varepsilon|$ and $|B_\varepsilon(z)\cap E_1^c|\ge\frac14|B_\varepsilon|$ over $z\in B_{r-\varepsilon}(x)$ gives $\fint_{B_r(x)}\mathbf 1_{E_1} \in [\frac{1}{16}, \frac{15}{16}]$, hence $|\mathbf 1_{E_1}(x) - \fint_{B_r(x)}\mathbf 1_{E_1}| \ge \frac{1}{16}$ and $\|\mathbf 1_{E_1}\|_{\mathcal B(2\varepsilon)} \ge \frac{1}{16}\log\frac{1}{8\varepsilon}$, proving (7.5). Finally, $|\mathbf 1_E - \fint_{B_r}\mathbf 1_E|\le 1$ gives $\Gamma^*(\varepsilon) \le \log\frac{1}{4\varepsilon} \le L$, while combining (7.5) (evaluated at $\varepsilon/2$) with $M(\varepsilon/2) \le C\frac{L}{\log L}$ (`refs/sweeping-parallel-bands.tex` Corollary 2) gives $\Gamma^*(\varepsilon) \ge c_1\log L$. $\square$
+
+---
+
+### 7.2 Outer-Supremum Trajectory Maximal Bound and Lagrangian Jacobian-Reset Partition [PROVED]
+
+In Crippa–De Lellis's Lagrangian maximal method (`refs/discrete-model-notes.md` §1.3), placing $\sup_{s\ge\varepsilon}$ inside the time integral produces $\int_0^1 M_{\varepsilon,2}(|D_x b(t)|)(X_t u)\,dt = \Theta(L)$ everywhere even on a unit-cost moving shear front $b(t,z) = (0, G_\mu(z_1 - t))$ whose time-one map is a rigid translation. Commuting $\sup_{s\ge\varepsilon}$ outside the time integral restores $O(\log L)$ logarithmic integrability for **every** smooth divergence-free flow, while resetting the relative flow Jacobian whenever $|D_z(X_t\circ X_{\tau_r}^{-1}) - I|_F$ reaches $1$ yields a coordinate-free smooth analogue of the segment partition of `refs/discrete-model-notes.md` §2.2:
+
+**Proposition 7.4 (Outer-supremum trajectory maximal bound and Jacobian-reset segment bound).** *Let $b \in C^\infty([0,1]\times\mathbb T^2;\mathbb R^2)$ satisfy $\operatorname{div}_x b \equiv 0$, with flow $X_t$.*
+1. *(Outer-supremum trajectory maximal operator)* *For $\varepsilon \in (0, 1/4)$, put $K_\varepsilon := \lceil\log_2(\sqrt{2}/\varepsilon)\rceil$ and define (using the $\mathbb Z^2$-periodic lift of $|D_x b|_F$)*
+   $$
+   \mathcal H_\varepsilon(u) \ :=\ \sup_{\varepsilon \le s \le \sqrt{2}} \int_0^1 \left(\fint_{B_s(X_t u)} |D_x b(t, \zeta)|_F\,d\zeta\right) dt \qquad (u\in\mathbb T^2).
+   $$
+   *Then for every $\lambda > 0$,*
+   $$
+   \big|\{u\in\mathbb T^2 : \mathcal H_\varepsilon(u) > \lambda\}\big| \ \le\ \min\!\left(1,\ \frac{4(K_\varepsilon + 1)\,\operatorname{cost}(b)}{\lambda}\right),
+   \tag{7.6}
+   $$
+   *and consequently*
+   $$
+   \int_{\mathbb T^2} \log\big(1 + \mathcal H_\varepsilon(u)\big)\,du \ \le\ \log\big(1 + 4(K_\varepsilon + 1)\,\operatorname{cost}(b)\big) + 1.
+   \tag{7.7}
+   $$
+2. *(Lagrangian Jacobian-reset counter)* *For each $u\in\mathbb T^2$, define $0 = \tau_0(u) < \tau_1(u) < \dots < \tau_{m(u)}(u) \le 1$ inductively by*
+   $$
+   \tau_{r+1}(u) \ :=\ \inf\Big\{t\in(\tau_r(u), 1] : \big|D_z\big(\widehat X_t\circ\widehat X_{\tau_r(u)}^{-1}\big)(\widehat X_{\tau_r(u)} u) - I\big|_F \ge 1\Big\},
+   $$
+   *stopping at $m(u)\ge 0$ when the set in braces is empty. Then $m : \mathbb T^2 \to \mathbb Z_{\ge 0}$ is bounded and Borel measurable, satisfies $m(u) \le 2\int_0^1 |D_x b(t, X_t u)|_F\,dt$ for every $u\in\mathbb T^2$, and hence*
+   $$
+   \int_{\mathbb T^2} m(u)\,du \ \le\ 2\,\operatorname{cost}(b).
+   \tag{7.8}
+   $$
+
+*Proof.*
+1. Put $s_k := 2^{-k}\sqrt{2}$ for $k = 0, 1, \dots, K_\varepsilon$, and $h_k(u) := \int_0^1 (\fint_{B_{s_k}(X_t u)} |D_x b(t,\zeta)|_F\,d\zeta)\,dt$. For every $s\in[\varepsilon, \sqrt{2}]$, $k := \lfloor\log_2(\sqrt{2}/s)\rfloor \in \{0, \dots, K_\varepsilon\}$ satisfies $s \le s_k < 2s$, so $B_s(X_t u)\subset B_{s_k}(X_t u)$ with $|B_{s_k}|/|B_s| \le 4$; integrating over $t\in[0,1]$ and taking $\sup_{s\in[\varepsilon,\sqrt{2}]}$ gives $\mathcal H_\varepsilon(u) \le 4\max_{0\le k\le K_\varepsilon} h_k(u)$ (which is measurable as a finite maximum of continuous functions). For each $k$, area preservation of $X_t$ and Tonelli's theorem give
+   $$
+   \int_{\mathbb T^2} h_k(u)\,du = \int_0^1 \int_{\mathbb T^2}\left(\fint_{B_{s_k}(z)} |D_x b(t,\zeta)|_F\,d\zeta\right) dz\,dt = \int_0^1 \|D_x b(t)\|_{L^1(\mathbb T^2)}\,dt = \operatorname{cost}(b).
+   $$
+   Markov's inequality and a union bound over $0\le k\le K_\varepsilon$ give $|\{\mathcal H_\varepsilon > \lambda\}| \le \sum_{k=0}^{K_\varepsilon} |\{h_k > \lambda/4\}| \le \frac{4(K_\varepsilon+1)\operatorname{cost}(b)}{\lambda}$, proving (7.6). Splitting $\int_0^\infty \frac{|\{\mathcal H_\varepsilon > \lambda\}|}{1+\lambda}\,d\lambda$ at $\lambda_0 := 4(K_\varepsilon+1)\operatorname{cost}(b)$ gives $\le \log(1+\lambda_0) + \int_{\lambda_0}^\infty \frac{\lambda_0}{\lambda^2}\,d\lambda \le \log(1+\lambda_0) + 1$ (and $0$ if $\lambda_0 = 0$), proving (7.7).
+2. Put $M_\infty := \sup_{[0,1]\times\mathbb T^2}|D_x b|_F < \infty$. On any $[s,t]\subset[0,1]$, Gronwall's inequality gives $|D_z(\widehat X_t\circ\widehat X_s^{-1})(z) - I|_F \le e^{M_\infty(t-s)} - 1$, so $\tau_{r+1}(u) - \tau_r(u) \ge \frac{\log 2}{M_\infty}$ for all $0\le r < m(u)$, whence $m(u) \le N_* := \lfloor M_\infty/\log 2\rfloor$. By continuity of $(s,t,z)\mapsto |D_z(\widehat X_t\circ\widehat X_s^{-1})(z) - I|_F$ on $[0,1]^2\times\mathbb T^2$ and induction on $r$, $\{\tau_r \le t\} = \{\tau_{r-1} \le t \text{ and } \max_{\eta\in[\tau_{r-1}, t]} |D_z(\widehat X_\eta\circ\widehat X_{\tau_{r-1}}^{-1})(\widehat X_{\tau_{r-1}} u) - I|_F \ge 1\}$ is Borel measurable for every $r\ge 1$, so $m(u) = \sum_{r=1}^{N_*}\mathbf 1_{\{\tau_r(u)\le 1\}}$ is Borel measurable. For each $0\le r < m(u)$ and $t\in[\tau_r(u), \tau_{r+1}(u)]$, $J_{r,t}(u) := D_z(\widehat X_t\circ\widehat X_{\tau_r(u)}^{-1})(\widehat X_{\tau_r(u)} u)$ solves $\partial_t J_{r,t}(u) = D_x b(t, X_t u) J_{r,t}(u)$ with $J_{r,\tau_r(u)}(u) = I$ and $\|J_{r,t}(u)\|_{\mathrm{op}} \le 1 + |J_{r,t}(u) - I|_F \le 2$. Using $|AB|_F \le |A|_F \|B\|_{\mathrm{op}}$,
+   $$
+   1 = \big|J_{r,\tau_{r+1}(u)}(u) - I\big|_F \le \int_{\tau_r(u)}^{\tau_{r+1}(u)} |D_x b(t, X_t u)|_F\,\|J_{r,t}(u)\|_{\mathrm{op}}\,dt \le 2\int_{\tau_r(u)}^{\tau_{r+1}(u)} |D_x b(t, X_t u)|_F\,dt.
+   $$
+   Summing over the disjoint intervals $(\tau_r(u), \tau_{r+1}(u))$ ($0\le r < m(u)$) gives $m(u) \le 2\int_0^1 |D_x b(t, X_t u)|_F\,dt$, and integrating over $u\in\mathbb T^2$ via area preservation of $X_t$ proves (7.8). $\square$
+
+---
+
+### 7.3 Sharp Small-Cost and Instantaneous Pair-Stretching Obstruction on Smooth Shears [PROVED]
+
+We prove an explicit counterexample showing that no positively $1$-homogeneous bound $\iint \log\frac{d_\varepsilon(X_1 u, X_1 v)}{d_\varepsilon(u,v)}\,d\pi \le o(L)\,\operatorname{cost}(b)$ can hold for small-cost smooth flows (nor can any instantaneous derivative bound $\frac{d}{dt}\iint \log d_\varepsilon(X_t u, X_t v)\,d\pi \le o(L)\|D_x b(t)\|_{L^1}$ hold even at unit cost), complementing HSSS §6's Bianchini counterexample:
+
+**Proposition 7.5 ($45^\circ$-tilted pairing obstruction for small-cost and instantaneous pair-stretching).** *For every $\varepsilon \in (0, 1/32)$, there exist a smooth steady zero-mean divergence-free vertical shear $b(z_1, z_2) = (0, G(z_1))$ on $\mathbb T^2$ with $\operatorname{cost}(b) = 2\varepsilon$ and a deterministic measure-preserving pairing $\pi$ on $\mathbb T^2\times\mathbb T^2$ with both marginals $\le \mathrm{Leb}$ such that:*
+1. *(Small-cost finite-time $\Omega(L\,\operatorname{cost}(b))$ stretch)* *The time-one map $X_1$ of $b$ satisfies*
+   $$
+   \iint_{\mathbb T^2\times\mathbb T^2} \log\frac{d_\varepsilon(X_1 u, X_1 v)}{d_\varepsilon(u, v)}\,d\pi(u, v) \ \ge\ \frac{1}{12}\,\operatorname{cost}(b)\,\log\frac{1}{8\varepsilon}.
+   \tag{7.9}
+   $$
+2. *(Unit-cost instantaneous $\Theta(L)$ derivative)* *Rescaling to the unit-cost field $\tilde b := \frac{1}{2\varepsilon} b$ ($\operatorname{cost}(\tilde b) = 1$, flow $\widetilde X_t$) on the same coupling $\pi$,*
+   $$
+   \left.\frac{d}{dt}\right|_{t=0} \iint_{\mathbb T^2\times\mathbb T^2} \log d_\varepsilon(\widetilde X_t u, \widetilde X_t v)\,d\pi(u, v) \ =\ \frac{1}{8}\log\frac{1}{8\varepsilon}\,\|D_x\tilde b\|_{L^1(\mathbb T^2)},
+   \tag{7.10}
+   $$
+   *even though at $t = 1$ the integrated stretch of $\tilde b$ is at most $36$ by Lemma 2.4.*
+
+*Proof.* Fix $\chi \in C^\infty(\mathbb R)$ with $\chi(s) = -\frac12$ for $s \le -1$, $\chi(s) = +\frac12$ for $s \ge 1$, $\chi(-s) = -\chi(s)$ (odd), and $\chi' \ge 0$ (so $\int_{-1}^1 \chi' = 1$). Put $\mu := \varepsilon/2 < 1/64$, and define the $1$-periodic smooth odd-shifted profile $G$ on $[-1/4, 3/4)$ by $G(z_1) := \varepsilon\chi(z_1/\mu)$ for $z_1\in[-1/4, 1/4]$ and $G(z_1) := -\varepsilon\chi((z_1 - 1/2)/\mu)$ for $z_1\in[1/4, 3/4)$. Note $G\equiv +\varepsilon/2$ near $z_1 = 1/4$, $G\equiv -\varepsilon/2$ near $z_1 = -1/4\equiv 3/4$, $\int_{\mathbb T} G(z_1)\,dz_1 = 0$ by oddness of $\chi$, and $b(z_1, z_2) := (0, G(z_1))$ has $\operatorname{cost}(b) = \int_{-1/4}^{3/4}|G'(z_1)|\,dz_1 = 2\varepsilon$.
+Let $U_- := (-1/8, -\varepsilon)\times\mathbb T$, define the diffeomorphism $T : U_- \to (\varepsilon, 1/8)\times\mathbb T$ by $T(u_1, u_2) := (-u_1,\, u_2 - 2u_1 \bmod 1)$ ($\det DT = -1$, so $T$ preserves area), and set $\pi := (\mathrm{id}\times T)_\#(\mathbf 1_{U_-}\mathrm{Leb})$, which has both marginals $\le\mathrm{Leb}$. For $u = (-\delta, z_2 - \delta)\in U_-$ ($\delta = -u_1 \in (\varepsilon, 1/8)$) and $v = T(u) = (+\delta, z_2 + \delta)$, since $\mu = \varepsilon/2 < \varepsilon < \delta < 1/8 < 1/2 - \mu$, we have $G(-\delta) = -\varepsilon/2$ and $G(+\delta) = +\varepsilon/2$. Along the flow $X_t(z_1, z_2) = (z_1, z_2 + t G(z_1))$ ($t\in[0,1]$), the shortest torus lift of $X_t(v) - X_t(u)$ is $(2\delta, 2\delta + t\varepsilon) \in (0, 1/4)\times(0, 5/16) \subset (-1/2, 1/2)^2$, with length $r_t(\delta) := \sqrt{4\delta^2 + (2\delta + t\varepsilon)^2} \ge 2\sqrt{2}\,\delta > \varepsilon$, so $d_\varepsilon(X_t u, X_t v) = r_t(\delta)$.
+At $t = 1$, using $\frac{r_1(\delta)^2}{r_0(\delta)^2} = 1 + \frac{\varepsilon}{2\delta} + \frac{\varepsilon^2}{8\delta^2} > 1 + \frac{\varepsilon}{2\delta}$ and $\log(1 + x) \ge \frac{x}{1+x} \ge \frac23 x$ for $x = \frac{\varepsilon}{2\delta} \in (0, 1/2)$,
+$$
+\iint_{\mathbb T^2\times\mathbb T^2} \log\frac{d_\varepsilon(X_1 u, X_1 v)}{d_\varepsilon(u, v)}\,d\pi(u, v)
+\ =\ \int_\varepsilon^{1/8} \frac12\log\!\left(1 + \frac{\varepsilon}{2\delta} + \frac{\varepsilon^2}{8\delta^2}\right) d\delta
+\ \ge\ \int_\varepsilon^{1/8} \frac{\varepsilon}{6\delta}\,d\delta
+\ =\ \frac{1}{12}\,\operatorname{cost}(b)\,\log\frac{1}{8\varepsilon},
+$$
+proving (7.9). For $\tilde b = \frac{1}{2\varepsilon} b$, $\widetilde X_t(v) - \widetilde X_t(u)$ has shortest lift $(2\delta, 2\delta + \frac{t}{2})$ for $t\in[0, 1/4]$, with length $\tilde r_t(\delta) = \sqrt{4\delta^2 + (2\delta + t/2)^2} > \varepsilon$, and differentiating under the integral sign at $t = 0$ ($\left.\partial_t\log\tilde r_t(\delta)\right|_{t=0} = \frac{\delta}{8\delta^2} = \frac{1}{8\delta}$) gives $\int_\varepsilon^{1/8}\frac{1}{8\delta}\,d\delta = \frac18\log\frac{1}{8\varepsilon}$, proving (7.10). $\square$
+
+---
+
+### 7.4 Diagnostic Analysis of Four Structural Obstructions Tested Toward the General Case [HEURISTIC]
+
+We record four key mechanisms uncovered while stress-testing general-flow candidate bounds:
+1. **Heuristic asymptotic $\eta^*(\Lambda) \asymp \frac{\log\log\Lambda}{\log\Lambda}$ vs. fixed-flow vs. supremum layer-cake bounds in Theorem 7.2:** On a unit-cost window $[s_0, s_0 + 1/B]$ of `refs/sweeping-parallel-bands.tex` with parameter $B \gg 1$ and $J = B$ ($h = B^{-B}$), activity is confined to a strip $S$ of area $\asymp 1/B$ inside which $D(u)$ oscillates by $\Omega(1)$ across period $h = B^{-B}$, giving $\mathcal M_{\mathrm{osc}}(D) \gtrsim B^B =: \Lambda$ on area $\frac{1}{B} \asymp \frac{\log\log\Lambda}{\log\Lambda}$. Notice the contrast between the three bounds of Theorem 7.2:
+   - Single-threshold truncation (7.2a) at $\eta^*(\Lambda) \asymp \frac{\log\log\Lambda}{\log\Lambda}$ optimizes at $\log\Lambda \asymp \sqrt{L\log L}$, giving only $M(\varepsilon) \gtrsim \sqrt{L/\log L}$.
+   - Taking the supremum over $b$ inside the layer-cake integral (7.3) with $\eta^*(\Lambda) \asymp \frac{\log\log\Lambda}{\log\Lambda}$ gives $\int_e^L \frac{\log x}{x}\,dx = \frac12(\log L)^2$, yielding $M(\varepsilon) \gtrsim \frac{L}{(\log L)^2}$.
+   - Evaluating the fixed-flow integral (7.2b) directly on a single unit-cost slice $b$ of `refs/sweeping-parallel-bands.tex` ($|E_\lambda(b)| \lesssim 1/B$ for $\lambda \lesssim B^B$, decaying outside $S$) gives $\int_1^{B^B} \frac{1}{B}\frac{d\lambda}{\lambda} = \log B \asymp \log L$ — matching the sharp $\Omega(L/\log L)$ target with zero loss! Thus proving $\int_{\mathbb T^2}\min(L, \log(1 + 32\,\mathcal M_{\mathrm{osc}}(D)(u)))\,du \le C(1 + \log L)$ uniformly over unit-cost smooth divergence-free flows $b$ is a sharp, lossless target for the full conjecture.
+2. **"Parasitic nearby shear" on active dyadic doubling intervals:** Let $M(t) = \max_{0\le s\le t} d_\varepsilon(X_s u, X_s v)$ be the running maximum pair distance, and for each $k$ let $(\tilde\tau_k, \tau_{k-1})$ be the last-exit-to-first-hit interval on which $2^{-k} \le d(X_t u, X_t v) \le 2^{-k+1}$ (pairwise disjoint in $t$). Even starting from $d(u, T u) < \varepsilon$, one can prepare at cost $O(1)$ (using $2^k$ localized flows of total cost $2^{-k/2}$ in squares of side $2^{-k}$ adjacent to $\{z_1 = 0\}$ for $k \ge 10$) pairs of separation $d \asymp |z_1|$ along $\{z_1 = 0\}$, and then apply the sum of a gentle hyperbolic strain $b_{\mathrm{strain}}(z) = (\ln 2\,z_1, -\ln 2\,z_2)$ and a unit-cost sharp shear at $\{z_1 = 0\}$. Because $b_{\mathrm{strain}}$ actively doubles every pair in $t\in[0,1]$, all dyadic scales adjacent to $\{z_1 = 0\}$ are simultaneously active, causing isotropic Riesz balls $B_{4\cdot 2^{-k}}(X_t u)$ to sum to $\Omega(L)$ at unit cost even though every pair stretches by only $\log 2$.
+3. **Transverse-drift smearing vs. time-integrated Eulerian Calderón–Zygmund truncation:** If one defines a time-independent bad set $U_\Lambda = \{M_2(\int_0^1 |D_x b(t)|_F\,dt) > \Lambda\}$ ($|U_\Lambda| \le 225/\Lambda$) and extends the stream function across $U_\Lambda$ by Whitney affine interpolation, then on the steady zero-mean field $b(z_1, z_2) = (\sin(2\pi z_2), G_\mu(z_1))$ ($\mu \ll \varepsilon$, $\operatorname{cost}(b) = O(1)$), an $O(1)$ area of trajectories crosses $U_\Lambda$ transversely during $t\in[0,1]$ ($|E_{\mathrm{visit}}| = \Omega(1)$). Crucially, however, that same transverse speed $|\sin(2\pi z_2)|$ limits dwell time inside the $\mu$-collar to $O(\mu/|\sin(2\pi z_2)|)$, smearing the jump in Lagrangian coordinates so that $\|D_u\widehat X_1 - I\|_{L^1(\mathbb T^2)} = O(1)$ uniformly as $\mu\downarrow 0$ — where **Theorem 7.1** bounds pair stretching by $O(1)$ directly!
+4. **Scale invariance of parallel box-rescaling for upper-bound constructions:** Testing whether recursive parallelization can beat $O(L/\log L)$: if a smooth divergence-free flow $v_0$ compactly supported in $(-1/2, 1/2)^2$ has cost $M_0$ and refines the half-square to horizontal stripes of period $h_1$, tiling $\mathbb T^2$ at stage $2$ by $1/h_1^2$ squares of side $h_1$ containing rescaled copies $h_1 v_0(t, (z - c_{i,j})/h_1)$ costs $\frac{1}{h_1^2}\cdot h_1^2 M_0 = M_0$ and refines period $h_1 \mapsto h_1^2$. Iterating $K$ stages gives period $h_1^K$ ($\log(1/h_K) = K\log(1/h_1)$) at cost $K M_0$, leaving the ratio $\frac{\log(1/\text{period})}{\operatorname{cost}} = \frac{\log(1/h_1)}{M_0}$ unchanged rather than compounding super-exponentially.
+
+---
+
+### 7.5 Numerical Verification of Theorems 7.1–7.2 and Propositions 7.4–7.5 [NUMERICAL]
+
+Verified in `scripts/verify_displacement_and_trajectory_bounds.c` (`clang -O2 -lm`):
+1. **Theorem 7.1 & transverse-collar smearing (`test_theorem_7_1`):**
+   - On the coupled steady field $b(z_1, z_2) = (0.35\sin(2\pi z_2), G_\mu(z_1))$ across $\mu \in \{0.04, 0.01, 0.0025\}$, the collar-visit area stayed macroscopic ($0.5842, 0.4640, 0.4293$) while $\|D_u\widehat X_1 - I\|_{L^1(\mathbb T^2)} \in \{2.3467, 2.3043, 2.2229\}$ remained uniformly $O(1)$ as $\mu\downarrow 0$.
+   - On a general smooth superposition (moving circular vortex + two time-modulated perpendicular shears + cellular mode, $\operatorname{cost}(b) = 3.0891$, $a = \|D_u\widehat X_1 - I\|_{L^1} = 3.6278$), across $\varepsilon \in \{10^{-2}, 10^{-4}, 10^{-6}\}$, pair stretching stayed $\le 0.5933 \le 20.95$ (Theorem 7.1 RHS) and the Jacobian-reset counter satisfied $\int_{\mathbb T^2} m(u)\,du = 2.3739 \le 2\,\operatorname{cost}(b) = 6.1782$.
+2. **Theorem 7.2 (`test_theorem_7_2`):** On $6$ alternating nonlinear localized twists inside $B_{0.08}(1/2, 1/2)$, across $\Lambda \in \{1.5, 3.0, 6.0\}$ at $\varepsilon = 10^{-4}$, $\max_{u,v\in F_\Lambda}\frac{|D(v)-D(u)|}{32\Lambda d(u,v)} \in [0.0519, 0.0738] \le 1$ and (7.2a) held with $\mathrm{LHS} = 0.0294 \le \mathrm{RHS} \in [4.2302, 5.3234]$.
+3. **Proposition 7.4 (`test_proposition_7_4_moving_front`):** On the unit-cost moving shear front $b(t,z) = (0, G_\mu(z_1 - t))$ ($\mu = \varepsilon/2$) across $\varepsilon \in \{2^{-5}, 2^{-7}, 2^{-9}, 2^{-11}\}$, Crippa–De Lellis's inner-supremum integral grew linearly ($2.1861, 3.0069, 3.8269, 4.6470 \sim 0.59 L$), whereas our outer-supremum $\log(1 + \mathcal H_\varepsilon)$ stayed constant at $1.6101 \approx \log 5$ ($\le \mathrm{RHS} \in [4.3673, 4.9703]$).
+4. **Proposition 7.5 (`test_proposition_7_5_tilted_shear`):** Across $\varepsilon \in \{2^{-6}, 2^{-8}, 2^{-10}, 2^{-12}, 2^{-14}\}$ on the smooth shear of cost $2\varepsilon$, the $45^\circ$-tilted pairing ratio $\frac{\text{stretch}}{\operatorname{cost}(b)\log(0.2/\varepsilon)}$ converged monotonically toward the exact theoretical value $1/8 = 0.125$.
+
+---
+
 ## Changelog of Revisions Following `referee.md`
 
 - **2026-11-26 15:15 EST (`referee.md` Entry 1, item 12):** Revised the heading of §3 and the heading and introductory scope statement of §3.2 to state accurately that Proposition 3.3 and Theorem 3.4 address decompositions at a single spatial scale $\rho$ with fixed shear count $K$ (and do not exclude multiscale decompositions across regions of varying sizes or $K = K(\rho) \to \infty$); also moved the heuristic rate remark formerly at the end of §3.2 into its own subsection §3.4 `[HEURISTIC]`.

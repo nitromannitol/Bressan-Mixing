@@ -6,7 +6,7 @@ Background results used without a new check (checked in `earlier/referee.md`): T
 
 ## Status table
 
-Updated 2026-11-26 16:08 EST, against `research.md` as of 16:05 (1429 lines; only the summary rows changed since 14:37, so line numbers are unchanged). New rows for §5.7 use the line numbers of that version; the rows for Theorems 5.7–5.8 are shifted by 6 lines from the 14:12 version (Theorem 5.7 at line 1106, Theorem 5.8 at line 1185). Line numbers for §5 refer to that version. Rows for §§1–4 keep the line numbers of the 13:42 version; at 14:12 one remark was added at line 521 and one at line 766, which shifts later lines in §§3–4 by 2 to 5. "Fixed" means that the fix has been made in `research.md` and I have checked the revised text. (Entries 1 and 2 were first stamped 13:40 and 13:55 by mistake. They were written at about 13:20 and 13:24.)
+Updated 2026-11-26 16:49 EST, against `research.md` as of 16:42 (1777 lines). Line numbers up to line 1416 are those of the 14:37 version, which are unchanged; new rows use the 16:42 numbering. "Fixed" means that the fix has been made in `research.md` and I have checked the revised text. (Entries 1 and 2 were first stamped 13:40 and 13:55 by mistake. They were written at about 13:20 and 13:24.)
 
 | Claim (location in `research.md`) | Verdict | One line |
 |---|---|---|
@@ -39,6 +39,9 @@ Updated 2026-11-26 16:08 EST, against `research.md` as of 16:05 (1429 lines; onl
 | Lemma 5.9b (lines 1294–1339) | **Correct** | A Morrey-type average over $B_{r/2}(m)$, Hölder with $p'<2$, and a Vitali weak-type bound with constant $9$. Constants $8\sqrt{18}<34$ and $32\sqrt{4.5}<68$. |
 | Theorem 5.9 (lines 1341–1365) | **Correct** | The static estimates (Case A, (5.16) with $r_0\ge\rho/2$, and (5.17)–(5.18)) combine in the moving-disk argument. A logarithmic bound for $K$-shears plus radial vortices with core radius $\ge r_0$ plus $W^{1,p}$ fields, $p>2$. |
 | Theorem 5.10 (lines 1367–1416) | **Correct** | Every term checked, including the $Q$ bands and the case $R<2$. The summary row (line 1426) now says "flow cost plus swept area"; fixed. |
+| **Theorem 5.11** (lines 1429–1502) | **Correct** | The first shear segment of each point is bounded by the centered maximal function of the total shear measure, which removes the $+m$ of Corollary 3.4. So $c\,L/\log L$ holds for up to $L^K$ direction switches. New as far as I can tell. The summary row for Q2 item 1 needs updating (Entry 9, item 54). |
+| Lemma 6.1 (lines 1523–1595) | **Correct** | Weighted heat-flow telescoping for weights smooth at scale $\sigma$. Every constant checked. |
+| **Theorem 6.2** (lines 1611–1754) | **Correct (conditional)** | The weighted pigeonhole removes the factor $\sigma^{-2}$ from the bounded part of the rank-two region. The bound becomes $(\log L)^{1/48}$ or $(\log\log L)^{1/48}$ only under the hypothesis that the switching flux $\Sigma_{\rm sw}$ is bounded. The parenthetical claim "$\Sigma_{\rm sw}=O(M)$ for $M$-phase flows" (line 1609) is unproved (Entry 9, item 53). The unconditional bound is still Theorem 2.5. |
 
 ## Entries
 
@@ -606,3 +609,107 @@ I can confirm only my own check of Theorem 2.5 (Entries 1 and 3). I have not see
 - **Line 1422.** Theorem 2.5 now cites "`referee.md` Entries 1 & 3 and `second-referee-thm25.md`". That file exists in this directory (written 14:13). I read its verdict table. It checks Lemmas 2.1–2.4 and every step of Theorem 2.5 independently, and finds them correct. Before revision it found the same three local fixes as Entry 1 (the smooth time change, the tail at $t'=3/2$, and the non-concave function in the Jensen step). It notes, as I did not, that line 90 of the 13:15 text spoke of finitely many stopping squares where there may be countably many. That point is now fixed (Entry 7, item 44). The citation is accurate, which closes item 49.
 
 No [PROVED] item is open in `research.md` at this snapshot.
+
+## Entry 9 — 2026-11-26 16:49 EST (snapshot of `research.md` as of 16:42, 1777 lines: new §5.8 and §6)
+
+§6 concerns general flows and was checked first.
+
+### 52. Lemma 6.1 (lines 1523–1595): Correct
+
+*Part 1.*
+- $\int\Phi_\sigma=\int_0^\infty(1+u)^{-2}du=1$.
+- $\nabla\Phi_\sigma=-\frac{4y/\sigma^2}{1+t^2}\Phi_\sigma$, so $|\nabla\Phi_\sigma|\le\frac2\sigma\Phi_\sigma$.
+- I recomputed $\Delta\Phi_\sigma=\frac{8(2t^2-1)}{\sigma^2(1+t^2)^2}\Phi_\sigma$. With $s=t^2$, $(2s-1)/(1+s)^2$ ranges over $[-1,\frac13]$, with its maximum at $s=2$.
+- The bound $G_{t_0}/\Phi_\sigma\le4re^{-2+1/r}\le16e^{-7/4}<2.79$ holds on $r\in[1,4]$, since $re^{1/r}$ is increasing there.
+- $\Phi_\sigma\le(\tilde\sigma/\sigma)^2\Phi_{\tilde\sigma}$.
+- Periodization and convolution with positive measures preserve the linear constraints (6.3).
+
+*Part 2.*
+- *(a)* Harnack follows from $|\nabla\log W|\le2/\sigma$.
+- *(b)* The parabolic minimum principle applies to $e^{8t/\sigma^2}W-P_tW+\epsilon t$, which satisfies $\partial_tv-\Delta v\ge\epsilon$.
+- *(c)* Polar coordinates give $\alpha\int_0^\infty2r^2e^{-r^2+\alpha r}dr$ with $\alpha=4\sqrt b/\sigma\le1$. The bound $\frac{3\sqrt\pi}2e^{1/4}+1=4.41<5$ holds.
+- *(d)* $u_{s_1}=P_av$ with $v=P_au_{s_2}$ and $a=\frac{s_1^2-s_2^2}2$.
+  - The cross term is $\ge\int Wv^2-\frac{15s_1}\sigma\int W$, by self-adjointness and (c), since $\frac{20}{\sqrt2}<15$.
+  - $\int Wu_{s_1}^2\le\int(P_aW)v^2\le\int Wv^2+\frac{s_1}\sigma\int W$, by Jensen and (b).
+  - Together these give the increment $\frac{32s_1}\sigma\int W$. With $\sum s_j\le2s_0\le\sigma/50$, the total is $<2\int W$.
+  - The translation bound uses $|\nabla u_s|<1/s$.
+
+*Novelty.* A weighted form of the energy telescoping in (2.2), with weights that are smooth at scale $\sigma$ in the sense of (6.3). New as far as I can tell.
+
+### 53. Theorem 6.2 (lines 1611–1754): Correct as stated (conditional); one parenthetical remark is unproved
+
+*Step 1.*
+- **The weight.** $\widetilde W(s,\cdot)$ is a positive combination of weights satisfying (6.3) at scales $\ge\rho$, so it satisfies (6.3) at scale $\rho$.
+- **Its mass.** $\iint\widetilde W\le3+\frac{M_0}{M_1}+\frac{\Sigma}{1+\Sigma}\le5$.
+- **Weighted pigeonhole.** Lemma 6.1(2d) at each time $s$, with $s_{k,0}=\rho/100$ and ratio $\ge2$, then integrated over $s$, gives total $\le10$, so some $j^*$ has $\le10/N$.
+- **(6.11).** The middle term uses the Harnack shift $e^{|h|/\rho}\le e^{1/100}$. The total is $(\sqrt5+\sqrt{10}+\sqrt{20})/B=9.87/B<10/B$.
+- **(6.12).** $\|\nabla G_{R^2}\|_{L^2(\mathbb R^2)}=1/(4\sqrt\pi R^2)$, so $\|\partial_tu_R\|_\infty\le\sqrt2M_1/(2R^2)$ and $\|w-u_R\|_\infty\le M_1\tau_{\rm in}/R^2$.
+
+*Step 2.*
+- I checked that the error terms of Theorem 2.5 that are claimed to hold "verbatim" do hold under the new choice of scales:
+  - $\tau_{\rm in}=yR^2/(10^6(Q+1)M_1^2B)$ is smaller than $\delta R/(10^6(Q+1)KM_1^2)$, by a factor $yK/(C_{\rm step}B)$. This keeps the bound on $\mathrm I_G$.
+  - $\sigma'\le\delta/(10^6(Q+1)KM_1)$ keeps $\mathrm I_{\rm reg}$.
+  - $\tau_{k^*+1}\le\tau_{\rm in}$, because $s_{k,N}\le R$. This keeps $\mathrm I_{\rm zero}$.
+  - $\delta\le\gamma\sigma/32$ and $\delta\le\sigma/(10R_0)$ follow from $\delta\le\rho/(100B)$ with $\rho=y^2/(10^5(Q+1)M_1)$ and $\frac1{Q+1}<\gamma$. This keeps the core comparisons, $\mathrm I_{\rm r1}$ and $\mathrm I_{\rm r2,err}$.
+- At $t'=3/2$, the sum over $q$ is at most $10(Q+1)/B$, which is negligible.
+
+*Step 3 (the key step).*
+- Lemma 2.2(2) with the local masses gives $\|\phi_i\|_\infty\le\frac{80}{\gamma^{5/2}\sigma^2}\int_{B_{(R_0+2)\sigma}(x)}|A_{\rm fine}|$.
+- $\Phi_{\tilde\sigma}\ge\frac1{25\pi\tilde\sigma^2}$ on distances $<2\tilde\sigma$, and $P_{\sigma'^2}\Phi^{\rm per}_{\tilde\sigma}\le2\Phi^{\rm per}_{\tilde\sigma}$ by Lemma 6.1(2b). Together these turn the local mass into $50\pi\tilde\sigma^2W_{\rm fine}(t',z)$, uniformly for $z\in B_{R_0\sigma}(x)$.
+- The rest of the argument is right: the partition $E_i^*$ in place of the cover (no factor $315$), integrating out $(t,x)$ with the heat kernel kept (mass $\le1$), and the constant $2\cdot4000\pi\cdot12=96000\pi$.
+- *Errors.* Replacing $w$ by $u_R$, and $u_R(t')$ by $u_R(s)$ inside $W_{\rm fine}$, costs $\le5M_1^2\tau_{\rm in}/R^2<M_1/B$. The main term is $\le M_1\sqrt5\cdot\frac{10}B$, by Cauchy–Schwarz with $W_{\rm raw}\le M_1\widetilde W$.
+- *Total.* $\le7.3\cdot10^6M_1(R_0+2)^2/(\gamma^{5/2}B)<0.001$.
+
+The factor $\sigma^{-2}$ of Theorem 2.5 is gone because the bounded piece is now weighted by the local density $W_{\rm fine}$, and the pigeonhole is taken in $L^2(\widetilde W)$ with the same density. This is a genuine improvement of the method.
+
+*Step 4.*
+- **Part 1.** Comparing $\tilde\zeta_q$ with $\hat\zeta_q$ uses $\partial_sp_s=\partial_t^2p_s$, with $\|\partial_t^3p_s\|_1\approx0.98s^{-3/2}$ and $\|\Delta G_s\|_1\le2/s$. The fractions are $\le y/(10^{14}(Q+1)^2M_1^2)$, since $\tau_{\rm in},\sigma'<\rho/100$. *Slip:* $\iint(1+|\bar b|)\le2+2\sqrt2M_1$, which exceeds $3M_1$ for $M_1<12$. It is harmless, because the contribution is $<10^{-10}$ with any constant.
+- **Part 2.** I verified $K_\sigma(h)=\frac{1}{2\pi|h|}e^{-|h|^2/(4\sigma^2)}$ by the substitution $u=|h|^2/(4\sigma^2s^2)$.
+  - Near part: $\int_{|h|\le r}K_\sigma\le r$.
+  - Far part: $e^{-x}(1+4x)^2\le4$ gives $K_\sigma\le2\sqrt B\sigma\Phi_\sigma\le2\sqrt B\sigma(R_0+2)^2\Phi_{\tilde\sigma}$, with $|D_x\bar b(t')|*\Phi_{\tilde\sigma}\le W_{\rm fine}$.
+  - Both parts are $\le10^{-4}$ when $B\ge10^{12}(Q+1)^2(R_0+2)^4M_1^2$.
+- **Part 3.** Removing the time mollification gives the stated three errors, plus a Gaussian tail. All are negligible with this $\tau_{\rm in}$.
+- **Part 4.**
+  - $\sum_q\|\nabla_z\widehat H_q\|_{L^1}\le(Q+1)(\frac1{\tau\sigma}+\frac{M_1}\sigma+\frac{3M_1}{\sigma^2})$, using $\|b_\sigma\|_{L^1([-1/2,3/2]\times\mathbb T^2)}\le\frac34\sqrt2M_1$, because $b$ is supported in $[\frac18,\frac78]$. The smoothing error is $\le5\sqrt\pi\cdot10^{-5}$.
+  - $p_{\rho^2}\le3\Phi_\rho$.
+  - Cauchy–Schwarz with weights $a_q=|\widehat H_q|*\Phi_\rho$: $\sum_q\iint a_q=\Sigma_{\rm sw}$ and $\sum_qa_q=W_{\rm sw}\le(1+\Sigma)\widetilde W$. This gives $60(1+\Sigma)/B\le6\cdot10^{-5}$, since $B\ge10^6(1+\Sigma_{\rm sw}(\tau_{k^*},\sigma_{k^*}))$.
+
+*Step 5.*
+- $\log_2(1/s_{k,0})\le2W_k+\log_2(10^{18}M_1^3)$, and $W_{k+1}=W_k+2\log_2(1/s_{k,N_k})+\log_2(10^6(Q+1)M_1^2B_k)\le5W_k+3B_k^2\log_2(B_kC_{\rm step})$.
+- The bounds on $B_k$ check: $1.44\cdot10^{38}M_1^8+2.4\cdot10^{38}M_1^7\le10^{39}M_1^8$.
+- **Claim 1.** $W_J\le5^J(W_0+R_{\rm rec})$, and $\log_2\log_2\frac1{32\varepsilon}\le J\log_25+2+3\log_2(10^{60}M_1^{12}(1+\Lambda))$, which is within (6.10).
+- **Claim 2.** $B_k\le A_2W_k^q$ gives $W_{k+1}\le A_3W_k^{2q+1}$, and three logarithms give $J\gtrsim\log\log L$.
+- The scales (6.8) depend on $b$ through $\Sigma_{\rm sw}(\tau_k,\sigma_k)$. This is legitimate: the sequence is fixed before the pigeonhole over $k$, and it is decreasing in both variables.
+
+*Unproved remark (line 1609).* "$\Sigma_{\rm sw}(\tau,\sigma)$ … equals $O(M)$ independently of $(\tau,\sigma)$ for $M$-phase flows whose shear direction switches $M$ times in $t$" is stated without proof. It is not true in this generality.
+- For a single-direction shear $e\,G(t,k\cdot x)$, the transport part $b_\sigma\cdot\nabla_z\hat\zeta_q$ does vanish, since $\zeta_q$ depends on $x$ only through $k\cdot x$.
+- But $\partial_s\hat\zeta_q$ need not be small inside a phase. The zero set $S_{\rm zero}=\{\bar A=0\}$ and the sign class can move in time, for example when $G(t,\cdot)=a(t)G_0$ with $a$ changing sign, or when the support of $\partial_sG$ moves. Then $\int|\partial_s\hat\zeta_q|$ is not controlled by the number of phases alone.
+
+Please either prove the remark under stated hypotheses (for instance, $\bar A_{\tau,\sigma}\ne0$ and of constant direction class on each phase), or mark it [HEURISTIC].
+
+*Scope and significance.*
+- Theorem 6.2 is conditional. It gives $(\log L)^{1/48}$, or $(\log\log L)^{1/48}$, for flows whose switching flux is polynomial, or polylogarithmic, uniformly in the scales.
+- No class of mixing flows is shown to satisfy that hypothesis, other than (after the fix above, perhaps) phase-wise single-direction shears. For those, Cooperman's theorem already gives order $L$.
+- So the unconditional bound for general flows is still Theorem 2.5, in $\log^*$.
+- The diagnostic statement at line 1510, that $\Sigma_{\rm sw}$ is the sole remaining source of the tower in this framework, is correct for the proof as written: the term from the bounded part of the rank-two region no longer forces the factor $\sigma^{-2}$.
+
+### 54. Theorem 5.11 (lines 1429–1502): Correct
+
+- *The function $\Phi$.* $f'(x)=\log(1+1/x)$ and $f''(x)=-1/(x(x+1))$. So $\Phi$ is jointly concave and $1$-homogeneous, hence superadditive. Also $\Phi(a,b)\le a(1+\log(1+b/a))$ and $\Phi(a,b)\le b(1+\log(1+a/b))$.
+- *The initial segment $a=0$.* Before the first turn that moves $u$ or $v$, both points move only along $e_q$, so $s_0=k\cdot u_0$ stays fixed.
+  - $\Delta_0\le\mu_{\rm all}(B_{\delta_0}(s_0))/|k|\le2\delta_0M_{\mathbb T}\mu_{\rm all}(s_0)/|k|$, with $\delta_0\le|k|d_\varepsilon$ and $\delta_0\le\frac12$.
+  - So the ratio is $\le1+2M_{\mathbb T}\mu_{\rm all}(s_0)$, a function of $u$ alone.
+  - Vitali on the circle, with dilations of measure $\le6r$, gives the weak bound $3A_S/\lambda$. The layer cake gives exactly $\Phi(1,6A_S)$.
+- *Post-turn segments.* Each $a\ge1$ starts at a visit of $u$ or $v$ to a turn, so it is charged to a segment with $r\ge1$. The checkpoint argument of Step 5 restricts to $\mathcal P^+$, of measure $A_{\rm area}$. The layer cake gives $\Phi(A_{\rm area},4B_S)$.
+- *Phases.* Telescoping and superadditivity give (5.23).
+- *(5.24).* $4(2+4K_\varepsilon)<28L$ for $L>4.9$. Then $(A+1)$-homogeneity, with $\Phi(1,x)\le1+\log(1+x)$ and $\Phi(m,6)\le6+6\log(1+m/6)$, gives $9+2\log(1+28L)+6\log(1+m/6)$.
+- *(5.25) and the "must place…" consequence.* Correct for each fixed $K$, taking $\theta=L^{-K}$.
+- *The remark* about smooth single-direction shears is right: the time-one map is a single shear with $\operatorname{TV}\le\int\operatorname{TV}(G(t))dt$.
+
+*Significance.* For shears in one rational direction per phase (any number of shears inside a phase) together with convex maps, the bound $c\,L/\log L$ now holds for up to $L^K$ direction switches, and $cL^\alpha$ for up to $e^{L^{1-\alpha}}$. This improves Corollary 3.4, which lost $+m$. The device (the first segment of each point controlled by the centered maximal function of the total shear measure) is simple and, as far as I can tell, new.
+
+*Summary row (§7, row Q2 item 1).* It still lists "$m=\omega(L/\log L)$" as a requirement for beating $L/\log L$. After Theorem 5.11 the requirement is $m=L^{\omega(1)}$, in the sharper form (5.25). Please update the row.
+
+### 55. §6.3 [NUMERICAL]
+
+Not rerun.
