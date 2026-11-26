@@ -79,3 +79,7 @@ Merged and proved, with axioms `propext`, `Classical.choice` and `Quot.sound` on
 ## 26 November 2026: the two papers named separately
 
 The two papers are now treated as separate results. This log, the [README](README.md) and the docstrings of [Statement.lean](Bressan/Statement.lean), [Challenge.lean](Challenge.lean) and the modules of the proof name them *the paper on Conjecture 1* (*A counterexample to Bressan's mixing conjecture*) and *the paper on Conjecture 2* (*Mixing at bounded speed and separating nearby sets in the plane*), or by title. The docstrings that called the first of them the four-page paper were corrected as well. Only comments changed; no statement or proof changed, and `Challenge.lean` remains a verbatim copy of `Statement.lean` followed by the eleven statements.
+
+## 26 November 2026: development notes kept in this log
+
+The [README](README.md), the docstrings and the comments of [Challenge.lean](Challenge.lean) now state only the mathematics, the coverage and the differences between the formal statements and the papers. Removed from the README: the account of the skeleton and of the order of the proofs, the status column of the table of inputs (every entry was "proved"), the links to the review and to this log, the provenance of the fraction $1/(64\pi)$, and the description of the files of the first version as an attempt; those files are now described by what they prove. Three docstrings that referred to the manuscript, to Lean releases and to "the paper" without saying which were reworded. No statement or proof changed.

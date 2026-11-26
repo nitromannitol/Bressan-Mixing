@@ -34,7 +34,7 @@ structure IncompressibleFlow where
   preservesArea : ∀ t ∈ Icc (0 : ℝ) 1, MeasurePreserving (trajectory t) volume volume
 
 /-- The Frobenius norm of the spatial differential, in the two Euclidean
-coordinate directions, as used in the manuscript. -/
+coordinate directions, as in the papers. -/
 def gradientSize (L : Plane →L[ℝ] Plane) : ℝ :=
   Real.sqrt (∑ i : Fin 2, ‖L (EuclideanSpace.single i (1 : ℝ))‖ ^ 2)
 
