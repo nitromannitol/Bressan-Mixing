@@ -2,6 +2,7 @@
 \usepackage[letterpaper,margin=1in]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,amsmath,amssymb,microtype,nicefrac,graphicx,tikz}
+\usetikzlibrary{arrows.meta}
 \usepackage[square]{natbib}
 \usepackage[dvipsnames]{xcolor}
 \usepackage[citecolor=PineGreen,colorlinks=true,linkcolor=RoyalBlue,urlcolor=BrickRed]{hyperref}
@@ -32,8 +33,8 @@ Bressan (2003) conjectured that mixing two fluids on the torus at scale $\vareps
 
 \begin{figure}[h]
 \centering
-\includegraphics[width=0.725\textwidth]{figures/stage}
-\caption{The image of $A_1$ (blue) under the inverse of the composition of the maps of Section~\ref{sec:shears} with labels larger than $\nf9{16}$, for $B=8$ and $J=2$. It agrees with $A_1$ where $x<\nf7{16}$, with $A_{1/8}$ where $\nf12\leq x<\nf{35}{64}$, and with $A_{1/64}$ elsewhere, except in the strip $\nf58\leq x<\nf{11}{16}$. This strip holds the right half of the column $[\nf38,\nf12)\times(\R/\Z)$, halfway through its translation by~$\nf12$.}\label{fig:stage}
+\includegraphics[width=\textwidth]{figures/flow}
+\caption{The image of $A_1$ (blue) under the inverse of the composition of the maps of Section~\ref{sec:shears} with labels larger than~$t$, for $B=8$ and $J=2$: from left to right, $A_1$, the images for $t=\nf{129}{128},\nf{15}{16},\nf{13}{16},\nf5{16}$ with the line $\{x=t\}$ when $t<1$, and $A_{1/64}$. As $t$ decreases, which is the order of the flow of Theorem~\ref{thm:bands}, each column of width~$\nf18$ is refined to $A_{1/8}$ and then, to the right of the line, to $A_{1/64}$. In the fourth and fifth images, the right half of the next column to be refined lies in a strip to the right of the line, halfway through its translation by~$\nf12$ by the shears.}\label{fig:flow}
 \end{figure}
 
 \section{Introduction}
@@ -82,9 +83,9 @@ Take $B=J=n$, where $n$ is the least multiple of four with $n\geq8$ and $n^{1-n}
 \end{proof}
 
 \subsection{Idea of the proof}
-The construction rests on an exact identity that divides the period of the stripes by $B$. Let $\ell>0$ with $\nf1{B\ell}$ an integer. Cut the torus into vertical columns of width~$\ell$ and each column into squares of side~$\ell$. Each square lies in $A_{B\ell}$ or in its complement. Translating the right half of every column vertically by $\nf{B\ell}2$, half a period, carries $A_{B\ell}$ to a set that meets each square in one of its two vertical halves. A quarter turn of each square, in the direction that moves this half to the bottom, then gives $A_\ell$. Doing this at the widths $\ell=\nf1B,\nf1{B^2},\dots,h$ in turn carries $A_1$ to $A_h$. The quarter turns cost $O(\ell^2)$ each and $O(1)$ in total at each width. The vertical translations, however, form a shear whose profile has $\nf2\ell$ jumps of size $\nf{B\ell}2$, so they cost $B$ at each width and $BJ$ in total. In Section~\ref{sec:refine} we state this identity precisely.
+The construction rests on an exact identity that divides the period of the stripes by $B$. Let $\ell>0$ with $\nf1{B\ell}$ an integer. Cut the torus into vertical columns of width~$\ell$ and each column into squares of side~$\ell$. Each square lies in $A_{B\ell}$ or in its complement. Translating the right half of every column vertically by $\nf{B\ell}2$, half a period, carries $A_{B\ell}$ to a set that meets each square in one of its two vertical halves. A quarter turn of each square, in the direction that moves this half to the bottom, then gives $A_\ell$ (Figure~\ref{fig:refine}). Doing this at the widths $\ell=\nf1B,\nf1{B^2},\dots,h$ in turn carries $A_1$ to $A_h$. The quarter turns cost $O(\ell^2)$ each and $O(1)$ in total at each width. The vertical translations, however, form a shear whose profile has $\nf2\ell$ jumps of size $\nf{B\ell}2$, so they cost $B$ at each width and $BJ$ in total. In Section~\ref{sec:refine} we state this identity precisely.
 
-The main step, in Section~\ref{sec:shears}, obtains the translations at all widths from one family of vertical shears. We assign to each map of the construction a real number, its label, and compose the maps in increasing order of their labels. For each midpoint $t$ of a mesh of $[0,1]$ of size $\tau=\nf h4$, the shear with label~$t$ translates the points to the right of the vertical line $\{x=t\}$ upward by $B\tau$, so these shears cost $O(B)$ in total. To translate the right half of a column of width~$\ell$, we exchange it with a strip of the same width at distance~$\ell$ to the right of the column, at a label slightly larger than the $x$-coordinate of the right edge of the column. We exchange the two strips back at the label larger by $\nf\ell2$, when the shears with labels in between have translated the half-column by $\nf{B\ell}2$ (Figure~\ref{fig:stage}). These shears do not translate the strip that took the place of the half-column, so the composition differs from the refinements described above only by vertical translations by multiples of~$h$, which leave $A_h$ unchanged. The maps of finer widths whose labels lie between those of an exchange and its reverse are supported between the two strips, so they commute with the exchange. An exchange is a composition of half turns of rectangles, and the exchanges cost $O(1)$ at each width. Up to a set of small area, the time-one map of the flow of Theorem~\ref{thm:bands} is the inverse of this composition.
+The main step, in Section~\ref{sec:shears}, obtains the translations at all widths from one family of vertical shears. We assign to each map of the construction a real number, its label, and compose the maps in increasing order of their labels. For each midpoint $t$ of a mesh of $[0,1]$ of size $\tau=\nf h4$, the shear with label~$t$ translates the points to the right of the vertical line $\{x=t\}$ upward by $B\tau$, so these shears cost $O(B)$ in total. To translate the right half of a column of width~$\ell$, we exchange it with a strip of the same width at distance~$\ell$ to the right of the column, at a label slightly larger than the $x$-coordinate of the right edge of the column. We exchange the two strips back at the label larger by $\nf\ell2$, when the shears with labels in between have translated the half-column by $\nf{B\ell}2$ (Figure~\ref{fig:exchange}). These shears do not translate the strip that took the place of the half-column, so the composition differs from the refinements described above only by vertical translations by multiples of~$h$, which leave $A_h$ unchanged. The maps of finer widths whose labels lie between those of an exchange and its reverse are supported between the two strips, so they commute with the exchange. An exchange is a composition of half turns of rectangles, and the exchanges cost $O(1)$ at each width. Up to a set of small area, the time-one map of the flow of Theorem~\ref{thm:bands} is the inverse of this composition (Figure~\ref{fig:flow}).
 
 In Section~\ref{sec:smooth} we replace each rotation and each translation by a smooth divergence-free flow. For the rotations we use the Hamiltonian $H(z)=\nf12\|z\|_{2p}^2$ on the square $(-1,1)^2$, where $\|z\|_{2p}=(z_1^{2p}+z_2^{2p})^{\nf1{2p}}$. Its level curves below the level~$\nf12$ all have the same period under the Hamiltonian flow, so after a cutoff the flow at a fixed time is a quarter turn of the square outside a set of small area, at a cost bounded independently of~$p$. Composing these flows proves Theorem~\ref{thm:bands}.
 
@@ -110,15 +111,13 @@ for every point $z$ of $I$. Indeed, $\Delta$ is a multiple of $\ell$, so each sq
 
 \begin{figure}[t]
 \centering
-\begin{minipage}[t]{0.46\textwidth}
-\centering\setlength{\captionindent}{0pt}
-\includegraphics[height=2.45in]{figures/refine}
-\caption{The stripes $A_{B\ell}$ (left), their image under $T_{R_I}(\Delta)$ (middle) and $A_\ell$ (right) in a column $I$ of width $\ell=\nf18$, for $B=8$, with the squares of side~$\ell$ marked. The quarter turns $Q_I$ carry the right set onto the middle one.}\label{fig:refine}
+\begin{minipage}[c]{0.4\textwidth}
+\centering
+\input{figures/refine}
 \end{minipage}\hfill
-\begin{minipage}[t]{0.46\textwidth}
-\centering\setlength{\captionindent}{0pt}
-\input{figures/exchange}
-\caption{The column $I$, its right half $R_I$, the strip $P_I$ and the line $\{x=t\}$ midway between $t_1$ and $t_2$, for $B=8$. The exchange $E_I$ with label~$t_1$ has moved a part of $R_I$ (dashed, bottom) to $P_I$, where the shears have since translated it upward by $\nf\Delta2$ (blue). By the label~$t_2$ they have translated it by~$\Delta$, and $E_I$ moves it back to $R_I$ (dashed, top).}\label{fig:exchange}
+\begin{minipage}[c]{0.56\textwidth}
+\setlength{\captionindent}{0pt}
+\caption{Identity~\eqref{eq:refine} in one period of a column $I$ of width~$\ell$, for $B=8$, in the direction of the flow. The translation $T_{R_I}(\Delta)^{-1}$ of the right half $R_I$ by half a period carries $A_{B\ell}$ (left) to a set that is blue in the left half of each square of $A_{B\ell}$ and in the right half of each other square (middle). The quarter turns $Q_I^{-1}$, counterclockwise in the squares of $A_{B\ell}$ and clockwise in the others (curved arrows), move each blue half to the bottom and give $A_\ell$ (right).}\label{fig:refine}
 \end{minipage}
 \end{figure}
 
@@ -133,6 +132,12 @@ Put $\tau=\nf h4$. For each integer $k$ with $0\leq k<\nf1\tau$, the shear $S_t=
 t_1=e+\frac\ell4\quad\text{and}\quad t_2=e+\frac{3\ell}4\,.
 \end{equation*}
 The map $Q_I$ has the label~$t_1$. If $e\leq1-2\ell$, let $E_I$ exchange $R_I$ with the strip $P_I=[e+\ell,e+\nf{3\ell}2)\times(\R/\Z)$ by horizontal translation, fixing every other point. The exchange $E_I$ occurs twice in the list: with the label~$t_1$, immediately after $Q_I$, and with the label~$t_2$ (Figure~\ref{fig:exchange}). For each of the last two columns of each width, those with $e>1-2\ell$, there is no exchange; instead, the translation $T_{R_I}(\Delta)$ has the label~$t_1$ and is applied immediately after $Q_I$.
+
+\begin{figure}[t]
+\centering
+\input{figures/exchange}
+\caption{The exchange $E_I$ of a column $I$ of width~$\ell$, for $B=8$, with the position $x$ horizontal and the label $t$ vertical. The shear $S_t$ translates the points with $x>t$ (shaded), and the white lines mark the labels of the shears. Between $t_1$ and $t_2$, the content of $R_I$ (blue) lies in $P_I$, where the shears translate it by $B(t_2-t_1)=\Delta$, while the content of $P_I$ (gray) lies in $R_I$ and misses this translation. The small rectangles show the exchange of a column of width $\nf\ell B$ whose labels lie between $t_1$ and $t_2$: it takes place between $R_I$ and $P_I$, so it commutes with $E_I$.}\label{fig:exchange}
+\end{figure}
 
 \begin{lemma}\label{lem:sweep}
 There is a function $m:[0,1)\to\Z$ such that the map $V(x,y)=(x,y+m(x)h)$ satisfies
@@ -175,7 +180,19 @@ For an integer $p\geq1$, let $\|z\|_{2p}=(z_1^{2p}+z_2^{2p})^{\nf1{2p}}$, let $H
 \end{equation*}
 By the symmetry of $H$ under quarter turns, a quarter of this period carries each point to its rotation by $\nf\pi2$.
 
-Choose a smooth function $\chi$ with values in $[0,1]$, supported in $(0,\nf12)$, equal to one on an interval $[\alpha,\beta]\subset(0,\nf12)$, and with $\int|\chi'|=2$. The field $w=\chi(H)\nabla^\perp H$ is smooth and divergence-free, and on $\{\alpha\leq H\leq\beta\}$ its flow moves along the level curves of $H$ as above. Its flow at one quarter or one half of the period is therefore the quarter turn or the half turn on this set, and the flow of $-w$ turns in the opposite direction. Taking $p$ large, then $\alpha$ close to zero and $\beta$ close to $\nf12$, makes the area of $(-1,1)^2\setminus\{\alpha\leq H\leq\beta\}$ at most $\nf{4\gamma}{s_1s_2}$, so that its image in $Z$ has area at most~$\gamma$.
+\begin{figure}[t]
+\centering
+\begin{minipage}[c]{0.4\textwidth}
+\centering
+\input{figures/turn}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.56\textwidth}
+\setlength{\captionindent}{0pt}
+\caption{The level curves of $H$ in $(-1,1)^2$ for $p=4$, with the direction of the flow of $\nabla^\perp H$; the dotted curve is the boundary of~$G$. All the level curves in $G$ have the same period $2|G|$, so the flow of $w$ at a quarter of this period is the quarter turn of the square outside the shaded set $\{H<\alpha\}\cup\{H>\beta\}$, drawn for $\alpha=\nf1{50}$ and $\beta=\nf{81}{200}$.}\label{fig:turn}
+\end{minipage}
+\end{figure}
+
+Choose a smooth function $\chi$ with values in $[0,1]$, supported in $(0,\nf12)$, equal to one on an interval $[\alpha,\beta]\subset(0,\nf12)$, and with $\int|\chi'|=2$. The field $w=\chi(H)\nabla^\perp H$ is smooth and divergence-free, and on $\{\alpha\leq H\leq\beta\}$ its flow moves along the level curves of $H$ as above. Its flow at one quarter or one half of the period is therefore the quarter turn or the half turn on this set (Figure~\ref{fig:turn}), and the flow of $-w$ turns in the opposite direction. Taking $p$ large, then $\alpha$ close to zero and $\beta$ close to $\nf12$, makes the area of $(-1,1)^2\setminus\{\alpha\leq H\leq\beta\}$ at most $\nf{4\gamma}{s_1s_2}$, so that its image in $Z$ has area at most~$\gamma$.
 
 It remains to bound the cost. Every level curve of $H$ in $G$ is a convex curve in $[-1,1]^2$, so its length is at most $8$. The Hessian of $H$ is positive semidefinite away from the origin, so $|D^2H|$ is at most its trace. Integrating this trace over $G$ minus a small sublevel set of~$H$, and dropping the flux of $\nabla H$ through the boundary of the sublevel set, which is nonpositive, gives $\int_G|D^2H|\leq\int_{\partial G}|\nabla H|\,d\mathcal H^1\leq8$. By the coarea formula,
 \begin{equation*}
