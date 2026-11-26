@@ -95,4 +95,4 @@ Such a construction therefore costs at least $c(k+B)$. Since $x/\log x$ is incre
 
 ## Use of artificial intelligence
 
-A GPT-6.2 Astra agent found the argument of this note, without human mathematical input, and a Claude Opus 5.5 agent wrote the exposition. The authors take responsibility for the mathematical content and presentation of the note.
+AI agents found, checked and wrote the argument of this note, without human mathematical input. The authors ran the agents in a loop: research agents recorded each claim and its argument in a shared repository, and a coordinating agent checked each step and returned every error to the agent that made the claim. A GPT-6.2 Astra agent found the argument, and a Claude Opus 5.5 agent wrote the exposition. The authors take responsibility for the mathematical content and presentation of the note.
