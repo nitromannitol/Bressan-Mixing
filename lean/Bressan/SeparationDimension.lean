@@ -47,6 +47,16 @@ theorem volume_product {k : ℕ} {A : Set Plane} (hA : MeasurableSet A) :
     (hA.prod (measurableSet_cube k)).nullMeasurableSet, Measure.volume_eq_prod, Measure.prod_prod,
     volume_cube, mul_one]
 
+theorem cube_subset_closedBall (k : ℕ) : cube k ⊆ Metric.closedBall 0 (k + 1) := by
+  intro w hw
+  rw [Metric.mem_closedBall, dist_zero_right, EuclideanSpace.norm_eq]
+  calc Real.sqrt (∑ i, ‖w i‖ ^ 2) ≤ Real.sqrt (∑ _i : Fin k, (1:ℝ)) :=
+        Real.sqrt_le_sqrt (Finset.sum_le_sum fun i _ => by
+          rw [Real.norm_eq_abs, sq_abs]
+          nlinarith [(hw i).1, (hw i).2])
+    _ ≤ Real.sqrt (((k:ℝ) + 1) ^ 2) := Real.sqrt_le_sqrt (by simp; nlinarith)
+    _ = k + 1 := Real.sqrt_sq (by positivity)
+
 /-- The flow of `(θ(w) f(t,z), 0)` for a divergence-free field `f` on the plane, bounded by `M` and
 supported in the box `[-R,R]²`. -/
 theorem product_flow (k : ℕ) : ∃ C > (0:ℝ), ∀ (F : PlaneFlow) (R M : ℝ),
@@ -61,7 +71,69 @@ theorem product_flow (k : ℕ) : ∃ C > (0:ℝ), ∀ (F : PlaneFlow) (R M : ℝ
       (∀ x, restPart x ∈ cube k → planePart (Ψ 1 x) = F.trajectory 1 (planePart x)) ∧
       totalVariation 1 f ≤
         ENNReal.ofReal C * (totalVariation 1 F.velocity + ENNReal.ofReal (M * (2 * R) ^ 2)) := by
-  sorry
+  obtain ⟨A, B, hA, hB, hint⟩ := Dimension.lintegral_productField_le k
+  set θ : Space k → ℝ := ⇑(Dimension.bump k) with hθ_def
+  have hθs : ContDiff ℝ ∞ θ := (Dimension.bump k).contDiff
+  set α := ENNReal.ofReal A * ∫⁻ w, ENNReal.ofReal (θ w) with hα_def
+  set β := ENNReal.ofReal B * ∫⁻ w, ENNReal.ofReal ‖fderiv ℝ θ w‖ with hβ_def
+  have hα : α ≠ ⊤ := ENNReal.mul_ne_top ENNReal.ofReal_ne_top (Dimension.lintegral_bump_lt_top k).ne
+  have hβ : β ≠ ⊤ :=
+    ENNReal.mul_ne_top ENNReal.ofReal_ne_top (Dimension.lintegral_fderiv_bump_lt_top k).ne
+  set C := α.toReal + β.toReal + 1 with hC_def
+  have hαC : α ≤ ENNReal.ofReal C := by
+    rw [ENNReal.le_ofReal_iff_toReal_le hα (by positivity)]
+    linarith [ENNReal.toReal_nonneg (a := β)]
+  have hβC : β ≤ ENNReal.ofReal C := by
+    rw [ENNReal.le_ofReal_iff_toReal_le hβ (by positivity)]
+    linarith [ENNReal.toReal_nonneg (a := α)]
+  refine ⟨C, by positivity, ?_⟩
+  intro F R M hR hdiv hM
+  have hM0 : 0 ≤ M := (norm_nonneg _).trans (hM 0 ⟨le_rfl, zero_le_one⟩ 0)
+  have hBL : ∀ c : ℝ, BoundedLipschitz (fun t p => c • F.velocity t p) := fun c =>
+    boundedLipschitz_of_support (R := R)
+      (show ContDiff ℝ ∞ (fun q : ℝ × Plane => c • F.velocity q.1 q.2) from F.smooth.const_smul c)
+      (fun t p hp => by simp [hR t p hp])
+  choose Φ hΦ using fun c => flow_exists (hBL c)
+  refine ⟨Dimension.productField k F.velocity θ, Dimension.productFlow k Φ θ,
+    Dimension.contDiff_productField F.smooth hθs, Dimension.productFlow_zero hΦ θ,
+    fun x t ht => Dimension.productFlow_solves hΦ θ x ht,
+    fun t ht Ω hΩ => Dimension.volume_image_productFlow F.smooth hR hdiv hΦ hθs.continuous ht hΩ,
+    ?_, ?_⟩
+  · intro x hx
+    have h1 : θ (restPart x) = 1 := (Dimension.bump k).one_of_mem_closedBall
+      (cube_subset_closedBall k hx)
+    have e : planePart (Dimension.productFlow k Φ θ 1 x) = Φ 1 1 (planePart x) := by
+      have := Dimension.split_productFlow (Φ := Φ) θ 1 x
+      change (Dimension.split k _).1 = _
+      rw [this]
+      change Φ (θ (restPart x)) 1 (planePart x) = _
+      rw [h1]
+    rw [e]
+    refine curve_unique (γ := fun s => Φ 1 s (planePart x))
+      (δ := fun s => F.trajectory s (planePart x)) (boundedLipschitz_of_support F.smooth hR)
+      (fun t ht => ?_) (fun t ht => F.solves _ t ht) ?_ 1 ⟨zero_le_one, le_rfl⟩
+    · simpa using (hΦ 1).2 (planePart x) t ht
+    · simp [(hΦ 1).1, F.initial]
+  · unfold totalVariation
+    set X : ℝ → ℝ≥0∞ := fun t => ∫⁻ z, ENNReal.ofReal (frobenius (fderiv ℝ (F.velocity t) z))
+      with hX
+    set K₀ := ENNReal.ofReal (M * (2 * R) ^ 2)
+    calc ∫⁻ t in Icc 0 1, ∫⁻ x,
+          ENNReal.ofReal (frobenius (fderiv ℝ (Dimension.productField k F.velocity θ t) x))
+        ≤ ∫⁻ t in Icc 0 1, (α * X t + β * K₀) := by
+          refine setLIntegral_mono' measurableSet_Icc fun t ht => ?_
+          refine (hint F.velocity θ F.smooth hθs (fun w => (Dimension.bump k).nonneg) t).trans ?_
+          have hY := Dimension.lintegral_norm_le hR (fun p => hM t ht p) hM0
+          calc _ ≤ ENNReal.ofReal A * X t * (∫⁻ w, ENNReal.ofReal (θ w)) +
+                ENNReal.ofReal B * K₀ * (∫⁻ w, ENNReal.ofReal ‖fderiv ℝ θ w‖) := by
+                gcongr
+            _ = _ := by rw [hα_def, hβ_def]; ring
+      _ = α * (∫⁻ t in Icc 0 1, X t) + β * K₀ := by
+          rw [lintegral_add_right _ measurable_const, lintegral_const_mul' _ _ hα,
+            setLIntegral_const, Real.volume_Icc, sub_zero, ENNReal.ofReal_one, mul_one]
+      _ ≤ ENNReal.ofReal C * (∫⁻ t in Icc 0 1, X t) + ENNReal.ofReal C * K₀ := by
+          gcongr
+      _ = _ := (mul_add _ _ _).symm
 
 theorem planePart_add_single {k : ℕ} (x : Space (k+2)) (ε : ℝ) :
     planePart (x + EuclideanSpace.single 1 ε) = planePart x + EuclideanSpace.single 1 ε := by
