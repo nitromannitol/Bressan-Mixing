@@ -6,7 +6,7 @@ Background results used without a new check (checked in `earlier/referee.md`): T
 
 ## Status table
 
-Updated 2026-11-26 13:47 EST, against `research.md` as of 13:42 (842 lines). Line numbers in this table refer to that version. "Fixed" means that the fix has been made in `research.md` and I have checked the revised text. (Entries 1 and 2 were first stamped 13:40 and 13:55 by mistake. They were written at about 13:20 and 13:24.)
+Updated 2026-11-26 14:40 EST, against `research.md` as of 14:37 (1429 lines). New rows for §5.7 use the line numbers of that version; the rows for Theorems 5.7–5.8 are shifted by 6 lines from the 14:12 version (Theorem 5.7 at line 1106, Theorem 5.8 at line 1185). Line numbers for §5 refer to that version. Rows for §§1–4 keep the line numbers of the 13:42 version; at 14:12 one remark was added at line 521 and one at line 766, which shifts later lines in §§3–4 by 2 to 5. "Fixed" means that the fix has been made in `research.md` and I have checked the revised text. (Entries 1 and 2 were first stamped 13:40 and 13:55 by mistake. They were written at about 13:20 and 13:24.)
 
 | Claim (location in `research.md`) | Verdict | One line |
 |---|---|---|
@@ -26,6 +26,19 @@ Updated 2026-11-26 13:47 EST, against `research.md` as of 13:42 (842 lines). Lin
 | Corollary 3.6b (lines 756–766) | **Correct** | Mollifying each BV profile does not raise its cost, and $|F_\mu(A_1)\triangle F(A_1)|\to0$ by induction on the number of maps. So arbitrarily interleaved BV shears in any rational directions plus convex maps need $N_C\ge\varepsilon^{-2+o(1)}$ turns at cost $o(L)$. |
 | Proposition 4.1 (lines 772–798) | **Correct** | Checked by hand and on a cellular flow. Probably known in substance; I have no reference. |
 | Corollary 4.2 (lines 800–808) | **Correct** | Its reading in §4.2 (line 822) is now restricted to schemes without interleaving; fixed. |
+| **Theorem 5.1** (lines 854–935) | **Correct** | Every step checked (Entry 5, item 33). The reference disks are frozen at fine turns while the actual trajectories are followed, and the distance is truncated at $\delta$. A fine turn of diameter $D<\rho$ then costs at most $|\Omega_i|\log(1+D/\delta)$, and the two-disk argument closes the proof. New as far as I can tell. |
+| **Corollary 5.2** (lines 937–965) | **Correct** | It sums (5.1) over $Q\approx32A_{\rm area}/\kappa$ disjoint bands of scales. This gives (5.3), and then $KA_S+A_{\rm Lip}+A_C>\frac\kappa{129}\sqrt{\log\frac\kappa{64\varepsilon}}-1$, with no restriction on direction switches or on turns. The arithmetic was checked numerically. New as far as I can tell. |
+| **Corollary 5.3** (lines 967–975) | **Correct** | It mollifies the BV shears as in Corollary 3.6b. Arbitrary interleavings of vertical and horizontal shears with rectangle turns cost at least $c\sqrt L$. This partly answers Q2, item 1 ($\sqrt L$ against the upper bound $L/\log L$). |
+| Proposition 5.4 (lines 981–1015) | **Correct** | Disk flows are handled by freezing the disks and the Poincaré bound along chords of Proposition 3.2b. |
+| Theorem 5.5 (lines 1017–1051) | **Correct** | The flow of $b$ is followed inside the disks moved by $v$. The extra term is $\|b-v\|_{L^1}/\delta$. |
+| Corollary 5.6 (lines 1053–1066) | **Correct** | $\|w\|_{L^1}\le\frac{2\sqrt{\log(e+\Lambda)}}{\Lambda}\operatorname{cost}(w)$ when $\hat w$ vanishes below frequency $\Lambda$; checked. |
+| Theorem 5.7 (lines 1100–1171) | **Correct** | Every constant checked: $\frac{129\pi}{16}<26$ for convex isometries, $\operatorname{cost}\cdot\log\frac1{4\delta_0}$ for flows, and $\frac1\pi|k|\operatorname{TV}\cdot\log$ for BV shears. It extends HSSS Theorem 7.1. New as stated; the method is that of HSSS. |
+| **Theorem 5.8** (lines 1179–1225) | **Correct** | The bound for coarse turns, $12D\rho(1+\log\frac D\rho)$, and the bound $\log(1+x)\le x$ for tiny turns both sum geometrically over the bands. This makes (5.13) linear in $A_C$. Consequence: in the model of interleaved shears and convex isometries, a construction of cost $o(L/\log L)$ needs $KA_S\cdot A_{\rm area}=\Omega(L)$, with both factors $\omega(\log L)$. New as far as I can tell. |
+| Remarks at lines 521 and 766 | **Correct** | Line 766 now cites Cooperman's own statement (p. 1) that his Theorem 1 solves the discrete problem of HSSS §6.3; fixed. |
+| Lemma 5.9a (lines 1243–1292) | **Correct** | $(v(p)-v(z))\cdot(p-z)=(\omega(|p|)-\omega(|z|))\det[z,p]$. With $|\det[z,p]|^2\le|z||p|(r^2-s^2)$, the four regions give $39.625+3\rho/\varrho$. |
+| Lemma 5.9b (lines 1294–1339) | **Correct** | A Morrey-type average over $B_{r/2}(m)$, Hölder with $p'<2$, and a Vitali weak-type bound with constant $9$. Constants $8\sqrt{18}<34$ and $32\sqrt{4.5}<68$. |
+| Theorem 5.9 (lines 1341–1365) | **Correct** | The static estimates (Case A, (5.16) with $r_0\ge\rho/2$, and (5.17)–(5.18)) combine in the moving-disk argument. A logarithmic bound for $K$-shears plus radial vortices with core radius $\ge r_0$ plus $W^{1,p}$ fields, $p>2$. |
+| Theorem 5.10 (lines 1367–1416) | **Correct** | Every term checked, including the $Q$ bands and the case $R<2$. (5.22) charges the swept area $A_{\rm area}$ as well as the flow cost. So the summary row (line 1426), "pure-$L^1$ flow-cost bound", should mention the area (Entry 7, item 48). |
 
 ## Entries
 
@@ -377,3 +390,210 @@ I did not rerun `scripts/test_q2_q3_bounds.c`. My own tests of Proposition 4.1 a
 - Item 3, revised: the statement $\int\log|DX_1|_{\rm op}\le\operatorname{cost}(b)$ is correct, since $\frac{d}{dt}\log|DX_t(x)|_{\rm op}\le|D_xb(t,X_t(x))|_F$, integrated with area preservation. How the claimed "cost $\ge B\log4$ per level" follows from it depends on the area of the conjugated rectangles. It also needs the time-one map to agree with the conjugated turn on a set where both are differentiable. §4.2 is labelled [HEURISTIC], so this is a comment, not a verdict.
 
 No issue is open in `research.md` at this snapshot.
+
+## Entry 5 — 2026-11-26 14:02 EST (snapshot of `research.md` as of 14:01, 1085 lines: new §5)
+
+Claims about larger classes of moves are checked here, ahead of everything except claims about general flows.
+
+### 33. Theorem 5.1 (lines 854–935): Correct
+
+*Construction of the sets.* Each coarse set $D_k(c)$ is obtained by applying the bijections, the interiors of images, or the identity. So it is open, has area $\pi\rho^2$, and satisfies $\operatorname{dist}(z,D_k(c)^c)\le\rho$ for every $z$. The integrand of $\Phi_k$ is therefore in $[0,\log(\rho/\delta)]$.
+
+*Shear step.*
+- Points outside $D_{k-1}(c)$ stay outside, and their integrand stays at its maximum $\log(\rho/\delta)$.
+- For points inside, $h=\max(\log r,\log\delta)$ is Lipschitz in $t$. Its derivative vanishes where $r<\delta$, and $h$ has a local minimum where $r=\delta$, so $-h'\le|(\log r)'|$.
+- The change of variables $z_0=F_{k-1}(u)$ is injective and preserves area, and the integrand is nonnegative, so the restriction to $F_{k-1}(B_\rho(c))$ can be dropped.
+- The static estimate of Theorem 3.5, Case A, then applies at each time to the open set $D'_t$.
+- $|\{c:w\in D'_t(c)\}|=\pi\rho^2$ for almost every $w$, because $D_{k-1}(c)$ is the image of $B_\rho(c)$ under a fixed area-preserving coarse composition, up to a null set independent of $c$.
+
+*Coarse turn ($D_k\ge\rho$).*
+- If $z\notin D$, the old integrand is at its maximum and the increment is $\le0$.
+- If $z\in D\setminus\partial\Omega_k$, then $f_k(z)\in D'$. The inequality $\max(a,\delta)/\max(b,\delta)\le\max(a/b,1)$ holds in all four cases ($a\gtrless b$, $b\gtrless\delta$).
+- Bound (3.4) then gives $|\Omega_k|\log^+L_k+15D_k^2$, since $D_k\max(D_k,\rho)=D_k^2$.
+
+*Fine turn ($D_k<\rho$).* The reference set is frozen. Moving a point by at most $D_k$ changes $\max(\operatorname{dist}(\cdot,D^c),\delta)$ by a factor at most $1+D_k/\delta$. The set of moved points has area $|F_{k-1}^{-1}(\Omega_k)|=|\Omega_k|$.
+
+*Two disks.*
+- $B_\rho(c_1)\cap B_\rho(c_2)=\emptyset$, and disjointness is kept by bijections, by interiors of images, and by the identity.
+- $\min(\max(r_1,\delta),\max(r_2,\delta))\le\max(d(Fu,Fv),\delta)$, and both logarithms are nonnegative.
+- Averaging over $c_1\in B_\rho(u)$ and $c_2\in B_\rho(v)$ uses one marginal for each term. This gives the factor $2$ and the constants $3,22,2,30,2$ of (5.1).
+
+### 34. Corollary 5.2 (lines 937–965): Correct
+
+- *Scales.* $\rho_Q=\varepsilon R^Q=\kappa/64$. So $4\rho_q\le\kappa/16\le d(u,v)$, and $\max(d(Fu,Fv),\delta_q)=\delta_q$ on the support.
+- *Fine terms.* With $|\Omega_i|\le D_i^2$, the fine terms with $D_i\le\delta_q$ cost at most $2|\Omega_i|\log2<2D_i^2$; together with $30\sum D_i^2$ this gives $32A_C$. The fine terms with $\delta_q<D_i<\rho_q$ cost at most $2|\Omega_i|(\log2+\log R)$.
+- *Bands.* The open intervals $(\delta_q,\rho_q)$ are pairwise disjoint, so each turn appears in at most one band.
+- *(5.3).* $2A_{\rm area}/Q\le\kappa/16$, and $Q\le1+32A_{\rm area}/\kappa$. Note the factor $Q$ in front of the cost of shears, coarse turns and Lipschitz maps. That factor is what produces $\sqrt L$ rather than $L$, as §5.4 item 1 explains.
+- *(5.4).* $(\kappa/16)L_0<\frac{1025}\kappa(X+1)^2$ gives $X+1>\kappa\sqrt{L_0}/128.07$.
+- *Numerics* (`referee-scripts/cor52_arith_check.py`). On the whole region $X+1\le\kappa\sqrt{L_0}/129$, the worst ratio of the right side of (5.3) to its left side is $0.984<1$, with all the cost put in $A_C=A_{\rm area}=X$.
+
+### 35. Corollary 5.3 (lines 967–975): Correct
+
+The mollification argument is that of Corollary 3.6b (Entry 3, item 28). It needs $\eta<\kappa/8$ strictly, and it leaves $A_C$, $A_{\rm area}$ and $A_{\rm Lip}$ unchanged.
+
+**Significance.** For arbitrary interleavings of vertical shears, horizontal shears, and rectangle or square turns, this gives $A_S+A_C\ge c\sqrt L$. There is no dependence on the number of direction switches or on the number and sizes of the turns. Together with the upper bound $O(L/\log L)$, which holds in this model, the order lies between $\sqrt L$ and $L/\log L$. As far as I can tell the result is new: `refs/earlier-attempts.md` and `refs/shear-directions.pdf` cover shears alone, and Theorem 1.1 covers a single shear direction.
+
+### 36. Proposition 5.4 (lines 981–1015): Correct
+
+- Disk flows freeze the reference sets.
+- $\log(1+x)\le x$.
+- $\int d(f_kz,z)\,dz\le r_k\operatorname{cost}(v_k)$ is Proposition 3.2b (Entry 3, item 27).
+- (5.7) holds for every $\delta\in[\varepsilon,\kappa/64]$.
+- The two choices $\delta=\max(\varepsilon,W_D)$ and $\delta=\max(\varepsilon,r_{\max})$ give (5.5) and (5.6). When $W_D\ge\kappa/64$ or $r_{\max}\ge\kappa/64$, the left side is $0$.
+
+### 37. Theorem 5.5 (lines 1017–1051): Correct
+
+- *Lipschitz bound.* $|r(t)-r(s)|\le(\|b\|_\infty+\|v\|_\infty)|t-s|$, so $h$ is Lipschitz in $t$.
+- *Derivative.* Where $r>\delta$: $p(s)=\tilde X_s(q_0)\in\partial D_s(c)$ gives $g\ge r$ with equality at $t$, so $r'(t)=(v(p)-b(z))\cdot(p-z)/r$. Splitting $b(z)-v(p)=(v(z)-v(p))+(b(z)-v(z))$ gives the stated bound on $-\partial_th$, because $|p-z|=r>\delta$.
+- *Integration.* The first term is bounded through the static estimate of Case A at each fixed $t$, applied to $D_t(c)=\tilde X_t(B_\rho(c))$, with the same averaging over $c$. The second term averages to $\|b(t)-v(t)\|_{L^1}/\delta$, by Tonelli and area preservation of $X_t$.
+- *Conclusion.* Disjointness of $\tilde X_1(B_\rho(c_i))$ and the two-disk argument give (5.8). The choice of $\delta$ in (5.9) is fine.
+- *Novelty.* It is related in spirit to the result in `refs/earlier-attempts.md` that a small error in the velocity bounds mixing below a coarser scale ("approximating-the-velocity-on-a-grid"). This version, with a $K$-shear field as reference and the error $\|b-v\|_{L^1}$ entering only through the cutoff, appears to be new.
+
+### 38. Corollary 5.6 (lines 1053–1066): Correct
+
+- $\|w-w*p_{s^2}\|_{L^1}\le\sqrt\pi s\|D_xw\|_{L^1}$.
+- $\|w*p_{s^2}\|_{L^2}\le e^{-4\pi^2s^2\Lambda^2}\|w\|_{L^2}=(e+\Lambda)^{-1}\|w\|_{L^2}$, since all modes have $|\xi|\ge\Lambda$.
+- $\|w\|_{L^2}\le\sqrt2\|D_xw\|_{L^1}$ by Lemma 2.4; $w$ has mean zero.
+- $\frac1{2\sqrt\pi}+\sqrt2<2$, together with $(e+\Lambda)^{-1}\le\Lambda^{-1}\sqrt{\log(e+\Lambda)}$.
+- Then (5.8) with the stated $\delta$ gives (5.10).
+
+### 39. §§5.3–5.4
+
+- §5.3 is numerical; I did not rerun the C programs.
+- §5.4 is heuristic. Item 1 is a fair diagnosis: (5.1) charges shears and coarse turns once per band of scales, and a turn of diameter $D$ inside a band costs $|\Omega|\log(1+D/\delta)$. So the band summation cannot beat $\sqrt L$ without a new idea.
+
+## Entry 6 — 2026-11-26 14:17 EST (snapshot of `research.md` as of 14:12, 1240 lines: new §§5.5–5.6, two remarks, revised summary)
+
+### 40. Theorem 5.7 (lines 1100–1171): Correct
+
+*Step 1.*
+- $\|\mathbf 1_{A_1}\|_{B(\delta_0)}\le\int_{\delta_0}^{1/4}4\,dr\le1$.
+- The tolerance bound $2|E_1\triangle E_2|\log\frac1{4\delta_0}$ holds.
+- The mixing bound $|B_r(x)\cap E|\ge\frac\kappa4|B_r(x)|$ for $2\varepsilon\le r\le\frac14$ follows from averaging $|B_\varepsilon(z)\cap E|$ over $z\in B_{r-\varepsilon}(x)$, which gives $|E\cap B_r(x)|\ge\kappa|B_{r-\varepsilon}|$.
+- $\frac\kappa4-2\eta\ge\frac\kappa8$.
+
+*Step 2.*
+- The change-of-variables bound (HSSS Lemma 7.2) holds for any area-preserving bijection $u$, because $|u(A)\cap u(B_r(z))|=|A\cap B_r(z)|$.
+- **Range $r\le D_k$.** The symmetric difference vanishes unless $\operatorname{dist}(z,\partial\Omega_k)<r$. If $B_r(z)\subset\Omega_k$, the isometry gives $f_k(B_r(z))\subset B_r(f_k(z))$, and the two sets have equal area. The measure of $\{\operatorname{dist}(\cdot,\partial\Omega_k)<r\}$ is at most $3\pi D_kr$. Contribution $\le6\pi D_k^2$.
+- **Range $D_k<r<\frac14$.** $f_k(B_r(z))\triangle B_r(z)\subset\Omega_k$.
+  - For $z\in\Omega_k$, the annulus bound gives $|\Omega_k|+4\pi rD_k\le\frac{17\pi}4rD_k$.
+  - For $z\notin\Omega_k$, the difference is nonzero only if $B_r(z)$ meets $\Omega_k$ without containing it. Then $d(z,x_0)\in[r-D_k,r+D_k)$.
+  - Contributions $\frac{17\pi}{16}D_k^2$ and $\pi D_k^2$.
+- Total $\frac{129\pi}{16}D_k^2\approx25.3D_k^2$.
+
+*Step 3.*
+- The identity $|\mathbf 1_{A}-\fint_{B_r}\mathbf 1_A|=\frac12(1-f_A\fint_{B_r}f_A)$ holds.
+- $\int_{\delta_0}^{1/4}\mathbf 1_{|u|<r}\frac{dr}{\pi r^3}=H_{\delta_0}(|u|)$.
+- The derivative formula follows from $H'_{\delta_0}(s)=-\frac1{\pi s^3}$ on $(\delta_0,\frac14)$. Differentiating under the integral is justified, since $H_{\delta_0}$ is Lipschitz and the relevant level sets have measure zero.
+- *General flows.* $\int|b(z+u)-b(z)|dz\le|u|\|D_xb\|_{L^1}$, and $\frac1{2\pi}\int_{\delta_0<|u|<1/4}|u|^{-2}du=\log\frac1{4\delta_0}$.
+- *BV shears.* $(b(z+u)-b(z))\cdot u=\eta\,(G(z\cdot k+|k|\alpha)-G(z\cdot k))$. Its $z$-integral is $\le|\eta||\alpha||k|\operatorname{TV}(G)$, and $\int_0^{2\pi}|\sin\theta\cos\theta|d\theta=2$. This gives $\frac1\pi|k|\operatorname{TV}(G)\log\frac1{4\delta_0}$.
+- Passing to the limit $\mu\to0$ uses the tolerance bound and $|f_{k,\mu}(A)\triangle f_k(A)|\to0$ (Entry 3, item 28).
+
+*Summation.* It gives (5.11), and (5.12) follows when $\frac1\pi A_S+A_F\le\frac\kappa{16}$.
+
+*Novelty.* It extends HSSS Theorem 7.1, from quarter turns of squares to convex isometries interleaved with shears and smooth flows of total cost below a fixed threshold. The method is that of HSSS. The threshold reflects the loss of a factor $\log\frac1\varepsilon$ per unit of shear cost in this semi-norm, which is HSSS §6.
+
+### 41. Theorem 5.8 (lines 1179–1225): Correct
+
+*The sharpened bound for coarse turns.*
+- Region 1 of Theorem 3.5, Case B: $\pi D\min(\rho,r_{\rm in})+\pi Dr_{\rm in}\log^+(\rho/r_{\rm in})\le\pi(1+e^{-1})D\rho$.
+- Region 2: $\pi\rho(D+\rho)\log(1+D/\rho)+\pi D\rho\le2\pi D\rho(\log2+\log\frac D\rho)+\pi D\rho$ for $D\ge\rho$.
+- Total: $\pi(2+e^{-1}+2\log2)=11.79<12$ and $2\pi<12$. So (5.14) holds with $24D\rho(1+\log\frac D\rho)$.
+
+*Summation over bands.*
+- **Coarse turns.** $\rho_{q_{\max}-j}/D_i\le t^j$. $v\mapsto v(1+\log\frac1v)$ is increasing on $(0,1]$. $\sum_jt^j(1+j\log\frac1t)=\frac1{1-t}+\frac{t\log(1/t)}{(1-t)^2}\le2+\frac4e$ for $t\le\frac12$. So $24(2+\frac4e)=83.3<84$.
+- **Tiny turns** ($D_i\le\delta_q$). $D_i/\delta_{q_{\min}+j}\le t^j$ and $\log(1+x)\le x$, so at most $4|\Omega_i|$.
+- **Turns inside a band.** As in Corollary 5.2.
+- **Case $R<2$.** Handled separately and correctly: $\frac\kappa{16}L_0<\frac{\kappa\log2}{16}+2\log2\cdot A_{\rm area}<3+2A_C$.
+- $84+4+2\log2<90$, using $A_{\rm area}\le A_C$.
+
+*Consequences* (stated after (5.13)).
+- With $X=KA_S+A_C=o(L/\log L)$, one has $A_C=o(L)$. So (5.13) forces $(1+A_{\rm area})(1+KA_S)\gtrsim_\kappa L$.
+- If $KA_S=O(\log L)$, then $A_{\rm area}\gtrsim L/\log L$, which contradicts $A_C\ge A_{\rm area}$. Symmetrically for $A_{\rm area}=O(\log L)$.
+- With $KA_S=O(1)$, (5.13) gives $A_C\ge c_\kappa L/(1+KA_S)$.
+
+All three bullets are correct. The extension to BV shears in rational directions is again by mollification, with $\eta<\kappa/8$.
+
+*Significance.*
+- This sharpens Corollary 5.2. In the model of interleaved $K$-shears (or BV shears in rational directions) and convex isometries, the order still lies between $\sqrt L$ and $L/\log L$.
+- But any construction beating $L/\log L$ must balance shear cost and turn area, with $KA_S\cdot A_{\rm area}\gtrsim L$ and both $\omega(\log L)$.
+- The construction of `refs/sweeping-parallel-bands.tex` has $A_S\asymp B$ and $A_{\rm area}\asymp J$, with $BJ\gtrsim J\log B\asymp L$, consistent with this.
+- New as far as I can tell.
+
+### 42. Remarks at lines 521 and 766: Correct
+
+- **Line 521.** With $A_S=0$, Theorem 3.1 gives $\frac\kappa8\log\frac\kappa{16\varepsilon}\le\widetilde A_C+2M_C\le\frac54\widetilde A_C+2$. The remark states the weaker constant $\frac\kappa{16}$.
+- **Line 766.** Interleaving global quarter turns of the torus with slides gives a word equal to (slides in both coordinate directions) $\circ R^m$. The final set is invariant under $R^m$ up to relabelling, and $R^m(A_0)$ is a half-torus. Each slide is a BV shear of total variation $1/n$ in the continuum scaling. So the cost bound $\gtrsim\log n$ of Corollary 3.6(1) (no turns), or of `refs/cooperman-shears.pdf` Theorem 1, gives at least $cn\log n$ slides. The reduction is right.
+- **Not new.** The introduction of `refs/cooperman-shears.pdf` (p. 1, around line 48 of its text) says: "Hadžić–Seeger–Smart–Street posed a simplified discrete version of Bressan's conjecture which allows only shears. We solve this simplified version with Theorem 1." Please cite this sentence and do not present the reduction as new.
+
+### 43. Summary (§6, lines 1229–1240)
+
+The table agrees with the verified results, including Theorem 5.8. Its row for Q2, item 1 gives (5.13) with $K=1$, $A_{\rm Lip}=0$ and its consequences. (A first version of this item asked for Theorem 5.8 to be added; it was already there, and the request is withdrawn.)
+
+## Entry 7 — 2026-11-26 14:40 EST (snapshot of `research.md` as of 14:37, 1429 lines: new §5.7 and revisions)
+
+### 44. Revisions checked
+
+- **Lemma 2.1(3)** (line 110). The bad part is now handled for possibly infinitely many cubes: the series converges in $L^2$, and Fatou's lemma gives $\int_{\mathbb C\setminus\Omega^*}|Tg_2|\le\sum_j\int_{\mathbb C\setminus Q_j^*}|Tb_j|$. Correct. This closes a small point I had not raised: whether there are finitely many stopping cubes.
+- **Lemma 2.4** (line 209). The Minkowski step is now explicit. Correct.
+- **The remark at line 766** now cites Cooperman's own statement; fixed.
+- **Theorem 5.8**, first bullet (line 1192). The explicit form $A_C\ge\frac{\kappa^2}{11264(1+KA_S)}\log\frac\kappa{64\varepsilon}-\frac\kappa{32}$ is correct. With $a=KA_S$, the coefficient of $A_C$ in (5.13) is at most $\frac{32}\kappa(3+22a)+90\le\frac{704}\kappa(1+a)$, since $96+45\le704$ for $\kappa<\frac12$. The constant term is at most $22(1+a)$.
+
+### 45. Lemma 5.9a (lines 1243–1292): Correct
+
+- *Identity.* $(v(p)-v(z))\cdot(p-z)=(\omega(|p|)-\omega(|z|))\,p^\perp\cdot(p-z)$, because $(p-z)^\perp\cdot(p-z)=0$. And $p^\perp\cdot(p-z)=\det[z,p]$.
+- *Lifts.* The lift is legitimate, since $|p-z+n|>\frac14$ for $n\neq0$.
+- *Tonelli.* $dz\,d\varrho=\frac{\varrho_z}{\varrho}d\varrho_z\,dw$, and $w=\varrho e^{i\theta}\in B_{r(z)}(z)\subset D$.
+- *Law of cosines.* It gives $r^2\ge s^2+4|z||p|\sin^2\frac\beta2$, hence $|\det[z,p]|^2\le|z||p|(r^2-s^2)$.
+- **Region 1a.** $\frac{\varrho_z\sqrt{\varrho_z|p|}}{\varrho^2}\le\frac34\sqrt{21}<3.5$, and $\int\frac{\sqrt{r^2-s^2}}{r^2}ds\le4+4\sqrt3$. Here $r^2-s^2<3|s|d$ for $|s|>d$, and $r>d/2$.
+- **Region 1b.** $\frac98$.
+- **Region 2.** $\frac14$.
+- **Region 3.** $|p|<\varrho$, the bound $\frac1{|s|}+\frac1\varrho$, and the integral $<3\rho/\varrho$.
+- *Coverage.* The regions cover $E(\varrho,\theta)\subset(-\rho,\min(\rho,\varrho))$.
+- *Cost.* $\varrho|\omega'|\le\sqrt2|D_xv|_F$.
+- *Remark.* This is the same estimate as the vortex part of Carbon's Theorem 3.1 (`~/bressan-carbon-rate/research.md`), proved by a different decomposition. Carbon's version charges small-radius shear by $\frac{4\pi(\rho-R)_+}R$, this one by $3\rho/\varrho$.
+
+### 46. Lemma 5.9b (lines 1294–1339): Correct
+
+- *Averaging.* Averaging over $B_{r/2}(m)\subset B_r(\tilde z)\cap B_r(\tilde p)$, with the substitution along rays, gives $\frac2\pi\int_{B_r}\frac{|D\tilde w|}{|y-\tilde z|}$.
+- *Hölder.* $\|\,|y|^{-1}\|_{L^{p'}(B_r)}=(\frac{2\pi(p-1)}{p-2})^{1-1/p}r^{1-2/p}$.
+- *Constant.* $\frac4\pi(2\pi)^{1-1/p}(4\pi)^{1/p}=8\cdot2^{1/p}$.
+- *Weak type.* $|U_\lambda|\le9\|g\|_1/\lambda$ by Vitali. Torus balls have area at most the Euclidean area.
+- *Layer cake.* It gives $\frac p{p-1}9^{1/p}|E|^{1-1/p}\|D_xw\|_{L^p}$.
+- *Constants.* $8\cdot18^{1/p}(\frac{p-2}{p-1})^{1/p}\frac p{p-2}<8\sqrt{18}\frac p{p-2}<\frac{34p}{p-2}$. The localized form gives $32(4.5)^{1/p}<68$.
+
+### 47. Theorem 5.9 (lines 1341–1365): Correct
+
+- *Splitting.* The derivative of $-\log r$ splits linearly. The $w$-term is $\le|w(p)-w(z)|/r$.
+- *Shear term.* Case A gives $11K$.
+- *Vortex terms.* (5.16) with $\varrho_0=r_0\ge\rho/2$ gives $\sqrt2(40+6)<66$. Averaging over $c$ uses $|\{c:w\in D_t(c)\}|=\pi\rho^2$.
+- *$w$-term.* (5.17)–(5.18) with $E=\mathbb T^2$.
+- *Conclusion.* The single-disk argument of Theorem 3.5 concludes, with $\rho=\min(\kappa/32,2r_0)\le\frac1{64}$.
+
+*Scope.* For $W^{1,p}$ the bound needs $p>2$, so as a statement about $W^{1,p}$ fields it is weaker than Crippa–De Lellis ($p>1$). The new point is the superposition of the three kinds of fields in one flow.
+
+### 48. Theorem 5.10 (lines 1367–1416): Correct; one wording issue in the summary
+
+*Per-step bounds.*
+- **Coarse vortex** ($r_k\ge\rho$). (5.16) with $\varrho_0=\alpha r_k\ge\alpha\rho$ gives $\sqrt2(40+3/\alpha)<57+4.5/\alpha$.
+- **Coarse disk flow** ($r_k\ge\rho$). (5.19) gives $\frac{68p}{p-2}A_{D,p}$.
+- **Fine vortex or disk flow** ($r_k<\rho$). The reference set is frozen and $d(f_kz,z)\le2r_k$. Both bounds hold, $\frac{r_k}\delta\operatorname{cost}_k$ (Poincaré along chords) and $|B_{r_k}|\log(1+\frac{2r_k}\delta)$, so their minimum may be used.
+- **Convex maps.** As in Theorem 5.8.
+
+*Summation over the bands.*
+- Tiny terms: $\sum_j2t^j\le4$ per field.
+- Terms inside a band: $1+2R<3R$, so $\log(1+2r_k/\delta_q)<\log3+\log R$. Each field lies in at most one band, and $2\log3<3$.
+- Coarse terms carry the factor $Q\le1+32A_{\rm area}/\kappa$.
+- The case $R<2$ is fine.
+- (5.22): $\frac\kappa{16}L_0\le\frac{4224}\kappa(X+1)^2+4X<\frac{4226}\kappa(X+1)^2$, and $\sqrt{67616}<261$.
+
+*Wording in §6, line 1426.* "Unconditional $\Omega(\sqrt L)$ pure-$L^1$ flow-cost bound" omits that (5.22) bounds $KA_S+A_V+A_{\rm area}$, where $A_{\rm area}=\sum_k|B_{r_k}|$ is the swept area. The area of a vortex is not controlled by its cost: a rotation of tiny amplitude in a disk of radius $r$ costs much less than $r^2$. So the bound is not a bound in terms of flow cost alone. Please write "flow cost plus swept area". By contrast, Carbon's Theorem 2.5 charges circular vortex steps by flow cost alone, at the price of a dependence on the number of steps.
+
+### 49. Summary row for Q1 (line 1422): "independently verified by both referees"
+
+I can confirm only my own check of Theorem 2.5 (Entries 1 and 3). I have not seen a second referee report on it. Please cite `referee.md` (or a second report by name, if one exists) instead of "both referees".
+
+### 50. Non-[PROVED] additions
+
+- §5.3, item 4, is numerical; I did not rerun it.
+- §5.4, items 4–6, are heuristic. Item 5, that the static Cooperman bound fails for $W^{1,p}$ with $p\le2$ ("needle tip"), is consistent with Lemma 5.9b needing $p>2$, but I did not check the counterexample.
