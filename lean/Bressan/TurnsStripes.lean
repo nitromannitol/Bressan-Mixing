@@ -1,4 +1,5 @@
 import Bressan.TurnsTheorem
+import Bressan.TurnsGeometry
 
 /-! # Corollary 3 of the paper *Mixing by turns and shears*
 
@@ -9,12 +10,6 @@ noncomputable section
 open Set MeasureTheory
 open scoped ENNReal symmDiff
 namespace Bressan.Turns
-
-/-- The stripes of period `h` are `1/4`-mixed at scale `2h` when `h < 1/8192` and `1/h` is an
-integer. -/
-theorem stripes_mixed {h : ℝ} (h0 : 0 < h) (hsmall : h < 1/8192) (hn : ∃ n : ℕ, h = 1 / n) :
-    Mixed (stripes h) (1/4) (2*h) := by
-  sorry
 
 /-- Corollary 3 of the paper *Mixing by turns and shears*. -/
 theorem stripes_lower_bound : StripesLowerBound := by

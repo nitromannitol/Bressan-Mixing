@@ -1,4 +1,5 @@
 import Bressan.TurnsPairs
+import Bressan.TurnsGeometry
 
 /-! # Theorem 1 of the paper *Mixing by turns and shears*
 

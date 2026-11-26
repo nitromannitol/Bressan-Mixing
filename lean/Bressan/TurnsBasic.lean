@@ -1,10 +1,10 @@
 import Bressan.Statement
 
-/-! # Moves on the torus: inverses, measure preservation, disks and stripes
+/-! # Moves on the torus: inverses and measure preservation
 
 Facts about turns, vertical shears and their compositions used in the proofs of the results of the
-paper *Mixing by turns and shears*: every move has an inverse move of the same cost, every move
-preserves area, a disk of radius at most `1/2` has area `π r²`, and the lower half has area `1/2`. -/
+paper *Mixing by turns and shears*: every move has an inverse move of the same cost, and every move
+preserves area. -/
 noncomputable section
 open Set MeasureTheory
 open scoped ENNReal symmDiff
@@ -44,19 +44,6 @@ theorem Move.map_inv {m : Move} (h : m.Valid) (z : TwoTorus) : m.map (m.inv.map 
 
 /-- A valid move preserves area. -/
 theorem Move.measurePreserving {m : Move} (h : m.Valid) : MeasurePreserving m.map volume volume := by
-  sorry
-
-/-- A disk of radius `r ≤ 1/2` on the torus has area `π r²`. -/
-theorem volume_disk (c : TwoTorus) {r : ℝ} (hr : 0 ≤ r) (hr' : r ≤ 1/2) :
-    volume (disk c r) = ENNReal.ofReal (Real.pi * r ^ 2) := by
-  sorry
-
-/-- The stripes are measurable. -/
-theorem measurableSet_stripes (h : ℝ) : MeasurableSet (stripes h) := by
-  sorry
-
-/-- The lower half of the torus has area `1/2`. -/
-theorem volume_stripes_one : volume (stripes 1) = 1/2 := by
   sorry
 
 theorem compose_nil (z : TwoTorus) : compose [] z = z := rfl

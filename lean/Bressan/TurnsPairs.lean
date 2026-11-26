@@ -1,4 +1,6 @@
 import Bressan.TurnsStep1
+import Bressan.TurnsPairsBlocks
+import Bressan.TurnsPairsWeak
 
 /-! # Lemma 4 of the paper *Mixing by turns and shears*
 
@@ -15,7 +17,11 @@ open Set MeasureTheory
 open scoped ENNReal
 namespace Bressan.Turns
 
-/-- Lemma 4 of the paper *Mixing by turns and shears*. -/
+/-- Lemma 4 of the paper *Mixing by turns and shears*. The increase of `log d_ε` is the sum of its
+increases at the steps; the steps at which a turn acts are bounded on average by `turn_bound`, applied
+to the image of `μ` under `(z, w) ↦ (z_{k-1}, w_{k-1})`, whose marginals are at most Lebesgue
+measure; the steps at which a shear acts are bounded by `Ω(z) + Ω(w)` (`shear_steps_le`), whose
+integral against `μ` is at most `2 ∫ Ω` (`bigOmega_integral`). -/
 theorem pairs_bound : PairsBound := by
   sorry
 

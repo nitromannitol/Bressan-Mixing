@@ -164,6 +164,8 @@ The formal proofs of `band_theorem` and of the five compared theorems on Conject
 
 The formal proofs of the four compared theorems on this paper are assembled from the results in the table, which also gives the place in the paper where each is used.
 
+The objects of the proof of Lemma 4 are defined in [TurnsPairsDefs.lean](Bressan/TurnsPairsDefs.lean): the points $z_k$ (`traj`), the set $\Lambda(z)$ of steps at which a turn moves $z$ (`turnSteps`), the family $\mathcal D$ of arcs (`arcs`), $\omega$ (`omega`), the maximal function $\omega^*$ (`omegaStar`) and $\Omega$ (`bigOmega`). The variation of a shear function on an arc $[\alpha,\alpha+\ell)$ is its variation on that interval of the real line, which bounds $|g(x_1)-g(x_2)|$ for all $x_1,x_2$ in the arc; so the formal proof needs neither the variation measure $|Dg_k|$ nor the exceptional null set $\mathcal N$ of the paper.
+
 | Declaration | Statement | Paper |
 | --- | --- | --- |
 | `Bressan.Turns.Move.inv_valid`, `Bressan.Turns.Move.inv_map`, `Bressan.Turns.Move.map_inv` | The inverse of a turn or a vertical shear is a turn or a vertical shear. | §1, definitions |
@@ -172,7 +174,9 @@ The formal proofs of the four compared theorems on this paper are assembled from
 | `Bressan.Turns.volume_disk` | A disk of radius $r\leq1/2$ has area $\pi r^2$. | §2, proof of Theorem 1 |
 | `Bressan.Turns.measurableSet_stripes`, `Bressan.Turns.volume_stripes_one` | The stripes are measurable, and $|A_1|=1/2$. | §2, proof of Theorem 1 |
 | `Bressan.Turns.turn_bound` | A turn with longer side $s$ increases $\log d_\varepsilon$ by at most $10s^2$ on average over every measure with marginals at most Lebesgue measure. | §2, Step 1 |
-| `Bressan.Turns.pairs_bound` | Lemma 4. | §2, Steps 2 to 4 |
+| `Bressan.Turns.shear_steps_le` | The increases of $\log d_\varepsilon$ at the steps at which a vertical shear acts add up to at most $\Omega(z)+\Omega(w)$. | §2, Step 2 |
+| `Bressan.Turns.bigOmega_integral` | $\int\Omega\leq(1+\rho)\bigl(1+\log\bigl(1+\frac{4(1+3L)\sigma}{1+\rho}\bigr)\bigr)$. | §2, Steps 3 and 4 |
+| `Bressan.Turns.pairs_bound` | Lemma 4, from Steps 1 to 4. | §2, proof of Lemma 4 |
 | `Bressan.Turns.lower_bound_of_pairs` | Theorem 1 follows from Lemma 4. | §2, proof of Theorem 1 |
 | `Bressan.Turns.stripes_mixed` | For $0<h<1/8192$ with $1/h$ an integer, $A_h$ is $1/4$-mixed at scale $2h$. | §1, proof of Corollary 3 |
 | `Bressan.Turns.construction_cost` | Proposition 2. | §3 |
