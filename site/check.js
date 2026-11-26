@@ -173,18 +173,6 @@ for (const name of ['sweep', 'nested']) {
   const sc = scenes.whole;
   check(equal(at(sc, sc.forward), A1) && equal(at(sc, sc.steps.length), Ah), 'chapter 6: W carries A_h to A_1, and W^{-1} carries A_1 back to A_h');
 }
-check(equal(at(scenes.slow, 2), C.stripes(N / 8)), 'Conjecture 2: translating the halves of the columns by 1/4 and -1/4 and turning the squares gives A_{1/8}');
-{
-  let ok = true;
-  for (let y = 0.5; y < N && ok; y += 37) for (let x = 0.5; x < N; x += 13) {
-    if ((y % H) >= H / 2) continue;
-    let z = [x, y], w = [x, y + H / 2];
-    for (const m of W) { z = C.mapPoint(z, m, 1); w = C.mapPoint(w, m, 1); }
-    if (!(z[1] < N / 2 && w[1] >= N / 2)) { ok = false; break; }
-  }
-  check(ok, 'Conjecture 2: W sends points z of A_h to the lower half and z + (0, h/2) to the upper half');
-}
-
 // Lemma 4: equal periods and the quarter turn.
 for (const p of [1, 2, 4, 8]) {
   const tf = turnFlow(p);

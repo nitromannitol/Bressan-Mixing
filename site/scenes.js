@@ -101,28 +101,6 @@
         .concat(W.slice().reverse().map((m) => step(m, -1, describe(m, -1)))),
     };
 
-    // Conjecture 2, Step 1 of the bound on the speed with n = 8: translate the
-    // left half of every column of width 1/n by 1/4 and the right half by -1/4,
-    // then turn every square of side 1/n so that its blue half moves down.
-    const n = coarse, quarter = N / 4;
-    const halves = [];
-    for (let x = 0; x < N; x += n) { halves.push([x, x + n / 2, quarter]); halves.push([x + n / 2, x + n, -quarter]); }
-    const cols = [];
-    // After the translation, a square in [1/4, 3/4) is blue on its left half
-    // and turns counterclockwise; every other square turns clockwise.
-    for (let x = 0; x < N; x += n) cols.push({ x0: x, l: n, cw: (bottom) => !(bottom >= N / 4 && bottom < 3 * N / 4) });
-    sc.slow = {
-      init: () => C.stripes(N),
-      steps: [
-        step(C.V(halves), 1, '\\text{left halves by }\\tfrac14,\\ \\text{right halves by }-\\tfrac14', { part: 'T' }),
-        step(C.Qcols(cols), 1, '\\text{quarter turns of the squares of side }\\tfrac1n', { part: 'Q' }),
-      ],
-    };
-
-    // Conjecture 2, separation: W carries A_h onto A_1; follow points z of A_h
-    // and z + (0, h/2).
-    sc.separate = { init: () => C.stripes(H), steps: W.map((m) => step(m, 1, describe(m, 1))) };
-
     return { scenes: sc, W: W, describe: describe, frac: f };
   }
 

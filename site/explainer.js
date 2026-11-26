@@ -604,7 +604,7 @@
       alt: 'One column of width 1/8: its right half translated by half a period, then each square turned a quarter turn.',
       layout(w) {
         // On a narrow screen, show the column and its neighbours larger instead of the whole torus.
-        const height = Math.min(460, Math.max(360, 1.5 * w)), s = height / N;
+        const height = Math.min(420, Math.max(340, 1.3 * w)), s = height / N;
         const x1 = Math.min(N, Math.floor(w / s / 8) * 8);
         const v = makeView(0, x1, Math.round((w - x1 * s) / 2), 26, x1 * s);
         return { width: w, height: height + 32, view: v };
@@ -716,7 +716,7 @@
       alt: nested ? 'The exchange of one column of width 1/8, with the finer exchanges between its two labels, and the space-time diagram.'
         : 'One column of width 1/8: the sweeping line, the exchange of its right half with a strip ahead of the line, the lift by the shears, and the return.',
       layout(w) {
-        const side = Math.min(240, w);
+        const side = Math.min(210, w);
         const left = Math.round((w - side) / 2), top = 24;
         const v = makeView(0, x1, left, top, side);
         const dTop = top + v.height + 40, dH = 64 * v.s * 1.6;
@@ -1009,34 +1009,88 @@
     };
   }
 
-  // ------------------------------------------------------------------ the stirring flow of Part I
-  {
-    // Six alternating sine shears; the flow is drawn exactly at every time.
-    const phases = [0.1, 0.37, 0.71, 0.23, 0.9, 0.55];
-    const amp = 0.22;                       // displacement amplitude of each shear
-    const R = 256;
+  // ------------------------------------------------------------------ the stirring flow (Section 1)
+  // Six alternating sine shears, each acting for a time 1/6; the flow and its
+  // inverse are explicit, so the blue set is computed exactly at every time.
+  const STIR = { phases: [0.1, 0.37, 0.71, 0.23, 0.9, 0.55], amp: 0.22 };
+  function stirPreimage(x, y, k, a) {     // X_t^{-1}(x, y) at t = (k + a)/6
+    for (let i = k - (a > 0 ? 0 : 1); i >= 0; i--) {
+      const f = i === k ? a : 1;
+      if (i % 2 === 0) x -= f * STIR.amp * Math.sin(2 * Math.PI * (y + STIR.phases[i]));
+      else y -= f * STIR.amp * Math.sin(2 * Math.PI * (x + STIR.phases[i]));
+    }
+    return [((x % 1) + 1) % 1, ((y % 1) + 1) % 1];
+  }
+  // A set sampled at the centers of an R x R grid; row 0 at the bottom.
+  function sampleSet(R, inside) {
+    const f = new Uint8Array(R * R);
+    for (let j = 0; j < R; j++) for (let i = 0; i < R; i++) f[j * R + i] = inside((i + 0.5) / R, (j + 0.5) / R) ? 1 : 0;
+    return f;
+  }
+  function fieldPainter(R) {
     const img = document.createElement('canvas'); img.width = img.height = R;
     const ictx = img.getContext('2d'), idata = ictx.createImageData(R, R), ipx = new Uint32Array(idata.data.buffer);
-    let field = null, eps = 1 / 16, disk = [0.5, 0.42], drag = false;
-    const preimage = (x, y, k, a) => {      // X_t^{-1}(x, y) after k full shears and a fraction a of the next
-      for (let i = k - (a > 0 ? 0 : 1); i >= 0; i--) {
-        const f = i === k ? a : 1;
-        if (i % 2 === 0) x -= f * amp * Math.sin(2 * Math.PI * (y + phases[i]));
-        else y -= f * amp * Math.sin(2 * Math.PI * (x + phases[i]));
-      }
-      return [((x % 1) + 1) % 1, ((y % 1) + 1) % 1];
+    return function paint(ctx, field, left, top, side) {
+      const a = theme.packSet, b = theme.packUnset;
+      for (let j = 0; j < R; j++) for (let i = 0; i < R; i++) ipx[(R - 1 - j) * R + i] = field[j * R + i] ? a : b;
+      ictx.putImageData(idata, 0, 0);
+      ctx.save(); ctx.imageSmoothingEnabled = side < R; ctx.drawImage(img, left, top, side, side); ctx.restore();
+      ctx.save(); ctx.strokeStyle = theme.rule; ctx.strokeRect(left - 0.5, top - 0.5, side + 1, side + 1); ctx.restore();
     };
-    function compute(k, a) {
-      field = new Uint8Array(R * R);
-      for (let j = 0; j < R; j++) for (let i = 0; i < R; i++) {
-        const q = preimage((i + 0.5) / R, (j + 0.5) / R, k, a);
-        field[j * R + i] = q[1] < 0.5 ? 1 : 0;
-      }
-    }
-    function fraction(cx, cy, r) {
+  }
+  {
+    const R = 256, paint = fieldPainter(R);
+    let field = null;
+    scenes.stir = {
+      steps: STIR.phases.map((_, i) => ({ tex: i % 2 === 0 ? 'b=(c\\sin 2\\pi(y+\\phi),\\,0)' : 'b=(0,\\,c\\sin 2\\pi(x+\\phi))' })),
+      init: () => null, raster: false, noMarkers: true,
+      alt: 'The image of the lower half of the torus under a stirring flow made of six sine shears.',
+      layout(w) { const side = Math.min(w, 320); return { width: w, height: side + 2, side: side, left: Math.round((w - side) / 2) }; },
+      dur: () => 1.4,
+      draw(P, ctx, k, a) {
+        field = sampleSet(R, (x, y) => stirPreimage(x, y, k, a)[1] < 0.5);
+        paint(ctx, field, P.lay.left, 1, P.lay.side);
+      },
+      stepWord: (i) => 'Shear ' + (i + 1) + ' of 6: ',
+      readout(P, el, k, a) {
+        let blue = 0;
+        for (let i = 0; i < field.length; i++) blue += field[i];
+        setHTML(el, tallyHTML([
+          { name: 'Time t', value: fmt((k + a) / 6, 2) },
+          { name: 'Area of the blue set (sampled)', value: fmt(blue / field.length, 3) },
+          { name: 'Cost so far', value: fmt(4 * STIR.amp * (k + a), 2) },
+        ]));
+      },
+    };
+  }
+
+  // ------------------------------------------------------------------ a disk of radius epsilon (Section 2)
+  function diskWidget(fig) {
+    const R = 256, paint = fieldPainter(R);
+    const sets = {
+      a1: { name: 'A₁', make: () => sampleSet(R, (x, y) => y < 0.5) },
+      a8: { name: 'A₁/₈', make: () => sampleSet(R, (x, y) => (y * 8) % 1 < 0.5) },
+      a64: { name: 'A₁/₆₄', make: () => sampleSet(R, (x, y) => (y * 64) % 1 < 0.5) },
+      stir: { name: 'X₁(A₁) for the stirring flow', make: () => sampleSet(R, (x, y) => stirPreimage(x, y, 6, 0)[1] < 0.5) },
+    };
+    let key = 'stir', field = sets[key].make(), eps = 1 / 16, disk = [0.45, 0.4], drag = false, range = null;
+    const stage = fig.querySelector('.stage'), canvas = document.createElement('canvas');
+    canvas.setAttribute('role', 'img');
+    canvas.setAttribute('aria-label', 'A set on the torus with a movable disk of radius epsilon.');
+    canvas.style.cursor = 'crosshair'; canvas.style.touchAction = 'none';
+    stage.appendChild(canvas);
+    const ctx = canvas.getContext('2d');
+    const bar = fig.querySelector('.controls'), out = fig.querySelector('.readout');
+    bar.innerHTML = '<div class="opts"><label class="pick">Set <select id="disk-set">' +
+      Object.keys(sets).map((k) => '<option value="' + k + '"' + (k === key ? ' selected' : '') + '>' + sets[k].name + '</option>').join('') +
+      '</select></label><label class="pick">ε <select id="disk-eps">' +
+      [['1/8', 0.125], ['1/16', 0.0625], ['1/32', 0.03125]].map(([s, v]) => '<option value="' + v + '"' + (s === '1/16' ? ' selected' : '') + '>' + s + '</option>').join('') +
+      '</select></label></div>';
+    let lay = null;
+    function fraction(cx, cy) {
       let inside = 0, blue = 0;
-      const rr = r * R, c0x = cx * R, c0y = cy * R;
-      for (let dj = -Math.ceil(rr); dj <= Math.ceil(rr); dj++) for (let di = -Math.ceil(rr); di <= Math.ceil(rr); di++) {
+      const rr = eps * R, c0x = cx * R, c0y = cy * R, m = Math.ceil(rr);
+      for (let dj = -m; dj <= m; dj++) for (let di = -m; di <= m; di++) {
         const px = Math.floor(c0x) + di + 0.5 - c0x, py = Math.floor(c0y) + dj + 0.5 - c0y;
         if (px * px + py * py > rr * rr) continue;
         const i = ((Math.floor(c0x) + di) % R + R) % R, j = ((Math.floor(c0y) + dj) % R + R) % R;
@@ -1044,111 +1098,111 @@
       }
       return blue / inside;
     }
-    let range = null, rangeKey = '';
-    function rangeAll(r) {
+    function computeRange() {
       let lo = 1, hi = 0;
-      for (let a = 0; a < 40; a++) for (let b = 0; b < 40; b++) { const f = fraction((a + 0.5) / 40, (b + 0.5) / 40, r); lo = Math.min(lo, f); hi = Math.max(hi, f); }
-      return [lo, hi];
+      for (let a = 0; a < 48; a++) for (let b = 0; b < 48; b++) { const f = fraction((a + 0.5) / 48, (b + 0.5) / 48); lo = Math.min(lo, f); hi = Math.max(hi, f); }
+      range = [lo, hi];
     }
-    scenes.stir = {
-      steps: phases.map((_, i) => ({ tex: i % 2 === 0 ? 'b=(c\\sin 2\\pi(y+\\phi),\\,0)' : 'b=(0,\\,c\\sin 2\\pi(x+\\phi))' })),
+    function draw() {
+      if (!lay) return;
+      ctx.setTransform(lay.dpr, 0, 0, lay.dpr, 0, 0);
+      ctx.clearRect(0, 0, lay.width, lay.height);
+      paint(ctx, field, lay.left, 1, lay.side);
+      for (const ox of [-1, 0, 1]) for (const oy of [-1, 0, 1]) {
+        const cx = lay.left + (disk[0] + ox) * lay.side, cy = 1 + (1 - disk[1] - oy) * lay.side;
+        ctx.save(); ctx.beginPath(); ctx.rect(lay.left, 1, lay.side, lay.side); ctx.clip();
+        ctx.lineWidth = 3.5; ctx.strokeStyle = theme.surface; ctx.beginPath(); ctx.arc(cx, cy, eps * lay.side, 0, 2 * Math.PI); ctx.stroke();
+        ctx.lineWidth = 2; ctx.strokeStyle = theme.accent; ctx.stroke(); ctx.restore();
+      }
+      const f = fraction(disk[0], disk[1]);
+      const kappa = Math.min(range[0], 1 - range[1]);
+      setHTML(out, tallyHTML([
+        { name: 'Blue fraction of this disk', value: fmt(f, 3) },
+        { name: 'Over all disks of radius ε', value: fmt(range[0], 3) + ' to ' + fmt(range[1], 3) },
+        { name: 'κ-mixed at scale ε', value: kappa > 0.0005 ? 'for κ ≤ ' + fmt(kappa, 3) : 'for no κ > 0', cls: 'note' },
+      ]));
+    }
+    function resize() {
+      const w = Math.max(200, stage.clientWidth), side = Math.min(w, 320), dpr = Math.min(2, window.devicePixelRatio || 1);
+      lay = { width: w, height: side + 2, side: side, left: Math.round((w - side) / 2), dpr: dpr };
+      canvas.style.width = w + 'px'; canvas.style.height = lay.height + 'px';
+      canvas.width = Math.round(w * dpr); canvas.height = Math.round(lay.height * dpr);
+      draw();
+    }
+    const move = (ev) => {
+      const r = canvas.getBoundingClientRect();
+      const x = (ev.clientX - r.left - lay.left) / lay.side, y = 1 - (ev.clientY - r.top - 1) / lay.side;
+      if (x >= 0 && x <= 1 && y >= 0 && y <= 1) { disk = [x, y]; draw(); }
+    };
+    canvas.addEventListener('pointerdown', (ev) => { drag = true; canvas.setPointerCapture(ev.pointerId); move(ev); });
+    canvas.addEventListener('pointermove', (ev) => { if (drag) move(ev); });
+    canvas.addEventListener('pointerup', () => { drag = false; });
+    bar.querySelector('#disk-set').addEventListener('change', (ev) => { key = ev.target.value; field = sets[key].make(); computeRange(); draw(); });
+    bar.querySelector('#disk-eps').addEventListener('change', (ev) => { eps = +ev.target.value; computeRange(); draw(); });
+    computeRange();
+    new ResizeObserver(resize).observe(stage);
+    return { redraw: draw };
+  }
+
+  // ------------------------------------------------------------------ the baker's map (Section 4)
+  {
+    const R = 256, img = document.createElement('canvas'); img.width = img.height = R;
+    const ictx = img.getContext('2d'), idata = ictx.createImageData(R, R), ipx = new Uint32Array(idata.data.buffer);
+    let shown = -1;
+    scenes.baker = {
+      steps: [0, 1, 2, 3, 4, 5].map((k) => ({ tex: 'A_{' + (k ? '2^{-' + k + '}' : '1') + '}\\mapsto A_{2^{-' + (k + 1) + '}}' })),
       init: () => null, raster: false, noMarkers: true,
-      alt: 'The image of the lower half of the torus under a stirring flow, with a disk of radius epsilon and the fraction of blue in it.',
-      extraControls: '<label class="pick">ε <select id="stir-eps" aria-label="Radius of the disk">' +
-        [['1/8', 0.125], ['1/16', 0.0625], ['1/32', 0.03125]].map(([s, v]) => '<option value="' + v + '"' + (s === '1/16' ? ' selected' : '') + '>' + s + '</option>').join('') + '</select></label>',
-      setup(P, bar) {
-        bar.querySelector('#stir-eps').addEventListener('change', (ev) => { eps = +ev.target.value; rangeKey = ''; P.draw(); });
-        const toDisk = (ev) => {
-          const r = P.canvas.getBoundingClientRect(), L = P.lay;
-          const x = (ev.clientX - r.left - L.left) / L.side, y = 1 - (ev.clientY - r.top) / L.side;
-          if (x >= 0 && x <= 1 && y >= 0 && y <= 1) { disk = [x, y]; P.draw(); }
-        };
-        P.canvas.addEventListener('pointerdown', (ev) => { drag = true; P.canvas.setPointerCapture(ev.pointerId); toDisk(ev); });
-        P.canvas.addEventListener('pointermove', (ev) => { if (drag) toDisk(ev); });
-        P.canvas.addEventListener('pointerup', () => { drag = false; });
-        P.canvas.style.cursor = 'crosshair';
-      },
-      layout(w) { const side = Math.min(w, 400); return { width: w, height: side, side: side, left: Math.round((w - side) / 2) }; },
-      dur: () => 1.4,
+      alt: "The baker's map halving the period of horizontal stripes, six times.",
+      layout(w) { const side = Math.min(160, Math.floor((w - 12) / 2)); return { width: w, height: side + 2, side: side, left: Math.round((w - 2 * side) / 2) }; },
+      dur: () => 2.2,
       draw(P, ctx, k, a) {
-        const side = P.lay.side, left = P.lay.left;
-        compute(k, a);
-        const [sr, sg, sb] = hexToRgb(theme.set), [ur, ug, ub] = hexToRgb(theme.unset);
-        const blue = (255 << 24) | (sb << 16) | (sg << 8) | sr, pale = (255 << 24) | (ub << 16) | (ug << 8) | ur;
-        for (let j = 0; j < R; j++) for (let i = 0; i < R; i++) ipx[(R - 1 - j) * R + i] = field[j * R + i] ? blue : pale;
-        ictx.putImageData(idata, 0, 0);
-        ctx.save(); ctx.imageSmoothingEnabled = true; ctx.drawImage(img, left, 0, side, side); ctx.restore();
-        ctx.save(); ctx.strokeStyle = theme.rule; ctx.strokeRect(left - 0.5, 0.5, side + 1, side - 1); ctx.restore();
-        // The disk K, drawn on the torus (with its copies across the edges).
-        for (const ox of [-1, 0, 1]) for (const oy of [-1, 0, 1]) {
-          const cx = left + (disk[0] + ox) * side, cy = (1 - disk[1] - oy) * side;
-          ctx.save(); ctx.beginPath(); ctx.rect(left, 0, side, side); ctx.clip();
-          ctx.lineWidth = 3.5; ctx.strokeStyle = theme.surface; ctx.beginPath(); ctx.arc(cx, cy, eps * side, 0, 2 * Math.PI); ctx.stroke();
-          ctx.lineWidth = 2; ctx.strokeStyle = theme.accent; ctx.stroke(); ctx.restore();
+        const side = P.lay.side, left = P.lay.left, top = 1;
+        if (shown !== k) {                 // the exact stripes of period 2^{-k}
+          const d = R >> k, A = theme.packSet, Bc = theme.packUnset;
+          for (let j = 0; j < R; j++) { const c = (j % d) < d / 2 ? A : Bc; for (let i = 0; i < R; i++) ipx[(R - 1 - j) * R + i] = c; }
+          ictx.putImageData(idata, 0, 0);
+          shown = k;
         }
+        ctx.save();
+        ctx.imageSmoothingEnabled = true;
+        ctx.strokeStyle = theme.rule; ctx.setLineDash([3, 3]);
+        ctx.strokeRect(left - 0.5, top - 0.5, side + 1, side + 1);
+        ctx.setLineDash([]);
+        if (a === 0) ctx.drawImage(img, left, top, side, side);
+        else if (a < 0.5) {                 // stretch by 1 + s horizontally and squash by 1/(1 + s)
+          const s = 2 * a, wd = side * (1 + s), ht = side / (1 + s);
+          ctx.drawImage(img, left, top + side - ht, wd, ht);
+        } else {                            // cut the right half and lay it on top of the left half
+          const s = 2 * a - 1;
+          ctx.drawImage(img, 0, 0, R / 2, R, left, top + side / 2, side, side / 2);
+          ctx.shadowColor = 'rgba(0,0,0,0.3)'; ctx.shadowBlur = 5;
+          ctx.drawImage(img, R / 2, 0, R / 2, R, left + side * (1 - s), top + side / 2 * (1 - s), side, side / 2);
+        }
+        ctx.restore();
       },
-      stepWord: (i) => 'Shear ' + (i + 1) + ' of 6: ',
-      readout(P, el, k, a) {
-        const f = fraction(disk[0], disk[1], eps);
-        const key = k + ':' + a.toFixed(3) + ':' + eps;
-        if (!P.playing && key !== rangeKey) { range = rangeAll(eps); rangeKey = key; }
-        const t = (k + a) / 6;
-        setHTML(el, tallyHTML([
-          { name: 'Time t', value: fmt(t, 2) },
-          { name: 'Blue fraction of K', value: fmt(f, 3) },
-          { name: 'Over all disks of radius ε', value: P.playing || !range ? '…' : fmt(range[0], 2) + ' to ' + fmt(range[1], 2) },
-          { name: 'Cost so far', value: fmt(4 * amp * (k + a), 2) },
-        ]));
-      },
+      stepWord: (i) => 'Step ' + (i + 1) + ' of 6: ',
+      readout(P, el, k) { setHTML(el, '<p>Stripes of period 1/' + Math.pow(2, k) + (k === 0 ? ': the lower half A<sub>1</sub>' : '') + '.</p>'); },
     };
   }
 
-  // ------------------------------------------------------------------ Conjecture 2 scenes
-  scenes.slow = {
-    steps: stepsOf(SC.scenes.slow), init: SC.scenes.slow.init, noMarkers: true, markersOn: false,
-    alt: 'The first slow refinement: halves of columns translated by one quarter, then quarter turns, giving stripes of period 1/8.',
-    layout: (w) => torusLayout(w, 0, 0, 380),
-    dur: () => 2.4,
-    draw(P, ctx, k, a) {
-      const v = P.lay.view;
-      drawWorld(ctx, v, P.raster, P.steps[k], a, P.dpr);
-      if (k < 2) squareGrid(ctx, v, 0, N, 64, theme.veil);
-      for (const y of [N / 4, 3 * N / 4]) line(ctx, v.left, v.sy(y), v.left + v.width, v.sy(y), theme.accent, 1, [4, 4]);
-      frame(ctx, v);
-    },
-    stepWord: (i) => (i === 0 ? 'Step 1 of 2: ' : 'Step 2 of 2: '),
-    readout(P, el, k) {
-      setHTML(el, tallyHTML([{ name: 'Largest displacement so far', value: k >= 1 ? '1/4' : '0' }, { name: 'Stripes', value: k >= 2 ? 'period 1/8' : '—' }]));
-    },
-  };
-  {
-    const steps = stepsOf(SC.scenes.separate);
-    const marks = [];
-    const pts = [[40, 2], [150, 21], [261, 37], [330, 50], [420, 12], [480, 58]];
-    for (const [x, row] of pts) {
-      const y = row * H + 1.5;                // a point of A_h
-      marks.push({ p0: [x + 0.5, y], shape: 'circle' });
-      marks.push({ p0: [x + 0.5, y + H / 2], shape: 'square', color: 'ink' });
+  // ------------------------------------------------------------------ still pictures
+  function drawStill(cv) {
+    const kind = cv.dataset.still, w = cv.clientWidth || 200, dpr = Math.min(2, window.devicePixelRatio || 1);
+    cv.width = Math.round(w * dpr); cv.height = Math.round(w * dpr); cv.style.height = w + 'px';
+    if (!cv._state) {
+      if (kind === 'stripes') cv._state = C.stripes(N / +cv.dataset.period);
+      else {                                // the image of A_h under the maps of W with labels at most t
+        let s = C.stripes(H);
+        for (const m of SC.W) if (m.label <= +cv.dataset.label) s = C.apply(s, m, 1);
+        cv._state = s;
+      }
     }
-    scenes.separate = {
-      steps: steps, init: SC.scenes.separate.init, markers: marks,
-      alt: 'The map W on the torus, following points of A_h and the same points translated up by h/2.',
-      layout: (w) => torusLayout(w, 0, 20, 440),
-      dur(st) { if (st.m.kind === 'S') return 0.035; if (st.m.kind === 'T') return 0.5; return st.m.l >= 64 ? 0.6 : 0.05; },
-      draw(P, ctx, k, a) {
-        const v = P.lay.view;
-        drawWorld(ctx, v, P.raster, P.steps[k], a, P.dpr);
-        line(ctx, v.left, v.sy(N / 2), v.left + v.width, v.sy(N / 2), theme.accent, 1, [4, 4]);
-        drawMarkers(P, ctx, v, k, a);
-        frame(ctx, v);
-      },
-      stepWord: (i) => 'W, map ' + (i + 1) + ' of ' + steps.length + ': ',
-      readout(P, el, k) {
-        let lower = 0, upper = 0;
-        for (const mk of P.markers) { const [, y] = P.markerAt(mk, k); if (mk.shape === 'circle' && y < N / 2) lower++; if (mk.shape === 'square' && y >= N / 2) upper++; }
-        setHTML(el, tallyHTML([{ name: 'Circles in the lower half', value: lower + ' of 6' }, { name: 'Squares in the upper half', value: upper + ' of 6' }]));
-      },
-    };
+    const r = new Raster(); r.put(cv._state);
+    const ctx = cv.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.imageSmoothingEnabled = w < N;
+    ctx.drawImage(r.canvas, 0, 0, w, w);
+    if (kind === 'flow') line(ctx, w * +cv.dataset.label / N, 0, w * +cv.dataset.label / N, w, theme.ink, 1);
   }
 
   // ------------------------------------------------------------------ start
@@ -1161,9 +1215,14 @@
       void P;
     }
     window.bressanPlayers = players;   // for checking the figures from a script
+    const widgets = [];
+    for (const fig of document.querySelectorAll('figure[data-widget=disk]')) widgets.push(diskWidget(fig));
+    const stills = [...document.querySelectorAll('canvas[data-still]')];
+    const drawStills = () => stills.forEach(drawStill);
+    stills.forEach((cv) => new ResizeObserver(() => drawStill(cv)).observe(cv));
     const btn = document.getElementById('tour');
     if (btn) btn.addEventListener('click', () => { if (tour) stopTour(); else startTour(); });
-    const redraw = () => { readTheme(); for (const p of players) { p.rasterK = -1; p.draw(); } };
+    const redraw = () => { readTheme(); for (const p of players) { p.rasterK = -1; p.draw(); } widgets.forEach((w) => w.redraw()); drawStills(); };
     if (window.matchMedia) matchMedia('(prefers-color-scheme: dark)').addEventListener('change', redraw);
     new MutationObserver(redraw).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'class'] });
     // Check, in this browser, that W carries A_h exactly onto A_1 and back.

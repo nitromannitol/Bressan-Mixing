@@ -81,7 +81,7 @@ The Lean 4 proof in [lean/](lean/README.md) proves Theorem 1 and Corollaries 2 a
 | [proofs/separating-close-sets-in-the-plane.pdf](proofs/separating-close-sets-in-the-plane.pdf) | The paper *Mixing at bounded speed and separating nearby sets in the plane*, on Conjecture 2 and on the speed of the mixing flow |
 | [proofs/turns-and-shears.pdf](proofs/turns-and-shears.pdf) | The paper *Mixing by turns and shears*, on the optimal cost of mixing by compositions of half turns of rectangles, quarter turns of squares and vertical shears |
 | [proofs/stronger-gradient-norms.md](proofs/stronger-gradient-norms.md) | A note on mixing at sublogarithmic cost when the $L^1$ norm of the gradient is replaced by an Orlicz norm |
-| [site/index.html](site/index.html) | An illustrated account of both conjectures and their counterexamples, from the beginning, with exact interactive animations of the construction |
+| [site/index.html](site/index.html) | An illustrated encyclopedia-style article on Bressan's mixing conjecture and its disproof, with exact interactive animations of the construction |
 | [lean/](lean/README.md) | The Lean proof, its coverage and how to check it |
 | [references/](references/README.md) | Local copies of the cited papers, and a [comparison](references/formulations.md) of Bressan's two conjectures with Corollary 2 of the paper on Conjecture 1, Theorem 1 of the paper on Conjecture 2, and the formulations of Crippa and De Lellis (2008), Cooperman (2023), and Brué, Colombo and Johansson (2025) |
 | [research/optimal-rate/](research/optimal-rate/research.md) | Working notes on the optimal rate of the cost of mixing |

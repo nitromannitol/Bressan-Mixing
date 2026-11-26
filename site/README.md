@@ -1,13 +1,13 @@
-# An illustrated account of the counterexamples
+# Bressan's mixing conjecture: an illustrated article
 
-Open [index.html](index.html) in a browser; it needs no build step and no network. The page explains Bressan's two conjectures from the beginning, and the constructions of the papers [*A counterexample to Bressan's mixing conjecture*](../proofs/sweeping-parallel-bands.pdf) and [*Mixing at bounded speed and separating nearby sets in the plane*](../proofs/separating-close-sets-in-the-plane.pdf), with interactive figures.
+Open [index.html](index.html) in a browser; it needs no build step and no network. The page is an encyclopedia-style article on Bressan's mixing conjecture and its disproof in [*A counterexample to Bressan's mixing conjecture*](../proofs/sweeping-parallel-bands.pdf), with interactive figures of the construction.
 
 | File | Contents |
 | --- | --- |
 | `index.html`, `style.css` | The page |
 | `construction.js` | The maps of Sections 2 and 3 of the first paper as exact permutations of the cells of the grid of mesh $1/512$, for $B=8$ and $J=2$, and the flow of Lemma 4 |
-| `scenes.js` | The sequences of maps shown in the figures |
-| `explainer.js` | The figures: drawing, illustrative motion between exact states, and the controls |
+| `scenes.js` | The sequences of maps shown in the figures of the disproof |
+| `explainer.js` | The figures: drawing, illustrative motion between exact states, and the controls; also the stirring flow, the disk of radius $\varepsilon$ and the baker's map of Sections 1, 2 and 4 |
 | `check.js` | Checks of the construction and of every figure, run on the same code |
 | `vendor/katex/` | KaTeX 0.16.11 (MIT license), which typesets the mathematics |
 
