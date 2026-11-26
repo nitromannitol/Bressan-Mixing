@@ -854,9 +854,9 @@ $$
 
 ---
 
-### 5.4 Quadtree-Blob Strip Exchange: Disproving the Naive $\Omega(d)$ Exchange Cost [PROVED + NUMERICAL VERIFICATION]
+### 5.4 Quadtree-Blob Strip Exchange: Asymptotically Beating $\Omega(d)$ for $d \gg \ell$ [PROVED + NUMERICAL VERIFICATION]
 
-In response to the open question raised by `referee.md` #18 (whether exchanging two vertical strips $R_0 = [0,\ell)\times\mathbb T$ and $P_0 = [d,d+\ell)\times\mathbb T$ at distance $d\gg\ell$ must cost $\Omega(d)$), we prove that even using *only* axis-parallel rectangle half-turns (hence also smooth divergence-free flows of the same $L^1$ cost up to arbitrarily small exceptional area), the exact strip exchange costs at most $O(\sqrt{d\ell}) \ll d$!
+*(Framing refined 2026-11-26 12:02 EST per `referee.md` #29.)* The withdrawn argument in §4.1 claimed that exchanging two vertical strips $R_0 = [0,\ell)\times\mathbb T$ and $P_0 = [d,d+\ell)\times\mathbb T$ at distance $d$ must cost at least $2d$. We refute that $\Omega(d)$ bound asymptotically as $\ell/d \to 0$: even using *only* axis-parallel rectangle half-turns (hence also smooth divergence-free flows of $L^1$ cost at most $C$ times as much, by Lemma 4 of `refs/sweeping-parallel-bands.tex`, up to arbitrarily small exceptional area), the exact strip exchange costs at most $108\sqrt{d\ell} = o(d)$ once $\ell/d < 108^{-2}$. *(Note: in `refs/sweeping-parallel-bands.tex`, exchanges have $d\asymp\ell$, where Proposition 5.4 gives $O(\ell)$ — the same order as row-wise half-turns — so this does not reduce the cost of $W$ and leaves open whether general smooth flows must pay $\gtrsim\ell$ when $d\asymp\ell$.)*
 
 **Proposition 5.4 (Quadtree-Blob Strip Exchange).** *Let $\ell = 2^{-a}$ and $d = 2^{-b}$ with integers $2 \le b < a$ (so $2\ell \le d \le 1/4$). Let $E : \mathbb T^2 \to \mathbb T^2$ be the exact strip exchange mapping $(x,y)\mapsto (x+d,y)$ on $R_0 = [0,\ell)\times\mathbb T$, $(x,y)\mapsto (x-d,y)$ on $P_0 = [d,d+\ell)\times\mathbb T$, and $(x,y)\mapsto (x,y)$ on $\mathbb T^2\setminus(R_0\cup P_0)$. Then:*
 1. *(Upper bound)* *$E$ can be realized (up to boundaries of measure zero) as a finite composition of axis-parallel rectangle half-turns with total cost $\sum D(R_i)^2 \le 108\sqrt{d\ell}$.*
@@ -910,7 +910,7 @@ Theorem 5.1 now explains *why* every single one of these five attempts hit the e
 
 ---
 
-### 5.6 Dated Referee Corrections Log (updated 2026-11-26 11:51 EST, responding to `referee.md` Entries 1–3)
+### 5.6 Dated Referee Corrections Log (updated 2026-11-26 12:02 EST, responding to `referee.md` Entries 1–4)
 
 | Referee Item | Section | Action Taken |
 |---|---|---|
@@ -927,10 +927,11 @@ Theorem 5.1 now explains *why* every single one of these five attempts hit the e
 | #14 (Barrier 4) | §3.2 | Spelled out $W_{\varepsilon,a}(A_1)$ lower bound and $W_{\varepsilon,a}(A_h)$ upper bound explicitly. |
 | #15 (§3.3) | §3.3 | Relabelled from `[PROVED LIMITATION]` to `[HEURISTIC / FAILED ATTEMPT]`. |
 | #16, #25 (Prop 3.4) | §3.4 | Restricted display to $\varepsilon<1/64$, covered $[64^{-2},1/4)$ via Prop. 1.2 Step 1 and smooth periodic shear $b=(0,\frac{1}{20}\sin(2\pi x_1))$ (replacing non-periodic linear shear); cited Props. 1.1+3.4 for $\Phi^*\ge c\log(2/\theta)$; proved test item 2 rigorously. |
-| #17–#18 (Prop 4.1) | §4.1, §5.4 | **Withdrew false cat-map claim**; corrected Baker TV to $2^B/5$; kept Baker identity as `[PROVED]` and downgraded $O(B)$ realization cost, dichotomy, and strip-exchange lower bound to `[HEURISTIC / OPEN]` — and then proved Proposition 5.4 (Quadtree-Blob Strip Exchange $\le 108\sqrt{d\ell}$)! |
+| #17–#18 (Prop 4.1) | §4.1, §5.4 | **Withdrew false cat-map claim**; corrected Baker TV to $2^B/5$; kept Baker identity as `[PROVED]` and downgraded $O(B)$ realization cost, dichotomy, and strip-exchange lower bound to `[HEURISTIC / OPEN]` — and proved Prop. 5.4 ($\le 108\sqrt{d\ell}$ for $d\gg\ell$). |
 | #19, #26 (§4.2) | §4.2 | Relabelled Items 1–3 as `[HEURISTIC / COST-MODEL COMPUTATION]`; made Lipschitz+rectangle bound explicit ($\frac{\kappa}{16}L\le 10A_R+A_\infty$). |
-| #22 (Thm 5.1) | §5.1, §5.7 | Added explicit sharpness proof within Q1-$\theta$ (single stage at $L_0\asymp 1/\theta$ and periodic tiling up to $\frac{1}{\theta}e^{1/\theta}$); qualified scope to the discrete-model charge on localized moves. |
+| #22 (Thm 5.1) | §5.1, §5.7, §6.3 | Added explicit sharpness proof within Q1-$\theta$; qualified scope to discrete-model charge on localized moves; proved Prop. 6.3 ($\mathcal A_1(b|_R)\ge \frac18 D(R)^2$ for smooth localized half-turns). |
 | #23 (Prop 5.2) | §5.2 | **Fixed wrong-direction bound:** replaced $\psi(\log 4)$ by $\psi(\log(4\sqrt{2}))$; relabelled Jabin-weight remark `[HEURISTIC]`; clarified single-time-slice scope. |
+| #29 (Prop 5.4) | §5.4 | Refined framing to state asymptotic regime $\ell/d < 108^{-2}$, distinguish $d\gg\ell$ from $d\asymp\ell$, and state "$C$ times" for smooth flows. |
 
 ---
 
@@ -945,3 +946,104 @@ Theorem 5.1 now explains *why* every single one of these five attempts hit the e
 | **Strip exchange cost** (Question from `referee.md` #18) | **PROVED** (Prop. 5.4) | Quadtree-Blob Strip Exchange beats naive $\Omega(d)$ to $\le 108\sqrt{d\ell}$ (0-error verified in `scripts/quadtree_exchange_test.py`), with lower bound $\ge \frac{1}{10}\ell(\log\frac{d}{2\ell}+1)$. |
 | **Main Goal / Q2** ($c^*(1+\theta)\gg\theta$ for general flows?) | **OPEN** (sharp reduction + 6 proved barriers) | Proved 6 barriers (Lagrangian $M_{\varepsilon,2}$, directional CdL, Eulerian Bruè–Nguyen $Q_\varepsilon$, Seis $W_{\varepsilon,a}$, symmetrized Cooperman $E_{\mathrm{sym}}$, and Meta-Barrier for all radial kernels $\psi(\log\frac{1}{d+\varepsilon})$); proved $c_2\log(2/\theta)\le\Phi^*(\theta)\le C_2/\theta$. |
 | **Main Goal (sharpness) / Q3** ($o(L/\log L)$ or $c^*(1+\theta)\le C\theta$?) | **OPEN** (narrowed tightly) | Within the discrete-model charge on localized moves, Theorem 5.1 + Cor. 5.1b rule out beating $c/\log(2/\theta)$. Any sharpness construction for general smooth flows must escape that model (e.g., localized flows with small $L^{1+\theta}$ cost and large $\log\operatorname{Lip}_d$, or unboundedly many rapid shear-direction switches). |
+
+---
+
+## 6. Further Structural Results Toward the Main Goal: Height-Band Localization, Scale-Invariant Blow-Up, and Localized Turn Lower Bound (2026-11-26 12:01 EST)
+
+Continuing the attack on the Main Goal for general smooth divergence-free flows, we investigated both non-Q1 sharpness constructions (moving high-gradient fronts, simultaneous orthogonal shears, localized exponential amplifiers) and multi-time lower-bound mechanisms (Lagrangian blow-up, Ambrosio compactness, advection-diffusion, and distortion). We record three clean proved structural results and the exact remaining obstruction.
+
+### 6.1 Height-Band Localization of the $1/\theta$ Maximal Budget [PROVED]
+
+**Proposition 6.1 (Height-band localization).** *Let $\theta\in(0,1/4]$ and $g\in L^{1+\theta}(\mathbb T^2)$ with $\|g\|_{L^{1+\theta}(\mathbb T^2)}=1$. Define $M_{1/4}g(x) := \sup_{0<r\le 1/4}\fint_{B_r(x)}|g(z)|\,dz$ (Euclidean balls on the $\mathbb Z^2$-periodic lift of $g$). For any $\delta\in(0,1/2)$ and $K\ge 1$, split $g = g_{\mathrm{low}} + g_{\mathrm{band}} + g_{\mathrm{high}}$ where*
+$$
+g_{\mathrm{low}} := g\mathbf 1_{\{|g|\le e^{\delta/\theta}\}}, \qquad
+g_{\mathrm{band}} := g\mathbf 1_{\{e^{\delta/\theta} < |g| < e^{K/\theta}\}}, \qquad
+g_{\mathrm{high}} := g\mathbf 1_{\{|g|\ge e^{K/\theta}\}}.
+$$
+*Then*
+$$
+\|M_{1/4} g_{\mathrm{low}}\|_{L^1(\mathbb T^2)} \ \le\ 140 + \frac{200\,\delta}{\theta}, \qquad
+\|M_{1/4} g_{\mathrm{high}}\|_{L^1(\mathbb T^2)} \ \le\ \frac{401\,K e^{-K}}{\theta},
+$$
+*while the remaining band $E := \{e^{\delta/\theta} < |g| < e^{K/\theta}\}$ has measure $|E|\le e^{-\delta/\theta}$.*
+
+*Proof.* First establish the explicit good-$\lambda$ weak-$(1,1)$ bound for $M_{1/4}$: for any $h\in L^1(\mathbb T^2)$ and $\lambda>0$, splitting $|h| = h_1 + h_2$ at $\lambda/2$ gives $\{M_{1/4}h > \lambda\}\subset\{M_{1/4}h_2 > \lambda/2\}$. For any compact $K_0\subset [0,1)^2\cap\{M_{1/4}h_2 > \lambda/2\}$, 2D Vitali covering (5-fold dilates, area factor $25$) produces pairwise disjoint balls $B_{r_q}(x_q)\subset [-1/4,5/4]^2$ (covering $\mathbb T^2$ at most $4$ times) with $|K_0|\le 25\sum_q |B_{r_q}| < \frac{50}{\lambda}\int_{[-1/4,5/4]^2}h_2 \le \frac{200}{\lambda}\int_{\mathbb T^2}|h|\mathbf 1_{\{|h|>\lambda/2\}}$. Layer-cake integration split at any $\lambda_0>0$ yields
+$$
+\int_{\mathbb T^2} M_{1/4}h(x)\,dx \ \le\ \lambda_0 + 200\int_{\mathbb T^2}|h(z)|\log^+\!\left(\frac{2|h(z)|}{\lambda_0}\right)dz.
+$$
+1. *Low part:* Taking $h = g_{\mathrm{low}}$ and $\lambda_0 = 1$, using $|g_{\mathrm{low}}|\le e^{\delta/\theta}$ and $\|g_{\mathrm{low}}\|_{L^1}\le\|g\|_{L^{1+\theta}}=1$,
+   $$
+   \|M_{1/4}g_{\mathrm{low}}\|_{L^1} \le 1 + 200\log\!\big(2 e^{\delta/\theta}\big) = 1 + 200\log 2 + \frac{200\,\delta}{\theta} \le 140 + \frac{200\,\delta}{\theta}.
+   $$
+2. *High part:* Taking $h = g_{\mathrm{high}}$ and $\lambda_0 = e^{-K}$, put $F(u) := u^{-\theta}(\log(2u) + K)$ for $u\ge e^{K/\theta}$. Its derivative $F'(u) = u^{-\theta-1}\big(1 - \theta(\log(2u)+K)\big)$ is strictly negative on $[e^{K/\theta},\infty)$ because $\theta(\log(2u)+K) > \theta(K/\theta) = K \ge 1$. Hence for all $u\ge e^{K/\theta}$, since $\theta\le 1/4$ and $K\ge 1$ imply $\theta(\log 2 + K) < K$,
+   $$
+   F(u) \le F(e^{K/\theta}) = e^{-K}\!\left(\frac{K}{\theta} + K + \log 2\right) < \frac{2 K e^{-K}}{\theta}.
+   $$
+   Multiplying by $u^{1+\theta}$ and integrating over $\{|g|\ge e^{K/\theta}\}$ gives
+   $$
+   \|M_{1/4}g_{\mathrm{high}}\|_{L^1} \le e^{-K} + 200\cdot\frac{2 K e^{-K}}{\theta}\int_{\mathbb T^2}|g|^{1+\theta}\,dz \le \frac{401\,K e^{-K}}{\theta}.
+   $$
+Finally, Chebyshev's inequality gives $|E|\le e^{-\delta(1+\theta)/\theta}\le e^{-\delta/\theta}$. $\square$
+
+*Diagnostic consequence:* Any unit-cost flow $\mathcal A_{1+\theta}(b)=1$ attaining $\Phi^*(\theta)\ge c_0/\theta$ must derive almost all of its Crippa–De Lellis maximal budget from the single exponential band $e^{\delta/\theta} < |D_x b(t,x)| < e^{K/\theta}$ of tiny spatial area $\le e^{-\delta/\theta}$.
+
+---
+
+### 6.2 Scale-Invariant Lagrangian Blow-Up Identity [PROVED]
+
+**Proposition 6.2 (Scale-invariant co-moving $W^{1,p}$ bound).** *Let $b$ be a smooth divergence-free velocity field on $[0,1]\times\mathbb T^2$ with flow $X_t$ (lifted $\mathbb Z^2$-periodically to $\mathbb R^2$). For any base point $u\in\mathbb T^2$ and scale $r > 0$, define the co-moving rescaled velocity field on $[0,1]\times\mathbb R^2$:*
+$$
+B^{(u,r)}(t,y) := \frac{b\big(t, X_t(u) + r y\big) - b\big(t, X_t(u)\big)}{r},
+$$
+*so that $Y_t^{(u,r)}(z) := \frac{X_t(u+rz)-X_t(u)}{r}$ satisfies $\partial_t Y_t^{(u,r)}(z) = B^{(u,r)}(t, Y_t^{(u,r)}(z))$, $\operatorname{div}_y B^{(u,r)} \equiv 0$, and $B^{(u,r)}(t,0)\equiv 0$. Then for every $r > 0$, every radius $R > 0$, and every $p \ge 1$:*
+$$
+\int_{\mathbb T^2}\int_0^1 \|D_y B^{(u,r)}(t,\cdot)\|_{L^p(B_R(0))}\,dt\,du \ \le\ (\pi R^2)^{1/p}\,\mathcal A_p(b) \qquad (\text{equality at } p=1),
+$$
+*and*
+$$
+\int_{\mathbb T^2}\int_0^1 \|B^{(u,r)}(t,\cdot)\|_{L^p(B_R(0))}\,dt\,du \ \le\ \left(\frac{2\pi}{2+p}\right)^{1/p} R^{1 + 2/p}\,\mathcal A_p(b).
+$$
+
+*Proof.* Since $D_y B^{(u,r)}(t,y) = D_x b(t, X_t(u) + r y)$, Jensen's inequality in $u\in\mathbb T^2$ (probability space) followed by Tonelli's theorem and area preservation of $u\mapsto X_t(u) + r y$ gives
+$$
+\int_{\mathbb T^2}\|D_y B^{(u,r)}(t,\cdot)\|_{L^p(B_R(0))}\,du \le \left(\int_{B_R(0)}\int_{\mathbb T^2}|D_x b(t, X_t(u)+ry)|^p\,du\,dy\right)^{1/p} = (\pi R^2)^{1/p}\|D_x b(t)\|_{L^p(\mathbb T^2)},
+$$
+with equality at $p=1$; integrating over $t\in[0,1]$ proves the first bound. For the second, by the fundamental theorem of calculus along $[0,y]$, $|B^{(u,r)}(t,y)| \le |y|\int_0^1 |D_x b(t, X_t(u)+sry)|\,ds$. Applying Minkowski's integral inequality in $s\in[0,1]$ on $L^p(\mathbb T^2\times B_R(0))$ (and Jensen in $u$) yields
+$$
+\int_{\mathbb T^2}\|B^{(u,r)}(t,\cdot)\|_{L^p(B_R(0))}\,du \le \int_0^1 \left(\int_{B_R(0)} |y|^p\int_{\mathbb T^2}|D_x b(t, X_t(u)+sry)|^p\,du\,dy\right)^{1/p} ds = \left(\int_{B_R(0)}|y|^p\,dy\right)^{1/p}\|D_x b(t)\|_{L^p(\mathbb T^2)},
+$$
+and $\int_{B_R(0)}|y|^p\,dy = 2\pi\int_0^R \rho^{p+1}\,d\rho = \frac{2\pi}{2+p} R^{2+p}$. Integrating over $t\in[0,1]$ completes the proof. $\square$
+
+*(Remark [HEURISTIC / OPEN DIRECTION]: Proposition 6.2 shows that rescaling a unit-cost flow to any scale $r>0$ along a typical Lagrangian trajectory preserves the $L^1_t W^{1,p}_y(B_R)$ norm completely independently of $r$. At the macroscopic scale $r=1$, Ambrosio's compactness/renormalization theorem for $L^\infty_t BV_x$ prevents any unit-cost flow from stretching a positive fraction of pairs from $o(1)$ to $\Omega(1)$ — which already implies $\mathcal A_{1+\theta}(b) \ge \Omega_1(1/\theta) \gg 1 = \theta L$ at the single scale $L = 1/\theta$. The exact remaining bottleneck to upgrading this via unit-cost chunks to $c^*(1+\theta)\gg\theta$ at all scales $L\gg 1/\theta$ is controlling the tail $\pi(\{d(X_1 u, X_1 v) > \Lambda d(u,v)\})$ at exponentially small scales $r\to 0$ with decay faster than $O(1/\Lambda)$, or bounding the multi-scale overlap of $B^{(u,r)}$ without falling back to the single-time maximal operator.)*
+
+---
+
+### 6.3 Exact $L^1$ Lower Bound for Localized Smooth Rectangle Half-Turns [PROVED]
+
+To address the second scope point of `referee.md` #22 (whether a smooth realization of a rigid rectangle half-turn supported inside $R$ can cost less than $D(R)^2$), we record the short Poincaré lower bound.
+
+**Proposition 6.3 (Localized rectangle half-turns cost $\ge \frac18 D(R)^2$).** *Let $R = (x_0, x_0+s_1)\times(y_0, y_0+s_2)\subset\mathbb T^2$ be an injectively embedded open axis-parallel rectangle with $s_1\ge s_2$ ($D(R)=s_1$). Let $b$ be a smooth divergence-free velocity field on $[0,1]\times\mathbb T^2$, compactly supported in $R$ at every $t\in[0,1]$, whose time-one map $X_1$ agrees with the half-turn $H_R$ of $R$ about its center outside a measurable set $E\subset R$ of area $|E|\le\frac18|R|$. Then*
+$$
+\mathcal A_1(b) \ \ge\ \frac{1}{8}\,D(R)^2.
+$$
+
+*Proof.* Set $S := (x_0, x_0 + s_1/4)\times(y_0, y_0+s_2)\subset R$, so $|S|=\frac14|R|$ and $|S\setminus E|\ge \frac18|R|$. Because $b$ vanishes outside $R$, every trajectory starting in $R$ stays in $R$. For each $z=(x,y)\in S\setminus E$, $H_R(z) = (2x_0+s_1-x, 2y_0+s_2-y)$ has first coordinate $\ge x_0 + \frac34 s_1$, so $|X_1(z)-z|\ge \frac12 s_1$. By area preservation of $X_t$,
+$$
+\frac{1}{16} s_1^2 s_2 = \frac{1}{8}|R|\cdot\frac{s_1}{2} \le \int_{S\setminus E}|X_1(z)-z|\,dz \le \int_0^1\int_R |b(t, X_t(z))|\,dz\,dt = \int_0^1\int_R |b(t,w)|\,dw\,dt.
+$$
+Since $b(t,x,y)=0$ at $y=y_0$ and $y=y_0+s_2$, averaging the fundamental theorem of calculus from both vertical endpoints gives $|b(t,x,y)|\le\frac12\int_{y_0}^{y_0+s_2}|\partial_y b(t,x,\eta)|\,d\eta$ for every $(x,y)\in R$. Integrating over $y\in(y_0,y_0+s_2)$, $x\in(x_0,x_0+s_1)$, and $t\in[0,1]$ yields
+$$
+\int_0^1\int_R |b(t,w)|\,dw\,dt \le \frac{s_2}{2}\int_0^1\int_R |\partial_y b(t,w)|\,dw\,dt \le \frac{s_2}{2}\mathcal A_1(b).
+$$
+Comparing the two inequalities gives $\mathcal A_1(b) \ge \frac{1}{8} s_1^2 = \frac{1}{8} D(R)^2$. $\square$
+
+---
+
+### 6.4 Additional Failed Directions Logged (2026-11-26 12:01 EST) [HEURISTIC]
+
+1. **Moving high-gradient exponential mixer $\Omega(t) = [t, t+w]\times\mathbb T$ ($w=e^{-1/\theta}$, $|D_x b|=B/w$, $\mathcal A_{1+\theta}\le e B$):** Even allowing particles to hop forward to ride inside $\Omega(t)$ for duration $\Delta t\gg w$, the exact Liouville identity $\int_{\mathbb T^2}\log|D_x X_1(u)|\,du \le \int_{\mathbb T^2}\int_0^1 |D_x b(t,X_t u)|\,dt\,du = \mathcal A_1(b) = B$ prevents infinitesimal Jacobian stretching from ever beating $O(L)$.
+2. **Simultaneous orthogonal shears $b(t,x)=(\phi(x_2), B\psi_\varepsilon(x_1-t))$ ($\operatorname{div}b=0$, trying to keep a pair riding on opposite sides of the moving wall $x_1=t$):** Pairs can only straddle both the horizontal interface of $\phi$ and the moving vertical wall on initial area $O(\varepsilon)$ (or $O(N\varepsilon)$ with $N$ interfaces costing $2N$ in $L^1$), giving $\mathcal S = O(1)$.
+3. **Exponential distortion $\|\log|D_x X_1|\|_{L^{1+\theta}} \le \mathcal A_{1+\theta}(b)$:** Holds with constant $1$, but cannot by itself lower-bound mixing: smoothing any piecewise isometry on collars of width $\mu\to 0$ drives $\|\log|D_x X_1|\|_{L^p}\to 0$ for every finite $p<\infty$.
+4. **Advection-diffusion regularization $\partial_t v + b\cdot\nabla v = \nu\Delta v$ with $\int\log(\delta^2+|\nabla v|^2)\,dx$:** Integration by parts yields $+\nu\int\frac{|\nabla w|^2}{(\delta^2+w)^2}\,dx - 2\nu\int\frac{|D^2 v|^2}{\delta^2+w}\,dx$, which has the wrong (positive) sign for $s < 1/2$ in $(\delta^2+w)^s$ (for $s\ge 1/2$ one recovers perimeter, which grows exponentially in $\|D_x b\|_{L^\infty}$).
+5. **Anisotropic alternating vertical + horizontal shears at $p=1$ (Model Problem M1):** Even with $M_1, M_2$ teeth of periods $w_1,w_2$ and amplitudes $s_1,s_2$ at total $L^1$ cost $1$, the area-weighted log-stretch satisfies $\mathcal S \le \frac14\sqrt{M_1 w_1 M_2 w_2}\sqrt{\frac{w_1 w_2}{s_1 s_2}}\log\frac{s_1 s_2}{w_1 w_2} \le \frac{1}{2e} = O(1)$.

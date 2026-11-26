@@ -4,11 +4,17 @@ Independent referee. Line numbers refer to `research.md` as it stood when each e
 
 ## Status table
 
-Updated 2026-11-26 11:46 EST, against `research.md` as of 11:41 (883 lines). Line numbers in this table refer to that version. "Fixed" means the stated fix has been made in `research.md` and I have checked the revised text.
+Updated 2026-11-26 12:05 EST, against `research.md` as of 12:02 (1049 lines). Line numbers in this table refer to that version. "Fixed" means the stated fix has been made in `research.md` and I have checked the revised text.
 
 | Claim (location in `research.md`) | Verdict | One line |
 |---|---|---|
-| **Theorem 5.1**, §5.1 (lines 686–741), with Lemma 5.0 (lines 657–684) | **Correct** | Steps checked by hand. Lemma 5.0 was tested numerically. The bound is $L/\log(2/\theta)$ for rectangle moves charged in $L^1$ and vertical shears charged in $L^{1+\theta}$. It is sharp within this model, using the construction at $L\asymp1/\theta$ tiled periodically. It appears to be new. The "significance" claim (line 743) holds only within the model's charge (Entry 3, #22). |
+| **Theorem 5.1**, §5.1 (lines 686–741), with Lemma 5.0 (lines 657–684) | **Correct** | Steps checked by hand. Lemma 5.0 was tested numerically. The bound is $L/\log(2/\theta)$ for rectangle moves charged in $L^1$ and vertical shears charged in $L^{1+\theta}$. It appears to be new. |
+| Sharpness of Thm 5.1 within the model, and its scope (lines 743–746) | **Correct** | This covers a single stage at $L_0\asymp1/\theta$ and periodic tiling with relative collar width $\delta h_0/(20m)$. The scope is now restricted to the model's charge. |
+| **Corollary 5.1b** (alternating vertical and horizontal phases, lines 748–762) | **Correct** | The phases are telescoped, Thm 5.1(a) is applied per phase, and Jensen is applied over the phases with weights $M_{R,q}/M_R$. The bound is $m+A_R+A_{S,1+\theta}\gtrsim_\kappa L/\log(2/\theta)$. |
+| **Prop. 5.4** (strip exchange by half-turns, lines 857–898) | **Correct** | Upper bound $108\sqrt{d\ell}$ and lower bound $\frac1{10}\ell(\log\frac d{2\ell}+1)$, both checked by hand and numerically. The section text now states the regime $\ell/d<108^{-2}$ and the case $d\asymp\ell$; fixed. The summary row at line 946 still says "beats naive $\Omega(d)$" without the regime (Entry 5, #33). |
+| **Prop. 6.1** (height-band localization, lines 958–989) | **Correct** | Every constant checked. The "diagnostic consequence" (line 991) is an interpretation, not a statement (Entry 5, #30). |
+| **Prop. 6.2** (co-moving rescaling, lines 995–1018) | **Correct** | It amounts to the identity $D_yB^{(u,r)}=D_xb(t,X_t(u)+ry)$ plus area preservation. The remark at line 1020 is a heuristic, and its compactness claim needs care (Entry 5, #31). |
+| **Prop. 6.3** (localized half-turn costs $\ge\frac18D^2$, lines 1026–1041) | **Correct** | This is a Poincaré argument in the short direction. It assumes the flow is supported in $R$ (Entry 5, #32). |
 | **Theorem 2.1**, §2.2 (lines 229–383), with the remark at line 384 | **Correct** | Steps checked by hand and tested numerically on $W$ and on random compositions. The stripes corollary (line 237) is fixed. It appears to be new. |
 | Proposition 1.1, §1.2 (lines 16–74) | **Correct** | The notation clash and the $n=8$ clarification are fixed. |
 | Remark after Prop. 1.1 (line 76) | Heuristic | Relabelled as a heuristic; fixed. |
@@ -22,11 +28,11 @@ Updated 2026-11-26 11:46 EST, against `research.md` as of 11:41 (883 lines). Lin
 | Barrier 2 (line 487) | **Correct** | |
 | Prop. 3.3, Barrier 3 (line 505) | **Correct** | The sign is fixed ($b=(0,-g)$). I rechecked the revised sign bookkeeping. |
 | Barrier 4, [PROVED] part (line 548) | **Correct** | The two estimates of $W_{\varepsilon,a}$ are now written out. |
-| Prop. 3.4 (line 577) | **Correct after a stated local fix** | Line 591 cites a "unit linear shear" for $\Phi^*\ge c_3$. A linear shear is not a flow on $\mathbb T^2$, so cite a smooth periodic shear instead (Entry 3, #25). The two-sided bound $c_2\log(2/\theta)\le\Phi^*\le C_2/\theta$ is correct. |
+| Prop. 3.4 (line 577) | **Correct** | The periodic shear $\frac1{20}\sin(2\pi x_1)$ now gives $\Phi^*\ge\frac14\log\sqrt{1.01}$; fixed. The two-sided bound $c_2\log(2/\theta)\le\Phi^*\le C_2/\theta$ is correct. |
 | Test suite for $\Phi^*$, item 2 (line 593 ff.) | **Correct** | It uses Lemma 5.0(2). |
 | **Prop. 5.2, part 1** (log-damped maximal bound, lines 752–785) | **Correct** | Every constant checked. |
-| **Prop. 5.2, part 2** (meta-barrier, lines 760–795) | **Correct after a stated local fix** | Line 795 uses an inequality in the wrong direction: $\psi(\log4)$ must be replaced by $\psi(\log(4\sqrt2))$. The conclusion is unchanged in substance. |
-| Remark after Prop. 5.2 (line 797) | **Unproved** | "Yields the valid bound $\mathcal A_{1+\theta}\ge c\log L/\log(2/\theta)$": no proof is given. Label it a heuristic or write it out. |
+| **Prop. 5.2, part 2** (meta-barrier, lines 778–813) | **Correct** | $\psi(\log(4\sqrt2))$ now replaces $\psi(\log4)$, with the direction of the inequality corrected; fixed. |
+| Remark after Prop. 5.2 (line 815) | Heuristic | Relabelled as a heuristic; fixed. |
 | **Prop. 5.3**, Barrier 5 (lines 803–835) | **Correct** | Every geometric estimate checked: the points stay fixed at level $H\approx0.281$, and the gain, loss and ratio all hold. |
 | Line 647 note ($c_\kappa L\le10A_R+A_\infty$) | **Correct** | This uses $\log$-Lipschitz bounds for the $L^\infty$ part and Step 3 for the rectangles. |
 | Prop. 4.1, §4.1 (lines 612–626) | Withdrawn or downgraded as requested | The cat-map claim is withdrawn. The baker identity is correct, with total variation $2^B/5$. The realization cost and the strip-exchange bound are now labelled open. Fixed. |
@@ -454,3 +460,102 @@ A Lipschitz flow with $\int_0^1\|D_xb\|_{L^\infty}\,dt=A_\infty$ multiplies toru
 ### 27. Not checked
 
 §5.4 is a heuristic cost-model record, labelled as such. I did not rerun `scripts/sim_spb2.c`. Its revised description (grid $N=8/h$, pixel-centre distance) explains the gap between $2.165$ and $2.485$ that I noted in Entry 1.
+
+---
+
+## Entry 4 — 2026-11-26 11:56 EST (snapshot of `research.md` with 947 lines, as of 11:54)
+
+### 28. Revisions responding to Entry 3
+
+All the requested fixes are made, and I checked the revised text.
+- **Prop. 3.4 (line 591).** With $g=\frac1{20}\sin(2\pi x_1)$ and the pairing $v=u+(\frac1{100},0)$ on $|u_1|\le\frac18$, the mean value theorem gives $|g(u_1+\frac1{100})-g(u_1)|\ge\frac1{100}\cdot\frac{\pi}{10}\cos(0.85)>\frac1{1000}$. So the distance ratio is $\ge\sqrt{1.01}$ on a set of mass $\frac14$. Also $\mathcal A_{1+\theta}\le\pi/10<1$.
+- **Prop. 5.2 (lines 784–813).** The direction of the inequality is corrected.
+- **The Jabin remark (line 815)** is relabelled as a heuristic.
+- **Line 647.** The constant is explicit.
+- **The scope paragraph (line 746)** is accurate.
+
+### 29. New items
+
+**Sharpness of Theorem 5.1 within the model (line 744): Correct.**
+- *Single stage.* The collar $\mu=h_0^8$ gives $\|g_j'\|_{L^{1+\theta}}\le2|s_j|\mu^{-\theta/(1+\theta)}$. This follows by interpolation from $\int|\psi'|=2$ and $|\psi'|\le2/\mu$, with $\mu^{-\theta}=e^{8\theta L_0}=O(1)$. The exceptional area is $\le2N_{\rm sh}\mu\le10h_0^7$.
+- *Tiling.* Rescaling $x\mapsto Pg(x/P)$ with period $P=h_0^{q-1}$ maps $A_P$ to $A_{Ph_0}$ and preserves $\|g'\|_{L^{1+\theta}(\mathbb T)}$. With the relative collar $\tilde\mu=\delta h_0/(20m)$ and $m\le e^{1/\theta}$, the factor $\tilde\mu^{-\theta}$ is $O(1)$, and the exceptional areas add up to $\le\delta/2$.
+
+**Corollary 5.1b (lines 748–762): Correct.**
+- Horizontal phases follow by the symmetry $(x,y)\leftrightarrow(y,x)$, which preserves $d$, rectangles and $\operatorname{Lip}_d$.
+- Telescoping across phases is valid because push-forwards keep marginals $\le\mathrm{Leb}$.
+- Jensen for the concave $t\mapsto\log(1+\frac{200}\theta t)$ with weights $M_{R,q}/M_R$ gives $\sum_qM_{R,q}\log(1+\frac{200A_{S,q}}{\theta M_{R,q}})\le M_R\log(1+\frac{200A_S}{\theta M_R})$, with $M_R=m+\sum|R_i|$.
+- The final Bernoulli step uses $x=m+A_R\ge1$.
+
+Remark. The term $m$ is necessary. With $m\asymp L$ phase switches the bound is empty, which is consistent with the fact that alternating smooth shears with $O(1)$ cost per switch mix exponentially. (Cooperman 2023 gives $\gtrsim L$ in the $L^1$ setting for flows that are a shear at each time.)
+
+**Proposition 5.4 (lines 861–898): Correct.**
+
+*Part 1, checked by hand.*
+- *Elementary swap.* A half-turn of the $2s\times s$ rectangle followed by half-turns of its two halves transposes the two squares by translation, at cost $6s^2$.
+- *Row swap at distance $ms$.* $m$ adjacent swaps forward and $m-1$ back restore the intermediate squares, at cost $\le12s\cdot ms$.
+- *Diagonal swap.* The three-swap with $Q_{\rm mid}$ is an exact transposition that fixes everything else. So swaps never disturb squares placed earlier, whatever those squares contain.
+- *Parameters.* $H\in\{d,d/2\}$, $s=\sqrt{H\ell}$, and $s\mid d$.
+- *Merge steps.* For $k\ge1$, $2s_k\le4^k\ell$, so the targets $B_1,B_2,B_3$ lie below $A_1$. The per-group costs are $\le24,24,48$ times $s_k4^k\ell$.
+- *Packing cost.* $\frac1H\sum_k4^{K-k-1}\cdot96\cdot8^k\ell^2=24\ell(2^K-1)<24s$.
+- *Conjugation.* $E=\Pi_d^{-1}\Pi_0^{-1}\,\mathrm{Swap}\,\Pi_d\Pi_0$ is checked point by point. $\Pi_0$ maps $R_0$ bijectively onto $\bigcup_rS_{0,r}$, both of area $\ell$, so the complement goes to the complement.
+- *Total.* $96s+12sd/H\le108\sqrt{d\ell}$.
+
+*Part 2, checked by hand.*
+- The pairing has marginals supported in $R_0$ and in $(-\frac\ell2,0)\cup(\ell,\frac32\ell)$. The latter set is disjoint from $R_0\cup P_0$ because $d\ge2\ell$ and $d+\ell<1-\frac\ell2$.
+- $d(Eu,Ev)\ge d-\ell\ge d/2$.
+- $2\int_0^{\ell/2}\log\frac d{4x}\,dx=\ell(\log\frac d{2\ell}+1)$.
+- Summing the bound $10D^2$ of Step 3 over the moves applies because $\log^+$ is subadditive under composition.
+
+*Numerics* (`referee-scripts/prop54_check.py`). This applies the op lists of `scripts/quadtree_exchange_test.py` with an independent numpy implementation, for $(a,b)$ up to $(10,2)$ and $(10,4)$, so $K\le4$. Results:
+- 0 pixel errors;
+- cost$/\sqrt{d\ell}\in[36,75]\le108$;
+- $\mathrm{Cost}(\Pi_0)/s\le15.9<24$;
+- swap cost $\le11.7\,sd/H$.
+
+*Caveats on the framing.*
+1. **The title is misleading.** "Disproving the naive $\Omega(d)$ exchange cost" holds only when $108\sqrt{d\ell}<d$, that is, $\ell/d<108^{-2}\approx8.6\cdot10^{-5}$. In every tested case the cost exceeds $d$: for example, $a=10$, $b=2$ gives cost $1.17$ against $d=0.25$. Asymptotically the claim is right, since $\sqrt{d\ell}=o(d)$ as $\ell/d\to0$, but say so.
+2. **Different regime.** In the construction of `sweeping-parallel-bands.tex` the exchanges have $d\asymp\ell$. There Prop. 5.4 gives $O(\ell)$, the same as the row-wise half-turns. So Prop. 5.4 does not change the cost of $W$, and it does not settle the question of #18 (whether general flows must pay $\gtrsim\ell$ for an exchange with $d\asymp\ell$). It does refute the withdrawn claim "cost $\ge2d$" for $d\gg\ell$.
+3. **Smooth flows.** "Smooth divergence-free flows of the same $L^1$ cost" should read "of cost at most $C$ times", where $C$ is the constant of Lemma 4 of `sweeping-parallel-bands.tex`.
+
+**Novelty.** The $O(\sqrt{d\ell})$ exchange is, as far as I know, new, but it is a combinatorial lemma about the discrete model.
+
+---
+
+## Entry 5 — 2026-11-26 12:05 EST (snapshot of `research.md` with 1049 lines, as of 12:02: revised §5.4 and new §6)
+
+### 30. Proposition 6.1 (lines 958–989): Correct
+
+- *Weak-type bound.* $|K_0|\le25\sum|B_q|<\frac{50}\lambda\int h_2$. Coverage by $[-\frac14,\frac54]^2$ at most $4$ times gives $\frac{200}\lambda$. The layer-cake bound is $\lambda_0+200\int|h|\log^+\frac{2|h|}{\lambda_0}$.
+- *Low part.* With $\lambda_0=1$ and $\|g_{\rm low}\|_{L^1}\le1$: $1+200(\log2+\delta/\theta)\le140+200\delta/\theta$.
+- *High part.* With $\lambda_0=e^{-K}$ and $F(u)=u^{-\theta}(\log2u+K)$, $F$ decreases on $[e^{K/\theta},\infty)$ because $\theta(\log2u+K)>K\ge1$. Also $F(e^{K/\theta})=e^{-K}(K/\theta+K+\log2)<2Ke^{-K}/\theta$, since $\theta(K+\log2)<K$ for $\theta\le\frac14$. The total is $\le401Ke^{-K}/\theta$.
+- *Chebyshev* gives $|E|\le e^{-\delta(1+\theta)/\theta}$.
+
+**The "diagnostic consequence" at line 991** is an interpretation. To make it a statement, combine the bound with $\Phi^*(\theta)\le C\int_0^1\|M D_xb(t)\|_{L^1}\,dt+C$ from the untruncated argument of Prop. 1.2. Note that this needs radii up to about $\frac1{\sqrt2}$, not only $\frac14$: pairs at distance $>\frac14$ contribute $O(1)$, so this only adds a constant. Also, the band is time-dependent, so "a single band" means a band at each time. Then: if $\Phi^*\ge c_0/\theta$, the band part satisfies $\int_0^1\|M_{1/4}(D_xb)_{\rm band}\|_{L^1}\,dt\ge c_0/(C\theta)-C-200\delta/\theta-401Ke^{-K}/\theta$. State it in that form.
+
+### 31. Proposition 6.2 (lines 995–1018): Correct
+
+- $\partial_tY=B(t,Y)$, $\operatorname{div}B=0$ and $B(t,0)=0$ all check.
+- $D_yB^{(u,r)}(t,y)=D_xb(t,X_t(u)+ry)$, and $u\mapsto X_t(u)+ry$ preserves area. Jensen in $u$ gives the first bound, with equality at $p=1$.
+- The fundamental theorem of calculus, Minkowski in $s$ and $\int_{B_R}|y|^p=\frac{2\pi}{2+p}R^{2+p}$ give the second.
+
+The statement is elementary: it is translation and scale invariance of $\|D_xb\|_{L^p}$ in two dimensions. It is useful as notation.
+
+**Remark at line 1020 (heuristic).** It says Ambrosio's theory "prevents any unit-cost flow from stretching a positive fraction of pairs from $o(1)$ to $\Omega(1)$" and that this "implies $\mathcal A_{1+\theta}\ge\Omega_1(1/\theta)$" at $L=1/\theta$. Two comments.
+1. The second claim is the compactness statement of `brief.md`, item 4 (the $L^1$ cost tends to infinity), evaluated at $L=1/\theta$. It gives $\mathcal A_{1+\theta}\ge\omega(1/\theta)$, which is superlinear in $\theta L=1$ at that one scale. But $c^*$ is an infimum over all scales, so this has no consequence for $c^*$. The remark says as much, but the phrase "already implies $\gg\theta L$" could mislead.
+2. The first claim, a uniform non-stretching statement for unit $L^1$ cost, is not a standard theorem. Ambrosio's renormalization gives uniqueness and stability for $L^1_tBV_x$ fields, not a quantitative bound on stretching for unit cost. Keep it as a heuristic and do not cite it as known.
+
+### 32. Proposition 6.3 (lines 1026–1041): Correct
+
+- Points of the left quarter $S$ outside $E$ move horizontally by $\ge s_1/2$. Trajectories stay in $R$, so the path length is at least the lifted displacement.
+- $\int_{S\setminus E}|X_1z-z|\ge\frac1{16}s_1^2s_2$.
+- $\int_0^1\int_R|b(t,X_tz)|\,dz\,dt=\int\int_R|b|$, by area preservation and invariance of $R$.
+- The Poincaré inequality across the short side, with $b=0$ on the horizontal sides, gives $\int_R|b|\le\frac{s_2}2\int_R|\partial_yb|$.
+
+**Scope.** The hypothesis that $b(t,\cdot)$ is supported in $R$ at all times is essential. A flow may use space outside $R$ temporarily and then restore it, and the proposition says nothing about that. It therefore settles the second scope point of #22 only for flows supported in the rectangle. Also, in the model the charge on a rigid turn is $10D^2$, while this proves $\ge\frac18D^2$. These agree up to a constant, which is all the model needs.
+
+This is a standard Poincaré argument and not new.
+
+### 33. Remaining inconsistencies
+
+- **Summary row at line 946** ("Strip exchange cost"). It still says "beats naive $\Omega(d)$ to $\le108\sqrt{d\ell}$" without the regime $\ell/d<108^{-2}$. It also lists the item as the "Question from `referee.md` #18", but #18 concerned $d\asymp\ell$, which Prop. 5.4 leaves open. Align it with the revised text at line 859.
+- **§6.4 item 1 (line 1045)** calls $\int\log|D_xX_1|\le\mathcal A_1(b)$ an "exact Liouville identity". It is an inequality: $\frac d{dt}\log|D_xX_t\,v|\le|D_xb|$. It holds because $|D_xX_1|\ge1$ when $\det D_xX_1=1$. The section is labelled heuristic, so this is a wording point only.
