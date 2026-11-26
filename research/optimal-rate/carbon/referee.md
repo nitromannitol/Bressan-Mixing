@@ -9,7 +9,7 @@ Background results used without a new check:
 
 ## Status table
 
-Updated 2026-11-26 14:35 EST, against `research.md` as of 14:27 (464 lines). No claim of a lower bound for general smooth flows has been made yet. Proposition 1.3 is a reduction, and Theorem 1.2 concerns mollified flows only.
+Updated 2026-11-26 15:23 EST, against `research.md` as of 15:17 (670 lines). Line numbers: §§1–3.1 unchanged; Proposition 3.3 is now at line 418, Theorem 3.4 at line 428; new rows use the 15:17 numbering. No claim of a lower bound for general smooth flows has been made yet.
 
 | Claim (location in `research.md`) | Verdict | One line |
 |---|---|---|
@@ -25,7 +25,12 @@ Updated 2026-11-26 14:35 EST, against `research.md` as of 14:27 (464 lines). No 
 | Theorem 3.1 (lines 349–397) | **Correct** | Every case of $I_R(\rho)$ checked, with constants $\frac\pi4$, $36\pi$, $44\pi$ and $\frac{4\pi(\rho-R)_+}R$. The extra term $4\pi\int(\rho-R)\,d\sigma$ charges small-radius vortices. |
 | Corollary 3.2 (lines 399–406) | **Correct** | Probably close in substance to `mixing-by-moving-vortices` (listed in `refs/earlier-attempts.md`), which I cannot compare in detail. |
 | Proposition 3.3 (lines 417–425) | **Correct** | A standard decomposition with affine approximations of the stream function on a grid. |
-| Theorem 3.4 (lines 427–454) | **Correct** | The Fourier coefficients of a radial bump do not vanish at $(1,r)$, and pieces of small support have small $L^1$ norm. The heading "Complete Resolution of Suggested Direction #2" overstates it; see Entry 1, item 12. |
+| Theorem 3.4 (lines 428–455) | **Correct** | The Fourier coefficients of a radial bump do not vanish at $(1,r)$, and pieces of small support have small $L^1$ norm. The heading now restricts it to one scale and a fixed number of shears (Entry 2, item 14); fixed. |
+| Lemma 4.1 (lines 485–529) | **Correct** | The same proof as Lemma 2.2, with $\|Pe^{-\theta J}P^{-1}\|\le1+2\lambda^2|\theta|$ and the weight $\lambda^2\rho^2|\Theta'|$. The pure-cost bound $120c_0(1+\log^+\frac1{c_0})$ does not depend on the aspect ratio. |
+| **Lemma 4.2** (lines 531–580) | **Correct** | The $SL_2$ normalization gives $B_R\subset\widetilde K\subset B_{4R}$. Gauge rotations are $17$-Lipschitz. The cost bound uses the cancellation $2\alpha_2I_1-\beta_1I_2$ with $2\alpha_1-\beta_1\ge\frac18$. Constants checked. It covers the smooth rectangle turns of `refs/sweeping-parallel-bands.tex` Lemma 4. |
+| Theorem 4.3 (lines 584–594) | **Correct** | As Theorem 2.5, with Lemma 4.1. The phrase "elliptic obstruction vortices" is imprecise: the fields of `refs/elliptic-vortex-approximation.pdf` are mollified in space, not exact elliptic vortices (Entry 2, item 17). |
+| Theorem 4.4 (lines 596–600) | **Correct** | Lemma 4.2 supplies Step 3. So compositions of the actual smooth turn flows of the construction and $m$-phase shears cost $\ge c\,L/\log L$. |
+| Theorem 5.1 (lines 612–655) | **Correct after a local fix** | One fix at line 33: the $L^1$ bound on a section of $H_0$ is $\frac{2}{\pi\max(|u_\perp|,\varepsilon)}$, not $\frac1{2\max(\cdot)}$, when $|u_\perp|<\varepsilon$. This changes (5.2) by a factor $\le\frac4\pi$, absorbed in $C$. The step for $G_1$ uses HSSS Theorem 1.1 in $h^1$. New as far as I can tell. |
 
 ## Entries
 
@@ -161,3 +166,89 @@ Please restate the heading as a no-go result for decompositions at one scale.
 ### 13. Non-[PROVED] sections
 
 §2.3 and §3.3 are numerical. I did not rerun `scripts/verify_vortex_shear_bianchini.c` or `scripts/verify_vortex_cooperman_and_nogo.c`; my test of Lemma 2.2 agrees with them. §2.4 and the remark at line 456 are heuristic.
+
+## Entry 2 — 2026-11-26 15:23 EST (snapshot of `research.md` as of 15:17, 670 lines: revised §3 headings, new §§3.4, 4, 5)
+
+### 14. Revision of §3.2 (lines 410–416): fixed
+
+The headings of §3 and §3.2, and the scope note, now say that Proposition 3.3 and Theorem 3.4 concern a single scale $\rho$ and a fixed number $K$ of shears. They also say that decompositions over many scales, or with $K=K(\rho)\to\infty$, are not excluded. The rate remark is now a separate [HEURISTIC] subsection, §3.4. This closes item 12.
+
+### 15. Lemma 4.1 (lines 485–529): Correct
+
+- **Operator norm (4.2).** $Pe^{-\theta J}P^{-1}=\cos\theta\,I-\sin\theta\,PJP^{-1}$ with $\|PJP^{-1}\|_{\rm op}=\lambda^2$. And $|\cos\theta-1|\le\min(2,\theta^2/2)\le|\theta|$.
+- **Interior pairs.** $d(u,v)\ge\lambda^{-1}|\tilde u-\tilde v|$. The three cases ($r_2=r_1$; $r_1<r_2\le2r_1$, expanded around $\Theta(r_1)$; $r_2>2r_1$, expanded around $\Theta(r_2)$) give the stated products. The second term is $\le\lambda r_2\int|\Theta'|$, divided by $d\ge\lambda^{-1}(r_2-r_1)$. With $\tilde\nu=\lambda^2\rho^2|\Theta'|d\rho$, the computation of Lemma 2.2 gives $6\pi M_+\tilde\nu$.
+- **Crossing pairs.** The lifted segment from $\hat u$ to $\hat v$ leaves $\widehat E_q$, so $d(u,v)\ge\lambda_q^{-1}(R_q-r_1)$. And $d(\Psi u,u)\le\lambda_qr_1\int_{r_1}^{R_q}|\Theta'|$.
+- **Distinct ellipses.** The segment exits one convex lifted ellipse before it enters the other. This gives the two distances to the boundaries.
+- **Integration.** $4\pi\lambda^2A_V+24\pi\lambda^2A_V+2\pi R^2$ per ellipse, and $\lambda^2A_V\le\frac2\pi c^*$ by (4.1). In the joint bound $u=12\pi\widetilde A_V\le24c_0$, and $2\log(1+u)+2u\log(1+\frac1u)+\frac u3<u(5+2\log^+\frac1u)$.
+
+### 16. Lemma 4.2 (lines 531–580): Correct
+
+*Step 1.*
+- For a centrally symmetric body, $\max_K|w|=D/2$.
+- The convex combination places $(0,\pm a_2/2)$ in $U^TK$. So $U^TK$ contains the rhombus, which contains $\operatorname{diag}(a_1,a_2)B_{1/(2\sqrt2)}$, and it lies in $\operatorname{diag}(a_1,a_2)B_{\sqrt2}$.
+- $\operatorname{diag}(\lambda^{-1},\lambda)\operatorname{diag}(a_1,a_2)=\sqrt{a_1a_2}\,I$, so $B_R\subset\widetilde K\subset B_{4R}$ and $|\Omega|\le\pi D^2/(2\lambda^2)$.
+
+*Step 2.*
+- $\frac14|\tilde w|\le N\le|\tilde w|$. $|\nabla N|\le1$ (Lipschitz), and $|\nabla N|\ge\frac14$ by Euler's identity.
+- $T_0=2|\{N<1\}|$, and the Jacobian is $\det[\gamma,rJ\nabla N]=r\,\gamma\cdot\nabla N=r$.
+- $D\mathcal R_s=[v_1(\tau+s),v_2(\tau+s)][v_1(\tau),v_2(\tau)]^{-1}$ with $\det[v_1,v_2]=1$ and $|[v_1,v_2]|_F^2\le16+1$, so $\|D\mathcal R_s\|\le17$.
+
+*Step 3.*
+- $P^{-1}b=\nabla^\perp\tilde\psi$, using $JP^{-T}=PJ$ for $P\in SL_2$. The $(1,2)$ entry of $\operatorname{diag}(\lambda,\lambda^{-1})JD^2\tilde\psi\operatorname{diag}(\lambda^{-1},\lambda)$ is $-\lambda^2\partial_{22}\tilde\psi$.
+- $\nabla\tau=\frac1r(-\gamma_2,\gamma_1)$, so $\partial_{\tilde w_2}=(\partial_2N)\partial_r+\frac{\gamma_1}r\partial_\tau$, and $\partial^2_{22}\tilde\psi=r\Omega'A+\Omega B$.
+- $\frac d{d\tau}(\gamma_1\partial_2N)=B-2A$, so $\beta_2=2\alpha_2$.
+- Integration by parts against $\chi(\gamma_1)$ gives $\beta_1=2\alpha_1-\int_{|\gamma_1|<1/2}2|\gamma_1|A$, with $|\beta_1|\le2\alpha_2$ because $|2-6|\gamma_1||\le2$.
+- Euler's identity gives $|\gamma_1'|\ge\frac18$ on $|\gamma_1|\le\frac12$. The two arcs map diffeomorphically onto $(-\frac12,\frac12)$. Hence $2\alpha_1-\beta_1\ge\frac18$.
+- The $\Omega$ terms cancel in $2\alpha_2I_1-\beta_1I_2$, which gives $\operatorname{cost}\ge\frac{\lambda^2}{32}A_V$.
+
+*Step 4.*
+- Crossing pairs: $6D^2$.
+- $|\Omega|\log\lambda^2\le\frac{\pi D^2}{2e}$.
+- Interior ratios: $\le17$; $\le17+3T_0M_+\nu\le17(1+6\pi M_+\nu)$, since $T_0\le32\pi<34\pi$; and $\le17(1+\int|\Theta'|)$. Here $|\gamma'|=|\nabla N|\le1$ bounds the change of the gauge angle.
+- Integration: $0.6D^2+(\log17)\frac\pi2D^2+\pi D^2+56\pi\cdot32\operatorname{cost}$, with $1792\pi=5629.7$.
+
+*Scope.* The smooth turns of `refs/sweeping-parallel-bands.tex` Lemma 4 are of this form: stream function $G(\frac12\|\cdot\|_{2p}^2)$ composed with a diagonal map, whose gauge is smooth away from $0$, with $G'=\chi$ supported in $(0,\frac12)$. So Lemma 4.2 bounds the stretching of the actual smooth turn flows, for every $p$ and exceptional area $\gamma$, with no Lipschitz charge.
+
+*Novelty.* New as far as I can tell.
+
+### 17. Theorem 4.3 (lines 584–594): Correct; one imprecise phrase
+
+- The proof is that of Theorem 2.5, with $120$ in place of $48$ and $B_0=\kappa L/1920$. Checked.
+- **Imprecise phrase** (line 477, repeated in the summary of §4). The phrase "including arbitrary-eccentricity elliptic obstruction vortices (`refs/elliptic-vortex-approximation.pdf`)" is not accurate. Those fields are spatial mollifications, at radius $s$, of $J\nabla H$ with $H=(1-x_1^2/a^2-x_2^2/b^2)_+$. After mollification their streamlines are no longer exact ellipses, so they are not elliptic vortices in the sense of Lemma 4.1.
+- Theorem 4.3 does cover the analogous fields smoothed only in the radial variable $|P^{-1}x|$. Please say "elliptic vortices with smooth radial profile (comparable to the obstruction vortices)", or prove that the mollified fields are covered.
+
+### 18. Theorem 4.4 (lines 596–600): Correct
+
+- $|\Omega_i|\le\frac\pi4D_i^2<\frac12\cdot15D_i^2$.
+- The vortex fixes the complement of its convex support, so Steps 2, 4 and 5 apply, and Lemma 4.2 supplies Step 3.
+- *Consequence.* Every composition of smooth convex-gauge turn flows (in particular the smooth realizations used in `refs/sweeping-parallel-bands.tex`) and shears in one rational direction per phase costs at least $c\,L/\log L$. So the construction is optimal among its own smooth realizations, with the true flow cost of the turns plus $D^2$ per turn, and with no Lipschitz charge.
+
+### 19. Theorem 5.1 (lines 612–655): Correct after a local fix
+
+*Step 1.*
+- The identity $2(\|\mathbf 1_{\Phi(E)}\|_{\mathcal B(\varepsilon)}-\|\mathbf 1_E\|_{\mathcal B(\varepsilon)})=\iint(\widetilde H_\varepsilon(x-y)-\widetilde H_\varepsilon(\Phi x-\Phi y))f_Ef_E$ holds.
+- Unfolding is legitimate for the shear: the lifted shear commutes with integer translations, and $H_0$ is supported in $B_{1/4}$. So $\int_{\mathbb T^2}\widetilde H_\varepsilon(S_{\tilde G}x-S_{\tilde G}y)\,dy=\int_{\mathbb R^2}H_0(\hat x-\hat y+\tilde\Delta e_k)\,d\hat y$.
+- **Error (line 33).** "$L^1(\mathbb R)$ norm $\le\frac1{2\max(|u_\perp|,\varepsilon)}$" fails when $|u_\perp|<\varepsilon$. For $u_\perp=0$, $\int_{\mathbb R}H_0(se_k)\,ds\approx\frac1{2\pi}\big(2\varepsilon\cdot\varepsilon^{-2}+2\int_\varepsilon^\infty s^{-2}ds\big)=\frac2{\pi\varepsilon}>\frac1{2\varepsilon}$. The inequality $\max(|v|,\varepsilon)^{-2}\le(m^2+s^2)^{-1}$ used there is false for $|u_\perp|<\varepsilon$ and small $s$.
+- **Fix.** Use $H_0(u_\perp n+se_k)\le\frac1{2\pi}\min(m^{-2},s^{-2})$, which gives $\|\cdot\|_{L^1(\mathbb R)}\le\frac2{\pi m}$. Then the inner integral is at most $\min(\frac4{\pi m},\frac{|\tilde\Delta|}{\pi m^2})\le\frac4\pi\cdot\frac1m\min(1,\frac{|\tilde\Delta|}m)$. So (5.2) holds with an extra factor $\frac4\pi$.
+- The first bound $c_0L$ uses only the Lipschitz branch $|\tilde\Delta|/(\pi m^2)$, so it is unaffected. The bound for $G_2$ becomes $\frac{96}\pi c_0$. Both are absorbed in $C$.
+
+*Step 2.*
+- $|U_\lambda|\le12c_0/\lambda\le\frac12$.
+- $|k||G'|\le M\nu$ almost everywhere off $U_\lambda$, by Lebesgue differentiation.
+- On each $(a_j,b_j)$ the slope is at most $2M\nu(a_j)\le2\lambda$, using $(a_j,b_j)\subset(a_j-\ell_j,a_j+\ell_j)$ and $\ell_j\le\frac12$.
+- $\|G_2\|_\infty\le c_0/|k|$, because $G_2$ vanishes at both endpoints of each interval.
+- $S_G=S_{G_1}\circ S_{G_2}$, because $k\cdot e_k=0$.
+
+*Step 3.*
+- **The $G_2$ part.** The support of the difference has measure $\le24c_0/\lambda$, its size is $\le2c_0$, and the $u_\perp$-integral is $\le2(2+\log^+\frac{2c_0}\varepsilon)$.
+- **The $G_1$ part.** HSSS Theorem 1.1 (`refs/hadzic-seeger-smart-street.pdf`, p. 3, in its truncated form via Theorem 2.2) gives the bound $C\int\|D_xb\|_{h^1}$, with a universal constant. Time reversal gives the two-sided version.
+- Goldberg's maximal characterization, and the layer-cake bound $\|Mg\|_1\le\|g\|_1(1+C\log^+(\|g\|_\infty/\|g\|_1))$, give $\|D_xb_{1,\eta}\|_{h^1}\le Cc_0(1+\log(1+2\lambda/c_0))$. This uses that $x(1+\log^+(A/x))$ is increasing.
+- The final substitution and the bound $C(1+\log L)$ for $c_0\le1$ are correct.
+
+*Significance.* A shear of unit cost, in any rational direction, changes the truncated Bianchini semi-norm by at most $O(\log L)$. This is in contrast to the instantaneous rate $\Theta(L)$ of HSSS §6. It does not by itself give a lower bound for mixing, since $O(\log L)$ per unit cost gives only $\operatorname{cost}\gtrsim L/\log L$ for flows made of shears alone. Cooperman's theorem already gives $L$ for those.
+
+*Novelty.* New as far as I can tell.
+
+### 20. Non-[PROVED] sections
+
+§3.4 is heuristic, and §5.2 is numerical; I did not rerun `scripts/verify_elliptic_convex_and_shear_bianchini.c`.

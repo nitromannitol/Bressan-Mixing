@@ -157,7 +157,7 @@ In `refs/neon-notes.md` Theorem 3.1, localized moves on convex domains $\Omega_i
 2. For small-amplitude vortices with $\operatorname{cost}(b) \ll R^2$ (or parallel families of tiny vortices), charging $8 D_i^2$ per vortex diverges even when $\sum \operatorname{cost}(b_i) = O(1)$.
 
 We prove two clean, self-contained pair-stretching theorems that resolve **both** issues simultaneously, yielding:
-- **Theorem 2.4:** The sharp $\Omega(L/\log L)$ lower bound for arbitrary compositions of smooth circular vortices, smooth elliptic vortices (including the obstruction vortices of `refs/elliptic-vortex-approximation.pdf`), convex bi-Lipschitz turns, and $m$-phase rational shears — with **zero** $\operatorname{Lip}_d$ dependence on the vortices.
+- **Theorem 2.4:** The sharp $\Omega(L/\log L)$ lower bound for arbitrary compositions of smooth circular vortices, smooth elliptic vortices (with smooth radial profile, comparable to the obstruction vortices of `refs/elliptic-vortex-approximation.pdf`), convex bi-Lipschitz turns, and $m$-phase rational shears — with **zero** $\operatorname{Lip}_d$ dependence on the vortices.
 - **Theorem 2.5:** A universal cost-only lower bound $A \ge \frac{c_\kappa L}{1 + \log(1 + N/L)}$ for **any $N$-step interleaved composition** of parallel smooth circular vortices (at arbitrary radii and centers) and smooth periodic shears (in arbitrary rational directions, switched in any order), charged **solely** by their true $L^1$ gradient cost $\sum_{k=1}^N \operatorname{cost}(b_k)$ (with no $+ R_i^2$ penalty and no $|k|$ dependence). In particular, up to $N \le L^K$ arbitrary direction switches and parallel vortex steps still satisfy the sharp bound $A \ge c_{\kappa,K} L/\log L$, and up to $N \le \exp(L^{1-\alpha})$ switches satisfy $A \ge c_\kappa L^\alpha$.
 
 ---
@@ -338,7 +338,7 @@ We tested combining Theorem 1.2 with the 2D Sobolev–Poincaré identity $\sum_{
 
 ---
 
-## 3. Continuous-Time Moving Circular Vortices + Simultaneous $K$-Shears, and Complete Resolution of the Bounded-Piece Decomposition Question (2026-11-26 14:26 EST)
+## 3. Continuous-Time Moving Circular Vortices + Simultaneous $K$-Shears, and Single-Scale Decomposition vs. No-Go Theorem (2026-11-26 14:26 EST; heading revised 15:15 EST)
 
 ### 3.1 Continuous-Time Cooperman Moving-Disk Inequality for Simultaneous Moving Vortices and $K$-Shears [PROVED]
 
@@ -407,12 +407,13 @@ Finally, as in the conclusion of `refs/neon-notes.md` Theorem 3.5 (line 739), fo
 
 ---
 
-### 3.2 Complete Resolution of Suggested Direction #2: A Positive $5$-Piece Grid Decomposition vs. a Rigorous No-Go Theorem for Shears + Small Regions [PROVED]
+### 3.2 Single-Scale Grid Decomposition vs. a No-Go Theorem for Bounded-Count Shears + Single-Scale Small Regions [PROVED]
 
+*(Heading and scope note revised 2026-11-26 15:15 EST per `referee.md` Entry 1, item 12.)*
 Suggested Direction #2 of `brief.md` proposes: *"A decomposition of a general smooth field into a bounded number of pieces, each a shear or a field supported in small regions, whose costs add up to at most a constant times the original cost."*
-We prove two complementary theorems that completely settle what is true and what is false here:
-- **Proposition 3.3 (Positive $9$-piece divergence-free Whitney/grid decomposition; $4$ pieces for even $N$):** Every smooth mean-zero divergence-free field $b$ on $\mathbb T^2$ decomposes at any grid scale $\rho = 1/N$ ($N\ge 4$) into **one** smooth scale-$\rho$ skeleton field $B_\rho$ plus **$9$** smooth divergence-free fields $v^{(1)},\dots,v^{(9)}$ ($4$ when $N$ is even), each supported in a union of **pairwise disjoint** squares of side $2\rho$, with total $L^1$ cost $\le C\|D_x b\|_{L^1(\mathbb T^2)}$.
-- **Theorem 3.4 (Rigorous No-Go Theorem for Suggested Direction #2):** One **cannot** replace the smooth skeleton $B_\rho$ by a bounded number $K$ of periodic shears as $\rho \to 0$: there exists a single fixed smooth circular vortex $b \in C^\infty(\mathbb T^2;\mathbb R^2)$ ($\operatorname{div} b = 0$) such that for **every** $K \ge 1$ and $C_1 > 0$, once $\rho < \rho_*(K, C_1)$, $b$ admits **no** decomposition $b = \bar v + \sum_{m=1}^K b_m^{\mathrm{shear}} + \sum_{\beta=1}^M v^{(\beta)}$ (even for arbitrarily large $M$) where each $v^{(\beta)}$ is supported in pairwise disjoint open sets of torus diameter $\le \rho$ and $\sum_{\beta=1}^M \|D_x v^{(\beta)}\|_{L^1(\mathbb T^2)} \le C_1 \|D_x b\|_{L^1(\mathbb T^2)}$.
+At a single spatial scale $\rho > 0$, we establish both a positive grid decomposition with a smooth skeleton and a no-go theorem ruling out replacing that skeleton by a bounded number $K$ of periodic shears as $\rho \to 0$ (this single-scale no-go theorem does not exclude multiscale decompositions across regions of many different sizes, or decompositions in which $K = K(\rho)$ grows as $\rho\to 0$):
+- **Proposition 3.3 (Positive $9$-piece divergence-free grid decomposition at scale $\rho$; $4$ pieces for even $N$):** Every smooth mean-zero divergence-free field $b$ on $\mathbb T^2$ decomposes at any grid scale $\rho = 1/N$ ($N\ge 4$) into **one** smooth scale-$\rho$ skeleton field $B_\rho$ plus **$9$** smooth divergence-free fields $v^{(1)},\dots,v^{(9)}$ ($4$ when $N$ is even), each supported in a union of **pairwise disjoint** squares of side $2\rho$, with total $L^1$ cost $\le C\|D_x b\|_{L^1(\mathbb T^2)}$.
+- **Theorem 3.4 (No-Go Theorem for bounded-count shears + single-scale small-diameter pieces):** One **cannot** replace the smooth skeleton $B_\rho$ by a fixed number $K$ of periodic shears as $\rho \to 0$: there exists a single fixed smooth circular vortex $b \in C^\infty(\mathbb T^2;\mathbb R^2)$ ($\operatorname{div} b = 0$) such that for **every** $K \ge 1$ and $C_1 > 0$, once $\rho < \rho_*(K, C_1)$, $b$ admits **no** decomposition $b = \bar v + \sum_{m=1}^K b_m^{\mathrm{shear}} + \sum_{\beta=1}^M v^{(\beta)}$ (even for arbitrarily large $M$) where each $v^{(\beta)}$ is supported in pairwise disjoint open sets of torus diameter $\le \rho$ and $\sum_{\beta=1}^M \|D_x v^{(\beta)}\|_{L^1(\mathbb T^2)} \le C_1 \|D_x b\|_{L^1(\mathbb T^2)}$.
 
 **Proposition 3.3 (Divergence-free grid decomposition at scale $\rho$).** *There is an absolute constant $C > 0$ such that for every integer $N \ge 4$ ($\rho := 1/N$) and every smooth divergence-free vector field $b$ on $\mathbb T^2$ with $\int_{\mathbb T^2} b(z)\,dz = 0$, setting $M_0 := 4$ if $N$ is even and $M_0 := 9$ if $N$ is odd, there exist $M_0 + 1$ smooth divergence-free vector fields $B_\rho, v^{(1)}, \dots, v^{(M_0)}$ on $\mathbb T^2$ such that $b = B_\rho + \sum_{\alpha=1}^{M_0} v^{(\alpha)}$ and:*
 1. *For each $\alpha\in\{1,\dots,M_0\}$, $v^{(\alpha)}$ is compactly supported in a union of **pairwise disjoint** open squares $Q_j^* \subset \mathbb T^2$ of side $2\rho$, with $\sum_{\alpha=1}^{M_0} \|D_x v^{(\alpha)}\|_{L^1(\mathbb T^2)} \le C\|D_x b\|_{L^1(\mathbb T^2)}$ and $\sum_{\alpha=1}^{M_0} \|v^{(\alpha)}\|_{L^1(\mathbb T^2)} \le C\rho\|D_x b\|_{L^1(\mathbb T^2)}$.*
@@ -453,8 +454,6 @@ $$
    $$
    which is impossible whenever $\rho < \rho_*(K, C_1) := \frac{\min_{1\le r\le K+1}|\widehat b(\xi_r)|}{C_1 \|D_x b\|_{L^1(\mathbb T^2)}}$. $\square$
 
-*(Quantitative rate remark [HEURISTIC]: Applying the same Fourier annulus test on $N \le |\xi| \le 2N$ with $N \asymp K$ to a smoothed cone vortex $b_\delta(z) = \chi(|z|)\frac{J z}{\sqrt{|z|^2+\delta^2}}$ ($|\widehat{b_\delta}(\xi)|\asymp|\xi|^{-2}$) or smoothed disk vortex $q_{0,1/4}$ ($|\widehat{q_{0,1/4}}(\xi)|\asymp|\xi|^{-3/2}$ on most directions) shows that $K$ must grow as a negative power of $\rho$, specifically $K \gtrsim (\rho C_1)^{-2/3}$, as $\rho\downarrow 0$.)*
-
 ---
 
 ### 3.3 Numerical Verification of Theorem 3.1 and Theorem 3.4 [NUMERICAL]
@@ -462,3 +461,223 @@ $$
 Verified in `scripts/verify_vortex_cooperman_and_nogo.c` (`clang -O2 -lm`):
 1. **Elementary disk vortex Cooperman bound ($I_R(\rho) \le 253 + 4\pi(\rho/R - 1)_+$):** Tested across all $16$ pairs $(R, \rho) \in \{0.20, 0.10, 0.04, 0.01\} \times \{0.15, 0.08, 0.04, 0.02\}$ on $80^4$ grid quadrature points; the maximum ratio $\mathrm{avg}/(253 + 4\pi(\rho/R - 1)_+)$ was $0.0005 \le 1$.
 2. **Nonvanishing Fourier modes $\widehat b(1, r)$ of a smooth circular vortex:** For $\psi(z) = \exp(-0.05/(0.24^2 - |z|^2))\mathbf 1_{|z|<0.24}$ ($b = \nabla^\perp\psi$), $\|D_x b\|_{L^1} = 9.0167$ and $\min_{1\le r\le 10}|\widehat b(1,r)| = 1.019\times 10^{-2} > 0$, directly giving $\rho_*(9, C_1) > 1.13\times 10^{-3} / C_1$.
+
+---
+
+### 3.4 Quantitative Rate Remark on Theorem 3.4 [HEURISTIC]
+
+Applying the same Fourier annulus test on $N \le |\xi| \le 2N$ with $N \asymp K$ to a smoothed cone vortex $b_\delta(z) = \chi(|z|)\frac{J z}{\sqrt{|z|^2+\delta^2}}$ ($|\widehat{b_\delta}(\xi)|\asymp|\xi|^{-2}$) or smoothed disk vortex $q_{0,1/4}$ ($|\widehat{q_{0,1/4}}(\xi)|\asymp|\xi|^{-3/2}$ on most directions) indicates that $K$ must grow as a negative power of $\rho$, specifically $K \gtrsim (\rho C_1)^{-2/3}$, as $\rho\downarrow 0$.
+
+---
+
+## 4. Aspect-Ratio-Free Pure-Cost Bounds for Parallel Smooth Elliptic Vortices and Universal Bounds for Smooth Convex-Gauge Vortices (2026-11-26 15:15 EST)
+
+In §2.1, Lemma 2.2 established a radius- and area-free pair-stretching bound $45 c_0(1 + \log^+(1/c_0))$ for parallel smooth circular vortices, whereas Lemma 2.3 for smooth elliptic vortices still carried an area/diameter term $+ 9 D^2$ and covered only quadratic gauges ($p=1$). Meanwhile, the smooth rectangle half-turns and quarter-turns in Lemma 4 of `refs/sweeping-parallel-bands.tex` and §1 of `refs/preparing-a-set-of-finite-perimeter.pdf` are realized by $\ell^{2p}$-gauge convex stream functions $H_p(z) = \frac12\|z\|_{2p}^2$ conjugated by diagonal $SL_2(\mathbb R)$ maps, whose inverse Lipschitz constant blows up as $p\to\infty$ and collar width $\to 0$.
+
+We now prove:
+1. **Lemma 4.1 & Theorem 4.3:** Parallel families of smooth elliptic vortices on pairwise disjoint ellipses of **arbitrary eccentricities $\lambda_q \ge 1$, orientations, and sizes ($D_q \le 1/2$)** satisfy the **pure $L^1$-cost bound** $120 c_0(1 + \log^+(1/c_0))$ (with **zero** $+ D_q^2$ penalty and **zero** $\lambda_q$-dependence), upgrading Theorem 2.5 to include arbitrary-eccentricity elliptic vortices with smooth radial profile (comparable to the obstruction vortices of `refs/elliptic-vortex-approximation.pdf`).
+2. **Lemma 4.2 & Theorem 4.4:** Arbitrary smooth centrally symmetric **convex-gauge vortices** (for *any* centrally symmetric convex body $K\subset\mathbb R^2$ of diameter $D \le 1/2$ with smooth Minkowski gauge $N_K$) satisfy $\le 15 D^2 + 5630\,\operatorname{cost}(b)$ with constants completely independent of the shape of $K$, its aspect ratio, and $\operatorname{Lip}_d(\Psi)$ — extending Theorem 2.4 directly to the smooth flows of `refs/sweeping-parallel-bands.tex` uniformly in $p \ge 1$ and exceptional area $\gamma > 0$.
+
+---
+
+### 4.1 Pure-Cost Elliptic Vortex Lemma and Universal Convex-Gauge Vortex Lemma [PROVED]
+
+**Lemma 4.1 (Dual pair-stretching bounds for parallel smooth elliptic vortices at arbitrary aspect ratios).** *Let $b(t,z) = \sum_{q=1}^M b_q(t,z)$, where $b_q$ ($q=1,\dots,M$) are smooth elliptic vortices supported in **pairwise disjoint** open ellipses $E_q \subset \mathbb T^2$ whose Euclidean lifts $\widehat E_q = \hat c_q + P_q(B_{R_q}(0)) \subset \mathbb R^2$ ($P_q \in SL_2(\mathbb R)$, $\lambda_q := \|P_q\|_{\mathrm{op}} \ge 1$, $R_q > 0$) have Euclidean diameters $D_q := 2\lambda_q R_q \le 1/2$. Let $\Phi$ be the time-one map of $b$, $\Psi := \Phi^{-1}$, $c_q^* := \operatorname{cost}(b_q)$, and $c_0 := \operatorname{cost}(b) = \sum_{q=1}^M c_q^* > 0$. Then for every $\varepsilon \ge 0$ and every positive Borel measure $\pi$ on $\mathbb T^2\times\mathbb T^2$ with both marginals $\le \mathrm{Leb}$,*
+$$
+\iint_{\mathbb T^2\times\mathbb T^2} \log^+\frac{d_\varepsilon(\Psi u, \Psi v)}{d_\varepsilon(u, v)}\,d\pi(u, v)
+\ \le\ \min\left\{\,\sum_{q=1}^M \big(2 D_q^2 + 56\,c_q^*\big),\quad 120\,c_0\left(1 + \log^+\frac{1}{c_0}\right)\,\right\},
+$$
+*with constants completely independent of $M$, $\varepsilon$, the diameters $D_q$, the aspect ratios $\lambda_q$, and $\operatorname{Lip}_d(\Psi)$.*
+
+*Proof.* It suffices to treat $\varepsilon = 0$. By the cost lower bound established in the proof of Lemma 2.3, for each $q\in\{1,\dots,M\}$, putting $\Theta_q(r) := \int_0^1 \Omega_q(t,r)\,dt$ (smooth on $(0,R_q]$, vanishing near $R_q$) and $A_{V,q} := \int_0^{R_q} r^2 |\Theta'_q(r)|\,dr$, we have
+$$
+c_q^* \ \ge\ \frac{\pi}{2}\,\lambda_q^2 A_{V,q}.
+\tag{4.1}
+$$
+On $(0, R_q)$, define $d\mu_q(\rho) := 2\pi\rho\,d\rho$ and $d\tilde\nu_q(\rho) := \lambda_q^2 \rho^2 |\Theta'_q(\rho)|\,d\rho$ (so $\tilde\nu_q((0,R_q)) = \lambda_q^2 A_{V,q} \le \frac{2}{\pi} c_q^*$), let $M_+\tilde\nu_q$ be as in Lemma 2.1, and set for $z\in E_q$ ($r := |P_q^{-1}(\hat z - \hat c_q)| \in (0, R_q)$)
+$$
+\tilde g_q(z) \ :=\ \log\big(1 + 6\pi\,M_+\tilde\nu_q(r)\big) + 2\lambda_q^2 \int_r^{R_q} |\Theta'_q(\rho)|\,d\rho, \qquad \widetilde G_V(z) \ :=\ \sum_{q=1}^M \mathbf 1_{E_q}(z)\,\tilde g_q(z).
+$$
+Notice that for every $\theta\in\mathbb R$, writing $e^{-\theta J} = I + (\cos\theta - 1)I - (\sin\theta)J$ and using $|\cos\theta - 1| = 2\sin^2(\theta/2) \le |\theta|$, $|\sin\theta| \le |\theta|$, $\|P_q J P_q^{-1}\|_{\mathrm{op}} = \lambda_q^2$, and $\lambda_q \ge 1$ gives
+$$
+\big\|P_q e^{-\theta J} P_q^{-1}\big\|_{\mathrm{op}} \ \le\ 1 + |\theta| + \lambda_q^2 |\theta| \ \le\ 1 + 2\lambda_q^2 |\theta|.
+\tag{4.2}
+$$
+We verify $\log^+\frac{d(\Psi u,\Psi v)}{d(u,v)} \le \widetilde G_V(u) + \widetilde G_V(v)$ for all $u\ne v$ with $u,v\notin\{c_1,\dots,c_M\}$:
+- *Both $u,v \notin \bigcup_{q=1}^M E_q$:* $\Psi u = u$, $\Psi v = v$, so $\log^+ = 0$.
+- *Interior pairs ($u,v \in E_q$ for the same $q$):* By symmetry assume $0 < r_1 := |\tilde u| \le r_2 := |\tilde v| < R_q$, where $\tilde u = P_q^{-1}(\hat u - \hat c_q)$ and $\tilde v = P_q^{-1}(\hat v - \hat c_q)$. Since $D_q \le 1/2$, $d(u,v) = |P_q(\tilde u - \tilde v)| \ge \lambda_q^{-1}|\tilde u - \tilde v| \ge \lambda_q^{-1}(r_2 - r_1)$.
+  - If $r_2 = r_1$: $\widehat{\Psi u} - \widehat{\Psi v} = P_q e^{-\Theta_q(r_1)J}(\tilde u - \tilde v)$, so by (4.2), $\frac{d(\Psi u,\Psi v)}{d(u,v)} \le 1 + 2\lambda_q^2|\Theta_q(r_1)|$, giving $\log^+\frac{d(\Psi u,\Psi v)}{d(u,v)} \le 2\lambda_q^2|\Theta_q(r_1)| \le 2\lambda_q^2\int_{r_1}^{R_q}|\Theta'_q(\rho)|\,d\rho \le \tilde g_q(u)$.
+  - If $r_1 < r_2 \le 2 r_1$: writing $\widehat{\Psi u} - \widehat{\Psi v} = P_q e^{-\Theta_q(r_1)J}(\tilde u - \tilde v) + P_q(e^{-\Theta_q(r_1)J} - e^{-\Theta_q(r_2)J})\tilde v$, (4.2) and $|P_q(e^{-\Theta_q(r_1)J} - e^{-\Theta_q(r_2)J})\tilde v| \le \lambda_q r_2 \int_{r_1}^{r_2}|\Theta'_q(\rho)|\,d\rho$ give, with $\delta := r_2 - r_1 \le r_1$,
+    $$
+    \frac{d(\Psi u,\Psi v)}{d(u,v)} \ \le\ \big(1 + 2\lambda_q^2|\Theta_q(r_1)|\big) + \frac{\lambda_q^2 r_2}{r_2 - r_1}\int_{r_1}^{r_2}|\Theta'_q(\rho)|\,d\rho \ \le\ \big(1 + 2\lambda_q^2|\Theta_q(r_1)|\big)\big(1 + 6\pi M_+\tilde\nu_q(r_1)\big),
+    $$
+    using $A + B \le A(1+B)$ for $A \ge 1, B \ge 0$; taking $\log$ gives $\le \tilde g_q(u)$.
+  - If $r_2 > 2 r_1$: here $d(u,v) \ge \lambda_q^{-1}(r_2 - r_1) > \lambda_q^{-1} r_1$. Expanding around $\Theta_q(r_2)$ as $\widehat{\Psi u} - \widehat{\Psi v} = P_q e^{-\Theta_q(r_2)J}(\tilde u - \tilde v) + P_q(e^{-\Theta_q(r_1)J} - e^{-\Theta_q(r_2)J})\tilde u$ gives
+    $$
+    \frac{d(\Psi u,\Psi v)}{d(u,v)} \ \le\ \big(1 + 2\lambda_q^2|\Theta_q(r_2)|\big) + \lambda_q^2\int_{r_1}^{R_q}|\Theta'_q(\rho)|\,d\rho \ \le\ \big(1 + 2\lambda_q^2|\Theta_q(r_2)|\big)\left(1 + \lambda_q^2\int_{r_1}^{R_q}|\Theta'_q(\rho)|\,d\rho\right),
+    $$
+    whose logarithm is bounded by $2\lambda_q^2|\Theta_q(r_2)| + \lambda_q^2\int_{r_1}^{R_q}|\Theta'_q(\rho)|\,d\rho \le \tilde g_q(v) + \tilde g_q(u)$.
+- *Crossing pairs ($u\in E_q$ and $v\notin \bigcup_{q'} E_{q'}$, or symmetric):* Lift $u$ to $\hat u \in \widehat E_q$ and lift $v$ to $\hat v \in \mathbb R^2$ with $|\hat u - \hat v| = d(u,v)$. Since $v\notin E_q$, $\hat v \notin \widehat E_q$, so $|P_q^{-1}(\hat v - \hat c_q)| \ge R_q$ and $d(u,v) \ge \lambda_q^{-1}(R_q - r_1)$. Meanwhile $\Psi v = v$ and $d(\Psi u, u) \le |P_q(e^{-\Theta_q(r_1)J} - I)\tilde u| \le \lambda_q r_1 \int_{r_1}^{R_q}|\Theta'_q(\rho)|\,d\rho$. Thus $\frac{d(\Psi u,\Psi v)}{d(u,v)} \le 1 + \frac{\lambda_q^2 r_1}{R_q - r_1}\int_{r_1}^{R_q}|\Theta'_q(\rho)|\,d\rho$, which is bounded by $1 + 6\pi M_+\tilde\nu_q(r_1)$ when $R_q \le 2 r_1$ (using $\Theta'_q \equiv 0$ near $R_q$) and by $1 + \lambda_q^2\int_{r_1}^{R_q}|\Theta'_q(\rho)|\,d\rho$ when $R_q > 2 r_1$; hence $\log^+ \le \tilde g_q(u)$.
+- *Pairs in distinct ellipses ($u\in E_q$, $v\in E_{q'}$ with $q\ne q'$):* Lift $u,v$ to $\hat u,\hat v\in\mathbb R^2$ with $|\hat u - \hat v| = d(u,v)$, lying in disjoint open lifted ellipses $\widehat E'_q$ and $\widehat E'_{q'}$. Setting $t_1 := \sup\{t\in[0,1] : (1-t)\hat u + t\hat v \in \widehat E'_q\}$ and $t_2 := \inf\{t\in[t_1,1] : (1-t)\hat u + t\hat v \in \widehat E'_{q'}\}$, we have $0 < t_1 \le t_2 < 1$, $\hat w_q := (1-t_1)\hat u + t_1\hat v \in \partial\widehat E'_q$, and $\hat w_{q'} := (1-t_2)\hat u + t_2\hat v \in \partial\widehat E'_{q'}$, so $d(u,v) \ge |\hat u - \hat w_q| + |\hat w_{q'} - \hat v| \ge \lambda_q^{-1}(R_q - r_1) + \lambda_{q'}^{-1}(R_{q'} - r'_1)$. Hence $\log^+\frac{d(\Psi u,\Psi v)}{d(u,v)} \le \log(1 + \frac{d(\Psi u, u)}{\lambda_q^{-1}(R_q - r_1)}) + \log(1 + \frac{d(\Psi v, v)}{\lambda_{q'}^{-1}(R_{q'} - r'_1)}) \le \tilde g_q(u) + \tilde g_{q'}(v)$.
+
+Finally, since $\det P_q = 1$, $z \mapsto P_q^{-1}(\hat z - \hat c_q)$ pushes $\mathrm{Leb}(E_q)$ to $\mathrm{Leb}(B_{R_q}(0))$ (so $|E_q| = \pi R_q^2 \le \frac{\pi}{4} D_q^2$ and $\sum_{q=1}^M \pi R_q^2 \le 1$). Integrating against $\pi$ ($\pi_1, \pi_2 \le \mathrm{Leb}$) gives $\mathrm{LHS} \le 2\sum_{q=1}^M \int_{B_{R_q}(0)} \tilde g_q\,d\tilde w$. Note $2\int_{B_{R_q}(0)} 2\lambda_q^2(\int_r^{R_q}|\Theta'_q(\rho)|\,d\rho)\,d\tilde w = 4\pi\lambda_q^2 A_{V,q}$. Applying Lemma 2.1 exactly as in Step 3 of Lemma 2.2:
+1. *Per-ellipse bound:* $2\int_{B_{R_q}(0)}\tilde g_q \le 2\pi R_q^2 + 28\pi\lambda_q^2 A_{V,q} \le \frac{\pi}{2} D_q^2 + 56\,c_q^* < 2 D_q^2 + 56\,c_q^*$ by (4.1).
+2. *Joint pure-cost bound:* Put $\widetilde A_V := \sum_{q=1}^M \lambda_q^2 A_{V,q} \le \frac{2}{\pi} c_0$ and $u := 12\pi\widetilde A_V \le 24 c_0$. Splitting at $\lambda_0 := 2\widetilde A_V$ gives
+   $$
+   2\int_{\mathbb T^2}\widetilde G_V(z)\,dz \ \le\ 2\log(1+u) + 2u\log\!\left(1+\frac{1}{u}\right) + \frac{u}{3} \ <\ u\left(5 + 2\log^+\frac{1}{u}\right) \ \le\ 24\,c_0\left(5 + 2\log^+\frac{1}{24\,c_0}\right) \ \le\ 120\,c_0\left(1 + \log^+\frac{1}{c_0}\right),
+   $$
+   using monotonicity of $u\mapsto u(5 + 2\log^+(1/u))$ on $(0,\infty)$. $\square$
+
+**Lemma 4.2 (Universal pair-stretching bound for centrally symmetric smooth convex-gauge vortices).** *Let $K \subset \mathbb R^2$ be a centrally symmetric ($K = -K$) compact convex body with $0\in\operatorname{int}(K)$, Euclidean diameter $D := \operatorname{diam}(K) \le 1/2$, and smooth Minkowski gauge $N_K \in C^\infty(\mathbb R^2\setminus\{0\})$ ($K = \{w\in\mathbb R^2 : N_K(w) \le 1\}$). Let $\widehat\Omega := \hat c + \operatorname{int}(K)$ project (isometrically) onto $\Omega\subset\mathbb T^2$, and let $b \in C^\infty([0,1]\times\mathbb T^2;\mathbb R^2)$ be supported in $[0,1]\times\Omega$ and have the form*
+$$
+b(t, z) \ =\ \nabla_z^\perp\Big(g\big(t, N_K(\hat z - \hat c)\big)\Big) \qquad \text{for } z\in\Omega\setminus\{c\},
+$$
+*where $g \in C^\infty([0,1]\times(0,1))$ satisfies $\partial_r g(t,r) = 0$ for $r$ near $1$. Let $\Phi$ be the time-one map of $b$ and $\Psi := \Phi^{-1}$. Then for every $\varepsilon \ge 0$ and every positive Borel measure $\pi$ on $\mathbb T^2\times\mathbb T^2$ with both marginals $\le \mathrm{Leb}$,*
+$$
+\iint_{\mathbb T^2\times\mathbb T^2} \log^+\frac{d_\varepsilon(\Psi u, \Psi v)}{d_\varepsilon(u, v)}\,d\pi(u, v) \ \le\ 15\,D^2 \ +\ 5630\,\operatorname{cost}(b),
+$$
+*with constants completely independent of $K$, its aspect ratio, $\varepsilon$, and $\operatorname{Lip}_d(\Psi)$.*
+
+*Proof.* It suffices to treat $\varepsilon = 0$.
+1. *Self-contained $SL_2(\mathbb R)$ normalization:* Since $K = -K$, $\max_{w\in K}|w| = D/2 =: a_1$; pick $U\in SO(2)$ so $(\pm a_1, 0) \in U^T K$ (hence $|w_1| \le a_1$ on $U^T K$). Let $a_2 := \max_{(w_1,w_2)\in U^T K}|w_2| \in (0, a_1]$, attained at some $(w_1^*, a_2) \in U^T K$ ($|w_1^*| \le a_1$). Taking a convex combination of $(w_1^*, a_2)$ with $(-a_1, 0)$ (if $w_1^* \ge 0$) or $(a_1, 0)$ (if $w_1^* < 0$) shows $\big(0, \frac{a_1}{a_1 + |w_1^*|} a_2\big) \in U^T K$, so $(0, \pm\frac12 a_2) \in U^T K$ by symmetry and convexity. Thus $U^T K$ contains the rhombus $\{|w_1|/a_1 + 2|w_2|/a_2 \le 1\} \supset \operatorname{diag}(a_1, a_2) B_{1/(2\sqrt{2})}(0)$ and lies inside $[-a_1, a_1]\times[-a_2, a_2] \subset \operatorname{diag}(a_1, a_2) B_{\sqrt{2}}(0)$. Setting $\lambda := \sqrt{a_1/a_2} \ge 1$, $P := U\operatorname{diag}(\lambda, \lambda^{-1}) \in SL_2(\mathbb R)$, $R := \frac{\sqrt{a_1 a_2}}{2\sqrt{2}}$ (so $\lambda R = \frac{D}{4\sqrt{2}}$), and $\widetilde K := P^{-1} K$, we obtain
+   $$
+   B_R(0) \ \subset\ \widetilde K \ \subset\ 4 B_R(0), \qquad |\Omega| = |\operatorname{int}(\widetilde K)| \ \le\ 16\pi R^2 \ =\ \frac{\pi D^2}{2\lambda^2}.
+   \tag{4.3}
+   $$
+2. *Action-angle coordinates and uniform $17$-Lipschitzness of rigid gauge rotations:* Define the $1$-homogeneous smooth convex gauge $N(\tilde w) := R\,N_K(P\tilde w)$ on $\mathbb R^2\setminus\{0\}$, so $\operatorname{int}(\widetilde K) = \{N(\tilde w) < R\}$ and $\frac14|\tilde w| \le N(\tilde w) \le |\tilde w|$ by (4.3). Convexity of $N$ gives $|\nabla N(\tilde w)| \le 1$, and Euler's identity $\tilde w\cdot\nabla N(\tilde w) = N(\tilde w) \ge \frac14|\tilde w|$ gives $|\nabla N(\tilde w)| \ge \frac14$ everywhere on $\mathbb R^2\setminus\{0\}$. Let $\Gamma := \{\tilde\xi : N(\tilde\xi) = 1\}$ ($B_1(0) \subset \{N \le 1\} \subset B_4(0)$), parametrized counterclockwise by $\dot\gamma(\tau) = \nabla^\perp N(\gamma(\tau))$ ($J\nabla N$) with period $T_0 = 2|\{N < 1\}| \in [2\pi, 32\pi]$. The map $(r, \tau) \mapsto \tilde w = r\gamma(\tau)$ from $(0, R)\times(\mathbb R/T_0\mathbb Z)$ onto $\operatorname{int}(\widetilde K)\setminus\{0\}$ is a diffeomorphism with Jacobian $\det[\gamma(\tau), r\nabla^\perp N(\gamma(\tau))] = r\,\gamma(\tau)\cdot\nabla N(\gamma(\tau)) = r$.
+   For each $s\in\mathbb R$, define $\mathcal R_s(r\gamma(\tau)) := r\gamma(\tau + s)$ ($\mathcal R_s(0) := 0$, continuous on $\mathbb R^2$ since $|\mathcal R_s(\tilde w)| \le 4 N(\tilde w) \le 4|\tilde w|$). Setting $v_1(\tau) := \gamma(\tau)$ ($1 \le |v_1| \le 4$) and $v_2(\tau) := \nabla^\perp N(\gamma(\tau))$ ($\frac14 \le |v_2| \le 1$), we have $\det[v_1(\tau), v_2(\tau)] \equiv 1$, hence $|[v_1(\tau), v_2(\tau)]^{-1}|_F = |[v_1(\tau), v_2(\tau)]|_F \le \sqrt{17}$, and therefore for all $\tilde w = r\gamma(\tau) \ne 0$,
+   $$
+   \big\|D\mathcal R_s(\tilde w)\big\|_{\mathrm{op}} \ =\ \big\|[v_1(\tau+s), v_2(\tau+s)][v_1(\tau), v_2(\tau)]^{-1}\big\|_{\mathrm{op}} \ \le\ \sqrt{17}\cdot\sqrt{17} \ =\ 17.
+   $$
+   Integrating along segments in $\mathbb R^2\setminus\{0\}$ (and perturbing off $0$ by continuity if $0\in[\tilde u,\tilde v]$) gives $|\mathcal R_s(\tilde u) - \mathcal R_s(\tilde v)| \le 17|\tilde u - \tilde v|$ for all $\tilde u,\tilde v\in\mathbb R^2$ and $s\in\mathbb R$.
+3. *Cost lower bound:* Put $\tilde g(t, r) := g(t, r/R)$, $\Omega(t,r) := \frac{1}{r}\partial_r\tilde g(t,r)$, and $\tilde\psi(t,\tilde w) := \tilde g(t, N(\tilde w))$ on $\operatorname{int}(\widetilde K)$, so $\tilde b(t,\tilde w) := P^{-1} b(t, \hat c + P\tilde w) = \nabla_{\tilde w}^\perp\tilde\psi(t,\tilde w)$ (note $b(t,\hat c) = 0$ by oddness since $N_K(-w) = N_K(w)$, and smoothness of $b$ at $\hat c$ bounds $|\Omega(t,r)|$ as $r\downarrow 0$), and $\tilde\Psi(\tilde w) = \mathcal R_{-\Theta(N(\tilde w))}(\tilde w)$ where $\Theta(r) := \int_0^1 \Omega(t,r)\,dt$. Because $P = U\operatorname{diag}(\lambda, \lambda^{-1})$ with $U\in SO(2)$, at $z = \hat c + P\tilde w$ we have
+   $$
+   |D_z b(t, z)|_F \ =\ \big|\operatorname{diag}(\lambda,\lambda^{-1})\,J D_{\tilde w}^2\tilde\psi(t,\tilde w)\,\operatorname{diag}(\lambda^{-1},\lambda)\big|_F \ \ge\ \lambda^2\,\big|\partial_{\tilde w_2}^2\tilde\psi(t,\tilde w)\big|
+   $$
+   from the $(1,2)$ entry. Using $\partial_{\tilde w_2} = (\partial_2 N)\partial_r + \frac{\gamma_1}{r}\partial_\tau$ on $\partial_{\tilde w_2}\tilde\psi = r\Omega(t,r)\partial_2 N(\gamma(\tau))$ yields
+   $$
+   \partial_{\tilde w_2}^2\tilde\psi\big(t, r\gamma(\tau)\big) \ =\ r\,\partial_r\Omega(t,r)\,A(\tau) \ +\ \Omega(t,r)\,B(\tau),
+   $$
+   where $A(\tau) := (\partial_2 N(\gamma(\tau)))^2 \ge 0$ and $B(\tau) := A(\tau) + \gamma_1(\tau)\frac{d}{d\tau}(\partial_2 N(\gamma(\tau)))$. Since $\gamma'_1(\tau) = -\partial_2 N(\gamma(\tau))$, we have $\frac{d}{d\tau}(\gamma_1(\tau)\partial_2 N(\gamma(\tau))) = B(\tau) - 2 A(\tau)$. Integrating over $\tau\in[0, T_0)$ gives $\beta_2 := \int_0^{T_0} B(\tau)\,d\tau = 2\int_0^{T_0} A(\tau)\,d\tau =: 2\alpha_2$ (with $\alpha_2 > 0$ since $\int_0^{T_0}|\gamma'_1| \ge 4$). Testing against $\chi(s) := (1 - 2|s|)_+$ and integrating $\int_0^{T_0}\chi(\gamma_1(\tau))(B(\tau) - 2A(\tau))\,d\tau$ by parts gives
+   $$
+   \beta_1 \ :=\ \int_0^{T_0}\chi(\gamma_1(\tau))\,B(\tau)\,d\tau \ =\ 2\alpha_1 \ -\ \int_{|\gamma_1(\tau)|<1/2} 2\,|\gamma_1(\tau)|\,A(\tau)\,d\tau, \qquad \alpha_1 := \int_0^{T_0}\chi(\gamma_1(\tau))\,A(\tau)\,d\tau.
+   $$
+   Notice $|\beta_1| = \big|\int_{|\gamma_1|<1/2}(2 - 6|\gamma_1|)A(\tau)\,d\tau\big| \le 2\alpha_2$. Moreover, whenever $|\gamma_1(\tau)| \le \frac12$, Euler's identity $1 = \gamma_1\partial_1 N + \gamma_2\partial_2 N \le \frac12 + 4|\partial_2 N|$ gives $|\partial_2 N(\gamma(\tau))| = |\gamma'_1(\tau)| \ge \frac18$. Because $B_1(0) \subset \{N \le 1\}$ is convex, for each $s\in(-1/2, 1/2)$ the line $\{\tilde\xi_1 = s\}$ meets $\{N < 1\}$ at $(s,0)$ and hence intersects $\Gamma$ in two points $(s, y_\pm(s))$ ($\pm y_\pm(s) > 0$); thus $\gamma_1$ maps each of the two open arcs $\{\tau : |\gamma_1(\tau)| < 1/2,\ \pm\gamma_2(\tau) > 0\}$ diffeomorphically onto $(-1/2, 1/2)$, giving
+   $$
+   2\alpha_1 - \beta_1 \ \ge\ \frac{1}{8}\cdot 2\int_{-1/2}^{1/2} 2|s|\,ds \ =\ \frac{1}{8}.
+   $$
+   Setting $I_1 := \int_0^{T_0}\chi(\gamma_1(\tau))\partial_{\tilde w_2}^2\tilde\psi\,d\tau$ and $I_2 := \int_0^{T_0}\partial_{\tilde w_2}^2\tilde\psi\,d\tau$, the $\Omega(t,r)$ term cancels in $2\alpha_2 I_1 - \beta_1 I_2 = \alpha_2(2\alpha_1 - \beta_1)r\,\partial_r\Omega(t,r)$, so $\frac18 r|\partial_r\Omega(t,r)| \le 2|I_1| + \frac{|\beta_1|}{\alpha_2}|I_2| \le 4\int_0^{T_0}|\partial_{\tilde w_2}^2\tilde\psi(t, r\gamma(\tau))|\,d\tau$. Integrating $r\,dr\,dt$ over $(0, R)\times[0,1]$ yields
+   $$
+   \operatorname{cost}(b) \ \ge\ \frac{\lambda^2}{32}\int_0^R r^2|\Theta'(r)|\,dr \ =:\ \frac{\lambda^2}{32}\,A_V \ \ge\ \frac{1}{32}\,A_V.
+   \tag{4.4}
+   $$
+4. *Pair-stretching estimate:* Crossing pairs ($u\in\Omega, v\notin\Omega$ or vice versa) contribute at most $6 D^2$ by `refs/neon-notes.md` Theorem 3.1. For interior pairs $u,v\in\Omega$ ($0 < r_1 = N(\tilde u) \le r_2 = N(\tilde v) < R$, $|\tilde u - \tilde v| \ge r_2 - r_1$), $\log^+\frac{d(\Psi u,\Psi v)}{d(u,v)} \le \log(\lambda^2) + \log^+\frac{|\tilde\Psi\tilde u - \tilde\Psi\tilde v|}{|\tilde u - \tilde v|}$. By (4.3), $\log(\lambda^2)|\Omega| \le \frac{\pi D^2}{2e} < 0.6 D^2$. On $\operatorname{int}(\widetilde K)$, put $d\mu(\rho) := T_0\rho\,d\rho$ ($\mu((0,R)) = |\Omega| \le \frac{\pi}{2} D^2$) and $d\nu(\rho) := \rho^2|\Theta'(\rho)|\,d\rho$ ($\nu((0,R)) = A_V$). Using $|\mathcal R_{-s}(\tilde u) - \mathcal R_{-s}(\tilde v)| \le 17|\tilde u - \tilde v|$, $|\gamma'| \le 1$, and $T_0 \le 32\pi$:
+   - if $r_2 = r_1$: $|\tilde\Psi\tilde u - \tilde\Psi\tilde v| \le 17|\tilde u - \tilde v|$;
+   - if $r_1 < r_2 \le 2 r_1$: $\frac{|\tilde\Psi\tilde u - \tilde\Psi\tilde v|}{|\tilde u - \tilde v|} \le 17 + \frac{r_2}{r_2 - r_1}\int_{r_1}^{r_2}|\Theta'(\rho)|\,d\rho \le 17(1 + 6\pi M_+\nu(r_1))$ (since $\frac{3 T_0}{17} < 6\pi$);
+   - if $r_2 > 2 r_1$: $\frac{|\tilde\Psi\tilde u - \tilde\Psi\tilde v|}{|\tilde u - \tilde v|} \le 17 + \frac{r_1}{r_2 - r_1}\int_{r_1}^{r_2}|\Theta'(\rho)|\,d\rho \le 17\big(1 + \int_{r_1}^R|\Theta'(\rho)|\,d\rho\big)$.
+   Pushing $\pi|_{\Omega\times\Omega}$ forward by $P^{-1}\times P^{-1}$ and integrating via Lemma 2.1 (splitting at $\lambda_0 = \frac{2 A_V}{|\Omega|}$) bounds the interior contribution by $0.6 D^2 + (\log 17)|\Omega| + 2|\Omega| + (24\pi + T_0)A_V \le (0.6 + \frac{\pi\log 17}{2} + \pi)D^2 + 56\pi A_V < 8.3 D^2 + 5630\,\operatorname{cost}(b)$ by (4.4). Adding $6 D^2$ for crossing pairs gives $< 15 D^2 + 5630\,\operatorname{cost}(b)$. $\square$
+
+---
+
+### 4.2 Upgraded Theorems for Arbitrary-Eccentricity Elliptic Vortices and Smooth Rectangle-Turn Flows [PROVED]
+
+**Theorem 4.3 (Pure $L^1$-cost lower bound for $N$-step interleaved parallel smooth elliptic vortices + arbitrary-direction shears).** *Let $\kappa\in(0,1/2)$, $0\le\delta\le\kappa/8$, and $0<\varepsilon<(\kappa/16)^2$ ($L = \log(1/\varepsilon)$). Let $F = f_N \circ \cdots \circ f_1$ ($N \ge 1$) be a finite composition in which each step $f_k$ is either:*
+1. *the time-one map of a parallel family of smooth elliptic vortices (including circular vortices as $\lambda=1$) supported in pairwise disjoint open ellipses $E_{k,q}\subset\mathbb T^2$ of arbitrary Euclidean diameters $0 < D_{k,q} \le 1/2$, orientations, and aspect ratios $\lambda_{k,q}^2 \ge 1$, with exact $L^1(\mathbb T^2)$ flow cost $a_k := \operatorname{cost}(b_k) = \sum_q \operatorname{cost}(b_{k,q})$, or*
+2. *a periodic BV (or smooth) shear $z \mapsto z + e_k G_k(k_k\cdot z)\bmod\mathbb Z^2$ in an arbitrary primitive rational direction $k_k\in\mathbb Z^2\setminus\{0\}$, with exact $L^1(\mathbb T^2)$ cost $a_k := |k_k|\operatorname{TV}(G_k)$.*
+
+*Set $A := \sum_{k=1}^N a_k$. If $|F(A_1)\triangle E| \le \delta$ for a set $E\subset\mathbb T^2$ that is $\kappa$-mixed at scale $\varepsilon$, then*
+$$
+\frac{\kappa}{16} L \ \le\ 120\,A\left(1 + \log\!\left(1 + \frac{N}{A}\right)\right), \qquad \text{hence} \qquad
+A \ >\ \frac{\kappa L}{3840\left(1 + \log\!\left(1 + \frac{1920 N}{\kappa L}\right)\right)}.
+$$
+
+*Proof.* Identical to the proof of Theorem 2.5, replacing Lemma 2.2 by the second bound of Lemma 4.1 ($120 a_k(1 + \log^+(1/a_k)) \le 120 a_k(1 + \log(1 + 1/a_k))$) on elliptic vortex steps and setting $B_0 := \frac{\kappa L}{1920}$. $\square$
+
+**Theorem 4.4 (Sharp $\Omega(L/\log L)$ lower bound for smooth convex-gauge vortices + $m$-phase rational shears).** *In Theorem 2.4, allow each phase $F_q$ to contain additionally any finite number of smooth centrally symmetric convex-gauge vortices $b_i$ (as in Lemma 4.2, including in particular all smooth $\ell^{2p}$-rectangle half-turns and quarter-turns of Lemma 4 of `refs/sweeping-parallel-bands.tex` at arbitrary $p \ge 1$ and exceptional area $\gamma > 0$), supported in convex domains $\Omega_i$ of Euclidean diameter $D_i \le 1/2$ and charged $\tilde c_i := 15 D_i^2 + 5630\,\operatorname{cost}(b_i)$. Then the displayed inequality of Theorem 2.4 holds unchanged, and $m + \widetilde A_V + A_S \ge c_\kappa \frac{L}{\log L}$.*
+
+*Proof.* Each such domain satisfies $|\Omega_i| \le \frac{\pi}{4} D_i^2 < \frac12(15 D_i^2) \le \frac12\tilde c_i$, and Lemma 4.2 supplies the pair-stretching bound $\tilde c_i$ in Step 3 of `refs/neon-notes.md` Theorem 3.3 without any Lipschitz charge. $\square$
+
+---
+
+## 5. Finite-Time Bianchini Semi-Norm Bounds for Arbitrary-Direction Shears vs. the HSSS §6 Obstruction (2026-11-26 15:15 EST)
+
+In `refs/hadzic-seeger-smart-street.pdf` §6 (Proposition 6.1), Hadžić, Seeger, Smart, and Street proved that the instantaneous bilinear singular-integral derivative $\frac{d}{dc_0}\big|_{c_0=0}\|\mathbf 1_{S_{c_0}(E)}\|_{\mathcal B(\varepsilon)}$ for a step shear concentrated on a line grows like $\Theta(L)$ ($L = \log(1/\varepsilon)$), ruling out an $L^1$-cost version of their infinitesimal singular-integral estimate. A natural question for Bressan's problem (cf. §1.3–1.4) is how much a **unit-cost** (or finite-cost $c_0$) periodic shear $S$ can actually change the truncated Bianchini semi-norm $\|\mathbf 1_E\|_{\mathcal B(\varepsilon)} := \|\mathbf 1_E\|_{\mathcal B(\varepsilon, 1/4)}$ across **all** measurable sets $E \subset \mathbb T^2$.
+
+We prove that because aligned blocks slide past each other after displacement $\Delta \gtrsim r$, the $\Theta(L)$ rate of HSSS Proposition 6.1 holds **only** in the infinitesimal regime $c_0 \lesssim \varepsilon$, whereas for **every** unit-cost $BV$ or smooth shear in **any** primitive rational direction $k \in \mathbb Z^2\setminus\{0\}$, the finite-time Bianchini increment is at most $O(\log L)$ — matching the per-unit-cost Bianchini growth of `refs/sweeping-parallel-bands.tex`.
+
+---
+
+### 5.1 Direction-Independent Finite-Time Bianchini Bound for $BV$ and Smooth Shears [PROVED]
+
+**Theorem 5.1 (Finite-time Bianchini bound for arbitrary-direction periodic shears).** *There is an absolute constant $C > 0$ such that for every $\varepsilon \in (0, 1/8)$ ($L = \log(1/\varepsilon)$), every primitive integer vector $k \in \mathbb Z^2\setminus\{0\}$ ($e_k := k^\perp/|k|$), every $G \in BV(\mathbb T)$ with $L^1(\mathbb T^2)$ cost $c_0 := |k|\operatorname{TV}_{\mathbb T}(G) > 0$, and every measurable set $E \subset \mathbb T^2$, putting $S_G(z) := z + e_k G(k\cdot z)\bmod\mathbb Z^2$,*
+$$
+\Big|\|\mathbf 1_{S_G(E)}\|_{\mathcal B(\varepsilon)} - \|\mathbf 1_E\|_{\mathcal B(\varepsilon)}\Big|
+\ \le\ C\,c_0\,\min\!\left\{\,L,\quad 1 + \log\!\left(1 + \frac{1 + \log^+(2 c_0 / \varepsilon)}{c_0}\right)\,\right\}.
+\tag{5.1}
+$$
+*In particular, for every periodic shear of cost $c_0 \le 1$ and every measurable set $E\subset\mathbb T^2$,*
+$$
+\Big|\|\mathbf 1_{S_G(E)}\|_{\mathcal B(\varepsilon)} - \|\mathbf 1_E\|_{\mathcal B(\varepsilon)}\Big| \ \le\ C\,(1 + \log L).
+$$
+
+*Proof.*
+1. *Reduction to $G \in C^\infty(\mathbb T)$ and unfolded shift bound:* Let $G_\eta := G * \rho_\eta \in C^\infty(\mathbb T)$ ($\eta\downarrow 0$) be standard $1$-periodic mollifications of $G$. Then $|k|\|G'_\eta\|_{L^1(\mathbb T)} \le c_0$, and since $\mathrm{Disc}(G)\subset\mathbb T$ is at most countable, $S_{G_\eta}(z) \to S_G(z)$ for a.e. $z\in\mathbb T^2$. By Step 1 of Theorem 1.2 (with $R = 1/4$), for any area-preserving map $\Phi : \mathbb T^2\to\mathbb T^2$ and $f_E := \mathbf 1_E - \mathbf 1_{E^c}$,
+   $$
+   2\Big(\|\mathbf 1_{\Phi(E)}\|_{\mathcal B(\varepsilon)} - \|\mathbf 1_E\|_{\mathcal B(\varepsilon)}\Big) \ =\ \iint_{\mathbb T^2\times\mathbb T^2}\Big(\widetilde H_\varepsilon(x - y) - \widetilde H_\varepsilon\big(\Phi(x) - \Phi(y)\big)\Big) f_E(x) f_E(y)\,dx\,dy,
+   $$
+   where $\widetilde H_\varepsilon(w) := \frac{1}{2\pi}(\max(d(w,0), \varepsilon)^{-2} - 16)_+$ is continuous and bounded on $\mathbb T^2$ for fixed $\varepsilon > 0$. By the Dominated Convergence Theorem, it suffices to prove (5.1) for $G \in C^\infty(\mathbb T)$.
+   Furthermore, for any $\tilde G \in W^{1,\infty}(\mathbb T)$, lifting $\widetilde H_\varepsilon$ to $H_0(v) := \frac{1}{2\pi}(\max(|v|,\varepsilon)^{-2} - 16)_+$ on $\mathbb R^2$ ($\operatorname{supp} H_0 = \overline{B_{1/4}(0)} \subset (-1/2,1/2)^2$), unfolding $y\in\mathbb T^2$ to $\hat y\in\mathbb R^2$ for each $\hat x\in[0,1)^2$, and writing $\hat x - \hat y = u_\perp (k/|k|) + s e_k$ ($d\hat y = du_\perp\,ds$, noting $k\cdot\hat y = k\cdot\hat x - |k| u_\perp$ is independent of $s$ and $H_0$ vanishes for $|u_\perp| \ge 1/4$) gives, via $|f_E|\le 1$,
+   $$
+   2\Big|\|\mathbf 1_{S_{\tilde G}(E)}\|_{\mathcal B(\varepsilon)} - \|\mathbf 1_E\|_{\mathcal B(\varepsilon)}\Big|
+   \ \le\ \int_{-1/4}^{1/4} du_\perp \int_{\mathbb T^2} dx \int_{\mathbb R} \Big|H_0\big(u_\perp \tfrac{k}{|k|} + s e_k\big) - H_0\big(u_\perp \tfrac{k}{|k|} + (s + \tilde\Delta(x,u_\perp)) e_k\big)\Big|\,ds,
+   $$
+   where $\tilde\Delta(x, u_\perp) := \tilde G(k\cdot x\bmod 1) - \tilde G((k\cdot x - |k| u_\perp)\bmod 1)$. Put $m := \max(|u_\perp|, \varepsilon)$. For each $u_\perp \in (-1/4, 1/4)$, $s \mapsto H_0(u_\perp\frac{k}{|k|} + s e_k)$ is even, nonnegative, and unimodal on $\mathbb R$, with peak $\le \frac{1}{2\pi m^2}$ (total variation $\le \frac{1}{\pi m^2}$) and pointwise bound $H_0(u_\perp\frac{k}{|k|} + s e_k) \le \frac{1}{2\pi}\min(m^{-2}, s^{-2})$, so its $L^1(\mathbb R)$ norm is at most $\frac{1}{2\pi}(2 m\cdot m^{-2} + 2\int_m^\infty s^{-2}\,ds) = \frac{2}{\pi m}$. Hence the inner $s$-integral is at most $\min\!\big(\frac{4}{\pi m},\, \frac{|\tilde\Delta(x,u_\perp)|}{\pi m^2}\big) \le \frac{4}{\pi m}\min\!\big(1, \frac{|\tilde\Delta(x,u_\perp)|}{m}\big)$. Since $x\mapsto k\cdot x\bmod 1$ pushes $\mathrm{Leb}(\mathbb T^2)$ to $\mathrm{Leb}(\mathbb T)$, this yields
+   $$
+   2\Big|\|\mathbf 1_{S_{\tilde G}(E)}\|_{\mathcal B(\varepsilon)} - \|\mathbf 1_E\|_{\mathcal B(\varepsilon)}\Big|
+   \ \le\ \frac{4}{\pi}\int_{-1/4}^{1/4} \int_{\mathbb T} \frac{1}{\max(|u_\perp|,\varepsilon)}\,\min\!\left(1,\ \frac{|\tilde G(\xi) - \tilde G(\xi - |k|u_\perp)|}{\max(|u_\perp|,\varepsilon)}\right) d\xi\,du_\perp.
+   \tag{5.2}
+   $$
+   In particular, taking $\tilde G = G$ and using the Lipschitz branch $\frac{|\tilde\Delta|}{\pi m^2}$ together with $\int_{\mathbb T}|G(\xi) - G(\xi - |k|u_\perp)|\,d\xi \le |k|\,|u_\perp|\,\|G'\|_{L^1(\mathbb T)} = c_0|u_\perp|$ immediately gives the first bound $2\big|\|\mathbf 1_{S_G(E)}\|_{\mathcal B(\varepsilon)} - \|\mathbf 1_E\|_{\mathcal B(\varepsilon)}\big| \le \frac{2 c_0}{\pi}\big(\int_0^\varepsilon \frac{u_\perp}{\varepsilon^2}\,du_\perp + \int_\varepsilon^{1/4}\frac{du_\perp}{u_\perp}\big) \le 2 c_0 L$.
+
+2. *Calderón–Zygmund decomposition $G = G_1 + G_2$ for the second bound:* Fix $\lambda := \max\big(24 c_0,\ 2 + \log^+\frac{2 c_0}{\varepsilon}\big)$. For the measure $d\nu(\xi) := |k|\,|G'(\xi)|\,d\xi$ on $\mathbb T$ ($\nu(\mathbb T) = c_0$), let $M_{\mathbb T}\nu(\xi) := \sup_{0 < r \le 1/2}\frac{1}{2r}\nu((\xi - r, \xi + r))$ as in Lemma 2.4, and set $U_\lambda := \{\xi\in\mathbb T : M_{\mathbb T}\nu(\xi) > \lambda\}$. Since $M_{\mathbb T}\nu$ is lower semicontinuous and $|U_\lambda| \le \frac{12 c_0}{\lambda} \le \frac12 < 1$, $U_\lambda = \bigsqcup_j (a_j, b_j)$ is a countable union of pairwise disjoint open intervals on $\mathbb T$ with $a_j, b_j \notin U_\lambda$. Define $G_1 \in W^{1,\infty}(\mathbb T)$ by setting $G_1 := G$ on $\mathbb T\setminus U_\lambda$ and interpolating $G$ linearly across each $(a_j, b_j)$, and set $G_2 := G - G_1 \in W^{1,\infty}(\mathbb T)$. Then $S_G = S_{G_1} \circ S_{G_2}$, and:
+   - On $\mathbb T\setminus U_\lambda$, $|k|\,|G'_1| = |k|\,|G'| \le M_{\mathbb T}\nu \le \lambda$ a.e.; on each $(a_j, b_j)$ (length $\ell_j \le |U_\lambda| \le 1/2$), $|k|\frac{|G(b_j) - G(a_j)|}{\ell_j} \le \frac{1}{\ell_j}\nu((a_j, b_j)) \le 2 M_{\mathbb T}\nu(a_j) \le 2\lambda$. Also $|k|\,\|G'_1\|_{L^1(\mathbb T)} \le |k|\,\|G'\|_{L^1(\mathbb T)} = c_0$.
+   - $G_2 \equiv 0$ on $\mathbb T\setminus U_\lambda$, and $|k|\,\|G'_2\|_{L^1(\mathbb T)} \le 2 c_0$, so $\|G_2\|_{L^\infty(\mathbb T)} \le \frac{c_0}{|k|} \le c_0$ (as $G_2$ vanishes on $\mathbb T\setminus U_\lambda \ne \emptyset$).
+
+3. *Bounding $S_{G_2}$ and $S_{G_1}$:*
+   - Apply (5.2) to $\tilde G = G_2$ on $E$: for each $u_\perp \in (-1/4, 1/4)$, $G_2(\xi) - G_2(\xi - |k|u_\perp)$ is nonzero only for $\xi \in U_\lambda \cup (U_\lambda + |k|u_\perp \bmod 1)$ (measure $\le 2|U_\lambda| \le \frac{24 c_0}{\lambda}$) and has magnitude $\le 2\|G_2\|_{L^\infty} \le 2 c_0$. Integrating $\frac{4}{\pi}\cdot\frac{24 c_0}{\lambda}\frac{1}{\max(|u_\perp|,\varepsilon)}\min(1, \frac{2 c_0}{\max(|u_\perp|,\varepsilon)})$ over $u_\perp \in (-1/4, 1/4)$ (splitting at $\varepsilon$ and $\max(\varepsilon, 2 c_0)$) gives
+     $$
+     \Big|\|\mathbf 1_{S_{G_2}(E)}\|_{\mathcal B(\varepsilon)} - \|\mathbf 1_E\|_{\mathcal B(\varepsilon)}\Big| \ \le\ \frac{96 c_0}{\pi\lambda}\left(2 + \log^+\frac{2 c_0}{\varepsilon}\right) \ \le\ \frac{96}{\pi}\,c_0.
+     $$
+   - For $S_{G_1}$ applied to $E' := S_{G_2}(E)$: mollifying $G_1$ by $\rho_\eta$ ($\eta\downarrow 0$), the steady smooth divergence-free field $b_{1,\eta}(z) := e_k (G_1 * \rho_\eta)(k\cdot z)$ has time-one map $S_{G_1 * \rho_\eta}$, $\|D_x b_{1,\eta}\|_{L^1(\mathbb T^2)} \le c_0$, and $\|D_x b_{1,\eta}\|_{L^\infty(\mathbb T^2)} \le 2\lambda$. By Proposition 2.1 and Theorem 2.2(ii) of `refs/hadzic-seeger-smart-street.pdf` together with Goldberg's maximal characterization $\|g\|_{h^1(\mathbb T^2)} \le C_0(\|g\|_{L^1(\mathbb T^2)} + \|M_{HL} g\|_{L^1(\mathbb T^2)})$ and the Hardy–Littlewood weak-$(1,1)$ layer-cake bound $\|M_{HL} g\|_{L^1(\mathbb T^2)} \le \|g\|_{L^1(\mathbb T^2)}\big(1 + C_1\log^+\frac{\|g\|_{L^\infty(\mathbb T^2)}}{\|g\|_{L^1(\mathbb T^2)}}\big)$, letting $\eta\downarrow 0$ yields
+     $$
+     \Big|\|\mathbf 1_{S_{G_1}(E')}\|_{\mathcal B(\varepsilon)} - \|\mathbf 1_{E'}\|_{\mathcal B(\varepsilon)}\Big| \ \le\ C_2\,c_0\left(1 + \log\!\left(1 + \frac{2\lambda}{c_0}\right)\right).
+     $$
+   Substituting $\lambda = \max\big(24 c_0,\ 2 + \log^+\frac{2 c_0}{\varepsilon}\big)$ and adding the two bounds yields (5.1). For $0 < c_0 \le 1$ and $\varepsilon \in (0, 1/8)$, $c_0\big(1 + \log(1 + \frac{1 + L + \log 2}{c_0})\big) \le 1 + \log(2 + L + \log 2) \le C'(1 + \log L)$ by monotonicity of $x\mapsto x(1 + \log(1 + M/x))$. $\square$
+
+---
+
+### 5.2 Numerical Verification of Lemmas 4.1–4.2 and Theorem 5.1 [NUMERICAL]
+
+Verified in `scripts/verify_elliptic_convex_and_shear_bianchini.c` (`clang -O2 -lm`):
+1. **Aspect-ratio-free pure-cost elliptic vortex bound (Lemma 4.1):** Tested across $\lambda \in \{1, 2, 5, 10, 25\}$ (aspect ratios $\lambda^2$ up to $625$), amplitudes $A \in \{10^{-3}, 0.05, 1.0\}$, steep core parameter $\delta = 0.05 R$, and pair separations $h \in \{10^{-5}, 10^{-3}, 0.015\}$ ($25000$ Monte Carlo pairs per case): $\min \frac{\operatorname{cost}(b)}{(\pi/2)\lambda^2 A_V} = 1.5713 \ge 1$, $\max \frac{\mathrm{LHS}}{108 c_0(1+\log^+(1/c_0))} = 0.00128 < 1$ (hence $< 120 c_0(1+\log^+(1/c_0))$), and $\max \frac{\mathrm{LHS}}{2 D^2 + 56 c_0} < 0.0043 \le 1$.
+2. **Smooth convex-gauge determinant and $SL_2$ frame bounds (Lemma 4.2):** Tested on $\ell^{2p}$-gauges across $p \in \{1, 2, 4, 8, 16, 32\}$ and scalings in $[1.0, 2.5]$ ($20000$ quadrature nodes along $\Gamma = \{N=1\}$): $\min(2\alpha_1 - \beta_1) = 0.77849 \ge 0.125$ and $\max|[v_1(\tau), v_2(\tau)]|_F^2 = 7.8313 \le 17$.
+3. **Finite-time Bianchini shift bound on step and multiscale square-wave shears (Theorem 5.1):** Evaluated (5.2) at unit cost ($c_0 = 1$) across $\varepsilon \in \{2^{-6}, 2^{-8}, 2^{-10}, 2^{-12}\}$: the single-step shear of HSSS §6 saturated at $0.5040$ (independent of $\varepsilon$), while an $8$-scale square-wave shear grew slowly from $0.5888$ to $1.5221 \lesssim \log L$.
+
+---
+
+### 5.3 Diagnostic Analysis: Why Anisotropic Commutator Renormalization Produces a Tower ($\log^*$) [HEURISTIC]
+
+We investigated whether the unconditional bound $M(\varepsilon) \ge 10^{-7}(\log^*(1/\varepsilon))^{1/48} - 1$ of `refs/neon-notes.md` Theorem 2.5 can be upgraded to $\Omega(\log\log L)$ or $\Omega(\log L)$ by eliminating the inverse-scale factors $1/\tau_k, 1/\sigma_k$ in its scale recursion $W_{k+1} \le A_0 2^{5 W_k}$ ($W_k = \log_2(1/\min(\tau_k,\sigma_k))$):
+1. **Where the tower originates:** In `refs/neon-notes.md` Step 3, if the inner $L^2$-pigeonhole count $N_k$ were independent of $(\tau_k, \sigma_k)$, then $W_{k+1} \le C(M_1) W_k$ would grow exponentially rather than as a tower, yielding $M(\varepsilon) \ge c(\log L / \log\log L)^c$. Instead, $N_k = B_k^2 \asymp \min(\tau_k, \sigma_k)^{-4}$ enters at two places:
+   - *Rank-2 bounded piece (`I_r2,bdd`):* A single smooth vortex $\psi(z) = \frac{M_1}{\sigma^2}|z|^2\chi(z/\sigma)$ supported in $B_{2\sigma}(0)$ has $\|D_x b\|_{L^1(\mathbb T^2)} \asymp M_1$, yet inside $B_\sigma(0)$ it has constant rank-2 Jacobian $D_x b \equiv \frac{M_1}{\sigma^2} J$ (zero Scheffé error $E_{t,x} \equiv 0$ at all finer scales $\sigma_k \ll \sigma$ and $|\phi_i| \asymp M_1/\sigma^2$). While $\mathcal A_\sigma(t', x) := \fint_{B_{(R_0+2)\sigma}(x)} |A_{\mathrm{fine}}|_F$ has $\sigma$-independent $L^1$ norm $\le M_1$, cutting off the high-density set $\{\mathcal A_\sigma > \Lambda M_1\}$ in Eulerian coordinates breaks $\sum_q \tilde\zeta_q \equiv 1$ and introduces an uncancelled flux $(\partial_t\Theta + \bar b\cdot\nabla\Theta)(w_\delta^{(q)})^2 \sim 1/\tau_k$.
+   - *Partition-of-unity switching (`I_sw`):* Even when `I_r2,bdd` vanishes, switching anisotropic mollifiers $\phi_\delta^{(q)}$ across $q = q^*(t,x)$ produces $(\partial_{t'}\tilde\zeta_q + \bar b\cdot\nabla_z\tilde\zeta_q)((w_\delta^{(q)})^2 - w^2)$. Because smoothing $\partial_t v + \operatorname{div}(b v) = \operatorname{div} E_R$ in time creates $\|H\|_{L^1} \lesssim \tau_{\mathrm{in}}/R$ and $\operatorname{div}(H *_x \phi_\delta^{(q)})$ divides by $\delta$, one is forced to take $\tau_{k+1} \lesssim s_{k, N_k}^2 \ll \sigma_k^2$; at step $k+1$, $\|\partial_t\tilde\zeta_q\|_{L^\infty} \sim 1/\tau_{k+1}$ then requires $\|w_\delta^{(q)} - w\|_{L^2} \lesssim \tau_{k+1}$, which via $\sum_{j=0}^{N_{k+1}-1}\|u_{s_{j+1}} - u_{s_j}\|_{L^2}^2 \le 3/2$ forces $N_{k+1} \gtrsim \tau_{k+1}^{-2}$ and hence $\sigma_{k+2} \le \sigma_{k+1}^{\mathrm{poly}(1/\tau_{k+1})}$.
+2. **Takeaway for unconditional bounds:** Overcoming $\log^*$ for general smooth divergence-free flows requires a functional (such as the unit-cost pair-stretching constant $\Lambda^*(\varepsilon)$ of Proposition 1.3 or the finite-time Bianchini increment of §5.1) that handles rank-1 shears and localized vortices simultaneously **without** space-time switching weights $\tilde\zeta_q(t,x)$ whose derivatives scale inversely with the local spatial/temporal resolution.
+
+---
+
+## Changelog of Revisions Following `referee.md`
+
+- **2026-11-26 15:15 EST (`referee.md` Entry 1, item 12):** Revised the heading of §3 and the heading and introductory scope statement of §3.2 to state accurately that Proposition 3.3 and Theorem 3.4 address decompositions at a single spatial scale $\rho$ with fixed shear count $K$ (and do not exclude multiscale decompositions across regions of varying sizes or $K = K(\rho) \to \infty$); also moved the heuristic rate remark formerly at the end of §3.2 into its own subsection §3.4 `[HEURISTIC]`.
+- **2026-11-26 15:25 EST (`referee.md` Entry 2, items 17 & 19):**
+  1. Clarified the introductory descriptions in §2 (line 160) and §4 (line 478) to state *elliptic vortices with smooth radial profile (comparable to the obstruction vortices of `refs/elliptic-vortex-approximation.pdf`)*, since the fields in `refs/elliptic-vortex-approximation.pdf` are spatially mollified across the ellipse boundary.
+  2. In Theorem 5.1 Step 1 (line 634), replaced the $L^1(\mathbb R)$ section bound on $H_0$ by $H_0(u_\perp\frac{k}{|k|} + s e_k) \le \frac{1}{2\pi}\min(m^{-2}, s^{-2}) \implies \|H_0(u_\perp\frac{k}{|k|} + \cdot e_k)\|_{L^1(\mathbb R)} \le \frac{2}{\pi m}$ ($m = \max(|u_\perp|,\varepsilon)$), inserting the factor $\frac{4}{\pi}$ in (5.2) and $\frac{96}{\pi} c_0$ in the $S_{G_2}$ bound of Step 3.
