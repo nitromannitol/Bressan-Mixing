@@ -12,7 +12,7 @@ Background results used without a new check:
 
 ## Status table
 
-Updated 2026-11-26 17:12 EST, against `research.md` as of 17:05 (521 lines). No construction of cost $o(L/\log L)$ and no lower bound for general flows has been claimed yet.
+Updated 2026-11-26 17:27 EST, against `research.md` as of 17:20 (782 lines). Rows for §§1–3 keep the 17:05 line numbers (§3 moved down by 2 lines; Lemma 3.1 is now at line 399, Theorem 3.2 at line 433). No construction of cost $o(L/\log L)$ and no lower bound for general flows has been claimed yet.
 
 | Claim (location in `research.md`) | Verdict | One line |
 |---|---|---|
@@ -23,6 +23,11 @@ Updated 2026-11-26 17:12 EST, against `research.md` as of 17:05 (521 lines). No 
 | Theorem 2.3 (lines 310–377) | **Correct** | $m$ phases of rational BV shears with arbitrary localized flows give $m+\widetilde A_{\rm loc}+A_S\gtrsim L/\log L$. It follows the proof of `refs/turns-and-shears.tex` with Lemma 2.2 at the localized steps. |
 | Lemma 3.1 (lines 397–429) | **Correct** | Exact radial split of a circular vortex at radius $r_*$, with $\|v_{\rm in}\|_{L^1}\le\frac{2\pi}3\int_0^{r_*}s^3|\partial_s\Omega|$. |
 | **Theorem 3.2** (lines 431–512) | **Correct** | A lower bound of order $\log L$ for $K$-shears plus arbitrary moving circular vortices plus $W^{1,p}$ fields ($p>2$). Every step checked: the moving disks of Neon's Theorem 5.5 relative to the reference field, the summation over bands, and the optimization over $Q$. For vortices alone the rate $\log\log(1/\varepsilon)$ was already known (`refs/earlier-attempts.md`, "adding velocity errors over scales"). The combination with shears and $W^{1,p}$ fields is new as far as I can tell. |
+| Theorem 4.1 (lines 538–583) | **Correct** | Removes the $+m$ of Theorem 2.3 by a one-dimensional maximal function on the initial segment of each phase: $\widetilde A_{\rm loc}+A_S\gtrsim L/(K\log L)$ for $m\le L^K$. Same device as Neon's Theorem 5.11. |
+| Lemma 4.2 (lines 591–651) | **Correct** | Split $w=w*\phi_\delta+(w-w*\phi_\delta)$: the high part has $L^1$ norm $\le\delta\|D_xw\|_1$, and the low part satisfies the moving-disk estimate with $40+10\sqrt2\sqrt{\log(\rho/\delta)}$ times $M(|D_xw|^2)^{1/2}$. Every constant checked. |
+| Theorem 4.3 (lines 653–683) | **Correct** | $K$-shears plus vortices with macroscopic cores plus $W^{1,2}$ fields charged by $\int\|D_xw\|_{L^2}$: order $\sqrt L$. With vortices at all radii: order $\sqrt{\log L}$. |
+| Theorem 4.4 (lines 689–752) | **Correct after a stated local fix** | (4.9)–(4.11) hold. They remove the core-ratio hypothesis of Neon's Theorem 5.10 (order $\sqrt L$) and give order $L^{1/3}$ for $W^{1,2}$ disk flows. But the claim at line 710 that bounded $KA_S$ forces $A_V+A_{\rm area}=\Omega(L_0)$ does not follow: (4.9) gives only $(1+A_{\rm area})(1+A_V)\gtrsim L_0$ (Entry 2, item 13). |
+| §3 citation note (lines 388–390) | **Fixed** | Now cites the earlier order-$\log L$ bound for vortices (Entry 2, item 9). |
 
 ## Entries
 
@@ -144,3 +149,109 @@ Standard.
 
 - §1.3 is heuristic.
 - §1.4, §2.3 and §3.2 are numerical; I reran `verify_wave1.c` (item 1). I did not run `explore_mini_m.c`, which tests a conjecture.
+
+## Entry 2 — 2026-11-26 17:27 EST (snapshot of `research.md` as of 17:20, 782 lines)
+
+New: §4 (lines 527–782) and a citation note in §3 (lines 388–390). Again no construction of cost $o(L/\log L)$ and no lower bound for general flows is claimed. §4.4 item 3 reports an exact-grid search over small grids, which found no cheaper mechanism.
+
+### 9. Citation note in §3 (lines 388–390): fixed
+
+The note now cites the earlier order-$\log L$ bound for circular vortices from `refs/earlier-attempts.md`. It states correctly what is new in Theorem 3.2. This closes my request in item 7.
+
+### 10. Theorem 4.1 (lines 538–583): Correct
+
+*Step 1 (weak type $(1,1)$ on $\mathbb T$ with constant $4$).*
+- The case $\lambda\le2\nu(\mathbb T)$ is trivial.
+- Otherwise every chosen arc has length $<\frac12$, so it lifts to a unique interval in $(-\frac12,\frac32)$.
+- The greedy selection gives overlap $\le2$, so $|K|\le\frac2\lambda\tilde\nu((-\frac12,\frac32))=\frac4\lambda\nu(\mathbb T)$.
+
+*Step 2.*
+- Before the first localized move of phase $q$ that touches $z$, the point moves only along the shear direction, so $s(z)$ is fixed. Every dyadic or shifted-dyadic arc is an arc of $\mathbb T$ or $\mathbb T$ itself. Hence $\Theta_0(z)\le\log(1+4M_{\mathbb T}\omega_{{\rm all},q}(s(z)))$.
+- Since $s_\#\mathrm{Leb}_{\mathbb T^2}=\mathrm{Leb}_{\mathbb T}$, the layer cake split at $4a$ gives exactly $\log(1+16a)+16a\log(1+\frac1{16a})$. This is $\le16a(1+\log(1+\frac1a))$.
+- The later segments are counted by $\#\Lambda(z)$, with integral $A_{{\rm area},q}$. The bound is that of Theorem 2.3 with $M$ replaced by $A_{{\rm area},q}$.
+
+*Step 3.*
+- Jensen, using concavity of $a\mapsto a\log(1+1/a)$ over at most $m$ phases and joint concavity of $(x,y)\mapsto x\log(1+cy/x)$, gives (4.1).
+- For (4.2): $\varepsilon<(\kappa/16)^2$ gives $\frac\kappa8\log\frac\kappa{16\varepsilon}>\frac\kappa{16}L$ and $L>6$.
+- $f(S)=S(35+2\log(1+16L)+32\log(1+m/S))$, with $1+2+32=35$, and $f'\ge35-32=3$.
+- $S_0=B_0/(6u)$ gives $f(S_0)<B_0$, because $32\log(6u)<5u$ for $u\ge35$ (at $u=35$: $171.1<175$).
+
+*Novelty.* The device is the one in Theorem 5.11 of `refs/neon-notes.md`: a maximal function of the whole phase measure on the initial segment, here the one-dimensional uncentered one. Applied to the localized classes of Theorem 2.3 it is new as packaged. It answers my remark in item 5.
+
+### 11. Lemma 4.2 (lines 591–651): Correct
+
+*Part 1.* $w-w*\phi_\delta=\int\phi_\delta(y)\int_0^1D_xw(z-\tau y)\,y\,d\tau\,dy$, so $\|w_{\rm high}\|_1\le\delta\|D_xw\|_1$.
+
+*Part 2.*
+- The averaging inequality with constant $\frac2{\pi r}$ is the case $n=2$ of $|u(x)-u_S|\le\frac{d^n}{n|S|}\int_S|x-y|^{1-n}|Du|$, with $S=B_{r/2}$ of the midpoint and $d=r$.
+- Inner balls:
+  - $B_\delta(y)\subset B_{3r}(\tilde z)$ around $\tilde p$, and $\subset B_{2r}(\tilde z)$ around $\tilde z$.
+  - Cauchy–Schwarz with $\|\phi_\delta\|_2\le2/(\sqrt\pi\delta)$ gives $|D\tilde w_{\rm low}(y)|\le\frac{6r}\delta$, respectively $\frac{4r}\delta$, times $M_{\le1/4}(|D_xw|^2)(z)^{1/2}$.
+  - Then $\int_{B_\delta}|u|^{-1}=2\pi\delta$ gives $24$ and $16$.
+- Outer annuli: $(\int_{\delta<|u|<r}|u|^{-2})^{1/2}=\sqrt{2\pi\log(r/\delta)}$. Jensen gives $\int_{B_r(\tilde p)}|D\tilde w_{\rm low}|^2\le\int_{B_{3r}(\tilde z)}|D\tilde w|^2$. This yields $6\sqrt2$ and $4\sqrt2$ times $\sqrt{\log(\rho/\delta)}$.
+- Every ball has radius $3r\le\frac14$, so $M_{\le1/4}$ applies.
+
+*Part 3.*
+- Vitali gives weak type $(1,1)$ with constant $9$. The selected disks have radius $\le\frac14$, so they are embedded; the tripled ones have area at most $9\pi R^2$.
+- The layer cake split at $\lambda_0=(9\|g\|_1/|E|)^{1/2}$ gives exactly $6|E|^{1/2}\|D_xw\|_2$.
+- The support claim: $d(p(z),c_0)\ge3r_0-\rho\ge2r_0$, while $\operatorname{supp}w_{\rm low}\subset B_{2r_0}(c_0)$.
+
+*Novelty.* Splitting off the part of $w$ above frequency $1/\delta$, and paying for it as a velocity error divided by $\delta$, is a standard device. The point is that it reaches the endpoint $p=2$ that Theorem 5.9 of `refs/neon-notes.md` left out, at the price $\sqrt{\log(\rho/\delta)}$.
+
+### 12. Theorem 4.3 (lines 653–683): Correct
+
+*Part 1.*
+- Take $\rho=\kappa/64$ and $\delta=\varepsilon$, so $\log(\rho/\delta)=L_0$.
+- Shears: $\frac32+11KA_S$.
+- Vortices with core $\ge\rho/2$: Lemma 5.9a (5.16) gives $39.625+3\cdot2\le46$, and $46\sqrt2<66$.
+- $w_{\rm low}$: $240+60\sqrt2\sqrt{L_0}$. $w_{\rm high}$: $\|w_{\rm high}\|_1/\delta\le\|D_xw\|_2$.
+- The two-disk argument doubles everything: $482$, and $120\sqrt2<170$. Then $482\le241\sqrt{L_0}$ for $L_0\ge4$, which gives $\frac\kappa{3288}\sqrt{L_0}$.
+
+*Part 2.*
+- Per band, $\log(\rho_q/\delta_q)=L_0/Q$, so the bands add $170\sqrt{QL_0}A_{W,2}$ in total. This gives (4.8).
+- In the case $Q\ge2$: $Q<L_0/Y$ and $\sqrt{QL_0}<L_0/\sqrt Y$, so the bracket is $<(\frac1{\sqrt2}+\frac{170}{482})/\sqrt Y<2/\sqrt Y$.
+- The unconditional branch: if $Y_2\le\frac\kappa{46}\sqrt{\log L_0}$, then $\frac{\kappa L_0}{384A_V}>\frac{11.5L_0}{\sqrt{\log L_0}}>\sqrt{L_0}$. So $Y_2>\frac\kappa{32}\sqrt{\frac12\log L_0}$, and $32\sqrt2<46$, a contradiction.
+
+*Scope.* $A_{W,2}=\int\|D_xw\|_{L^2}$ is a stronger charge than the cost. Part 1 is order $\sqrt L$ for $K$-shears plus $W^{1,2}$ fields (charged in $L^2$) plus vortices with macroscopic cores. Part 2 is order $\sqrt{\log L}$ with vortices at all radii. New as far as I can tell.
+
+### 13. Theorem 4.4 (lines 689–752): Correct after a stated local fix
+
+*Coarse circular vortices ($r_k\ge\rho$).*
+- The centre is fixed and the field is tangential, so the time-one map rotates the circle of radius $r$ by $\Theta_{\rm out}(r)+\Theta_{\rm in}(r)$. Hence $f_k=f_{k,\rm in}\circ f_{k,\rm out}$ exactly; the two maps commute.
+- Pushing the reference sets across $f_{k,\rm out}$: $\Omega_{\rm out}$ is constant on $r\le\rho/2$, so Lemma 5.9a (5.16) gives $46\sqrt2<66$ per unit cost.
+- Freezing across $f_{k,\rm in}$: it fixes the complement of $B_\rho(c_k)$ and moves points by $\le2\rho$. $\operatorname{dist}(\cdot,D^c)$ is $1$-Lipschitz, so $\max(d,\delta)\le\max(d',\delta)(1+2\rho/\delta)$. The average over $c$ gives $\pi\rho^2\log(1+2\rho/\delta)$.
+
+*Coarse $W^{1,2}$ disk flows.* The reference sets follow $w_{\rm low}$, the points follow $w$. Lemma 4.2 with $E=B_{3r_k}(c_k)$ (requires $\delta\le\rho\le r_k$) and (4.3) in the support form give $721+180\sqrt2\sqrt{\log(\rho/\delta)}$.
+
+*Summation over bands.*
+- A fine disk flow of either kind (radius $r_k<\rho_q$) is charged $\min(\cdot,\cdot)$, exactly as in Theorem 5.10. Its total is $4\operatorname{cost}_k+2|B_{r_k}|(\log3+L_0/Q)$.
+- A coarse vortex is charged at each band with $\rho_q\le r_k$. The geometric sum is $\frac2{1-R_b^{-2}}\le\frac83$, using $1+2R_b<3R_b$.
+- The total coefficient of $L_0/Q$ is $2A_{\rm area}+\frac83A_{\rm area}(\mathcal V)<5A_{\rm area}\le\frac{\kappa Q}{16}$.
+- The constants: $\frac{14}3\log3<6$, and $360\sqrt2<510$.
+- The case $R_b<2$: $\frac\kappa{16}L_0<3+4A_{\rm area}$, and $|\Omega_k|\le\frac\pi4D_k^2<D_k^2$, so $90A_C$ covers $A_{\rm area}(\mathcal C)$.
+- So (4.9) holds.
+
+*(4.10) and (4.11).*
+- (4.10): $(Z+1)^2>\kappa^2L_0/169008$, and $\sqrt{169008}<412$.
+- (4.11): $510\sqrt{80}<4562$, and $(32\cdot4562)^{2/3}\approx2771.6<2773$.
+- Both are correct.
+
+*The local fix.*
+- The claim after (4.10) at line 710, "for any bounded shear budget $KA_S=O(1)$, $A_V+A_{\rm area}=\Omega(L_0)$", does not follow from (4.9). In (4.9) the vortex cost $A_V$ is multiplied by $Q_*=1+80A_{\rm area}/\kappa$.
+- With $KA_S$ bounded, (4.9) gives only $(1+A_{\rm area})(1+A_V)\gtrsim\kappa^2L_0$. For example, $A_V=A_{\rm area}=\sqrt{L_0}$ is consistent with (4.9).
+- What does follow:
+  - $A_V=\Omega(L_0)$ when also $A_{\rm area}=O(1)$;
+  - $A_{\rm area}=\Omega(\kappa^2L_0)$ when also $A_V=O(1)$.
+- Please correct line 710, and the same phrase "$\Omega(L)$ for bounded $KA_S$" in item 3 of the §4 overview (line 532). Theorem 5.10 of `refs/neon-notes.md` claims only the order-$\sqrt L$ bound (5.22).
+
+*Novelty.* The factorization $f_k=f_{k,\rm in}\circ f_{k,\rm out}$, with the split of Lemma 3.1 at $r_*=\rho$, removes the inner-core-ratio hypothesis $\alpha$ from Theorem 5.10 of `refs/neon-notes.md`, keeping order $\sqrt L$. New as far as I can tell. So is the order-$L^{1/3}$ bound for multiscale $W^{1,2}$ disk flows.
+
+### 14. §4.4 [NUMERICAL] and §4.5 [HEURISTIC]
+
+- I recompiled and reran `scripts/verify_wave2.c` and `scripts/search_sv_sh_r.c` (in my scratchpad, under $1$ s each). Every printed number matches §4.4:
+  - the ratios $0.013,0.007,0.003$ and $7\cdot10^{-5},1.3\cdot10^{-4},1.4\cdot10^{-4}$;
+  - the geometric-sum ratios $0.89824,0.70738,0.67813,0.69741$;
+  - the cat-map costs $8,8,12,16$, and the best search costs $3,7,15$.
+- The run also prints the structured $V+H$ combs with a $2\times2$ deviation of $0.500$, that is, not mixed. §4.4 does not claim otherwise.
+- The grid search is at $N\le64$, where $L/\log L\approx3$. As the text says, it cannot distinguish rates.
+- §4.5 is labelled heuristic. I did not check it.

@@ -383,9 +383,11 @@ In `scripts/verify_wave1.c` (Test 3), we tested Lemma 2.2 on a genuinely non-sym
 
 ---
 
-## 3. Unconditional Continuous-Time $\Omega(\log L)$ Lower Bound for Simultaneous Moving Smooth Circular Vortices, $K$-Shears, and $W^{1,p}$ ($p > 2$) Flows (2026-11-26 17:02 EST)
+## 3. Unconditional Continuous-Time $\Omega(\log L)$ Lower Bound for Simultaneous Moving Smooth Circular Vortices, $K$-Shears, and $W^{1,p}$ ($p > 2$) Flows (2026-11-26 17:02 EST; citation note added 2026-11-26 17:20 EST)
 
-Previously known lower bounds for multi-scale smooth circular vortices all required additional structural hypotheses:
+*(Citation note, 2026-11-26 17:20 EST, per `referee.md` Entry 1, item 7: For circular vortices alone, a lower bound of order $\log\log(1/\varepsilon) = \log L$ for all radii was already recorded in `refs/earlier-attempts.md` ("Integrating over all scales the speed that a coarser approximation of the velocity discards gives a lower bound of order $\log\log(1/\varepsilon)$ for circular vortices at all radii"). The structural hypotheses listed below refer specifically to the sharper $\Omega(L)$ and $\Omega(\sqrt{L})$ bounds in `refs/carbon-notes.md` and `refs/neon-notes.md`; what is new in Theorem 3.2 is extending the unconditional $\Omega(\log L)$ bound to arbitrary simultaneous continuous-time superpositions of all-radii moving circular vortices with $K$-shears and $W^{1,p}$ ($p>2$) flows, together with the explicit interpolation (3.5) that continuously recovers $\Omega(L)$ as $A_V\to 0$.)*
+
+Among sharper bounds for multi-scale smooth circular vortices in `refs/carbon-notes.md` and `refs/neon-notes.md`, each required additional structural hypotheses:
 - `refs/carbon-notes.md` Theorem 2.5 required bounding the number $N$ of discrete vortex/shear steps;
 - `refs/carbon-notes.md` Corollary 3.2 allowed arbitrary continuous-time simultaneous moving vortices and $K$-shears, but required either a uniform minimum core radius $r_{\min} > 0$ or a small-radius variation decay bound $\rho\,\sigma((0, \rho]) \le C_*(1 + A_V)$;
 - `refs/neon-notes.md` Theorem 5.9 required a uniform core radius cutoff $r_0 > 0$, while Theorem 5.10 treated discrete sequential vortices with a fixed inner core ratio $\alpha \in (0, 1]$ and charged both flow cost $A_V$ and swept area $A_{\mathrm{area}}$.
@@ -519,3 +521,262 @@ In `scripts/verify_wave1.c` (Tests 4 and 4b):
   - $R_{\mathrm{b}} = 4$: $\max\text{push weight} = 29.917 \le 32.000 = 16\sqrt{R_{\mathrm{b}}}$, $\max\text{freeze weight} = 1.773 \le 1.778 = \frac{8}{9}\sqrt{R_{\mathrm{b}}}$.
   - $R_{\mathrm{b}} = 10$: $\max\text{push weight} = 41.643 \le 50.596$, $\max\text{freeze weight} = 2.332 \le 2.811$.
   - $R_{\mathrm{b}} = 100$: $\max\text{push weight} = 119.716 \le 160.000$, $\max\text{freeze weight} = 6.672 \le 8.889$.
+
+---
+
+## 4. Wave 2 Results: Removing $+m$ from Multi-Phase Bounds, Breaking the $p = 2$ Critical-Enstrophy Barrier, and Removing Core-Ratio Hypotheses (2026-11-26 17:20 EST)
+
+In this section we prove three sharp new lower-bound theorems closing major gaps in §§2–3 and `refs/neon-notes.md` §§5.6–5.7, and record our Wave 2 exact-grid and structural construction investigation:
+1. **Theorem 4.1 (`+m`-free multi-phase bound):** Responding to `referee.md` Entry 1, item 5, we remove the additive $+m$ penalty from Theorem 2.3 using the 1D maximal function of the full phase variation on each phase's initial segment, preserving the sharp $\Omega(L/(K\log L))$ bound up to $m \le L^K$ arbitrary rational direction switches (and $\Omega(L^\alpha)$ up to $m \le \exp(L^{1-\alpha})$) for arbitrary localized $L\log L$/$W^{1,p}$ ($p>1$) flows, circular vortices, and convex bi-Lipschitz maps.
+2. **Lemma 4.2 & Theorem 4.3 (Breaking the $p = 2$ critical-enstrophy barrier for simultaneous continuous-time flows):** `refs/neon-notes.md` Theorem 5.9 handled simultaneous $K$-shears + $W^{1,p}$ flows only for $p > 2$ and showed (§5.4 item 5) that $p = 2$ is sharp for Cooperman's raw moving-disk functional. By splitting $w = w_{\mathrm{low}} + w_{\mathrm{high}}$ at scale $\delta$ ($w_{\mathrm{low}} = w *_x \phi_\delta$), both $r$ and $\delta$ cancel identically on the inner balls $B_\delta(\tilde z), B_\delta(\tilde p)$, yielding the sharp $\sqrt{\log(\rho/\delta)}$ bound at the critical enstrophy exponent $p = 2$ (Lemma 4.2) and proving an unconditional **$\Omega(\sqrt{L})$** lower bound for simultaneous continuous-time $K$-shears + macroscopic-core radial vortices + $W^{1,2}$ flows (and **$\Omega(\sqrt{\log L})$** even with all-radii moving circular vortices, Theorem 4.3).
+3. **Theorem 4.4 (Core-free $\Omega(\sqrt{L})$ and critical-$W^{1,2}$ $\Omega(L^{1/3})$ for multi-scale disk flows):** Combining Lemma 3.1's radial split at $r_* = \rho_q$ (factoring each coarse circular vortex as $f_k = f_{k,\mathrm{in}}\circ f_{k,\mathrm{out}}$) with Lemma 4.2 simultaneously removes the uniform inner-core-ratio hypothesis $\alpha > 0$ from `refs/neon-notes.md` Theorem 5.10 (retaining $\Omega(\sqrt{L})$ in $K A_S + A_V + A_{\mathrm{area}}$ and $\Omega(L)$ for bounded $K A_S$) and extends multi-scale disk flows down to the critical exponent $p = 2$ at rate $\Omega(L^{1/3})$.
+
+---
+
+### 4.1 Removing the Additive $+m$ Term from Theorem 2.3 [PROVED]
+
+**Theorem 4.1 ($+m$-free multi-phase rational BV shears + localized $L\log L$/$W^{1,p}$ ($p>1$) flows, circular vortices, and convex bi-Lipschitz maps).** *Under the exact hypotheses and notation of Theorem 2.3 ($\kappa\in(0, 1/2)$, $0\le\eta\le\kappa/8$, $0 < \varepsilon < \kappa/16$, $L := \log(1/\varepsilon)$, $m \ge 1$ phases of rational BV shears with total cost $A_S$, localized convex-domain moves of types 1–3 with total charge $\widetilde A_{\mathrm{loc}}$ and total area $A_{\mathrm{area}} \le \frac{1}{2}\widetilde A_{\mathrm{loc}}$),*
+$$
+\frac{\kappa}{8}\log\frac{\kappa}{16\varepsilon}
+\ \le\ \widetilde A_{\mathrm{loc}}
+\ +\ 2 A_{\mathrm{area}}\left(1 + \log\!\left(1 + \frac{4(1 + 3 L) A_S}{A_{\mathrm{area}}}\right)\right)
+\ +\ 32 A_S\left(1 + \log\!\left(1 + \frac{m}{A_S}\right)\right),
+\tag{4.1}
+$$
+*(with the continuous convention $0\log(1 + c/0) := 0$). If moreover $\varepsilon < (\kappa/16)^2$, then*
+$$
+\widetilde A_{\mathrm{loc}} + A_S \ >\ \frac{\kappa L}{96\Big(35 + 2\log(1 + 16 L) + 32\log\!\left(1 + \frac{16 m}{\kappa L}\right)\Big)}.
+\tag{4.2}
+$$
+*In particular, $\widetilde A_{\mathrm{loc}} + A_S = \Omega\big(\frac{L}{K\log L}\big)$ whenever $m \le L^K$ ($K\ge 1$), and $\widetilde A_{\mathrm{loc}} + A_S = \Omega(L^\alpha)$ whenever $m \le \exp(L^{1-\alpha})$ ($\alpha\in(0, 1)$).*
+
+*Proof.*
+**Step 1 (1D weak-$(1,1)$ maximal inequality on $\mathbb T$).** For any finite nonnegative Borel measure $\nu$ on $\mathbb T = \mathbb R/\mathbb Z$, define
+$$
+M_{\mathbb T}\nu(s) \ :=\ \sup\left\{\frac{\nu(\Gamma)}{|\Gamma|} : \Gamma\subset\mathbb T \text{ is either } \mathbb T \text{ or a half-open arc } [a, b)\text{ with } s\in\Gamma,\ |\Gamma| > 0\right\}.
+$$
+We show that $|\{s\in\mathbb T : M_{\mathbb T}\nu(s) > \lambda\}| \le \frac{4}{\lambda}\nu(\mathbb T)$ for every $\lambda > 0$. If $\lambda \le 2\nu(\mathbb T)$, then $|\{M_{\mathbb T}\nu > \lambda\}| \le 1 \le \frac{2\nu(\mathbb T)}{\lambda} < \frac{4\nu(\mathbb T)}{\lambda}$. Assume now $\lambda > 2\nu(\mathbb T)$, and let $K \subset \{M_{\mathbb T}\nu > \lambda\}$ be compact. For each $s\in K$, pick a half-open arc $\Gamma_s = [a_s, b_s)$ containing $s$ with $\nu(\Gamma_s) > \lambda|\Gamma_s|$ (necessarily $|\Gamma_s| < \frac{\nu(\mathbb T)}{\lambda} < \frac{1}{2}$). Choosing $\eta_s > 0$ small enough, the open arc $U_s := (a_s - \eta_s, b_s)\subset\mathbb T$ contains $s$ and satisfies $|U_s| < 1/2$ and $\nu(U_s) \ge \nu(\Gamma_s) > \lambda|U_s|$. Set $\widetilde K := \{x\in[0, 1] : x\bmod 1 \in K\}$ (compact, $|\widetilde K| = |K|$), and let $\tilde\nu$ be the $1$-periodic lift of $\nu$ on $\mathbb R$. For each $x\in\widetilde K$, lift $U_{x\bmod 1}$ to the unique open interval $I_x = (\alpha_x, \beta_x) \subset (-1/2, 3/2)$ of length $< 1/2$ containing $x$, so $\tilde\nu(I_x) > \lambda|I_x|$. Extract a finite subcover $I_1,\dots,I_r$ of $\widetilde K$, discard any interval contained in another (retaining one copy of duplicates), and re-index as $I'_1,\dots,I'_t$ with $\alpha'_1 < \cdots < \alpha'_t$ and $\beta'_1 < \cdots < \beta'_t$. Select $i_1 < \cdots < i_p$ greedily: $i_1 := 1$; given $i_\ell < t$, if $\{j > i_\ell : \alpha'_j < \beta'_{i_\ell}\} \ne \emptyset$ let $i_{\ell+1}$ be its maximum, else $i_{\ell+1} := i_\ell + 1$. Then every $I'_j$ lies in $I'_{i_\ell}\cup I'_{i_{\ell+1}}$ for some $\ell$, so $\widetilde K \subset \bigcup_{\ell=1}^p I'_{i_\ell}$, while for $\ell \le p - 2$ we have $\alpha'_{i_{\ell+2}} \ge \beta'_{i_\ell}$, so $\sum_{\ell=1}^p \mathbf 1_{I'_{i_\ell}} \le 2$ everywhere on $(-1/2, 3/2)$. Thus
+$$
+|K| \ =\ |\widetilde K| \ \le\ \sum_{\ell=1}^p |I'_{i_\ell}| \ <\ \frac{1}{\lambda}\sum_{\ell=1}^p \tilde\nu(I'_{i_\ell}) \ \le\ \frac{2}{\lambda}\,\tilde\nu((-1/2, 3/2)) \ =\ \frac{4}{\lambda}\,\nu(\mathbb T).
+$$
+Inner regularity completes Step 1.
+
+**Step 2 (Splitting the initial segment in each phase $q$).** In Theorem 2.3 Step 2, split $\Theta(z) = \Theta_0(z) + \Theta_+(z)$, where $\Theta_0(z) := \log(1 + 4\omega^*(0, a_3(z); s(z)))$ is the single initial segment ($a_1 = 0$, $z_{a_1} = z$) and $\Theta_+(z)$ is the sum over all subsequent segments $a_1 \in \Lambda(z)$.
+- *Initial segment $\Theta_0$:* Let $\omega_{\mathrm{all}, q}(\Gamma) := \sum_{r\in\mathcal S_q} \omega_r(\Gamma)$ on $\mathbb T$, with $\omega_{\mathrm{all}, q}(\mathbb T) \le A_{S, q}$. For every $\Gamma\in\mathcal D$ containing $s(z)$, $\frac{\omega(0, a_3(z); \Gamma)}{|\Gamma|} \le \frac{\omega_{\mathrm{all}, q}(\Gamma)}{|\Gamma|} \le M_{\mathbb T}\omega_{\mathrm{all}, q}(s(z))$, so $\Theta_0(z) \le \log(1 + 4 M_{\mathbb T}\omega_{\mathrm{all}, q}(s(z)))$. If $A_{S, q} = 0$, then $\Theta_0 \equiv 0$. Otherwise, putting $a := A_{S, q} > 0$, using $s_\#\mathrm{Leb}_{\mathbb T^2} = \mathrm{Leb}_{\mathbb T}$ and Step 1, and splitting at $\lambda_0 := 4 a$ yields
+  $$
+  \int_{\mathbb T^2}\Theta_0(z)\,dz
+  \ \le\ \int_0^{4a}\frac{4}{1 + 4\lambda}\,d\lambda + \int_{4a}^\infty \frac{16 a}{\lambda(1 + 4\lambda)}\,d\lambda
+  \ =\ \log(1 + 16 a) + 16 a\log\!\left(1 + \frac{1}{16 a}\right)
+  \ \le\ 16 a\left(1 + \log\!\left(1 + \frac{1}{a}\right)\right).
+  $$
+- *Subsequent segments $\Theta_+$:* The number of terms in $\Theta_+(z)$ is $\#\Lambda(z)$, with $\int_{\mathbb T^2}\#\Lambda(z)\,dz = A_{\mathrm{area}, q} := \sum_{i\in\mathcal L_q}|\Omega_i|$. If $A_{\mathrm{area}, q} = 0$ then $\Theta_+ = 0$ a.e.; if $A_{\mathrm{area}, q} > 0$ and $A_{S, q} > 0$, splitting the exact same weak-$(1,1)$ checkpoint bound $\frac{(1+3L)A_{S,q}}{\lambda}$ at $\lambda_0 := \frac{(1+3L)A_{S,q}}{A_{\mathrm{area}, q}}$ yields
+  $$
+  \int_{\mathbb T^2}\Theta_+(z)\,dz \ \le\ A_{\mathrm{area}, q}\left(1 + \log\!\left(1 + \frac{4(1 + 3 L) A_{S, q}}{A_{\mathrm{area}, q}}\right)\right).
+  $$
+
+**Step 3 (Jensen across phases and inversion).** Summing $\widetilde A_{\mathrm{loc}, q} + 2\int\Theta_{+, q} + 2\int\Theta_{0, q}$ over $q = 1,\dots,m$ and applying Jensen's inequality separately over $\{q : A_{\mathrm{area}, q} > 0\}$ (with weights $A_{\mathrm{area}, q}/A_{\mathrm{area}}$) and over $\{q : A_{S, q} > 0\}$ (with weights $A_{S, q}/A_S$, noting $\#\{q : A_{S, q} > 0\} \le m$) yields (4.1).
+
+Now assume $\varepsilon < (\kappa/16)^2$, so $\frac{\kappa}{8}\log\frac{\kappa}{16\varepsilon} > \frac{\kappa}{16} L =: B_0$ and $L > 2\log 32 > 6$, whence $5 + 12 L < 1 + 16 L$. Put $S := \widetilde A_{\mathrm{loc}} + A_S > 0$. Since $A_{\mathrm{area}} \le \frac{1}{2}\widetilde A_{\mathrm{loc}} \le S$ and $A_S \le S$, monotonicity of $\theta\mapsto\theta(1 + \log(1 + \theta_0/\theta))$ on $(0, \infty)$ turns (4.1) into
+$$
+B_0 \ <\ S\left(35 + 2\log(1 + 16 L) + 32\log\!\left(1 + \frac{m}{S}\right)\right) \ =:\ f(S).
+$$
+Set $u := 35 + 2\log(1 + 16 L) + 32\log(1 + m/B_0) \ge 35$ and $S_0 := \frac{B_0}{6 u}$. Then $1 + \frac{m}{S_0} = 1 + \frac{6 u m}{B_0} \le 6 u(1 + \frac{m}{B_0})$, so $f(S_0) \le \frac{B_0}{6 u}(u + 32\log(6 u))$. Since $32\log(6\cdot 35) < 171.2 < 175 = 5\cdot 35$ and $\frac{d}{du}(5 u - 32\log(6 u)) = 5 - 32/u > 0$ on $[35, \infty)$, we have $u + 32\log(6 u) < 6 u$ and hence $f(S_0) < B_0 < f(S)$. Because $f'(S) = 35 + 2\log(1 + 16 L) + 32\log(1 + m/S) - \frac{32 m}{S + m} > 3 > 0$ on $(0, \infty)$, it follows that $S > S_0$, proving (4.2). $\square$
+
+---
+
+### 4.2 Critical-Enstrophy $W^{1,2}$ Splitting and Simultaneous Continuous-Time Bounds [PROVED]
+
+Fix the nonnegative radial bump $\phi := \frac{4}{\pi}\mathbf 1_{B_{1/2}(0)} * \rho_{1/2} \in C_c^\infty(B_1(0))$ on $\mathbb R^2$ (as in `refs/carbon-notes.md` §1.3), where $\rho_{1/2}\in C_c^\infty(B_{1/2}(0))$ is a nonnegative radial mollifier with $\int_{\mathbb R^2}\rho_{1/2} = 1$. Then $\phi \ge 0$, $\operatorname{supp}(\phi)\subset B_1(0)$, $\int_{\mathbb R^2}\phi = 1$, $\|\phi\|_{L^\infty(\mathbb R^2)} \le \frac{4}{\pi}$, and hence $\|\phi\|_{L^2(\mathbb R^2)} \le (\|\phi\|_\infty\int\phi)^{1/2} \le \frac{2}{\sqrt{\pi}}$. For $\delta > 0$, put $\phi_\delta(y) := \delta^{-2}\phi(y/\delta)$, so $\|\phi_\delta\|_{L^2(\mathbb R^2)} \le \frac{2}{\sqrt{\pi}\,\delta}$. Recall the truncated maximal operator $M_{\le 1/4}(g)(z) := \sup_{0 < R \le 1/4}\fint_{B_R(z)} g(y)\,dy$ on $\mathbb T^2$.
+
+**Lemma 4.2 (Critical $W^{1,2}$ static + high-frequency Cooperman splitting).** *Let $w\in C^\infty(\mathbb T^2; \mathbb R^2)$ be divergence-free, let $D\subset\mathbb T^2$ be a nonempty open set with $\sup_{z\in D}\operatorname{dist}(z, \partial D) \le \rho \le 1/12$, and let $\delta\in(0, \rho]$. Split $w = w_{\mathrm{low}} + w_{\mathrm{high}}$ where $w_{\mathrm{low}} := w *_x \phi_\delta$ and $w_{\mathrm{high}} := w - w_{\mathrm{low}}$. Then both $w_{\mathrm{low}}, w_{\mathrm{high}}$ are smooth and divergence-free, and:*
+1. *(High-frequency $L^1$ bound)*
+   $$
+   \|w_{\mathrm{high}}\|_{L^1(\mathbb T^2)} \ \le\ \delta\,\|D_x w\|_{L^1(\mathbb T^2)} \ \le\ \delta\,\|D_x w\|_{L^2(\mathbb T^2)},
+   \tag{4.3}
+   $$
+   *and if $\operatorname{supp}(w)\subset B_{r_0}(c_0)$ ($0 < r_0 \le 1/4$), then $\|w_{\mathrm{high}}\|_{L^1(\mathbb T^2)} \le \delta\,|B_{r_0}|^{1/2}\|D_x w\|_{L^2(B_{r_0}(c_0))}$.*
+2. *(Low-frequency pointwise critical-$W^{1,2}$ bound)* *For a.e. $z\in D$ with $r(z) := \operatorname{dist}(z, \partial D) \in (\delta, \rho]$ and unique closest boundary point $p(z)\in\partial D$,*
+   $$
+   \frac{|w_{\mathrm{low}}(p(z)) - w_{\mathrm{low}}(z)|}{r(z)}
+   \ \le\ \left(40 + 10\sqrt{2}\,\sqrt{\log\frac{\rho}{\delta}}\right)\Big(M_{\le 1/4}\big(|D_x w|_F^2\big)(z)\Big)^{1/2}.
+   \tag{4.4}
+   $$
+3. *(Integrated bounds)* *For every measurable $E\subset\mathbb T^2$,*
+   $$
+   \int_E \Big(M_{\le 1/4}\big(|D_x w|_F^2\big)(z)\Big)^{1/2}\,dz \ \le\ 6\,|E|^{1/2}\,\|D_x w\|_{L^2(\mathbb T^2)}.
+   \tag{4.5}
+   $$
+   *Consequently, for $E = \mathbb T^2$, the integral of (4.4) over $\mathbb T^2$ is at most $\big(240 + 60\sqrt{2}\sqrt{\log(\rho/\delta)}\big)\|D_x w\|_{L^2(\mathbb T^2)}$. Moreover, if $\operatorname{supp}(w)\subset B_{r_0}(c_0)$ with $\rho \le r_0 \le 1/4$, then $w_{\mathrm{low}}(p(z)) - w_{\mathrm{low}}(z) = 0$ for all $z\in D\setminus B_{3 r_0}(c_0)$, and taking $E = B_{3 r_0}(c_0)$ ($|E|\le 9|B_{r_0}|$) bounds the integral of (4.4) over $E$ by $\big(720 + 180\sqrt{2}\sqrt{\log(\rho/\delta)}\big)|B_{r_0}|^{1/2}\|D_x w\|_{L^2(B_{r_0}(c_0))}$.*
+
+*Proof.*
+1. Writing $w(z) - w_{\mathrm{low}}(z) = \int_{B_\delta(0)}\phi_\delta(y)\int_0^1 D_x w(z - \tau y)\,y\,d\tau\,dy$, using $|M y| \le |M|_F |y| \le \delta|M|_F$ on $B_\delta(0)$, integrating over $z\in\mathbb T^2$, and applying translation invariance gives $\|w_{\mathrm{high}}\|_{L^1(\mathbb T^2)} \le \delta\|D_x w\|_{L^1(\mathbb T^2)}$. Cauchy–Schwarz on $\mathbb T^2$ (or on $B_{r_0}(c_0)$) yields (4.3).
+2. Fix $z\in D$ with $r := r(z) \in (\delta, \rho]\subset(0, 1/12]$ and closest boundary point $p(z)\in\partial D$. Lift $w, w_{\mathrm{low}}$ to $\mathbb Z^2$-periodic smooth fields $\tilde w, \tilde w_{\mathrm{low}}$ on $\mathbb R^2$ and pick lifts $\tilde z, \tilde p\in\mathbb R^2$ with $|\tilde p - \tilde z| = r$. Exactly as in Lemma 2.2 Step 3 (averaging over $B_{r/2}((\tilde z + \tilde p)/2)$),
+   $$
+   \frac{|\tilde w_{\mathrm{low}}(\tilde p) - \tilde w_{\mathrm{low}}(\tilde z)|}{r}
+   \ \le\ \frac{2}{\pi r}\int_{B_r(\tilde z)}\frac{|D\tilde w_{\mathrm{low}}(y)|_F}{|y - \tilde z|}\,dy
+   \ +\ \frac{2}{\pi r}\int_{B_r(\tilde p)}\frac{|D\tilde w_{\mathrm{low}}(y)|_F}{|y - \tilde p|}\,dy.
+   $$
+   Because $r > \delta$, we split each ball into its inner ball of radius $\delta$ and its outer annulus $\delta < |\cdot| < r$. Note that $3 r \le 3\rho \le 1/4$, so $B_{3r}(z)$ embeds isometrically in $\mathbb T^2$, and similarly $B_{2r}(z)$ embeds isometrically in $\mathbb T^2$.
+   - *Inner ball $B_\delta(\tilde p)$:* For every $y\in B_\delta(\tilde p)$ and $\xi\in B_\delta(y)$, $|\xi - \tilde z| < \delta + \delta + r < 3 r$, so $B_\delta(y)\subset B_{3r}(\tilde z)$. By Cauchy–Schwarz on $D\tilde w_{\mathrm{low}}(y) = \int_{B_\delta(y)} D\tilde w(\xi)\,\phi_\delta(y - \xi)\,d\xi$,
+     $$
+     |D\tilde w_{\mathrm{low}}(y)|_F \ \le\ \|\phi_\delta\|_{L^2(\mathbb R^2)}\,\|D\tilde w\|_{L^2(B_{3r}(\tilde z))}
+     \ \le\ \frac{2}{\sqrt{\pi}\,\delta}\,\sqrt{9\pi r^2\fint_{B_{3r}(z)}|D_x w|_F^2}
+     \ \le\ \frac{6 r}{\delta}\Big(M_{\le 1/4}(|D_x w|_F^2)(z)\Big)^{1/2}.
+     $$
+     Since $\int_{B_\delta(0)}|u|^{-1}\,du = 2\pi\delta$, both $r$ and $\delta$ cancel identically:
+     $$
+     \frac{2}{\pi r}\int_{B_\delta(\tilde p)}\frac{|D\tilde w_{\mathrm{low}}(y)|_F}{|y - \tilde p|}\,dy
+     \ \le\ \frac{2}{\pi r}\cdot 2\pi\delta\cdot\frac{6 r}{\delta}\Big(M_{\le 1/4}(|D_x w|_F^2)(z)\Big)^{1/2}
+     \ =\ 24\Big(M_{\le 1/4}(|D_x w|_F^2)(z)\Big)^{1/2}.
+     $$
+   - *Inner ball $B_\delta(\tilde z)$:* For $y\in B_\delta(\tilde z)$ and $\xi\in B_\delta(y)$, $|\xi - \tilde z| < 2\delta < 2r$, so $B_\delta(y)\subset B_{2r}(\tilde z)$, replacing $9\pi r^2$ by $4\pi r^2$ and giving $\le 16\big(M_{\le 1/4}(|D_x w|_F^2)(z)\big)^{1/2}$.
+   - *Outer annulus $B_r(\tilde p)\setminus B_\delta(\tilde p)$:* By Cauchy–Schwarz,
+     $$
+     \frac{2}{\pi r}\int_{\delta < |y - \tilde p| < r}\frac{|D\tilde w_{\mathrm{low}}(y)|_F}{|y - \tilde p|}\,dy
+     \ \le\ \frac{2}{\pi r}\left(\int_{\delta < |u| < r}\frac{du}{|u|^2}\right)^{1/2}\left(\int_{B_r(\tilde p)} |D\tilde w_{\mathrm{low}}(y)|_F^2\,dy\right)^{1/2}.
+     $$
+     Here $\left(\int_{\delta < |u| < r}|u|^{-2}\,du\right)^{1/2} = \sqrt{2\pi\log(r/\delta)} \le \sqrt{2\pi\log(\rho/\delta)}$. By Jensen's inequality on $|D\tilde w_{\mathrm{low}}(y)|_F^2 \le \int_{B_\delta(0)} |D\tilde w(y - u)|_F^2\phi_\delta(u)\,du$ and Tonelli (since $y\in B_r(\tilde p)$ and $|u| < \delta \implies y - u\in B_{r+\delta}(\tilde p)\subset B_{3r}(\tilde z)$),
+     $$
+     \int_{B_r(\tilde p)}|D\tilde w_{\mathrm{low}}(y)|_F^2\,dy \ \le\ \int_{B_{3r}(\tilde z)}|D\tilde w(\xi)|_F^2\,d\xi \ \le\ 9\pi r^2\,M_{\le 1/4}(|D_x w|_F^2)(z).
+     $$
+     Multiplying gives $\le \frac{2}{\pi r}\cdot\sqrt{2\pi\log(\rho/\delta)}\cdot 3\sqrt{\pi}\,r\,M_{\le 1/4}(|D_x w|_F^2)(z)^{1/2} = 6\sqrt{2}\sqrt{\log(\rho/\delta)}\,M_{\le 1/4}(|D_x w|_F^2)(z)^{1/2}$.
+   - *Outer annulus $B_r(\tilde z)\setminus B_\delta(\tilde z)$:* Similarly $y - u\in B_{r+\delta}(\tilde z)\subset B_{2r}(\tilde z)$, giving $\le 4\sqrt{2}\sqrt{\log(\rho/\delta)}\,M_{\le 1/4}(|D_x w|_F^2)(z)^{1/2}$.
+
+   Summing the four pieces gives $16 + 24 = 40$ and $(4 + 6)\sqrt{2} = 10\sqrt{2}$, proving (4.4).
+3. Putting $g := |D_x w|_F^2$, Vitali covering on $\mathbb T^2$ gives $|\{M_{\le 1/4}(g) > \lambda\}| \le \frac{9}{\lambda}\|g\|_{L^1(\mathbb T^2)}$ for all $\lambda > 0$ (`refs/neon-notes.md` Lemma 5.9b, line 1325). With $\lambda_0 := (9\|g\|_1/|E|)^{1/2}$ (trivial if $\|g\|_1 = 0$ or $|E| = 0$),
+   $$
+   \int_E (M_{\le 1/4}(g))^{1/2}\,dz \ =\ \int_0^\infty |E\cap\{M_{\le 1/4}(g) > t^2\}|\,dt
+   \ \le\ \lambda_0|E| + \int_{\lambda_0}^\infty \frac{9\|g\|_1}{t^2}\,dt \ =\ 6\,|E|^{1/2}\|D_x w\|_{L^2(\mathbb T^2)},
+   $$
+   proving (4.5). Finally, if $\operatorname{supp}(w)\subset B_{r_0}(c_0)$ with $\rho \le r_0 \le 1/4$, then $\operatorname{supp}(w_{\mathrm{low}})\subset B_{r_0+\delta}(c_0)\subset B_{2 r_0}(c_0)$; any $z\in D\setminus B_{3 r_0}(c_0)$ satisfies $d(z, c_0)\ge 3 r_0$ and $d(p(z), c_0)\ge 3 r_0 - r(z) \ge 2 r_0$, so $w_{\mathrm{low}}(z) = w_{\mathrm{low}}(p(z)) = 0$. Since $|B_{3 r_0}(c_0)| \le 9\pi r_0^2 = 9|B_{r_0}|$, (4.5) yields the final claim. $\square$
+
+**Theorem 4.3 (Simultaneous continuous-time $K$-shears + circular vortices + critical $W^{1,2}$ flows).** *Let $K\ge 1$, $M\ge 0$, and let $b(t, z) = \bar v(t) + b_K^{\mathrm{shear}}(t, z) + \sum_{i=1}^M b_i^{\mathrm{vort}}(t, z) + w(t, z)$ be a smooth divergence-free velocity field on $[0, 1]\times\mathbb T^2$ as in Theorem 3.2, except with $w$ measured at the critical enstrophy exponent $p = 2$: $A_{W, 2} := \int_0^1 \|D_x w(t)\|_{L^2(\mathbb T^2)}\,dt$. Suppose $|X_1(A_1)\triangle E| \le \eta \le \kappa/8$ for a set $E\subset\mathbb T^2$ that is $\kappa$-mixed at scale $\varepsilon$ ($\kappa\in(0, 1/2)$) with $L_0 := \log\frac{\kappa}{64\varepsilon} \ge 4$.*
+1. *(Macroscopic-core vortices or $M = 0$: unconditional $\Omega(\sqrt{L})$)* *If either $M = 0$ (simultaneous $K$-shears + arbitrary $W^{1,2}$ flow) or every vortex satisfies $\partial_r\Omega_i(t, r) = 0$ for all $r\in(0, \kappa/128)$ and $t\in[0, 1]$, then*
+   $$
+   \frac{\kappa}{8} L_0 \ \le\ 3 + 22 K A_S + 132 A_V + \left(482 + 170\sqrt{L_0}\right) A_{W, 2},
+   \tag{4.6}
+   $$
+   *and hence $1 + K A_S + A_V + A_{W, 2} \ge \frac{\kappa}{3288}\sqrt{L_0}$.*
+2. *(Arbitrary all-radii moving circular vortices: unconditional $\Omega(\sqrt{\log L})$)* *With no core-radius or decay restrictions on $b_1^{\mathrm{vort}},\dots,b_M^{\mathrm{vort}}$, putting $Y_2 := 3 + 22 K A_S + 114 A_V + 482 A_{W, 2}$,*
+   $$
+   Y_2 \ >\ \min\!\left\{\frac{\kappa}{26} L_0,\ \frac{\kappa}{16}\sqrt{L_0},\ \frac{\kappa}{32}\sqrt{\log\frac{\kappa L_0}{384 A_V}}\right\}
+   \qquad \text{and unconditionally} \qquad
+   Y_2 \ >\ \frac{\kappa}{46}\sqrt{\log L_0}.
+   \tag{4.7}
+   $$
+
+*Proof.*
+**Part 1.** Set $\rho := \kappa/64 < 1/128 < 1/12$ and $\delta := \varepsilon$, so $\log(\rho/\delta) = L_0$. Apply Lemma 4.2 at each $t\in[0, 1]$ to split $w = w_{\mathrm{low}} + w_{\mathrm{high}}$ at scale $\delta$, and set $v_{\mathrm{ref}} := \bar v + b_K^{\mathrm{shear}} + \sum_{i=1}^M b_i^{\mathrm{vort}} + w_{\mathrm{low}}$ so $b = v_{\mathrm{ref}} + w_{\mathrm{high}}$. Running the exact reference-flow moving-disk argument of Theorem 3.2 Step 1 (with `refs/neon-notes.md` Theorem 3.5 Case A for $b_K^{\mathrm{shear}}$, Lemma 5.9a eq. (5.16) at $\varrho_0 = \kappa/128 = \rho/2$ giving $46\sqrt{2} A_V < 66 A_V$, Lemma 4.2 (4.4)–(4.5) for $w_{\mathrm{low}}$ giving $(240 + 60\sqrt{2}\sqrt{L_0}) A_{W, 2}$, and Lemma 4.2 (4.3) for $w_{\mathrm{high}}$ giving $\|w_{\mathrm{high}}\|_{L^1}/\delta \le A_{W, 2}$), multiplying by $2$ via two-disk disjointness (noting $2\cdot 241 = 482$ and $120\sqrt{2} < 170$) yields (4.6). Since $L_0 \ge 4$, $482 + 170\sqrt{L_0} \le (241 + 170)\sqrt{L_0} = 411\sqrt{L_0}$ and $3 + 22 K A_S + 132 A_V + 411\sqrt{L_0} A_{W, 2} \le 411\sqrt{L_0}(1 + K A_S + A_V + A_{W, 2})$, giving $1 + K A_S + A_V + A_{W, 2} \ge \frac{\kappa}{3288}\sqrt{L_0}$.
+
+**Part 2.** For any integer $Q\ge 1$ with $L_0 / Q \ge \log 4$ ($R_{\mathrm{b}} := e^{L_0/Q} \ge 4$), on each band $q\in\{1,\dots,Q\}$ ($\delta_q = \varepsilon R_{\mathrm{b}}^{q-1}$, $\rho_q = \varepsilon R_{\mathrm{b}}^q \le \kappa/64 < 1/12$, $r_{*,q} = \sqrt{\rho_q\delta_q}$), apply Lemma 3.1 to each $b_i^{\mathrm{vort}}$ at $r_{*,q}$ and Lemma 4.2 to $w$ at $\delta_q$, setting $v_{\mathrm{ref}}^{(q)} := \bar v + b_K^{\mathrm{shear}} + \sum_i v_{i,\mathrm{out}}^{(q)} + w_{\mathrm{low}}^{(q)}$ and $v_{\mathrm{err}}^{(q)} := \sum_i v_{i,\mathrm{in}}^{(q)} + w_{\mathrm{high}}^{(q)}$. Proceeding identically to Theorem 3.2 Steps 1–2 adds $(482 + 170\sqrt{L_0/Q}) A_{W, 2}$ per band, so summing over $q = 1,\dots,Q$ gives
+$$
+\frac{\kappa}{8} L_0 \ \le\ Q Y_2 + 170\sqrt{Q L_0}\, A_{W, 2} + 24\, e^{\frac{L_0}{2 Q}}\, A_V.
+\tag{4.8}
+$$
+Now optimize $Q$ exactly as in Theorem 3.2 Step 3:
+- If $A_V = 0$, taking $Q = 1$ gives Part 1 ($\frac{\kappa}{8} L_0 \le Y_2 + 170\sqrt{L_0} A_{W,2} \le Y_2\sqrt{L_0}$ since $L_0\ge 4$ and $1/2 + 170/482 < 1$, so $Y_2 > \frac{\kappa}{16}\sqrt{L_0}$).
+- If $A_V \ge \frac{\kappa L_0}{384 e^2}$, then $Y_2 \ge 114 A_V > \frac{\kappa}{26} L_0$.
+- If $0 < A_V < \frac{\kappa L_0}{384 e^2}$, set $Y := \log\frac{\kappa L_0}{384 A_V} > 2$ and $Q := \lceil L_0 / (2 Y)\rceil \ge 1$. As in Theorem 3.2 Step 3, $L_0/Q > 2 > \log 4$ and $24 e^{\frac{L_0}{2 Q}} A_V \le \frac{\kappa}{16} L_0$, leaving $\frac{\kappa}{16} L_0 \le Q Y_2 + 170\sqrt{Q L_0}\, A_{W, 2}$.
+  - If $Q = 1$, then $Y_2 + 170\sqrt{L_0} A_{W, 2} \le (1/\sqrt{L_0} + 170/482)\sqrt{L_0}\, Y_2 < \sqrt{L_0}\, Y_2$, giving $Y_2 > \frac{\kappa}{16}\sqrt{L_0}$.
+  - If $Q \ge 2$, then $Q < L_0 / Y$, so $\frac{\kappa}{16} L_0 < L_0\left(\frac{1}{Y} + \frac{170}{482\sqrt{Y}}\right) Y_2 < \frac{2 L_0}{\sqrt{Y}}\, Y_2$ (since $Y > 2 \implies \frac{1}{\sqrt{2}} + \frac{170}{482} < 1.06 < 2$), giving $Y_2 > \frac{\kappa}{32}\sqrt{Y}$.
+
+This establishes the first inequality of (4.7). For the unconditional bound, suppose $Y_2 \le \frac{\kappa}{46}\sqrt{\log L_0}$. Since $L_0\ge 4$ implies $\frac{L_0}{26} > \frac{\sqrt{L_0}}{16} > \frac{\sqrt{\log L_0}}{46}$, only the third branch applies, with $A_V \le Y_2 / 114$ and $384/114 < 4$: then $\frac{\kappa L_0}{384 A_V} > \frac{\kappa L_0}{4 Y_2} \ge \frac{46 L_0}{4\sqrt{\log L_0}} > \sqrt{L_0}$ (since $\sqrt{\log L_0} < 11.5\sqrt{L_0}$ for all $L_0 \ge 4$), whence $Y_2 > \frac{\kappa}{32}\sqrt{\frac{1}{2}\log L_0} > \frac{\kappa}{46}\sqrt{\log L_0}$ (using $32\sqrt{2} < 45.3 < 46$), a contradiction. $\square$
+
+---
+
+### 4.3 Core-Free Multi-Scale Smooth Circular Vortices and Critical $W^{1,2}$ Disk Flows [PROVED]
+
+**Theorem 4.4 (Core-free $\Omega(\sqrt{L})$ and critical-$W^{1,2}$ $\Omega(L^{1/3})$ for multi-scale disk flows, $K$-shears, and convex bi-Lipschitz maps).** *Let $F = f_N\circ\cdots\circ f_1$ be any finite composition of area-preserving bijections on $\mathbb T^2$ of up to five types:*
+1. ***Smooth $K$-shears ($k\in\mathcal S$):*** *time-one maps of smooth $K$-shears $b_k$, with $A_S := \sum_{k\in\mathcal S}\operatorname{cost}(b_k)$.*
+2. ***Arbitrary (core-free) multi-scale smooth circular vortices ($k\in\mathcal V$):*** *each $f_k$ is the time-one map of a smooth circular vortex $v_k(t, z) = \Omega_k(t, |\hat z - \hat c_k|)\,J(\hat z - \hat c_k)$ supported in $B_{r_k}(c_k)$ ($0 < r_k \le 1/4$, fixed center $c_k$, **no inner-core-ratio hypothesis**), with $A_V := \sum_{k\in\mathcal V}\operatorname{cost}(v_k)$ and $A_{\mathrm{area}}(\mathcal V) := \sum_{k\in\mathcal V}|B_{r_k}|$.*
+3. ***Multi-scale smooth $W^{1,p}$ ($p > 2$) disk flows ($k\in\mathcal D_p$):*** *compactly supported in $B_{r_k}(c_k)$ ($0 < r_k\le 1/4$), with $A_{D, p} := \sum_{k\in\mathcal D_p}|B_{r_k}|^{1-1/p}\int_0^1\|D_x w_k(t)\|_{L^p(B_{r_k})}\,dt$, $A_D(\mathcal D_p) := \sum_{k\in\mathcal D_p}\operatorname{cost}(w_k)$, and $A_{\mathrm{area}}(\mathcal D_p) := \sum_{k\in\mathcal D_p}|B_{r_k}|$.*
+4. ***Multi-scale smooth critical $W^{1,2}$ disk flows ($k\in\mathcal D_2$):*** *compactly supported in $B_{r_k}(c_k)$ ($0 < r_k\le 1/4$), with $A_{D, 2} := \sum_{k\in\mathcal D_2}|B_{r_k}|^{1/2}\int_0^1\|D_x w_k(t)\|_{L^2(B_{r_k})}\,dt$, $A_D(\mathcal D_2) := \sum_{k\in\mathcal D_2}\operatorname{cost}(w_k) \le A_{D, 2}$, and $A_{\mathrm{area}}(\mathcal D_2) := \sum_{k\in\mathcal D_2}|B_{r_k}|$.*
+5. ***Convex bi-Lipschitz maps ($k\in\mathcal C$):*** *as in `refs/neon-notes.md` Theorem 5.10, with $A_C := \sum_{k\in\mathcal C} D_k^2$, $A_{\mathrm{Lip}} := \sum_{k\in\mathcal C}|\Omega_k|\log^+\operatorname{Lip}_d(f_k^{-1}|_{\Omega_k})$, and $A_{\mathrm{area}}(\mathcal C) := \sum_{k\in\mathcal C}|\Omega_k|$.*
+
+*Put $A_{\mathrm{area}} := A_{\mathrm{area}}(\mathcal V) + A_{\mathrm{area}}(\mathcal D_p) + A_{\mathrm{area}}(\mathcal D_2) + A_{\mathrm{area}}(\mathcal C)$ and $Q_* := 1 + \frac{80 A_{\mathrm{area}}}{\kappa}$. If $|F(A_1)\triangle E| \le \eta \le \kappa/8$ for a set $E$ that is $\kappa$-mixed at scale $\varepsilon < \kappa/64$ ($\kappa\in(0, 1/2)$, $L_0 := \log\frac{\kappa}{64\varepsilon} > 0$), then*
+$$
+\frac{\kappa}{16} L_0
+\ \le\ Q_*\!\left(3 + 22 K A_S + 132 A_V + \frac{136 p}{p - 2} A_{D, p} + 1442 A_{D, 2} + 2 A_{\mathrm{Lip}}\right)
+\ +\ 510\sqrt{Q_* L_0}\, A_{D, 2}
+\ +\ 90 A_C + 4\big(A_V + A_D(\mathcal D_p) + A_D(\mathcal D_2)\big) + 6\big(A_{\mathrm{area}}(\mathcal V) + A_{\mathrm{area}}(\mathcal D_p) + A_{\mathrm{area}}(\mathcal D_2)\big).
+\tag{4.9}
+$$
+*(As in `refs/neon-notes.md` Corollary 5.3, (4.9) also holds with $K = 1$ when $k\in\mathcal S$ are discrete BV shears in arbitrary rational directions and $\eta < \kappa/8$.) In particular:*
+- *(Core-free $\Omega(\sqrt{L})$)* *For arbitrary multi-scale interleavings of $K$-shears and **arbitrary core-free smooth circular vortices** ($A_{D,p} = A_{D,2} = A_C = 0$),*
+  $$
+  1 + K A_S + A_V + A_{\mathrm{area}} \ >\ \frac{\kappa}{412}\sqrt{L_0},
+  \tag{4.10}
+  $$
+  *and for any bounded shear budget $K A_S = O(1)$, $A_V + A_{\mathrm{area}} = \Omega(L_0)$.*
+- *(Critical $W^{1,2}$ $\Omega(L^{1/3})$)* *For $L_0 \ge 1$ and $A_{D,p} = A_{\mathrm{Lip}} = 0$ (including arbitrary multi-scale critical-$W^{1,2}$ disk flows + core-free circular vortices + $K$-shears + convex isometries),*
+  $$
+  1 + K A_S + A_V + A_{D, 2} + A_{\mathrm{area}} + A_C \ >\ \frac{\kappa}{2773}\, L_0^{1/3}.
+  \tag{4.11}
+  $$
+
+*Proof.* Fix any $\rho\in(0, \kappa/64]\subset(0, 1/12]$ and $\delta\in(0, \rho]$. Starting from $D_0(c) := B_\rho(c)$, define open moving reference sets $D_k(c)$ inductively (maintaining $|D_k(c)| = \pi\rho^2$, $\sup_{z\in D_k(c)}\operatorname{dist}(z, \partial D_k(c)) \le \rho < 1/12$, $|\{c : w\in D_k(c)\}| = \pi\rho^2$, and $D_k(c_1)\cap D_k(c_2) = \emptyset$ whenever $d(c_1, c_2) > 2\rho$), and bound $\Delta_k := \frac{1}{\pi\rho^2}\int_{\mathbb T^2}(\Phi_k(c) - \Phi_{k-1}(c))\,dc$ where $\Phi_k(c) := \int_{B_\rho(c)}\log\frac{\rho}{\max(\operatorname{dist}(F_k(u), D_k(c)^c), \delta)}\,du$:
+- *$k\in\mathcal S$, $k\in\mathcal D_p$, $k\in\mathcal C$, and fine $k\in\mathcal V\cup\mathcal D_2$ ($r_k < \rho$):* Handled verbatim as in `refs/neon-notes.md` Theorem 5.10 (lines 1391–1397).
+- *$k\in\mathcal V$ with $r_k \ge \rho$ (coarse core-free circular vortex):* Apply Lemma 3.1 to $v_k$ at radius $r_* := \rho$, decomposing $v_k = v_{k,\mathrm{out}} + v_{k,\mathrm{in}}$. Because $v_k$ is purely tangential to concentric circles centered at the fixed point $c_k$, every trajectory preserves $|z - c_k| = r$ and rotates by net angle $\Theta_k(r) := \int_0^1\Omega_k(t, r)\,dt = \Theta_{k,\mathrm{out}}(r) + \Theta_{k,\mathrm{in}}(r)$, so the time-one maps satisfy the exact factorization $f_k = f_{k,\mathrm{in}}\circ f_{k,\mathrm{out}}$. Push the reference set across $f_{k,\mathrm{out}}$ by setting $D_k(c) := f_{k,\mathrm{out}}(D_{k-1}(c))$, and freeze $D_k(c)$ across $f_{k,\mathrm{in}}$:
+  - By Lemma 3.1 (3.2), $\partial_r\Omega_{k,\mathrm{out}}(t, r) = 0$ for $r \le \rho/2$ and $|\partial_r\Omega_{k,\mathrm{out}}| \le |\partial_r\Omega_k|$, so `refs/neon-notes.md` Lemma 5.9a eq. (5.16) (with $\varrho_0 = \rho/2$, $40 + 3\frac{\rho}{\varrho_0} = 46$) gives $\Delta_{k,\mathrm{out}} \le 46\sqrt{2}\operatorname{cost}(v_k) < 66\operatorname{cost}(v_k)$.
+  - Since $f_{k,\mathrm{in}}$ fixes $\mathbb T^2\setminus B_\rho(c_k)$ and moves points of $B_\rho(c_k)$ by at most $2\rho$, $1$-Lipschitzness of $\operatorname{dist}(\cdot, D_k(c)^c)$ gives $\Delta_{k,\mathrm{in}} \le |B_\rho(c_k)|\log(1 + \frac{2\rho}{\delta}) = \pi\rho^2\log(1 + \frac{2\rho}{\delta})$.
+- *$k\in\mathcal D_2$ with $r_k \ge \rho$ (coarse critical $W^{1,2}$ disk flow):* Apply Lemma 4.2 at scale $\delta$ to write $w_k = w_{k,\mathrm{low}} + w_{k,\mathrm{high}}$; let $\widetilde\Phi_t^{(k)}$ be the flow of $w_{k,\mathrm{low}}$ and set $D_k(c) := \widetilde\Phi_1^{(k)}(D_{k-1}(c))$. Following the actual flow $\Phi_t^{(k)}(F_{k-1} u)$ inside $\widetilde\Phi_t^{(k)}(D_{k-1}(c))$ exactly as in `refs/neon-notes.md` Theorem 5.5 (noting that for each $t$, $u\mapsto \Phi_t^{(k)}(F_{k-1} u)$ is an area-preserving bijection mapping $\{u\in B_\rho(c) : r(t, c, u) > \delta\}$ injectively into $\widetilde\Phi_t^{(k)}(D_{k-1}(c))$) and applying Lemma 4.2 (4.3)–(4.5) with $E = B_{3 r_k}(c_k)$ gives
+  $$
+  \Delta_k \ \le\ \left(721 + 180\sqrt{2}\,\sqrt{\log\frac{\rho}{\delta}}\right) A_{D, 2}(w_k).
+  $$
+
+Applying two-disk disjointness (multiplying all terms by $2$, noting $2\cdot 721 = 1442$ and $360\sqrt{2} < 510$) to the scale-$\varepsilon$ matching $\pi$ gives, for every $\varepsilon \le \delta \le \rho \le \kappa/64$,
+$$
+\frac{\kappa}{8}\log\frac{\rho}{\delta}
+\ \le\ 3 + 22 K A_S + 132 A_V + \frac{136 p}{p - 2} A_{D, p} + \left(1442 + 510\sqrt{\log\frac{\rho}{\delta}}\right) A_{D, 2} + 2 A_{\mathrm{Lip}}
+$$
+$$
++\ 24\sum_{\substack{k\in\mathcal C\\ D_k\ge\rho}} D_k\rho\!\left(1 + \log\frac{D_k}{\rho}\right)
++ 2\sum_{\substack{k\in\mathcal C\\ D_k < \rho}} |\Omega_k|\log\!\left(1 + \frac{D_k}{\delta}\right)
++ 2\sum_{\substack{k\in\mathcal V\\ r_k\ge\rho}} \pi\rho^2\log\!\left(1 + \frac{2\rho}{\delta}\right)
++ 2\sum_{\substack{k\in\mathcal V\cup\mathcal D_p\cup\mathcal D_2\\ r_k < \rho}} \min\!\left(\frac{r_k}{\delta}\operatorname{cost}_k,\ |B_{r_k}|\log\!\left(1 + \frac{2 r_k}{\delta}\right)\right).
+\tag{4.12}
+$$
+Now set $Q := \max(1, \lceil 80 A_{\mathrm{area}} / \kappa\rceil) \le Q_*$ and $R_{\mathrm{b}} := \exp(L_0 / Q) > 1$.
+- If $R_{\mathrm{b}} < 2$, then $\frac{\kappa}{16} L_0 < \frac{\kappa\log 2}{16} + 5(\log 2) A_{\mathrm{area}} < 3 + 4 A_{\mathrm{area}}$, which immediately implies (4.9) (since $A_{\mathrm{area}}(\mathcal C) \le A_C$).
+- If $R_{\mathrm{b}} \ge 2$, set $\delta_q := \varepsilon R_{\mathrm{b}}^{q-1}$, $\rho_q := \varepsilon R_{\mathrm{b}}^q$ ($q = 1,\dots,Q$) and sum (4.12) over $q = 1,\dots,Q$:
+  - The $\mathcal C$ terms and fine $\mathcal V\cup\mathcal D_p\cup\mathcal D_2$ terms sum exactly as in `refs/neon-notes.md` Theorem 5.10 to at most $90 A_C + 4(A_V + A_D(\mathcal D_p) + A_D(\mathcal D_2)) + 2(\log 3)(A_{\mathrm{area}}(\mathcal V) + A_{\mathrm{area}}(\mathcal D_p) + A_{\mathrm{area}}(\mathcal D_2)) + \frac{2 A_{\mathrm{area}}}{Q} L_0$.
+  - For each $k\in\mathcal V$ with $\{q : \rho_q \le r_k\} \ne \emptyset$, letting $q_{\max} := \max\{q : \rho_q \le r_k\}$, we have $\rho_{q_{\max} - j} \le r_k R_{\mathrm{b}}^{-j}$ ($j \ge 0$), so (using $1 + 2 R_{\mathrm{b}} < 3 R_{\mathrm{b}}$ and $R_{\mathrm{b}} \ge 2$)
+    $$
+    2\sum_{\substack{1\le q\le Q \\ \rho_q \le r_k}} \pi\rho_q^2\log(1 + 2 R_{\mathrm{b}})
+    \ \le\ 2|B_{r_k}|(\log 3 + \log R_{\mathrm{b}})\sum_{j=0}^\infty R_{\mathrm{b}}^{-2j}
+    \ =\ \frac{2}{1 - R_{\mathrm{b}}^{-2}}|B_{r_k}|(\log 3 + \log R_{\mathrm{b}})
+    \ \le\ \frac{8}{3}|B_{r_k}|\log 3 + \frac{8}{3}\frac{|B_{r_k}|}{Q} L_0.
+    $$
+  - Summing over $k\in\mathcal V$, the total $L_0 / Q$ coefficient is at most $(2 + \frac{8}{3}) A_{\mathrm{area}}(\mathcal V) + 2(A_{\mathrm{area}} - A_{\mathrm{area}}(\mathcal V)) < 5 A_{\mathrm{area}}$, so $\frac{5 A_{\mathrm{area}}}{Q} L_0 \le \frac{\kappa}{16} L_0$. Meanwhile, $(2 + \frac{8}{3})\log 3 = \frac{14}{3}\log 3 < 5.13 < 6$, and $\sum_{q=1}^Q 510\sqrt{L_0/Q}\, A_{D, 2} = 510\sqrt{Q L_0}\, A_{D, 2} \le 510\sqrt{Q_* L_0}\, A_{D, 2}$.
+
+Subtracting $\frac{\kappa}{16} L_0$ proves (4.9). For (4.10), put $Z := K A_S + A_V + A_{\mathrm{area}}$ ($\kappa < 1/2$, $Q_* \le \frac{80}{\kappa}(Z + 1)$): (4.9) gives $\frac{\kappa}{16} L_0 \le \frac{80}{\kappa}(Z + 1)\cdot 132(Z + 1) + 6 Z < \frac{10563}{\kappa}(Z + 1)^2$, whence $Z + 1 > \frac{\kappa}{\sqrt{169008}}\sqrt{L_0} > \frac{\kappa}{412}\sqrt{L_0}$. For (4.11), put $W := 1 + K A_S + A_V + A_{D, 2} + A_{\mathrm{area}} + A_C$ ($L_0\ge 1$, $\kappa < 1/2$, $Q_* \le \frac{80}{\kappa} W$, $510\sqrt{80} < 4562$): (4.9) gives $\frac{\kappa}{16} L_0 \le \frac{115405}{\kappa} W^2 + \frac{4562}{\sqrt{\kappa}} W^{3/2}\sqrt{L_0}$. At least one summand exceeds $\frac{\kappa}{32} L_0$, giving either $W \ge \frac{\kappa}{\sqrt{3692960}}\sqrt{L_0} > \frac{\kappa}{1922}\sqrt{L_0}$ or $W \ge \frac{\kappa}{(32\cdot 4562)^{2/3}} L_0^{1/3} > \frac{\kappa}{2773} L_0^{1/3}$; since $L_0 \ge 1$, both yield (4.11). $\square$
+
+---
+
+### 4.4 Numerical Verification of Wave 2 Theorems and Exact-Grid Search in $S_V + S_H + R$ [NUMERICAL]
+
+All Wave 2 computations were executed in compiled C (`clang -O2 -lm`) in `scripts/verify_wave2.c` and `scripts/search_sv_sh_r.c`.
+
+1. **Lemma 4.2 on the adversarial needle-tip logarithmic spike (`scripts/verify_wave2.c`):**
+   - Constructed the divergence-free logarithmic dipole $w = \nabla^\perp(y\, g(r))$ with $g(r) = \frac{\log((R^2 + s_0^2)/(r^2 + s_0^2))}{2\log(R/s_0)}\,\text{bump}(r/R)$ ($R = 0.12$, $|w(0.5, 0.5)| = 1$) on a $256\times 256$ periodic grid, and evaluated the exact periodic 2D Euclidean distance transform (Felzenszwalb–Huttenlocher algorithm) on $6\times 6$ shifted slit disks $D(c)$ of radius $\rho = 0.08$ with a needle slit poking to the center.
+   - Across $(\delta, s_0) \in \{(0.020, 0.015), (0.010, 0.008), (0.005, 0.004)\}$: $\|D_x w\|_{L^2}$ decreased from $3.4474 \to 2.8445 \to 2.3865$ while $\mathrm{Coop}(w_{\mathrm{low}})$ increased from $0.0860 \to 0.1313 \to 0.1316$, confirming that $\mathrm{Coop}(w_{\mathrm{low}})/\|D_x w\|_{L^2}$ grows as $\delta\downarrow 0$ while staying well below the proved bounds:
+     - $\|w_{\mathrm{high}}\|_{L^1} / (\delta\|D_x w\|_{L^2}) \in \{0.013, 0.007, 0.003\}$ (all $\le 1$);
+     - $\mathrm{Coop}(w_{\mathrm{low}}) / \big((240 + 60\sqrt{2}\sqrt{\log(\rho/\delta)})\|D_x w\|_{L^2}\big) \in \{7\times 10^{-5}, 1.3\times 10^{-4}, 1.4\times 10^{-4}\}$ (all $\le 1$).
+2. **Theorem 4.4 coarse-vortex inner-split geometric sum (`scripts/verify_wave2.c`):**
+   - Across $Q = 15$ bands and $500$ log-spaced vortex radii $r_k$, $\max \big(\sum_{\rho_q\le r_k} 2\pi\rho_q^2\log(1 + 2 R_{\mathrm{b}})\big) / \big(\frac{8}{3}\pi r_k^2(\log 3 + \log R_{\mathrm{b}})\big)$ equalled $0.89824$ ($R_{\mathrm{b}} = 2$), $0.70738$ ($R_{\mathrm{b}} = 4$), $0.67813$ ($R_{\mathrm{b}} = 10$), and $0.69741$ ($R_{\mathrm{b}} = 100$) (all $\le 1$).
+3. **Exact-grid search and structured comparisons in $S_V + S_H + R$ (`scripts/search_sv_sh_r.c`):**
+   - Tested exact cell permutations on $(\mathbb Z/N\mathbb Z)^2$ ($N\in\{8, 16, 32, 64\}$) comparing periodic $V + H$ combs, discrete Arnold cat maps $C^k$, and stochastic greedy search ($30$ trials $\times$ $400$ candidate moves/step over vertical/horizontal strip shears, periodic combs, square quarter turns, and rectangle half turns) for $2\times 2$-box $\frac{1}{4}$-mixing.
+   - At small $N\in\{8, 16, 32\}$, $1$-step combs (cost $N/2 - 1 = 3, 7, 15$) and $C^k$ (cost $8, 8, 12, 16$ for $N = 8, 16, 32, 64$) dominate because sweeping overhead only wins asymptotically at large $B^J$; no non-standard low-cost $S_V + S_H + R$ mechanism emerged.
+
+---
+
+### 4.5 Structural Analysis of "A Second Level of Sharing" and Skinny Elliptic Vortices [HEURISTIC]
+
+We record two further structural obstructions from Wave 2 addressing `brief.md` Leads #2–#3 and Item 4:
+
+1. **Why sharing quarter turns $Q_I$ across scales fails ("second level of sharing"):**
+   - At a single refinement level $A_{B\ell}\to A_\ell$, the $O(1)$-cost local quarter-turn layer $Q_\ell$ can indeed be replaced by **one** global $90^\circ$ rotation $R_0$ of $(0, 1)^2$ (cost $1$) plus a tiny vertical correction shear $U_\ell$ of cost $1/B$: shifting odd half-columns of width $\ell/2$ by $B\ell/2$ produces $A_{B\ell}\oplus V_\ell$; applying $R_0$ gives $V_{B\ell}\oplus A_\ell$; and shifting odd columns of width $B\ell/2$ vertically by $\ell/2$ (cost $\frac{2}{B\ell}\cdot\frac{\ell}{2} = \frac{1}{B}$) produces $A_\ell$ exactly.
+   - However, attempting to apply all $J$ vertical combs *before* a single shared global rotation $R_0$ fails: without rotating the horizontal stripes of period $\ell_j$ before applying the $(\ell_{j-1})$-comb, the vertical period remains $1$ instead of $\ell_j$, forcing vertical shifts of size $1/2$ on $\ell_{j-1}^{-1}$ columns and inflating the shear cost from $B$ to $B^j$. Thus, while vertical *translations* commute across scales and can be shared via one sweeping front, *rotations* must rotate the stripe orientation by $\Theta(1)$ between consecutive scales, preventing a second level of sharing below $\Omega(J)$.
+2. **Skinny elliptic vortices (`refs/elliptic-vortex-approximation.pdf`) as local horizontal shears:**
+   - On a horizontal ellipse $E_{a, b}$ of semi-axes $a \gg b$, rotating by tiny angle $\theta = k b/a$ generates an approximate local horizontal shear $(x, y)\mapsto (x - k y,\, y + O(k b^2/a^2) x)$ of horizontal displacement $\Delta x \sim k b$ at smooth flow cost $\Theta(k a b) = \Theta(a\,\Delta x)$, whereas a rigid half-turn costs $\Theta(a^2)$.
+   - While this shows why elliptic vortices cannot be approximated by circular vortices + straight shears without losing $\log(a/b)$, it does **not** beat $O(L/\log L)$ for sweeping exchanges: pushing a vertical strip of width $\ell/2$ across a front by $\Delta x = \frac{3}{2}\ell$ requires flux $\Phi \sim \ell$ across the vertical midline, and any skinny ellipse of length $2\ell$ and height $L_y$ has cost-to-flux ratio $\sim (2\ell\Delta x)/(L_y\Delta x) = 2\ell/L_y$, which is minimized at $O(1)$ aspect ratio ($L_y \sim \ell$, matching the $2\ell\times\ell$ rectangle half-turn) and is globally capped by Theorem 1.2 (1.5).

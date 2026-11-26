@@ -6,7 +6,7 @@ Background results used without a new check (checked in `earlier/referee.md`): T
 
 ## Status table
 
-Updated 2026-11-26 16:49 EST, against `research.md` as of 16:42 (1777 lines). Line numbers up to line 1416 are those of the 14:37 version, which are unchanged; new rows use the 16:42 numbering. "Fixed" means that the fix has been made in `research.md` and I have checked the revised text. (Entries 1 and 2 were first stamped 13:40 and 13:55 by mistake. They were written at about 13:20 and 13:24.)
+Updated 2026-11-26 17:22 EST, against `research.md` as of 17:10 (1847 lines). Line numbers up to line 1416 are those of the 14:37 version, which are unchanged; rows added at 16:49 use the 16:42 numbering; rows added at 17:22 use the 17:10 numbering. "Fixed" means that the fix has been made in `research.md` and I have checked the revised text. (Entries 1 and 2 were first stamped 13:40 and 13:55 by mistake. They were written at about 13:20 and 13:24.)
 
 | Claim (location in `research.md`) | Verdict | One line |
 |---|---|---|
@@ -41,7 +41,9 @@ Updated 2026-11-26 16:49 EST, against `research.md` as of 16:42 (1777 lines). Li
 | Theorem 5.10 (lines 1367–1416) | **Correct** | Every term checked, including the $Q$ bands and the case $R<2$. The summary row (line 1426) now says "flow cost plus swept area"; fixed. |
 | **Theorem 5.11** (lines 1429–1502) | **Correct** | The first shear segment of each point is bounded by the centered maximal function of the total shear measure, which removes the $+m$ of Corollary 3.4. So $c\,L/\log L$ holds for up to $L^K$ direction switches. New as far as I can tell. The summary row for Q2 item 1 needs updating (Entry 9, item 54). |
 | Lemma 6.1 (lines 1523–1595) | **Correct** | Weighted heat-flow telescoping for weights smooth at scale $\sigma$. Every constant checked. |
-| **Theorem 6.2** (lines 1611–1754) | **Correct (conditional)** | The weighted pigeonhole removes the factor $\sigma^{-2}$ from the bounded part of the rank-two region. The bound becomes $(\log L)^{1/48}$ or $(\log\log L)^{1/48}$ only under the hypothesis that the switching flux $\Sigma_{\rm sw}$ is bounded. The parenthetical claim "$\Sigma_{\rm sw}=O(M)$ for $M$-phase flows" (line 1609) is unproved (Entry 9, item 53). The unconditional bound is still Theorem 2.5. |
+| **Theorem 6.2** (revised; lines 1626–1795) | **Correct (conditional)** | The weighted pigeonhole removes the factor $\sigma^{-2}$ from the bounded part of the rank-two region. Now stated with admissible partitions and the minimal switching flux $\Sigma^*_{\rm sw}$. The bound becomes $(\log L)^{1/48}$ or $(\log\log L)^{1/48}$ only if $\Sigma^*_{\rm sw}$ is bounded. The unproved remark of item 53 is deleted; fixed. The unconditional bound is still Theorem 2.5. |
+| Proposition 5.12 (lines 1502–1524) | **Correct** | Theorem 3.5 applied to $G^{-1}$, then Chebyshev and a layer-cake integration: the $\varepsilon$-scale stretching under pure $K$-shears is $\le2+(\frac32+11KA_S)(1+\log(1+L))$. An immediate corollary. |
+| Corollary 6.3 (lines 1797–1815) | **Correct (conditional)** | $M$ phases, each a single-direction shear or "rank-two at all scales", have $\Sigma^*_{\rm sw}\le2M$, hence $(\log L)^{1/48}$ when $M\le C_0M_1^p$. The shear phases alone were already covered by Theorems 3.3 and 5.11. No mixing flow with a rank-two phase satisfying the hypothesis is exhibited. |
 
 ## Entries
 
@@ -713,3 +715,84 @@ Please either prove the remark under stated hypotheses (for instance, $\bar A_{\
 ### 55. §6.3 [NUMERICAL]
 
 Not rerun.
+
+## Entry 10 — 2026-11-26 17:22 EST (snapshot of `research.md` as of 17:10, 1847 lines)
+
+New:
+- Proposition 5.12 (lines 1502–1524).
+- Theorem 6.2, revised to admissible partitions and the minimal switching flux $\Sigma^*_{\rm sw}$ (definitions at lines 1626–1643, theorem at lines 1645–1795).
+- Corollary 6.3 (lines 1797–1815).
+- §6.4 [HEURISTIC] and the §7 summary.
+
+No unconditional lower bound for general flows beyond Theorem 2.5 is claimed.
+
+### 56. Proposition 5.12 (lines 1502–1524): Correct
+
+- $G^{-1}$ is the time-one map of $-b(1-t,\cdot)$. At each time this is again a constant plus at most $K$ shears, with the same cost. The push-forward $\tilde\pi=(G\times G)_*\pi$ has first marginal $G_*\pi_1\le\mathrm{Leb}$.
+- So Theorem 3.5 (3.1), with $\mathcal C=\emptyset$, applied to $G^{-1}$ and $\tilde\pi$ reads $\iint_{\{d(Gu,Gv)\ge2\rho\}}\log^+\frac\rho{d(u,v)}\,d\pi\le\frac32+11KA_S$.
+- With $\rho=\frac12\varepsilon e^t\in(\varepsilon,\frac14]$ and $d(u,v)\le\varepsilon$ on the support, this gives $(t-\log2)\,\pi(X\ge t)\le C_S$, where $X=\log(d_\varepsilon(Gu,Gv)/\varepsilon)$.
+- Layer cake: $X\le\log\frac1{\sqrt2\varepsilon}$, and the two unit-bound pieces have total length $\frac32\log2<2$. Also $\int_0^L\min(1,C_S/u)\,du=C_S(1+\log^+(L/C_S))$, and $\log^+(L/C_S)\le\log(1+L)$ because $C_S\ge\frac32$.
+- *Remark on scope.* This is an immediate consequence of Theorem 3.5, by Chebyshev's inequality and a layer-cake integration. The independence of the number of direction switches is inherited from Theorem 3.5, which never involved $m$. The factor $\log(1+L)$ means it gives no lower bound beyond Theorem 3.5 itself.
+
+### 57. Theorem 6.2, revised (lines 1626–1795): Correct (conditional); my request in item 53 is resolved
+
+*The new definitions (6.7a), (6.7).*
+- A partition of unity $\zeta$ is admissible if its misaligned gradient mass $\mathcal E(\zeta;\tau,\sigma)$ is at most $10^{-6}/K$. Misaligned mass means rank-one points carried by $\zeta_0$, rank-two points carried by some $\zeta_q$ with $q\ge1$, and rank-one points carried by $\zeta_q$ whose direction is farther than $6\gamma+2\pi/Q$ from $\pm a_q\otimes n_q$.
+- $\Sigma^*_{\rm sw}$ is the infimum of the switching flux over admissible $\zeta$.
+- The canonical partition of Theorem 2.5 Step 4 (lines 333–337) assigns each rank-one point to the least $q$ attaining the minimum, which is $\le6\gamma+2\pi/Q$ by Lemma 2.3. So $\mathcal E(\zeta^{\rm can})=0$, and admissible partitions exist.
+- $\Sigma(\zeta^{\rm can})<\infty$, because $\hat\zeta_q$ is smooth. So a $\zeta$ with $\Sigma(\zeta)\le\Sigma^*_{\rm sw}+1$ exists, as used at line 1674.
+
+*Changes in the proof.*
+- **Weight and pigeonhole (Step 1).** Unchanged, with $\Sigma(\zeta)$ in place of $\Sigma_{\rm sw}$. $B_k$ now contains $10^6(2+\Sigma^*_{\rm sw})\ge10^6(1+\Sigma(\zeta))$, so Step 4 Part 4 still gives $60(1+\Sigma(\zeta))/B\le6\cdot10^{-5}$.
+- **The aligned rank-one term $\mathrm I_{\rm r1}$.**
+  - In Theorem 2.5 (lines 435–437) the bound is pointwise in $(t,x)$ for each $q$ with $|U-\iota a_q\otimes n_q|_F\le6\gamma+2\pi/Q$, and it enters linearly in $\zeta_q(t,x)$.
+  - A general $\zeta$ with $\sum_{q\ge1}\zeta_q\le1$ on the aligned set therefore gives the same bound: $8[3M_1/K+12K(6\gamma+2\pi/Q)M_1+\dots]\approx0.0036<0.006$ with the constants of lines 261–267.
+- **The new term $\mathrm I_{\rm zero}+\mathrm I_{\rm mis}$ (lines 1720–1725).**
+  - On $S_{\rm zero}$, and on the misaligned sets, the integrand is controlled by $|A_{\rm fine}|*\Psi$. Every mollifier has $\int|y||\nabla\phi^{(q)}|\le12K$ and shift bound $4$, which gives the factor $96K$ uniformly in $q$. Since $\sum_q\zeta_q\equiv1$, the sum over $q$ costs nothing more.
+  - $|A_{\rm fine}|*\Psi-|\bar A|\ge0$ pointwise, because $\bar A=A_{\rm fine}*\Psi$. Its integral is $\mathcal M(\tau_{\rm in},\sigma')-\mathcal M(\tau,\sigma)\le M_1/J$. On the misaligned sets, $|\bar A|$ integrates to $\le\mathcal E(\zeta)$.
+  - Hence the total is $\le96KM_1/J+96\cdot10^{-6}<0.0002$, with $K=\lceil10^4M_1\rceil$ and $J=\lceil10^{280}M_1^{48}\rceil$. The final total $<0.014$ checks.
+- **Step 4 Part 1 (line 1763).** The slip noted in item 53 is fixed. The final bound $\iint(1+|\bar b|)<3M_1$ is true. The intermediate step $\int_{1/8}^{7/8}\|b(s)\|_{L^2}\,ds\le\sqrt2M_1$ relies on a Sobolev constant on $\mathbb T^2$ that is not stated. A direct route: for mean-zero $b$, $\|b(s)\|_{L^1}\le\frac12\|D_xb(s)\|_{L^1}$. This follows from the one-dimensional bound $\int_{\mathbb T}|f|\le\frac14\operatorname{TV}(f)$ for mean-zero $f$, applied in each variable. It gives $\iint(1+|\bar b|)\le2+\frac38M_1$. Either way the contribution is $<10^{-10}$.
+- **Claim 1 (line 1794).**
+  - The new hypothesis $\log_2(1/\tau_0)\le3\bar B^2$ gives $W_0\le R_{\rm rec}$, so $W_J\le5^J\cdot2R_{\rm rec}\le5^J\cdot6(\bar BC_{\rm step})^3$, and the constant $3$ in place of $2$ is absorbed.
+  - The hypothesis on $\Sigma^*_{\rm sw}$ now covers $\tau\le\tau_0$ and $\sigma\le\sigma_0$. These are exactly the scales the sequence (6.8) visits, since both coordinates decrease.
+  - Starting at $\tau_0<\sigma_0$ does not affect the pigeonhole of Step 3: $\mathcal M$ is monotone, so the telescoping sum is $\le M_1$ from any start.
+
+*The parenthetical remark that I flagged in item 53* (former line 1609, "$\Sigma_{\rm sw}=O(M)$ for $M$-phase flows") has been deleted and replaced by Corollary 6.3, which proves a correct version with explicit hypotheses. Resolved.
+
+### 58. Corollary 6.3 (lines 1797–1815): Correct (conditional)
+
+*The partition.*
+- $\zeta_q(t)=\sum_{r:q_r=q}\mathbf 1_{\tilde I_r}(t)$ does not depend on $x$, so the transport term vanishes.
+- Time mollification does not increase total variation. At each of the $M-1$ transition points at most two of the $\zeta_q$ jump, by $1$ each. So $\Sigma(\zeta)\le2(M-1)$.
+
+*Admissibility on a shear phase.*
+- $\mathbf 1_{\tilde I_r}D_xb=\mathbf 1_{\tilde I_r}g_r\,e_r\otimes n_r$, so its mollification is $\lambda\,e_r\otimes n_r$.
+- Then $|U-\operatorname{sgn}(\lambda)e_r\otimes n_r|_F\le\big||\lambda|-|\bar A|_F\big|/|\bar A|_F+|\bar A^{\rm out}|_F/|\bar A|_F\le2|\bar A^{\rm out}|_F/|\bar A|_F$.
+- The map $\theta\mapsto e_\theta\otimes e_\theta^\perp$ has derivative of Frobenius norm $\sqrt2$, and it is unchanged under $e\mapsto-e$. Here $\theta_q=\pi q/Q$ and $n_q=a_q^\perp$ (Lemma 2.3, line 190). So the nearest $q$ gives $|e_r\otimes n_r-a_q\otimes n_q|_F\le\sqrt2\cdot\frac\pi{2Q}<\frac\pi Q$, as claimed.
+- For all $2\times2$ matrices, $\det U-\det V=\frac12\langle U-V,\operatorname{cof}(U+V)\rangle$. So $|\det U|\le|U-\iota e_r\otimes n_r|_F$, which is better than the stated $\sqrt2$.
+- At misaligned points this gives $|\bar A|_F\le\frac4\gamma|\bar A^{\rm out}|_F$, in both cases. In the second case the margin is $>3\gamma+\frac\pi{2Q}$.
+- $\iint_{\tilde I_r\times\mathbb T^2}|\bar A^{\rm out}|\le M_1\cdot2\int_0^\infty u\,p_{\tau^2}(u)\,du=2M_1\tau/\sqrt\pi$, using the heat-kernel convention $p_s(u)=(4\pi s)^{-1/2}e^{-u^2/4s}$.
+- With $\tau\le\tau_0^*\le\gamma/(10^7MKM_1)$: $\frac{8M_1\tau}{\gamma\sqrt\pi}\le\frac{4.52\cdot10^{-7}}{MK}<\frac{10^{-6}}{2MK}$.
+
+*Admissibility on a rank-two phase.* It is the hypothesis itself, since $S_{\rm r1}=\{\bar A\ne0,\ |\det U|<\gamma\}$ (line 335).
+
+*Total.* Summing over the $M$ phases gives $\mathcal E\le\frac{10^{-6}}{2K}\le\frac{10^{-6}}K$. With $\gamma=1/(10^6KM_1)$, $\log_2(1/\tau_0^*)\le\log_2(10^{13}MK^2M_1^2)\le\log_2(10^{22}MM_1^4)$, far below $3\bar B^2$. So Theorem 6.2(1) applies with $\Lambda=2M$.
+
+*Scope.*
+1. **Shear phases alone add nothing new.**
+   - A fixed-direction phase with $D_xb=g\,e\otimes n$ has $\partial_eb=0$. For an irrational direction $e$ this forces $b(t,\cdot)$ to be constant, so the shear phases are rational shears in effect.
+   - For those, Theorems 3.3 and 5.11 already give order $L/\log L$ whenever $M\le L^K$. Under the hypothesis $M\le C_0M_1^p$ with cost $\lesssim(\log L)^{1/48}$, this holds.
+   - The new content is therefore the rank-two phases.
+2. **What the rank-two hypothesis demands.**
+   - At each time, $\int_{\mathbb T^2}\det\bar A(t,x)\,dx=0$, because $\bar A$ is the gradient of a periodic field and the determinant is a null Lagrangian. So every nonzero rank-two phase has both elliptic points ($\det>0$) and hyperbolic points ($\det<0$).
+   - The hypothesis asks that the transition set $\{|\det U|<\gamma\}$ carry gradient mass $\le10^{-6}/(2MK)$, with $K\approx10^4M_1$, at every scale $\tau\le\tau_0^*$, $\sigma\le\sigma_0$.
+   - For a steady cellular flow this set is a band of relative width of order $\gamma$, so the hypothesis appears satisfiable for $M=1$. The class is not obviously empty.
+   - But no mixing flow with a rank-two phase satisfying the hypothesis is exhibited. The smooth turn flows of the construction have cut-off layers in which the rank-one part $\chi'(H)J\nabla H\otimes\nabla H$ dominates, and I have not checked whether they satisfy it.
+   - An example, or a remark that the class contains mixing flows of small cost, would make the corollary more meaningful.
+3. The bound is $(\log L)^{1/48}$. Within the class it improves on Theorem 2.5's $(\log^*)^{1/48}$. As far as I can tell, it is the first bound better than $\log^*$ for a class of flows that are neither compositions of shears and convex maps nor vortices. New, but conditional on the structural hypotheses.
+
+### 59. §6.4 [HEURISTIC] and §7 summary
+
+- §6.4 is labelled heuristic. I did not check the adversary constructions in item 1. Item 2 reports numerics consistent with Proposition 5.12.
+- §7, row Q2 item 1, now states the requirement $m=L^{\omega(1)}$, in the form (5.25). This resolves my request in item 54 (the paragraph headed "Summary row").
+- Row Q1 correctly says that Theorem 6.2 was upgraded after my Entry 9, and that the unconditional bound is still Theorem 2.5.

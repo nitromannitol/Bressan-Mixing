@@ -9,7 +9,7 @@ Background results used without a new check:
 
 ## Status table
 
-Updated 2026-11-26 17:02 EST, against `research.md` as of 16:59 (953 lines). Line numbers: §§1–3.1 unchanged; Proposition 3.3 is at line 418, Theorem 3.4 at line 428; §7 rows use the current numbering (Theorem 7.2 at line 774, Proposition 7.5 at line 895). No unconditional lower bound for general smooth flows has been claimed; §7 gives conditional reductions.
+Updated 2026-11-26 17:16 EST, against `research.md` as of 17:06 (1027 lines). Line numbers: §§1–3.1 unchanged; Proposition 3.3 is at line 418, Theorem 3.4 at line 428; §7 rows use the current numbering (Theorem 7.2 at line 774, Proposition 7.5 at line 895); Theorem 8.1 is at line 965. No lower bound for general flows has been claimed.
 
 | Claim (location in `research.md`) | Verdict | One line |
 |---|---|---|
@@ -38,6 +38,7 @@ Updated 2026-11-26 17:02 EST, against `research.md` as of 16:59 (953 lines). Lin
 | Proposition 7.3 (lines 833–846) | **Correct** | Reduction to the unit-cost Bianchini increment $\Gamma^*$; elementary. |
 | Proposition 7.4 (lines 852–889) | **Correct** | A weak bound for the outer-supremum maximal function along trajectories, with factor $K_\varepsilon$; and the count of Jacobian resets, $\int m\le2\operatorname{cost}$. Elementary. |
 | Proposition 7.5 (lines 895–919) | **Correct** | A shear of cost $2\varepsilon$ stretches pairs by $\gtrsim\operatorname{cost}\cdot L$, so Lemma 2.4 is sharp. The citation now reads $48$; fixed. |
+| Theorem 8.1 (lines 965–1002) | **Correct (conditional reduction)** | (8.2): $\Lambda^*(\varepsilon)\le8+2\int_1^L\eta^*_{\rm conc}(e^x)dx$, with the $\frac78$-concentration radius in place of the mean oscillation, so thin sets no longer count. (8.3) holds at one radius and threshold $1$ only. (8.4)–(8.5): one disk with a small Lagrangian budget and two separated sets of relative measure $\ge\frac1{32}$. No decay of $\eta^*_{\rm conc}$ is proved. |
 
 ## Entries
 
@@ -378,3 +379,72 @@ The citation now reads $48$, the displayed bound of Lemma 2.4 at $c_0=1$. This c
 - **Rates.** $\eta^*\le C/\log\Lambda$ gives $\Lambda^*\lesssim\log L$, hence $M\gtrsim L/\log L$. $\eta^*\le C\log\log\Lambda/\log\Lambda$ gives $(\log L)^2$, hence $M\gtrsim L/(\log L)^2$. $(\log\Lambda)^{-\gamma}$ with $\gamma<1$ gives $L^{1-\gamma}$, hence $M\gtrsim L^\gamma$. All checked.
 - **Scope.** All of these are still conditional on decay of $\eta^*$, which is not proved. The ceiling near $\sqrt{L/\log L}$ that I noted in item 27 applied to the single-cutoff form. It no longer applies to (7.3): with the decay $\frac{\log\log\Lambda}{\log\Lambda}$ suggested in §7.4, (7.3) would give $L/(\log L)^2$. The target $L/\log L$ needs exactly the borderline decay $1/\log\Lambda$, which by the bullet above is the slowest decay still allowed up to constants. I have updated item 27 accordingly.
 - **The fixed-flow estimate in §7.4, item 1** (the integral in (7.2b) for one slice of the construction is $\asymp\log L$) is labelled heuristic. I did not check it.
+
+## Entry 8 — 2026-11-26 17:16 EST (snapshot of `research.md` as of 17:06, 1027 lines)
+
+New: §8, with Theorem 8.1 at lines 965–1002 [PROVED], and the rewritten last sentence of the proof of (7.3) at line 827. Neither is a lower bound for general flows. Theorem 8.1 is a conditional reduction, like Theorem 7.2.
+
+### 34. Line 827, proof of (7.3): Correct; closes my request in item 33
+
+- On $(0,e)$: $2\int_0^e\frac{32}{1+32\lambda}\,d\lambda=2\log(1+32e)\approx8.954<9$, using $\eta^*\le1$.
+- On $(e,(e^L-1)/32)$: $\frac{32}{1+32\lambda}<\frac1\lambda$, and the range lies inside $(e,e^L)$, so the substitution $\lambda=e^x$ gives $\le2\int_1^L\eta^*(e^x)\,dx$.
+- This is simpler than the substitution I used in item 33, and gives the same constant $9$.
+
+### 35. Theorem 8.1 (lines 965–1002): Correct
+
+Notation (lines 955–961):
+- $D=\widehat X_1-\mathrm{id}$ is the lifted displacement.
+- $\mathcal R_{\rm conc}(D;B)$ is the least $t$ such that $|D-c|\le t$ on $\frac78$ of the disk $B$, for some vector $c$.
+- $\mathcal M_{\rm conc}(D)(u)=\sup_{0<\rho\le1/8}\mathcal R_{\rm conc}(D;\overline{B_\rho(\hat u)})/\rho$.
+- $E^{\rm conc}_\Lambda=\{\mathcal M_{\rm conc}>\Lambda\}$, and $\eta^*_{\rm conc}(\Lambda)$ is the supremum of $|E^{\rm conc}_\Lambda(b)|$ over smooth divergence-free $b$ with $\operatorname{cost}(b)\le1$.
+
+*Part 1, attainment and continuity (line 994).*
+- The near-optimal centres $c_n$ are bounded.
+- The set of points lying in infinitely many of the sets $S_{n_k}$ has measure $\ge\limsup|S_{n_k}|\ge\frac78|B|$, by continuity from above in the finite measure space $B$. Each such point satisfies $|D-c_*|\le t_*$.
+- Translating the disk by $h$ changes $\mathcal R_{\rm conc}$ by at most the modulus of continuity $\omega_D(|h|)$. Since $D$ is periodic and continuous, it is uniformly continuous.
+- So each $\mathcal R_{\rm conc}(D;\overline{B_\rho(\cdot)})$ is continuous, $\mathcal M_{\rm conc}$ is lower semicontinuous, and $E^{\rm conc}_\Lambda$ is open.
+
+*Part 1, comparison (line 994).*
+- Markov's inequality with $c=(D)_B$ gives $\mathcal R_{\rm conc}\le8\fint_B|D-(D)_B|$.
+- The supremum in $\mathcal M_{\rm osc}$ (line 776) runs over $\rho\le\sqrt2$, a larger range than $\rho\le\frac18$. So $\mathcal M_{\rm conc}\le8\mathcal M_{\rm osc}$ holds as stated, and $\eta^*_{\rm conc}(\Lambda)\le\eta^*(\Lambda/8)$.
+
+*Part 1, (8.1) (line 995).*
+- If $d(u,v)>\frac1{16}$: the ratio is at most $\max(\frac1{\sqrt2},\varepsilon)/\max(\frac1{16},\varepsilon)\le8\sqrt2<13\le1+12\Lambda$, since the torus has diameter $\frac1{\sqrt2}$.
+- If $r=d(u,v)\le\frac1{16}$, every radius used ($2^{-m}r$ and $2r$) is $\le\frac18$. So membership in $F^{\rm conc}_\Lambda$ gives the concentration bound at each of them.
+- Consecutive disks $B_{m+1}\subset B_m$: the bad sets have relative measure $\le\frac12+\frac18<1$ in $B_{m+1}$. So the good sets meet, and $|c_{m+1}-c_m|\le\frac32\Lambda2^{-m}r$. Summing gives $|D(\hat u)-c_0|\le3\Lambda r$, and $c_m\to D(\hat u)$ by continuity.
+- The same holds for $\hat v$.
+- Both $B_r(\hat u)$ and $B_r(\hat v)$ lie in $B_{2r}(\hat u)$, because $|\hat v-\hat u|=r$, and each has a quarter of its area. Bad relative measure $\le\frac12+\frac18$ again, so each centre is within $3\Lambda r$ of $c_*$.
+- Total: $|D(\hat v)-D(\hat u)|\le12\Lambda r$, so $|\widehat X_1\hat v-\widehat X_1\hat u|\le(1+12\Lambda)r$. Taking $\max(\cdot,\varepsilon)$ preserves the bound, since $1+12\Lambda\ge1$.
+
+*Part 1, (8.2) (line 995).*
+- Take $\Lambda=\max(\tilde m(u),\tilde m(v))$, where $\tilde m=\max(1,\mathcal M_{\rm conc})$. The log-ratio is $\le\min(L,\log(1+12\Lambda))$, which is at most the sum of the two one-point terms.
+- Layer cake with $s=\log(1+12\lambda)$, split at $\lambda=e$:
+  - below $e$: $2\log(1+12e)\approx7.03<8$;
+  - above $e$: $\{\tilde m>\lambda\}=E^{\rm conc}_\lambda$ and $\frac{12}{1+12\lambda}<\frac1\lambda$, which gives $2\int_1^L\eta^*_{\rm conc}(e^x)\,dx$.
+- The structure is that of (7.3), which I checked in items 33–34.
+
+*Part 2, (8.3) (lines 996–1000).*
+- For $0<|h|\le\rho$: $\mathbf 1\{|D(\hat u+h)-D(\hat u)|>\rho\}\le\min(|D(\hat u+h)-D(\hat u)|/|h|,1)$.
+- Proposition 4.1 of `refs/neon-notes.md` is (4.1), $\int\min(|X_1(u+h)-X_1(u)-h|/|h|,1)\,du\le16\operatorname{cost}(b)$ for $0<|h|\le\frac18$. I checked it as Correct in `~/bressan-neon-cp/referee.md`. Its integrand is the same quantity, since $X_1(u+h)-X_1(u)-h=D(u+h)-D(u)$.
+- Averaging over $h$, then testing $c=D(\hat u)$ and applying Markov's inequality at level $\frac18$, gives $128\operatorname{cost}(b)$.
+
+*Part 3, the Vitali selection, (8.4) (line 1001).*
+- Inner regularity gives a compact $K$. Each point of $K$ has an open disk with $\mathcal R_{\rm conc}>\Lambda\rho$; take a finite subcover.
+- The greedy selection by decreasing radius uses only the triangle inequality for the torus distance. It gives $K\subset\bigcup B_{3\rho_j}(u_j)$.
+- Since $3\rho_j\le\frac38<\frac12$, each tripled disk is embedded, with area $9\pi\rho_j^2$. So $\sum|B_{\rho_j}|\ge\frac{9\alpha}{10\cdot9}=\frac\alpha{10}$.
+- Disjointness and area preservation give $\sum_j\int_{B_{\rho_j}}g_{\rm Lag}\le\operatorname{cost}(b)$, where $g_{\rm Lag}(u)=\int_0^1|D_xb(t,X_tu)|_F\,dt$. Averaging then gives (8.4) for one of the selected disks.
+
+*Part 3, the two separated sets, (8.5) (line 1002).*
+- Take medians $m_1,m_2$ of the coordinates of $D$ on $B_*$. Since $\mathcal R_{\rm conc}(D;B_*)>\Lambda\rho$, the vector $c_0=(m_1,m_2)$ fails. So the set where $|D_i-m_i|\le\Lambda\rho/\sqrt2$ for both $i$ has measure $<\frac78|B_*|$, and some coordinate $i$ has an exceedance set of measure $>\frac1{16}|B_*|$.
+- One of its two sides has measure $>\frac1{32}|B_*|$. Pair it with the opposite half-median set, of measure $\ge\frac12|B_*|$.
+- Pointwise, $\widehat X_{1,i}(\zeta_+)-\widehat X_{1,i}(\zeta_-)>(\Lambda/\sqrt2-2)\rho$. The bound holds for every pair, so it holds for the infimum minus the supremum with $\ge$.
+- $\Lambda/\sqrt2-2>\Lambda/3$ if and only if $\Lambda>2/(\frac1{\sqrt2}-\frac13)\approx5.35$, so $\Lambda\ge6$ suffices.
+
+*Scope.*
+1. (8.2) moves the open problem to the decay of $\eta^*_{\rm conc}$; it does not prove any decay. The necessary condition of item 33 carries over: since $\Lambda^*(\varepsilon)\ge c_0\log L$ (Proposition 1.3(2)), $\int_1^L\eta^*_{\rm conc}(e^x)\,dx\ge\frac{c_0}2\log L-4$. So $\eta^*_{\rm conc}$ cannot decay faster than $1/\log\Lambda$ either. The target $L/\log L$ again needs exactly that borderline decay. The gain over (7.3) is that $\eta^*_{\rm conc}\le\eta^*(\cdot/8)$, and thin sets no longer count.
+2. (8.3) is at threshold $1$ only. Its proof gives no decay in the threshold, because the integrand of Proposition 4.1 is truncated at $1$. Moreover $E^{\rm conc}_\Lambda$ takes a supremum over radii, and a union bound over the $\asymp L$ dyadic radii gives only $O(L\operatorname{cost})$. So (8.3) says nothing about $\eta^*_{\rm conc}(\Lambda)$ for large $\Lambda$. The words "scale-invariant single-radius rigidity" are accurate; the heading of §8 should not suggest more.
+3. Part 3 is a conjunction of (8.4) and (8.5) in one disk, not a dichotomy. Calling it a "dichotomy" (heading and line 981) is a misnomer only.
+
+*Novelty.* The ingredients (concentration radius, Campanato-type telescoping, Vitali covering) are standard. The specific reduction is new as far as I can tell.
+
+*§8.2* is labelled heuristic; I did not check it. *§8.3*: the reported numbers are consistent with a direct computation. The strip occupies at most a fraction $2w/(\pi\rho)\approx0.085<\frac18$ of each disk of radius $\rho=0.06$. So $D$ is constant on more than $\frac78$ of each disk, and $\mathcal R_{\rm conc}=0$.
