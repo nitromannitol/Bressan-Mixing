@@ -100,13 +100,13 @@ The proof of Theorem 2 of the companion paper (Section 2) needs bounds on the sp
 | `Bressan.Speed.first_refinement` | A flow carries $A_1$ to within area $\eta$ of $A_{1/n}$ at cost at most $Cn$, with integral of the speed at most $1/4+C/n$. | §2, Step 1 | frozen |
 | `Bressan.Speed.rescale` | The field $v(t,Nz)/N$ has the same cost, speed divided by $N$, and carries $A_{1/N}$ to $A_{1/(Nd)}$ with the error with which $v$ carries $A_1$ to $A_{1/d}$. | §2, Step 3 | frozen |
 | `Bressan.Speed.time_change` | A change of time turns a bound $V$ on the integral of the speed into the bound $V+\delta$ on the speed at every time, with the same time-one map and cost. | §2, Step 4 | frozen |
-| `Bressan.Separation.flow_exists` | A smooth field on the plane that is bounded and uniformly Lipschitz for $0\leq t\leq1$ has a flow on $[0,1]$. | §3, Step 3 | frozen |
-| `Bressan.Separation.curve_unique` | Its solution curves on $[0,1]$ are determined by their initial points. | §3, Step 3 | frozen |
-| `Bressan.Separation.flow_continuous` | The maps of its flow are continuous. | §3, Step 2 | frozen |
-| `Bressan.Separation.flow_area` | If the field is divergence-free, the maps of its flow preserve area. | §1, after Theorem 1 | frozen |
-| `Bressan.Separation.displacement_le` | A trajectory moves at most the bound on the speed times the elapsed time. | §3, Step 3 | frozen |
-| `Bressan.Separation.boundedLipschitz_of_support` | A smooth field that vanishes off a box is bounded and uniformly Lipschitz. | §3, Step 3 | frozen |
-| `Bressan.Separation.boundedLipschitz_of_periodic` | A smooth $\mathbb Z^2$-periodic field is bounded and uniformly Lipschitz. | §3, Step 3 | frozen |
+| `Bressan.Separation.flow_exists` | A smooth field on the plane that is bounded and uniformly Lipschitz for $0\leq t\leq1$ has a flow on $[0,1]$. | §3, Step 3 | proved |
+| `Bressan.Separation.curve_unique` | Its solution curves on $[0,1]$ are determined by their initial points. | §3, Step 3 | proved |
+| `Bressan.Separation.flow_continuous` | The maps of its flow are continuous. | §3, Step 2 | proved |
+| `Bressan.Separation.flow_area` | If the field is divergence-free, the maps of its flow preserve area. | §1, after Theorem 1 | proved |
+| `Bressan.Separation.displacement_le` | A trajectory moves at most the bound on the speed times the elapsed time. | §3, Step 3 | proved |
+| `Bressan.Separation.boundedLipschitz_of_support` | A smooth field that vanishes off a box is bounded and uniformly Lipschitz. | §3, Step 3 | proved |
+| `Bressan.Separation.boundedLipschitz_of_periodic` | A smooth $\mathbb Z^2$-periodic field is bounded and uniformly Lipschitz. | §3, Step 3 | proved |
 | `Bressan.Separation.selection` | The selected set $S$ is open and has area at least $1/6-h/4-\eta-4a$. | §3, Step 2 | frozen |
 | `Bressan.Separation.localization` | The cutoff $\nabla^\perp(\chi\psi)$ of the stream function with $\psi(t,0)=0$ agrees with the field on $[-2,2]^2$, vanishes off $[-4,4]^2$, has speed at most $C$ times that of the field, and cost at most $C$ times the cost on the torus plus the speed. | §3, Step 3 | frozen |
 | `Bressan.Separation.dilation` | The dilation $D(z)=\lambda(z-c)$ conjugates a flow on the plane to the flow of $\lambda w(t,D^{-1}z)$, with total variation multiplied by $\lambda^2$. | §3, Step 4 | frozen |
