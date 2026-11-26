@@ -72,3 +72,6 @@ import Bressan.TurnsTheoremMeasure
 import Bressan.TurnsConstructionMoves
 import Bressan.TurnsConstructionWord
 import Bressan.TurnsConstructionCost
+import Bressan.TurnsPairsWeakBasic
+import Bressan.TurnsPairsWeakArcs
+import Bressan.TurnsPairsWeakCount
