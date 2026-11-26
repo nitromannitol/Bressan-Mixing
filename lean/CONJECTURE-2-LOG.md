@@ -1,0 +1,77 @@
+# Log of the formalization of the companion paper
+
+This log records the formalization of *Mixing at bounded speed and separating nearby sets in the plane* and of the failure of Bressan's Conjecture 2: what is frozen, what is proved, the results of the build, of the axiom check and of the comparator, and the open problems. Builds run on the Linux machine work-comp against the compiled Mathlib at commit `81a5d257c8e410db227a6665ed08f64fea08e997` with Lean 4.32.0.
+
+## 26 November 2026: statements and skeleton
+
+**Statements.** The following definitions were added at the end of [Statement.lean](Bressan/Statement.lean), which uses only Mathlib, and copied verbatim into [Challenge.lean](Challenge.lean).
+
+- `Bressan.lowerStripes`, `Bressan.stripes` and `Bressan.divergence`.
+- `Bressan.BandTheorem`, Theorem 1 of the paper *A counterexample to Bressan's mixing conjecture*, with the paper's strict bound $<\eta$ and its stripes $\{0\leq y\bmod d<d/2\}$.
+- `Bressan.Separation.SeparationBound` and `Bressan.Separation.Conjecture2`, Bressan's Conjecture 2. The constant depends only on $m\geq2$ and $\kappa'>0$, and the bound is required for every $\varepsilon\in(0,1)$. The total variation is an element of $[0,\infty]$, so that a field with a divergent integral does not satisfy the bound vacuously.
+- `Bressan.Separation.PlaneFlow`, `Bressan.Separation.box` and `Bressan.Separation.SeparationTheorem`, Theorem 1 of the companion paper.
+- `Bressan.Separation.SpeedTheorem`, Theorem 2 of the companion paper.
+
+While writing these statements a precedence error was found and corrected before the first commit: in Lean `f '' A ∆ B` means `f '' (A ∆ B)`, so every image is now parenthesized, as in `(X.trajectory 1 '' stripes 1) ∆ stripes d`.
+
+**Compared theorems.** `Bressan.band_theorem`, `Bressan.Separation.speed_theorem`, `Bressan.Separation.separation_theorem`, `Bressan.Separation.separation_bound_fails` and `Bressan.Separation.not_conjecture2` were added to [Challenge.lean](Challenge.lean), [Solution.lean](Solution.lean), [comparator.json](comparator.json), [scripts/Axioms.lean](scripts/Axioms.lean) and the axiom step of the [Lean build workflow](../.github/workflows/lean.yml), which now expects ten lines.
+
+**Skeleton.** The proofs of the ten compared theorems are complete except for 28 frozen inputs, each stated with its final statement and proved by `sorry`. They are listed in the [README](README.md#the-companion-paper). `band_theorem` depends on two of them (`divergence_free` and `cell_error`); the four theorems on the companion paper depend on all of them.
+
+**Build.** `lake build Bressan` and `lake build Challenge Solution` succeed. The only declarations that use `sorry` are the 28 frozen inputs.
+
+**Axioms.** `Bressan.counterexample`, `Bressan.no_logarithmic_lower_bound`, `Bressan.all_small_radii`, `Bressan.Consequences.joint_accuracy` and `Bressan.Consequences.superpolynomial_accuracy` depend only on `propext`, `Classical.choice` and `Quot.sound`. The five new theorems also depend on `sorryAx`.
+
+**Comparator.** On work-comp the comparator rejects the solution with `Illegal axiom detected: 'sorryAx'`. Run once with a scratch configuration that also permits `sorryAx` (not committed), it prints `Your solution is okay!`: every definition used in the ten statements is identical in `Challenge.lean` and in the library, and both kernels accept the proofs. Appending the new definitions to `Statement.lean`, rather than adding a second statement module, keeps the verbatim copy in `Challenge.lean` in one piece.
+
+**Open problems.**
+
+- Prove the 28 frozen inputs. The hardest are `band_speed`, which needs the flows of Theorem 1 of the paper to run the quarter turns of a column, and the half-turns of an exchange, at the same time in all rows; `first_refinement`, which needs a new exact identity for the slow first refinement; and `flow_area`, which needs the differentiability of the flow of a field on the plane in its initial point (Mathlib has existence and uniqueness of solutions, but not this).
+
+## 26 November 2026: every dimension
+
+The module [SeparationDimension.lean](Bressan/SeparationDimension.lean) proves `Bressan.Separation.separation_bound_fails_dimension`: for every $m\geq2$, every $c>0$ and every $\varepsilon_0>0$ there is $\varepsilon\in(0,\varepsilon_0)$ at which `SeparationBound m 1 c ε` fails. It uses the products with the unit cube $[0,1]^{m-2}$ and two new frozen inputs, `volume_product` and `product_flow`, so there are now 30 frozen inputs. The theorem was added to the comparator check, which now compares eleven theorems, and the axiom step of the Lean build workflow now expects eleven lines. The library builds.
+
+Six workers, each on its own branch and its own build directory on work-comp, are proving the 28 earlier inputs: the flows on the plane (`PlaneODE.lean`), the selection and localization (`SeparationSelection.lean`, `SeparationLocalization.lean`), the bookkeeping on the torus and the operations on flows (`FlowDivergence.lean`, `TorusArea.lean`, `SpeedFlows.lean`, `SpeedTimeChange.lean`, `SpeedRescale.lean`), the concurrency and the elementary flows (`SpeedConcurrent.lean`, `SpeedTiles.lean`), `band_speed` and `first_refinement`.
+
+## 26 November 2026: concurrency and the elementary flows
+
+Proved, with axioms `propext`, `Classical.choice` and `Quot.sound` only: `concurrent` (`SpeedConcurrent.lean`) and `half_turn_speed`, `quarter_turn_speed`, `strip_speed` (`SpeedTiles.lean`). The smooth rotations have speed at most $2\pi$ times the longest side, below the frozen bound $8$ times the longest side. The proofs also give `Localized.append`, `Localized.run` and `stationary_localized` (a flow localized in a set stays localized under concatenation, and the stationary flow is localized in every open set) and `localFlow_localized`, `localFlow_speed`. The frozen statement `strip_speed` gives no localization; this is enough for `band_speed` only if strip translations never run at the same time as other flows. The library builds with 26 frozen inputs left.
+
+## 26 November 2026: flows on the plane
+
+Proved, with axioms `propext`, `Classical.choice` and `Quot.sound` only, the seven inputs of `PlaneODE.lean`: `flow_exists`, `curve_unique`, `flow_continuous`, `flow_area`, `displacement_le`, `boundedLipschitz_of_support`, `boundedLipschitz_of_periodic`. The modules `PlaneODEBasic.lean` (existence by the Picard–Lindelöf theorem of Mathlib, uniqueness, Grönwall bounds) and `PlaneODEVariation.lean` (differentiability of the flow in its initial point through the variational equation, whose solution is obtained from Picard–Lindelöf after composing the linear field with the radial retraction onto a large ball; the determinant of the derivative is one when the field is divergence-free; injectivity; the change of variables formula) carry the proofs. The library builds with 19 frozen inputs left.
+
+## 26 November 2026: the band construction with bounded speed, and most of the bookkeeping
+
+Merged from the workers and proved, with axioms `propext`, `Classical.choice` and `Quot.sound` only: `band_speed` (modules `SpeedBandsFlows.lean`, `SpeedBandsRows.lean`, `SpeedBandsTickets.lean`); `divergence_free`, `cell_error`, `halfBand_stripes_null`, `transport_error`, `speed_append`, `rescale`; `selection`, `dilation`, `vertical_cut`, `parameters`, `odd_multiple`, `reversed_cost`, `reversed_divergence`; `volume_product`.
+
+`band_speed` follows Step 2 of Section 2 of the companion paper as written. Each ticket of the existing diary of tiles is realized by one flow: the quarter turns of a column run at the same time in all its rows, each row padded with stationary flows to a common speed bound, and so do the half-turns of the exchanges; strip translations run alone. The ideal word is unchanged, so the existing identity, area error and cost bound apply. The integral of the speed is at most $B+192J+2$.
+
+`Bressan.band_theorem` now depends only on `propext`, `Classical.choice` and `Quot.sound`. The four frozen inputs left are `localization`, `time_change`, `first_refinement` and `product_flow`. The library builds.
+
+## 26 November 2026: the first refinement, the change of time and the products
+
+Merged and proved, with axioms `propext`, `Classical.choice` and `Quot.sound` only: `first_refinement` (modules `SpeedRefinementShear.lean`, `SpeedRefinementRounds.lean`, `SpeedRefinementIdentity.lean`), `time_change`, and `product_flow` (module `SeparationDimensionFlow.lean`).
+
+`first_refinement` follows Step 1 of Section 2 of the companion paper. One smoothed shear of the torus, with profile $1/4-\frac12w(nx)$ for a periodic smoothed window $w$, translates the left halves of the columns by $1/4$ and the right halves by $-1/4$ outside a set of small area, with speed at most $1/4$ and cost at most $n$. Then three rounds of quarter turns of side $1/n$ run at the same time in all squares concerned: the library's backward flows realize clockwise turns, so the squares of the middle rows receive three clockwise turns, a counterclockwise turn. The colour identity is checked point by point off the grid lines. The integral of the speed is at most $1/4+24/n$ and the cost at most $n+384\pi$.
+
+`time_change` follows Step 4: the majorant of the speed is $g=\sigma+\delta$, and the new clock is the smooth inverse of the normalized primitive of $g$. `rescale` uses that the time-one map of a realized flow is a bijection of the plane, which follows from the bijectivity of the induced map of the torus and the equivariance of the trajectories (`Bressan.Speed.Rescale.trajectory_bijective`); Step 3 of the paper uses this without comment.
+
+`product_flow` indexes the planar flows by the value $c=\theta(w)$: the flows of $c\,f$ depend continuously on $(c,z)$ by Grönwall's inequality, are injective and preserve area, so the product map sends Borel sets to Borel sets and preserves volume by slicing.
+
+The only frozen input left is `localization`. The library builds.
+
+## 26 November 2026: all inputs proved
+
+Merged and proved, with axioms `propext`, `Classical.choice` and `Quot.sound` only: `localization` (modules `SeparationStream.lean`, `SeparationCutoff.lean`). The localized field is $\chi u+\psi\nabla^\perp\chi$ with the stream function $\psi(t,z)=\int_0^1(u_2(t,sz)z_1-u_1(t,sz)z_2)\,ds$; it equals $\nabla^\perp(\chi\psi)$ for $0\leq t\leq1$, where $\nabla^\perp\psi=u$. The integral of a periodic function over $[-4,4]^2$ is at most 81 times its integral over the unit cell.
+
+**Results on work-comp, at the merge of the last input.**
+
+- `lake build` (the library and `Solution.lean`) succeeds. No declaration uses `sorry`; the library contains neither `sorry` nor `admit` and declares no axiom.
+- `lake env lean scripts/Axioms.lean` prints eleven lines, each `depends on axioms: [propext, Classical.choice, Quot.sound]`.
+- The pinned comparator on `comparator.json`, with the eleven theorems, prints `Your solution is okay!`; the nanoda kernel and the Lean kernel accept the solution.
+
+**Gaps and differences found while proving the inputs.** None of the frozen statements was false or had to be changed, and no step of the papers was found wrong. Step 3 of Section 2 of the companion paper uses without comment that the time-one map of the flow on the torus is a bijection of the plane; it follows from the bijectivity of the induced map of the torus and the equivariance of the trajectories (`Bressan.Speed.Rescale.trajectory_bijective`). The differences between the formal proof and the paper's proof are listed in the [README](README.md#how-the-formal-proof-of-the-companion-paper-follows-the-paper).
+
+**Open problems.** The remark at the end of Section 3 of the companion paper that $X$ can be taken compact is not formalized. The GitHub workflows on the pull request stay queued: the self-hosted runner did not pick them up while this work was done.
