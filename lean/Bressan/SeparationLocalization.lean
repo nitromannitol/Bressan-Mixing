@@ -40,7 +40,58 @@ theorem dilation {w Ψ : ℝ → Plane → Plane} (hw : ContDiff ℝ ∞ (Functi
       (∀ t p, F.trajectory t p = lam • (Ψ t (lam⁻¹ • p + c) - c)) ∧
       (∀ t p, divergence (F.velocity t) p = divergence (w t) (lam⁻¹ • p + c)) ∧
       totalVariation 1 F.velocity = ENNReal.ofReal (lam ^ 2) * totalVariation 1 w := by
-  sorry
+  have hwt : ∀ t, ContDiff ℝ ∞ (w t) := fun t => hw.comp (contDiff_const.prodMk contDiff_id)
+  have hderiv : ∀ t p, fderiv ℝ (fun q => lam • w t (lam⁻¹ • q + c)) p =
+      fderiv ℝ (w t) (lam⁻¹ • p + c) := by
+    intro t p
+    have hd : DifferentiableAt ℝ (w t) (lam⁻¹ • p + c) :=
+      ((hwt t).differentiable (by simp)).differentiableAt
+    have inner : HasFDerivAt (fun q : Plane => lam⁻¹ • q + c)
+        (lam⁻¹ • ContinuousLinearMap.id ℝ Plane) p :=
+      ((hasFDerivAt_id p).const_smul lam⁻¹).add_const c
+    have h2 : HasFDerivAt (fun q => lam • w t (lam⁻¹ • q + c))
+        (lam • ((fderiv ℝ (w t) (lam⁻¹ • p + c)).comp (lam⁻¹ • ContinuousLinearMap.id ℝ Plane))) p :=
+      (hd.hasFDerivAt.comp p inner).const_smul lam
+    rw [h2.fderiv]
+    ext v
+    simp [smul_smul, mul_inv_cancel₀ hlam.ne']
+  -- Change of variables for `x ↦ λ⁻¹ x + c`, whose Jacobian is `λ⁻²`.
+  have change : ∀ H : Plane → ℝ≥0∞,
+      ∫⁻ x, H (lam⁻¹ • x + c) = ENNReal.ofReal (lam ^ 2) * ∫⁻ y, H y := by
+    intro H
+    have e := lintegral_map_equiv (fun y => H (y + c))
+      (MeasurableEquiv.smul₀ lam⁻¹ (inv_ne_zero hlam.ne') : Plane ≃ᵐ Plane) (μ := volume)
+    simp only [MeasurableEquiv.coe_smul₀] at e
+    rw [Measure.map_addHaar_smul volume (inv_ne_zero hlam.ne'), lintegral_smul_measure,
+      lintegral_add_right_eq_self (fun y => H y) c, smul_eq_mul] at e
+    rw [← e, finrank_euclideanSpace, Fintype.card_fin, inv_pow, inv_inv,
+      abs_of_pos (by positivity)]
+  refine ⟨{ velocity := fun t p => lam • w t (lam⁻¹ • p + c)
+            trajectory := fun t p => lam • (Ψ t (lam⁻¹ • p + c) - c)
+            smooth := ?_
+            initial := ?_
+            solves := ?_ }, fun _ _ => rfl, fun _ _ => rfl, ?_, ?_⟩
+  · show ContDiff ℝ ∞ (fun q : ℝ × Plane => lam • Function.uncurry w (q.1, lam⁻¹ • q.2 + c))
+    exact (hw.comp (contDiff_fst.prodMk ((contDiff_snd.const_smul lam⁻¹).add contDiff_const))).const_smul lam
+  · intro p
+    simp [hΨ.1, smul_smul, mul_inv_cancel₀ hlam.ne']
+  · intro p t ht
+    have h : HasDerivWithinAt (fun s => lam • (Ψ s (lam⁻¹ • p + c) - c))
+        (lam • w t (Ψ t (lam⁻¹ • p + c))) (Icc 0 1) t :=
+      ((hΨ.2 (lam⁻¹ • p + c) t ht).sub_const c).const_smul lam
+    beta_reduce
+    refine h.congr_deriv ?_
+    simp [smul_smul, inv_mul_cancel₀ hlam.ne']
+  · intro t p
+    show divergence (fun q => lam • w t (lam⁻¹ • q + c)) p = _
+    rw [divergence, divergence, hderiv]
+  · show (∫⁻ t in Icc 0 1, ∫⁻ x, ENNReal.ofReal
+        (frobenius (fderiv ℝ (fun q => lam • w t (lam⁻¹ • q + c)) x))) =
+      ENNReal.ofReal (lam ^ 2) * ∫⁻ t in Icc 0 1, ∫⁻ x, ENNReal.ofReal (frobenius (fderiv ℝ (w t) x))
+    simp_rw [hderiv]
+    rw [← lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
+    refine lintegral_congr fun t => ?_
+    exact change (fun y => ENNReal.ofReal (frobenius (fderiv ℝ (w t) y)))
 
 /-- The area of the part of a bounded measurable set to the left of a vertical line varies
 continuously with the line, so some line cuts off a prescribed smaller area. -/
