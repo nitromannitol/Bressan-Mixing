@@ -67,7 +67,7 @@ Bressan (2003) proved the analogue of Conjecture 1 for sorting a row of black an
 
 ## Open question
 
-The optimal rate is open. The cost of mixing at scale $\varepsilon$ must tend to infinity as $\varepsilon\to0$ ([proof](history/proofs/qualitative-cost.pdf)), but no explicit rate of growth is known, and the flows above cost $O(L/\log L)$. The paper [*Mixing by turns and shears*](proofs/turns-and-shears.pdf) proves that $L/\log L$ is optimal among compositions of half turns of rectangles, quarter turns of squares and vertical shears $(x,y)\mapsto(x,y+g(x))$, when a turn costs the square of the longer side of its rectangle and a shear costs the total variation of $g$. [Working notes](research/optimal-rate/research.md) on this question are in progress.
+The optimal rate is open. The cost of mixing at scale $\varepsilon$ must tend to infinity as $\varepsilon\to0$ ([proof](history/proofs/qualitative-cost.pdf)), for area-preserving flows the best known explicit rate of growth is a power of the iterated logarithm of $1/\varepsilon$, and the flows above cost $O(L/\log L)$. The paper [*An explicit lower bound for the cost of mixing*](proofs/explicit-lower-bound.pdf) proves that every smooth divergence-free field $b$ on $[0,1]\times\mathbb T^2$ whose flow makes $X_1(A_1)$ $\frac14$-mixed at scale $\varepsilon<1/4$ has cost at least $10^{-7}(\log^*(1/\varepsilon))^{1/48}-1$, where $\log^*$ is the iterated logarithm. The paper [*Mixing by turns and shears*](proofs/turns-and-shears.pdf) proves that $L/\log L$ is optimal among compositions of half turns of rectangles, quarter turns of squares and vertical shears $(x,y)\mapsto(x,y+g(x))$, when a turn costs the square of the longer side of its rectangle and a shear costs the total variation of $g$. [Working notes](research/optimal-rate/research.md) on this question are in progress.
 
 ## Formalization
 
@@ -80,6 +80,7 @@ The Lean 4 proof in [lean/](lean/README.md) proves Theorem 1 and Corollaries 2 a
 | [proofs/sweeping-parallel-bands.pdf](proofs/sweeping-parallel-bands.pdf) | The paper *A counterexample to Bressan's mixing conjecture*, on Conjecture 1 |
 | [proofs/separating-close-sets-in-the-plane.pdf](proofs/separating-close-sets-in-the-plane.pdf) | The paper *Mixing at bounded speed and separating nearby sets in the plane*, on Conjecture 2 and on the speed of the mixing flow |
 | [proofs/turns-and-shears.pdf](proofs/turns-and-shears.pdf) | The paper *Mixing by turns and shears*, on the optimal cost of mixing by compositions of half turns of rectangles, quarter turns of squares and vertical shears |
+| [proofs/explicit-lower-bound.pdf](proofs/explicit-lower-bound.pdf) | The paper *An explicit lower bound for the cost of mixing*, which proves that a smooth divergence-free flow that makes $X_1(A_1)$ $\frac14$-mixed at scale $\varepsilon<1/4$ costs at least $10^{-12}(\log^*(1/\varepsilon))^{1/48}$, where $\log^*$ is the iterated logarithm |
 | [proofs/stronger-gradient-norms.md](proofs/stronger-gradient-norms.md) | A note on mixing at sublogarithmic cost when the $L^1$ norm of the gradient is replaced by an Orlicz norm |
 | [site/index.html](site/index.html) | An illustrated encyclopedia-style article on Bressan's mixing conjecture and its disproof, with exact interactive animations of the construction |
 | [lean/](lean/README.md) | The Lean proof, its coverage and how to check it |

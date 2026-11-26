@@ -1,0 +1,597 @@
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,nicefrac}
+\usepackage[square]{natbib}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[citecolor=PineGreen,colorlinks=true,linkcolor=RoyalBlue,urlcolor=BrickRed]{hyperref}
+\hypersetup{pdftitle={An explicit lower bound for the cost of mixing},pdfauthor={Ahmed Bou-Rabee and William Cooperman}}
+\newcommand{\nf}{\nicefrac}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\cost}{\operatorname{cost}}
+\newcommand{\tow}{\operatorname{tow}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dz}{\partial_z}
+\newcommand{\dzb}{\partial_{\bar z}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+
+\title[An explicit lower bound for the cost of mixing]{An explicit lower bound for the cost of mixing}
+\author{Ahmed Bou-Rabee}
+\author{William Cooperman}
+\date{November 26, 2026}
+
+\begin{document}
+
+\begin{abstract}
+We study the cost of mixing the two halves of the two-dimensional torus by a smooth area-preserving flow in unit time. The cost is the space-time integral of the norm of the spatial gradient of the velocity. Bressan (2003) conjectured that mixing to scale $\varepsilon$ costs at least a constant times $\log(1/\varepsilon)$. This is false: the cost can be of order $\log(1/\varepsilon)/\log\log(1/\varepsilon)$. It was known only that the cost tends to infinity, by a compactness argument without a rate. Making this argument quantitative, we show that the cost is at least a constant times the $48$th root of the iterated logarithm of $1/\varepsilon$. The main new estimate shows that the gradient of a divergence-free field cannot concentrate where it is close to a nonnegative multiple of a fixed invertible matrix.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+On the torus $\T^2=(\R/\Z)^2$, we study how much it costs to mix the lower half $A_1=\{(x,y)\in\T^2:0\leq y<\nf12\}$ with its complement by a smooth area-preserving flow. We write $|\Omega|$ for the area of a set $\Omega\subset\T^2$, $d$ for the distance on $\T^2$, and $B_r(z)$ for the open disk of radius $r$ about a point $z$ of $\T^2$ or of $\R^2$. For a smooth velocity field $b$ on $[0,1]\times\T^2$, let $X_t$ be its flow, so that $\partial_tX_t(z)=b(t,X_t(z))$ and $X_0(z)=z$, and let
+\begin{equation*}
+\cost(b)=\int_0^1\int_{\T^2}|D_xb(t,z)|\,dz\,dt
+\end{equation*}
+be its \textbf{cost}, where $|D_xb|$ is the Frobenius norm of the spatial gradient. If $b$ is divergence-free, then $X_t$ preserves area. For $0<\kappa<\nf12$ and $\varepsilon>0$, a measurable set $\Omega\subset\T^2$ is \textbf{$\kappa$-mixed at scale $\varepsilon$} if every disk $B_\varepsilon(z)$ satisfies $\kappa|B_\varepsilon(z)|\leq|B_\varepsilon(z)\cap\Omega|\leq(1-\kappa)|B_\varepsilon(z)|$. We write $L=\log(1/\varepsilon)$.
+
+\citet[Conjecture~1]{bressan} conjectured that if $X_1(A_1)$ is $\kappa$-mixed at scale $\varepsilon$, then the cost of $b$ is at least $c\,|\log\varepsilon|$, with $c>0$ depending only on $\kappa$ and on a bound for the compression of the flow. \citet[Corollary~2]{bands} showed that this is false: there is an absolute constant $C$ such that, for every $\kappa<\nf12$ and every $\varepsilon>0$ that is sufficiently small depending on~$\kappa$, a smooth divergence-free field of cost at most $CL/\log L$ carries $A_1$ to a set that is $\kappa$-mixed at scale~$\varepsilon$. Its flow is built from half turns of rectangles, quarter turns of squares and vertical shears, and \citet[Theorem~1]{turns} showed that among compositions of these maps the rate $L/\log L$ cannot be improved. Logarithmic lower bounds hold when the $L^1$ norm in the cost is replaced by a larger norm, or when the flow is restricted. \citet*[Theorem~6.2]{cdl} proved Bressan's lower bound with the $L^1$ norm of $D_xb$ in space replaced by the $L^p$ norm, for every $p>1$ and with a constant that also depends on~$p$; their proof follows the logarithm of the distance between pairs of trajectories and bounds its growth by maximal functions of~$D_xb$. \citet{leger} gave a different proof of bounds of this kind for $p>1$, by following a logarithmic Sobolev norm of the transported function. \citet*[Corollary~1.2]{hsss} proved the logarithmic lower bound for divergence-free flows with the $L^1$ norm replaced by the norm of the local Hardy space $h^1$, and showed in their Section~6 that their singular-integral estimate fails for the $L^1$ norm, because of shears concentrated near a line. \citet[Theorem~1]{shears} proved a version of the conjecture for velocities that are a shear at each time. \citet*{bcj} proved that, for a fixed divergence-free velocity field that is periodic in time and lies in $W^{1,p}$ for some $p>1$, the mixing scale at time $t$ is at least $e^{-Ct}$, where $C$ is a constant times the $L^1$ norm of $D_xb$ over one period, for every $t$ after a time that depends on the field; since that time depends on the field, this gives no bound for fields that depend on~$\varepsilon$ and act for unit time. For the $L^1$ cost of general divergence-free flows, it was known only that the least cost of mixing at scale $\varepsilon$ tends to infinity as $\varepsilon\to0$~\citep{qualitative}, by a compactness argument that gives no rate.
+
+We give an explicit rate. Let $\tow(0)=1$ and $\tow(n+1)=2^{\tow(n)}$ for integers $n\geq0$, and for $s\geq1$ let $\log^*(s)$ be the least integer $n\geq0$ with $\tow(n)\geq s$. Roughly, we show that
+\begin{equation*}
+\cost(b)\gtrsim\bigl(\log^*(1/\varepsilon)\bigr)^{\nf1{48}}\,.
+\end{equation*}
+
+\begin{theorem}\label{thm:main}
+Let $0<\varepsilon<\nf14$, and let $b$ be a smooth divergence-free velocity field on $[0,1]\times\T^2$ whose flow $X_t$ makes $X_1(A_1)$ $\nf14$-mixed at scale~$\varepsilon$. Then
+\begin{equation*}
+\cost(b)\geq10^{-7}\bigl(\log^*(1/\varepsilon)\bigr)^{\nf1{48}}-1\quad\text{and}\quad\cost(b)\geq10^{-12}\bigl(\log^*(1/\varepsilon)\bigr)^{\nf1{48}}\,.
+\end{equation*}
+\end{theorem}
+
+The second inequality follows from the first and a lower bound on the cost that is uniform in~$\varepsilon$. A set that is $\kappa$-mixed at scale $\varepsilon$ for some $\kappa\in[\nf14,\nf12)$ is $\nf14$-mixed at scale~$\varepsilon$, so Theorem~\ref{thm:main} applies to every such~$\kappa$. As far as we know, Theorem~\ref{thm:main} is the first lower bound for the $L^1$ cost of mixing by general divergence-free flows that tends to infinity at an explicit rate. The rate is extremely slow, and the gap to the upper bound $O(L/\log L)$ of \citet{bands} is discussed in Section~\ref{sec:sharpness}. Bressan's conjecture also concerns flows that change areas by a bounded factor; Theorem~\ref{thm:main} uses that the flow preserves area.
+
+\subsection{Idea of the proof}\label{sec:idea}
+The qualitative argument of \citet{qualitative} runs as follows. If flows of bounded cost mixed $A_1$ at scales tending to zero, then, after a change of time that bounds $\|D_xb(t,\cdot)\|_{L^1}$ uniformly in $t$, a subsequence of the velocities would converge to a field of bounded variation in space, and the indicator functions of $X_t(A_1)$ and of its complement would converge weakly to two densities, both transported by the limit field. The renormalization theorem of \citet{bb}, for fields of bounded variation whose flows change areas by a bounded factor, implies that the product of the two densities stays zero, while mixing at finer and finer scales forces both densities to be positive at time one.
+
+We make this argument quantitative for a single smooth flow, in the form of the commutator method of \citet{dpl}. Let $u(t,\cdot)$ be the indicator function of $X_t(A_1)$. It solves the transport equation $\partial_tu+b\cdot\nabla u=0$, and $\int u^2=\nf12$ at all times. We smooth $u$ in space at a scale between $\varepsilon$ and $1$, and in time, and follow the integral of the square of the smoothed function~$w$. At the start it is more than~$0.45$. At time one the smoothed function lies between $\nf7{32}$ and $\nf{25}{32}$, because $X_1(A_1)$ is mixed at a smaller scale, so the integral is less than $0.34$. Hence $\int w^2$ decreases by more than $0.11$. Its change is the integral of $w$ times a commutator of the velocity with the smoothing. If $\varepsilon$ is below an explicit scale that depends only on the cost, then we show that this integral is less than $0.11$ in absolute value at some scale above~$\varepsilon$, a contradiction; hence $\varepsilon$ is at least that scale. The commutator with a mollifier at scale $\delta$ is bounded by the $L^1$ norm of $D_xb$, but it is small only where $D_xb$ does not concentrate at scale~$\delta$, and the proof locates such scales.
+\begin{enumerate}
+\item The $L^1$ norm $\mathcal M(\tau,\sigma)$ of $D_xb$ smoothed at time scale $\tau$ and space scale $\sigma$ decreases as $\tau$ and $\sigma$ increase, and it is at most the cost. Among $J$ disjoint ranges of scales, it therefore changes by at most a fraction $\nf1J$ of the cost on one of them. On such a range, the gradient smoothed at the finer scales is close in $L^1$ to a nonnegative function times the direction $U$ of the gradient smoothed at the coarser scales.
+\item The gradient of a divergence-free field is traceless, and a traceless $2\times2$ matrix with small determinant is close to a multiple of the matrix $e\otimes e^\perp$, which maps $y$ to $(e^\perp\cdot y)\,e$, for a unit vector~$e$ and its rotation $e^\perp$ by a quarter turn; this is the gradient of a shear along~$e$. Where $U$ is of this form, a mollifier that is long in the direction $e$ and thin in the direction $e^\perp$ makes the commutator small, even if the gradient concentrates on a line. This choice of mollifier goes back to the proof of the renormalization theorem for fields of bounded variation by \citet{ambrosio}, which uses the rank-one theorem of \citet{alberti}.
+\item Where $|\det U|$ is bounded below, the gradient cannot concentrate: by Proposition~\ref{prop:rank2} below, the nonnegative function is close in $L^1$ to a bounded function. Against a bounded gradient, the commutator is bounded by the change of $w$ under translations by distances at most~$\delta$. Smoothing $u$ at nearby scales changes it little in $L^2$ on most ranges of scales, by the same monotonicity argument, which gives a second choice of scales at which this change is small.
+\item A smooth partition of unity in space and time, at the coarser scales, selects the mollifier at each point. Changing mollifiers between the pieces costs at most the size of the gradient of the partition times the change of $w$ under small translations.
+\end{enumerate}
+The number of scales that the second choice needs grows like a power of the inverse of the scale fixed by the first choice. Repeating the first choice over $J$ ranges therefore makes the scales decrease like a tower of exponentials of height about~$J$, and $J$ must be about $\cost(b)^{48}$ to make the errors small. This gives the iterated logarithm.
+
+The main new step is the following estimate, which item~3 above uses. We identify $\R^2$ with $\C$ by $z=x_1+ix_2$, write $\dz=\frac12(\partial_1-i\partial_2)$ and $\dzb=\frac12(\partial_1+i\partial_2)$, let $B_r=B_r(0)$, and let $\log^+s=\max(\log s,0)$ for $s>0$.
+
+\begin{proposition}\label{prop:rank2}
+Let $\psi$ be a smooth complex-valued function on $B_2$, and let $f\geq0$ and $E_1$ be integrable functions on $B_2$ such that $\dzb\psi=f+E_1$, with $f$ real-valued. Let $E_2=\dz\psi$, and let $m=\|f\|_{L^1(B_2)}$ and $\nu=\|E_1\|_{L^1(B_2)}+\|E_2\|_{L^1(B_2)}$. Then there is a smooth real-valued function $\phi$ on $B_1$ such that
+\begin{equation*}
+\|\phi\|_{L^\infty(B_1)}\leq m+\nu\quad\text{and}\quad\int_{B_{\nf12}}|f-\phi|\leq145\,\nu\Bigl(1+\log^+\frac m\nu\Bigr)\,,
+\end{equation*}
+where the right side of the second inequality is $0$ if $\nu=0$.
+\end{proposition}
+
+If $\nu=0$, then $\psi$ is antiholomorphic, so $\dzb\psi=f$ is a nonnegative antiholomorphic function, hence constant. Proposition~\ref{prop:rank2} quantifies this: errors of size $\nu$ in $L^1$ allow $f$ to differ from a bounded function only by $O(\nu\log(m/\nu))$ in $L^1$, with no assumption on the regularity of~$f$. A divergence-free field $v$ with $Dv=fU+E$, where $f\geq0$ and $U$ is a fixed traceless matrix with $\det U\neq0$, takes this form after a linear change of variables (Lemma~\ref{lem:rank2vector}). The condition $\det U\neq0$ cannot be dropped: the shear $v(x)=(g(x_2),0)$ has $Dv=g'(x_2)\,(1,0)\otimes(0,1)$, and $g'$ may concentrate near a line. The proof of Proposition~\ref{prop:rank2} combines the weak-type $(1,1)$ bound for the conjugate of the Beurling--Ahlfors transform with the sign of $f$ and a duality argument. The statement for $\nu=0$ is classical; we have not found the quantitative form in the literature.
+
+In Section~\ref{sec:prelim} we collect notation and elementary lemmas, and in Section~\ref{sec:beurling} we prove the bounds for the conjugate Beurling--Ahlfors transform with explicit constants. Section~\ref{sec:rank2} proves Proposition~\ref{prop:rank2} and its form for vector fields. In Section~\ref{sec:scales} we choose the scales and deduce Theorem~\ref{thm:main} from Proposition~\ref{prop:contradiction}, which asserts that a flow of cost at most $M$ cannot mix $A_1$ at a scale $\varepsilon$ that exceeds an explicit scale depending only on~$M$. Section~\ref{sec:proof} proves Proposition~\ref{prop:contradiction}.
+
+\subsection{How far the bound is from optimal}\label{sec:sharpness}
+The upper bound $O(L/\log L)$ of \citet{bands} and the lower bound of Theorem~\ref{thm:main} are far apart: the iterated logarithm of $1/\varepsilon$ is at most $5$ for every $\varepsilon\geq2^{-65536}$, and the first inequality of Theorem~\ref{thm:main} is positive only when $\log^*(1/\varepsilon)>10^{336}$. The largest loss is the tower of scales. The terms from changing mollifiers between the pieces of the partition, and the terms from the points where $|\det U|$ is bounded below, are not invariant under changes of scale: the partition of unity at space scale $\sigma$ has gradient of order $1/\sigma$, and the bounded function given by Proposition~\ref{prop:rank2} on a disk of radius comparable to $\sigma$ has size of order $\sigma^{-2}$ times the cost. To control them, the change of $w$ under small translations must be at most a small multiple of~$\sigma^2$, and the monotonicity argument gives this only after about $\sigma^{-4}$ further scales, each smaller than the previous one by a factor larger than~$\sigma^{-2}$. So each of the $J$ ranges of scales replaces $\sigma$ by a scale smaller than $\sigma^{\sigma^{-4}}$. Heuristically, if these terms were controlled uniformly in the scale, then each range of scales would shrink the scale only by a factor depending on the cost, and the same argument would give a lower bound by a small power of~$L$. The exponent $\nf1{48}$ comes from the points where $|\det U|$ is bounded below: the error there is of order $J^{-\nf14}$ times a power $\cost(b)^{12}$ of the cost, which comes from the lower bound on $|\det U|$ and from the Gaussian tails of the partition of unity.
+
+\subsection*{Use of artificial intelligence}
+AI agents found, checked and wrote the mathematics of this paper, without human mathematical input. The authors set the goal and ran the agents in a loop. Research agents, each in its own session, recorded every claim and its argument in a shared repository. A coordinating agent checked each claimed step, returned every error and gap to the agent that made the claim, and wrote out the results that survived. Separate sessions, without contact with the other agents, refereed the arguments, and their objections went back through the same loop. The agents were Codex agents running GPT-6.2 Astra and GPT-6.2 Sol, Gemini agents running Gemini~4 Carbon and Gemini~4 Neon, and Claude Code agents running Claude Opus~5.5. A Gemini~4 Neon agent found the lower bound and its proof, three separate Claude Opus~5.5 sessions refereed the proof independently, and a Claude Opus~5.5 agent wrote it up. The authors take responsibility for the mathematical content and presentation of the paper.
+
+\section{Notation and elementary lemmas}\label{sec:prelim}
+
+For real $2\times2$ matrices $U$ and $V$, let $\langle U,V\rangle=\tr(U^{\mathsf T}V)$, let $|U|=\langle U,U\rangle^{\nf12}$ be the Frobenius norm and $\|U\|\leq|U|$ the operator norm. For vectors $a,n\in\R^2$, $a\otimes n$ is the matrix with $(a\otimes n)y=(n\cdot y)\,a$. For $\theta\in\R$, let $e_\theta=(\cos\theta,\sin\theta)$ and $e_\theta^\perp=(-\sin\theta,\cos\theta)$. The gradient $Dv$ of a vector field $v$ is the matrix with entries $\partial_jv_i$, so that $\tr Dv=\operatorname{div}v$; for a field $b$ that depends on time we write $D_xb$. For $0<r<\nf12$ and $z\in\T^2$, the quotient map $\R^2\to\T^2$ maps every disk $B_r(y)$ over $z$ isometrically onto $B_r(z)$, and we identify the two.
+
+Convolution on $\T^2$ is $(g_1*g_2)(x)=\int_{\T^2}g_1(x-y)g_2(y)\,dy$. For functions of $(t,x)\in\R\times\T^2$, we write $*_x$ for the convolution in $x$ at each time with a function on $\T^2$, $*_t$ for the convolution in $t$ at each point with a function on~$\R$, and $*$ for the convolution in both variables with a function on $\R\times\T^2$. For matrix-valued $U$ and $g\geq0$, $|U*g|\leq|U|*g$. We use Young's inequality $\|g_1*g_2\|_{L^1}\leq\|g_1\|_{L^1}\|g_2\|_{L^1}$ and Minkowski's integral inequality without further mention.
+
+For $s>0$, let $h_s(t)=(4\pi s)^{-\nf12}e^{-t^2/(4s)}$ be the heat kernel on $\R$, let $G_s(y)=(4\pi s)^{-1}e^{-|y|^2/(4s)}$ be the heat kernel on $\R^2$, and let $p_s(x)=\sum_{q\in\Z^2}G_s(x-q)$ be the heat kernel on~$\T^2$. They are positive, have integral $1$, and satisfy $h_r*h_s=h_{r+s}$ and $p_r*p_s=p_{r+s}$ for $r>0$; the Fourier coefficients of $p_s$ are $e^{-4\pi^2|\xi|^2s}$ for $\xi\in\Z^2$. Gaussian integrals give, for $s>0$ and $a\geq0$,
+\begin{equation}\label{e:heat1}
+\int_\R|t|\,h_s(t)\,dt=2\sqrt{\frac s\pi}\,,\qquad\int_\R|h_s'|=\frac1{\sqrt{\pi s}}\,,\qquad\int_a^\infty h_s\leq\frac12e^{-\nf{a^2}{(4s)}}\,,
+\end{equation}
+and
+\begin{equation}\label{e:heat2}
+\int_{\R^2}|y|\,G_s(y)\,dy=\sqrt{\pi s}\,,\qquad\|\nabla p_s\|_{L^1(\T^2)}\leq\|\nabla G_s\|_{L^1(\R^2)}=\frac{\sqrt\pi}{2\sqrt s}<\frac1{\sqrt s}\,.
+\end{equation}
+For $0<r\leq\nf12$, the set of points of $\T^2$ at distance at least $r$ from $0$ lifts to a subset of $\R^2\setminus B_r$, so
+\begin{equation}\label{e:heat3}
+\int_{\{y\in\T^2:\,d(y,0)\geq r\}}p_s(y)\,dy\leq\int_{\R^2\setminus B_r}G_s=e^{-\nf{r^2}{(4s)}}\,.
+\end{equation}
+If $v$ is a smooth vector field on $\T^2$ and $y\in\R^2$, then $\|v(\cdot-y)-v\|_{L^1(\T^2)}\leq|y|\,\|Dv\|_{L^1(\T^2)}$; integrating against $G_s(y)$ and using~\eqref{e:heat2} gives $\|v-v*p_s\|_{L^1(\T^2)}\leq\sqrt{\pi s}\,\|Dv\|_{L^1(\T^2)}$.
+
+The following inequality bounds the $L^2$ norm of a velocity of mean zero by its cost at a single time.
+
+\begin{lemma}\label{lem:poincare}
+Let $v$ be a smooth vector field on $\T^2$ with $\int_{\T^2}v=0$. Then $\|v\|_{L^2(\T^2)}\leq\sqrt2\,\|Dv\|_{L^1(\T^2)}$.
+\end{lemma}
+
+\begin{proof}
+Let $f$ be a smooth real-valued function on $\T^2$ with $\int f=0$, and let
+\begin{equation*}
+f_1(x_2)=\int_{\R/\Z}|\partial_1f(x_1,x_2)|\,dx_1\quad\text{and}\quad f_2(x_1)=\int_{\R/\Z}|\partial_2f(x_1,x_2)|\,dx_2\,,
+\end{equation*}
+so that $\int f_1=\|\partial_1f\|_{L^1}$ and $\int f_2=\|\partial_2f\|_{L^1}$. Integrating along a horizontal and then a vertical circle gives $|f(x)-f(y)|\leq f_1(x_2)+f_2(y_1)$ for all $x,y\in\T^2$, and averaging over $y$ gives $|f(x)|\leq f_1(x_2)+\|\partial_2f\|_{L^1}$. In the same way, $|f(x)|\leq f_2(x_1)+\|\partial_1f\|_{L^1}$. Multiplying the two bounds and integrating over $x$ gives $\|f\|_{L^2}^2\leq(\|\partial_1f\|_{L^1}+\|\partial_2f\|_{L^1})^2\leq2\|\nabla f\|_{L^1}^2$. We apply this to $f=v_1$ and $f=v_2$, and conclude by Minkowski's inequality $\|\nabla v_1\|_{L^1}^2+\|\nabla v_2\|_{L^1}^2\leq\|Dv\|_{L^1}^2$.
+\end{proof}
+
+The following lemma reduces Theorem~\ref{thm:main} to velocity fields that vanish near the initial and final times, have spatial mean zero, and have $\|D_xb(t,\cdot)\|_{L^1}$ bounded uniformly in~$t$.
+
+\begin{lemma}\label{lem:normal}
+Let $b$ be a smooth divergence-free velocity field on $[0,1]\times\T^2$, and let $M=2(\cost(b)+1)$. Then there is a smooth divergence-free velocity field $\tilde b$ on $\R\times\T^2$ that vanishes for $t\notin[\nf18,\nf78]$, such that $\int_{\T^2}\tilde b(t,z)\,dz=0$ and $\|D_x\tilde b(t,\cdot)\|_{L^1(\T^2)}\leq M$ for every $t\in\R$, such that $\int_\R\|D_x\tilde b(t,\cdot)\|_{L^1(\T^2)}\,dt=\cost(b)$, and whose flow $\tilde X_t$, defined by $\partial_t\tilde X_t(z)=\tilde b(t,\tilde X_t(z))$ and $\tilde X_0(z)=z$, carries $A_1$ to a translate of $X_1(A_1)$ at time~$1$.
+\end{lemma}
+
+\begin{proof}
+Let $\bar v(t)=\int_{\T^2}b(t,z)\,dz$. The field $\hat b(t,z)=b(t,z+\int_0^t\bar v)-\bar v(t)$ is smooth and divergence-free, has spatial mean zero, satisfies $\|D_x\hat b(t,\cdot)\|_{L^1}=\|D_xb(t,\cdot)\|_{L^1}$, and its flow is $X_t-\int_0^t\bar v$. Let $H(t)=\nf12+\int_{\T^2}(|D_x\hat b(t,z)|^2+\nf14)^{\nf12}\,dz$; it is smooth, because the square root is taken of a quantity at least $\nf14$, and $\max(1,\|D_x\hat b(t,\cdot)\|_{L^1})\leq H(t)\leq1+\|D_x\hat b(t,\cdot)\|_{L^1}$. Let $\bar H=\int_0^1H\in[1,1+\cost(b)]$, and let $\Gamma(t)=\bar H^{-1}\int_0^tH$, a smooth increasing bijection of $[0,1]$. Fix a smooth nondecreasing function $\chi$ on $[0,1]$ that vanishes on $[0,\nf18]$, equals $1$ on $[\nf78,1]$, and satisfies $\chi'\leq2$. Let $t(s)=\Gamma^{-1}(\chi(s))$ for $s\in[0,1]$, and let $\tilde b(s,z)=t'(s)\,\hat b(t(s),z)$ for $s\in[0,1]$ and $\tilde b(s,z)=0$ otherwise. Since $t'$ vanishes near $0$ and near $1$, $\tilde b$ is smooth on $\R\times\T^2$ and vanishes for $s\notin[\nf18,\nf78]$; it is divergence-free with spatial mean zero, and its flow is $\tilde X_s=X_{t(s)}-\int_0^{t(s)}\bar v$, so $\tilde X_1=X_1-\int_0^1\bar v$. By the change of variables $t=t(s)$, $\int_\R\|D_x\tilde b(s,\cdot)\|_{L^1}\,ds=\int_0^1\|D_x\hat b(t,\cdot)\|_{L^1}\,dt=\cost(b)$. Finally, $t'(s)=\chi'(s)\bar H/H(t(s))$, so $\|D_x\tilde b(s,\cdot)\|_{L^1}\leq2\bar H\leq M$.
+\end{proof}
+
+The gradient of a divergence-free field is traceless. A traceless matrix of determinant zero has rank at most one, and the following lemma approximates a traceless matrix of norm one and small determinant by one of finitely many matrices of rank one.
+
+\begin{lemma}\label{lem:rank1}
+Let $0<\gamma\leq\nf14$, let $Q\geq1$ be an integer, and let $U$ be a real $2\times2$ matrix with $\tr U=0$, $|U|=1$ and $|\det U|<\gamma$. Then there are $\ell\in\{1,\dots,Q\}$ and $\iota\in\{-1,1\}$ such that, with $\theta_\ell=\nf{\pi\ell}Q$,
+\begin{equation*}
+\bigl|U-\iota\,e_{\theta_\ell}\otimes e_{\theta_\ell}^\perp\bigr|\leq5\gamma+\frac\pi Q\,.
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+Write $U=\lambda_1u_1\otimes n_1+\lambda_2u_2\otimes n_2$ with $\lambda_1\geq\lambda_2\geq0$ and orthonormal bases $(u_1,u_2)$ and $(n_1,n_2)$. Then $\lambda_1^2+\lambda_2^2=1$ and $\lambda_1\lambda_2=|\det U|<\gamma$, so $\lambda_1\geq2^{-\nf12}$, $\lambda_2<\sqrt2\gamma$ and $1-\lambda_1\leq\lambda_2^2<2\gamma^2\leq\nf\gamma2$; hence $|U-u_1\otimes n_1|\leq(1-\lambda_1)+\lambda_2<2\gamma$. Since $0=\tr U=\lambda_1\,u_1\cdot n_1+\lambda_2\,u_2\cdot n_2$, we have $|u_1\cdot n_1|\leq\nf{\lambda_2}{\lambda_1}<2\gamma$. Let $n_0$ be the unit vector in the direction of $n_1-(u_1\cdot n_1)\,u_1$, so that $n_0\perp u_1$ and $|n_1-n_0|\leq|u_1\cdot n_1|+1-\sqrt{1-(u_1\cdot n_1)^2}\leq|u_1\cdot n_1|+(u_1\cdot n_1)^2<3\gamma$. Hence $|U-u_1\otimes n_0|<5\gamma$. Write $u_1=\iota_1e_\theta$ with $\theta\in[0,\pi)$ and $\iota_1\in\{-1,1\}$; then $n_0=\iota_2e_\theta^\perp$ with $\iota_2\in\{-1,1\}$, and $u_1\otimes n_0=\iota\,e_\theta\otimes e_\theta^\perp$ with $\iota=\iota_1\iota_2$. The map $\theta\mapsto e_\theta\otimes e_\theta^\perp$ has period $\pi$ and its derivative has norm $\sqrt2$, and some $\theta_\ell$ is within $\nf\pi{(2Q)}$ of $\theta$ modulo~$\pi$, so $|e_\theta\otimes e_\theta^\perp-e_{\theta_\ell}\otimes e_{\theta_\ell}^\perp|\leq\nf{\pi}{(\sqrt2Q)}<\nf\pi Q$.
+\end{proof}
+
+\section{A singular integral in the plane}\label{sec:beurling}
+
+In this section we prove the bounds on a singular integral operator in the plane that the proof of Proposition~\ref{prop:rank2} uses. Let $\mathcal K(z)=\frac1{\pi\bar z}$, a locally integrable function on $\C$, and for $g\in C_c^\infty(\C)$ let $Tg=\mathcal K*\dzb g$. With the Fourier transform $\hat g(\xi)=\int_{\R^2}g(x)e^{-2\pi ix\cdot\xi}\,dx$, the operator $T$ is the Fourier multiplier with symbol $(\xi_1+i\xi_2)/(\xi_1-i\xi_2)$, so $Tg$ is the complex conjugate of the Beurling--Ahlfors transform of~$\bar g$; the Beurling--Ahlfors transform is the Fourier multiplier with symbol $(\xi_1-i\xi_2)/(\xi_1+i\xi_2)$. The bounds of Lemma~\ref{lem:beurling} are classical; we prove them to record explicit constants. The proof of the weak-type bound is the decomposition argument of \citet{cz}.
+
+\begin{lemma}\label{lem:beurling}
+The following statements hold.
+\begin{enumerate}
+\item[(i)] For every $g\in C_c^\infty(\C)$, we have $\mathcal K*\dz g=g$; the function $Tg$ is smooth and lies in $L^2(\C)$, with $\|Tg\|_{L^2}=\|g\|_{L^2}$; and $Tg(z)=-\frac1\pi\int_\C g(\zeta)(\bar z-\bar\zeta)^{-2}\,d\zeta$ for $z\notin\operatorname{supp}g$. In particular, $T$ extends to an isometry of $L^2(\C)$.
+\item[(ii)] For all $g,\chi\in C_c^\infty(\C)$, we have $\int_\C\chi\,Tg=\int_\C(T\chi)\,g$. If $\chi$ vanishes outside $B_1$, then $\|T\chi\|_{L^\infty}\leq6\|\dzb\chi\|_{L^\infty}$.
+\item[(iii)] For every $g\in C_c^\infty(\C)$ and every $t>0$, we have $|\{z\in\C:|Tg(z)|>t\}|\leq\frac{63}t\|g\|_{L^1}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1.} We prove~(i). Let $\chi\in C_c^\infty(\C)$. On $\{|w|>r\}$, the function $\mathcal K$ is smooth with $\partial_w\mathcal K=0$, so $\mathcal K\,\partial_w\chi=\partial_w(\mathcal K\chi)$, and the divergence theorem gives
+\begin{equation*}
+\int_{\{|w|>r\}}\mathcal K\,\partial_w\chi\,dw=-\frac12\int_{\{|w|=r\}}\mathcal K\chi\,\frac{\bar w}{r}\,dS(w)=-\frac1{2\pi r}\int_{\{|w|=r\}}\chi\,dS\,,
+\end{equation*}
+which tends to $-\chi(0)$ as $r\to0$. With $\chi(w)=g(z-w)$ this gives $(\mathcal K*\dz g)(z)=g(z)$. The function $Tg$ is smooth, as the convolution of a locally integrable function with a function in $C_c^\infty$. For $z\notin\operatorname{supp}g$, integrating by parts and using $\partial_{\bar\zeta}(\bar z-\bar\zeta)^{-1}=(\bar z-\bar\zeta)^{-2}$ gives the stated formula for $Tg(z)$, which is $O(|z|^{-2})$ as $|z|\to\infty$, so $Tg\in L^2$. Moreover $\dz Tg=\mathcal K*\dz(\dzb g)=\dzb g$. Since $\dz$ and $\dzb$ are the Fourier multipliers $\pi i(\xi_1-i\xi_2)$ and $\pi i(\xi_1+i\xi_2)$, and $\widehat{Tg}$ and $\hat g$ lie in $L^2$, we get $\widehat{Tg}(\xi)=\frac{\xi_1+i\xi_2}{\xi_1-i\xi_2}\hat g(\xi)$ for almost every $\xi$, and Plancherel's theorem gives $\|Tg\|_{L^2}=\|g\|_{L^2}$.
+
+\emph{Step 2.} We prove~(ii). By Plancherel's theorem, $\int\chi\,Tg=\int\hat\chi(-\xi)\widehat{Tg}(\xi)\,d\xi$, and the symbol of $T$ is even, so this equals $\int(T\chi)g$. Let $\chi$ vanish outside $B_1$ and $z\in\C$. If $|z|<2$, then $B_1\subset B_3(z)$ and
+\begin{equation*}
+|T\chi(z)|\leq\frac{\|\dzb\chi\|_{L^\infty}}\pi\int_{B_3}\frac{dy}{|y|}=6\|\dzb\chi\|_{L^\infty}\,.
+\end{equation*}
+If $|z|\geq2$, then $|z-\zeta|\geq1$ for $\zeta\in B_1$, so $|T\chi(z)|\leq\|\dzb\chi\|_{L^\infty}$.
+
+\emph{Step 3.} We decompose $g$. Fix $g\in C_c^\infty(\C)$ and $t>0$, and assume $g\neq0$. Choose $n\in\Z$ with $4^nt\geq\|g\|_{L^1}$, so that $\int_S|g|\leq t|S|$ for every square $S$ of the grid $2^n\Z^2$. Divide each such square into four squares of half the side, keep those with $\int_S|g|>t|S|$, divide the others again, and so on. The kept squares form a countable family $\{S_j\}$ of pairwise disjoint dyadic squares. The parent of each $S_j$ was divided, so $t|S_j|<\int_{S_j}|g|\leq4t|S_j|$. Hence the union $\Omega$ of the $S_j$ satisfies $|\Omega|<\nf{\|g\|_{L^1}}t$, and $|g|\leq t$ almost everywhere outside $\Omega$, by Lebesgue's differentiation theorem. Let $g_{S_j}$ be the mean of $g$ on $S_j$, let $g_1=g\one_{\C\setminus\Omega}+\sum_jg_{S_j}\one_{S_j}$, and let $b_j=(g-g_{S_j})\one_{S_j}$, so that $g=g_1+\sum_jb_j$. Then $|g_1|\leq4t$ and $\|g_1\|_{L^1}\leq\|g\|_{L^1}$, each $b_j$ has mean zero and $\|b_j\|_{L^1}\leq2\int_{S_j}|g|$, and the $b_j$ have disjoint supports, so $\sum_jb_j$ converges in $L^2$.
+
+\emph{Step 4.} We prove~(iii). By~(i), $\|Tg_1\|_{L^2}^2=\|g_1\|_{L^2}^2\leq4t\|g\|_{L^1}$, so $|\{|Tg_1|>\nf t2\}|\leq\nf{16\|g\|_{L^1}}t$. Let $c_j$ be the center of $S_j$, let $r_j$ be its circumradius, and let $S_j^*=B_{2r_j}(c_j)$, so that $|S_j^*|=2\pi|S_j|$ and the union $\Omega^*$ of the $S_j^*$ satisfies $|\Omega^*|\leq\nf{2\pi\|g\|_{L^1}}t$. Approximating $b_j$ in $L^2$ by smooth functions supported in $B_{3r_j/2}(c_j)$ and using~(i), we get, for almost every $z\notin S_j^*$, since $b_j$ has mean zero,
+\begin{equation*}
+Tb_j(z)=-\frac1\pi\int_{S_j}\Bigl(\frac1{(\bar z-\bar\zeta)^2}-\frac1{(\bar z-\bar c_j)^2}\Bigr)b_j(\zeta)\,d\zeta\,.
+\end{equation*}
+For $z\notin S_j^*$ and $\zeta\in S_j$, write $z_0=z-c_j$ and $\zeta_0=\zeta-c_j$, so that $|\zeta_0|\leq r_j\leq\nf{|z_0|}2$; then $|(\bar z_0-\bar\zeta_0)^{-2}-\bar z_0^{-2}|=|\zeta_0|\,|2z_0-\zeta_0|\,|z_0-\zeta_0|^{-2}|z_0|^{-2}\leq10r_j|z_0|^{-3}$. Hence
+\begin{equation*}
+\int_{\C\setminus S_j^*}|Tb_j|\leq\frac{10r_j}\pi\|b_j\|_{L^1}\int_{2r_j}^\infty\frac{2\pi s}{s^3}\,ds=10\|b_j\|_{L^1}\leq20\int_{S_j}|g|\,.
+\end{equation*}
+The partial sums of $\sum_jTb_j$ converge to $T(g-g_1)$ in $L^2$, so a subsequence converges almost everywhere, and Fatou's lemma gives $\int_{\C\setminus\Omega^*}|T(g-g_1)|\leq20\|g\|_{L^1}$. Hence $|\{z\notin\Omega^*:|T(g-g_1)(z)|>\nf t2\}|\leq\nf{40\|g\|_{L^1}}t$. Adding the three bounds gives~(iii), since $16+2\pi+40<63$.
+\end{proof}
+
+\section{The rank-two estimate}\label{sec:rank2}
+
+In this section we prove Proposition~\ref{prop:rank2}, and we deduce its form for a vector field whose gradient is close to a nonnegative function times a fixed traceless matrix of rank two. The mechanism is the following. The equations of Proposition~\ref{prop:rank2} give $\dz(f+E_1)=\dzb E_2$. Inverting $\dz$ after a cutoff writes $f+E_1$, on $B_1$, as a smooth function $\Phi$ bounded by $m+\nu$, which comes from the cutoff, plus $T$ applied to $E_2$ times the cutoff. The weak-type bound controls the part of this last term whose absolute value lies between $\nu$ and $m+\nu$, so the negative part of $f-\operatorname{Re}\Phi$, which is at most $m+\nu$ because $f\geq0$, has small integral. The duality bound shows that $f-\operatorname{Re}\Phi$ has small mean, so its positive part is small as well.
+
+\begin{proof}[Proof of Proposition~\ref{prop:rank2}]
+Fix radial functions $\chi_1\in C_c^\infty(B_2)$ and $\chi_2\in C_c^\infty(B_1)$ with values in $[0,1]$, equal to $1$ on $B_{\nf32}$ and on $B_{\nf12}$ respectively, with $|\nabla\chi_1|,|\nabla\chi_2|\leq3$, so that $|\dz\chi_1|,|\dzb\chi_1|,|\dzb\chi_2|\leq\nf32$. Since $\psi$ is smooth, $\dz(f+E_1)=\dz\dzb\psi=\dzb E_2$ on $B_2$, and on $\C$
+\begin{equation*}
+\dz\bigl(\chi_1(f+E_1)\bigr)=\dzb(\chi_1E_2)+(\dz\chi_1)(f+E_1)-(\dzb\chi_1)E_2\,,
+\end{equation*}
+where each term lies in $C_c^\infty(\C)$, because $f+E_1=\dzb\psi$ and $E_2$ are smooth. Applying $\mathcal K*{}$ and Lemma~\ref{lem:beurling}(i) gives $\chi_1(f+E_1)=T(\chi_1E_2)+\Phi$ on $\C$, with $\Phi=\mathcal K*\bigl((\dz\chi_1)(f+E_1)-(\dzb\chi_1)E_2\bigr)$. For $z\in B_1$, the integrand defining $\Phi(z)$ vanishes outside $B_2\setminus B_{\nf32}$, where $|\mathcal K(z-\zeta)|\leq\nf2\pi$, so $\Phi$ is smooth on $B_1$ and $|\Phi|\leq\frac2\pi\cdot\frac32(m+\nu)\leq m+\nu$ there. Let $\phi=\operatorname{Re}\Phi$ on $B_1$, so that $\|\phi\|_{L^\infty(B_1)}\leq m+\nu$. Since $\chi_1=1$ on $B_1$ and $f$ is real, the function $g=f-\phi$ satisfies $g=\operatorname{Re}T(\chi_1E_2)-\operatorname{Re}E_1$ on $B_1$. If $\nu=0$, then $T(\chi_1E_2)=0$ and $E_1=0$ almost everywhere, so $f=\phi$ almost everywhere on $B_1$. Assume now that $\nu>0$.
+
+By Lemma~\ref{lem:beurling}(ii), $\|T\chi_2\|_{L^\infty}\leq9$, so
+\begin{equation*}
+\Bigl|\int_{B_1}\chi_2\,g\Bigr|\leq\Bigl|\int_\C(T\chi_2)\,\chi_1E_2\Bigr|+\int_{B_1}|E_1|\leq9\nu\,.
+\end{equation*}
+Let $g_\pm=\max(\pm g,0)$. Since $f\geq0$, we have $g\geq-(m+\nu)$, so $g_-\leq\min(m+\nu,|T(\chi_1E_2)|+|E_1|)\leq|E_1|+\min(|T(\chi_1E_2)|,m+\nu)$ on $B_1$. By Lemma~\ref{lem:beurling}(iii) applied to $\chi_1E_2$, whose $L^1$ norm is at most $\nu$,
+\begin{align*}
+\int_{B_1}\min(|T(\chi_1E_2)|,m+\nu)&=\int_0^{m+\nu}|\{z\in B_1:|T(\chi_1E_2)(z)|>t\}|\,dt\leq\pi\nu+\int_\nu^{m+\nu}\frac{63\nu}t\,dt\\
+&\leq\pi\nu+63\nu\Bigl(\log2+\log^+\frac m\nu\Bigr)\,,
+\end{align*}
+since $\log\frac{m+\nu}\nu\leq\log2+\log^+\frac m\nu$. Hence $\int_{B_1}g_-\leq68\nu+63\nu\log^+\frac m\nu$. Finally, $\int\chi_2\,g_+=\int\chi_2\,g+\int\chi_2\,g_-\leq9\nu+\int_{B_1}g_-$, so
+\begin{equation*}
+\int_{B_{\nf12}}|f-\phi|\leq\int\chi_2\,(g_++g_-)\leq9\nu+2\int_{B_1}g_-\leq145\,\nu\Bigl(1+\log^+\frac m\nu\Bigr)\,.\qedhere
+\end{equation*}
+\end{proof}
+
+A traceless matrix $U$ with $\det U\neq0$ is conjugate to a multiple of $\operatorname{diag}(1,-1)$ or of the rotation by~$\nf\pi2$, and a vector field whose gradient is a nonnegative function times either of these matrices becomes, after identifying $\R^2$ with $\C$, a function $\psi$ with $\dz\psi=0$ and $\dzb\psi\geq0$. The following lemma quantifies the conjugation and applies Proposition~\ref{prop:rank2}.
+
+\begin{lemma}\label{lem:rank2vector}
+Let $0<\gamma\leq\nf12$, and let $U$ be a real $2\times2$ matrix with $\tr U=0$, $|U|=1$ and $|\det U|\geq\gamma$. Then there is a real $2\times2$ matrix $P$ with $|\det P|=1$ and $\|P\|,\|P^{-1}\|\leq2\gamma^{-\nf12}$ with the following property. Let $y_0\in\R^2$ and $r>0$, write $\mathcal E_s=y_0+P(B_s)$ for $s>0$, let $v$ be a smooth vector field on an open set containing~$\mathcal E_{4r}$, and let $f\geq0$ and $E$ be integrable on $\mathcal E_{4r}$ with $Dv=fU+E$ there. Let $m=\int_{\mathcal E_{4r}}f$ and $\nu=\int_{\mathcal E_{4r}}|E|$. Then there is a smooth function $\phi$ on $\mathcal E_{2r}$ such that
+\begin{equation*}
+\|\phi\|_{L^\infty(\mathcal E_{2r})}\leq\frac1{4r^2}\Bigl(m+\frac{4\nu}{\gamma^{\nf32}}\Bigr)\quad\text{and}\quad\int_{\mathcal E_r}|f-\phi|\leq\frac{580}{\gamma^{\nf32}}\,\nu\Bigl(1+\log^+\frac m\nu\Bigr)\,,
+\end{equation*}
+where the right side of the second inequality is $0$ if $\nu=0$.
+\end{lemma}
+
+\begin{proof}
+Write $U_{ij}$ for the entries of $U$, so that $U_{22}=-U_{11}$, $2U_{11}^2+U_{12}^2+U_{21}^2=1$ and $\det U=-(U_{11}^2+U_{12}U_{21})$, and let $\lambda=|\det U|^{\nf12}$. Then $2\lambda^2\leq2U_{11}^2+U_{12}^2+U_{21}^2=1$, so $\gamma^{\nf12}\leq\lambda\leq2^{-\nf12}$. We first find $P$ with $P^{-1}UP=\lambda W$, where $W=\operatorname{diag}(1,-1)$ if $\det U<0$ and $W=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$ if $\det U>0$.
+
+If $\det U<0$, then $U$ has eigenvalues $\pm\lambda$. Let $u$ be a unit eigenvector for $\lambda$, and let $O$ be the rotation with first column $u$. Then $O^{\mathsf T}UO=\begin{pmatrix}\lambda&a\\0&-\lambda\end{pmatrix}$ with $2\lambda^2+a^2=1$. With $P=O\begin{pmatrix}1&-\nf a{(2\lambda)}\\0&1\end{pmatrix}$ we get $\det P=1$, $P^{-1}UP=\lambda W$, and $\|P\|$ and $\|P^{-1}\|$ are at most $(2+\nf{a^2}{(4\lambda^2)})^{\nf12}\leq\nf2\lambda$, since $2\leq\lambda^{-2}$ and $a^2\leq1$.
+
+If $\det U>0$, then $U^2=-\lambda^2I$ by the Cayley--Hamilton theorem, and $-U_{12}U_{21}=U_{11}^2+\lambda^2\geq\lambda^2$, so $|U_{21}-U_{12}|=|U_{21}|+|U_{12}|\geq2\lambda$. The average of $\det(e_\theta,Ue_\theta)=U_{21}\cos^2\theta-2U_{11}\cos\theta\sin\theta-U_{12}\sin^2\theta$ over $\theta\in[0,2\pi)$ is $\nf{(U_{21}-U_{12})}2$, so there is a unit vector $u_1$ with $|\det(u_1,Uu_1)|\geq\lambda$. Let $\iota$ be the sign of $\det(u_1,Uu_1)$, let $u_2=\iota\lambda^{-1}Uu_1$, and let $\Delta=\det(u_1,u_2)=\lambda^{-1}|\det(u_1,Uu_1)|\geq1$. Then $Uu_1=\iota\lambda u_2$ and $Uu_2=-\iota\lambda u_1$. Let $P$ be the matrix with columns $\Delta^{-\nf12}u_1$ and $\iota\Delta^{-\nf12}u_2$. Then $|\det P|=1$, $P^{-1}UP=\lambda W$, and, since $|u_2|\leq\lambda^{-1}$, $\|P\|$ and $\|P^{-1}\|$ are at most $|P|\leq(1+\lambda^{-2})^{\nf12}\leq\nf{\sqrt2}\lambda$.
+
+In both cases $\|P\|,\|P^{-1}\|\leq2\gamma^{-\nf12}$. Now let $\tilde v(y)=P^{-1}v(y_0+Py)$ for $y\in B_{4r}$. Then $D\tilde v=\tilde fW+\tilde E$ on $B_{4r}$, with $\tilde f(y)=\lambda f(y_0+Py)\geq0$ and $\tilde E(y)=P^{-1}E(y_0+Py)P$, so $|\tilde E|\leq\nf{4|E(y_0+Py)|}\gamma$. Let $\psi=\tilde v_1+i\tilde v_2$ if $\det U<0$ and $\psi=\tilde v_2+i\tilde v_1$ if $\det U>0$. A direct computation gives, in both cases, $\dzb\psi=\tilde f+E_1$ and $\dz\psi=E_2$, where $E_1$ and $E_2$ are linear in $\tilde E$ with $|E_1|^2+|E_2|^2=\frac12|\tilde E|^2$; for instance, if $\det U<0$, then $2E_1=\tilde E_{11}-\tilde E_{22}+i(\tilde E_{12}+\tilde E_{21})$ and $2E_2=\tilde E_{11}+\tilde E_{22}+i(\tilde E_{21}-\tilde E_{12})$. Hence $|E_1|+|E_2|\leq|\tilde E|$. Apply Proposition~\ref{prop:rank2} to $y\mapsto(2r)^{-1}\psi(2ry)$ on $B_2$, whose data are $\tilde f(2r\cdot)$ and $E_k(2r\cdot)$. Since $|\det P|=1$, they satisfy
+\begin{equation*}
+\int_{B_2}\tilde f(2ry)\,dy=\frac{\lambda m}{4r^2}\quad\text{and}\quad\int_{B_2}\bigl(|E_1|+|E_2|\bigr)(2ry)\,dy\leq\frac{\nu}{\gamma r^2}\,.
+\end{equation*}
+Proposition~\ref{prop:rank2} gives a smooth function $\hat\phi$ on $B_1$, and we let $\phi(z)=\lambda^{-1}\hat\phi\bigl((2r)^{-1}P^{-1}(z-y_0)\bigr)$ for $z\in\mathcal E_{2r}$. Then $|\phi|\leq\lambda^{-1}(\frac{\lambda m}{4r^2}+\frac\nu{\gamma r^2})$, which gives the first inequality since $\lambda\geq\gamma^{\nf12}$. Changing variables, and using that the right side of the second inequality of Proposition~\ref{prop:rank2} is a nondecreasing function of~$\nu$,
+\begin{equation*}
+\int_{\mathcal E_r}|f-\phi|=\frac{4r^2}\lambda\int_{B_{\nf12}}\bigl|\tilde f(2ry)-\hat\phi(y)\bigr|\,dy\leq\frac{580\,\nu}{\lambda\gamma}\Bigl(1+\log^+\frac{\lambda\gamma m}{4\nu}\Bigr)\,,
+\end{equation*}
+which gives the second inequality since $\lambda\geq\gamma^{\nf12}$ and $\lambda\gamma\leq4$.
+\end{proof}
+
+\section{Scales and the reduction}\label{sec:scales}
+
+In this section we fix the parameters and the scales of the proof, state Proposition~\ref{prop:contradiction}, which bounds from below the scale at which the flow of a velocity field with the properties given by Lemma~\ref{lem:normal} can mix~$A_1$, and deduce Theorem~\ref{thm:main}. Throughout, $M\geq2$ is a real number, which will be $2(\cost(b)+1)$. Let
+\begin{equation}\label{e:params}
+K=\lceil10^4M\rceil\,,\qquad Q=\lceil10^6KM\rceil\,,\qquad\gamma=\frac1{10^6KM}\,,\qquad\Lambda=10^6(Q+1)KM\,,
+\end{equation}
+and let $\alpha=2(\log\Lambda)^{\nf12}$ and $J=\lceil10^{280}M^{48}\rceil$. The number $K$ is the eccentricity of the mollifiers used where the gradient is close to rank one, $Q$ is the number of their directions, $\gamma$ is the threshold on the determinant that separates rank one from rank two, $\Lambda$ is the ratio between consecutive scales at which errors become negligible, $\alpha$ is the radius, in units of the coarse space scale, beyond which Gaussian tails are negligible, and $J$ is the number of ranges of scales. Since $M\geq2$, we have $K\leq2\cdot10^4M$, $Q+1\leq3\cdot10^{10}M^2$, $\Lambda\leq6\cdot10^{20}M^4$, $\gamma\leq10^{-10}$, $\alpha\geq10$ and $(\alpha+2)^2\leq330M$; moreover $(\alpha+2)^2\leq\frac32\alpha^2$, so
+\begin{equation}\label{e:tail}
+e^{-\nf{\alpha^2}4}=\frac1\Lambda\quad\text{and}\quad e^{\nf{(\alpha+2)^2}3}\leq e^{\nf{\alpha^2}2}=\Lambda^2\leq10^{42}M^8\,.
+\end{equation}
+
+The scales are defined as follows. Let $\sigma_0=\tau_0=\nf1{(1000(\alpha+2))}$. Given $\sigma_k$ and $\tau_k$ for an integer $k\geq0$, let
+\begin{equation}\label{e:nk}
+n_k=\biggl\lceil10^4\Bigl((Q+1)\Bigl(\frac3{\tau_k}+\frac{8M}{\sigma_k}+100\Bigr)+\frac{10^6M(\alpha+2)^2}{\gamma^{\nf52}\sigma_k^2}\Bigr)\biggr\rceil\,,\qquad N_k=n_k^2\,,
+\end{equation}
+let $r_{k,0}=\sigma_k$ and $r_{k,j+1}=\nf{r_{k,j}}{(n_k\Lambda)}$ for $0\leq j<N_k$, and let
+\begin{equation*}
+\sigma_{k+1}=\frac{r_{k,N_k}}\Lambda\quad\text{and}\quad\tau_{k+1}=\frac{r_{k,N_k}^2}{\Lambda M}\,.
+\end{equation*}
+For each $k$, the space scales $r_{k,j}$ lie between $\sigma_{k+1}$ and $\sigma_k$, and the sequences $(\sigma_k)$ and $(\tau_k)$ are decreasing, since $n_k\geq\nf{(3\cdot10^4)}{\tau_k}$ gives $\tau_{k+1}<r_{k,N_k}<\nf{\sigma_k}{n_k}<\tau_k$. All these numbers depend only on~$M$.
+
+We also fix the mollifiers. Let $\beta$ be an even smooth nonnegative function on $\R$ that vanishes outside $(-\nf12,\nf12)$, with $\int\beta=1$ and $\int|\beta'|\leq6$; for instance, the convolution of $2\cdot\one_{[-1/4,1/4]}$ with a smooth even probability density supported in $(-\nf18,\nf18)$ has $\int|\beta'|=4$. Let $e_\ell=e_{\theta_\ell}$ with $\theta_\ell=\nf{\pi\ell}Q$ for $1\leq\ell\leq Q$, and let
+\begin{equation*}
+\rho_0(y)=\beta(y_1)\beta(y_2)\quad\text{and}\quad\rho_\ell(y)=K\beta(K\,y\cdot e_\ell^\perp)\,\beta(y\cdot e_\ell)\quad\text{for }1\leq\ell\leq Q\,,
+\end{equation*}
+and $\rho_{\ell,\delta}(y)=\delta^{-2}\rho_\ell(\nf y\delta)$ for $\delta>0$. Each $\rho_\ell$ is nonnegative, has integral $1$, vanishes outside $B_1$, and satisfies $\|\nabla\rho_\ell\|_{L^1}\leq6K+6\leq12K$, by the change of variables to the coordinates $y\cdot e_\ell$ and $y\cdot e_\ell^\perp$. Since $\rho_\ell$ vanishes outside $B_1$, this gives $\int|(Uy)\cdot\nabla\rho_\ell(y)|\,dy\leq12K|U|$ for every $2\times2$ matrix $U$. For $1\leq\ell\leq Q$ and $\iota\in\{-1,1\}$, we have $(\iota e_\ell\otimes e_\ell^\perp)y\cdot\nabla\rho_\ell(y)=\iota(y\cdot e_\ell^\perp)\,K\beta(K\,y\cdot e_\ell^\perp)\,\beta'(y\cdot e_\ell)$, since $e_\ell\cdot e_\ell^\perp=0$, so
+\begin{equation}\label{e:aniso}
+\int_{\R^2}\bigl|\bigl((\iota e_\ell\otimes e_\ell^\perp)y\bigr)\cdot\nabla\rho_\ell(y)\bigr|\,dy=\int_\R|s|K\beta(Ks)\,ds\int_\R|\beta'|\leq\frac1{2K}\cdot6=\frac3K\,.
+\end{equation}
+Thus, for $U=\iota e_\ell\otimes e_\ell^\perp$, the bound $12K|U|$ improves to~$\nf3K$.
+
+\begin{proposition}\label{prop:contradiction}
+Let $M\geq2$, and define $J$ and $\sigma_J$ as above. Let $b$ be a smooth divergence-free velocity field on $\R\times\T^2$ that vanishes for $t\notin[\nf18,\nf78]$, such that $\int_{\T^2}b(t,z)\,dz=0$ and $\|D_xb(t,\cdot)\|_{L^1(\T^2)}\leq M$ for every $t\in\R$, and $\int_\R\|D_xb(t,\cdot)\|_{L^1(\T^2)}\,dt\leq M$. Let $X_t$ be its flow and let $0<\varepsilon<\nf14$. If $X_1(A_1)$ is $\nf14$-mixed at scale~$\varepsilon$, then $32\varepsilon>\sigma_J$.
+\end{proposition}
+
+The scale $\sigma_J$ is at least $32$ divided by a tower of exponentials of height $3J$.
+
+\begin{lemma}\label{lem:tower}
+Let $M\geq2$. Then $\log_2(\nf{32}{\sigma_J})\leq\tow(3J-1)$.
+\end{lemma}
+
+\begin{proof}
+Let $\Theta_k=\log_2(1/\min(\tau_k,\sigma_k))$, so that $\Theta_k\geq\Theta_0=\log_2(1000(\alpha+2))\geq13$. By~\eqref{e:nk} and the bounds after~\eqref{e:params}, which give $\gamma^{-\nf52}\leq6\cdot10^{25}M^5$, we have $n_k\leq10^{41}M^7\,2^{2\Theta_k}$, so $n_k\Lambda\leq10^{62}M^{11}2^{2\Theta_k}$ and $N_k\leq10^{82}M^{14}2^{4\Theta_k}$. Since $r_{k,N_k}=\sigma_k(n_k\Lambda)^{-N_k}<1$ and $\Lambda M\leq10^{21}M^5$,
+\begin{equation*}
+\Theta_{k+1}\leq\log_2\frac{\Lambda M}{r_{k,N_k}^2}\leq\log_2(10^{21}M^5)+2\Theta_k+2\cdot10^{82}M^{14}2^{4\Theta_k}\bigl(\log_2(10^{62}M^{11})+2\Theta_k\bigr)\leq C_0\,2^{5\Theta_k}\,,
+\end{equation*}
+where $C_0=10^{100}M^{15}$; for the last step, $\log_2(10^{62}M^{11})+2\Theta_k\leq217M\,2^{\Theta_k}$. Let $m_0=\log^*(\log_2C_0)$, so that $\tow(m_0)\geq\log_2C_0\geq\max(16,\Theta_0)$. We show by induction that $\Theta_k\leq\tow(m_0+2k)$. This holds for $k=0$. If it holds for $k$, then, since $\tow(m_0+2k)\geq\log_2C_0\geq16$, we get $\Theta_{k+1}\leq2^{\log_2C_0+5\Theta_k}\leq2^{6\tow(m_0+2k)}\leq2^{2^{\tow(m_0+2k)}}=\tow(m_0+2k+2)$. Hence $\log_2(\nf{32}{\sigma_J})\leq5+\Theta_J\leq\tow(m_0+2J+1)$. Since $\tow(m)\geq m$ for every $m$, we have $m_0\leq\lceil\log_2C_0\rceil\leq400M\leq J-2$, which gives the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}, assuming Proposition~\ref{prop:contradiction}]
+Let $M=2(\cost(b)+1)$, and let $\tilde b$ be the field given by Lemma~\ref{lem:normal}. It satisfies the assumptions of Proposition~\ref{prop:contradiction}, and its flow carries $A_1$ at time $1$ to a translate of $X_1(A_1)$, which is $\nf14$-mixed at scale~$\varepsilon$. Hence $32\varepsilon>\sigma_J$, and Lemma~\ref{lem:tower} gives $\nf1\varepsilon<\nf{32}{\sigma_J}\leq\tow(3J)$, so that $\log^*(\nf1\varepsilon)\leq3J\leq4\cdot10^{280}M^{48}$. Substituting $M=2(\cost(b)+1)$ and using $2(4\cdot10^{280})^{\nf1{48}}<1.5\cdot10^6$ gives the first inequality.
+
+For the second inequality, we first show that $\cost(b)\geq5\cdot10^{-5}$. Let $\tilde X_t$ be the flow of $\tilde b$. Since $d(\tilde X_1(z),z)\leq\int_\R|\tilde b(t,\tilde X_t(z))|\,dt$ and $\tilde X_t$ preserves area, and since $\tilde b$ has spatial mean zero, Lemma~\ref{lem:poincare} gives
+\begin{equation*}
+\int_{\T^2}d(\tilde X_1(z),z)\,dz\leq\int_\R\|\tilde b(t,\cdot)\|_{L^1}\,dt\leq\int_\R\|\tilde b(t,\cdot)\|_{L^2}\,dt\leq\sqrt2\cost(b)\,.
+\end{equation*}
+Let $m_1=\lfloor\nf1{(2\varepsilon)}\rfloor\geq\nf1{(4\varepsilon)}$ and $m_2=\lfloor\nf1{(4\varepsilon)}\rfloor\geq\nf1{(8\varepsilon)}$. The disks of radius $\varepsilon$ about the points $((2i+1)\varepsilon,(2j+1)\varepsilon)$, for integers $0\leq i<m_1$ and $0\leq j<m_2$, are pairwise disjoint subsets of $A_1$, and their total area is at least $\nf\pi{32}$. Since $\tilde X_1(A_1)$ is $\nf14$-mixed at scale $\varepsilon$, each of them meets $\T^2\setminus\tilde X_1(A_1)$ in at least a quarter of its area, so $|A_1\setminus\tilde X_1(A_1)|\geq\nf\pi{128}$. Since $\tilde X_1$ preserves area, $|A_1\setminus\tilde X_1(A_1)|=|\tilde X_1(A_1)\setminus A_1|$ is the area of the set of $z\in A_1$ with $\tilde X_1(z)\notin A_1$. For such $z$, either $z$ lies within distance $\nf\pi{512}$ of $\T^2\setminus A_1$, which happens on a set of area at most $\nf\pi{256}$, or $d(\tilde X_1(z),z)\geq\nf\pi{512}$. Hence $\nf\pi{128}\leq\nf\pi{256}+\nf{512\sqrt2\cost(b)}\pi$, that is, $\cost(b)\geq\nf{\pi^2}{(2^{17}\sqrt2)}>5\cdot10^{-5}$.
+
+If $(\log^*(\nf1\varepsilon))^{\nf1{48}}\geq2\cdot10^7$, the first inequality gives $\cost(b)\geq10^{-7}(\log^*(\nf1\varepsilon))^{\nf1{48}}-1\geq\frac12\cdot10^{-7}(\log^*(\nf1\varepsilon))^{\nf1{48}}$. Otherwise $\cost(b)>5\cdot10^{-5}>10^{-12}(\log^*(\nf1\varepsilon))^{\nf1{48}}$.
+\end{proof}
+
+\section{The lower bound on the mixing scale}\label{sec:proof}
+
+In this section we prove Proposition~\ref{prop:contradiction}. Fix $M$, $b$ and $\varepsilon$ as in Proposition~\ref{prop:contradiction}, assume that $X_1(A_1)$ is $\nf14$-mixed at scale~$\varepsilon$, and suppose for a contradiction that $32\varepsilon\leq\sigma_J$. Let $u(t,x)=\one_{X_t(A_1)}(x)$ for $(t,x)\in\R\times\T^2$. Since $b$ vanishes for $t\notin[\nf18,\nf78]$, we have $u(t,\cdot)=\one_{A_1}$ for $t\leq0$ and $u(t,\cdot)=u(1,\cdot)$ for $t\geq1$. Since $X_t$ preserves area, $\int_{\T^2}u(t,\cdot)=\nf12$, and $\int u(t,\cdot)g=\int_{A_1}g(X_t(z))\,dz$ for $g\in C^\infty(\T^2)$, so $u$ solves $\partial_tu+\operatorname{div}(bu)=0$ in the sense of distributions on $\R\times\T^2$. By Lemma~\ref{lem:poincare}, $\|b(t,\cdot)\|_{L^2}\leq\sqrt2M$ for every $t$. For $r>0$ let $u_r(t,\cdot)=u(t,\cdot)*p_{r^2}$. The proof has six parts:
+\begin{enumerate}
+\item we choose a range of space and time scales on which the smoothed gradient changes little, and a pair of nearby space scales at which the smoothings of $u$ are close (Section~\ref{sec:choice});
+\item on that range we compare the gradient at the finer scales with a nonnegative function times the direction of the gradient at the coarser scales, and we partition space-time according to this direction (Section~\ref{sec:align});
+\item we write the change of a weighted integral of the square of the smoothed function $w$ between the times $-\nf12$ and $\nf32$ as a sum of error terms (Section~\ref{sec:energy});
+\item mixing makes this change larger than $0.11$ (Section~\ref{sec:lhs});
+\item the error terms other than the main commutator are small (Section~\ref{sec:errors});
+\item the main commutator is small, by the anisotropic mollifiers where the gradient is close to rank one and by Lemma~\ref{lem:rank2vector} where it has rank two (Section~\ref{sec:commutator}).
+\end{enumerate}
+
+\subsection{Choice of scales}\label{sec:choice}
+For $\tau,\sigma>0$, let
+\begin{equation*}
+\mathcal M(\tau,\sigma)=\int_\R\int_{\T^2}\bigl|(D_xb*_th_{\tau^2}*_xp_{\sigma^2})(t,x)\bigr|\,dx\,dt
+\end{equation*}
+be the $L^1$ norm of the gradient smoothed at time scale $\tau$ and space scale $\sigma$. If $\tau\geq\bar\tau>0$ and $\sigma\geq\bar\sigma>0$, the semigroup property writes $D_xb*_th_{\tau^2}*_xp_{\sigma^2}$ as the convolution of $D_xb*_th_{\bar\tau^2}*_xp_{\bar\sigma^2}$ with the probability density $h_{\tau^2-\bar\tau^2}(t)\,p_{\sigma^2-\bar\sigma^2}(x)$, so
+\begin{equation}\label{e:mono}
+\mathcal M(\tau,\sigma)\leq\mathcal M(\bar\tau,\bar\sigma)\leq\int_\R\|D_xb(t,\cdot)\|_{L^1}\,dt\leq M\,.
+\end{equation}
+Similarly, if $0<r\leq\bar r$, the Fourier coefficients of $u_r(t,\cdot)$ and $u_{\bar r}(t,\cdot)$ at $\xi\in\Z^2$ are those of $u(t,\cdot)$ times $e^{-4\pi^2|\xi|^2r^2}$ and $e^{-4\pi^2|\xi|^2\bar r^2}$. The second factor lies between $0$ and the first, so the square of the difference of the two factors is at most the difference of their squares, and Plancherel's theorem gives
+\begin{equation}\label{e:l2mono}
+\int_{-1}^2\|u_r(t,\cdot)-u_{\bar r}(t,\cdot)\|_{L^2}^2\,dt\leq\int_{-1}^2\bigl(\|u_r(t,\cdot)\|_{L^2}^2-\|u_{\bar r}(t,\cdot)\|_{L^2}^2\bigr)\,dt\,,
+\end{equation}
+where $\|u_r(t,\cdot)\|_{L^2}^2\leq\|u(t,\cdot)\|_{L^2}^2=\nf12$.
+
+The $J$ differences $\mathcal M(\tau_{k+1},\sigma_{k+1})-\mathcal M(\tau_k,\sigma_k)$, for $0\leq k<J$, are nonnegative by~\eqref{e:mono}, and their sum is at most $M$. Fix $k$ such that $\mathcal M(\tau_{k+1},\sigma_{k+1})-\mathcal M(\tau_k,\sigma_k)\leq\nf MJ$, and write $\sigma=\sigma_k$, $\tau=\tau_k$, $n=n_k$ and $N=N_k$. By~\eqref{e:l2mono}, the sum over $0\leq j<N$ of $\int_{-1}^2\|u_{r_{k,j+1}}-u_{r_{k,j}}\|_{L^2}^2\,dt$ is at most $\int_{-1}^2\|u_{r_{k,N}}(t,\cdot)\|_{L^2}^2\,dt\leq\nf32$. Fix $j$ such that
+\begin{equation}\label{e:osc}
+\int_{-1}^2\|u_{r_{k,j+1}}(t,\cdot)-u_{r_{k,j}}(t,\cdot)\|_{L^2}^2\,dt\leq\frac3{2N}=\frac3{2n^2}\,,
+\end{equation}
+and let
+\begin{equation*}
+\delta=\frac{r_{k,j}}n\,,\qquad R=r_{k,j+1}=\frac\delta\Lambda\,,\qquad\tau_*=\frac{\delta R}{\Lambda M}\,.
+\end{equation*}
+The space scale $R$ is the scale at which we smooth $u$, the space scale $\delta$ is the size of the mollifiers $\rho_{\ell,\delta}$, and $\tau_*$ is the time scale at which we smooth $u$ and $b$. We record the relations between the scales. From the definitions and~\eqref{e:nk},
+\begin{equation}\label{e:order}
+32\varepsilon\leq\sigma_J\leq\sigma_{k+1}<R<\delta\leq\frac\sigma n<\frac{10^{-3}}n\,,\qquad\tau_{k+1}\leq\tau_*\leq\frac\delta\Lambda\,,
+\end{equation}
+where $\sigma_{k+1}<R$ because $\sigma_{k+1}=\nf{r_{k,N}}\Lambda$ and $r_{k,N}\leq r_{k,j+1}$, and $\tau_{k+1}\leq\tau_*$ because $r_{k,N}^2\leq\delta R$. Moreover, $n\geq\nf{(3\cdot10^4)}\tau$, so $\delta<\nf\tau{(3\cdot10^4)}$; hence $\tau_*<\nf\tau2$, and $\sigma_{k+1}<\delta\leq\nf\sigma n<\nf\sigma2$. Since $n\geq10^{10}\gamma^{-\nf52}$ and $n\geq10^{10}(\alpha+2)^2$, by~\eqref{e:nk},
+\begin{equation}\label{e:delta}
+\delta\leq\frac{\gamma\sigma}{32}\quad\text{and}\quad\delta\leq\frac\sigma{10\alpha}\,.
+\end{equation}
+Finally, by~\eqref{e:mono} and $\tau_*\geq\tau_{k+1}$,
+\begin{equation}\label{e:Mdiff}
+\mathcal M(\tau_*,\sigma_{k+1})-\mathcal M(\tau,\sigma)\leq\mathcal M(\tau_{k+1},\sigma_{k+1})-\mathcal M(\tau,\sigma)\leq\frac MJ\,.
+\end{equation}
+
+\subsection{Alignment with a fixed matrix}\label{sec:align}
+Let $F=D_xb*_th_{\tau_*^2}*_xp_{\sigma_{k+1}^2}$ be the gradient at the finer scales, and let $\Psi(t,x)=\Psi_1(t)\Psi_2(x)$, where $\Psi_1=h_{\tau^2-\tau_*^2}$ and $\Psi_2=p_{\sigma^2-\sigma_{k+1}^2}$. Then $F*\Psi=D_xb*_th_{\tau^2}*_xp_{\sigma^2}$ is the gradient at the coarser scales, $\iint|F|=\mathcal M(\tau_*,\sigma_{k+1})$ and $\iint|F*\Psi|=\mathcal M(\tau,\sigma)$. Both $F$ and $F*\Psi$ are traceless, because $\tr D_xb=\operatorname{div}b=0$. Let $U=\nf{F*\Psi}{|F*\Psi|}$ where $F*\Psi\neq0$ and $U=0$ where $F*\Psi=0$. For $(t,x),(s,z)\in\R\times\T^2$, let
+\begin{equation*}
+f_{t,x}(s,z)=\max\bigl(\bigl\langle F(s,z),U(t,x)\bigr\rangle,0\bigr)\quad\text{and}\quad E_{t,x}(s,z)=F(s,z)-f_{t,x}(s,z)\,U(t,x)\,.
+\end{equation*}
+Then $f_{t,x}\leq|F|$ and $|E_{t,x}|\leq|F|$. On the range of scales chosen above, $F$ is close to $f_{t,x}U(t,x)$ near $(t,x)$:
+\begin{equation}\label{e:align}
+\int_{\R\times\T^2}\int_{\R\times\T^2}|E_{t,x}(s,z)|\,\Psi(t-s,x-z)\,ds\,dz\,dt\,dx\leq\frac{\sqrt2M}{\sqrt J}\,.
+\end{equation}
+Indeed, since $|U(t,x)|\in\{0,1\}$, we have $|E_{t,x}(s,z)|^2\leq2|F(s,z)|\bigl(|F(s,z)|-\langle F(s,z),U(t,x)\rangle\bigr)$: if $\langle F(s,z),U(t,x)\rangle>0$, then $|U(t,x)|=1$ and the left side is $|F(s,z)|^2-\langle F(s,z),U(t,x)\rangle^2$, and otherwise it is $|F(s,z)|^2$. By the Cauchy--Schwarz inequality for the measure $\Psi(t-s,x-z)\,ds\,dz\,dt\,dx$, whose integral in $(s,z)$ is $1$, the left side of~\eqref{e:align} is at most $(2\mathcal M(\tau_*,\sigma_{k+1}))^{\nf12}$ times the square root of
+\begin{equation*}
+\iint\Bigl((|F|*\Psi)(t,x)-\bigl\langle(F*\Psi)(t,x),U(t,x)\bigr\rangle\Bigr)\,dt\,dx=\mathcal M(\tau_*,\sigma_{k+1})-\mathcal M(\tau,\sigma)\,,
+\end{equation*}
+and~\eqref{e:mono} and~\eqref{e:Mdiff} give~\eqref{e:align}.
+
+We partition $\R\times\T^2$ into the Borel sets $Z_0,Z_1,\dots,Z_Q$, where $Z_0$ is the set of points at which $F*\Psi=0$ or $|\det U|\geq\gamma$, and, for $1\leq\ell\leq Q$, $Z_\ell$ is the set of points with $F*\Psi\neq0$ and $|\det U|<\gamma$ at which $\ell$ is the least index that minimizes $\min_{\iota\in\{-1,1\}}|U-\iota e_\ell\otimes e_\ell^\perp|$. By Lemma~\ref{lem:rank1}, at each point of $Z_\ell$ with $\ell\geq1$ there is $\iota\in\{-1,1\}$ with $|U-\iota e_\ell\otimes e_\ell^\perp|\leq5\gamma+\nf\pi Q$. Let $\zeta_\ell=\one_{Z_\ell}$ and $\tilde\zeta_\ell=\zeta_\ell*\Psi$ for $0\leq\ell\leq Q$. The functions $\tilde\zeta_\ell$ are smooth and nonnegative, $\sum_{\ell=0}^Q\tilde\zeta_\ell=1$, and since $\tau^2-\tau_*^2\geq\frac34\tau^2$ and $\sigma^2-\sigma_{k+1}^2\geq\frac34\sigma^2$, \eqref{e:heat1} and~\eqref{e:heat2} give
+\begin{equation}\label{e:partition}
+|\partial_t\tilde\zeta_\ell|\leq\|\Psi_1'\|_{L^1}\leq\frac1\tau\quad\text{and}\quad|\nabla_x\tilde\zeta_\ell|\leq\|\nabla\Psi_2\|_{L^1}\leq\frac2\sigma\,.
+\end{equation}
+
+\subsection{The energy identity}\label{sec:energy}
+Let $w=u_R*_th_{\tau_*^2}$, let $b_*=b*_th_{\tau_*^2}$, and let $w_\ell=w*_x\rho_{\ell,\delta}$ for $0\leq\ell\leq Q$. These functions are smooth, $0\leq w\leq1$ and $0\leq w_\ell\leq1$, $\operatorname{div}b_*=0$, and $\|b_*(t,\cdot)\|_{L^2}\leq\sqrt2M$ for every $t$. Convolving the equation for $u$ in $x$ with $p_{R^2}$, and then in $t$ with $h_{\tau_*^2}$, gives
+\begin{equation*}
+\partial_tu_R+\operatorname{div}(bu_R)=\operatorname{div}\Xi_1\quad\text{and}\quad\partial_tw+\operatorname{div}(b_*w)=\operatorname{div}\Xi\,,
+\end{equation*}
+where $\Xi_1=bu_R-(bu)*_xp_{R^2}$, $\Xi=\Xi_1*_th_{\tau_*^2}+\Xi_2$ and $\Xi_2=b_*w-(bu_R)*_th_{\tau_*^2}$. We show that
+\begin{equation}\label{e:Xi}
+\|\Xi\|_{L^1(\R\times\T^2)}\leq2RM+\frac{5M^2\tau_*}R\,.
+\end{equation}
+Since $\Xi_1(t,x)=\int p_{R^2}(y)\bigl(b(t,x)-b(t,x-y)\bigr)u(t,x-y)\,dy$, lifting to $\R^2$ and using~\eqref{e:heat2} as in Section~\ref{sec:prelim} gives $\|\Xi_1(t,\cdot)\|_{L^1}\leq\sqrt\pi R\,\|D_xb(t,\cdot)\|_{L^1}$, and integrating in $t$ gives $\|\Xi_1\|_{L^1}\leq2RM$. Next, $\partial_tu_R=-\operatorname{div}((bu)*_xp_{R^2})$, so $\|\partial_tu_R(t,\cdot)\|_{L^2}\leq\|b(t,\cdot)\|_{L^2}\|\nabla p_{R^2}\|_{L^1}\leq\nf{\sqrt2M}R$ by~\eqref{e:heat2}. Writing
+\begin{equation*}
+\Xi_2(t,x)=\int_\R\int_\R h_{\tau_*^2}(t-t_1)h_{\tau_*^2}(t-t_2)\,b(t_1,x)\bigl(u_R(t_2,x)-u_R(t_1,x)\bigr)\,dt_2\,dt_1\,,
+\end{equation*}
+and applying the Cauchy--Schwarz inequality in $x$, we get $\|\Xi_2(t,\cdot)\|_{L^1}\leq\frac{2M^2}R\iint h_{\tau_*^2}(t-t_1)h_{\tau_*^2}(t-t_2)|t_2-t_1|\one_{(0,1)}(t_1)\,dt_2\,dt_1$, because $b(t_1,\cdot)=0$ for $t_1\notin(0,1)$. Bounding $|t_2-t_1|\leq|t_2-t|+|t-t_1|$, integrating over $t\in\R$ and using~\eqref{e:heat1} gives $\|\Xi_2\|_{L^1}\leq\frac{2M^2}R\cdot2\cdot\frac{2\tau_*}{\sqrt\pi}\leq\frac{5M^2\tau_*}R$, which proves~\eqref{e:Xi}.
+
+For a smooth vector field $V$ on $\R\times\T^2$ and $0\leq\ell\leq Q$, let
+\begin{equation*}
+\mathcal R_\ell[V](s,z)=\int_{\R^2}\frac{V(s,z)-V(s,z-\delta y)}\delta\cdot\nabla\rho_\ell(y)\,w(s,z-\delta y)\,dy\,.
+\end{equation*}
+It is linear in $V$. The change of variables $z_1=z-\delta y$ in the convolution $(b_*w)*_x\rho_{\ell,\delta}$ gives $\operatorname{div}((b_*w)*_x\rho_{\ell,\delta})=b_*\cdot\nabla w_\ell-\mathcal R_\ell[b_*]$, so convolving the equation for $w$ with $\rho_{\ell,\delta}$ in $x$ and multiplying by $2w_\ell$ gives, since $\operatorname{div}b_*=0$,
+\begin{equation*}
+\partial_s(w_\ell^2)+\operatorname{div}(b_*\,w_\ell^2)=2w_\ell\bigl(\mathcal R_\ell[b_*]+\operatorname{div}(\Xi*_x\rho_{\ell,\delta})\bigr)\,.
+\end{equation*}
+We multiply by $\tilde\zeta_\ell$, integrate over $(s,z)\in[-\nf12,\nf32]\times\T^2$, integrate by parts and sum over $\ell$. Since $\sum_\ell\tilde\zeta_\ell=1$, the identity $\sum_\ell\iint(\partial_s\tilde\zeta_\ell+b_*\cdot\nabla\tilde\zeta_\ell)w^2=0$ allows us to subtract $w^2$ from $w_\ell^2$ in the terms with derivatives of $\tilde\zeta_\ell$. With
+\begin{equation*}
+\mathcal S(s)=\sum_{\ell=0}^Q\int_{\T^2}\tilde\zeta_\ell(s,z)\,w_\ell(s,z)^2\,dz\,,
+\end{equation*}
+and with all the integrals below over $(s,z)\in[-\nf12,\nf32]\times\T^2$, we obtain
+\begin{equation}\label{e:energy}
+\mathcal S\bigl(-\tfrac12\bigr)-\mathcal S\bigl(\tfrac32\bigr)=-\mathcal I_1-\mathcal I_2-\mathcal I_3-\mathcal I_4\,,
+\end{equation}
+where $v=b_**_xp_{\sigma_{k+1}^2}$, so that $D_xv=F$, and
+\begin{align*}
+\mathcal I_1&=\sum_\ell\iint(\partial_s\tilde\zeta_\ell+b_*\cdot\nabla\tilde\zeta_\ell)(w_\ell^2-w^2)\,,&\mathcal I_2&=2\sum_\ell\iint\tilde\zeta_\ell\,w_\ell\operatorname{div}(\Xi*_x\rho_{\ell,\delta})\,,\\
+\mathcal I_3&=2\sum_\ell\iint\tilde\zeta_\ell\,w_\ell\,\mathcal R_\ell[b_*-v]\,,&\mathcal I_4&=2\sum_\ell\iint\tilde\zeta_\ell\,w_\ell\,\mathcal R_\ell[v]\,.
+\end{align*}
+The term $\mathcal I_1$ comes from switching between mollifiers, $\mathcal I_2$ from the smoothing of~$u$, $\mathcal I_3$ from replacing $b_*$ by its smoothing $v$ at the finer space scale, and $\mathcal I_4$ is the main commutator. We show that the left side of~\eqref{e:energy} exceeds $0.11$ and that its right side is less than $0.01$ in absolute value, which is the contradiction.
+
+\subsection{The effect of mixing}\label{sec:lhs}
+We first bound the change of $w$ under translations by at most~$\delta$. For $y\in\R^2$ with $|y|\leq\delta$, we show that
+\begin{equation}\label{e:shift}
+\bigl\|w(\cdot,\cdot-y)-w\bigr\|_{L^2([-\nf12,\nf32]\times\T^2)}\leq\frac6n\quad\text{and}\quad\bigl\|w(\tfrac32,\cdot-y)-w(\tfrac32,\cdot)\bigr\|_{L^2(\T^2)}\leq\frac5n\,.
+\end{equation}
+By~\eqref{e:heat2}, $\|u_{r_{k,j}}(t,\cdot-y)-u_{r_{k,j}}(t,\cdot)\|_{L^2}\leq|y|\,\|u(t,\cdot)\|_{L^2}\|\nabla p_{r_{k,j}^2}\|_{L^1}\leq\nf\delta{(\sqrt2r_{k,j})}=\nf1{(\sqrt2n)}$ for every~$t$. For $s\in[-\nf12,\nf32]$, write $w(s,\cdot)=\int h_{\tau_*^2}(s-t)u_R(t,\cdot)\,dt$, split the integral into $t\in[-1,2]$ and the rest, and write $u_R=u_{r_{k,j}}+(u_R-u_{r_{k,j}})$ for $t\in[-1,2]$. The part with $u_{r_{k,j}}$ changes by at most $\nf1{(\sqrt2n)}$ in $L^2(\T^2)$ at each $s$, so by at most $\nf1n$ in $L^2([-\nf12,\nf32]\times\T^2)$. By Young's inequality in time and~\eqref{e:osc}, the part with $u_R-u_{r_{k,j}}$ changes by at most $2(\nf3{(2n^2)})^{\nf12}<\nf{2.5}n$. By~\eqref{e:heat1}, the rest has absolute value at most $e^{-\nf1{(16\tau_*^2)}}\leq16\tau_*^2$, and $16\tau_*^2<\nf1{(100n)}$ by~\eqref{e:order}, so it changes by at most $\nf{2\sqrt2}{(100n)}<\nf{0.03}n$ in $L^2([-\nf12,\nf32]\times\T^2)$. This gives the first bound in~\eqref{e:shift}. For the second, by~\eqref{e:heat1} and since $u_R(t,\cdot)=u_R(1,\cdot)$ for $t\geq1$, we have $|w(\frac32,\cdot)-u_R(1,\cdot)|\leq\frac12e^{-\nf1{(16\tau_*^2)}}<\nf1{(100n)}$. Since also $u(t,\cdot)=u(1,\cdot)$ for $t\in[1,2]$, \eqref{e:osc} gives $\|u_R(1,\cdot)-u_{r_{k,j}}(1,\cdot)\|_{L^2}^2\leq\nf3{(2n^2)}$. Writing $w(\frac32,\cdot)=u_{r_{k,j}}(1,\cdot)+(u_R-u_{r_{k,j}})(1,\cdot)+(w(\frac32,\cdot)-u_R(1,\cdot))$ gives the bound $\nf1{(\sqrt2n)}+\nf{2.5}n+\nf1{(50n)}<\nf5n$. Since $\rho_{\ell,\delta}$ is a probability density that vanishes outside $B_\delta$, Minkowski's inequality and~\eqref{e:shift} give, for $0\leq\ell\leq Q$,
+\begin{equation}\label{e:wl}
+\|w_\ell-w\|_{L^2([-\nf12,\nf32]\times\T^2)}\leq\frac6n\quad\text{and}\quad\bigl\|w_\ell(\tfrac32,\cdot)-w(\tfrac32,\cdot)\bigr\|_{L^2(\T^2)}\leq\frac5n\,.
+\end{equation}
+
+At the initial time, $\mathcal S(-\frac12)>0.45$. Indeed, $u_R(t,\cdot)=u_R(0,\cdot)=\one_{A_1}*p_{R^2}$ for $t\leq0$, so~\eqref{e:heat1} gives $|w(-\frac12,\cdot)-u_R(0,\cdot)|\leq\frac12e^{-\nf1{(16\tau_*^2)}}<10^{-6}$. If $y\in A_1$ is at distance more than $\nf1{200}$ from $\T^2\setminus A_1$, then~\eqref{e:heat3} gives $u_R(0,y)\geq1-e^{-\nf1{(160000R^2)}}>1-10^{-6}$, since $R<10^{-9}$. The set of points $z\in A_1$ at distance more than $\nf1{100}$ from $\T^2\setminus A_1$ has area $0.48$, and for each such $z$ every point of $B_\delta(z)$ is at distance more than $\nf1{200}$ from $\T^2\setminus A_1$, so $w_\ell(-\frac12,z)>1-2\cdot10^{-6}$ for every~$\ell$. Since $\sum_\ell\tilde\zeta_\ell=1$, we get $\mathcal S(-\frac12)\geq0.48(1-2\cdot10^{-6})^2>0.45$.
+
+At the final time, $\mathcal S(\frac32)<0.34$. Since $X_1(A_1)$ is $\nf14$-mixed at scale~$\varepsilon$, the function $u(1,\cdot)*(\pi\varepsilon^2)^{-1}\one_{B_\varepsilon(0)}$ takes values in $[\nf14,\nf34]$. By~\eqref{e:heat2} and~\eqref{e:order}, $\|p_{R^2}-p_{R^2}*(\pi\varepsilon^2)^{-1}\one_{B_\varepsilon(0)}\|_{L^1}\leq\varepsilon\|\nabla p_{R^2}\|_{L^1}<\nf\varepsilon R\leq\nf1{32}$, so $u_R(1,\cdot)$ takes values in $[\nf7{32},\nf{25}{32}]$. Hence $w(\frac32,\cdot)$, and therefore every $w_\ell(\frac32,\cdot)$, takes values in $[a,1-a]$ with $a=\nf7{32}-10^{-6}$, so that $w_\ell^2(\frac32,\cdot)\leq w_\ell(\frac32,\cdot)-a(1-a)$. Using $\sum_\ell\tilde\zeta_\ell=1$, $\int w(\frac32,\cdot)=\nf12$, \eqref{e:wl} and $n\geq10^6(Q+1)$, we get
+\begin{equation*}
+\mathcal S\bigl(\tfrac32\bigr)\leq\int_{\T^2}w\bigl(\tfrac32,z\bigr)\,dz+\sum_{\ell=0}^Q\bigl\|w_\ell(\tfrac32,\cdot)-w(\tfrac32,\cdot)\bigr\|_{L^1}-a(1-a)\leq\frac12+\frac{5(Q+1)}n-a(1-a)<0.34\,.
+\end{equation*}
+Hence the left side of~\eqref{e:energy} exceeds $0.11$.
+
+\subsection{Errors from switching and smoothing}\label{sec:errors}
+We bound $\mathcal I_1$, $\mathcal I_2$ and $\mathcal I_3$ in turn. Since $0\leq w,w_\ell\leq1$, we have $|w_\ell^2-w^2|\leq2|w_\ell-w|$. On $[-\nf12,\nf32]\times\T^2$ the $L^1$ norm is at most $\sqrt2$ times the $L^2$ norm, and $\|b_*\|_{L^2([-\nf12,\nf32]\times\T^2)}\leq2M$. By~\eqref{e:partition}, \eqref{e:wl} and~\eqref{e:nk},
+\begin{equation*}
+|\mathcal I_1|\leq(Q+1)\Bigl(\frac{2\sqrt2}\tau+\frac{8M}\sigma\Bigr)\frac6n\leq6\cdot10^{-4}\,.
+\end{equation*}
+
+Since $|\tilde\zeta_\ell w_\ell|\leq1$ and $\|\nabla\rho_{\ell,\delta}\|_{L^1}\leq\nf{12K}\delta$, \eqref{e:Xi} and the definitions of $R$ and $\tau_*$ give
+\begin{equation*}
+|\mathcal I_2|\leq\frac{24(Q+1)K}\delta\Bigl(2RM+\frac{5M^2\tau_*}R\Bigr)=\frac{168(Q+1)KM}\Lambda=168\cdot10^{-6}\,.
+\end{equation*}
+
+Since $|w|\leq1$, we have $\|\mathcal R_\ell[V]\|_{L^1}\leq2\delta^{-1}\|\nabla\rho_\ell\|_{L^1}\|V\|_{L^1}$ for every field $V$, and $\|b_*-v\|_{L^1}\leq\|b-b*_xp_{\sigma_{k+1}^2}\|_{L^1}\leq\sqrt\pi\sigma_{k+1}M$ by Section~\ref{sec:prelim}. Since $\sigma_{k+1}<R=\nf\delta\Lambda$,
+\begin{equation*}
+|\mathcal I_3|\leq2(Q+1)\frac{24K}\delta\sqrt\pi\sigma_{k+1}M\leq\frac{96(Q+1)KM}\Lambda=96\cdot10^{-6}\,.
+\end{equation*}
+
+\subsection{The main commutator}\label{sec:commutator}
+Since $|w_\ell|\leq1$ and $\tilde\zeta_\ell(s,z)=\iint\zeta_\ell(t,x)\Psi(s-t,z-x)\,dt\,dx$, Tonelli's theorem gives
+\begin{equation}\label{e:Ibound}
+|\mathcal I_4|\leq2\sum_{\ell=0}^Q\iint\zeta_\ell(t,x)\int_{-\nf12}^{\nf32}\Psi_1(s-t)\int_{\T^2}\Psi_2(z-x)\,\bigl|\mathcal R_\ell[v](s,z)\bigr|\,dz\,ds\,dt\,dx\,.
+\end{equation}
+Since $D_xv=F$, we have $\delta^{-1}(v(s,z)-v(s,z-\delta y))=\int_0^1F(s,z-\vartheta\delta y)\,y\,d\vartheta$. Hence, since $|w|\leq1$,
+\begin{equation}\label{e:Rbound}
+\bigl|\mathcal R_\ell[v](s,z)\bigr|\leq\int_0^1\int_{\R^2}\bigl|\bigl(F(s,z-\vartheta\delta y)\,y\bigr)\cdot\nabla\rho_\ell(y)\bigr|\,dy\,d\vartheta\,,
+\end{equation}
+and in particular $\iint|\mathcal R_\ell[v]|\leq12K\iint|F|\leq12KM$. We split the integral over $z$ in~\eqref{e:Ibound} into the region $d(x,z)>\alpha\sigma$, where the Gaussian tail of $\Psi_2$ is negligible, and the region $d(x,z)\leq\alpha\sigma$, where we use the structure of $F$ near~$(t,x)$. Step~1 bounds the first region, Step~2 compares $\Psi_2$ with a Gaussian, and Steps~3 to~5 bound the second region at three kinds of points $(t,x)$: those at which $F*\Psi=0$, those in $Z_1,\dots,Z_Q$, and the other points of~$Z_0$.
+
+\emph{Step 1.} We bound the contribution of the region $d(x,z)>\alpha\sigma$. Since $\alpha\sigma\leq\nf12$ and $\sigma^2-\sigma_{k+1}^2\leq\sigma^2$, \eqref{e:heat3} and~\eqref{e:tail} give $\int_{\{d(x,z)>\alpha\sigma\}}\Psi_2(z-x)\,dx\leq e^{-\nf{\alpha^2}4}=\Lambda^{-1}$ for every~$z$. Integrating first in $(t,x)$, this region contributes at most $2(Q+1)\cdot12KM/\Lambda=24\cdot10^{-6}$.
+
+\emph{Step 2.} We compare $\Psi_2$ with a Gaussian. Let $G=G_{\sigma^2-\sigma_{k+1}^2}$, so that $\Psi_2(y)=\sum_{q\in\Z^2}G(y-q)$, and recall that $\frac34\sigma^2\leq\sigma^2-\sigma_{k+1}^2\leq\sigma^2$. Let $y\in\R^2$ with $|y|\leq(\alpha+2)\sigma$, so that $|y|\leq10^{-3}$. For $q\in\Z^2\setminus\{0\}$, we have $|y-q|\geq\nf{|q|}2$, so $G(y-q)\leq(3\pi\sigma^2)^{-1}e^{-\nf{|q|^2}{(16\sigma^2)}}$. Since $\nf1{(16\sigma^2)}\geq62500(\alpha+2)^2$, summing over $q$ gives
+\begin{equation*}
+\sum_{q\neq0}G(y-q)\leq\frac5{3\pi\sigma^2}e^{-62500(\alpha+2)^2}\leq\frac1{4\pi\sigma^2}e^{-\nf{(\alpha+2)^2}3}\leq G(y)\,.
+\end{equation*}
+Hence $G(y)\leq\Psi_2(y)\leq2G(y)$ for such $y$, and therefore:
+\begin{enumerate}
+\item[(a)] if $|y|\leq\alpha\sigma$ and $|y_1|\leq\delta$, then $\Psi_2(y)\leq4\Psi_2(y+y_1)$, because $\nf{G(y)}{G(y+y_1)}\leq e^{\nf{(2\alpha\sigma\delta+\delta^2)}{(3\sigma^2)}}\leq2$ by~\eqref{e:delta};
+\item[(b)] if $|y|\leq(\alpha+2)\sigma$, then $\Psi_2(y)\leq2G(y)\leq\frac2{3\pi\sigma^2}$;
+\item[(c)] if $|y|\leq(\alpha+2)\sigma$, then $\Psi_2(y)\geq(4\pi\sigma^2)^{-1}e^{-\nf{(\alpha+2)^2}3}$.
+\end{enumerate}
+By~(a), for every nonnegative function $g$ on $\T^2$, every $x\in\T^2$ and every $y_1$ with $|y_1|\leq\delta$,
+\begin{equation}\label{e:shiftp}
+\int_{\{d(x,z)\leq\alpha\sigma\}}\Psi_2(z-x)\,g(z-y_1)\,dz\leq4\int_{\T^2}\Psi_2(z-x)\,g(z)\,dz\,.
+\end{equation}
+
+\emph{Step 3.} We bound the contribution of the points $(t,x)$ at which $F*\Psi=0$, which lie in $Z_0$. Let $(t,x)$ be such a point. By~\eqref{e:Rbound}, by~\eqref{e:shiftp} applied for each fixed $\vartheta$ and $y$ with $y_1=\vartheta\delta y$, and by $\int|y|\,|\nabla\rho_0(y)|\,dy\leq12$, the integral over $d(x,z)\leq\alpha\sigma$ in~\eqref{e:Ibound}, integrated against $\Psi_1(s-t)\,ds$, is at most $48(|F|*\Psi)(t,x)$. Since $|F|*\Psi\geq|F*\Psi|$ everywhere, \eqref{e:Mdiff} bounds the contribution of these points by
+\begin{equation*}
+96\iint_{\{F*\Psi=0\}}\bigl(|F|*\Psi-|F*\Psi|\bigr)\leq96\bigl(\mathcal M(\tau_*,\sigma_{k+1})-\mathcal M(\tau,\sigma)\bigr)\leq\frac{96M}J<10^{-3}\,.
+\end{equation*}
+
+\emph{Step 4.} We bound the contribution of $Z_1,\dots,Z_Q$. Let $(t,x)\in Z_\ell$ with $1\leq\ell\leq Q$, and choose $\iota\in\{-1,1\}$ with $|U(t,x)-\iota e_\ell\otimes e_\ell^\perp|\leq5\gamma+\nf\pi Q$. Then $F(s,z_1)=f_{t,x}(s,z_1)\,\iota e_\ell\otimes e_\ell^\perp+\tilde E(s,z_1)$ with $|\tilde E|\leq|E_{t,x}|+(5\gamma+\nf\pi Q)|F|$. By~\eqref{e:Rbound}, \eqref{e:aniso}, $\int|y||\nabla\rho_\ell(y)|\,dy\leq12K$, and~\eqref{e:shiftp} applied for each fixed $\vartheta$ and $y$, the integral over $d(x,z)\leq\alpha\sigma$ in~\eqref{e:Ibound} is at most
+\begin{equation*}
+4\int_{\T^2}\Psi_2(z_1-x)\Bigl(\frac3Kf_{t,x}(s,z_1)+12K\Bigl(|E_{t,x}(s,z_1)|+\Bigl(5\gamma+\frac\pi Q\Bigr)|F(s,z_1)|\Bigr)\Bigr)\,dz_1\,.
+\end{equation*}
+Integrating against $\Psi_1(s-t)\,ds$ and over $(t,x)\in Z_\ell$, summing over $\ell$, and using $f_{t,x}\leq|F|$, $\iint|F|*\Psi\leq M$ and~\eqref{e:align}, the contribution of $Z_1,\dots,Z_Q$ is at most
+\begin{equation*}
+8\Bigl(\frac{3M}K+12K\Bigl(\frac{\sqrt2M}{\sqrt J}+\Bigl(5\gamma+\frac\pi Q\Bigr)M\Bigr)\Bigr)\leq4\cdot10^{-3}\,,
+\end{equation*}
+since, by~\eqref{e:params}, $\nf{3M}K\leq3\cdot10^{-4}$, $60K\gamma M=6\cdot10^{-5}$, $\nf{12\pi KM}Q\leq4\cdot10^{-5}$ and $\nf{12\sqrt2KM}{\sqrt J}<10^{-100}$.
+
+\emph{Step 5.} We bound the contribution of the points $(t,x)\in Z_0$ at which $F*\Psi\neq0$, so that $|\det U(t,x)|\geq\gamma$. Let $(t,x)$ be such a point, and let $s\in[-\nf12,\nf32]$. Since $\operatorname{div}v=0$ and $\int\nabla\rho_0=0$, an integration by parts in $y$ gives $\int(v(s,z)-v(s,z-\delta y))\cdot\nabla\rho_0(y)\,dy=0$. Hence $\mathcal R_0[v](s,z)$ does not change if we replace $w(s,z-\delta y)$ by $w(s,z-\delta y)-w(s,z)$ in its definition. Apply Lemma~\ref{lem:rank2vector} to $U(t,x)$, which is traceless with $|U(t,x)|=1$ and $|\det U(t,x)|\geq\gamma$, and let $P$ be the matrix it gives. Let $\eta=\nf{\sqrt\gamma\,\sigma}8$, let $\{y_i\}$ be the points of the grid $(\nf\eta2)\Z^2$ such that $B_{\nf\eta2}(y_i)$ meets $P^{-1}(B_{\alpha\sigma})$, and let $\mathcal E_{i,r}=x+P(B_r(y_i))$ for $0<r\leq4\eta$. Since $\|P\|\cdot\frac92\eta\leq\frac98\sigma$, each $\mathcal E_{i,4\eta}$ lies in $B_{(\alpha+2)\sigma}(x)$, which we identify with a disk in $\R^2$. Moreover:
+\begin{enumerate}
+\item[(i)] every point of $\R^2$ is within distance $\nf\eta{(2\sqrt2)}$ of the grid, so the sets $\mathcal E_{i,\nf\eta2}$ cover $B_{\alpha\sigma}(x)$;
+\item[(ii)] if $z\in\mathcal E_{i,\nf\eta2}$ and $|y_1|\leq\delta$, then $z-y_1\in\mathcal E_{i,\eta}$, since $|P^{-1}y_1|\leq2\gamma^{-\nf12}\delta\leq\nf\eta2$ by~\eqref{e:delta};
+\item[(iii)] every point of $\R^2$ lies in at most $315$ of the sets $\mathcal E_{i,4\eta}$, since the squares of side $\nf\eta2$ centered at the points $y_i$ with $|y_i-y|<4\eta$ are disjoint and lie in $B_{5\eta}(y)$, and $100\pi<315$.
+\end{enumerate}
+For each $i$, apply Lemma~\ref{lem:rank2vector} with $r=\eta$, $y_0=x+Py_i$, the vector field $v(s,\cdot)$, $f=f_{t,x}(s,\cdot)$ and $E=E_{t,x}(s,\cdot)$, so that $D_xv(s,\cdot)=fU(t,x)+E$. The numbers $m_i=\int_{\mathcal E_{i,4\eta}}f_{t,x}(s,\cdot)$ and $\nu_i=\int_{\mathcal E_{i,4\eta}}|E_{t,x}(s,\cdot)|$ are at most $\|F(s,\cdot)\|_{L^1}\leq\sup_t\|D_xb(t,\cdot)\|_{L^1}\leq M$, by the bound on $\|D_xb(t,\cdot)\|_{L^1}$ at every time in Proposition~\ref{prop:contradiction}. Lemma~\ref{lem:rank2vector} gives a smooth function $\phi_i$ on $\mathcal E_{i,2\eta}$ with
+\begin{equation*}
+\|\phi_i\|_{L^\infty}\leq\frac1{4\eta^2}\Bigl(M+\frac{4M}{\gamma^{\nf32}}\Bigr)\leq\frac{80M}{\gamma^{\nf52}\sigma^2}\quad\text{and}\quad\int_{\mathcal E_{i,\eta}}|f_{t,x}(s,\cdot)-\phi_i|\leq\frac{580}{\gamma^{\nf32}}\,\nu_i\Bigl(1+\log^+\frac{m_i}{\nu_i}\Bigr)\,.
+\end{equation*}
+Let $z\in\mathcal E_{i,\nf\eta2}$. By~(ii), we may write $F=\phi_iU(t,x)+(f_{t,x}-\phi_i)U(t,x)+E_{t,x}$ at every point $(s,z-\vartheta\delta y)$ with $|y|\leq1$ and $\vartheta\in[0,1]$. Since $|U(t,x)|=1$, $|y|\leq1$ and $|w(s,z-\delta y)-w(s,z)|\leq1$, this gives
+\begin{multline*}
+\bigl|\mathcal R_0[v](s,z)\bigr|\leq\frac{80M}{\gamma^{\nf52}\sigma^2}\int|\nabla\rho_0(y)|\,|w(s,z-\delta y)-w(s,z)|\,dy\\
++\int_0^1\int\bigl(|f_{t,x}-\phi_i|+|E_{t,x}|\bigr)(s,z-\vartheta\delta y)\,|\nabla\rho_0(y)|\,dy\,d\vartheta\,.
+\end{multline*}
+By~(b), (i) and~(iii), the integral over $d(x,z)\leq\alpha\sigma$ in~\eqref{e:Ibound} is at most $\frac2{3\pi\sigma^2}\sum_i\int_{\mathcal E_{i,\nf\eta2}}|\mathcal R_0[v](s,z)|\,dz$, and we treat the two terms separately.
+
+The first term gives at most $\frac2{3\pi\sigma^2}\cdot315\cdot\frac{80M}{\gamma^{\nf52}\sigma^2}\int|\nabla\rho_0(y)|\int_{B_{(\alpha+2)\sigma}(x)}|w(s,z-\delta y)-w(s,z)|\,dz\,dy$. We integrate against $2\Psi_1(s-t)$ over $s\in[-\nf12,\nf32]$ and over the points $(t,x)\in Z_0$ at which $F*\Psi\neq0$, using $\int\Psi_1=1$, the area $\pi(\alpha+2)^2\sigma^2$ of the set of $x$ with $d(x,z)<(\alpha+2)\sigma$, and~\eqref{e:shift}. By~\eqref{e:nk}, the first term contributes at most
+\begin{equation*}
+2\cdot\frac2{3\pi\sigma^2}\cdot315\cdot\frac{80M}{\gamma^{\nf52}\sigma^2}\cdot\pi(\alpha+2)^2\sigma^2\cdot12\sqrt2\cdot\frac6n\leq\frac{10^6M(\alpha+2)^2}{\gamma^{\nf52}\sigma^2}\cdot\frac6n\leq6\cdot10^{-4}\,.
+\end{equation*}
+
+For the second term, let $\omega(\nu,m)=\nu(1+\log(1+\nf m\nu))$ for $\nu>0$ and $m\geq0$, and $\omega(0,m)=0$. As the perspective of the concave increasing function $\varsigma\mapsto1+\log(1+\varsigma)$ on $[0,\infty)$, the function $\omega$ is continuous, concave, positively homogeneous of degree one and nondecreasing in each variable on $[0,\infty)^2$, and $\nu(1+\log^+\frac m\nu)\leq\omega(\nu,m)$. By~(ii), the change of variables $z_1=z-\vartheta\delta y$ and Lemma~\ref{lem:rank2vector}, the second term integrated over $\mathcal E_{i,\nf\eta2}$ is at most $12\int_{\mathcal E_{i,\eta}}(|f_{t,x}-\phi_i|+|E_{t,x}|)\leq12\cdot581\,\gamma^{-\nf32}\omega(\nu_i,m_i)$. A concave function that is positively homogeneous of degree one is superadditive. Let $\tilde\nu$ and $\tilde m$ be the integrals of $|E_{t,x}(s,\cdot)|$ and of $f_{t,x}(s,\cdot)$ over $B_{(\alpha+2)\sigma}(x)$; then~(iii) gives $\sum_i\omega(\nu_i,m_i)\leq\omega(315\tilde\nu,315\tilde m)=315\,\omega(\tilde\nu,\tilde m)$. By~(c), $\tilde\nu\leq4\pi\sigma^2e^{\nf{(\alpha+2)^2}3}\hat\nu$ and $\tilde m\leq4\pi\sigma^2e^{\nf{(\alpha+2)^2}3}\hat m$, where $\hat\nu(t,x,s)=\int\Psi_2(z-x)|E_{t,x}(s,z)|\,dz$ and $\hat m(t,x,s)=\int\Psi_2(z-x)f_{t,x}(s,z)\,dz$. Hence the second term contributes to the integral over $d(x,z)\leq\alpha\sigma$ in~\eqref{e:Ibound} at most
+\begin{equation*}
+\frac2{3\pi\sigma^2}\cdot\frac{12\cdot581}{\gamma^{\nf32}}\cdot315\cdot4\pi\sigma^2e^{\nf{(\alpha+2)^2}3}\,\omega(\hat\nu,\hat m)\,.
+\end{equation*}
+Let $\mu$ be the measure $\Psi_1(s-t)\,ds\,dt\,dx$ on the set of $(t,x,s)$ with $(t,x)\in Z_0$, $(F*\Psi)(t,x)\neq0$ and $s\in[-\nf12,\nf32]$. Its total mass is at most $2$, since $\int\Psi_1=1$. By Jensen's inequality for $\mu$ divided by its mass, and the homogeneity of $\omega$, $\int\omega(\hat\nu,\hat m)\,d\mu\leq\omega(\int\hat\nu\,d\mu,\int\hat m\,d\mu)$, and by~\eqref{e:align} and $\iint|F|*\Psi\leq M$ we have $\int\hat\nu\,d\mu\leq\nf{\sqrt2M}{\sqrt J}$ and $\int\hat m\,d\mu\leq M$. Since $J\geq1$, we have $1+\log(1+\sqrt{\nf J2})\leq1+2\log(1+J^{\nf14})\leq1+2J^{\nf14}\leq3J^{\nf14}$, so $\omega(\nf{\sqrt2M}{\sqrt J},M)\leq\nf{3\sqrt2M}{J^{\nf14}}$. Using also $\gamma^{-\nf32}\leq3\cdot10^{15}M^3$, \eqref{e:tail}, and the factor $2$ in~\eqref{e:Ibound}, the second term contributes at most
+\begin{equation*}
+\frac{16\cdot12\cdot581\cdot315}3\cdot\frac{e^{\nf{(\alpha+2)^2}3}}{\gamma^{\nf32}}\cdot\frac{3\sqrt2M}{J^{\nf14}}\leq10^8\cdot10^{42}M^8\cdot3\cdot10^{15}M^3\cdot\frac{5M}{10^{70}M^{12}}<10^{-3}\,.
+\end{equation*}
+
+Adding the bounds of Sections~\ref{sec:errors} and~\ref{sec:commutator}, the right side of~\eqref{e:energy} is at most $6\cdot10^{-4}+168\cdot10^{-6}+96\cdot10^{-6}+24\cdot10^{-6}+10^{-3}+4\cdot10^{-3}+6\cdot10^{-4}+10^{-3}<0.01$ in absolute value, while its left side exceeds $0.11$. This contradiction shows that $32\varepsilon>\sigma_J$, which proves Proposition~\ref{prop:contradiction}.
+
+\begin{thebibliography}{99}
+
+\bibitem[Alberti(1993)]{alberti}
+G.~Alberti.
+\newblock Rank one property for derivatives of functions with bounded variation.
+\newblock \emph{Proc. Roy. Soc. Edinburgh Sect. A}, 123(2):239--274, 1993.
+
+\bibitem[Ambrosio(2004)]{ambrosio}
+L.~Ambrosio.
+\newblock Transport equation and {C}auchy problem for {$BV$} vector fields.
+\newblock \emph{Invent. Math.}, 158(2):227--260, 2004.
+
+\bibitem[Bianchini and Bonicatto(2020)]{bb}
+S.~Bianchini and P.~Bonicatto.
+\newblock A uniqueness result for the decomposition of vector fields in {$\mathbb R^d$}.
+\newblock \emph{Invent. Math.}, 220(1):255--393, 2020.
+
+\bibitem[Bou-Rabee and Cooperman(2026a)]{bands}
+A.~Bou-Rabee and W.~Cooperman.
+\newblock A counterexample to {B}ressan's mixing conjecture.
+\newblock Manuscript, 2026.
+\newblock \url{https://github.com/nitromannitol/Bressan-Mixing/blob/main/proofs/sweeping-parallel-bands.pdf}.
+
+\bibitem[Bou-Rabee and Cooperman(2026b)]{qualitative}
+A.~Bou-Rabee and W.~Cooperman.
+\newblock Finer mixing requires unbounded cost.
+\newblock Manuscript, 2026.
+\newblock \url{https://github.com/nitromannitol/Bressan-Mixing/blob/main/history/proofs/qualitative-cost.pdf}.
+
+\bibitem[Bou-Rabee and Cooperman(2026c)]{turns}
+A.~Bou-Rabee and W.~Cooperman.
+\newblock Mixing by turns and shears.
+\newblock Manuscript, 2026.
+\newblock \url{https://github.com/nitromannitol/Bressan-Mixing/blob/main/proofs/turns-and-shears.pdf}.
+
+\bibitem[Bressan(2003)]{bressan}
+A.~Bressan.
+\newblock A lemma and a conjecture on the cost of rearrangements.
+\newblock \emph{Rend. Sem. Mat. Univ. Padova}, 110:97--102, 2003.
+
+\bibitem[Bru{\'e} et~al.(2025)Bru{\'e}, Colombo, and Johansson]{bcj}
+E.~Bru{\'e}, M.~Colombo, and C.~J.~P. Johansson.
+\newblock Lyapunov exponents, entropy and mixing for {D}i{P}erna--{L}ions flows.
+\newblock arXiv:2510.02921, 2025.
+
+\bibitem[Calder{\'o}n and Zygmund(1952)]{cz}
+A.~P. Calder{\'o}n and A.~Zygmund.
+\newblock On the existence of certain singular integrals.
+\newblock \emph{Acta Math.}, 88:85--139, 1952.
+
+\bibitem[Cooperman(2023)]{shears}
+W.~Cooperman.
+\newblock Exponential mixing by shear flows.
+\newblock \emph{SIAM J. Math. Anal.}, 55(6):7513--7528, 2023.
+
+\bibitem[Crippa and De~Lellis(2008)]{cdl}
+G.~Crippa and C.~De~Lellis.
+\newblock Estimates and regularity results for the {D}i{P}erna--{L}ions flow.
+\newblock \emph{J. Reine Angew. Math.}, 616:15--46, 2008.
+
+\bibitem[DiPerna and Lions(1989)]{dpl}
+R.~J. DiPerna and P.-L. Lions.
+\newblock Ordinary differential equations, transport theory and {S}obolev spaces.
+\newblock \emph{Invent. Math.}, 98(3):511--547, 1989.
+
+\bibitem[Had{\v{z}}i{\'c} et~al.(2018)Had{\v{z}}i{\'c}, Seeger, Smart, and Street]{hsss}
+M.~Had{\v{z}}i{\'c}, A.~Seeger, C.~K. Smart, and B.~Street.
+\newblock Singular integrals and a problem on mixing flows.
+\newblock \emph{Ann. Inst. H. Poincar\'e C Anal. Non Lin\'eaire}, 35(4):921--943, 2018.
+
+\bibitem[L{\'e}ger(2018)]{leger}
+F.~L{\'e}ger.
+\newblock A new approach to bounds on mixing.
+\newblock \emph{Math. Models Methods Appl. Sci.}, 28(5):829--849, 2018.
+
+\end{thebibliography}
+\end{document}
