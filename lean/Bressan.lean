@@ -47,3 +47,6 @@ import Bressan.SeparationSelection
 import Bressan.SeparationLocalization
 import Bressan.SeparationTheorem
 import Bressan.SeparationDimension
+import Bressan.SpeedBandsFlows
+import Bressan.SpeedBandsRows
+import Bressan.SpeedBandsTickets
