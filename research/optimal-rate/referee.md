@@ -6,7 +6,7 @@ Background results used without a new check (checked in `earlier/referee.md`): T
 
 ## Status table
 
-Updated 2026-11-26 14:17 EST, against `research.md` as of 14:12 (1240 lines). Line numbers for §5 refer to that version. Rows for §§1–4 keep the line numbers of the 13:42 version; at 14:12 one remark was added at line 521 and one at line 766, which shifts later lines in §§3–4 by 2 to 5. "Fixed" means that the fix has been made in `research.md` and I have checked the revised text. (Entries 1 and 2 were first stamped 13:40 and 13:55 by mistake. They were written at about 13:20 and 13:24.)
+Updated 2026-11-26 14:40 EST, against `research.md` as of 14:37 (1429 lines). New rows for §5.7 use the line numbers of that version; the rows for Theorems 5.7–5.8 are shifted by 6 lines from the 14:12 version (Theorem 5.7 at line 1106, Theorem 5.8 at line 1185). Line numbers for §5 refer to that version. Rows for §§1–4 keep the line numbers of the 13:42 version; at 14:12 one remark was added at line 521 and one at line 766, which shifts later lines in §§3–4 by 2 to 5. "Fixed" means that the fix has been made in `research.md` and I have checked the revised text. (Entries 1 and 2 were first stamped 13:40 and 13:55 by mistake. They were written at about 13:20 and 13:24.)
 
 | Claim (location in `research.md`) | Verdict | One line |
 |---|---|---|
@@ -34,7 +34,11 @@ Updated 2026-11-26 14:17 EST, against `research.md` as of 14:12 (1240 lines). Li
 | Corollary 5.6 (lines 1053–1066) | **Correct** | $\|w\|_{L^1}\le\frac{2\sqrt{\log(e+\Lambda)}}{\Lambda}\operatorname{cost}(w)$ when $\hat w$ vanishes below frequency $\Lambda$; checked. |
 | Theorem 5.7 (lines 1100–1171) | **Correct** | Every constant checked: $\frac{129\pi}{16}<26$ for convex isometries, $\operatorname{cost}\cdot\log\frac1{4\delta_0}$ for flows, and $\frac1\pi|k|\operatorname{TV}\cdot\log$ for BV shears. It extends HSSS Theorem 7.1. New as stated; the method is that of HSSS. |
 | **Theorem 5.8** (lines 1179–1225) | **Correct** | The bound for coarse turns, $12D\rho(1+\log\frac D\rho)$, and the bound $\log(1+x)\le x$ for tiny turns both sum geometrically over the bands. This makes (5.13) linear in $A_C$. Consequence: in the model of interleaved shears and convex isometries, a construction of cost $o(L/\log L)$ needs $KA_S\cdot A_{\rm area}=\Omega(L)$, with both factors $\omega(\log L)$. New as far as I can tell. |
-| Remarks at lines 521 and 766 | **Correct** | Line 766: the reduction of the discrete problem of HSSS §6.3 to Cooperman's theorem is right. But Cooperman already states that his Theorem 1 solves it, so this is not new. |
+| Remarks at lines 521 and 766 | **Correct** | Line 766 now cites Cooperman's own statement (p. 1) that his Theorem 1 solves the discrete problem of HSSS §6.3; fixed. |
+| Lemma 5.9a (lines 1243–1292) | **Correct** | $(v(p)-v(z))\cdot(p-z)=(\omega(|p|)-\omega(|z|))\det[z,p]$. With $|\det[z,p]|^2\le|z||p|(r^2-s^2)$, the four regions give $39.625+3\rho/\varrho$. |
+| Lemma 5.9b (lines 1294–1339) | **Correct** | A Morrey-type average over $B_{r/2}(m)$, Hölder with $p'<2$, and a Vitali weak-type bound with constant $9$. Constants $8\sqrt{18}<34$ and $32\sqrt{4.5}<68$. |
+| Theorem 5.9 (lines 1341–1365) | **Correct** | The static estimates (Case A, (5.16) with $r_0\ge\rho/2$, and (5.17)–(5.18)) combine in the moving-disk argument. A logarithmic bound for $K$-shears plus radial vortices with core radius $\ge r_0$ plus $W^{1,p}$ fields, $p>2$. |
+| Theorem 5.10 (lines 1367–1416) | **Correct** | Every term checked, including the $Q$ bands and the case $R<2$. (5.22) charges the swept area $A_{\rm area}$ as well as the flow cost. So the summary row (line 1426), "pure-$L^1$ flow-cost bound", should mention the area (Entry 7, item 48). |
 
 ## Entries
 
@@ -525,3 +529,71 @@ All three bullets are correct. The extension to BV shears in rational directions
 ### 43. Summary (§6, lines 1229–1240)
 
 The table agrees with the verified results, including Theorem 5.8. Its row for Q2, item 1 gives (5.13) with $K=1$, $A_{\rm Lip}=0$ and its consequences. (A first version of this item asked for Theorem 5.8 to be added; it was already there, and the request is withdrawn.)
+
+## Entry 7 — 2026-11-26 14:40 EST (snapshot of `research.md` as of 14:37, 1429 lines: new §5.7 and revisions)
+
+### 44. Revisions checked
+
+- **Lemma 2.1(3)** (line 110). The bad part is now handled for possibly infinitely many cubes: the series converges in $L^2$, and Fatou's lemma gives $\int_{\mathbb C\setminus\Omega^*}|Tg_2|\le\sum_j\int_{\mathbb C\setminus Q_j^*}|Tb_j|$. Correct. This closes a small point I had not raised: whether there are finitely many stopping cubes.
+- **Lemma 2.4** (line 209). The Minkowski step is now explicit. Correct.
+- **The remark at line 766** now cites Cooperman's own statement; fixed.
+- **Theorem 5.8**, first bullet (line 1192). The explicit form $A_C\ge\frac{\kappa^2}{11264(1+KA_S)}\log\frac\kappa{64\varepsilon}-\frac\kappa{32}$ is correct. With $a=KA_S$, the coefficient of $A_C$ in (5.13) is at most $\frac{32}\kappa(3+22a)+90\le\frac{704}\kappa(1+a)$, since $96+45\le704$ for $\kappa<\frac12$. The constant term is at most $22(1+a)$.
+
+### 45. Lemma 5.9a (lines 1243–1292): Correct
+
+- *Identity.* $(v(p)-v(z))\cdot(p-z)=(\omega(|p|)-\omega(|z|))\,p^\perp\cdot(p-z)$, because $(p-z)^\perp\cdot(p-z)=0$. And $p^\perp\cdot(p-z)=\det[z,p]$.
+- *Lifts.* The lift is legitimate, since $|p-z+n|>\frac14$ for $n\neq0$.
+- *Tonelli.* $dz\,d\varrho=\frac{\varrho_z}{\varrho}d\varrho_z\,dw$, and $w=\varrho e^{i\theta}\in B_{r(z)}(z)\subset D$.
+- *Law of cosines.* It gives $r^2\ge s^2+4|z||p|\sin^2\frac\beta2$, hence $|\det[z,p]|^2\le|z||p|(r^2-s^2)$.
+- **Region 1a.** $\frac{\varrho_z\sqrt{\varrho_z|p|}}{\varrho^2}\le\frac34\sqrt{21}<3.5$, and $\int\frac{\sqrt{r^2-s^2}}{r^2}ds\le4+4\sqrt3$. Here $r^2-s^2<3|s|d$ for $|s|>d$, and $r>d/2$.
+- **Region 1b.** $\frac98$.
+- **Region 2.** $\frac14$.
+- **Region 3.** $|p|<\varrho$, the bound $\frac1{|s|}+\frac1\varrho$, and the integral $<3\rho/\varrho$.
+- *Coverage.* The regions cover $E(\varrho,\theta)\subset(-\rho,\min(\rho,\varrho))$.
+- *Cost.* $\varrho|\omega'|\le\sqrt2|D_xv|_F$.
+- *Remark.* This is the same estimate as the vortex part of Carbon's Theorem 3.1 (`~/bressan-carbon-rate/research.md`), proved by a different decomposition. Carbon's version charges small-radius shear by $\frac{4\pi(\rho-R)_+}R$, this one by $3\rho/\varrho$.
+
+### 46. Lemma 5.9b (lines 1294–1339): Correct
+
+- *Averaging.* Averaging over $B_{r/2}(m)\subset B_r(\tilde z)\cap B_r(\tilde p)$, with the substitution along rays, gives $\frac2\pi\int_{B_r}\frac{|D\tilde w|}{|y-\tilde z|}$.
+- *Hölder.* $\|\,|y|^{-1}\|_{L^{p'}(B_r)}=(\frac{2\pi(p-1)}{p-2})^{1-1/p}r^{1-2/p}$.
+- *Constant.* $\frac4\pi(2\pi)^{1-1/p}(4\pi)^{1/p}=8\cdot2^{1/p}$.
+- *Weak type.* $|U_\lambda|\le9\|g\|_1/\lambda$ by Vitali. Torus balls have area at most the Euclidean area.
+- *Layer cake.* It gives $\frac p{p-1}9^{1/p}|E|^{1-1/p}\|D_xw\|_{L^p}$.
+- *Constants.* $8\cdot18^{1/p}(\frac{p-2}{p-1})^{1/p}\frac p{p-2}<8\sqrt{18}\frac p{p-2}<\frac{34p}{p-2}$. The localized form gives $32(4.5)^{1/p}<68$.
+
+### 47. Theorem 5.9 (lines 1341–1365): Correct
+
+- *Splitting.* The derivative of $-\log r$ splits linearly. The $w$-term is $\le|w(p)-w(z)|/r$.
+- *Shear term.* Case A gives $11K$.
+- *Vortex terms.* (5.16) with $\varrho_0=r_0\ge\rho/2$ gives $\sqrt2(40+6)<66$. Averaging over $c$ uses $|\{c:w\in D_t(c)\}|=\pi\rho^2$.
+- *$w$-term.* (5.17)–(5.18) with $E=\mathbb T^2$.
+- *Conclusion.* The single-disk argument of Theorem 3.5 concludes, with $\rho=\min(\kappa/32,2r_0)\le\frac1{64}$.
+
+*Scope.* For $W^{1,p}$ the bound needs $p>2$, so as a statement about $W^{1,p}$ fields it is weaker than Crippa–De Lellis ($p>1$). The new point is the superposition of the three kinds of fields in one flow.
+
+### 48. Theorem 5.10 (lines 1367–1416): Correct; one wording issue in the summary
+
+*Per-step bounds.*
+- **Coarse vortex** ($r_k\ge\rho$). (5.16) with $\varrho_0=\alpha r_k\ge\alpha\rho$ gives $\sqrt2(40+3/\alpha)<57+4.5/\alpha$.
+- **Coarse disk flow** ($r_k\ge\rho$). (5.19) gives $\frac{68p}{p-2}A_{D,p}$.
+- **Fine vortex or disk flow** ($r_k<\rho$). The reference set is frozen and $d(f_kz,z)\le2r_k$. Both bounds hold, $\frac{r_k}\delta\operatorname{cost}_k$ (Poincaré along chords) and $|B_{r_k}|\log(1+\frac{2r_k}\delta)$, so their minimum may be used.
+- **Convex maps.** As in Theorem 5.8.
+
+*Summation over the bands.*
+- Tiny terms: $\sum_j2t^j\le4$ per field.
+- Terms inside a band: $1+2R<3R$, so $\log(1+2r_k/\delta_q)<\log3+\log R$. Each field lies in at most one band, and $2\log3<3$.
+- Coarse terms carry the factor $Q\le1+32A_{\rm area}/\kappa$.
+- The case $R<2$ is fine.
+- (5.22): $\frac\kappa{16}L_0\le\frac{4224}\kappa(X+1)^2+4X<\frac{4226}\kappa(X+1)^2$, and $\sqrt{67616}<261$.
+
+*Wording in §6, line 1426.* "Unconditional $\Omega(\sqrt L)$ pure-$L^1$ flow-cost bound" omits that (5.22) bounds $KA_S+A_V+A_{\rm area}$, where $A_{\rm area}=\sum_k|B_{r_k}|$ is the swept area. The area of a vortex is not controlled by its cost: a rotation of tiny amplitude in a disk of radius $r$ costs much less than $r^2$. So the bound is not a bound in terms of flow cost alone. Please write "flow cost plus swept area". By contrast, Carbon's Theorem 2.5 charges circular vortex steps by flow cost alone, at the price of a dependence on the number of steps.
+
+### 49. Summary row for Q1 (line 1422): "independently verified by both referees"
+
+I can confirm only my own check of Theorem 2.5 (Entries 1 and 3). I have not seen a second referee report on it. Please cite `referee.md` (or a second report by name, if one exists) instead of "both referees".
+
+### 50. Non-[PROVED] additions
+
+- §5.3, item 4, is numerical; I did not rerun it.
+- §5.4, items 4–6, are heuristic. Item 5, that the static Cooperman bound fails for $W^{1,p}$ with $p\le2$ ("needle tip"), is consistent with Lemma 5.9b needing $p>2$, but I did not check the counterexample.
