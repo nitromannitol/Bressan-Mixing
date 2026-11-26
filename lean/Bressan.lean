@@ -49,3 +49,6 @@ import Bressan.SeparationTheorem
 import Bressan.SeparationDimension
 import Bressan.PlaneODEBasic
 import Bressan.PlaneODEVariation
+import Bressan.SpeedBandsFlows
+import Bressan.SpeedBandsRows
+import Bressan.SpeedBandsTickets
