@@ -33,7 +33,7 @@ $$
 \lim_{\varepsilon\to0}\ \sup_K\Bigl|\frac{|K\cap X^\varepsilon_1(A_1)|}{|K|}-\frac12\Bigr|=0,
 $$
 
-where the supremum is over all disks $K$ of radius $\varepsilon$. Corollary 5 of the paper gives one field for all radii: for $0<\varepsilon<1/4$ and $0<\delta\leq1$, with $M=\log(1/(\varepsilon\delta))$ sufficiently large, there is a field of cost at most $CM/\log M$ whose flow makes the blue fraction of every disk of every radius $r\in[\varepsilon,1/2]$ lie within $\delta$ of one half. [Paper](../proofs/sweeping-parallel-bands.pdf) · [Review](../reviews/sweeping-parallel-bands.md)
+where the supremum is over all disks $K$ of radius $\varepsilon$. Corollary 5 of the paper gives one field for all radii: for $0<\varepsilon<1/4$ and $0<\delta\leq1$, with $M=\log(1/(\varepsilon\delta))$ sufficiently large, there is a field of cost at most $CM/\log M$ whose flow makes the blue fraction of every disk of every radius $r\in[\varepsilon,1/2]$ lie within $\delta$ of one half. [Paper](../proofs/sweeping-parallel-bands.pdf) · [Review](../history/reviews/sweeping-parallel-bands.md)
 
 The table compares Conjecture 1 with Corollary 2.
 
@@ -47,7 +47,7 @@ The table compares Conjecture 1 with Corollary 2.
 
 Hence for every $\kappa\in(0,1/2)$, every $\kappa'\in(0,1]$ and every $C>0$, the inequality (2.3) fails for all sufficiently small $\varepsilon$. Conjecture 6.1 of Crippa and De Lellis fails in the same way, since its range $0<\varepsilon<1/4$ contains all small $\varepsilon$.
 
-The first version of the paper gives a weaker form of the same conclusion. Its Theorem 1.1 constructs area-preserving flows and radii $\varepsilon_J\to0$ such that the image of the lower half of the torus is mixed at scale $\varepsilon_J$ with fraction $1/(64\pi)$ and the cost divided by $\log(1/\varepsilon_J)$ tends to zero. [First version](../history/proofs/mixing-a-half-band-on-the-torus.pdf) · [Review](../reviews/mixing-a-half-band-on-the-torus.md)
+The first version of the paper gives a weaker form of the same conclusion. Its Theorem 1.1 constructs area-preserving flows and radii $\varepsilon_J\to0$ such that the image of the lower half of the torus is mixed at scale $\varepsilon_J$ with fraction $1/(64\pi)$ and the cost divided by $\log(1/\varepsilon_J)$ tends to zero. [First version](../history/proofs/mixing-a-half-band-on-the-torus.pdf) · [Review](../history/reviews/mixing-a-half-band-on-the-torus.md)
 
 ## What the Lean proof covers
 
@@ -72,7 +72,7 @@ $$
 |Pz-Pw|\geq1\quad\text{for all }z\in X\text{ and }w\in Y,\qquad\int_0^1\int_{\mathbb R^2}|D_xf|\,dx\,dt\leq C\frac{L}{\log L}.
 $$
 
-Moreover $P(X)\subset\{y<-1/2\}$, $P(Y)\subset\{y>1/2\}$ and $|f|\leq C$. The paper also takes $X$ compact and, by taking products with a cube, extends the result to every dimension $n\geq3$. [Paper](../proofs/separating-close-sets-in-the-plane.pdf) · [Review](../reviews/separating-close-sets-in-the-plane.md)
+Moreover $P(X)\subset\{y<-1/2\}$, $P(Y)\subset\{y>1/2\}$ and $|f|\leq C$. The paper also takes $X$ compact and, by taking products with a cube, extends the result to every dimension $n\geq3$. [Paper](../proofs/separating-close-sets-in-the-plane.pdf) · [Review](../history/reviews/separating-close-sets-in-the-plane.md)
 
 | | Conjecture 2 | Theorem 1 |
 | --- | --- | --- |

@@ -4,7 +4,7 @@
 
 This directory contains a Lean 4 proof of Theorem 1 and Corollaries 2 and 5 of the paper *A counterexample to Bressan's mixing conjecture* by Ahmed Bou-Rabee and William Cooperman, and of the failure of Bressan's Conjecture 1 for area-preserving flows with the mixing fraction $1/(64\pi)$. [Paper](../proofs/sweeping-parallel-bands.pdf) · [LaTeX source](../proofs/sweeping-parallel-bands.tex)
 
-It also contains the formal statements of Theorems 1 and 2 of the companion paper *Mixing at bounded speed and separating nearby sets in the plane* and of Bressan's Conjecture 2, together with a proof of the failure of Conjecture 2 in every dimension $m\geq2$ from 30 inputs that are stated in Lean but not yet proved. These inputs are listed in the section [The companion paper](#the-companion-paper). Until they are proved, `band_theorem` and the five theorems on the companion paper depend on the axiom `sorryAx`, and the comparator check below rejects them. Run with `sorryAx` permitted, the comparator accepted all ten compared theorems of the first milestone, so the statements in the library and in `Challenge.lean` agree. [Companion paper](../proofs/separating-close-sets-in-the-plane.pdf) · [LaTeX source](../proofs/separating-close-sets-in-the-plane.tex) · [Log](CONJECTURE-2-LOG.md)
+It also contains the formal statements of Theorems 1 and 2 of the companion paper *Mixing at bounded speed and separating nearby sets in the plane* and of Bressan's Conjecture 2, together with a proof of the failure of Conjecture 2 in every dimension $m\geq2$ from 30 inputs that are stated in Lean but not yet proved. These inputs are listed in the section [The companion paper](#the-companion-paper). Until they are proved, `band_theorem` and the five theorems on the companion paper depend on the axiom `sorryAx`, and the comparator check below rejects them. Run with `sorryAx` permitted, the comparator accepted all ten compared theorems of the first milestone, so the statements in the library and in `Challenge.lean` agree. [Companion paper](../proofs/separating-close-sets-in-the-plane.pdf) · [LaTeX source](../proofs/separating-close-sets-in-the-plane.tex) · [Review](../history/reviews/separating-close-sets-in-the-plane.md) · [Log](CONJECTURE-2-LOG.md)
 
 ## The conjectures
 
@@ -92,21 +92,21 @@ The proof of Theorem 2 of the companion paper (Section 2) needs bounds on the sp
 | `Bressan.TorusArea.halfBand_stripes_null` | The open and the half-open lower half of the torus differ by a null set. | bookkeeping | frozen |
 | `Bressan.Speed.speed_append` | Running two flows one after the other adds the integrals of their speeds. | §2, Step 4 | frozen |
 | `Bressan.Speed.transport_error` | Area errors add under composition with a measure-preserving bijection of the torus. | §2, Step 3 | frozen |
-| `Bressan.Speed.concurrent` | Two flows whose velocities and motions are localized in disjoint open sets run at the same time, at cost at most the sum. | §2, Steps 1 and 2 | frozen |
-| `Bressan.Speed.half_turn_speed` | The smooth half-turn of a rectangle is localized in the rectangle and has speed at most $8$ times its longest side. | §2, Step 1 | frozen |
-| `Bressan.Speed.quarter_turn_speed` | The smooth quarter turn of a square of side $s$ is localized in the square and has speed at most $8s$. | §2, Step 1 | frozen |
-| `Bressan.Speed.strip_speed` | The smoothed translation of a vertical strip by $k$ has speed at most $\lvert k\rvert$. | §2, Step 2 | frozen |
+| `Bressan.Speed.concurrent` | Two flows whose velocities and motions are localized in disjoint open sets run at the same time, at cost at most the sum. | §2, Steps 1 and 2 | proved |
+| `Bressan.Speed.half_turn_speed` | The smooth half-turn of a rectangle is localized in the rectangle and has speed at most $8$ times its longest side. | §2, Step 1 | proved |
+| `Bressan.Speed.quarter_turn_speed` | The smooth quarter turn of a square of side $s$ is localized in the square and has speed at most $8s$. | §2, Step 1 | proved |
+| `Bressan.Speed.strip_speed` | The smoothed translation of a vertical strip by $k$ has speed at most $\lvert k\rvert$. | §2, Step 2 | proved |
 | `Bressan.Speed.band_speed` | The flow of Theorem 1 of the paper can be chosen with integral of the speed at most $C(B+J)$. | §2, Step 2 | frozen |
 | `Bressan.Speed.first_refinement` | A flow carries $A_1$ to within area $\eta$ of $A_{1/n}$ at cost at most $Cn$, with integral of the speed at most $1/4+C/n$. | §2, Step 1 | frozen |
 | `Bressan.Speed.rescale` | The field $v(t,Nz)/N$ has the same cost, speed divided by $N$, and carries $A_{1/N}$ to $A_{1/(Nd)}$ with the error with which $v$ carries $A_1$ to $A_{1/d}$. | §2, Step 3 | frozen |
 | `Bressan.Speed.time_change` | A change of time turns a bound $V$ on the integral of the speed into the bound $V+\delta$ on the speed at every time, with the same time-one map and cost. | §2, Step 4 | frozen |
-| `Bressan.Separation.flow_exists` | A smooth field on the plane that is bounded and uniformly Lipschitz for $0\leq t\leq1$ has a flow on $[0,1]$. | §3, Step 3 | frozen |
-| `Bressan.Separation.curve_unique` | Its solution curves on $[0,1]$ are determined by their initial points. | §3, Step 3 | frozen |
-| `Bressan.Separation.flow_continuous` | The maps of its flow are continuous. | §3, Step 2 | frozen |
-| `Bressan.Separation.flow_area` | If the field is divergence-free, the maps of its flow preserve area. | §1, after Theorem 1 | frozen |
-| `Bressan.Separation.displacement_le` | A trajectory moves at most the bound on the speed times the elapsed time. | §3, Step 3 | frozen |
-| `Bressan.Separation.boundedLipschitz_of_support` | A smooth field that vanishes off a box is bounded and uniformly Lipschitz. | §3, Step 3 | frozen |
-| `Bressan.Separation.boundedLipschitz_of_periodic` | A smooth $\mathbb Z^2$-periodic field is bounded and uniformly Lipschitz. | §3, Step 3 | frozen |
+| `Bressan.Separation.flow_exists` | A smooth field on the plane that is bounded and uniformly Lipschitz for $0\leq t\leq1$ has a flow on $[0,1]$. | §3, Step 3 | proved |
+| `Bressan.Separation.curve_unique` | Its solution curves on $[0,1]$ are determined by their initial points. | §3, Step 3 | proved |
+| `Bressan.Separation.flow_continuous` | The maps of its flow are continuous. | §3, Step 2 | proved |
+| `Bressan.Separation.flow_area` | If the field is divergence-free, the maps of its flow preserve area. | §1, after Theorem 1 | proved |
+| `Bressan.Separation.displacement_le` | A trajectory moves at most the bound on the speed times the elapsed time. | §3, Step 3 | proved |
+| `Bressan.Separation.boundedLipschitz_of_support` | A smooth field that vanishes off a box is bounded and uniformly Lipschitz. | §3, Step 3 | proved |
+| `Bressan.Separation.boundedLipschitz_of_periodic` | A smooth $\mathbb Z^2$-periodic field is bounded and uniformly Lipschitz. | §3, Step 3 | proved |
 | `Bressan.Separation.selection` | The selected set $S$ is open and has area at least $1/6-h/4-\eta-4a$. | §3, Step 2 | frozen |
 | `Bressan.Separation.localization` | The cutoff $\nabla^\perp(\chi\psi)$ of the stream function with $\psi(t,0)=0$ agrees with the field on $[-2,2]^2$, vanishes off $[-4,4]^2$, has speed at most $C$ times that of the field, and cost at most $C$ times the cost on the torus plus the speed. | §3, Step 3 | frozen |
 | `Bressan.Separation.dilation` | The dilation $D(z)=\lambda(z-c)$ conjugates a flow on the plane to the flow of $\lambda w(t,D^{-1}z)$, with total variation multiplied by $\lambda^2$. | §3, Step 4 | frozen |
