@@ -1,4 +1,4 @@
-# Counterexamples to Bressan's conjectures on the cost of rearrangements
+# Counterexamples to Bressan's mixing conjectures
 
 Ahmed Bou-Rabee and William Cooperman
 
