@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Bressan's Mixing Conjecture</title>
-<meta name="description" content="An illustrated encyclopedia article on Bressan's mixing conjecture and its disproof, with exact interactive animations of the construction.">
+<title>Bressan's mixing conjecture</title>
+<meta name="description" content="An encyclopedia article on Bressan's mixing conjecture and its disproof, with interactive figures of the construction.">
 <link rel="stylesheet" href="vendor/katex/katex.min.css">
 <link rel="stylesheet" href="style.css">
 <script defer src="vendor/katex/katex.min.js"></script>
@@ -18,14 +18,14 @@
       delimiters: [{ left: '$$', right: '$$', display: true }, { left: '$', right: '$', display: false }],
       ignoredClasses: ['now', 'readout', 'controls'], throwOnError: false
     });
-    // Keep punctuation that follows a formula on the same line as the formula.
+    // Keep punctuation or a hyphen that follows a formula on the same line as the formula.
     document.querySelectorAll('.katex').forEach(function (k) {
       if (k.closest('.katex-display')) return;
       var src = k.querySelector('annotation');
       if (src && src.textContent.length > 24) return;   // long formulas keep their own line breaks
       var box = (!k.nextSibling && k.parentNode.childNodes.length === 1) ? k.parentNode : k;
       var t = box.nextSibling;
-      if (!t || t.nodeType !== 3 || !/^[,.;:)]/.test(t.data)) return;
+      if (!t || t.nodeType !== 3 || !/^[,.;:)\-]/.test(t.data)) return;
       var wrap = document.createElement('span');
       wrap.style.whiteSpace = 'nowrap';
       box.parentNode.insertBefore(wrap, box);
@@ -39,300 +39,360 @@
 <body>
 <div class="page">
 <h1>Bressan's mixing conjecture</h1>
-<p class="tagline">An illustrated article. The pictures of the disproof are computed exactly in the browser.</p>
 
+<div class="lead">
 <aside class="infobox" aria-label="Summary">
   <p class="title">Bressan's mixing conjecture</p>
-  <canvas data-still="flow" data-label="160" role="img" aria-label="The blue set part-way through the mixing flow of the disproof."></canvas>
-  <p class="imgcap">The blue set part-way through the mixing flow of the disproof, for $B=8$ and $J=2$. To the right of the line the stripes have period $\frac1{64}$, except in one strip that is halfway through its translation.</p>
+  <canvas data-still="flow" data-label="160" role="img" aria-label="The image of the lower half of the torus at an intermediate time of the flow of the disproof."></canvas>
+  <p class="imgcap">The image of the lower half of the torus (blue) at an intermediate time of a flow constructed in the <a href="#disproof">disproof</a>. To the right of the vertical line, the image consists of horizontal stripes of height $\frac1{128}$, except in one vertical strip.</p>
   <table>
-    <tr><th scope="row">Field</th><td>Fluid mechanics; transport equations</td></tr>
-    <tr><th scope="row">Conjectured by</th><td>Alberto Bressan<sup class="ref"><a href="#ref-1">[1]</a></sup></td></tr>
-    <tr><th scope="row">Conjectured in</th><td>2003</td></tr>
-    <tr><th scope="row">Status</th><td>Disproved (2026)<sup class="ref"><a href="#ref-2">[2]</a></sup></td></tr>
-    <tr><th scope="row">Known bounds on the minimal cost</th><td>Upper bound of order $L/\log L$, where $L=\log(1/\varepsilon)$<sup class="ref"><a href="#ref-2">[2]</a></sup>; lower bound: a power of the iterated logarithm of $1/\varepsilon$<sup class="ref"><a href="#ref-15">[15]</a></sup></td></tr>
-    <tr><th scope="row">First disproof</th><td>Bou-Rabee and Cooperman, 2026<sup class="ref"><a href="#ref-2">[2]</a></sup>; formalized in Lean<sup class="ref"><a href="#ref-4">[4]</a></sup></td></tr>
+    <tr><th scope="row">Field</th><td>Fluid dynamics; partial differential equations</td></tr>
+    <tr><th scope="row">Conjectured by</th><td>Alberto Bressan</td></tr>
+    <tr><th scope="row">Conjectured in</th><td>2003<sup class="ref"><a href="#ref-1">[1]</a></sup></td></tr>
+    <tr><th scope="row">Disproved by</th><td>Ahmed Bou-Rabee and William Cooperman</td></tr>
+    <tr><th scope="row">Disproved in</th><td>2026<sup class="ref"><a href="#ref-6">[6]</a></sup></td></tr>
+    <tr><th scope="row">Disproof formalized in</th><td>Lean 4<sup class="ref"><a href="#ref-18">[18]</a></sup></td></tr>
+    <tr><th scope="row">Open problem</th><td>The <a href="#optimal">order of the minimal cost</a> of mixing as the scale tends to zero</td></tr>
   </table>
 </aside>
 
-<p><strong>Bressan's mixing conjecture</strong> is a conjecture in fluid mechanics and partial differential equations, stated by Alberto Bressan in 2003, about the minimal cost of mixing two fluids by an incompressible flow.<sup class="ref"><a href="#ref-1">[1]</a></sup> It asserts that mixing the lower and upper halves of the torus to scale $\varepsilon$ in unit time requires a velocity field whose spatial gradient, integrated over space and time, is at least a constant multiple of $\log(1/\varepsilon)$.</p>
-<p>Bressan proposed it as a continuous version of a lemma, proved in the same paper, that sorting a row of black and white books mixed at scale $\varepsilon$ costs at least a constant times $\log(1/\varepsilon)$.<sup class="ref"><a href="#ref-1">[1]</a></sup> Each halving of the scale of mixing appeared to cost a fixed amount, and the corresponding bound was proved for stronger measures of the cost, such as the $L^p$ norms of the gradient with $p>1$,<sup class="ref"><a href="#ref-5">[5]</a></sup> and for restricted classes of flows.<sup class="ref"><a href="#ref-6">[6]</a></sup><sup class="ref"><a href="#ref-7">[7]</a></sup></p>
-<p>In 2026 Ahmed Bou-Rabee and William Cooperman disproved the conjecture by constructing smooth area-preserving flows that mix at cost of order $\log(1/\varepsilon)/\log\log(1/\varepsilon)$.<sup class="ref"><a href="#ref-2">[2]</a></sup> Their flows refine horizontal stripes by quarter turns of squares and obtain the vertical translations needed at every scale from a single family of shears. The optimal rate is open: the minimal cost is known to tend to infinity as $\varepsilon\to0$,<sup class="ref"><a href="#ref-3">[3]</a></sup> at least as fast as a power of the iterated logarithm of $1/\varepsilon$,<sup class="ref"><a href="#ref-15">[15]</a></sup> and the rate $\log(1/\varepsilon)/\log\log(1/\varepsilon)$ is optimal among compositions of turns and vertical shears.<sup class="ref"><a href="#ref-8">[8]</a></sup></p>
+<p>In <a href="https://en.wikipedia.org/wiki/Fluid_dynamics">fluid dynamics</a> and the theory of <a href="https://en.wikipedia.org/wiki/Partial_differential_equation">partial differential equations</a>, <strong>Bressan's mixing conjecture</strong> is a conjecture about the minimal cost of mixing two fluids by an <a href="https://en.wikipedia.org/wiki/Incompressible_flow">incompressible flow</a>, stated by <a href="https://en.wikipedia.org/wiki/Alberto_Bressan">Alberto Bressan</a> in 2003.<sup class="ref"><a href="#ref-1">[1]</a></sup> Two fluids fill the lower and upper halves of a <a href="https://en.wikipedia.org/wiki/Torus">torus</a>, and a flow moves them for one unit of time. The fluids are mixed at scale $\varepsilon$ if, after this time, each fluid fills at least a fixed fraction of every disk of radius $\varepsilon$. The cost of the flow is the integral over space and time of the norm of the spatial gradient of its velocity. The conjecture states that mixing at scale $\varepsilon$ costs at least a constant multiple of $\log(1/\varepsilon)$.</p>
+<p>Bressan proposed the conjecture as a continuous version of a lemma, proved in the same paper, on the cost of sorting a row of black and white books.<sup class="ref"><a href="#ref-1">[1]</a></sup> In 2006 he offered a prize of 500 US dollars for a proof or a counterexample in the case of incompressible flows.<sup class="ref"><a href="#ref-2">[2]</a></sup> The conjectured bound was proved for costs defined by larger norms of the gradient, by Gianluca Crippa and <a href="https://en.wikipedia.org/wiki/Camillo_De_Lellis">Camillo De Lellis</a> in 2008<sup class="ref"><a href="#ref-3">[3]</a></sup> and by Mahir Hadžić, Andreas Seeger, Charles Smart and Brian Street in 2018.<sup class="ref"><a href="#ref-4">[4]</a></sup> Analogous bounds were proved for compositions of quarter turns of squares<sup class="ref"><a href="#ref-4">[4]</a></sup> and for shear flows.<sup class="ref"><a href="#ref-5">[5]</a></sup></p>
+<p>In 2026 Ahmed Bou-Rabee and William Cooperman disproved the conjecture by constructing smooth area-preserving flows that mix at scale $\varepsilon$ at a cost of order $\log(1/\varepsilon)/\log\log(1/\varepsilon)$.<sup class="ref"><a href="#ref-6">[6]</a></sup> The order of the minimal cost as $\varepsilon\to0$ is not known. The minimal cost tends to infinity.<sup class="ref"><a href="#ref-7">[7]</a></sup> For area-preserving flows that leave at least a quarter of each fluid in every disk, it is at least a constant multiple of a power of the <a href="https://en.wikipedia.org/wiki/Iterated_logarithm">iterated logarithm</a> of $1/\varepsilon$.<sup class="ref"><a href="#ref-8">[8]</a></sup> Among compositions of the rotations and shears used in the disproof, the order $\log(1/\varepsilon)/\log\log(1/\varepsilon)$ cannot be improved.<sup class="ref"><a href="#ref-9">[9]</a></sup></p>
+</div>
 
 <nav class="toc" aria-label="Contents">
   <div class="title">Contents</div>
   <ol>
-    <li><a href="#background"><span class="n">1</span>Background</a></li>
-    <li><a href="#measuring"><span class="n">2</span>Measuring mixing</a></li>
-    <li><a href="#statement"><span class="n">3</span>Statement</a></li>
-    <li><a href="#heuristics"><span class="n">4</span>Heuristics</a></li>
-    <li><a href="#partial"><span class="n">5</span>Partial results</a></li>
-    <li><a href="#disproof"><span class="n">6</span>Disproof</a>
+    <li><a href="#statement"><span class="n">1</span>Statement</a></li>
+    <li><a href="#background"><span class="n">2</span>Background</a>
       <ol>
-        <li><a href="#refinement"><span class="n">6.1</span>One refinement in one column</a></li>
-        <li><a href="#direct"><span class="n">6.2</span>The cost of direct translations</a></li>
-        <li><a href="#sweep"><span class="n">6.3</span>One sweeping family of shears</a></li>
-        <li><a href="#nested"><span class="n">6.4</span>Two widths at once</a></li>
-        <li><a href="#whole"><span class="n">6.5</span>The whole torus and its inverse</a></li>
-        <li><a href="#smooth"><span class="n">6.6</span>Smooth turns</a></li>
-        <li><a href="#bill"><span class="n">6.7</span>The cost and the choice of parameters</a></li>
+        <li><a href="#lemma"><span class="n">2.1</span>Lemma on rearrangements</a></li>
+        <li><a href="#cost"><span class="n">2.2</span>Cost of a velocity field</a></li>
+        <li><a href="#mixed"><span class="n">2.3</span>Mixed sets</a></li>
       </ol>
     </li>
-    <li><a href="#optimal"><span class="n">7</span>Optimal rate</a></li>
-    <li><a href="#formalization"><span class="n">8</span>Formalization</a></li>
-    <li><a href="#references"><span class="n">9</span>References</a></li>
+    <li><a href="#heuristics"><span class="n">3</span>Heuristics</a></li>
+    <li><a href="#history"><span class="n">4</span>History and partial results</a></li>
+    <li><a href="#disproof"><span class="n">5</span>Disproof</a>
+      <ol>
+        <li><a href="#refinement"><span class="n">5.1</span>Refining stripes by quarter turns</a></li>
+        <li><a href="#shears"><span class="n">5.2</span>One family of shears for all widths</a></li>
+        <li><a href="#composition"><span class="n">5.3</span>Composition of the maps</a></li>
+        <li><a href="#smooth"><span class="n">5.4</span>Smooth flows</a></li>
+        <li><a href="#parameters"><span class="n">5.5</span>Cost and choice of parameters</a></li>
+      </ol>
+    </li>
+    <li><a href="#optimal"><span class="n">6</span>Optimal rate</a></li>
+    <li><a href="#formalization"><span class="n">7</span>Formalization</a></li>
+    <li><a href="#see-also"><span class="n">8</span>See also</a></li>
+    <li><a href="#notes"><span class="n">9</span>Notes</a></li>
+    <li><a href="#references"><span class="n">10</span>References</a></li>
+    <li><a href="#external"><span class="n">11</span>External links</a></li>
   </ol>
 </nav>
 
-<h2 id="background"><span class="num">1</span>Background</h2>
-<figure class="thumb" id="stir" data-scene="stir">
+<h2 id="statement"><span class="num">1</span>Statement</h2>
+<figure class="thumb" id="fig-1" data-scene="stir">
   <div class="stage"></div>
   <figcaption>
-    <p class="cap"><b>Figure 1.</b> The blue set $X_t(A_1)$ under a divergence-free field made of six sine shears, alternately horizontal, $(c\sin2\pi(y+\phi),0)$, and vertical, $(0,c\sin2\pi(x+\phi))$, each acting for a time $\frac16$ and moving points by at most $0.22$. The set is computed exactly at every time, and its area stays $\frac12$.</p>
+    <p class="cap"><b>Figure 1.</b> The region that the first fluid occupies (blue), from time $0$ to time $1$, under a flow that preserves area. During six intervals of time of length $\frac16$, the velocity field is alternately a vertical and a horizontal shear with a sinusoidal profile, which moves points by at most $0.22$.</p>
     <p class="now" aria-live="polite"></p>
     <div class="readout"></div>
     <div class="controls"></div>
   </figcaption>
 </figure>
-<p>The two fluids fill the torus $\mathbb T^2=(\mathbb R/\mathbb Z)^2$, the unit square with opposite sides identified. Initially the blue fluid occupies the lower half</p>
+<p>Let $\mathbb T^2=(\mathbb R/\mathbb Z)^2$ be the two-dimensional torus, that is, the unit square with opposite sides identified, and let $|E|$ denote the area of a set $E\subset\mathbb T^2$. The first fluid occupies the lower half</p>
 $$A_1=\{(x,y)\in\mathbb T^2:0\leq y&lt;\tfrac12\}$$
-<p>and the white fluid its complement. A smooth <strong>velocity field</strong> $b(t,z)$, defined for times $t\in[0,1]$ and points $z\in\mathbb T^2$, moves each particle along the solution of</p>
+<p>of the torus, and the second fluid occupies its complement.</p>
+<p>A smooth <strong>velocity field</strong> $b(t,z)$, defined for times $t\in[0,1]$ and points $z\in\mathbb T^2$, moves the point that starts at $z$ along the solution of the <a href="https://en.wikipedia.org/wiki/Ordinary_differential_equation">ordinary differential equation</a></p>
 $$\partial_tX_t(z)=b(t,X_t(z))\,,\qquad X_0(z)=z\,.$$
-<p>The maps $X_t$ form the <strong>flow</strong> of $b$. The field is <strong>incompressible</strong>, or divergence-free, if $\operatorname{div}b=0$. Then each $X_t$ preserves area: the rate of change of the area of the moving region $X_t(\Omega)$ is the flux of $b$ through its boundary, which equals $\int_{X_t(\Omega)}\operatorname{div}b=0$ by the divergence theorem.</p>
-<p>The color $u(t,z)$, equal to $1$ on the blue fluid and $0$ on the white fluid, is carried by the particles, $u(t,X_t(z))=u(0,z)$. Differentiating in $t$ gives the transport equation</p>
-$$\partial_tu+b\cdot\nabla u=0\,,$$
-<p>and $u(t,\cdot)$ is the indicator function of $X_t(A_1)$.</p>
-<p>Bressan measured the work of stirring by the <strong>cost</strong><sup class="ref"><a href="#ref-1">[1]</a></sup></p>
+<p>The maps $X_t\colon\mathbb T^2\to\mathbb T^2$ form the <strong><a href="https://en.wikipedia.org/wiki/Flow_(mathematics)">flow</a></strong> of $b$, and $X_t(A_1)$ is the region that the first fluid occupies at time $t$ (<a href="#fig-1">Figure 1</a>). The <strong>cost</strong> of $b$ is</p>
 $$\int_0^1\int_{\mathbb T^2}|D_xb(t,z)|\,dz\,dt\,,$$
-<p>the integral over space and time of the norm of the matrix $D_xb$ of spatial derivatives; it is the total variation of the field in space. His reason for the gradient was that a field with a strong mixing effect "must be far from constant. Indeed, it should steer nearby points to quite different locations."<sup class="ref"><a href="#ref-1">[1]</a></sup> The gradient controls exactly this: the distance between two trajectories grows at a rate at most $\sup_z|D_xb(t,z)|$ times the distance. The gradient also governs the energy of a viscous fluid: for a divergence-free solution of the Navier–Stokes equations on the torus with viscosity $\nu$, the kinetic energy $\frac12\int|b|^2$ decreases at the rate $\nu\int|D_xb|^2$.</p>
-<p>The cost uses the $L^1$ norm of the gradient in space, the weakest of the $L^p$ norms. Under it a velocity that jumps across a line has finite cost. A vertical shear, which moves each point by an amount $g(x)$ depending only on its horizontal coordinate, is realized by the field $(0,g(x))$ in unit time at cost $\int|g'|$, the total variation of $g$, once the jumps of $g$ are smoothed. In particular, the translation $T_U(s)$ of a vertical strip $U$ by $s$, which fixes every other point, costs $2|s|$ however thin the strip is.<sup class="ref"><a href="#ref-2">[2]</a></sup> For the $L^p$ norms with $p>1$ such a jump has infinite cost, and for these norms the conjectured bound is a theorem.<sup class="ref"><a href="#ref-5">[5]</a></sup> The cost does not change under a reparametrization of time, so flows can be run one after another on subintervals of $[0,1]$, and their costs add.<sup class="ref"><a href="#ref-2">[2]</a></sup></p>
-
-<h2 id="measuring"><span class="num">2</span>Measuring mixing</h2>
-<figure class="thumb" id="disk" data-widget="disk">
+<p>where $|D_xb|$ is the <a href="https://en.wikipedia.org/wiki/Matrix_norm">Frobenius norm</a> of the matrix of the spatial derivatives of $b$.</p>
+<p>For $0&lt;\kappa&lt;\frac12$ and $\varepsilon>0$, a set $E\subset\mathbb T^2$ is <strong>$\kappa$-mixed at scale $\varepsilon$</strong> if every disk $K$ of radius $\varepsilon$ satisfies</p>
+$$\kappa|K|\leq|K\cap E|\leq(1-\kappa)|K|\,,$$
+<p>that is, if $E$ and its complement each fill at least the fraction $\kappa$ of every disk of radius $\varepsilon$ (<a href="#fig-2">Figure 2</a>).</p>
+<figure class="thumb" id="fig-2" data-widget="disk">
   <div class="stage"></div>
   <figcaption>
-    <p class="cap"><b>Figure 2.</b> Drag the circle, a disk $K$ of radius $\varepsilon$. The panel gives the fraction of blue in $K$ and its range over all disks of radius $\varepsilon$. The sets are the lower half $A_1$, the stripes $A_{1/8}$ and $A_{1/64}$, and the image of $A_1$ under the flow of Figure 1.</p>
+    <p class="cap"><b>Figure 2.</b> A disk $K$ of radius $\varepsilon$ and a blue set $E$: the lower half $A_1$, horizontal stripes of height $\frac1{16}$ or $\frac1{128}$, or the final set of Figure 1. The readout gives the fraction of $K$ that lies in $E$. The disk can be dragged.</p>
     <div class="readout"></div>
     <div class="controls"></div>
   </figcaption>
 </figure>
-<p>Mixing makes every small region contain both fluids in comparable amounts. Bressan measured it as follows.<sup class="ref"><a href="#ref-1">[1]</a></sup> Write $|E|$ for the area of a set $E\subset\mathbb T^2$. For $0&lt;\kappa&lt;\frac12$, a set $E$ is <strong>$\kappa$-mixed at scale $\varepsilon$</strong> if every disk $K$ of radius $\varepsilon$ satisfies</p>
-$$\kappa|K|\leq|K\cap E|\leq(1-\kappa)|K|\,.$$
-<p>The smallest such $\varepsilon$ is a geometric mixing scale of $E$.</p>
-<p>Horizontal stripes are the simplest mixed sets. For $d>0$ with $\frac1d$ an integer, the <strong>stripes of period $d$</strong> are</p>
-$$A_d=\{(x,y)\in\mathbb T^2:0\leq y\bmod d&lt;\tfrac d2\}\,,$$
-<p>and $A_1$ is the case $d=1$. The function $y\mapsto\mathbf 1_{A_d}(x,y)-\frac12$ has a periodic primitive with oscillation $\frac d4$, so its integral over every vertical segment is at most $\frac d4$ in absolute value. Integrating along the vertical chords of a disk $K$ of radius $\varepsilon&lt;\frac14$ shows that the fraction of $A_d$ in $K$ is within $\frac d{2\pi\varepsilon}$ of one half.<sup class="ref"><a href="#ref-2">[2]</a></sup> Stripes of period much smaller than $\varepsilon$ are therefore mixed at scale $\varepsilon$, and the conjecture amounts to asking how cheaply a flow can carry $A_1$ to thin stripes.</p>
-<p>Much of the literature on optimal mixing uses functional mixing scales instead, defined by negative Sobolev norms of the mean-zero density $u-\frac12$, which are small when the density oscillates on small scales. Examples are the mix-norm of Mathew, Mezić and Petzold<sup class="ref"><a href="#ref-9">[9]</a></sup> and the $H^{-1}$ norm used by Lin, Thiffeault and Doering.<sup class="ref"><a href="#ref-10">[10]</a></sup></p>
+<p>In this notation the conjecture reads as follows.<sup class="ref"><a href="#ref-1">[1]</a></sup><sup class="ref"><a href="#ref-3">[3]</a></sup><sup class="ref"><a href="#ref-6">[6]</a></sup></p>
+<blockquote class="statement">
+  <span class="name">Conjecture (Bressan, 2003)</span>
+  <p>Let $0&lt;\kappa&lt;\frac12$ and $0&lt;\kappa'\leq1$. There is a constant $c(\kappa,\kappa')>0$ with the following property. Let $b$ be a smooth velocity field on $[0,1]\times\mathbb T^2$ whose flow satisfies</p>
+  $$\kappa'|\Omega|\leq|X_t(\Omega)|\leq\frac{|\Omega|}{\kappa'}$$
+  <p>for every measurable set $\Omega\subset\mathbb T^2$ and every $t\in[0,1]$. If $0&lt;\varepsilon&lt;\frac14$ and $X_1(A_1)$ is $\kappa$-mixed at scale $\varepsilon$, then</p>
+  $$\int_0^1\int_{\mathbb T^2}|D_xb(t,z)|\,dz\,dt\geq c(\kappa,\kappa')\log(1/\varepsilon)\,.$$
+</blockquote>
+<p>Bressan called a flow that satisfies the hypothesis on the areas $|X_t(\Omega)|$ nearly incompressible.<sup class="ref"><a href="#ref-1">[1]</a></sup> A field $b$ is <strong><a href="https://en.wikipedia.org/wiki/Solenoidal_vector_field">divergence-free</a></strong>, or incompressible, if $\operatorname{div}b=0$. The flow of a divergence-free field preserves area, as in <a href="#fig-1">Figure 1</a>, so it satisfies the hypothesis with $\kappa'=1$. For given $\kappa$ and $\kappa'$, the <strong>minimal cost</strong> of mixing at scale $\varepsilon$ is the infimum of the costs of the fields $b$ that satisfy the hypothesis and for which $X_1(A_1)$ is $\kappa$-mixed at scale $\varepsilon$. The conjecture states that the minimal cost is at least $c(\kappa,\kappa')\log(1/\varepsilon)$.</p>
+<p>Bressan wrote the lower half as the closed set $\{0\leq y\leq\frac12\}$, which differs from $A_1$ by a set of area zero, and the bound as $C|\log\varepsilon|$. He specified neither the norm of the matrix nor a range of $\varepsilon$.<sup class="ref"><a href="#ref-1">[1]</a></sup> All norms on $2\times2$ matrices are equivalent, so the choice of the norm changes only the constant. Crippa and De Lellis restated the conjecture for $0&lt;\varepsilon&lt;\frac14$.<sup class="ref"><a href="#ref-3">[3]</a></sup> The version for which Bressan offered a prize in 2006 concerns divergence-free fields, the fraction $\kappa=\frac13$, and the left and right halves of the torus in place of the lower and upper halves.<sup class="ref"><a href="#ref-2">[2]</a></sup></p>
+<p>The field $-b(1-t,z)$ has the same cost as $b$, and its flow at time one is the inverse of $X_1$. The conjecture is therefore equivalent to the same lower bound for the cost of carrying a set that is $\kappa$-mixed at scale $\varepsilon$ onto $A_1$.<sup class="ref"><a href="#ref-1">[1]</a></sup></p>
 
-<h2 id="statement"><span class="num">3</span>Statement</h2>
-<figure class="thumb small">
+<h2 id="background"><span class="num">2</span>Background</h2>
+<h3 id="lemma"><span class="num">2.1</span>Lemma on rearrangements</h3>
+<p>The conjecture is modeled on a one-dimensional lemma that Bressan proved in the same paper.<sup class="ref"><a href="#ref-1">[1]</a></sup> A row of black and white books fills the interval $[0,1]$. An elementary transposition exchanges a block of black books with an adjacent block of white books, at a cost equal to their combined length. For $0&lt;\kappa&lt;1$, the row is well stirred up to scale $\varepsilon$ if every segment of length $\varepsilon$ contains black books of total length more than $\kappa\varepsilon$ and at most $(1-\kappa)\varepsilon$. The lemma states that every sequence of elementary transpositions that sorts such a row by color costs at least a constant multiple of $|\log\varepsilon|$, where the constant depends only on $\kappa$. Bressan asked "whether a continuous version of the above lemma can be true, for mixing vector fields on a compact manifold", and stated the conjecture as such a version.<sup class="ref"><a href="#ref-1">[1]</a></sup></p>
+
+<h3 id="cost"><span class="num">2.2</span>Cost of a velocity field</h3>
+<p>The cost is the integral over time of the <a href="https://en.wikipedia.org/wiki/Total_variation">total variation</a> of the velocity field in space. Bressan motivated this choice by the remark that a field with a strong mixing effect "must be far from constant. Indeed, it should steer nearby points to quite different locations."<sup class="ref"><a href="#ref-1">[1]</a></sup> The cost does not change under a reparametrization of time. Flows can therefore be run one after another on consecutive subintervals of $[0,1]$, and their costs add.<sup class="ref"><a href="#ref-6">[6]</a></sup></p>
+<p>The cost is defined by the $L^1$ norm of the gradient in space, which on the torus is the smallest of the <a href="https://en.wikipedia.org/wiki/Lp_space">$L^p$ norms</a>. Unlike the $L^p$ norms with $p>1$, the $L^1$ norm of the gradient remains bounded along smooth fields that approximate a field with a jump across a line. A <strong>vertical shear</strong> is a map $(x,y)\mapsto(x,y+g(x))$. If $g$ is smooth, it is the time-one map of the divergence-free field $(0,g(x))$, whose cost is the total variation of $g$. Let $U$ be a vertical strip, and let $T_U(s)$ be the map that translates $U$ vertically by a distance $s$ and fixes every other point. Smoothing the field that equals $(0,s)$ on $U$ and vanishes elsewhere, by <a href="https://en.wikipedia.org/wiki/Convolution">convolution</a> in the horizontal variable, gives smooth divergence-free fields of cost at most $2|s|$, whatever the width of $U$. Their time-one maps agree with $T_U(s)$ outside arbitrarily thin strips along the two edges of $U$.<sup class="ref"><a href="#ref-6">[6]</a></sup> For every $p>1$, the $L^p$ norms of the gradients of these fields tend to infinity as the strips along the edges of $U$ become thinner.</p>
+
+<h3 id="mixed"><span class="num">2.3</span>Mixed sets</h3>
+<p>Horizontal stripes are examples of mixed sets. For $d>0$ such that $\frac1d$ is an integer, the <strong>stripes of period $d$</strong> are</p>
+$$A_d=\{(x,y)\in\mathbb T^2:0\leq y\bmod d&lt;\tfrac d2\}\,.$$
+<figure class="thumb small" id="fig-3">
   <div class="pair">
     <canvas data-still="stripes" data-period="1" role="img" aria-label="The lower half of the torus, blue."></canvas>
     <canvas data-still="stripes" data-period="64" role="img" aria-label="Horizontal stripes of period 1/64."></canvas>
   </div>
   <figcaption>
-    <p class="cap"><b>Figure 3.</b> Left: the lower half $A_1$ of the torus. Right: the stripes $A_{1/64}$. The fraction of $A_{1/64}$ in every disk of radius $\frac1{16}$ is within $\frac1{8\pi}$ of one half, so $A_{1/64}$ is $0.46$-mixed at scale $\frac1{16}$.</p>
+    <p class="cap"><b>Figure 3.</b> The lower half $A_1$ (left) and the stripes $A_{1/64}$ (right). In every disk of radius $\frac1{16}$, the fraction of the disk that lies in $A_{1/64}$ is within $\frac1{8\pi}$ of one half.</p>
   </figcaption>
 </figure>
-<p>Bressan stated the conjecture on the torus $K=\mathbb R^2/\mathbb Z^2$, with coordinates $(x_1,x_2)$, for the set $A=\{(x_1,x_2):0\leq x_2\leq\frac12\}$. For a smooth field $f(t,x)$ with flow $\Psi_t$ and $\hat\Psi=\Psi_1$, he said that $\hat\Psi$ <em>mixes the set $A$ up to scale $\varepsilon$</em> if every ball $B_x$ of radius $\varepsilon$ satisfies $\kappa\cdot\mathrm{meas}(B_x)\leq\mathrm{meas}(B_x\cap\hat\Psi(A))\leq(1-\kappa)\cdot\mathrm{meas}(B_x)$, for a fixed $0&lt;\kappa&lt;\frac12$. His conjecture reads:<sup class="ref"><a href="#ref-1">[1]</a></sup></p>
-<blockquote class="statement">
-  <span class="name">Conjecture 1 (Bressan, 2003)</span>
-  <p>Let $f=f(t,x)$ be a smooth vector field on $K$, and assume that the associated flow $\Psi_t$ is nearly incompressible so that, for some $\kappa'>0$,</p>
-  $$\kappa'\,\mathrm{meas}(\Omega)\leq\mathrm{meas}\bigl(\Psi_t(\Omega)\bigr)\leq\frac1{\kappa'}\,\mathrm{meas}(\Omega)$$
-  <p>for all $\Omega\subset K$ and $t\in[0,1]$. Then there exists a constant $C$ depending only on $\kappa,\kappa'$ such that, if $f$ mixes the set $A$ up to scale $\varepsilon$, then</p>
-  $$\int_0^1\int_K|\nabla_xf|\,dx\,dt\geq C|\log\varepsilon|\,.$$
-</blockquote>
-<p>A divergence-free flow preserves area, so it satisfies the hypothesis of near incompressibility with $\kappa'=1$. Bressan did not specify the matrix norm; all norms on $2\times2$ matrices are equivalent, so the choice changes only the constant. Crippa and De Lellis restated the conjecture with the range $0&lt;\varepsilon&lt;\frac14$.<sup class="ref"><a href="#ref-5">[5]</a></sup> In the notation of the previous sections, with $X_t$ the flow of $b$ and $A_1$ in place of $A$ (the two sets differ by a circle, of area zero), the conjecture asserts that the cost of $b$ is at least $c(\kappa,\kappa')\log(1/\varepsilon)$ whenever $X_1(A_1)$ is $\kappa$-mixed at scale $\varepsilon$. Running time backward, it also asserts that un-mixing a set mixed at scale $\varepsilon$ costs as much.<sup class="ref"><a href="#ref-1">[1]</a></sup></p>
+<p>The lower half $A_1$ is the case $d=1$ (<a href="#fig-3">Figure 3</a>). On every vertical segment, the total lengths of the parts inside and outside $A_d$ differ by at most $\frac d2$. Integrating over the vertical chords of a disk of radius $\varepsilon&lt;\frac14$ shows that the fraction of the disk that lies in $A_d$ differs from one half by at most $\frac d{2\pi\varepsilon}$.<sup class="ref"><a href="#ref-6">[6]</a></sup> For $\varepsilon&lt;\frac14$, the stripes $A_d$ are therefore $\kappa$-mixed at scale $\varepsilon$ whenever $d\leq(1-2\kappa)\pi\varepsilon$.</p>
+<p>The supremum of the radii of the disks in which one of the two fluids fills less than a fixed fraction of the disk is called the geometric mixing scale.<sup class="ref"><a href="#ref-5">[5]</a></sup> Many works on mixing use instead a functional mixing scale: a negative <a href="https://en.wikipedia.org/wiki/Sobolev_space">Sobolev norm</a>, such as the $H^{-1}$ norm, of the <a href="https://en.wikipedia.org/wiki/Indicator_function">indicator function</a> of the set minus its mean value.<sup class="ref"><a href="#ref-5">[5]</a></sup><sup class="ref"><a href="#ref-10">[10]</a></sup><sup class="ref"><a href="#ref-11">[11]</a></sup></p>
 
-<h2 id="heuristics"><span class="num">4</span>Heuristics</h2>
-<figure class="thumb" id="baker" data-scene="baker">
+<h2 id="heuristics"><span class="num">3</span>Heuristics</h2>
+<figure class="thumb" id="fig-4" data-scene="baker">
   <div class="stage"></div>
   <figcaption>
-    <p class="cap"><b>Figure 4.</b> The baker's map stretches the square horizontally by $2$ and vertically by $\frac12$, cuts it in half and stacks the halves. Each application halves the period of the stripes, so six applications carry $A_1$ to $A_{1/64}$.</p>
+    <p class="cap"><b>Figure 4.</b> Six applications of the baker's map carry $A_1$ to $A_{1/64}$. Each application halves the period of the stripes.</p>
     <p class="now" aria-live="polite"></p>
     <div class="readout"></div>
     <div class="controls"></div>
   </figcaption>
 </figure>
-<p>The cost does not change under the scaling that copies a flow into each of the $N^2$ squares of side $\frac1N$: the field $b_N(t,z)=\frac1Nb(t,Nz)$ satisfies $D_xb_N(t,z)=D_xb(t,Nz)$, so the two fields have the same cost. A flow that carries $A_1$ to $A_{1/2}$ therefore carries $A_{2^{-k}}$ to $A_{2^{-k-1}}$, copied at the scale $2^{-k}$, at the same cost. If each halving of the period requires a fixed cost, then mixing to scale $\varepsilon$, which takes about $\log_2(1/\varepsilon)$ halvings, costs a constant times $\log(1/\varepsilon)$. The baker's map $(x,y)\mapsto(2x,\frac y2)$ for $x&lt;\frac12$ and $(x,y)\mapsto(2x-1,\frac{y+1}2)$ for $x\geq\frac12$ performs such halvings: it carries $A_d$ onto $A_{d/2}$, although it is discontinuous and is not the time-one map of a smooth flow.</p>
-<p>The conjecture is modeled on a one-dimensional problem that Bressan solved.<sup class="ref"><a href="#ref-1">[1]</a></sup> A row of black and white books fills the interval $[0,1]$, and it is well stirred up to scale $\varepsilon$ if every segment of length $\varepsilon$ contains a length of black books between $\kappa\varepsilon$ and $(1-\kappa)\varepsilon$. An elementary transposition exchanges a block of black books of length $a$ with an adjacent block of white books of length $b$, at cost $a+b$. Bressan's lemma states that every sequence of transpositions that sorts such a row, black books on the left, costs at least $C_\kappa|\log\varepsilon|$.</p>
-<p>For velocities with bounded gradient the logarithmic bound holds. Let $\Lambda=\int_0^1\sup_z|D_xb(t,z)|\,dt$. By Grönwall's inequality, $X_1^{-1}$ is Lipschitz with constant $e^\Lambda$. Let $K$ be the disk of radius $\varepsilon$ centered at $X_1(0,\frac14)$. If $X_1(A_1)$ is $\kappa$-mixed at scale $\varepsilon$, then $K$ contains points outside $X_1(A_1)$, whose preimages lie outside $A_1$, at distance at least $\frac14$ from $(0,\frac14)$. Hence $e^\Lambda\varepsilon\geq\frac14$, that is, $\Lambda\geq\log\frac1{4\varepsilon}$. The conjecture asks for the same rate when the supremum over $z$ is replaced by the integral.</p>
+<p>The cost is invariant under changes of scale. For a positive integer $N$, the field $b_N(t,z)=\frac1Nb(t,Nz)$ has the same cost as $b$, and its flow is $z\mapsto\frac1NX_t(Nz)$. Hence, if the flow of $b$ carries $A_1$ to $A_{1/2}$ up to a set of small area, then for every $k$ the flow of $b_{2^k}$ carries $A_{2^{-k}}$ to $A_{2^{-k-1}}$ up to a set of the same area, at the same cost. Repeating such a step $k$ times gives approximately the stripes of period $2^{-k}$ at $k$ times the cost of one step, which is a constant multiple of $\log(1/\varepsilon)$ when the period is comparable to $\varepsilon$. The conjecture asserts that no flow mixes at a cost of smaller order.</p>
+<p>The <a href="https://en.wikipedia.org/wiki/Baker%27s_map">baker's map</a> is a model of one such step. It stretches the unit square horizontally by the factor $2$, compresses it vertically by the factor $2$, cuts it into two halves and stacks them, and it carries $A_d$ onto $A_{d/2}$ (<a href="#fig-4">Figure 4</a>). The baker's map is discontinuous, so it is not the time-one map of a smooth flow. Bressan gave an example with flows. Shears with piecewise constant profiles, alternately horizontal and vertical and each acting for one unit of time, carry the left and right halves of the torus to a checkerboard of squares of side $2^{-n}$ after $2n-1$ units of time. At each time the total variation of the velocity in space is at most $4$. After smoothing, the cost is less than $8n$, so a cost of order $\log(1/\varepsilon)$ suffices to mix at scale $\varepsilon$ in the sense of the version of 2006.<sup class="ref"><a href="#ref-2">[2]</a></sup></p>
+<p>For velocity fields with bounded gradient, a logarithmic lower bound is classical<sup class="ref"><a href="#ref-16">[16]</a></sup> and follows from <a href="https://en.wikipedia.org/wiki/Gr%C3%B6nwall%27s_inequality">Grönwall's inequality</a>. Let $\Lambda=\int_0^1\sup_z|D_xb(t,z)|\,dt$. The flow changes the distance between two points by at most the factor $e^\Lambda$, so the inverse of $X_1$ is <a href="https://en.wikipedia.org/wiki/Lipschitz_continuity">Lipschitz</a> with constant $e^\Lambda$. Suppose that $X_1(A_1)$ is $\kappa$-mixed at scale $\varepsilon$, and let $z_0=(0,\frac14)$. The disk of radius $\varepsilon$ centered at $X_1(z_0)$ contains a point outside $X_1(A_1)$. The preimage of this point under $X_1$ lies outside $A_1$, so at distance at least $\frac14$ from $z_0$. Hence $e^\Lambda\varepsilon\geq\frac14$, that is, $\Lambda\geq\log\frac1{4\varepsilon}$. The conjecture asserts a bound of the same order when the supremum over $z$ is replaced by the integral over $z$.</p>
 
-<h2 id="partial"><span class="num">5</span>Partial results</h2>
-<figure class="thumb">
-  <table class="results">
-    <thead><tr><th scope="col">Measure of cost, or class of flows</th><th scope="col">Minimal cost of mixing at scale $\varepsilon$</th></tr></thead>
-    <tbody>
-      <tr><td>$\int_0^1\sup_z|D_xb|\,dt$</td><td>at least $\log\frac1{4\varepsilon}$ (Grönwall)</td></tr>
-      <tr><td>$L^p$ norm of $D_xb$ in space, $p>1$</td><td>at least $c\log(1/\varepsilon)$<sup class="ref"><a href="#ref-5">[5]</a></sup></td></tr>
-      <tr><td>Hardy space $h^1$ norm</td><td>at least $c\log(1/\varepsilon)$<sup class="ref"><a href="#ref-6">[6]</a></sup></td></tr>
-      <tr><td>Quarter turns of squares</td><td>at least $c\log(1/\varepsilon)$<sup class="ref"><a href="#ref-6">[6]</a></sup></td></tr>
-      <tr><td>Shears in one direction at each time</td><td>at least $c\log(1/\varepsilon)$<sup class="ref"><a href="#ref-7">[7]</a></sup></td></tr>
-      <tr><td>Turns and vertical shears</td><td>of order $L/\log L$<sup class="ref"><a href="#ref-8">[8]</a></sup></td></tr>
-      <tr><td>$L^1$ norm, general flows</td><td>at most $CL/\log L$<sup class="ref"><a href="#ref-2">[2]</a></sup>; at least a power of $\log^*(1/\varepsilon)$<sup class="ref"><a href="#ref-15">[15]</a></sup></td></tr>
-    </tbody>
-  </table>
-  <figcaption>
-    <p class="cap"><b>Figure 5.</b> Known bounds on the minimal cost of mixing $A_1$ at scale $\varepsilon$, with $L=\log(1/\varepsilon)$, for several measures of cost and classes of flows. The constants depend on $\kappa$ and, for the $L^p$ norms, on $p$.</p>
-  </figcaption>
-</figure>
-<p>Crippa and De Lellis proved the conjecture with the $L^1$ norm of $D_xb$ in space replaced by the $L^p$ norm, for every $p>1$ and with a constant that also depends on $p$.<sup class="ref"><a href="#ref-5">[5]</a></sup> Their proof follows the logarithm of the distance between pairs of trajectories and bounds its growth by maximal functions of $D_xb$; the maximal function is bounded on $L^p$ only for $p>1$.</p>
-<p>Hadžić, Seeger, Smart and Street proved the conjecture with the $L^1$ norm replaced by the norm of the local Hardy space $h^1$, which contains $L^p$ for every $p>1$.<sup class="ref"><a href="#ref-6">[6]</a></sup> They also proved the analogue of the conjecture for compositions of quarter turns of squares, where the turn of a square of side $2r$ costs $r^2$, and showed that the singular-integral estimate behind their bound fails for the $L^1$ norm, for a vertical shear whose velocity jumps across a vertical line.<sup class="ref"><a href="#ref-6">[6]</a></sup> Cooperman proved a version of the conjecture for velocities that are a shear at each time, that is, whose vectors are all parallel at each time.<sup class="ref"><a href="#ref-7">[7]</a></sup></p>
-<p>For general flows with the $L^1$ norm, the minimal cost tends to infinity as $\varepsilon\to0$. If flows of bounded cost mixed $A_1$ at scales tending to zero, a compactness argument and the renormalization theorem of Bianchini and Bonicatto<sup class="ref"><a href="#ref-11">[11]</a></sup> would give a contradiction.<sup class="ref"><a href="#ref-3">[3]</a></sup> The argument gives no rate. A quantitative version of it gives the lower bound $10^{-7}(\log^*(1/\varepsilon))^{1/48}-1$ for every smooth divergence-free field whose flow makes $X_1(A_1)$ $\tfrac14$-mixed at scale $\varepsilon$, where $\log^*s$, the iterated logarithm, is the number of times the logarithm must be applied to $s$ to bring it below $1$.<sup class="ref"><a href="#ref-15">[15]</a></sup></p>
-<p>A related line of work concerns the rate of mixing in time. Under a bound on the $L^p$ norm of $D_xb(t,\cdot)$ at each time, with $p>1$, the theorem of Crippa and De Lellis implies that the mixing scale decays at most exponentially in time.<sup class="ref"><a href="#ref-5">[5]</a></sup> Alberti, Crippa and Mazzucato<sup class="ref"><a href="#ref-12">[12]</a></sup> and Yao and Zlatoš<sup class="ref"><a href="#ref-13">[13]</a></sup> constructed incompressible flows with velocities bounded in Sobolev spaces uniformly in time that mix at an exponential rate, the fastest that such bounds allow.</p>
+<h2 id="history"><span class="num">4</span>History and partial results</h2>
+<p>Bressan stated the conjecture in 2003.<sup class="ref"><a href="#ref-1">[1]</a></sup> In February 2006 he posted the version for divergence-free fields with a prize of 500 US dollars for the first proof or counterexample, and in January 2011 he added that the problem had not been solved.<sup class="ref"><a href="#ref-2">[2]</a></sup></p>
+<p>Crippa and De Lellis proved in 2008 that the conjectured bound holds when the $L^1$ norm of the gradient in space is replaced by the $L^p$ norm, for every $p>1$.<sup class="ref"><a href="#ref-3">[3]</a></sup></p>
+<blockquote class="statement">
+  <span class="name">Theorem (Crippa and De Lellis, 2008)</span>
+  <p>Let $p>1$, $0&lt;\kappa&lt;\frac12$ and $\kappa'>0$. There is a constant $C>0$, depending only on $\kappa$, $\kappa'$ and $p$, with the following property. Let $b$ be a smooth velocity field on $[0,1]\times\mathbb T^2$ whose flow satisfies the hypothesis of the conjecture with the constant $\kappa'$. If $0&lt;\varepsilon&lt;\frac14$ and $X_1(A_1)$ is $\kappa$-mixed at scale $\varepsilon$, then</p>
+  $$\int_0^1\|D_xb(t,\cdot)\|_{L^p(\mathbb T^2)}\,dt\geq C|\log\varepsilon|\,.$$
+</blockquote>
+<p>Their proof follows the logarithm of the distance between pairs of trajectories and bounds its growth by <a href="https://en.wikipedia.org/wiki/Hardy%E2%80%93Littlewood_maximal_function">maximal functions</a> of the gradient.<sup class="ref"><a href="#ref-3">[3]</a></sup><sup class="ref"><a href="#ref-9">[9]</a></sup> The estimates do not cover gradients in $L^1$. Crippa and De Lellis described the mixing conjecture as a quantitative version of Bressan's compactness conjecture. That conjecture asserts that the flows of a sequence of smooth velocity fields are strongly precompact in $L^1_{\mathrm{loc}}$ if the fields and the $L^1$ norms of their gradients are uniformly bounded and the flows are nearly incompressible with a common constant.<sup class="ref"><a href="#ref-3">[3]</a></sup> The logarithmic rate cannot be improved by passing to the $L^p$ norms: Yao and Zlatoš<sup class="ref"><a href="#ref-12">[12]</a></sup> and Alberti, Crippa and Mazzucato<sup class="ref"><a href="#ref-13">[13]</a></sup> constructed flows that mix at this rate.<sup class="ref"><a href="#ref-4">[4]</a></sup> Léger gave a different proof of lower bounds of this kind for $p>1$, by following a logarithmic Sobolev norm of the transported function.<sup class="ref"><a href="#ref-14">[14]</a></sup><sup class="ref"><a href="#ref-8">[8]</a></sup></p>
+<p>Hadžić, Seeger, Smart and Street proved in 2018 the conjectured bound for divergence-free fields with the $L^1$ norm replaced by the norm of the local <a href="https://en.wikipedia.org/wiki/Hardy_space">Hardy space</a> $h^1$, a subspace of $L^1$ that contains $L^p$ for every $p>1$.<sup class="ref"><a href="#ref-4">[4]</a></sup> Their proof bounds the change, under the flow, of a seminorm of the indicator function of the transported set. Bianchini had proposed this seminorm as a measure of mixing in a one-dimensional problem.<sup class="ref"><a href="#ref-15">[15]</a></sup> They showed that the <a href="https://en.wikipedia.org/wiki/Singular_integral">singular integral</a> estimate behind their bound fails for the $L^1$ norm; the example is a vertical shear whose velocity jumps across a vertical line. In the same paper they proved a logarithmic lower bound for compositions of quarter turns of squares, in which the quarter turn of a square costs a quarter of its area. A composition that carries the square $(0,\frac12)^2$ to a set that is $\kappa$-mixed at scale $\varepsilon$ costs at least a constant multiple of $\log(1/\varepsilon)$.<sup class="ref"><a href="#ref-4">[4]</a></sup></p>
+<p>Cooperman proved in 2023 a version of the conjecture, with the $L^1$ norm, for divergence-free fields that are a shear at each time, that is, fields whose velocity vectors at each time are all parallel.<sup class="ref"><a href="#ref-5">[5]</a></sup> The logarithmic bounds for quarter turns and for shears are both attained.<sup class="ref"><a href="#ref-9">[9]</a></sup> Brué, Colombo and Johansson proved in 2025 an asymptotic form of the conjecture for a fixed divergence-free field that is periodic in time and lies in the Sobolev space $W^{1,p}$ for some $p>1$. After a time that depends on the field, the $H^{-1}$ norm of the transported density at time $t$, and likewise the geometric mixing scale, is at least $e^{-Ct}$, where $C$ is a constant multiple of the $L^1$ norm of the gradient over one period.<sup class="ref"><a href="#ref-16">[16]</a></sup><sup class="ref"><a href="#ref-8">[8]</a></sup> This gives no bound for fields that depend on $\varepsilon$ and act for one unit of time.</p>
+<p class="tablecap" id="results-caption">Bounds on the minimal cost of mixing at scale $\varepsilon$, with $L=\log(1/\varepsilon)$. The positive constants $c$ and $C$ depend on $\kappa$ and, in the second row, on $\kappa'$ and $p$.</p>
+<div class="tablewrap">
+<table class="results" aria-labelledby="results-caption">
+  <thead><tr><th scope="col">Cost, or class of maps</th><th scope="col">Minimal cost</th><th scope="col">Source</th></tr></thead>
+  <tbody>
+    <tr><td>$\int_0^1\sup_z|D_xb(t,z)|\,dt$</td><td>at least $\log\frac1{4\varepsilon}$</td><td>Grönwall's inequality (<a href="#heuristics">Heuristics</a>)</td></tr>
+    <tr><td>$L^p$ norm of the gradient in space, $p>1$</td><td>at least $cL$</td><td>Crippa and De Lellis, 2008<sup class="ref"><a href="#ref-3">[3]</a></sup></td></tr>
+    <tr><td>$h^1$ norm of the gradient in space, divergence-free fields</td><td>at least $cL$</td><td>Hadžić, Seeger, Smart and Street, 2018<sup class="ref"><a href="#ref-4">[4]</a></sup></td></tr>
+    <tr><td>Compositions of quarter turns of squares, with the initial set $(0,\frac12)^2$</td><td>at least $cL$</td><td>Hadžić, Seeger, Smart and Street, 2018<sup class="ref"><a href="#ref-4">[4]</a></sup></td></tr>
+    <tr><td>$L^1$ norm, fields that are a shear at each time</td><td>at least $cL$</td><td>Cooperman, 2023<sup class="ref"><a href="#ref-5">[5]</a></sup></td></tr>
+    <tr><td>Compositions of turns and vertical shears</td><td>at least $cL/\log L$; at most $CL/\log L$</td><td>Bou-Rabee and Cooperman, 2026<sup class="ref"><a href="#ref-9">[9]</a></sup></td></tr>
+    <tr><td>$L^1$ norm, divergence-free fields</td><td>at least $10^{-12}(\log^*(1/\varepsilon))^{1/48}$ for $\kappa\geq\frac14$; at most $CL/\log L$</td><td>Bou-Rabee and Cooperman, 2026<sup class="ref"><a href="#ref-6">[6]</a></sup><sup class="ref"><a href="#ref-8">[8]</a></sup></td></tr>
+  </tbody>
+</table>
+</div>
 
-<h2 id="disproof"><span class="num">6</span>Disproof</h2>
-<figure class="thumb" id="ch1" data-scene="goal" data-tour="yes">
+<h2 id="disproof"><span class="num">5</span>Disproof</h2>
+<figure class="thumb" id="fig-5" data-scene="goal" data-tour="yes">
   <div class="stage"></div>
   <figcaption>
-    <p class="cap"><b>Figure 6.</b> Two refinements carry $A_1$ to $A_{1/8}$ and then to $A_{1/64}$, each dividing the period by $B=8$. In each, the right half of every column is translated by half a period and every square is then turned a quarter turn.</p>
+    <p class="cap"><b>Figure 5.</b> Two refinements, each of which divides the period of the stripes by $8$, carry $A_1$ to $A_{1/8}$ and then to $A_{1/64}$.</p>
     <p class="now" aria-live="polite"></p>
     <div class="readout"></div>
     <div class="controls"></div>
   </figcaption>
 </figure>
-<p>Bou-Rabee and Cooperman disproved the conjecture in 2026.<sup class="ref"><a href="#ref-2">[2]</a></sup> Their main theorem carries $A_1$ to thin stripes at a cost that grows only linearly in two parameters, while the period of the stripes decreases exponentially.</p>
+<p>Bou-Rabee and Cooperman disproved the conjecture in 2026.<sup class="ref"><a href="#ref-6">[6]</a></sup> Their main theorem gives divergence-free fields whose flows carry $A_1$, up to a set of small area, to the stripes $A_h$ of a small <a href="#mixed">period</a> $h$. The theorem, the corollary, the lemmas and the identities (1) and (2) of this section carry the numbers that they have in that paper.</p>
 <blockquote class="statement">
-  <span class="name">Theorem 1 (Bou-Rabee and Cooperman)</span>
-  <p>There is an absolute constant $C$ with the following property. Let $B\geq8$ be a multiple of four, let $J\geq1$ be an integer, and let $h=B^{-J}$. Then for every $\eta>0$ there is a smooth divergence-free velocity field $b$ on $[0,1]\times\mathbb T^2$ such that $|X_1(A_1)\mathbin{\triangle}A_h|&lt;\eta$ and the cost of $b$ is at most $C(B+J)$.</p>
+  <span class="name">Theorem 1 (Bou-Rabee and Cooperman, 2026)</span>
+  <p>There is an absolute constant $C$ with the following property. Let $B\geq8$ be a multiple of four, let $J\geq1$ be an integer, and let $h=B^{-J}$. Then for every $\eta>0$ there is a smooth divergence-free velocity field $b$ on $[0,1]\times\mathbb T^2$ of cost at most $C(B+J)$ such that the <a href="https://en.wikipedia.org/wiki/Symmetric_difference">symmetric difference</a> of $X_1(A_1)$ and $A_h$ has area less than $\eta$.</p>
 </blockquote>
 <blockquote class="statement">
-  <span class="name">Corollary 2 (Bou-Rabee and Cooperman)</span>
+  <span class="name">Corollary 2 (Bou-Rabee and Cooperman, 2026)</span>
   <p>There are an absolute constant $C$ and, for every sufficiently small $\varepsilon>0$, a smooth divergence-free velocity field $b_\varepsilon$ on $[0,1]\times\mathbb T^2$ with flow $X^\varepsilon_t$, such that, with $L=\log(1/\varepsilon)$, the cost of $b_\varepsilon$ is at most $CL/\log L$ and</p>
   $$\lim_{\varepsilon\to0}\sup_K\left|\frac{|K\cap X^\varepsilon_1(A_1)|}{|K|}-\frac12\right|=0\,,$$
   <p>where the supremum is over all disks $K$ of radius $\varepsilon$.</p>
 </blockquote>
-<p>Since a divergence-free flow preserves area, Corollary 2 contradicts the conjecture with $\kappa'=1$ and every fixed $\kappa&lt;\frac12$: once $\varepsilon$ is small, $X^\varepsilon_1(A_1)$ is $\kappa$-mixed at scale $\varepsilon$, while the cost divided by $\log(1/\varepsilon)$ tends to zero.<sup class="ref"><a href="#ref-2">[2]</a></sup> The subsections below build the construction one idea at a time, with $B=8$, the smallest admissible value. Each animation can be played, paused, stepped one map at a time and scrubbed; the markers follow pieces of the fluid.</p>
-<p>The construction divides the period of the stripes by $B$ at each of the $J$ widths $\ell=\frac1B,\frac1{B^2},\dots,h$, so that $h=B^{-J}$ (Figure 6, with $B=8$ and $J=2$).<sup class="ref"><a href="#ref-2">[2]</a></sup> With $B=J=n$ the period is $h=n^{-n}$ and $\log(1/h)=n\log n$. A cost of order $BJ=n^2$ would exceed $\log(1/h)$, as the conjecture predicts; a cost of order $B+J=2n$ is smaller than $\log(1/h)$ by a factor of order $\log n$.</p>
+<p>Corollary 2 contradicts the conjecture.<sup class="ref"><a href="#ref-6">[6]</a></sup> A divergence-free field satisfies the hypothesis of the conjecture with $\kappa'=1$. For every fixed $\kappa&lt;\frac12$, the set $X^\varepsilon_1(A_1)$ is $\kappa$-mixed at scale $\varepsilon$ once $\varepsilon$ is small enough, while the cost of $b_\varepsilon$ divided by $\log(1/\varepsilon)$ tends to zero. The same fields with the two coordinates exchanged contradict the version of 2006, which requires the fraction $\frac13$, because exchanging the coordinates preserves the divergence, the cost and the disks.</p>
+<p>In Theorem 1 the period $h$ decreases exponentially in $J$, while the bound on the cost grows linearly in $B$ and $J$. For $B=J=n$ the cost is at most $2Cn$, and $\log(1/h)=n\log n$.<sup class="ref"><a href="#ref-6">[6]</a></sup></p>
+<p>The construction rests on a step that divides the period of the stripes by $B$; $J$ such steps carry $A_1$ to $A_h$ (<a href="#fig-5">Figure 5</a>). The proof constructs a composition $W$ of vertical shears, quarter turns of squares and half turns of rectangles that carries $A_h$ onto $A_1$. The time-one map of the flow of Theorem 1 agrees with the inverse of $W$ outside a set of small area. The figures use $B=8$ and $J=2$, so that $h=\frac1{64}$.</p>
 <div class="tourbar">
   <button type="button" id="tour">Play all animations of this section</button>
-  <span class="keys">Keys act on the figure last used: <kbd>space</kbd> play or pause, <kbd>←</kbd> <kbd>→</kbd> one map, <kbd>M</kbd> markers.</span>
+  <span class="keys">Keys, for the figure last used: <kbd>space</kbd> play or pause, <kbd>←</kbd> <kbd>→</kbd> one map back or forward, <kbd>M</kbd> markers.</span>
 </div>
 
-<h3 id="refinement"><span class="num">6.1</span>One refinement in one column</h3>
-<figure class="thumb" id="ch2" data-scene="column" data-tour="yes">
+<h3 id="refinement"><span class="num">5.1</span>Refining stripes by quarter turns</h3>
+<p>One step of the construction divides the period of the stripes by $B$.<sup class="ref"><a href="#ref-6">[6]</a></sup> Let $\ell>0$ be such that $\frac1{B\ell}$ is an integer. The torus is cut into vertical <strong>columns</strong> of width $\ell$, and each column into squares of side $\ell$. Each square lies in $A_{B\ell}$ or in its complement. Translating the right half of every column vertically by $\Delta=\frac{B\ell}2$, half a period of $A_{B\ell}$, carries $A_{B\ell}$ to a set that meets each square in its left half or in its right half. A quarter turn of each square about its center, in the direction that moves this half to the bottom, then gives $A_\ell$ (<a href="#fig-6">Figure 6</a>). Doing this at the widths $\ell=\frac1B,\frac1{B^2},\dots,h$ in turn carries $A_1$ to $A_h$.</p>
+<p>The proof uses the inverse maps, which carry $A_\ell$ to $A_{B\ell}$. For a column $I=[e-\ell,e)\times(\mathbb R/\mathbb Z)$, where $e$ is a multiple of $\ell$ with $0&lt;e\leq1$, let $R_I=[e-\frac\ell2,e)\times(\mathbb R/\mathbb Z)$ be its right half. Let $Q_I$ be the map that turns each square of $I$ about its center by a quarter turn, clockwise if the square lies in $A_{B\ell}$ and counterclockwise otherwise. Let $F_I$ be the map that applies $Q_I$ and then the translation $T_{R_I}(\Delta)$ of $R_I$ by $\Delta$. Then a point $z$ of $I$ lies in $A_\ell$ if and only if $F_I(z)$ lies in $A_{B\ell}$; this is identity (1).<sup class="ref"><a href="#ref-6">[6]</a></sup> The maps of the construction are <a href="https://en.wikipedia.org/wiki/Piecewise_isometry">piecewise isometries</a>, and identities between them, or between the images of sets, hold up to sets of measure zero.</p>
+<figure class="thumb wide" style="--pic: 200px" id="fig-6" data-scene="column" data-tour="yes">
   <div class="stage"></div>
   <figcaption>
-    <p class="cap"><b>Figure 7.</b> One column $I$ of width $\ell=\frac18$. Translating its right half $R_I$ by $\Delta=\frac{B\ell}2$ leaves each square blue on its left half if the square lies in $A_{B\ell}$ and on its right half otherwise; a quarter turn, counterclockwise for a left half and clockwise for a right half, then brings each blue half to the bottom and gives $A_\ell$.</p>
+    <p class="cap"><b>Figure 6.</b> One column $I$ of width $\ell=\frac18$, for $B=8$. The right half $R_I$ is translated by $\Delta=\frac{B\ell}2$, half a period of $A_{B\ell}$. Each square is then turned by a quarter turn in the direction of its arrow, after which the blue set in $I$ is $A_\ell$.</p>
     <p class="now" aria-live="polite"></p>
     <div class="readout"></div>
     <div class="controls"></div>
   </figcaption>
 </figure>
-<p>Each refinement rests on an exact identity in one column.<sup class="ref"><a href="#ref-2">[2]</a></sup> Let $\ell>0$ with $\frac1{B\ell}$ an integer, cut the torus into columns $I=[e-\ell,e)\times(\mathbb R/\mathbb Z)$ of width $\ell$, and cut each column into squares of side $\ell$. Each square lies in $A_{B\ell}$ or in its complement. Let $R_I=[e-\frac\ell2,e)\times(\mathbb R/\mathbb Z)$ be the right half of $I$, let $\Delta=\frac{B\ell}2$, and let $T_{R_I}(\Delta)$ translate $R_I$ vertically by $\Delta$, half a period of $A_{B\ell}$. Let $Q_I$ turn each square of $I$ about its center by a quarter turn, clockwise if the square lies in $A_{B\ell}$ and counterclockwise otherwise. The map $F_I=T_{R_I}(\Delta)\circ Q_I$ satisfies identity (1) of the paper,<sup class="ref"><a href="#ref-2">[2]</a></sup></p>
-$$\mathbf 1_{A_{B\ell}}\bigl(F_I(z)\bigr)=\mathbf 1_{A_\ell}(z)\qquad\text{for every }z\in I\,.$$
-<p>Figure 7 shows the inverse, $Q_I^{-1}\circ T_{R_I}(\Delta)^{-1}$, which refines; stepping back through it shows $F_I$, which sorts $A_\ell$ into $A_{B\ell}$. The construction is written in terms of the sorting maps $F_I$, and the mixing flow runs them backward. The direction of each turn depends on the color because the translation by half a period leaves the blue half on the left in the squares of $A_{B\ell}$ and on the right in the others.</p>
-
-<h3 id="direct"><span class="num">6.2</span>The cost of direct translations</h3>
-<p>A turn of a square of side $\ell$ costs at most a constant times $\ell^2$ (Section 6.6), so the $\ell^{-2}$ quarter turns at one width cost $O(1)$. The translations are the problem. Realized by a shear, the translation of the right half of one column costs $2\Delta$, so a separate shear for each column costs $\frac{2\Delta}\ell=B$ at each width and $BJ$ in total.<sup class="ref"><a href="#ref-2">[2]</a></sup> With $B$ fixed this is a constant times $J$, which is a constant times $\log(1/h)$: the rate of the conjecture. The tally in Figure 8 records the cost of the shears exactly, as the total variation of their displacements, and the sum of the squares of the sides of the turned squares, which bounds the cost of the turns up to an absolute constant $C$.</p>
-<figure class="thumb wide" style="--pic: 330px" id="ch3" data-scene="direct" data-tour="yes">
+<p>By Lemma 4, stated in the section <a href="#smooth">Smooth flows</a>, the quarter turn of a square of side $\ell$ costs at most a constant multiple of $\ell^2$, so the $\ell^{-2}$ quarter turns at one width cost at most a constant. The translations cost more. At one width they form a vertical shear whose profile has $\frac2\ell$ jumps of size $\Delta$, so they cost $\frac{2\Delta}\ell=B$, and at the $J$ widths they cost $BJ$ in total (<a href="#fig-7">Figure 7</a>). With $B$ fixed, $BJ$ is a constant multiple of $\log(1/h)$, the rate in the conjecture.<sup class="ref"><a href="#ref-6">[6]</a></sup></p>
+<figure class="thumb wide" style="--pic: 330px" id="fig-7" data-scene="direct" data-tour="yes">
   <div class="stage"></div>
   <figcaption>
-    <p class="cap"><b>Figure 8.</b> In all columns of width $\ell$ at once, the translations form one vertical shear whose displacement (below the torus) has $\frac2\ell$ jumps of size $\Delta$, so it costs $\frac{2\Delta}\ell=B$. The quarter turns cost $O(1)$ at each width. Over $J$ widths the shears cost $BJ$.</p>
-    <p class="now" aria-live="polite"></p>
-    <div class="readout"></div>
-    <div class="controls"></div>
-  </figcaption>
-</figure>
-
-<h3 id="sweep"><span class="num">6.3</span>One sweeping family of shears</h3>
-<p>The key idea of the disproof is that one family of vertical shears supplies the translations at all widths.<sup class="ref"><a href="#ref-2">[2]</a></sup> Let $\tau=\frac h4$. Each map of the construction receives a real number, its <strong>label</strong>, and the maps are composed in increasing order of their labels. For each midpoint $t$ of the mesh of $[0,1]$ of size $\tau$, the shear $S_t$, with label $t$, translates the strip $(t,1)\times(\mathbb R/\mathbb Z)$ to the right of the line $\{x=t\}$ upward by $B\tau$. These $\frac1\tau$ shears translate by a total distance $B$, at total cost $2B$.</p>
-<figure class="thumb wide" id="ch4" data-scene="sweep" data-tour="yes">
-  <div class="stage"></div>
-  <figcaption>
-    <p class="cap"><b>Figure 9.</b> The shears move the points to the right of the orange line $\{x=t\}$ upward, and the line sweeps to the right. Just after it passes $I$, $Q_I$ turns the squares of $I$ and $E_I$ exchanges $R_I$ with the strip $P_I$ ahead of the line; sixteen shears lift the parked material by $16B\tau=\Delta$, and the second $E_I$ brings it back. The material of $P_I$ waits behind the line and returns at its original height. Below: position $x$ against label $t$, as in Figure 3 of the paper.</p>
-    <p class="now" aria-live="polite"></p>
-    <div class="readout"></div>
-    <div class="controls"></div>
-  </figcaption>
-</figure>
-<p>To the column $I=[e-\ell,e)\times(\mathbb R/\mathbb Z)$ belong the labels $t_1=e+\frac\ell4$ and $t_2=e+\frac{3\ell}4$. The map $Q_I$ has the label $t_1$. The exchange $E_I$ swaps $R_I$ with the strip $P_I=[e+\ell,e+\frac{3\ell}2)\times(\mathbb R/\mathbb Z)$ by horizontal translation, and it occurs twice, with the label $t_1$ just after $Q_I$ and with the label $t_2$. Between $t_1$ and $t_2$ the content of $R_I$ lies in $P_I$, to the right of the line, where $\frac{t_2-t_1}\tau$ shears translate it by $B(t_2-t_1)=\Delta$, while the content of $P_I$ lies in $R_I$, to the left of the line, and misses this translation (Figure 9).<sup class="ref"><a href="#ref-2">[2]</a></sup> The shears that lift one column cost $2\Delta$, as much as a translation made directly; the saving is that the same shears serve every column of every width.</p>
-<p>Figure 9 shows only the maps of one column of width $\frac18$ and the shears; the rest of the torus holds $A_{1/64}$, on which a translation by $B\tau=2h$ changes nothing once it is complete.</p>
-
-<h3 id="nested"><span class="num">6.4</span>Two widths at once</h3>
-<p>Every map other than a shear whose label lies between $t_1$ and $t_2$ belongs to a column of width at most $\frac\ell B$ contained in the gap $[e,e+\ell]\times(\mathbb R/\mathbb Z)$ between $R_I$ and $P_I$. It therefore commutes with $E_I$ and with every vertical translation of $R_I$ or of $P_I$ (Step 1 of the proof of Lemma 3 of the paper).<sup class="ref"><a href="#ref-2">[2]</a></sup> The two exchanges of each column can then be replaced by a translation of $R_I$ by $\Delta$ and a translation of $P_I$ by $-\Delta$, and the remaining shears and translations of the strips $P_I$ move to the beginning of the composition. Figure 10 starts from the exact image of $A_{1/64}$ under all the maps with labels at most $e$, so the finer columns of $I$ are sorted first, before $Q_I$ acts.</p>
-<figure class="thumb wide" id="ch5" data-scene="nested" data-tour="yes">
-  <div class="stage"></div>
-  <figcaption>
-    <p class="cap"><b>Figure 10.</b> The same column with every map of the construction. Between $t_1$ and $t_2$ the line crosses the gap between $R_I$ and $P_I$, and the columns of width $\frac\ell B$ there are sorted as it passes. Their exchanges (the small bars in the diagram) take place inside the gap, so they commute with $E_I$, and the same shears lift both widths; the triangle follows one of the finer half-columns.</p>
+    <p class="cap"><b>Figure 7.</b> The refinements of Figure 5, with the profile of each shear below the torus. At the width $\ell$ the profile has $\frac2\ell$ jumps of size $\Delta$, so its total variation is $B=8$. The readout bounds the cost of the turns by the constant $C$ of Lemma 4 times the sum of the squares of the sides of the turned squares.</p>
     <p class="now" aria-live="polite"></p>
     <div class="readout"></div>
     <div class="controls"></div>
   </figcaption>
 </figure>
 
-<h3 id="whole"><span class="num">6.5</span>The whole torus and its inverse</h3>
-<p>Let $W$ be the composition of all these maps in increasing order of their labels; for $B=8$ and $J=2$ it consists of 256 shears, 72 maps $Q_I$, 136 exchanges, and direct translations $T_{R_I}(\Delta)$ of the last two columns of each width, which have no room for $P_I$. Let $\ell_j=B^{j-1}h$ be the widths. Lemma 3 of the paper states that $W=F_{\ell_J}\circ\dots\circ F_{\ell_1}\circ V$, where $V(x,y)=(x,y+m(x)h)$ translates each vertical line by an integer multiple of $h$.<sup class="ref"><a href="#ref-2">[2]</a></sup> Since $V$ preserves $A_h$, identity (1) gives</p>
+<h3 id="shears"><span class="num">5.2</span>One family of shears for all widths</h3>
+<p>The main step of the proof obtains the translations at all widths from one family of vertical shears.<sup class="ref"><a href="#ref-6">[6]</a></sup> Each map of the construction is assigned a real number, its <strong>label</strong>. The maps are composed in increasing order of their labels, and maps of equal label in the order of the list below. A label is not a time of the flow. Let $\tau=\frac h4$. The columns have the widths $\ell=h,Bh,\dots,\frac1B$.</p>
+<ul class="maps">
+  <li>Shears. For each integer $k$ with $0\leq k&lt;\frac1\tau$, the shear $S_t$ with $t=(k+\frac12)\tau$ translates the points to the right of the vertical line $\{x=t\}$ upward by $B\tau$. Its label is $t$.</li>
+  <li>Quarter turns. For each column $I=[e-\ell,e)\times(\mathbb R/\mathbb Z)$, the map $Q_I$ has the label $t_1=e+\frac\ell4$.</li>
+  <li>Exchanges. For each column $I$ with $e\leq1-2\ell$, the exchange $E_I$ interchanges $R_I$ and the strip $P_I=[e+\ell,e+\frac{3\ell}2)\times(\mathbb R/\mathbb Z)$ by horizontal translation and fixes every other point. It occurs twice: with the label $t_1$, immediately after $Q_I$, and with the label $t_2=e+\frac{3\ell}4$.</li>
+  <li>Translations. For each of the last two columns of each width, those with $e>1-2\ell$, the translation $T_{R_I}(\Delta)$ has the label $t_1$ and is applied immediately after $Q_I$.</li>
+</ul>
+<p>The $\frac1\tau$ shears translate by a total distance $B$, and they cost $2B$ in total. Each of them translates by $B\tau=\frac B4h$, a multiple of $h$, so it preserves $A_h$.<sup class="ref"><a href="#ref-6">[6]</a></sup></p>
+<figure class="thumb wide" id="fig-8" data-scene="sweep" data-tour="yes">
+  <div class="stage"></div>
+  <figcaption>
+    <p class="cap"><b>Figure 8.</b> One column $I$ of width $\ell=\frac18$, for $B=8$ and $J=2$: the shears, $Q_I$ and the two exchanges $E_I$, in the order of their labels. The maps of the columns of width $\frac1{64}$ are omitted. The orange line is $\{x=t\}$ for the current label $t$. Between the labels $t_1$ and $t_2$, sixteen shears translate the content of $R_I$ (circles) by $\Delta$ and do not translate the content of $P_I$ (squares). Below: position $x$ against label $t$.</p>
+    <p class="now" aria-live="polite"></p>
+    <div class="readout"></div>
+    <div class="controls"></div>
+  </figcaption>
+</figure>
+<p>Let $I$ be a column with $e\leq1-2\ell$. After the first exchange, the content of $R_I$ lies in $P_I$. For each of the $\frac{t_2-t_1}\tau$ shears $S_t$ with $t_1&lt;t&lt;t_2$, the line $\{x=t\}$ lies between $R_I$ and $P_I$, so these shears fix $R_I$ and translate $P_I$ by $B(t_2-t_1)=\Delta$ in total. The second exchange returns the translated content to $R_I$. The content of $P_I$ lies in $R_I$ between the two exchanges and misses this translation (<a href="#fig-8">Figure 8</a>). The two exchanges and the shears between them therefore have the same effect as these shears together with the translation of $R_I$ by $\Delta$ and the translation of $P_I$ by $-\Delta$. The shears with labels between $t_1$ and $t_2$ cost $2\Delta$, as much as a separate shear for the column $I$, but the same shears translate the right halves of the columns of every width.<sup class="ref"><a href="#ref-6">[6]</a></sup></p>
+<p>Every map that is not a shear and whose label lies between $t_1$ and $t_2$ belongs to a column of width at most $\frac\ell B$, and it moves only points of $[e,e+\ell]\times(\mathbb R/\mathbb Z)$, the gap between $R_I$ and $P_I$. It therefore commutes with $E_I$ and with every vertical translation of $R_I$ or of $P_I$ (<a href="#fig-9">Figure 9</a>).<sup class="ref"><a href="#ref-6">[6]</a></sup></p>
+<figure class="thumb wide" id="fig-9" data-scene="nested" data-tour="yes">
+  <div class="stage"></div>
+  <figcaption>
+    <p class="cap"><b>Figure 9.</b> The column of Figure 8 with all the maps whose labels lie between $e$ and $t_2$. The maps of the columns of width $\frac1{64}$ with labels between $t_1$ and $t_2$ move only points of the gap between $R_I$ and $P_I$; the small rectangles in the diagram are their exchanges. The triangle marks a point of the right half of one of these columns.</p>
+    <p class="now" aria-live="polite"></p>
+    <div class="readout"></div>
+    <div class="controls"></div>
+  </figcaption>
+</figure>
+
+<h3 id="composition"><span class="num">5.3</span>Composition of the maps</h3>
+<p>Let $W$ be the composition of all the maps above in increasing order of their labels. By the previous section, the two exchanges of each column can be replaced by the translations of $R_I$ by $\Delta$ and of $P_I$ by $-\Delta$, with the label $t_1$. The shears and the translations of the strips $P_I$ commute with all the maps applied before them, so they can be moved to the beginning of the composition. There they combine into a map $V$ that translates each vertical line by an integer multiple of $h$. Each column $I$ then contributes the single map $F_I$. For each width $\ell$, let $F_\ell$ be the composition of the maps $F_I$ over the columns $I$ of width $\ell$. Lemma 3 states that $W$ is the map $V$ followed by the maps $F_\ell$ in increasing order of the widths $\ell$.<sup class="ref"><a href="#ref-6">[6]</a></sup> The map $V$ preserves $A_h$, and by identity (1) each $F_\ell$ carries $A_\ell$ onto $A_{B\ell}$. Hence $W$ carries $A_h$ onto $A_1$, that is,</p>
 $$W^{-1}(A_1)=A_h\,.$$
-<figure class="thumb wide" style="--pic: 330px" id="ch6" data-scene="whole" data-tour="yes">
+<p>This is identity (2). For $B=8$ and $J=2$ the composition $W$ consists of 468 maps: 256 shears, 72 maps $Q_I$, 136 exchanges and 4 translations (<a href="#fig-10">Figure 10</a>).</p>
+<figure class="thumb wide" style="--pic: 330px" id="fig-10" data-scene="whole" data-tour="yes">
   <div class="stage"></div>
   <figcaption>
-    <p class="cap"><b>Figure 11.</b> All 468 maps of $W$ for $B=8$ and $J=2$, in increasing order of their labels. The map $W$ sorts $A_{1/64}$ into $A_1$; then $W^{-1}$ runs the maps backward and mixes $A_1$ into $A_{1/64}$. Click the picture to follow a point.</p>
+    <p class="cap"><b>Figure 10.</b> The 468 maps of $W$ for $B=8$ and $J=2$ in increasing order of their labels, followed by their inverses in the reverse order. The map $W$ carries $A_{1/64}$ onto $A_1$, and $W^{-1}$ carries $A_1$ onto $A_{1/64}$. The orange line is $\{x=t\}$ for the current label $t$.</p>
     <p class="now" aria-live="polite"></p>
     <div class="readout"></div>
     <div class="controls"></div>
   </figcaption>
 </figure>
-<p>The shears cost $2B$ in total, and the direct translations of the last two columns of each width add at most $\frac2{1-1/B}$. For $B=8$ and $J=2$ the shears cost $18.25$, a little more than the $BJ=16$ of direct translations; the shears are paid once, whatever $J$ is, and the saving grows with $J$ (Section 6.7). Each exchange is a composition of half turns of rectangles of sides at most $2\ell$, so the exchanges, like the quarter turns, cost $O(1)$ at each width.<sup class="ref"><a href="#ref-2">[2]</a></sup> William Cooperman made a film of the map $W$ for the same parameters, which shows the whole composition at full resolution.<sup class="ref"><a href="#ref-14">[14]</a></sup></p>
 
-<h3 id="smooth"><span class="num">6.6</span>Smooth turns</h3>
-<figure class="thumb" id="ch7" data-scene="lemma4" data-tour="yes">
+<h3 id="smooth"><span class="num">5.4</span>Smooth flows</h3>
+<p>Each map in the definition of $W$ agrees, outside a set of small area, with the time-one map of a smooth divergence-free field.<sup class="ref"><a href="#ref-6">[6]</a></sup> For the shears and the translations of strips, the field is obtained by <a href="#cost">convolution</a>, and a translation by $s$ costs at most $2|s|$. The turns are given by the following lemma.</p>
+<blockquote class="statement">
+  <span class="name">Lemma 4 (Bou-Rabee and Cooperman, 2026)</span>
+  <p>There is an absolute constant $C$ with the following property. Let $Z$ be a rectangle with sides $s_1$ and $s_2$, and let $\gamma>0$. Then there is a smooth divergence-free velocity field, compactly supported in $Z$, whose time-one map agrees with the half turn of $Z$ about its center outside a set of area at most $\gamma$, and whose cost is at most $C\max(s_1,s_2)^2$. If $Z$ is a square, the same holds for both quarter turns.</p>
+</blockquote>
+<p>The proof uses a <a href="https://en.wikipedia.org/wiki/Hamiltonian_vector_field">Hamiltonian flow</a>. For an integer $p\geq1$, let $\|z\|_{2p}=(z_1^{2p}+z_2^{2p})^{1/(2p)}$, let $H(z)=\frac12\|z\|_{2p}^2$ on the square $(-1,1)^2$, and let $G=\{H&lt;\frac12\}$ be the unit ball of this norm, which fills the square as $p\to\infty$. The flow of the field $\nabla^\perp H=(-\partial_2H,\partial_1H)$ runs counterclockwise around each level curve $\{H=\lambda\}$ with $0&lt;\lambda&lt;\frac12$. The function $H$ is <a href="https://en.wikipedia.org/wiki/Homogeneous_function">homogeneous</a> of degree two, so the set $\{H&lt;\lambda\}$ has area $2\lambda|G|$. By the <a href="https://en.wikipedia.org/wiki/Coarea_formula">coarea formula</a>, the period of the flow on the level curve $\{H=\lambda\}$ is the derivative of this area with respect to $\lambda$, which is $2|G|$ for every $\lambda$. Since $H$ is invariant under quarter turns, a quarter of the period carries each point of $G$ to its image under the quarter turn.</p>
+<p>Let $\chi$ be a smooth function with values in $[0,1]$ and total variation $2$ that is supported in $(0,\frac12)$ and equals one on an interval $[\alpha,\beta]$. The field $w=\chi(H)\nabla^\perp H$ is smooth and divergence-free. On the set $\{\alpha\leq H\leq\beta\}$ its flow is the quarter turn at a quarter of the period and the half turn at half of the period (<a href="#fig-11">Figure 11</a>). The rest of the square has small area when $p$ is large, $\alpha$ is close to $0$ and $\beta$ is close to $\frac12$, and the cost of either turn is bounded by an absolute constant. A linear change of variables carries the square onto $Z$ and multiplies the cost by at most $\frac14\max(s_1,s_2)^2$.<sup class="ref"><a href="#ref-6">[6]</a></sup></p>
+<figure class="thumb wide" style="--pic: 300px" id="fig-11" data-scene="lemma4" data-tour="yes">
   <div class="stage"></div>
   <figcaption>
-    <p class="cap"><b>Figure 12.</b> The level curves of $H(z)=\frac12\|z\|_{2p}^2$ in the square $(-1,1)^2$ all have the same period $2|G|$, so a quarter of the period turns all of them by $\frac\pi2$ at once (the dots), carrying the blue half to the bottom. The field stops near the center and near the boundary of $G$ (shaded), the only places where its flow is not the quarter turn.</p>
+    <p class="cap"><b>Figure 11.</b> Level curves of $H$ in the square $(-1,1)^2$, and the image of the left half of the square (blue) under the flow of $w$. At a quarter of the period the flow is the quarter turn outside the shaded set $\{H&lt;\alpha\}\cup\{H>\beta\}$, drawn for $\alpha=\frac1{50}$ and $\beta=\frac{81}{200}$. The dotted curve is the boundary of $G$.</p>
     <p class="now" aria-live="polite"></p>
     <div class="readout"></div>
     <div class="controls"></div>
   </figcaption>
 </figure>
-<p>Lemma 4 of the paper realizes each turn by a smooth divergence-free flow.<sup class="ref"><a href="#ref-2">[2]</a></sup> For an integer $p\geq1$, let $\|z\|_{2p}=(z_1^{2p}+z_2^{2p})^{1/(2p)}$, let $H(z)=\frac12\|z\|_{2p}^2$ on $(-1,1)^2$, and let $G=\{H&lt;\frac12\}$ be the unit ball of this norm, which fills the square as $p\to\infty$. By homogeneity $|\{H&lt;\lambda\}|=2\lambda|G|$ for $0&lt;\lambda&lt;\frac12$, and by the coarea formula the period of the flow of $\nabla^\perp H$ on the level curve $\{H=\lambda\}$ is the derivative of this area in $\lambda$, namely $2|G|$. A cutoff $\chi(H)$, equal to one on an interval $[\alpha,\beta]$, gives a field $w=\chi(H)\nabla^\perp H$ whose flow at a quarter of the period is the quarter turn outside the set $\{H&lt;\alpha\}\cup\{H>\beta\}$, of small area, at a cost bounded independently of $p$. A linear change of variables carries the square onto a rectangle with sides $s_1$ and $s_2$ and multiplies the cost by at most $\frac14\max(s_1,s_2)^2$.<sup class="ref"><a href="#ref-2">[2]</a></sup> Figure 12 uses $\alpha=\frac1{50}$ and $\beta=\frac{81}{200}$ and computes the flow exactly along the level curves; its readout gives the cost of the field, which stays bounded as $p$ grows.</p>
-<p>Every translation of a strip is made smooth by convolving its displacement in $x$, and every turn by Lemma 4. The smooth flows, run one after another, agree with $W$ outside a set of area less than $\eta$, and running the resulting field backward in time gives a flow that carries $A_1$ to within area $\eta$ of $A_h$. This proves Theorem 1.<sup class="ref"><a href="#ref-2">[2]</a></sup></p>
+<p>An exchange $E_I$ is a composition of half turns. The region from the left edge of $R_I$ to the right edge of $P_I$ is cut into rows of height $\ell$. In each row, the half turn of the whole rectangle with sides $2\ell$ and $\ell$, followed by the half turns of its two end pieces and of the square between them, exchanges the two end pieces by translation and fixes every point of the square.<sup class="ref"><a href="#ref-6">[6]</a></sup></p>
+<p>The smooth fields are run one after another. The sets on which their time-one maps differ from the corresponding maps of $W$ are chosen with total area less than $\eta$, so the composition of the time-one maps agrees with $W$ outside a set of area less than $\eta$. Reversing time gives a field of the same cost whose time-one map agrees with $W^{-1}$ outside a set of area less than $\eta$. By identity (2), the image of $A_1$ under this map and $A_h$ have a symmetric difference of area less than $\eta$.<sup class="ref"><a href="#ref-6">[6]</a></sup></p>
 
-<h3 id="bill"><span class="num">6.7</span>The cost and the choice of parameters</h3>
-<figure class="thumb" id="ch8" data-scene="bill" data-tour="yes">
+<h3 id="parameters"><span class="num">5.5</span>Cost and choice of parameters</h3>
+<figure class="thumb" id="fig-12" data-scene="bill" data-tour="yes">
   <div class="stage"></div>
   <figcaption>
-    <p class="cap"><b>Figure 13.</b> The cost of the shears divided by $\log(1/h)$, with $B=J=n$ and $h=n^{-n}$. It grows without bound for direct translations, of cost $BJ$, and tends to zero for one family of shears, of cost $2B+2B\sum_j\ell_j$. The turns and exchanges cost $O(1)$ per width in both cases.</p>
+    <p class="cap"><b>Figure 12.</b> The cost of the shears divided by $\log(1/h)$, for $B=J=n$ and $h=n^{-n}$: with a separate shear at each width, of total cost $BJ$, and with one family of shears, of total cost $2B+2B(h+Bh+\dots+\frac1B)$.</p>
     <p class="now" aria-live="polite"></p>
     <div class="readout"></div>
     <div class="controls"></div>
   </figcaption>
 </figure>
-<p>The shears cost $2B+2B\sum_j\ell_j\leq2B+\frac2{1-1/B}$, and the quarter turns and exchanges cost at most a constant times $J$, so the total cost is at most $C(B+J)$.<sup class="ref"><a href="#ref-2">[2]</a></sup> Corollary 2 follows with $B=J=n$: let $n$ be the least multiple of four with $n\geq8$ and $n^{1-n}\leq\varepsilon$, and apply Theorem 1 with $\eta=h^2$. Then $\frac h\varepsilon\leq\frac1n$, and the estimate along vertical chords bounds the fraction of $X_1(A_1)$ in every disk $K$ of radius $\varepsilon$:</p>
-$$\left|\frac{|K\cap X_1(A_1)|}{\pi\varepsilon^2}-\frac12\right|\leq\frac h{2\pi\varepsilon}+\frac{h^2}{\pi\varepsilon^2}\leq\frac1n\,.$$
-<p>By the minimality of $n$, for $n>8$, $(n-5)\log(n-4)&lt;L\leq(n-1)\log n$, so $n=O(L/\log L)$ and the cost is at most $C(B+J)=2Cn=O(L/\log L)$.<sup class="ref"><a href="#ref-2">[2]</a></sup></p>
-<div class="exactness clear">
-  <p><strong>How the figures of the disproof are computed.</strong> For $B=8$ and $J=2$, every position, label and translation of the construction is a multiple of $\frac1{512}$, so every map sends each cell of the $512\times512$ grid onto a cell. The page computes each map as this permutation of cells, in JavaScript, and draws the exact set after every map; the same grid implementation draws the figures of the paper and William Cooperman's film.<sup class="ref"><a href="#ref-14">[14]</a></sup> The motion between two such states is illustrative: a strip slides, a square turns rigidly while shrinking slightly so that it stays inside its place, and two exchanged strips slide past the gap. The flows of Figures 1 and 12 and the baker's map of Figure 4 are drawn exactly at every time. The script <a href="check.js">check.js</a> runs the same code and checks identity (1) in every column, Lemma 3 as an identity between permutations, identity (2), the lift by $\Delta$ in every exchange, Step 1 of the proof of Lemma 3 and every claim in the captions; it compares $W$ cell by cell with the independent implementation that draws the figures of the paper, and it fails when the construction is broken on purpose.</p>
-  <p id="selfcheck">The check in this browser runs after the page loads.</p>
+<p>The shears $S_t$ cost $2B$.<sup class="ref"><a href="#ref-6">[6]</a></sup> The translations $T_{R_I}(\Delta)$ of the last two columns of each width cost $2B\ell$ at the width $\ell$, and at most $\frac2{1-1/B}$ in total. By Lemma 4, the quarter turn of one square of side $\ell$ and the half turns of one row of an exchange each cost at most a constant multiple of $\ell^2$. A column has $\frac1\ell$ squares, an exchange has $\frac1\ell$ rows, and there are $\frac1\ell$ columns of each width, so the quarter turns and the exchanges cost at most a constant multiple of $J$. The total cost is at most $C(B+J)$, which proves Theorem 1. With a separate shear at each width, the shears alone would cost $BJ$ (<a href="#fig-12">Figure 12</a>).</p>
+<p>Corollary 2 follows from Theorem 1 with $B=J=n$ and $\eta=h^2$, where $n$ is the least multiple of four such that $n\geq8$ and $n^{1-n}\leq\varepsilon$. Then $h=n^{-n}\leq\frac\varepsilon n$. For the field given by Theorem 1, the estimate for <a href="#mixed">stripes</a> and the bound $h^2$ on the area of the symmetric difference show that every disk $K$ of radius $\varepsilon&lt;\frac14$ satisfies</p>
+$$\left|\frac{|K\cap X_1(A_1)|}{|K|}-\frac12\right|\leq\frac h{2\pi\varepsilon}+\frac{h^2}{\pi\varepsilon^2}\leq\frac1n\,,$$
+<p>and $n\to\infty$ as $\varepsilon\to0$. By the minimality of $n$, if $n>8$ then $(n-5)\log(n-4)&lt;L$. Hence $n=O(L/\log L)$, and the cost is at most $2Cn=O(L/\log L)$.<sup class="ref"><a href="#ref-6">[6]</a></sup></p>
+
+<h2 id="optimal"><span class="num">6</span>Optimal rate</h2>
+<p>The order, as $\varepsilon\to0$, of the <a href="#statement">minimal cost</a> of mixing at scale $\varepsilon$ is an open problem.<sup class="ref"><a href="#ref-9">[9]</a></sup> In this section $L=\log(1/\varepsilon)$. By Corollary 2 the minimal cost is at most a constant multiple of $L/\log L$.</p>
+<p>For nearly incompressible flows and fixed $\kappa$ and $\kappa'$, the minimal cost tends to infinity as $\varepsilon\to0$.<sup class="ref"><a href="#ref-7">[7]</a></sup> The proof is by compactness. If flows of bounded cost mixed $A_1$ at scales tending to zero, then, after a change of time, a subsequence of the velocity fields would converge to a field of <a href="https://en.wikipedia.org/wiki/Bounded_variation">bounded variation</a> in space, and the indicator functions of the two fluids would converge weakly to two densities transported by the limit field. The renormalization theorem of Bianchini and Bonicatto<sup class="ref"><a href="#ref-17">[17]</a></sup> implies that the product of the two densities remains zero, while mixing at arbitrarily small scales forces both densities to be positive at time one.<sup class="ref"><a href="#ref-7">[7]</a></sup><sup class="ref"><a href="#ref-8">[8]</a></sup> This argument gives no rate. A quantitative form of the argument gives an explicit rate for divergence-free fields.<sup class="ref"><a href="#ref-8">[8]</a></sup></p>
+<blockquote class="statement">
+  <span class="name">Theorem (Bou-Rabee and Cooperman, 2026)</span>
+  <p>Let $0&lt;\varepsilon&lt;\frac14$, and let $b$ be a smooth divergence-free velocity field on $[0,1]\times\mathbb T^2$ such that $X_1(A_1)$ is $\frac14$-mixed at scale $\varepsilon$. Then the cost of $b$ is at least</p>
+  $$10^{-7}\bigl(\log^*(1/\varepsilon)\bigr)^{1/48}-1\,.$$
+  <p>The cost is also at least $10^{-12}(\log^*(1/\varepsilon))^{1/48}$.</p>
+</blockquote>
+<p>Here $\log^*s$ is the iterated logarithm of $s\geq1$ in base $2$: the number of times that the logarithm in base $2$ must be applied to $s$ to obtain a number at most $1$. The iterated logarithm grows more slowly than every finite iterate of the logarithm; for example, $\log^*(1/\varepsilon)\leq5$ for every $\varepsilon\geq2^{-65536}$.<sup class="ref"><a href="#ref-8">[8]</a></sup></p>
+<p>The rate $L/\log L$ is optimal in a class of maps that contains the construction of the disproof.<sup class="ref"><a href="#ref-9">[9]</a></sup> A <strong>turn</strong> is the half turn of a rectangle with sides parallel to the axes about its center, or a quarter turn of a square about its center; it fixes every point outside the rectangle, and its cost is the square of the longer side. The cost of a <a href="#cost">vertical shear</a> $(x,y)\mapsto(x,y+g(x))$, with $g$ of bounded variation, is the total variation of $g$. The cost of a composition of turns and vertical shears is the sum of the costs of its maps.</p>
+<blockquote class="statement">
+  <span class="name">Theorem (Bou-Rabee and Cooperman, 2026)</span>
+  <p>Let $0&lt;\kappa&lt;\frac12$ and $0&lt;\varepsilon&lt;(\frac\kappa{16})^2$. If a composition of turns and vertical shears carries $A_1$ onto a set that is $\kappa$-mixed at scale $\varepsilon$, then its cost is at least</p>
+  $$\frac{\kappa L}{32\bigl(6+\log(1+32L)\bigr)}-1\,.$$
+</blockquote>
+<p>The map $W^{-1}$ of the disproof agrees, outside a set of measure zero, with such a composition of cost at most $2B+15J+3$. The minimal cost of mixing at scale $\varepsilon$ by compositions of turns and vertical shears is therefore of order $L/\log L$, with constants that depend on $\kappa$.<sup class="ref"><a href="#ref-9">[9]</a></sup> The proof of the lower bound follows the logarithm of the distance between pairs of points, as in the proof of Crippa and De Lellis. A turn changes the distance between two points only if it moves exactly one of them. Between two consecutive turns that move at least one of the two points, both points move only vertically, and a maximal function of the variations of the shears bounds the growth of their distance.<sup class="ref"><a href="#ref-9">[9]</a></sup> Quarter turns alone and shear flows alone each need a cost of order $L$,<sup class="ref"><a href="#ref-4">[4]</a></sup><sup class="ref"><a href="#ref-5">[5]</a></sup> so combining turns with vertical shears lowers the order to $L/\log L$. Whether $L/\log L$ is the optimal order among all smooth flows is open.<sup class="ref"><a href="#ref-9">[9]</a></sup></p>
+
+<h2 id="formalization"><span class="num">7</span>Formalization</h2>
+<p>Theorem 1 and Corollary 2 have been proved in the <a href="https://en.wikipedia.org/wiki/Proof_assistant">proof assistant</a> <a href="https://en.wikipedia.org/wiki/Lean_(proof_assistant)">Lean 4</a> with the library Mathlib, together with the lower bound for compositions of turns and vertical shears.<sup class="ref"><a href="#ref-18">[18]</a></sup> The formal statements of Theorem 1 and Corollary 2 represent the torus by the plane with $\mathbb Z^2$-periodic velocity fields, whose flows have Jacobian determinant one at every time from $0$ to $1$. The formal version of Corollary 2 gives such a field for every $\varepsilon$ with $\log(1/\varepsilon)\geq4$, and for this field the fraction of every disk of radius $\varepsilon$ that lies in $X_1(A_1)$ differs from one half by at most $2/\sqrt{\log(1/\varepsilon)}$. The statements on turns and vertical shears are formulated on the torus $(\mathbb R/\mathbb Z)^2$. A file that imports only Mathlib states the theorems, and the program comparator checks that the library proves exactly these statements and uses no axioms other than <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>. The README of the formalization lists every difference between the formal statements and those of the papers.<sup class="ref"><a href="#ref-18">[18]</a></sup> The formalization does not include the explicit lower bound by the iterated logarithm.</p>
+
+<h2 id="see-also"><span class="num">8</span>See also</h2>
+<ul class="seealso">
+  <li><a href="https://en.wikipedia.org/wiki/Mixing_(mathematics)">Mixing (mathematics)</a></li>
+  <li><a href="https://en.wikipedia.org/wiki/Chaotic_mixing">Chaotic mixing</a></li>
+  <li><a href="https://en.wikipedia.org/wiki/Advection">Advection</a></li>
+  <li><a href="https://en.wikipedia.org/wiki/Measure-preserving_dynamical_system">Measure-preserving dynamical system</a></li>
+</ul>
+
+<h2 id="notes"><span class="num">9</span>Notes</h2>
+<div class="exactness">
+  <p>The figures are computed in the browser. For $B=8$ and $J=2$, every position, label and translation of the construction is a multiple of $\frac1{512}$, so every map of $W$ permutes the cells of the grid of mesh $\frac1{512}$. Figures 5 to 10 show the exact image of the blue set after each map. The motion between two consecutive images is an interpolation: a strip slides, a square turns while it shrinks slightly so that it stays inside its place, and two exchanged strips slide past the gap between them. Figures 1, 4 and 11 are exact at every time. In Figure 2 the fractions are computed on a grid of mesh $\frac1{256}$. The script <a href="check.js">check.js</a> verifies on the grid identity (1) in every column, Lemma 3, identity (2) and the statements in the captions of Figures 5 to 10, and it compares $W$ cell by cell with the program that draws the figures of the paper on the counterexample.<sup class="ref"><a href="#ref-6">[6]</a></sup> For Figure 11 it verifies that the period is the same on every level curve. Formulas are typeset with KaTeX.</p>
+  <p id="selfcheck">The check of identity (2) in this browser runs after the page loads.</p>
 </div>
 
-<h2 id="optimal"><span class="num">7</span>Optimal rate</h2>
-<p>The construction is optimal among compositions of half turns of rectangles, quarter turns of squares and vertical shears $(x,y)\mapsto(x,y+g(x))$, when a turn costs the square of the longer side of its rectangle and a shear costs the total variation of $g$. If such a composition carries $A_1$ onto a set that is $\kappa$-mixed at scale $\varepsilon&lt;(\kappa/16)^2$, its cost is at least $\kappa L/(32(6+\log(1+32L)))-1$.<sup class="ref"><a href="#ref-8">[8]</a></sup> The proof follows the logarithm of the distance between pairs of points, as Crippa and De Lellis did: a turn changes the distance of a pair only if it moves exactly one of the two points, and between two such turns both points move only vertically, so a maximal inequality for the variations of the shear profiles bounds the growth of their distance.<sup class="ref"><a href="#ref-8">[8]</a></sup> For general flows the optimal rate is open. The best known lower bound is $10^{-7}(\log^*(1/\varepsilon))^{1/48}-1$,<sup class="ref"><a href="#ref-15">[15]</a></sup> which tends to infinity more slowly than any fixed number of nested logarithms of $1/\varepsilon$, against the upper bound of order $L/\log L$.</p>
-
-<h2 id="formalization"><span class="num">8</span>Formalization</h2>
-<p>A Lean 4 proof of Theorem 1 and Corollary 2 of the disproof, and of the lower bound for compositions of turns and vertical shears, is in the folder <code>lean</code> of the repository of the papers.<sup class="ref"><a href="#ref-4">[4]</a></sup> Its flows on the torus have Jacobian one at every time. A file that imports only Mathlib states the results, and a comparator checks that the library proves exactly these statements using no axioms other than <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>. The README of the formalization lists every difference between the formal statements and those of the papers.<sup class="ref"><a href="#ref-4">[4]</a></sup></p>
-
-<h2 id="references"><span class="num">9</span>References</h2>
+<h2 id="references"><span class="num">10</span>References</h2>
 <ol class="references">
-  <li id="ref-1">A. Bressan, A lemma and a conjecture on the cost of rearrangements, <i>Rend. Sem. Mat. Univ. Padova</i> 110 (2003), 97–102. arXiv:math/0302228. <a href="https://github.com/nitromannitol/Bressan-Mixing/blob/main/references/bressan-2003.pdf">PDF</a></li>
-  <li id="ref-2">A. Bou-Rabee and W. Cooperman, A counterexample to Bressan's mixing conjecture, 2026. <a href="https://github.com/nitromannitol/Bressan-Mixing/blob/main/proofs/sweeping-parallel-bands.pdf">PDF</a> · <a href="https://github.com/nitromannitol/Bressan-Mixing/blob/main/proofs/sweeping-parallel-bands.tex">LaTeX</a></li>
-  <li id="ref-3">A. Bou-Rabee and W. Cooperman, Finer mixing requires unbounded cost, manuscript, 2026. <a href="https://github.com/nitromannitol/Bressan-Mixing/blob/main/history/proofs/qualitative-cost.pdf">PDF</a></li>
-  <li id="ref-4">A. Bou-Rabee and W. Cooperman, Lean 4 formalization of the counterexample, 2026. <a href="https://github.com/nitromannitol/Bressan-Mixing/blob/main/lean/README.md">README</a></li>
-  <li id="ref-5">G. Crippa and C. De Lellis, Estimates and regularity results for the DiPerna–Lions flow, <i>J. Reine Angew. Math.</i> 616 (2008), 15–46. <a href="https://github.com/nitromannitol/Bressan-Mixing/blob/main/references/crippa-de-lellis.pdf">PDF</a></li>
-  <li id="ref-6">M. Hadžić, A. Seeger, C. K. Smart and B. Street, Singular integrals and a problem on mixing flows, <i>Ann. Inst. H. Poincaré C Anal. Non Linéaire</i> 35(4) (2018), 921–943. <a href="https://github.com/nitromannitol/Bressan-Mixing/blob/main/references/hadzic-seeger-smart-street.pdf">PDF</a></li>
-  <li id="ref-7">W. Cooperman, Exponential mixing by shear flows, <i>SIAM J. Math. Anal.</i> 55(6) (2023), 7513–7528. <a href="https://github.com/nitromannitol/Bressan-Mixing/blob/main/references/cooperman-shears.pdf">PDF</a></li>
-  <li id="ref-8">A. Bou-Rabee and W. Cooperman, Mixing by turns and shears, 2026. <a href="https://github.com/nitromannitol/Bressan-Mixing/blob/main/proofs/turns-and-shears.pdf">PDF</a> · <a href="https://github.com/nitromannitol/Bressan-Mixing/blob/main/proofs/turns-and-shears.tex">LaTeX</a></li>
-  <li id="ref-9">G. Mathew, I. Mezić and L. Petzold, A multiscale measure for mixing, <i>Physica D</i> 211 (2005), 23–46. <a href="https://doi.org/10.1016/j.physd.2005.07.017">doi:10.1016/j.physd.2005.07.017</a></li>
-  <li id="ref-10">Z. Lin, J.-L. Thiffeault and C. R. Doering, Optimal stirring strategies for passive scalar mixing, <i>J. Fluid Mech.</i> (2011). <a href="https://arxiv.org/abs/1009.0834">arXiv:1009.0834</a></li>
-  <li id="ref-11">S. Bianchini and P. Bonicatto, A uniqueness result for the decomposition of vector fields in $\mathbb R^d$, <i>Invent. Math.</i> 220(1) (2020), 255–393.</li>
-  <li id="ref-12">G. Alberti, G. Crippa and A. L. Mazzucato, Exponential self-similar mixing by incompressible flows, <i>J. Amer. Math. Soc.</i> 32(2) (2019), 445–490. <a href="https://doi.org/10.1090/jams/913">doi:10.1090/jams/913</a></li>
-  <li id="ref-13">Y. Yao and A. Zlatoš, Mixing and un-mixing by incompressible flows, <i>J. Eur. Math. Soc.</i> 19(7) (2017), 1911–1948. <a href="https://doi.org/10.4171/JEMS/709">doi:10.4171/JEMS/709</a></li>
-  <li id="ref-14">W. Cooperman, The map $W$: one sweep, two widths, film, 2026. <a href="https://github.com/nitromannitol/Bressan-Mixing/tree/main/proofs/animations/sweeping-parallel-bands">Folder with the film and its source</a></li>
-  <li id="ref-15">A. Bou-Rabee and W. Cooperman, An explicit lower bound for the cost of mixing, 2026. <a href="https://github.com/nitromannitol/Bressan-Mixing/blob/main/proofs/explicit-lower-bound.pdf">PDF</a> · <a href="https://github.com/nitromannitol/Bressan-Mixing/blob/main/proofs/explicit-lower-bound.tex">LaTeX</a></li>
+  <li id="ref-1">Bressan, Alberto (2003). "A lemma and a conjecture on the cost of rearrangements". <i>Rend. Sem. Mat. Univ. Padova</i> <b>110</b>: 97–102. arXiv:<a href="https://arxiv.org/abs/math/0302228">math/0302228</a>. <a href="https://github.com/nitromannitol/Bressan-Mixing/blob/main/references/bressan-2003.pdf">PDF</a>.</li>
+  <li id="ref-2">Bressan, Alberto (20 February 2006). "<a href="https://sites.psu.edu/bressan/files/2023/07/prize1.pdf">Prize offered for the solution of a problem on mixing flows</a>". Note on the author's web page, with an addendum of 15 January 2011.</li>
+  <li id="ref-3">Crippa, Gianluca; De Lellis, Camillo (2008). "Estimates and regularity results for the DiPerna–Lions flow". <i>J. Reine Angew. Math.</i> <b>616</b>: 15–46. doi:<a href="https://doi.org/10.1515/CRELLE.2008.016">10.1515/CRELLE.2008.016</a>. <a href="https://github.com/nitromannitol/Bressan-Mixing/blob/main/references/crippa-de-lellis.pdf">PDF</a>.</li>
+  <li id="ref-4">Hadžić, Mahir; Seeger, Andreas; Smart, Charles K.; Street, Brian (2018). "Singular integrals and a problem on mixing flows". <i>Ann. Inst. H. Poincaré C Anal. Non Linéaire</i> <b>35</b> (4): 921–943. doi:<a href="https://doi.org/10.1016/j.anihpc.2017.09.001">10.1016/j.anihpc.2017.09.001</a>. <a href="https://github.com/nitromannitol/Bressan-Mixing/blob/main/references/hadzic-seeger-smart-street.pdf">PDF</a>.</li>
+  <li id="ref-5">Cooperman, William (2023). "Exponential mixing by shear flows". <i>SIAM J. Math. Anal.</i> <b>55</b> (6): 7513–7528. doi:<a href="https://doi.org/10.1137/22M1513861">10.1137/22M1513861</a>. <a href="https://github.com/nitromannitol/Bressan-Mixing/blob/main/references/cooperman-shears.pdf">PDF</a>.</li>
+  <li id="ref-6">Bou-Rabee, Ahmed; Cooperman, William (2026). "A counterexample to Bressan's mixing conjecture". Manuscript. <a href="https://github.com/nitromannitol/Bressan-Mixing/blob/main/proofs/sweeping-parallel-bands.pdf">PDF</a> · <a href="https://github.com/nitromannitol/Bressan-Mixing/blob/main/proofs/sweeping-parallel-bands.tex">LaTeX</a>.</li>
+  <li id="ref-7">Bou-Rabee, Ahmed; Cooperman, William (2026). "Finer mixing requires unbounded cost". Manuscript. <a href="https://github.com/nitromannitol/Bressan-Mixing/blob/main/history/proofs/qualitative-cost.pdf">PDF</a>.</li>
+  <li id="ref-8">Bou-Rabee, Ahmed; Cooperman, William (2026). "An explicit lower bound for the cost of mixing". Manuscript. <a href="https://github.com/nitromannitol/Bressan-Mixing/blob/main/proofs/explicit-lower-bound.pdf">PDF</a> · <a href="https://github.com/nitromannitol/Bressan-Mixing/blob/main/proofs/explicit-lower-bound.tex">LaTeX</a>.</li>
+  <li id="ref-9">Bou-Rabee, Ahmed; Cooperman, William (2026). "Mixing by turns and shears". Manuscript. <a href="https://github.com/nitromannitol/Bressan-Mixing/blob/main/proofs/turns-and-shears.pdf">PDF</a> · <a href="https://github.com/nitromannitol/Bressan-Mixing/blob/main/proofs/turns-and-shears.tex">LaTeX</a>.</li>
+  <li id="ref-10">Mathew, George; Mezić, Igor; Petzold, Linda (2005). "A multiscale measure for mixing". <i>Physica D</i> <b>211</b> (1–2): 23–46. doi:<a href="https://doi.org/10.1016/j.physd.2005.07.017">10.1016/j.physd.2005.07.017</a>.</li>
+  <li id="ref-11">Lin, Zhi; Thiffeault, Jean-Luc; Doering, Charles R. (2011). "Optimal stirring strategies for passive scalar mixing". <i>J. Fluid Mech.</i> <b>675</b>: 465–476. doi:<a href="https://doi.org/10.1017/S0022112011000292">10.1017/S0022112011000292</a>.</li>
+  <li id="ref-12">Yao, Yao; Zlatoš, Andrej (2017). "Mixing and un-mixing by incompressible flows". <i>J. Eur. Math. Soc.</i> <b>19</b> (7): 1911–1948. doi:<a href="https://doi.org/10.4171/JEMS/709">10.4171/JEMS/709</a>.</li>
+  <li id="ref-13">Alberti, Giovanni; Crippa, Gianluca; Mazzucato, Anna L. (2019). "Exponential self-similar mixing by incompressible flows". <i>J. Amer. Math. Soc.</i> <b>32</b> (2): 445–490. doi:<a href="https://doi.org/10.1090/jams/913">10.1090/jams/913</a>.</li>
+  <li id="ref-14">Léger, Flavien (2018). "A new approach to bounds on mixing". <i>Math. Models Methods Appl. Sci.</i> <b>28</b> (5): 829–849. doi:<a href="https://doi.org/10.1142/S0218202518500215">10.1142/S0218202518500215</a>.</li>
+  <li id="ref-15">Bianchini, Stefano (2006). "On Bressan's conjecture on mixing properties of vector fields". <i>Self-similar solutions of nonlinear PDE</i>. Banach Center Publ. <b>74</b>. Warsaw: Polish Academy of Sciences. pp. 13–31. doi:<a href="https://doi.org/10.4064/bc74-0-1">10.4064/bc74-0-1</a>.</li>
+  <li id="ref-16">Brué, Elia; Colombo, Maria; Johansson, Carl Johan Peter (2025). "Lyapunov exponents, entropy and mixing for DiPerna–Lions flows". arXiv:<a href="https://arxiv.org/abs/2510.02921">2510.02921</a>. <a href="https://github.com/nitromannitol/Bressan-Mixing/blob/main/references/brue-colombo-johansson.pdf">PDF</a>.</li>
+  <li id="ref-17">Bianchini, Stefano; Bonicatto, Paolo (2020). "A uniqueness result for the decomposition of vector fields in $\mathbb R^d$". <i>Invent. Math.</i> <b>220</b> (1): 255–393. doi:<a href="https://doi.org/10.1007/s00222-019-00928-8">10.1007/s00222-019-00928-8</a>.</li>
+  <li id="ref-18">Bou-Rabee, Ahmed; Cooperman, William (2026). Lean 4 formalization, in the folder <code>lean</code> of the repository of the papers. <a href="https://github.com/nitromannitol/Bressan-Mixing/blob/main/lean/README.md">README</a>.</li>
 </ol>
 
+<h2 id="external"><span class="num">11</span>External links</h2>
+<ul class="seealso">
+  <li><a href="https://github.com/nitromannitol/Bressan-Mixing">Repository of the papers, the Lean proofs and this page</a></li>
+  <li><a href="https://github.com/nitromannitol/Bressan-Mixing/tree/main/proofs/animations/sweeping-parallel-bands">Film of the map $W$ and of its inverse for $B=8$ and $J=2$</a>, by William Cooperman</li>
+</ul>
+
 <h2 id="about">About this page</h2>
-<p class="about">AI agents found, checked and wrote the mathematics described on this page, without human mathematical input. The authors set the goal, to prove Bressan's mixing conjecture as stated, and ran the agents in a loop. Research agents, each in its own session, recorded every claim and its argument in a shared repository. A coordinating agent checked each claimed step, returned every error and gap to the agent that made the claim, and wrote out the results that survived. A separate session, given only the manuscript and Bressan's paper, without web access or contact with the other agents, refereed each manuscript, and its objections went back through the same loop. A Claude Opus 5.5 agent wrote this page and its animations. The authors take responsibility for the mathematical content and presentation of this page. Mathematics is typeset with KaTeX.</p>
+<p class="about">AI agents found, checked and wrote the mathematics described on this page, without human mathematical input. The authors set the goal, to prove Bressan's mixing conjecture as stated, and ran the agents in a loop. Research agents, each in its own session, recorded every claim and its argument in a shared repository. A coordinating agent checked each claimed step, returned every error and gap to the agent that made the claim, and wrote out the results that survived. A separate session, given only the manuscript and Bressan's paper, without web access or contact with the other agents, refereed each manuscript, and its objections went back through the same loop. A Claude Opus 5.5 agent wrote this page and its animations, and a Claude Fable 5.2 agent edited the text. The authors take responsibility for the mathematical content and presentation of this page.</p>
 </div>
 </body>
 </html>

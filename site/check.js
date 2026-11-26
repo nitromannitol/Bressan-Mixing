@@ -85,7 +85,7 @@ const Ah = C.stripes(H), A1 = C.stripes(N);
 check(equal(runAll(Ah, W), A1), 'identity (2): W(A_h) = A_1, cell by cell');
 check(equal(runAll(A1, W.slice().reverse(), -1), Ah), 'W^{-1}(A_1) = A_h, cell by cell');
 
-// Step 1 of the proof of Lemma 3, and the lift by Delta in every exchange.
+// Step 1 of the proof of Lemma 3, and the translation by Delta in every exchange.
 let ok4 = true, ok5 = true, between = 0;
 for (const l of WIDTHS) for (let e = l; e <= N - 2 * l; e += l) {
   const t1 = e + l / 4, t2 = e + 3 * l / 4;
@@ -131,15 +131,15 @@ for (const m of W) {
 }
 check(ok6, 'the point maps of the markers agree with the cell maps at all ' + N * N + ' cell centers, in ' + cases + ' cases (each kind and width, both directions)');
 
-// The chapters.
+// The figures.
 const at = (sc, k) => runSteps(sc.init(), sc.steps.slice(0, k));
 check(equal(at(scenes.goal, 2), C.stripes(H * B)) && equal(at(scenes.goal, 4), Ah),
-  'chapters 1 and 3: direct translations and quarter turns give A_{1/8}, then A_{1/64}');
+  'Figures 5 and 7: the translations of the right halves and the quarter turns give A_{1/8}, then A_{1/64}');
 {
   const sc = scenes.column, s = at(sc, 2), al = C.stripes(sc.l);
   let ok = true;
   for (let k = 0; k < N * N; k++) if (s[k] !== (column(k) < sc.e ? al[k] : A1[k])) ok = false;
-  check(ok, 'chapter 2: T_{R_I}(Delta)^{-1} and then Q_I^{-1} carry A_{Bl} to A_l in the column I and fix the rest');
+  check(ok, 'Figure 6: T_{R_I}(Delta)^{-1} and then Q_I^{-1} carry A_{Bl} to A_l in the column I and fix the rest');
 }
 for (const name of ['sweep', 'nested']) {
   const sc = scenes[name], D = B * sc.l / 2;
@@ -147,7 +147,7 @@ for (const name of ['sweep', 'nested']) {
   const s = at(sc, sc.steps.length);
   let okI = true;
   for (let k = 0; k < N * N; k++) if (column(k) < sc.e && s[k] !== A1[k]) okI = false;
-  // Follow cell identities through the chapter, from the state just after Q_I.
+  // Follow cell identities through the figure, from the state just after Q_I.
   const k0 = sc.steps.findIndex((st) => st.m.kind === 'Q' && st.m.e === sc.e && st.m.l === sc.l) + 1;
   const posA = positions(runSteps(ID, sc.steps.slice(0, k0)));
   const pos = positions(runSteps(ID, sc.steps));
@@ -157,7 +157,7 @@ for (const name of ['sweep', 'nested']) {
     if (x >= sc.e - sc.l / 2 && x < sc.e && pos[k] !== (a + D * N) % (N * N)) okR = false;
     if (x >= sc.e + sc.l && x < sc.e + 3 * sc.l / 2 && pos[k] !== a) okP = false;
   }
-  check(lifts * SH === D && okI && okR && okP, 'chapter ' + (name === 'sweep' ? 4 : 5) + ': ' + lifts +
+  check(lifts * SH === D && okI && okR && okP, 'Figure ' + (name === 'sweep' ? 8 : 9) + ': ' + lifts +
     ' shears between t_1 and t_2 give ' + lifts + ' B tau = Delta; the content of R_I just after Q_I ends translated by Delta, the content of P_I at that moment ends where it was, and I holds A_1');
   if (name === 'nested') {
     const inner = sc.steps.filter((st) => st.m.kind !== 'S' && st.m.label > sc.t1 && st.m.label < sc.t2);
@@ -166,12 +166,12 @@ for (const name of ['sweep', 'nested']) {
       const moved = C.apply(ID, st.m, 1);
       for (let k = 0; k < N * N; k++) if (moved[k] !== k && (column(k) < sc.e || column(k) >= sc.e + sc.l)) okGap = false;
     }
-    check(okGap && inner.length === 12, 'chapter 5: the ' + inner.length + ' finer maps between t_1 and t_2 lie in the gap [e, e+l) x T');
+    check(okGap && inner.length === 12, 'Figure 9: the ' + inner.length + ' maps of the finer columns with labels between t_1 and t_2 move only points of the gap [e, e+l) x T');
   }
 }
 {
   const sc = scenes.whole;
-  check(equal(at(sc, sc.forward), A1) && equal(at(sc, sc.steps.length), Ah), 'chapter 6: W carries A_h to A_1, and W^{-1} carries A_1 back to A_h');
+  check(equal(at(sc, sc.forward), A1) && equal(at(sc, sc.steps.length), Ah), 'Figure 10: W carries A_h to A_1, and W^{-1} carries A_1 back to A_h');
 }
 // Lemma 4: equal periods and the quarter turn.
 for (const p of [1, 2, 4, 8]) {
