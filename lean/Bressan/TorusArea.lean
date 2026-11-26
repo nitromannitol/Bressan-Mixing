@@ -30,6 +30,25 @@ theorem cell_volume {T : Set Torus} (hT : MeasurableSet T) :
     ← Measure.restrict_apply (hw hT), Measure.volume_eq_prod, ← Measure.prod_restrict, hI]
   exact mp.measure_preimage hT.nullMeasurableSet
 
+theorem unitCell_eq : unitCell = Shear.coords ⁻¹' (Ico (0:ℝ) 1 ×ˢ Ico (0:ℝ) 1) := by
+  ext p
+  change (∀ i : Fin 2, p i ∈ Ico (0:ℝ) 1) ↔ p 0 ∈ Ico (0:ℝ) 1 ∧ p 1 ∈ Ico (0:ℝ) 1
+  exact ⟨fun h => ⟨h 0,h 1⟩, fun h i => by fin_cases i <;> tauto⟩
+
+theorem unitCell_measurable : MeasurableSet unitCell := by
+  rw [unitCell_eq]
+  exact Shear.coords.measurable (measurableSet_Ico.prod measurableSet_Ico)
+
+theorem project_measurable : Measurable project :=
+  ((UnitAddCircle.measurePreserving_mk 0).prod
+    (UnitAddCircle.measurePreserving_mk 0)).measurable.comp Shear.coords.measurable
+
+/-- The projection from the unit cell to the torus preserves area. -/
+theorem project_preserving : MeasurePreserving project (volume.restrict unitCell) volume := by
+  refine ⟨project_measurable, Measure.ext fun T hT => ?_⟩
+  rw [Measure.map_apply project_measurable hT, Measure.restrict_apply (project_measurable hT),
+    cell_volume hT]
+
 /-- The horizontal lines `y ∈ dℤ` have area zero. -/
 theorem lines_null {d : ℝ} (hd : d ≠ 0) :
     volume {p : Plane | Int.fract (p 1 / d) = 0} = 0 := by
