@@ -1,0 +1,78 @@
+name: Comparator
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  # Pinned versions of the comparator and of the tools it calls.
+  COMPARATOR_REV: 575674928e239f5bc452aab72d1dd7b0f1326494
+  LEAN4EXPORT_REV: v4.32.0
+  NANODA_REV: 68d5ca9db226849b41a6fff59d796ff19d0a8840
+  LANDRUN_REV: 811cfff51ceaf3d9843708aa6d22e9b84ccac8b4
+
+jobs:
+  comparator:
+    name: Compare Solution.lean with Challenge.lean
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.24'
+
+      - name: Build landrun
+        run: |
+          git clone https://github.com/Zouuup/landrun "$RUNNER_TEMP/landrun"
+          git -C "$RUNNER_TEMP/landrun" checkout "$LANDRUN_REV"
+          mkdir -p "$RUNNER_TEMP/bin"
+          (cd "$RUNNER_TEMP/landrun" && go build -o "$RUNNER_TEMP/bin/landrun" ./cmd/landrun)
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+
+      - name: Build the nanoda kernel
+        run: |
+          git clone https://github.com/ammkrn/nanoda_lib "$RUNNER_TEMP/nanoda_lib"
+          git -C "$RUNNER_TEMP/nanoda_lib" checkout "$NANODA_REV"
+          (cd "$RUNNER_TEMP/nanoda_lib" && cargo build --release)
+          echo "$RUNNER_TEMP/nanoda_lib/target/release" >> "$GITHUB_PATH"
+
+      - name: Build lean4export
+        run: |
+          git clone --depth 1 --branch "$LEAN4EXPORT_REV" https://github.com/leanprover/lean4export "$RUNNER_TEMP/lean4export"
+          (cd "$RUNNER_TEMP/lean4export" && lake build)
+          echo "$RUNNER_TEMP/lean4export/.lake/build/bin" >> "$GITHUB_PATH"
+
+      - name: Build comparator
+        run: |
+          git clone https://github.com/leanprover/comparator "$RUNNER_TEMP/comparator"
+          git -C "$RUNNER_TEMP/comparator" checkout "$COMPARATOR_REV"
+          (cd "$RUNNER_TEMP/comparator" && lake build comparator)
+
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/mathlib
+          key: mathlib-${{ hashFiles('lean/lake-manifest.json', 'lean/lean-toolchain') }}
+
+      - name: Download the Mathlib cache
+        working-directory: lean
+        run: lake exe cache get
+
+      - name: Run comparator
+        working-directory: lean
+        run: |
+          set -o pipefail
+          landrun --version || true
+          lake env "$RUNNER_TEMP/comparator/.lake/build/bin/comparator" comparator.json 2>&1 | tee comparator.log
+          grep -q "Your solution is okay!" comparator.log

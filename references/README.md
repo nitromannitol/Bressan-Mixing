@@ -1,28 +1,36 @@
-# References for the mixing problem
+# References
 
-[Compare the hypotheses and conclusions in the original papers](formulations.md)
+This folder holds local copies of the four papers that the counterexample to Bressan's mixing conjecture cites or compares with, and a note comparing the conjectures with the theorems of this repository.
 
-## The conjecture and partial results
+Bressan (2003) conjectured that mixing the lower half of the unit torus by a smooth flow of bounded compression, until every disk of radius $\varepsilon$ contains a fixed fraction of each color, costs at least a constant times $|\log\varepsilon|$. The cost is the space-time integral of the norm of the spatial gradient of the velocity. Bressan proved a discrete analogue of the bound, and the other papers below proved versions of it under additional hypotheses. The four-page paper of this repository constructs area-preserving flows that mix at every small scale $\varepsilon$ at cost $O(\log(1/\varepsilon)/\log\log(1/\varepsilon))$. [Paper](../proofs/sweeping-parallel-bands.pdf)
 
-- Alberto Bressan asks for the cost of mixing a half-square on the flat torus. Conjecture 1 in §2 specifies the compression bound, the fraction of each color required in every disk and the proposed logarithmic rate. [*A lemma and a conjecture on the cost of rearrangements*](https://arxiv.org/abs/math/0302228)
-- Gianluca Crippa and Camillo De Lellis give a logarithmic lower bound when the spatial velocity gradient is measured in $L^p$ for $p>1$. Theorem 6.2 gives the precise comparison with the conjectured $L^1$ estimate. [*Estimates and regularity results for the DiPerna–Lions flow*](https://www.math.ias.edu/delellis/sites/math.ias.edu.delellis/files/Estimates_ODEs.pdf)
-- William Cooperman proves the logarithmic cost estimate when the velocity is a shear at each time. Theorem 1 and §2 give the distance-to-boundary estimate used in the proof for simultaneous shears. [*Exponential mixing by shear flows*](https://arxiv.org/abs/2206.14239)
-- Paolo Bonicatto and Elio Marconi study regularity and mixing for a fixed autonomous divergence-free velocity in the plane. The estimates depend on the field. [*Regularity estimates for the flow of BV autonomous divergence free vector fields in* $\mathbb R^2$](https://arxiv.org/abs/1910.03277)
-- Elia Brué, Maria Colombo and Carl Johan Peter Johansson prove an asymptotic form of the conjecture for time-periodic incompressible flows. [*Lyapunov exponents, entropy and mixing for DiPerna–Lions flows*](https://arxiv.org/abs/2510.02921)
+## Local copies
 
-## Methods used in the proofs
+| File | Reference | Use |
+| --- | --- | --- |
+| [bressan-2003.pdf](bressan-2003.pdf) | Alberto Bressan, *A lemma and a conjecture on the cost of rearrangements*, Rend. Sem. Mat. Univ. Padova 110 (2003), 97–102. The local copy is the preprint arXiv:math/0302228v1 (4 pages). | Section 1 proves that sorting a row of black and white books, by exchanging adjacent blocks at a cost equal to their combined length, costs at least $C_\kappa|\log\varepsilon|$ when every segment of length $\varepsilon$ contains at least a fraction $\kappa$ of each color. Section 2 states Conjecture 1, on mixing the lower half of the torus, and Conjecture 2, on separating two nearby sets in $\mathbb R^n$. |
+| [crippa-de-lellis.pdf](crippa-de-lellis.pdf) | Gianluca Crippa and Camillo De Lellis, *Estimates and regularity results for the DiPerna–Lions flow*, J. Reine Angew. Math. 616 (2008), 15–46. The local copy is a preprint (30 pages). | Section 6 restates Bressan's Conjecture 1 as Conjecture 6.1, with the range $0<\varepsilon<1/4$. Theorem 6.2 proves the logarithmic lower bound when the spatial gradient is measured in $L^p$ for some $p>1$. |
+| [cooperman-shears.pdf](cooperman-shears.pdf) | William Cooperman, *Exponential mixing by shear flows*, SIAM J. Math. Anal. 55 (2023), no. 6, 7513–7528. The local copy is the preprint arXiv:2206.14239v1 (13 pages). | Theorem 1 proves the logarithmic lower bound for the $L^1$ norm of the gradient when the velocity is a shear at every time. Definition 1 defines the geometric mixing scale used there. |
+| [brue-colombo-johansson.pdf](brue-colombo-johansson.pdf) | Elia Brué, Maria Colombo and Carl Johan Peter Johansson, *Lyapunov exponents, entropy and mixing for DiPerna–Lions flows*, arXiv:2510.02921v1 (2025), 29 pages. | Theorem 1.5 and its consequence (1.16) give a lower bound on mixing at large times for a fixed divergence-free field that is periodic in time and lies in $W^{1,p}$ for some $p>1$. Remark 1.6 gives the version for the geometric mixing scale. |
+| [formulations.md](formulations.md) | Comparison note | It quotes Bressan's two conjectures and compares their hypotheses and conclusions with the theorems on the torus and in the plane, and with the formulations of Crippa and De Lellis, of Cooperman, and of Brué, Colombo and Johansson. It also states which statements the Lean proof covers. |
 
-- Stefano Bianchini and Paolo Bonicatto establish renormalization for nearly incompressible vector fields of bounded spatial variation. Theorems 9.6 and 11.6 and Proposition 9.8 in this manuscript give the result used for the two limiting densities in the qualitative proof. [*A uniqueness result for the decomposition of vector fields in* $\mathbb R^d$](https://people.sissa.it/~bianchin/Papers/Linear_Transport/weak_Bressan_conj_master.pdf)
-- Anton Izosimov, Boris Khesin and Mehdi Mousavi describe Reeb graphs of functions on surfaces in §3. A point of this graph represents one connected component of a level set. The steady zero-mean draft gives the topological argument for the surface it constructs. [*Coadjoint orbits of symplectic diffeomorphisms of surfaces and ideal hydrodynamics*](https://numdam.org/articles/10.5802/aif.3066/)
-- Christian Seis uses transport distances to quantify mixing of two colors. This paper provides context for the use of logarithmic costs on pairs of particles. The precise optimization for two displacement values is stated in the project's shear calculation. [*Maximal mixing by incompressible fluid flows*](https://arxiv.org/abs/1309.0556)
+The SHA-256 digests of the local copies are as follows.
 
-<details>
-<summary>Checksums of the three reference copies used in the first calculations</summary>
-
-| Manuscript | SHA-256 |
+| File | SHA-256 |
 | --- | --- |
-| Bressan | `609a127f1d0c72735d456c7e218d6784da19e8b4cf34eea7f8f4a702e23424b0` |
-| Crippa and De Lellis | `cb5a79eade2fe08f7416f94102a2501012eb439042616ecd825764d17f569cf4` |
-| Brué, Colombo and Johansson | `438841afa2f79cf8176b53ad864eeed87cdbb7d9e528fdfc7d42f2aa31262588` |
+| `bressan-2003.pdf` | `609a127f1d0c72735d456c7e218d6784da19e8b4cf34eea7f8f4a702e23424b0` |
+| `crippa-de-lellis.pdf` | `cb5a79eade2fe08f7416f94102a2501012eb439042616ecd825764d17f569cf4` |
+| `cooperman-shears.pdf` | `2d0d850841716e6f7547f48c8bcc7ea3fe7dd5bf6c5842ad13cffe7b9c494788` |
+| `brue-colombo-johansson.pdf` | `438841afa2f79cf8176b53ad864eeed87cdbb7d9e528fdfc7d42f2aa31262588` |
 
-</details>
+## Works cited only in the earlier partial results
+
+The research record in [history/](../history/README.md) cites the following works, of which there is no local copy. They are not needed for the counterexample.
+
+| Reference | Where it is cited |
+| --- | --- |
+| Bianchini and Bonicatto, *A uniqueness result for the decomposition of vector fields in* $\mathbb R^d$ ([manuscript](https://people.sissa.it/~bianchin/Papers/Linear_Transport/weak_Bressan_conj_master.pdf)) | Theorems 9.6 and 11.6 and Proposition 9.8, in the proof that the cost tends to infinity. [qualitative-cost.pdf](../history/proofs/qualitative-cost.pdf) |
+| Bianchini and Zizza, *Properties of mixing BV vector fields* ([arXiv:2110.03581](https://arxiv.org/abs/2110.03581)) | Section 5.4, in the proof on reproducing particle positions by rotations of rectangles. [rectangle-turns-and-particle-positions.pdf](../history/proofs/rectangle-turns-and-particle-positions.pdf) |
+| Bonicatto and Marconi, *Regularity estimates for the flow of BV autonomous divergence free vector fields in* $\mathbb R^2$ ([arXiv:1910.03277](https://arxiv.org/abs/1910.03277)) | Theorem 1.3, as context for steady flows. [steady-hamiltonian-mixing.md](../history/advisor/steady-hamiltonian-mixing.md) |
+| Izosimov, Khesin and Mousavi, *Coadjoint orbits of symplectic diffeomorphisms of surfaces and ideal hydrodynamics* ([Numdam](https://numdam.org/articles/10.5802/aif.3066/)) | Section 3, on Reeb graphs of functions on surfaces, in the proof for steady flows of mean zero. [steady-zero-mean.pdf](../history/proofs/steady-zero-mean.pdf) |
+| Seis, *Maximal mixing by incompressible fluid flows* ([arXiv:1309.0556](https://arxiv.org/abs/1309.0556)) | As context for logarithmic costs on pairs of particles, in the calculation for a shear with two displacements. [two-valued-shears.pdf](../history/proofs/two-valued-shears.pdf) |

@@ -32,21 +32,6 @@ theorem finite_band_witness {B J : ℕ} {η C : ℝ} (X : IncompressibleFlow)
   have err := (inverse_color_error W Y quotientHalfBand E agree).trans budget
   rwa [measureReal_congr (ideal.symmDiff (ae_eq_refl _))] at err
 
-def logScale (r : ℝ) := Real.log (1/r)
-def deviation (X : IncompressibleFlow) (r : ℝ) (p : Plane) :=
-  |volume.real (Metric.ball p r ∩ finalColor X)/(Real.pi*r^2) - 1/2|
-
-def goodRadius (r : ℝ) : Prop := 0 < r ∧ r < 1/4 ∧ 4 ≤ logScale r
-
-/-- This statement includes the supremum over all disk centers and the
-stronger numerical envelope provided by the explicit parameters. -/
-def AllRadiusBandCorollary : Prop :=
-  ∃ C > (0:ℝ), ∃ X : ℝ → IncompressibleFlow,
-    (∀ r, goodRadius r → cost (X r) ≤ C*logScale r/Real.log (logScale r) ∧
-      mixed (finalColor (X r)) (1/4) r ∧
-      ∀ p, deviation (X r) r p ≤ 2/Real.sqrt (logScale r)) ∧
-    Tendsto (fun r => ⨆ p, deviation (X r) r p) (𝓝[>] 0) (𝓝 0)
-
 theorem logScale_tendsto : Tendsto logScale (𝓝[>] 0) atTop := by
   unfold logScale
   simpa only [one_div,Function.comp_def] using

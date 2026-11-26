@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Bressan.counterexample",
+    "Bressan.no_logarithmic_lower_bound",
+    "Bressan.all_small_radii",
+    "Bressan.Consequences.joint_accuracy",
+    "Bressan.Consequences.superpolynomial_accuracy"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}

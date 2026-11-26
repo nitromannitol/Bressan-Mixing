@@ -1,0 +1,52 @@
+name: Lean build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build the formalization and check its axioms
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    defaults:
+      run:
+        working-directory: lean
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/mathlib
+          key: mathlib-${{ hashFiles('lean/lake-manifest.json', 'lean/lean-toolchain') }}
+
+      - name: Download the Mathlib cache
+        run: lake exe cache get
+
+      - name: Build the library and Solution.lean
+        run: |
+          set -o pipefail
+          lake build 2>&1 | tee build.log
+
+      - name: Check that the library has no sorry and declares no axioms
+        run: |
+          if grep -n "declaration uses 'sorry'" build.log; then exit 1; fi
+          if grep -rnwE 'sorry|admit' Bressan Bressan.lean; then exit 1; fi
+          if grep -rnE '^\s*(private\s+|protected\s+)?axiom\b' Bressan Bressan.lean Solution.lean; then exit 1; fi
+
+      - name: Print the axioms of the main theorems
+        run: |
+          set -o pipefail
+          lake env lean scripts/Axioms.lean | tee axioms.txt
+          test "$(wc -l < axioms.txt)" -eq 5
+          test "$(grep -c "depends on axioms: \[propext, Classical.choice, Quot.sound\]$" axioms.txt)" -eq 5

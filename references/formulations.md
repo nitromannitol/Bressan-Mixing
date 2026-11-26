@@ -1,32 +1,92 @@
-# Which formulation does the counterexample address?
+# Bressan's conjectures and the counterexamples
 
-The theorem in the [manuscript](../proofs/mixing-a-half-band-on-the-torus.pdf) contradicts Conjecture 1 of Bressan and Conjecture 6.1 of Crippa and De Lellis. The latter explicitly restates the former. The four source PDFs cited below are included in this directory.
+Bressan (2003) stated two conjectures on the cost of rearranging sets by smooth flows. Both bound the cost of a velocity field $b$, the space-time integral of the norm of its spatial gradient, from below by a constant times $|\log\varepsilon|$. This note quotes the two conjectures, states the theorems that contradict them, and compares their hypotheses and conclusions. Throughout, $L=\log(1/\varepsilon)$.
 
-## Bressan’s original statement
+## Conjecture 1: mixing a half-band on the torus
 
-See §2, pp. 3–4, especially the definition above Conjecture 1 and equations (2.2)–(2.3). [Bressan, *A lemma and a conjecture on the cost of rearrangements* (2003), PDF](bressan-2003.pdf)
+Bressan works on the torus $K=\mathbb R^2/\mathbb Z^2$ with coordinates $(x_1,x_2)\in[0,1)^2$ and the set $A=\{0\leq x_2\leq1/2\}$. A smooth vector field $f(t,x)$ on $[0,1]\times K$ has flow $\Psi_t$, and $\hat\Psi=\Psi_1$. Fix $0<\kappa<1/2$. The map $\hat\Psi$ **mixes the set $A$ up to scale $\varepsilon$** if every ball $B_x$ of radius $\varepsilon$ centered at a point $x\in K$ satisfies
 
-| In Conjecture 1 | In the counterexample |
-| --- | --- |
-| The domain is the unit flat two-torus. Initially the lower half is one color. | The same torus and half-band are used. Including the boundary circles changes a null set, and a smooth area-preserving flow carries it to a null set. |
-| A smooth velocity acts for one unit of time. At every intermediate time the area of the image of any measurable set lies between its area times $\kappa'$ and its area divided by $\kappa'$. | The smooth flow has Jacobian one for every time, so (2.2) holds with $\kappa'=1$. |
-| At time one, the fraction of the first color lies in $[\kappa,1-\kappa]$ in **every** disk of radius $\varepsilon$. The number $0<\kappa<1/2$ is fixed independently of $\varepsilon$. | The construction gives both colors a fraction at least $1/(64\pi)$ in every such disk. This is one fixed admissible $\kappa$ along the entire sequence. |
-| A positive constant depending only on $\kappa,\kappa'$ bounds the space-time integral of the spatial gradient from below by $C\lvert\log\varepsilon\rvert$. | The same integral divided by $\lvert\log\varepsilon_J\rvert$ tends to zero as $\varepsilon_J\to0$, with both parameters fixed. |
+$$
+\kappa\,|B_x|\leq|B_x\cap\hat\Psi(A)|\leq(1-\kappa)\,|B_x|.
+$$
 
-For these fixed parameters, any proposed positive constant is violated for all sufficiently large $J$. One fixed mixing fraction suffices because the conjecture asserts the bound for each admissible fraction. Bressan’s paper also contains a distinct Conjecture 2 about transporting two general sets. The comparison above concerns Conjecture 1.
+> Conjecture 1 (Bressan 2003, §2). Let $f=f(t,x)$ be a smooth vector field on $K$, and assume that the associated flow $\Psi_t$ is nearly incompressible so that, for some $\kappa'>0$,
+> $$\kappa'|\Omega|\leq|\Psi_t(\Omega)|\leq\frac{1}{\kappa'}|\Omega|\qquad(2.2)$$
+> for all $\Omega\subset K$ and $t\in[0,1]$. Then there exists a constant $C$ depending only on $\kappa,\kappa'$ such that, if $f$ mixes the set $A$ up to scale $\varepsilon$, then
+> $$\int_0^1\int_K|\nabla_xf|\,dx\,dt\geq C|\log\varepsilon|.\qquad(2.3)$$
 
-## Bressan’s separation conjecture
+The quotation writes $|\cdot|$ for Bressan's $\mathrm{meas}(\cdot)$, and the numbers (2.2) and (2.3) are his. Bressan did not specify the matrix norm in (2.3). All norms on $2\times2$ matrices are equivalent, so the choice changes only the constant.
 
-Conjecture 2 on page 4 concerns sets $X,Y\subset\mathbb R^n$ of unit measure which admit a measure-preserving matching moving every point by at most $\varepsilon$. At the final time **every** point of the image of $X$ must have distance at least one from **every** point of the image of $Y$. Bressan proposes a lower bound $C|\log\varepsilon|$ for the full-space integrated gradient. [Original formulation, Conjecture 2](bressan-2003.pdf#page=4)
+Crippa and De Lellis (2008, Section 6) restated the conjecture as their Conjecture 6.1, with the same hypotheses, the integrand $|D_xb|$, and the range $0<\varepsilon<1/4$. Their Theorem 6.2 proves the corresponding bound with the $L^p$ norm of the spatial gradient in place of the $L^1$ norm. For every $p>1$ they showed that $\int_0^1\|D_xb(t,\cdot)\|_{L^p(K)}\,dt\geq C|\log\varepsilon|$ for $0<\varepsilon<1/4$, with $C$ depending on $\kappa$, $\kappa'$ and $p$.
 
-Theorem 2 of the planar paper takes $n=2$, $T=1$, and $Y=X+(0,\varepsilon)$ exactly. Both open sets have area one. The velocity is smooth and compactly supported in a box independent of $\varepsilon$, and the flow preserves the area of every measurable set at all times. Selection of matched pairs whose actual terminal heights lie in opposite coarse-band interiors gives the pointwise separation for every cross-pair. The action on all of $\mathbb R^2$ is $O(L/\log L)$ with $L=\log(1/\varepsilon)$. The terminal images lie on opposite sides of the fixed strip $-1/2<y<1/2$. A product construction gives the same conclusion in every fixed dimension at least two. The sets and the field may depend on $\varepsilon$, as permitted in Conjecture 2. [Planar manuscript](../proofs/separating-close-sets-in-the-plane.pdf) · [Independent checks](../advisor/orchestrator/euclidean-separation-review.md)
+## The theorem on the torus
 
-## The periodic lifts in Lean
+Let $\mathbb T^2=\mathbb R^2/\mathbb Z^2$, and color $A_1=\{0\leq x_2<1/2\}$ blue. For a flow $X_t$, the blue fraction of a disk $K$ at time one is $|K\cap X_1(A_1)|/|K|$. The four-page paper *Mixing a half-band into parallel bands by a sweep of shears* proves the following as its Corollary 2. For every sufficiently small $\varepsilon>0$ there is a smooth divergence-free field $b$ on $[0,1]\times\mathbb T^2$, with flow $X_t$, such that
 
-The velocity is smooth in time and space, periodic in both spatial coordinates, and defined on the Euclidean covering plane. Its trajectories commute with integer translations and solve the time-dependent ODE. They therefore descend to the unique smooth flow on the compact torus. At every time the determinant is one. Change of variables for the descended diffeomorphism gives Bressan’s condition on the **images** of all measurable sets with $\kappa'=1$. Omitting the two boundary circles from the prescribed half-band changes its transported area by zero. The disk test uses the Euclidean quotient metric and the correct area $\pi\varepsilon^2$ even when the disk crosses a seam. The Frobenius norm is one choice of spatial matrix norm. Equivalence of matrix norms in two dimensions preserves the conclusion that the cost is $o(\log(1/\varepsilon))$. [Flow and cost definitions](../lean/Bressan/Statement.lean) · [Lifted disk measure](../lean/Bressan/RepairProjection.lean)
+$$
+\int_0^1\int_{\mathbb T^2}|D_xb(t,x)|\,dx\,dt\leq C\frac{L}{\log L},
+$$
 
-## Later formulations
+where $C$ is an absolute constant and $|D_xb|$ is the Frobenius norm. Moreover, the blue fraction of every disk of radius $\varepsilon$ tends to one half uniformly:
 
-- **Crippa and De Lellis.** Section 6, pp. 24–25, repeats the half-band, the all-time area bound (29), and the test on every disk. Conjecture 6.1 specifies $0<\varepsilon<1/4$, which holds eventually along the sequence. Their **Theorem 6.2** proves a different estimate with the spatial $L^p$ norm of the gradient for $p>1$. The counterexample controls the spatial $L^1$ cost. [*Estimates and regularity results for the DiPerna–Lions flow*, PDF](crippa-de-lellis.pdf)
-- **Cooperman.** Definition 1, pp. 1–2 of the 2022 preprint, uses a signed half-band on a torus of side $2\pi$. Its mixing scale is the supremum of the radii of balls on which the absolute mean exceeds one half. For a density taking values $\pm1$, this threshold corresponds to a minority fraction of $1/4$. **Theorem 1** assumes the velocity is a shear at each time. Both constructions use rotations as well as shears. The first proof gives a smaller fixed fraction. The [parallel-band construction](../proofs/sweeping-parallel-bands.pdf) gives a fraction tending uniformly to one half at the prescribed radius, so it also gives the fixed minority fraction $1/4$ for all sufficiently small radii. [*Exponential mixing by shear flows*, PDF](cooperman-shears.pdf)
-- **Brué, Colombo and Johansson.** Section 1.5, Theorem 1.5, (1.16) and Remark 1.6 concern a fixed time-periodic incompressible field. Their lower bound applies for $t\ge T$, where $T$ can depend on the field and the initial datum. Section 6.3, Theorem 6.2, (6.3) gives the geometric version for iterates. The finite-time counterexample takes a sequence of different fields and evaluates each at time one. [*Lyapunov exponents, entropy and mixing for DiPerna–Lions flows*, PDF](brue-colombo-johansson.pdf)
+$$
+\lim_{\varepsilon\to0}\ \sup_K\Bigl|\frac{|K\cap X_1(A_1)|}{|K|}-\frac12\Bigr|=0,
+$$
+
+where the supremum is over all disks $K$ of radius $\varepsilon$. Corollary 5 of the paper gives one flow for all radii at once. For $0<\varepsilon<1/4$ and $0<\delta\leq1$, with $M=\log(1/(\varepsilon\delta))$ sufficiently large, a single flow of cost at most $CM/\log M$ makes the blue fraction of every disk of every radius $r\in[\varepsilon,1/2]$ lie within $\delta$ of one half. [Paper](../proofs/sweeping-parallel-bands.pdf) · [Review](../reviews/sweeping-parallel-bands.md)
+
+The table compares Conjecture 1 with Corollary 2.
+
+| | Conjecture 1 | Corollary 2 |
+| --- | --- | --- |
+| Initial set | $A=\{0\leq x_2\leq1/2\}$ on $K$ | $A_1=\{0\leq x_2<1/2\}$ on $\mathbb T^2$. The two sets differ by a circle of area zero, which an area-preserving flow carries to a set of area zero, so every area in the mixing condition is the same. |
+| Velocity | smooth on $[0,1]\times K$ | smooth and divergence-free on $[0,1]\times\mathbb T^2$ |
+| Compression | (2.2) for some $\kappa'>0$ | The flow preserves area at every time, so (2.2) holds for every $\kappa'\in(0,1]$. |
+| Mixing | Every ball of radius $\varepsilon$ is between a fraction $\kappa$ and $1-\kappa$ blue, for a fixed $\kappa\in(0,1/2)$. | The blue fraction tends to one half uniformly, so for each fixed $\kappa\in(0,1/2)$ the condition holds once $\varepsilon$ is small. |
+| Cost | at least $C(\kappa,\kappa')|\log\varepsilon|$ | at most $CL/\log L$, which is $o(|\log\varepsilon|)$ |
+
+Hence for every $\kappa\in(0,1/2)$, every $\kappa'\in(0,1]$ and every $C>0$, the inequality (2.3) fails for all sufficiently small $\varepsilon$. Conjecture 6.1 of Crippa and De Lellis fails in the same way, since its range $0<\varepsilon<1/4$ contains all small $\varepsilon$.
+
+An earlier six-page proof gives a weaker form of the same conclusion. Its Theorem 1.1 constructs area-preserving flows and radii $\varepsilon_J\to0$ such that the image of the lower half of the torus is mixed at scale $\varepsilon_J$ with fraction $1/(64\pi)$ and the cost divided by $\log(1/\varepsilon_J)$ tends to zero. [Six-page paper](../proofs/mixing-a-half-band-on-the-torus.pdf) · [Review](../reviews/mixing-a-half-band-on-the-torus.md)
+
+## What the Lean proof covers
+
+The Lean package represents the torus by $\mathbb Z^2$-periodic flows on the plane whose Jacobian is one for $0\leq t\leq1$. The theorem `Bressan.no_logarithmic_lower_bound` states that there are no $C>0$ and $\varepsilon_0>0$ such that every such flow mixing the open set $\{0<x_2<1/2\}$ at fraction $1/(64\pi)$ and radius $\varepsilon<\varepsilon_0$ costs at least $C\log(1/\varepsilon)$. This open set differs from $A$ by a set of area zero. The theorem `Bressan.all_small_radii` is Corollary 2 with the explicit bound $2/\sqrt{\log(1/r)}$ on the distance of every disk fraction from one half and the fraction $1/4$, for every radius $r<1/4$ with $\log(1/r)\geq4$. Other fixed fractions follow from this bound but are not stated as separate declarations. The theorem `Bressan.Consequences.joint_accuracy` is Corollary 5. The planar theorem below is not formalized. [Coverage and differences](../lean/README.md) · [Formal statement](../lean/Bressan/Statement.lean)
+
+## Two related formulations
+
+Cooperman (2023) worked on the torus $\mathbb R^2/(2\pi\mathbb Z)^2$ with initial density $u_0=2\cdot1_{\{x_1\leq\pi\}}-2\cdot1_{\{x_1>\pi\}}$, transported by a divergence-free field $b$. His Definition 1 sets the mixing scale $\mathrm{mix}(b)$ to be the supremum of the radii of balls $B$ on which $\bigl||B|^{-1}\int_Bu(1,x)\,dx\bigr|>1$. A ball satisfies this exactly when one color occupies less than a quarter of it. He wrote Bressan's conjecture as $\mathrm{mix}(b)\geq\exp(-C\|D_xb\|_{L^1})$, and his Theorem 1 proves it when $b$ is a shear at every time, that is, when all vectors $b(t,\cdot)$ are parallel at each time. The flows of the four-page paper use rotations as well as shears. After a quarter turn and a dilation to side $2\pi$, Corollary 5 makes every ball with radius between $\varepsilon$ and half the side length at least a quarter of each color. The supremum in Definition 1 also includes larger balls, which the paper does not treat.
+
+Brué, Colombo and Johansson (2025, Theorem 1.5 and (1.16)) proved a lower bound for a fixed divergence-free field that is periodic in time and lies in $W^{1,p}$ for some $p>1$. The $\dot H^{-1}$ norm of the transported density at time $t$ is at least $\exp\bigl(-Ct\int_0^1\int_{\mathbb T^d}|\nabla b|\,dx\,dt\bigr)$ for all $t\geq T$. Here the initial density is bounded, of bounded variation and of mean zero, $C$ depends on the dimension and the initial density, and $T$ depends on the field and the initial density. Their Remark 1.6 gives the same bound for the geometric mixing scale. The counterexample uses a different field for each $\varepsilon$ and runs each for unit time, so it is consistent with their theorem.
+
+## Conjecture 2: separating two nearby sets
+
+> Conjecture 2 (Bressan 2003, §2). Consider two sets $X,Y\subset\mathbb R^n$ with unit measure. Assume that they are $\varepsilon$-close, in the sense that there exists a measure preserving transformation $\varphi:X\to Y$ such that $|x-\varphi(x)|\leq\varepsilon$ for all $x\in X$. Let $f=f(t,x)$ be a smooth vector field, whose flow $(t,x)\mapsto\Psi_t(x)$ is nearly incompressible and eventually separates $X$ from $Y$. More precisely we assume that (2.2) holds and that, at some time $T>0$, $|\Psi_T(x)-\Psi_T(y)|\geq1$ for all $x\in X$, $y\in Y$. Then the total variation of $f$ must be large:
+> $$\int_0^T\int_{\mathbb R^n}|\nabla_xf|\,dx\,dt\geq C|\log\varepsilon|.\qquad(2.4)$$
+
+Bressan did not say on which quantities $C$ may depend. The natural reading is that $C$ depends only on $n$ and $\kappa'$.
+
+The two-page paper *Mixing at bounded speed and separating translates in the plane* proves the following as its Theorem 2. For every sufficiently small $\varepsilon>0$ there are a bounded open set $X\subset\mathbb R^2$ of area one and a smooth divergence-free velocity $f$ supported in a fixed box such that, with $Y=X+(0,\varepsilon)$ and $P$ the time-one map of $f$,
+
+$$
+|Pz-Pw|\geq1\quad\text{for all }z\in X\text{ and }w\in Y,\qquad\int_0^1\int_{\mathbb R^2}|D_xf|\,dx\,dt\leq C\frac{L}{\log L}.
+$$
+
+Moreover $P(X)\subset\{y<-1/2\}$, $P(Y)\subset\{y>1/2\}$ and $|f|\leq C$. The paper also takes $X$ compact and, by taking products with a cube, extends the result to every dimension $n\geq3$. [Paper](../proofs/separating-close-sets-in-the-plane.pdf) · [Review](../reviews/separating-close-sets-in-the-plane.md)
+
+| | Conjecture 2 | Theorem 2 |
+| --- | --- | --- |
+| Sets | $X,Y\subset\mathbb R^n$ of unit measure | $X\subset\mathbb R^2$ open and bounded with area one, $Y=X+(0,\varepsilon)$; products give every $n\geq3$ |
+| Matching | measure-preserving $\varphi$ with $|x-\varphi(x)|\leq\varepsilon$ | the translation by $(0,\varepsilon)$, which preserves area and moves every point by exactly $\varepsilon$ |
+| Flow | smooth, (2.2) for some $\kappa'>0$ | smooth, divergence-free and compactly supported, so (2.2) holds for every $\kappa'\in(0,1]$ |
+| Separation | $|\Psi_T(x)-\Psi_T(y)|\geq1$ for all $x\in X$, $y\in Y$ at some $T>0$ | the same with $T=1$ |
+| Cost | at least $C|\log\varepsilon|$ | at most $CL/\log L$ |
+
+Hence, if $C$ depends only on $n$ and $\kappa'$, the inequality (2.4) fails for all sufficiently small $\varepsilon$. The planar theorem is not part of the Lean proof.
+
+## Sources
+
+- Alberto Bressan, *A lemma and a conjecture on the cost of rearrangements*, Rend. Sem. Mat. Univ. Padova 110 (2003), 97–102. Section 2, pp. 3–4 of the preprint. [Local copy](bressan-2003.pdf)
+- Gianluca Crippa and Camillo De Lellis, *Estimates and regularity results for the DiPerna–Lions flow*, J. Reine Angew. Math. 616 (2008), 15–46. Section 6, Conjecture 6.1 and Theorem 6.2. [Local copy](crippa-de-lellis.pdf)
+- William Cooperman, *Exponential mixing by shear flows*, SIAM J. Math. Anal. 55 (2023), no. 6, 7513–7528. Definition 1 and Theorem 1. [Local copy](cooperman-shears.pdf)
+- Elia Brué, Maria Colombo and Carl Johan Peter Johansson, *Lyapunov exponents, entropy and mixing for DiPerna–Lions flows*, arXiv:2510.02921 (2025). Theorem 1.5, (1.16) and Remark 1.6. [Local copy](brue-colombo-johansson.pdf)
