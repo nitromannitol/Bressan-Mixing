@@ -1,4 +1,5 @@
 import Bressan.SeparationTheorem
+import Bressan.SeparationDimensionFlow
 
 /-! # Bressan's Conjecture 2 in every dimension
 
@@ -23,10 +24,28 @@ def restPart {k : ℕ} (x : Space (k+2)) : Space k := WithLp.toLp 2 (fun i => x 
 /-- The unit cube `[0,1]^k`. -/
 def cube (k : ℕ) : Set (Space k) := {w | ∀ i, w i ∈ Icc (0:ℝ) 1}
 
+theorem cube_eq (k : ℕ) : cube k = WithLp.ofLp ⁻¹' Icc (0 : Fin k → ℝ) 1 := by
+  ext w
+  simp [cube, Pi.le_def, forall_and]
+
+theorem measurableSet_cube (k : ℕ) : MeasurableSet (cube k) := by
+  rw [cube_eq]
+  exact (PiLp.volume_preserving_ofLp (Fin k)).measurable measurableSet_Icc
+
+/-- The unit cube has volume one. -/
+theorem volume_cube (k : ℕ) : volume (cube k) = 1 := by
+  rw [cube_eq, (PiLp.volume_preserving_ofLp (Fin k)).measure_preimage
+    measurableSet_Icc.nullMeasurableSet, Real.volume_Icc_pi]
+  simp
+
 /-- The product of a measurable set of the plane with the unit cube has the area of the set. -/
 theorem volume_product {k : ℕ} {A : Set Plane} (hA : MeasurableSet A) :
     volume {x : Space (k+2) | planePart x ∈ A ∧ restPart x ∈ cube k} = volume A := by
-  sorry
+  have : {x : Space (k+2) | planePart x ∈ A ∧ restPart x ∈ cube k} =
+      Dimension.split k ⁻¹' (A ×ˢ cube k) := rfl
+  rw [this, (Dimension.measurePreserving_split k).measure_preimage
+    (hA.prod (measurableSet_cube k)).nullMeasurableSet, Measure.volume_eq_prod, Measure.prod_prod,
+    volume_cube, mul_one]
 
 /-- The flow of `(θ(w) f(t,z), 0)` for a divergence-free field `f` on the plane, bounded by `M` and
 supported in the box `[-R,R]²`. -/
