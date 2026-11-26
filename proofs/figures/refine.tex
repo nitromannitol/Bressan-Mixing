@@ -1,0 +1,66 @@
+% Figure 2, written by construction.py: identity (1) in one period of a
+% column I of width l, for B = 8, in units of l.  From left to right:
+% A_{Bl}, its image under T_{R_I}(Delta)^{-1}, and the image of that
+% under Q_I^{-1}, which is A_l.  The curved arrows give the direction
+% in which Q_I^{-1} turns each square.
+\begin{tikzpicture}[x=0.82cm,y=0.82cm,>={Stealth[length=4.5pt]}]
+  \definecolor{setblue}{HTML}{2F5F98}
+  \definecolor{pale}{HTML}{E6EBF1}
+  \fill[pale] (0,0) rectangle (1,8);
+  \fill[setblue] (0,0) -- (1,0) -- (1,4) -- (0,4) -- cycle;
+  \draw[white,line width=0.5pt] (0,1) -- (1,1);
+  \draw[white,line width=0.5pt] (0,2) -- (1,2);
+  \draw[white,line width=0.5pt] (0,3) -- (1,3);
+  \draw[white,line width=0.5pt] (0,4) -- (1,4);
+  \draw[white,line width=0.5pt] (0,5) -- (1,5);
+  \draw[white,line width=0.5pt] (0,6) -- (1,6);
+  \draw[white,line width=0.5pt] (0,7) -- (1,7);
+  \fill[pale] (3.3,0) rectangle (4.3,8);
+  \fill[setblue] (3.3,0) -- (3.8,0) -- (3.8,4) -- (3.3,4) -- cycle;
+  \fill[setblue] (3.8,4) -- (4.3,4) -- (4.3,8) -- (3.8,8) -- cycle;
+  \draw[white,line width=0.5pt] (3.3,1) -- (4.3,1);
+  \draw[white,line width=0.5pt] (3.3,2) -- (4.3,2);
+  \draw[white,line width=0.5pt] (3.3,3) -- (4.3,3);
+  \draw[white,line width=0.5pt] (3.3,4) -- (4.3,4);
+  \draw[white,line width=0.5pt] (3.3,5) -- (4.3,5);
+  \draw[white,line width=0.5pt] (3.3,6) -- (4.3,6);
+  \draw[white,line width=0.5pt] (3.3,7) -- (4.3,7);
+  \fill[pale] (6.6,0) rectangle (7.6,8);
+  \fill[setblue] (6.6,0) -- (7.6,0) -- (7.6,0.5) -- (6.6,0.5) -- cycle;
+  \fill[setblue] (6.6,1) -- (7.6,1) -- (7.6,1.5) -- (6.6,1.5) -- cycle;
+  \fill[setblue] (6.6,2) -- (7.6,2) -- (7.6,2.5) -- (6.6,2.5) -- cycle;
+  \fill[setblue] (6.6,3) -- (7.6,3) -- (7.6,3.5) -- (6.6,3.5) -- cycle;
+  \fill[setblue] (6.6,4) -- (7.6,4) -- (7.6,4.5) -- (6.6,4.5) -- cycle;
+  \fill[setblue] (6.6,5) -- (7.6,5) -- (7.6,5.5) -- (6.6,5.5) -- cycle;
+  \fill[setblue] (6.6,6) -- (7.6,6) -- (7.6,6.5) -- (6.6,6.5) -- cycle;
+  \fill[setblue] (6.6,7) -- (7.6,7) -- (7.6,7.5) -- (6.6,7.5) -- cycle;
+  \draw[white,line width=0.5pt] (6.6,1) -- (7.6,1);
+  \draw[white,line width=0.5pt] (6.6,2) -- (7.6,2);
+  \draw[white,line width=0.5pt] (6.6,3) -- (7.6,3);
+  \draw[white,line width=0.5pt] (6.6,4) -- (7.6,4);
+  \draw[white,line width=0.5pt] (6.6,5) -- (7.6,5);
+  \draw[white,line width=0.5pt] (6.6,6) -- (7.6,6);
+  \draw[white,line width=0.5pt] (6.6,7) -- (7.6,7);
+  \draw[white,line width=1.6pt] (3.9736,0.2932) arc[start angle=-50,end angle=230,radius=0.27];
+  \draw[->,line width=0.6pt] (3.9736,0.2932) arc[start angle=-50,end angle=230,radius=0.27];
+  \draw[white,line width=1.6pt] (3.9736,1.2932) arc[start angle=-50,end angle=230,radius=0.27];
+  \draw[->,line width=0.6pt] (3.9736,1.2932) arc[start angle=-50,end angle=230,radius=0.27];
+  \draw[white,line width=1.6pt] (3.9736,2.2932) arc[start angle=-50,end angle=230,radius=0.27];
+  \draw[->,line width=0.6pt] (3.9736,2.2932) arc[start angle=-50,end angle=230,radius=0.27];
+  \draw[white,line width=1.6pt] (3.9736,3.2932) arc[start angle=-50,end angle=230,radius=0.27];
+  \draw[->,line width=0.6pt] (3.9736,3.2932) arc[start angle=-50,end angle=230,radius=0.27];
+  \draw[white,line width=1.6pt] (3.6264,4.2932) arc[start angle=230,end angle=-50,radius=0.27];
+  \draw[->,line width=0.6pt] (3.6264,4.2932) arc[start angle=230,end angle=-50,radius=0.27];
+  \draw[white,line width=1.6pt] (3.6264,5.2932) arc[start angle=230,end angle=-50,radius=0.27];
+  \draw[->,line width=0.6pt] (3.6264,5.2932) arc[start angle=230,end angle=-50,radius=0.27];
+  \draw[white,line width=1.6pt] (3.6264,6.2932) arc[start angle=230,end angle=-50,radius=0.27];
+  \draw[->,line width=0.6pt] (3.6264,6.2932) arc[start angle=230,end angle=-50,radius=0.27];
+  \draw[white,line width=1.6pt] (3.6264,7.2932) arc[start angle=230,end angle=-50,radius=0.27];
+  \draw[->,line width=0.6pt] (3.6264,7.2932) arc[start angle=230,end angle=-50,radius=0.27];
+  \draw[->] (1.2,4) -- node[above] {$T_{R_I}(\Delta)^{-1}$} (3.1,4);
+  \draw[->] (4.5,4) -- node[above] {$Q_I^{-1}$} (6.4,4);
+  \node[below] at (0.5,0) {$A_{B\ell}$};
+  \node[below] at (7.1,0) {$A_\ell$};
+  \draw (0.5,8.1) -- (0.5,8.22) -- (1,8.22) -- (1,8.1);
+  \node[above] at (0.75,8.22) {$R_I$};
+\end{tikzpicture}
