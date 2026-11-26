@@ -387,6 +387,37 @@ theorem vertical_cut {S : Set Plane} (hS : MeasurableSet S) (hb : Bornology.IsBo
   rw [← hx, hg]
   exact (ENNReal.ofReal_toReal (finx x)).symm
 
+/-- A vertical line has area zero. -/
+theorem volume_vertical_line (x : ℝ) : volume {p : Plane | p 0 = x} = 0 := by
+  have pair : MeasurePreserving (fun p : Plane => (p 0, p 1)) volume volume :=
+    (volume_preserving_finTwoArrow ℝ).comp (PiLp.volume_preserving_ofLp (Fin 2))
+  have : {p : Plane | p 0 = x} = (fun p : Plane => (p 0, p 1)) ⁻¹' ({x} ×ˢ univ) := by
+    ext p; simp
+  rw [this, pair.measure_preimage ((measurableSet_singleton x).prod MeasurableSet.univ).nullMeasurableSet,
+    Measure.volume_eq_prod, Measure.prod_prod, Real.volume_singleton, zero_mul]
+
+/-- An open set of area greater than `m` contains a compact set of area exactly `m`: by inner
+regularity it contains a compact set of area greater than `m`, and a closed half-plane cuts this
+set into a compact set of area `m`. -/
+theorem compact_cut {S : Set Plane} (hS : IsOpen S) {m : ℝ} (hm : 0 ≤ m)
+    (hmS : ENNReal.ofReal m < volume S) :
+    ∃ K ⊆ S, IsCompact K ∧ volume K = ENNReal.ofReal m := by
+  obtain ⟨K₀, hK₀S, hK₀, hlt⟩ := hS.exists_lt_isCompact hmS
+  obtain ⟨x, hx⟩ := vertical_cut hK₀.measurableSet hK₀.isBounded hm hlt.le
+  refine ⟨K₀ ∩ {p | p 0 ≤ x}, inter_subset_left.trans hK₀S,
+    hK₀.inter_right (isClosed_le (by fun_prop) continuous_const), le_antisymm ?_ ?_⟩
+  · have sub : K₀ ∩ {p : Plane | p 0 ≤ x} ⊆ (K₀ ∩ {p | p 0 < x}) ∪ {p : Plane | p 0 = x} := by
+      rintro p ⟨hp, hle⟩
+      rcases lt_or_eq_of_le (show p 0 ≤ x from hle) with h | h
+      · exact Or.inl ⟨hp, h⟩
+      · exact Or.inr h
+    calc volume (K₀ ∩ {p : Plane | p 0 ≤ x})
+        ≤ volume ((K₀ ∩ {p | p 0 < x}) ∪ {p : Plane | p 0 = x}) := measure_mono sub
+      _ ≤ volume (K₀ ∩ {p | p 0 < x}) + volume {p : Plane | p 0 = x} := measure_union_le _ _
+      _ = ENNReal.ofReal m := by rw [volume_vertical_line, add_zero, hx]
+  · rw [← hx]
+    exact measure_mono (inter_subset_inter_right _ fun p (hp : p 0 < x) => le_of_lt hp)
+
 /-- The choice of `n`: a multiple of four, at least eight and at least `N₀`, with
 `n^{-n} ≤ ε/128` and `n ≤ C₁ L / log L`, where `L = log (1/ε)`, for every small `ε`. -/
 theorem parameters : ∃ C₁ > (0:ℝ), ∀ N₀ : ℝ, ∃ ε₁ > (0:ℝ), ∀ ε ∈ Ioo (0:ℝ) ε₁, ∃ n : ℕ,

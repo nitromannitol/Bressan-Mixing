@@ -238,3 +238,47 @@ def SpeedTheorem : Prop :=
     ∀ t ∈ Icc (0:ℝ) 1, ∀ p, ‖X.velocity t p‖ ≤ 1/4 + C/n
 
 end Bressan.Separation
+
+/-! ## Compact sets
+
+The remark at the end of Section 3 of the paper on Conjecture 2 states that the set `X` of
+Theorem 1 can be taken compact, and that the products with a cube then give compact sets in every
+dimension `m ≥ 2`. -/
+namespace Bressan.Separation
+
+open scoped symmDiff ENNReal
+
+/-- The inequality of Bressan's Conjecture 2 for compact sets: `SeparationBound` with the
+additional hypotheses that `X` and `Y` are compact. -/
+def CompactSeparationBound (m : ℕ) (κ' c ε : ℝ) : Prop :=
+  ∀ (X Y : Set (Space m)) (φ : Space m → Space m) (T : ℝ) (f Ψ : ℝ → Space m → Space m),
+    IsCompact X → IsCompact Y →
+    volume X = 1 → volume Y = 1 → MapsTo φ X Y →
+    MeasurePreserving φ (volume.restrict X) (volume.restrict Y) →
+    (∀ x ∈ X, ‖x - φ x‖ ≤ ε) → 0 < T →
+    ContDiffOn ℝ ∞ (Function.uncurry f) (Icc 0 T ×ˢ univ) →
+    (∀ x, Ψ 0 x = x) →
+    (∀ x, ∀ t ∈ Icc 0 T, HasDerivWithinAt (fun s => Ψ s x) (f t (Ψ t x)) (Icc 0 T) t) →
+    (∀ t ∈ Icc 0 T, ∀ Ω : Set (Space m), MeasurableSet Ω →
+      ENNReal.ofReal κ' * volume Ω ≤ volume (Ψ t '' Ω) ∧
+        volume (Ψ t '' Ω) ≤ volume Ω / ENNReal.ofReal κ') →
+    (∀ x ∈ X, ∀ y ∈ Y, 1 ≤ ‖Ψ T x - Ψ T y‖) →
+    ENNReal.ofReal (c * |Real.log ε|) ≤ totalVariation T f
+
+/-- Theorem 1 of the paper on Conjecture 2 with `X` compact. There are `C` and a box such that for
+every sufficiently small `ε > 0` there are a compact set `X` of area one and a smooth
+divergence-free velocity field `f`, supported in the box, whose time-one map `P` carries `X` below
+the line `y = -1/2` and `Y = X + (0, ε)` above the line `y = 1/2`, with speed at most `C` and total
+variation at most `C L / log L`, where `L = log (1/ε)`. -/
+def CompactSeparationTheorem : Prop :=
+  ∃ C > (0:ℝ), ∃ R > (0:ℝ), ∃ ε₀ > (0:ℝ), ∀ ε ∈ Ioo 0 ε₀, ∃ (X : Set Plane) (F : PlaneFlow),
+    IsCompact X ∧ volume X = 1 ∧
+    (∀ t ∈ Icc (0:ℝ) 1, ∀ p, divergence (F.velocity t) p = 0) ∧
+    (∀ t p, p ∉ box R → F.velocity t p = 0) ∧
+    (∀ p ∈ X, F.trajectory 1 p 1 < -1/2) ∧
+    (∀ p ∈ X, 1/2 < F.trajectory 1 (p + EuclideanSpace.single 1 ε) 1) ∧
+    (∀ t ∈ Icc (0:ℝ) 1, ∀ p, ‖F.velocity t p‖ ≤ C) ∧
+    totalVariation 1 F.velocity ≤
+      ENNReal.ofReal (C * Real.log (1/ε) / Real.log (Real.log (1/ε)))
+
+end Bressan.Separation

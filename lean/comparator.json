@@ -12,7 +12,9 @@
     "Bressan.Separation.separation_theorem",
     "Bressan.Separation.separation_bound_fails",
     "Bressan.Separation.separation_bound_fails_dimension",
-    "Bressan.Separation.not_conjecture2"
+    "Bressan.Separation.not_conjecture2",
+    "Bressan.Separation.compact_separation_theorem",
+    "Bressan.Separation.compact_separation_bound_fails"
   ],
   "definition_names": [],
   "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
