@@ -1,0 +1,570 @@
+# Research Log: The Optimal Cost of Mixing in Bressan's Problem
+
+**Date started:** 2026-11-26 12:55 EST
+
+---
+
+## 1. Setting and Self-Contained Statement of the Discrete-Model Baseline (2026-11-26 12:55 EST)
+
+### 1.1 Setting and Notation
+On the flat unit torus $\mathbb T^2 = (\mathbb R/\mathbb Z)^2$ with torus distance $d(\cdot,\cdot)$, let $A_1 = \{(x,y)\in\mathbb T^2 : 0\le y < 1/2\}$. For a smooth velocity field $b$ on $[0,1]\times\mathbb T^2$ with flow $X_t$, its cost is
+$$
+\operatorname{cost}(b) := \int_0^1 \int_{\mathbb T^2} |D_x b(t,z)|\,dz\,dt,
+$$
+where $|M|_F = (\operatorname{tr}(M^T M))^{1/2}$ is the Frobenius norm. For $0<\kappa<1/2$, a measurable set $E\subset\mathbb T^2$ is **$\kappa$-mixed at scale $\varepsilon$** if every disk $K$ of radius $\varepsilon$ satisfies $\kappa|K|\le |K\cap E|\le (1-\kappa)|K|$. Fix $\kappa=1/4$, write $L=\log(1/\varepsilon)$, and set
+$$
+M(\varepsilon) := \inf\big\{\operatorname{cost}(b) : b\text{ smooth and divergence-free},\ X_1(A_1)\text{ is }\tfrac14\text{-mixed at scale }\varepsilon\big\}.
+$$
+By `refs/sweeping-parallel-bands.tex` (Theorem 1 and Corollary 2), $M(\varepsilon) \le C L/\log L$ for all sufficiently small $\varepsilon>0$. By `refs/qualitative-cost.pdf`, $M(\varepsilon)\to\infty$ as $\varepsilon\to 0$, with no explicit rate.
+
+---
+
+### 1.2 Baseline Discrete-Model Theorem (`earlier/research.md`, Theorem 2.1 & Corollary 3.1) [PROVED — PRIOR WORK]
+
+We record Theorem 2.1 (and its reusable mixing-free inequality and bi-Lipschitz extension Corollary 3.1, incorporating the torus-metric fix of `earlier/referee.md` #10) from `earlier/research.md` §§2.2 and 3.1.
+
+Consider finite compositions $F = f_N \circ \cdots \circ f_1$ of area-preserving bijections on $\mathbb T^2$ of two types:
+1. **Type R ($i\in\mathcal R$):** Either a half-turn of an injectively embedded axis-parallel open rectangle $R_i = I_i\times J_i\subset\mathbb T^2$ (sides $w_i=|I_i|, h_i=|J_i|\in(0,1]$, $D_i = D(R_i) := \max(w_i,h_i)$) about its center, or a $\pm 90^\circ$ quarter-turn of an axis-parallel open square $R_i$ about its center, fixing $\mathbb T^2\setminus R_i$ pointwise, at cost $D_i^2$. Write $A_R := \sum_{i\in\mathcal R} D_i^2$ and $M_R := 1 + \sum_{i\in\mathcal R} |R_i|$.
+2. **Type S ($j\in\mathcal S$):** A vertical shear $(x,y)\mapsto(x, y + g_j(x)\bmod 1)$ where $g_j : \mathbb T\to\mathbb R$ has bounded variation, at cost $\operatorname{TV}(g_j) = |Dg_j|(\mathbb T)$. Write $A_S := \sum_{j\in\mathcal S} \operatorname{TV}(g_j)$.
+
+**Theorem 1.1 (= Theorem 2.1 of `earlier/research.md`).** *Let $\kappa\in(0,1/2)$, $0\le\delta\le\kappa/8$, and $0<\varepsilon<\kappa/16$, and set $K_\varepsilon := \lceil\log_2(1/\varepsilon)\rceil$ and $d_\varepsilon(z,w) := \max(d(z,w),\varepsilon)$.*
+1. *(Mixing-free pair-stretching bound)* *For the reversed composition $\Psi := F^{-1} = \psi_N\circ\cdots\circ\psi_1$ and any positive Borel measure $\pi$ on $\mathbb T^2\times\mathbb T^2$ supported off the measure-zero union $\mathcal N$ of preimages of $\partial R_i$ and shear discontinuity lines, with both marginals $\le\mathrm{Leb}$,*
+   $$
+   \iint_{\mathbb T^2\times\mathbb T^2} \log\frac{d_\varepsilon(\Psi(u),\Psi(v))}{d_\varepsilon(u,v)}\,d\pi(u,v)
+   \ \le\ 10 A_R + 2 M_R\left(1 + \log\!\left(1 + \frac{4(2+4K_\varepsilon)A_S}{M_R}\right)\right).
+   $$
+2. *(Mixing lower bound)* *If $|F(A_1)\triangle E|\le\delta$ for a set $E\subset\mathbb T^2$ that is $\kappa$-mixed at scale $\varepsilon$, then*
+   $$
+   \frac{\kappa}{8}\log\frac{\kappa}{16\varepsilon} \ \le\ 10 A_R + 2(1+A_R)\left(1 + \log\!\left(1 + \frac{4(2+4K_\varepsilon)A_S}{1+A_R}\right)\right).
+   $$
+   *In particular, for $\varepsilon < (\kappa/16)^2$ ($L=\log(1/\varepsilon)$),*
+   $$
+   A_R + A_S \ \ge\ \frac{\kappa L}{16\big(12 + 2\log(1+32 L)\big)} - 1 \ =\ \Omega_\kappa\!\left(\frac{L}{\log L}\right).
+   $$
+3. *(Bi-Lipschitz extension, Corollary 3.1 of `earlier/research.md`)* *If the Type R moves are replaced by arbitrary area-preserving bi-Lipschitz maps $f_i$ fixing $\mathbb T^2\setminus R_i$ pointwise, charged $c(f_i) := 10 D_i^2 + |R_i|\log^+\operatorname{Lip}_d(f_i^{-1}|_{R_i})$ with respect to the torus distance $d$ restricted to $R_i$, then the same bounds hold with $10 A_R$ replaced by $\widetilde A_R := \sum_{i\in\mathcal R} c(f_i)$ (and $M_R \le 1 + \widetilde A_R/10$).*
+
+*Proof summary and reference.* See `earlier/research.md` §§2.2 and 3.1 (verified in `earlier/referee.md` Entries 1–2, items #1 and #10). Briefly: (i) construct a bounded-marginal matching $\pi$ of mass $>\kappa/8$ pairing $u\in F(A_1)$ with $v\in F(A_1)^c$ at distance $<\varepsilon$ such that $d(F^{-1}u, F^{-1}v)\ge \kappa/16$; (ii) telescope $\log(d_\varepsilon(u_N,v_N)/d_\varepsilon(u_0,v_0))$ along the union of rectangle-visit times of $u$ and $v$; (iii) bound rectangle steps by $10 D_i^2$ (crossing pairs use $d(z,w)\ge\operatorname{dist}(z,\partial R_i)$) plus $|R_i|\log^+\operatorname{Lip}_d(\psi_i|_{R_i})$ for interior pairs; (iv) on each pure-shear segment, $x(u_k)$ is constant, so net vertical separation is controlled by a shifted-dyadic maximal function $Y_\varepsilon(u,r)$ charged injectively to segments $(u,r)$ or $(v,r')$; (v) greedy time checkpoints give the weak-$(1,1)$ bound $\nu(\{Y_\varepsilon > \lambda\}) \le (2+4K_\varepsilon)A_S/\lambda$ on the segment space $\mathcal P$ of measure $M_R$; (vi) layer-cake integration yields the bound. $\square$
+
+---
+
+## 2. Q1: An Explicit Lower Bound for All Smooth Divergence-Free Flows (2026-11-26 12:55 EST)
+
+In this section we prove the first explicit lower bound $M(\varepsilon) \ge \omega(\varepsilon)$ with $\omega(\varepsilon)\to\infty$ as $\varepsilon\to 0$, valid for **all** smooth divergence-free velocity fields on $[0,1]\times\mathbb T^2$.
+
+The proof makes the compactness + renormalization argument of Ambrosio (2004) / `refs/qualitative-cost.pdf` completely quantitative and self-contained — using neither Bianchini–Bonicatto nor Alberti's rank-one theorem as black boxes. The key new analytical ingredient is a **Quantitative Rank-2 Scheffé Lemma** (Lemma 2.2), which quantifies why a smooth 2D vector field whose Jacobian is $L^1$-close to $f(z) M_0$ ($f\ge 0$, $\det M_0\ne 0$) cannot concentrate $f$ into singular spikes: it splits $f$ into a uniformly bounded function plus an $L^1$ error controlled solely by $\|E\|_{L^1}(1 + \log^+(\|f\|_{L^1}/\|E\|_{L^1}))$, via the weak-$(1,1)$ bound and duality of the conjugate Beurling–Ahlfors operator. Combining this with joint space-time heat-kernel monotonicity for $D_x b$, anisotropic mollifiers in the near-rank-one directions, and nested scale pigeonholing produces an explicit iterated-logarithm lower bound.
+
+---
+
+### 2.1 Four Self-Contained Analytic Lemmas [PROVED]
+
+#### Lemma 2.1 (Explicit weak-$(1,1)$ and duality bounds for the conjugate Beurling–Ahlfors operator)
+*For $g \in C_c^\infty(\mathbb C)$ (identifying $\mathbb R^2 \cong \mathbb C$ via $z = x_1 + i x_2$, $\partial_z = \frac12(\partial_1 - i\partial_2)$, $\partial_{\bar z} = \frac12(\partial_1 + i\partial_2)$, and $\hat g(\xi) = \int_{\mathbb R^2} g(x) e^{-2\pi i x\cdot\xi}\,dx$), define $K(z) := \frac{1}{\pi\bar z}$ and $T g := K * (\partial_{\bar z} g)$.*
+1. *(Identity and Fourier multiplier)* *For every $g \in C_c^\infty(\mathbb C)$, $K * (\partial_z g) = g$, $T g \in C^\infty(\mathbb C) \cap L^2(\mathbb C)$ satisfies $\partial_z(T g) = \partial_{\bar z} g$, and*
+   $$
+   \widehat{T g}(\xi) = \frac{\xi_1 + i\xi_2}{\xi_1 - i\xi_2}\,\hat g(\xi) \quad \text{for a.e. }\xi\in\mathbb R^2, \qquad \|T g\|_{L^2(\mathbb C)} = \|g\|_{L^2(\mathbb C)}.
+   $$
+   *Moreover, for $z \notin \operatorname{supp}(g)$,*
+   $$
+   (T g)(z) = -\frac{1}{\pi}\int_{\mathbb C}\frac{g(\zeta)}{(\bar z - \bar\zeta)^2}\,d\zeta.
+   $$
+2. *(Symmetry and $L^\infty$ test bound)* *For all $g, \eta \in C_c^\infty(\mathbb C)$, $\int_{\mathbb C} \eta(z)(T g)(z)\,dz = \int_{\mathbb C} (T\eta)(z) g(z)\,dz$. If $\operatorname{supp}(\eta)\subset B_1(0)$, then $\|T\eta\|_{L^\infty(\mathbb C)} \le 6\|\partial_{\bar z}\eta\|_{L^\infty(\mathbb C)}$.*
+3. *(Explicit weak-$(1,1)$ bound)* *For every $g \in C_c^\infty(\mathbb C)$ and every $\lambda > 0$,*
+   $$
+   \big|\{z\in\mathbb C : |T g(z)| > \lambda\}\big| \ \le\ \frac{63}{\lambda}\|g\|_{L^1(\mathbb C)}.
+   $$
+
+*Proof.*
+1. Since $K \in L^1_{\mathrm{loc}}(\mathbb C)$, for any $\varphi\in C_c^\infty(\mathbb C)$, dominated convergence and the divergence theorem on $\{|w| > r\}$ (outward normal to $\{|w|>r\}$ is $-w/|w|$) give
+   $$
+   \int_{\mathbb C} \frac{1}{\pi\bar w}\partial_w \varphi(w)\,dw
+   = \lim_{r\downarrow 0} \frac{1}{2\pi}\int_{|w|>r}\left(\partial_1\!\left(\frac{\varphi}{\bar w}\right) - i\partial_2\!\left(\frac{\varphi}{\bar w}\right)\right)dw
+   = -\lim_{r\downarrow 0}\frac{1}{2\pi}\int_0^{2\pi} \frac{\varphi(r e^{i\theta})}{r e^{-i\theta}} e^{-i\theta} r\,d\theta = -\varphi(0).
+   $$
+   Applying this to $\varphi(w) = g(z - w)$ (so $\partial_w\varphi(w) = -(\partial_z g)(z - w)$) gives $(K * \partial_z g)(z) = g(z)$.
+   For $g \in C_c^\infty(\mathbb C)$, $T g = K * \partial_{\bar z} g$ is smooth since $\partial_{\bar z} g \in C_c^\infty(\mathbb C)$ and $K \in L^1_{\mathrm{loc}}$. For $z \notin \operatorname{supp}(g)$, integrating by parts in $\zeta$ (using $\partial_{\bar\zeta}\frac{1}{\bar z - \bar\zeta} = \frac{1}{(\bar z - \bar\zeta)^2}$) gives $(T g)(z) = -\frac{1}{\pi}\int \frac{g(\zeta)}{(\bar z - \bar\zeta)^2}\,d\zeta$, which decays as $O(|z|^{-2})$ as $|z|\to\infty$, so $T g \in L^2(\mathbb C)$. Differentiating $T g = K * \partial_{\bar z} g$ gives $\partial_z(T g) = K * \partial_z \partial_{\bar z} g = K * \partial_{\bar z}\partial_z g = \partial_{\bar z} g$ (since $K * \partial_z (\partial_{\bar z} g) = \partial_{\bar z} g$). Taking Fourier transforms in $\mathcal S'(\mathbb R^2)$ gives $\pi i(\xi_1 - i\xi_2)\widehat{T g}(\xi) = \pi i(\xi_1 + i\xi_2)\hat g(\xi)$; since both $T g$ and $g$ lie in $L^2(\mathbb C)$, $\widehat{T g}(\xi) = \frac{\xi_1 + i\xi_2}{\xi_1 - i\xi_2}\hat g(\xi)$ a.e., and Plancherel gives $\|T g\|_{L^2} = \|g\|_{L^2}$.
+2. Since $\xi \mapsto \frac{\xi_1 + i\xi_2}{\xi_1 - i\xi_2}$ is even, Plancherel gives $\int \eta (T g) = \int \hat\eta(-\xi)\frac{\xi_1+i\xi_2}{\xi_1-i\xi_2}\hat g(\xi)\,d\xi = \int (T\eta) g$. If $\operatorname{supp}(\eta)\subset B_1(0)$, then for $|z| < 2$ we have $B_1(0)\subset B_3(z)$, so
+   $$
+   |T\eta(z)| = \left|\int_{B_1(0)}\frac{\partial_{\bar\zeta}\eta(\zeta)}{\pi(\bar z - \bar\zeta)}\,d\zeta\right| \le \frac{\|\partial_{\bar z}\eta\|_\infty}{\pi}\int_{B_3(0)}\frac{dy}{|y|} = 6\|\partial_{\bar z}\eta\|_\infty,
+   $$
+   while for $|z|\ge 2$, $|z-\zeta|\ge 1$ on $B_1(0)$ gives $|T\eta(z)| \le \frac{1}{\pi}\|\partial_{\bar z}\eta\|_\infty |B_1(0)| = \|\partial_{\bar z}\eta\|_\infty$.
+3. Extend $T$ uniquely by $L^2$ isometry to all of $L^2(\mathbb C)$. Fix $g \in C_c^\infty(\mathbb C)$ and $\lambda > 0$. Perform the dyadic Calderón–Zygmund decomposition of $|g|$ on $\mathbb R^2$ at height $\lambda$: start from a dyadic grid of side $2^m$ large enough that $\fint_Q |g| \le \lambda$ on every square $Q$, and repeatedly quadrisect any square with $\fint_Q |g| \le \lambda$, stopping at any subsquare $Q_j$ with $\fint_{Q_j}|g| > \lambda$. Since $g$ is bounded and compactly supported, this terminates in finitely many pairwise disjoint dyadic squares $\{Q_j\}$ such that $\lambda < \fint_{Q_j}|g| \le 4\lambda$, $|g(z)|\le\lambda$ for a.e. $z\notin \Omega := \bigcup_j Q_j$, and $|\Omega| = \sum_j |Q_j| < \frac{1}{\lambda}\|g\|_{L^1}$.
+   Write $g = g_1 + g_2$ with $g_1 := g\mathbf 1_{\mathbb C\setminus\Omega} + \sum_j (\fint_{Q_j} g)\mathbf 1_{Q_j}$ and $g_2 := \sum_j b_j$, where $b_j := (g - \fint_{Q_j} g)\mathbf 1_{Q_j}$.
+   - *Good part:* $|g_1|\le 4\lambda$ a.e. and $\|g_1\|_{L^1}\le\|g\|_{L^1}$, so $\|T g_1\|_{L^2}^2 = \|g_1\|_{L^2}^2 \le 4\lambda\|g\|_{L^1}$, whence
+     $$
+     \big|\{|T g_1| > \lambda/2\}\big| \le \frac{4}{\lambda^2}\|T g_1\|_{L^2}^2 \le \frac{16}{\lambda}\|g\|_{L^1}.
+     $$
+   - *Bad part:* Let $c_j$ be the center of $Q_j$, $r_j := \frac{1}{\sqrt{2}}\operatorname{side}(Q_j)$ its circumradius ($Q_j\subset B_{r_j}(c_j)$), $Q_j^* := B_{2r_j}(c_j)$ (so $|Q_j^*| = 2\pi|Q_j|$), and $\Omega^* := \bigcup_j Q_j^*$, giving $|\Omega^*| \le \frac{2\pi}{\lambda}\|g\|_{L^1}$. For each $j$, mollifying $b_j$ by radial kernels $\rho_\eta$ ($\eta\downarrow 0$) yields $b_{j,\eta}\in C_c^\infty(\mathbb C)$ with $b_{j,\eta}\to b_j$ in $L^2$ (hence $T b_{j,\eta}\to T b_j$ in $L^2$) and, for every $z\notin Q_j^*$ and $\eta < r_j/2$, $(T b_{j,\eta})(z) = -\frac{1}{\pi}\int \frac{b_{j,\eta}(\zeta)}{(\bar z - \bar\zeta)^2}\,d\zeta \to -\frac{1}{\pi}\int_{Q_j}\frac{b_j(\zeta)}{(\bar z - \bar\zeta)^2}\,d\zeta$. Thus for a.e. $z\notin Q_j^*$, since $\int_{Q_j} b_j = 0$,
+     $$
+     (T b_j)(z) = -\frac{1}{\pi}\int_{Q_j}\left(\frac{1}{(\bar z - \bar\zeta)^2} - \frac{1}{(\bar z - \bar c_j)^2}\right)b_j(\zeta)\,d\zeta.
+     $$
+     For $z\notin Q_j^*$ and $\zeta\in Q_j$, we have $|\zeta - c_j|\le r_j$, $|z - c_j|\ge 2r_j$, $|z - \zeta|\ge \frac12|z - c_j|$, and $|2(z - c_j) - (\zeta - c_j)| \le \frac52|z - c_j|$, so
+     $$
+     \left|\frac{1}{(\bar z - \bar\zeta)^2} - \frac{1}{(\bar z - \bar c_j)^2}\right|
+     = \frac{|\zeta - c_j|\,|2(z - c_j) - (\zeta - c_j)|}{|z - \zeta|^2 |z - c_j|^2}
+     \le \frac{10 r_j}{|z - c_j|^3}.
+     $$
+     Integrating over $z\notin Q_j^*$ and using $\|b_j\|_{L^1}\le 2\int_{Q_j}|g|$ gives
+     $$
+     \int_{\mathbb C\setminus Q_j^*} |T b_j(z)|\,dz \le \frac{10 r_j}{\pi}\|b_j\|_{L^1}\int_{2r_j}^\infty \frac{2\pi\rho}{\rho^3}\,d\rho = 10\|b_j\|_{L^1} \le 20\int_{Q_j}|g|.
+     $$
+     Summing over $j$ gives $\int_{\mathbb C\setminus\Omega^*} |T g_2|\,dz \le 20\|g\|_{L^1}$, so $|\{z\notin\Omega^* : |T g_2(z)| > \lambda/2\}| \le \frac{40}{\lambda}\|g\|_{L^1}$.
+   Combining the three estimates yields $|\{|T g| > \lambda\}| \le \frac{16 + 2\pi + 40}{\lambda}\|g\|_{L^1} < \frac{63}{\lambda}\|g\|_{L^1}$. $\square$
+
+---
+
+#### Lemma 2.2 (Quantitative Rank-2 Scheffé Lemma)
+1. *(Complex form on $B_2(0)$)* *Let $w \in C^\infty(B_2(0);\mathbb C)$ satisfy $\partial_{\bar z} w = f + E_1$ and $\partial_z w = E_2$ on $B_2(0)$, where $f \ge 0$ is real-valued. Put $m := \|f\|_{L^1(B_2(0))}$ and $\epsilon := \|E_1\|_{L^1(B_2(0))} + \|E_2\|_{L^1(B_2(0))}$. Then there exists a smooth real-valued function $\phi$ on $B_1(0)$ such that*
+   $$
+   \|\phi\|_{L^\infty(B_1(0))} \ \le\ m + \epsilon, \qquad
+   \int_{B_{1/2}(0)} |f(z) - \phi(z)|\,dz \ \le\ 145\,\epsilon\left(1 + \log^+\frac{m}{\epsilon}\right),
+   $$
+   *where the right-hand side is $0$ when $\epsilon = 0$.*
+2. *(Vector-field form for any traceless rank-2 matrix)* *Let $M_0 \in \mathbb R^{2\times 2}$ satisfy $\operatorname{tr}(M_0) = 0$, $|M_0|_F = 1$, and $|\det M_0| = \lambda^2 \ge \gamma > 0$ (with $\gamma \le 1/2$). Then there exists $P \in GL_2(\mathbb R)$ with $|\det P| = 1$ and $\|P\|_{\mathrm{op}}, \|P^{-1}\|_{\mathrm{op}} \le \frac{2}{\sqrt{\gamma}}$ such that $P^{-1} M_0 P = \lambda N_0$ with $N_0 \in \left\{\begin{pmatrix}1&0\\0&-1\end{pmatrix},\ \begin{pmatrix}0&-1\\1&0\end{pmatrix}\right\}$. Moreover, if $v \in C^\infty(\Omega;\mathbb R^2)$ on an open neighborhood $\Omega \supset y_0 + P(B_{4\rho}(0))$ ($\rho > 0$) satisfies $Dv(z) = f(z) M_0 + E(z)$ with $f(z) \ge 0$ real-valued, and we put $m := \int_{y_0 + P(B_{4\rho}(0))} f(z)\,dz$ and $e := \int_{y_0 + P(B_{4\rho}(0))} |E(z)|_F\,dz$, then there exists a smooth real-valued function $\phi$ on $y_0 + P(B_{2\rho}(0))$ such that*
+   $$
+   \|\phi\|_{L^\infty(y_0 + P(B_{2\rho}(0)))} \ \le\ \frac{1}{4\rho^2}\left(m + \frac{4}{\gamma^{3/2}} e\right)
+   $$
+   *and*
+   $$
+   \int_{y_0 + P(B_\rho(0))} |f(z) - \phi(z)|\,dz \ \le\ \frac{580}{\gamma^{3/2}}\,e\left(1 + \log^+\frac{m}{e}\right).
+   $$
+
+*Proof.*
+**Part 1.** Fix smooth radial cutoffs $\chi \in C_c^\infty(B_2(0))$ ($0\le\chi\le 1$, $\chi\equiv 1$ on $B_{3/2}(0)$, $|\nabla\chi|\le 3$, so $|\partial_z\chi| = |\partial_{\bar z}\chi| \le \frac32$) and $\eta \in C_c^\infty(B_1(0))$ ($0\le\eta\le 1$, $\eta\equiv 1$ on $B_{1/2}(0)$, $|\nabla\eta|\le 3$, so $|\partial_{\bar z}\eta|\le \frac32$).
+Since $w \in C^\infty(B_2(0))$, $\partial_z(f + E_1) = \partial_z\partial_{\bar z} w = \partial_{\bar z}\partial_z w = \partial_{\bar z} E_2$ on $B_2(0)$. Multiplying by $\chi$ gives, on all of $\mathbb C$,
+$$
+\partial_z\big(\chi(f + E_1)\big) = \partial_{\bar z}(\chi E_2) + (\partial_z\chi)(f + E_1) - (\partial_{\bar z}\chi) E_2.
+$$
+Convolving with $K(z) = \frac{1}{\pi\bar z}$ and applying Lemma 2.1(1) yields, on all of $\mathbb C$,
+$$
+\chi(f + E_1) = Z + \Phi, \qquad Z := T(\chi E_2), \qquad \Phi := K * \big((\partial_z\chi)(f + E_1) - (\partial_{\bar z}\chi) E_2\big).
+$$
+For every $z\in B_1(0)$ and every $\zeta \in \operatorname{supp}(\nabla\chi) \subset B_2(0)\setminus B_{3/2}(0)$, we have $|z - \zeta| \ge \frac12$, so $|K(z - \zeta)| \le \frac{2}{\pi}$; hence $\Phi$ is smooth on $B_1(0)$ and satisfies
+$$
+\|\Phi\|_{L^\infty(B_1(0))} \le \frac{2}{\pi}\cdot\frac{3}{2}\big(\|f\|_{L^1(B_2)} + \|E_1\|_{L^1(B_2)} + \|E_2\|_{L^1(B_2)}\big) \le m + \epsilon =: M_\Phi.
+$$
+Set $\phi := \operatorname{Re}\Phi$ on $B_1(0)$, so $\|\phi\|_{L^\infty(B_1)}\le M_\Phi$. On $B_1(0)$, $\chi\equiv 1$ and $f$ is real, so
+$$
+g := f - \phi = \operatorname{Re} Z - \operatorname{Re} E_1.
+$$
+If $\epsilon = 0$, then $E_1 = E_2 = 0$ on $B_2(0)$, so $Z\equiv 0$ and $f\equiv\phi$ on $B_1(0)$. Assume now $\epsilon > 0$. By Lemma 2.1(2), $\|T\eta\|_{L^\infty(\mathbb C)} \le 6\|\partial_{\bar z}\eta\|_{L^\infty} \le 9$, so
+$$
+\left|\int_{B_1(0)} \eta(z) g(z)\,dz\right|
+\le \left|\int_{\mathbb C} (T\eta)(\chi E_2)\right| + \int_{B_1(0)} |E_1|
+\le 9\|E_2\|_{L^1(B_2)} + \|E_1\|_{L^1(B_2)} \le 9\epsilon.
+$$
+Write $g = g_+ - g_-$ with $g_\pm := \max(0, \pm g)$. Since $f \ge 0$, we have $g = f - \phi \ge -M_\Phi$ on $B_1(0)$, whence $0 \le g_- \le \min(M_\Phi, |E_1| + |Z|) \le |E_1| + \min(|Z|, M_\Phi)$ on $B_1(0)$. Using Lemma 2.1(3) (with $\| \chi E_2 \|_{L^1} \le \epsilon$) and splitting layer-cake integration at $\lambda_0 := \min(M_\Phi, \epsilon) > 0$,
+$$
+\int_{B_1(0)} \min(|Z(z)|, M_\Phi)\,dz
+= \int_0^{M_\Phi} |\{z\in B_1(0) : |Z(z)| > \lambda\}|\,d\lambda
+\le \pi\lambda_0 + \int_{\lambda_0}^{M_\Phi} \frac{63\epsilon}{\lambda}\,d\lambda
+\le \pi\epsilon + 63\epsilon\log^+\frac{M_\Phi}{\epsilon}.
+$$
+Since $M_\Phi = m + \epsilon$, we have $\log^+\frac{m+\epsilon}{\epsilon} \le \log 2 + \log^+\frac{m}{\epsilon} \le 1 + \log^+\frac{m}{\epsilon}$ (whether $m\ge\epsilon$ or $m<\epsilon$). Therefore
+$$
+\int_{B_1(0)} g_-\,dz \le \|E_1\|_{L^1(B_2)} + \pi\epsilon + 63\epsilon\left(1 + \log^+\frac{m}{\epsilon}\right) \le 68\epsilon + 63\epsilon\log^+\frac{m}{\epsilon}.
+$$
+Finally, $\int_{B_1} \eta g_+ = \int_{B_1}\eta g_- + \int_{B_1}\eta g \le \int_{B_1} g_- + 9\epsilon$, so
+$$
+\int_{B_{1/2}(0)} |f - \phi|\,dz \le \int_{B_1(0)} \eta(g_+ + g_-)\,dz \le 2\int_{B_1(0)} g_-\,dz + 9\epsilon \le 145\epsilon\left(1 + \log^+\frac{m}{\epsilon}\right).
+$$
+
+**Part 2.** Write $M_0 = \begin{pmatrix} a & b \\ c & -a \end{pmatrix}$ with $2a^2 + b^2 + c^2 = 1$ and $\det M_0 = -(a^2 + bc)$. Note $2\lambda^2 = 2|a^2 + bc| \le 2a^2 + b^2 + c^2 = 1$, so $\sqrt{\gamma} \le \lambda \le 1/\sqrt{2}$.
+- *Case A ($\det M_0 = -\lambda^2 < 0$):* $M_0$ has real eigenvalues $\pm\lambda$. Pick a unit eigenvector $v_1$ with $M_0 v_1 = \lambda v_1$, let $v_1^\perp$ complete an oriented orthonormal basis $R = [v_1, v_1^\perp] \in SO(2)$, so $R^T M_0 R = \begin{pmatrix}\lambda & s \\ 0 & -\lambda\end{pmatrix}$ with $2\lambda^2 + s^2 = 1$ ($|s|\le 1$). Setting $S := \begin{pmatrix}1 & -s/(2\lambda)\\ 0 & 1\end{pmatrix} \in SL_2(\mathbb R)$ and $P := R S \in SL_2(\mathbb R)$ gives $P^{-1} M_0 P = \lambda\begin{pmatrix}1&0\\0&-1\end{pmatrix}$ and $\|P\|_{\mathrm{op}} = \|P^{-1}\|_{\mathrm{op}} \le |S|_F = \sqrt{2 + s^2/(4\lambda^2)} \le \frac{2}{\lambda} \le \frac{2}{\sqrt{\gamma}}$.
+- *Case B ($\det M_0 = +\lambda^2 > 0$):* By Cayley–Hamilton, $M_0^2 = -\lambda^2 I$. Since $-bc = a^2 + \lambda^2 \ge \lambda^2$, $b$ and $c$ have opposite signs and $|c - b| = |c| + |b| \ge 2\sqrt{|bc|} \ge 2\lambda$. For $e_\theta = (\cos\theta, \sin\theta)$, the average of $\det[e_\theta, M_0 e_\theta] = c\cos^2\theta - b\sin^2\theta - 2a\cos\theta\sin\theta$ over $[0,2\pi)$ is $\frac{c-b}{2}$, so there exists a unit vector $v_1$ with $|\det[v_1, M_0 v_1]| \ge \lambda$. Put $\sigma := \operatorname{sgn}(\det[v_1, M_0 v_1]) \in \{\pm 1\}$, $v_2 := \frac{\sigma}{\lambda} M_0 v_1$, and $D := \det[v_1, v_2] = \frac{|\det[v_1, M_0 v_1]|}{\lambda} \ge 1$. Then $M_0 v_1 = \sigma\lambda v_2$ and $M_0 v_2 = -\sigma\lambda v_1$. Setting $P_0 := D^{-1/2}[v_1, v_2] \in SL_2(\mathbb R)$ and $P := P_0 \operatorname{diag}(1, \sigma)$ gives $|\det P| = 1$, $P^{-1} M_0 P = \lambda\begin{pmatrix}0&-1\\1&0\end{pmatrix}$, and $\|P\|_{\mathrm{op}} = \|P^{-1}\|_{\mathrm{op}} \le |P|_F = D^{-1/2}\sqrt{|v_1|^2 + |v_2|^2} \le \sqrt{1 + 1/\lambda^2} \le \frac{\sqrt{2}}{\lambda} \le \frac{2}{\sqrt{\gamma}}$.
+
+Now define $\tilde v(\tilde z) := P^{-1} v(y_0 + P\tilde z)$ on $B_{4\rho}(0)$, so $D_{\tilde z}\tilde v(\tilde z) = \tilde f(\tilde z) N_0 + \tilde E(\tilde z)$ with $\tilde f(\tilde z) := \lambda f(y_0 + P\tilde z) \ge 0$ and $\tilde E(\tilde z) := P^{-1} E(y_0 + P\tilde z) P$, satisfying $|\tilde E|_F \le \|P^{-1}\|_{\mathrm{op}}\|P\|_{\mathrm{op}}|E|_F \le \frac{4}{\gamma}|E|_F$. Define $\tilde w := \tilde v_1 + i\tilde v_2$ in Case A and $\tilde w := \tilde v_2 + i\tilde v_1$ in Case B; in both cases direct calculation gives $\partial_{\bar\zeta}\tilde w = \tilde f + E_1$ and $\partial_\zeta\tilde w = E_2$ with $|E_1|^2 + |E_2|^2 = \frac12|\tilde E|_F^2$, hence $|E_1| + |E_2| \le |\tilde E|_F \le \frac{4}{\gamma}|E|_F$.
+Rescale via $\hat w(\zeta) := \frac{1}{2\rho}\tilde w(2\rho\zeta)$ on $B_2(0)$, so $\hat m = \frac{1}{4\rho^2}\int_{B_{4\rho}(0)}\tilde f = \frac{\lambda m}{4\rho^2}$ (since $|\det P| = 1$) and $\hat\epsilon = \frac{1}{4\rho^2}\int_{B_{4\rho}(0)}(|E_1|+|E_2|) \le \frac{e}{\rho^2\gamma}$. Applying Part 1 to $\hat w$ yields $\hat\phi$ on $B_1(0)$, and setting $\phi(z) := \frac{1}{\lambda}\hat\phi(\frac{P^{-1}(z - y_0)}{2\rho})$ on $y_0 + P(B_{2\rho}(0))$ gives
+$$
+\|\phi\|_{L^\infty} \le \frac{1}{\lambda}(\hat m + \hat\epsilon) \le \frac{1}{4\rho^2}\left(m + \frac{4}{\lambda\gamma}e\right) \le \frac{1}{4\rho^2}\left(m + \frac{4}{\gamma^{3/2}} e\right)
+$$
+and (using that $u \mapsto u(1 + \log^+(A/u))$ is increasing on $(0,\infty)$ and $\lambda\gamma/4 \le 1$)
+$$
+\int_{y_0 + P(B_\rho(0))} |f - \phi|\,dz = \frac{4\rho^2}{\lambda}\int_{B_{1/2}(0)}|\tilde f(2\rho\zeta) - \hat\phi(\zeta)|\,d\zeta
+\le \frac{4\rho^2}{\lambda}\cdot 145\,\hat\epsilon\left(1 + \log^+\frac{\hat m}{\hat\epsilon}\right)
+\le \frac{580}{\gamma^{3/2}}\,e\left(1 + \log^+\frac{m}{e}\right). \qquad \square
+$$
+
+---
+
+#### Lemma 2.3 (Quantized rank-one approximation of near-degenerate traceless matrices)
+*Let $U \in \mathbb R^{2\times 2}$ satisfy $\operatorname{tr}(U) = 0$, $|U|_F = 1$, and $|\det U| < \gamma \le 1/4$. Let $Q \ge 4$ be an integer, and for $q = 1, \dots, Q$ set $\theta_q := \frac{\pi q}{Q}$, $a_q := (\cos\theta_q, \sin\theta_q)$, and $n_q := (-\sin\theta_q, \cos\theta_q)$. Then there exist $q \in \{1,\dots,Q\}$ and $\iota \in \{-1,+1\}$ such that*
+$$
+\big|U - \iota\,a_q\otimes n_q\big|_F \ \le\ 6\gamma + \frac{2\pi}{Q}.
+$$
+
+*Proof.* Write the singular value decomposition $U = \sigma_1 u_1\otimes v_1 + \sigma_2 u_2\otimes v_2$ with $\sigma_1 \ge \sigma_2 \ge 0$, $\sigma_1^2 + \sigma_2^2 = 1$, and $\sigma_1\sigma_2 = |\det U| < \gamma$. Since $\sigma_1 \ge 1/\sqrt{2}$, we have $\sigma_2 < \sqrt{2}\,\gamma$ and $1 - \sigma_1 = \sigma_2^2/(1+\sigma_1) \le 2\gamma^2 \le \gamma/2$, so $|U - u_1\otimes v_1|_F \le (1-\sigma_1) + \sigma_2 < 2\gamma$. From $0 = \operatorname{tr}(U) = \sigma_1(u_1\cdot v_1) + \sigma_2(u_2\cdot v_2)$ we get $|u_1\cdot v_1| \le \sigma_2/\sigma_1 < 2\gamma \le 1/2$. Setting $\tilde v_1 := v_1 - (u_1\cdot v_1)u_1$ and $n := \tilde v_1/|\tilde v_1|$ gives $n\perp u_1$ and $|v_1 - n| \le |u_1\cdot v_1| + (1 - \sqrt{1 - (u_1\cdot v_1)^2}) \le 2\gamma + 4\gamma^2 \le 3\gamma$, whence $|U - u_1\otimes n|_F < 5\gamma$. Writing $u_1 = \iota_1(\cos\theta,\sin\theta)$ and $n = \iota_2(-\sin\theta,\cos\theta)$ with $\iota_1,\iota_2\in\{\pm 1\}$ and $\theta\in[0,\pi)$, pick $q\in\{1,\dots,Q\}$ minimizing the distance mod $\pi$ between $\theta$ and $\theta_q$ (at most $\frac{\pi}{2Q}$; note $a(\theta+\pi)\otimes n(\theta+\pi) = a(\theta)\otimes n(\theta)$). Setting $\iota = \iota_1\iota_2$ gives $|u_1\otimes n - \iota a_q\otimes n_q|_F \le \frac{\pi}{Q}$, and the triangle inequality completes the proof. $\square$
+
+---
+
+#### Lemma 2.4 (Explicit 2D Sobolev–Poincaré inequality on $\mathbb T^2$)
+*For every smooth vector field $b : \mathbb T^2 \to \mathbb R^2$ with $\int_{\mathbb T^2} b(x)\,dx = 0$,*
+$$
+\|b\|_{L^2(\mathbb T^2)} \ \le\ \sqrt{2}\,\|D_x b\|_{L^1(\mathbb T^2)}.
+$$
+
+*Proof.* For any smooth scalar $f : \mathbb T^2 \to \mathbb R$ with $\int_{\mathbb T^2} f = 0$, define $g_1(x_2) := \int_{\mathbb T} |\partial_1 f(s, x_2)|\,ds$ and $g_2(x_1) := \int_{\mathbb T} |\partial_2 f(x_1, t)|\,dt$, so $\int_{\mathbb T} g_1 = \|\partial_1 f\|_{L^1}$ and $\int_{\mathbb T} g_2 = \|\partial_2 f\|_{L^1}$. For every $(x_1,x_2),(y_1,y_2)\in\mathbb T^2$, the fundamental theorem of calculus gives $|f(x_1,x_2) - f(y_1,x_2)| \le g_1(x_2)$ and $|f(y_1,x_2) - f(y_1,y_2)| \le g_2(y_1)$. Integrating over $(y_1,y_2)\in\mathbb T^2$ and using $\int f = 0$ yields $|f(x_1,x_2)| \le g_1(x_2) + \|\partial_2 f\|_{L^1}$, and symmetrically $|f(x_1,x_2)| \le g_2(x_1) + \|\partial_1 f\|_{L^1}$. Multiplying these two bounds and integrating over $(x_1,x_2)\in\mathbb T^2$ gives
+$$
+\|f\|_{L^2(\mathbb T^2)}^2 \le \big(\|\partial_1 f\|_{L^1} + \|\partial_2 f\|_{L^1}\big)^2 \le 2\|Df\|_{L^1(\mathbb T^2)}^2.
+$$
+Summing over the two components $f = b_1, b_2$ gives $\|b\|_{L^2}^2 \le 2(\|Db_1\|_{L^1}^2 + \|Db_2\|_{L^1}^2) \le 2\|D_x b\|_{L^1}^2$. $\square$
+
+---
+
+### 2.2 Explicit Lower Bound for All Smooth Divergence-Free Flows [PROVED]
+
+Define the base-$2$ tower function $\operatorname{tow}_2(0) := 1$, $\operatorname{tow}_2(m+1) := 2^{\operatorname{tow}_2(m)}$ for integers $m \ge 0$, and the iterated logarithm $\log^*(x) := \min\{m \ge 0 : \operatorname{tow}_2(m) \ge x\}$ for $x \ge 1$.
+
+**Theorem 2.5 (Explicit lower bound for all smooth divergence-free flows — Q1).** *For every $\varepsilon \in (0, 1/4)$ and every smooth divergence-free velocity field $b$ on $[0,1]\times\mathbb T^2$ whose flow $X_t$ makes $X_1(A_1)$ $\frac14$-mixed at scale $\varepsilon$,*
+$$
+\operatorname{cost}(b) \ =\ \int_0^1\int_{\mathbb T^2}|D_x b(t,z)|\,dz\,dt \ \ge\ 10^{-7}\,\big(\log^*(1/\varepsilon)\big)^{1/48} - 1.
+$$
+*In particular, $M(\varepsilon) \ge c_0 \big(\log^*(1/\varepsilon)\big)^{1/48}$ for an explicit absolute constant $c_0 > 0$ and all $\varepsilon \in (0, 1/4)$.*
+
+*Proof.*
+Let $b$ be a smooth divergence-free velocity field on $[0,1]\times\mathbb T^2$ with $\operatorname{cost}(b) = M_0$, such that $X_1(A_1)$ is $\frac14$-mixed at scale $\varepsilon \in (0, 1/4)$.
+
+**Step 1 (Mean removal, time uniformization, and smooth extension to $\mathbb R$).**
+1. Subtract the spatial mean $\bar v(t) := \int_{\mathbb T^2} b(t,z)\,dz$: setting $c(t) := \int_0^t \bar v(s)\,ds$, the translated velocity $\hat b(t,z) := b(t, z + c(t)) - \bar v(t)$ is smooth, divergence-free, has spatial mean zero and identical cost $M_0$, and its flow $\tilde X_t(x) = X_t(x) - c(t)$ makes $\tilde X_1(A_1)$ $\frac14$-mixed at scale $\varepsilon$.
+2. Define the smooth bijection $s(t) := \frac{t + \int_0^t \|D_x\hat b(r)\|_{L^1}\,dr}{1 + M_0}$ of $[0,1]$, followed by a fixed smooth increasing reparametrization $\alpha : [0,1]\to[0,1]$ flat to all orders at $0$ and $1$ with $0\le \alpha'\le 2$. Reparametrizing time by $t(\tilde s) := s^{-1}(\alpha(\tilde s))$ and extending by $0$ outside $(0,1)$ produces a velocity field (still denoted $b$) in $C_c^\infty((0,1)\times\mathbb T^2;\mathbb R^2)$ with flow $X_t$ such that:
+   - $\operatorname{div} b(t,\cdot) \equiv 0$, $\int_{\mathbb T^2} b(t,x)\,dx \equiv 0$, and $\int_{\mathbb R} \|D_x b(t)\|_{L^1}\,dt = M_0$;
+   - $\|D_x b(t,\cdot)\|_{L^1(\mathbb T^2)} \le M_1 := 2(M_0 + 1)$ for **every** $t\in\mathbb R$, and hence $\|b(t,\cdot)\|_{L^2(\mathbb T^2)} \le \sqrt{2}\,M_1$ for every $t\in\mathbb R$ by Lemma 2.4;
+   - $u(t,x) := \mathbf 1_{X_t(A_1)}(x) \in \{0,1\}$ solves $\partial_t u + \operatorname{div}(b u) = 0$ in $\mathcal D'(\mathbb R\times\mathbb T^2)$, with $u(t,\cdot) = \mathbf 1_{A_1}$ for $t \le 0$ and $u(t,\cdot) = \mathbf 1_{X_1(A_1)}$ for $t \ge 1$.
+
+**Step 2 (Heat kernels, joint monotonicity, and explicit parameters).**
+Denote the 1D heat kernel on $\mathbb R$ and the 2D periodic heat kernel on $\mathbb T^2$ by
+$$
+p_s^{(1D)}(t) := \frac{1}{\sqrt{4\pi s}} e^{-t^2/(4s)}, \qquad
+p_s^{(2D)}(x) := \sum_{n\in\mathbb Z^2} G_s(x - n), \qquad G_s(y) := \frac{1}{4\pi s} e^{-|y|^2/(4s)} \quad (s > 0).
+$$
+Recall the exact integrals:
+- $\int_{\mathbb R} |t|\,p_s^{(1D)}(t)\,dt = \frac{2}{\sqrt{\pi}}\sqrt{s}$, $\int_{\mathbb R} |\partial_t p_s^{(1D)}(t)|\,dt = \frac{1}{\sqrt{\pi s}}$, and $\int_{|t| > a} p_s^{(1D)}(t)\,dt \le e^{-a^2/(4s)}$;
+- $\int_{\mathbb R^2} |y|\,G_s(y)\,dy = \sqrt{\pi s}$, $\|\nabla p_s^{(2D)}\|_{L^1(\mathbb T^2)} \le \|\nabla G_s\|_{L^1(\mathbb R^2)} = \frac{\sqrt{\pi}}{2\sqrt{s}} < \frac{1}{\sqrt{s}}$, and for any $R > 0$, $\int_{[-1/2,1/2)^2\setminus B_R(0)} p_s^{(2D)}(y)\,dy \le \int_{\mathbb R^2\setminus B_R(0)} G_s(y)\,dy = e^{-R^2/(4s)}$.
+
+For any $\tau, \sigma > 0$, define the space-time mollified gradient norm
+$$
+\mathcal M(\tau, \sigma) := \int_{\mathbb R}\int_{\mathbb T^2} \big|\big(D_x b *_t p_{\tau^2}^{(1D)} *_x p_{\sigma^2}^{(2D)}\big)(t,x)\big|_F\,dx\,dt.
+$$
+By the semigroup property $p_{s_1} = p_{s_2} * p_{s_1 - s_2}$ ($s_1 \ge s_2 > 0$) and Young's inequality,
+$$
+0 \ \le\ \mathcal M(\tau_1, \sigma_1) \ \le\ \mathcal M(\tau_2, \sigma_2) \ \le\ M_0 \ \le\ M_1 \qquad \text{whenever }\tau_1 \ge \tau_2 > 0,\ \sigma_1 \ge \sigma_2 > 0.
+\tag{2.1}
+$$
+Similarly, writing $u_s(t,\cdot) := u(t,\cdot) *_x p_{s^2}^{(2D)}$, Plancherel on $\mathbb T^2$ and $(a - b)^2 \le a^2 - b^2$ for $0 \le b \le a$ give, for any $0 < s_2 \le s_1$,
+$$
+\int_{-1}^2 \|u_{s_2}(t) - u_{s_1}(t)\|_{L^2(\mathbb T^2)}^2\,dt \ \le\ \int_{-1}^2 \big(\|u_{s_2}(t)\|_{L^2(\mathbb T^2)}^2 - \|u_{s_1}(t)\|_{L^2(\mathbb T^2)}^2\big)\,dt.
+\tag{2.2}
+$$
+Moreover, for every $t\in[-1,2]$, $0 \le \|u_s(t)\|_{L^2}^2 \le \int u_s(t) = \frac12$, so $\int_{-1}^2 \|u_s(t)\|_{L^2}^2\,dt \in [0, 3/2]$.
+
+Now fix the following $M_1$-dependent constants (note $M_1 \ge 2$):
+$$
+K := \lceil 10^4 M_1 \rceil, \qquad
+Q := \lceil 10^6 K M_1 \rceil, \qquad
+\gamma := \frac{1}{10^6 K M_1},
+$$
+$$
+R_0 := 2\sqrt{\log\big(10^6 (Q+1) K M_1\big)}, \qquad
+J := \lceil 10^{280} M_1^{48} \rceil.
+$$
+Note that $10 \le R_0$, $\gamma \le 10^{-10}$, $K \le 2\cdot 10^4 M_1$, $Q + 1 \le 3\cdot 10^{10} M_1^2$, $(R_0 + 2)^2 / 3 \le 0.48 R_0^2 < \frac12 R_0^2$, so
+$$
+e^{-R_0^2 / 4} = \frac{1}{10^6 (Q+1) K M_1}, \qquad
+e^{(R_0 + 2)^2 / 3} \le e^{R_0^2 / 2} = \big(10^6 (Q+1) K M_1\big)^2 \le 10^{42} M_1^8.
+\tag{2.3}
+$$
+
+Fix an even smooth bump $\eta_1 \in C_c^\infty((-1/2, 1/2))$ with $\eta_1 \ge 0$, $\int\eta_1 = 1$, and $\int|\eta'_1| \le 6$ (e.g. mollify $2\mathbf 1_{[-1/4,1/4]}$ at radius $1/8$). Define the isotropic mollifier $\phi^{(0)}(z) := \eta_1(z_1)\eta_1(z_2)$ and, for $q = 1,\dots,Q$ ($\theta_q = \pi q/Q$, $a_q = (\cos\theta_q,\sin\theta_q)$, $n_q = (-\sin\theta_q,\cos\theta_q)$), the anisotropic mollifiers
+$$
+\phi^{(q)}(z) := K\,\eta_1\big(K(z\cdot n_q)\big)\,\eta_1(z\cdot a_q), \qquad \phi_\delta^{(q)}(z) := \delta^{-2}\phi^{(q)}(z/\delta).
+$$
+Each $\phi^{(q)}$ ($0\le q\le Q$) is nonnegative, supported in $B_1(0)$, integrates to $1$, satisfies $\|\nabla\phi^{(q)}\|_{L^1} \le 12 K$ (and $\le 12$ for $q=0$), satisfies $\int |(Bz)\cdot\nabla\phi^{(q)}(z)|\,dz \le 12 K |B|_F$ for every $B\in\mathbb R^{2\times 2}$ (and $\le 12|B|_F$ for $q=0$), and for $q\ge 1$ and $\iota\in\{\pm 1\}$ satisfies
+$$
+\int_{\mathbb R^2} |((\iota a_q\otimes n_q)z)\cdot\nabla\phi^{(q)}(z)|\,dz
+= \left(\int |u|\,K\eta_1(Ku)\,du\right)\left(\int |\eta'_1(v)|\,dv\right) \le \frac{1}{2K}\cdot 6 = \frac{3}{K}.
+\tag{2.4}
+$$
+
+**Step 3 (Nested scale tower and pigeonhole selection).**
+Define the outer scale sequence $\{(\tau_k, \sigma_k)\}_{k=0}^J$ inductively. Set
+$$
+\sigma_0 := \tau_0 := \frac{1}{1000(R_0 + 2)}, \qquad C_{\mathrm{step}} := 10^6 (Q+1) K M_1.
+$$
+Given $(\tau_k, \sigma_k)$ for $k \in \{0,\dots,J-1\}$, define
+$$
+D_k := (Q+1)\left(\frac{3}{\tau_k} + \frac{8 M_1}{\sigma_k} + 100\right) + \frac{10^6 M_1 (R_0+2)^2}{\gamma^{5/2} \sigma_k^2}, \qquad
+B_k := \lceil 10^4 D_k \rceil, \qquad N_k := B_k^2,
+$$
+define the inner scale chain $s_{k,0} := \sigma_k$ and $s_{k,j+1} := \frac{s_{k,j}}{B_k C_{\mathrm{step}}}$ for $j = 0,\dots,N_k - 1$, and set
+$$
+\sigma_{k+1} := \frac{s_{k, N_k}}{10^6 (Q+1) K M_1}, \qquad \tau_{k+1} := \frac{s_{k, N_k}^2}{10^6 (Q+1) K M_1^2}.
+$$
+We claim that $32\varepsilon > \sigma_J$. Suppose for contradiction that $32\varepsilon \le \sigma_J$.
+
+By (2.1), $\sum_{k=0}^{J-1}\big(\mathcal M(\tau_{k+1},\sigma_{k+1}) - \mathcal M(\tau_k,\sigma_k)\big) \le M_1$, so there exists $k^* \in \{0,\dots,J-1\}$ with
+$$
+\mathcal M(\tau_{k^*+1}, \sigma_{k^*+1}) - \mathcal M(\tau_{k^*}, \sigma_{k^*}) \ \le\ \frac{M_1}{J}.
+$$
+Fix this $k^*$ and write $\sigma := \sigma_{k^*}$, $\tau := \tau_{k^*}$, $\sigma' := \sigma_{k^*+1}$, $B := B_{k^*}$, $N := N_{k^*}$. By (2.2), $\sum_{j=0}^{N-1}\int_{-1}^2 \|u_{s_{k^*, j+1}} - u_{s_{k^*, j}}\|_{L^2}^2\,dt \le \frac32$, so there exists $j^* \in \{0,\dots,N-1\}$ with
+$$
+\int_{-1}^2 \|u_{s_{k^*, j^*+1}}(t) - u_{s_{k^*, j^*}}(t)\|_{L^2(\mathbb T^2)}^2\,dt \ \le\ \frac{3}{2 N}.
+\tag{2.5}
+$$
+Set $s_{\mathrm{hi}} := s_{k^*, j^*}$, $\delta := s_{\mathrm{hi}} / B$, $R := s_{k^*, j^*+1} = \delta / C_{\mathrm{step}}$, and $\tau_{\mathrm{in}} := \frac{\delta R}{10^6 (Q+1) K M_1^2}$. Observe that:
+- $32\varepsilon \le \sigma_J \le \sigma' < s_{k^*, N} \le R < \delta < s_{\mathrm{hi}} \le \sigma \le \sigma_0$;
+- $\tau_{k^*+1} \le \tau_{\mathrm{in}} \le \frac{\delta}{10^6} < \frac{\tau}{2}$ (since $B \ge 3\cdot 10^4/\tau$ gives $\delta \le \sigma/B < \tau/30000$) and $\sigma' < \frac{\sigma}{2}$;
+- $\delta \le \frac{\sigma}{B} \le \min\!\left(\frac{\gamma}{32}\sigma,\ \frac{\sigma}{10 R_0}\right)$ (since $B \ge 10^{10} \gamma^{-5/2}$ and $B \ge 10^{10} (R_0+2)^2$);
+- by (2.1), $\mathcal M(\tau_{\mathrm{in}}, \sigma') - \mathcal M(\tau, \sigma) \le \mathcal M(\tau_{k^*+1}, \sigma') - \mathcal M(\tau, \sigma) \le \frac{M_1}{J}$.
+
+**Step 4 (Space-time directional alignment and smoothed partition of unity).**
+Put $A_{\mathrm{fine}} := D_x b *_t p_{\tau_{\mathrm{in}}^2}^{(1D)} *_x p_{\sigma'^2}^{(2D)}$ and $\bar A := D_x b *_t p_{\tau^2}^{(1D)} *_x p_{\sigma^2}^{(2D)}$, so $\bar A = A_{\mathrm{fine}} *_{t,x} \Psi$ where $\Psi(s, y) := p_{\tau^2 - \tau_{\mathrm{in}}^2}^{(1D)}(s)\,p_{\sigma^2 - \sigma'^2}^{(2D)}(y)$. Define $U(t,x) := \bar A(t,x)/|\bar A(t,x)|_F$ where $\bar A(t,x) \ne 0$, and $U(t,x) := 0$ where $\bar A(t,x) = 0$. For $(t,x),(s,y)\in\mathbb R\times\mathbb T^2$, set
+$$
+f_{t,x}(s,y) := \langle A_{\mathrm{fine}}(t-s, x-y), U(t,x)\rangle_+ \ge 0, \qquad
+E_{t,x}(s,y) := A_{\mathrm{fine}}(t-s, x-y) - f_{t,x}(s,y) U(t,x).
+$$
+For any matrix $A$ and any matrix $U$ with $|U|_F \in \{0,1\}$, one has $|A - \langle A, U\rangle_+ U|_F \le |A|_F$ and $|A - \langle A, U\rangle_+ U|_F^2 \le 2|A|_F(|A|_F - \langle A, U\rangle)$ (splitting into $\langle A, U\rangle \ge 0$ and $\langle A, U\rangle < 0$). Applying Cauchy–Schwarz over $\mathbb R\times\mathbb T^2\times\mathbb R\times\mathbb T^2$ with measure $\Psi(s,y)\,ds\,dy\,dt\,dx$ and using $\iint \langle A_{\mathrm{fine}}(t-s,x-y), U(t,x)\rangle\Psi(s,y)\,ds\,dy = |\bar A(t,x)|_F$ gives
+$$
+\iiiint |E_{t,x}(s,y)|_F\,\Psi(s,y)\,ds\,dy\,dt\,dx
+\le \sqrt{2\mathcal M(\tau_{\mathrm{in}},\sigma')\big(\mathcal M(\tau_{\mathrm{in}},\sigma') - \mathcal M(\tau,\sigma)\big)}
+\le \frac{\sqrt{2}\,M_1}{\sqrt{J}}.
+\tag{2.6}
+$$
+
+Partition $\mathbb R\times\mathbb T^2$ into disjoint Borel sets:
+- $S_{\mathrm{zero}} := \{\bar A = 0\}$;
+- $S_{\mathrm{r2}} := \{\bar A \ne 0 \text{ and } |\det U| \ge \gamma\}$;
+- on $S_{\mathrm{r1}} := \{\bar A \ne 0 \text{ and } |\det U| < \gamma\}$, let $q^*(t,x) \in \{1,\dots,Q\}$ be the least index minimizing $\min_{\iota\in\{\pm 1\}} |U(t,x) - \iota a_q\otimes n_q|_F$ (at most $6\gamma + 2\pi/Q$ by Lemma 2.3), and put $S_q := \{(t,x)\in S_{\mathrm{r1}} : q^*(t,x) = q\}$.
+
+Set $\zeta_0 := \mathbf 1_{S_{\mathrm{zero}}\cup S_{\mathrm{r2}}}$, $\zeta_q := \mathbf 1_{S_q}$ ($q=1,\dots,Q$), and define the smooth partition of unity $\tilde\zeta_q := \zeta_q *_{t,x} \Psi$ on $\mathbb R\times\mathbb T^2$. Then $\tilde\zeta_q \ge 0$, $\sum_{q=0}^Q \tilde\zeta_q \equiv 1$, and (since $\tau^2 - \tau_{\mathrm{in}}^2 \ge \frac34\tau^2$ and $\sigma^2 - \sigma'^2 \ge \frac34\sigma^2$)
+$$
+\|\partial_t\tilde\zeta_q\|_{L^\infty} \le \|\partial_t p_{\tau^2 - \tau_{\mathrm{in}}^2}^{(1D)}\|_{L^1} \le \frac{1}{\tau}, \qquad
+\|\nabla_x\tilde\zeta_q\|_{L^\infty} \le \|\nabla_x p_{\sigma^2 - \sigma'^2}^{(2D)}\|_{L^1} \le \frac{2}{\sigma}.
+\tag{2.7}
+$$
+
+**Step 5 (Smoothed continuity equation and energy identity).**
+Put $v := u *_x p_{R^2}^{(2D)}$, $w := v *_t p_{\tau_{\mathrm{in}}^2}^{(1D)}$, $\bar b := b *_t p_{\tau_{\mathrm{in}}^2}^{(1D)}$, and $w_\delta^{(q)} := w *_x \phi_\delta^{(q)}$ ($0\le q\le Q$). Convolving $\partial_t u + \operatorname{div}(b u) = 0$ first with $p_{R^2}^{(2D)}$ in $x$ and then with $p_{\tau_{\mathrm{in}}^2}^{(1D)}$ in $t$ yields
+$$
+\partial_t v + \operatorname{div}(b v) = \operatorname{div} E_R, \qquad E_R := b (u *_x p_{R^2}^{(2D)}) - (b u)*_x p_{R^2}^{(2D)},
+$$
+$$
+\partial_t w + \operatorname{div}(\bar b\, w) = \operatorname{div} G, \qquad G := E_R *_t p_{\tau_{\mathrm{in}}^2}^{(1D)} + H, \qquad H := \bar b\,w - (b v)*_t p_{\tau_{\mathrm{in}}^2}^{(1D)}.
+$$
+We bound $\|G\|_{L^1(\mathbb R\times\mathbb T^2)}$:
+- $E_R(t,\cdot)\equiv 0$ outside $(0,1)$, and for $t\in(0,1)$, $\|E_R(t)\|_{L^1} \le (\int_{\mathbb R^2}|y|G_{R^2}(y)\,dy)\|D_x b(t)\|_{L^1} \le \sqrt{\pi} R M_1$, so $\|E_R *_t p_{\tau_{\mathrm{in}}^2}^{(1D)}\|_{L^1(\mathbb R\times\mathbb T^2)} \le 2 R M_1$.
+- Since $\partial_t v = -(b u)*_x \nabla p_{R^2}^{(2D)}$, for all $\eta\in\mathbb R$ we have $\|\partial_t v(\eta)\|_{L^2} \le \|b(\eta)\|_{L^2}\|\nabla p_{R^2}^{(2D)}\|_{L^1} \le \frac{\sqrt{2}\,M_1}{R}$. Writing $H(t,x) = \iint p_{\tau_{\mathrm{in}}^2}^{(1D)}(t-s)\,p_{\tau_{\mathrm{in}}^2}^{(1D)}(t-r)\,b(s,x)\big(v(r,x) - v(s,x)\big)\,dr\,ds$, Cauchy–Schwarz in $x$ and $|r - s| \le |r - t| + |t - s|$ give
+  $$
+  \|H\|_{L^1(\mathbb R\times\mathbb T^2)} \le \frac{2 M_1^2}{R}\cdot 2\int_{\mathbb R}|u|\,p_{\tau_{\mathrm{in}}^2}^{(1D)}(u)\,du = \frac{8 M_1^2 \tau_{\mathrm{in}}}{\sqrt{\pi} R} \le \frac{5 M_1^2 \tau_{\mathrm{in}}}{R}.
+  $$
+Thus $\|G\|_{L^1(\mathbb R\times\mathbb T^2)} \le 2 R M_1 + \frac{5 M_1^2 \tau_{\mathrm{in}}}{R}$.
+
+Next, convolving $\partial_t w + \operatorname{div}(\bar b\,w) = \operatorname{div} G$ in $x$ with $\phi_\delta^{(q)}$ and multiplying by $2 w_\delta^{(q)}$ (using $\operatorname{div}\bar b = 0$) gives
+$$
+\partial_t\big(w_\delta^{(q)}\big)^2 + \operatorname{div}\big(\bar b\,(w_\delta^{(q)})^2\big) = 2 w_\delta^{(q)}\Big(r_{\phi^{(q)},\delta}(\bar b, w) + \operatorname{div}(G *_x \phi_\delta^{(q)})\Big),
+$$
+where
+$$
+r_{\phi^{(q)},\delta}(\tilde b, w)(t',z) := \int_{\mathbb R^2}\frac{\tilde b(t',z) - \tilde b(t', z - \delta y)}{\delta}\cdot\nabla\phi^{(q)}(y)\,w(t', z - \delta y)\,dy
+$$
+for any divergence-free $\tilde b$. Multiplying by $\tilde\zeta_q(t',z)$, summing over $q = 0,\dots,Q$, integrating over $(t',z) \in [-1/2, 3/2]\times\mathbb T^2$, and using $\sum_q \partial_{t'}\tilde\zeta_q \equiv 0$, $\sum_q \nabla_z\tilde\zeta_q \equiv 0$ to subtract $w^2$ inside the switching term yields
+$$
+\mathrm{LHS} := \sum_{q=0}^Q \int_{\mathbb T^2}\left[\tilde\zeta_q(-1/2,z)\big(w_\delta^{(q)}(-1/2,z)\big)^2 - \tilde\zeta_q(3/2,z)\big(w_\delta^{(q)}(3/2,z)\big)^2\right]dz
+$$
+$$
+= -\sum_{q=0}^Q \int_{-1/2}^{3/2}\int_{\mathbb T^2} (\partial_{t'}\tilde\zeta_q + \bar b\cdot\nabla_z\tilde\zeta_q)\Big(\big(w_\delta^{(q)}\big)^2 - w^2\Big)\,dz\,dt'
+- 2\sum_{q=0}^Q \int_{-1/2}^{3/2}\int_{\mathbb T^2} \tilde\zeta_q\,w_\delta^{(q)}\Big(r_{\phi^{(q)},\delta}(\bar b, w) + \operatorname{div}(G *_x \phi_\delta^{(q)})\Big)\,dz\,dt'.
+\tag{2.8}
+$$
+
+**Step 6 (Lower bound on LHS and $L^2$-oscillation bound on $w$).**
+First, for any $y \in B_\delta(0)$, splitting $s$ at $|s| \le 1/2$ vs. $|s| > 1/2$ (tail $\le e^{-1/(16\tau_{\mathrm{in}}^2)}$) and splitting $u_R = u_{s_{\mathrm{hi}}} + (u_R - u_{s_{\mathrm{hi}}})$ on $[-1,2]$ gives, via $\|\nabla_x u_{s_{\mathrm{hi}}}(t)\|_{L^2} \le \frac{1}{\sqrt{2}\,s_{\mathrm{hi}}}$ and (2.5),
+$$
+\|w(\cdot,\cdot - y) - w(\cdot,\cdot)\|_{L^2([-1/2,3/2]\times\mathbb T^2)}
+\le \frac{\sqrt{3}\,\delta}{s_{\mathrm{hi}}} + 2\sqrt{\frac{3}{2N}} + 2 e^{-1/(16\tau_{\mathrm{in}}^2)}
+\le \frac{6}{B}
+\tag{2.9}
+$$
+(using $\delta/s_{\mathrm{hi}} = 1/B$, $N = B^2$, and $2 e^{-1/(16\tau_{\mathrm{in}}^2)} \le 32\tau_{\mathrm{in}}^2 \le 1/B$). By Minkowski's inequality, $\|w_\delta^{(q)} - w\|_{L^2([-1/2,3/2]\times\mathbb T^2)} \le 6/B$ for every $q = 0,\dots,Q$.
+
+Now lower-bound $\mathrm{LHS}$ in (2.8):
+- *At $t' = -1/2$:* Since $v(s) = u_R(0)$ for $s \le 0$ and $\int_0^\infty p_{\tau_{\mathrm{in}}^2}^{(1D)}(-1/2 - s)\,ds \le e^{-1/(16\tau_{\mathrm{in}}^2)} < 10^{-6}$, we have $\|w(-1/2) - u_R(0)\|_{L^\infty} < 10^{-6}$. For every $z \in A_1$ with $\operatorname{dist}(z, \partial A_1) > \frac{1}{100}$ (measure $0.46$) and every $y\in B_\delta(z)$, $\operatorname{dist}(y,\partial A_1) > \frac{1}{200}$ (since $\delta < 10^{-4}$), so $u_R(0, y) \ge 1 - e^{-1/(160000 R^2)} > 1 - 10^{-6}$, hence $w_\delta^{(q)}(-1/2, z) > 1 - 2\cdot 10^{-6}$ for every $q$. Thus the $t' = -1/2$ term is at least $0.46(1 - 2\cdot 10^{-6})^2 > 0.45$.
+- *At $t' = 3/2$:* Similarly $\|w(3/2) - u_R(1)\|_{L^\infty} < 10^{-6}$. Since $X_1(A_1)$ is $\frac14$-mixed at scale $\varepsilon$, $f_\varepsilon := u(1) * (\mathbf 1_{B_\varepsilon}/|B_\varepsilon|) \in [\frac14, \frac34]$ everywhere, and $\|p_{R^2}^{(2D)} - (\mathbf 1_{B_\varepsilon}/|B_\varepsilon|)*p_{R^2}^{(2D)}\|_{L^1} \le \varepsilon\|\nabla p_{R^2}^{(2D)}\|_{L^1} < \frac{\varepsilon}{R} \le \frac{1}{32}$ (as $R \ge 32\varepsilon$). Hence $u_R(1) \in [\frac{7}{32}, \frac{25}{32}]$ everywhere, so $w_\delta^{(q)}(3/2, z) \in [a, 1 - a]$ with $a := \frac{7}{32} - 10^{-6}$ for every $q$ and $z$. Using $x^2 \le x - a(1-a)$ on $[a, 1-a]$,
+  $$
+  \sum_{q=0}^Q \int_{\mathbb T^2}\tilde\zeta_q(3/2,z)\big(w_\delta^{(q)}(3/2,z)\big)^2\,dz
+  \le \int_{\mathbb T^2} w(3/2,z)\,dz + \sum_{q=0}^Q \|w_\delta^{(q)}(3/2) - w(3/2)\|_{L^2(\mathbb T^2)} - a(1-a).
+  $$
+  Because $u(t) \equiv u(1)$ on $[1,2]$, (2.5) gives $\|u_R(1) - u_{s_{\mathrm{hi}}}(1)\|_{L^2(\mathbb T^2)} \le \sqrt{3/(2N)}$, so $\|w_\delta^{(q)}(3/2) - w(3/2)\|_{L^2(\mathbb T^2)} \le \frac{6}{B} + 2\cdot 10^{-6}$. Since $B \ge 10^6(Q+1)$ and $\int w(3/2) = \frac12$, the $t' = 3/2$ term is at most $0.5 + 0.01 - a(1-a) < 0.34$.
+
+Hence $\mathrm{LHS} > 0.45 - 0.34 = 0.11 > \frac{1}{10}$.
+
+**Step 7 (Upper bounds on all error terms on the right-hand side of (2.8)).**
+1. *Switching term:* By (2.7), (2.9), $\|(w_\delta^{(q)})^2 - w^2\|_{L^2} \le 2\|w_\delta^{(q)} - w\|_{L^2}$, and $\|\bar b\|_{L^2([-1/2,3/2]\times\mathbb T^2)} \le 2 M_1$,
+   $$
+   |\mathrm{I}_{\mathrm{sw}}| \le (Q+1)\left(\frac{3}{\tau} + \frac{8 M_1}{\sigma}\right)\frac{6}{B} \le D_{k^*}\cdot\frac{6}{10^4 D_{k^*}} < 0.001.
+   $$
+2. *$G$-term:* Since $|2 w_\delta^{(q)}| \le 2$ and $\|\nabla\phi_\delta^{(q)}\|_{L^1} \le 12 K/\delta$,
+   $$
+   |\mathrm{I}_G| \le \frac{24(Q+1)K}{\delta}\left(2 R M_1 + \frac{5 M_1^2 \tau_{\mathrm{in}}}{R}\right) = \frac{168}{10^6} < 0.001.
+   $$
+3. *Regularizing $\bar b$ to $\bar b_{\sigma'} := \bar b *_x p_{\sigma'^2}^{(2D)}$ inside $r_{\phi^{(q)},\delta}$:* Since $\|\bar b - \bar b_{\sigma'}\|_{L^1(\mathbb R\times\mathbb T^2)} \le 2\sigma' M_1$,
+   $$
+   |\mathrm{I}_{\mathrm{reg}}| \le 2\sum_{q=0}^Q \frac{2\|\nabla\phi^{(q)}\|_{L^1}}{\delta}\|\bar b - \bar b_{\sigma'}\|_{L^1} \le \frac{96(Q+1)K M_1 \sigma'}{\delta} \le \frac{96}{10^6} < 0.001.
+   $$
+4. *Remaining commutator $\sum_{q=0}^Q 2\iint \tilde\zeta_q w_\delta^{(q)} r_{\phi^{(q)},\delta}(\bar b_{\sigma'}, w)$:*
+   Using $\tilde\zeta_q(t',z) = \iint \zeta_q(t,x) p_{\tau^2-\tau_{\mathrm{in}}^2}^{(1D)}(t-t') p_{\sigma^2-\sigma'^2}^{(2D)}(x-z)\,dt\,dx$, by Tonelli's theorem its magnitude is at most
+   $$
+   2\sum_{q=0}^Q \iint_{\mathbb R\times\mathbb T^2} \zeta_q(t,x)\int_{-1/2}^{3/2} p_{\tau^2-\tau_{\mathrm{in}}^2}^{(1D)}(t-t') \int_{\mathbb T^2} p_{\sigma^2-\sigma'^2}^{(2D)}(x-z)\,\big|r_{\phi^{(q)},\delta}(\bar b_{\sigma'}, w)(t',z)\big|\,dz\,dt'\,dt\,dx.
+   $$
+   Split the $z$-integral into the Gaussian tail $\{d(x,z) > R_0\sigma\}$ and the core $\{d(x,z) \le R_0\sigma\}$.
+   - *Tail ($d(x,z) > R_0\sigma$):* Integrating $(t,x)$ first uses $\int p_{\tau^2-\tau_{\mathrm{in}}^2}^{(1D)} = 1$, $\int_{d(x,z)>R_0\sigma} p_{\sigma^2-\sigma'^2}^{(2D)}(x-z)\,dx \le e^{-R_0^2/4}$, and $\iint |r_{\phi^{(q)},\delta}(\bar b_{\sigma'},w)|\,dz\,dt' \le 12 K M_1$ (by $\frac{\bar b_{\sigma'}(z)-\bar b_{\sigma'}(z-\delta y)}{\delta} = \int_0^1 A_{\mathrm{fine}}(z-s\delta y)y\,ds$), giving
+     $$
+     |\mathrm{I}_{\mathrm{tail}}| \le 24(Q+1) K M_1 e^{-R_0^2/4} = 24\cdot 10^{-6} < 0.001.
+     $$
+   - *Core comparison for $p_{\sigma^2-\sigma'^2}^{(2D)}$:* Let $t_0 := \sigma^2 - \sigma'^2 \in [\frac34\sigma^2, \sigma^2]$. Since $(R_0+2)\sigma \le 10^{-3}$, for every $u\in B_{(R_0+2)\sigma}(0)$ and every $n\in\mathbb Z^2\setminus\{0\}$ we have $|u - n| \ge \frac12$, so $\sum_{n\ne 0} G_{t_0}(u-n) \le \frac{1}{4\pi t_0}\sum_{n\ne 0} e^{-|n|^2/(16 t_0)} \le G_{t_0}(u)$, hence $G_{t_0}(u) \le p_{t_0}^{(2D)}(u) \le 2 G_{t_0}(u)$. In particular:
+     - for $|u| \le R_0\sigma$ and $|h| \le \delta \le \frac{\sigma}{10 R_0}$, $p_{t_0}^{(2D)}(u) \le 2 G_{t_0}(u) \le 4 G_{t_0}(u+h) \le 4 p_{t_0}^{(2D)}(u+h)$;
+     - for $|u| \le R_0\sigma$, $p_{t_0}^{(2D)}(u) \le \frac{2}{4\pi t_0} \le \frac{2}{3\pi\sigma^2}$;
+     - for $|u| \le (R_0+2)\sigma$, $p_{t_0}^{(2D)}(u) \ge G_{t_0}(u) \ge \frac{1}{4\pi\sigma^2} e^{-(R_0+2)^2/3}$.
+   - *Zero-set core ($S_{\mathrm{zero}}$):* Using the shift bound $p_{t_0}^{(2D)}(x-z) \le 4 p_{t_0}^{(2D)}(x - (z - s\delta y))$ and $\int |y||\nabla\phi^{(0)}(y)|\,dy \le 12$,
+     $$
+     |\mathrm{I}_{\mathrm{zero}}| \le 2\cdot 4\cdot 12 \iint_{S_{\mathrm{zero}}} (|A_{\mathrm{fine}}|_F *_{t,x} \Psi)\,dt\,dx
+     = 96\iint_{S_{\mathrm{zero}}} \big(|A_{\mathrm{fine}}|_F *_{t,x} \Psi - |\bar A|_F\big)\,dt\,dx \le \frac{96 M_1}{J} < 0.001.
+     $$
+   - *Rank-1 core ($\bigcup_{q=1}^Q S_q$):* For $(t,x)\in S_q$, pick $\iota\in\{\pm 1\}$ with $|U(t,x) - \iota a_q\otimes n_q|_F \le 6\gamma + 2\pi/Q$. Writing $A_{\mathrm{fine}}(t', \zeta) = f_{t,x}(t-t',x-\zeta)(\iota a_q\otimes n_q) + \tilde E$, where $|\tilde E|_F \le |E_{t,x}|_F + (6\gamma + 2\pi/Q)|A_{\mathrm{fine}}|_F$, and applying (2.4) together with the shift bound $4$,
+     $$
+     |\mathrm{I}_{\mathrm{r1}}| \le 8\left[\frac{3}{K} M_1 + 12 K\left(6\gamma + \frac{2\pi}{Q}\right)M_1 + 12 K \frac{\sqrt{2}\,M_1}{\sqrt{J}}\right]
+     \le 0.0024 + 0.002 + 0.001 < 0.006.
+     $$
+   - *Rank-2 core ($S_{\mathrm{r2}}$):* Fix $(t,x)\in S_{\mathrm{r2}}$ and $t'\in[-1/2,3/2]$, and apply Lemma 2.2(2) to $M_0 := U(t,x)$ ($|\det M_0|\ge\gamma$), obtaining $P\in GL_2(\mathbb R)$ with $|\det P|=1$ and $\|P\|_{\mathrm{op}},\|P^{-1}\|_{\mathrm{op}}\le 2/\sqrt{\gamma}$. Set $\sigma_1 := \frac{\sqrt{\gamma}}{8}\sigma$. Since $(R_0+2)\sigma \le 10^{-3}$, the ball $B_{(R_0+2)\sigma}(x)$ embeds isometrically in $\mathbb T^2$. Take all grid points $\tilde y_i \in (\frac{\sigma_1}{2}\mathbb Z)^2$ such that $B_{\sigma_1/2}(\tilde y_i)$ intersects $P^{-1}(B_{R_0\sigma}(0))$. Then:
+     - $\{x + P(B_{\sigma_1/2}(\tilde y_i))\}_i$ covers $B_{R_0\sigma}(x)$;
+     - for every $z \in x + P(B_{\sigma_1/2}(\tilde y_i))$ and $|s\delta y| \le \delta \le \frac{\gamma}{32}\sigma$, $|P^{-1}(s\delta y)| \le \frac{2}{\sqrt{\gamma}}\delta \le \frac{\sigma_1}{2}$, so $z - s\delta y \in x + P(B_{\sigma_1}(\tilde y_i))$;
+     - every enlarged ellipse $x + P(B_{4\sigma_1}(\tilde y_i))$ lies inside $B_{(R_0+2)\sigma}(x)$ (since $\|P\|_{\mathrm{op}}\cdot \frac{9}{2}\sigma_1 \le \frac{9}{8}\sigma < 2\sigma$), and every point of $\mathbb R^2$ lies in at most $315$ balls $B_{4\sigma_1}(\tilde y_i)$ (packing squares of area $\sigma_1^2/4$ inside $B_{5\sigma_1}$).
+
+     On each ellipse $x + P(B_{\sigma_1}(\tilde y_i))$, Lemma 2.2(2) (with $\rho = \sigma_1$, $m_i := \int_{x+P(B_{4\sigma_1}(\tilde y_i))} f_{t,x} \le M_1$, $e_i := \int_{x+P(B_{4\sigma_1}(\tilde y_i))} |E_{t,x}|_F \le M_1$) yields $\phi_i$ with
+     $$
+     \|\phi_i\|_{L^\infty(x + P(B_{\sigma_1}(\tilde y_i)))} \le \frac{16}{\gamma\sigma^2}\left(M_1 + \frac{4}{\gamma^{3/2}} M_1\right) \le \frac{80 M_1}{\gamma^{5/2}\sigma^2},
+     $$
+     $$
+     \int_{x+P(B_{\sigma_1}(\tilde y_i))} |f_{t,x} - \phi_i|\,d\zeta \le \frac{580}{\gamma^{3/2}}\,e_i\left(1 + \log^+\frac{m_i}{e_i}\right).
+     $$
+     Because $\operatorname{div}\bar b_{\sigma'} = 0$, we have $\int \frac{\bar b_{\sigma'}(z)-\bar b_{\sigma'}(z-\delta y)}{\delta}\cdot\nabla\phi^{(0)}(y)\,dy = 0$, so we may replace $w(t', z - \delta y)$ by $w(t', z - \delta y) - w(t', z)$ in $r_{\phi^{(0)},\delta}(\bar b_{\sigma'}, w)(t',z)$. Splitting $A_{\mathrm{fine}} = \phi_i M_0 + (f_{t,x} - \phi_i) M_0 + E_{t,x}$ on $x + P(B_{\sigma_1/2}(\tilde y_i))$ and using $p_{t_0}^{(2D)}(x-z) \le \frac{2}{3\pi\sigma^2}$:
+     - *Bounded piece ($\phi_i M_0$):* Summing over $i$ (overlap $\le 315$) and integrating over $(t,x)\in S_{\mathrm{r2}}$ ($\int p_{\tau^2-\tau_{\mathrm{in}}^2}^{(1D)}\,dt = 1$ and $\int \mathbf 1_{d(x,z)\le(R_0+2)\sigma}\,dx = \pi(R_0+2)^2\sigma^2$) gives, using Cauchy–Schwarz in $(t',z)$ and (2.9),
+       $$
+       |\mathrm{I}_{\mathrm{r2,bdd}}| \le 2\cdot\frac{2}{3\pi\sigma^2}\cdot 315\cdot 12\cdot\frac{80 M_1}{\gamma^{5/2}\sigma^2}\cdot \pi(R_0+2)^2\sigma^2 \cdot \sqrt{2}\cdot\frac{6}{B}
+       \le \frac{10^6 M_1(R_0+2)^2}{\gamma^{5/2}\sigma^2}\cdot\frac{6}{B} \le \frac{6}{10^4} < 0.001.
+       $$
+     - *Scheffé error piece ($(f_{t,x}-\phi_i)M_0 + E_{t,x}$):* Using $|w(t',z-\delta y)-w(t',z)|\le 1$, overlap $\le 315$, the lower bound $1 \le 4\pi\sigma^2 e^{(R_0+2)^2/3} p_{t_0}^{(2D)}(x-\zeta)$ on $B_{(R_0+2)\sigma}(x)$, and Jensen's inequality for the concave function $u \mapsto u(1 + \log^+(1/u))$ on $[0,\infty)$ (both over $i$ and over $(t,x,t')$ with weight $m(t,x,t')\,p_{\tau^2-\tau_{\mathrm{in}}^2}^{(1D)}(t-t')$, total integral $\le M_1$), together with (2.3), (2.6), and $\frac{1+\log J}{\sqrt{J}} \le \frac{10}{J^{1/4}}$ for all $J\ge 1$,
+       $$
+       |\mathrm{I}_{\mathrm{r2,err}}| \le 2\cdot\frac{2}{3\pi\sigma^2}\cdot 12\cdot 315\cdot \frac{581}{\gamma^{3/2}}\cdot 4\pi\sigma^2 e^{(R_0+2)^2/3}\cdot \frac{\sqrt{2}\,M_1}{\sqrt{J}}\left(1 + \log^+\frac{\sqrt{J}}{\sqrt{2}}\right)
+       $$
+       $$
+       \le 10^8 \gamma^{-3/2} e^{(R_0+2)^2/3} M_1 \cdot \frac{10}{J^{1/4}}
+       \le 10^{66} M_1^{12}\cdot\frac{1}{10^{70} M_1^{12}} < 0.001.
+       $$
+
+Summing all bounds on the right-hand side of (2.8) gives $|\mathrm{RHS}| < 0.001\times 7 + 0.006 = 0.013 < 0.10 < \mathrm{LHS}$, a contradiction. Hence $32\varepsilon > \sigma_J$.
+
+**Step 8 (Explicit tower bound on $1/\sigma_J$).**
+Put $y_k := \min(\tau_k, \sigma_k)$ and $W_k := \log_2(1/y_k) \ge 10$. From our definitions,
+$$
+D_k \le \frac{10^{36} M_1^7}{y_k^2}, \qquad B_k \le \frac{10^{41} M_1^7}{y_k^2}, \qquad N_k \le \frac{10^{82} M_1^{14}}{y_k^4}, \qquad B_k C_{\mathrm{step}} \le \frac{10^{62} M_1^{11}}{y_k^2},
+$$
+so $1/s_{k,N_k} \le y_k^{-1}(10^{62} M_1^{11}/y_k^2)^{10^{82} M_1^{14}/y_k^4}$ and $1/y_{k+1} \le 10^{21} M_1^5 / s_{k,N_k}^2$. Taking $\log_2$ and setting $A_0 := 10^{100} M_1^{15}$ gives $W_{k+1} \le A_0 \cdot 2^{5 W_k}$ for all $k\ge 0$. Set $U_k := \max(W_k, \log_2 A_0) + 1$, so $U_{k+1} \le 2^{6 U_k} + \log_2 A_0 + 1$. Since $W_0 = \log_2(1000(R_0+2)) \le \log_2 A_0$, we have $6 U_0 \le 6(\log_2 A_0 + 2) \le 10^4 M_1$, so $m_0 := \max(3, \log^*(6 U_0))$ satisfies $m_0 \le 10^4 M_1 \le J$ and $6 U_0 \le \operatorname{tow}_2(m_0)$. By induction, if $6 U_k \le \operatorname{tow}_2(m)$ with $m \ge 3$ (so $\operatorname{tow}_2(m) \ge 16$), then
+$$
+6 U_{k+1} \le 6\big(2^{\operatorname{tow}_2(m)} + \operatorname{tow}_2(m)\big) \le 12\cdot 2^{\operatorname{tow}_2(m)} \le 2^{\operatorname{tow}_2(m) + 4} \le 2^{2^{\operatorname{tow}_2(m)}} = \operatorname{tow}_2(m+2).
+$$
+Thus $\log_2(1/(32\sigma_J)) \le 5 + W_J \le 6 U_J \le \operatorname{tow}_2(m_0 + 2J) \le \operatorname{tow}_2(3J)$. Since $1/\varepsilon < 32/\sigma_J \le 2^{\operatorname{tow}_2(3J)} = \operatorname{tow}_2(3J+1)$, we obtain
+$$
+\log^*(1/\varepsilon) \ \le\ 3 J + 1 \ \le\ 4\cdot 10^{280} M_1^{48}.
+$$
+Substituting $M_1 = 2(\operatorname{cost}(b) + 1)$ and noting $2\cdot (4\cdot 10^{280})^{1/48} < 2\cdot 10^6 < 10^7$ yields $\operatorname{cost}(b) + 1 \ge 10^{-7}(\log^*(1/\varepsilon))^{1/48}$. Finally, Proposition 1.2 Step 1 of `earlier/research.md` gives $\operatorname{cost}(b) \ge c_1 > 0$ uniformly for all $\varepsilon \in (0, 1/4)$, which absorbs the $-1$ offset into a smaller positive constant $c_0$. $\square$
+
+---
+
+### 2.3 Numerical Verification of Lemmas 2.2(1)–(2) [NUMERICAL]
+
+We tested both parts of Lemma 2.2 numerically in `scripts/test_rank2_scheffe.c` (compiled and run with `clang -O2`, $256\times 256$ periodic FFT grid on $[-4,4]^2$):
+1. **$SL_2$ conjugation (Lemma 2.2(2)):** Across $5000$ random unit traceless $2\times 2$ matrices (both hyperbolic and elliptic), the maximum conjugation error was $7.08\times 10^{-14}$ and $\max |P|_F\sqrt{|\det M_0|} = 1.0000 \le 2.0$.
+2. **Quantitative Rank-2 Scheffé Lemma (Lemma 2.2(1)):** On five smooth test fields $w$ (affine + localized bump, vortex spike of radius $0.1$, rank-1 strip of width $0.08$, anti-holomorphic + oscillatory perturbation, and multi-spike perturbation), the $L^\infty$ bound $\|\Phi\|_{L^\infty(B_1)} \le m + \epsilon$ held in every case, and the ratio $\frac{\|f - \operatorname{Re}\Phi\|_{L^1(B_{1/2})}}{145\epsilon(1 + \log^+(m/\epsilon))}$ stayed in $[0.0000, 0.0017]$.
+
+---
+
+## 3. Q2: Extending the Discrete Model to Richer Classes of Moves (2026-11-26 12:55 EST)
+
+We systematically examine the four extensions listed in Q2 of `brief.md`.
+
+### 3.1 Non-Axis-Parallel Rectangle Turns, Rotated Squares, Small-Disk Rotations, and General Convex Bi-Lipschitz Domains + Vertical Shears [PROVED]
+
+Theorem 1.1 does not depend on rectangles being axis-parallel. It extends cleanly to arbitrary orientations, arbitrary rotations of small disks, and arbitrary bi-Lipschitz maps supported in injectively embedded convex domains.
+
+**Theorem 3.1 (Convex bi-Lipschitz domains + vertical shears).** *Let $\kappa\in(0,1/2)$, $0\le\delta\le\kappa/8$, and $0<\varepsilon<\kappa/16$, with $K_\varepsilon := \lceil\log_2(1/\varepsilon)\rceil$. Let $F = f_N\circ\cdots\circ f_1$ be a finite composition of area-preserving bijections on $\mathbb T^2$ of two types:*
+1. ***Type C ($i\in\mathcal C$):*** *area-preserving bi-Lipschitz maps $f_i$ fixing $\mathbb T^2\setminus\Omega_i$ pointwise, where $\Omega_i\subset\mathbb T^2$ is the injective projection of an open bounded convex set $\widehat\Omega_i\subset\mathbb R^2$ of Euclidean diameter $D_i := \operatorname{diam}(\widehat\Omega_i)$ and perimeter $P_i := \mathcal H^1(\partial\widehat\Omega_i) \le \pi D_i$. Charge $f_i$ by*
+   $$
+   c(f_i) := 8 D_i^2 + |\Omega_i|\log^+\operatorname{Lip}_d(f_i^{-1}|_{\Omega_i}),
+   $$
+   *where $\operatorname{Lip}_d(f_i^{-1}|_{\Omega_i}) := \sup_{z,w\in\Omega_i,\,z\ne w}\frac{d(f_i^{-1}z,f_i^{-1}w)}{d(z,w)}$ is taken in the torus distance $d$. Put $\widetilde A_C := \sum_{i\in\mathcal C} c(f_i)$ and $M_C := 1 + \sum_{i\in\mathcal C}|\Omega_i| \le 1 + \frac{1}{8}\widetilde A_C$.*
+2. ***Type S ($j\in\mathcal S$):*** *vertical shears $(x,y)\mapsto(x, y + g_j(x)\bmod 1)$ with $g_j\in BV(\mathbb T)$ and total cost $A_S := \sum_{j\in\mathcal S}\operatorname{TV}(g_j)$.*
+
+*Then for $\Psi := F^{-1}$ and any bounded-marginal measure $\pi$ supported off the measure-zero union of preimages of $\partial\Omega_i$ and shear discontinuity lines,*
+$$
+\iint_{\mathbb T^2\times\mathbb T^2}\log\frac{d_\varepsilon(\Psi u,\Psi v)}{d_\varepsilon(u,v)}\,d\pi(u,v)
+\ \le\ \widetilde A_C + 2 M_C\left(1 + \log\!\left(1 + \frac{4(2+4K_\varepsilon)A_S}{M_C}\right)\right).
+$$
+*In particular, if $|F(A_1)\triangle E|\le\delta$ for a set $E$ that is $\kappa$-mixed at scale $\varepsilon < (\kappa/16)^2$, then $\widetilde A_C + A_S \ge c_\kappa L/\log L - 1$.*
+
+*Special cases with $\operatorname{Lip}_d(f_i^{-1}|_{\Omega_i}) = 1$ (so $c(f_i) = 8 D_i^2$, matching the smooth realization cost $O(D_i^2)$):*
+- *half-turns of injectively embedded rectangles at arbitrary angles $\theta_i\in[0,\pi)$ (since $z\mapsto 2c-z$ is a global isometry of $\mathbb T^2$);*
+- *$\pm 90^\circ$ quarter-turns of injectively embedded squares at arbitrary angles $\theta_i\in[0,\pi)$ (since $z\mapsto c \pm J(z-c)$ is a global isometry of $\mathbb T^2$);*
+- *arbitrary-angle rotations of open disks $B_{r_i}(c_i)$ of radius $r_i \le 1/4$ (since on $B_{1/4}(c_i)$ Euclidean distance equals torus distance $d$, so every rotation about $c_i$ is an exact $d$-isometry of $B_{r_i}(c_i)$).*
+
+*Proof.* Steps 1, 2, 4, 5, and 6 of Theorem 1.1 (`earlier/research.md` §2.2) use only that each move in $\mathcal C$ preserves area and fixes $\mathbb T^2\setminus\Omega_i$ pointwise (so $x(u_k)$ is constant between visits to $\{\Omega_i\}$, and $\nu(\mathcal P) = 1 + \sum_{i\in\mathcal C}|\Omega_i| = M_C$). It remains only to check Step 3 for a single reversed move $\psi_i = f_{N+1-i}^{-1}$ supported in $\Omega_i$.
+- Pairs with both points outside $\Omega_i$ contribute $0$; pairs with both points inside $\Omega_i$ contribute at most $|\Omega_i|\log^+\operatorname{Lip}_d(\psi_i|_{\Omega_i})$ through the first marginal of $\pi_{i-1}$.
+- For a crossing pair ($z\in\Omega_i, w\notin\Omega_i$), let $\ell(z) := \operatorname{dist}_{\mathbb R^2}(\hat z, \partial\widehat\Omega_i)$ for the unique lift $\hat z\in\widehat\Omega_i$. By injectivity of $\widehat\Omega_i \to \mathbb T^2$, any torus geodesic from $z$ to $w$ lifts to a segment leaving $\widehat\Omega_i$, so $d(z,w) \ge \ell(z)$. Since $\psi_i(\Omega_i) = \Omega_i$, we have $d(\psi_i z, z) \le D_i$, so $\log^+\frac{d(\psi_i z, w)}{d(z, w)} \le \log(1 + \frac{D_i}{\ell(z)})$.
+- Let $r_{\mathrm{in}} := \sup_{z\in\Omega_i}\ell(z) \le D_i/2$ be the inradius of $\widehat\Omega_i$. For $0 < s < r_{\mathrm{in}}$, the inner parallel set $\widehat\Omega_{i,s} := \{\hat z\in\widehat\Omega_i : \ell(\hat z) > s\}$ is convex and contained in $\widehat\Omega_i$, so its perimeter satisfies $\mathcal H^1(\partial\widehat\Omega_{i,s}) \le P_i \le \pi D_i$ (by Cauchy's perimeter monotonicity for nested convex sets and Barbier/Crofton's bound $P_i \le \pi D_i$). By the coarea formula applied to the $1$-Lipschitz function $\ell$ ($|\nabla\ell|=1$ a.e. in $\widehat\Omega_i$), $|\{\ell < t\}| = \int_0^t \mathcal H^1(\partial\widehat\Omega_{i,s})\,ds \le \pi D_i t$ for all $t\in(0, r_{\mathrm{in}}]$.
+- Integrating by parts over both crossing orderings ($z\in\Omega_i, w\notin\Omega_i$ and vice versa), since $|\Omega_i| \le \pi D_i r_{\mathrm{in}}$ and $r_{\mathrm{in}}/D_i \le 1/2$,
+  $$
+  2\int_{\Omega_i}\log\!\left(1 + \frac{D_i}{\ell(z)}\right)dz
+  = 2|\Omega_i|\log\!\left(1 + \frac{D_i}{r_{\mathrm{in}}}\right) + 2\int_0^{r_{\mathrm{in}}}\frac{D_i}{t(t+D_i)}|\{\ell < t\}|\,dt
+  $$
+  $$
+  \le 2\pi D_i^2 \left[\frac{r_{\mathrm{in}}}{D_i}\log\!\left(1 + \frac{D_i}{r_{\mathrm{in}}}\right) + \log\!\left(1 + \frac{r_{\mathrm{in}}}{D_i}\right)\right]
+  \le 2\pi D_i^2\left(\frac12\log 3 + \log\frac32\right) < 6 D_i^2 < 8 D_i^2,
+  $$
+  using that $v\mapsto v\log(1 + 1/v)$ is increasing on $(0, 1/2]$. Note also $|\Omega_i| \le \frac{\pi}{4} D_i^2 < D_i^2 \le \frac18 c(f_i)$, so $M_C \le 1 + \frac18\widetilde A_C$. $\square$
+
+---
+
+### 3.2 Small-Disk General Area-Preserving Maps Charged by Flow Cost (Q2, Item 4) [PROVED]
+
+What happens in the fourth model of Q2 — arbitrary smooth divergence-free flows supported in disks, charged by the cost of the cheapest smooth flow realizing them? We prove that at fixed disk radius $r = 1/4$, this model is **equivalent up to an absolute constant factor to the full continuous mixing problem $M(\varepsilon)$** (so extending Theorem 1.1 to it is equivalent to settling the Main Goal!).
+
+**Proposition 3.2 (Equivalence of the radius-$1/4$ disk-flow model to general smooth flows).** *There is an absolute constant $C_0 > 0$ such that for every smooth divergence-free velocity field $b$ on $[0,1]\times\mathbb T^2$ with $\int_{\mathbb T^2} b(t,z)\,dz \equiv 0$ and flow $X_t$, and every $\eta > 0$, there exists a finite composition $Y = \Phi_K\circ\cdots\circ\Phi_1$ where each $\Phi_k$ is the time-one map of a smooth divergence-free velocity field $v_k$ compactly supported in an open disk $B_{1/4}(c_k)\subset\mathbb T^2$, such that*
+$$
+\sup_{z\in\mathbb T^2} d\big(Y(z), X_1(z)\big) < \eta \qquad \text{and} \qquad \sum_{k=1}^K \operatorname{cost}(v_k) \ \le\ C_0\,\operatorname{cost}(b) + \eta.
+$$
+*(If $b$ has nonzero spatial mean, subtracting the mean leaves the mixing property invariant up to a rigid translation.)*
+
+*Proof.* Let $c_1,\dots,c_{16}$ be the $4\times 4$ grid $(\frac{a}{4},\frac{b}{4}) \in \mathbb T^2$ ($a,b\in\{0,1,2,3\}$). Every point of $\mathbb T^2$ lies within distance $\frac{\sqrt{2}}{8} < \frac14$ of some $c_\alpha$, so there exists a fixed smooth partition of unity $\{\chi_\alpha\}_{\alpha=1}^{16}$ on $\mathbb T^2$ with $\operatorname{supp}(\chi_\alpha)\subset B_{1/4}(c_\alpha)$ and $\sum_{\alpha=1}^{16}\chi_\alpha \equiv 1$.
+Since $\operatorname{div} b(t,\cdot) = 0$ and $\int_{\mathbb T^2} b(t,z)\,dz = 0$, for each $t\in[0,1]$ there is a unique smooth stream function $\psi(t,\cdot)\in C^\infty(\mathbb T^2)$ with $\int_{\mathbb T^2}\psi(t,z)\,dz = 0$ and $b(t,\cdot) = \nabla^\perp\psi(t,\cdot) = (-\partial_2\psi, \partial_1\psi)$, smoothly varying in $t$. Define
+$$
+b_\alpha(t,z) := \nabla^\perp\big(\chi_\alpha(z)\psi(t,z)\big) \qquad (\alpha = 1,\dots,16).
+$$
+Each $b_\alpha$ is smooth, divergence-free, compactly supported in $B_{1/4}(c_\alpha)$, and $\sum_{\alpha=1}^{16} b_\alpha = \nabla^\perp\psi = b$. By the product rule, $|D_x b_\alpha|_F = |D^2(\chi_\alpha\psi)|_F \le |D^2\psi|_F + 2|\nabla\chi_\alpha||\nabla\psi| + |D^2\chi_\alpha||\psi|$. Applying the 1D fundamental theorem of calculus on horizontal and vertical circles to any mean-zero smooth $f$ on $\mathbb T^2$ (as in Lemma 2.4) gives $\|f\|_{L^1(\mathbb T^2)} \le \|\partial_1 f\|_{L^1} + \|\partial_2 f\|_{L^1} \le \sqrt{2}\|Df\|_{L^1}$; applying this to $\nabla\psi$ and $\psi$ yields $\|\psi(t)\|_{L^1} \le \sqrt{2}\|\nabla\psi(t)\|_{L^1} \le 2\|D^2\psi(t)\|_{L^1} = 2\|D_x b(t)\|_{L^1}$. Hence there is an absolute constant $C_0$ (depending only on the fixed cutoffs $\chi_\alpha$) such that
+$$
+\sum_{\alpha=1}^{16} \|D_x b_\alpha(t,\cdot)\|_{L^1(\mathbb T^2)} \ \le\ C_0\,\|D_x b(t,\cdot)\|_{L^1(\mathbb T^2)} \qquad \forall\, t\in[0,1].
+$$
+
+Now let $N \ge 1$ be an integer, set $h := 1/N$ and $t_j := j h$ ($j = 0,\dots,N-1$). For each $j$ and $\alpha$, let $\Phi_{j,\alpha}$ be the time-one map of the rescaled steady field $v_{j,\alpha}(s,z) := h\,b_\alpha(t_j, z)$ ($s\in[0,1]$), which is compactly supported in $B_{1/4}(c_\alpha)$ with $\operatorname{cost}(v_{j,\alpha}) = h\|D_x b_\alpha(t_j,\cdot)\|_{L^1}$. Let $S_j := \Phi_{j,16}\circ\cdots\circ\Phi_{j,1}$ and $Y^{(N)} := S_{N-1}\circ\cdots\circ S_0$.
+Because $b$ and all $b_\alpha$ are smooth on $[0,1]\times\mathbb T^2$, let $M_\infty := \sup_{t,z,\alpha}(|b_\alpha| + |D_x b_\alpha| + |\partial_t b_\alpha|) + \sup_{t,z}(|b| + |D_x b| + |\partial_t b|)$. Standard Taylor expansion of ODEs over one step $h$ gives, uniformly in $z\in\mathbb T^2$ and $j$,
+$$
+d\big(S_j(z),\, z + h b(t_j, z)\big) \le C_1 h^2, \qquad d\big(X_{t_{j+1}}\circ X_{t_j}^{-1}(z),\, z + h b(t_j, z)\big) \le C_1 h^2,
+$$
+where $C_1$ depends on $M_\infty$, while $X_{t_{j+1}}\circ X_{t_j}^{-1}$ is $e^{h M_\infty}$-Lipschitz. By discrete Gronwall induction, $\sup_{z\in\mathbb T^2} d(Y^{(N)}(z), X_1(z)) \le 2 C_1 h\,e^{M_\infty} \to 0$ as $N\to\infty$. Meanwhile, by Riemann-sum convergence for the continuous functions $t\mapsto \|D_x b_\alpha(t,\cdot)\|_{L^1}$,
+$$
+\sum_{j=0}^{N-1}\sum_{\alpha=1}^{16} \operatorname{cost}(v_{j,\alpha})
+= h\sum_{j=0}^{N-1}\sum_{\alpha=1}^{16} \|D_x b_\alpha(t_j,\cdot)\|_{L^1}
+\ \xrightarrow[N\to\infty]{}\ \sum_{\alpha=1}^{16}\operatorname{cost}(b_\alpha) \le C_0\,\operatorname{cost}(b).
+$$
+Choosing $N$ sufficiently large gives both inequalities. $\square$
+
+*Remark (what breaks in Theorem 1.1 for Q2, item 4).* Proposition 3.2 explains concretely why Theorem 1.1 cannot directly extend to disk-supported maps charged by flow cost: (1) Step 5 fails because $N$ tiny-angle flows supported in $B_{1/4}$ have total flow cost $O(1)$ while $\sum |B_{1/4}| = \frac{\pi}{16} N \to \infty$ (the visit count $M_C$ blows up); and (2) Step 3 fails because a rescaled copy of `sweeping-parallel-bands` inside $B_r(c)$ of flow cost $a_i = C r^2 n$ achieves interior pair-stretching $\gtrsim r^2 n\log n \asymp a_i\log(a_i/r^2) \gg a_i$.
+
+---
