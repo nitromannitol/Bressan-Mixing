@@ -56,3 +56,5 @@ import Bressan.SpeedBandsTickets
 import Bressan.SpeedRefinementRounds
 import Bressan.SpeedRefinementShear
 import Bressan.SpeedRefinementIdentity
+import Bressan.SeparationStream
+import Bressan.SeparationCutoff

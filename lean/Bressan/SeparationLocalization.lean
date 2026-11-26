@@ -2,6 +2,7 @@ import Bressan.PlaneODE
 import Bressan.SeparationReversal
 import Bressan.FlowDivergence
 import Bressan.SmallRadii
+import Bressan.SeparationCutoff
 
 /-! # Localization and dilation of the reversed flow
 
@@ -14,9 +15,58 @@ trajectories, the field `∇^⊥(χψ)` agrees with `u` there, has speed at most
 any prescribed smaller area. -/
 noncomputable section
 open Set MeasureTheory
-open scoped ContDiff ENNReal
+open scoped ContDiff ENNReal Topology
 namespace Bressan.Separation
-open Bressan.Repair
+open Bressan.Repair Bressan.Separation.Localize
+
+/-- The cost of a smooth field as an iterated lower integral over `[0,1]` and the unit cell. -/
+private theorem cost_lintegral {u : ℝ → Plane → Plane} (hu : ContDiff ℝ ∞ (Function.uncurry u)) :
+    ∫⁻ t in Icc (0:ℝ) 1, ∫⁻ p in unitCell, ENNReal.ofReal (gradientSize (fderiv ℝ (u t) p)) =
+      ENNReal.ofReal (∫ t in (0:ℝ)..1, ∫ p in unitCell, gradientSize (fderiv ℝ (u t) p)) := by
+  set G : ℝ × Plane → ℝ := fun z => gradientSize (fderiv ℝ (u z.1) z.2) with hG
+  have hDu : Continuous (fun z : ℝ × Plane => fderiv ℝ (u z.1) z.2) :=
+    (ContDiff.fderiv (n := 0) (f := fun (z : ℝ × Plane) (y : Plane) => u z.1 y)
+      (g := fun z => z.2) (hu.comp ((contDiff_fst.comp contDiff_fst).prodMk contDiff_snd))
+      contDiff_snd (by simp)).continuous
+  have hgs : Continuous gradientSize := by
+    unfold gradientSize
+    refine Real.continuous_sqrt.comp (continuous_finsetSum _ fun i _ => ?_)
+    exact ((ContinuousLinearMap.apply ℝ Plane (EuclideanSpace.single i 1)).continuous.norm).pow 2
+  have hGc : Continuous G := hgs.comp hDu
+  have cellBall : unitCell ⊆ Metric.closedBall (0:Plane) 2 := by
+    intro p hp
+    rw [Metric.mem_closedBall, dist_zero_right]
+    have h0 := hp 0
+    have h1 := hp 1
+    refine (norm_le_abs_coords p).trans ?_
+    rw [abs_of_nonneg h0.1, abs_of_nonneg h1.1]
+    linarith [h0.2, h1.2]
+  have cellFin : volume unitCell < ⊤ :=
+    (measure_mono cellBall).trans_lt measure_closedBall_lt_top
+  obtain ⟨M, hM⟩ := ((isCompact_Icc (a := (0:ℝ)) (b := 1)).prod
+    (isCompact_closedBall (0:Plane) 2)).exists_bound_of_continuousOn hGc.continuousOn
+  have inner : ∀ t, ∫⁻ p in unitCell, ENNReal.ofReal (G (t, p)) =
+      ENNReal.ofReal (∫ p in unitCell, G (t, p)) := by
+    intro t
+    have hint : IntegrableOn (fun p => G (t, p)) unitCell :=
+      ((hGc.comp (continuous_const.prodMk continuous_id)).continuousOn.integrableOn_compact
+        (isCompact_closedBall (0:Plane) 2)).mono_set cellBall
+    exact (ofReal_integral_eq_lintegral_ofReal hint
+      (ae_of_all _ fun p => gradientSize_nonneg _)).symm
+  change ∫⁻ t in Icc (0:ℝ) 1, ∫⁻ p in unitCell, ENNReal.ofReal (G (t, p)) =
+    ENNReal.ofReal (∫ t in (0:ℝ)..1, ∫ p in unitCell, G (t, p))
+  simp_rw [inner]
+  have hF_meas : StronglyMeasurable (fun t => ∫ p in unitCell, G (t, p)) :=
+    hGc.stronglyMeasurable.integral_prod_right'
+  have hF_int : IntegrableOn (fun t => ∫ p in unitCell, G (t, p)) (Ioc 0 1) := by
+    refine IntegrableOn.of_bound measure_Ioc_lt_top hF_meas.aestronglyMeasurable
+      (M * volume.real unitCell) ?_
+    refine (ae_restrict_iff' measurableSet_Ioc).mpr (Filter.Eventually.of_forall fun t ht => ?_)
+    exact norm_setIntegral_le_of_norm_le_const cellFin fun p hp =>
+      hM (t, p) ⟨⟨ht.1.le, ht.2⟩, cellBall hp⟩
+  rw [intervalIntegral.integral_of_le zero_le_one, ofReal_integral_eq_lintegral_ofReal hF_int
+    (ae_of_all _ fun t => integral_nonneg fun p => gradientSize_nonneg _)]
+  exact (setLIntegral_congr Ioc_ae_eq_Icc).symm
 
 /-- The localization of a periodic divergence-free field by a cutoff of its stream function. -/
 theorem localization : ∃ C₀ > (0:ℝ), ∀ u : ℝ → Plane → Plane,
@@ -30,7 +80,174 @@ theorem localization : ∃ C₀ > (0:ℝ), ∀ u : ℝ → Plane → Plane,
       (∀ t ∈ Icc (0:ℝ) 1, ∀ p, ‖w t p‖ ≤ C₀ * V) ∧
       totalVariation 1 w ≤ ENNReal.ofReal
         (C₀ * ((∫ t in (0:ℝ)..1, ∫ p in unitCell, gradientSize (fderiv ℝ (u t) p)) + V)) := by
-  sorry
+  -- Bounds for the cutoff `χ`, its rotated gradient `∇^⊥χ` and their differentials on the box.
+  have bound : ∀ {E : Type} [NormedAddCommGroup E] {f : Plane → E}, Continuous f →
+      ∃ K, 0 ≤ K ∧ ∀ p ∈ box 4, ‖f p‖ ≤ K := by
+    intro E _ f hf
+    obtain ⟨K, hK⟩ := (box_compact 4).exists_bound_of_continuousOn hf.continuousOn
+    exact ⟨max K 0, le_max_right _ _, fun p hp => (hK p hp).trans (le_max_left _ _)⟩
+  obtain ⟨K₁, K₁0, hK₁⟩ := bound cutoff_smooth.continuous
+  obtain ⟨K₂, K₂0, hK₂⟩ := bound (cutoff_smooth.continuous_fderiv (by simp))
+  obtain ⟨K₃, K₃0, hK₃⟩ := bound cutoffPerp_smooth.continuous
+  obtain ⟨K₄, K₄0, hK₄⟩ := bound (cutoffPerp_smooth.continuous_fderiv (by simp))
+  set K := K₁ + K₂ + K₃ + K₄ with hK
+  have K0 : 0 ≤ K := by positivity
+  refine ⟨2432 * K + 1, by positivity, fun u hu hper hdiv V hV => ?_⟩
+  have V0 : 0 ≤ V := (norm_nonneg _).trans (hV 0 ⟨le_rfl, zero_le_one⟩ 0)
+  set ψ := streamFunction u with hψ
+  have hψs : ContDiff ℝ ∞ (Function.uncurry ψ) := streamFunction_smooth hu
+  have hut : ∀ t, ContDiff ℝ ∞ (u t) := fun t => hu.comp (contDiff_const.prodMk contDiff_id)
+  -- The field `w = χ u + ψ ∇^⊥χ`, which equals `∇^⊥(χψ)` when `∇^⊥ψ = u`.
+  set w : ℝ → Plane → Plane := fun t p => cutoff p • u t p + ψ t p • cutoffPerp p with hw
+  set Lψ : ℝ → Plane → (Plane →L[ℝ] ℝ) := fun t p => u t p 1 • coordCLM 0 - u t p 0 • coordCLM 1
+    with hLψ
+  have hDw : ∀ t ∈ Icc (0:ℝ) 1, ∀ p, HasFDerivAt (w t)
+      ((cutoff p • fderiv ℝ (u t) p + (fderiv ℝ cutoff p).smulRight (u t p)) +
+        (ψ t p • fderiv ℝ cutoffPerp p + (Lψ t p).smulRight (cutoffPerp p))) p := by
+    intro t ht p
+    have h1 := (cutoff_hasFDerivAt p).smul ((hut t).differentiable (by simp) p).hasFDerivAt
+    have h2 := (streamFunction_hasFDerivAt hu (hdiv t ht) p).smul (cutoffPerp_hasFDerivAt p)
+    exact h1.add h2
+  have off : ∀ t p, p ∉ box 4 → w t p = 0 := by
+    intro t p hp
+    obtain ⟨h1, h2⟩ := cutoff_off_box hp
+    simp [hw, h1, h2]
+  have hDoff : ∀ t p, p ∉ box 4 → fderiv ℝ (w t) p = 0 := by
+    intro t p hp
+    have : w t =ᶠ[𝓝 p] fun _ => 0 := by
+      filter_upwards [(box_closed 4).isOpen_compl.mem_nhds hp] with q hq using off t q hq
+    rw [this.fderiv_eq, fderiv_const_apply]
+  have hψb : ∀ t ∈ Icc (0:ℝ) 1, ∀ p ∈ box 4, |ψ t p| ≤ 16 * V := by
+    intro t ht p hp
+    refine (streamFunction_bound (hV t ht) p).trans ?_
+    nlinarith [norm_le_of_mem_box hp]
+  refine ⟨w, ?_, ?_, off, ?_, ?_, ?_⟩
+  · show ContDiff ℝ ∞ (fun z : ℝ × Plane =>
+      cutoff z.2 • Function.uncurry u z + Function.uncurry ψ z • cutoffPerp z.2)
+    exact ((cutoff_smooth.comp contDiff_snd).smul hu).add
+      (hψs.smul (cutoffPerp_smooth.comp contDiff_snd))
+  · intro t _ p hp
+    obtain ⟨h1, h2⟩ := cutoff_box_two hp
+    simp [hw, h1, h2]
+  · intro t ht p
+    rw [divergence_eq, (hDw t ht p).fderiv]
+    have du := hdiv t ht p
+    rw [divergence_eq] at du
+    have dg := cutoffPerp_divergence p
+    obtain ⟨g0, g1⟩ := cutoffPerp_apply p
+    simp [hLψ, fderiv_cutoff_apply, g0, g1]
+    linear_combination cutoff p * du + ψ t p * dg
+  · intro t ht p
+    by_cases hp : p ∈ box 4
+    · have c1 : |cutoff p| ≤ K := by
+        have := hK₁ p hp; rw [Real.norm_eq_abs] at this; linarith
+      have c3 : ‖cutoffPerp p‖ ≤ K := by have := hK₃ p hp; linarith
+      calc ‖w t p‖ ≤ ‖cutoff p • u t p‖ + ‖ψ t p • cutoffPerp p‖ := norm_add_le _ _
+        _ = |cutoff p| * ‖u t p‖ + |ψ t p| * ‖cutoffPerp p‖ := by
+          rw [norm_smul, norm_smul, Real.norm_eq_abs, Real.norm_eq_abs]
+        _ ≤ K * V + (16 * V) * K := by
+          gcongr
+          · exact hV t ht p
+          · exact hψb t ht p hp
+        _ ≤ (2432 * K + 1) * V := by nlinarith
+    · rw [off t p hp, norm_zero]; positivity
+  · -- The cost.
+    set G : ℝ → Plane → ℝ≥0∞ := fun t p => ENNReal.ofReal (gradientSize (fderiv ℝ (u t) p))
+      with hG
+    have pw : ∀ t ∈ Icc (0:ℝ) 1, ∀ p, ENNReal.ofReal (frobenius (fderiv ℝ (w t) p)) ≤
+        (box 4).indicator (fun p => ENNReal.ofReal (4 * K) * G t p +
+          ENNReal.ofReal (38 * K * V)) p := by
+      intro t ht p
+      by_cases hp : p ∈ box 4
+      · have K4 : 0 ≤ 4 * K := by linarith
+        rw [indicator_of_mem hp, hG, ← ENNReal.ofReal_mul K4,
+          ← ENNReal.ofReal_add (mul_nonneg K4 (gradientSize_nonneg _)) (by positivity)]
+        apply ENNReal.ofReal_le_ofReal
+        rw [(hDw t ht p).fderiv]
+        refine (frobenius_le _).trans ?_
+        have hDu := norm_le_gradientSize (fderiv ℝ (u t) p)
+        have c1 : |cutoff p| ≤ K := by
+          have := hK₁ p hp; rw [Real.norm_eq_abs] at this; linarith
+        have c2 : ‖fderiv ℝ cutoff p‖ ≤ K := by have := hK₂ p hp; linarith
+        have c3 : ‖cutoffPerp p‖ ≤ K := by have := hK₃ p hp; linarith
+        have c4 : ‖fderiv ℝ cutoffPerp p‖ ≤ K := by have := hK₄ p hp; linarith
+        have hL : ‖Lψ t p‖ ≤ 2 * V := by
+          have a0 := (coord_le_norm (u t p) 0).trans (hV t ht p)
+          have a1 := (coord_le_norm (u t p) 1).trans (hV t ht p)
+          calc ‖Lψ t p‖ ≤ ‖u t p 1 • coordCLM 0‖ + ‖u t p 0 • coordCLM 1‖ := norm_sub_le _ _
+            _ ≤ |u t p 1| * 1 + |u t p 0| * 1 := by
+              rw [norm_smul, norm_smul, Real.norm_eq_abs, Real.norm_eq_abs]
+              gcongr
+              · exact coordCLM_norm_le 0
+              · exact coordCLM_norm_le 1
+            _ ≤ 2 * V := by linarith
+        have hu' := hV t ht p
+        have hψ' := hψb t ht p hp
+        calc 2 * ‖(cutoff p • fderiv ℝ (u t) p + (fderiv ℝ cutoff p).smulRight (u t p)) +
+              (ψ t p • fderiv ℝ cutoffPerp p + (Lψ t p).smulRight (cutoffPerp p))‖
+            ≤ 2 * ((|cutoff p| * ‖fderiv ℝ (u t) p‖ + ‖fderiv ℝ cutoff p‖ * ‖u t p‖) +
+              (|ψ t p| * ‖fderiv ℝ cutoffPerp p‖ + ‖Lψ t p‖ * ‖cutoffPerp p‖)) := by
+              gcongr
+              refine (norm_add_le _ _).trans (add_le_add ((norm_add_le _ _).trans (le_of_eq ?_))
+                ((norm_add_le _ _).trans (le_of_eq ?_)))
+              · rw [norm_smul, ContinuousLinearMap.norm_smulRight_apply, Real.norm_eq_abs]
+              · rw [norm_smul, ContinuousLinearMap.norm_smulRight_apply, Real.norm_eq_abs]
+          _ ≤ 2 * ((K * (2 * gradientSize (fderiv ℝ (u t) p)) + K * V) +
+              (16 * V * K + 2 * V * K)) := by
+              gcongr
+          _ = 4 * K * gradientSize (fderiv ℝ (u t) p) + 38 * K * V := by ring
+      · rw [indicator_of_notMem hp, hDoff t p hp]
+        simp [frobenius]
+    have hmeasbox : MeasurableSet (box 4) := (box_closed 4).measurableSet
+    have vol4 : volume (box 4) = ENNReal.ofReal 64 := by
+      rw [box_volume (by norm_num)]; norm_num
+    have perG : ∀ t p k, G t (p + lattice k) = G t p := by
+      intro t p k
+      have e : fderiv ℝ (u t) (p + lattice k) = fderiv ℝ (u t) p := by
+        have : (fun q => u t (q + lattice k)) = u t := funext fun q => hper t q k
+        rw [← fderiv_comp_add_right, this]
+      simp only [hG, e]
+    have inner : ∀ t ∈ Icc (0:ℝ) 1, ∫⁻ p, ENNReal.ofReal (frobenius (fderiv ℝ (w t) p)) ≤
+        ENNReal.ofReal (4 * K) * (81 * ∫⁻ p in unitCell, G t p) +
+          ENNReal.ofReal (38 * K * V) * ENNReal.ofReal 64 := by
+      intro t ht
+      calc ∫⁻ p, ENNReal.ofReal (frobenius (fderiv ℝ (w t) p))
+          ≤ ∫⁻ p, (box 4).indicator (fun p => ENNReal.ofReal (4 * K) * G t p +
+              ENNReal.ofReal (38 * K * V)) p := lintegral_mono (pw t ht)
+        _ = ∫⁻ p in box 4, (ENNReal.ofReal (4 * K) * G t p + ENNReal.ofReal (38 * K * V)) :=
+            lintegral_indicator hmeasbox _
+        _ = ENNReal.ofReal (4 * K) * (∫⁻ p in box 4, G t p) +
+              ENNReal.ofReal (38 * K * V) * volume (box 4) := by
+            rw [lintegral_add_right _ measurable_const,
+              lintegral_const_mul' _ _ ENNReal.ofReal_ne_top, setLIntegral_const]
+        _ ≤ _ := by
+            rw [vol4]
+            gcongr
+            exact lintegral_box_le (perG t)
+    have I0 : 0 ≤ ∫ t in (0:ℝ)..1, ∫ p in unitCell, gradientSize (fderiv ℝ (u t) p) :=
+      intervalIntegral.integral_nonneg zero_le_one
+        (fun t _ => integral_nonneg fun p => gradientSize_nonneg _)
+    set I := ∫ t in (0:ℝ)..1, ∫ p in unitCell, gradientSize (fderiv ℝ (u t) p) with hI
+    calc totalVariation 1 w
+        = ∫⁻ t in Icc 0 1, ∫⁻ p, ENNReal.ofReal (frobenius (fderiv ℝ (w t) p)) := rfl
+      _ ≤ ∫⁻ t in Icc 0 1, (ENNReal.ofReal (4 * K) * (81 * ∫⁻ p in unitCell, G t p) +
+            ENNReal.ofReal (38 * K * V) * ENNReal.ofReal 64) :=
+          setLIntegral_mono' measurableSet_Icc inner
+      _ = ENNReal.ofReal (4 * K) * (81 * ∫⁻ t in Icc 0 1, ∫⁻ p in unitCell, G t p) +
+            ENNReal.ofReal (38 * K * V) * ENNReal.ofReal 64 := by
+          rw [lintegral_add_right _ measurable_const,
+            lintegral_const_mul' _ _ ENNReal.ofReal_ne_top,
+            lintegral_const_mul' _ _ (by norm_num), setLIntegral_const, Real.volume_Icc, sub_zero,
+            ENNReal.ofReal_one, mul_one]
+      _ = ENNReal.ofReal (4 * K) * (81 * ENNReal.ofReal I) +
+            ENNReal.ofReal (38 * K * V) * ENNReal.ofReal 64 := by
+          rw [hG, cost_lintegral hu]
+      _ ≤ ENNReal.ofReal ((2432 * K + 1) * (I + V)) := by
+          rw [show (81:ℝ≥0∞) = ENNReal.ofReal 81 by norm_num, ← ENNReal.ofReal_mul (by norm_num),
+            ← ENNReal.ofReal_mul (by positivity), ← ENNReal.ofReal_mul (by positivity),
+            ← ENNReal.ofReal_add (by positivity) (by positivity)]
+          apply ENNReal.ofReal_le_ofReal
+          nlinarith [mul_nonneg K0 I0, mul_nonneg K0 V0]
 
 /-- The dilation `D(z) = λ (z - c)` conjugates a flow on the plane to the flow of
 `f(t,z) = λ w(t, D⁻¹ z)`. -/
