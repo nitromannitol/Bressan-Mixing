@@ -12,7 +12,7 @@ Background results used without a new check:
 
 ## Status table
 
-Updated 2026-11-26 17:50 EST, against `research.md` as of 17:44 (947 lines). Rows for §§1–3 keep the 17:05 line numbers (§3 moved down by 2 lines; Lemma 3.1 is now at line 399, Theorem 3.2 at line 433). No construction of cost $o(L/\log L)$ and no lower bound for general flows has been claimed.
+Updated 2026-11-26 18:27 EST, against `research.md` as of 18:23 (1182 lines). Rows for §§1–3 keep the 17:05 line numbers (§3 moved down by 2 lines; Lemma 3.1 is now at line 399, Theorem 3.2 at line 433). No construction of cost $o(L/\log L)$ and no lower bound for general flows has been claimed.
 
 | Claim (location in `research.md`) | Verdict | One line |
 |---|---|---|
@@ -29,8 +29,12 @@ Updated 2026-11-26 17:50 EST, against `research.md` as of 17:44 (947 lines). Row
 | Theorem 4.4 (lines 689–752) | **Correct** | (4.9)–(4.11) hold. They remove the core-ratio hypothesis of Neon's Theorem 5.10 (order $\sqrt L$) and give order $L^{1/3}$ for $W^{1,2}$ disk flows. The overstated consequence at lines 532 and 710 is now the product bound $(1+A_{\rm area})(1+A_V)\gtrsim L_0$; fixed (Entries 2–3, items 13 and 15). |
 | §3 citation note (lines 388–390) | **Fixed** | Now cites the earlier order-$\log L$ bound for vortices (Entry 2, item 9). |
 | Theorem 5.1 (lines 801–840) | **Correct** | Neon's band inequality (5.14) summed over blocks of light dyadic scales: the factor $1+32A_{\rm area}/\kappa$ of Neon's Theorem 5.8 becomes $1+2S_{\rm eff}$, and $S_{\rm eff}\le$ the number of occupied turn scales. |
-| Proposition 5.2 (lines 846–873) | **Correct after a stated local fix** | Part 1 is a genuine counterexample to the agent's own heuristic (1.6). Its constant $\frac1{20}$ should be $\frac1{24}$, since $m\le\frac14$ allows $\sqrt m=\frac12$ (line 861). Part 2: one shear stretches pairs by at most $m\log(1+\frac{4c}m)+4c\log(1+\frac m{4c})$. |
-| Proposition 5.3 (lines 882–918) | **Correct** | The loss of order $D\rho$ for pushing a moving disk through a turn of diameter $D$ is sharp even for the signed averaged increment, for one strip-exchange configuration. The overview sentence at line 793 claims more than that (Entry 3, item 18). |
+| Proposition 5.2 (lines 846–873) | **Correct** | Part 1 is a genuine counterexample to the agent's own heuristic (1.6), with ratio $>\frac1{24}\log\frac m{2c}$. The constant is corrected at line 861 (Entry 4). Part 2: one shear stretches pairs by at most $m\log(1+\frac{4c}m)+4c\log(1+\frac m{4c})$. |
+| Proposition 5.3 (lines 882–918) | **Correct** | The loss of order $D\rho$ for pushing a moving disk through a turn of diameter $D$ is sharp even for the signed averaged increment, for one strip-exchange configuration. The overview at line 793 and the description of $D(c)$ at line 897 are fixed (Entry 4). |
+| Lemma 6.1 (lines 963–1016) | **Correct** | The rescaling $T_\lambda(x,y)=(\lambda x,\lambda^{-1}y)$ turns shear costs into $c_V/u$ and $c_Hu$, keeps half-turns isometric, and makes quarter turns $\max(u,u^{-1})$-Lipschitz. The moving-disk estimates carry over to $\mathbb T^2_\lambda$. |
+| Theorem 6.2 (lines 1020–1070) | **Correct** | Pure vertical and horizontal shears: $\frac\kappa8L_0\le47+44\sqrt{c_Vc_H}+\frac\kappa8\log(1+\max)$, matched up to constants by the unbalanced cat maps $(H_{1/k}V_k)^r$. A sharp form of Cooperman's theorem; new. |
+| **Theorem 6.3** (lines 1076–1123) | **Correct** | Half-turns plus vertical shears plus horizontal shears of total cost $c_H$, with any number of switches: cost $\gtrsim L^{2/3}/(1+c_H)^{1/3}$. This beats order $\sqrt L$ when $0<c_H=o(\sqrt L)$; for $c_H=0$, `turns-and-shears` already gives $L/\log L$, as now stated. Claim 2 fixed (Entry 6). |
+| Theorem 6.4 (lines 1129–1155) | **Correct** | Pure vertical and horizontal shears at one fixed scale: stretching $\le m(47+\log(1+\max/m))+44\sqrt{c_Vc_H}$, for any number of switches. |
 
 ## Entries
 
@@ -343,3 +347,111 @@ Both now state the product bound $(1+A_{\rm area})(1+A_V)=\Omega(\kappa^2L_0)$ f
   - $0/1024$ and $0/16384$ mismatches for the commutators $T_2,T_3$.
 - The numerical lower bound in Test 1 is about twice the analytic bound $\frac c{16}\log\frac m{2c}$. This is consistent with item 17.
 - §5.5 is labelled heuristic. I did not check it.
+
+## Entry 4 — 2026-11-26 18:16 EST (snapshot of `research.md` as of 18:15, 947 lines)
+
+Only wording and constant fixes in response to Entry 3. Nothing new is claimed.
+
+### 20. Proposition 5.2 (line 861 and the statement at line 852): fixed
+
+The constant is now $\frac1{24}$, with the stated reason $m\le\frac14\Rightarrow c(1+\sqrt m)\le\frac32c$. Correct. The overview (line 792) now says "upper bound … matching the lower bound up to constants when $c\ll m$". This closes item 17; Proposition 5.2 is now **Correct**.
+
+### 21. Proposition 5.3 (lines 793, 897, 899): fixed
+
+- The overview now says only that the per-turn estimate $O(D\rho)$ is sharp, even for signed averaged increments.
+- The piece $Q(c)=X(B_\rho(c)\cap S_{\rm in})\subset S_{\rm out}$ is now included in $D(c)$ and $D'(c)$. The reason it contributes $0$ is stated: it lies at distance $>\frac18\ge2\rho$ from $\overline\Omega$, while $r\le\rho$ there.
+- This closes item 18.
+
+## Entry 5 — 2026-11-26 18:22 EST (snapshot of `research.md` as of 18:17, 1182 lines)
+
+New: §6 (lines 952–1182), in the discrete model of vertical shears, horizontal shears and rectangle turns. No construction of cost $o(L/\log L)$ and no lower bound for general flows is claimed. Theorem 6.3 is a new lower bound above order $\sqrt L$ in part of this model.
+
+### 22. Lemma 6.1 (lines 963–1016): Correct
+
+*The rescaling.*
+- $T_\lambda(x,y)=(\lambda x,\lambda^{-1}y)$ preserves area.
+- A vertical shear $(0,g(x))$ becomes $(0,\lambda^{-1}g(\lambda^{-1}X))$, with gradient $\lambda^{-2}g'$. Its cost on $\mathbb T^2_\lambda$ is $\lambda^{-2}\cdot\lambda\cdot\lambda^{-1}\int|g'|=c_V/u$. Likewise horizontal shears cost $c_Hu$.
+- The flat distance splits: $d_\lambda^2=u\,d_{\mathbb T}(x)^2+u^{-1}d_{\mathbb T}(y)^2$.
+- A half-turn $z\mapsto2p-z$ is therefore an exact isometry. A quarter turn exchanges the two coordinate distances, so its Lipschitz constant is at most $\max(u,u^{-1})=M_\lambda^2$. This holds exactly even for large squares, because $\pm(z_2-w_2)\bmod1$ has the same torus distance as $z_2-w_2$.
+
+*The shear step.* Cooperman's slice estimate (Case A of Theorem 3.5 in `refs/neon-notes.md`, lines 676–698) is local. It integrates along normal segments of length $\le r\le\rho$ and translates. It therefore holds on $\mathbb T^2_\lambda$ once $\rho\le\frac1{4M_\lambda}$, half the injectivity radius.
+
+*The turn steps.*
+- The Case B bounds hold: the image rectangles are embedded injectively, all lifts of a point outside $\Omega$ lie outside $\widehat\Omega$, and the perimeter is $2(\lambda w+\lambda^{-1}h)\le2\sqrt2D_{k,\lambda}<\pi D_{k,\lambda}$.
+- A set of area $\pi\rho^2$ has inradius $\le\rho$, which uses $\rho$ below the injectivity radius.
+
+*Part 2.*
+- With marginal densities $f_i\le1$ of mass $m$, the initial weighted energy is $\frac32m$, because $2\int_0^1s\log\frac1{1-s}\,ds=\frac32$.
+- The shear increments are bounded by the unweighted ones.
+- At the end, each of the two terms already bounds $\log^+\frac\rho{\max(d',\delta)}$. Integrating against $\tilde\pi$ reproduces exactly the weighted energies, which gives (6.2).
+
+### 23. Theorem 6.2 (lines 1020–1070): Correct
+
+*Part 1.*
+- $d_\lambda\ge d/M_\lambda$ and $d_\lambda\le M_\lambda d$. So with $\rho=\kappa/(64M_\lambda)$ and $\delta=M_\lambda\varepsilon$, the matching fits (6.1), and $\log\frac\rho\delta=L_0-|\log u|$.
+- The choice $u=(c_V+1)/\sqrt{c_Vc_H+1}$ gives $c_V/u$ and $c_Hu$ each $\le\sqrt{c_Vc_H}+1$, and $\log u\le\log(1+c_V)$. This gives (6.4).
+- The consequences listed after (6.4) follow, including $c_V\gtrsim_\kappa1/\varepsilon$ for a single direction and Cooperman's order $L$ when $c_V\sim c_H$.
+
+*Part 2.*
+- $\Pi_k\circ T_k=C\circ\Pi_k$ holds identically, because $k\{t\}\equiv kt\pmod1$.
+- With $C^{-r}=\begin{pmatrix}F_{2r-1}&-F_{2r}\\-F_{2r}&F_{2r+1}\end{pmatrix}$, this gives (6.5). The direction of the pull-back is right: $\Pi_kT_k^{-r}=C^{-r}\Pi_k$.
+- Stripes of period $p=1/|v|$ are $\frac14$-mixed at scale $p$. Integrating along chords parallel to $v$ gives a deviation $\le\frac1{2\pi}$.
+- $F_{2r}>\frac13\phi^{2r}$ gives (6.6).
+
+*Novelty.* The construction matches the lower bound in both terms $\sqrt{c_Vc_H}$ and $\log(1+\max)$, up to constants. As far as I can tell, this sharp form of Cooperman's theorem for unequal shear costs is new.
+
+### 24. Theorem 6.3 (lines 1076–1123): Correct after a stated local fix
+
+*(6.7).*
+- On each band, (6.1) on $\mathbb T^2_\lambda$ applies with $\rho_q\le\rho_{\max}<\frac1{4M_\lambda}$.
+- The sums over $Q\ge32A_{\rm area}/\kappa$ bands are those of Theorem 5.8 of `refs/neon-notes.md`, with $D_{k,\lambda}$ in place of $D_k$: coarse turns $84A_{C,\lambda}$, tiny turns $4A_{\rm area}$, in-band turns $2\log2\,A_{\rm area}+\frac\kappa{16}L_\lambda$.
+- $wh\le\frac12(uw^2+u^{-1}h^2)$ and $s^2\le\frac12(u+u^{-1})s^2$ give $A_{\rm area}\le\frac12A_{C,\lambda}$, so the total is $84+2.69<90$.
+- The case $R_b<2$ is trivial.
+
+*(6.8).* The rearrangement gives $3Q_*+P/u+Ru+(\frac\kappa{16}+2Q_*A_{\rm qtr})|\log u|$. Then $u=\sqrt{(P+1)/(R+1)}$.
+
+*(6.9).*
+- $Q_*\le\frac{32}\kappa M$, $P+1<\frac{750}\kappa M^2$, $R+1<\frac{750}\kappa M(1+c_H)$.
+- $\log(1+x)\le2\sqrt x$, so the logarithmic term is $<\frac1{32}\sqrt{(P+1)(R+1)}$.
+- $(2+\frac1{32})\cdot750+96<1620$, and $(16\cdot1620)^{2/3}=25920^{2/3}\approx875.84$. All checked.
+
+*The local fix (Claim 2, line 1104).*
+- (6.8) gives: $(1+\min(c_V,c_H))\,M_{\rm tot}^3\gtrsim_\kappa L_0^2$, or $M_{\rm tot}A_{\rm qtr}\log(1+M_{\rm tot})\gtrsim_\kappa L_0$, or $M_{\rm tot}\gtrsim_\kappa L_0$.
+- As written, "$\min(c_V,c_H)=\Omega_\kappa(L_0^2/M_{\rm tot}^3)$" is false in general. For example, take $c_H=0$ and $M_{\rm tot}\ge L_0^{2/3}$: then $c_H=0<cL_0^2/M_{\rm tot}^3$ for every $c>0$, while (6.8) is satisfied.
+- Please write $1+\min(c_V,c_H)$. The stated consequence for compositions of cost $O(\sqrt L)$ is correct as written, since there $L_0^2/M_{\rm tot}^3\gtrsim\sqrt L\gg1$.
+
+*Scope and novelty.*
+- For $c_H=0$ the bound (6.9) is weaker than what is known. Theorem 1 of `refs/turns-and-shears.tex` gives order $L/\log L$ for turns and vertical shears alone.
+- For polynomially many direction switches, Theorem 5.11 of `refs/neon-notes.md` gives order $L/\log L$.
+- So the new range is $0<\min(c_V,c_H)=o(\sqrt L)$ with arbitrarily many switches and no quarter turns. There, (6.9) gives a bound of order strictly greater than $\sqrt L$, of order $L^{2/3}$ when $\min(c_V,c_H)=O(1)$. Previously only order $\sqrt L$ was known (Theorem 5.8 of `refs/neon-notes.md`).
+- The anisotropic rescaling, which treats half-turns as exact isometries for every $u$, is new as far as I can tell.
+- Please state this comparison with `refs/turns-and-shears.tex` in the theorem or in the §6 overview.
+
+### 25. Theorem 6.4 (lines 1129–1155): Correct
+
+- (6.10): rescaling costs at most $m|\log u|$, because $\frac{\rho_\lambda}{\max(d_\lambda',\delta_\lambda)}\ge M_\lambda^{-2}\frac\rho{\max(d',\varepsilon)}$. Then (6.2) applies.
+- $u=(c_V+m)/\sqrt{c_Vc_H+m^2}$ gives $c_V/u,\ c_Hu\le\sqrt{c_Vc_H}+m$ and $|\log u|\le\log(1+c_V/m)$, so the constant is $3+44=47$.
+- The passage to BV shears is legitimate, by convergence in measure with marginals $\le\mathrm{Leb}$ and a bounded Lipschitz integrand.
+- (6.11): apply (6.10) to $F^{-1}$ and $(F\times F)_\#\pi$, adding $\log8<3$.
+- Scope: one fixed scale $\rho$, as stated. It does not sum over scales.
+
+### 26. §6.4 [NUMERICAL] and §6.5 [HEURISTIC]
+
+- I recompiled and reran `scripts/verify_sec6.c`, and reran `scripts/verify_unbalanced_cat.py` with `python3 -I` (each about $1$ s). Every number in §6.4 reproduces:
+  - $0$ mismatches in $12000$ exact checks;
+  - `bij=1` for all $20$ pairs, with box width $3$ and $\log(1/\varepsilon)=5.83$ at $k=16,r=3$;
+  - the energy ratios $0.0293,0.0228,0.0087$ and $0.0108,0.0163,-0.0024$;
+  - $0$ violations in Test 3;
+  - the maximum $0.3296$ in Test 4.
+- The script's Test 3 labels its checks "Thm 6.1, 6.2, 6.3" where §6.4 says "Theorems 6.2, 6.3, 6.4". This is cosmetic.
+- §6.5 is labelled heuristic. Its item 1 notes that a dyadic summation in time would give order $L^{2/3}$ if the one-dimensional terms telescoped, and correctly says that they do not. I did not check §6.5 further.
+
+## Entry 6 — 2026-11-26 18:27 EST (snapshot of `research.md` as of 18:23, 1182 lines)
+
+Only fixes in response to Entry 5.
+
+### 27. Theorem 6.3 (lines 956, 1103–1104): fixed
+
+- Claim 2 now reads "$1+\min(c_V,c_H)=\Omega_\kappa(L_0^2/M_{\rm tot}^3)$". Correct.
+- The statement (line 1103) and the overview (line 956) now record that $c_H=0$ is covered by Theorem 1 of `refs/turns-and-shears.tex`, and polynomially many switches by Theorem 4.1 / Theorem 5.11 of `refs/neon-notes.md`. They identify the new range as $0<\min(c_V,c_H)=o(\sqrt{L_0})$ with arbitrarily many switches and no quarter turns.
+- This closes item 24; Theorem 6.3 is now **Correct**.

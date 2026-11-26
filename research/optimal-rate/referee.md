@@ -6,7 +6,7 @@ Background results used without a new check (checked in `earlier/referee.md`): T
 
 ## Status table
 
-Updated 2026-11-26 18:03 EST, against `research.md` as of 17:59 (1979 lines). Line numbers up to line 1416 are those of the 14:37 version, which are unchanged; rows added at 16:49 use the 16:42 numbering; rows added at 17:22 use the 17:10 numbering, and rows added at 18:03 use the 17:59 numbering (lines up to 1835 are unchanged). "Fixed" means that the fix has been made in `research.md` and I have checked the revised text. (Entries 1 and 2 were first stamped 13:40 and 13:55 by mistake. They were written at about 13:20 and 13:24.)
+Updated 2026-11-26 18:27 EST, against `research.md` as of 18:23 (2112 lines). Line numbers up to line 1416 are those of the 14:37 version, which are unchanged; rows added at 16:49 use the 16:42 numbering; rows added at 17:22 use the 17:10 numbering, rows added at 18:03 use the 17:59 numbering (lines up to 1967 are unchanged at 18:23), and rows added at 18:27 use the 18:23 numbering. "Fixed" means that the fix has been made in `research.md` and I have checked the revised text. (Entries 1 and 2 were first stamped 13:40 and 13:55 by mistake. They were written at about 13:20 and 13:24.)
 
 | Claim (location in `research.md`) | Verdict | One line |
 |---|---|---|
@@ -46,6 +46,8 @@ Updated 2026-11-26 18:03 EST, against `research.md` as of 17:59 (1979 lines). Li
 | Corollary 6.3 (lines 1797–1815) | **Correct (conditional)** | $M$ phases, each a single-direction shear or "rank-two at all scales", have $\Sigma^*_{\rm sw}\le2M$, hence $(\log L)^{1/48}$ when $M\le C_0M_1^p$. The shear phases alone were already covered by Theorems 3.3 and 5.11. No mixing flow with a rank-two phase satisfying the hypothesis is exhibited. |
 | Proposition 7.1 (lines 1865–1919) | **Correct** | Escape from a cylinder of approximate flow is bounded by the lateral flux. Affine version with constant $32$; rigid version along the averaged flow integrates to $32\operatorname{cost}$. Its single-radius consequence is weaker than Carbon's Theorem 8.1(2). |
 | Proposition 7.2 (lines 1925–1953) | **Correct** | A horizontal shear then a vertical shear, unit cost: one disk with Lagrangian budget $\le10/\pi$ whose two halves separate by $\frac14=\frac\Lambda3\rho$. So Carbon's single-disk properties (8.4)–(8.5) cannot bound $\Lambda$. |
+| Theorem 7.3 (lines 1977–2013) | **Correct (conditional reduction)** | Reduction to the single-shift tail $\omega_*(R)$: if $\omega_*(R)\le\frac1{200N}$ then $N\log(4R)>\log\frac1{32\varepsilon}$. A single-threshold reduction: even $\omega_*\lesssim\frac{\log\log R}{\log R}$ gives only $\sqrt{L/\log L}$. No decay of $\omega_*$ is proved. |
+| Theorem 7.4 (lines 2019–2079) | **Correct** | $\|D-\bar b\|_{L^1}\le1012c^{3/2}$, with the exponent sharp; an $O(c/R)$ tail for shifts $|h|\ge\sqrt c$; the comoving blow-up identity. Wording at line 2069 (moving frame), and the coarse regime is empty at unit cost (Entry 12, item 66). |
 
 ## Entries
 
@@ -854,3 +856,66 @@ New: §7 (lines 1836–1966), with Propositions 7.1 and 7.2 [PROVED], §7.1 [HEU
 ### 63. Note on Corollary 6.3 (item 58, scope 2)
 
 Carbon's Theorem 9.3(2b) (checked as Correct in `~/bressan-carbon-rate/referee.md` item 39) shows something about the rounded-square turns $w_p$ of `refs/sweeping-parallel-bands.tex`. Their total gradient mass stays bounded, while the $L^1$ mass of the smaller singular value is $O(\log p/p)$. Since $|\det U|\le|\lambda_2|/|\lambda_1|$, the gradient mass on $\{|\det U|\ge\gamma\}$ is at most $\frac{\sqrt2}\gamma\int|\lambda_2|=O(\frac{\log p}{\gamma p})$. So when $p\gg1/\gamma$, at least for the unmollified field and hence at small mollification scales, almost all of their gradient mass sits where $|\det U|<\gamma$. Such turn phases do not satisfy the rank-two hypothesis of Corollary 6.3. This settles the question I left open in item 58 for those turns.
+
+## Entry 12 — 2026-11-26 18:27 EST (snapshot of `research.md` as of 18:23, 2112 lines)
+
+New: Theorem 7.3 (lines 1977–2013) and Theorem 7.4 (lines 2019–2079) [PROVED], §7.7 [NUMERICAL], §7.8 [HEURISTIC]. Revised: lines 1846 and 1962. No new unconditional lower bound for general flows is claimed. Theorem 7.3 is a new conditional reduction.
+
+### 64. Lines 1846 and 1962: fixed
+
+- Line 1846 now records Carbon's Theorems 9.1–9.2 and drops the empty comparison with $\eta^*$.
+- Line 1962 now explains that the script measures the escape averaged over radii, which dominates the left side of (7.3a).
+
+This closes my requests in item 62.
+
+### 65. Theorem 7.3 (lines 1977–2013): Correct (conditional reduction)
+
+*The slabs.* The time-reversed flow is split into $N=\lceil M\rceil$ slabs $F_m$ of cost $\le1$ each. Each $F_m$ is the time-one map of a unit-cost flow, so the definition (7.5) of $\omega_*$ applies to it.
+
+*The exceptional sets.*
+- For $|h|\le2r_{m-1}\le\frac1{32}$, a jump $>2Rr_{m-1}$ implies a jump $>R|h|$.
+- Averaging over $h\in B_{2r_{m-1}}(0)$ and applying Fubini gives the mean fraction $\le\omega_*(R)$. Markov's inequality at level $\frac18$ then gives $|E_m|\le8\omega_*(R)\le\frac1{25N}$, so $|G^c|\le0.04$.
+
+*The induction.*
+- $B_{2r}(\hat x)\cap B_{2r}(\hat y)\supset B_{3r/2}(w)$, which has area $\frac9{16}|B_{2r}|$, larger than the two exceptional parts of $\frac18$ each.
+- So a common point $z$ gives $|\widehat F_m(\hat x)-\widehat F_m(\hat y)|\le4Rr_{m-1}=r_m$.
+
+*The conclusion.*
+- $r_N\le\frac1{16}$, and $|A_1^{\rm int}|=\frac38$.
+- For $p\in S$, $\overline{B_\varepsilon(p)}\cap X_1(A_1^c)\subset G^c$. Fubini then gives a disk with fraction $\le0.04/0.335<\frac14$ in $X_1(A_1^c)$, which contradicts $\frac14$-mixing.
+
+*The rates.* Choosing $R$ as a function of $N$ so that $\omega_*(R)\le\frac1{200N}$ gives Claims 1–4. For example, in Claim 4, $R=e^{2A\log A}$ with $A=400CN$ gives $N^2\log N\gtrsim L$.
+
+*Scope.*
+- The reduction requires $\omega_*(R)\le\frac1{200N}$ at a single threshold. It therefore has the loss of a single-threshold argument, like Carbon's Theorem 7.2(1), not the layer-cake form. Even the decay $\frac{\log\log R}{\log R}$ gives only $\sqrt{L/\log L}$ (Claim 4), as you state.
+- I do not know whether $\omega_*$ obeys a lower bound like Carbon's Theorem 9.2 for $\eta^*_{\rm conc}$. That proof follows pairs whose separation vector changes from slab to slab, while $\omega_*$ fixes one shift vector per flow.
+- New as far as I can tell.
+
+### 66. Theorem 7.4 (lines 2019–2079): Correct (one wording point)
+
+*Part 1.*
+- $D-\bar b=\int_0^1(b(t,X_t\cdot)-b(t,\cdot))\,dt$.
+- For $c>1$: $2\sqrt2c<3c^{3/2}$, using Lemma 2.4.
+- For $c\le1$, with $\sigma=\sqrt c$:
+  - $\int|y|G_{\sigma^2}=\sqrt\pi\sigma$.
+  - $\|p_{\sigma^2}\|_{L^2(\mathbb T^2)}=\sum_ne^{-8\pi^2\sigma^2n^2}\le1+(8\pi)^{-1/2}\sigma^{-1}\le1.2\sigma^{-1}$. The two-dimensional sum is the square of the one-dimensional sum.
+  - The periodic maximal function satisfies $\|M_{\rm per}f\|_2\le\sqrt{72}\cdot5\|f\|_2=30\sqrt2\|f\|_2$.
+  - Pointwise: the substitution $\zeta=\hat x+\theta(z-\hat x)$ gives $\frac9{8\pi}\int_{B_{3r/2}}|Dw|/|\zeta-\hat x|$, and the dyadic sum gives $6\pi rM_{\rm per}$, so $\frac{27}4<7$. This needs $\frac32r\le2$, true since $r\le\frac1{\sqrt2}$.
+  - With $r\le|\Delta_t(u)|$, Cauchy–Schwarz, and area preservation for the term at $X_t(u)$: $14\cdot\sqrt2c\cdot30\sqrt2\cdot1.2/\sigma=1008c/\sigma$. Adding $4\sigma$ gives $1012\sqrt c$ per unit of $a(t)$.
+
+*Part 2.* The rescaled steady vortex $\lambda rB_0(x/r)$ has cost $\lambda r^2C_1=c$ and $\|D-\bar b\|_1=r^3C_2$, with $C_2>0$ because a rotation differs from its linearization. So the exponent $\frac32$ is sharp.
+
+*Part 3.*
+- $\int|D(\cdot+h)-D|\le c|h|+2024c^{3/2}\le2025c|h|$ for $|h|\ge\sqrt c$. Markov gives (7.8). For $R\ge2$, $R-1\ge R/2$.
+- *Wording:* "Shifting $b(t,x)$ by $-\int b$ leaves … $D(\hat u+h)-D(\hat u)$ unchanged" (line 2069) holds for the moving frame $\tilde b(t,x)=b(t,x+V(t))-m(t)$, where $m(t)=\int b(t)$ and $V(t)=\int_0^tm$. Then $\widetilde X_t=X_t-V(t)$, and $D$ changes by the constant $V(1)$. It does not hold for $b-m(t)$ itself, whose flow is different. Please say so.
+- *Scope:* the coarse regime $|h|\ge\sqrt{\operatorname{cost}}$ is empty for flows of cost about $1$, since $|h|\le\frac18$ in (7.5). So (7.8) does not bear on $\omega_*(R)$ at unit cost unless the reduction uses slabs of cost $\le|h|^2$. "Completely solves the coarse-shift regime of $\omega_*(R)$" (line 2017) should say that it concerns flows of cost $\le|h|^2$.
+
+*Part 4.* Immediate: $D_y\tilde b^{(\hat u_0)}=D_xb(t,\widehat X_t(\hat u_0)+sy)$, area preservation of $u_0\mapsto X_t(u_0)+sy$, and $\int_{B_M}|y|=\frac{2\pi}3M^3$.
+
+*Novelty.* The $c^{3/2}$ linearization in $L^1$, with the sharp exponent, is new as far as I can tell. Part 4 is an elementary identity.
+
+### 67. §7.7 [NUMERICAL] and §7.8 [HEURISTIC]
+
+- I recompiled and reran `scripts/test_single_shift_and_lin.c` (in my scratchpad, under $1$ s). Every number in §7.7 reproduces: $2.5916$, separations $>0.2501$ with $\Lambda=375.1$, the constant ratio $0.02481$, and $\le7.07\cdot10^{-6}$.
+- The script still compares with the older constant $724$, not $1012$. This only makes the check easier to pass; please update it.
+- §7.8 is labelled heuristic. I did not check it.

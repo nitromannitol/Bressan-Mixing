@@ -9,7 +9,7 @@ Background results used without a new check:
 
 ## Status table
 
-Updated 2026-11-26 17:55 EST, against `research.md` as of 17:49 (1227 lines). Line numbers: §§1–3.1 unchanged; Proposition 3.3 is at line 418, Theorem 3.4 at line 428; §7 rows use the current numbering (Theorem 7.2 at line 774, Proposition 7.5 at line 895); Theorem 8.1 is at line 965; §9 rows use the 17:49 numbering. No lower bound for general flows has been claimed. Theorem 9.1 shows that the route through $\eta^*$ (Theorem 7.2) is empty.
+Updated 2026-11-26 18:25 EST, against `research.md` as of 18:19 (1345 lines). Line numbers: §§1–3.1 unchanged; Proposition 3.3 is at line 418, Theorem 3.4 at line 428; §7 rows use the current numbering (Theorem 7.2 at line 774, Proposition 7.5 at line 895); Theorem 8.1 is at line 965; §9 rows use the 17:49 numbering (unchanged at 18:19), §10 rows the 18:19 numbering. No lower bound for general flows has been claimed. Theorem 9.1 shows that the route through $\eta^*$ (Theorem 7.2) is empty.
 
 | Claim (location in `research.md`) | Verdict | One line |
 |---|---|---|
@@ -44,6 +44,9 @@ Updated 2026-11-26 17:55 EST, against `research.md` as of 17:49 (1227 lines). Li
 | Theorem 9.3 (lines 1137–1182) | **Correct** | (1) Rank-one rigidity on $\mathbb T^2$: the periodic case of Hartman–Nirenberg; please cite. (2) The $L^1$ mass of the smaller singular value tends to $0$ on thin annular vortices and on the rounded-square turns as $p\to\infty$. So the construction can be realized with this mass $<\delta$. |
 | Proposition 9.4 (lines 1186–1192) | **Correct** | A sharp shear plus a strain that preserves vertical lines: $\|D\widehat X_1-I\|_{L^1}\le4e^{2M}(M+A_{\rm sh})$, hence $|E^{\rm conc}_\Lambda|=O(1/\Lambda)$. Elementary. |
 | §8 headings (lines 946, 952, 981) | **Fixed** | "Threshold-one" and "witness" replace the overstated wording (Entry 9, item 36). |
+| Theorem 10.1 (lines 1239–1269) | **Correct** | In a disk where $\mathcal R_{\rm conc}>\Lambda\rho$: either $g_{\rm Lag}\ge\log(\Lambda/8)$ on $\frac1{64}$ of the disk (giving $O(1/\log\Lambda)$ decay on the low-budget disk), or every level set of $g_{\rm Lag}$ in a band cuts the disk with length $\ge\rho/3500$. A dichotomy; the cutting case does occur (Neon's Proposition 7.2). |
+| Theorem 10.2 (lines 1277–1311) | **Correct** | If the displacement takes two values off a union of $k$ strips, then $\mathcal I_{\rm conc}\le\log13+(12k+1)WL+4k\Delta_0$. This gives $\mathcal I_{\rm conc}\le C(1+\log L)$ on four benchmark classes, including $\|D\widehat X_1-I\|_1\le3\operatorname{cost}$ for steady circular vortices. Open in general. |
+| Revisions at lines 927, 1151–1155 | **Fixed** | Hartman–Nirenberg cited; the constant in 9.3(2a) sharpened; §7.4 item 1 updated (Entry 10, item 42). |
 
 ## Entries
 
@@ -552,3 +555,56 @@ New: §9 (lines 1020–1218). Revised: the §8 headings (lines 946, 952, 981). N
 ### 41. §9.4 [HEURISTIC] and §9.5 [NUMERICAL]
 
 §9.4 summarizes accurately what §§8–9 prove: the routes through $\eta^*$ and through the $L^1$ mass of $\lambda_2$ are closed; through $\eta^*_{\rm conc}$, at most $L/(\log L)^2$; the fixed-flow form is open. §9.5: rerun, see item 37.
+
+## Entry 10 — 2026-11-26 18:25 EST (snapshot of `research.md` as of 18:19, 1345 lines)
+
+New: §10 (lines 1219–1335). Revised: line 927 and lines 1151–1155. No lower bound for general flows is claimed. §10 proves a structural dichotomy (Theorem 10.1) and checks the fixed-flow target on four benchmark classes (Theorem 10.2).
+
+### 42. Revisions at lines 927 and 1151–1155: fixed
+
+- Line 927 (§7.4 item 1) now records that Theorem 9.1 refutes the heuristic for $\mathcal M_{\rm osc}$.
+- Theorem 9.3(1) now cites Hartman–Nirenberg.
+- Theorem 9.3(2a) now has $\operatorname{cost}(v_\mu)\ge4\pi r_0^2\omega_0$ and the bound $\frac\mu{r_0}\operatorname{cost}$.
+
+This closes my requests in items 37 and 39.
+
+### 43. Theorem 10.1 (lines 1239–1269): Correct
+
+- The two sets $A_\pm$ come from the median argument of Theorem 8.1(3). They have relative measure $\ge\frac1{32}$ and are separated by $\ge\frac\Lambda3\rho$ in one coordinate.
+- Gronwall gives $\|D\widehat X_1(\zeta)\|_{\rm op}\le e^{g_{\rm Lag}(\zeta)}$. So a segment of length $\le2\rho$ on which $g_{\rm Lag}\le\log\frac\Lambda7$ moves its endpoints apart by $\le\frac27\Lambda\rho<\frac13\Lambda\rho$. Hence every segment from $A_-$ to $A_+$ reaches $g_{\rm Lag}>\log\frac\Lambda7$.
+- Alternative 1 gives (10.1) at once. Combined with (8.4) on the low-budget disk, it gives $|E^{\rm conc}_\Lambda|\le640\operatorname{cost}/\log(\Lambda/8)$.
+- Alternative 2: removing $C_*$ leaves relative measure $\ge\frac1{64}$ on each side. Since $g_{\rm Lag}$ is Lipschitz, every such segment meets the level set $L_\gamma$, by the intermediate value theorem.
+- The integral-geometric computation is right. In the parametrization $x=\hat u_0+se_\theta^\perp+ue_\theta$, $y=\hat u_0+se_\theta^\perp+ve_\theta$, one has $dx\,dy=(v-u)\,ds\,du\,dv\,d\theta$, and $\iint_{u<v}(v-u)=\frac43\rho^3$.
+- This gives $\mathcal P_1(L_\gamma)\ge\frac{3\pi}{32768}\rho\approx0.0002876\rho>\frac\rho{3500}$ (narrowly), and $\mathcal H^1\ge\mathcal P_1$ because projections are $1$-Lipschitz.
+- The coarea formula gives $\frac{\log(8/7)}{3500}>\frac1{27000}$.
+
+*Scope.* This is a dichotomy, not a decay bound. Alternative 2, a thin collar where $g_{\rm Lag}$ is large, does occur at unit cost: Proposition 7.2 of `~/bressan-neon-cp/research.md` (checked there as Correct, Entry 11, item 61) has $g_{\rm Lag}$ up to $\frac1{2\rho}$ on a collar of relative area $<0.08$. So, as §10.3 says, a general theorem would have to handle the severed case. Theorem 10.1 makes your §8.2 heuristic rigorous. New as far as I can tell.
+
+### 44. Theorem 10.2 (lines 1277–1311): Correct
+
+*Part 1.*
+- (10.4): $D$ is continuous and two-valued off $\hat S$, so it is constant on each disk that misses $\hat S$.
+- When $S$ occupies at most $\frac18$ of a disk, the midpoint $c=\frac{c_1+c_2}2$ gives $\mathcal R_{\rm conc}\le\frac{\Delta_0}2$.
+- (10.5): $|U_{\rm near}|\le(12k+1)W$, and $2\rho W\le\frac{\rho^2}3<\frac\pi8\rho^2$ once $\rho\ge6W$.
+- The endpoint integrals use $\int_0^1\log(1+\frac{12}\sigma)\,d\sigma=13\log13-12\log12\approx3.53<4$.
+
+*Part 2(a).*
+- A unit-cost slice executes only the maps with labels in a window of width $\le\frac1{2B}+2\tau<\frac1B$, because each shear costs $2B\tau$ and consecutive labels are $\tau$ apart.
+- Every column map in the window, including the partner strip $P_I$ of an exchange, lies within $\frac2B$ of the window.
+- The smoothed shears have their second jump at $x=0$, covered by $S_{m,2}$. Outside the two strips, the slice is the identity on one side and a vertical translation by $\le\frac12$ on the other.
+- So (10.5) with $k=2$, $W<\frac6n$, $\Delta_0\le\frac12$ gives $\log13+150\log n+4$. Since $L\asymp n\log n$ for this construction, $\log n\lesssim\log L$.
+
+*Part 2(b).*
+- $\widehat X_1(z)=R_{\omega(|z|)}z$, so $D\widehat X_1-I=(R_\omega-I)+r\omega'(JR_\omega e_r)\otimes e_r$.
+- With $|R_\omega-I|_F\le\sqrt2|\omega|$ and Cauchy–Schwarz against the singular values $|\omega+r\omega'|,|\omega|$ of $D_xb$, the constant is $\sqrt{4+2\sqrt2}<3$. So $\|D\widehat X_1-I\|_1\le3\operatorname{cost}$, independent of the thickness.
+- The rest follows as in Proposition 9.4: weak bound $3600a/\Lambda$, and $\mathcal I_{\rm conc}\le\log13+\log(1+3600a)+1<14$.
+
+*Parts 2(c)–(d).* Immediate from Proposition 9.4 and Theorem 9.1(1).
+
+*Scope.* The fixed-flow inequality $\mathcal I_{\rm conc}(b;L)\le C(1+\log L)$ is now proved on these four classes. It remains open in general. The steady-vortex bound in (b) is a clean new fact. The other parts are elementary consequences of earlier results.
+
+### 45. §10.3 [HEURISTIC] and §10.4 [NUMERICAL]
+
+- §10.3 is labelled heuristic. I did not check it.
+- I recompiled and reran `scripts/verify_favard_coarea_and_fixed_flow_conc.c` (in my scratchpad, $8$ s). Every number in §10.4 reproduces: $\mathcal P_1/\rho=1.2732$ ($=4/\pi$, as expected for a straight level set), the ratios $0.9715$–$0.9800$, the saddle values $2.58$–$2.77$, and the envelope ratios $32.06,46.06,48.25,49.86$.
+- In Test 2 the vortex has cost about $7$, not $\le1$. The ratio tested is scale-invariant, so this does not matter.
