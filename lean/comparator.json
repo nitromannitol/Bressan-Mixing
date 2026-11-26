@@ -6,7 +6,12 @@
     "Bressan.no_logarithmic_lower_bound",
     "Bressan.all_small_radii",
     "Bressan.Consequences.joint_accuracy",
-    "Bressan.Consequences.superpolynomial_accuracy"
+    "Bressan.Consequences.superpolynomial_accuracy",
+    "Bressan.band_theorem",
+    "Bressan.Separation.speed_theorem",
+    "Bressan.Separation.separation_theorem",
+    "Bressan.Separation.separation_bound_fails",
+    "Bressan.Separation.not_conjecture2"
   ],
   "definition_names": [],
   "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],

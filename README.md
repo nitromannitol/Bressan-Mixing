@@ -10,7 +10,7 @@ Bressan (2003) stated two conjectures on the cost of rearranging a fluid by a sm
 | --- | --- | --- |
 | Disproof | [paper](proofs/sweeping-parallel-bands.pdf) · [LaTeX](proofs/sweeping-parallel-bands.tex) | [companion paper](proofs/separating-close-sets-in-the-plane.pdf) · [LaTeX](proofs/separating-close-sets-in-the-plane.tex) |
 | Referee reports | [report](reviews/sweeping-parallel-bands.md) | [reports](reviews/separating-close-sets-in-the-plane.md) |
-| Lean proof | [Theorem 1 and Corollaries 2 and 5](lean/README.md) | in progress |
+| Lean proof | [Theorem 1 and Corollaries 2 and 5](lean/README.md) | [statements; proof in progress](lean/README.md#the-companion-paper) |
 
 Both disproofs rest on Theorem 1 of the paper, which carries the lower half of the torus to horizontal stripes of period $B^{-J}$, up to a set of small area, at cost $O(B+J)$. It refines the stripes by a factor $B$ at each of $J$ widths by quarter turns of squares. The vertical translations that each refinement needs would cost about $B$ at each width if made separately; a single family of vertical shears, shared by all widths, supplies them at total cost $O(B)$.
 
@@ -58,7 +58,7 @@ Bressan (2003) proved the analogue of Conjecture 1 for sorting a row of black an
 
 ## Formalization
 
-The Lean 4 proof in [lean/](lean/README.md) proves Theorem 1 and Corollaries 2 and 5 of the paper for flows with Jacobian one at every time, and it derives that Conjecture 1 fails for such flows with the fraction $\kappa=1/(64\pi)$. The file [lean/Challenge.lean](lean/Challenge.lean), which imports only Mathlib, states Corollaries 2 and 5, the failure of Conjecture 1 in two forms, and a consequence of Corollary 5 that is not in the paper. The [comparator](https://github.com/leanprover/comparator) checks that the library proves exactly these five statements, using no axioms other than `propext`, `Classical.choice` and `Quot.sound`. Theorem 1 is proved in the library but is not yet among these statements. A formalization of the companion paper, and with it of the failure of Conjecture 2, is in progress. The [Lean README](lean/README.md) lists every difference between the formal statements and the paper.
+The Lean 4 proof in [lean/](lean/README.md) proves Theorem 1 and Corollaries 2 and 5 of the paper for flows with Jacobian one at every time, and it derives that Conjecture 1 fails for such flows with the fraction $\kappa=1/(64\pi)$. The file [lean/Challenge.lean](lean/Challenge.lean), which imports only Mathlib, states Theorem 1 and Corollaries 2 and 5 of the paper, the failure of Conjecture 1 in two forms, a consequence of Corollary 5 that is not in the paper, Theorems 1 and 2 of the companion paper, and the failure of Conjecture 2 in two forms. The [comparator](https://github.com/leanprover/comparator) checks that the library proves these statements, using no axioms other than `propext`, `Classical.choice` and `Quot.sound`. The proofs of the five statements on the companion paper and on Theorem 1 rest on inputs that are stated in Lean but not yet proved, so the comparator rejects them for now because they use the axiom `sorryAx`. Run with `sorryAx` permitted, it accepts all ten statements, which shows that the statements in the library and in `Challenge.lean` agree. The [Lean README](lean/README.md) lists these inputs and every difference between the formal statements and the papers.
 
 ## Files
 

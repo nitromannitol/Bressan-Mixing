@@ -5,3 +5,8 @@ import Bressan
 #print axioms Bressan.all_small_radii
 #print axioms Bressan.Consequences.joint_accuracy
 #print axioms Bressan.Consequences.superpolynomial_accuracy
+#print axioms Bressan.band_theorem
+#print axioms Bressan.Separation.speed_theorem
+#print axioms Bressan.Separation.separation_theorem
+#print axioms Bressan.Separation.separation_bound_fails
+#print axioms Bressan.Separation.not_conjecture2
