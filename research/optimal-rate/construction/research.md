@@ -1230,7 +1230,7 @@ $$
 Now optimize $Q$ in three cases (using $L > \log 16 > 2.77$, whence $\lceil L\rceil \ge 3$ and $\lceil L\rceil + 1 < L + 2 < 2 L$):
 - *Case 1 ($X \ge m L$):* The trivial bound gives $E_\varepsilon(\pi, F) \le m L \le \sqrt{m L X} = \sqrt{44}\sqrt{m L}(c_V c_H)^{1/4} < 7\sqrt{m L}(c_V c_H)^{1/4}$, which is strictly smaller than the right-hand side of (7.1).
 - *Case 2 ($X = 0$):* Choosing $Q := \lceil L\rceil$ gives $L/Q \le 1$ and $Q + 1 < 2 L$, hence $E_\varepsilon(\pi, F) \le m\big(51 + \log(1 + 2 L c_{\max}/m)\big)$.
-- *Case 3 ($0 < X < m L$):* Put $t := \sqrt{m L / X} > 1$ and $Q := \min(\lceil L\rceil, \lceil t\rceil) \ge 2$, so $Q + 1 \le \lceil L\rceil + 1 < 2 L$. If $Q = \lceil L\rceil$ (so $t \ge Q \ge 3$), then $m L / Q \le m$ and $(Q + 1) X \le \frac{4}{3} Q X \le \frac{4}{3} t X = \frac{4}{3}\sqrt{44}\sqrt{m L}(c_V c_H)^{1/4} < 9\sqrt{m L}(c_V c_H)^{1/4}$. If instead $Q = \lceil t\rceil =: k \ge 2$ (so $k - 1 < t \le k$), then the convex function $g(t) := \frac{t}{k} + \frac{k + 1}{t}$ on $[k - 1, k]$ attains its supremum at the endpoints: $\max\big(2 + \frac{k + 1}{k(k - 1)},\, 2 + \frac{1}{k}\big) = 2 + \frac{k + 1}{k(k - 1)} \le \frac{7}{2}$ (attained at $k = 2$). Hence
+- *Case 3 ($0 < X < m L$):* Put $t := \sqrt{m L / X} > 1$ and $Q := \min(\lceil L\rceil, \lceil t\rceil) \ge 2$, so $Q + 1 \le \lceil L\rceil + 1 < 2 L$. If $\lceil t\rceil > \lceil L\rceil$ (so $Q = \lceil L\rceil \ge 3$ and $t > Q$), then $m L / Q \le m$ and $(Q + 1) X \le \frac{4}{3} Q X < \frac{4}{3} t X = \frac{4}{3}\sqrt{44}\sqrt{m L}(c_V c_H)^{1/4} < 9\sqrt{m L}(c_V c_H)^{1/4}$. If instead $\lceil t\rceil \le \lceil L\rceil$ (so $Q = \lceil t\rceil =: k \ge 2$ and $k - 1 < t \le k$), then the convex function $g(t) := \frac{t}{k} + \frac{k + 1}{t}$ on $[k - 1, k]$ attains its supremum at the endpoints: $\max\big(2 + \frac{k + 1}{k(k - 1)},\, 2 + \frac{1}{k}\big) = 2 + \frac{k + 1}{k(k - 1)} \le \frac{7}{2}$ (attained at $k = 2$). Hence (Minor tie-assignment wording fixed 2026-11-26 19:42 EST per `referee.md` Entry 7, item 28.)
   $$
   m\frac{L}{Q} + (Q + 1) X
   \ =\ \sqrt{m L X}\left(\frac{t}{k} + \frac{k + 1}{t}\right)
@@ -1363,3 +1363,181 @@ All checks were executed in `scripts/verify_sec7.c` (`clang -O2 -Wall -Wextra -l
 We briefly record two sharp obstructions found while trying to remove the $K$-dependence from Corollary 7.2 and the $\sqrt{L}$-factor from Theorem 7.1:
 1. **Complete obstruction for isotropic radial-average functionals $\mathcal F_\phi(A) := \int_\varepsilon^{1/4}\frac{dr}{r}\int_A \phi\!\big(\fint_{B_r(z)}\mathbf 1_{A^c}\big)\,dz$:** On a turn of diameter $D$, the annulus $4\pi r D$ only changes the average by $\lesssim D/r$, so $\phi(\theta) = \theta^p$ with $p > 1/2$ DOES achieve $O(D^2)$ per turn (avoiding the $O(D\rho)$ loss of Proposition 5.3 for $\phi = \mathbf 1_{\{\theta > 0\}}$). However, any $\phi$ with $\phi'(\theta) > 0$ on some $(0, \theta_0)$ (including every $\theta^p$, $p\in(0, 1]$) still loses $\Omega(L)$ on a single jump shear via the Hadžić–Seeger–Smart–Street §6.2 singular-integral mechanism; conversely, hard thresholds $\phi(\theta) = \mathbf 1_{\{\theta \ge \alpha\}}$ ($\alpha > 0$) fail on shears by van der Corput alignment.
 2. **Exact obstruction for cost-$r_j$ shear epochs (non-instantaneous dyadic-scale charging):** After removing global translations from each shear ($\|f_k - \mathrm{id}\|_\infty \le \frac{1}{4}\operatorname{cost}(f_k)$) and subdividing each shear to cost $\le \varepsilon$ (leaving the map and cost unchanged while ensuring every distance doubling is gradual: $2 r_j \le d_{\tau_{r+1}} \le \frac{5}{2} r_j$), on any turn-free cost-$r_j$ epoch $B_{j, q}$ every point moves by $\le \frac{1}{2} r_j$ regardless of $m_{\mathrm{sw}} = \infty$, so both coordinates stay inside $B_{4 r_j}$ of their epoch start and a static epoch weight $W_{j, q}(z)\in[0, 2]$ has $\int W_{j, q} = 8 c(B_{j, q})$. The exact remaining obstacle is **non-separating pairs**: a pair $(u, v)$ staying at distance $r_j$ on the same side of a jump at $x = 0$, or aligned vertically ($x(u) = x(v)$) under a linear vertical shear $g(x) = c x$, remains inside $B_{6 r_j}(0)$ and accumulates $W_{j, q} = 1$ on all $c/r_j$ epochs without ever crossing scale $r_j$. Overcoming this requires a charging scheme tied to the *actual separation event* (or directional distance crossing), not merely proximity to high-variation regions.
+
+---
+
+## Section 8 — Refined Single-Shear Cutoff, All-Scales $S_V + S_H + R$ Pair-Stretching, and Hellinger Time-Overlap / Hybrid Decomposition Bounds (2026-11-26 19:43 EST)
+
+Section 7 established the first $\Omega(L/K)$ lower bound for $K$-round balanced $S_V + S_H + R$ compositions ($m_{\mathrm{sw}} = \infty$ switches, arbitrary multiscale quarter-turns), but required strict purity of the alternating blocks: sprinkling arbitrarily tiny turns inside $S_r$ or tiny shears inside $R_r$, or replacing $R_r$ by a `sweeping-parallel-bands` module ($S_V + R$ with $e^L$ alternations), broke Corollary 7.2. Here we remove all three fragilities via three new proved results:
+- **Lemma 8.1 `[PROVED]` (Refined single-shear cutoff at scale $\varepsilon$):** Truncating the 1D maximal function at scale $\varepsilon$ improves Proposition 5.2 Part 2 to $E_\varepsilon(\mu, f) \le m\log(1 + \frac{8 c}{m}) + 8 c\log^+\min(1 + \frac{m}{8 c}, \frac{m}{8\varepsilon}) \le 8 c\,L$, eliminating the $c\log(1/c)$ blowup as $c \to 0$ and giving an immediate 3-line proof of $A_R = \Omega(\kappa L)$ whenever $A_S \le \kappa/256$ (arbitrary $m_{\mathrm{sw}} = \infty$ switches and $K = \infty$ turns).
+- **Theorem 8.2 `[PROVED]` (All-scales pair-stretching for arbitrary $S_V + S_H + R$ compositions):** Combining a pointwise band-crossing decomposition with weighted coarse-frozen moving disks on $\mathbb T^2_\lambda$ and absorbing $\sum m_q$ into the left-hand side via $\log R_b \ge 6$, we prove for every $G \in S_V + S_H + R$ (arbitrary $m_{\mathrm{sw}} = \infty$, $K = \infty$) and every pair measure $\mu$ of mass $m \in (0, 1]$:
+  $$
+  E_\varepsilon(\mu, G) \ \le\ 48 m + 200 A_R + 40\sqrt{(m + A_{\mathrm{area}})\,A_S\,L},
+  $$
+  with an anisotropic $u$-parameterized counterpart (8.3) for $S_V + S_H + R_{\mathrm{half}}$ ($A_{\mathrm{qtr}} = 0$). Crucially, unlike a naive unweighted band sum, the $m\sqrt{L}$ term vanishes completely when $A_S \to 0$.
+- **Corollary 8.3 `[PROVED]` (Universal Hellinger time-overlap inequality and master hybrid decomposition):**
+  1. For *every* partition $F = G_K \circ \cdots \circ G_1 \in S_V + S_H + R$ into $K$ arbitrary blocks (turn areas $a_r$, shear costs $s_r$), mixing at scale $\varepsilon$ forces $\frac{\kappa}{8}\log\frac{\kappa}{16\varepsilon} \le 6\kappa K + 200 A_R + 10\sqrt{2\kappa K L A_S} + 40\sqrt{L}\sum_{r=1}^K \sqrt{a_r s_r}$. This removes both the $\log L$ from Corollary 7.2's $K$-cap (now $K \le L/192$) and its zero-leakage hypothesis, and proves a **quantitative temporal non-separability law**: in any $o(L/\log L)$ composition of cost $M$, every coarse partition into $K \le \min(L/192,\, \frac{\kappa L}{1{,}843{,}200 M})$ blocks must satisfy $\sum_{r=1}^K \sqrt{a_r s_r} > \frac{\kappa\sqrt{L}}{3{,}840}$ (matching the Cauchy–Schwarz upper bound $\sqrt{A_{\mathrm{area}} A_S}$ up to a constant factor when $M = O(\sqrt{L})$).
+  2. Combining Lemma 8.1, Theorem 4.1, Theorem 7.1, and Theorem 8.2 yields a single master hybrid inequality (8.5) simultaneously generalizing `refs/turns-and-shears.tex` Theorem 1, Theorem 4.1, and Corollary 7.2: for instance, interleaving up to $P = L^C$ full `sweeping-parallel-bands` modules ($S_V + R$ or $S_H + R$, each with $e^L$ turn-shear alternations) with $K = o(\sqrt{L})$ arbitrary $m_{\mathrm{sw}} = \infty$ 2D shear blocks still forces $M = \Omega(L/\log L)$ for $K \le \log L$ and $M = \Omega(L/K) \gg \sqrt{L}$ for all $K = o(\sqrt{L})$.
+
+---
+
+### 8.1 Refined Single-Shear Bound at Scale $\varepsilon$ [PROVED]
+
+**Lemma 8.1 (Uniform linear-in-$c$ single-shear cutoff).** *Let $f(z) = z + e\,g(k\cdot z)\bmod\mathbb Z^2$ be a rational BV shear ($k\in\mathbb Z^2\setminus\{0\}$ primitive, $e = k^\perp/|k|$) of cost $c := |k|\operatorname{TV}(g) \ge 0$. Let $\varepsilon \in (0, 1/8)$ ($L := \log(1/\varepsilon) > \log 8$) and let $\mu$ be any positive Borel measure on $\mathbb T^2\times\mathbb T^2$ of mass $m := \mu(\mathbb T^2\times\mathbb T^2)\in(0, 1]$ with $\mu_1, \mu_2 \le \mathrm{Leb}$. Then (with $0\log^+\cdot := 0$ when $c = 0$)*
+$$
+E_\varepsilon(\mu, f)
+\ \le\ m\log\!\left(1 + \frac{8 c}{m}\right) + 8 c\log^+\min\!\left(1 + \frac{m}{8 c},\ \frac{m}{8\varepsilon}\right)
+\ \le\ 8 c\left(1 + \log^+\frac{m}{8\varepsilon}\right)
+\ \le\ 8 c\,L.
+\tag{8.1}
+$$
+
+*Proof.* If $c = 0$, $f$ is a translation and $E_\varepsilon(\mu, f) = 0$. Assume $c > 0$. Set $s(z) := k\cdot z\bmod 1\in\mathbb T$, $\nu := |k|\,|Dg|$ on $\mathbb T$ ($\nu(\mathbb T) \le c$), and $\varepsilon_* := \min(|k|\varepsilon, 1/2) \in [\varepsilon, 1/2]$. Define the truncated centered maximal function
+$$
+M_{\ge \varepsilon_*}\nu(x) \ :=\ \sup_{r\in[\varepsilon_*, 1/2]} \frac{\nu\big((x - r, x + r)\big)}{2 r}
+$$
+(where $(x - 1/2, x + 1/2) := \mathbb T$ of length $1$). Then $M_{\ge \varepsilon_*}\nu(x) \le \frac{c}{2\varepsilon_*} \le \frac{c}{2\varepsilon} =: \lambda_{\max}$ for every $x\in\mathbb T$, and $M_{\ge \varepsilon_*}\nu \le M_{\mathbb T}\nu$ pointwise, where Theorem 4.1 Step 1 gives $|\{x\in\mathbb T : M_{\mathbb T}\nu(x) > \lambda\}| \le \frac{4 c}{\lambda}$ for all $\lambda > 0$.
+
+For $\mu$-a.e. $(z, w)$ (off the countable discontinuity set $\Sigma$ of $g$), put $x_1 := s(z)$, $x_2 := s(w)$, $\delta := d_{\mathbb T}(x_1, x_2) \le |k|\,d(z, w)$, and $\tilde r := \max(\delta, \varepsilon_*) \in [\varepsilon_*, 1/2]$. Since $\varepsilon_* \le |k|\varepsilon$, we have $\tilde r \le |k|\,d_\varepsilon(z, w)$. If $\delta = 0$, $|g(x_1) - g(x_2)| = 0$. If $0 < \delta < 1/2$, letting $\gamma$ be a shortest open arc between $x_1$ and $x_2$, for every $\eta \in (0, 1/2 - \tilde r)$ the open arc $(x_1 - \tilde r - \eta, x_1 + \tilde r + \eta)$ contains $\gamma$, so $|g(x_1) - g(x_2)| \le \frac{1}{|k|}\nu(\gamma) \le \frac{2(\tilde r + \eta)}{|k|} M_{\ge \varepsilon_*}\nu(x_1)$; letting $\eta\downarrow 0$ gives $|g(x_1) - g(x_2)| \le 2 d_\varepsilon(z, w)\,M_{\ge \varepsilon_*}\nu(x_1)$. If $\delta = 1/2$, then $\tilde r = 1/2$ and $|g(x_1) - g(x_2)| \le \frac{1}{|k|}\nu(\mathbb T) \le 2 d_\varepsilon(z, w)\,M_{\ge \varepsilon_*}\nu(x_1)$ directly. Thus $\log^+\frac{d_\varepsilon(fz, fw)}{d_\varepsilon(z, w)} \le \log\big(1 + 2 M_{\ge \varepsilon_*}\nu(s(z))\big)$ for $\mu$-a.e. $(z, w)$.
+
+Since $\tilde\mu_1 := s_\#\mu_1 \le \mathrm{Leb}_{\mathbb T}$ has mass $m$, layer-cake integration over $\lambda\in[0, \lambda_{\max}]$ with $\tilde\mu_1(\{M_{\ge \varepsilon_*}\nu > \lambda\}) \le \min(m, 4 c/\lambda)$ gives:
+- *Case 1 ($m \le 8\varepsilon$, so $\lambda_0 := \frac{4 c}{m} \ge \lambda_{\max}$):*
+  $$
+  E_\varepsilon(\mu, f)
+  \ \le\ \int_0^{\lambda_{\max}} \frac{2 m}{1 + 2\lambda}\,d\lambda
+  \ =\ m\log\!\left(1 + \frac{c}{\varepsilon}\right)
+  \ \le\ m\log\!\left(1 + \frac{8 c}{m}\right)
+  \ \le\ 8 c,
+  $$
+  establishing (8.1) since $\log^+\frac{m}{8\varepsilon} = 0$ and $1 < \log 8 < L$.
+- *Case 2 ($m > 8\varepsilon$, so $\lambda_0 := \frac{4 c}{m} < \lambda_{\max}$):* Splitting at $\lambda_0$ yields
+  $$
+  E_\varepsilon(\mu, f)
+  \ \le\ \int_0^{\lambda_0} \frac{2 m}{1 + 2\lambda}\,d\lambda + \int_{\lambda_0}^{\lambda_{\max}} \frac{8 c}{\lambda(1 + 2\lambda)}\,d\lambda
+  \ =\ m\log\!\left(1 + \frac{8 c}{m}\right) + 8 c\log\frac{\lambda_{\max}(1 + 2\lambda_0)}{\lambda_0(1 + 2\lambda_{\max})}.
+  $$
+  Now $\frac{\lambda_{\max}(1 + 2\lambda_0)}{\lambda_0(1 + 2\lambda_{\max})} = \frac{1 + 1/(2\lambda_0)}{1 + 1/(2\lambda_{\max})} < 1 + \frac{1}{2\lambda_0} = 1 + \frac{m}{8 c}$, and simultaneously $\frac{1 + 2\lambda_0}{1 + 2\lambda_{\max}} < 1$ gives $\frac{\lambda_{\max}(1 + 2\lambda_0)}{\lambda_0(1 + 2\lambda_{\max})} < \frac{\lambda_{\max}}{\lambda_0} = \frac{m}{8\varepsilon}$. Combining these with $m\log(1 + 8 c/m) \le 8 c$ and $1 + \log\frac{m}{8\varepsilon} \le 1 + L - \log 8 < L$ proves (8.1). $\square$
+
+---
+
+### 8.2 All-Scales Pair-Stretching for Arbitrary $S_V + S_H + R$ Compositions [PROVED]
+
+**Theorem 8.2 (All-scales weighted pair-stretching for $S_V + S_H + R$).** *Let $G = f_N\circ\cdots\circ f_1$ be any finite composition of vertical BV shears (total cost $c_V$), horizontal BV shears (total cost $c_H$, $A_S := c_V + c_H$), axis-parallel rectangle half-turns, and square quarter-turns (total squared-diameter cost $A_R := \sum D_i^2$, total area $A_{\mathrm{area}} := \sum |\Omega_i| \le \frac{1}{2} A_R$), with arbitrary $m_{\mathrm{sw}} = \infty$ switches and arbitrary $K = \infty$ alternations. Let $\mu$ be any positive Borel measure on $\mathbb T^2\times\mathbb T^2$ of mass $m := \mu(\mathbb T^2\times\mathbb T^2)\in(0, 1]$ with $\mu_1, \mu_2 \le \mathrm{Leb}$, and let $\varepsilon \in (0, 1/16)$ ($L := \log(1/\varepsilon)$). Then:*
+1. *(Full $S_V + S_H + R$, including arbitrary multiscale quarter-turns)*
+   $$
+   E_\varepsilon(\mu, G)
+   \ \le\ 48 m + 200 A_R + 40\sqrt{(m + A_{\mathrm{area}})\,A_S\,L}.
+   \tag{8.2}
+   $$
+2. *(Anisotropic half-turn + 2D shear bound, $A_{\mathrm{qtr}} = 0$)* *If $G$ contains no quarter-turns, with $A_{H,\mathrm{half}} := \sum w_i^2$ and $A_{V,\mathrm{half}} := \sum h_i^2$, then for every $u > 0$,*
+   $$
+   E_\varepsilon(\mu, G)
+   \ \le\ m\big(48 + 3|\log u|\big) + 200\left(u A_{H,\mathrm{half}} + \frac{1}{u} A_{V,\mathrm{half}}\right) + 40\sqrt{(m + A_{\mathrm{area}})\left(\frac{c_V}{u} + c_H u\right) L}.
+   \tag{8.3}
+   $$
+
+*Proof.* We prove (8.3) for any $u > 0$ when $A_{\mathrm{qtr}} = 0$ and for $u = 1$ (where quarter-turns also have $L_k = 1$ and $A_{C, 1} = A_R$) in the general case, which yields both (8.2) and (8.3) simultaneously. Set $\lambda := \sqrt{u}$, $M_\lambda := e^{\frac{1}{2}|\log u|}$, $\varepsilon_\lambda := M_\lambda \varepsilon$, $\rho_{\max} := \frac{1}{16 M_\lambda} < \frac{1}{4 M_\lambda}$, $A_{C,\lambda} := u A_{H,\mathrm{half}} + u^{-1} A_{V,\mathrm{half}}$ (or $A_R$ when $u = 1$), $S_\lambda := c_V/u + c_H u$, and $L_\lambda := \log\frac{\rho_{\max}}{\varepsilon_\lambda} = L - \log 16 - |\log u|$.
+
+**Case 0 ($L_\lambda < 12$).** Then $L < 12 + \log 16 + |\log u| < 15 + |\log u|$, so the trivial bound $E_\varepsilon(\mu, G) \le m L < m(48 + 3|\log u|)$ gives (8.2)–(8.3) immediately.
+
+**Case 1 ($L_\lambda \ge 12$).** For all $z, w \in \mathbb T^2$, $d_{\lambda, \varepsilon_\lambda}(T_\lambda z, T_\lambda w) := \max(d_\lambda(T_\lambda z, T_\lambda w), \varepsilon_\lambda)$ satisfies $M_\lambda^{-1} d_\varepsilon(z, w) \le d_{\lambda, \varepsilon_\lambda}(T_\lambda z, T_\lambda w) \le M_\lambda d_\varepsilon(z, w)$, so
+$$
+E_\varepsilon(\mu, G) \ \le\ m|\log u| + E_{\lambda, \varepsilon_\lambda}(\mu, G),
+\qquad
+E_{\lambda, \varepsilon_\lambda}(\mu, G) := \iint \log^+\frac{d_{\lambda, \varepsilon_\lambda}(T_\lambda Gz, T_\lambda Gw)}{d_{\lambda, \varepsilon_\lambda}(T_\lambda z, T_\lambda w)}\,d\mu(z, w).
+$$
+Notice also that $d_\lambda(T_\lambda Gz, T_\lambda Gw) \le M_\lambda d(Gz, Gw) \le \frac{1}{\sqrt{2}} M_\lambda$, so $d_1 / d_0 < 1/\varepsilon$ and $E_{\lambda, \varepsilon_\lambda}(\mu, G) \le m L < m(L_\lambda + 3 + |\log u|)$.
+
+Fix any integer $Q$ with $1 \le Q \le Q_{\max} := \lfloor L_\lambda / 6 \rfloor$ (noting $Q_{\max} \ge 2$ since $L_\lambda \ge 12$), and set $R_b := \exp(L_\lambda / Q) \ge e^6 > 2$, $\delta_q := \varepsilon_\lambda R_b^{q-1}$, $\rho_q := \varepsilon_\lambda R_b^q$ ($q = 1, \dots, Q$; so $\delta_1 = \varepsilon_\lambda$ and $\rho_Q = \rho_{\max} = \frac{1}{16 M_\lambda}$).
+
+*Step 1 (Pointwise band-crossing and band-occupancy bounds).* Put $d_0 := d_{\lambda, \varepsilon_\lambda}(T_\lambda z, T_\lambda w) \ge \varepsilon_\lambda$, $d_1 := d_{\lambda, \varepsilon_\lambda}(T_\lambda Gz, T_\lambda Gw) \le \frac{1}{\sqrt{2}} M_\lambda$, and
+$$
+S_\lambda(z, w) \ :=\ \sum_{q=1}^Q \log^+\frac{\rho_q}{\max(d_\lambda(T_\lambda z, T_\lambda w), \delta_q)}\,\mathbf 1_{\{d_\lambda(T_\lambda Gz, T_\lambda Gw) \ge 4\rho_q\}}.
+$$
+We verify $\log^+\frac{d_1}{d_0} \le 3 + |\log u| + 2\log R_b + S_\lambda(z, w)$ for every $(z, w)$:
+- If $d_0 > \delta_Q = \frac{1}{16 M_\lambda R_b}$, then $\frac{d_1}{d_0} < 8\sqrt{2}\,M_\lambda^2 R_b$, so $\log^+\frac{d_1}{d_0} < \log(8\sqrt{2}) + |\log u| + \log R_b < 3 + |\log u| + 2\log R_b$.
+- If $d_1 < 4\rho_1 = 4\varepsilon_\lambda R_b$, then $\frac{d_1}{d_0} < 4 R_b$, so $\log^+\frac{d_1}{d_0} < \log 4 + \log R_b < 3 + 2\log R_b$.
+- Otherwise $d_0 \le \delta_Q$ and $d_1 \ge 4\rho_1$. Set $q_1 := \min\{q : \delta_q \ge d_0\}$ (so $\delta_{q_1} < R_b d_0$) and $q_2 := \max\{q : 4\rho_q \le d_1\}$. If $q_2 < Q$ then $4\rho_{q_2} > d_1 / R_b$; if $q_2 = Q$ then $4\rho_Q = \frac{1}{4 M_\lambda} \ge \frac{d_1}{2\sqrt{2} M_\lambda^2}$. In both cases $4\rho_{q_2} \ge \frac{d_1}{2\sqrt{2} M_\lambda^2 R_b}$ (using $R_b \ge 2$ and $M_\lambda \ge 1$), whence $\frac{\rho_{q_2}}{\delta_{q_1}} > \frac{d_1}{8\sqrt{2} M_\lambda^2 R_b^2 d_0}$. If $q_2 < q_1$ then $\frac{\rho_{q_2}}{\delta_{q_1}} = R_b^{q_2 - q_1 + 1} \le 1$, so $\log^+\frac{d_1}{d_0} < \log(8\sqrt{2}) + |\log u| + 2\log R_b$. If $q_2 \ge q_1$, then every $q\in\{q_1,\dots,q_2\}$ contributes $\log\frac{\rho_q}{\delta_q} = \log R_b$ to $S_\lambda(z, w)$, giving $S_\lambda(z, w) \ge (q_2 - q_1 + 1)\log R_b = \log\frac{\rho_{q_2}}{\delta_{q_1}} > \log\frac{d_1}{d_0} - \log(8\sqrt{2}) - |\log u| - 2\log R_b$.
+
+Now for each $q = 1, \dots, Q$, define $\mu_q := \mu\llcorner\{d_\lambda(T_\lambda Gz, T_\lambda Gw) \ge 4\rho_q \text{ and } d_\lambda(T_\lambda z, T_\lambda w) < \rho_q\}$ with mass $m_q := \mu_q(\mathbb T^2\times\mathbb T^2)$. Notice that pairs outside $\operatorname{supp}(\mu_q)$ contribute $0$ to the $q$-th term of $S_\lambda$. Moreover, every $(z, w) \in \operatorname{supp}(\mu_q)$ satisfies $d_0 < \rho_q \le \frac{1}{4} d_1$: if $q_{\min} \le q_{\max}$ are the least and greatest such indices for a given $(z, w)$, then $R_b^{q_{\max} - q_{\min}} < \frac{d_1}{4 d_0}$, so $\#\{q : (z, w)\in\operatorname{supp}(\mu_q)\} \le 1 + \frac{\log^+(d_1/d_0)}{\log R_b}$. Integrating against $d\mu$ gives
+$$
+\sum_{q=1}^Q m_q \ \le\ m + \frac{E_{\lambda, \varepsilon_\lambda}(\mu, G)}{\log R_b}.
+$$
+
+*Step 2 (Weighted single-band moving disks with turns on $\mathbb T^2_\lambda$).* Assume first all shears are smooth. For each $q = 1, \dots, Q$, push $\mu_q$ forward to $\tilde\mu_q := (G\times G)_\#\mu_q$ (mass $m_q$, marginals $f_1, f_2 \le 1$ of integral $m_q$, supported on $\{d_\lambda(T_\lambda z', T_\lambda w') \ge 4\rho_q\}$) and apply the weighted coarse-frozen moving-disk construction on $\mathbb T^2_\lambda$ at scale $(\rho_q, \delta_q)$ to $G^{-1}$ (which has identical costs $c_V, c_H, A_{C,\lambda}, A_{\mathrm{area}}$): namely, for $i = 1, 2$ let $\Phi_k^{(i)}(c) := \int_{B_{\rho_q}^{d_\lambda}(c)} f_i(T_\lambda^{-1} u)\log\frac{\rho_q}{\max(d_\lambda(\widetilde G_k^{-1}(u), D_k(c)^c), \delta_q)}\,du$, pushing $D_k(c)$ forward on shears and coarse turns ($D_{k,\lambda} \ge \rho_q$) and freezing $D_k(c) = D_{k-1}(c)$ on fine turns ($D_{k,\lambda} < \rho_q$). At $k = 0$, $\frac{1}{\pi\rho_q^2}\int \Phi_0^{(i)}(c)\,dc \le \frac{3}{2} m_q$. At every shear, coarse turn (noting $L_k = 1$), or fine turn step, the pointwise increment $(g_k - g_{k-1})^+$ is bounded by a nonnegative expression (zero where $\widetilde G_{k-1}^{-1}(u) \notin D_{k-1}(c)$ on pushforward steps, and zero off $\Omega_k$ on freeze steps), so bounding $f_i \le 1$ recovers the exact unweighted Lemma 6.1 (6.1) step bounds while keeping the initial energy at $3 m_q$. Two-disk disjointness (preserved by both pushforward and freeze steps) and mollification to discrete BV shears (as in Theorem 6.4) therefore yield, for every $q = 1, \dots, Q$,
+$$
+\iint \log^+\frac{\rho_q}{\max(d_\lambda(T_\lambda z, T_\lambda w), \delta_q)}\,d\mu_q
+\ \le\ 3 m_q + 22 S_\lambda
++ 24\sum_{D_{k,\lambda} \ge \rho_q} D_{k,\lambda}\rho_q\!\left(1 + \log\frac{D_{k,\lambda}}{\rho_q}\right)
++ 2\sum_{D_{k,\lambda} < \rho_q} |\Omega_k|\log\!\left(1 + \frac{D_{k,\lambda}}{\delta_q}\right).
+$$
+Summing over $q = 1, \dots, Q$ (with $R_b \ge e^6 > 2$, bounding the coarse, tiny, and in-band turn sums by $90 A_{C,\lambda} + 2 A_{\mathrm{area}}\frac{L_\lambda}{Q}$ verbatim as in Theorem 6.3, and using $\sum_{q=1}^Q 3 m_q \le 3 m + \frac{3}{\log R_b} E_{\lambda, \varepsilon_\lambda}(\mu, G) \le 3 m + \frac{1}{2} E_{\lambda, \varepsilon_\lambda}(\mu, G)$) and adding $m(3 + |\log u| + 2 L_\lambda / Q)$ from Step 1 gives
+$$
+E_{\lambda, \varepsilon_\lambda}(\mu, G)
+\ \le\ m(6 + |\log u|) + \frac{1}{2} E_{\lambda, \varepsilon_\lambda}(\mu, G) + 90 A_{C,\lambda} + 2(m + A_{\mathrm{area}})\frac{L_\lambda}{Q} + 22 Q S_\lambda.
+$$
+Subtracting $\frac{1}{2} E_{\lambda, \varepsilon_\lambda}(\mu, G)$ and doubling yields, for every integer $Q \in [1, Q_{\max}]$,
+$$
+E_{\lambda, \varepsilon_\lambda}(\mu, G)
+\ \le\ m(12 + 2|\log u|) + 180 A_{C,\lambda} + A\frac{L_\lambda}{Q} + B Q,
+\qquad A := 4(m + A_{\mathrm{area}}),\quad B := 44 S_\lambda.
+$$
+
+*Step 3 (Optimization over $Q \in [1, Q_{\max}]$).* Since $Q_{\max} = \lfloor L_\lambda / 6 \rfloor \ge 2$, we have $L_\lambda < 6(Q_{\max} + 1) \le 9 Q_{\max}$, so $\frac{L_\lambda}{Q_{\max}} < 9$, whence $A\frac{L_\lambda}{Q_{\max}} < 36 m + 36 A_{\mathrm{area}} \le 36 m + 18 A_{C,\lambda}$ (using $A_{\mathrm{area}} \le \frac{1}{2} A_{C,\lambda}$). Consider four exhaustive cases:
+- *Case A ($B = 0$):* Taking $Q = Q_{\max}$ gives $E_{\lambda, \varepsilon_\lambda} \le m(48 + 2|\log u|) + 198 A_{C,\lambda}$.
+- *Case B ($B > 0$ and $\sqrt{A L_\lambda / B} \ge Q_{\max}$):* Taking $Q = Q_{\max}$ gives $A\frac{L_\lambda}{Q_{\max}} + B Q_{\max} < 36 m + 18 A_{C,\lambda} + \sqrt{A B L_\lambda}$, hence $E_{\lambda, \varepsilon_\lambda} \le m(48 + 2|\log u|) + 198 A_{C,\lambda} + \sqrt{A B L_\lambda}$.
+- *Case C ($B > 0$ and $1 \le t := \sqrt{A L_\lambda / B} < Q_{\max}$):* Taking $Q := \lceil t \rceil \in [1, Q_{\max}]$ gives $A L_\lambda / Q \le \sqrt{A B L_\lambda}$ and $B Q < B(t + 1) \le 2 B t = 2\sqrt{A B L_\lambda}$, hence $E_{\lambda, \varepsilon_\lambda} \le m(12 + 2|\log u|) + 180 A_{C,\lambda} + 3\sqrt{A B L_\lambda}$.
+- *Case D ($B > A L_\lambda$):* Then $B > 4 m L_\lambda$, so the trivial bound gives $E_{\lambda, \varepsilon_\lambda} < m(3 + |\log u|) + m L_\lambda < m(3 + |\log u|) + \frac{1}{2}\sqrt{4 m L_\lambda B} < m(3 + |\log u|) + \sqrt{A B L_\lambda}$.
+
+Since $3\sqrt{A B L_\lambda} = 12\sqrt{11}\sqrt{(m + A_{\mathrm{area}}) S_\lambda L_\lambda} < 40\sqrt{(m + A_{\mathrm{area}}) S_\lambda L}$ and $198 < 200$, adding $m|\log u|$ proves both (8.2) (at $u = 1$) and (8.3). $\square$
+
+---
+
+### 8.3 Hellinger Time-Overlap Inequality and Master Hybrid Decomposition [PROVED]
+
+**Corollary 8.3 (Temporal non-separability and master hybrid decomposition in full $S_V + S_H + R$).** *Let $\kappa\in(0, 1/2)$, $0\le\eta\le\kappa/8$, $\varepsilon\in(0, (\kappa/16)^2)$ ($L := \log(1/\varepsilon)$), and let $F = f_N\circ\cdots\circ f_1\in S_V + S_H + R$ satisfy $|F(A_1)\triangle E|\le\eta$ for a set $E$ that is $\kappa$-mixed at scale $\varepsilon$.*
+1. *(Universal Hellinger time-overlap inequality)* *For every partition $F = G_K\circ\cdots\circ G_1$ into $K \ge 1$ consecutive blocks with turn costs $A_{R, r}$, turn areas $a_r := A_{\mathrm{area}}(G_r)$, and shear costs $s_r := c_V(G_r) + c_H(G_r)$,*
+   $$
+   \frac{\kappa}{8}\log\frac{\kappa}{16\varepsilon}
+   \ \le\ 6\kappa K + 200 A_R + 10\sqrt{2\kappa K L A_S} + 40\sqrt{L}\sum_{r=1}^K \sqrt{a_r\,s_r}.
+   \tag{8.4}
+   $$
+   *Consequently, for every $K \le \frac{L}{192}$, at least one of the following holds: $A_R > \frac{\kappa L}{19{,}200}$, or $A_S > \frac{\kappa L}{1{,}843{,}200\, K}$, or $\sum_{r=1}^K \sqrt{a_r\,s_r} > \frac{\kappa\sqrt{L}}{3{,}840}$. In particular, any composition of cost $M = A_R + A_S = o(L/\log L)$ must satisfy $\sum_{r=1}^K \sqrt{a_r\,s_r} > \frac{\kappa\sqrt{L}}{3{,}840}$ across every partition into $K \le \min\big(\frac{L}{192},\, \frac{\kappa L}{1{,}843{,}200\,M}\big)$ consecutive blocks.*
+2. *(Master hybrid decomposition)* *For every partition $F = B_M\circ\cdots\circ B_1$ into four arbitrary block classes — $P$ single-direction turn-and-shear blocks ($j\in\mathcal P$, each $B_j\in(S_V + R)\cup(S_H + R)$), turn-plus-tiny-shear blocks ($j\in\mathcal T$), $K_1$ pure 2D shear blocks ($j\in\mathcal S_{\mathrm{pure}}$), and $K_2$ mixed 2D shear-and-turn blocks ($j\in\mathcal S_{\mathrm{mix}}$) —*
+   $$
+   \begin{aligned}
+   \frac{\kappa}{8}\log\frac{\kappa}{16\varepsilon}
+   \ \le\ & 6 A_R(\mathcal P\cup\mathcal T) + 200 A_R(\mathcal S_{\mathrm{mix}}) + 8 A_S(\mathcal T)\,L \\
+   & +\ 32 A_S(\mathcal P)\left(1 + \log\!\left(1 + \frac{P}{A_S(\mathcal P)}\right)\right) + 2 A_{\mathrm{area}}(\mathcal P)\left(1 + \log\!\left(1 + \frac{4(1 + 3 L) A_S(\mathcal P)}{A_{\mathrm{area}}(\mathcal P)}\right)\right) \\
+   & +\ \frac{\kappa}{8} K_1\left(51 + \log\!\left(1 + \frac{16 L A_S(\mathcal S_{\mathrm{pure}})}{\kappa K_1}\right)\right) + 6\sqrt{2\kappa K_1 L}\,\big(c_V(\mathcal S_{\mathrm{pure}})\,c_H(\mathcal S_{\mathrm{pure}})\big)^{1/4} \\
+   & +\ 6\kappa K_2 + 10\sqrt{2\kappa K_2 L A_S(\mathcal S_{\mathrm{mix}})} + 40\sqrt{L}\sum_{j\in\mathcal S_{\mathrm{mix}}} \sqrt{a_j\,s_j}.
+   \end{aligned}
+   \tag{8.5}
+   $$
+   *(with $0\log(1 + \cdot/0) := 0$ whenever a class is empty).*
+
+*Proof.* As in Corollary 7.2, take the rescaled scale-$\varepsilon$ matching $\tilde\pi$ of exact mass $m = \kappa/8$ with $\tilde\pi_1, \tilde\pi_2 \le \mathrm{Leb}$, so $\frac{\kappa}{8}\log\frac{\kappa}{16\varepsilon} \le E_\varepsilon(\tilde\pi, F^{-1})$. Since $\varepsilon < (\kappa/16)^2 < 1/1024 < 1/16$, subadditivity of $E_\varepsilon$ across the blocks of $F^{-1}$ applies.
+
+For (8.4), apply Theorem 8.2 (8.2) with $m = \kappa/8$ to each inverse block $G_r^{-1}$, giving $48 m K = 6\kappa K$, $200\sum A_{R, r} = 200 A_R$, and (via $\sqrt{\kappa/8 + a_r} \le \sqrt{\kappa/8} + \sqrt{a_r}$ and Cauchy–Schwarz $\sum_{r=1}^K \sqrt{s_r} \le \sqrt{K A_S}$)
+$$
+40\sum_{r=1}^K \sqrt{\left(\frac{\kappa}{8} + a_r\right) s_r L}
+\ \le\ 10\sqrt{2\kappa K L A_S} + 40\sqrt{L}\sum_{r=1}^K \sqrt{a_r\,s_r},
+$$
+proving (8.4). For $\varepsilon < (\kappa/16)^2$ we have $\frac{\kappa}{8}\log\frac{\kappa}{16\varepsilon} > \frac{\kappa}{16} L$; when $K \le L/192$, $6\kappa K \le \frac{\kappa}{32} L$, so the sum of the remaining three terms exceeds $\frac{\kappa}{32} L$ and at least one exceeds $\frac{\kappa}{96} L$, yielding the three alternatives ($200\cdot 96 = 19{,}200$, $200\cdot 96^2 = 1{,}843{,}200$, $40\cdot 96 = 3{,}840$).
+
+For (8.5), bound each block $B_j^{-1}$ according to its class:
+- For $j \in \mathcal P$: in Theorem 2.3 Step 2 and Theorem 4.1 Step 2, the pointwise upper bound $\sum_{r\in\Lambda(z)\cup\Lambda(w)}\log^+\frac{d_\varepsilon(z_r, w_r)}{d_\varepsilon(z_{r-1}, w_{r-1})} + \Theta_0(z) + \Theta_+(z) + \Theta_0(w) + \Theta_+(w)$ on $\log\frac{d_\varepsilon(B_j^{-1} z, B_j^{-1} w)}{d_\varepsilon(z, w)}$ is pointwise nonnegative, hence also bounds $\log^+\frac{d_\varepsilon(B_j^{-1} z, B_j^{-1} w)}{d_\varepsilon(z, w)}$. Integrating against $\mu_j$ (whose marginals are $\le \mathrm{Leb}$), using the $6 D_i^2$ crossing-pair bound of Corollary 7.2 for each turn in $B_j$, and summing over $j \in \mathcal P$ via Jensen as in Theorem 4.1 Step 3 produces the $\mathcal P$-terms of (8.5).
+- For $j \in \mathcal T$: telescope step by step, charging each turn by $6 D_i^2$ (Corollary 7.2) and each shear by $8 c_k L$ (Lemma 8.1).
+- For $j \in \mathcal S_{\mathrm{pure}}$: apply Theorem 7.1 (7.1) with $m = \kappa/8$ and sum via Jensen and $(2, 4, 4)$-Hölder exactly as in Corollary 7.2.
+- For $j \in \mathcal S_{\mathrm{mix}}$: apply Theorem 8.2 (8.2) with $m = \kappa/8$ and sum via (8.4).
+
+Adding the four class sums yields (8.5). $\square$
+
+---
+
+### 8.4 Numerical Verification of Section 8 [NUMERICAL]
+
+All checks were executed in `scripts/verify_sec8.c` (`clang -O2 -Wall -Wextra -lm`):
+1. **Lemma 8.1 (`Test 1`):** Across $50{,}000$ random $(m, \varepsilon, c)$ tuples spanning $c\in[10^{-16}, 10^4]$ (from $c \ll \varepsilon$ to $c \gg 1$): `0` violations of all three inequalities in (8.1), $\max\text{exact}/\mathrm{bnd}_1 = 1.000000$, $\max\text{exact}/(8 c L) = 0.958192$. Direct $200{,}000$-panel log-spaced quadrature on the $45^\circ$-tilted measure ($\varepsilon = 10^{-6}, m = 1/4$) under tiny jump shears $c\in\{10^{-10}, 10^{-7}, 10^{-4}, 10^{-1}\}$ gave $E / \mathrm{bnd}_1 \in [0.03518, 0.16243]$ and $E / (8 c L) \in [0.00847, 0.02894]$.
+2. **Theorem 8.2 (`Test 2`):** Across $100{,}000$ random $(u, \varepsilon, Q, d_0, d_1)$ tuples: `0` violations of the pointwise band-crossing inequality and `0` violations of the $m_q$ band-occupancy bound. Across $50{,}000$ random parameter tuples for the $Q$-optimization in (8.2)–(8.3): `0` violations, $\max\text{best}/\mathrm{rhs} = 0.670787$, and $12\sqrt{11} = 39.799497 < 40$.
+3. **Corollary 8.3 (`Test 3`):** Across $50{,}000$ random $K$-partitions ($L\in[200, 10^5]$, $K\le L/192$): `0` violations of the Hellinger split ($\max\text{ratio} = 1.000000$) and `0` violations of the 3-way disjunction across $49{,}812$ active trials.

@@ -12,7 +12,7 @@ Background results used without a new check:
 
 ## Status table
 
-Updated 2026-11-26 18:47 EST, against `research.md` as of 18:45 (1365 lines). Rows for §§1–3 keep the 17:05 line numbers (§3 moved down by 2 lines; Lemma 3.1 is now at line 399, Theorem 3.2 at line 433). No construction of cost $o(L/\log L)$ and no lower bound for general flows has been claimed.
+Updated 2026-11-26 19:43 EST, against `research.md` as of 19:41 (1365 lines). Rows for §§1–3 keep the 17:05 line numbers (§3 moved down by 2 lines; Lemma 3.1 is now at line 399, Theorem 3.2 at line 433). No construction of cost $o(L/\log L)$ and no lower bound for general flows has been claimed.
 
 | Claim (location in `research.md`) | Verdict | One line |
 |---|---|---|
@@ -515,3 +515,11 @@ New: §7 (lines 1186–1365). No construction of cost $o(L/\log L)$ and no lower
 
 - I recompiled and reran `scripts/verify_sec7.c` (in my scratchpad, under $1$ s). Every number in §7.3 reproduces: $0$ violations, the ratios $0.541550$, $1.000000$, $0.977378$, $0.186209$, and the four Monte Carlo values $0.1337,2.0148,0.1046,2.1920$ with the stated right-hand sides.
 - §7.4 is labelled heuristic. I did not check it.
+
+## Entry 8 — 2026-11-26 19:43 EST (snapshot of `research.md` as of 19:41, 1365 lines)
+
+Only a wording fix in response to Entry 7.
+
+### 31. Theorem 7.1, Case 3 (line 1233): fixed
+
+The subcases are now split by $\lceil t\rceil>\lceil L\rceil$, where $Q=\lceil L\rceil$ and $t>Q$, versus $\lceil t\rceil\le\lceil L\rceil$, where $Q=\lceil t\rceil$. Ties go to the second subcase. Both bounds are correct as stated. This closes item 28. Nothing is open in this report.
