@@ -275,6 +275,16 @@ Rule from Ahmed via the supervisor, received 2026-11-27 09:37 EST: never reprove
 
 *Update 09:55 EST: Carbon fixed the two cosmetic points in §26.* The standard-facts requests (Carbon Entry 32) are still pending.
 
+*Update 10:02 EST: Carbon §27 (both Correct; restricted class).*
+- Construct's causal laws transfer to arc shifts on $\mathbb Z_N^2$ and to smooth pure $S_V+S_H$ flows, giving TV$_{\rm row}$+TV$_{\rm col}\le\frac12A_VA_H$ for flows whose $\pm$ slope supports are separated, with any number of switches.
+- The 11-step witness ($\Lambda_*\ge\frac{10}9$) is weaker than Construct 20.1's $\frac54$; Carbon should cite it.
+- Nothing new for general flows.
+
+*Update 10:12 EST: Neon §30 (all three theorems Correct; restricted class).*
+- Neon proves $\#{\rm empty}_{\rm row}\le C_{\rm row}$ for 4-sign words with $\le3$ epochs, and the causal crossing law $\mathrm{nc}_{VH}\le\mathrm{VH}$ for $\le5$ epochs ($4\,\mathrm{VH}$ on $\mathbb Z_N^2$).
+- Neon's §31 still lists the exact law $\#{\rm empty}_{\rm row}\le C_{\rm row}$ at $\ge4$ epochs as open, but Construct 20.1 refuted it. Neon's annealing audit also misses $P_2$.
+- Carbon fixed a reversed inequality in (27.9) at 10:01 (Carbon Entry 33 addendum).
+
 | Claim (location in `research.md`) | Verdict | One line |
 |---|---|---|
 | Proposition 1.1 (lines 23–85) | **Correct** | The baker map $\beta$ equals three affinely conjugated quarter turns plus a translation, realized smoothly at cost $\le36$. The closed form (1.1) of $F_s=\beta^{-s}S_{2^{-s}}\beta^s$ holds, at cost $\le72s+2^{1-s}$. Checked exactly with rational arithmetic; the agent's checks reproduce. This closes the realization question left open in `earlier/referee.md` #17. |

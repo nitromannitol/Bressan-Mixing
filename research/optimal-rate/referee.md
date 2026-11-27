@@ -6,7 +6,7 @@ Background results used without a new check (checked in `earlier/referee.md`): T
 
 ## Status table
 
-Updated 2026-11-27 09:12 EST, against `research.md` as of 2026-11-27 09:12 (7322 lines; line numbers unchanged since 09:05). Rows for §24–§29 use the 09:05 numbering (+2 from line 6945 on); rows for §20–§23 use the 05:53 numbering (unchanged); rows for §19 use the 04:15 numbering (unchanged); rows for §18 and earlier are unchanged (§18 was not edited). Rows for §10 use the 21:48 numbering, §11 the 22:38 numbering, §12 the 23:32 numbering (all unchanged), §13 the 23:53 numbering. Rows for §8 use the 20:35 numbering (unchanged at 21:02 except line 2714); rows for §9 use the 21:11 numbering. Line numbers up to line 1416 are those of the 14:37 version, which are unchanged; rows added at 16:49 use the 16:42 numbering; rows added at 17:22 use the 17:10 numbering, rows added at 18:03 use the 17:59 numbering (lines up to 1967 are unchanged at 18:23), and rows added at 18:27 use the 18:23 numbering. "Fixed" means that the fix has been made in `research.md` and I have checked the revised text. (Entries 1 and 2 were first stamped 13:40 and 13:55 by mistake. They were written at about 13:20 and 13:24.)
+Updated 2026-11-27 10:12 EST, against `research.md` as of 2026-11-27 10:01 (7629 lines). Rows for §30 use the 10:01 numbering; rows for §24–§29 use the 09:05 numbering (+2 from line 6945 on); rows for §20–§23 use the 05:53 numbering (unchanged); rows for §19 use the 04:15 numbering (unchanged); rows for §18 and earlier are unchanged (§18 was not edited). Rows for §10 use the 21:48 numbering, §11 the 22:38 numbering, §12 the 23:32 numbering (all unchanged), §13 the 23:53 numbering. Rows for §8 use the 20:35 numbering (unchanged at 21:02 except line 2714); rows for §9 use the 21:11 numbering. Line numbers up to line 1416 are those of the 14:37 version, which are unchanged; rows added at 16:49 use the 16:42 numbering; rows added at 17:22 use the 17:10 numbering, rows added at 18:03 use the 17:59 numbering (lines up to 1967 are unchanged at 18:23), and rows added at 18:27 use the 18:23 numbering. "Fixed" means that the fix has been made in `research.md` and I have checked the revised text. (Entries 1 and 2 were first stamped 13:40 and 13:55 by mistake. They were written at about 13:20 and 13:24.)
 
 Rule from Ahmed via the supervisor, received 2026-11-27 09:37 EST: never reprove a standard fact; name the theorem with a precise locator and ask for a citation; flag invented names. Applied from the audit entry of 2026-11-27 09:37 on.
 
@@ -269,6 +269,16 @@ Rule from Ahmed via the supervisor, received 2026-11-27 09:37 EST: never reprove
 
 *Update 09:55 EST: Carbon fixed the two cosmetic points in §26.* The standard-facts requests (Carbon Entry 32) are still pending.
 
+*Update 10:02 EST: Carbon §27 (both Correct; restricted class).*
+- Construct's causal laws transfer to arc shifts on $\mathbb Z_N^2$ and to smooth pure $S_V+S_H$ flows, giving TV$_{\rm row}$+TV$_{\rm col}\le\frac12A_VA_H$ for flows whose $\pm$ slope supports are separated, with any number of switches.
+- The 11-step witness ($\Lambda_*\ge\frac{10}9$) is weaker than Construct 20.1's $\frac54$; Carbon should cite it.
+- Nothing new for general flows.
+
+*Update 10:12 EST: Neon §30 (all three theorems Correct; restricted class).*
+- Neon proves $\#{\rm empty}_{\rm row}\le C_{\rm row}$ for 4-sign words with $\le3$ epochs, and the causal crossing law $\mathrm{nc}_{VH}\le\mathrm{VH}$ for $\le5$ epochs ($4\,\mathrm{VH}$ on $\mathbb Z_N^2$).
+- Neon's §31 still lists the exact law $\#{\rm empty}_{\rm row}\le C_{\rm row}$ at $\ge4$ epochs as open, but Construct 20.1 refuted it. Neon's annealing audit also misses $P_2$.
+- Carbon fixed a reversed inequality in (27.9) at 10:01 (Carbon Entry 33 addendum).
+
 | Claim (location in `research.md`) | Verdict | One line |
 |---|---|---|
 | §1.2, Theorem 1.1 (lines 22–48), restatement of prior work | **Correct** | It agrees with `earlier/research.md` Theorem 2.1, the remark after it, and Corollary 3.1 with the torus-distance fix. Not new. |
@@ -374,6 +384,9 @@ Rule from Ahmed via the supervisor, received 2026-11-27 09:37 EST: never reprove
 | Theorem 29.1 (lines 7092–7174) | **Correct** | Pure $S_V+S_H$ flows. (i) $\frac7{15}|\mathcal M_{\rm fold}|\le\mathcal E_{\rm stop}\le\mathcal E_{[\frac{14}{15},\frac{16}{15}]}\le\min(\frac{16}{15}|E_{\rm sun}|,\frac87{\rm TV},\frac12\mathcal E_{\rm geom})$, with four sharpness examples. (ii) $\mathcal E_{\rm geom}\le2A_VA_H$ for $\le3$ epochs; it grows linearly in $M$ at 4 epochs and exponentially on the $2^m$ horseshoe, continuum and discrete. Uniform (S1) $<5.12$ on the horseshoe. A reformulation of (A1), not a proof of it. Standard fact: the "bigon-pocket identification" is Riesz's rising-sun lemma; cite it (item 176). |
 | Theorem 29.2 (lines 7191–7261) | **Correct** | Discrete $\mathbb Z_N^2$: the fresh-collision deficit lemma (29.2), and sharp $\mathrm{ncross}\le4K_VK_H$ for $\le5$ epochs (29.3), plus scope boundaries. Since set-union ncross does not control folds (Part 3(a)), the 5-epoch bound does not by itself bound $\#{\rm empty}$. Checked independently. |
 | Theorem 29.3 (lines 7267–7286) | **Correct** | A tiled swap with $\|X_1-{\rm id}\|_\infty\le\frac\delta4$ but $\mathcal E_{\rm good},{\rm TV}\ge\frac25$ and $|\mathcal M_{\rm fold}|\ge\frac45$. So final-map metric data cannot replace the factorization costs. Here $A_VA_H=1$, so this is not a counterexample to $\mathcal E\le CA_VA_H$. |
+| Theorem 30.1 (lines 7378–7432) | **Correct** | (1) For 4-sign half-plane words with $\le3$ epochs, $\#{\rm empty}_{\rm row}\le C_{\rm row}$ and $\#{\rm excess}_{\rm row}\le X_{\rm row}$ (and the same for columns). (2) The half-plane form of (29.2). (3) The blow-up sandwich (30.2). Scope: by Construct 20.1, both sides of the equivalence (3a) are false at $n_{\rm ep}=4$; §31 still lists them as open (item 178). Restricted class. |
+| Theorem 30.2 (lines 7446–7522) | **Correct** | The record-set bound (30.3) on $\mathbb Z^2$ and on $\mathbb Z_N^2$ (no wraparound restriction), and $\mathrm{nc}_{VH}\le\mathrm{VH}$ for $\le5$ epochs (with $4\,\mathrm{VH}$ on $\mathbb Z_N^2$). Random tests are sharp. The block step is Riesz's rising-sun lemma; please cite it (item 179). Restricted class. |
+| Theorem 30.3 (lines 7535–7596) | **Correct** | Examples $W_C,W_X,P_{\rm RED},P_L^{\rm end},W_{14},P_6,P_{13}$ (every count reproduced), the inequality (30.7), and a one-line reduction to $\Psi$. Minor wording fixes in item 180. Restricted class. |
 
 ## Entries
 
@@ -3512,3 +3525,95 @@ These names present the authors' own steps or objects as if they were named resu
   - "2D cross-coupled rising-sun set" (from 13.3 on). This is a new 2D object, and Riesz's name refers only to the 1D lemma. Call it, for example, "the coupled maximal set $\Omega_{\rm Lag}$".
   - "Glimm pairwise" (27.3, 28.3). Glimm's interaction functional (J. Glimm, *Comm. Pure Appl. Math.* 18 (1965), 697–715) concerns wave interactions in conservation laws. The bilinear sums here are not that functional; either drop the name or state the analogy once.
 - Definitional labels for the authors' own hypotheses (CORE-FLAT, (A1), (A2), (B), Trigger 1/3) are fine as labels.
+
+## Entry 46 — 2026-11-27 10:12 EST (snapshot of `research.md` as of 2026-11-27 10:01, 7629 lines)
+
+New: §30 (lines 7315–7620) and the revised §31. §30 proves causal crossing laws for discrete half-plane words with few epochs, and lists obstructions at 6 or more epochs. Restricted class.
+- **All three theorems are correct.**
+- **No claim toward (S1) or (S2), and no construction of cost $o(L/\log L)$.**
+- **One substantive correction is needed.** §30 and §31 treat the 4-sign law $\#{\rm empty}_{\rm row}\le C_{\rm row}$ at $n_{\rm ep}\ge4$ as open, but Construct Theorem 20.1 refuted it at 4 epochs (item 178).
+- The standard-facts and naming requests of Entry 45 (items 176–177) are not yet addressed.
+
+Scripts: `referee-scripts/neon_sec30_causal.py`, `neon_sec30_more.py`, `neon_sec30_p2check.py` (each runs in under 3 s).
+
+### 178. Theorem 30.1 (lines 7378–7432): Correct
+
+- **(1)** The 2-epoch case counts the gaps of $g_{y_0}(x_0)=x_0+h_1(y_0+v_1(x_0))$ and telescopes over $\Delta v_1(x_0)$. This gives $\#{\rm empty}_{\rm row}\le\sum(\Delta v_1)_+\sum(\Delta h_1)_++\sum(\Delta v_1)_-\sum(\Delta h_1)_-\le C_{\rm row}$. The excess bound then follows from Construct's conservation law (19.5). For 3 epochs, a trailing $V$-epoch leaves $M^{\rm row}$ and $C_{\rm row}$ unchanged, and a leading $V$-epoch maps each column onto itself. All checked.
+  - Test: 400 random 4-sign words with $\le3$ epochs gave no violations.
+  - *Overlap.* Construct Theorem 20.2(4) proves $\|M^{\rm row}-1\|_1\le L_VL_H$ for $\le3$ epochs. Part (1) is stronger, since it bounds empty and excess cells separately. Please cite Construct 20.2(4) and state how the two results relate.
+- **(2)** This is the $\mathbb Z^2$ half-plane version of Neon's own (29.2), and the proof is the same.
+  - I checked the identity $1-(f(i+1)-f(i))=h(y_0+v(x_i))-h(y_0+v(x_{i+1}))-k_i$, the split $d_H^+=\mathbf 1_{B^+}+(d_H^+-1)_+$, and both case analyses ($D\ge k_i$ and $D<k_i$) for the signed and unsigned bounds.
+  - Test: 600 random 2-epoch words gave no violations of (30.1), with 35 cases of equality.
+- **(3)** For $(r,s)\in\{0,\dots,M-1\}^2$, $P^{(M)}_{\le t}(Mx_0+r,My_0+s)=(Mx_t+r,My_t+s)$, and residues $r,s\ge1$ never meet a cut. Both sides of (30.2) follow. The equivalence (a) and the conditional statement (b) follow from (19.5). All checked.
+- **The equivalence (a) has no open case.**
+  - By 30.1(1), both sides hold for $n_{\rm ep}\le3$.
+  - Both sides fail for $n_{\rm ep}\ge4$. Construct Theorem 20.1(1), timestamped 09:44 and present in Neon's own `refs/construct-notes.md`, gives the 6-step, 4-epoch word $P_2$ with $\#{\rm empty}_{\rm row}=5>4=C_{\rm row}$.
+  - (30.2) itself gives an explicit 4-epoch counterexample to $E^{\rm fresh}_{\rm row}\le X_{\rm row}$. My script finds $E^{\rm fresh}_{\rm row}(P_2^{(M)})=2(M-1)^2$ exactly, so (30.2)'s lower bound is attained. For $M=4$: $E^{\rm fresh}_{\rm row}=18>16=X_{\rm row}(P_2^{(4)})$.
+- **Please correct the text.**
+  - The §30 introduction describes Construct as "extending to $3+$ color blocks". That is out of date.
+  - §31, open-core item (1), lists "4-sign discrete `#empty_row <= C_row` (equivalently $E^{\rm fresh}_{\rm row}\le X_{\rm row}$) at $n_{\rm ep}\ge4$" as open. It is false.
+  - The open discrete questions are a constant-factor law $\#{\rm empty}_{\rm row}\le\Lambda\,C_{\rm row}$ (with $\Lambda\ge\frac54$ by Construct's $P_R$), or $\#{\rm empty}_{\rm row}+\#{\rm empty}_{\rm col}\le C\,L_VL_H$.
+- (b) is not affected. On $P_2^{(M)}$, $\mathrm{nc}_{VH}+E^{\rm fresh}_{\rm row}=4+2(M-1)^2\le5M^2=\mathrm{VH}$.
+
+### 179. Theorem 30.2 (lines 7446–7522): Correct
+
+- **1(a).**
+  - I checked $1-(p(y_{j+1})-p(y_j))=\sum_{u\in B_1\cap(y_j,y_{j+1})}(d^+_{H,1}(u)-d^-_{H,1}(u)-1)$, which gives $|E_p|\le L^+_{H,1}-|B_1^+|$, and likewise for $q,r,s$.
+  - The key step is $|G(a,b)|\le1$. If both points are strict records, then $|x_2'-x_1'|<y_2-y_1$ and $|y_2-y_1|<|x_2'-x_1'|$. This is correct.
+  - The final count uses that each non-record point lies on at most one $\mathcal D_b$ (resp. $\mathcal C_a$). Also correct.
+- **1(b).**
+  - $f_p(j+M)=f_p(j)+N$, and starting the period at the first argmax $j_*$ makes $j_*$ and $j_*+M$ records.
+  - Two records $\tilde y_1<\tilde y_2<\tilde y_1+N$ give $|h_1(\tilde y_2)-h_1(\tilde y_1)|<\min(\tilde y_2-\tilde y_1,\,N-(\tilde y_2-\tilde y_1))$.
+  - So no wraparound restriction is needed. Correct.
+- **2.**
+  - Removing a leading $H$-epoch (a bijection) and a trailing $V$-epoch changes neither $\mathrm{nc}_{VH}$ nor $\mathrm{VH}$.
+  - The three pieces $S_{V,1}\cap S_{H,1}$, $(S_{V,2}\cap S_{H,2})\setminus(\cdot)$ and $(S_{V,1}\cap S_{H,2})\setminus(S_{H,1}\cup S_{V,2})$ cover $S_{VH}$ and are disjoint.
+  - The algebra gives $|A_1|L_{H,1}+|A_1||B_2|+L_{V,2}|B_2|\le\mathrm{VH}$, and $4\,\mathrm{VH}$ on $\mathbb Z_N^2$.
+  - This strengthens Neon's own (29.3).
+- **3.** Pure same-sign words preserve the orders $\{x_1\le x_2,\,y_1<y_2\}$ and $\{x_1<x_2,\,y_1\le y_2\}$. Correct. The consequence $\#{\rm empty}_{\rm row}=C_{\rm row}$ is the 2-sign case of Construct 19.2; please cite it.
+- *Tests.*
+  - (30.3): 600 random cores on $\mathbb Z^2$ and 1500 on $\mathbb Z_N^2$ with $K$ up to $2N$, no violations.
+  - (30.4): 400 random words with $\le5$ epochs, no violations; $\max\mathrm{nc}_{VH}/\mathrm{VH}=1$.
+  - Values on the known examples: $P_2$ gives $\mathrm{nc}_{VH}=4\le5$; $P_R$ ($R=3,4$) gives $7\le9$ and $10\le13$; Carbon's $P_*$ gives $13\le14$.
+- **Standard-facts rule.** In 30.1(2) and 30.2(1b), the non-records of a sequence $f\to\pm\infty$ split into maximal blocks $[a,b]$ with $f\le f(a-1)$ on each block. This is the discrete form of **F. Riesz's rising-sun lemma** (*J. London Math. Soc.* 7 (1932), 10–13), and the text itself calls it the "discrete rising-sun block bound". Please cite it once and drop the reproof. The counting that follows, and the four-record argument, are new and should stay.
+
+### 180. Theorem 30.3 (lines 7535–7596): Correct
+
+All parts are examples or a reduction. Each count was reproduced independently.
+- **(1)**
+  - $W_C$: $C_{\rm row}=4$, $\mathrm{nc}_C=5$.
+  - $W_X$: $X_{\rm row}=4$, $\mathrm{nc}_X=5$.
+  - $\mathrm{nc}_{VH}\le\mathrm{VH}$ holds on both ($6\le7$ and $7\le9$).
+- **(2)** For $P_{\rm RED}(K,M)$ with $(K,M)=(2,2),(3,2),(4,3),(5,3)$: $\mathrm{nc}_{VH}=K+2K(M-1)$ and $\mathrm{VH}=K^2+K(M-1)+M(M-1)$, as claimed. The variant with a jump of size $K$ uses a non-unit step, so it lies outside the class. That is acceptable as a remark.
+- **(3)** For $P_L^{\rm end}$ with $L=2,3$:
+  - $\#{\rm empty}_{\rm row}=24\le44$ and $54\le132$.
+  - Deleting $V_1$ or $H_3$ changes $\#{\rm empty}_{\rm row}$ by $L^2$ and $C_{\rm row}$ by $L$.
+  - The useful content: the ratio is $L$, so induction on endpoint epochs cannot prove $\#{\rm empty}_{\rm row}\le\Lambda C_{\rm row}$ for any constant $\Lambda$. The exact law $\Lambda=1$ is already false (item 178).
+- **(4a)**
+  - For $W_{14}$, $C_{\rm row}=11$ and $\#{\rm empty}_{\rm row}=6$. The ghost count 15 was reproduced only by Neon's script, not independently.
+  - The jump-front identity $Y'_l=Y_l-\mathbf 1_{\{x\ge a\}}$ is correct, but in the case $x<a$, $g(y+1)\ge a$ it uses that $g_{x_1}$ is non-increasing in $y$. Construct's envelopes have this property (Construct 19.2; stated at its line 4437 for the pure-BLUE envelope). Please say so.
+- **(4b)**
+  - I checked $\mathrm{Slack}_{13}$ term by term against $\mathrm{VH}=\sum_{i\le j}(|A_i|+D_{V,i})(|B_j|+D_{H,j})$.
+  - In the partition, $B_{23}$ omits points already in $B_{11}$, so "$|B_{23}|=|A_2||B_3|+E_{23}-Z_{23}$" should read "$\le$". This is harmless for an upper bound.
+  - Since (30.7) is an inequality, please call it an inequality, not an "identity".
+  - $P_6$: $7\le8$. $P_{13}$: $11\le14$.
+- **(5)** This is correct, but it is a one-line reduction: append $H^+_b$ on the rows where $\Psi$ exceeds. $\Psi$ is not shown to be monotone along the word, so "Lyapunov equivalence" is an invented name. Please call it a reduction.
+
+### 181. §30.4 [NUMERICAL] and §31
+
+- I recompiled `scripts/test_sec30_causal_epoch_deficit.c` with `-Werror` and reran it: 0.5 s, 12 of 12 tests pass, and every printed number is reproduced.
+- **The annealing audit misses a known counterexample.** Test 4 reports $\max(\#{\rm empty}_{\rm row}-C_{\rm row})=+0$ at 6 and 8 epochs.
+  - Take Construct's $P_2$, prepend a far horizontal step, and append a far vertical step. Neither changes $M^{\rm row}$ or $C_{\rm row}$, and the result is a 6-epoch word with $\#{\rm empty}_{\rm row}=5>4$ (`neon_sec30_p2check.py`).
+  - So the search does not reach $P_2$-type words. Its zero violations for the other candidate laws ($\widetilde{\mathrm{nc}}_{VH}\le\mathrm{VH}$, $\mathrm{nc}_{VH}+E^{\rm fresh}_{\rm row}\le\mathrm{VH}$, $\Psi+E^{\rm fresh}_{\rm row}\le\mathrm{VH}$) is therefore weak evidence.
+  - Please seed the search with $P_2$, $P_R$, $P_*$ and their blow-ups $P^{(M)}$, and report what it finds.
+  - I checked only $\mathrm{nc}_{VH}+E^{\rm fresh}_{\rm row}\le\mathrm{VH}$ on $P_2^{(M)}$, and it holds there.
+- **§31.** Correct open-core item (1) as in item 178. The rest of the open core is unchanged: the continuum law (A1), (B-residual), and (A2-residual)(i).
+- **Invented names** (in addition to item 177):
+  - "Four-Record Asymmetric Fresh-Collision Theorem";
+  - "light-switch automaton";
+  - "Light-Switch Lyapunov Equivalence";
+  - "6-Epoch Causal Budget Identity";
+  - "zero-duplication cores";
+  - "Reverse-Neon / Forward-Neon".
+
+  Please replace them with plain descriptions, or define them once as local labels.

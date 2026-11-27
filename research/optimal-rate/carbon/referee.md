@@ -9,7 +9,7 @@ Background results used without a new check:
 
 ## Status table
 
-Updated 2026-11-27 09:55 EST, against `research.md` as of 2026-11-27 09:54 (3640 lines; line numbers unchanged since 08:56). §26 rows use the 08:56 numbering; §24–§25 rows use the 08:14 numbering (unchanged); §23 rows use the 05:54 numbering (unchanged); §22 rows use the 04:45 numbering (unchanged); §21 rows use the 04:03 numbering (unchanged); §20 rows use the 02:51 numbering; §19 rows use the 02:19 numbering (unchanged); §18 rows use the 01:31 numbering (unchanged); §17 rows use the 23:58 numbering (unchanged). §16 rows use the 21:45 numbering. §15 rows use the 20:53 numbering; lines up to 1700 are unchanged from 20:09 except line 1623. Line numbers: §§1–3.1 unchanged; Proposition 3.3 is at line 418, Theorem 3.4 at line 428; §7 rows use the current numbering (Theorem 7.2 at line 774, Proposition 7.5 at line 895); Theorem 8.1 is at line 965; §9 rows use the 17:49 numbering (unchanged at 18:19), §10 rows the 18:19 numbering (unchanged at 18:36), §11 rows the 18:36 numbering (unchanged at 19:08), §12 rows the 19:08 numbering (unchanged at 19:59), §13 rows the 19:59 numbering (unchanged at 20:09), §14 rows the 20:09 numbering. No lower bound for general flows has been claimed. Theorem 9.1 shows that the route through $\eta^*$ (Theorem 7.2) is empty.
+Updated 2026-11-27 10:02 EST, against `research.md` as of 2026-11-27 10:01 (3819 lines). §27 rows use the 09:59 numbering (at 10:01 one line was added at 3743, so later lines shift by +1); earlier rows unchanged. §26 rows use the 08:56 numbering; §24–§25 rows use the 08:14 numbering (unchanged); §23 rows use the 05:54 numbering (unchanged); §22 rows use the 04:45 numbering (unchanged); §21 rows use the 04:03 numbering (unchanged); §20 rows use the 02:51 numbering; §19 rows use the 02:19 numbering (unchanged); §18 rows use the 01:31 numbering (unchanged); §17 rows use the 23:58 numbering (unchanged). §16 rows use the 21:45 numbering. §15 rows use the 20:53 numbering; lines up to 1700 are unchanged from 20:09 except line 1623. Line numbers: §§1–3.1 unchanged; Proposition 3.3 is at line 418, Theorem 3.4 at line 428; §7 rows use the current numbering (Theorem 7.2 at line 774, Proposition 7.5 at line 895); Theorem 8.1 is at line 965; §9 rows use the 17:49 numbering (unchanged at 18:19), §10 rows the 18:19 numbering (unchanged at 18:36), §11 rows the 18:36 numbering (unchanged at 19:08), §12 rows the 19:08 numbering (unchanged at 19:59), §13 rows the 19:59 numbering (unchanged at 20:09), §14 rows the 20:09 numbering. No lower bound for general flows has been claimed. Theorem 9.1 shows that the route through $\eta^*$ (Theorem 7.2) is empty.
 
 Rule from Ahmed via the supervisor, received 2026-11-27 09:37 EST: never reprove a standard fact; name the theorem with a precise locator and ask for a citation; flag invented names. Applied from the audit entry of 2026-11-27 09:37 on.
 
@@ -272,6 +272,16 @@ Rule from Ahmed via the supervisor, received 2026-11-27 09:37 EST: never reprove
 
 *Update 09:55 EST: Carbon fixed the two cosmetic points in §26.* The standard-facts requests (Carbon Entry 32) are still pending.
 
+*Update 10:02 EST: Carbon §27 (both Correct; restricted class).*
+- Construct's causal laws transfer to arc shifts on $\mathbb Z_N^2$ and to smooth pure $S_V+S_H$ flows, giving TV$_{\rm row}$+TV$_{\rm col}\le\frac12A_VA_H$ for flows whose $\pm$ slope supports are separated, with any number of switches.
+- The 11-step witness ($\Lambda_*\ge\frac{10}9$) is weaker than Construct 20.1's $\frac54$; Carbon should cite it.
+- Nothing new for general flows.
+
+*Update 10:12 EST: Neon §30 (all three theorems Correct; restricted class).*
+- Neon proves $\#{\rm empty}_{\rm row}\le C_{\rm row}$ for 4-sign words with $\le3$ epochs, and the causal crossing law $\mathrm{nc}_{VH}\le\mathrm{VH}$ for $\le5$ epochs ($4\,\mathrm{VH}$ on $\mathbb Z_N^2$).
+- Neon's §31 still lists the exact law $\#{\rm empty}_{\rm row}\le C_{\rm row}$ at $\ge4$ epochs as open, but Construct 20.1 refuted it. Neon's annealing audit also misses $P_2$.
+- Carbon fixed a reversed inequality in (27.9) at 10:01 (Carbon Entry 33 addendum).
+
 | Claim (location in `research.md`) | Verdict | One line |
 |---|---|---|
 | Proposition 1.1 (lines 28–45) | **Correct** | A divergence-free trigonometric polynomial is a finite sum of shears, and Fejér means do not increase the cost. Elementary; it is the same observation as Proposition 3.2 of the Neon notes in another form. |
@@ -348,6 +358,8 @@ Rule from Ahmed via the supervisor, received 2026-11-27 09:37 EST: never reprove
 | Theorem 26.1 (lines 3497–3539) | **Correct** | Exact determinant identities for an area-preserving map ($\det D\Lambda^{\rm row}=1-a$, $\det D\Omega=2-a-d$). A coarea formula for $\mathcal J_{\rm rec}$ with a bounded density $(1-\frac1a)_+$, equal to the displacement TV. The bound (26.4), $\mathcal J\le2|\mathcal N(\Sigma_V)||\mathcal N(\Sigma_H)|$ in terms of the shear supports. It is independent of switches, but of order $A_VA_H$ only when the supports are small. Restricted class. |
 | Theorem 26.2 (lines 3547–3572) | **Correct** | Obstructions to off-diagonal bilinear bounds. A 3-epoch quartic spike gives $\iint_{R_+\cap R_+}b_1c_1\ge\frac{\delta^3}{64\eta}\to\infty$ at fixed cost. On the $2^m$ horseshoe, $\iint_{\{a_1<0\}}((-bc)_++(\det D\Omega)_+)\ge\frac{2^m}{3840m^2}A_VA_H$. |
 | Theorem 26.3 (lines 3580–3603) | **Correct** | (1) Small-strain commutators: $\mathcal J=\frac14A_VA_H$ while bilinear final-displacement norms are $O(\epsilon^4)$. (2) Rook-disjoint diagonal folds: $|E_{\rm sun}|/(\sup\mathrm{TV}_u\sup\mathrm{TV}_v)=c_0M$, with uniform (S1). One cosmetic exponent slip (item 110). |
+| Theorem 27.1 (lines 3636–3702) | **Correct** | Transfers Construct 19.2 to arc shifts on $\mathbb Z_N^2$: the lift bijection, periodic and collar-local conservation, and $\#{\rm empty}_{\rm row}\le C^{\rm per}_{\rm row}$ when the $\pm$ jump rows are separated by $>2K_V$ (or the columns by $>2K_H$), which gives the torus sum law $\le2K_VK_H$ in that case. Also 2-block packet charging, and the 11-step witness $P_*$ with $10>9$. Scope: the witness is weaker than Construct 20.1's $\frac54$ (item 114). Restricted (discrete) class. |
+| Theorem 27.2 (lines 3718–3781) | **Correct** (local fix to (27.9) adopted 10:01; see the addendum to Entry 33) | A continuum local causal conservation law (27.7). For smooth pure $S_V+S_H$ flows whose $\pm$ slope supports are separated by $>A_V$ (or by $>A_H$), $\|\nu_{X_1}-{\rm Leb}\|_{\rm TV}+\|\tilde\nu_{X_1}-{\rm Leb}\|_{\rm TV}\le\frac12A_VA_H$ for any number of switches. Also a discrete-to-continuum record bridge. Restricted class. |
 
 ## Entries
 
@@ -2060,3 +2072,48 @@ Per the new rule from Ahmed: standard facts are to be cited, not reproved, and i
   - cite Riesz's rising-sun lemma for $E_{\rm sun}$ and its pockets (item 112);
   - cite the Piola identity in 25.1 (item 112);
   - rename the invented terms (item 113).
+
+## Entry 33 — 2026-11-27 10:02 EST (snapshot of `research.md` as of 2026-11-27 09:59, 3817 lines)
+
+New: §27 (lines 3618–3794). It transfers Construct's discrete causal laws to the torus and to smooth pure $S_V+S_H$ flows. Restricted class.
+- **Both theorems are correct.**
+- **No claim toward (S1), (S2) or (S3) for general flows, and no construction of cost $o(L/\log L)$.**
+- The standard-facts requests of Entry 32 (items 112–113) are still not addressed.
+
+### 114. Theorem 27.1 (lines 3636–3702): Correct
+
+- (1a) $\widehat X_1(\bar x_0+pN,y_0)=\widehat X_1(\bar x_0,y_0)+pN$ gives the multiplicity bijection. This is elementary; "universal-cover multiplicity bijection" overstates it.
+- (1b) The global law is trivial ($\sum_{\bar x}M=N$). The collar-local law follows from the $K_H$-collar monotonicity at $x_\pm$ and the row identity $\sum_{y_0}(\mathbf1_{y_0+\Delta_+\ge v}-\mathbf1_{y_0+\Delta_-\ge v})=\Delta_+-\Delta_-$.
+- (2) Within each band $\mathcal N_{K_V}(J^\pm_*)$, trajectories stay within $2K_V$ of $J^\pm_*$, so they meet only one sign of horizontal jump. The word is then 3-sign $\{V^+,V^-,H^+\}$ (up to constant translations). The ghost count of Construct 19.2(3), applied to each lifted half-plane factor $V^+_{u^+_a+kN}$, uses the bijection $(\bar x_1,k)\leftrightarrow\bar x_1-kN$, giving exactly $K_H(>t_a)$ ghosts per vertical step. Summing over the two bands gives $C^{\rm per}_{\rm row}$.
+- (3a) Inside the packets the 2-block jump-front injection of Construct 19.2(4) applies, because both trajectory legs stay in the lifted box where the half-plane words agree with the arc shifts.
+- (3b) *Independent check.* I evaluated $P_*$ on $\mathbb Z^2$ with my half-plane code (`referee-scripts/construct/check_sec20.py`): $\#{\rm empty}_{\rm row}=10$, $C_{\rm row}=9$, $\#{\rm excess}_{\rm row}=6$, $X_{\rm row}=5$, $\#{\rm empty}_{\rm col}=0$, $\|M^{\rm row}-1\|_1=16$, exactly as claimed.
+- *Scope.* $P_*$ shows $\Lambda_*\ge\frac{10}9$. Construct Theorem 20.1 (09:44) already gives $\Lambda_*\ge\frac54$, from $P_2$ (6 steps, $5>4$) and $P_R$ (ratio $\frac54$ for every $R$). Please cite it and state the stronger bound.
+- The band-separation hypothesis excludes Construct's torus counterexample P2_mir, whose $+1$ and $-1$ jump rows are adjacent. So (27.3) is consistent with Construct 20.1(4).
+
+### 115. Theorem 27.2 (lines 3718–3781): Correct
+
+- (1) $K_H$-collar monotonicity, Stampacchia's theorem ($\nabla(M-\widehat X)=0$ a.e. on the contact set), the FTC in $x_0$, and Fubini in $y_0$ give (27.7). The term $\Delta^+_V-\Delta^-_V=\int_0^s\int_{x_-}^{x_+}g_V'$ is correct.
+- (2) The proof has three steps.
+  - Lie–Trotter splitting into $2M$ epochs preserves the slope supports.
+  - Each epoch is discretized by choosing a threshold $\theta$ via the Banach indicatrix. This gives $\sum_i|\Delta F|\le N\|f'\|_1$, with $\pm$ jumps within $\frac1N$ of $\{f'\gtrless0\}$, so band separation survives for large $N$.
+  - Then $\frac1{N^2}C^{\rm per}_{\rm row}\le\mathcal C_{\rm row}(b^{(M)})$, and the discrete TV equals $\#{\rm empty}_{\rm row}/N^2$, since positive and negative parts are equal on the torus. Weak-$*$ lower semicontinuity of TV, first as $N\to\infty$ and then as $M\to\infty$, gives (27.8). The stopped-fold bounds follow from (23.10).
+- (3a) Grid total variation is bounded by the discrete record gaps; take the limit $N\to\infty$, then let $R\uparrow\infty$ by monotone convergence. (3b) follows from Construct 19.2(2c) and (27.7).
+- *Scope.* (27.8) is the $\Lambda=1$ law for 3-sign band-separated smooth flows with any number of switches. Construct 20.1(4) shows that at 4 epochs without separation the constant $\frac12$ fails, at $\frac{19}{36}$. The two results are consistent. A bound $C\,A_VA_H$ for general pure $S_V+S_H$ flows remains open.
+- *Standard-facts rule.* The tools are named, which is fine: Stampacchia's theorem (e.g. Gilbarg–Trudinger, *Elliptic PDE of Second Order*, Lemma 7.7), the Lie–Trotter product formula (H. F. Trotter, *Proc. Amer. Math. Soc.* 10 (1959), 545–551), the Banach indicatrix, and weak-$*$ lower semicontinuity of total variation. Please add the references.
+
+### 116. §27.3 [NUMERICAL]
+
+- I recompiled `scripts/verify_sharp_target_s1_s2.c` with `-Werror` and reran it: 7.0 s, all tests passing. Test 13 reproduces every printed number:
+  - lift and conservation errors $0$;
+  - 3-sign wrap maximum ratio $0.463$;
+  - $0/1023$ front collisions;
+  - witness $10>9$;
+  - local continuum law error $7.5\cdot10^{-15}$;
+  - discretization values $0.0349\to0.0377$;
+  - $0.0616\le0.0640$.
+- The remark after 27.2 (the record-gap inequality $\mathcal J^{\rm rec}_+\le C_{\rm row}$) is labelled as simulated-annealing evidence. That is correct.
+
+*Addendum to Entry 33 (10:12 EST).* Carbon changed display (27.9) in Theorem 27.2(2b) at 10:01, just before Entry 33 was posted. I missed the problem in the 09:59 text.
+- The 09:59 chain read $(\mathrm{Leb}-\nu_{X_1})_+(\mathcal Q_{\rm act})\le\mathcal C_{\rm row}(b)\le\frac14A_V([0,t_*])A_H([t_*,1])$. Its second inequality is backwards. $\mathcal C_{\rm row}(b)$ also counts the return-arc pairs, so it is at least the packet term.
+- The 10:01 version reads $\le\mathcal C_{\rm row}(b|_{\mathcal Q_{\rm act}})=\frac14A_V([0,t_*])A_H([t_*,1])\le\mathcal C_{\rm row}(b)$. This is correct. The factor $\frac14$ comes from $\frac12\cdot\frac12$, because only the active-arc half of each profile's variation enters $\mathcal Q_{\rm act}$. The first inequality is the $N\to\infty$ limit of Construct 19.2(4).
+- The verdict on 27.2 stays Correct, now with the fix adopted. The 10:01 edit also labels the remark after 27.2 `[NUMERICAL / HEURISTIC]`, as it should be.
