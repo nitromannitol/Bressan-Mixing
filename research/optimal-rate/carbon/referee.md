@@ -92,6 +92,17 @@ Updated 2026-11-27 01:37 EST, against `research.md` as of 2026-11-27 01:31 (2236
 - Neon Theorem 15.2(1): a static unit-cost ribbon flow makes the transverse and tube reset count of Theorem 14.2 grow like $\log N$ on stationary pairs. So **(H-COUPLE) is false**, and the 00:59 line above calling it "open" is wrong. The ribbon itself satisfies (S1).
 - **Repair** (Theorem 15.2(2), Correct): gate Trigger 3 by $\phi_{\rm ramp}(|\Delta_\parallel|/r_r)$. This keeps the bound $<700(1+\mathcal R_*)$, and every transverse or tube reset then expands the distance by $\ge\frac32$. So **(H-COUPLE') implies (S1) and cost $\ge cL/\log L$**. (H-COUPLE') is open. A small-scale numerical audit of the construction supports it.
 - **Toward (Q0)** (Theorem 15.1, correct after a fix to the torus constant): localization to tiles, a displacement-ratio bound, and a synchronized rising-sun bound remove most of the remaining regime of (LRS). Left is a deep residual: high drift inside the tiles, sub-displacement scales, and gains in $V$ and $H$ separated in time.
+
+*Update 02:05 EST: construct §16 (all Correct).*
+- **Toward (Q0):** a Brouwer-degree barrier (Theorem 16.1) links nonlinear doubling to the linearized set $\{UW\ge\frac1{16}\}$ at the level of pairs.
+- An adaptive recursion of comoving boxes (Theorem 16.3) gives, for **any number of switches**, $|\Omega^{(\ge\varepsilon)}_{\rm Lag}|\le11000L^2A_VA_H$. So every reset of cost-length $\le L^{-2}$ is bounded ($\le220000A$).
+- Open: windows of cost $\delta\in(L^{-2},\frac1{32}]$ in Regime 2B with high drift.
+- Theorem 16.2: bounds on pushforward and fold sets for few steps; constant 1 in (CAUSAL-TV) fails at 4 steps.
+
+*Update 02:12 EST: Neon §16. Correction: (H-COUPLE') is false too.*
+- Neon Theorem 16.2(2): a moving vertical ribbon added to the modified construction forces $\gtrsim\log n$ transverse or tube resets per unit cost under the ramp-gated unsigned trigger. So **(H-COUPLE') is false**, and the 01:43 line above calling it "open" is wrong. The flow satisfies (S1).
+- **New repair** (Theorem 16.2(3), Correct): the **signed** tube-end rate $\gamma^{\rm end}_\omega$, which depends only on the relative velocity at scale $r_r$ near the ends of the tube. It keeps the bound $700$ and the expansion by $\frac32$. So **(H-COUPLE-END) implies (S1) and cost $\ge cL/\log L$**. (H-COUPLE-END) is open; it has been tested only at small parameters.
+- Theorem 15.1 is now Correct (torus constant fixed). Theorem 16.1 extends it to pointwise displacements relative to the tile.
 - Prop 13.2 bounds lifted monotone shear flows ($E_\varepsilon<20+2A$). Its hypothesis excludes every nontrivial torus flow, so it is a heuristic for why folding is needed.
 
 *Update 00:02 EST: Carbon Theorem 17.2 (correct after a local fix).*

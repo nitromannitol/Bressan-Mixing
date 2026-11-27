@@ -3324,3 +3324,402 @@ Extended simulated-annealing experiments in `scratch/` (not in `scripts/`) acros
 - **Sharp remaining bottleneck for full `(Q0)`:** Theorem 15.1 reduces full `(Q0)` unconditionally to **Regime 2B** ($\mu(\mathcal D_{2B}) \le C\delta(\log(e/\delta))^{-2}$). For the linearized core `(TOY-2B)`, Theorem 15.2 gives two sharp, cleanly isolated targets:
   1. **Fold-set route:** prove $|\mathcal M_{\mathrm{fold}}| \le C\delta^{1+\theta}$ (note: on a $4$-step square-wave flow with $K$ jumps, fixed-time multiplicity of $\Psi_{t, s}$ inside $\Omega_{t, s}$ can reach $K \to \infty$ while $|\mathcal M_{\mathrm{fold}}| = \frac{\delta^2}{4 K} \ll \delta^2$, so the bound must estimate $|\mathcal M_{\mathrm{fold}}|$ directly rather than pointwise multiplicity);
   2. **Cone route:** prove `(CONE-L2)` ($\|P_{\mathcal K_H}(\min(\mathcal I_V\circ X_1^{-1}, 1))\|_{L^2} \le C\ell^{1/2+\theta}$), exploiting the $L^\infty \le 1$ truncation required to bypass Theorem 15.3(1).
+
+
+---
+
+## 16. Non-Folding Degree Barriers, Multiplicity-Free Pushforward Bounds, and Adaptive Comoving-Box Renormalization for All $m_{\mathrm{sw}} = \infty$ [PROVED / NUMERICAL — 2026-11-27 01:57 EST]
+
+This section records three new rigorous advances on the zero-turn `(Q0)` problem for smooth pure $S_V + S_H$ flows with **arbitrary** switch count $m_{\mathrm{sw}} = \infty$, closing the nonlinear-to-linearized link for Regime 2B, upgrading pushforward and fold-set bounds (while settling the exact threshold of constant-$1$ `(CAUSAL-TV)` at $m_{\mathrm{sw}} = 4$), and eliminating **all** ultra-short resets $\ell_r \le L^{-2}$ unconditionally with zero $m_{\mathrm{sw}}$-dependence.
+
+> **Scope note:** Section 16 does **not** yet prove full `(Q0)` without $L$-loss (nor `(S1)`, nor an $o(L/\log L)$ smooth counterexample). The remaining open window for full `(Q0)` is narrowed to cost-windows $\delta \in (L^{-2}, \frac{1}{32}]$ in the intersection of Regime 2B (Theorem 15.1) and high-drift Sub-regime 2D (`refs/neon-notes.md`, Theorem 14.1).
+
+---
+
+### 16.1 Brouwer-Degree 2D Non-Folding Rectangle Barrier & Sharp Single-Point Fold Barrier [PROVED — 2026-11-27 01:57 EST]
+
+Theorem 15.2(3) isolated the linearized threshold $\{\mathcal I_V\mathcal I_H \ge \frac{1}{16}\}$ and the fold set $\mathcal M_{\mathrm{fold}}$; Referee Entry 19 (Item 67) noted that the link between nonlinear Regime 2B doubling $\mathcal D([0, 1])$ and the linearized event $\{\mathcal I_V\mathcal I_H \ge \frac{1}{16}\}$ was still heuristic. Theorem 16.1 establishes the exact nonlinear-to-linearized barrier unconditionally for ALL $m_{\mathrm{sw}} = \infty$ and sharpens the single-point fold barrier to constant $1$ with zero smallness hypothesis.
+
+**Theorem 16.1 (Nonlinear Rectangle Barrier & Sharp Single-Point Fold Barrier, ALL $m_{\mathrm{sw}} = \infty$).** *Let $b(t, z) = \mathbf 1_{T_V}(t)(0, g_V(t, z_1)) + \mathbf 1_{T_H}(t)(g_H(t, z_2), 0)$ be any smooth pure $S_V + S_H$ flow on $[0, 1]\times\mathbb T^2$ with arbitrary $m_{\mathrm{sw}} = \infty$ switches, and for $0 \le t_0 \le T \le 1$ set*
+$$
+U_{[t_0, T]}(w) := \int_{[t_0, T]\cap T_V} |\partial_x g_V(t, X_{t, 1}(w))|\,dt,
+\qquad
+W_{[t_0, T]}(w) := \int_{[t_0, T]\cap T_H} |\partial_y g_H(t, X_{t, 2}(w))|\,dt.
+$$
+
+1. *(Brouwer-degree 2D doubling rectangle barrier)* *Suppose $(u, v) \in \mathcal D([0, 1])$ (Theorem 15.1): there exist $0 \le t_0 < t_1^*, t_2^* \le 1$ such that, with $r := d_{\infty, \varepsilon}(X_{t_0}(u), X_{t_0}(v))$ and $T := \max(t_1^*, t_2^*)$, we have $\Delta_1(t_1^*) \ge 2 r$ and $\Delta_2(t_2^*) \ge 2 r$. Let $R(t_0) \subset \mathbb T^2$ be the closed axis-aligned shortest-arc rectangle (possibly a degenerate line segment if $X_{t_0, 1}(u) = X_{t_0, 1}(v)$ or $X_{t_0, 2}(u) = X_{t_0, 2}(v)$) with opposite corners $X_{t_0}(u)$ and $X_{t_0}(v)$ and side lengths $w_i := d_{\mathbb T}(X_{t_0, i}(u), X_{t_0, i}(v)) \le r$. Then*
+   $$
+   R(t_0) \ \cap\ X_{t_0}\!\left(\Big\{w \in \mathbb T^2 : U_{[t_0, T]}(w)\,W_{[t_0, T]}(w) \ge \frac{1}{16}\Big\}\right) \ \ne\ \emptyset.
+   \tag{16.1}
+   $$
+   *In particular, $R(t_0)$ intersects $X_{t_0}(\{\mathcal I_V\mathcal I_H \ge \frac{1}{16}\})$.*
+
+2. *(Sharp constant-$1$ single-point fold barrier, zero smallness hypothesis)* *Suppose $u \ne v \in \mathbb T^2$ witness a fold at two times $0 \le t, s \le 1$ with $t \ne s$, i.e. $X_{t, 1}(u) = X_{t, 1}(v)$ and $X_{s, 2}(u) = X_{s, 2}(v)$. Let $[t_-, t_+] := [\min(t, s), \max(t, s)]$. Then there exists a **single** point $w_* \in \mathbb T^2$ lying on the common fiber $\{w : X_{t, 1}(w) = X_{t, 1}(u)\}$ (if $t < s$) or $\{w : X_{s, 2}(w) = X_{s, 2}(u)\}$ (if $s < t$) such that the corresponding diagonal Jacobian entry vanishes ($d_{t\to s}(X_t(w_*)) \le 0$ if $t < s$, or $a_{s\to t}(X_s(w_*)) \le 0$ if $s < t$) and*
+   $$
+   U_{[t_-, t_+]}(w_*)\,W_{[t_-, t_+]}(w_*) \ \ge\ 1.
+   \tag{16.2}
+   $$
+   *The constant $1$ is sharp (attained by $H\circ V$ with $g_V' = 1$, $g_H' = -1$).*
+
+*Proof.*
+
+**Part 1.** Since $\Delta_i(t_i^*) \le \frac12$ on $\mathbb T$, $\Delta_i(t_i^*) \ge 2 r$ forces $w_i \le r \le \frac14$, so the shortest lifted rectangle $R_0 \subset \mathbb R^2$ between lifts $\tilde p_0, \tilde q_0$ of $X_{t_0}(u), X_{t_0}(v)$ is uniquely defined (degenerate segment if $w_1 = 0$ or $w_2 = 0$). Assume for contradiction that (16.1) fails, i.e. $X_{t_0}^{-1}(z) \in \Omega_{t_0, T} := \{w : U_{[t_0, T]}(w)\,W_{[t_0, T]}(w) < \frac{1}{16}\}$ for **every** $z \in R_0$. Applying Theorem 15.2(3a) to the flow started at time $t_0$ on $[t_0, T]$, the Jacobian $D\widehat X_{t_0\to t}(z) = \begin{pmatrix} a_t & b_t \\ c_t & d_t \end{pmatrix}$ of the lifted flow satisfies, for every $z \in R_0$ and every $t \in [t_0, T]$,
+$$
+|a_t - 1| \le \frac{1}{15}, \qquad
+|d_t - 1| \le \frac{1}{15}, \qquad
+|b_t| \le \frac{16}{15}\,W_{[t_0, T]}(X_{t_0}^{-1} z), \qquad
+|c_t| \le \frac{16}{15}\,U_{[t_0, T]}(X_{t_0}^{-1} z).
+\tag{16.3}
+$$
+*Degenerate cases:* If $w_1 = 0$, then $R_0$ is a vertical segment of length $w_2 \le r$ and $\Delta_2(t_2^*) \le |\widehat X_{t_0\to t_2^*, 2}(\tilde q_0) - \widehat X_{t_0\to t_2^*, 2}(\tilde p_0)| \le \int_0^{w_2} |d_{t_2^*}|\,ds \le \frac{16}{15} w_2 \le \frac{16}{15} r < 2 r$, contradiction. Symmetrically, if $w_2 = 0$, then $\Delta_1(t_1^*) \le \frac{16}{15} w_1 \le \frac{16}{15} r < 2 r$, contradiction.
+
+*Non-degenerate case ($0 < w_1, w_2 \le r$):* Translating and reflecting axes if necessary (which preserves (16.3)), assume $\tilde p_0 = (0, 0)$ and $\tilde q_0 = (w_1, w_2)$, so $R_0 = [0, w_1] \times [0, w_2]$. Define $\Phi = (\Phi_1, \Phi_2) : R_0 \to \mathbb R^2$ by
+$$
+\Phi_1(x, y) := \big(\widehat X_{t_0\to t_1^*, 1}(x, y) - \widehat X_{t_0\to t_1^*, 1}(0, 0)\big) - x,
+\qquad
+\Phi_2(x, y) := \big(\widehat X_{t_0\to t_2^*, 2}(x, y) - \widehat X_{t_0\to t_2^*, 2}(0, 0)\big) - y.
+$$
+Then $\Phi(0, 0) = (0, 0)$, and $D\Phi = \begin{pmatrix} a_{t_1^*} - 1 & b_{t_1^*} \\ c_{t_2^*} & d_{t_2^*} - 1 \end{pmatrix}$. By (16.3) and $U_{[t_0, T]} W_{[t_0, T]} < \frac{1}{16}$ everywhere on $R_0$,
+$$
+|\det D\Phi(x, y)| \ \le\ |a_{t_1^*} - 1|\,|d_{t_2^*} - 1| + |b_{t_1^*} c_{t_2^*}| \ <\ \frac{1}{225} + \left(\frac{16}{15}\right)^2 \frac{1}{16} \ =\ \frac{17}{225},
+\tag{16.4}
+$$
+so the area formula gives $|\Phi(R_0)| \le \iint_{R_0} |\det D\Phi| < \frac{17}{225} w_1 w_2 \le \frac{17}{225} r^2$.
+
+On the other hand, $A_1 := \Phi_1(w_1, w_2)$ satisfies $|A_1 + w_1| \ge \Delta_1(t_1^*) \ge 2 r$, so $|A_1| \ge 2 r - w_1 \ge r$, and similarly $|A_2| := |\Phi_2(w_1, w_2)| \ge r$. Replacing $\Phi_i$ by $\operatorname{sgn}(A_i)\Phi_i$ (preserving $|\det D\Phi|$ and $|\partial_x\Phi_1|, |\partial_y\Phi_2| \le \frac{1}{15}$), assume $A_1 \ge r$ and $A_2 \ge r$. Integrating $|\partial_x\Phi_1| \le \frac{1}{15}$ and $|\partial_y\Phi_2| \le \frac{1}{15}$ along the four edges of $\partial R_0$ gives:
+- Bottom edge $(x, 0)$: $\Phi_1(x, 0) \le \frac{1}{15} w_1 \le \frac{1}{15} r$.
+- Top edge $(x, w_2)$: $\Phi_1(x, w_2) \ge A_1 - \frac{1}{15} w_1 \ge \frac{14}{15} r$.
+- Left edge $(0, y)$: $\Phi_2(0, y) \le \frac{1}{15} w_2 \le \frac{1}{15} r$.
+- Right edge $(w_1, y)$: $\Phi_2(w_1, y) \ge A_2 - \frac{1}{15} w_2 \ge \frac{14}{15} r$.
+
+Fix any target point $z = (z_1, z_2) \in U := (\frac{1}{15} r,\; \frac{14}{15} r)^2$. Consider the two straight-line homotopies on $R_0$ for $\lambda, \mu \in [0, 1]$:
+$$
+H_\lambda(x, y) := \big((1 - \lambda)\Phi_1(x, y) + \lambda\Phi_1(0, y),\;\; (1 - \lambda)\Phi_2(x, y) + \lambda\Phi_2(x, 0)\big),
+$$
+$$
+K_\mu(x, y) := \left((1 - \mu)\Phi_1(0, y) + \mu\frac{r}{w_2} y,\;\; (1 - \mu)\Phi_2(x, 0) + \mu\frac{r}{w_1} x\right).
+$$
+On the bottom edge ($y = 0$), both $\Phi_1(x, 0)$ and $\Phi_1(0, 0) = 0$ are $\le \frac{1}{15} r < z_1$, so $H_{\lambda, 1}, K_{\mu, 1} < z_1$. On the top edge ($y = w_2$), both $\Phi_1(x, w_2)$ and $\Phi_1(0, w_2)$ (and $r$) are $\ge \frac{14}{15} r > z_1$, so $H_{\lambda, 1}, K_{\mu, 1} > z_1$. Symmetrically, on the left edge ($x = 0$) we have $H_{\lambda, 2}, K_{\mu, 2} \le \frac{1}{15} r < z_2$, and on the right edge ($x = w_1$) we have $H_{\lambda, 2}, K_{\mu, 2} \ge \frac{14}{15} r > z_2$. Hence neither homotopy ever hits $z$ on $\partial R_0$, and since $H_0 = \Phi$, $H_1 = K_0$, and $K_1(x, y) = (\frac{r}{w_2} y, \frac{r}{w_1} x)$ is an affine diffeomorphism of $\mathrm{int}(R_0)$ onto $(0, r)^2 \supset U$ with Jacobian determinant $-\frac{r^2}{w_1 w_2} < 0$, homotopy invariance of the Brouwer degree gives
+$$
+\deg(\Phi, \mathrm{int}(R_0), z) \ =\ \deg(K_1, \mathrm{int}(R_0), z) \ =\ -1 \ \ne\ 0 \qquad \forall\, z \in U.
+$$
+Thus $U \subset \Phi(R_0)$, yielding the contradiction $\frac{169}{225} r^2 = |U| \le |\Phi(R_0)| < \frac{17}{225} r^2$.
+
+**Part 2.** By symmetry ($V \leftrightarrow H$), assume $t < s$ (so $[t_-, t_+] = [t, s]$). Let $x_* := X_{t, 1}(u) = X_{t, 1}(v) \in \mathbb T$, and lift $X_{t, 2}(u), X_{t, 2}(v)$ to $y_a < y_b < y_a + 1$ in $\mathbb R$. Because every periodic shear commutes with $(x, y) \mapsto (x, y + 1)$, the lifted map $\psi(y) := \widehat X_{t\to s, 2}(x_*, y)$ satisfies $\psi(y + 1) = \psi(y) + 1$ identically. Since $X_{s, 2}(u) = X_{s, 2}(v)$ in $\mathbb T$, we have $\psi(y_b) - \psi(y_a) = k \in \mathbb Z$. If $k \le 0$, the mean value theorem on $[y_a, y_b]$ yields $y_* \in (y_a, y_b)$ with $\psi'(y_*) = \frac{k}{y_b - y_a} \le 0$; if $k \ge 1$, the mean value theorem on $[y_b, y_a + 1]$ yields $y_* \in (y_b, y_a + 1)$ with $\psi'(y_*) = \frac{1 - k}{y_a + 1 - y_b} \le 0$.
+
+Put $w_* := X_t^{-1}(x_*, y_* \bmod 1)$ and trace the absolutely continuous Jacobian entries $(b(\tau), d(\tau))$ of $D\widehat X_{t\to\tau}(x_*, y_*)$ for $\tau \in [t, s]$, which satisfy $b(t) = 0$, $d(t) = 1$, $b'(\tau) = h'(\tau) d(\tau)$, and $d'(\tau) = v'(\tau) b(\tau)$ a.e. (where $v'(\tau) := \mathbf 1_{T_V}(\tau)\partial_x g_V(\tau, X_{\tau, 1}(w_*))$ and $h'(\tau) := \mathbf 1_{T_H}(\tau)\partial_y g_H(\tau, X_{\tau, 2}(w_*))$). Since $d(t) = 1 > 0$ and $d(s) = \psi'(y_*) \le 0$, the first zero $\tau_* := \inf\{\tau \in [t, s] : d(\tau) \le 0\}$ exists with $d(\tau_*) = 0$ and $d(\tau) \ge 0$ on $[t, \tau_*]$. Let $M_d := \max_{\tau \in [t, \tau_*]} d(\tau) \ge d(t) = 1$, attained at $\tau_1 \in [t, \tau_*)$. For every $\sigma \in [t, \tau_*]$,
+$$
+|b(\sigma)| \ =\ \left|\int_t^\sigma h'(r)\,d(r)\,dr\right| \ \le\ M_d \int_t^{\tau_*} |h'(r)|\,dr \ =\ M_d\,W_{[t, \tau_*]}(w_*).
+$$
+Integrating $d'(\sigma) = v'(\sigma) b(\sigma)$ from $\tau_1$ to $\tau_*$ yields
+$$
+M_d \ =\ d(\tau_1) - d(\tau_*) \ =\ -\int_{\tau_1}^{\tau_*} v'(\sigma)\,b(\sigma)\,d\sigma
+\ \le\ M_d\,W_{[t, \tau_*]}(w_*) \int_{\tau_1}^{\tau_*} |v'(\sigma)|\,d\sigma
+\ =\ M_d\,U_{[\tau_1, \tau_*]}(w_*)\,W_{[t, \tau_*]}(w_*).
+$$
+Dividing by $M_d \ge 1$ gives $1 \le U_{[\tau_1, \tau_*]}(w_*)\,W_{[t, \tau_*]}(w_*) \le U_{[t, s]}(w_*)\,W_{[t, s]}(w_*)$, proving (16.2). $\square$
+
+---
+
+### 16.2 Multiplicity-Free 1D Pushforward, 6-Step Good/Bad-Set Bounds, Sharp 3-Step Fold-Set Bound, and Two $C^\infty$ Obstructions [PROVED — 2026-11-27 01:57 EST]
+
+Neon's Theorem 14.1 (eq. (14.6)) showed that at $6$ epochs, bounding the pushforward of $Y_4$ via the full $L^1$ norm $\iint |\partial_y Y_4 - 1|$ fails due to negative-derivative upcrossing blowup ($\gtrsim \delta^2 K^2$). Theorem 16.2(1) bypasses that blowup completely via an exact multiplicity-free 1D identity; Part 2 gives a sharp constant-$1$ bound on the unstopped epoch-endpoint fold set for $m_{\mathrm{sw}} \le 3$; Part 3 kills Eulerian $L^\infty$-marginal proofs of `(TOY-2B)`; and Part 4 sharply refutes exact constant-$1$ `(CAUSAL-TV)` at $m_{\mathrm{sw}} = 4$ (contrasting with constant $1$ for $m_{\mathrm{sw}} \le 3$ in Theorem 15.2(2)).
+
+**Theorem 16.2 (Pushforward, Fold-Set, Marginal Blowup, and 4-Step `(CAUSAL-TV)` Refutation).**
+
+1. *(Exact multiplicity-free 1D pushforward theorem & 6-step $Y_4$ bounds)* *For every smooth degree-$1$ map $\psi : \mathbb T \to \mathbb T$ and every Borel set $G \subset \{y \in \mathbb T : \psi'(y) > 0\}$ with complement $B := \mathbb T \setminus G$,*
+   $$
+   \sup_{E \subset \mathbb T \text{ Borel}} \big||\psi^{-1}(E)| - |E|\big|
+   \ =\ \frac12\|\psi_\#\mathrm{Leb} - \mathrm{Leb}\|_{\mathrm{TV}}
+   \ \le\ |\psi(B)| + \int_G (\psi'(y) - 1)_+\,dy.
+   \tag{16.5}
+   $$
+   *Consequently, for any smooth pure $S_V + S_H$ flow ($m_{\mathrm{sw}} = \infty$) with $\Omega_{1, 1} := \{\mathcal I_V\mathcal I_H < \frac{1}{16}\}$ and $\Psi_{0, 1}(u) := (u_1, X_{1, 2}(u))$,*
+   $$
+   \|(\Psi_{0, 1})_\#\mathrm{Leb} - \mathrm{Leb}\|_{\mathrm{TV}}
+   \ \le\ 2\,\big|\Psi_{0, 1}(\mathbb T^2 \setminus \Omega_{1, 1})\big| + 2\iint_{\Omega_{1, 1}} (d(1, u) - 1)_+\,du.
+   \tag{16.6}
+   $$
+   *Moreover, for a $6$-epoch flow $H_3\circ V_3\circ H_2\circ V_2\circ H_1\circ V_1$ (where $(x, y) \mapsto (x, Y_4(x, y))$ represents $V_3\circ H_2\circ V_2\circ H_1$, with $V_1$ absorbed as a fiberwise $y$-translation), there is a Borel decomposition $\mathbb T^2 = G' \sqcup B'$ with $\partial_y Y_4 \in (\frac12, \frac32)$ everywhere on $G'$ such that*
+   $$
+   |B'| \ \le\ 7\,A_V A_H, \qquad
+   \iint_{G'} |\partial_y Y_4 - 1|\,dx\,dy \ \le\ \frac76\,A_V A_H, \qquad
+   \|(\mathrm{pr}_1, Y_4)_\#\mathrm{Leb} - \mathrm{Leb}\|_{\mathrm{TV}} \ \le\ 2\,|(\mathrm{pr}_1, Y_4)(B')| + \frac73\,A_V A_H.
+   \tag{16.7}
+   $$
+
+2. *(Sharp constant-$1$ unstopped epoch-endpoint fold-set bound for $m_{\mathrm{sw}} \le 3$)* *For every smooth $2$-step ($H_1\circ V_1$) or $3$-step ($V_2\circ H_1\circ V_1$ or $H_2\circ V_1\circ H_1$) pure $S_V + S_H$ flow on $\mathbb T^2$, the unstopped epoch-endpoint fold set $\mathcal M_{\mathrm{fold}}^{\mathrm{ep}} := \{u \in \mathbb T^2 : \exists\, v \ne u,\ \exists\, t, s \in \{0, 1, 2, 3\},\ X_{t, 1}(u) = X_{t, 1}(v),\ X_{s, 2}(u) = X_{s, 2}(v)\}$ satisfies*
+   $$
+   \big|\mathcal M_{\mathrm{fold}}^{\mathrm{ep}}\big| \ \le\ A_V A_H,
+   \tag{16.8}
+   $$
+   *with sharp constant $1$.*
+
+3. *($C^\infty$ 3-step $L^\infty$-marginal blowup — kills Eulerian $L^\infty$-marginal proofs of `(TOY-2B)`)* *For every $\delta \in (0, \frac14)$ and $\eta \in (0, \frac14)$, there exists a $3$-step $C^\infty$ pure $S_V + S_H$ flow $X_1 = V_2\circ H_1\circ V_1$ of total cost $A < \delta$ and a slice $y_* \in \mathbb T$ such that*
+   $$
+   \int_{\mathbb T} \min\!\big(U(1, X_1^{-1}(x, y_*)),\, 1\big)\,dx \ \ge\ 1 - \frac58\eta \ >\ 1 - \eta.
+   \tag{16.9}
+   $$
+
+4. *($C^\infty$ 4-step refutation of exact constant-$1$ `(CAUSAL-TV)`)* *For every $\delta \in (0, \frac34]$ and every $\epsilon > 0$, there exists a $4$-step $C^\infty$ pure $S_V + S_H$ flow $\Phi = H_2\circ V_2\circ H_1\circ V_1$ of total cost $A \le \delta$ such that*
+   $$
+   \frac{\|\nu_\Phi - \mathrm{Leb}\|_{L^1(\mathbb T^2)}}{\sum_{t_V < t_H} A_{V_i} A_{H_j}} \ >\ \frac{11}{10} - \epsilon,
+   \qquad\text{while}\qquad
+   \frac{\|\nu_\Phi - \mathrm{Leb}\|_{L^1(\mathbb T^2)}}{A_V A_H} \ \le\ \frac{11}{18} \ <\ 1.
+   \tag{16.10}
+   $$
+   *(Contrast with Theorem 15.2(2), which proves exact constant $1$ for all $m_{\mathrm{sw}} \le 3$.)*
+
+*Proof.*
+
+**Part 1.** Let $f(w) := \sum_{y \in \psi^{-1}(w) \cap \{\psi' \ne 0\}} |\psi'(y)|^{-1}$. Since $\psi_\#\mathrm{Leb}$ and $\mathrm{Leb}$ are probability measures on $\mathbb T$ and the area formula gives $|\psi^{-1}(E)| \ge |\psi^{-1}(E) \cap \{\psi' \ne 0\}| = \int_E f(w)\,dw$ for every Borel $E \subset \mathbb T$, we have
+$$
+\frac12\|\psi_\#\mathrm{Leb} - \mathrm{Leb}\|_{\mathrm{TV}}
+\ =\ \sup_{E} \big(|E| - |\psi^{-1}(E)|\big)
+\ \le\ \sup_{E} \int_E (1 - f(w))\,dw
+\ =\ \int_{\mathbb T} (1 - f(w))_+\,dw.
+$$
+Because $\psi$ has degree $1$, $\psi$ is surjective onto $\mathbb T = \psi(G) \cup \psi(B)$. Thus every $w \in \mathbb T \setminus \psi(B)$ belongs to $\psi(G)$ and admits at least one preimage $y_*(w) \in G \cap \psi^{-1}(w)$ (with $\psi'(y_*(w)) > 0$). Hence for $w \in \mathbb T \setminus \psi(B)$,
+$$
+(1 - f(w))_+
+\ \le\ \left(1 - \frac{1}{\psi'(y_*(w))}\right)_+
+\ =\ \frac{(\psi'(y_*(w)) - 1)_+}{\psi'(y_*(w))}
+\ \le\ \sum_{y \in G \cap \psi^{-1}(w)} \frac{(\psi'(y) - 1)_+}{\psi'(y)},
+$$
+while $(1 - f(w))_+ \le 1$ on $\psi(B)$. Integrating over $\mathbb T$ and applying the area formula on $G \subset \{\psi' > 0\}$ gives (16.5). Applying (16.5) on each vertical fiber $\{u_1\}\times\mathbb T$ with $G(u_1) := \{u_2 : (u_1, u_2) \in \Omega_{1, 1}\}$ (where $d(1, u) \ge \frac{14}{15} > 0$ by Theorem 15.2(3a)) and integrating over $u_1 \in \mathbb T$ gives (16.6).
+
+For the $6$-epoch map $Y_4$, writing $X_1 = x + h_1(y)$, $Y_2 = y + g_2(X_1)$, $X_3 = X_1 + h_2(Y_2)$, $Y_4 = Y_2 + g_3(X_3)$, differentiation yields
+$$
+\partial_y Y_4 - 1 \ =\ g_2'(X_1) h_1'(y) + g_3'(X_3) h_1'(y) + g_3'(X_3) h_2'(Y_2)\big(1 + g_2'(X_1) h_1'(y)\big).
+$$
+Set $T_1 := |g_2'(X_1) h_1'(y)|$, $T_2 := |g_3'(X_3) h_2'(Y_2)|$, $T_3 := |g_3'(X_3) h_1'(y)|$, and define $B' := \{T_1 \ge \frac16\} \cup \{T_2 \ge \frac17\} \cup \{T_3 \ge \frac16\}$, $G' := \mathbb T^2 \setminus B'$. On $G'$, $|\partial_y Y_4 - 1| \le T_1 + T_3 + T_2(1 + T_1) < \frac16 + \frac16 + \frac17\cdot\frac76 = \frac12$, so $\partial_y Y_4 \in (\frac12, \frac32)$. Since $(x, y) \mapsto (X_1, y)$ and $(x, y) \mapsto (X_3, Y_2)$ are area-preserving diffeomorphisms, $\iint T_1 = A_{V_2} A_{H_1}$ and $\iint T_2 = A_{V_3} A_{H_2}$, giving $|\{T_1 \ge \frac16\}| \le 6 A_{V_2} A_{H_1}$ and $|\{T_2 \ge \frac17\}| \le 7 A_{V_3} A_{H_2}$. For $T_3$, the map $(x, y) \mapsto (X_3, y)$ is the pushforward map of the $3$-step flow $\Phi_3 := H_2\circ V_2\circ H_1$, whose pushforward $\nu_{\Phi_3}$ satisfies $\|\nu_{\Phi_3} - \mathrm{Leb}\|_{\mathrm{TV}} \le A_{V_2} A_{H_2}$ by Theorem 15.2(2) (so $\nu_{\Phi_3}(E) \le |E| + \frac12 A_{V_2} A_{H_2}$ for every Borel $E$, and $\iint f\,d\nu_{\Phi_3} \le \iint f\,dx'\,dy + \frac12\|f\|_\infty A_{V_2} A_{H_2}$ for every bounded $f \ge 0$). Applying this to $E := \{(x', y) : |g_3'(x') h_1'(y)| \ge \frac16\}$ and $f(x', y) := |g_3'(x') h_1'(y)|\,\mathbf 1_{\{|g_3'(x') h_1'(y)| < 1/6\}} \in [0, \frac16]$ yields
+$$
+\big|\{T_3 \ge \tfrac16\}\big| \ \le\ 6 A_{V_3} A_{H_1} + \frac12 A_{V_2} A_{H_2},
+\qquad
+\iint_{\{T_3 < 1/6\}} T_3\,dx\,dy \ \le\ A_{V_3} A_{H_1} + \frac{1}{12} A_{V_2} A_{H_2}.
+$$
+Summing gives $|B'| \le 6 A_{V_2} A_{H_1} + 7 A_{V_3} A_{H_2} + 6 A_{V_3} A_{H_1} + \frac12 A_{V_2} A_{H_2} \le 7 A_V A_H$ and $\iint_{G'} |\partial_y Y_4 - 1| \le A_{V_2} A_{H_1} + A_{V_3} A_{H_1} + \frac{1}{12} A_{V_2} A_{H_2} + \frac76 A_{V_3} A_{H_2} \le \frac76 A_V A_H$. Combining with (16.5) on each vertical fiber gives (16.7).
+
+**Part 2.** We first prove a sharp 1D fold-set lemma: *for every smooth $g : \mathbb T \to \mathbb R$, letting $\phi(x) := x + g(x) \pmod 1$ and $F(\phi) := \{x \in \mathbb T : \exists\, x' \ne x,\ \phi(x') = \phi(x)\}$, we have*
+$$
+|F(\phi)| \ \le\ \operatorname{TV}(g).
+\tag{16.11}
+$$
+*Proof of (16.11):* Put $D := \{\phi' \le 0\} = \{g' \le -1\}$, $P := \{\phi' > 0\}$, and $S := \phi(F(\phi))$, so $F(\phi) = \phi^{-1}(S)$. We claim $S \subset \phi(D)$: if $w \in S$, pick lifted preimages $x_1 < x_2 < x_1 + 1$ with $\widehat\phi(x_2) - \widehat\phi(x_1) = k \in \mathbb Z$. If $k \le 0$: either $\widehat\phi(x) \le \widehat\phi(x_1)$ on $[x_1, x_2]$ (forcing $\widehat\phi'(x_1) \le 0$, so $x_1 \in D$), or $y_* := \sup\{x \in [x_1, x_2] : \widehat\phi(x) > \widehat\phi(x_1)\} \in (x_1, x_2]$ satisfies $\widehat\phi(y_*) = \widehat\phi(x_1)$ (if $y_* < x_2$, or if $y_* = x_2$ which forces $k = 0$) and $\widehat\phi'(y_*) \le 0$ (as $\widehat\phi > \widehat\phi(y_*)$ arbitrarily close to the left of $y_*$ and $\le \widehat\phi(y_*)$ to the right, or at $x_2^-$ when $y_* = x_2$). If $k \ge 1$, the identical argument on $[x_2, x_1 + 1]$ (where $\widehat\phi(x_1 + 1) - \widehat\phi(x_2) = 1 - k \le 0$) yields $x_* \in D$ with $\phi(x_*) = w$. Thus $S \subset \phi(D)$, and the area formula gives
+$$
+|S| \ \le\ |\phi(D)| \ \le\ \int_D |\phi'(x)|\,dx \ =\ \int_D (-1 - g'(x))\,dx \ =\ \int_D (-g'(x))\,dx - |D|.
+$$
+By Sard's theorem, a.e. $w \in \mathbb T$ is a regular value of $\phi$, for which the degree-$1$ identity reads $N_+(w) - N_-(w) = 1$ (where $N_\pm(w) := \#(\phi^{-1}(w) \cap \{\pm\phi' > 0\})$). Integrating over $S$ via the area formula yields
+$$
+\int_{F(\phi)\cap P} \phi'(x)\,dx \ =\ \int_S N_+(w)\,dw \ =\ |S| + \int_S N_-(w)\,dw \ \le\ |S| + \int_D |\phi'(x)|\,dx.
+$$
+Writing $1 = \phi'(x) - g'(x)$ on $F(\phi) \cap P$ and using $|S| \le \int_D |\phi'| = \int_D (-g') - |D|$, we obtain
+$$
+\begin{aligned}
+|F(\phi)|
+\ =\ |F(\phi)\cap D| + |F(\phi)\cap P|
+&\ \le\ |D| + |S| + \int_D |\phi'(x)|\,dx + \int_P (-g'(x))_+\,dx \\
+&\ \le\ 2\int_D (-g'(x))\,dx - |D| + \int_P (-g'(x))_+\,dx
+\ \le\ 2\int_{\mathbb T} (-g'(x))_+\,dx \ =\ \operatorname{TV}(g),
+\end{aligned}
+$$
+since $\int_{\mathbb T} g'(x)\,dx = 0$ implies $\int_{\mathbb T} (-g')_+ = \frac12\operatorname{TV}(g)$. This proves (16.11).
+
+Now let $\Phi = V_2\circ H_1\circ V_1$ (the case $H_2\circ V_1\circ H_1$ is symmetric, and $H_1\circ V_1$ is $V_2 = 0$). Its epoch coordinates are $x_0 = x_1$, $x_2 = x_3 = x_0 + h_1(y_1)$, $y_0$, $y_1 = y_2 = y_0 + v_1(x_0)$, and $y_3 = y_1 + v_2(x_2)$. Of the six pairs $(x_t, y_s) \in \{x_0, x_2\}\times\{y_0, y_1, y_3\}$, four — $(x_0, y_0)$, $(x_0, y_1)$, $(x_2, y_1)$, $(x_2, y_3)$ — are global diffeomorphisms of $\mathbb T^2$, leaving only $\Psi_1(x_0, y_0) := (x_0 + h_1(y_0 + v_1(x_0)), y_0)$ and $\Psi_2(x_0, y_0) := (x_0, y_1 + v_2(x_0 + h_1(y_1)))$. Applying (16.11) on each horizontal fiber $\{y_0\}\times\mathbb T$ to $g_{y_0}(x) := h_1(y_0 + v_1(x))$ and integrating over $y_0$ (with $y_1 = y_0 + v_1(x)$) gives $|F(\Psi_1)| \le \iint |h_1'(y_0 + v_1(x))|\,|v_1'(x)|\,dx\,dy_0 = A_{V_1} A_{H_1}$. Because $V_1 : (x_0, y_0) \mapsto (x_0, y_1)$ is a fiberwise diffeomorphism, applying (16.11) on each vertical fiber $\{x_0\}\times\mathbb T$ to $\tilde g_{x_0}(y_1) := v_2(x_0 + h_1(y_1))$ and integrating over $x_0$ gives $|F(\Psi_2)| \le A_{V_2} A_{H_1}$. Hence $|\mathcal M_{\mathrm{fold}}^{\mathrm{ep}}| \le |F(\Psi_1)| + |F(\Psi_2)| \le (A_{V_1} + A_{V_2}) A_{H_1} = A_V A_H$. Sharpness of constant $1$ is attained as $\eta \to 0$ by smoothing $v_1(x) = \alpha\mathbf 1_{[0, 1/2]}(x)$, $h_1(y) = -\beta\mathbf 1_{[0, \alpha]}(y)$, $v_2 = 0$ ($\alpha, \beta \ll 1$), for which $|\mathcal M_{\mathrm{fold}}^{\mathrm{ep}}| = 4\alpha\beta - O(\eta) = A_V A_H - O(\eta)$.
+
+**Part 3.** Let $M := \lceil \frac{4}{\delta} \rceil \ge 16$, $p := \frac{1}{M}$, $\sigma := \frac{\min(\delta, \eta)}{16 M}$, $\gamma := \frac{\sigma}{16}$, $\beta := \frac{\eta}{16 M}$, and $y_* := -\frac12 M\gamma\sigma$. Let $\phi_\rho \in C_c^\infty(-\rho, \rho)$ be a symmetric nonnegative mollifier with $\int\phi_\rho = 1$, and define three $C^\infty$ shears:
+- $g_{V_1} := g_{V_1, \mathrm{PL}} * \phi_{\sigma/8}$, where $g_{V_1, \mathrm{PL}}$ is $p$-periodic, equal to $x$ on $[0, \sigma]$, $2\sigma - x$ on $[\sigma, 2\sigma]$, and $0$ on $[2\sigma, p]$ ($A_{V_1} \le 2 M\sigma \le \frac{\delta}{8}$; $g_{V_1}'(x_0) = 1$ for $x_0 \bmod p \in [\frac18\sigma, \frac78\sigma]$).
+- $g_{H_1} := g_{H_1, \mathrm{PL}} * \phi_{\eta\gamma/32}$, where $g_{H_1, \mathrm{PL}}$ equals $\frac{y}{M\gamma}$ on $[0, \gamma]$, returns linearly to $0$ on $[\gamma, 2\gamma]$, and is $0$ elsewhere ($A_{H_1} \le \frac{2}{M} \le \frac{\delta}{2}$; $g_{H_1}(z) = \frac{z}{M\gamma}$ for $z \in [\frac{\eta}{32}\gamma, (1 - \frac{\eta}{32})\gamma]$).
+- $g_{V_2} := g_{V_2, \mathrm{PL}} * \phi_\beta$, where $g_{V_2, \mathrm{PL}}$ is $p$-periodic, equal to $-M\gamma s$ on $[0, (1 - \frac12\eta)p]$ and returning linearly to $0$ on $[(1 - \frac12\eta)p, p]$ ($A_{V_2} \le 2 M\gamma \le \frac{\delta}{128}$; $g_{V_2}(x) = -M\gamma s$ for $s := x \bmod p \in [\beta, (1 - \frac12\eta)p - \beta]$).
+
+Then $A = A_{V_1} + A_{H_1} + A_{V_2} \le (\frac18 + \frac12 + \frac{1}{128})\delta < \delta$. For $X_1 = V_2\circ H_1\circ V_1$, the initial first coordinate of $X_1^{-1}(x, y_*)$ is $x_0 = x - g_{H_1}(y_* - g_{V_2}(x))$. For every $x \in \mathbb T$ with $s := x \bmod p \in [\beta, (1 - \frac12\eta)p - \beta]$ (a union of $M$ intervals of total length $M((1 - \frac12\eta)p - 2\beta) = 1 - \frac58\eta$), we have $y_1 := y_* - g_{V_2}(x) = M\gamma(s - \frac12\sigma)$. Since $\sigma \le \frac{\eta}{16} p = \beta$, we have $\frac{\eta}{32} p \le \beta - \frac12\sigma \le s - \frac12\sigma < (1 - \frac12\eta)p - \beta < (1 - \frac{\eta}{32})p$, so $y_1 \in [\frac{\eta}{32}\gamma, (1 - \frac{\eta}{32})\gamma]$, hence $g_{H_1}(y_1) = s - \frac12\sigma$ and $x_0 = (x - s) + \frac12\sigma \equiv \frac12\sigma \pmod p$. Thus $U(1, X_1^{-1}(x, y_*)) \ge |g_{V_1}'(x_0)| = 1$ on a set of measure $1 - \frac58\eta$, proving (16.9).
+
+**Part 4.** Put $\lambda := \frac{\delta}{12} \in (0, \frac{1}{16}]$ and define four piecewise-constant functions on $\mathbb T$ supported inside $[0, 16\lambda)$:
+$$
+v_1 := \lambda\,\mathbf 1_{[2\lambda, 10\lambda)}, \qquad
+h_1 := -2\lambda\,\mathbf 1_{[5\lambda, 9\lambda)}, \qquad
+v_2 := -2\lambda\,\mathbf 1_{[3\lambda, 9\lambda)}, \qquad
+h_2 := \lambda\,\mathbf 1_{[4\lambda, 12\lambda)},
+$$
+with exact total variations $A_{V_1}^{\mathrm{step}} = 2\lambda$, $A_{H_1}^{\mathrm{step}} = 4\lambda$, $A_{V_2}^{\mathrm{step}} = 4\lambda$, $A_{H_2}^{\mathrm{step}} = 2\lambda$, total cost $12\lambda = \delta$, causal product $\mathrm{causal} = (2\cdot 4 + 2\cdot 2 + 4\cdot 2)\lambda^2 = 20\lambda^2$, and $A_V A_H = 36\lambda^2$. For the step composition $\Phi_{\mathrm{step}} := H_2\circ V_2\circ H_1\circ V_1$, put $I_m := [m\lambda, (m + 1)\lambda)$. Direct case-by-case evaluation on each strip $y_0 \in I_j$ ($j \in \{0, \dots, 15\}$) shows that $(x_0, y_0) \mapsto (y_0, X_{1, 1}^{\mathrm{step}}(x_0, y_0))$ leaves density $\equiv 1$ for $j \notin \{3, 4, 5, 8, 11, 12\}$, while on the six active rows its density $\rho_{\mathrm{step}}(y_0, x_2)$ takes values in $\{0, 1, 2\}$ with zero-density cells:
+- $j = 3$: $I_2, I_9$ (density $2$ on $I_3, I_{10}$);
+- $j = 4$: $I_8, I_9, I_{10}$ (density $2$ on $I_1, I_2, I_3$);
+- $j = 5$: $I_9$ (density $2$ on $I_8$);
+- $j = 8$: $I_1, I_2$ (density $2$ on $I_9, I_{10}$);
+- $j = 11$: $I_3, I_{10}$ (density $2$ on $I_2, I_9$);
+- $j = 12$: $I_3$ (density $2$ on $I_9$).
+
+Thus the zero-density set $E := \{\rho_{\mathrm{step}} = 0\}$ is the union of exactly $11$ open squares $I_j \times I_m$ of area $|E| = 11\lambda^2$, giving $\|\nu_{\Phi_{\mathrm{step}}} - \mathrm{Leb}\|_{L^1} = 22\lambda^2 = \frac{11}{10}\,\mathrm{causal}$. Now smooth all four functions by convolving with $\phi_\eta$ ($\eta \in (0, \frac{1}{10}\lambda)$) to obtain a $C^\infty$ flow $\Phi_\eta$ with $A(\Phi_\eta) \le 12\lambda = \delta$ and $\mathrm{causal}(\Phi_\eta) \le 20\lambda^2$. Let $E_\eta \subset E$ be the union of the $11$ concentric shrunken open squares of side $\lambda - 2\eta$ ($|E_\eta| = 11(\lambda - 2\eta)^2$). For every $(x_0, y_0)$ whose $y_0$ lies in one of the $6$ shrunken active rows $\bigcup_{j \in \{3, 4, 5, 8, 11, 12\}} (j\lambda + \eta, (j+1)\lambda - \eta)$:
+- outside $B_1 := \{x_0 : \operatorname{dist}(x_0, \{2\lambda, 10\lambda\}) < \eta\}$ ($x_0$-measure $4\eta$), we have $v_{1,\eta}(x_0) = v_1(x_0) \in \{0, \lambda\}$, so $y_{1,\eta} = y_1$ stays at distance $\ge \eta$ from $\lambda\mathbb Z$, giving $h_{1,\eta}(y_1) = h_1(y_1) \in \{0, -2\lambda\}$ and $x_{1,\eta} = x_1$;
+- outside $B_1 \cup B_2$ where $B_2(y_0) := \{x_0 \notin B_1 : \operatorname{dist}(x_1, \{3\lambda, 9\lambda\}) < \eta\}$ (at most two shifted copies of $x_0$, $x_0$-measure $\le 8\eta$), we likewise have $v_{2,\eta}(x_1) = v_2(x_1) \in \{0, -2\lambda\}$, $y_{2,\eta} = y_2$ at distance $\ge \eta$ from $\lambda\mathbb Z$, and hence $X_{1, 1}^{(\eta)}(x_0, y_0) = X_{1, 1}^{\mathrm{step}}(x_0, y_0)$, so $(y_0, X_{1, 1}^{(\eta)}(x_0, y_0)) \notin E$.
+
+Hence $\nu_{\Phi_\eta}(E_\eta) \le 6\lambda \cdot 12\eta = 72\lambda\eta$, and the variational formula yields
+$$
+\|\nu_{\Phi_\eta} - \mathrm{Leb}\|_{L^1(\mathbb T^2)}
+\ \ge\ 2\big(|E_\eta| - \nu_{\Phi_\eta}(E_\eta)\big)
+\ \ge\ 2\big(11(\lambda - 2\eta)^2 - 72\lambda\eta\big)
+\ \ge\ 22\lambda^2 - 232\lambda\eta.
+$$
+Dividing by $\mathrm{causal}(\Phi_\eta) \le 20\lambda^2$ and choosing $\eta < \frac{20}{232}\epsilon\lambda$ gives $\|\nu_{\Phi_\eta} - \mathrm{Leb}\|_{L^1}/\mathrm{causal}(\Phi_\eta) > \frac{11}{10} - \epsilon$, while for sufficiently small $\eta$ we also have $\|\nu_{\Phi_\eta} - \mathrm{Leb}\|_{L^1} \le 22\lambda^2 + O(\lambda\eta) \le \frac{11}{18} A_V A_H < A_V A_H$. $\square$
+
+---
+
+### 16.3 Adaptive Comoving-Box Renormalization for ALL $m_{\mathrm{sw}} = \infty$ [PROVED — 2026-11-27 01:57 EST]
+
+Existing multi-step bounds on $\Omega_{\mathrm{Lag}}$ (`refs/neon-notes.md`, Theorem 13.3: $m_{\mathrm{sw}} \le 4$) and `(SINGLE-POINT-Q0)` (Theorem 15.2(1): $m_{\mathrm{sw}} \le 3$) depend critically on having few switches. Theorem 16.3 proves the first **switch-count-independent ($m_{\mathrm{sw}} = \infty$)** quadratic-in-cost bounds for both the nonlinear Lagrangian set $\Omega_{\mathrm{Lag}}^{(\ge\varepsilon)}(b)$ (with zero $C^2$-dependence, unconditionally killing all ultra-short resets $\ell_r \le L^{-2}$) and the linearized `(TOY-2B)` set $\{\mathcal I_V\mathcal I_H \ge \frac{1}{16}\}$, together with the sharp $L^2$ geometric barrier explaining why static box covers saturate at $L^2$.
+
+For a smooth pure $S_V + S_H$ flow $b$ on $[0, 1]\times\mathbb T^2$, define for $z \in \mathbb T^2$ and $r, D > 0$:
+$$
+\mathcal G_H(z; r) := \int_{T_H} \operatorname{TV}_{B_{\mathbb T}(X_{t, 2}(z),\, r)}\!\big(g_H(t, \cdot)\big)\,dt,
+\qquad
+\mathcal G_V(z; D) := \int_{T_V} \operatorname{TV}_{B_{\mathbb T}(X_{t, 1}(z),\, D)}\!\big(g_V(t, \cdot)\big)\,dt,
+$$
+and the $\varepsilon$-truncated Lagrangian doubling set (which contains both Neon's $\Omega_{\mathrm{Lag}}$ at scales $\ge \varepsilon$ and $\pi_1(\mathcal D([0, 1]))$):
+$$
+\Omega_{\mathrm{Lag}}^{(\ge\varepsilon)}(b)
+\ :=\ \Big\{z \in \mathbb T^2 : \exists\, r, D \in [\varepsilon, \tfrac12],\;\; D \le 2\,\mathcal G_H(z; r),\;\; r \le 2\,\mathcal G_V(z; D)\Big\}.
+\tag{16.12}
+$$
+
+**Theorem 16.3 (Adaptive Comoving-Box Renormalization, ALL $m_{\mathrm{sw}} = \infty$, & Sharp $L^2$ Barrier).** *Let $b$ be any smooth pure $S_V + S_H$ flow on $[0, 1]\times\mathbb T^2$ with arbitrary $m_{\mathrm{sw}} = \infty$ switches and total costs $A_V, A_H \ge 0$, $A = A_V + A_H$, and let $\varepsilon \in (0, \frac{1}{16}]$, $L := \log(1/\varepsilon) \ge \log 16$.*
+
+1. *(Nonlinear $\Omega_{\mathrm{Lag}}^{(\ge\varepsilon)}$ bound & unconditional elimination of all ultra-short resets $\ell_r \le L^{-2}$)* *For all $A_V, A_H \ge 0$ (with zero $\|b\|_{C^2}$ or $m_{\mathrm{sw}}$ dependence),*
+   $$
+   \big|\Omega_{\mathrm{Lag}}^{(\ge\varepsilon)}(b)\big| \ \le\ 36\,e^4\,\lceil 2 L \rceil^2\,A_V A_H \ \le\ 11{,}000\,L^2\,A_V A_H.
+   \tag{16.13}
+   $$
+   *Moreover, $\pi_1(\mathcal D([0, 1])) \subset \Omega_{\mathrm{Lag}}^{(\ge\varepsilon)}(b)$ (and likewise on every sub-window $I \subset [0, 1]$). Consequently, for every admissible pair measure $\mu$ ($\mu_1, \mu_2 \le \mathrm{Leb}$) and every $A > 0$, the total count $m_{\mathrm{sh}}^{\le L^{-2}}(u, v)$ of all shear-direction resets of cost-length $\ell_r \le L^{-2}$ (including Regime 2B and Sub-regime 2D!) satisfies the unconditional $L$-free bound*
+   $$
+   \iint m_{\mathrm{sh}}^{\le L^{-2}}(u, v)\,d\mu(u, v) \ \le\ 220{,}000\,A.
+   \tag{16.14}
+   $$
+
+2. *(Logarithmic-$C^2$ bound for linearized `(TOY-2B)` at all $m_{\mathrm{sw}} = \infty$)* *Set $M_1 := \int_{T_V}\|\partial_x g_V(t, \cdot)\|_\infty\,dt + \int_{T_H}\|\partial_y g_H(t, \cdot)\|_\infty\,dt$, $M_2 := \int_{T_V}\|\partial_x^2 g_V(t, \cdot)\|_\infty\,dt + \int_{T_H}\|\partial_y^2 g_H(t, \cdot)\|_\infty\,dt$, $M_* := 1 + M_1 + M_2$, and $K := \lceil 2\log(1000 M_*^3) \rceil$. Then*
+   $$
+   \Big|\Big\{u \in \mathbb T^2 : \mathcal I_V(u)\,\mathcal I_H(u) \ge \frac{1}{16}\Big\}\Big|
+   \ \le\ 576\,e^2\,(K + 1)^2\,A_V A_H
+   \ \le\ 4256\,(K + 1)^2\,A_V A_H
+   \ \le\ C\,A_V A_H\,\big(\log(e + M_1 + M_2)\big)^2.
+   \tag{16.15}
+   $$
+
+3. *(Sharp $L^2$ log-grid multiplicity barrier)* *For every integer $m \ge 1$ (putting $\varepsilon := 5^{-m}$), the $m^2$ pairwise disjoint open rectangles $Q_{k, j} := (5^{-k-1}, 5^{-k})\times(5^{-j-1}, 5^{-j}) \subset [\varepsilon, 1]^2$ ($0 \le k, j < m$) all contain $(0, 0)$ in their $\frac14$-enlargements $Q_{k, j}^{\mathrm{ext}} := (a - \frac14 w, b + \frac14 w)\times(c - \frac14 h, d + \frac14 h)$, giving exact pointwise multiplicity $m^2 = \Theta(L^2)$.*
+
+*Proof.*
+
+**Part 1.** *Inclusion $\pi_1(\mathcal D([0, 1])) \subset \Omega_{\mathrm{Lag}}^{(\ge\varepsilon)}(b)$:* If $(u, v) \in \mathcal D([0, 1])$ with witness $(t_0, t_1^*, t_2^*)$, put $r_0 := d_{\infty, \varepsilon}(X_{t_0}(u), X_{t_0}(v)) \ge \varepsilon$, $T := \max(t_1^*, t_2^*)$, $D := \max_{t \in [t_0, T]}\Delta_1(t) \in [2 r_0, \frac12]$, and $r := \max_{t \in [t_0, T]}\Delta_2(t) \in [2 r_0, \frac12]$. Choosing $s_1 \in [t_0, T]$ with $\Delta_1(s_1) = D$, we have $\Delta_1(t_0) \le r_0 \le \frac12 D$, so $\frac12 D \le \Delta_1(s_1) - \Delta_1(t_0) \le \int_{[t_0, s_1]\cap T_H} |g_H(t, X_{t, 2}(v)) - g_H(t, X_{t, 2}(u))|\,dt \le \mathcal G_H(u; r)$ (as $\Delta_2(t) \le r$ on $[t_0, T]$). Symmetrically $\frac12 r \le \mathcal G_V(u; D)$, so $u \in \Omega_{\mathrm{Lag}}^{(\ge\varepsilon)}(b)$.
+
+*Adaptive comoving-box recursion:* Lift $g_V, g_H$ $1$-periodically to $\mathbb R$ and denote the lifted flow by $\widehat X_t : \mathbb R^2 \to \mathbb R^2$ ($\widehat X_0 = \mathrm{id}$). Put $K := \lceil 2 L \rceil \ge 6$, $\Lambda := 6 K \ge 36$, and $M := e\Lambda = 6 e K$. We build a finite rooted tree of boxes of depth at most $K$. Each node $Q$ carries:
+- a Borel set $Q \subset \mathbb T^2$ (with a fixed lift into an axis-aligned rectangle $I_{1, Q} \times I_{2, Q}$ of side lengths $W_1, W_2 \in (0, 1]$, where initially $I_{1, Q_0} = I_{2, Q_0} = \mathbb T$ and $W_1 = W_2 = 1$);
+- for each $t \in T_V$ (resp. $t \in T_H$), a closed interval $I_{1, Q}^{\mathrm{ext}}(t)$ in $\mathbb R$ (or all of $\mathbb T$ if axis $1$ has not yet been chopped) and $I_{2, Q}^{\mathrm{ext}}(t)$ in $\mathbb R$ (or all of $\mathbb T$ if axis $2$ has not yet been chopped), defining local costs
+  $$
+  a_Q := \int_{T_V} \operatorname{TV}_{I_{1, Q}^{\mathrm{ext}}(t)}(g_V(t, \cdot))\,dt,
+  \qquad
+  b_Q := \int_{T_H} \operatorname{TV}_{I_{2, Q}^{\mathrm{ext}}(t)}(g_H(t, \cdot))\,dt;
+  $$
+- **Inductive invariant:** For every $z \in Q \cap \Omega_{\mathrm{Lag}}^{(\ge\varepsilon)}(b)$ (represented by its lift $\tilde z \in I_{1, Q}\times I_{2, Q}$) and every witness $(r, D) \in [\varepsilon, \frac12]^2$ of $z$:
+  $$
+  B(\widehat X_{t, 1}(\tilde z), D) \subset I_{1, Q}^{\mathrm{ext}}(t) \;\;\forall\, t \in T_V,
+  \qquad
+  B(\widehat X_{t, 2}(\tilde z), r) \subset I_{2, Q}^{\mathrm{ext}}(t) \;\;\forall\, t \in T_H.
+  \tag{16.16}
+  $$
+
+At level $0$ (root $Q_0 = \mathbb T^2$), $a_{Q_0} = A_V$, $b_{Q_0} = A_H$, and (16.16) holds trivially. For any active node $Q$ at level $k < K$:
+- **Pruning:** If $Q \cap \Omega_{\mathrm{Lag}}^{(\ge\varepsilon)}(b) = \emptyset$, discard $Q$ (zero contribution). Otherwise fix a reference point $z_* \in Q \cap \Omega_{\mathrm{Lag}}^{(\ge\varepsilon)}(b)$ (lift $\tilde z_*$). By (16.16), every $z \in Q \cap \Omega_{\mathrm{Lag}}^{(\ge\varepsilon)}(b)$ satisfies $\varepsilon \le D \le 2\mathcal G_H(z; r) \le 2 b_Q$ and $\varepsilon \le r \le 2\mathcal G_V(z; D) \le 2 a_Q$, so in particular $a_Q \ge \frac12\varepsilon$ and $b_Q \ge \frac12\varepsilon$.
+- **Terminal leaf rule:** If **both** $a_Q \ge \frac{W_2}{M}$ and $b_Q \ge \frac{W_1}{M}$, stop subdividing $Q$ and place $Q$ in the leaf collection $\mathcal L$; note $|Q| \le W_1 W_2 \le M^2\,a_Q b_Q$.
+- **Adaptive chop rule:** Otherwise at least one of $b_Q < \frac{W_1}{M}$ or $a_Q < \frac{W_2}{M}$ holds.
+  - Whenever $b_Q < \frac{W_1}{M}$, define the comoving $x$-drift $c_{1, Q}(t) := \int_{[0, t]\cap T_H} g_H(s, \widehat X_{s, 2}(\tilde z_*))\,ds$. Because both $\widehat X_{s, 2}(\tilde z)$ and $\widehat X_{s, 2}(\tilde z_*)$ lie in the connected set $I_{2, Q}^{\mathrm{ext}}(s)$ for every $s \in T_H$ and every $z \in Q \cap \Omega_{\mathrm{Lag}}^{(\ge\varepsilon)}(b)$, we have $|\widehat X_{t, 1}(\tilde z) - (\tilde z_1 + c_{1, Q}(t))| \le \int_{T_H}\operatorname{TV}_{I_{2, Q}^{\mathrm{ext}}(s)}(g_H(s, \cdot))\,ds = b_Q$ for all $t \in [0, 1]$ (if axis $2$ has not been chopped yet, replace $g_H(s, \widehat X_{s, 2}(\tilde z_*))$ by the spatial mean $\bar g_H(s)$ to get $\le \frac12 A_H \le b_Q$). Combined with $D \le 2 b_Q$, this forces $B(\widehat X_{t, 1}(\tilde z), D) \subset [\tilde z_1 + c_{1, Q}(t) - 3 b_Q,\; \tilde z_1 + c_{1, Q}(t) + 3 b_Q]$.
+    - *First chop of axis $1$ ($I_{1, Q} = \mathbb T$, $W_1 = 1$):* Put $N_1 := \lfloor \frac{1}{\Lambda b_Q} \rfloor \ge 2$ (as $\Lambda b_Q < e^{-1} < \frac12$) and $W_1' := \frac{1}{N_1} \in [\Lambda b_Q, 2\Lambda b_Q] \subset [\frac{\Lambda}{2}\varepsilon, \frac12]$. For a uniform random shift $\theta_1 \in [0, W_1')$, partition $\mathbb T$ into $N_1$ equal arcs $I'_{1, i} = [\theta_1 + i W_1', \theta_1 + (i+1) W_1')$ lifted to $\mathbb R$, and set $I'_{1, i}{}^{\mathrm{ext}}(t) := [\theta_1 + i W_1' + c_{1, Q}(t) - 3 b_Q,\; \theta_1 + (i+1) W_1' + c_{1, Q}(t) + 3 b_Q]$. Its length is $W_1' + 6 b_Q \le (1 + \frac{6}{\Lambda})\frac{2}{e} < 0.86 < 1$ (no wraparound on $\mathbb T$), and by Tonelli/Fubini
+      $$
+      \mathbb E_{\theta_1}\!\left[\sum_{i=0}^{N_1 - 1} \int_{T_V} \operatorname{TV}_{I'_{1, i}{}^{\mathrm{ext}}(t)}(g_V(t, \cdot))\,dt\right]
+      \ =\ N_1(W_1' + 6 b_Q)\,a_Q \ \le\ \left(1 + \frac{6}{\Lambda}\right) a_Q.
+      $$
+    - *Subsequent chops of axis $1$ ($I_{1, Q} \subset \mathbb R$ already an interval of length $W_1 < 1$):* Set $W_1' := \Lambda b_Q < e^{-1} W_1$ (note $W_1' \ge \frac{\Lambda}{2}\varepsilon$). For a uniform shift $\theta_1 \in [0, W_1')$, consider the unclipped grid $J_j := [\theta_1 + j W_1', \theta_1 + (j+1) W_1')$ ($j \in \mathbb Z$), keep all $j$ with $J_j \cap I_{1, Q} \ne \emptyset$ (child interval $I'_{1, j} := J_j \cap I_{1, Q}$ of length $\le W_1'$), and define the **closed interval** $I'_{1, j}{}^{\mathrm{ext}}(t) := [c_{1, Q}(t) + \theta_1 + j W_1' - 3 b_Q,\; c_{1, Q}(t) + \theta_1 + (j+1) W_1' + 3 b_Q] \cap I_{1, Q}^{\mathrm{ext}}(t)$. Since every $x \in I_{1, Q}^{\mathrm{ext}}(t)$ is covered in expectation by $\frac{W_1' + 6 b_Q}{W_1'} = 1 + \frac{6}{\Lambda}$ unclipped collared cells $j \in \mathbb Z$, Tonelli/Fubini yields $\mathbb E_{\theta_1}\big[\sum_j a_{Q'_j}\big] \le (1 + \frac{6}{\Lambda}) a_Q$.
+    - Pick a deterministic shift $\theta_1$ attaining $\sum a_{Q'} \le (1 + \frac{6}{\Lambda}) a_Q$.
+  - Whenever $a_Q < \frac{W_2}{M}$, perform the symmetric chop of axis $2$ with deterministic shift $\theta_2$ attaining $\sum b_{Q'} \le (1 + \frac{6}{\Lambda}) b_Q$.
+  - If **both** axes chop, form the Cartesian product children $Q'_{i, j}$ with $a_{Q'_{i, j}} = a_i$ (independent of $j$) and $b_{Q'_{i, j}} = b_j$ (independent of $i$), giving
+    $$
+    \sum_{i, j} a_{Q'_{i, j}} b_{Q'_{i, j}}
+    \ =\ \left(\sum_i a_i\right)\left(\sum_j b_j\right)
+    \ \le\ \left(1 + \frac{6}{\Lambda}\right)^2 a_Q b_Q.
+    $$
+    (If only one axis chops, the factor is $1 + \frac{6}{\Lambda} < (1 + \frac{6}{\Lambda})^2$.) In all cases (16.16) propagates directly to every child.
+
+*Termination at depth $K = \lceil 2 L \rceil$:* At each level, at least one axis chops. Each axis undergoes its "first chop" (shrinking width from $1$ to $\le \frac12$) at most once, and every subsequent chop shrinks its width by at least $e^{-1}$. Hence every surviving box at depth $K$ has $W_1 W_2 \le (\frac12)^2 e^{-(K - 2)} = \frac{e^2}{4} e^{-K} \le \frac{e^2}{4} e^{-2 L}$. On the other hand, every non-empty surviving box has $W_1 \ge \frac{\Lambda}{2}\varepsilon$ and $W_2 \ge \frac{\Lambda}{2}\varepsilon$ (each chop sets $W' \ge \Lambda\cdot\frac12\varepsilon$), so $W_1 W_2 \ge \frac{\Lambda^2}{4} e^{-2 L} \ge \frac{36^2}{4} e^{-2 L} > \frac{e^2}{4} e^{-2 L}$, contradiction! Thus no non-empty active boxes remain at depth $K$: $\Omega_{\mathrm{Lag}}^{(\ge\varepsilon)}(b) \subset \bigcup_{Q \in \mathcal L} Q$.
+
+By induction on depth $k = 0, \dots, K$, the leaf sum obeys $\sum_{Q \in \mathcal L} a_Q b_Q \le (1 + \frac{6}{\Lambda})^{2 K} A_V A_H = (1 + \frac{1}{K})^{2 K} A_V A_H < e^2 A_V A_H$. Hence
+$$
+\big|\Omega_{\mathrm{Lag}}^{(\ge\varepsilon)}(b)\big|
+\ \le\ \sum_{Q \in \mathcal L} |Q|
+\ \le\ M^2 \sum_{Q \in \mathcal L} a_Q b_Q
+\ \le\ 36\,e^4\,K^2\,A_V A_H.
+$$
+Since $L \ge \log 16 > 2.772$ implies $K = \lceil 2 L \rceil \le 2 L + 1 < 2.361\,L$ and $36 e^4 (2.361)^2 < 10{,}957 < 11{,}000$, this proves (16.13).
+
+*Proof of (16.14):* Every reset of cost-length $\ell_r \le L^{-2}$ is either:
+- *Class II ($\ell_r > \frac14 A$):* Only possible when $A < 4 L^{-2}$. Each pair has at most $4$ Class II resets (Theorem 15.1(1)), all supported in $\mathcal D([0, 1])$. Since $\mu(\mathcal D([0, 1])) \le |\Omega_{\mathrm{Lag}}^{(\ge\varepsilon)}(b)| \le 11{,}000 L^2 \cdot \frac14 A^2 = 2750 L^2 A^2 \le 11{,}000 A$, Class II contributes $\le 44{,}000\,A$.
+- *Class III ($\ell_r \le \min(\frac14 A, L^{-2})$):* By Theorem 15.1(1), every such reset is covered by an overlapping dyadic cost-window $I_{j, k}$ of cost $\delta_{j, k} = 2^{-j} \le \min(A, 4 L^{-2})$ (at most $4$ disjoint resets of length $\ge 2^{-j-2}$ per pair inside each window $I_{j, k}$, and $\sum_k \delta_{j, k} \le 2 A$ at each level $j$). Applying (16.13) on each window $I_{j, k}$ (where $A_V(I_{j, k}) A_H(I_{j, k}) \le \frac14 \delta_{j, k}^2$) gives
+  $$
+  \sum_{2^{-j} \le 4 L^{-2}} \sum_k 4\,\mu(\mathcal D(I_{j, k}))
+  \ \le\ 4 \sum_{2^{-j} \le 4 L^{-2}} 2750\,L^2 \cdot 2^{-j} \sum_k \delta_{j, k}
+  \ \le\ 22{,}000\,L^2\,A \sum_{2^{-j} \le 4 L^{-2}} 2^{-j}
+  \ \le\ 176{,}000\,A.
+  $$
+Adding both classes yields $\iint m_{\mathrm{sh}}^{\le L^{-2}}\,d\mu \le 220{,}000\,A$.
+
+**Part 2.** Set $K := \lceil 2\log(1000 M_*^3) \rceil \ge 14$, $\Lambda := 4(K + 1) \ge 60$, and $M := 6\Lambda = 24(K + 1)$. Run the exact same adaptive comoving-box recursion as Part 1, with two modifications:
+1. Replace the $\pm 3 b_Q, \pm 3 a_Q$ collars by $\pm 2 b_Q, \pm 2 a_Q$ collars (giving expected overlap $1 + \frac{4}{\Lambda} = 1 + \frac{1}{K + 1}$ per chop; at the first chop of an axis, $N = \lfloor \frac{1}{\Lambda b_Q} \rfloor \ge 6$ gives $W' \in [\Lambda b_Q, 2\Lambda b_Q] \subset (0, \frac16]$ and $W' + 4 b_Q < 0.25 < 1$, and every subsequent chop shrinks width by $\frac{\Lambda}{M} = \frac16 < e^{-1}$). At every ancestor chop of axis $1$, the drift of $\widehat X_{t, 1}(\tilde z)$ from $\tilde z_1 + c_{1, Q_{\mathrm{anc}}}(t)$ is at most $b_{Q_{\mathrm{anc}}}$, while the collar extends by $\pm 2 b_{Q_{\mathrm{anc}}}$; since $b_{Q_{\mathrm{anc}}} \ge \frac{1}{2\Lambda} W_1^{\mathrm{anc}} \ge \frac{1}{2\Lambda} W_1(Q)$ (equality $\frac{1}{\Lambda} W_1^{\mathrm{anc}}$ on subsequent chops and $\ge \frac{1}{2\Lambda} W_1^{\mathrm{anc}}$ on the first chop), the entire ball $B_1(t) := B(\widehat X_{t, 1}(\tilde z),\, \frac{1}{2\Lambda} W_1(Q))$ of exact length $\frac{1}{\Lambda} W_1(Q)$ is contained in $I_{1, Q}^{\mathrm{ext}}(t)$ for every $z \in Q$ and $t \in T_V$ (and symmetrically $B_2(t) := B(\widehat X_{t, 2}(\tilde z),\, \frac{1}{2\Lambda} W_2(Q)) \subset I_{2, Q}^{\mathrm{ext}}(t)$ for all $t \in T_H$).
+2. Stop the main recursion at depth $K$, where every surviving non-leaf box satisfies $W_1 W_2 \le 6^{-K} < e^{-K}$, hence $\min(W_1, W_2) \le e^{-K/2}$. Suppose WLOG $W_2 \le W_1$, so $W_2 \le e^{-K/2}$ (axis $2$ was chopped at least once) and $|I_{2, Q}^{\mathrm{ext}}(t)| \le (1 + \frac{4}{\Lambda}) W_2 \le \frac{16}{15} e^{-K/2}$, which forces
+   $$
+   b_Q \ =\ \int_{T_H}\int_{I_{2, Q}^{\mathrm{ext}}(t)} |\partial_y g_H(t, y)|\,dy\,dt \ \le\ M_1\cdot\frac{16}{15} e^{-K/2}.
+   $$
+   Perform one final axis-balancing step (depth $K + 1$): if $b_Q < \frac{W_1}{M}$, chop axis $1$ once more (with random shift $\theta_1$, cost multiplier $1 + \frac{4}{\Lambda}$), yielding child width $W_1' \le 2\Lambda b_Q < M b_Q$; otherwise already $W_1 \le M b_Q$. In either case, every box $Q$ at depth $K + 1$ satisfies
+   $$
+   \max(W_1, W_2) \ \le\ \frac{16}{15}\,M M_1\,e^{-K/2}
+   \ \le\ \frac{128}{5}\,\frac{(K + 1) M_*}{1000 M_*^3} \ <\ 1,
+   $$
+   so both axes have been chopped at least once.
+
+Now inspect each surviving box $Q$ at depth $K + 1$:
+- If $\frac{\Lambda^2\,a_Q b_Q}{W_1 W_2} \ge \frac{1}{32}$, place $Q$ in $\mathcal L$; then $|Q| \le W_1 W_2 \le 32\Lambda^2 a_Q b_Q < M^2 a_Q b_Q = 36\Lambda^2 a_Q b_Q$.
+- Otherwise $\frac{\Lambda^2\,a_Q b_Q}{W_1 W_2} < \frac{1}{32}$. For every $z \in Q$ and $t \in T_V$, averaging $|\partial_x g_V(t, \widehat X_{t, 1}(\tilde z)) - \partial_x g_V(t, \xi)| \le \|\partial_x^2 g_V(t, \cdot)\|_\infty |B_1(t)|$ over $\xi \in B_1(t) \subset I_{1, Q}^{\mathrm{ext}}(t)$ ($|B_1(t)| = \frac{1}{\Lambda} W_1$) and integrating over $t \in T_V$ (and symmetrically for $T_H$) yields
+  $$
+  \mathcal I_V(z) \ \le\ \Lambda\frac{a_Q}{W_1} + \frac{1}{\Lambda} M_2 W_1,
+  \qquad
+  \mathcal I_H(z) \ \le\ \Lambda\frac{b_Q}{W_2} + \frac{1}{\Lambda} M_2 W_2.
+  $$
+  Writing $A_1 := \Lambda\frac{a_Q}{W_1}$, $A_2 := \Lambda\frac{b_Q}{W_2}$, $E_1 := \frac{1}{\Lambda} M_2 W_1$, $E_2 := \frac{1}{\Lambda} M_2 W_2$ and noting $\mathcal I_V(z), \mathcal I_H(z) \le M_1$, the elementary bound $\mathcal I_V \mathcal I_H \le A_1 A_2 + (E_1 + E_2) M_1$ (immediate if $\mathcal I_V \le E_1$ or $\mathcal I_H \le E_2$, and otherwise $(\mathcal I_V - E_1)(\mathcal I_H - E_2) \le A_1 A_2$) gives
+  $$
+  \mathcal I_V(z)\,\mathcal I_H(z)
+  \ <\ \frac{1}{32} + \frac{2}{\Lambda} M_1 M_2 \cdot \frac{16}{15} M M_1\,e^{-K/2}
+  \ =\ \frac{1}{32} + \frac{64}{5}\,M_1^2 M_2\,e^{-K/2}
+  \ \le\ \frac{1}{32} + \frac{12.8}{1000} \ <\ 0.045 \ <\ \frac{1}{16}.
+  $$
+  Hence every such depth-$(K + 1)$ box is disjoint from $\{\mathcal I_V\mathcal I_H \ge \frac{1}{16}\}$.
+
+Every terminal leaf $Q \in \mathcal L$ (whether from levels $0, \dots, K$ or from depth $K + 1$) satisfies $|Q| \le M^2 a_Q b_Q = 576(K + 1)^2 a_Q b_Q$. Summing over all leaves across depth $K + 1$ (total multiplier $(1 + \frac{4}{\Lambda})^{2(K+1)} < e^2$) yields $|\{\mathcal I_V\mathcal I_H \ge \frac{1}{16}\}| \le 576\,e^2(K + 1)^2 A_V A_H \le 4256(K + 1)^2 A_V A_H$, proving (16.15).
+
+**Part 3.** The intervals $I_k := (5^{-k-1}, 5^{-k})$ ($0 \le k < m$) are pairwise disjoint, so the $m^2$ rectangles $Q_{k, j} = I_k \times I_j$ are pairwise disjoint subsets of $[5^{-m}, 1]^2$. For each $k$, $w_k := 5^{-k} - 5^{-k-1} = 4\cdot 5^{-k-1}$, so $5^{-k-1} - \frac14 w_k = 0$, placing $(0, 0)$ in the closure (and every point $(5^{-m-1}, 5^{-m-1})$ in the open interior) of all $m^2$ enlarged rectangles $Q_{k, j}^{\mathrm{ext}}$. $\square$
+
+---
+
+### 16.4 Verification Suite & Empirical Diagnostics [NUMERICAL / HEURISTIC — 2026-11-27 01:57 EST]
+
+#### 1. Reproducible Verification (`scripts/verify_sec16.c`) `[NUMERICAL]`
+Compiled with `clang -O2 -Wall -Wextra -Werror -lm` (`0` warnings, `TOTAL VIOLATIONS: 0`):
+- **Test 1 (Theorem 16.1):** Across $80$ random $10$-step sign-changing flows ($522$ doubling pairs), $522/522$ pairs hit $U_{[t_0, T]} W_{[t_0, T]} \ge \frac{1}{16}$ inside $R(t_0)$ ($\min\max_{R_0} U W = 0.68938 \ge 0.0625$); across $547$ bisected vertical-fiber fold roots ($d = 0$), $\min U W = 1.26523 \ge 1.0000$.
+- **Test 2 (Theorem 16.2):**
+  - *2a (Multiplicity-free 1D identity):* Across $300$ wildly folding multi-frequency degree-$1$ maps, $\max\|\psi_\#\mathrm{Leb} - \mathrm{Leb}\|_{L^1}/(2|\psi(B)| + 2\int_G (\psi' - 1)_+) = 0.5574 \le 1$.
+  - *2b (6-step $Y_4$ bounds):* Across $40$ random $6$-step flows, $\max |B'|/(7 A_V A_H) = 0.4029 \le 1$ and $\max \iint_{G'} |\partial_y Y_4 - 1|/(\frac76 A_V A_H) = 0.6691 \le 1$.
+  - *2c (3-step unstopped epoch-endpoint fold set):* Across $300$ random $3$-step flows on $\mathbb Z_{64}^2$, $\max |\mathcal M_{\mathrm{fold}}^{\mathrm{ep}}|/(A_V A_H) = 1.000000 \le 1$.
+  - *2d ($C^\infty$ 3-step $L^\infty$-marginal blowup, $\eta = 0.08$, target $\ge 0.92$):* For $\delta \in \{0.20, 0.10, 0.05\}$ ($M \in \{20, 40, 80\}$, cost $\le \{0.1106, 0.0606, 0.0316\} < \delta$), $\int_{\mathbb T} \min(U(1, X_1^{-1}(x, y_*)), 1)\,dx \in \{0.95020, 0.95020, 0.94922\} \ge 0.92$ (matching $1 - \frac58\eta = 0.95$).
+- **Test 3 (Theorem 16.3):** Unclipped random-shift collar multiplicity matched $1 + \frac{6}{\Lambda}$ and $1 + \frac{4}{\Lambda}$ within error $\le 0.0048$; exact Part 1 constant $\max/L^2 = 8952.9 < 11{,}000$; sharp log-grid multiplicity verified at $m \in \{3, 5, 8\}$ giving exact hits $\{9, 25, 64\} = m^2$.
+- **Test 4 (Theorem 16.2(4), 4-step $C^\infty$ refutation of constant-$1$ `(CAUSAL-TV)`):** Exact $16\times 16$ step witness gave $L^1 = \frac{22}{256}$, $\mathrm{causal} = \frac{20}{256}$, $L^1/\mathrm{causal} = 1.100000 = \frac{11}{10}$, while $L^1/(A_V A_H) = \frac{22}{36} = 0.6111 \le 1$ and $|\mathcal M_{\mathrm{fold}}^{\mathrm{ep}}|/(A_V A_H) = \frac{34}{36} = 0.9444 \le 1$. On the genuinely $C^\infty$ mollified flow ($\lambda \in \{\frac{1}{32}, \frac{1}{64}\}$, $\eta = 0.002\lambda$), direct quadrature on $E_\eta$ gave $\nu_{\Phi_\eta}(E_\eta)/\lambda^2 = 0.00000$ and $L^1_{\mathrm{LB}}/\mathrm{causal} = 1.09122 > 1.08$.
+
+#### 2. Structural Synthesis & Next Frontier for Full `(Q0)` `[HEURISTIC / NUMERICAL]`
+Extended unconstrained simulated-annealing experiments in `scratch/` across $m_{\mathrm{sw}} \in \{4, 6, 8, 12\}$ (including continuous-time substepping) reveal a striking pattern:
+- While **both** exact constant-$1$ `(CAUSAL-TV)` (now refuted rigorously at $m_{\mathrm{sw}} = 4$ by Theorem 16.2(4)) **and** exact constant-$1$ $1$-step increments of $|\mathcal M_{\mathrm{fold}}|$ fail (`1.0104` at $m_{\mathrm{sw}} = 8$), **two global constant-$1.000000$ laws survived every unconstrained adversarial search:**
+  1. **`(PRODUCT-TV)`:** $\|\nu_\Phi - \mathrm{Leb}\|_{\mathrm{TV}} \le A_V A_H$ (equivalently $|\Phi^{-1}(E)| \le |E| + \frac12 A_V A_H$, generalizing Neon's fiber-upcrossing inequality to all $m_{\mathrm{sw}} = \infty$);
+  2. **`(GLOBAL-FOLD)`:** $|\mathcal M_{\mathrm{fold}}^{\mathrm{unstopped}}| \le A_V A_H$ (proved at $m_{\mathrm{sw}} \le 3$ by Theorem 16.2(2); proving even $|\mathcal M_{\mathrm{fold}}| \le C\delta^{1+\theta}$ immediately proves `(TOY-2B)` by Theorem 15.2(3b)).
+- **Exact remaining gap for full `(Q0)`:** Combining Theorem 15.1 (Regimes 1 & 2A), `refs/neon-notes.md` Theorem 14.1 (large-scale & low-drift regimes), and Theorem 16.3(1) (all $\ell_r \le L^{-2}$), full `(Q0)` without $L$-loss is now reduced solely to bounding $\mu(\mathcal D_{2B}(I))$ for cost-windows of length $\delta \in (L^{-2}, \frac{1}{32}]$ in the high-drift Sub-regime 2D ($V_{1, I} > D$, $V_{2, I} > r$).

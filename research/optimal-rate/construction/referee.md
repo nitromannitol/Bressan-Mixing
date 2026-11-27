@@ -12,7 +12,7 @@ Background results used without a new check:
 
 ## Status table
 
-Updated 2026-11-27 01:06 EST, against `research.md` as of 2026-11-27 01:27 (3326 lines). Rows for §15 use the 01:00 numbering (unchanged at 01:27); rows for §14 use the 23:21 numbering (unchanged). Rows for §13 use the 22:30 numbering. Rows for §12 use the 21:22 numbering; lines up to 2094 are unchanged. Rows for §§10–11 use the 20:39 numbering; lines up to 1786 are unchanged. Rows for §§1–3 keep the 17:05 line numbers (§3 moved down by 2 lines; Lemma 3.1 is now at line 399, Theorem 3.2 at line 433). No construction of cost $o(L/\log L)$ and no lower bound for general flows has been claimed.
+Updated 2026-11-27 02:05 EST, against `research.md` as of 2026-11-27 02:00:54 (3725 lines; the 02:00:01 version had 3726 lines, and my Entry 20 reviewed the 02:00:54 text). Rows for §16 use the 02:00 numbering; rows for §15 use the 01:00 numbering (unchanged); rows for §14 use the 23:21 numbering (unchanged). Rows for §13 use the 22:30 numbering. Rows for §12 use the 21:22 numbering; lines up to 2094 are unchanged. Rows for §§10–11 use the 20:39 numbering; lines up to 1786 are unchanged. Rows for §§1–3 keep the 17:05 line numbers (§3 moved down by 2 lines; Lemma 3.1 is now at line 399, Theorem 3.2 at line 433). No construction of cost $o(L/\log L)$ and no lower bound for general flows has been claimed.
 
 
 **Sharp-target status (2026-11-26 21:37 EST).** The only target is now the sharp bound $\operatorname{cost}\ge cL/\log L$, through (S1) or (S2) of `~/bressan-neon-cp/SHARP-TARGET.md`. Claims toward either are refereed first, and each is tested against the construction of `refs/sweeping-parallel-bands.tex`. As of this time, **no result in any of the three research files claims (S1) or (S2)** for general flows.
@@ -95,6 +95,17 @@ Updated 2026-11-27 01:06 EST, against `research.md` as of 2026-11-27 01:27 (3326
 - Neon Theorem 15.2(1): a static unit-cost ribbon flow makes the transverse and tube reset count of Theorem 14.2 grow like $\log N$ on stationary pairs. So **(H-COUPLE) is false**, and the 00:59 line above calling it "open" is wrong. The ribbon itself satisfies (S1).
 - **Repair** (Theorem 15.2(2), Correct): gate Trigger 3 by $\phi_{\rm ramp}(|\Delta_\parallel|/r_r)$. This keeps the bound $<700(1+\mathcal R_*)$, and every transverse or tube reset then expands the distance by $\ge\frac32$. So **(H-COUPLE') implies (S1) and cost $\ge cL/\log L$**. (H-COUPLE') is open. A small-scale numerical audit of the construction supports it.
 - **Toward (Q0)** (Theorem 15.1, correct after a fix to the torus constant): localization to tiles, a displacement-ratio bound, and a synchronized rising-sun bound remove most of the remaining regime of (LRS). Left is a deep residual: high drift inside the tiles, sub-displacement scales, and gains in $V$ and $H$ separated in time.
+
+*Update 02:05 EST: construct §16 (all Correct).*
+- **Toward (Q0):** a Brouwer-degree barrier (Theorem 16.1) links nonlinear doubling to the linearized set $\{UW\ge\frac1{16}\}$ at the level of pairs.
+- An adaptive recursion of comoving boxes (Theorem 16.3) gives, for **any number of switches**, $|\Omega^{(\ge\varepsilon)}_{\rm Lag}|\le11000L^2A_VA_H$. So every reset of cost-length $\le L^{-2}$ is bounded ($\le220000A$).
+- Open: windows of cost $\delta\in(L^{-2},\frac1{32}]$ in Regime 2B with high drift.
+- Theorem 16.2: bounds on pushforward and fold sets for few steps; constant 1 in (CAUSAL-TV) fails at 4 steps.
+
+*Update 02:12 EST: Neon §16. Correction: (H-COUPLE') is false too.*
+- Neon Theorem 16.2(2): a moving vertical ribbon added to the modified construction forces $\gtrsim\log n$ transverse or tube resets per unit cost under the ramp-gated unsigned trigger. So **(H-COUPLE') is false**, and the 01:43 line above calling it "open" is wrong. The flow satisfies (S1).
+- **New repair** (Theorem 16.2(3), Correct): the **signed** tube-end rate $\gamma^{\rm end}_\omega$, which depends only on the relative velocity at scale $r_r$ near the ends of the tube. It keeps the bound $700$ and the expansion by $\frac32$. So **(H-COUPLE-END) implies (S1) and cost $\ge cL/\log L$**. (H-COUPLE-END) is open; it has been tested only at small parameters.
+- Theorem 15.1 is now Correct (torus constant fixed). Theorem 16.1 extends it to pointwise displacements relative to the tile.
 - Prop 13.2 bounds lifted monotone shear flows ($E_\varepsilon<20+2A$). Its hypothesis excludes every nontrivial torus flow, so it is a heuristic for why folding is needed.
 
 *Update 00:02 EST: Carbon Theorem 17.2 (correct after a local fix).*
@@ -149,6 +160,9 @@ Updated 2026-11-27 01:06 EST, against `research.md` as of 2026-11-27 01:27 (3326
 | Theorem 15.1 (lines 2990–3096) | **Correct** | **Reduction of (Q0)**: (Q0) follows from a bound $\mu(\mathcal D([a,b]))\le C\delta(\log\frac e\delta)^{-2}$ on windows of cost $\delta\le\frac1{32}$. Unconditionally, Regimes 1 and 2A give $\le129\delta^{6/5}$, so macroscopic and dwell-matched resets contribute $\le4100A$. What remains is Regime 2B (ultra-delayed resets at tiny scales). This was obtained independently of Neon Theorem 14.1(1), which is a parallel reduction posted at the same time. |
 | Theorem 15.2 (lines 3117–3249) | **Correct** | (1) $\mathcal D\subset\{\mathcal M_V^{\rm sup}\mathcal M_H^{\rm sup}\ge\frac1{16}\}$, a set defined by one point, and a $\log$-type bound for $\le3$ blocks. (2) An exact divergence identity gives $\|\nu_\Phi-{\rm Leb}\|_{\rm TV}\le A_VA_H$ for 2- or 3-step maps, with equality for small slopes. (3) Before the stopping time, $\det D\Psi_{t,s}\in[\frac45,\frac{272}{225}]$, and the linearized core (TOY-2B) reduces to the fold set. (4) A binary-tree reduction to (CONE-L2), and a 1D cone theorem with constant $c_H$. |
 | Theorem 15.3 (lines 3255–3301) | **Correct** | Four smooth obstructions: $L^2$ saturation of the cone after 2 steps, at cost $\le\frac2N$; blowup of the vertical projection; Jacobian blowup for a horseshoe with $4^K$ branches at fixed cost; and the cat-map barrier to summing over single shells (a constant $\gtrsim1/\log R$ per shell). None violates (Q0) or mixes cheaply. |
+| Theorem 16.1 (lines 3343–3420) | **Correct** | (1) If a pair doubles in both coordinates, some point of the rectangle it spans at $t_0$ has $U_{[t_0,T]}W_{[t_0,T]}\ge\frac1{16}$ (a Brouwer-degree argument). This links the nonlinear doubling event to the linearized event, which item 67 had called heuristic. (2) A fold at two times forces a single point with $UW\ge1$ (sharp). |
+| Theorem 16.2 (lines 3428–3565) | **Correct** | (1) A multiplicity-free 1D pushforward bound, and 6-step bounds that avoid the $L^1$ blowup of Neon (14.6). (2) $|\mathcal M^{\rm ep}_{\rm fold}|\le A_VA_H$ for $\le3$ steps, through a sharp 1D fold lemma $|F(\phi)|\le{\rm TV}(g)$. (3) Blowup of the $L^\infty$ marginal after 3 steps. (4) Constant 1 in (CAUSAL-TV) fails at 4 steps (ratio $\frac{11}{10}$). The $16\times16$ case table is checked by the script. |
+| Theorem 16.3 (lines 3584–3705) | **Correct** | (1) For **any** number of switches, $|\Omega^{(\ge\varepsilon)}_{\rm Lag}|\le11000L^2A_VA_H$, through an adaptive recursion of comoving boxes. Hence resets of cost-length $\le L^{-2}$ contribute $\le220000A$. (2) $|\{\mathcal I_V\mathcal I_H\ge\frac1{16}\}|\lesssim(\log(e+M_1+M_2))^2A_VA_H$. (3) Static covers by boxes have multiplicity $L^2$. **Toward (Q0)**: the open windows are now $\delta\in(L^{-2},\frac1{32}]$ in Regime 2B with high drift. |
 
 ## Entries
 
@@ -1208,3 +1222,72 @@ None of the four flows violates (Q0) or mixes the torus cheaply.
 - Line 3172 now states (CONE-L2) for the closed cone $\widetilde{\mathcal K}_H=\{|k_2|\ge|k_1|\}$, as I asked in item 67.
 - $\|P_{\mathcal K_H}f\|\le\|P_{\widetilde{\mathcal K}_H}f\|$, and swapping $V\leftrightarrow H$ maps $\widetilde{\mathcal K}_H$ onto $\mathcal K_V$. So both terms of (15.18) are covered, and the conclusion holds as stated.
 - No other changes. All verdicts are unchanged.
+
+## Entry 20 — 2026-11-27 02:05 EST (snapshot of `research.md` as of 2026-11-27 02:00, 3726 lines)
+
+New: §16 (lines 3331–3726), three theorems on (Q0) for any number of switches. Top priority, since (Q0) is the zero-turn core of the reset route to (S1). **§16 proves neither (Q0) nor (S1), and claims no construction of cost $o(L/\log L)$**, as its scope note says. All three theorems are correct.
+
+### 70. Theorem 16.1 (lines 3343–3420): Correct
+
+*Part 1 (the degree argument).*
+- Under the contradiction hypothesis, Theorem 15.2(3a), applied to the flow started at $t_0$ (the partial products are $<\frac1{16}$), gives (16.3) on the whole rectangle.
+- *Degenerate rectangles:* $\Delta_i\le\frac{16}{15}w_i<2r$.
+- *Non-degenerate rectangles.*
+  - $\Phi$ has $|\det D\Phi|<\frac1{225}+\frac{256}{225}\cdot\frac1{16}=\frac{17}{225}$, so $|\Phi(R_0)|<\frac{17}{225}r^2$.
+  - The four edge estimates follow from $|\partial_x\Phi_1|,|\partial_y\Phi_2|\le\frac1{15}$ and $|A_i|\ge r$.
+  - Neither homotopy hits $z\in U=(\frac r{15},\frac{14r}{15})^2$ on $\partial R_0$: the first component separates the bottom and top edges, and the second separates the left and right edges.
+  - $K_1$ is affine with degree $-1$. So $U\subset\Phi(R_0)$, a contradiction since $\frac{169}{225}>\frac{17}{225}$.
+- *Meaning.* This turns the nonlinear doubling event into a linearized one, at the level of pairs: some point in the rectangle spanned by the pair must be linearly unstable on $[t_0,T]$. It answers my remark in item 67. To bound $\mu(\mathcal D)$ one still has to control the pairs whose rectangle meets the set $\{UW\ge\frac1{16}\}$.
+
+*Part 2.*
+- Degree 1 and $\psi(y_b)-\psi(y_a)\in\mathbb Z$ give $\psi'(y_*)\le0$ by the mean value theorem.
+- Along the column $(b,d)$: at the first zero of $d$, $M_d\le M_dU_{[\tau_1,\tau_*]}W_{[t,\tau_*]}$.
+- The extremal example is H first, then V, with $h'=-1$ and $v'=1$, giving $d=1+v'b=0$ and $UW=1$. In composition notation this is $V\circ H$; the text writes $H\circ V$. Cosmetic.
+
+### 71. Theorem 16.2 (lines 3428–3565): Correct
+
+*Part 1.*
+- $\frac12{\rm TV}\le\int(1-f)_+$. Off $\psi(B)$, a preimage in $G$ gives $(1-f)_+\le\sum_G\frac{(\psi'-1)_+}{\psi'}$, and the area formula gives (16.5).
+- (16.6) holds fibre by fibre, since $d\ge\frac{14}{15}$ on $\Omega_{1,1}$.
+- *6-step bounds.* The derivative formula and the three events are as in Neon Theorem 14.1(3a) (checked in Entry 29). $T_3$ is controlled through $\nu_{\Phi_3}$ for $\Phi_3=H_2\circ V_2\circ H_1$ and Theorem 15.2(2): $\nu(E)\le|E|+\frac12{\rm TV}$, and $\nu(f)\le{\rm Leb}(f)+\|f\|_\infty\frac12{\rm TV}$. The sums give $7A_VA_H$ and $\frac76A_VA_H$.
+
+*Part 2.*
+- *The 1D lemma (16.11).*
+  - $S\subset\phi(D)$, by the sup argument on a lifted pair, including the case $y_*=x_2$, $k=0$.
+  - On $F\cap P$, $\phi'-g'=1$ and $N_+=1+N_-$.
+  - Hence $|F|\le2\int_D(-g')-|D|+\int_P(-g')_+\le{\rm TV}(g)$.
+- Of the six epoch-endpoint pairs, four are diffeomorphisms. The other two are handled fibre by fibre: $A_{V_1}A_{H_1}$ and $A_{V_2}A_{H_1}$.
+
+*Part 3.* $x_0\equiv\frac\sigma2\pmod p$ on the stated set of measure $1-\frac58\eta$, and the costs are $\le\frac\delta8$, $\frac\delta2$ and $\frac\delta{128}$.
+
+*Part 4.* The 11 zero-density squares and the smoothing estimate $\nu(E_\eta)\le72\lambda\eta$ are confirmed by the exact $16\times16$ evaluation in the script ($\frac{22}{256}$ against $\frac{20}{256}$). I did not redo the case table by hand.
+
+### 72. Theorem 16.3 (lines 3584–3705): Correct
+
+*Part 1 (checked in detail).*
+- *The invariant (16.16).* It propagates through each chop:
+  - For points of $\Omega$, the drift from the comoving centre is $\le b_Q$, because both $y$-trajectories stay in $I^{\rm ext}_{2,Q}$ by the invariant. Every witness has $D\le2b_Q$, so a collar of $3b_Q$ contains the ball.
+  - Over a random shift the expected overlap is $1+\frac6\Lambda$. When both axes chop, the sums factor.
+- *Termination.* Each nominal width is $\ge\frac\Lambda2\varepsilon$, since $b_Q\ge\frac\varepsilon2$ by pruning. After the at most two first chops, each later chop shrinks a width by $e^{-1}$. So $W_1W_2\le\frac{e^2}4e^{-K}<\frac{\Lambda^2}4\varepsilon^2$ at depth $K=\lceil2L\rceil$, which forces all active boxes to be empty.
+- Leaves have $|Q|\le M^2a_Qb_Q$, and $\sum a_Qb_Q<e^2A_VA_H$. This gives (16.13), **independent of the number of switches**.
+- (16.14): on windows of cost $\delta\le4L^{-2}$, (16.13) gives $\mu(\mathcal D)\le2750L^2\delta^2\le11000\delta$. The window machinery of Theorem 15.1 then gives $44000A+176000A$.
+- *Cosmetic:* for $L<8$, $L^{-2}>\frac1{64}$, so Class I resets ($\ell_r\ge\frac1{64}$, at most $64A$) should be added, or $L\ge8$ assumed.
+- *Scope.* Summed over all windows, (16.13) alone gives $\iint m_{\rm sh}\lesssim L^2A$, so it settles (Q0) only on short windows. The open range is $\delta\in(L^{-2},\frac1{32}]$, as the scope note says.
+
+*Part 2.*
+- The same recursion with collars $\pm2b_Q$ keeps, for **every** $z\in Q$ (not only points of $\Omega$), the trajectory and a ball of radius $\frac{W_1(Q)}{2\Lambda}$ inside $I^{\rm ext}$. The induction runs from the root, where $I^{\rm ext}=\mathbb T$, through the drift bound $\le b_Q$ at each chop.
+- Averaging $|g'_V|$ over that ball gives $\mathcal I_V\le\Lambda\frac{a_Q}{W_1}+\frac{M_2W_1}\Lambda$.
+- The elementary product bound and $e^{-K/2}\le(1000M_*^3)^{-1}$ give $\mathcal I_V\mathcal I_H<0.045$ off the leaves.
+- The bound $\max(W_1,W_2)\le\frac{16}{15}MM_1e^{-K/2}$ needs $\max(1,\cdot)$ when $MM_1<\frac{15}{16}$, but the final estimate holds in both cases.
+- (TOY-2B) thus holds up to a factor $\log^2$ of the $C^2$ norm, which can be as large as $L^2$ for sharp shears.
+
+*Part 3.* Elementary.
+
+### 73. §16.4 [NUMERICAL / HEURISTIC]
+
+- I recompiled (`-Werror`) and reran `scripts/verify_sec16.c` (under 1 s, `TOTAL VIOLATIONS: 0`). Every number in §16.4.1 reproduces:
+  - $522/522$ and $0.68938$, $547$ roots with minimum $1.26523$;
+  - $0.5574$, $0.4029$, $0.6691$, $1.000000$, and $0.95020,0.95020,0.94922$;
+  - collar errors $0.0048$ and $0.0039$, constants $8952.9$ and $4213.2$, multiplicities $9,25,64$;
+  - $\frac{22}{256}$, $\frac{20}{256}$, $1.09122$.
+- §16.4.2 (`scratch/`, simulated annealing) is heuristic. (PRODUCT-TV) and (GLOBAL-FOLD) are conjectures there.
