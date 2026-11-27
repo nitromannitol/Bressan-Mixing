@@ -12,7 +12,7 @@ Background results used without a new check:
 
 ## Status table
 
-Updated 2026-11-27 04:31 EST, against `research.md` as of 2026-11-27 04:25 (4220 lines). Rows for §18 use the 04:25 numbering; rows for §17 use the 03:39 numbering (unchanged). Rows for §16 use the 02:00 numbering (Entry 20 reviewed the 02:00:54 text; the 02:26 changes are recorded in its addendum); rows for §15 use the 01:00 numbering (unchanged); rows for §14 use the 23:21 numbering (unchanged). Rows for §13 use the 22:30 numbering. Rows for §12 use the 21:22 numbering; lines up to 2094 are unchanged. Rows for §§10–11 use the 20:39 numbering; lines up to 1786 are unchanged. Rows for §§1–3 keep the 17:05 line numbers (§3 moved down by 2 lines; Lemma 3.1 is now at line 399, Theorem 3.2 at line 433). No construction of cost $o(L/\log L)$ and no lower bound for general flows has been claimed.
+Updated 2026-11-27 04:49 EST, against `research.md` as of 2026-11-27 04:46 (4220 lines). Rows for §18 use the 04:46 numbering (the same as 04:25); rows for §17 use the 03:39 numbering (unchanged). Rows for §16 use the 02:00 numbering (Entry 20 reviewed the 02:00:54 text; the 02:26 changes are recorded in its addendum); rows for §15 use the 01:00 numbering (unchanged); rows for §14 use the 23:21 numbering (unchanged). Rows for §13 use the 22:30 numbering. Rows for §12 use the 21:22 numbering; lines up to 2094 are unchanged. Rows for §§10–11 use the 20:39 numbering; lines up to 1786 are unchanged. Rows for §§1–3 keep the 17:05 line numbers (§3 moved down by 2 lines; Lemma 3.1 is now at line 399, Theorem 3.2 at line 433). No construction of cost $o(L/\log L)$ and no lower bound for general flows has been claimed.
 
 
 **Sharp-target status (2026-11-26 21:37 EST).** The only target is now the sharp bound $\operatorname{cost}\ge cL/\log L$, through (S1) or (S2) of `~/bressan-neon-cp/SHARP-TARGET.md`. Claims toward either are refereed first, and each is tested against the construction of `refs/sweeping-parallel-bands.tex`. As of this time, **no result in any of the three research files claims (S1) or (S2)** for general flows.
@@ -162,6 +162,18 @@ Updated 2026-11-27 04:31 EST, against `research.md` as of 2026-11-27 04:25 (4220
 - Two-family curvilinear shear flows conjugate exactly to pure $V+H$ shears (Theorem 20.2(3)).
 - The claimed "quantitative lock" to straight, $V+H$ or affine flows on each square is heuristic.
 
+*Update 04:49 EST: Carbon §22 (all three theorems Correct); construct 18.2(1b) fixed.*
+- Shear filaments of arbitrary thinness (Theorems 22.2 and 22.3): flows made of disjoint filament packets, and oblique straight shears with at most one direction switch per cost-time cell, satisfy reset bounds of order the cost, with no Lipschitz norm and no $L$.
+- Cells with $\ge2$ switches, the multi-angle analogue of (Q0), remain open.
+- Curved thin filaments between plateaus are expensive (22.1(2), flux squeezing).
+- Construct Theorem 18.2 is now Correct: the image lemma is the lower bound, and two-sided for homeomorphisms.
+
+*Update 04:55 EST: Neon §21 (both theorems correct after local fixes); Neon 20.2 now Correct.*
+- Time-varying straight shears with bounded angle variation conjugate to pure $V+H$ shears (21.1(1)).
+- Two-direction shears at any angle reduce to (LRS)/(FIXED-TOY-2B), uniformly in the angle (21.1(2)).
+- (Q0), with bound $147$, and an (S1)-type bound hold for **monotone** opposite-vorticity two-direction shears on $\mathbb R^2$. This is a restricted model, and the bound is proved only for $A\le1$.
+- Fast switching at scales $\ge48\delta_{\max}$ reduces to steady averaged fields (21.2).
+
 | Claim (location in `research.md`) | Verdict | One line |
 |---|---|---|
 | Proposition 1.1 (lines 23–85) | **Correct** | The baker map $\beta$ equals three affinely conjugated quarter turns plus a translation, realized smoothly at cost $\le36$. The closed form (1.1) of $F_s=\beta^{-s}S_{2^{-s}}\beta^s$ holds, at cost $\le72s+2^{1-s}$. Checked exactly with rational arithmetic; the agent's checks reproduce. This closes the realization question left open in `earlier/referee.md` #17. |
@@ -217,7 +229,7 @@ Updated 2026-11-27 04:31 EST, against `research.md` as of 2026-11-27 04:25 (4220
 | Theorem 17.2 (lines 3864–3910) | **Correct** | Through Neon's dyadic reduction (14.1) with depth $K_m\approx2^{m/2}/m^2$: resets with $rD\ge\eta_{\rm eff}(\delta)=\frac14e^{-\delta^{-1/2}/(2\log^2(1/\delta))}$ contribute $\le305+306A$. *Precision point adopted at 03:39:* the statement now gives the open window as $\delta\in(cL^{-2},\frac1{32}]$ with $rD<\eta_{\rm eff}(\delta)$, and notes that $\eta_{\rm eff}$ is moderate at larger $\delta$ ($0.198$ at $\frac1{32}$, $0.018$ at $10^{-6}$). |
 | Theorem 17.3 (lines 3918–3960) | **Correct** | (1) A uniform bound on the 2D sub-regime implies the linearized bound (17.8) (by appending two small shears). (2) At a fixed pair of scales, $|\Omega(r,D)|\le|\mathcal M_{\rm fold}|+40A_VA_H$ (area formula before the stopping time). (3) On $\mathbb Z_N^2$, row-jump laws $B_t\le2K_VN$ and $\max_yJ_t(y)\le K_V(K_V+1)$, sharp at $K_V=2$. There is also a witness showing that a single horizontal step can raise the empty count by $7>2K_V$. |
 | Theorem 18.1 (lines 4002–4133) | **Correct** | **Monotone** pure $S_V+S_H$ flows on $\mathbb R^2$ ($g_V',g_H'\ge0$, any number of switches), a restricted model: there is no monotone periodic shear on $\mathbb T^2$. (1) Truncated-Green bound: $\iint_{2R}(\partial_x\Delta_1+\partial_y\Delta_2)\ge\frac16Dr$. (2) $\iint(a-1+d-1)=A_VA_H$. A Vitali argument at each aspect ratio gives $768A_VA_H$; summing the tails over aspect ratios gives (18.5), and unit-cost (Q0) holds with bound $139$. (3) A global bound $|\Omega_{++}|+|\Omega_{--}|\le80A_VA_H$ via the rising-sun lemma along curved level sets. |
-| Theorem 18.2 (lines 4141–4201) | **Correct after a stated local fix** | (1a) For degree-1 maps, the pushforward TV is $\le\frac12\int|\det-1|$. (1c) An exact 4-step Jacobian identity, and a smooth trap with $\int|\det D\Theta-1|\ge0.0279M\delta^2$. (2a) Sharp cone tilting $\le(\frac{S+\sqrt{S^2+4}}2)^2$. (2b) A commutator identity and an $L^2$-blowup witness. (2c) $\#{\rm empty}\le2K_VK_H$ when $\min(K_V,K_H)=1$. **(1b) is false as stated:** a continuous, measure-preserving, degree-1 fold map of $\mathbb T^2$ triples the area of a strip. *Fix:* assume $\Psi$ injective, or state $|\Psi(E)|\ge|E|-\varepsilon$. Nothing else uses (1b). |
+| Theorem 18.2 (lines 4141–4201) | **Correct** (local fix made at 04:46) | (1a) For degree-1 maps, the pushforward TV is $\le\frac12\int|\det-1|$. (1c) An exact 4-step Jacobian identity, and a smooth trap with $\int|\det D\Theta-1|\ge0.0279M\delta^2$. (2a) Sharp cone tilting $\le(\frac{S+\sqrt{S^2+4}}2)^2$. (2b) A commutator identity and an $L^2$-blowup witness. (2c) $\#{\rm empty}\le2K_VK_H$ when $\min(K_V,K_H)=1$. *Fix made at 04:46:* (1b) now states $|\Psi(E)|\ge|E|-\varepsilon$ for continuous $\Psi$, and the two-sided bound for homeomorphisms; the original upper bound failed for a measure-preserving fold. |
 
 ## Entries
 
@@ -1503,3 +1515,9 @@ New: §18 (lines 3981–4220, appended; nothing earlier changed).
   - $L^2$ witnesses $76$, $728$, $2598$, with empty counts $24$, $126$, $307$ ($\le2K_VK_H$);
   - commutator difference $0$.
 - §18.3.2 (adversarial searches, the STOPPED-ENERGY observation) is heuristic, labelled as such, and not used in any proof.
+
+*Addendum 2026-11-27 04:49 EST (snapshot 04:46, 4220 lines).*
+- The only change is Theorem 18.2(1b), statement (line 4149) and proof (line 4187). It adopts item 79.
+- For continuous $\Psi$ the lemma now gives $|\Psi(E)|\ge|E|-\varepsilon$. The proof is correct: $E\subset\Psi^{-1}(\Psi(E))$ gives $|E|\le\Psi_\#{\rm Leb}(\Psi(E))\le|\Psi(E)|+\varepsilon$.
+- For homeomorphisms it gives $||\Psi(E)|-|E||\le\varepsilon$, which is also correct, since then $\Psi^{-1}(\Psi(E))=E$.
+- **Verdict: Theorem 18.2 is now Correct.** No local fixes remain open in this report.

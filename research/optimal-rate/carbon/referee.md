@@ -9,7 +9,7 @@ Background results used without a new check:
 
 ## Status table
 
-Updated 2026-11-27 04:04 EST, against `research.md` as of 2026-11-27 04:03 (2677 lines). §21 rows use the 04:03 numbering (the same as 03:42); §20 rows use the 02:51 numbering; §19 rows use the 02:19 numbering (unchanged); §18 rows use the 01:31 numbering (unchanged); §17 rows use the 23:58 numbering (unchanged). §16 rows use the 21:45 numbering. §15 rows use the 20:53 numbering; lines up to 1700 are unchanged from 20:09 except line 1623. Line numbers: §§1–3.1 unchanged; Proposition 3.3 is at line 418, Theorem 3.4 at line 428; §7 rows use the current numbering (Theorem 7.2 at line 774, Proposition 7.5 at line 895); Theorem 8.1 is at line 965; §9 rows use the 17:49 numbering (unchanged at 18:19), §10 rows the 18:19 numbering (unchanged at 18:36), §11 rows the 18:36 numbering (unchanged at 19:08), §12 rows the 19:08 numbering (unchanged at 19:59), §13 rows the 19:59 numbering (unchanged at 20:09), §14 rows the 20:09 numbering. No lower bound for general flows has been claimed. Theorem 9.1 shows that the route through $\eta^*$ (Theorem 7.2) is empty.
+Updated 2026-11-27 04:49 EST, against `research.md` as of 2026-11-27 04:45 (2858 lines). §22 rows use the 04:45 numbering; §21 rows use the 04:03 numbering (unchanged); §20 rows use the 02:51 numbering; §19 rows use the 02:19 numbering (unchanged); §18 rows use the 01:31 numbering (unchanged); §17 rows use the 23:58 numbering (unchanged). §16 rows use the 21:45 numbering. §15 rows use the 20:53 numbering; lines up to 1700 are unchanged from 20:09 except line 1623. Line numbers: §§1–3.1 unchanged; Proposition 3.3 is at line 418, Theorem 3.4 at line 428; §7 rows use the current numbering (Theorem 7.2 at line 774, Proposition 7.5 at line 895); Theorem 8.1 is at line 965; §9 rows use the 17:49 numbering (unchanged at 18:19), §10 rows the 18:19 numbering (unchanged at 18:36), §11 rows the 18:36 numbering (unchanged at 19:08), §12 rows the 19:08 numbering (unchanged at 19:59), §13 rows the 19:59 numbering (unchanged at 20:09), §14 rows the 20:09 numbering. No lower bound for general flows has been claimed. Theorem 9.1 shows that the route through $\eta^*$ (Theorem 7.2) is empty.
 
 
 **Sharp-target status (2026-11-26 21:37 EST).** The only target is now the sharp bound $\operatorname{cost}\ge cL/\log L$, through (S1) or (S2) of `~/bressan-neon-cp/SHARP-TARGET.md`. Claims toward either are refereed first, and each is tested against the construction of `refs/sweeping-parallel-bands.tex`. As of this time, **no result in any of the three research files claims (S1) or (S2)** for general flows.
@@ -159,6 +159,18 @@ Updated 2026-11-27 04:04 EST, against `research.md` as of 2026-11-27 04:03 (2677
 - Two-family curvilinear shear flows conjugate exactly to pure $V+H$ shears (Theorem 20.2(3)).
 - The claimed "quantitative lock" to straight, $V+H$ or affine flows on each square is heuristic.
 
+*Update 04:49 EST: Carbon §22 (all three theorems Correct); construct 18.2(1b) fixed.*
+- Shear filaments of arbitrary thinness (Theorems 22.2 and 22.3): flows made of disjoint filament packets, and oblique straight shears with at most one direction switch per cost-time cell, satisfy reset bounds of order the cost, with no Lipschitz norm and no $L$.
+- Cells with $\ge2$ switches, the multi-angle analogue of (Q0), remain open.
+- Curved thin filaments between plateaus are expensive (22.1(2), flux squeezing).
+- Construct Theorem 18.2 is now Correct: the image lemma is the lower bound, and two-sided for homeomorphisms.
+
+*Update 04:55 EST: Neon §21 (both theorems correct after local fixes); Neon 20.2 now Correct.*
+- Time-varying straight shears with bounded angle variation conjugate to pure $V+H$ shears (21.1(1)).
+- Two-direction shears at any angle reduce to (LRS)/(FIXED-TOY-2B), uniformly in the angle (21.1(2)).
+- (Q0), with bound $147$, and an (S1)-type bound hold for **monotone** opposite-vorticity two-direction shears on $\mathbb R^2$. This is a restricted model, and the bound is proved only for $A\le1$.
+- Fast switching at scales $\ge48\delta_{\max}$ reduces to steady averaged fields (21.2).
+
 | Claim (location in `research.md`) | Verdict | One line |
 |---|---|---|
 | Proposition 1.1 (lines 28–45) | **Correct** | A divergence-free trigonometric polynomial is a finite sum of shears, and Fejér means do not increase the cost. Elementary; it is the same observation as Proposition 3.2 of the Neon notes in another form. |
@@ -220,6 +232,9 @@ Updated 2026-11-27 04:04 EST, against `research.md` as of 2026-11-27 04:03 (2677
 | Theorem 21.1 (lines 2517–2555) | **Correct** | For any smooth flow and any partition of the weak (or end) resets into single-shell clusters with space-time tubes: $\iint m_{\rm trans+weak}\le48\,M_{\rm ov}\,\mathrm{cost}(b)$, where $M_{\rm ov}$ is the overlap multiplicity of the tubes (measured with weight $|Db|$). A tool: it gives (S1)-type bounds only where $M_{\rm ov}=O(1)$ can be shown. |
 | Theorem 21.2 (lines 2563–2597) | **Correct** (local fix made at 04:03) | Flows made of packets with disjoint open comoving space-time boxes: $\iint m\le\sum_\alpha(4+9M_\alpha)|Q_\alpha|$, where $M_\alpha=\int\|Db_\alpha\|_\infty$. This settles every ensemble of cost-saturated packets with $M_\alpha\le M_0$, including multiscale ensembles of Carbon's dipoles. *Fix made at 04:03:* Part 2 is now stated only for disjoint packets, where $\mathrm{cost}(b)=\sum_\alpha\delta_\alpha\ge\frac{\kappa_0}{4+9M_0}N\mu(G)$. |
 | Theorem 21.3 (lines 2605–2646) | **Correct** (local fix made at 04:03) | (1) Local Loomis–Whitney bounds: $\frac1{2\sqrt2}$ for compact support, $\sqrt2$ on squares, $2$ on rectangles of aspect ratio $\le3$. (2) A random-shift comoving-box tree for any smooth flow: saturated leaves have area $\le e\delta/\kappa_0$, and the remaining trajectories stay in comoving boxes of diameter $<r_*$. *Fix made at 04:03:* the escape constant is now $4096e$ (using $|Q|\le4W_k^2$); the compact-support constant is $\frac1{2\sqrt2}$ and "sharp" is dropped; the coefficients in (1b) are corrected. |
+| Theorem 22.1 (lines 2690–2731) | **Correct** | (1) Combining Neon 18.1 (resets cheap for their scale), Neon 18.2(2) (strained resets) and 21.1 bounds the counts by $O(A)$ plus $48\iint W^{\rm sev}_{\rm ov}|Db|$, where the overlap is taken only over the remaining unstrained resets below the $\frac12$ exponent. A bookkeeping combination. (2) A 1D flux-squeezing lemma, and a $\operatorname{div}$-free rigidity bound: a curved filament of width $\eta$ separating plateaus costs $\gtrsim\ell|\Delta U|\mathcal D_{\rm line}/\eta$ unless the velocity on its side collars deviates. |
+| Theorem 22.2 (lines 2739–2785) | **Correct** | Disjoint comoving packets $\beta\nabla^\perp(\rho^2\chi(\xi)p(\zeta))$ with arbitrarily thin filaments ($|p''|\le C_2/\eta$): $\iint m\le40N_0\,\mathrm{cost}+C\sum|Q_\alpha|$, independent of $\eta$, of the Lipschitz norms, and of $L$. A restricted class of packet flows. |
+| Theorem 22.3 (lines 2793–2825) | **Correct** | Two-epoch straight-streamline shears with arbitrary wavevectors $N_1,N_2$: at most one reset per pair, $\Phi_{I\#}{\rm Leb}={\rm Leb}$, and $\mu(\text{reset})\le648A_1A_2(1+\log^+\frac1{18A_2})$, with no Lipschitz norm. Summed over cost-time cells with at most one direction switch: $\le2100A$. Cells with $\ge2$ switches, the multi-angle analogue of (Q0), remain open. |
 
 ## Entries
 
@@ -1543,3 +1558,82 @@ The only changes are in §21, and they adopt every point of items 88–89. The l
 - (2): the proof states $|Q|\in[W_k^2,4W_k^2]$ and uses $W_k^{-2}\le4|Q|^{-1}$. This gives $|\mathcal E_{\rm esc}(Q)|<4096K_4^2\kappa_0c_Q$ and $|\mathcal E_{\rm esc}|<4096eK_4^3\kappa_0\delta$, in (21.8) and in the introduction.
 
 **Verdicts: Theorem 21.2 Correct; Theorem 21.3 Correct.** No local fixes remain open in this report.
+
+## Entry 27 — 2026-11-27 04:49 EST (snapshot of `research.md` as of 2026-11-27 04:45, 2858 lines)
+
+New: §22 (lines 2658–2837), with Theorems 22.1–22.3 on shear filaments in several directions without a Lipschitz bound. Line 2654 (§21.4) now records the $\frac1{2\sqrt2}$ constant and a new escape-set test, Test 8a. The changelog records the §21 fixes.
+- All three theorems are correct.
+- The scope note is accurate. (H-COUPLE-WEAK), (S1) and (S3) remain open for general flows. The open part is cascades with $\ge2$ direction switches inside small cost windows, which includes (Q0) and its oblique analogues. No construction is claimed.
+
+### 92. Theorem 22.1 (lines 2690–2731): Correct
+
+*Part 1.* The three classes are disjoint:
+- (i) Neon 18.1 (with exponent $\frac12$);
+- (ii) strained resets, bounded by $\frac2{c_1}A$;
+- (iii) the remaining resets, bounded by summing (21.1) over clusters.
+
+This bookkeeping is correct, and $\iint W|Db|\le M_{\rm ov}A$. It is a reformulation; the content lies in bounding $W$.
+
+*Part 2.*
+- (a) Mean value plus two one-sided bounds. Equality holds for $f\equiv1$.
+- (b)
+  - In tubular coordinates, $\partial_s\Phi=(1-y\kappa)\tau$ and $\partial_y\Phi=n$.
+  - The stream function on the simply connected ribbon has $\partial_y(\hat\psi\circ\Phi)=-\hat b\cdot\tau$ and $\partial_s(\hat\psi\circ\Phi)=(1-y\kappa)\hat b\cdot n$.
+  - The two $\pm h\kappa$ terms multiplying $\frac12\Delta U$ cancel, leaving $\frac d{ds}\Delta\hat\psi_h=\Delta U\cdot n+\ldots$, with $\Delta U\cdot n=-|\Delta U|\frac d{ds}(\gamma\cdot e^\perp)$.
+  - Next, the minimizer $s_0$, then (22.2) applied to $f_s=\hat b\cdot\tau$ with $|f_s'|\le|Db|_F$, then the area element $1-y\kappa\ge\frac12$.
+  - Averaging over $h\in[\eta,2\eta]$ gives $\frac1\eta\cdot2\|\cdot\|_{L^1(\Omega_\pm)}$.
+  - I rederived the constants $\frac{\ell|\Delta U|}{8\eta}$, $\frac12\ell|\Delta U|$ and $\frac{3\ell}{8\eta^2}+\frac1\eta$.
+- The interpretation ("unstrained thin filaments of bounded cost must be locally straight and parallel to $\Delta U$") is a qualitative reading of (22.3). It is used only to motivate the packet model of 22.2.
+
+### 93. Theorem 22.2 (lines 2739–2785): Correct
+
+*Setup.*
+- I checked that $\tilde b_\beta=-\beta\rho\chi p'\,e+\beta\rho\chi'p\,n$.
+- The set $\mathrm{int}\,Q_\beta\setminus Q^{\circ,\gamma_0}_\beta$ is stationary, so $Q^{\circ,\gamma_0}_\beta$ and $\mathrm{int}\,Q_\beta$ are invariant.
+- The endpoint that moves at least $\frac14r_r$ starts in some active $Q^\circ_\beta$.
+
+*The three types are exhaustive.*
+- **B:** at most $K_\beta+1$ per pair, endpoint and packet.
+- **C:** $r_r\in[\frac1{10}\gamma_0\rho,4\sqrt2\rho]$.
+  - Between turning resets the counted scales grow by $\frac32$, so there are at most $N_0$ per window between turning resets.
+  - In the window containing $a_\beta$ this gives $N_0$.
+  - In each later window, the point $(\sigma_q,\tilde X_{\sigma_q}w)$ lies in at most one open packet box. So the total is $\le2N_0m_{\rm turn}$, using $\iint m_{\rm turn}\le20\,\mathrm{cost}$.
+- **F:** both points stay at distance $>\frac9{10}\gamma_0\rho$ from $\partial Q$, and the end squares stay inside the box.
+  - Trigger 3 at $\omega=e$: $\partial_e(\tilde b_\beta\cdot e)=-\beta\chi'p'$ (no $p''$), so $\delta\beta_r\ge\frac1{3C_1^2}$.
+  - Trigger 1, Case I: outside the filament $|Db|\le2C_1^2\beta$, and Gronwall gives $\log2/(2C_1^2)$.
+  - Trigger 1, Case II:
+    - Since $p(\zeta_0)=0$, Gronwall in both time directions gives $|\zeta_v-\zeta_0|\le e^{C_1^2}(\eta+2r_r/\rho)$.
+    - The two terms of $\frac d{dt}\Delta_\perp$ are handled in two regimes:
+      - $r_r\ge\eta\rho$: then $|\Delta_\parallel|\le(1+2C_1^2)\rho$.
+      - $r_r<\eta\rho$: here Gronwall on $\Delta_\parallel$ gives $|\Delta_\parallel|\le e^{C_1^2}(1+2C_1C_2/\eta)r_r$, and the factor $\eta$ cancels $\eta^{-1}$.
+    - I checked that the sum $2C_1^2+3C_1^2\max(\cdot)$ is $\le11C_1^3C_2e^{2C_1^2}$ for $C_1,C_2\ge1$.
+  - Then $\int\beta\le1$ per sub-epoch gives $K_{\max}/\delta\beta_*$.
+- **Scope.** A restricted class: product-form filament packets with disjoint space-time boxes and boundedly many sub-epochs. It does cover the arbitrarily steep limit of the tiled dipoles.
+
+### 94. Theorem 22.3 (lines 2793–2825): Correct
+
+*Part 1.*
+- (a) Within one straight epoch, direction $e_*$ cannot fire: $\Delta_\perp$ is constant, the end squares have the same $N\cdot q$ so $F_{e_*}=0$, and there is no turning. So every reset straddles $t_{\rm mid}$, and there is at most one per pair.
+- (b)
+  - $\Phi_I=S\circ M$, where $M$ is a $D_{12}$-sheeted linear covering and $S$ a fiber translation. Both preserve Lebesgue measure.
+  - $\|w_i\|_1=A_i/|N_i|$, since $|Db|_F=|N||\partial_sg|$.
+  - The $e_2$ test gives $U_1\ge\frac14$ and $K_1=1+2U_1$.
+  - The $e_1$ test gives $U_2\ge\frac1{4K_1}$ or $U_2\ge\frac1{12}$. In the trigger-3 case the end squares stay within $H$ of $\tilde s_2$ in the $N_2$ coordinate, and $\frac{2|N_2|}H\cdot2H\,Mw_2=4U_2$.
+  - I checked the layer cake with $\Lambda_*=\max(\frac14,\frac1{72A_2})$, including $36A_2(1+2u)\le216A_2u$ for $u\ge\frac14$, so $648A_1A_2(1+\log4\Lambda_*)$.
+- The "in particular" uses $A_1\le18$, so $\log^+\frac1{18A_2}\le\log^+\frac1{A_1A_2}$.
+
+*Part 2.*
+- In a cell of cost $\delta\le1$, $A_1\le18$ again gives $\le162\delta^2(1+\log\frac4{\delta^2})$, and $h(x)=x(1+\log4-2\log x)$ is increasing.
+- Level $m=0$ gives $<387A_k$; levels $m\ge1$ give $324\sum_m2^{-m}(2.3863+1.3863m)<1672A_k$.
+- Total $<2060A$.
+
+*Scope.* This covers straight-streamline shears with at most one direction switch per cost-time cell. With $\ge2$ switches the folding cascades of (Q0) reappear. Part 2 is the oblique, one-switch analogue of Neon's two-step results.
+
+### 95. §22.4 [NUMERICAL]
+
+- I recompiled `scripts/verify_sharp_target_s1_s2.c` with `-Werror` and reran it: 1.6 s, all tests pass. Test 8 reproduces:
+  - escape set $0<0.015082$;
+  - filament costs $(3.32,5.66,10.66)$, with $\eta\cdot$cost $\to0.1066$;
+  - tiled dipoles: core minimum $1$, at most $1$ reset, with $M_0$ from $23.4$ to $1500$;
+  - oblique filaments: $\mu=(0.00097,0.00063,0.00032)$, ratio $0.0198$, and $(0.00065,0.00059,0.00065)$ as $\eta\to0$.
+- Test 8a has an empty escape set, so it checks the bound only trivially.
