@@ -59,6 +59,16 @@ Updated 2026-11-26 23:24 EST, against `research.md` as of 23:21 (2944 lines). Ro
 - For pure two-direction shear flows (problem (Q0)), doubling resets at any single scale have mass $\le8A$; what is open is the overlap of scales.
 - Comoving nested rigid-disk turns cost $\gtrsim J$.
 
+*Update 23:30 EST: Neon §12 and Carbon §17 (all Correct).*
+- **Neon Theorem 12.1, toward (S1).** For flows that are a shear at each time, Cooperman's inequality holds with constant $2\pi$, total variation in time, and a localized right side. This gives $E_\varepsilon\le\log384+384\pi\int\mathcal O\,G^Y_{\rm Lag}$: (S1) holds for such flows whenever the final dyadic shells overlap boundedly. The open part of (Q0) is exactly finely intermixed scales.
+- **Carbon Theorem 17.1, toward (S2).** (S2) is equivalent to $\int_{E_{\rm sev}}\ell_L\lesssim1+\log L$. The severing set $E_{\rm sev}=\{\ell_L>12+128M(g_{\rm Lag})\}$ consists of points witnessed by thin severed collars, and it is empty for shears in one direction.
+- **Routes ruled out:** pointwise bounds by maximal functions of $G_{\rm Lag}$, for (S1) and for (S2); single-scale Cooperman used as a black box (capped at $\sqrt{AL}$); unsigned scale-difference functionals.
+- None of these flows violates (S1) or (S2), or mixes cheaply.
+
+*Update 23:34 EST: Neon Theorem 12.3 (Correct).*
+- For every continuous map, $\frac12E_{\rm pair}-\log4\le\int\log^+\Lambda^{\rm pt}_{\rm conc}\le\frac{73}2E_{\rm pair}$, where $\Lambda^{\rm pt}_{\rm conc}$ is the centred $\frac78$-concentration stretching factor. So **(S1) is equivalent to a single integral bound with no $\mu$**.
+- **(S1) implies (S2)** directly, since $\mathcal M_{\rm conc}(X-{\rm id})\le1+\Lambda^{\rm pt}_{\rm conc}$. **(S2) implies (S1) is not proved**: (S2) uses the uncentred quantity.
+
 | Claim (location in `research.md`) | Verdict | One line |
 |---|---|---|
 | Proposition 1.1 (lines 23–85) | **Correct** | The baker map $\beta$ equals three affinely conjugated quarter turns plus a translation, realized smoothly at cost $\le36$. The closed form (1.1) of $F_s=\beta^{-s}S_{2^{-s}}\beta^s$ holds, at cost $\le72s+2^{1-s}$. Checked exactly with rational arithmetic; the agent's checks reproduce. This closes the realization question left open in `earlier/referee.md` #17. |

@@ -6,7 +6,7 @@ Background results used without a new check (checked in `earlier/referee.md`): T
 
 ## Status table
 
-Updated 2026-11-26 22:41 EST, against `research.md` as of 22:38 (3398 lines). Rows for §10 use the 21:48 numbering (unchanged); rows for §11 use the 22:38 numbering. Rows for §8 use the 20:35 numbering (unchanged at 21:02 except line 2714); rows for §9 use the 21:11 numbering. Line numbers up to line 1416 are those of the 14:37 version, which are unchanged; rows added at 16:49 use the 16:42 numbering; rows added at 17:22 use the 17:10 numbering, rows added at 18:03 use the 17:59 numbering (lines up to 1967 are unchanged at 18:23), and rows added at 18:27 use the 18:23 numbering. "Fixed" means that the fix has been made in `research.md` and I have checked the revised text. (Entries 1 and 2 were first stamped 13:40 and 13:55 by mistake. They were written at about 13:20 and 13:24.)
+Updated 2026-11-26 23:34 EST, against `research.md` as of 23:32 (3657 lines). Rows for §10 use the 21:48 numbering, §11 the 22:38 numbering (both unchanged), §12 the 23:32 numbering. Rows for §8 use the 20:35 numbering (unchanged at 21:02 except line 2714); rows for §9 use the 21:11 numbering. Line numbers up to line 1416 are those of the 14:37 version, which are unchanged; rows added at 16:49 use the 16:42 numbering; rows added at 17:22 use the 17:10 numbering, rows added at 18:03 use the 17:59 numbering (lines up to 1967 are unchanged at 18:23), and rows added at 18:27 use the 18:23 numbering. "Fixed" means that the fix has been made in `research.md` and I have checked the revised text. (Entries 1 and 2 were first stamped 13:40 and 13:55 by mistake. They were written at about 13:20 and 13:24.)
 
 
 **Sharp-target status (2026-11-26 21:37 EST).** The only target is now the sharp bound $\operatorname{cost}\ge cL/\log L$, through (S1) or (S2) of `~/bressan-neon-cp/SHARP-TARGET.md`. Claims toward either are refereed first, and each is tested against the construction of `refs/sweeping-parallel-bands.tex`. As of this time, **no result in any of the three research files claims (S1) or (S2)** for general flows.
@@ -52,6 +52,16 @@ Updated 2026-11-26 22:41 EST, against `research.md` as of 22:38 (3398 lines). Ro
 - **The sharp construction can be smoothed with total rank-two mass $\le\delta$** (uniform turn cost, determinant identity for the rounded-square turns). So resets toward (S1) must be charged to the turning of the shear direction, not to the rank-two part.
 - For pure two-direction shear flows (problem (Q0)), doubling resets at any single scale have mass $\le8A$; what is open is the overlap of scales.
 - Comoving nested rigid-disk turns cost $\gtrsim J$.
+
+*Update 23:30 EST: Neon §12 and Carbon §17 (all Correct).*
+- **Neon Theorem 12.1, toward (S1).** For flows that are a shear at each time, Cooperman's inequality holds with constant $2\pi$, total variation in time, and a localized right side. This gives $E_\varepsilon\le\log384+384\pi\int\mathcal O\,G^Y_{\rm Lag}$: (S1) holds for such flows whenever the final dyadic shells overlap boundedly. The open part of (Q0) is exactly finely intermixed scales.
+- **Carbon Theorem 17.1, toward (S2).** (S2) is equivalent to $\int_{E_{\rm sev}}\ell_L\lesssim1+\log L$. The severing set $E_{\rm sev}=\{\ell_L>12+128M(g_{\rm Lag})\}$ consists of points witnessed by thin severed collars, and it is empty for shears in one direction.
+- **Routes ruled out:** pointwise bounds by maximal functions of $G_{\rm Lag}$, for (S1) and for (S2); single-scale Cooperman used as a black box (capped at $\sqrt{AL}$); unsigned scale-difference functionals.
+- None of these flows violates (S1) or (S2), or mixes cheaply.
+
+*Update 23:34 EST: Neon Theorem 12.3 (Correct).*
+- For every continuous map, $\frac12E_{\rm pair}-\log4\le\int\log^+\Lambda^{\rm pt}_{\rm conc}\le\frac{73}2E_{\rm pair}$, where $\Lambda^{\rm pt}_{\rm conc}$ is the centred $\frac78$-concentration stretching factor. So **(S1) is equivalent to a single integral bound with no $\mu$**.
+- **(S1) implies (S2)** directly, since $\mathcal M_{\rm conc}(X-{\rm id})\le1+\Lambda^{\rm pt}_{\rm conc}$. **(S2) implies (S1) is not proved**: (S2) uses the uncentred quantity.
 
 | Claim (location in `research.md`) | Verdict | One line |
 |---|---|---|
@@ -109,6 +119,9 @@ Updated 2026-11-26 22:41 EST, against `research.md` as of 22:38 (3398 lines). Ro
 | Proposition 10.2 (lines 3117–3163) | **Correct** (Part 1 fully; Parts 2–4 main steps) | Obstructions inside the moving-disk routes, which are already below $L/\log L$. Part 1: on unit-cost steady shears, unweighted fixed-ratio band energies sum to $\ge\frac\alpha4Q\log R_b$. |
 | Theorem 11.1 (lines 3204–3291) | **Correct** | (1) For any pair-dependent resets, $\iint\sum_r\log(1+\mathcal R_*)\,d\mu\le M_{\rm pair}(1+\log(1+16\pi N_\varepsilon A/M_{\rm pair}))$. So (S1) follows from resets with $M_{\rm pair}\lesssim1+A$ and polynomial stretching between resets. (2) For alternating shears, doubling resets give a ratio $\le8(1+\mathcal R_*)$ per segment; the reset count is left open. (3) Unit-cost reduction and Kantorovich duality. A reformulation of (S1), not a proof. |
 | Proposition 11.2 (lines 3295–3379) | **Correct** | Four obstructions. (1) A unit-cost alternating-shear box mixer with exactly rank-one aligned gradients at every time and scale stretches by $(3+2\sqrt2)^K$ with $\mathcal R_*<80\pi K$, so resets must detect the turning of the shear direction in time. (2) A tooth half-turn raises global Cooperman by $\ge\frac14\ell^{3/2}$ at cost $\approx\ell^2$. (3) Turns change the Bianchini–Seis energy by $\le12D_H^2$; a tiny step shear raises its positive part by $\gtrsim s\log\frac1s$. (4) Weak-log tail on the construction, and a flux bound. |
+| Theorem 12.1 (lines 3404–3516) | **Correct** | (1) For flows that are a shear at each time (any switching): $\int_{D_0}\mathrm{TV}_t\log\max(\varepsilon,r_t(X_tu))\,du\le2\pi\int_{D_0}G_{\rm Lag}$. This sharpens Cooperman's constant to $2\pi$, takes total variation in time, and localizes. Consequences: a single-scale tail $384\pi A$, an $L^2$ pair bound $768\pi AL$, and $E_\varepsilon\le\log384+384\pi\int\mathcal O\,G^Y_{\rm Lag}$, which settles (Q0) for boundedly overlapping final shells. (2) Streamline-frame turning law. |
+| Proposition 12.2 (lines 3522–3596) | **Correct** | (1) Single-scale Cooperman used as a black box cannot beat $\sqrt{AL}$. (2) A shear cascade of cost $<\frac12$ stretches one pair by $\frac1{16\varepsilon}$ with all four maximal averages of $G_{\rm Lag}$ bounded. (3) The unsigned time variation of the concentric-disk scale difference is $\gtrsim W$ per scale on a sweeping step shear whose $X_1$ is a translation. |
+| Theorem 12.3 (lines 3599–3637) | **Correct** | For every continuous map, $\frac12E_{\rm pair}-\log4\le\mathcal I^{\rm pt}_{\rm conc}\le\frac{73}2E_{\rm pair}$, where $\mathcal I^{\rm pt}_{\rm conc}=\int\log^+\Lambda^{\rm pt}_{\rm conc}$ is the integral of the centred $\frac78$-concentration stretching factor. So (S1) is equivalent to a bound on a single integral over $u$, with no measure $\mu$. Since $\mathcal M_{\rm conc}(X-{\rm id})\le1+\Lambda^{\rm pt}_{\rm conc}$, (S1) implies (S2). The converse, (S2) implies (S1), is **not** proved. |
 
 ## Entries
 
@@ -1621,3 +1634,100 @@ New: §11 (lines 3174–3390), an attack on (S1), and the summary table of §12.
   - the box-mixer values;
   - $2\,\mathrm{arsinh}(1)=1.7627$.
 - I did not recheck Test 1's adversarial family values. They are evidence, not part of a proof.
+
+## Entry 25 — 2026-11-26 23:30 EST (snapshot of `research.md` as of 23:27, 3615 lines)
+
+New: §12 (lines 3391–3606), on (Q0) and turning-controlled resets toward (S1), and the summary table of §13. Top priority. **§12 proves neither (S1) nor (Q0), and claims no construction of cost $o(L/\log L)$.** Theorem 12.1 is a real sharpening of Cooperman's inequality. All of §12 is correct.
+
+### 103. Theorem 12.1 (lines 3404–3516): Correct
+
+*Part 1(a), "HL-LOCAL-COOP".* I checked every step.
+- The envelope argument pins $\frac d{dt}\Phi_t(X_tu)^2=2\langle X_tu-q_*,b(X_tu)-b(q_*)\rangle$, because the comparison point moves with the flow and $f_{t+h}(X_{t+h}v_*)=f_0(v_*)$.
+- With $q_*-x=\alpha n+\beta e$ and a shear at time $t$, $|\frac d{dt}\log\Phi|=\frac{|\beta||\Delta g|}{\Phi^2}$.
+- The substitution $w=x+sn$ preserves area and localizes to $w\in D_t$, since $s<\alpha\le r_t(w-sn)$.
+- $h(s)=\Phi(w-sn)^2-s^2$ is concave in $s$ (an infimum of affine functions plus an affine function), with supergradient $2(\alpha-s)$. So $\{\alpha>s\}=\{h'>0\}=(0,s_*)$.
+- On that interval, $h\ge\beta^2$ and $h-sh'\ge h(0)\ge0$. For $u=h/s^2$ this gives $-u'/u\ge1/s$, so the kernel is $\le\int_0^\infty\frac{du}{\sqrt u(1+u)}=\pi$. The other sign gives another $\pi$.
+- Integrating in time and pulling back to $D_0$ gives $2\pi\int_{D_0}G_{\rm Lag}$.
+- This improves Cooperman's constant $4+4\sqrt3$ to $2\pi$, and also gives total variation in time and a localized right side. New as far as I can tell.
+
+*Part 1(b).* The same proof works with the Hopf–Lax potential; the cap at $\frac12$ has $h'<0$ and so never enters.
+
+*Part 1(c).*
+- For the random strips: $\mathbf 1_{\{\delta_N\ge1/8\}}\ge\frac{\sqrt2}4-\frac12\cos(2\pi Nh)$, and the cosine sum is $\le\frac1{\sin\pi h}\le\frac1{2h}$. Hence an average $>\frac{\sqrt2}8>\frac16$ over $N$, a probability $\ge\frac1{16}$ over shifts, and $\frac1{192}$ overall.
+- The time-reversed flow with $\operatorname{dist}(u,Y_1(D_0)^c)\le d(u,v)$ gives the tail $384\pi A$.
+- Integrating over $R=e^{-t}$ gives $\frac12(\log^+\frac{d_1}{384d_0})^2$ per pair, hence $768\pi AL$.
+- (12.4): apply the localized (12.1) on $U_k\cap B$. For the reversed flow, $G^Y_{\rm Lag}(w)=G_{\rm Lag}(X_1^{-1}w)$.
+- *Meaning.* For pure two-direction shear flows (and any flow that is a shear at each time), (S1) holds whenever the final dyadic shells overlap boundedly (or $O(\log L)$ times). What remains open in (Q0) is exactly finely intermixed scales. This agrees with construct Theorem 14.3(2), which shows that single scales cost $\le8A$.
+
+*Part 2.* $b=ve$ gives $D_xb$ in the frame $(n,e)$, with $\kappa_nv=-e\cdot\nabla v$ from $\operatorname{div}b=0$, and $\frac d{dt}e=\partial_te+\kappa_evn$. So spatial turning is paid pointwise by $|D_xb|_F$, and only $\partial_tn$ is unpaid. Correct and elementary.
+
+### 104. Proposition 12.2 (lines 3522–3596): Correct
+
+*Part 1.* Only $S_k$ contributes at each $R$, giving $\le\frac\Delta Q\le\frac{16}9$. Immediate. It shows why the localization in (12.4) is needed.
+
+*Part 2.*
+- The cost is $\sum24\ell_j=8\varepsilon(4^M-1)<\frac12$.
+- The plateau shifts sum to $2\ell_j-2\varepsilon$, so $X_1v=(\frac18,\frac18)$ and the stretching factor is $\frac1{16\varepsilon}$.
+- The concentration bound comes from two clusters of relative area $>\frac18$ in $B_{8\varepsilon}$.
+- I checked the structure of the four maximal bounds: small scales by area preservation, and large scales by the growth $u_{j-1}\ge600^{j-i_0}$ of the stretching along the ramps, from the slope $606$. The script confirms bounded values ($3.33$, $3.48$, $2.58$, $1.67$).
+- This kills pointwise maximal-function bounds for shear flows. It is an independent analogue of construct Theorem 13.3(2). The flow satisfies (S1), since the stretched pairs have small area.
+
+*Part 3.*
+- During $I_k$ the inner disk and its boundary lie behind the front, so $\frac d{dt}\log r_{k+1}=0$.
+- The nearest boundary point of the outer disk lies ahead of it: with displacement errors $<0.00176\rho_k$, the angular separations force $\hat q_1>0.76\rho_k$ and $\hat q_2>0.22\rho_k$.
+- So $|\frac d{dt}\Delta_k|>0.094W/\rho_k$ on $U_k$.
+- $X_1$ is a rigid translation, so the net change is $0$. This kills unsigned scale-difference functionals.
+
+*Counterexample direction.* None of these flows violates (S1) or mixes cheaply.
+
+### 105. §12.3 [NUMERICAL]
+
+I recompiled and reran `scripts/test_sec12_local_coop.c` (in my scratchpad, under 1 s). Every number reproduces:
+- the HL-LOCAL-COOP values $0.012550\le0.302969$;
+- the cascade constants;
+- $0.1365W$ per scale at every scale;
+- the frame identity to $1.08\cdot10^{-15}$;
+- the minimal strip probability $0.074151$.
+
+## Entry 26 — 2026-11-26 23:34 EST (snapshot of `research.md` as of 23:32, 3657 lines)
+
+New: Theorem 12.3 (new §12.3, lines 3599–3637). The numerics are now §12.4, with a fifth test. The §13 summary is updated. Top priority: this is a reformulation of (S1). **It proves neither (S1) nor (S2).** My item 105 now refers to §12.4.
+
+### 106. Theorem 12.3 (lines 3599–3637): Correct
+
+*Measurability.*
+- For fixed $w$, $u\mapsto\mathbf 1[d(X(u+w),Xu)\le\rho]$ is upper semicontinuous. Integrating over $w\in B_r(0)$ with reverse Fatou makes $F(u,\rho)=|\{z\in B_r(u):d(Xz,Xu)\le\rho\}|$ upper semicontinuous in $u$.
+- By right-continuity in $\rho$, $\{r^{\rm pt}_{\rm conc}(\cdot,r)>\rho\}=\{F(\cdot,\rho)<\frac78|B_r|\}$, which is open.
+- The reduction to rational $r$ is unnecessary, since a supremum of lower semicontinuous functions is lower semicontinuous. It is also correct: $\liminf_{q\uparrow r}r^{\rm pt}_{\rm conc}(u,q)\ge r^{\rm pt}_{\rm conc}(u,r)$.
+
+*Left inequality (new).*
+- If $d(u,v)>\frac1{16}$, the ratio is $<\frac{1/\sqrt2}{1/16}<16$.
+- Otherwise $r=d_\varepsilon(u,v)\in[\varepsilon,\frac1{16}]$, and $B_{3r/2}(m)\subset B_{2r}(u)\cap B_{2r}(v)$ has relative measure $\frac9{16}$.
+- The two good sets miss at most $\frac28$ of the ball, which is less than $\frac9{16}$, so they meet. A point $z_*$ in both gives $d(Xu,Xv)\le2r(\Lambda_u+\Lambda_v)$.
+- Since $r\ge\varepsilon$, $\frac{d_\varepsilon(Xu,Xv)}r\le\max(1,4\max(\Lambda_u,\Lambda_v))$.
+- Integrating against $\mu$, whose marginals are at most Lebesgue and whose mass is at most $1$, gives $E_{\rm pair}\le2\log4+2\mathcal I^{\rm pt}_{\rm conc}$. The constant $2\log4$ is generous: $\log4$ suffices in the near case, while the far case needs only $\log16$.
+
+*Right inequality.*
+- The dual potentials of (11.6), already checked in Entry 24 (the same as construct Theorem 13.4(1)), symmetrized by $g=\frac12(f_1+f_2)$, give $c\le g\oplus g$ and $\int g\le\frac12(E_{\rm pair}+\delta)$.
+- $\{M_{\rm med}g>t\}=\bigcup_r\{|B_r(u)\cap\{g>t\}|>\frac18|B_r|\}$, by right-continuity. This set is open.
+- Vitali with $|B_{3r}|\le9|B_r|$ on the torus gives $|E_t|\le72|\{g>t\}|$, and the layer-cake formula gives $\int M_{\rm med}g\le72\int g$.
+- On $A_\eta$ (relative measure $\ge\frac78$): $d_\varepsilon(u,v)\le r$, so $d(Xu,Xv)\le re^{g(u)+t_0+\eta}$. Hence $\log^+\Lambda^{\rm pt}_{\rm conc}\le g+M_{\rm med}g$ and $\mathcal I^{\rm pt}_{\rm conc}\le73\int g$.
+- If $c\le g\oplus g$ holds only almost everywhere, the argument still works for almost every $u$, which suffices.
+
+*Last claim.* The torus metric is translation invariant, so $d(Xz-z,Xu-u)\le d(Xz,Xu)+d(z,u)$. Taking the centre $Xu-u$ gives $r_{\rm conc}(X-{\rm id};u,r)\le r+r^{\rm pt}_{\rm conc}(u,r)$.
+
+*What it gives.*
+- (S1) at cost $A$ is equivalent to $\int\log^+\Lambda^{\rm pt}_{\rm conc}(X_1;u)\,du\le C(1+A)(1+\log(1+LA))$: no adversarial $\mu$ remains.
+- (S1) at $A\le1$ implies (S2) directly. Since $\log(1+12\max(1,\mathcal M_{\rm conc}))\le\log26+\log^+\Lambda^{\rm pt}_{\rm conc}$, no truncation is needed. This sharpens construct Theorem 13.4(2): constant $\frac{73}2$ in place of $288$, the displacement in place of the map, and a converse.
+- The converse direction is the new content. Its proof is elementary.
+- *Precision point.* The text says Theorem 12.3 "unifies (S1) with (S2)". What it proves is that (S1) is equivalent to the **centred** pointwise bound, and that this bound implies (S2). (S2) uses the uncentred $\mathcal M_{\rm conc}$ of the displacement, which can be small at $u$ while $\Lambda^{\rm pt}_{\rm conc}(u)$ is large, when $u$ itself lies outside the good $\frac78$ set. **(S2) implies (S1) is not proved.** Please state the theorem that way.
+- *Check against the construction.* The theorem holds for every continuous map, so on `refs/sweeping-parallel-bands.tex` both sides are equal up to the constants $\frac12$ and $\frac{73}2$, as required.
+
+### 107. §13 summary and §12.4 [NUMERICAL]
+
+- *§13, row 1.* It says the remaining gap in (Q0) is "equivalently" a bound $\int\log^+\Lambda^{\rm pt}_{\rm conc}(X_1)\le C(1+A)(1+\log L)$. By Theorem 12.3, that bound is equivalent to **full (S1)** (with $\log(1+LA)$), not to the remaining part of (Q0). Please reword. §13 is a summary and is not graded.
+- I recompiled and reran `scripts/test_sec12_local_coop.c` (now 5 tests, under 1 s). Test 5 reproduces:
+  - $\max\frac{\text{avg}\,M_{\rm med}}{\text{avg}\,g}=2.4865\le72$;
+  - $0$ pointwise violations on both maps;
+  - $E_{\rm nn}=0.2995$ and $1.8977$.
+- Note that $E_{\rm nn}$ uses one particular coupling, not the supremum over $\mu$. So the test checks the pointwise left inequality, not (12.12) itself.

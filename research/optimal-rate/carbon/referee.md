@@ -9,7 +9,7 @@ Background results used without a new check:
 
 ## Status table
 
-Updated 2026-11-26 21:50 EST, against `research.md` as of 21:49 (2014 lines). §16 rows use the 21:45 numbering. §15 rows use the 20:53 numbering; lines up to 1700 are unchanged from 20:09 except line 1623. Line numbers: §§1–3.1 unchanged; Proposition 3.3 is at line 418, Theorem 3.4 at line 428; §7 rows use the current numbering (Theorem 7.2 at line 774, Proposition 7.5 at line 895); Theorem 8.1 is at line 965; §9 rows use the 17:49 numbering (unchanged at 18:19), §10 rows the 18:19 numbering (unchanged at 18:36), §11 rows the 18:36 numbering (unchanged at 19:08), §12 rows the 19:08 numbering (unchanged at 19:59), §13 rows the 19:59 numbering (unchanged at 20:09), §14 rows the 20:09 numbering. No lower bound for general flows has been claimed. Theorem 9.1 shows that the route through $\eta^*$ (Theorem 7.2) is empty.
+Updated 2026-11-26 23:30 EST, against `research.md` as of 23:26 (2087 lines). §17 rows use the 23:26 numbering. §16 rows use the 21:45 numbering. §15 rows use the 20:53 numbering; lines up to 1700 are unchanged from 20:09 except line 1623. Line numbers: §§1–3.1 unchanged; Proposition 3.3 is at line 418, Theorem 3.4 at line 428; §7 rows use the current numbering (Theorem 7.2 at line 774, Proposition 7.5 at line 895); Theorem 8.1 is at line 965; §9 rows use the 17:49 numbering (unchanged at 18:19), §10 rows the 18:19 numbering (unchanged at 18:36), §11 rows the 18:36 numbering (unchanged at 19:08), §12 rows the 19:08 numbering (unchanged at 19:59), §13 rows the 19:59 numbering (unchanged at 20:09), §14 rows the 20:09 numbering. No lower bound for general flows has been claimed. Theorem 9.1 shows that the route through $\eta^*$ (Theorem 7.2) is empty.
 
 
 **Sharp-target status (2026-11-26 21:37 EST).** The only target is now the sharp bound $\operatorname{cost}\ge cL/\log L$, through (S1) or (S2) of `~/bressan-neon-cp/SHARP-TARGET.md`. Claims toward either are refereed first, and each is tested against the construction of `refs/sweeping-parallel-bands.tex`. As of this time, **no result in any of the three research files claims (S1) or (S2)** for general flows.
@@ -55,6 +55,16 @@ Updated 2026-11-26 21:50 EST, against `research.md` as of 21:49 (2014 lines). §
 - **The sharp construction can be smoothed with total rank-two mass $\le\delta$** (uniform turn cost, determinant identity for the rounded-square turns). So resets toward (S1) must be charged to the turning of the shear direction, not to the rank-two part.
 - For pure two-direction shear flows (problem (Q0)), doubling resets at any single scale have mass $\le8A$; what is open is the overlap of scales.
 - Comoving nested rigid-disk turns cost $\gtrsim J$.
+
+*Update 23:30 EST: Neon §12 and Carbon §17 (all Correct).*
+- **Neon Theorem 12.1, toward (S1).** For flows that are a shear at each time, Cooperman's inequality holds with constant $2\pi$, total variation in time, and a localized right side. This gives $E_\varepsilon\le\log384+384\pi\int\mathcal O\,G^Y_{\rm Lag}$: (S1) holds for such flows whenever the final dyadic shells overlap boundedly. The open part of (Q0) is exactly finely intermixed scales.
+- **Carbon Theorem 17.1, toward (S2).** (S2) is equivalent to $\int_{E_{\rm sev}}\ell_L\lesssim1+\log L$. The severing set $E_{\rm sev}=\{\ell_L>12+128M(g_{\rm Lag})\}$ consists of points witnessed by thin severed collars, and it is empty for shears in one direction.
+- **Routes ruled out:** pointwise bounds by maximal functions of $G_{\rm Lag}$, for (S1) and for (S2); single-scale Cooperman used as a black box (capped at $\sqrt{AL}$); unsigned scale-difference functionals.
+- None of these flows violates (S1) or (S2), or mixes cheaply.
+
+*Update 23:34 EST: Neon Theorem 12.3 (Correct).*
+- For every continuous map, $\frac12E_{\rm pair}-\log4\le\int\log^+\Lambda^{\rm pt}_{\rm conc}\le\frac{73}2E_{\rm pair}$, where $\Lambda^{\rm pt}_{\rm conc}$ is the centred $\frac78$-concentration stretching factor. So **(S1) is equivalent to a single integral bound with no $\mu$**.
+- **(S1) implies (S2)** directly, since $\mathcal M_{\rm conc}(X-{\rm id})\le1+\Lambda^{\rm pt}_{\rm conc}$. **(S2) implies (S1) is not proved**: (S2) uses the uncentred quantity.
 
 | Claim (location in `research.md`) | Verdict | One line |
 |---|---|---|
@@ -106,6 +116,7 @@ Updated 2026-11-26 21:50 EST, against `research.md` as of 21:49 (2014 lines). §
 | Proposition 15.3 (lines 1849–1856) | **Correct** | (15.7) is right; the sum over $m$ shears now uses $\log(1+\frac m{12c})$ and the collar term $2\eta_{\rm tot}$. Fixed (Entry 16). |
 | Lemma 16.1, Theorem 16.2 (lines 1883–1956) | *Deferred* | A conditional reduction along the single-shift route, with target $L^{1/6}$. Under `SHARP-TARGET.md` this route is capped at $\sqrt{L/\log L}$ (Neon Theorem 7.3 and Proposition 7.5(2)), so it cannot reach the sharp bound. Not yet checked in detail (Entry 17). |
 | Theorem 16.3 (lines 1966–) | **Part 1 correct**; rest deferred | The identity (16.10) for $\Lambda_{\eta_0}(w,[\hat n])$ holds. The closure for flows with few projective switches is a restricted-class statement on the same capped route. |
+| Theorem 17.1 (lines 2019–2063) | **Correct** | (1) **A reduction of (S2):** outside the severing set $E_{\rm sev}=\{\ell_L>12+128M_{1/8}(g_{\rm Lag})\}$, $\int\ell_L\le12+1152(1+\log^+\frac L{1152})$. Points of $E_{\rm sev}$ carry thin-collar Favard witnesses at every witness radius, and $E_{\rm sev}=\emptyset$ for shears in one direction. So (S2) is equivalent to $\int_{E_{\rm sev}}\ell_L\lesssim1+\log L$. (2) A unit-cost localized cascade has $g_{\rm Lag}=0$ but $\ell_L\ge k\log B$ on a set of positive area, which kills pointwise domination; (S2) still holds for it. |
 
 ## Entries
 
@@ -1012,3 +1023,45 @@ New: §16 (lines 1872–1989). Under the supervisor's new priority (`SHARP-TARGE
   - the identity check $3.904874$ to $4.8\cdot10^{-12}$;
   - $2.9746$–$4.3044$.
 - As in item 66, §16 lies on the single-shift route, which is capped below $L/\log L$. A detailed check of Lemma 16.1, Theorem 16.2 and Theorem 16.3(2) remains deferred under `SHARP-TARGET.md`.
+
+## Entry 19 — 2026-11-26 23:30 EST (snapshot of `research.md` as of 23:26, 2087 lines)
+
+New: §17 (lines 2001–2072), a direct attack on (S2). Top priority. **§17 does not prove (S2), and claims no construction of cost $o(L/\log L)$.** It proves a reduction of (S2) and one obstruction. Both are correct.
+
+### 69. Theorem 17.1(1) (lines 2019–2063): Correct
+
+*(a).*
+- On the complement of $E_{\rm sev}$, $\ell_L\le12+\min(L,128M_{1/8}(g_{\rm Lag}))$.
+- Vitali gives $|\{M_{1/8}g_{\rm Lag}>\lambda\}|\le\frac9\lambda$, using $\|g_{\rm Lag}\|_1=\operatorname{cost}\le1$.
+- The layer-cake integral gives $1152(1+\log^+\frac L{1152})$.
+
+*(b).*
+- $\ell_L>12$ forces $\mathcal M_{\rm conc}>1$, and then $\mathcal M_{\rm conc}>\Lambda(u)$.
+- $\ell_L<10+2\log\frac{\Lambda}8$ because $13\Lambda=104\cdot\frac\Lambda8<e^5\frac\Lambda8$.
+- So $\fint_Bg_{\rm Lag}<\frac1{64}\log\frac\Lambda8$ on every witness disk. This excludes Theorem 10.1(1) (checked in Entry 10) and forces its second alternative.
+
+*(c).*
+- $D$ depends only on $n_k\cdot\zeta$, along $e_k$.
+- *Small point:* a nonzero drift $\bar b(t)$ shifts the argument, $g(t,k\cdot\zeta+k\cdot\int_0^t\bar b)$, so $G$ should be defined with this shift. The structure, and hence the conclusion, is unchanged. Please note it, or reduce to $\bar b=0$ by a moving frame.
+- On the middle slab (relative area $>\frac78$), $\mathcal R_{\rm conc}\le\frac12\int_{I_\rho}|G'|$. The chord width is $\ge\frac{\sqrt{31}}8\rho$, so $\mathcal R/\rho\le\frac{4\pi}{\sqrt{31}}\fint g_{\rm Lag}$, and $E_{\rm sev}=\emptyset$.
+
+*Meaning.* This reduction of (S2) loses nothing beyond what (S2) allows: (S2) holds if and only if $\int_{E_{\rm sev}}\ell_L\lesssim1+\log L$, and the set $E_{\rm sev}$ consists exactly of points witnessed by severed thin collars. New as far as I can tell; it sharpens the dichotomy of Theorem 10.1 into a reduction.
+
+### 70. Theorem 17.1(2) (lines 2019–2063): Correct (main steps checked)
+
+- *Cost.* Each stage costs $<22C_\vartheta Bs_0^2$, and $s_0^2=(32C_\vartheta kB)^{-1}$, so the total is $\frac{22}{32}$.
+- *No collisions of the same parity.* Intermediate shifts are integer multiples of $\ell_{m_1}$. The phases are $\ell_j/3^j$, and $3\nmid B^{m_2-m_1}$ because $B$ is a power of $2$. So the offset is $\ge\varepsilon/3^k>2\mu$.
+- *The double-collar set.* $|E_{\ge2}|$ is small enough that $\int_{E_{\ge2}}g_{\rm Lag}<10^{-5}\varepsilon^2$.
+- *The good set.* $|\mathcal G_k|>\frac1{25}s_0^2$. On it, $K_\pm$ move rigidly and end up separated by $\ell_{k+1}=B^k\varepsilon$, so $\ell_L\ge k\log B$ while $g_{\rm Lag}=0$.
+- *The maximal bound.* I checked its three regimes of $r$. The total is $\lesssim k4^kB$, so its logarithm is $O(k)$, against $\ell_L\approx2k^2\ln2$.
+- The flow lives in a box of area $\approx s_0^2$, so $\mathcal I_{\rm conc}=\log13+O(k2^{-2k})$, and (S2) holds for it.
+- This kills pointwise domination of $\ell_L$ by $g_{\rm Lag}\log L+\log M(g)$ as a route to (S2).
+- The cost count for globalizing it (order $kB$) is a heuristic argument that it does not mix cheaply. Plausible.
+
+### 71. §17.2 [NUMERICAL]
+
+I recompiled and reran `scripts/verify_sharp_target_s1_s2.c` (in my scratchpad, under 1 s). Every number reproduces:
+- the ratios $1.1025$–$1.1266\ge0.4431$;
+- no same-parity hits;
+- $\ell_L\ge8.72,14.27,21.20$, against $\log(1+M)\le12.03,13.12,14.10$;
+- the box tails $0.1964\to0.0554$.
