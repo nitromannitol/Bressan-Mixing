@@ -6,7 +6,7 @@ Background results used without a new check (checked in `earlier/referee.md`): T
 
 ## Status table
 
-Updated 2026-11-27 00:16 EST, against `research.md` as of 2026-11-27 00:15 (3861 lines). Rows for §10 use the 21:48 numbering, §11 the 22:38 numbering, §12 the 23:32 numbering (all unchanged), §13 the 23:53 numbering. Rows for §8 use the 20:35 numbering (unchanged at 21:02 except line 2714); rows for §9 use the 21:11 numbering. Line numbers up to line 1416 are those of the 14:37 version, which are unchanged; rows added at 16:49 use the 16:42 numbering; rows added at 17:22 use the 17:10 numbering, rows added at 18:03 use the 17:59 numbering (lines up to 1967 are unchanged at 18:23), and rows added at 18:27 use the 18:23 numbering. "Fixed" means that the fix has been made in `research.md` and I have checked the revised text. (Entries 1 and 2 were first stamped 13:40 and 13:55 by mistake. They were written at about 13:20 and 13:24.)
+Updated 2026-11-27 00:59 EST, against `research.md` as of 2026-11-27 00:53 (4093 lines). Rows for §10 use the 21:48 numbering, §11 the 22:38 numbering, §12 the 23:32 numbering (all unchanged), §13 the 23:53 numbering. Rows for §8 use the 20:35 numbering (unchanged at 21:02 except line 2714); rows for §9 use the 21:11 numbering. Line numbers up to line 1416 are those of the 14:37 version, which are unchanged; rows added at 16:49 use the 16:42 numbering; rows added at 17:22 use the 17:10 numbering, rows added at 18:03 use the 17:59 numbering (lines up to 1967 are unchanged at 18:23), and rows added at 18:27 use the 18:23 numbering. "Fixed" means that the fix has been made in `research.md` and I have checked the revised text. (Entries 1 and 2 were first stamped 13:40 and 13:55 by mistake. They were written at about 13:20 and 13:24.)
 
 
 **Sharp-target status (2026-11-26 21:37 EST).** The only target is now the sharp bound $\operatorname{cost}\ge cL/\log L$, through (S1) or (S2) of `~/bressan-neon-cp/SHARP-TARGET.md`. Claims toward either are refereed first, and each is tested against the construction of `refs/sweeping-parallel-bands.tex`. As of this time, **no result in any of the three research files claims (S1) or (S2)** for general flows.
@@ -68,6 +68,10 @@ Updated 2026-11-27 00:16 EST, against `research.md` as of 2026-11-27 00:15 (3861
 - **The sharp construction** (13.1(3)): resets there are paid by spatial turning of the shear direction, $\ge\frac\pi2(1-\eta)n\asymp$ cost for every $p$, while the rank-2 mass tends to $0$. A proof of (S1) must charge resets to $|D_xb|$ itself.
 - **Route ruled out:** dwell-time bounds of the kind suggested in construct §14.4 (13.1(2)).
 - *Update 00:16:* Neon Theorem 13.3 (Correct) adds a cross-coupled 2D rising-sun inequality ($|\Omega_{++}|\le A_VA_H$). It gives quadratic bounds $\lesssim A_VA_H$ on resets for 2- and 4-epoch shear flows, with any folding, and bounds resets driven by a single epoch by $16A$ for any number of switches. (Q0) now reduces to resets assembled from many small epochs.
+
+*Update 00:59 EST: Neon §14 (both theorems Correct; both are conditional reductions).*
+- **Toward (Q0)** (Theorem 14.1): (Q0) follows from a one-particle Lagrangian rising-sun bound (LRS), $|\Omega_{\rm Lag}(b)|\le C_0A\varphi(A)$. The large-scale and low-drift regimes are settled unconditionally. What remains is particles that drift farther than the witnessing scales in both directions.
+- **Toward (S1)** (Theorem 14.2): an explicit reset rule for **every** smooth flow has the between-reset bound $<700(1+\mathcal R_*)$, and turning and cap resets contribute $\le1+20A$. So **(H-COUPLE)** ($\iint m_{\rm trans+tube}\,d\mu\le C$ at unit cost) implies (S1) and cost $\ge cL/\log L$. (H-COUPLE) is open, at least as hard as (Q0), and not yet checked on the sharp construction.
 - Prop 13.2 bounds lifted monotone shear flows ($E_\varepsilon<20+2A$). Its hypothesis excludes every nontrivial torus flow, so it is a heuristic for why folding is needed.
 
 *Update 00:02 EST: Carbon Theorem 17.2 (correct after a local fix).*
@@ -136,6 +140,8 @@ Updated 2026-11-27 00:16 EST, against `research.md` as of 2026-11-27 00:15 (3861
 | Theorem 13.1 (lines 3663–3720) | **Correct** (local fix made at 00:06) | (1) For pure $S_V+S_H$ flows, crossings of short level-set components add at most $8A$ to $\iint m_{\rm sh}\,d\mu$, and the long-edge term in (13.1) is at most $4\iint m_{\rm sh}\,d\mu$. So (Q0) is equivalent, up to $8A$ and a factor $4$, to bounding the crossings of long edges at record times by $C(1+A)$. That term is not bounded. (2) Dwell-time bounds of the kind suggested in construct §14.4 blow up as $\gtrsim K_\varepsilon$. (3) On the sharp construction, spatial turning is $\ge\frac\pi2(1-\eta)n\asymp$ cost for every $p$, even though the rank-2 mass tends to $0$. |
 | Proposition 13.2 (lines 3729–3762) | **Correct** (local fix made at 00:14) | For lifted monotone shear flows on $\mathbb R^2$ ($g'\ge0$ with periodic derivative, as for cat maps), $\|D\widehat X_1\|_{L^1}<8e^A$ and $E_\varepsilon<20+2A$. The scope is now stated correctly: such flows are not torus flows, since every torus shear has return ramps. The folding contrast is now a remark. |
 | Theorem 13.3 (lines 3768–3840) | **Correct** | (1) A cross-coupled 2D rising-sun inequality, $|\Omega_{++}(F_V,F_H)|\le A_VA_H$ with constant $1$. (2) For pure shear flows with 2 or 4 alternating epochs (any folding), the probability that a pair completes a reset is at most $60A_VA_H$ (2-step) or $480A_VA_H$ (4-step). (3) Resets in which a single epoch supplies half the doubling contribute at most $16A$, for any number of switches. **Toward (Q0)**: what remains is resets assembled from many small epochs. |
+| Theorem 14.1 (lines 3881–3968) | **Correct** | (1) **Reduction of (Q0):** $\iint m_{\rm sh}\,d\mu\le\lfloor A\rfloor+\sum$ over dyadic cost-time intervals of $|\Omega_{\rm Lag}(b|_I)|$, a set defined by one particle and free of $\mu$ and $\varepsilon$. So (Q0) follows from $|\Omega_{\rm Lag}(b)|\le C_0A\varphi(A)$ with $\int_0\varphi(a)/a<\infty$ (the hypothesis (LRS)). (2) Unconditionally, the large-scale part is $\le192A_VA_H$, the low-drift part is $\le384A_VA_H(1+\log^+)$, and low-drift resets contribute $\le82+83A$. What remains is the regime where both drifts exceed the witnessing scales. (3) For 6 epochs the bad set has area $\le12A_VA_H$, while the $L^1$ upcrossing term blows up. |
+| Theorem 14.2 (lines 4005–4075) | **Correct** (a conditional reduction) | An explicit reset rule for **every** smooth flow (transverse doubling, streamline turning, tube-averaged longitudinal derivative, cap) has the unconditional between-reset bound $<700(1+\mathcal R_*)$, and turning and cap resets contribute $\le1+20A$. Hence **(H-COUPLE)** (transverse and tube resets $\le C$ at unit cost) implies (S1) and cost $\ge cL/\log L$. (H-COUPLE) is open. It is not checked on the sharp construction, and on pure shear flows it is only a Euclidean analogue of (Q0) (item 115). |
 
 ## Entries
 
@@ -1902,3 +1908,79 @@ New: Theorem 13.3 (§13.3, lines 3764–3840). The numerics are now §13.4, with
 - I recompiled (`-Werror`) and reran `scripts/test_sec13_coarea_monotone.c` (6 tests, 1.3 s). Every number reproduces:
   - Test 5: single spike $1.000000$, hill-climbing maximum $0.941308$;
   - Test 6: upcrossing ratio $0.295195$, and $\mu_2/(A_VA_H)=0.2246,0.2045,0.2188$, $\mu_4/(A_VA_H)=0.0901,0.1065,0.1151$.
+
+## Entry 29 — 2026-11-27 00:59 EST (snapshot of `research.md` as of 2026-11-27 00:53, 4093 lines)
+
+New: §14 (lines 3854–4084): Theorem 14.1 (toward (Q0)) and Theorem 14.2 (a conditional route to (S1)). The old summary is now §15. Top priority. **§14 proves neither (Q0) nor (S1), and claims no construction of cost $o(L/\log L)$.** Both theorems are correct; each reduces the problem to an open hypothesis.
+
+### 114. Theorem 14.1 (lines 3881–3968): Correct
+
+*Part 1.*
+- At most $\lfloor A\rfloor$ resets contain an interior block endpoint, since the open reset intervals are disjoint. Every other reset sits in a unique smallest dyadic cost-time interval, whose midpoint lies inside it. So each pair has at most one reset per interval.
+- *Horizontal-first case,* with $r:=2r_r$ and $D:=\max\Delta_1$: we have $\Delta_2\le r$ and $\Delta_1\le D$ on the segment, $\Delta_1(\tau_r)\le\frac D2$ and $\Delta_2(\tau_r)\le\frac r2$.
+  - So $\frac D2\le\int|g_H(X_{t,2}v)-g_H(X_{t,2}u)|\le\mathcal G_{H,I}(X_au;r)$.
+  - And $\frac r2\le\mathcal G_{V,I}(X_au;D)$.
+  - The vertical-first case is symmetric. This gives (14.1).
+- Under the hypothesis, $\sum_j A(I)\varphi(A(I))\le\varphi(2^{-m})$, since $a\varphi(a)$ is nondecreasing. And $\sum_m\varphi(2^{-m})\le\varphi(1)+\frac1{\log2}\int_0^1\frac{\varphi(a)}a\,da$.
+- (LRS) is a sufficient condition. Whether it is also necessary for (Q0) is not discussed.
+
+*Part 2.*
+- Passing to the comoving frame changes neither $m_{\rm sh}$ nor the $\mathcal G$'s. Poincaré gives $\|\tilde g\|_\infty\le\frac12\|g'\|_1$, so the drifts are $\le\frac12A$.
+- *(14.2).*
+  - $D\le2A_H$ and the $x$-drift is $\le A_H$, so $r\le\widetilde R(X_{t,1})$ with $\int\widetilde R\le12A_HA_V$.
+  - Integrating along the flow at each time gives $24A_H^2A_V$, and Markov's inequality at $\frac14A_H$ gives $96A_VA_H$ per case.
+- *(14.3).*
+  - $\mathcal G_H\le F_H(z_2,r)\le4rM(f_H)(z_2)$, and the $x$-trajectory stays within $F_H$ of $z_1+H_0(t,z_2)$.
+  - So $\frac r2\le\int_{z_1\pm D_*}\tilde f_{V,z_2}\le24rM(f_H)(z_2)M(\tilde f_{V,z_2})(z_1)$.
+  - The weak (1,1) inequality in $z_1$, then in $z_2$, gives $S(1+\log^+\frac1S)$ with $S=192A_VA_H$.
+- *(14.4).* $S_{m,j}<48\cdot4^{-m}$ and $1.386m-2.871\le1.4(m-2)$. Hence $2(7+33.6)=81.2$ per block (conservative for $m\le2$).
+- *Meaning.* With (14.1), (Q0) reduces to the regime $V_{1,I}>D$, $V_{2,I}>r$: particles that drift farther than the witnessing scales in both directions, for example riding resonant jumps.
+
+*Part 3.*
+- (a) The three events, each with constant $\frac16$, $\frac17$ or $\frac16$, are exhaustive. Event (iii) is Theorem 13.3(2a) with the roles of $(x,y)$ swapped and $(h_2,g_2)$ in place of $(g_2,h_1)$. Total $\le12A_VA_H$.
+- (b) $s=\frac K{9.5}$. On the surviving set ($\ge0.12\eta^2=\frac{3\delta^2}{K^2}$), $\partial_yY_4=1-s^2-s^4<-s^4$, which gives $3.6\cdot10^{-4}\delta^2K^2$.
+- This obstruction kills naive iteration of the $L^1$ upcrossing bound. It is not a counterexample to anything, since the flow has $m_{\rm sh}\le5$.
+
+### 115. Theorem 14.2 (lines 4005–4075): Correct (a conditional reduction)
+
+*Part 1(a).* All four triggers are continuous in $(\omega,t)$, so $\{\tau_\omega>T\}$ is open and $\omega\mapsto\tau_\omega$ is lower semicontinuous. A supremum over a dense set equals the full supremum. For $\omega_0\parallel\Delta(\tau_r)$, every trigger needs time $\ge\frac1{20M_b}$, which bounds $m_{\rm hyb}$.
+
+*Part 1(b).* Each turning reset uses $\frac1{10}$ of the pair's turning integral over disjoint segments. Also $|(b\cdot\nabla)n|=|\kappa_e||b|\le|D_xb|_F$ (Theorem 12.1(2)), and the marginals are at most Lebesgue. So the count is $\le20A$. Cap resets end the recursion, so there is at most one.
+
+*Part 1(c), the key estimate (I checked it in detail).*
+- *The fixed direction.* Take a limit direction $\omega_*$ of a maximizing sequence. On the whole segment, $|\Delta^{(\omega_*)}_\perp|\le2r_r$, $d\le\frac18$ and $\int\gamma_{\omega_*}\le1$, by the strict inequalities at $\omega_n$ and continuity.
+- *The identity.* $(b(X_tv)-b(X_tu))\cdot\omega=(b(X_tv)-b(q_v))\cdot\omega+(b(q_u)-b(X_tu))\cdot\omega+\int_0^L\partial_\omega(b\cdot\omega)(q_u+\xi\omega)\,d\xi$.
+- *First two terms.*
+  - $|q_v-\widehat X_tv|\le\frac{\sqrt{82}}4r_r<\rho_*=8\cdot2^{-k}=4\cdot2^{-(k-1)}$, which is the radius in $R_{2^{-(k-1)}}$ (balls $B_{4\rho}$ in Theorem 11.1).
+  - Radial integration over the square, an isometric image of $(\eta,\sigma)$, gives $\frac4{r_r^2}\frac{\rho_*^2}2\,2^{-(k-1)}R\le256r_rR$, since $2^{-k}\le r_r$.
+- *Third term.* Substituting $\tilde\xi=\eta+\xi$ leaves at most $\frac12r_r$ of $\eta$ per point, so the average is $(L+\frac12r_r)\gamma_\omega$.
+- *Conclusion.* So $|y'|\le256(R_u+R_v)+\gamma_\omega y$ with $y(\tau_r)\le\frac32$. Gronwall with $\int\gamma\le1$ gives $|\Delta|\le r_r(e(1.5+256\mathcal R_*)+2)<700r_r(1+\mathcal R_*)$, and the same holds for $d_\varepsilon$.
+- **This between-reset bound holds for every smooth divergence-free flow.** It is the substantive new step: a transverse factor-2 trigger, together with a tube average of $\partial_\omega(b\cdot\omega)$, controls stretching linearly in the dyadic Riesz quantities, with no assumption on the structure of the flow.
+
+*Part 1(d).*
+- The formula $\omega^TD_xb\,\omega=\cos2\alpha\,(e\cdot\nabla v)+\frac12\sin2\alpha\,(n\cdot\nabla v+\kappa_ev)$ is right.
+- (i) (steady shears, $\omega=e_0$) and the trigger facts in (ii) are right.
+- *Precision points.*
+  - (ii) says this "reduces (H-COUPLE) directly to (Q0)". What is shown is $\tau_{r+1}\ge\min(\tau_{\rm cap},\max(A_1,A_2))$ with **Euclidean** $r_r$ and a restart at $\tau_{r+1}$. Such a partition is not the $m_{\rm sh}$ of (Q0), which uses $d_{\infty,\varepsilon}$ and restarts at $\max(A_1,A_2)$. On pure shear flows (H-COUPLE) is therefore a (Q0)-type statement, but no equivalence with (Q0) is proved.
+  - (iii) and (iv) are qualitative. (iv) correctly lists the behaviour of the triggers on the vertical shears and on the $H_p$ turns of the construction. It does **not** bound $m_{\rm trans+tube}$ on `refs/sweeping-parallel-bands.tex`, which (H-COUPLE) needs there. Plausibly each turn passage adds $O(1)$ transverse or tube resets, at transitions between a turn and a vertical shear, but this is unchecked.
+
+*Part 2.*
+- $M_{\rm pair}\le22+C_{\rm hyb}$.
+- Theorem 11.1(1) with $C_1=700$, $p=1$, $q=0$, together with monotonicity of $x(1+\log(1+\frac cx))$, gives $13(22+C_{\rm hyb})(1+\log L)$, using $1+\log700+\log(1+4.57L)\le9.3+\log L$.
+- Theorem 11.1(3) then gives (14.8) and (14.9).
+
+*Meaning.*
+- (S1) and the sharp bound now follow from one counting hypothesis, (H-COUPLE), for an explicit reset rule. It contains (Q0) in Euclidean form, and adds oblique and rotating shears through the tube trigger. Turning is budgeted by $20A$, which is the right charge for the miter joints of the construction (Theorem 13.1(3)).
+- Whether (H-COUPLE) is true is open, and it is at least as hard as (Q0).
+- Check against the construction: (H-COUPLE) must hold on `refs/sweeping-parallel-bands.tex` for this route to survive, since (S1) is sharp there. That is plausible but unverified (see the precision points under (d)). I recommend verifying it next, numerically or by proof.
+
+### 116. §14.3 [NUMERICAL]
+
+- I recompiled (`-Werror`) and reran `scripts/test_sec14_multiepoch_coupling.c` (under 1 s). Every number reproduces:
+  - tail $32.0877$ and $78.1754$ per block;
+  - the measures of the jump-riding and folding boxes, for example $0.0176\le0.352$ and $1.0000\le18.75$;
+  - $48$ resets with $0$ inclusion violations;
+  - the $L^1$ values $0.277,1.362,332.416$ and bad-set areas $0.002256,0.000564,0.000141$;
+  - (a) $1.7\cdot10^{-15}$; (b) $m_{\rm strip}=0$ and $m_{\rm hyb}=4$, maximal segment $2.717$; (c) $31$ turning resets for each $p$.
+- The $31$ resets per quarter turn match $\frac{\pi}{1/10}$ for two particles each turning $\frac\pi2$.
+- The $L^1$ values exceed the lower bound because the return ramps (slope $\approx-20K$) also contribute.

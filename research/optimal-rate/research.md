@@ -3851,11 +3851,243 @@ Verified in `scripts/test_sec13_coarea_monotone.c` (`clang -O2 -Wall -Wextra -We
 
 ---
 
-## 14. Summary of Results and Open Gaps (2026-11-26 23:51 EST)
+## 14. Multi-Epoch Extension of the 2D Rising-Sun Inequality to $m_{\mathrm{sw}} = \infty$ and Exact Coupling to `(S1)` (2026-11-27 00:52 EST)
+
+Continuing directly from Theorem 13.3 toward full $m_{\mathrm{sw}} = \infty$ `(Q0)` and the sharp bound `(S1)` ($\operatorname{cost}(b) \ge c\,L/\log L$), we prove two theorems:
+1. **Theorem 14.1 `[PROVED]` (Multi-Epoch 2D Rising-Sun Extension to $m_{\mathrm{sw}} = \infty$: Dyadic Cost-Time Reduction to `(LRS)`, Unconditional Resolution of All Large-Scale & Low-Drift Regimes, and 6-Epoch Fiber-Upcrossing Obstruction vs Bad-Set Bound):**
+   - *(Part 1 — Exact $\mu$-free, $\varepsilon$-free dyadic cost-time reduction, eq. 14.1):* Reduces the entire $m_{\mathrm{sw}} = \infty$ `(Q0)` conjecture (with all adversarial pairings $\mu$ and pair-dependent stopping times $\tau_r(u, v)$) to bounding the single-particle, $\mu$-free, $\varepsilon$-free **Lagrangian Cross-Coupled Rising-Sun** set $\Omega_{\mathrm{Lag}}(b|_I)$ by any superlinear function of cost (e.g., $C_0 A_V A_H(1 + \log^+\frac{1}{A_V A_H})$ or $C_0 A^{1 + \delta}$).
+   - *(Part 2 — Unconditional $m_{\mathrm{sw}} = \infty$ resolution of all large-scale & low-drift regimes, eqs. 14.2–14.4):* Passing to the mean-zero comoving frame ($\int_{\mathbb T} g_V(t, \cdot) = \int_{\mathbb T} g_H(t, \cdot) = 0$) unconditionally bounds $|\Omega_{\mathrm{Lag}}^{\mathrm{large}}(b)| \le 192\,A_V A_H$ (large-scale regime $D \ge \frac12 A_H$ or $r \ge \frac12 A_V$, log-free!) and $|\Omega_{\mathrm{Lag}}^{\le \mathrm{drift}}(b)| \le 384\,A_V A_H(1 + \log^+\frac{1}{192\,A_V A_H})$ (every trajectory with $V_2(u) \le r$ or $V_1(u) \le D$), yielding $\iint m_{\mathrm{sh}}^{\mathrm{low\text{-}drift}}\,d\mu \le 82 + 83\,A$ across all dyadic cost-time scales for arbitrary $m_{\mathrm{sw}} = \infty$ and isolating **Sub-regime 2D** ($V_{1, I} > D$ and $V_{2, I} > r$ simultaneously) as the sole remaining piece of `(Q0)`.
+   - *(Part 3 — 6-epoch $L^1$ upcrossing blowup vs bad-set area bound, eq. 14.5):* Proves that on 6 epochs ($V_1, H_1, V_2, H_2, V_3, H_3$), the $L^1$ negative-derivative upcrossing term $\iint_{\{\partial_y Y_4 < 0\}} |\partial_y Y_4|$ blows up as $> 3.5\cdot 10^{-4}\delta^2 K^2 \to \infty$ on a $K$-tooth folding sawtooth box (killing naive $L^1$ iteration of Theorem 13.3(2a); audited: no $o(L/\log L)$ mixing), while the bad-set area $|\{|\partial_y Y_4 - 1| \ge \frac12\}|$ itself remains $\le 12\,A_V A_H$ uniformly in $K$.
+2. **Theorem 14.2 `[PROVED]` (Exact Coupling Theorem: From Hybrid Transverse + Tube-Longitudinal Reset Counts and Streamline Turning $\iint |(b\cdot\nabla) n|\,dx\,dt \le A$ to Sharp `(S1)` and $\operatorname{cost}(b) \ge c\,L/\log L$):**
+   - Defines a Borel-measurable, frame-invariant **Hybrid Tube-Confinement Reset Partition** $0 = \tau_0 < \cdots < \tau_{m_{\mathrm{hyb}}} \le 1$ combining: *(1)* exact factor-$2$ transverse escape $|\Delta_\perp^{(\omega)}| \ge 2 r_r$ (`(Q0)` shear-switching trigger), *(2)* spatial streamline turning $\int (|(b\cdot\nabla) n(X_s u)| + |(b\cdot\nabla) n(X_s v)|)\,ds \ge \frac{1}{10}$ (miter-joint trigger of eqs. 12.7 & 13.4, unconditionally $\le 20 A$), *(3)* tube longitudinal derivative $\int \gamma_\omega(s, u, v)\,ds \ge 1$ (catching Trotterized $\pm 45^\circ$ hyperbolic saddles, which defeat naive strip-width resets), and *(4)* macroscopic cap $d \ge \frac18$ ($\le 1$ per pair).
+   - Proves **unconditionally** for every smooth divergence-free flow $b \in C^\infty([0, 1]\times\mathbb T^2; \mathbb R^2)$ the exact linear between-reset bound $\frac{d_\varepsilon(X_{\tau_{r+1}} u, X_{\tau_{r+1}} v)}{d_\varepsilon(X_{\tau_r} u, X_{\tau_r} v)} < 700(1 + \mathcal R_*(u, v, r))$ (eq. 14.7), reducing full `(S1)` and $\operatorname{cost}(b) \ge c\,L/\log L$ cleanly to the single unit-cost reset-count hypothesis `(H-COUPLE)` (eq. 14.8), which reduces to `(Q0)` on pure $S_V + S_H$ flows, vanishes on all steady shears at any angle, and matches `refs/sweeping-parallel-bands.tex` uniformly in $p \ge 2$.
+
+---
+
+### 14.1 Multi-Epoch Extension of Theorem 13.3 to $m_{\mathrm{sw}} = \infty$: Dyadic Cost-Time Reduction to `(LRS)`, Low-Drift Resolution, and 6-Epoch Upcrossing Analysis [PROVED — 2026-11-27 00:52 EST]
+
+For any pure $S_V + S_H$ flow $b(t, z) = \mathbf 1_{T_V}(t)(0, g_V(t, z_1)) + \mathbf 1_{T_H}(t)(g_H(t, z_2), 0)$ on $[0, 1]\times\mathbb T^2$ ($b \in L^1([0, 1]; C^\infty(\mathbb T^2; \mathbb R^2))$, arbitrary $m_{\mathrm{sw}} = \infty$) and any subinterval $I = [a, b] \subset [0, 1]$ (with partial costs $A_V(I) := \int_a^b \mathbf 1_{T_V}\|g_V'(t)\|_{L^1}\,dt$, $A_H(I) := \int_a^b \mathbf 1_{T_H}\|g_H'(t)\|_{L^1}\,dt$, $A(I) := A_V(I) + A_H(I)$), let $X_{t, a}(z) := X_t(X_a^{-1} z)$ ($t \in [a, b]$) be the flow started at time $a$, define for $z \in \mathbb T^2$ and $r, D \in (0, \frac12]$ the **Lagrangian ball-integrated costs**
+$$
+\mathcal G_{H, I}(z; r) \ :=\ \int_a^b \mathbf 1_{T_H}(t)\int_{X_{t, a, 2}(z) - r}^{X_{t, a, 2}(z) + r} |g_H'(t, y)|\,dy\,dt,
+\qquad
+\mathcal G_{V, I}(z; D) \ :=\ \int_a^b \mathbf 1_{T_V}(t)\int_{X_{t, a, 1}(z) - D}^{X_{t, a, 1}(z) + D} |g_V'(t, x)|\,dx\,dt,
+$$
+and define the $F_\sigma$ (hence Borel) **Lagrangian Cross-Coupled Rising-Sun Set**
+$$
+\Omega_{\mathrm{Lag}}(b|_I)
+\ :=\ \Big\{z \in \mathbb T^2 : \exists\, r, D \in (0, \tfrac12] \text{ with } D \le 2\,\mathcal G_{H, I}(z; r) \text{ and } r \le 2\,\mathcal G_{V, I}(z; D)\Big\}.
+$$
+
+**Theorem 14.1 (Dyadic cost-time reduction of $m_{\mathrm{sw}} = \infty$ `(Q0)` to `(LRS)`, unconditional large-scale & low-drift bounds, and 6-epoch upcrossing analysis).**
+1. *(Exact $\mu$-free, $\varepsilon$-free dyadic cost-time reduction of full $m_{\mathrm{sw}} = \infty$ `(Q0)`)* *Let $b$ be any pure $S_V + S_H$ flow on $[0, 1]\times\mathbb T^2$ ($m_{\mathrm{sw}} = \infty$, total cost $A \ge 0$), let $\varepsilon \in (0, \frac14)$, and let $\mu$ be any Borel probability measure on $\mathbb T^2\times\mathbb T^2$ with $\mu_1, \mu_2 \le \mathrm{Leb}$. Put $N := \lfloor A\rfloor + 1 \le 1 + A$, $\eta := N - A \in (0, 1]$, and define the strictly increasing cost-time reparametrization $s(t) := \int_0^t (\mathbf 1_{T_V}\|g_V'(\tau)\|_{L^1} + \mathbf 1_{T_H}\|g_H'(\tau)\|_{L^1} + \eta)\,d\tau$ from $[0, 1]$ onto $[0, N]$, with dyadic cost-time intervals $I_{k, m, j} := s^{-1}([k - 1 + j 2^{-m},\; k - 1 + (j + 1) 2^{-m}])$ ($k \in \{1, \dots, N\}$, $m \ge 0$, $0 \le j < 2^m$, each satisfying $A(I_{k, m, j}) < 2^{-m}$). Then:*
+   $$
+   \iint_{\mathbb T^2\times\mathbb T^2} m_{\mathrm{sh}}(u, v)\,d\mu(u, v)
+   \ \le\ \lfloor A\rfloor \;+\; \sum_{k=1}^N \sum_{m=0}^\infty \sum_{j=0}^{2^m - 1} \big|\Omega_{\mathrm{Lag}}(b|_{I_{k, m, j}})\big|.
+   \tag{14.1}
+   $$
+   *In particular, if there exist constants $C_0 > 0$ and a nondecreasing function $\varphi : (0, 1] \to (0, \infty)$ with $\int_0^1 \frac{\varphi(a)}{a}\,da < \infty$ (for instance $\varphi(a) = a^\delta$ for any $\delta > 0$, or $\varphi(a) = a(1 + \log(1/a))$) such that every pure $S_V + S_H$ flow $b$ ($m_{\mathrm{sw}} = \infty$) with $A(b) \le 1$ obeys $|\Omega_{\mathrm{Lag}}(b)| \le C_0\,A(b)\,\varphi(A(b))$, then `(Q0)` holds unconditionally for all $m_{\mathrm{sw}} = \infty$ with $\iint m_{\mathrm{sh}}\,d\mu \le C(1 + A)$.*
+2. *(Unconditional $m_{\mathrm{sw}} = \infty$ resolution of all large-scale and low-drift regimes)* *For any pure $S_V + S_H$ flow $b$ on $I = [a, b]$ ($m_{\mathrm{sw}} = \infty$, costs $A_V, A_H$), passing to the mean-zero comoving frame $\tilde g_V(t, x) := g_V(t, x + c_1(t)) - \bar g_V(t)$, $\tilde g_H(t, y) := g_H(t, y + c_2(t)) - \bar g_H(t)$ ($c_1(t) := \int_a^t \mathbf 1_{T_H}\bar g_H$, $c_2(t) := \int_a^t \mathbf 1_{T_V}\bar g_V$) leaves $A_V, A_H, m_{\mathrm{sh}}$, and $\Omega_{\mathrm{Lag}}(b|_I)$ identically unchanged while ensuring that the comoving trajectory drifts $V_{1, I}(z) := \sup_{t \in I} d_{\mathbb T}(\tilde X_{t, a, 1}(z), z_1) \le \frac12 A_H$ and $V_{2, I}(z) := \sup_{t \in I} d_{\mathbb T}(\tilde X_{t, a, 2}(z), z_2) \le \frac12 A_V$ everywhere. Define the large-scale subset $\Omega_{\mathrm{Lag}}^{\mathrm{large}}(b|_I) := \{z \in \Omega_{\mathrm{Lag}}(b|_I) : \exists\text{ witnesses } (r, D) \text{ with } D \ge \frac12 A_H \text{ or } r \ge \frac12 A_V\}$ and the larger low-drift subset $\Omega_{\mathrm{Lag}}^{\le \mathrm{drift}}(b|_I) := \{z \in \Omega_{\mathrm{Lag}}(b|_I) : \exists\text{ witnesses } (r, D) \text{ with } V_{2, I}(z) \le r \text{ or } V_{1, I}(z) \le D\}$ ($\supset \Omega_{\mathrm{Lag}}^{\mathrm{large}}(b|_I)$). Then unconditionally for all $m_{\mathrm{sw}} = \infty$:*
+   $$
+   \big|\Omega_{\mathrm{Lag}}^{\mathrm{large}}(b|_I)\big| \ \le\ 192\,A_V\,A_H,
+   \tag{14.2}
+   $$
+   $$
+   \big|\Omega_{\mathrm{Lag}}^{\le \mathrm{drift}}(b|_I)\big| \ \le\ 384\,A_V\,A_H\left(1 + \log^+\frac{1}{192\,A_V\,A_H}\right).
+   \tag{14.3}
+   $$
+   *Consequently, letting $m_{\mathrm{sh}}^{\mathrm{low\text{-}drift}}(u, v)$ count all completed resets $r < m_{\mathrm{sh}}(u, v)$ whose minimal dyadic cost-time interval $I = I_{k, m, j} = [a, b]$ satisfies $X_a u \in \Omega_{\mathrm{Lag}}^{\le \mathrm{drift}}(b|_I)$ (which includes every reset with $r \ge \frac12 A_V(I)$ or $D \ge \frac12 A_H(I)$),*
+   $$
+   \iint_{\mathbb T^2\times\mathbb T^2} m_{\mathrm{sh}}^{\mathrm{low\text{-}drift}}(u, v)\,d\mu(u, v) \ \le\ 82 + 83\,A.
+   \tag{14.4}
+   $$
+3. *(6-epoch fiber-upcrossing $L^1$ blowup obstruction vs uniform bad-set area bound)* *For any 4 intermediate epochs $H_1, V_2, H_2, V_3$ of a 6-step pure $S_V + S_H$ flow (with time-integrated 1D shears $h_1, g_2, h_2, g_3 \in C^\infty(\mathbb T)$ of costs $\|h_1'\|_{L^1} \le b_1$, $\|g_2'\|_{L^1} \le a_2$, $\|h_2'\|_{L^1} \le b_2$, $\|g_3'\|_{L^1} \le a_3$, $A_V := a_2 + a_3$, $A_H := b_1 + b_2$) and composite vertical coordinate $Y_4(x, y) := y + g_2(x + h_1(y)) + g_3(x + h_1(y) + h_2(y + g_2(x + h_1(y))))$:*
+   - *(a) Uniform bad-set area bound:* *Even under arbitrary folding,*
+     $$
+     \big|\{(x, y) \in \mathbb T^2 : |\partial_y Y_4(x, y) - 1| \ge \tfrac12\}\big| \ \le\ 12\,A_V\,A_H.
+     \tag{14.5}
+     $$
+   - *(b) $L^1$ negative-derivative blowup obstruction:* *For every integer $K \ge 20$ and every $\delta \in (0, \frac{K}{10}]$, there exist smooth $K$-tooth folding shears $h_1, g_2, h_2, g_3 \in C^\infty(\mathbb T)$ supported in $[0, \eta]$ ($\eta := \frac{5\delta}{K} \le \frac12$) with costs $\le \delta$ each ($A_V = A_H = 2\delta$) such that*
+     $$
+     \iint_{\{\partial_y Y_4 < 0\}} \big|\partial_y Y_4(x, y)\big|\,dx\,dy \ >\ 3.5\cdot 10^{-4}\,\delta^2\,K^2 \ \longrightarrow\ \infty \qquad (K \to \infty).
+     \tag{14.6}
+     $$
+
+*Proof.*
+**Part 1.** First verify that $\Omega_{\mathrm{Lag}}(b|_I)$ is Borel: for each $n \ge 2$, the set $\{(z, r, D) \in \mathbb T^2\times[\frac1n, \frac12]^2 : D \le 2\mathcal G_{H, I}(z; r),\; r \le 2\mathcal G_{V, I}(z; D)\}$ is compact by continuity of $(z, r, D) \mapsto (\mathcal G_{H, I}(z; r), \mathcal G_{V, I}(z; D))$, so its projection onto $\mathbb T^2$ is compact, and $\Omega_{\mathrm{Lag}}(b|_I)$ is the countable union over $n \ge 2$ ($F_\sigma$).
+
+Let $t_k := s^{-1}(k)$ ($k = 0, \dots, N$) partition $[0, 1]$ into $N$ blocks $B_k := [t_{k-1}, t_k]$ of cost $A(B_k) < 1$. For any $(u, v)$ and any completed reset $r < m_{\mathrm{sh}}(u, v)$, continuity gives $\tau_r < \tau_{r+1}$ strictly, and the open intervals $\{(\tau_r, \tau_{r+1})\}_{r < m_{\mathrm{sh}}}$ are pairwise disjoint. Hence at most $N - 1 = \lfloor A\rfloor$ resets of $(u, v)$ can contain one of the interior block endpoints $t_1, \dots, t_{N-1}$. Every remaining completed reset $[\tau_r, \tau_{r+1}]$ lies inside a single block $B_k$; since $s(\tau_r) < s(\tau_{r+1})$ in $[k - 1, k]$, there is a largest $m \ge 0$ and a unique $j \in \{0, \dots, 2^m - 1\}$ such that $[s(\tau_r), s(\tau_{r+1})] \subset J_{k, m, j} := [k - 1 + j 2^{-m}, k - 1 + (j + 1) 2^{-m}]$. By maximality of $m$, the midpoint $s_{\mathrm{mid}} := k - 1 + (j + \frac12) 2^{-m}$ lies strictly inside $(s(\tau_r), s(\tau_{r+1}))$, so $t_{\mathrm{mid}}(I_{k, m, j}) := s^{-1}(s_{\mathrm{mid}}) \in (\tau_r, \tau_{r+1})$. By disjointness of $\{(\tau_r, \tau_{r+1})\}_r$, for each fixed $(k, m, j)$ at most one completed reset $r$ of $(u, v)$ can satisfy $[\tau_r, \tau_{r+1}] \subset I_{k, m, j}$ and $t_{\mathrm{mid}}(I_{k, m, j}) \in (\tau_r, \tau_{r+1})$.
+
+Now suppose $[\tau_r, \tau_{r+1}] \subset I = [a, b] := I_{k, m, j}$ is a completed reset ($r_r \in [\varepsilon, \frac14]$ since $2 r_r \le \frac12$). If horizontal-first ($\sigma_r = A_1 \le A_2 = \tau_{r+1}$), set $r := 2 r_r \in (0, \frac12]$ and $D := \max_{t \in [\tau_r, \tau_{r+1}]} \Delta_1(t) \in [r, \frac12]$, attained at $t_* \in [\tau_r, \tau_{r+1}]$. Throughout $[\tau_r, \tau_{r+1}]$, we have $\Delta_2(t) \le 2 r_r = r$ and $\Delta_1(t) \le D$. Since $\Delta_1(\tau_r) \le r_r = \frac12 r \le \frac12 D$ and $\Delta_2(\tau_r) \le \frac12 r$ while $\Delta_2(\tau_{r+1}) = r$, putting $z := X_a u$ yields
+$$
+\frac12 D \ \le\ D - \Delta_1(\tau_r)
+\ \le\ \int_{\tau_r}^{t_*} \mathbf 1_{T_H}(t)\,\big|g_H(t, X_{t, 2} v) - g_H(t, X_{t, 2} u)\big|\,dt
+\ \le\ \mathcal G_{H, I}(z; r),
+$$
+and
+$$
+\frac12 r \ \le\ \Delta_2(\tau_{r+1}) - \Delta_2(\tau_r)
+\ \le\ \int_{\tau_r}^{\tau_{r+1}} \mathbf 1_{T_V}(t)\,\big|g_V(t, X_{t, 1} v) - g_V(t, X_{t, 1} u)\big|\,dt
+\ \le\ \mathcal G_{V, I}(z; D).
+$$
+If vertical-first ($\sigma_r = A_2 < A_1 = \tau_{r+1}$), setting $D := 2 r_r$ and $r := \max_{t \in [\tau_r, \tau_{r+1}]} \Delta_2(t)$ yields the identical pair of inequalities $D \le 2\mathcal G_{H, I}(z; r)$ and $r \le 2\mathcal G_{V, I}(z; D)$. Thus $X_a u \in \Omega_{\mathrm{Lag}}(b|_I)$ in both cases. By $\mu_1 \le \mathrm{Leb}$ and area preservation of $X_a$, the $\mu$-measure of pairs with a reset assigned to $I_{k, m, j}$ is at most $|\Omega_{\mathrm{Lag}}(b|_{I_{k, m, j}})|$. Summing over $(k, m, j)$ proves (14.1). If $|\Omega_{\mathrm{Lag}}(b|_I)| \le C_0 A(I)\varphi(A(I))$ for $A(I) \le 1$, then $\sum_{m=0}^\infty 2^m \cdot C_0 2^{-m}\varphi(2^{-m}) = C_0\sum_{m=0}^\infty \varphi(2^{-m}) \le C_0(\varphi(1) + \frac{1}{\log 2}\int_0^1 \frac{\varphi(a)}{a}\,da) < \infty$, giving $\iint m_{\mathrm{sh}}\,d\mu \le C(1 + A)$.
+
+**Part 2.** In the mean-zero comoving frame $\tilde X_{t, a}(z) = X_{t, a}(z) - (c_1(t), c_2(t)) \bmod \mathbb Z^2$, $\tilde g_H(t, \tilde y) = g_H(t, \tilde y + c_2(t)) - \bar g_H(t)$ has $|\tilde g_H'(t, \tilde y)| = |g_H'(t, \tilde y + c_2(t))|$, so translating the integration variable leaves $\mathcal G_{H, I}(z; r)$ and $\mathcal G_{V, I}(z; D)$ identically invariant; hence $\Omega_{\mathrm{Lag}}(\tilde b|_I) = \Omega_{\mathrm{Lag}}(b|_I)$. By 1D Poincaré on $\mathbb T$, $\|\tilde g_H(t, \cdot)\|_{L^\infty} \le \frac12\|g_H'(t)\|_{L^1}$ and $\|\tilde g_V(t, \cdot)\|_{L^\infty} \le \frac12\|g_V'(t)\|_{L^1}$, so integrating over $t \in I$ gives $V_{1, I}(z) \le \frac12 A_H$ and $V_{2, I}(z) \le \frac12 A_V$ everywhere. Drop tildes and write $f_V(x) := \int_I \mathbf 1_{T_V}|g_V'(t, x)|\,dt$ (mass $A_V$) and $f_H(y) := \int_I \mathbf 1_{T_H}|g_H'(t, y)|\,dt$ (mass $A_H$).
+
+- *Proof of (14.2):* Consider $z \in \Omega_{\mathrm{Lag}}(b|_I)$ with $D \ge \frac12 A_H$. Note $D \le 2\mathcal G_{H, I}(z; r) \le 2 A_H$ always, and $d_{\mathbb T}(X_{s, a, 1}(z), X_{t, a, 1}(z)) \le 2 V_{1, I}(z) \le A_H$ for all $s, t \in I$. Hence for every $s, t \in I$, $[X_{s, a, 1}(z) - D, X_{s, a, 1}(z) + D] \subset [X_{t, a, 1}(z) - \rho_H, X_{t, a, 1}(z) + \rho_H]$ with $\rho_H := \min(\frac12, 3 A_H)$, so $r \le 2\mathcal G_{V, I}(z; D) \le \widetilde R(X_{t, a, 1}(z))$ where $\widetilde R(w_1) := 2\int_{w_1 - \rho_H}^{w_1 + \rho_H} f_V(x)\,dx$ satisfies $\int_{\mathbb T} \widetilde R(w_1)\,dw_1 = 4\rho_H A_V \le 12\,A_H A_V$. Put $\rho(w_1) := \min(\frac12, \widetilde R(w_1))$. Then $\mathcal G_{H, I}(z; r) \ge \frac12 D \ge \frac14 A_H$ implies $\int_I \mathbf 1_{T_H}(t)\int_{X_{t, a, 2}(z) - \rho(X_{t, a, 1}(z))}^{X_{t, a, 2}(z) + \rho(X_{t, a, 1}(z))} |g_H'(t, y)|\,dy\,dt \ge \frac14 A_H$. Integrating over $z \in \mathbb T^2$, changing variables $w = (w_1, w_2) := X_{t, a}(z)$ (area-preserving at every $t \in I$), and integrating in $w_2 \in \mathbb T$ first yields
+  $$
+  \iint_{\mathbb T^2} \left(\int_I \mathbf 1_{T_H}(t)\int_{X_{t, a, 2}(z) - \rho(X_{t, a, 1}(z))}^{X_{t, a, 2}(z) + \rho(X_{t, a, 1}(z))} |g_H'(t, y)|\,dy\,dt\right) dz
+  \ =\ \int_I \mathbf 1_{T_H}(t)\|g_H'(t)\|_{L^1}\,dt \int_{\mathbb T} 2\rho(w_1)\,dw_1
+  \ \le\ 24\,A_H^2\,A_V.
+  $$
+  By Markov at threshold $\frac14 A_H$, $|\{z \in \Omega_{\mathrm{Lag}}(b|_I) : D \ge \frac12 A_H\}| \le 96\,A_V A_H$; adding the symmetric $r \ge \frac12 A_V$ bound gives (14.2).
+
+- *Proof of (14.3) and (14.4):* Consider $z = (z_1, z_2) \in \Omega_{\mathrm{Lag}}(b|_I)$ with $V_{2, I}(z) \le r$. For every $s \in I$, $d_{\mathbb T}(X_{s, a, 2}(z), z_2) \le r$, so $[X_{s, a, 2}(z) - r, X_{s, a, 2}(z) + r] \subset [z_2 - \min(\frac12, 2 r), z_2 + \min(\frac12, 2 r)]$, yielding
+  $$
+  \mathcal G_{H, I}(z; r) \ \le\ \int_{z_2 - \min(\frac12, 2 r)}^{z_2 + \min(\frac12, 2 r)} f_H(y)\,dy \ =:\ F_H(z_2, r) \ \le\ 4 r\,M_{1\mathrm{D}}(f_H)(z_2)
+  $$
+  (using $M_{1\mathrm{D}}(f_H)(z_2) \ge \int_{\mathbb T} f_H = A_H$ when $2 r > \frac12$). Setting $H_0(t, z_2) := \int_a^t \mathbf 1_{T_H}(s)\,g_H(s, z_2)\,ds$ (independent of $z_1$), the shorter arc from $z_2$ to $X_{s, a, 2}(z)$ lies in $[z_2 - r, z_2 + r]$ for all $s \in I$, so
+  $$
+  d_{\mathbb T}\big(X_{t, a, 1}(z),\; z_1 + H_0(t, z_2)\big)
+  \ \le\ \int_a^t \mathbf 1_{T_H}(s)\,\big|g_H(s, X_{s, a, 2}(z)) - g_H(s, z_2)\big|\,ds
+  \ \le\ F_H(z_2, r).
+  $$
+  Since $D \le 2\mathcal G_{H, I}(z; r) \le 2 F_H(z_2, r)$, putting $D_* := \min(\frac12, 3 F_H(z_2, r))$ gives $[X_{t, a, 1}(z) - D, X_{t, a, 1}(z) + D] \subset [z_1 + H_0(t, z_2) - D_*, z_1 + H_0(t, z_2) + D_*]$ for every $t \in I$. Defining $\widetilde f_{V, z_2}(x) := \int_I \mathbf 1_{T_V}(t)\,|g_V'(t, x + H_0(t, z_2))|\,dt$ (which satisfies $\int_{\mathbb T} \widetilde f_{V, z_2} = A_V$ identically for every $z_2 \in \mathbb T$), we obtain
+  $$
+  \frac12 r \ \le\ \mathcal G_{V, I}(z; D) \ \le\ \int_{z_1 - D_*}^{z_1 + D_*} \widetilde f_{V, z_2}(x)\,dx
+  \ \le\ 2 D_*\,M_{1\mathrm{D}}(\widetilde f_{V, z_2})(z_1)
+  \ \le\ 24 r\,M_{1\mathrm{D}}(f_H)(z_2)\,M_{1\mathrm{D}}(\widetilde f_{V, z_2})(z_1),
+  $$
+  whence $M_{1\mathrm{D}}(\widetilde f_{V, z_2})(z_1) \ge \frac{1}{48 M_{1\mathrm{D}}(f_H)(z_2)}$ (noting $M_{1\mathrm{D}}(f_H)(z_2) > 0$ as $D > 0$). For each fixed $z_2 \in \mathbb T$, the 1D weak-$(1, 1)$ maximal inequality on $\mathbb T$ (constant $2$) bounds the $z_1$-measure by $\min(1, 96 A_V M_{1\mathrm{D}}(f_H)(z_2))$. Integrating over $z_2 \in \mathbb T$ using $|\{96 A_V M_{1\mathrm{D}}(f_H) > s\}| \le \min(1, \frac{S}{s})$ with $S := 192 A_V A_H$ gives $\int_0^1 \min(1, S/s)\,ds \le S(1 + \log^+(1/S))$. Adding the symmetric $V_{1, I}(z) \le D$ bound proves (14.3). Finally, for each dyadic interval $I_{k, m, j}$ in (14.1), $A(I_{k, m, j}) < 2^{-m}$ gives $S_{m, j} := 192 A_V(I_{k, m, j}) A_H(I_{k, m, j}) < 48\cdot 4^{-m}$. Bounding $\min(1, S_{m, j}(1 + \log^+(1/S_{m, j})))$ by $1$ for $m \in \{0, 1, 2\}$ (total $\sum_{m=0}^2 2^m = 7$) and by $48\cdot 4^{-m}(1 - \log 48 + m\log 4) < 48\cdot 4^{-m}\cdot 1.4(m - 2)$ for $m \ge 3$ (since $\log 48 > 3.8$ and $\log 4 < 1.4$) yields per block $2\big(7 + 48\cdot 1.4\sum_{m=3}^\infty (m - 2) 2^{-m}\big) = 2(7 + 33.6) = 81.2 < 82$. Summing over $N \le 1 + A$ blocks and adding $\lfloor A\rfloor \le A$ boundary resets proves (14.4).
+
+**Part 3.**
+*(a)* Differentiating $Y_4(x, y)$ gives $\partial_y Y_4 = 1 + g_2'(X_1) h_1'(y) + g_3'(X_3) h_1'(y) + g_3'(X_3) h_2'(Y_2)(1 + g_2'(X_1) h_1'(y))$, where $X_1 = x + h_1(y)$, $Y_2 = y + g_2(X_1)$, $X_3 = X_1 + h_2(Y_2)$. If $|\partial_y Y_4 - 1| \ge \frac12$, then at least one of three events occurs: *(i)* $|g_2'(X_1) h_1'(y)| \ge \frac16$ (area $\le 6 a_2 b_1$ by area preservation of $(x, y) \mapsto (X_1, y)$); *(ii)* $|g_2'(X_1) h_1'(y)| < \frac16$ and $|g_3'(X_3) h_2'(Y_2)| \ge \frac17$ (area $\le 7 a_3 b_2$ by area preservation of $(x, y) \mapsto (X_3, Y_2)$); *(iii)* $|g_3'(X_3) h_1'(y)| \ge \frac16$. For *(iii)*, at fixed $y \in \mathbb T$ set $E_y := \{w \in \mathbb T : |g_3'(w)| \ge \frac{1}{6|h_1'(y)|}\}$ ($|E_y| \le 6 a_3 |h_1'(y)|$). Changing variables $X_1 = x + h_1(y)$ (area-preserving) turns $X_3 = X_1 + h_2(y + g_2(X_1)) \bmod 1$ into Theorem 13.3(2a) with $(x, y)$ swapped, giving $|\text{Event (iii)}| \le 2\int_{\mathbb T}|E_y|\,dy + 4 b_2 a_2 \le 12 a_3 b_1 + 4 a_2 b_2$. Summing gives $\le 6 a_2 b_1 + 7 a_3 b_2 + 12 a_3 b_1 + 4 a_2 b_2 \le 12(a_2 + a_3)(b_1 + b_2) = 12 A_V A_H$, proving (14.5).
+
+*(b)* Fix $K \ge 20$, $\delta \in (0, \frac{K}{10}]$, $\eta := \frac{5\delta}{K} \le \frac12$, and tooth period $p := \frac{\eta}{K}$. Choose $f_0 \in C^\infty(\mathbb T; [0, \frac{\eta}{10}])$ supported in $[0, \eta]$ such that on each of the $K$ subintervals $[m p, (m + 1) p]$ ($m = 0, \dots, K - 1$), $f_0$ rises with constant slope $s := \frac{\eta/10}{0.95 p} = \frac{K}{9.5} > \frac{K}{10}$ on a subinterval of length $0.95 p$ (excluding tiny $C^\infty$ corner roundings of total measure $< 0.005 p$ per tooth) and drops smoothly back to $0$ on the remaining return ramp of length $0.05 p$; thus $\int_{\mathbb T}|f_0'| = 2 K\cdot\frac{\eta}{10} = \frac{K\eta}{5} = \delta$, and the non-linear set $R \subset [0, \eta]$ where $f_0' \ne s$ has measure $|R| < 0.055\eta$. Set $h_1 = g_2 = h_2 := f_0$ and $g_3 := -f_0$ ($A_V = A_H = 2\delta$). Every $(x, y) \in Q_0 := [\frac{\eta}{4}, \frac{3\eta}{4}]^2$ (area $0.25\eta^2$) satisfies $X_1 \in [0.25\eta, 0.85\eta]$, $Y_2 \in [0.25\eta, 0.85\eta]$, and $X_3 \in [0.25\eta, 0.95\eta] \subset [0, \eta]$. By area preservation of $(x, y) \mapsto (x, y)$, $(X_1, y)$, $(X_1, Y_2)$, and $(X_3, Y_2)$, the subsets of $Q_0$ where $y \in R$, $X_1 \in R$, $Y_2 \in R$, or $X_3 \in R$ have areas at most $0.055\eta\cdot 0.5\eta$, $0.055\eta\cdot 0.5\eta$, $0.055\eta\cdot 0.6\eta$, and $0.055\eta\cdot 0.6\eta$ respectively (total $\le 0.121\eta^2$). On the surviving set $S_K \subset Q_0$ of area $\ge (0.25 - 0.121)\eta^2 > 0.12\eta^2 = \frac{3\delta^2}{K^2}$, we have $h_1' = g_2' = h_2' = s$ and $g_3' = -s$, so $\partial_y Y_4 = 1 + s^2 - s^2 - s^2(1 + s^2) = 1 - s^2 - s^4 < -s^4 = -(\frac{K}{9.5})^4 < -1.2\cdot 10^{-4} K^4$. Integrating over $S_K$ gives $\iint_{\{\partial_y Y_4 < 0\}} |\partial_y Y_4| > 3.6\cdot 10^{-4}\delta^2 K^2 > 3.5\cdot 10^{-4}\delta^2 K^2$, proving (14.6). $\square$
+
+*Audit of Obstruction 14.1(3b) for $o(L/\log L)$ mixing:* The 6-step folding sawtooth box of (14.6) is supported on a subset of area $\le \eta = \frac{5\delta}{K} \to 0$ with $m_{\mathrm{sh}} \le 5$ everywhere, so it does not mix at cost $o(L/\log L)$.
+
+---
+
+### 14.2 Exact Coupling Theorem: From Hybrid Transverse + Tube-Longitudinal Resets and Streamline Turning to Sharp `(S1)` [PROVED — 2026-11-27 00:52 EST]
+
+We now state and prove the complete coupling reduction from `(Q0)`-type resets plus the spatial streamline-turning integral $\int_0^1\int_{\{b \ne 0\}} |(b\cdot\nabla) n|\,dx\,dt \le A$ (eqs. 12.7 and 13.4) to full `(S1)` and the sharp bound $\operatorname{cost}(b) \ge c\,L/\log L$ for all smooth divergence-free flows.
+
+Let $b \in C^\infty([0, 1]\times\mathbb T^2; \mathbb R^2)$ be divergence-free with $\operatorname{cost}(b) = A$, $\varepsilon \in (0, \frac{1}{16})$ ($K_\varepsilon := \lceil\log_2(1/\varepsilon)\rceil \ge 5$), and fix a countable dense subset $\mathcal D_{S^1} \subset S^1$. Define the **Hybrid Tube-Confinement Reset Partition** $0 = \tau_0(u, v) < \tau_1(u, v) < \cdots < \tau_{m_{\mathrm{hyb}}(u, v)}(u, v) \le 1$ (putting $\tau_{m_{\mathrm{hyb}} + 1} := 1$) inductively as follows:
+Given $\tau_r < 1$ with $r_r := d_\varepsilon(X_{\tau_r} u, X_{\tau_r} v)$:
+- If $r_r \ge \frac{1}{16}$, stop with $m_{\mathrm{hyb}}(u, v) := r$ and $\tau_{r+1} := 1$.
+- If $r_r < \frac{1}{16}$, let $\Delta(t) := \widehat X_t v - \widehat X_t u \in \mathbb R^2$ be the continuous lifted displacement on $[\tau_r, 1]$ initialized with $|\Delta(\tau_r)| = d(X_{\tau_r} u, X_{\tau_r} v) \le r_r$. For each unit vector $\omega \in S^1$, write $\Delta_\parallel^{(\omega)}(t) := \Delta(t)\cdot\omega$, $\Delta_\perp^{(\omega)}(t) := \Delta(t)\cdot\omega^\perp$, let
+  $$
+  T_t^{(\omega)}(u, v) \ :=\ \Big\{X_t u + \tilde\xi\,\omega + \sigma\,\omega^\perp : \tilde\xi \in \big[\min(0, \Delta_\parallel^{(\omega)}(t)) - \tfrac14 r_r,\; \max(0, \Delta_\parallel^{(\omega)}(t)) + \tfrac14 r_r\big],\; \sigma \in [-\tfrac14 r_r, \tfrac14 r_r]\Big\}
+  $$
+  (area $|T_t^{(\omega)}(u, v)| = \frac12 r_r(|\Delta_\parallel^{(\omega)}(t)| + \frac12 r_r)$), and set
+  $$
+  \gamma_\omega(t, u, v) \ :=\ \frac{1}{|T_t^{(\omega)}(u, v)|}\iint_{T_t^{(\omega)}(u, v)} \big|\partial_\omega(b\cdot\omega)(t, \zeta)\big|\,d\zeta.
+  $$
+  Define the **direction-$\omega$ validity time** $\tau_\omega^{(r)}(u, v) \in [\tau_r, 1]$ as the first time $t \in [\tau_r, 1]$ ($\inf\emptyset := 1$) at which any of the four triggers occurs:
+  1. *(Transverse escape — `(Q0)` shear-switching trigger):* $|\Delta_\perp^{(\omega)}(t)| \ge 2 r_r$;
+  2. *(Spatial streamline turning — miter-joint trigger of eqs. 12.7 & 13.4):*
+     $$
+     \int_{\tau_r}^t \Big(\mathbf 1_{\{b \ne 0\}}|(b\cdot\nabla) n|(s, X_s u) + \mathbf 1_{\{b \ne 0\}}|(b\cdot\nabla) n|(s, X_s v)\Big)\,ds \ \ge\ \frac{1}{10};
+     $$
+  3. *(Tube longitudinal derivative — rank-2 / oblique-misalignment / Trotter-saddle trigger):*
+     $$
+     \int_{\tau_r}^t \gamma_\omega(s, u, v)\,ds \ \ge\ 1;
+     $$
+  4. *(Macroscopic cap):* $d(X_t u, X_t v) \ge \frac18$.
+
+  Set $\tau_{r+1}(u, v) := \sup_{\omega \in \mathcal D_{S^1}} \tau_\omega^{(r)}(u, v)$. If $\tau_{r+1} = 1$, stop with $m_{\mathrm{hyb}}(u, v) := r$; otherwise continue from $\tau_{r+1}$.
+
+Classify each completed reset $r < m_{\mathrm{hyb}}(u, v)$ ($\tau_{r+1} < 1$) into three disjoint counts:
+- **$m_{\mathrm{turn}}(u, v)$:** Trigger 2 holds with equality at $\tau_{r+1}$;
+- **$m_{\mathrm{cap}}(u, v)$:** not counted in $m_{\mathrm{turn}}$, and Trigger 4 holds ($d(X_{\tau_{r+1}} u, X_{\tau_{r+1}} v) = \frac18$);
+- **$m_{\mathrm{trans+tube}}(u, v)$:** all remaining completed resets (where $\int_{\tau_r}^{\tau_{r+1}}(\mathbf 1_{\{b\ne 0\}}|(b\cdot\nabla) n|(X_s u) + \mathbf 1_{\{b\ne 0\}}|(b\cdot\nabla) n|(X_s v))\,ds < \frac{1}{10}$ and $\max_{[\tau_r, \tau_{r+1}]} d < \frac18$, so for **every** $\omega \in S^1$, either $\max_{[\tau_r, \tau_{r+1}]} |\Delta_\perp^{(\omega)}| \ge 2 r_r$ or $\int_{\tau_r}^{\tau_{r+1}} \gamma_\omega \ge 1$).
+
+**Theorem 14.2 (Exact coupling from hybrid transverse/tube resets + streamline turning to sharp `(S1)` and $L/\log L$).**
+1. *(Unconditional well-posedness, linear between-reset Gronwall bound, and streamline-turning budget)* *For **every** smooth divergence-free flow $b \in C^\infty([0, 1]\times\mathbb T^2; \mathbb R^2)$ of cost $A$, every $\varepsilon \in (0, \frac{1}{16})$, and every Borel probability measure $\mu$ on $\mathbb T^2\times\mathbb T^2$ with $\mu_1, \mu_2 \le \mathrm{Leb}$:*
+   - *(a)* *$\omega \mapsto \tau_\omega^{(r)}(u, v)$ is lower semicontinuous on $S^1$, so $\tau_{r+1}(u, v) = \sup_{\omega \in \mathcal D_{S^1}} \tau_\omega^{(r)}(u, v) = \sup_{\omega \in S^1} \tau_\omega^{(r)}(u, v)$ is Borel-measurable, every completed reset $r < m_{\mathrm{hyb}}(u, v)$ obeys $\tau_{r+1} - \tau_r \ge \frac{1}{20\|D_x b\|_{L^\infty}} > 0$ (uniform finite termination $m_{\mathrm{hyb}} \le \lfloor 20\|D_x b\|_{L^\infty}\rfloor$), and $m_{\mathrm{hyb}} = m_{\mathrm{turn}} + m_{\mathrm{cap}} + m_{\mathrm{trans+tube}}$.*
+   - *(b)* *Unconditionally, $\iint (m_{\mathrm{turn}} + m_{\mathrm{cap}})\,d\mu \le 1 + 20\,A$.*
+   - *(c)* *Every segment $0 \le r \le m_{\mathrm{hyb}}(u, v)$ obeys the unconditional linear Riesz-maximal bound*
+     $$
+     \frac{d_\varepsilon(X_{\tau_{r+1}} u, X_{\tau_{r+1}} v)}{d_\varepsilon(X_{\tau_r} u, X_{\tau_r} v)}
+     \ <\ 700\,\big(1 + \mathcal R_*(u, v, r)\big),
+     \tag{14.7}
+     $$
+     *where $\mathcal R_*(u, v, r) := \max_{4 \le k \le K_\varepsilon} \int_{\tau_r}^{\tau_{r+1}} (R_{2^{-k}}(t, X_t u) + R_{2^{-k}}(t, X_t v))\,dt$ is the exact dyadic Riesz maximal quantity of Theorem 11.1 Part 1.*
+   - *(d) Exact streamline-frame decomposition & behavior on benchmark flows:* *At every $(t, \zeta)$ with $b(t, \zeta) \ne 0$, writing $\alpha(\zeta) := \angle(e(t, \zeta), \omega)$,*
+     $$
+     \partial_\omega(b\cdot\omega) \ =\ \cos(2\alpha)\,(e\cdot\nabla v) \;+\; \frac12\sin(2\alpha)\,\big(n\cdot\nabla v + \kappa_e v\big).
+     $$
+     *Hence: (i) on every steady shear $b(x) = g(x\cdot n_0)\,e_0$ at any angle, Triggers 1–3 vanish identically at $\omega = e_0$, giving $m_{\mathrm{hyb}} \le 1$; (ii) on every pure $S_V + S_H$ flow ($m_{\mathrm{sw}} = \infty$), Triggers 2 and 3 vanish identically at $\omega \in \{e_1, e_2\}$, so $m_{\mathrm{turn}} \equiv 0$ and $\tau_{r+1} \ge \min(\tau_{\mathrm{cap}}^{(r)}, \max(\inf\{t \ge \tau_r : \Delta_1 \ge 2 r_r\},\; \inf\{t \ge \tau_r : \Delta_2 \ge 2 r_r\}))$ (reducing `(H-COUPLE)` directly to `(Q0)`'s factor-$2$ 2D-doubling count); (iii) on a Trotterized $\pm 45^\circ$ hyperbolic saddle aligned with $e_1$, Trigger 3 catches exponential stretching that defeats pure strip-width resets; and (iv) on `refs/sweeping-parallel-bands.tex` ($B = J = n$, arbitrary $p \ge 2$), Triggers 1–3 vanish identically on every shear $S_t, T_{R_I}(\Delta)$ ($\omega = e_2$), while Trigger 2 catches every quarter-turn $Q_I$ and half-turn $E_I$ miter joint uniformly in $p \ge 2$ by Theorem 13.1 Part 3.*
+2. *(Exact conditional coupling to sharp `(S1)` and $\operatorname{cost}(b) \ge c\,L/\log L$)* *Suppose there exists an absolute constant $C_{\mathrm{hyb}} \ge 1$ such that for every unit-cost smooth divergence-free flow $b \in C^\infty([0, 1]\times\mathbb T^2; \mathbb R^2)$ ($\operatorname{cost}(b) \le 1$), every $\varepsilon \in (0, \frac{1}{16})$, and every Borel probability measure $\mu$ on $\mathbb T^2\times\mathbb T^2$ with $\mu_1, \mu_2 \le \mathrm{Leb}$,*
+   $$
+   \iint_{\mathbb T^2\times\mathbb T^2} m_{\mathrm{trans+tube}}(u, v)\,d\mu(u, v) \ \le\ C_{\mathrm{hyb}}.
+   \tag{H-COUPLE}
+   $$
+   *Then **full `(S1)` holds for all smooth divergence-free flows of arbitrary cost $A \ge 0$**:*
+   $$
+   E_\varepsilon(\mu, X_1) \ \le\ 13\,(22 + C_{\mathrm{hyb}})\,(1 + A)\,(1 + \log L),
+   \tag{14.8}
+   $$
+   *and every smooth divergence-free flow making $X_1(A_1)$ $\frac14$-mixed at scale $\varepsilon \in (0, 10^{-4})$ satisfies the sharp lower bound*
+   $$
+   \operatorname{cost}(b) \ \ge\ \frac{L}{6.7\cdot 10^7\,(22 + C_{\mathrm{hyb}})\,(1 + \log L)}.
+   \tag{14.9}
+   $$
+
+*Proof.*
+**Part 1(a).** Put $M_b := \|D_x b\|_{L^\infty([0, 1]\times\mathbb T^2; |\cdot|_F)} < \infty$ (if $M_b = 0$, $m_{\mathrm{hyb}} = 0$). Fix $(u, v)$ and $\tau_r < 1$ with $r_r < \frac{1}{16}$. Because $b \in C^\infty$, $(\omega, s) \mapsto \gamma_\omega(s, u, v)$ is jointly continuous on $S^1\times[\tau_r, 1]$ (as $|T_s^{(\omega)}| \ge \frac14 r_r^2 > 0$). If $\tau_{\omega_0}^{(r)} > T$ for some $T \in [\tau_r, 1)$, then on the compact interval $[\tau_r, T]$ all four continuous trigger functions at $\omega_0$ remain strictly below their thresholds $2 r_r$, $\frac{1}{10}$, $1$, $\frac18$; by uniform continuity in $\omega$, the same holds in a neighborhood of $\omega_0$, so $\tau_\omega^{(r)} > T$ near $\omega_0$. Thus $\omega \mapsto \tau_\omega^{(r)}$ is lower semicontinuous on $S^1$, whence $\sup_{\omega \in \mathcal D_{S^1}} \tau_\omega^{(r)} = \sup_{\omega \in S^1} \tau_\omega^{(r)}$ is a countable supremum of Borel functions (hence Borel-measurable). Picking $\omega_0 \in S^1$ parallel to $\Delta(\tau_r)$ gives $\Delta_\perp^{(\omega_0)}(\tau_r) = 0$, while $|\dot\Delta| \le M_b|\Delta|$ (so $|\Delta(t)| \le r_r e^{M_b(t - \tau_r)} < \min(2 r_r, \frac18)$ for $t - \tau_r < \frac{\log 2}{M_b}$), $|(b\cdot\nabla) n| \le M_b$ (Trigger 2 requires $\ge \frac{1}{20 M_b}$), and $\gamma_{\omega_0} \le M_b$ (Trigger 3 requires $\ge \frac{1}{M_b}$). Hence every completed reset $r < m_{\mathrm{hyb}}$ ($\tau_{r+1} < 1$) obeys $\tau_{r+1} - \tau_r \ge \frac{1}{20 M_b} > 0$, giving uniform finite termination $m_{\mathrm{hyb}} \le \lfloor 20 M_b\rfloor$.
+
+**Part 1(b).** By Theorem 12.1 Part 2 (eq. 12.7), $\mu_1, \mu_2 \le \mathrm{Leb}$, and area preservation of $X_t$, $\iint m_{\mathrm{turn}}\,d\mu \le 10\iint\int_0^1 (\mathbf 1_{\{b\ne 0\}}|(b\cdot\nabla) n|(s, X_s u) + \mathbf 1_{\{b\ne 0\}}|(b\cdot\nabla) n|(s, X_s v))\,ds\,d\mu \le 20\,A$. Because Trigger 4 is independent of $\omega$, any cap reset reaches $d(X_{\tau_{r+1}} u, X_{\tau_{r+1}} v) = \frac18$, forcing $r_{r+1} = \frac18 \ge \frac{1}{16}$ and immediately terminating the recursion; thus $m_{\mathrm{cap}}(u, v) \le 1$ identically.
+
+**Part 1(c).** If $r_r \ge \frac{1}{16}$ (final segment $\tau_{r+1} = 1$), then $\frac{d_\varepsilon(X_1 u, X_1 v)}{r_r} \le \frac{1/\sqrt{2}}{1/16} = 8\sqrt{2} < 700(1 + \mathcal R_*)$. Now assume $r_r < \frac{1}{16} = 2^{-4}$, and pick the unique $k \in \{5, \dots, K_\varepsilon\}$ with $2^{-k} \le r_r < 2^{-k+1}$ (so $k - 1 \in \{4, \dots, K_\varepsilon\}$ lies in the exact scale range of $\mathcal R_*$). Choose a maximizing sequence $\omega_n \in \mathcal D_{S^1}$ with $\tau_{\omega_n}^{(r)} \uparrow \tau_{r+1}$ and pass to a convergent subsequence $\omega_{n_j} \to \omega_* \in S^1$. By continuity in $\omega$, for every $t \in [\tau_r, \tau_{r+1}]$ we have $|\Delta_\perp^{(\omega_*)}(t)| \le 2 r_r$, $d(X_t u, X_t v) \le \frac18$ (so $T_t^{(\omega_*)}(u, v)$ has length $\le \frac18 + \frac{1}{32} < \frac12$ and width $\frac12 r_r < \frac{1}{32}$, embedding injectively into $\mathbb T^2$), and $\int_{\tau_r}^{\tau_{r+1}} \gamma_{\omega_*}(s, u, v)\,ds \le 1$.
+
+Write $\omega := \omega_*$, $L(t) := |\Delta_\parallel^{(\omega)}(t)|$, and for a.e. $t \in (\tau_r, \tau_{r+1})$ (reversing $\omega \mapsto -\omega$ if $\Delta_\parallel^{(\omega)}(t) < 0$, which leaves $T_t^{(\omega)}$, $\gamma_\omega$, and $\partial_\omega(b\cdot\omega)$ unchanged) put $q_u(\eta, \sigma) := X_t u + \eta\,\omega + \sigma\,\omega^\perp$ and $q_v(\eta, \sigma) := q_u(\eta, \sigma) + L(t)\,\omega$ for $(\eta, \sigma) \in [-\frac14 r_r, \frac14 r_r]^2$. Then $q_v(\eta, \sigma) - \widehat X_t v = \eta\,\omega + (\sigma - \Delta_\perp^{(\omega)}(t))\,\omega^\perp$ has norm $\le \sqrt{(\frac14)^2 + (\frac94)^2}\,r_r = \frac{\sqrt{82}}{4} r_r < 2.27 r_r < 4.54\cdot 2^{-k} < \rho_* := 4\cdot 2^{-(k-1)} = 8\cdot 2^{-k}$, and $|q_u(\eta, \sigma) - X_t u| \le \frac{\sqrt{2}}{4} r_r < \rho_*$. Averaging
+$$
+\big(b(t, X_t v) - b(t, X_t u)\big)\cdot\omega
+\ =\ \big(b(t, X_t v) - b(t, q_v)\big)\cdot\omega + \big(b(t, q_u) - b(t, X_t u)\big)\cdot\omega + \int_0^{L(t)} \partial_\omega(b\cdot\omega)(t,\, q_u + \xi\,\omega)\,d\xi
+$$
+over $(\eta, \sigma) \in [-\frac14 r_r, \frac14 r_r]^2$ (area $\frac14 r_r^2$) yields:
+- For the first term (radial integration inside $B_{\rho_*}(X_t v)$ with Jacobian $1$, exactly as in Proposition 13.2):
+  $$
+  \frac{4}{r_r^2}\iint_{[-\frac14 r_r, \frac14 r_r]^2} |b(t, X_t v) - b(t, q_v)|\,d\eta\,d\sigma
+  \ \le\ \frac{4}{r_r^2}\cdot\frac{\rho_*^2}{2}\int_{B_{\rho_*}(X_t v)} \frac{|D_x b(t, \zeta)|_F}{d(X_t v, \zeta)}\,d\zeta
+  \ =\ \frac{128\cdot 2^{-2k}}{r_r^2}\cdot 2^{-(k-1)}\,R_{2^{-(k-1)}}(t, X_t v)
+  \ \le\ 256\,r_r\,R_{2^{-(k-1)}}(t, X_t v),
+  $$
+  and identically $\le 256\,r_r\,R_{2^{-(k-1)}}(t, X_t u)$ for the second term.
+- For the third term, substituting $\tilde\xi := \eta + \xi \in [-\frac14 r_r, L(t) + \frac14 r_r]$ integrates $\eta$ over $[-\frac14 r_r, \frac14 r_r]$ (factor $\frac12 r_r$), giving
+  $$
+  \frac{4}{r_r^2}\cdot\frac12 r_r\iint_{T_t^{(\omega)}(u, v)} |\partial_\omega(b\cdot\omega)(t, \zeta)|\,d\zeta
+  \ =\ \Big(L(t) + \frac12 r_r\Big)\,\gamma_\omega(t, u, v).
+  $$
+Setting $y(t) := \frac{L(t) + \frac12 r_r}{r_r}$ ($y(\tau_r) \le \frac32$), we have $|y'(t)| \le 256(R_{2^{-(k-1)}}(t, X_t u) + R_{2^{-(k-1)}}(t, X_t v)) + \gamma_\omega(t, u, v)\,y(t)$ a.e. on $(\tau_r, \tau_{r+1})$. Gronwall's inequality with $\int_{\tau_r}^{\tau_{r+1}} \gamma_\omega \le 1$ gives $y(\tau_{r+1}) \le e(\frac32 + 256\,\mathcal R_*(u, v, r))$, whence $|\Delta(\tau_{r+1})| \le L(\tau_{r+1}) + |\Delta_\perp^{(\omega)}(\tau_{r+1})| \le r_r\,y(\tau_{r+1}) + 2 r_r < 700\,r_r(1 + \mathcal R_*(u, v, r))$, proving (14.7).
+
+**Part 1(d).** Writing $\omega = (\cos\alpha)\,e + (\sin\alpha)\,n$ in the streamline frame of Theorem 12.1 Part 2 (where $D_x b = \begin{pmatrix} e\cdot\nabla v & n\cdot\nabla v \\ \kappa_e v & -e\cdot\nabla v \end{pmatrix}$) directly gives $\partial_\omega(b\cdot\omega) = \omega^T (D_x b)\omega = (\cos^2\alpha - \sin^2\alpha)(e\cdot\nabla v) + \sin\alpha\cos\alpha(n\cdot\nabla v + \kappa_e v) = \cos(2\alpha)(e\cdot\nabla v) + \frac12\sin(2\alpha)(n\cdot\nabla v + \kappa_e v)$. Properties (i)–(iv) follow immediately by checking $\omega = e_0$, $\omega \in \{e_1, e_2\}$, $\omega = e_1$ on the $\pm 45^\circ$ saddle, and Theorem 13.1 Part 3 on `refs/sweeping-parallel-bands.tex`.
+
+**Part 2.** Assume `(H-COUPLE)` holds for all unit-cost flows ($A \le 1$). By Part 1(b), $M_{\mathrm{pair}} = \iint(1 + m_{\mathrm{hyb}})\,d\mu \le 2 + 20 A + C_{\mathrm{hyb}} \le 22 + C_{\mathrm{hyb}}$. By Part 1(c) (eq. 14.7) and Theorem 11.1 Part 1 (eq. 11.3 with $C_0 = 22 + C_{\mathrm{hyb}}$, $C_1 = 700$, $p = 1$, $q = 0$, noting $x \mapsto x(1 + \log(1 + c/x))$ is increasing), every unit-cost flow satisfies
+$$
+E_\varepsilon(\mu, X_1)
+\ \le\ (22 + C_{\mathrm{hyb}})\left(1 + \log 700 + \log\!\left(1 + \frac{32\pi L}{22 + C_{\mathrm{hyb}}}\right)\right)
+\ \le\ 13\,(22 + C_{\mathrm{hyb}})\,(1 + \log L)
+$$
+(using $1 + \log 700 + \log(1 + 32\pi) < 12.2 < 13$). Applying Theorem 11.1 Part 3 (unit-cost reduction) immediately yields (14.8) for arbitrary $A \ge 0$ and the sharp lower bound (14.9) (since $5.1\cdot 10^6\cdot 13 < 6.7\cdot 10^7$). $\square$
+
+---
+
+### 14.3 Numerical Verification of Section 14 [NUMERICAL — 2026-11-27 00:52 EST]
+
+Verified in `scripts/test_sec14_multiepoch_coupling.c` (`clang -O2 -Wall -Wextra -Werror -lm`, zero warnings, 4/4 `PASS`):
+1. **Theorem 14.1 Parts 1–2 (`Test 1 & 2` — Dyadic `(LRS)` inclusion & large-scale / low-drift bounds):** Dyadic series tail ($m \ge 3$) equals `32.0877 <= 33.6` (`per-block = 78.1754 <= 82.0`); on 16-epoch resonant jump-riding and alternating folding boxes across $\delta \in \{0.04, 0.08, 0.16\}$, all large-scale and low-drift measures obeyed eqs. (14.2)–(14.3) (`|large| = |low-drift| = |all|`, e.g. `JumpRide d=0.04`: `0.0176 <= 0.352`, `FoldBox d=0.04`: `0.0486 <= 0.750`); and direct reset simulation verified `48` completed resets with `0` violations of the Part 1 inclusion into $\Omega_{\mathrm{Lag}}(b|_I)$ (`PASS`).
+2. **Theorem 14.1 Part 3 (`Test 3` — 6-epoch $L^1$ upcrossing blowup vs bad-set area bound):** On the $K$-tooth folding sawtooth box ($\delta = 0.2$, $K \in \{20, 40, 80\}$, $16 K$ grid points per side resolving all 5% ramps), $\iint_{\{\partial_y Y_4 < 0\}} |\partial_y Y_4| \in \{0.277,\, 1.362,\, 332.416\}$ exceeded the analytic lower bound $3.5\cdot 10^{-4}\delta^2 K^2 \in \{0.0056, 0.0224, 0.0896\}$ while the bad-set area $|\{|\partial_y Y_4 - 1| \ge \frac12\}|$ shrank cleanly as $O(\delta^2/K^2)$: $\{0.002256,\, 0.000564,\, 0.000141\} \ll 12 A_V A_H = 1.92$ (`PASS`).
+3. **Theorem 14.2 (`Test 4` — Hybrid resets & Gronwall bound on steady shear, Trotterized saddle, and $H_p$ turns):** *(a)* On a $22.5^\circ$ steady shear ($M = 100$), $|\partial_e(b\cdot e)| = 1.7\cdot 10^{-15}$, $m_{\mathrm{hyb}} = 0$, stretch `100.0 < 700(1+R_*)`; *(b)* on the Trotterized $\pm 45^\circ$ hyperbolic saddle ($M = 4$, $K = 40$ switches), naive strip-width resets failed (`m_strip = 0`, `max|dy|/r0 = 1.361 < 2`, stretch `54.49`), whereas Trigger 3 fired `m_hyb = 4` times with `max seg = 2.717 < 700`; *(c)* on `refs/sweeping-parallel-bands.tex` $H_p$ quarter-turns ($p \in \{4, 16, 64\}$), Trigger 2 fired identically `31` times across all $p$ (`PASS`).
+
+---
+
+## 15. Summary of Results and Open Gaps (2026-11-27 00:52 EST)
 
 | Goal (`SHARP-TARGET.md` / `brief.md`) | Main proved results in `research.md` | Sharpness / remaining gap |
 |---|---|---|
-| **Sharp Target: settle optimal rate ($\operatorname{cost} \ge c L/\log L$ vs $o(L/\log L)$ counterexample)** | **Section 13 — `(Q0)` Reset Count & Miter-Joint Resets:** **Theorem 13.1** proves the unconditional coarea + record-breaking short-component bound ($\le 8 A$ across all $L$ scales for arbitrary pure $S_V + S_H$, reducing $\iint m_{\mathrm{sh}}\,d\mu$ losslessly up to factor $4$ to isolated long-edge crossings on $E_r^{\mathrm{rec}}$, eq. 13.1), proves two sharp obstructions killing naive unsigned $\iint |g_H'|\,W_H^{\mathrm{comp}}$ (time oscillation) and record-breaking $\iint |g_H'|\,W_H^{\mathrm{rec}}$ (spatial dipole) bounds (eqs. 13.2–13.3), and proves the exact $p$-independent miter-joint turning identity $\int_0^{T_q}\int_{C_p}|(w_p\cdot\nabla) n| = \frac{\pi}{2}|C_p|$ matching `refs/sweeping-parallel-bands.tex` uniformly as rank-2 mass $\to 0$ (eq. 13.4). **Proposition 13.2** proves $\|D\widehat X_1\|_{L^1} < 8 e^A$ ($E_\varepsilon < 20 + 2 A$, zero $\log L$) for lifted monotone pure $S_V + S_H$ on $\mathbb R^2$ ($m_{\mathrm{sw}} = \infty$, $g_V', g_H' \ge 0$), serving as a structural barrier showing that escaping $\log\|DX_1\|_{L^1} \lesssim A$ requires non-monotone folding. **Theorem 13.3** proves the exact constant-$1$ 2D cross-coupled rising-sun inequality $|\Omega_{++}(F_V, F_H)| \le A_V A_H$ (eq. 13.7), the degree-$1$ fiber upcrossing bound (13.8), unconditional quadratic folding `(Q0)` bounds $\iint m_{\mathrm{sh}}\,d\mu \le 60 A_V A_H$ (2-step) and $\le 1440 A_V A_H$ (4-step, including $90^\circ$ sawtooth rotations, eq. 13.9), and the $m_{\mathrm{sw}} = \infty$ single-epoch reset bound $\le 16 A$ (eq. 13.10). **Section 12 (verified `Correct` in `referee.md` Entries 25–26):** **Theorem 12.1** proves $2\pi$ `HL-LOCAL-COOP` (resolving separated `(Q0)` via $\mathcal O_{\mu, X_1}$) and the Streamline-Frame Turning Law; **Proposition 12.2** closes three routes; **Theorem 12.3** proves $\frac12\mathcal E_{\mathrm{pair}} - \log 4 \le \mathcal I_{\mathrm{conc}}^{\mathrm{pt}} \le \frac{73}{2}\mathcal E_{\mathrm{pair}}$ (equivalent to `(S1)`, implying `(S2)`). **Section 11 (verified `Correct` in Entry 24):** **Theorem 11.1** reduces `(S1)` to pair resets with $M_{\mathrm{pair}} \le C(1 + A)$ and `(Q0)` to $\iint m_{\mathrm{sh}}\,d\mu \le C(1 + A)$. | Optimal rate remains open in $[\log L,\, L/\log L]$. By Theorems 11.1, 12.1, 13.1, and 13.3, resolving `(Q0)` reduces to controlling multi-epoch isolated long-edge crossings in (13.1) on **folding, finely intermixed** pure $S_V + S_H$ flows with $> 4$ epochs (extending the 2D rising-sun / fiber upcrossing mechanism of Theorem 13.3 to $m_{\mathrm{sw}} = \infty$); by Theorem 12.3, full `(S1)` for general smooth flows is equivalent to $\int\log^+\Lambda_{\mathrm{conc}}^{\mathrm{pt}}(X_1; u)\,du \le C(1 + A)(1 + \log(1 + L A))$, and proving `(S1)` via resets requires coupling `(Q0)` with spatial streamline turning (12.7)/(13.4). |
-| **Prior General-Flow & Restricted-Class Results (verified `Correct` in `referee.md` Entries 1–26 & `second-referee-sec8.md`)** | **Section 8 (Theorems 8.4–8.5):** Unconditional $M(\varepsilon) \ge 10^{-15}\log\log(1/\varepsilon)$ and $\omega_*(R; 1) \le 4\cdot 10^8/\log\log R$ (independently confirmed `Correct` by both referees). **Sections 9–10:** Conditional $L^{1/4}/\sqrt{\log L}$, all-scales multi-band $O(\sqrt{m c L})$, and moving-disk no-go theorems. **Sections 1–7:** All verified `Correct` in Entries 1–17. | Intermediate-rate and restricted-class lines are closed per `SHARP-TARGET.md`; all active work targets the sharp $L/\log L$ rate (in either direction). |
+| **Sharp Target: settle optimal rate ($\operatorname{cost} \ge c L/\log L$ vs $o(L/\log L)$ counterexample)** | **Section 14 — Multi-Epoch `(Q0)` Extension & Exact `(S1)` Coupling:** **Theorem 14.1** reduces full $m_{\mathrm{sw}} = \infty$ `(Q0)` via dyadic cost-time intervals to the $\mu$-free, $\varepsilon$-free Lagrangian cross-coupled rising-sun bound $|\Omega_{\mathrm{Lag}}(b)| \le C_0 A\varphi(A)$ (eq. 14.1), resolves unconditionally **all** large-scale ($|\Omega_{\mathrm{Lag}}^{\mathrm{large}}| \le 192 A_V A_H$, eq. 14.2) and low-drift ($|\Omega_{\mathrm{Lag}}^{\le \mathrm{drift}}| \le 384 A_V A_H(1 + \log^+\frac{1}{192 A_V A_H})$, $\iint m_{\mathrm{sh}}^{\mathrm{low\text{-}drift}}\,d\mu \le 82 + 83 A$, eqs. 14.3–14.4) regimes for all $m_{\mathrm{sw}} = \infty$, and proves for 6 epochs both the uniform bad-set bound $|\{|\partial_y Y_4 - 1| \ge \frac12\}| \le 12 A_V A_H$ and the folding sawtooth $L^1$ upcrossing blowup $> 3.5\cdot 10^{-4}\delta^2 K^2$ (eqs. 14.5–14.6). **Theorem 14.2** proves the exact **Coupling Theorem** from hybrid transverse/tube resets `(H-COUPLE)` + spatial streamline turning ($\iint m_{\mathrm{turn}}\,d\mu \le 20 A$, matching `refs/sweeping-parallel-bands.tex` uniformly in $p \ge 2$) to full `(S1)` and $\operatorname{cost}(b) \ge c L/\log L$ via an unconditional 2D Riesz-square + Tube Gronwall bound $< 700(1 + \mathcal R_*)$ (eqs. 14.7–14.9). **Sections 11–13 (ALL verified `Correct` in `referee.md` Entries 24–28):** Theorem 11.1 (pair-reset reduction & Kantorovich duality), Theorem 12.1 ($2\pi$ `HL-LOCAL-COOP` & streamline-frame turning law), Theorem 12.3 (`(S1)` $\iff \mathcal I_{\mathrm{conc}}^{\mathrm{pt}} \implies$ `(S2)`), Theorem 13.1 (lossless coarea short-component bound $\le 8 A$, sharp $W_H$ obstructions, $p$-independent miter-joint turning), Proposition 13.2 (lifted monotone $W^{1, 1}$ barrier), Theorem 13.3 (exact constant-$1$ 2D cross-coupled rising-sun inequality & quadratic 2/4-step folding `(Q0)` bounds). | Optimal rate remains open in $[\log L,\, L/\log L]$. By Theorem 14.1, closing full $m_{\mathrm{sw}} = \infty$ `(Q0)` reduces to bounding **Sub-regime 2D** of `(LRS)` (simultaneous high-drift small-scale trajectories $V_{1, I} > D$, $V_{2, I} > r$ with $D < \frac12 A_H(I)$, $r < \frac12 A_V(I)$, e.g. double resonant jump-riding) by $C_0 A\varphi(A)$ with $\int_0^1 \frac{\varphi(a)}{a}\,da < \infty$. By Theorem 14.2, lifting `(Q0)` to full `(S1)` and $\operatorname{cost}(b) \ge c L/\log L$ reduces to proving the unit-cost hypothesis `(H-COUPLE)` ($\iint m_{\mathrm{trans+tube}}\,d\mu \le C_{\mathrm{hyb}}$) for general smooth flows. |
+| **Prior General-Flow & Restricted-Class Results (verified `Correct` in `referee.md` Entries 1–28 & `second-referee-sec8.md`)** | **Section 8 (Theorems 8.4–8.5):** Unconditional $M(\varepsilon) \ge 10^{-15}\log\log(1/\varepsilon)$ and $\omega_*(R; 1) \le 4\cdot 10^8/\log\log R$ (independently confirmed `Correct` by both referees). **Sections 9–10:** Conditional $L^{1/4}/\sqrt{\log L}$, all-scales multi-band $O(\sqrt{m c L})$, and moving-disk no-go theorems. **Sections 1–7:** All verified `Correct` in Entries 1–17. | Intermediate-rate and restricted-class lines are closed per `SHARP-TARGET.md`; all active work targets the sharp $L/\log L$ rate (in either direction). |
 
 ---

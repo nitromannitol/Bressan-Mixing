@@ -71,6 +71,10 @@ Updated 2026-11-27 00:02 EST, against `research.md` as of 2026-11-26 23:58 (2123
 - **The sharp construction** (13.1(3)): resets there are paid by spatial turning of the shear direction, $\ge\frac\pi2(1-\eta)n\asymp$ cost for every $p$, while the rank-2 mass tends to $0$. A proof of (S1) must charge resets to $|D_xb|$ itself.
 - **Route ruled out:** dwell-time bounds of the kind suggested in construct §14.4 (13.1(2)).
 - *Update 00:16:* Neon Theorem 13.3 (Correct) adds a cross-coupled 2D rising-sun inequality ($|\Omega_{++}|\le A_VA_H$). It gives quadratic bounds $\lesssim A_VA_H$ on resets for 2- and 4-epoch shear flows, with any folding, and bounds resets driven by a single epoch by $16A$ for any number of switches. (Q0) now reduces to resets assembled from many small epochs.
+
+*Update 00:59 EST: Neon §14 (both theorems Correct; both are conditional reductions).*
+- **Toward (Q0)** (Theorem 14.1): (Q0) follows from a one-particle Lagrangian rising-sun bound (LRS), $|\Omega_{\rm Lag}(b)|\le C_0A\varphi(A)$. The large-scale and low-drift regimes are settled unconditionally. What remains is particles that drift farther than the witnessing scales in both directions.
+- **Toward (S1)** (Theorem 14.2): an explicit reset rule for **every** smooth flow has the between-reset bound $<700(1+\mathcal R_*)$, and turning and cap resets contribute $\le1+20A$. So **(H-COUPLE)** ($\iint m_{\rm trans+tube}\,d\mu\le C$ at unit cost) implies (S1) and cost $\ge cL/\log L$. (H-COUPLE) is open, at least as hard as (Q0), and not yet checked on the sharp construction.
 - Prop 13.2 bounds lifted monotone shear flows ($E_\varepsilon<20+2A$). Its hypothesis excludes every nontrivial torus flow, so it is a heuristic for why folding is needed.
 
 *Update 00:02 EST: Carbon Theorem 17.2 (correct after a local fix).*
