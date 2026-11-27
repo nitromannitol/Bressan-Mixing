@@ -132,6 +132,17 @@ Updated 2026-11-27 03:40 EST, against `research.md` as of 2026-11-27 03:39 (3976
 - (Q0): resets with $rD\ge\eta_{\rm eff}(\delta)=\frac14e^{-\delta^{-1/2}/(2\log^2(1/\delta))}$ on windows of cost $\delta$ contribute $\le305+306A$. A random-shift trisection tree gives $|\Omega^{(rD\ge\frac143^{-K})}_{\rm Lag}|\lesssim K^2A_VA_H$.
 - The open part of (Q0) is still windows $\delta\in(cL^{-2},\frac1{32}]$ with $rD<\eta_{\rm eff}(\delta)$. Since $\eta_{\rm eff}\ge0.018$ for $\delta\ge10^{-6}$, that is almost all scales on windows of moderate cost.
 - Carbon Theorem 20.1 is now Correct, with the stage-1 flux included.
+
+*Update 03:45 EST: Carbon §21.* Overlap and packet-localization bounds for (H-COUPLE-WEAK/END), all for restricted settings.
+- **Theorem 21.1 (Correct):** $\iint m\le48\,M_{\rm ov}\,\mathrm{cost}$ in terms of the multiplicity of the space-time tubes.
+- **Theorem 21.2 (Correct after a local fix):** for disjoint packets, $\iint m\le\sum_\alpha(4+9M_\alpha)|Q_\alpha|$.
+- **Theorem 21.3 (Correct after a local fix):** a comoving-box tree for general flows, with a logarithmic loss.
+- None of these proves (H-COUPLE-WEAK) or (S1) for general flows.
+
+*Update 03:58 EST: Neon §19 (all three theorems Correct).*
+- **For every smooth flow** (19.2(1c)), resets driven by level-set components of perimeter $\le\kappa R$, summed over all scales, contribute $\le544\kappa A$, with no logarithmic loss. Every dyadic shell contributes $\le192A$.
+- What remains of (H-COUPLE-WEAK/TS/END) are resets that are slow for their scale, have low strain, and are driven by large sheets. (Q0) lies entirely in this class and is unchanged.
+- The tiled dipoles $b_{\delta,N}$ satisfy (S1), and mixing with them costs $\Omega(L)$ (19.1).
 - Prop 13.2 bounds lifted monotone shear flows ($E_\varepsilon<20+2A$). Its hypothesis excludes every nontrivial torus flow, so it is a heuristic for why folding is needed.
 
 *Update 00:02 EST: Carbon Theorem 17.2 (correct after a local fix).*

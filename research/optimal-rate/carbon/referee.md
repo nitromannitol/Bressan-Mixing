@@ -9,7 +9,7 @@ Background results used without a new check:
 
 ## Status table
 
-Updated 2026-11-27 03:33 EST, against `research.md` as of 2026-11-27 03:28 (2508 lines). §20 rows use the 02:51 numbering; §19 rows use the 02:19 numbering (unchanged); §18 rows use the 01:31 numbering (unchanged); §17 rows use the 23:58 numbering (unchanged). §16 rows use the 21:45 numbering. §15 rows use the 20:53 numbering; lines up to 1700 are unchanged from 20:09 except line 1623. Line numbers: §§1–3.1 unchanged; Proposition 3.3 is at line 418, Theorem 3.4 at line 428; §7 rows use the current numbering (Theorem 7.2 at line 774, Proposition 7.5 at line 895); Theorem 8.1 is at line 965; §9 rows use the 17:49 numbering (unchanged at 18:19), §10 rows the 18:19 numbering (unchanged at 18:36), §11 rows the 18:36 numbering (unchanged at 19:08), §12 rows the 19:08 numbering (unchanged at 19:59), §13 rows the 19:59 numbering (unchanged at 20:09), §14 rows the 20:09 numbering. No lower bound for general flows has been claimed. Theorem 9.1 shows that the route through $\eta^*$ (Theorem 7.2) is empty.
+Updated 2026-11-27 03:45 EST, against `research.md` as of 2026-11-27 03:42 (2677 lines). §21 rows use the 03:42 numbering; §20 rows use the 02:51 numbering; §19 rows use the 02:19 numbering (unchanged); §18 rows use the 01:31 numbering (unchanged); §17 rows use the 23:58 numbering (unchanged). §16 rows use the 21:45 numbering. §15 rows use the 20:53 numbering; lines up to 1700 are unchanged from 20:09 except line 1623. Line numbers: §§1–3.1 unchanged; Proposition 3.3 is at line 418, Theorem 3.4 at line 428; §7 rows use the current numbering (Theorem 7.2 at line 774, Proposition 7.5 at line 895); Theorem 8.1 is at line 965; §9 rows use the 17:49 numbering (unchanged at 18:19), §10 rows the 18:19 numbering (unchanged at 18:36), §11 rows the 18:36 numbering (unchanged at 19:08), §12 rows the 19:08 numbering (unchanged at 19:59), §13 rows the 19:59 numbering (unchanged at 20:09), §14 rows the 20:09 numbering. No lower bound for general flows has been claimed. Theorem 9.1 shows that the route through $\eta^*$ (Theorem 7.2) is empty.
 
 
 **Sharp-target status (2026-11-26 21:37 EST).** The only target is now the sharp bound $\operatorname{cost}\ge cL/\log L$, through (S1) or (S2) of `~/bressan-neon-cp/SHARP-TARGET.md`. Claims toward either are refereed first, and each is tested against the construction of `refs/sweeping-parallel-bands.tex`. As of this time, **no result in any of the three research files claims (S1) or (S2)** for general flows.
@@ -129,6 +129,17 @@ Updated 2026-11-27 03:33 EST, against `research.md` as of 2026-11-27 03:28 (2508
 - (Q0): resets with $rD\ge\eta_{\rm eff}(\delta)=\frac14e^{-\delta^{-1/2}/(2\log^2(1/\delta))}$ on windows of cost $\delta$ contribute $\le305+306A$. A random-shift trisection tree gives $|\Omega^{(rD\ge\frac143^{-K})}_{\rm Lag}|\lesssim K^2A_VA_H$.
 - The open part of (Q0) is still windows $\delta\in(cL^{-2},\frac1{32}]$ with $rD<\eta_{\rm eff}(\delta)$. Since $\eta_{\rm eff}\ge0.018$ for $\delta\ge10^{-6}$, that is almost all scales on windows of moderate cost.
 - Carbon Theorem 20.1 is now Correct, with the stage-1 flux included.
+
+*Update 03:45 EST: Carbon §21.* Overlap and packet-localization bounds for (H-COUPLE-WEAK/END), all for restricted settings.
+- **Theorem 21.1 (Correct):** $\iint m\le48\,M_{\rm ov}\,\mathrm{cost}$ in terms of the multiplicity of the space-time tubes.
+- **Theorem 21.2 (Correct after a local fix):** for disjoint packets, $\iint m\le\sum_\alpha(4+9M_\alpha)|Q_\alpha|$.
+- **Theorem 21.3 (Correct after a local fix):** a comoving-box tree for general flows, with a logarithmic loss.
+- None of these proves (H-COUPLE-WEAK) or (S1) for general flows.
+
+*Update 03:58 EST: Neon §19 (all three theorems Correct).*
+- **For every smooth flow** (19.2(1c)), resets driven by level-set components of perimeter $\le\kappa R$, summed over all scales, contribute $\le544\kappa A$, with no logarithmic loss. Every dyadic shell contributes $\le192A$.
+- What remains of (H-COUPLE-WEAK/TS/END) are resets that are slow for their scale, have low strain, and are driven by large sheets. (Q0) lies entirely in this class and is unchanged.
+- The tiled dipoles $b_{\delta,N}$ satisfy (S1), and mixing with them costs $\Omega(L)$ (19.1).
 - Prop 13.2 bounds lifted monotone shear flows ($E_\varepsilon<20+2A$). Its hypothesis excludes every nontrivial torus flow, so it is a heuristic for why folding is needed.
 
 *Update 00:02 EST: Carbon Theorem 17.2 (correct after a local fix).*
@@ -193,6 +204,9 @@ Updated 2026-11-27 03:33 EST, against `research.md` as of 2026-11-27 03:28 (2508
 | Theorem 19.2 (lines 2330–2364) | **Correct** | (1) A steady unit-cost vortex in $B_\varepsilon$ refutes the unsigned (H-COUPLE) of Neon Theorem 14.2, with $\iint m_{\rm trans+tube}\gtrsim L$ while $E_{\rm pair}\to0$. This confirms Neon Theorem 15.2(1) independently. (2) A signed, time-integrated flux trigger $|\mathcal J^{(\omega)}_{\rm flux}|\ge2r_r$ gives a between-reset bound **without Gronwall**, $<256(1+\mathcal R_*)$. It vanishes on the vortex, on rapid oscillations and on pure shears. So (H-COUPLE$_{\rm net}$) implies (S1). It is open. |
 | Theorem 20.1 (lines 2409–2442) | **Correct** (local fix made at 03:28) | (1) Neither $m^{\rm end}$ nor $m_{\rm net}$ dominates the other flow by flow (two explicit unit-cost flows). (2) **(H-COUPLE-WEAK):** a ramp-gated, scale-normalized signed-flux trigger, with expansion by $\frac32$ and a between-reset bound $<768(1+\mathcal R_*)$ **without Gronwall**. It implies (S1); it is open. *Fix made at 03:28:* the stage-1 flux $|\mathcal J_1|<4\varepsilon$ is now included, and with $\alpha_\varepsilon=48\varepsilon$ the stage-2 flux is $>10.56\varepsilon$, so $|\mathcal J|>6.56\varepsilon>2r_0$. (H-COUPLE-WEAK) is now called a segment-wise relaxation. |
 | Theorem 20.2 (lines 2446–2479) | **Correct** | (1) $\|v-\bar v\|_2\le\frac1{\sqrt2}\|Dv\|_1$, which bounds comoving path lengths in $L^2$ by the cost. Hence, **for every smooth flow**, resets with $r_r\ge{\rm cost}(b|_I)^\alpha$, $\alpha<\frac12$, contribute $\le\frac{17}{1-2^{-(1-2\alpha)}}(1+A)$. (2) The threshold $\frac12$ is sharp: a crossed-dipole flow of cost $\delta$ with zero strain along the pair forces a reset on area $\asymp\delta$ at $r_0\asymp\delta^{1/2}$. So per-window bounds cannot simply be summed below ${\rm cost}^{1/2}$. |
+| Theorem 21.1 (lines 2517–2555) | **Correct** | For any smooth flow and any partition of the weak (or end) resets into single-shell clusters with space-time tubes: $\iint m_{\rm trans+weak}\le48\,M_{\rm ov}\,\mathrm{cost}(b)$, where $M_{\rm ov}$ is the overlap multiplicity of the tubes (measured with weight $|Db|$). A tool: it gives (S1)-type bounds only where $M_{\rm ov}=O(1)$ can be shown. |
+| Theorem 21.2 (lines 2563–2597) | **Correct after a stated local fix** | Flows made of packets with disjoint open comoving space-time boxes: $\iint m\le\sum_\alpha(4+9M_\alpha)|Q_\alpha|$, where $M_\alpha=\int\|Db_\alpha\|_\infty$. This settles every ensemble of cost-saturated packets with $M_\alpha\le M_0$, including multiscale ensembles of Carbon's dipoles. *Fix:* the claim $\sum_\alpha\delta_\alpha\le M_{\rm pkt}\,\mathrm{cost}(b)$ in Part 2 is false when packets overlap ($b_2=-b_1$ gives cost $0$); restrict Part 2 to disjoint packets. |
+| Theorem 21.3 (lines 2605–2646) | **Correct after a stated local fix** | (1) Local Loomis–Whitney bounds: $\frac12$ for compact support (not sharp: the same proof gives $\frac1{2\sqrt2}$), $\sqrt2$ on squares, $2$ on rectangles of aspect ratio $\le3$. (2) A random-shift comoving-box tree for any smooth flow: saturated leaves have area $\le e\delta/\kappa_0$, and the remaining trajectories stay in comoving boxes of diameter $<r_*$. *Fix:* $c_Q^2/W_k^2\le4c_Q^2/|Q|$, not $\le c_Q^2/|Q|$, so the escape bound is $4096eK_4^3\kappa_0\delta$, not $1024e$. |
 
 ## Entries
 
@@ -1435,3 +1449,67 @@ The only changes are to §20: the wording of the §20 title and introduction, th
 *Precision point.* Line 2383 now states that the comparison holds segment by segment: Trigger 3$_{\rm weak}$ firing on $[\tau_r,t]$ forces Trigger 3$^{\rm end}$ to reach $\frac13$. Because the two reset partitions diverge after the first reset, this is not a global inequality between the counts. This matches item 83.
 
 **Verdict: Correct.** No local fixes remain open in this report.
+
+## Entry 25 — 2026-11-27 03:45 EST (snapshots of `research.md` as of 2026-11-27 03:40 and 03:42, 2677 lines at 03:42)
+
+New: §21 (lines 2490–2656), with Theorems 21.1–21.3 on (H-COUPLE-WEAK) for general flows. Carbon revised it at 03:42, removing in-progress asides from the 03:40 text and fixing the shell bookkeeping and the measurability argument of 21.1. I reviewed the 03:42 text. The changelog records the 03:35 adoption of item 83.
+- The scope note is accurate. §21 does not prove (H-COUPLE-WEAK), (S1) or (S3) for general flows, and claims no construction.
+- Two local fixes are needed (items 88 and 89).
+
+### 87. Theorem 21.1 (lines 2517–2555): Correct
+
+- *Shells.* With $k=\lfloor\log_2(1/r_r)\rfloor+1$ we have $r_r\in(2^{-k},2^{-k+1}]$. Before $\tau_{\rm exit}$, $|\Delta|<\frac32r_r\le3\cdot2^{-k}=L_k$, and $\frac12r_r>\delta_k=2^{-k-1}$. Since $r_r<\frac18$, $k\ge4$, $L_k\le\frac3{16}$ and $Q_k$ embeds in $\mathbb T^2$.
+- *Measurability (03:42 version).*
+  - Lusin gives compact pieces $K_{r,m}$ of full $\mu$-measure on which $(\tau_r,\tau_{\rm exit})$ is continuous.
+  - With closed time intervals $[\tau_r+\frac1n,\tau_{\rm exit}-\frac1n]$ and closed $Q_k$, each piece of the tube is a continuous image of a compact set. So $\mathcal T^{\rm iso}_{\rm traj}(\widetilde E_\alpha)$ is $\sigma$-compact.
+  - This is correct. (Alternatively, the tube is the projection of a Borel set, hence analytic and universally measurable.)
+- *Main estimate.*
+  - Lemma 12.4 of the construct notes bounds $|f(X_tv)-f(X_tu)|$ by kernels of mass $2L_k$ acting on $|\partial_jf|$ at $X_tu+\xi$ and $X_tv+\xi$.
+  - For a fixed pair the indicators of $(\tau_r,\tau_{\rm exit})$ have sum $\le1$, and $(t,X_tu+\xi)$ lies in the tube.
+  - Then $\mu_i\le{\rm Leb}$ and area preservation give $\int_{\mathcal T_\alpha(t)}|\partial_jb_i|$.
+  - Constants: $4L_k/\delta_k=24$ and $\sum_{i,j}|\partial_jb_i|\le2|Db|_F$, so $48$.
+- (21.2) follows by summing over the clusters.
+- **What it means.** This is a reformulation, not a bound. With natural tubes, $M_{\rm ov}$ can be of order the number of shells, about $L$. (S1) would need $M_{\rm ov}=O(1)$ for some choice of partition.
+
+### 88. Theorem 21.2 (lines 2563–2597): Correct after a stated local fix
+
+*Part 1 (correct).*
+- Each packet vanishes on $\partial Q_\alpha$. Two closed squares with disjoint interiors cannot have a boundary point of one inside the other. So $\tilde b=0$ on $\partial Q_\alpha$ throughout $I_\alpha$, and $\mathrm{int}\,Q_\alpha$ is invariant.
+- For each counted reset, one endpoint moves $\ge\frac14r_r$.
+- *Case 1* (the reset lies inside $(a_\alpha,c_\alpha)$ and $u\in\mathrm{int}\,Q_\alpha$).
+  - If $v$ is also inside, Gronwall on the convex square gives $\int\|Db_\alpha\|_\infty\ge\log\frac32$.
+  - If $v$ is outside, the boundary point $p_*$ on the segment is stationary. Then $|\dot{\hat X}u|\le g_\alpha|\hat Xu-p_*|$ gives $\frac14r_r\le r_r(e^{\int g_\alpha}-1)$, so $\int g_\alpha\ge\log\frac54$.
+  - Hence there are $\le M_\alpha/\log\frac54<4.5M_\alpha$ such resets per pair with $\tilde X_{a_\alpha}u\in\mathrm{int}\,Q_\alpha$.
+- *Case 2.* The point $u$ moved, so it was inside some active packet $\alpha$, hence inside $\mathrm{int}\,Q_\alpha$ throughout $I_\alpha$. Not being Case 1 forces $a_\alpha\in[\tau_r,\tau_{r+1})$ or $c_\alpha\in(\tau_r,\tau_{r+1}]$. That allows at most $2$ such resets per packet.
+- Integrating $\mathbf 1[\tilde X_{a_\alpha}u\in\mathrm{int}\,Q_\alpha]$ against $\mu$ gives $\le|Q_\alpha|$, and the symmetric term for $v$ doubles the bound.
+- When the spatial supports are disjoint at each time, $\mathrm{cost}(b)=\sum_\alpha\delta_\alpha$, which gives (21.4).
+
+*Part 2 (the fix).*
+- The statement asserts that $\sum_\alpha\delta_\alpha\le M_{\rm pkt}\,\mathrm{cost}(b)$ when packets overlap with multiplicity $M_{\rm pkt}$. This is false, because overlapping packets can cancel.
+- Counterexample: take any packet $b_1=\phi$ and $b_2=-\phi$ in the same box. Then $M_{\rm pkt}=2$ and $\mathrm{cost}(b)=0<2\delta$.
+- Only $\mathrm{cost}(b)\le\sum_\alpha\delta_\alpha$ holds in general. The proof says Part 2 follows "immediately" only in the disjoint case.
+- *Fix:* state Part 2 for disjoint packets ($M_{\rm pkt}=1$), where it follows from Part 1, or drop the overlapping case.
+
+*Scope.* The class is packets with a bounded scale-invariant Lipschitz budget $M_\alpha$. Inside one packet the bound is the Lipschitz (Gronwall) count, localized. Cascades inside a packet (unbounded $M_\alpha$) are not covered, as the scope note says.
+
+### 89. Theorem 21.3 (lines 2605–2646): Correct after a stated local fix
+
+*Part 1.*
+- (a) The inequality holds, but "sharp constant $\frac12$" is not justified. The same proof gives $\|f\|_2^2\le\frac14ab\le\frac18\|\nabla f\|_1^2$, using $ab\le\frac12(a^2+b^2)$ and $a^2+b^2\le\|\nabla f\|_1^2$ (Minkowski). So $\|v\|_2\le\frac1{2\sqrt2}\|Dv\|_1$. The test value $0.251$ is consistent with this.
+- (b) Integrating the product gives $(a+\frac{A_2}{A_1}b)(b+\frac{A_1}{A_2}a)=\frac{A_1}{A_2}a^2+2ab+\frac{A_2}{A_1}b^2$. The displayed formula (line 2635) has the two ratios swapped. This does not affect $\sqrt2$ on squares, nor $2$ for aspect ratios in $[\frac13,3]$ (via $2ab\le a^2+b^2$ and $a^2+b^2\le\|\nabla f\|_1^2$).
+
+*Part 2.*
+- *Drift margin.* $|c_{Q,\rm new}-c_Q|\le2c_{\rm par}/W_k<128\kappa_0W_k$, using $|Q^{\rm ext}|\ge W_k^2$, $|Q_{\rm par}|\le64W_k^2$ and the rectangle bound $2$ on $Q^{\rm ext}_{\rm par}$ (aspect $<2$). This is $<\frac3{16K_4}W_k=\delta_{{\rm col},k-1}-\delta_{{\rm col},k}$ exactly when $128/700<3/16$. The constant $\frac1{700K_4}$ is needed; $\frac1{600}$ would fail.
+- *Children.* Cuts on $\alpha+\theta+\mathbb Zw$ with merged stubs give lengths in $[w,2w]$, and almost surely between 3 and 7 children per axis. Each point is within $\delta_{{\rm col},k}$ of a cut with probability $\le2\gamma$. So $S_{k+1}\le(1+2\gamma)^2S_k$, where $S_k$ is the sum of $c$ over the saturated leaves so far plus the active cells at level $k$. This gives $\sum_{\rm sat}c_Q<e\delta$.
+- *Escape set (the fix).*
+  - $\|V^{\rm stop}_Q\|_{L^2(Q)}\le2c_Q$, by Minkowski in time, the stopping, and LW on $Q^{\rm ext}$. So $|\mathcal E_{\rm esc}(Q)|\le4c_Q^2/\delta_{{\rm col},k}^2=1024K_4^2c_Q^2/W_k^2$.
+  - The next step, "$\le1024K_4^2c_Q^2/|Q|$", goes the wrong way. Since $|Q|\in[W_k^2,4W_k^2]$, the correct step is $c_Q^2/W_k^2\le4c_Q^2/|Q|<4\kappa_0c_Q$.
+  - Hence $|\mathcal E_{\rm esc}(Q)|<4096K_4^2\kappa_0c_Q$ and $|\mathcal E_{\rm esc}|<4096eK_4^3\kappa_0\delta$ (the level-0 term $128K_4^2\kappa_0\delta$ is absorbed).
+  - *Fix:* replace $1024e$ by $4096e$ in (21.8) and in the introduction.
+- *Fine leaves.* The diameter is $<r_*$, and non-escaped trajectories stay in their comoving boxes.
+- *Scope.* With $\kappa_0\asymp1/K_4\asymp1/\log(1/r_*)$, the saturated area is $\lesssim\delta\log(1/r_*)$ and the escape set is $\lesssim K_4^2\delta$. This is a structural decomposition with a logarithmic loss, not a reset bound.
+
+### 90. §21.4 [NUMERICAL]
+
+- I recompiled `scripts/verify_sharp_target_s1_s2.c` with `-Werror` and reran all of it: 0.9 s, every test passes. Test 7 reproduces exactly: $C_0=1.599$, $M_0=98.44$, nested ratio $0.11725$ at $K=2$ and $K=8$, Z-order $0.6253$ at $K=2,3$, coarse $0.0000$, the LW ratio $0.25107$, aspect $1.99$, $1.13111\le1.21$.
+- The test does not exercise the escape-set bound of 21.3(2).

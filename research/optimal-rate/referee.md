@@ -6,7 +6,7 @@ Background results used without a new check (checked in `earlier/referee.md`): T
 
 ## Status table
 
-Updated 2026-11-27 03:33 EST, against `research.md` as of 2026-11-27 03:24 (4978 lines). Rows for §10 use the 21:48 numbering, §11 the 22:38 numbering, §12 the 23:32 numbering (all unchanged), §13 the 23:53 numbering. Rows for §8 use the 20:35 numbering (unchanged at 21:02 except line 2714); rows for §9 use the 21:11 numbering. Line numbers up to line 1416 are those of the 14:37 version, which are unchanged; rows added at 16:49 use the 16:42 numbering; rows added at 17:22 use the 17:10 numbering, rows added at 18:03 use the 17:59 numbering (lines up to 1967 are unchanged at 18:23), and rows added at 18:27 use the 18:23 numbering. "Fixed" means that the fix has been made in `research.md` and I have checked the revised text. (Entries 1 and 2 were first stamped 13:40 and 13:55 by mistake. They were written at about 13:20 and 13:24.)
+Updated 2026-11-27 03:58 EST, against `research.md` as of 2026-11-27 03:54 (5154 lines). Rows for §19 use the 03:54 numbering; rows for §18 and earlier are unchanged (§18 was not edited). Rows for §10 use the 21:48 numbering, §11 the 22:38 numbering, §12 the 23:32 numbering (all unchanged), §13 the 23:53 numbering. Rows for §8 use the 20:35 numbering (unchanged at 21:02 except line 2714); rows for §9 use the 21:11 numbering. Line numbers up to line 1416 are those of the 14:37 version, which are unchanged; rows added at 16:49 use the 16:42 numbering; rows added at 17:22 use the 17:10 numbering, rows added at 18:03 use the 17:59 numbering (lines up to 1967 are unchanged at 18:23), and rows added at 18:27 use the 18:23 numbering. "Fixed" means that the fix has been made in `research.md` and I have checked the revised text. (Entries 1 and 2 were first stamped 13:40 and 13:55 by mistake. They were written at about 13:20 and 13:24.)
 
 
 **Sharp-target status (2026-11-26 21:37 EST).** The only target is now the sharp bound $\operatorname{cost}\ge cL/\log L$, through (S1) or (S2) of `~/bressan-neon-cp/SHARP-TARGET.md`. Claims toward either are refereed first, and each is tested against the construction of `refs/sweeping-parallel-bands.tex`. As of this time, **no result in any of the three research files claims (S1) or (S2)** for general flows.
@@ -126,6 +126,17 @@ Updated 2026-11-27 03:33 EST, against `research.md` as of 2026-11-27 03:24 (4978
 - (Q0): resets with $rD\ge\eta_{\rm eff}(\delta)=\frac14e^{-\delta^{-1/2}/(2\log^2(1/\delta))}$ on windows of cost $\delta$ contribute $\le305+306A$. A random-shift trisection tree gives $|\Omega^{(rD\ge\frac143^{-K})}_{\rm Lag}|\lesssim K^2A_VA_H$.
 - The open part of (Q0) is still windows $\delta\in(cL^{-2},\frac1{32}]$ with $rD<\eta_{\rm eff}(\delta)$. Since $\eta_{\rm eff}\ge0.018$ for $\delta\ge10^{-6}$, that is almost all scales on windows of moderate cost.
 - Carbon Theorem 20.1 is now Correct, with the stage-1 flux included.
+
+*Update 03:45 EST: Carbon §21.* Overlap and packet-localization bounds for (H-COUPLE-WEAK/END), all for restricted settings.
+- **Theorem 21.1 (Correct):** $\iint m\le48\,M_{\rm ov}\,\mathrm{cost}$ in terms of the multiplicity of the space-time tubes.
+- **Theorem 21.2 (Correct after a local fix):** for disjoint packets, $\iint m\le\sum_\alpha(4+9M_\alpha)|Q_\alpha|$.
+- **Theorem 21.3 (Correct after a local fix):** a comoving-box tree for general flows, with a logarithmic loss.
+- None of these proves (H-COUPLE-WEAK) or (S1) for general flows.
+
+*Update 03:58 EST: Neon §19 (all three theorems Correct).*
+- **For every smooth flow** (19.2(1c)), resets driven by level-set components of perimeter $\le\kappa R$, summed over all scales, contribute $\le544\kappa A$, with no logarithmic loss. Every dyadic shell contributes $\le192A$.
+- What remains of (H-COUPLE-WEAK/TS/END) are resets that are slow for their scale, have low strain, and are driven by large sheets. (Q0) lies entirely in this class and is unchanged.
+- The tiled dipoles $b_{\delta,N}$ satisfy (S1), and mixing with them costs $\Omega(L)$ (19.1).
 - Prop 13.2 bounds lifted monotone shear flows ($E_\varepsilon<20+2A$). Its hypothesis excludes every nontrivial torus flow, so it is a heuristic for why folding is needed.
 
 *Update 00:02 EST: Carbon Theorem 17.2 (correct after a local fix).*
@@ -206,6 +217,9 @@ Updated 2026-11-27 03:33 EST, against `research.md` as of 2026-11-27 03:24 (4978
 | Theorem 18.1 (lines 4736–4849) | **Correct** | **For every smooth flow**, resets of the three signed couplings (weak, end, ts) with $r_r\ge c_0\,\mathrm{cost}(I_r)^{1/2}$, where the cost is that of the reset interval itself, contribute $\le(1+\frac{1.2\cdot10^7}{c_0})A$, with no logarithmic loss. The proof uses Loomis–Whitney on squares, torus isoperimetry, two shifted cost-time grids, and a coarea split of the level-set perimeters at $\Lambda=\delta^{1/2}$. It covers only resets that are cheap for their scale. **Every reset of a pure shear has $\mathrm{cost}(I_r)\ge r_r$**, so no shear reset below scale $c_0^2$ is counted, and (Q0) is untouched. |
 | Theorem 18.2 (lines 4866–4908) | **Correct** | (1) A grid-localized Loomis–Whitney bound by $\mathcal E_R$. Under de-concentration $\theta_R\le CR^\gamma$ it covers every $\alpha<\frac1{2-\gamma}$; for straight-streamline shears, every $\alpha<1$. Because shear resets cost $\ge r_r$, (18.9) counts only resets above the fixed scale $c_0^{1/(1-\alpha)}$. Optimizing $c_0$ and $\alpha$, resets at scales $\ge r$ number $\lesssim A\log(2/r)$: a logarithmic loss, not (Q0). (2) Strained resets contribute $\le\frac2{c_1}A$ (trivial). (3) Tiling $N\times N$ copies of Carbon's dipole gives zero-strain resets at scale $\asymp\delta^{1/2}/N$ with linear measure; the flow satisfies (S1). |
 | Theorem 18.3 (lines 4916–4953) | **Correct** | (H-COUPLE-END/TS/WEAK) hold on the sharp construction for the whole flow ($\le228000(1+{\rm cost})$) and **per unit-cost slice with a fresh partition** ($\le38000$, uniformly in $B,J,p$). The proof uses the Green bound ${\rm cost}(Z)\ge\frac12|Z|$ for every rectangle shape, so a slice meets rotation steps with $\sum\ell_k\le5.25$. This answers item 127. |
+| Theorem 19.1 (lines 4987–5007) | **Correct** | The tiled dipole flow $b_{\delta,N}$, and any composition of shifted, rotated or rescaled copies of it, has $E_\varepsilon(\mu,X_1^{\pm1})\le\frac{2\log C_{\rm Lip}}{C_0}A$. Mixing $A_1$ therefore costs $\Omega(L)$: this family is not a counterexample. |
+| Theorem 19.2 (lines 5031–5090) | **Correct** (two precision points) | For every smooth flow and all three couplings: (a) resets with $r_r\ge\frac1{12}$: $\le24\sqrt2A$; (b) each dyadic shell: $\le192A$ (so $\lesssim AL$ in total); (c) **resets driven by level-set components of perimeter $\le\kappa R$, summed over all scales: $\le384\sqrt2\kappa A$**. (2) A localized form of 18.1 for components supported on material regions. (3) What remains: resets that are slow for their scale, have low strain, and are driven by large sheets. Pure shears lie entirely there. *Precision:* "100% of active resets" holds only for the resets each tiling creates at its own scale, and needs $0.64\rho^2\le\frac12$. In (3), "every component has $\ell_\nu>\kappa R$" should read "driven by the part carried by components of perimeter $>\kappa R$". |
+| Theorem 19.3 (lines 5098–5131) | **Correct** | (1) For any pure $S_V+S_H$ flow, even with folding: $\int\operatorname{osc}_{x_0}(\hat X_{t,1}-x_0)\,dy_0\le\min(1,A_V)A_H$, and $W_\infty$ is at most half of that. (2) $\#{\rm empty}(x+f(x))\le\frac12{\rm TV}(f)$ on $\mathbb Z_N$, and $\sum_{y_0}\operatorname{osc}\le2K_VK_H$, sharp. |
 
 ## Entries
 
@@ -2360,3 +2374,76 @@ New: §18 (lines 4719–4969), with Theorems 18.1–18.3; the summary is now §1
   - the tiled flow (strain $0$, escape $2.0569$, $\mathcal E_R^2/r_0^2=135.82$);
   - the Green ratios $3.0902$ and $8.1994$.
 - Test 2 evaluates the two coarea sums of Step 4, not reset counts.
+
+## Entry 34 — 2026-11-27 03:58 EST (snapshot of `research.md` as of 2026-11-27 03:54, 5154 lines)
+
+New: §19 (lines 4971–5146), with Theorems 19.1–19.3. The summary is now §20. Nothing earlier changed.
+- The §19 introduction and 19.2(3) adopt my remark in item 130 about shears.
+- All three theorems are correct; 19.2 has two precision points.
+- §19 does not prove (S1), (S2), (Q0) or any coupling hypothesis for general flows, and claims no construction of cost $o(L/\log L)$.
+
+### 133. Theorem 19.1 (lines 4987–5007): Correct
+
+- Each tile is invariant, and $X_1$ is a rescaled copy of $\tilde X_1$ on each tile and the identity outside $[0,\rho]^2$. So $\|DX_1^{\pm1}\|_\infty=C_{\rm Lip}$ (since $\det=1$, the inverse has the same operator norm), and $d_\varepsilon(X_1u,X_1v)\le C_{\rm Lip}\,d_\varepsilon(u,v)$.
+- Only pairs with an endpoint in $[0,\rho]^2$ can stretch, and they have $\mu$-measure $\le2\rho^2=2\delta/C_0$.
+- For compositions, $\log^+$ of the ratio is subadditive, and each pushforward measure is admissible.
+- The $\Omega(L)$ mixing bound uses Theorem 11.1(3) (checked earlier).
+- $C_{\rm Lip}=1510.29$, so the constant is $2\log C_{\rm Lip}/C_0=11.24$.
+- This settles the status of $b_{\delta,N}$ against (S1) directly, as 18.2(3d) did.
+
+### 134. Theorem 19.2 (lines 5031–5090): Correct, with two precision points
+
+*Part 1.*
+- (a) $\frac{d}{dt}d\le|b(X_tu)-\bar b|+|b(X_tv)-\bar b|$, disjoint resets, and the torus bound $\|b-\bar b\|_1\le\frac1{\sqrt2}\|Db\|_1$ give $24\sqrt2A$. The stated $48\sqrt2$ is weaker.
+- (b) Per square, $\|\mathbf 1_E-p_Q\|_{L^1(Q)}=2\|\mathbf 1_E-p_Q\|^2_{L^2(Q)}\le\sqrt2R\,\mathcal H^1(\Gamma\cap Q)$ by (18.4). Coarea, $4$ grids and $\sum_\iota\|\nabla b_\iota\|_1\le\sqrt2\|Db\|_1$ give $\|\tilde v_R\|_1\le8R\|Db\|_1$, hence $192A$ per shell.
+  - This is a general per-shell bound. Summed over the $\approx L$ shells it gives only $\lesssim AL$.
+- (c) The layer-cake formula with the smaller side $E^{\rm small}$ is exact: $b_\iota-c_\iota=\int\sigma\mathbf 1_{E^{\rm small}}d\lambda$.
+  - Each loop of a regular level set bounds exactly one component of $E^{\rm small}$, so $\sum_\nu\ell_\nu=P$.
+  - Torus isoperimetry applied to each component, together with Jensen over the cells, gives $\sum_Q\|\mathbf 1_{C_\nu}-\bar{\mathbf 1}_Q\|_1\le\ell_\nu^2$.
+  - Each reset in shell $R$ is driven either by small pieces or by large sheets, since one of the two parts carries $\ge\frac14r_r$.
+  - For small pieces, the same-square argument and Markov give $\frac{48}{R}\cdot4\int\sum_{\ell_\nu\le\kappa R}\ell_\nu^2$. Then $\sum_{2^n\le\kappa/\ell_\nu}2^n<2\kappa/\ell_\nu$ gives $384\kappa\int\sum_\iota\int P\,d\lambda\le384\sqrt2\kappa A$.
+  - **This is a genuine all-scale bound with no logarithmic loss and no cost-to-scale threshold**, for resets driven by level-set components that are small compared with $\kappa$ times their scale.
+
+*Part 2.*
+- On material regions, $b(X_tu)-b(X_tv)$ involves only $b_{\rm bg}$, $b^{(q(u))}$ and $b^{(q(v))}$, so one of these fields drives $\ge\frac16r_r$.
+- Theorem 18.1's proof applies to that field $f$ with its own cost-time grid. Divergence-free $f$ is not needed, only measure preservation of the full flow. On the deleted pieces $f$ is spatially constant, so it contributes nothing there.
+- The thresholds become a third of the original: $3\cdot188793+9\cdot11391689\approx1.031\cdot10^8<1.1\cdot10^8$.
+
+*Part 3.* This is a correct corollary of 18.1, 18.2(2) and 19.2(1), with constants depending on $c_0,c_1,\kappa$.
+
+*Precision points.*
+1. "Resolving 100% of the active resets of $b_{\delta,N}$ and of arbitrary multi-scale compositions" is true for the resets each tiling creates at its own scale $r_0^{(k)}=\rho_{N_k}/40$. Two conditions are needed:
+   - $L_0<\infty$ (measured $1.2778$ for their realization);
+   - $E^{\rm small}$ must be the inside-tile side. This needs the support area $0.64\rho^2\le\frac12$, which holds for $\delta\le\frac14C_0$ as in 18.2(3) but not for all $\delta\le C_0$ as in 19.1.
+
+   A pair at scale $R$ that is reset while a coarser tiling acts ($L_0\rho_{N_k}>\kappa R$) may be driven by large sheets, and is not covered by (19.6).
+2. In Part 3(iii) and §20, "every level-set component has perimeter $\ell_\nu>\kappa R$" overstates condition (iii). It only says the part of $b$ carried by components of perimeter $>\kappa R$ drives $\ge\frac14r_r$; small components may also be present.
+
+### 135. Theorem 19.3 (lines 5098–5131): Correct
+
+- (19.8)
+  - $\|g\|_\infty\le\operatorname{osc}g\le\frac12\int|g'|$ for mean-zero $g$.
+  - The vertical drift is $\le\frac12A_V$. So at a horizontal step, the oscillation over a row is $\le\int_{y_0-r_V}^{y_0+r_V}|g_H'|$.
+  - Integrating over $y_0$ gives $2r_VA_H=\min(1,A_V)A_H$.
+- (19.9) The shift coupling $x_0\mapsto x_0+m(y_0)$ has displacement at most $\frac12\operatorname{osc}$.
+- (19.10)
+  - Every empty residue other than $T(0)$ has a unique lift in $(\hat T(0),\hat T(N))$, and it lies in an increasing gap $(\hat T(x_*),\hat T(x_*+1))$.
+  - The number of integers in that gap is $(f(x+1)-f(x))_+$.
+  - The cyclic sum of the differences is $0$, so the total is $\frac12{\rm TV}$.
+- (19.11)
+  - The vertical range of a row is $\le p_V+q_V\le K_V$.
+  - A horizontal step changes the oscillation only for rows whose range straddles one of the 2 ends of $J$, which is at most $2K_V$ rows.
+  - Sum over the $K_H$ steps.
+  - The $\mathbb Z_8^2$ example (rows $0$ and $3$) is right.
+- My brute-force script `referee-scripts/check_sec19.py` found no violation:
+  - 20000 random $f$: the ratio for (19.10) reaches exactly $1.0$;
+  - 4000 random interleaved compositions on $\mathbb Z_4^2$–$\mathbb Z_{12}^2$: the ratio for (19.11) reaches exactly $1.0$.
+- The remark on simulated annealing ($\#{\rm empty}=2K_VK_H$ and $|\mathcal M^{\rm all}|=4K_VK_H$) is numerical evidence only, as labelled.
+
+### 136. §19.4 [NUMERICAL]
+
+- I recompiled `scripts/test_sec19_small_piece_and_fold.c` with `-Werror` and reran it: 1.5 s, 4/4 `PASS`. Every number reproduces:
+  - $C_{\rm Lip}=1510.29$, $11.2357$, $0.0777$, $0.08214$;
+  - $L_0=1.2778$, $0.8819$;
+  - $0.12615$;
+  - $0.0232$, $2$, $1.0000$.
