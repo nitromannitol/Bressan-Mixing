@@ -136,7 +136,7 @@ The locators refer to the mathematical source above. Declarations in the table u
 | §1, one-sided maximal inequality | `Bressan.volume_oneSidedMaximalLevel_le` bounds each non-strict level set on the line by the integral divided by the level. | Proved |
 | §1, (3), and §2, (8), (11) | `Bressan.addHaar_image_le_lintegral_abs_det_of_lipschitz` and `Bressan.lintegral_image_eq_lintegral_abs_det_mul_of_lipschitz` give the area bound and injective change of variables. | Proved |
 | §1, (2) | `measurableSet_incrementSet` gives Borel witness sets. `monotone_horizontal_of_ae_partialU_nonneg` passes from a derivative sign to monotonicity on every horizontal line. | Proved |
-| §1, (3) | `exists_increment_homeomorph` constructs the coordinate change and bounds preimage area. `integral_partialV_comp_symm` integrates the transformed derivative. | Open |
+| §1, (3) | `exists_increment_homeomorph` constructs the coordinate change and bounds preimage area. `integral_partialV_comp_symm` integrates the transformed derivative. | Proved |
 | §1, two cases after (3) | `volume_increment_reaching_le` and `volume_increment_not_reaching_le` bound the two alternatives by their one-sided maximal estimates. | Open |
 | Lemma 1 | `increments_bound` gives the bound on the union in each of the four orientations. | Open |
 | §2, variation on closed bands | `StepProfile.abs_value_sub_le_bandMass` bounds the change of a profile. `StepProfile.measurable_bandMass` and `StepProfile.integral_bandMass` give measurability and the mean band mass. | `StepProfile.abs_value_sub_le_bandMass`, `StepProfile.measurable_bandMass` proved. Others open. |
@@ -147,9 +147,9 @@ The locators refer to the mathematical source above. Declarations in the table u
 | §2, planar form of (5) | `PlaneWord.measure_witnesses_le` bounds the area for a finite chronological list of half-plane shifts. | Open |
 | §2, periodic passage | `measurableSet_boundedShearWitnessSet` gives Borel tests. `exists_truncated_plane_word` preserves bounded-radius witnesses on growing squares with the stated boundary costs. | Open |
 | Lemma 2, (5) | `shear_area_bound` gives the periodic bound, including the explicit value at two. | Open |
-| §3, (13) | `Stretch.exists_dyadic_refinement` splits shears into slots of bounded displacement without changing the word map or costs. | Open |
-| §3, turn contribution | `Stretch.turn_contributions` bounds the expected hit count by $2ρ$ and the integrated positive turn stretch by $10ρ$. | Open |
-| §3, (14) | `Stretch.charged_subset` places a completion in the cell's shear witness set. `Stretch.measurePreserving_referenceLabel` gives the distribution of its reference point. | Open |
+| §3, (13) | `Stretch.exists_dyadic_refinement` splits shears into slots of bounded displacement without changing the word map or costs. | Proved |
+| §3, turn contribution | `Stretch.turn_contributions` bounds the expected hit count by $2ρ$ and the integrated positive turn stretch by $10ρ$. | Proved |
+| §3, (14) | `Stretch.charged_subset` places a completion in the cell's shear witness set. `Stretch.measurePreserving_referenceLabel` gives the distribution of its reference point. | `Stretch.measurePreserving_referenceLabel` proved. Others open. |
 | §3, dyadic count | `Stretch.count_completions_eq_sum` counts completions once. `Stretch.level_charge_le` bounds their mass at each dyadic level. | Open |
 | §3, (15) | `Stretch.sum_level_min_le` sums the level bounds to $220σ$. `Stretch.integral_portionCount_le` bounds the integrated portion count. | `Stretch.sum_level_min_le` proved. Others open. |
 | §3, spatial radii | `Stretch.portion_ratio_le` bounds the ratio on one portion by $4+8Q$. `Stretch.integral_portionSum_le` bounds the integrated sum of spatial averages by $Dσ$. | Open |

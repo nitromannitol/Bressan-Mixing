@@ -1,5 +1,7 @@
 import Bressan.TwoDirectionsStretchSampling
 import Bressan.TwoDirectionsStretchNumbers
+import Bressan.TwoDirectionsStretchTurns
+import Bressan.TwoDirectionsStretchGrid
 import Bressan.TurnsStep1
 import Bressan.TurnsTheoremMeasure
 
@@ -22,14 +24,14 @@ theorem exists_dyadic_refinement (w : List StepMove) (hw : ∀ m ∈ w, m.Valid)
       compose (v.map StepMove.toMove) = compose (w.map StepMove.toMove) ∧
       totalVariation v = totalVariation w ∧ totalTurnCost v = totalTurnCost w ∧
       ∀ m ∈ v, m.variation ≤ min ε (2 * totalVariation v / (2:ℝ)^a) := by
-  sorry
+  exact grid_refinement w hw hε
 
 /-- The integrated number of hit turns and their integrated positive logarithmic stretch. -/
 theorem turn_contributions (w : List StepMove) (hw : ∀ m ∈ w, m.Valid)
     {ε : ℝ} (hε : 0 < ε) (hε₁ : ε < 1) {μ : Measure Pair} (hμ : Turns.MarginalsLe μ) :
     (∫ p, hitCount w p ∂μ) ≤ 2 * totalTurnCost w ∧
     (∫ p, turnStretch ε w p ∂μ) ≤ 10 * totalTurnCost w := by
-  sorry
+  exact ⟨integral_hitCount_le w hw hμ, integral_turnStretch_le hε hε₁ w hw hμ⟩
 
 /-- On a completed interval both coordinate maxima are controlled by the variation
 in the two bands about the reference trajectory of its dyadic cell. -/
@@ -42,7 +44,7 @@ theorem charged_subset {ε : ℝ} (hε : 0 < ε) (w : List StepMove)
 /-- Pulling the point at the midpoint back along the shear subword preserves area. -/
 theorem measurePreserving_referenceLabel (w : List StepMove) (hw : ∀ m ∈ w, m.Valid)
     (a j i : ℕ) : MeasurePreserving (referenceLabel w a j i) volume volume := by
-  sorry
+  exact referenceLabel_preserves w hw a j i
 
 /-- Distinct completions for a pair have disjoint interiors. Each has exactly one
 smallest containing dyadic cell, whose midpoint lies in its interior. -/
