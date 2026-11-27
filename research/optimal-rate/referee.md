@@ -6,7 +6,7 @@ Background results used without a new check (checked in `earlier/referee.md`): T
 
 ## Status table
 
-Updated 2026-11-27 02:56 EST, against `research.md` as of 2026-11-27 02:51 (4726 lines). Rows for §10 use the 21:48 numbering, §11 the 22:38 numbering, §12 the 23:32 numbering (all unchanged), §13 the 23:53 numbering. Rows for §8 use the 20:35 numbering (unchanged at 21:02 except line 2714); rows for §9 use the 21:11 numbering. Line numbers up to line 1416 are those of the 14:37 version, which are unchanged; rows added at 16:49 use the 16:42 numbering; rows added at 17:22 use the 17:10 numbering, rows added at 18:03 use the 17:59 numbering (lines up to 1967 are unchanged at 18:23), and rows added at 18:27 use the 18:23 numbering. "Fixed" means that the fix has been made in `research.md` and I have checked the revised text. (Entries 1 and 2 were first stamped 13:40 and 13:55 by mistake. They were written at about 13:20 and 13:24.)
+Updated 2026-11-27 03:33 EST, against `research.md` as of 2026-11-27 03:24 (4978 lines). Rows for §10 use the 21:48 numbering, §11 the 22:38 numbering, §12 the 23:32 numbering (all unchanged), §13 the 23:53 numbering. Rows for §8 use the 20:35 numbering (unchanged at 21:02 except line 2714); rows for §9 use the 21:11 numbering. Line numbers up to line 1416 are those of the 14:37 version, which are unchanged; rows added at 16:49 use the 16:42 numbering; rows added at 17:22 use the 17:10 numbering, rows added at 18:03 use the 17:59 numbering (lines up to 1967 are unchanged at 18:23), and rows added at 18:27 use the 18:23 numbering. "Fixed" means that the fix has been made in `research.md` and I have checked the revised text. (Entries 1 and 2 were first stamped 13:40 and 13:55 by mistake. They were written at about 13:20 and 13:24.)
 
 
 **Sharp-target status (2026-11-26 21:37 EST).** The only target is now the sharp bound $\operatorname{cost}\ge cL/\log L$, through (S1) or (S2) of `~/bressan-neon-cp/SHARP-TARGET.md`. Claims toward either are refereed first, and each is tested against the construction of `refs/sweeping-parallel-bands.tex`. As of this time, **no result in any of the three research files claims (S1) or (S2)** for general flows.
@@ -116,6 +116,16 @@ Updated 2026-11-27 02:56 EST, against `research.md` as of 2026-11-27 02:51 (4726
 - **First unconditional result on the coupling counts for general smooth flows** (Theorem 20.2(1)): resets at scales $r_r\ge{\rm cost}(b|_I)^\alpha$, $\alpha<\frac12$, contribute $\lesssim_\alpha1+A$, for both $m^{\rm end}$ and the new $m_{\rm weak}$. The proof uses a Loomis–Whitney bound on comoving path lengths.
 - The exponent $\frac12$ is sharp (crossed dipoles, Theorem 20.2(2)). Below scale ${\rm cost}^{1/2}$ a proof must use spatial disjointness.
 - (H-COUPLE-WEAK) (Theorem 20.1) also implies (S1), with a between-reset bound that needs no Gronwall step. It is open.
+
+*Update 03:33 EST: Neon §18 (all three theorems Correct).*
+- **For every smooth flow** (Theorem 18.1), resets of the three signed couplings with $r_r\ge c_0\,\mathrm{cost}(I_r)^{1/2}$ contribute $\le(1+1.2\cdot10^7/c_0)A$, with no logarithmic loss. Here $\mathrm{cost}(I_r)$ is the cost of the reset interval itself.
+- This removes only resets that are cheap for their scale. Every reset of a pure shear costs $\ge r_r$. So neither 18.1 nor the shear exponent $\alpha<1$ of 18.2 reduces the (Q0) gap at small scales; the latter gives only $\lesssim A\log(2/r)$ for resets at scales $\ge r$.
+- **(H-COUPLE-END/TS/WEAK) hold on every unit-cost slice of the sharp construction** (Theorem 18.3).
+
+*Update 03:38 EST: construct §17 (all three theorems Correct), and the Carbon 20.1(1b) fix.*
+- (Q0): resets with $rD\ge\eta_{\rm eff}(\delta)=\frac14e^{-\delta^{-1/2}/(2\log^2(1/\delta))}$ on windows of cost $\delta$ contribute $\le305+306A$. A random-shift trisection tree gives $|\Omega^{(rD\ge\frac143^{-K})}_{\rm Lag}|\lesssim K^2A_VA_H$.
+- The open part of (Q0) is still windows $\delta\in(cL^{-2},\frac1{32}]$ with $rD<\eta_{\rm eff}(\delta)$. Since $\eta_{\rm eff}\ge0.018$ for $\delta\ge10^{-6}$, that is almost all scales on windows of moderate cost.
+- Carbon Theorem 20.1 is now Correct, with the stage-1 flux included.
 - Prop 13.2 bounds lifted monotone shear flows ($E_\varepsilon<20+2A$). Its hypothesis excludes every nontrivial torus flow, so it is a heuristic for why folding is needed.
 
 *Update 00:02 EST: Carbon Theorem 17.2 (correct after a local fix).*
@@ -193,6 +203,9 @@ Updated 2026-11-27 02:56 EST, against `research.md` as of 2026-11-27 02:51 (4726
 | Theorem 17.1 (lines 4485–4581) | **Correct** | (1) On the open windows $\delta\in(L^{-2},\frac1{32}]$, the box recursion adapted to the window removes every witness with $rD\ge\exp(-\delta^{-1/2}\log^{-2}(e/\delta))$ ($\le23000A$), and aspect ratio $\ge L^2$ is removed too ($\le1600A$). What remains of (Q0) are nearly square folding scales $<L\exp(-\frac12\delta^{-1/2}\cdots)$. (2) Without folds ($UW<1$ everywhere), (CAUSAL-TV) holds with constant 1 for **any** number of switches. (3) A 3-step slice-marginal blowup on the set where $U=0$. |
 | Theorem 17.2 (lines 4598–4643) | **Correct** | (1) A four-corner stream-function form of $\gamma^{\rm end}$, $\gamma^{\rm end}\le4\|\psi\|_\infty/r_r^2$, and quadratic $L^1$ decay of the high frequencies. (2) A time-signed suffix trigger, giving (H-COUPLE-TS): constant $700$ through an integrating factor, expansion by $\frac32$, and immunity to time oscillations. It implies (S1). |
 | Theorem 17.3 (lines 4649–4706) | **Correct** | **(H-COUPLE-END) holds on the sharp construction:** $\iint m^{\rm end}_{\rm trans+tube}\,d\mu\le57000(1+J)\le228000(1+{\rm cost})$ for every $B,J,p,\mu$, by a four-case analysis (bi-Lipschitz rotations uniformly in $p$, a boundary-distance integral, and decay at fine widths). This is an aggregate bound for the whole flow, which is the form Theorem 11.1(1) needs. So the reset route passes the construction test. |
+| Theorem 18.1 (lines 4736–4849) | **Correct** | **For every smooth flow**, resets of the three signed couplings (weak, end, ts) with $r_r\ge c_0\,\mathrm{cost}(I_r)^{1/2}$, where the cost is that of the reset interval itself, contribute $\le(1+\frac{1.2\cdot10^7}{c_0})A$, with no logarithmic loss. The proof uses Loomis–Whitney on squares, torus isoperimetry, two shifted cost-time grids, and a coarea split of the level-set perimeters at $\Lambda=\delta^{1/2}$. It covers only resets that are cheap for their scale. **Every reset of a pure shear has $\mathrm{cost}(I_r)\ge r_r$**, so no shear reset below scale $c_0^2$ is counted, and (Q0) is untouched. |
+| Theorem 18.2 (lines 4866–4908) | **Correct** | (1) A grid-localized Loomis–Whitney bound by $\mathcal E_R$. Under de-concentration $\theta_R\le CR^\gamma$ it covers every $\alpha<\frac1{2-\gamma}$; for straight-streamline shears, every $\alpha<1$. Because shear resets cost $\ge r_r$, (18.9) counts only resets above the fixed scale $c_0^{1/(1-\alpha)}$. Optimizing $c_0$ and $\alpha$, resets at scales $\ge r$ number $\lesssim A\log(2/r)$: a logarithmic loss, not (Q0). (2) Strained resets contribute $\le\frac2{c_1}A$ (trivial). (3) Tiling $N\times N$ copies of Carbon's dipole gives zero-strain resets at scale $\asymp\delta^{1/2}/N$ with linear measure; the flow satisfies (S1). |
+| Theorem 18.3 (lines 4916–4953) | **Correct** | (H-COUPLE-END/TS/WEAK) hold on the sharp construction for the whole flow ($\le228000(1+{\rm cost})$) and **per unit-cost slice with a fresh partition** ($\le38000$, uniformly in $B,J,p$). The proof uses the Green bound ${\rm cost}(Z)\ge\frac12|Z|$ for every rectangle shape, so a slice meets rotation steps with $\sum\ell_k\le5.25$. This answers item 127. |
 
 ## Entries
 
@@ -2271,3 +2284,79 @@ New: §17 (lines 4461–4717), with Theorems 17.1–17.3. The summary is now §1
   - bi-Lipschitz $[0.618,1.615]$, Green bounds $3.489$–$5.613$, fine-width ratio $0.061$, boundary coefficient $2086.69$;
   - the 4-step folding flow $\mathbb E[m^{\rm end}]=0.00220$.
 - The `scratch/` audits are not in `scripts/`; I did not rerun them.
+
+## Entry 33 — 2026-11-27 03:33 EST (snapshot of `research.md` as of 2026-11-27 03:24, 4978 lines)
+
+New: §18 (lines 4719–4969), with Theorems 18.1–18.3; the summary is now §19. I gave it top priority, since it claims unconditional progress on the reset route to (S1).
+- All three theorems are correct.
+- §18 proves neither (S1) nor any coupling hypothesis for general flows, and claims no construction of cost $o(L/\log L)$.
+- **Its general-flow bounds do not reach the (Q0) gap.** They count only resets that are cheap for their scale, and every reset of a pure shear flow costs at least $r_r$ (item 130).
+
+### 129. Theorem 18.1 (lines 4736–4849): Correct
+
+*Part 1.*
+- (a) Local Loomis–Whitney: $|f-\bar f_Q|\le F_1(y)+\frac1R\|\partial_yf\|_1$, and symmetrically in $x$. The product of the two bounds separates in $x$ and $y$, giving $\le(\|\partial_xf\|_1+\|\partial_yf\|_1)^2$.
+- (b) The torus version (two-arc inequality) gives $|E|(1-|E|)\le\frac12P^2$. Jensen over the cells, using concavity of $p(1-p)$, gives (18.3).
+- (c) $\min(2\mathcal H^1(\Gamma\cap Q)^2,\frac14R^2)\le\frac1{\sqrt2}R\,\mathcal H^1(\Gamma\cap Q)$. Generic levels do not charge the cell boundaries (Sard on edges and corners).
+
+*Part 2, which I checked step by step.*
+- *Step 1.* Every reset that does not cross a block boundary lies in a cell of one of two half-shifted grids, with $\delta_{k,m}\in[\delta_r,4\delta_r)$. Each cell holds at most $3$ resets per pair. Only the right end piece can be deleted, and there $w=0$, so $b$ is spatially constant and the relative displacement does not change.
+- *Step 2.*
+  - $\frac16R\le r_r<\frac13R$, so the distance stays $<\frac12R$ before $t_*$, and one of the four shifted grids puts both points in the same square.
+  - The growth $\frac12r_r$ is therefore $\le\int_I\tilde v_R(X_tu)\,dt+\int_I\tilde v_R(X_tv)\,dt$.
+  - This uses only the expansion $r_{r+1}\ge\frac32r_r$, which all three couplings share.
+- *Step 3.*
+  - The layer-cake split of $\hat b_\iota$ is linear in the indicators, so the deviations from the square means split too.
+  - The $L^1$ part is bounded by $4\sum_\iota\int_{P\le\Lambda}P^2$, from (18.3).
+  - The $L^2$ part is bounded by $16\sqrt2R\sum_\iota(\int_{P>\Lambda}P^{1/2})^2$. This follows from Minkowski in $\lambda$, (18.4), and the factor $8$ for $4$ grids and $2$ components.
+  - For $n=1$ the constants are no larger.
+- *Step 4.*
+  - The probability bounds use Markov in $L^1$, and in $L^2$ after the weighted Cauchy–Schwarz $(\int_Iw\hat v)^2\le\delta\int_Iw\hat v^2$.
+  - $\sum_n2^n<\frac6{c_0}\delta^{-1/2}$.
+  - The sums over $m$ are geometric: $\sum_{\delta_m^{1/2}\ge P}\delta_m^{-1/2}\le\frac{c_g}P$ and $\sum_{\delta_m^{1/2}<x}\delta_m^{1/2}\le c_gx$. Together with $\sqrt{ab}\min(a,b)\le ab$ and $\int P\le1$, each is $\le c_g$.
+  - The constant is $72(2+\sqrt2)(768+32768\sqrt2)\approx1.16\cdot10^7<1.2\cdot10^7$.
+- **What it means.**
+  - The theorem is a general lemma. For any smooth flow, the number of disjoint intervals on which a pair's distance grows from $\le r$ to $\ge\frac32r$ while the flow spends at most $(r/c_0)^2$ is $\lesssim A/c_0$ on average.
+  - What remains of (H-COUPLE-END/TS/WEAK) are the resets with $\mathrm{cost}(I_r)>(r_r/c_0)^2$. This includes **every** reset of a pure $S_V+S_H$ flow below scale $c_0^2$: for a shear, $|\frac d{dt}|X_tu-X_tv||\le\frac12w(t)$, so $\mathrm{cost}(I_r)\ge r_r$.
+  - Carbon's barrier (20.2(2)) is stated with **window** cost, while this theorem uses the reset's **own** cost. The two statements are consistent.
+
+### 130. Theorem 18.2 (lines 4866–4908): Correct
+
+*The proofs.*
+- (1a) $\|\tilde v_R\|_2^2\le4\cdot2\sum\|Db\|_{L^1(Q)}^2$. Minkowski in time and Markov at $\frac R{24}$ give $9216\,\mathcal E_R^2/R^2$.
+- (1b) Per grid, $\sum_Q\|Db\|^2_{L^1(Q)}\le\theta_Rw^2$, so $\mathcal E_R\le2C^{1/2}R^{\gamma/2}\delta$. The sums over $R>3c_04^{-\alpha}\delta^\alpha$ and over cells converge exactly when $\alpha(2-\gamma)<1$. The $n=1$ term gives $27648A$.
+- (1c) For a shear with integer wave vector $(p,q)$, each horizontal line of length $R$ covers at most $|p|R+1$ periods, so $\theta_R\le R(R+\frac1{|p|})$.
+- (2) Follows trivially from the disjointness of the reset intervals.
+- (3) Tiling gives cost $\delta$, active measure $\propto\rho^2$ independent of $N$, zero strain, and transverse escape $>2r_0$. The 4-grid functional cancels the factor $N^2$. $X_1$ is uniformly Lipschitz and is the identity off area $\delta/C_0$, so $E_\varepsilon=O(\delta)$. This is not a counterexample to anything.
+
+*What (1c) means for (Q0). This is a remark, not an error.*
+- For a straight-streamline shear, $|\frac d{dt}|X_tu-X_tv||\le\frac12w(t)$. So every reset satisfies $\mathrm{cost}(I_r)\ge r_r$.
+- A reset counted in (18.9) therefore has $r_r\ge c_0\,\mathrm{cost}(I_r)^\alpha\ge c_0r_r^\alpha$, i.e. $r_r\ge c_0^{1/(1-\alpha)}$. The bound counts only resets above a fixed scale.
+- To reach scale $r$ one needs $c_0\le r^{1-\alpha}$. With $\alpha=1-1/\log(2/r)$, resets at scales $\ge r$ number $\lesssim A\log(2/r)$ on average. For comparison, the trivial bound is $2A/r$, and (Q0) needs $C(1+A)$ summed over all scales down to $\varepsilon$.
+- Likewise, Theorem 18.1 counts no shear reset below scale $c_0^2$.
+- So the claim (§18.2 introduction) that the exponent reaches "every $\alpha<1$ ... including all-$m_{\rm sw}$ pure $S_V+S_H$ flows" is true as stated, but it does not reduce the (Q0) gap at small scales.
+
+### 131. Theorem 18.3 (lines 4916–4953): Correct
+
+*Part 1.*
+- Cases 1–3 of Theorem 17.3 use only the shared Triggers 1, 2 and 4 and the expansion by $\frac32$.
+- In Case 4, $\sigma^{\rm end}$, $F_{e_2}$ and $\gamma^{\rm end}_{e_2}$ all vanish on vertical shears. The time-signed trigger is dominated by $\int\phi\gamma^{\rm end}$ with factor $1$, and the weak trigger with factor $3$ (Carbon 20.1(2a), segment-wise). So the fine widths contribute $\le0.042<\frac12$.
+
+*Part 2 (per slice).*
+- *Green bound.* $w_Z\cdot d\ell\ge\frac{\min(s_1,s_2)^2}4\tilde w\cdot d\tilde\ell$, since both terms are nonnegative along the oriented level curve.
+  - $\beta_Z>\frac3{2|G_p|}>\frac38$, because $|G_p|<4$.
+  - So ${\rm cost}(Z)\ge\frac12|Z|$ for every good rectangle of each shape. I checked $0.53\ell^2$, $1.06\ell^2$ and $0.265\ell^2$ against $\frac12|Z|=\frac12\ell^2$, $\ell^2$ and $\frac14\ell^2$.
+- Hence $\ell_k\le4\,{\rm cost}(M_k)+8\eta_k$. A unit-cost slice meets rotation steps with $\sum\ell_k\le\frac2B+4+8\eta\le5.25$.
+- A fresh partition at $t_a$ is the same as a fresh flow started from the admissible measure $(X_{t_a}\times X_{t_a})_\#\mu$. The per-step quantities of Theorem 17.3 are monotone under truncating a step.
+- The per-step bounds ($8+2016+4184+104=6312$ per unit of $\ell_k$) and Case 1 ($4206$) give $<38000$.
+- This answers my precision point in item 127. (H-COUPLE-END), (H-COUPLE-TS) and (H-COUPLE-WEAK) hold on every unit-cost slice of the construction, which is what the hypotheses require.
+
+### 132. §18.4 [NUMERICAL]
+
+- I recompiled `scripts/test_sec18_coarea_critical.c` with `-Werror` and reran it: under 1 s, 5/5 `PASS`. Every number reproduces:
+  - $0.76734$ and $0.15790$;
+  - the ten pairs $(Ev1,Ev2)$, all $\le2+\sqrt2$, including the tiny bump at $3.4119$;
+  - the tiling test (4-grid ratio $1600$ against global $1600$–$102400$) and $\theta_R/R\le1$;
+  - the tiled flow (strain $0$, escape $2.0569$, $\mathcal E_R^2/r_0^2=135.82$);
+  - the Green ratios $3.0902$ and $8.1994$.
+- Test 2 evaluates the two coarea sums of Step 4, not reset counts.

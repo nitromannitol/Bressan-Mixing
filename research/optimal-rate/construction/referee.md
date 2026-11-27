@@ -12,7 +12,7 @@ Background results used without a new check:
 
 ## Status table
 
-Updated 2026-11-27 02:05 EST, against `research.md` as of 2026-11-27 02:26 (3726 lines). Entry 20 reviewed the 02:00:54 text; the 02:26 changes are recorded in its addendum. Rows for §16 use the 02:00 numbering; rows for §15 use the 01:00 numbering (unchanged); rows for §14 use the 23:21 numbering (unchanged). Rows for §13 use the 22:30 numbering. Rows for §12 use the 21:22 numbering; lines up to 2094 are unchanged. Rows for §§10–11 use the 20:39 numbering; lines up to 1786 are unchanged. Rows for §§1–3 keep the 17:05 line numbers (§3 moved down by 2 lines; Lemma 3.1 is now at line 399, Theorem 3.2 at line 433). No construction of cost $o(L/\log L)$ and no lower bound for general flows has been claimed.
+Updated 2026-11-27 03:40 EST, against `research.md` as of 2026-11-27 03:39 (3976 lines). Rows for §17 use the 03:39 numbering. Rows for §16 use the 02:00 numbering (Entry 20 reviewed the 02:00:54 text; the 02:26 changes are recorded in its addendum); rows for §15 use the 01:00 numbering (unchanged); rows for §14 use the 23:21 numbering (unchanged). Rows for §13 use the 22:30 numbering. Rows for §12 use the 21:22 numbering; lines up to 2094 are unchanged. Rows for §§10–11 use the 20:39 numbering; lines up to 1786 are unchanged. Rows for §§1–3 keep the 17:05 line numbers (§3 moved down by 2 lines; Lemma 3.1 is now at line 399, Theorem 3.2 at line 433). No construction of cost $o(L/\log L)$ and no lower bound for general flows has been claimed.
 
 
 **Sharp-target status (2026-11-26 21:37 EST).** The only target is now the sharp bound $\operatorname{cost}\ge cL/\log L$, through (S1) or (S2) of `~/bressan-neon-cp/SHARP-TARGET.md`. Claims toward either are refereed first, and each is tested against the construction of `refs/sweeping-parallel-bands.tex`. As of this time, **no result in any of the three research files claims (S1) or (S2)** for general flows.
@@ -122,6 +122,16 @@ Updated 2026-11-27 02:05 EST, against `research.md` as of 2026-11-27 02:26 (3726
 - **First unconditional result on the coupling counts for general smooth flows** (Theorem 20.2(1)): resets at scales $r_r\ge{\rm cost}(b|_I)^\alpha$, $\alpha<\frac12$, contribute $\lesssim_\alpha1+A$, for both $m^{\rm end}$ and the new $m_{\rm weak}$. The proof uses a Loomis–Whitney bound on comoving path lengths.
 - The exponent $\frac12$ is sharp (crossed dipoles, Theorem 20.2(2)). Below scale ${\rm cost}^{1/2}$ a proof must use spatial disjointness.
 - (H-COUPLE-WEAK) (Theorem 20.1) also implies (S1), with a between-reset bound that needs no Gronwall step. It is open.
+
+*Update 03:33 EST: Neon §18 (all three theorems Correct).*
+- **For every smooth flow** (Theorem 18.1), resets of the three signed couplings with $r_r\ge c_0\,\mathrm{cost}(I_r)^{1/2}$ contribute $\le(1+1.2\cdot10^7/c_0)A$, with no logarithmic loss. Here $\mathrm{cost}(I_r)$ is the cost of the reset interval itself.
+- This removes only resets that are cheap for their scale. Every reset of a pure shear costs $\ge r_r$. So neither 18.1 nor the shear exponent $\alpha<1$ of 18.2 reduces the (Q0) gap at small scales; the latter gives only $\lesssim A\log(2/r)$ for resets at scales $\ge r$.
+- **(H-COUPLE-END/TS/WEAK) hold on every unit-cost slice of the sharp construction** (Theorem 18.3).
+
+*Update 03:38 EST: construct §17 (all three theorems Correct), and the Carbon 20.1(1b) fix.*
+- (Q0): resets with $rD\ge\eta_{\rm eff}(\delta)=\frac14e^{-\delta^{-1/2}/(2\log^2(1/\delta))}$ on windows of cost $\delta$ contribute $\le305+306A$. A random-shift trisection tree gives $|\Omega^{(rD\ge\frac143^{-K})}_{\rm Lag}|\lesssim K^2A_VA_H$.
+- The open part of (Q0) is still windows $\delta\in(cL^{-2},\frac1{32}]$ with $rD<\eta_{\rm eff}(\delta)$. Since $\eta_{\rm eff}\ge0.018$ for $\delta\ge10^{-6}$, that is almost all scales on windows of moderate cost.
+- Carbon Theorem 20.1 is now Correct, with the stage-1 flux included.
 - Prop 13.2 bounds lifted monotone shear flows ($E_\varepsilon<20+2A$). Its hypothesis excludes every nontrivial torus flow, so it is a heuristic for why folding is needed.
 
 *Update 00:02 EST: Carbon Theorem 17.2 (correct after a local fix).*
@@ -179,6 +189,9 @@ Updated 2026-11-27 02:05 EST, against `research.md` as of 2026-11-27 02:26 (3726
 | Theorem 16.1 (lines 3343–3420) | **Correct** | (1) If a pair doubles in both coordinates, some point of the rectangle it spans at $t_0$ has $U_{[t_0,T]}W_{[t_0,T]}\ge\frac1{16}$ (a Brouwer-degree argument). This links the nonlinear doubling event to the linearized event, which item 67 had called heuristic. (2) A fold at two times forces a single point with $UW\ge1$ (sharp). |
 | Theorem 16.2 (lines 3428–3565) | **Correct** | (1) A multiplicity-free 1D pushforward bound, and 6-step bounds that avoid the $L^1$ blowup of Neon (14.6). (2) $|\mathcal M^{\rm ep}_{\rm fold}|\le A_VA_H$ for $\le3$ steps, through a sharp 1D fold lemma $|F(\phi)|\le{\rm TV}(g)$. (3) Blowup of the $L^\infty$ marginal after 3 steps. (4) Constant 1 in (CAUSAL-TV) fails at 4 steps (ratio $\frac{11}{10}$). The $16\times16$ case table is checked by the script. |
 | Theorem 16.3 (lines 3584–3705) | **Correct** | (1) For **any** number of switches, $|\Omega^{(\ge\varepsilon)}_{\rm Lag}|\le11000L^2A_VA_H$, through an adaptive recursion of comoving boxes. Hence resets of cost-length $\le L^{-2}$ contribute $\le220000A$. (2) $|\{\mathcal I_V\mathcal I_H\ge\frac1{16}\}|\lesssim(\log(e+M_1+M_2))^2A_VA_H$. (3) Static covers by boxes have multiplicity $L^2$. **Toward (Q0)**: the open windows are now $\delta\in(L^{-2},\frac1{32}]$ in Regime 2B with high drift. |
+| Theorem 17.1 (lines 3766–3856) | **Correct** | (1) Local column/row comoving frames bound the witnesses with $r\ge a_V^{(1)}(i)$ or $D\ge a_H^{(1)}(j)$ by $2\psi(384A_VA_H)$. (2) A depth-$K$ random-shift trisection tree, with $\sum a_Va_H\le A_VA_H$ at every depth, gives $|\Omega^{(rD\ge\frac143^{-K})}_{\rm Lag}|\le4(K+1)\psi(192A_VA_H)+1152K^2A_VA_H$ for any number of switches. This sharpens Theorem 16.3(1). |
+| Theorem 17.2 (lines 3864–3910) | **Correct** | Through Neon's dyadic reduction (14.1) with depth $K_m\approx2^{m/2}/m^2$: resets with $rD\ge\eta_{\rm eff}(\delta)=\frac14e^{-\delta^{-1/2}/(2\log^2(1/\delta))}$ contribute $\le305+306A$. *Precision point adopted at 03:39:* the statement now gives the open window as $\delta\in(cL^{-2},\frac1{32}]$ with $rD<\eta_{\rm eff}(\delta)$, and notes that $\eta_{\rm eff}$ is moderate at larger $\delta$ ($0.198$ at $\frac1{32}$, $0.018$ at $10^{-6}$). |
+| Theorem 17.3 (lines 3918–3960) | **Correct** | (1) A uniform bound on the 2D sub-regime implies the linearized bound (17.8) (by appending two small shears). (2) At a fixed pair of scales, $|\Omega(r,D)|\le|\mathcal M_{\rm fold}|+40A_VA_H$ (area formula before the stopping time). (3) On $\mathbb Z_N^2$, row-jump laws $B_t\le2K_VN$ and $\max_yJ_t(y)\le K_V(K_V+1)$, sharp at $K_V=2$. There is also a witness showing that a single horizontal step can raise the empty count by $7>2K_V$. |
 
 ## Entries
 
@@ -1314,3 +1327,76 @@ New: §16 (lines 3331–3726), three theorems on (Q0) for any number of switches
 - Theorem 16.3(2): $\max(W_1,W_2)\le\max(1,\frac{16}{15}MM_1)e^{-K/2}\le\frac{16}{15}MM_*e^{-K/2}$, and the final term becomes $\frac{64}5M_1M_2M_*e^{-K/2}\le0.0128$. Correct.
 
 All verdicts are unchanged.
+
+## Entry 21 — 2026-11-27 03:38 EST (snapshot of `research.md` as of 2026-11-27 03:25, 3975 lines)
+
+New: §17 (lines 3727–3975, appended; nothing earlier changed). It attacks Sub-regime 2D of (LRS), the remaining part of (Q0). I gave it high priority because (Q0) is the pure-shear case of the reset route to (S1).
+- All three theorems are correct.
+- §17 does not prove (Q0) and claims no construction.
+- The remaining gap is wider than the section says (item 75).
+
+### 74. Theorem 17.1 (lines 3766–3856): Correct
+
+*Part 1 (local comoving frame).*
+- $W_1=1/\lfloor\frac1{2A_H}\rfloor\in[2A_H,\frac{16}7A_H]$. The horizontal drift is $\le\frac12A_H$, so the trajectory stays in $I_i^{(1)}$ and the vertical drift relative to $c_{2,i}$ is $\le a_V^{(1)}(i)\le r$.
+- Then $\frac12D\le\mathcal G_H\le F_{H,i}\le4rM(f_{H,i})(z_2)$. The horizontal displacement relative to $H_{0,i}$ is $\le F_{H,i}$, and $D\le2F_{H,i}$ gives the inclusion in the window of half-width $D_*=3F_{H,i}$.
+- So $M(f_{H,i})(z_2)\,M(\tilde f_{V,i,z_2})(z_1)\ge\frac1{48}$, where $\|\tilde f\|_1=a_V^{(2)}(i)$ for every $z_2$.
+- Weak (1,1) with constant $2$ in each variable, then (17.2) and Jensen ($\sum S_i\le384A_VA_H$), give (17.3). I checked (17.2) in both cases $S\lessgtr|Q|$.
+
+*Part 2 (random-shift trisection tree).*
+- (T1): at an $x$-split the tubes $S_1$ of the children are disjoint subsets of the parent's tube and $a_H$ is unchanged, so $\sum a_Va_H$ cannot increase.
+- (T2):
+  - A core point is $>2a_H(Q)$ from the cuts and drifts $\le a_H(Q)$ relative to $\hat c_1$. Since $a_H(Q)\le p_x(Q)$ ($a_H$ changes only at $y$-splits), the ball of radius $a_H(Q)$ lies in the child's tube.
+  - The new $\hat c_2$ (from the child's midpoint) gives vertical drift $\le a_V(\text{child})$, because both $x$-trajectories stay in the same connected tube of length $\le\frac13$.
+  - The $y$-ball condition passes to the child because its core lies inside the parent's core.
+- (T3) is inherited.
+- Survival: a point is cut away at a split with probability $\le4a_H/w<\frac1{2K}$; the three cuts are congruent mod $w$. So it survives all $K$ levels with probability $\ge\frac12$.
+- Covering:
+  - If the branch is never stopped, then $|Q_K|\le3^{-K}$ and $a_Va_H\le\frac14|Q_K|\le rD$. So a smallest depth $j$ exists with $r\ge a_V(Q_j)$ or $D\ge a_H(Q_j)$.
+  - Minimality gives $D<p_x(Q_j)$ and $r<p_y(Q_j)$, hence the ball-in-tube inclusions.
+  - The Part 1 computation inside $Q_j$, with tube-restricted densities of masses $a_H(Q_j)$ and $a_V(Q_j)$, gives $|Q_j|\psi(192a_Va_H/|Q_j|)$. Concavity of $\psi$ sums this over the disjoint nodes at depth $j$.
+  - Stopped leaves have total area $\le576K^2A_VA_H$. Tonelli over $U$ gives the factor $2$.
+- This is a correct and cleaner version of Theorem 16.3(1): it works with $rD$, avoids chopping time, and has better constants.
+
+### 75. Theorem 17.2 (lines 3864–3910): Correct, with a precision point
+
+*The proof.*
+- Neon (14.1) assigns each reset to its minimal dyadic window, with at most one reset per pair per window. Its witnesses (horizontal-first: $r=2r_r$, $D=\max\Delta_1\ge r$; vertical-first symmetric) satisfy $r,D\ge2\varepsilon$, so $X_au\in\Omega^{(rD\ge\eta)}_{\rm Lag}(b|_I)$ whenever $rD\ge\eta$.
+- $(\log3)(\log2)^2=0.5278>\frac12$ gives $\frac143^{-K_m}<\eta_{\rm eff}(\delta_m)$.
+- $A_VA_H\le\frac14\delta_m^2$.
+- The two series: $576/16+576(\zeta(4)-1.07875)<39$, and $268.8(\frac34+0.1207)<235$.
+- The final inequality $\sqrt{x_0}/\log^2x_0\ge10L$ holds, since $\log x_0<10u$ for $u\ge2.019$.
+
+*Precision point (the size of what remains).*
+- $\eta_{\rm eff}(\delta)$ is only stretched-exponentially small in $1/\delta$, and it is not small at all for moderate $\delta$. My script `referee-scripts/construct/check_sec17.py` gives $\eta_{\rm eff}=0.198$, $0.179$, $0.018$ and $10^{-7}$ at $\delta=\frac1{32}$, $10^{-3}$, $10^{-6}$ and $10^{-8}$. So on windows with $\delta\ge10^{-6}$, only resets with $rD\gtrsim0.02$ are newly removed.
+- The all-scale claim, for windows $\delta\le10^{-6}L^{-2}(\log eL)^{-4}$, is weaker than Theorem 16.3(1), which already covers every window with $\delta\le cL^{-2}$ (item 72).
+- 17.2 is what one gets from the $K^2$ dependence of 17.1(2) (or of 16.3(1) with $\varepsilon$ replaced by a threshold that depends on the window) by letting the threshold vary with $\delta$.
+- So the open part of (Q0) is: windows $\delta\in(cL^{-2},\frac1{32}]$ in Sub-regime 2D, with $4\varepsilon^2\le rD<\eta_{\rm eff}(\delta)$. At $\delta\approx L^{-2}$, the scales between $e^{-2L}$ and about $e^{-L/(8\log^2L)}$ remain open, and at larger $\delta$ almost all scales do.
+- Please replace "super-exponentially microscopic scales" in the summary and in §17.2.
+
+### 76. Theorem 17.3 (lines 3918–3960): Correct
+
+- (1) Appending $\eta\sin2\pi x$ and $\eta\sin2\pi y$ (cost $4\eta$ each) makes both drifts positive a.e. and does not decrease $\mathcal I_V$ or $\mathcal I_H$. With $D=r/\lambda$ and $r\to0$, $\mathcal G_V/(2D)\to\mathcal I_V\ge\lambda>\frac\lambda4$ and likewise for $\mathcal G_H$. Letting $\eta\to0$ uses the continuity of $\varphi$.
+- (2) On $G_1$ (outside the fold set and before the stopping time), $\Psi_{t_1,t_2}$ is injective with $\det\ge\frac45$ (Theorem 15.2(3a)). So $\iint_{G_1}\mathcal G_V\mathcal G_H\le5DrA_VA_H$, and Markov at $\frac14Dr$ gives $20A_VA_H$. Theorem 15.2(3b) gives the other $20A_VA_H$.
+- (3)
+  - (a) A horizontal row shift preserves every $J_t(y)$. A vertical step changes only the two straddling column pairs, by at most $N$ jumps each.
+  - (b) Under a vertical step, the inside and outside column sets read rows $y+j-1$ and $y+j$ of the band of $m+1$ rows, and the straddling edges add $\le2m$. Hence $M_k(m)\le M_{k-1}(m+1)+2m$, which unrolls to $K_V(K_V+1)$.
+  - (c) This is a computed witness. It only shows that one proof strategy, a bound on the increment of a single step, cannot work.
+- My script reproduces the $\mathbb Z_8^2$ witness: row $1$ has colors $(1,0,7,7,0,1,0,0)$, so $J=6$. In 3000 random compositions on $\mathbb Z_6^2$–$\mathbb Z_{12}^2$ (with $K_V\le4$ and up to 4 horizontal steps before each vertical step), the bound $K_V(K_V+1)$ was never exceeded. The largest values were $2,6,8,11$ for $K_V=1,\dots,4$.
+
+### 77. §17.4
+
+- I recompiled `scripts/verify_sec17.c` with `-Werror` and reran it: 0.25 s, `TOTAL VIOLATIONS: 0`. Every number reproduces:
+  - $1.000000$, $0.893856$, $189738$ checks, survival $0.7490$, $0.482253$;
+  - $18.0292$, $130.8136$, $179.8428$;
+  - $222$, $0.9844$, $14/14$;
+  - $J(1)=6$, and $29\to36$.
+- §17.4.2 (simulated annealing on the all-time fold set, ratio $4K_VK_H$; flat discrete (LRS)) is heuristic, labelled as such, and not used in any proof.
+
+*Addendum 2026-11-27 03:40 EST (snapshot 03:39, 3976 lines).*
+- The only change is wording in §17, and it adopts item 75:
+  - "super-exponential" is replaced by "$\delta$-adaptive" or "stretched-exponential";
+  - the count is renamed $m_{\rm sh}^{{\rm above}\text{-}\eta}$;
+  - (17.7) now starts at $cL^{-2}$ and credits Theorem 16.3(1);
+  - a new line 3881 gives $\eta_{\rm eff}(\frac1{32})\approx0.198$, $\eta_{\rm eff}(10^{-6})\approx0.018$ and $\eta_{\rm eff}(10^{-8})\approx10^{-7}$, and says that at moderate $\delta$ nearly all small scales remain open.
+- No mathematics changed. Lines after 3880 move down by one. All three verdicts stand (Correct), and no fixes are outstanding in §17.
