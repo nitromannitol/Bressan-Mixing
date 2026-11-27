@@ -6,7 +6,7 @@ Background results used without a new check (checked in `earlier/referee.md`): T
 
 ## Status table
 
-Updated 2026-11-27 07:48 EST, against `research.md` as of 2026-11-27 07:43 (6867 lines). Rows for §24–§27 use the 07:43 numbering (§24–§26 unchanged since 07:14); rows for §20–§23 use the 05:53 numbering (unchanged); rows for §19 use the 04:15 numbering (unchanged); rows for §18 and earlier are unchanged (§18 was not edited). Rows for §10 use the 21:48 numbering, §11 the 22:38 numbering, §12 the 23:32 numbering (all unchanged), §13 the 23:53 numbering. Rows for §8 use the 20:35 numbering (unchanged at 21:02 except line 2714); rows for §9 use the 21:11 numbering. Line numbers up to line 1416 are those of the 14:37 version, which are unchanged; rows added at 16:49 use the 16:42 numbering; rows added at 17:22 use the 17:10 numbering, rows added at 18:03 use the 17:59 numbering (lines up to 1967 are unchanged at 18:23), and rows added at 18:27 use the 18:23 numbering. "Fixed" means that the fix has been made in `research.md` and I have checked the revised text. (Entries 1 and 2 were first stamped 13:40 and 13:55 by mistake. They were written at about 13:20 and 13:24.)
+Updated 2026-11-27 08:27 EST, against `research.md` as of 2026-11-27 08:19 (7058 lines). Rows for §24–§28 use the 08:19 numbering (§24–§27 unchanged since 07:43); rows for §20–§23 use the 05:53 numbering (unchanged); rows for §19 use the 04:15 numbering (unchanged); rows for §18 and earlier are unchanged (§18 was not edited). Rows for §10 use the 21:48 numbering, §11 the 22:38 numbering, §12 the 23:32 numbering (all unchanged), §13 the 23:53 numbering. Rows for §8 use the 20:35 numbering (unchanged at 21:02 except line 2714); rows for §9 use the 21:11 numbering. Line numbers up to line 1416 are those of the 14:37 version, which are unchanged; rows added at 16:49 use the 16:42 numbering; rows added at 17:22 use the 17:10 numbering, rows added at 18:03 use the 17:59 numbering (lines up to 1967 are unchanged at 18:23), and rows added at 18:27 use the 18:23 numbering. "Fixed" means that the fix has been made in `research.md` and I have checked the revised text. (Entries 1 and 2 were first stamped 13:40 and 13:55 by mistake. They were written at about 13:20 and 13:24.)
 
 
 **Sharp-target status (2026-11-26 21:37 EST).** The only target is now the sharp bound $\operatorname{cost}\ge cL/\log L$, through (S1) or (S2) of `~/bressan-neon-cp/SHARP-TARGET.md`. Claims toward either are refereed first, and each is tested against the construction of `refs/sweeping-parallel-bands.tex`. As of this time, **no result in any of the three research files claims (S1) or (S2)** for general flows.
@@ -221,6 +221,16 @@ Updated 2026-11-27 07:48 EST, against `research.md` as of 2026-11-27 07:43 (6867
 
 *Update 07:55 EST: Carbon adopted the item-102 fix to 24.3, which is now Correct.* The concatenation remark is now labelled heuristic. There is no new claim toward (S1), (S2) or (S3).
 
+*Update 08:19 EST: Carbon §25 (all Correct; restricted class).*
+- Exact Glimm/Piola and record-set pairwise identities for pure $S_V+S_H$ flows, and a sharp $\frac12A_VA_H$ bound for $\le3$ epochs.
+- Obstructions with $\ge4$ epochs to pair-by-pair, commutator and unsigned-time-integral potentials. All the obstructing flows satisfy (S1).
+- Nothing new toward (S1), (S2) or (S3) for general flows.
+
+*Update 08:27 EST: Neon §28 (28.1 and 28.2 Correct after stated local fixes; 28.3 Correct).*
+- 28.2 bounds resets for straight-shear flows with any number of directions, with a universal constant and modulo the Whitney fold set (A1). Four local repairs are needed: weight restriction, a constant, a false "never stopped" claim, and the expansion radius.
+- 28.1 settles globally unfolded two-family flows without a factor $\log m_{\rm sw}$. Its narrowing of the residual gap is unproved and holds only modulo (A1).
+- **(A1), (B-residual) and part of (A2)(i) remain open, so (CORE-FLAT) and (S1) are still open.**
+
 | Claim (location in `research.md`) | Verdict | One line |
 |---|---|---|
 | §1.2, Theorem 1.1 (lines 22–48), restatement of prior work | **Correct** | It agrees with `earlier/research.md` Theorem 2.1, the remark after it, and Corollary 3.1 with the torus-distance fix. Not new. |
@@ -320,6 +330,9 @@ Updated 2026-11-27 07:48 EST, against `research.md` as of 2026-11-27 07:43 (6867
 | Lemma 27.2 (lines 6672–6706) | **Correct** | The area-preserving map $(x,y)\mapsto(x,y-\phi(x))$ conjugates an exact curved one-family shear (a steady foliation) to a straight shear. This gives an $\varepsilon$-independent energy bound and the curvature-cost identity (27.4). Covers exact one-family coronas only; the general (B-residual) stays open, as the scope note says. |
 | Lemma 27.3 (lines 6723–6795) | **Correct** | Two-family straight shears with any number of switches. (1) **Unconditional:** coarse witnesses collapse to $t=0$ (zero fold set), so resets with $r_r\ge\mathrm{cost}(b|_{I_r})$ number $\le165000\sigma^2A$. (2)–(3) On the unfolded set $G_1$: mixed-witness and fixed-scale bounds independent of the switch count. (4) Pure $V+H$: a row-coherent weak-$(1,1)$ bound. Restricted class. Cosmetic: the count of witness cells is $\approx(L/\ln2)^2$, not $L^2$; the constant absorbs it. |
 | Lemma 27.4 (lines 6806–6835) | **Correct** (as stated) | Many angles: a universal strain filter, Jacobian control on far sector pairs, and narrow cones, with Stein–Weiss bounds (27.6)–(27.7) free of $K^2$ and $1/\sigma_{\min}$. Scope: the reset dichotomy leaves case (b)(ii) open (active sectors forming an adjacent pair, including moderate angles), and the narrow-cone bound has no reset inclusion. So $K^2/\sigma_{\min}$ is removed from these set bounds, not from reset counts in general multi-angle flows (item 166). |
+| Theorem 28.1 (lines 6891–6943) | **Correct after a stated local fix** | Two-family straight shears, on the unfolded, unstopped set $G_1$. (1) A 1D Lagrangian maximal bound $\le\frac{26A_m}\lambda$ with no factor $\log m_{\rm sw}$. (2) (NON-MONO-BOX): $\iint_{P_*}UW\ge\frac5{27648}r_1r_2$. (3) $|\Omega^{\rm box\subset G_1}_{\rm Lag}|\le7\cdot10^6\sigma^2A_1A_2(5+\log^+)$. Fix: the "Furthermore" sentence of Part 3 is not proved, and it is modulo the open fold set (item 168). |
+| Theorem 28.2 (lines 6960–7004) | **Correct after a stated local fix** | **All angles at once.** A gap-8 Whitney decomposition of $\mathbb{RP}^1$, testing at the median direction, and stopping windows give the reset bound (28.4), $\le|\mathcal M^{\rm W}_{\rm fold}|+C_{\rm W}\delta_I^2(1+H+\ln^+\delta_I^{-2})^2$, with a universal constant (no dependence on $K$ or $1/\sigma_{\min}$). This resolves the case left open in item 166. Four local fixes (item 169). It is conditional on the Whitney fold-set bound (A1), which is open. |
+| Lemma 28.3 (lines 7016–7028) | **Correct** | Integrating Construct (18.12) term by term with zero-mean periodic inverses fails: $\|M_{0,1}\|_1\ge2S-2=\Theta(K_H)$ for a 4-epoch flow with $K_V=2$. Exact for $K=1$ ($\|M_{1,1}\|_1=4$). Reproduced independently. |
 
 ## Entries
 
@@ -3226,3 +3239,85 @@ New: §27 (lines 6602–6858), which attacks (B-residual) and (A2-residual); the
   - row coherence $0.570$;
   - $37466$ and $22464$ Jacobian checks.
 - Test 5 is a heuristic search.
+
+## Entry 43 — 2026-11-27 08:27 EST (snapshot of `research.md` as of 2026-11-27 08:19, 7058 lines)
+
+New: §28 (lines 6860–7049), which attacks both parts of (A2-residual); the summary is now §29. §1–§27 are unchanged. This was top priority, since (A2) is part of (CORE-FLAT).
+- **Verdicts:** 28.1 and 28.2 are correct after stated local fixes; 28.3 is correct.
+- 28.2 is the most substantial result: with the fixes below, it removes every dependence on the number of angles, modulo the Whitney fold set (A1).
+- **(CORE-FLAT) and (S1) remain open:** (A1), (B-residual) and part of (A2-residual)(i).
+
+### 168. Theorem 28.1 (lines 6891–6943): Correct after a stated local fix
+
+*Part 1.*
+- On $G_1$, $UW<\frac1{16}$ along the whole trajectory, so $a_t,d_t\in(\frac{14}{15},\frac{16}{15})$ by 25.1(1).
+- Changing variables along the transverse segment gives $\frac1{2h}\mathcal G_1\le\frac{32}{15}M_{e_2}(\mathbf 1_{G_1}\mathcal I_1)$ pointwise.
+- 1D weak-$(1,1)$ on lines in $[-\frac12,\frac32]^2$ (four copies of the torus), with $\int\mathcal I_1=A_1$, gives $25.6\frac{A_1}\lambda$.
+
+*Part 2* (I checked every inequality).
+- Case $S_1$:
+  - $B-A>r_2-\frac2{15}\cdot3r_2$, using $|d_t(u_1^*,\cdot)-d_t(u_{1,0},\cdot)|<\frac2{15}$;
+  - the $\eta$-sets have $u_2$-length $\ge\frac{15}{16}\cdot\frac35r_2$;
+  - $|c_t|\le M_aW\le\frac{16}{15}W$;
+  - 1D coarea in $u_1$ and Tonelli then give $\frac{15}{32}r_2\widetilde{\mathcal G}_{1,S_1}$.
+- Case $F_1\times F_2$:
+  - the edges map beyond $\xi_0\pm1.8r_1$ and $\eta_0\pm1.8r_2$, since $a_s,d_t>\frac{14}{15}$ and the flat-epoch drifts are $\le r_m$;
+  - a linear homotopy to the translation inside the convex half-planes gives degree $1$ on $R'$;
+  - $\det D\widetilde\Phi_{t,s}=a_{t,s}$ (or $d_{s,t}$) $\in(\frac{14}{15},\frac{16}{15})$, because $UW<\frac1{16}$ along the $G_1$ trajectory.
+- The split of $36\widetilde{\mathcal G}_m\ge r_m$ into $S$ and $F$ parts gives $\min(\frac5{768},\frac5{27648})$.
+
+*Part 3.*
+- Each $\widetilde P\supset P_*$ has $|\widetilde P|\le2|P_*|$.
+- The Vitali sum should be taken over the disjoint $P_*\subset G_1$ (not over $\widetilde P$, which may leave $G_1$). Then the bilinear pullback $\iint_{G_1}\mathcal I_1\mathcal I_2\le\frac{15}{14}A_1A_2$ applies; for simultaneous flows, $G_1$ excludes the continuous-time fold set. The constant is unchanged ($6.83\cdot10^6$).
+- Tails: the witness segment lies in $P_*\subset G_1$, so $M^{\rm unf}_1\ge\frac{2^k}{72|\sigma|}$. The balancing is checked.
+- **(28.3) is correct.**
+
+*Local fix (the "Furthermore" sentence of Part 3).*
+- The statement narrows the remaining (A2-residual)(i) to "fold-crack-punctured tiny boxes", using adaptive drift-block lumping at $\eta_I=\delta_I e^{-\delta_I^{-1/3}}$ and the strong maximal function on $\{M_S\mathbf 1_B\ge10^{-3}\}$. The proof gives no argument for this.
+- The sketch is plausible, but:
+  - (a) 26.3(2) at $\eta_I$ gives $H\lesssim\delta_I^{-1/3}$, but only off the block fold set $\mathcal M_{{\rm fold},\eta_I}$;
+  - (b) removing boxes dense in $B$ costs $\lesssim|B|\log$, where $|B|\ge|\mathcal M_{\rm fold}|$.
+- So the narrowing holds only modulo (A1). It should be labelled a remark, or proved with that qualification.
+- The globally unfolded case ($G_1=\mathbb T^2$, i.e. $\sigma^2\mathcal I_1\mathcal I_2<\frac1{16}$ everywhere and no folds) is a restricted class.
+
+### 169. Theorem 28.2 (lines 6960–7004): Correct after a stated local fix
+
+I checked the Whitney geometry, the Jacobian bound, the two firing inequalities at the median direction $\omega_1$, and the branch analysis A / B1 / B2, together with the Event 1/2 measure bounds. The bounds use cutoff truncation, so $\int g^{(u)}\le3a_r(1+\ln\frac u{3a_r})$, bilinear pullback with constant $\frac{10}9$, and dyadic pigeonhole in $j'$. They are sound. Four steps need repair.
+- **(i) Weights.** $\tilde g_r$ is defined with the indicator $\{t_r^*\in J^{\rm univ}_{\rm str}(w)\}$, threshold $\frac1{160}$. But $Q$ counts a pair only when $w\in\Omega^{\rm W}$, i.e. both anchors lie in the shorter Whitney window (threshold $c_1=\frac1{12000}$).
+  - So the level-0 step "$Q(w)\ge\frac1{4800^2}$" fails when the sector weights come from epochs outside $J^{(0)}_{\rm W}(w)$.
+  - Fix: run the whole case analysis with weights $\tilde g^{I_r}_r:=\mathbf 1_{\{E_r\cap I_r\ne\emptyset\}}\tilde g_r$. The firing inequalities only involve epochs meeting $I_r$, and their anchors lie in $I_r$, which is inside every unstopped window. Since $Q\ge Q^{I_r}$ and $S_{\rm stop}\ge S^{I_r}_{\rm stop}$, the measure bounds are unaffected.
+- **(ii) A constant.** In Branch A (stopped), $S_{\rm stop}\ge\frac{c_2}{16\cdot480000}=8.7\cdot10^{-12}<\Lambda_2=10^{-11}$. Fix: take $\Lambda_2=5\cdot10^{-12}$; the Event 2 bound doubles and $C_{\rm W}\le10^{15}$ still holds.
+- **(iii) A false claim.** In Branch B2, "$\Delta_*=\Delta_0$ puts $F_*\subset D_0$, never stopped" is false. When $\Delta_*=\Delta_0=8\Delta_3$, $F_*$ also contains $D_1$, $D_2$ and $D_3=(\frac\pi{48},\frac\pi{24}]$, and $D_3$ can be stopped at $k_*=3$.
+  - Fix: in that subcase $\widetilde\Lambda_1\le\frac{240}\pi$ and $\Delta_{k_*}\ge\frac{\theta_r}{16}>\frac{\Delta_0}{16}$, so $S_{\rm stop}\ge\frac{c_2\Delta_0}{16\cdot2400}\approx1.1\cdot10^{-10}>\Lambda_2$ without the $\widetilde\Lambda_1$ cancellation.
+- **(iv) Expanded pairs.** In Branch B2 (stopped), the pairs $(q,r')$ with $q\in N_*$ have $\angle(e_q,e_r)<\theta_q+\theta_r<4\Delta_{j'}$ at $j'=k_*-3$, so the sector distance can be $3$ or $4$, not $\le2$. Also, the window that contains $I_r$ is $J^{(j',\alpha_{j'}(r))}_{\rm W}$, not the window of $\alpha_{j'}(q)$ or of $\beta'$ that $\Omega^{\rm W,(j',\gamma',\beta')}$ uses. Fix:
+  - take expansion radius $4$ in $\mathcal W^{\rm exp}_j$ (then $\mathrm{dist}\ge4$ and $|\sigma_{pq}|>2.98\Delta_j$);
+  - let $\Omega^{\rm W}$ for a pair be the union over windows of all sectors within distance $4$ of either endpoint, and define $\mathcal M^{\rm W}_{\rm fold}$ with these sets.
+  - I re-ran the Part 1 estimate for these windows. Type (i) entries are $\le\frac{77\cdot99}{2.98}\Delta_j<21$, contributing $<0.0035$. Type (ii) entries are $\le114\frac{\Delta_{j'}^2}{\Delta_j}$, contributing $<0.0152$. The total is $<0.019<\frac1{40}$, so $|\det|>0.9D_{pq}$ still holds, and the degree per sector stays bounded.
+- With (i)–(iv), each branch closes:
+  - A unstopped: pair with the opposite median half, weight $\ge\frac1{240}$.
+  - A stopped: $\theta_r\le16\Delta_{k_*}\le\frac{16}{c_2}\sum\Delta_{j'}^2\mathcal I$, with $q=r$.
+  - B1: as A, using the $N_*$ weight.
+  - B2 unstopped: each median half of $B_0$ carries $\ge\frac12\sum_{B_0}\tilde g\ge c\widetilde\Lambda_1$, because $N_*\subset B_0$ up to light sectors of total weight $<\frac1{120}$, so $\widetilde\Lambda_1$ cancels.
+  - B2 stopped: by (iii) and (iv).
+- **Scope.**
+  - (28.4) bounds the resets of each cell modulo $|\mathcal M^{\rm W}_{\rm fold}(b|_I)|$. The consequences ((H-COUPLE-WEAK), (S1) and cost $\ge cL/\log L$ with a universal $c$, for at most $e^{C_s\delta_I^{-1/3}}$ switches per cell) are **conditional on the Whitney fold-set bound**, as stated.
+  - "(A2-residual)(ii) completely closed" in §29 is accurate modulo (A1) and the fixes. This supersedes the scope remark of item 166.
+
+### 170. Lemma 28.3 (lines 7016–7028): Correct
+
+- `referee-scripts/neon_sec28_glimm_dipole.py` implements Construct (18.12) from the shift definitions, takes the zero-mean periodic inverses, and checks the decomposition exactly (error $0$). On $\mathbb Z_{32}^2$ it gives:
+  - $\|M_{1,1}\|_1=4$ for $K=1$;
+  - $\|M_{0,1}\|_1=17.31,\ 26.75,\ 32.31$ for $S=4,8,12$, each above the claimed lower bounds $11.56,\ 21.25,\ 27.06$.
+- This matches the authors' values.
+- It is a second obstruction to term-by-term integration, complementing Carbon 25.2(2a). It concerns a proof strategy, not (Q0) itself.
+
+### 171. §28.4 [NUMERICAL] and §29
+
+- I recompiled `scripts/test_sec28_a2_resolution.c` with `-Werror` and reran it: 1.5 s, `27 passed, 0 failed`. All printed numbers reproduce:
+  - $|\Omega|/(A_1A_2)\approx381$ for $K=8$ to $512$;
+  - (NON-MONO-BOX) minimum $0.0127$;
+  - $30296$ Jacobian checks;
+  - $876$ resets with $0$ misses (all $187$ low-strain resets fall in Event 2);
+  - $\|M_{0,1}\|_1$ as above.
+- In §29: (A2-residual)(ii) is closed modulo (A1) and the fixes of item 169. The description of the remaining (A2)(i) rests on the unproved "Furthermore" sentence (item 168). (B-residual) and (A1) remain open.
+- **(CORE-FLAT) and (S1) remain open.**

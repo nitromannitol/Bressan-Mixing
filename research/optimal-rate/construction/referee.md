@@ -227,6 +227,16 @@ Updated 2026-11-27 04:49 EST, against `research.md` as of 2026-11-27 04:46 (4220
 
 *Update 07:55 EST: Carbon adopted the item-102 fix to 24.3, which is now Correct.* The concatenation remark is now labelled heuristic. There is no new claim toward (S1), (S2) or (S3).
 
+*Update 08:19 EST: Carbon §25 (all Correct; restricted class).*
+- Exact Glimm/Piola and record-set pairwise identities for pure $S_V+S_H$ flows, and a sharp $\frac12A_VA_H$ bound for $\le3$ epochs.
+- Obstructions with $\ge4$ epochs to pair-by-pair, commutator and unsigned-time-integral potentials. All the obstructing flows satisfy (S1).
+- Nothing new toward (S1), (S2) or (S3) for general flows.
+
+*Update 08:27 EST: Neon §28 (28.1 and 28.2 Correct after stated local fixes; 28.3 Correct).*
+- 28.2 bounds resets for straight-shear flows with any number of directions, with a universal constant and modulo the Whitney fold set (A1). Four local repairs are needed: weight restriction, a constant, a false "never stopped" claim, and the expansion radius.
+- 28.1 settles globally unfolded two-family flows without a factor $\log m_{\rm sw}$. Its narrowing of the residual gap is unproved and holds only modulo (A1).
+- **(A1), (B-residual) and part of (A2)(i) remain open, so (CORE-FLAT) and (S1) are still open.**
+
 | Claim (location in `research.md`) | Verdict | One line |
 |---|---|---|
 | Proposition 1.1 (lines 23–85) | **Correct** | The baker map $\beta$ equals three affinely conjugated quarter turns plus a translation, realized smoothly at cost $\le36$. The closed form (1.1) of $F_s=\beta^{-s}S_{2^{-s}}\beta^s$ holds, at cost $\le72s+2^{1-s}$. Checked exactly with rational arithmetic; the agent's checks reproduce. This closes the realization question left open in `earlier/referee.md` #17. |

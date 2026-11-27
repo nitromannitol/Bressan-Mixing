@@ -9,7 +9,7 @@ Background results used without a new check:
 
 ## Status table
 
-Updated 2026-11-27 07:55 EST, against `research.md` as of 2026-11-27 07:53 (3329 lines). §24 rows use the 07:53 numbering (24.1–24.2 unchanged since 07:00); §23 rows use the 05:54 numbering (unchanged); §22 rows use the 04:45 numbering (unchanged); §21 rows use the 04:03 numbering (unchanged); §20 rows use the 02:51 numbering; §19 rows use the 02:19 numbering (unchanged); §18 rows use the 01:31 numbering (unchanged); §17 rows use the 23:58 numbering (unchanged). §16 rows use the 21:45 numbering. §15 rows use the 20:53 numbering; lines up to 1700 are unchanged from 20:09 except line 1623. Line numbers: §§1–3.1 unchanged; Proposition 3.3 is at line 418, Theorem 3.4 at line 428; §7 rows use the current numbering (Theorem 7.2 at line 774, Proposition 7.5 at line 895); Theorem 8.1 is at line 965; §9 rows use the 17:49 numbering (unchanged at 18:19), §10 rows the 18:19 numbering (unchanged at 18:36), §11 rows the 18:36 numbering (unchanged at 19:08), §12 rows the 19:08 numbering (unchanged at 19:59), §13 rows the 19:59 numbering (unchanged at 20:09), §14 rows the 20:09 numbering. No lower bound for general flows has been claimed. Theorem 9.1 shows that the route through $\eta^*$ (Theorem 7.2) is empty.
+Updated 2026-11-27 08:19 EST, against `research.md` as of 2026-11-27 08:14 (3505 lines). §24–§25 rows use the 08:14 numbering (§24 unchanged since 07:53); §23 rows use the 05:54 numbering (unchanged); §22 rows use the 04:45 numbering (unchanged); §21 rows use the 04:03 numbering (unchanged); §20 rows use the 02:51 numbering; §19 rows use the 02:19 numbering (unchanged); §18 rows use the 01:31 numbering (unchanged); §17 rows use the 23:58 numbering (unchanged). §16 rows use the 21:45 numbering. §15 rows use the 20:53 numbering; lines up to 1700 are unchanged from 20:09 except line 1623. Line numbers: §§1–3.1 unchanged; Proposition 3.3 is at line 418, Theorem 3.4 at line 428; §7 rows use the current numbering (Theorem 7.2 at line 774, Proposition 7.5 at line 895); Theorem 8.1 is at line 965; §9 rows use the 17:49 numbering (unchanged at 18:19), §10 rows the 18:19 numbering (unchanged at 18:36), §11 rows the 18:36 numbering (unchanged at 19:08), §12 rows the 19:08 numbering (unchanged at 19:59), §13 rows the 19:59 numbering (unchanged at 20:09), §14 rows the 20:09 numbering. No lower bound for general flows has been claimed. Theorem 9.1 shows that the route through $\eta^*$ (Theorem 7.2) is empty.
 
 
 **Sharp-target status (2026-11-26 21:37 EST).** The only target is now the sharp bound $\operatorname{cost}\ge cL/\log L$, through (S1) or (S2) of `~/bressan-neon-cp/SHARP-TARGET.md`. Claims toward either are refereed first, and each is tested against the construction of `refs/sweeping-parallel-bands.tex`. As of this time, **no result in any of the three research files claims (S1) or (S2)** for general flows.
@@ -224,6 +224,16 @@ Updated 2026-11-27 07:55 EST, against `research.md` as of 2026-11-27 07:53 (3329
 
 *Update 07:55 EST: Carbon adopted the item-102 fix to 24.3, which is now Correct.* The concatenation remark is now labelled heuristic. There is no new claim toward (S1), (S2) or (S3).
 
+*Update 08:19 EST: Carbon §25 (all Correct; restricted class).*
+- Exact Glimm/Piola and record-set pairwise identities for pure $S_V+S_H$ flows, and a sharp $\frac12A_VA_H$ bound for $\le3$ epochs.
+- Obstructions with $\ge4$ epochs to pair-by-pair, commutator and unsigned-time-integral potentials. All the obstructing flows satisfy (S1).
+- Nothing new toward (S1), (S2) or (S3) for general flows.
+
+*Update 08:27 EST: Neon §28 (28.1 and 28.2 Correct after stated local fixes; 28.3 Correct).*
+- 28.2 bounds resets for straight-shear flows with any number of directions, with a universal constant and modulo the Whitney fold set (A1). Four local repairs are needed: weight restriction, a constant, a false "never stopped" claim, and the expansion radius.
+- 28.1 settles globally unfolded two-family flows without a factor $\log m_{\rm sw}$. Its narrowing of the residual gap is unproved and holds only modulo (A1).
+- **(A1), (B-residual) and part of (A2)(i) remain open, so (CORE-FLAT) and (S1) are still open.**
+
 | Claim (location in `research.md`) | Verdict | One line |
 |---|---|---|
 | Proposition 1.1 (lines 28–45) | **Correct** | A divergence-free trigonometric polynomial is a finite sum of shears, and Fejér means do not increase the cost. Elementary; it is the same observation as Proposition 3.2 of the Neon notes in another form. |
@@ -294,6 +304,9 @@ Updated 2026-11-27 07:55 EST, against `research.md` as of 2026-11-27 07:53 (3329
 | Theorem 24.1 (lines 3141–3210) | **Correct** | Calculus of the record set for circle lifts. A sharp Lipschitz constant $\frac12$ (24.1); oscillation strictly inside a pocket has no effect (24.2); a lower bound under nonnegative perturbation (24.3). Pure $S_V+S_H$ flows: the Eulerian record-hull foliation (24.4) and an evolution inequality (24.5). Restricted class. |
 | Theorem 24.2 (lines 3218–3259) | **Correct** | (1a) The record hull and the advected half-space differ by $\le\frac12A_V\mathcal J^{\rm row}_{\rm rec}$ (24.6). (1b) Fold sets are $\le\frac{225}{89}\mathcal J_{\rm rec}$ (from 23.10 and Neon 23.1(1)). (2) A bound independent of switches, $\le\frac12\Lambda A_VA_H$, **conditional** on the crossing-concentration hypothesis $\Lambda$, which is open. |
 | Theorem 24.3 (lines 3269–3294) | **Correct** (local fix adopted 07:53) | An unstacking cascade with $n_{\rm ep}\ge5$ epochs: one epoch makes $\Delta\mathcal J^{\rm row}_{\rm rec}\ge0.37L^2/N^2>\frac{L}{210}A_VA_H(I_{\rm last})$ while the column and half-space terms stay fixed. So no stepwise potential built from these quantities works. It is an obstruction, not a counterexample (the flow satisfies (S1)). The two enumeration fixes of item 102 were adopted at 07:53. |
+| Theorem 25.1 (lines 3324–3377) | **Correct** | Pure $S_V+S_H$ flows. Two exact pairwise decompositions of $\nu_{X_1}-\mathrm{Leb}$ (via Duhamel and a Piola identity, (25.1)). The record-set pairwise identity (25.2). A sharp bound $\le\frac12A_VA_H$ for flows with at most $3$ epochs (25.3). Restricted class. |
+| Theorem 25.2 (lines 3385–3427) | **Correct** | Obstructions with $\ge4$ epochs. (1) The record-set kernel blows up pair by pair on an unstacking cascade. (2a) Discrete GhostStretch: every solution $M$ has $\|M\|_{\ell^1}\ge K+1$. (2b) A $2^m$ horseshoe blows up the Piola/commutator measure. Two loose side claims in (2b) (item 105); neither affects the obstructions. |
+| Theorem 25.3 (lines 3437–3469) | **Correct** | An oscillating unstacking cascade with $4L^2+3$ epochs. The unsigned time variation of $\mathcal J^{\rm row}_{\rm rec}$ is $>\frac L{425}A_VA_H$, while the signed endpoint value is $O(L^{-1})A_VA_H$ and (S1) holds uniformly in $L$. It is an obstruction to unsigned Glimm bounds, not a counterexample. |
 
 ## Entries
 
@@ -1850,3 +1863,68 @@ New: §24 (lines 3115–3302), on record sets and half-space coupling for pure $
   - I checked that heights wrapping below $0$ land near $1$, away from $\operatorname{supp}h_{\rm last}$. The ramp measure is $(10L+6)\eta\le15L\eta$.
 - The concatenation remark is now a separate `[HEURISTIC]` paragraph, as suggested.
 - **Trivial new slip (no effect).** The $I_m$ paragraph now says $\widehat X_{1/2,2}(x_0,y_0)\equiv y_0$. Points with $x_0\in(\frac34,\frac34+\frac4N)$ are still moved by the vertical precursors, by $\le\frac\eta4$, as the 07:00 text said. The $2\eta$ margins absorb this.
+
+## Entry 30 — 2026-11-27 08:19 EST (snapshot of `research.md` as of 2026-11-27 08:14, 3505 lines)
+
+New: §25 (lines 3309–3483), Glimm pairwise decompositions for pure $S_V+S_H$ flows. This is restricted-class (Q0) work, so lower priority.
+- The changelog records the item-102 fix to 24.3 (08:10). The leftover "$\equiv y_0$" slip noted in the Entry 29 addendum is also fixed (line 3287 now says $|\cdot|\le\frac\eta4$, with $y_1\in[\frac{4m+4.02}N,\frac{4m+5.71}N]$).
+- **All three theorems are correct. There is no claim toward (S1), (S2) or (S3) for general flows, and no construction of cost $o(L/\log L)$.**
+
+### 104. Theorem 25.1 (lines 3324–3377): Correct
+
+*Part 1.*
+- On $T_V$: $(\partial_t+b\cdot\nabla)\partial_xu=-g_V'\partial_yu=-\partial_yF_t$. For the commutator $Z_t$: $(\partial_\tau+b\cdot\nabla)Z=-\mathbf 1_{T_H}\partial_xH_{t,\tau}$, using $\partial_yb=(g_H',0)$. Together these give (25.4).
+- The Piola identity $(\operatorname{div}V)\circ\Psi=\operatorname{div}((D\Phi V)\circ\Psi)$ holds with $V=(H,0)$ and $\det=1$. Testing against $\Phi_{\rm prim}$ and changing variables gives the first line of (25.1); I checked the signs.
+- Second line: on each row of degree $1$, $\int\tilde\varphi(X_{1,1})a_1\,dx_0=0$, with $(25.5)$ $a_1-1=\iint_{t<s}g_H'g_V'a_t$.
+
+*Part 2.*
+- (a) Integrate (25.5) over $R_+\cap\{a_1>1\}$.
+- (b) For $V_1H_1V_2$:
+  - the row term is constant across $V_2$; on each row, 24.1(1a) with $\mathrm{TV}_{x_0}(h_1(y_0+v_1(x_0)))$ and Tonelli give $\frac12A_{V,1}A_H$;
+  - in the column term the constant $v_1(x_0)$ drops out, and Tonelli gives $\frac12A_HA_{V,2}$.
+- Sharpness: $8\epsilon^2/16\epsilon^2=\frac12$, using $\iint(\cos2\pi x\cos2\pi y')_+=\frac2{\pi^2}$.
+
+### 105. Theorem 25.2 (lines 3385–3427): Correct
+
+*Part 1.*
+- $a_t\equiv1$ on $I_{V,1}$, so the $(V_1,H_{\rm last})$ block integrand is $h_{\rm last}'(\widehat X_{3/4,2})v_{\rm core,1}'(x_0)$.
+- On the ramps $U_j$ of the $I_m$ rows, the height rises monotonically from $[\frac{4.3}N,\frac{4.7}N]$ to $[\frac{5.3}N,\frac{5.7}N]$, where $h_{\rm last}'\ge0$. The plateau of the $\eta_0$-mollified $h_{\rm last}$ is $[\frac{5.28}N,\frac{5.72}N]$. So each ramp contributes exactly $\frac1N$.
+- $U_j\subset R_+$, because $\widehat X_{1,1}\le\frac{(m-1)B+2j+2}N$ before the ramp.
+- Off the $I_m$ rows:
+  - On non-split rows, $x_0+c(y_0)$ avoids the $\tilde v_2$ ramps. Since $j=0$ is omitted, $(m-1)B+2j+2\ne sB+2$, and the twin and $\frac9{16}$ regions miss the support. Hence the block integrand equals $a_1-1>0$ on $\{a_1>1\}$.
+  - On core-split rows, $x_0$ on a $\tilde v_1$ ramp and $y_1$ off an $\tilde h_1$ ramp gives a height $\equiv y_1\pmod{\frac4N}$, which avoids $\operatorname{supp}h_{\rm last}$. The exceptional set has $y_0$-measure $2L\eta$, contributing $<\frac{0.01}{N^3}$.
+- $\frac{0.40L(L-1)}{N^2}\ge\frac{0.26L^2}{N^2}$ for $L\ge3$, and $\frac{L}{42}\cdot\frac{2.6L}N\cdot\frac4N=0.2476\frac{L^2}{N^2}$.
+- Minor: the $\tilde v_1$ ramps lie in $[\frac4N,\frac{2L+1}N]$, not $[\frac4N,\frac{2L}N]$; this changes nothing.
+
+*Part 2(a).* I checked the kets against Construct (18.12) and its shift conventions.
+- $[\mathcal T_x^{-1},V^+_{[0,N/2)}](|\mathbf1\rangle\otimes|N-2\rangle)=|N-1,N-1\rangle-|N/2-1,N-1\rangle+|N/2-1,N-2\rangle-|N-1,N-2\rangle$.
+- $[H^+_{[0,N/2)},\mathcal T_y]|u,v\rangle\ne0$ only for $v\in\{N-1,N/2-1\}$, giving $|0,0\rangle-|N-1,0\rangle-|N/2,0\rangle+|N/2-1,0\rangle$.
+- $P_{>s_1}$ sends $|0,0\rangle\mapsto|K,1\rangle$, so $W_{x,N-2}=\mathbf 1_K-\mathbf 1_{N-1}-\mathbf 1_{N/2}+\mathbf 1_{N/2-1}$.
+- Then $\Delta$ takes the value $c_0$ on $K+1$ sites and $c_0+1$ on $\ge K+1$ sites, so $\|M\|_1\ge K+1$.
+
+*Part 2(b).*
+- The horseshoe induction holds: $x_1$ crosses $[-\frac d2,\frac d2]$ twice per arc, and $y_2$ then spans $[-d,2d]\supset[0,d]$. This gives $2^m$ monotone crossings.
+- Via (25.4), the $s$-integrated commutator measure is $\iint\tilde\varphi(\Phi_1)\,\partial_y\Phi_1\,F_t$ along columns. Only the jump of $v_0$ at $x=0$ meets $\operatorname{supp}\varphi$, giving $\ge\frac14\|g_V'\|\frac78 2^md$ against $2\|g_V'\|\cdot24md$.
+- Loose side claims:
+  - (i) With $d=d_m$ the cost stays bounded ($<\frac52$) while $\|DX_1\|_\infty\le C_0^m$. So the proof's argument gives (S1) for $b^{\rm hs}_m$ only with an $m$-dependent constant. Uniform (S1) is proved only for the fixed-$d$ variant (cost $\ge40md$), although an area argument would likely give it.
+  - (ii) $X_1$ is not the identity on $(\frac3{16},\frac5{16})^2$: $v_0\equiv\delta_0$ for $x\in(\frac3{16},\frac14)$. It is a vertical shift by $\le\delta_0<d$, so the non-mixing conclusion stands.
+- Neither point affects (25.8).
+
+### 106. Theorem 25.3 (lines 3437–3469): Correct
+
+- Each cycle $H_{+h}V_{+\rm dum}H_{-h}V_{-\rm dum}$ tends to the identity in $C^2$ as $\epsilon_{\rm dum}\to0$, so the two TV conditions can be met.
+- By 24.1(1a), and by the 24.3 jump (whose proof does not use the precursors), $\mathcal J^{\rm row}$ rises and falls by $>0.36\frac{L^2}{N^2}$ in each of the $L^2$ cycles. That gives $0.72\frac{L^4}{N^2}>\frac L{425}\cdot\frac{304L^3}{N^2}=0.715\frac{L^4}{N^2}$; the margin is tight but holds.
+- At the endpoint, $X_1=\Psi^M_{\rm cyc}\circ X_{1/2}$ and 25.1(2b) applies to the 3-epoch map $X_{1/2}$. The column version of the TV closeness also follows from the $C^2$ convergence.
+- (S1): $\|D\Psi^M\|\le2$ gives $E_\varepsilon(X_1)\le\log2+E_\varepsilon(X_{1/2})$, and Neon 23.1(2) at $n_{\rm ep}=3$ with cost $<1$ gives a constant independent of $L$.
+- The concatenation statement follows from the subadditivity of $E_\varepsilon$ under composition of measure-preserving maps, together with Neon 11.1(3).
+
+### 107. §25.4 [NUMERICAL]
+
+- I recompiled `scripts/verify_sharp_target_s1_s2.c` with `-Werror` and reran it: 6.3 s, all tests passing. Test 11 reproduces every printed number:
+  - identity errors $4.86\cdot10^{-17}$;
+  - 3-epoch ratio $0.49965$;
+  - GhostStretch $11.6$, $31.3$, $50.8$;
+  - horseshoe $0.167\to8.253$ (at fixed $d=0.04$);
+  - oscillating cascade, unsigned $0.0253$, $0.0429$, $0.0672$ against signed $0.0140$, $0.0041$, $0.0021$ (consistent with $\ge\frac L{425}$);
+  - (S1) ratios $0.0374$, $0.0161$.
+- The synthesis remark after 25.3 is commentary.
