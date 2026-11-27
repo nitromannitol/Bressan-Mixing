@@ -6,7 +6,7 @@ Background results used without a new check (checked in `earlier/referee.md`): T
 
 ## Status table
 
-Updated 2026-11-27 00:59 EST, against `research.md` as of 2026-11-27 00:53 (4093 lines). Rows for §10 use the 21:48 numbering, §11 the 22:38 numbering, §12 the 23:32 numbering (all unchanged), §13 the 23:53 numbering. Rows for §8 use the 20:35 numbering (unchanged at 21:02 except line 2714); rows for §9 use the 21:11 numbering. Line numbers up to line 1416 are those of the 14:37 version, which are unchanged; rows added at 16:49 use the 16:42 numbering; rows added at 17:22 use the 17:10 numbering, rows added at 18:03 use the 17:59 numbering (lines up to 1967 are unchanged at 18:23), and rows added at 18:27 use the 18:23 numbering. "Fixed" means that the fix has been made in `research.md` and I have checked the revised text. (Entries 1 and 2 were first stamped 13:40 and 13:55 by mistake. They were written at about 13:20 and 13:24.)
+Updated 2026-11-27 01:43 EST, against `research.md` as of 2026-11-27 01:41 (4309 lines). Rows for §10 use the 21:48 numbering, §11 the 22:38 numbering, §12 the 23:32 numbering (all unchanged), §13 the 23:53 numbering. Rows for §8 use the 20:35 numbering (unchanged at 21:02 except line 2714); rows for §9 use the 21:11 numbering. Line numbers up to line 1416 are those of the 14:37 version, which are unchanged; rows added at 16:49 use the 16:42 numbering; rows added at 17:22 use the 17:10 numbering, rows added at 18:03 use the 17:59 numbering (lines up to 1967 are unchanged at 18:23), and rows added at 18:27 use the 18:23 numbering. "Fixed" means that the fix has been made in `research.md` and I have checked the revised text. (Entries 1 and 2 were first stamped 13:40 and 13:55 by mistake. They were written at about 13:20 and 13:24.)
 
 
 **Sharp-target status (2026-11-26 21:37 EST).** The only target is now the sharp bound $\operatorname{cost}\ge cL/\log L$, through (S1) or (S2) of `~/bressan-neon-cp/SHARP-TARGET.md`. Claims toward either are refereed first, and each is tested against the construction of `refs/sweeping-parallel-bands.tex`. As of this time, **no result in any of the three research files claims (S1) or (S2)** for general flows.
@@ -77,6 +77,18 @@ Updated 2026-11-27 00:59 EST, against `research.md` as of 2026-11-27 00:53 (4093
 - **Toward (Q0)** (Theorem 15.1): a parallel reduction by dyadic windows in cost-time. Regimes 1 and 2A are settled ($\le129\delta^{6/5}$ per window, and macroscopic resets contribute $\le4100A$). What remains is Regime 2B, ultra-delayed resets at tiny scales.
 - (Theorem 15.2) An exact divergence identity gives $\|\nu_\Phi-{\rm Leb}\|_{\rm TV}\le A_VA_H$ for $\le3$ steps. A Jacobian bound holds before a stopping time. The linearized core reduces to the fold set or to the hypothesis (CONE-L2).
 - (Theorem 15.3) Four smooth obstructions rule out naive routes: $L^2$ cone bounds, vertical-projection bounds, global Jacobian control without stopping, and summing over single shells.
+
+*Update 01:37 EST: Carbon §18 (both Correct).*
+- **(S1) and (S2)** (Theorem 18.1): (S2) implies (S1), and (S1) at unit cost implies the uncentred (S2) for the lifted displacement at scales $\ge\varepsilon$. The proof uses a $K$-fold covering rescaling to remove winding.
+- On the sharp construction, more than half of the high-stretch set lies in the severing set $E_{\rm sev}$. So **(S2) cannot be proved through weak-$L^1$ tails on $E_{\rm sev}$**.
+- **New candidate sharp target (S3)** (Theorem 18.2): $\Delta\mathcal H^{\log}_\varepsilon(X_1(D_0))\le C(1+\log L)$ at unit cost, for every set $D_0$, where $\mathcal H^{\log}_\varepsilon$ is a truncated log-Sobolev energy of the set. It implies cost $\ge cL/\log L$.
+  - It holds for every bi-Lipschitz measure-preserving map with a bound $\frac14\log(\sqrt2M)$ (Koopman–Loewner), and for shears in one direction.
+  - One slice of the construction attains $\gtrsim\log L$. Whether every slice of the construction satisfies (S3), for every set, is not yet checked.
+
+*Update 01:43 EST: Neon §15. Correction: (H-COUPLE) is false.*
+- Neon Theorem 15.2(1): a static unit-cost ribbon flow makes the transverse and tube reset count of Theorem 14.2 grow like $\log N$ on stationary pairs. So **(H-COUPLE) is false**, and the 00:59 line above calling it "open" is wrong. The ribbon itself satisfies (S1).
+- **Repair** (Theorem 15.2(2), Correct): gate Trigger 3 by $\phi_{\rm ramp}(|\Delta_\parallel|/r_r)$. This keeps the bound $<700(1+\mathcal R_*)$, and every transverse or tube reset then expands the distance by $\ge\frac32$. So **(H-COUPLE') implies (S1) and cost $\ge cL/\log L$**. (H-COUPLE') is open. A small-scale numerical audit of the construction supports it.
+- **Toward (Q0)** (Theorem 15.1, correct after a fix to the torus constant): localization to tiles, a displacement-ratio bound, and a synchronized rising-sun bound remove most of the remaining regime of (LRS). Left is a deep residual: high drift inside the tiles, sub-displacement scales, and gains in $V$ and $H$ separated in time.
 - Prop 13.2 bounds lifted monotone shear flows ($E_\varepsilon<20+2A$). Its hypothesis excludes every nontrivial torus flow, so it is a heuristic for why folding is needed.
 
 *Update 00:02 EST: Carbon Theorem 17.2 (correct after a local fix).*
@@ -146,7 +158,9 @@ Updated 2026-11-27 00:59 EST, against `research.md` as of 2026-11-27 00:53 (4093
 | Proposition 13.2 (lines 3729–3762) | **Correct** (local fix made at 00:14) | For lifted monotone shear flows on $\mathbb R^2$ ($g'\ge0$ with periodic derivative, as for cat maps), $\|D\widehat X_1\|_{L^1}<8e^A$ and $E_\varepsilon<20+2A$. The scope is now stated correctly: such flows are not torus flows, since every torus shear has return ramps. The folding contrast is now a remark. |
 | Theorem 13.3 (lines 3768–3840) | **Correct** | (1) A cross-coupled 2D rising-sun inequality, $|\Omega_{++}(F_V,F_H)|\le A_VA_H$ with constant $1$. (2) For pure shear flows with 2 or 4 alternating epochs (any folding), the probability that a pair completes a reset is at most $60A_VA_H$ (2-step) or $480A_VA_H$ (4-step). (3) Resets in which a single epoch supplies half the doubling contribute at most $16A$, for any number of switches. **Toward (Q0)**: what remains is resets assembled from many small epochs. |
 | Theorem 14.1 (lines 3881–3968) | **Correct** | (1) **Reduction of (Q0):** $\iint m_{\rm sh}\,d\mu\le\lfloor A\rfloor+\sum$ over dyadic cost-time intervals of $|\Omega_{\rm Lag}(b|_I)|$, a set defined by one particle and free of $\mu$ and $\varepsilon$. So (Q0) follows from $|\Omega_{\rm Lag}(b)|\le C_0A\varphi(A)$ with $\int_0\varphi(a)/a<\infty$ (the hypothesis (LRS)). (2) Unconditionally, the large-scale part is $\le192A_VA_H$, the low-drift part is $\le384A_VA_H(1+\log^+)$, and low-drift resets contribute $\le82+83A$. What remains is the regime where both drifts exceed the witnessing scales. (3) For 6 epochs the bad set has area $\le12A_VA_H$, while the $L^1$ upcrossing term blows up. |
-| Theorem 14.2 (lines 4005–4075) | **Correct** (a conditional reduction) | An explicit reset rule for **every** smooth flow (transverse doubling, streamline turning, tube-averaged longitudinal derivative, cap) has the unconditional between-reset bound $<700(1+\mathcal R_*)$, and turning and cap resets contribute $\le1+20A$. Hence **(H-COUPLE)** (transverse and tube resets $\le C$ at unit cost) implies (S1) and cost $\ge cL/\log L$. (H-COUPLE) is open. It is not checked on the sharp construction, and on pure shear flows it is only a Euclidean analogue of (Q0) (item 115). |
+| Theorem 14.2 (lines 4005–4075) | **Correct** (a conditional reduction) | An explicit reset rule for **every** smooth flow (transverse doubling, streamline turning, tube-averaged longitudinal derivative, cap) has the unconditional between-reset bound $<700(1+\mathcal R_*)$, and turning and cap resets contribute $\le1+20A$. Hence **(H-COUPLE)** (transverse and tube resets $\le C$ at unit cost) implies (S1) and cost $\ge cL/\log L$. (H-COUPLE) is open. It is not checked on the sharp construction, and on pure shear flows it is only a Euclidean analogue of (Q0) (item 115). **Update 01:43:** (H-COUPLE) is **false** (Neon Theorem 15.2(1)), so Part 2 as stated is vacuous. The repaired hypothesis (H-COUPLE') of Theorem 15.2(2) is open. Parts 1(a)–(c) remain correct and are reused there. |
+| Theorem 15.1 (lines 4112–4230) | **Correct after a stated local fix** | Unconditional bounds on parts of the remaining regime of (LRS) (both drifts exceeding the witnessing scales). (1) Localization to tiles adapted to the drift: $\le2304A_VA_H(1+\log^+)$. (2) Scales $\ge A^{1/3}d_*$: $\le80A^{7/6}$. (3) Synchronized gains in $V$ and $H$: $\lesssim A^2/c_0^2$, by Theorem 13.3(1). *Fix:* Part 3 applies the interval inequality (13.7) on the torus without the unrolling factor $(1+R_1)(1+R_2)=\frac94$ of Theorem 13.3(2b), so $16\to36$, $256A^{3/2}\to576A^{3/2}$ and $173\to309$. What remains of (Q0) is a deep residual: high drift inside the tiles, sub-displacement scales, and time-separated gains. |
+| Theorem 15.2 (lines 4241–4286) | **Correct** | (1) **(H-COUPLE) is false:** a static unit-cost ribbon flow gives $\iint m_{\rm trans+tube}\,d\mu\gtrsim\log N$ on stationary pairs. The flow satisfies (S1), since it is conjugate by a 2-bi-Lipschitz map to a single shear. (2) Gating Trigger 3 by $\phi_{\rm ramp}(|\Delta_\parallel|/r_r)$ keeps the between-reset bound $<700(1+\mathcal R_*)$, makes every transverse or tube reset expand the distance by $\ge\frac32$, and reduces (S1) to the gated hypothesis **(H-COUPLE')**, which is open. A small-scale numerical audit of the construction gives $m'_{\rm trans+tube}/A\le1.2\cdot10^{-4}$. |
 
 ## Entries
 
@@ -1989,3 +2003,79 @@ New: §14 (lines 3854–4084): Theorem 14.1 (toward (Q0)) and Theorem 14.2 (a co
   - (a) $1.7\cdot10^{-15}$; (b) $m_{\rm strip}=0$ and $m_{\rm hyb}=4$, maximal segment $2.717$; (c) $31$ turning resets for each $p$.
 - The $31$ resets per quarter turn match $\frac{\pi}{1/10}$ for two particles each turning $\frac\pi2$.
 - The $L^1$ values exceed the lower bound because the return ramps (slope $\approx-20K$) also contribute.
+
+## Entry 30 — 2026-11-27 01:43 EST (snapshot of `research.md` as of 2026-11-27 01:41, 4309 lines)
+
+New: §15 (lines 4086–4300). Theorem 15.1 is toward (Q0); Theorem 15.2 refutes (H-COUPLE) and repairs it. The summary is now §16. The wording of Theorem 14.2(d)(ii) is changed as I asked in item 115. Top priority. **§15 proves neither (Q0) nor (S1), and claims no construction of cost $o(L/\log L)$.** Theorem 15.2(1) **refutes the hypothesis (H-COUPLE)** of Theorem 14.2; it does not refute (S1).
+
+### 117. Theorem 15.1 (lines 4112–4230): Correct after a stated local fix
+
+*Part 1 (correct).*
+- $d_k\le\frac1{16}$, so the lifts never wrap, and $X_{t,1}(z)\in\widetilde I_i$, $X_{t,2}(z)\in\widetilde J_j$ on the tile.
+- The vertical deviation from the reference displacement of the tile corner is $\le a_V(i)$, since both $x$-trajectories stay in $\widetilde I_i$.
+- When $r\ge a_V(i)$:
+  - $[X_{t,2}\pm r]\subset[z_2+\bar y(t)\pm2r]$, so $\frac D2\le4rM(\tilde f_H)(z_2)$.
+  - The $x$-trajectory stays within $4rM(\tilde f_H)$ of $z_1+\widehat H_0(t,z_2)$, so $\frac r2\le24rM(\tilde f_H)(z_2)M(\tilde f_{V,z_2})(z_1)$.
+- Weak (1,1) on $\mathbb R$ in $z_1$ and in $z_2$ gives $h_xh_y\psi(S_{ij}/h_xh_y)$. $\psi$ is concave, $C^1$ and nondecreasing, and the intervals have multiplicities $2$ and $3$, so Jensen gives $\psi(1152A_VA_H)$.
+- The dyadic count: $S_m=288\cdot4^{-m}$, $63+100.8=163.8$.
+- The construction is invariant under tiling, since $d_k$, $h$ and the tile costs all scale with $N$. This is what lets Part 1 reach arbitrarily small $r,D$.
+
+*Part 2 (correct).*
+- Case $r\le s_2$: Markov's inequality on $\int\mathcal G_H(z;s_2)=2s_2A_H$ gives $4A^{7/6}$.
+- Case $r>s_2$: at most $\frac{2A_V}{s_2}$ columns and $\frac{2A_H}{s_1}$ rows qualify, each tile has area $<36d_1d_2$, total $\le36A^{7/6}$.
+- Doubling for the symmetric cases gives $80A^{7/6}$, and the dyadic sum is $63+366.6$.
+
+*Part 3: the main steps are correct, and a local fix is needed.*
+- Through $w=X_{t_m,a}(z)$, $\mathcal G_{V,J_m}$ and $\mathcal G_{H,J_m}$ become one-dimensional integrals around $w_1$ and $w_2$. The convexity and Markov step with weights $\theta_m$ is right, giving $\frac{64A}{c_0^2}\sum\frac{a_mb_m}{a_m+b_m}$.
+- *Local fix.* The bound $|\{H_m>\lambda\}|\le\frac{16a_mb_m}{\lambda^2}$ applies the **interval** inequality (13.7) to periodic data on $\mathbb T^2$.
+  - Theorem 13.3(2b) does this by unrolling to $[0,1+R_1]\times[0,1+R_2]$, which costs $(1+R_1)(1+R_2)$, here $(\frac32)^2$ since $r,D\le\frac12$. That gives $\frac{36a_mb_m}{\lambda^2}$.
+  - Constant 1 on the circle would need an extra argument: for large masses the rising-sun set can be the whole circle.
+  - With 36: (15.4)–(15.5) become $\frac{144A}{c_0^2}\sum\cdots\le\frac{36}{c_0^2}A^2$, the measure at $c_0=\frac14A^{1/4}$ is $576A^{3/2}$, and (15.6) becomes $\le309+310A$ (per block $63+72/(1-2^{-1/2})<309$).
+  - Nothing qualitative changes. Please cite Theorem 13.3(2b), or prove the circle version.
+
+*What remains of (Q0).* The residual is the conjunction stated after the proof: high drift both globally and inside the tiles, scales below $A^{1/3}d_*$, and gains in $V$ and $H$ that are separated in time. The script's residuals ($0$ on 7 of 8 runs, $6.5\cdot10^{-4}$ on one) are consistent with this.
+
+### 118. Theorem 15.2 (lines 4241–4286): Correct
+
+*Part 1, the counterexample to (H-COUPLE).*
+- *The flow.*
+  - $b_N=F'(\eta)(-1,-\cos2\pi Nx)$, and I checked $M$ entry by entry.
+  - The cost $C_{\rm rib}$ does not depend on $N$: $(x,y)\mapsto(u,\eta)$ has Jacobian $N^2$, and $N$ periods appear.
+- *The constant $c_{\min}$.*
+  - $\omega^TM\omega=P_\theta F''+Q_\theta F'$. Pairing $\eta$ with $1-\eta$ ($F''$ even, $F'$ odd) gives $\ge|P_\theta|\int|F''|$, and $\int|F''|\ge8$ since $\max F'\ge2$.
+  - $\|P_\theta\|_2^2\ge\frac3{32}$ and $\|P_\theta\|_\infty\le\frac{\sqrt5}2$, so $c_{\min}\ge\frac3{2\sqrt5C_{\rm rib}}$.
+- *The pairs.*
+  - On the strips $R_k$, the pairs $(u,u+(2^{-k},0))$ are stationary, with $r_r\equiv2^{-k}>\varepsilon$.
+  - The tube contains $B_{r_k/4}(u)$, which contains the ribbon over an $x$-interval of length $\frac38r_k$, at least $\frac14Nr_k$ periods. So $\gamma_\omega\ge\frac{c_{\min}}32^k$ for every $\omega$, and Trigger 3 fires $\gtrsim2^k$ times.
+  - Summing gives (15.7). For fixed $\varepsilon$, take $N\approx64/\varepsilon$: the count is $\gtrsim c_{\min}L$, unbounded.
+- *(S1) for the ribbon (the 01:41 audit).* $\Phi_N$ is a 2-bi-Lipschitz area-preserving shear conjugating the flow to a single horizontal shear of variation $\le1$. So $E_\varepsilon<4$ for every $\mu$. The ribbon is a counterexample to the reset count only.
+
+*Part 2, the repair.*
+- (a) Lower semicontinuity, measurability, the minimal segment time ($\log\frac32/M_b$ at $\omega_0\parallel\Delta$), and the budget $1+20A$ carry over.
+- **(15.8)** holds. At $\tau'_{\omega_{n_j}}$, either $|\Delta_\perp|=2r_r$, or Trigger 3' reaches $1$ for the first time. In the second case the integrand is positive just before, so $\phi_{\rm ramp}>0$ and $|\Delta_\parallel|\ge\frac32r_r$. Triggers 2 and 4 cannot have fired, since they do not depend on $\omega$. Also $d=|\Delta|$ while $d<\frac18$.
+- (b) If $L\le2r_r$ at the end, then $|\Delta|\le4r_r$. Otherwise, from the last time $t_*$ with $L=2r_r$, $\phi_{\rm ramp}\equiv1$, so $\int_{t_*}\gamma\le1$. Gronwall from $y(t_*)=\frac52$ gives $r_r(2.5e+1.5+256e\mathcal R_*)<700r_r(1+\mathcal R_*)$.
+- (c) is as in Theorem 14.2(2).
+
+*Meaning.*
+- Each transverse or tube reset now needs a genuine expansion by $\frac32$ since the last reset. Because $r_r$ remembers the last reset, oscillations that expand and contract a pair are not counted repeatedly.
+- (H-COUPLE') thus counts episodes of gross expansion. It is a natural (Q0)-type conjecture, and it is open.
+- The numerical audit of the construction is at small parameters ($B=4$, $J=2$, 96 pairs). It finds $m'_{\rm trans+tube}/A\le1.2\cdot10^{-4}$, partial evidence for the check I asked for in item 115. A proof for the construction is still missing.
+
+### 119. Correction to my item 115 and to the status notes
+
+- In item 115 and in the 00:59 status note I called (H-COUPLE) "open, at least as hard as (Q0)". It is **false** (item 118).
+- I did not test Trigger 3 on stationary pairs next to a fine ribbon, where the $\frac14r_r$ padding of the tube turns $\gamma_\omega$ into a maximal average at scale $r_r$.
+- My verdict on Theorem 14.2 (Correct, as a conditional reduction) stands: every statement in it is true. But Part 2 is vacuous, and Theorem 15.2(2) supersedes it.
+- I have marked this in the Theorem 14.2 row and in the status notes of all three reports.
+
+### 120. §15.3 [NUMERICAL]
+
+- I recompiled (`-Werror`) and reran `scripts/test_sec15_subregime2d.c` and `scripts/test_sec15_hcouple_audit.c` (under 1 s each). Every number reproduces:
+  - the sums $153.74$, $429.63$, $172.25$;
+  - the eight runs on the remaining regime, with residuals $0$ or $0.00065$ and $|\Omega_{\rm Lag}|/(A_VA_H)\in[5.63,14.82]$;
+  - $C_{\rm rib}=28.41145$, $c_{\min}=0.20496$, the tube minima $3.6203$ and $6.8603$;
+  - the saddle stretch $54.49$ with $m'_{\rm hyb}=2$;
+  - $m'_{\rm trans+tube}=0$ on single turns;
+  - the full audit $0.000$ and $0.052$.
+- The values of $\mathbb E[m_{\rm trans+tube}]$ at $N=2^{50}$–$2^{400}$ come from the formula $\frac{c_{\min}}{48}(K_N-4)$, not from simulation.
+- Test 1 prints the thresholds $160$, $590$, $190$ rather than the stated $164$, $430$, $173$. The computed sums satisfy both. The Part 3 sum would need $309$ after the fix in item 117.

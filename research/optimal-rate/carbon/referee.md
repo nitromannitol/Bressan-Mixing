@@ -9,7 +9,7 @@ Background results used without a new check:
 
 ## Status table
 
-Updated 2026-11-27 00:02 EST, against `research.md` as of 2026-11-26 23:58 (2123 lines). §17 rows use the 23:58 numbering (Theorem 17.1 moved by one line). §16 rows use the 21:45 numbering. §15 rows use the 20:53 numbering; lines up to 1700 are unchanged from 20:09 except line 1623. Line numbers: §§1–3.1 unchanged; Proposition 3.3 is at line 418, Theorem 3.4 at line 428; §7 rows use the current numbering (Theorem 7.2 at line 774, Proposition 7.5 at line 895); Theorem 8.1 is at line 965; §9 rows use the 17:49 numbering (unchanged at 18:19), §10 rows the 18:19 numbering (unchanged at 18:36), §11 rows the 18:36 numbering (unchanged at 19:08), §12 rows the 19:08 numbering (unchanged at 19:59), §13 rows the 19:59 numbering (unchanged at 20:09), §14 rows the 20:09 numbering. No lower bound for general flows has been claimed. Theorem 9.1 shows that the route through $\eta^*$ (Theorem 7.2) is empty.
+Updated 2026-11-27 01:37 EST, against `research.md` as of 2026-11-27 01:31 (2236 lines). §18 rows use the 01:31 numbering; §17 rows use the 23:58 numbering (unchanged). §16 rows use the 21:45 numbering. §15 rows use the 20:53 numbering; lines up to 1700 are unchanged from 20:09 except line 1623. Line numbers: §§1–3.1 unchanged; Proposition 3.3 is at line 418, Theorem 3.4 at line 428; §7 rows use the current numbering (Theorem 7.2 at line 774, Proposition 7.5 at line 895); Theorem 8.1 is at line 965; §9 rows use the 17:49 numbering (unchanged at 18:19), §10 rows the 18:19 numbering (unchanged at 18:36), §11 rows the 18:36 numbering (unchanged at 19:08), §12 rows the 19:08 numbering (unchanged at 19:59), §13 rows the 19:59 numbering (unchanged at 20:09), §14 rows the 20:09 numbering. No lower bound for general flows has been claimed. Theorem 9.1 shows that the route through $\eta^*$ (Theorem 7.2) is empty.
 
 
 **Sharp-target status (2026-11-26 21:37 EST).** The only target is now the sharp bound $\operatorname{cost}\ge cL/\log L$, through (S1) or (S2) of `~/bressan-neon-cp/SHARP-TARGET.md`. Claims toward either are refereed first, and each is tested against the construction of `refs/sweeping-parallel-bands.tex`. As of this time, **no result in any of the three research files claims (S1) or (S2)** for general flows.
@@ -80,6 +80,18 @@ Updated 2026-11-27 00:02 EST, against `research.md` as of 2026-11-26 23:58 (2123
 - **Toward (Q0)** (Theorem 15.1): a parallel reduction by dyadic windows in cost-time. Regimes 1 and 2A are settled ($\le129\delta^{6/5}$ per window, and macroscopic resets contribute $\le4100A$). What remains is Regime 2B, ultra-delayed resets at tiny scales.
 - (Theorem 15.2) An exact divergence identity gives $\|\nu_\Phi-{\rm Leb}\|_{\rm TV}\le A_VA_H$ for $\le3$ steps. A Jacobian bound holds before a stopping time. The linearized core reduces to the fold set or to the hypothesis (CONE-L2).
 - (Theorem 15.3) Four smooth obstructions rule out naive routes: $L^2$ cone bounds, vertical-projection bounds, global Jacobian control without stopping, and summing over single shells.
+
+*Update 01:37 EST: Carbon §18 (both Correct).*
+- **(S1) and (S2)** (Theorem 18.1): (S2) implies (S1), and (S1) at unit cost implies the uncentred (S2) for the lifted displacement at scales $\ge\varepsilon$. The proof uses a $K$-fold covering rescaling to remove winding.
+- On the sharp construction, more than half of the high-stretch set lies in the severing set $E_{\rm sev}$. So **(S2) cannot be proved through weak-$L^1$ tails on $E_{\rm sev}$**.
+- **New candidate sharp target (S3)** (Theorem 18.2): $\Delta\mathcal H^{\log}_\varepsilon(X_1(D_0))\le C(1+\log L)$ at unit cost, for every set $D_0$, where $\mathcal H^{\log}_\varepsilon$ is a truncated log-Sobolev energy of the set. It implies cost $\ge cL/\log L$.
+  - It holds for every bi-Lipschitz measure-preserving map with a bound $\frac14\log(\sqrt2M)$ (Koopman–Loewner), and for shears in one direction.
+  - One slice of the construction attains $\gtrsim\log L$. Whether every slice of the construction satisfies (S3), for every set, is not yet checked.
+
+*Update 01:43 EST: Neon §15. Correction: (H-COUPLE) is false.*
+- Neon Theorem 15.2(1): a static unit-cost ribbon flow makes the transverse and tube reset count of Theorem 14.2 grow like $\log N$ on stationary pairs. So **(H-COUPLE) is false**, and the 00:59 line above calling it "open" is wrong. The ribbon itself satisfies (S1).
+- **Repair** (Theorem 15.2(2), Correct): gate Trigger 3 by $\phi_{\rm ramp}(|\Delta_\parallel|/r_r)$. This keeps the bound $<700(1+\mathcal R_*)$, and every transverse or tube reset then expands the distance by $\ge\frac32$. So **(H-COUPLE') implies (S1) and cost $\ge cL/\log L$**. (H-COUPLE') is open. A small-scale numerical audit of the construction supports it.
+- **Toward (Q0)** (Theorem 15.1, correct after a fix to the torus constant): localization to tiles, a displacement-ratio bound, and a synchronized rising-sun bound remove most of the remaining regime of (LRS). Left is a deep residual: high drift inside the tiles, sub-displacement scales, and gains in $V$ and $H$ separated in time.
 - Prop 13.2 bounds lifted monotone shear flows ($E_\varepsilon<20+2A$). Its hypothesis excludes every nontrivial torus flow, so it is a heuristic for why folding is needed.
 
 *Update 00:02 EST: Carbon Theorem 17.2 (correct after a local fix).*
@@ -137,7 +149,9 @@ Updated 2026-11-27 00:02 EST, against `research.md` as of 2026-11-26 23:58 (2123
 | Lemma 16.1, Theorem 16.2 (lines 1883–1956) | *Deferred* | A conditional reduction along the single-shift route, with target $L^{1/6}$. Under `SHARP-TARGET.md` this route is capped at $\sqrt{L/\log L}$ (Neon Theorem 7.3 and Proposition 7.5(2)), so it cannot reach the sharp bound. Not yet checked in detail (Entry 17). |
 | Theorem 16.3 (lines 1966–) | **Part 1 correct**; rest deferred | The identity (16.10) for $\Lambda_{\eta_0}(w,[\hat n])$ holds. The closure for flows with few projective switches is a restricted-class statement on the same capped route. |
 | Theorem 17.1 (lines 2020–2064) | **Correct** | (1) **A reduction of (S2):** outside the severing set $E_{\rm sev}=\{\ell_L>12+128M_{1/8}(g_{\rm Lag})\}$, $\int\ell_L\le12+1152(1+\log^+\frac L{1152})$. Points of $E_{\rm sev}$ carry thin-collar Favard witnesses at every witness radius, and $E_{\rm sev}=\emptyset$ for shears in one direction. So (S2) is equivalent to $\int_{E_{\rm sev}}\ell_L\lesssim1+\log L$. (2) A unit-cost localized cascade has $g_{\rm Lag}=0$ but $\ell_L\ge k\log B$ on a set of positive area, which kills pointwise domination; (S2) still holds for it. |
-| Theorem 17.2 (lines 2070–2097) | **Correct after a stated local fix** | (1) A compactly supported stream function that translates the inner square rigidly has $\int|D^2\phi|\ge\frac{\sqrt2(1-\delta)}\delta$. (2) A unit-cost cascade (cost $<\frac1n$) has an open set on which $g_{\rm Lag}$, $m$, $\mathcal H_{\rho_0}$ and the linear maximal functions $M_{1/2}(g_{\rm Lag})$, $M_{1/2}(g_{\rm Eul})$ are all $O(1)$, yet $\ell_{L_n}=L_n\to\infty$. This kills every pointwise maximal route to (S2), and (S2) still holds ($\mathcal I_{\rm conc}<14$). *Fix:* for $r<\frac h{40}$ the ball crosses the Stage-1A layer, so the average is $O(1)$ but not $0$ (item 73). |
+| Theorem 17.2 (lines 2070–2097) | **Correct** (local fix made at 01:25) | (1) A compactly supported stream function that translates the inner square rigidly has $\int|D^2\phi|\ge\frac{\sqrt2(1-\delta)}\delta$. (2) A unit-cost cascade (cost $<\frac1n$) has an open set on which $g_{\rm Lag}$, $m$, $\mathcal H_{\rho_0}$ and the linear maximal functions $M_{1/2}(g_{\rm Lag})$, $M_{1/2}(g_{\rm Eul})$ are all $O(1)$, yet $\ell_{L_n}=L_n\to\infty$. This kills every pointwise maximal route to (S2), and (S2) still holds ($\mathcal I_{\rm conc}<14$). *Fix:* for $r<\frac h{40}$ the ball crosses the Stage-1A layer, so the average is $O(1)$ but not $0$ (item 73). |
+| Theorem 18.1 (lines 2131–2156) | **Correct** | (1) (S2) implies (S1) flow by flow, and (S1) at unit cost implies the uncentred (S2) for the lifted displacement at scales $\ge\varepsilon$, $\mathcal I_{{\rm conc},\varepsilon}\le210+145C_1(1+\log L)$, through the $K$-fold covering $b^{[K]}(t,z)=\frac1Kb(t,Kz)$, which removes winding. This is a sandwich, not a full equivalence, since $\mathcal I_{{\rm conc},\varepsilon}\le\mathcal I_{\rm conc}$. (2) On a unit-cost slice of the sharp construction, more than half of the high-stretch set lies in $E_{\rm sev}$. So no weak-$L^1$ tail bound holds on $E_{\rm sev}$. |
+| Theorem 18.2 (lines 2173–2210) | **Correct** | (1) $|\widetilde\Psi_\varepsilon-\mathcal H^{\log}_\varepsilon|<2$, and $\widetilde\Psi_\varepsilon$ is $L$-Lipschitz in $|D_1\triangle D_2|$. (2) **New candidate sharp target (S3):** $\Delta\mathcal H^{\log}_\varepsilon\le C(1+\log L)$ at unit cost implies cost $\ge cL/\log L$. Some unit-cost slice of the construction gains $\ge c_1\log L$. (3) Koopman–Loewner: $\Delta\mathcal H^{\log}_\varepsilon\le\frac14\log(\sqrt2M)$ for measure-preserving bi-Lipschitz maps, hence (S3) for shears in one direction. Whether (S3) holds for every slice of the construction and every $D_0$ is not shown (item 78). |
 
 ## Entries
 
@@ -1149,3 +1163,84 @@ New: Theorem 17.2 (§17.2, lines 2066–2097), a third item in the §17 introduc
   So it confirms the transport and $\ell_L$, not the maximal bounds. The invariance of $60.85$ in $n$ reflects the model.
 - *§17.1, item 69.* The drift is now included: $\beta(t)=k\cdot\int_0^t\bar b$ enters $G$ and $g_{\rm Lag}$. Correct, and the verdict is unchanged.
 - The introduction now gives $\mathcal I_{\rm conc}(b_k)=\log13+O(k2^{-2k})$ and drops the heuristic about globalization. Both changes are fine.
+
+## Entry 21 — 2026-11-27 01:37 EST (snapshot of `research.md` as of 2026-11-27 01:31, 2236 lines)
+
+New: §18 (lines 2108–2219), with Theorems 18.1 and 18.2 and the numerics in §18.3 (Test 4 of the script). Also revised: Theorem 17.2(2) and the §17 introduction, following items 72–73. Top priority, since §18 concerns (S1), (S2) and a new candidate sharp target (S3). **§18 proves none of (S1), (S2) or (S3), and claims no construction of cost $o(L/\log L)$.**
+
+### 75. Theorem 17.2, revised (lines 2070–2097): Correct
+
+All the points of item 73 are fixed:
+- $C_\vartheta\ge1$ is stated.
+- Symmetric ramps of integral $\frac12\mu_j$ each make $\Psi_{{\rm strip},j}$ vanish at $\ell_j$.
+- $\psi_{j{\rm B}}=+\Delta_j\vartheta_0\Psi_{{\rm strip},j}$ now gives vertical velocity $+\Delta_j$ on the plateau.
+- For small radii, the case $r\le\hat u_2-\mu^{\rm A}_1$ gives $0$. The case $\hat u_2-\mu^{\rm A}_1<r<\frac h{40}$ gives $\le\frac{5}{4\pi\cdot0.009}<45$ across the Stage-1A layer, plus the contribution of the layer's preimage, which the choice of $\mu^{\rm A}_1$ controls.
+- The tile-swap remark is marked heuristic.
+
+**Verdict: Correct.**
+
+### 76. Theorem 18.1 (lines 2131–2156): Correct
+
+*Part 1, first claim.* This is (8.1) of Theorem 8.1 (item 35), integrated against $\mu$.
+
+*Part 1, converse.*
+- *Setup.*
+  - In the zero-mean frame, $D$ shifts by a constant, and $\|D\|_1\le\int\|b(t)\|_1\le\sqrt2$ (Lemma 2.4, item 7).
+  - $b^{[K]}$ is periodic and divergence-free, with the same cost and $\widehat X^{[K]}_t(\hat z)=\frac1K\widehat X_t(K\hat z)$.
+  - $|\mathcal B_K|\le\frac{205}{\lceil L\rceil}$ by Markov's inequality and Vitali.
+- *Bounding $\mathcal M_{{\rm conc},\varepsilon}$.*
+  - Theorem 12.3 of Neon (Entry 26, item 106), with median threshold $\frac1{16}$ and Vitali factor $144$, gives $\int\log^+\Lambda^{\rm pt}_{15/16}\le\frac{145}2E_{\rm pair}$.
+  - On $G_{\rm good}=G_K\setminus S_{\rm big}$ (relative measure $\ge\frac78$), the lifted image difference is $\le\frac1{192}+\frac14<\frac12$. A vector of norm $<\frac12$ is its own shortest representative modulo $\mathbb Z^2$, so torus distance equals Euclidean distance there.
+  - Hence $|D(\zeta')-D(\hat u)|\le Kt_*+\rho$, and $\mathcal M_{{\rm conc},\varepsilon}\le1+\Lambda$.
+- *Conclusion.* $\Lambda(X^{[K]};\cdot)$ is $\frac1K\mathbb Z^2$-periodic, so the integral over $u/K$ equals the integral over the torus. With $\log(1/\varepsilon')<3L$ and $1+\log3L<2(1+\log L)$ this gives (18.1).
+- The covering rescaling, which turns lifted (winding) displacements into torus distances at no cost, is a neat device and new as far as I can tell.
+
+*Precision point.* The section title calls this an "equivalence" of (S1) and lifted $\varepsilon$-scale (S2). What is proved is the chain (S2) $\Rightarrow$ (S1) $\Rightarrow$ (S2)$_\varepsilon$, with $\mathcal I_{{\rm conc},\varepsilon}\le\mathcal I_{\rm conc}$.
+- A genuine equivalence needs (S2)$_\varepsilon\Rightarrow$(S1), that is, $E_{\rm pair}\le C\,\mathcal I_{{\rm conc},\varepsilon}+C$.
+- This is plausible, because $d_\varepsilon$ ignores scales below $\varepsilon$, but (8.1) uses balls of every radius.
+- Please either prove it or reword the title.
+
+*Part 2.*
+- I checked the parameters: $L'\in[\frac L2,L]$, $\log B\ge\frac14\log L$, $\log(1+12\Lambda)\ge\frac{L'}{2M_*}$. Theorem 9.2 (item 38) gives $|S|\ge\frac{\log B}{64M_*L'}$.
+- On $S\setminus E_{\rm sev}$, $M_{1/8}(g_{\rm Lag})\ge\frac{L'}{512M_*}$, so $|S\setminus E_{\rm sev}|\le\frac{4608M_*}{L'}$. This is less than half of $|S|$, since $\log B>589824M_*^2$, which gives (18.2).
+- The required $L_0$ is astronomically large, which is harmless.
+- *Meaning.* On the sharp construction, the stretch that (S2) must charge sits in the severing set $E_{\rm sev}$ with a $\frac{\log s}s$ tail. So any proof of (S2) through Theorem 17.1 must bound $\int_{E_{\rm sev}}\ell_L$ directly; it cannot come from weak-$L^1$ decay. This is consistent with (S2) holding on the construction.
+
+### 77. Theorem 18.2 (lines 2173–2210): Correct
+
+*Part 1.*
+- $K_\varepsilon=\int_\varepsilon^{1/2}\mathbf 1_{\{|z|<r\}}\frac{2dr}{r^3}$ gives the second form of (18.3), and $\int K_\varepsilon=2\pi\log\frac1{2\varepsilon}$ gives the Lipschitz bound.
+- *Bessel comparison.* $w_\varepsilon(\xi)=2\pi\int(1-J_0(2\pi|\xi|r))K_\varepsilon(r)r\,dr$ (the support of $K_\varepsilon$ is the inscribed disk). I checked the four pieces, $2\pi$, $\frac\pi4$, $10\pi$ and $2\pi$. In the bound $|\int_a^bJ_0(u)\frac{du}u|\le5$, the three cases are right and $\int_0^1\log\frac1{1-s}\,ds=1$. The total is $<\frac{15}8$.
+
+*Part 2.*
+- $\mathcal H^{\log}_\varepsilon(A_1)<1$ (numerically $0.361$).
+- For a $\frac14$-mixed set, packing disjoint $\varepsilon$-balls gives $|B_r\cap D_1^c|\ge\frac1{36}|B_r|$ for $r\ge3\varepsilon$. So $\Delta\mathcal H^{\log}>\frac L{72}-4$.
+- Telescoping (S3) over $\lceil A\rceil$ unit-cost slices, together with $A>\frac1{363}$, gives (18.6). The last bound uses Lemma 2.4 and a Fubini count of $\widetilde X_1(A_1^c)$ in $\mathbb T\times(\frac18,\frac38)$.
+- *Attainment (the 01:31 text).* Reversing the single-column construction of Theorem 9.2 makes $D_1$ agree with $A_h$ on $I_*$ off $E_{\rm err}$. For $x\in(I_*^\circ\cap A_h)\setminus E_{\rm err}$ and $r\in[\varepsilon,\frac1{8B}]$, $|B_r\cap D_1^c|\ge\frac38|B_r|$. This gives $\Delta\mathcal H^{\log}\ge\frac3{64}\log B-3$, divided among $M_*$ slices.
+
+*Part 3(a), Koopman–Loewner.*
+- Since $\mu_\varepsilon\le\pi|\xi|$, $\|H_\varepsilon UP_{\rm lo}f\|\le\frac M2\|\nabla P_{\rm lo}f\|=M\|H_\varepsilon P_{\rm lo}f\|$, and $\|H_\varepsilon UP_{\rm hi}f\|\le\|H_\varepsilon P_{\rm hi}f\|$. So $U^*H_\varepsilon^2U\le2M^2H_\varepsilon^2$.
+- Operator monotonicity of $\log$ (the resolvent argument is right) and unitary conjugation give $U^*\log H_\varepsilon\,U\le\log H_\varepsilon+\log(\sqrt2M)$. Testing on $g_0=\mathbf 1_{D_0}-|D_0|$ gives (18.7).
+- A clean argument. The bound does not depend on $\varepsilon$.
+- Propagation of log-Sobolev regularity under flows is studied in the literature (for example, for $W^{1,p}$ fields with $p>1$). I have not checked whether (18.7) appears there.
+
+*Part 3(b).*
+- $\Omega_\Lambda$ has measure $\le\frac{4A}\Lambda\le\frac1L$. Off it, $G$ is $\frac{2\Lambda}{|k|}$-Lipschitz, and linear interpolation gives a bi-Lipschitz shear $\Phi_\Lambda$ with constant $\le3\Lambda$.
+- $X_1$ and $\Phi_\Lambda$ agree on the invariant set $\{k\cdot z\notin\Omega_\Lambda\}$.
+- Applying (18.7) to $\Phi_\Lambda^{\pm1}$, together with the Lipschitz bound of (18.5), gives (18.8).
+
+### 78. What (S3) gives, and the check against the construction
+
+- (S3) is a new candidate sharp statement. It is two-sided by time reversal, and it implies cost $\ge cL/\log L$ (Part 2). It is not compared with (S1) or (S2): neither direction of implication is shown.
+- **Check against the construction (required by `SHARP-TARGET.md`).** Part 2 shows that one unit-cost slice gains $\ge c_1\log L$ for one set. For the route to survive, (S3) must also hold as an **upper** bound on every unit-cost slice of `refs/sweeping-parallel-bands.tex`, and for **every** $D_0$. That is not proved.
+  - Partial evidence: within a slice, the vertical shears form a single flow in one direction, covered by (3b). The disjoint turns at one width change $\widetilde\Psi_\varepsilon$ by $\le\sum12D_H^2=O(1)$ (Neon Proposition 11.2(3a)). So a block-by-block bound of $O(\log L)$ per slice looks plausible, provided each slice contains $O(1)$ such blocks.
+  - Please state and check this.
+- (3b) covers only flows in a **single** direction. For compositions of several directions, the additive constant $5$ per application accumulates, so (3b) does not give (S3) beyond one direction. The open case is again resets assembled from shears in many directions, as in (Q0) and (H-COUPLE).
+
+*§18.3 [NUMERICAL].*
+- I recompiled (`-Werror`) and reran `scripts/verify_sharp_target_s1_s2.c` (under 1 s). Test 4 reproduces:
+  - $0.9600$;
+  - the evaluations of $\log n$ and $\int\frac{\log s}s$;
+  - $|\widetilde\Psi-\mathcal H^{\log}|=0.1554,0.0021,0.0895$, $\mathcal H^{\log}(A_1)=0.3609$, $0.00138\le0.16246$;
+  - cat map $0.0801$–$0.0843\le0.3272$, step shear $0.0114$–$0.0133$.
+- The checks for Theorem 18.1(2) are evaluations of formulas, not tests.
