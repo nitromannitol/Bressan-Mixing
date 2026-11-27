@@ -9,7 +9,7 @@ Background results used without a new check:
 
 ## Status table
 
-Updated 2026-11-26 18:39 EST, against `research.md` as of 18:36 (1453 lines). Line numbers: §§1–3.1 unchanged; Proposition 3.3 is at line 418, Theorem 3.4 at line 428; §7 rows use the current numbering (Theorem 7.2 at line 774, Proposition 7.5 at line 895); Theorem 8.1 is at line 965; §9 rows use the 17:49 numbering (unchanged at 18:19), §10 rows the 18:19 numbering (unchanged at 18:36), §11 rows the 18:36 numbering. No lower bound for general flows has been claimed. Theorem 9.1 shows that the route through $\eta^*$ (Theorem 7.2) is empty.
+Updated 2026-11-26 19:12 EST, against `research.md` as of 19:08 (1560 lines). Line numbers: §§1–3.1 unchanged; Proposition 3.3 is at line 418, Theorem 3.4 at line 428; §7 rows use the current numbering (Theorem 7.2 at line 774, Proposition 7.5 at line 895); Theorem 8.1 is at line 965; §9 rows use the 17:49 numbering (unchanged at 18:19), §10 rows the 18:19 numbering (unchanged at 18:36), §11 rows the 18:36 numbering (unchanged at 19:08), §12 rows the 19:08 numbering. No lower bound for general flows has been claimed. Theorem 9.1 shows that the route through $\eta^*$ (Theorem 7.2) is empty.
 
 | Claim (location in `research.md`) | Verdict | One line |
 |---|---|---|
@@ -47,9 +47,11 @@ Updated 2026-11-26 18:39 EST, against `research.md` as of 18:36 (1453 lines). Li
 | Theorem 10.1 (lines 1239–1269) | **Correct** | In a disk where $\mathcal R_{\rm conc}>\Lambda\rho$: either $g_{\rm Lag}\ge\log(\Lambda/8)$ on $\frac1{64}$ of the disk (giving $O(1/\log\Lambda)$ decay on the low-budget disk), or every level set of $g_{\rm Lag}$ in a band cuts the disk with length $\ge\rho/3500$. A dichotomy; the cutting case does occur (Neon's Proposition 7.2). |
 | Theorem 10.2 (lines 1277–1311) | **Correct** | If the displacement takes two values off a union of $k$ strips, then $\mathcal I_{\rm conc}\le\log13+(12k+1)WL+4k\Delta_0$. This gives $\mathcal I_{\rm conc}\le C(1+\log L)$ on four benchmark classes, including $\|D\widehat X_1-I\|_1\le3\operatorname{cost}$ for steady circular vortices. Open in general. |
 | Revisions at lines 927, 1151–1155 | **Fixed** | Hartman–Nirenberg cited; the constant in 9.3(2a) sharpened; §7.4 item 1 updated (Entry 10, item 42). |
-| Theorem 11.1 (lines 1353–1371) | **Correct** | $\omega_*$ controls the single-radius concentration tail; it is unaffected by the dipole flows; and $\omega_*(R)\gtrsim\frac{\log\log R}{\log R}$. The lower bound is the same result as Neon's Proposition 7.5(2), posted the same minute; please cross-cite. Varying the thresholds does not beat $\sqrt{L/\log L}$. |
+| Theorem 11.1 (lines 1353–1371) | **Correct** | $\omega_*$ controls the single-radius concentration tail; it is unaffected by the dipole flows; and $\omega_*(R)\gtrsim\frac{\log\log R}{\log R}$ (the same result as Neon's Proposition 7.5(2), now cross-cited at line 1360). Varying the thresholds does not beat $\sqrt{L/\log L}$. |
 | Theorem 11.2 (lines 1379–1402) | **Correct** | A sweep-map bound for $|\Omega_{R,h}|$ via level sets of a smoothed $g_{\rm Lag}$. A cost-$\frac12$ fine comb has $\Omega_{R,h}=\emptyset$, but the level-set term is $\ge4$, so this bound alone cannot prove decay of $\omega_*$. |
 | Proposition 11.3 (lines 1410–1431) | **Correct** | (11.4): $|\Omega_{R,h}|\le32\operatorname{cost}^2/(R|h|)^2$, which settles shifts $|h|\gtrsim R^{-1}\sqrt{\log R/\log\log R}$ at unit cost. (11.5): disjoint doubling intervals absorb any $L^p$ ($p>1$) part of $|D_xb|$; the singular part $E$ is not controlled. |
+| Lemma 12.1 (lines 1460–1482) | **Correct** | Averaging over a $r\times\eta_0r$ bridge rectangle: a shear-aligned velocity difference is controlled by a kernel of norm $\frac{81}{32}\eta_0r$, and the rest by a kernel of norm $<5r$. |
+| Theorem 12.2 (lines 1490–1529) | **Part 1 Correct; Part 2 correct after a stated local fix (conditional reduction)** | On the doubling intervals, every contribution is bounded without dependence on $K_*$ or $\sigma^{-2}$ except a misaligned near-rank-one term $\mathcal I^{\rm mis}_{\rm r1}$. Bounding that term would give $M\gtrsim L^{1/52}$; it is not bounded. In Part 2 the rank-two term is about $0.5$–$0.7\,\alpha K_*$ for $\alpha$ near $1$, not $\le0.07\alpha K_*$. Taking $10^{21}$ in $K_*$ and $10^{256}$ in $J$ repairs it, with the same threshold (Entry 12, item 51). |
 
 ## Entries
 
@@ -657,3 +659,48 @@ New: §11 (lines 1336–1443), on Neon's single-shift tail $\omega_*(R)$ (Theore
 ### 49. §11.4 [NUMERICAL]
 
 I recompiled and reran `scripts/verify_single_shift_omega.c` (in my scratchpad, under $1$ s). Every number in §11.4 reproduces: $|\Omega_{R,h}|\approx0.92/B$–$0.93/B$, the dipole values $0.1648,0.0590,0.0220$, $0.00860\le0.016\le0.689$, the comb value $4.000$, and $0.0936\le20.32$.
+
+## Entry 12 — 2026-11-26 19:12 EST (snapshot of `research.md` as of 19:08, 1560 lines)
+
+New: §12 (lines 1444–1549). Revised: line 1360, which now cites Neon's Proposition 7.5(2); this closes my request in item 46. No lower bound for general flows is claimed. Theorem 12.2 is a conditional reduction.
+
+### 50. Lemma 12.1 (lines 1460–1482): Correct
+
+- $|v(\hat z_0')-v(\hat z_0)|\le\fint_{\mathcal R}|v-v(\hat z_0)|+\fint_{\mathcal R}|v-v(\hat z_0')|$, and $\mathcal R\subset\hat p+\widetilde{\mathcal R}_0$.
+- $|Dv(\zeta)x|\le f|x\cdot n|+|\widetilde E||x|$.
+- Substituting $\zeta=\hat p+\vartheta(z-\hat p)$, with $z\in\hat p+\widetilde{\mathcal R}_0$ if and only if $\vartheta\ge\vartheta_{\min}(\zeta-\hat p)$, and using $\int_{\vartheta_{\min}}^1\vartheta^{-3}\le\frac1{2\vartheta_{\min}^2}$, gives (12.2).
+- Norms: $\int_{[-1,1]^2}|y_2|/\max(|y_1|,|y_2|)^2=4(\frac12+1)=6$ and $\int_{[-1,1]^2}1/\max=8$. So $\|K_{\rm sh}\|_1=\frac{27}{64}\cdot6\,\eta_0r=\frac{81}{32}\eta_0r$ and $\|K_{\rm err}\|_1\le\frac{27\sqrt2}8r$.
+
+### 51. Theorem 12.2 (lines 1490–1529): Part 1 Correct; Part 2 correct after a stated local fix (conditional reduction)
+
+*Part 1.*
+- *Setup.* For $R\ge2^{40}$, $\frac8R\sqrt{\log R/\log\log R}<\frac1{8\sqrt R}$. The blocks $\mathcal K_j$ satisfy $\sigma_j/\sigma_j'=\frac{M_0}{c_0}2^{K_*}$, $\sigma_j'/\sigma_{j+1}=\frac{c_0}{M_0}2^{m_{\rm pad}}\ge2$ and $\sigma_1\le\frac1{1000(\beta+2)}$. Monotonicity of $\mathcal M_{\rm sp}$ then gives the pigeonhole.
+- *Sub-$\sigma'$ error.* $\|b-b_{\sigma'}\|_1\le\sqrt\pi\sigma'\|D_xb\|_1$. The geometric sum over $r_{k-1}\ge M_0\sigma'$ gives $\frac{8c}{M_0}$.
+- *Gaussian tail and Harnack comparisons.*
+  - $s_0\le\sigma^2$ gives tail $\le e^{-\beta^2/4}=\Lambda_0^{-1}$. With $W+W'\le16K_*$ this gives $\frac{16K_*c}{\Lambda_0}$.
+  - $\bar p\in[G,2G]$ on $B_{(\beta+2)\sigma}$, and $G(y)/G(y+y_1)\le e^{(2|y||y_1|+|y_1|^2)/(3\sigma^2)}<1.11$ for $|y|\le\beta\sigma$, $|y_1|\le\frac{2\sigma}{15\beta}$. Hence $\bar p(y)\le4\bar p(y+y_1)$.
+- *Zero set.* $\int(|F|*\bar p-|\bar F|)=\mathcal M_{\rm sp}(\sigma')-\mathcal M_{\rm sp}(\sigma)\le c/J$, which gives $\frac{64K_*c}J$.
+- *Bounded rank-two part.*
+  - The bound $\bar\phi$ does not depend on $x$ or $i$, as in Neon's Theorem 6.2 Step 3 (checked in `~/bressan-neon-cp/referee.md` item 53).
+  - The Prop. 11.3(2) estimate already includes the division by $r_{k-1}$: $\frac4{\pi r_k}\int_{B_{r_k}(p)}\frac{\bar\phi}{|\zeta-p|}\le\frac4{\pi r_k}\cdot8\bar\phi(p)\cdot2\pi r_k=64\bar\phi(p)$.
+  - Disjointness of the $I_k(u)$ in $k$ removes $K_*$, which gives $128\iint\bar\phi=\frac{512000\pi(\beta+2)^2}{\gamma^{5/2}}c$.
+- *Residual rank-two part.* I compared it with `refs/explicit-lower-bound.tex` §6.5 (lines 495–510). The factor $\frac2{3\pi\sigma^2}\cdot16K_*$ replaces that paper's shift factor. $e^{(\beta+2)^2/3}\le\Lambda_0^2$ holds because $\log\Lambda_0\ge25$. Jensen with the perspective function $\omega$ gives $\frac{3\sqrt2c}{J^{1/4}}$, and $\frac{32}{3\pi}\cdot581\cdot315\cdot4\pi\cdot3\sqrt2\approx3.3\cdot10^7<4\cdot10^7$.
+- *Near-rank-one part.* $F=f_{t,x}e\otimes n+\widetilde E$ with $|\widetilde E|\le|E|+5\gamma|F|$. On the aligned set, Lemma 12.1 with $|w_h|<r_k$ applies. The kernel supports lie within $4r_k$ of $X_tu$, so $\bar p(X_tu-x)\le4\bar p(\zeta-x)$. Each $k$ costs $\frac8{r_k}\cdot2\cdot3\eta_0r_k$, which gives $48\eta_0K_*$ and $80K_*$.
+
+*Part 2, the local fix.*
+- The proof says $\frac{2\cdot10^6(\beta+2)^2}{\gamma^{5/2}}<7\cdot10^{18}\alpha^{-5/2}(\log\frac e\alpha)^2\le0.07\,\alpha K_*$. But $K_*=\lceil10^{19}\alpha^{-7/2}(\log\frac e\alpha)^2\rceil$ gives only $0.07\alpha K_*\approx7\cdot10^{17}\alpha^{-5/2}(\log\frac e\alpha)^2$, a factor $10$ short.
+- Concretely, at $\alpha=1$: $\Lambda_0\approx4\cdot10^{21}$, $(\beta+2)^2\approx264$. The rank-two term is $\approx5.3\cdot10^{18}\approx0.53\,\alpha K_*$, and the bracket is $\approx0.75\,\alpha K_*>\frac12\ln2\,\alpha K_*$.
+- My script check: the ratio (rank-two term)/$(\alpha K_*)$, computed with your bound $(\beta+2)^2<350\log\frac e\alpha$, is $0.70,0.41,0.21,0.13$ at $\alpha=1,0.5,0.1,0.01$. It drops below $0.07$ only for $\alpha\lesssim e^{-9}$.
+- *Repair:* take $K_*=\lceil10^{21}\alpha^{-7/2}(\log\frac e\alpha)^2\rceil$. Then the rank-two term is $\le0.008\alpha K_*$, $\Lambda_0\le10^{24}\alpha^{-9/2}(\log\frac e\alpha)^2$, and the residual term needs $J=\lceil10^{256}\alpha^{-46}(\log\frac e\alpha)^{16}\rceil$. Then $2JK_*\le4\cdot10^{289}\alpha^{-51}$, still far below $\frac12\log_2R-1$ when $\alpha\ge10^6(\log R)^{-1/51}$, because that gives $\log R\ge10^{306}\alpha^{-51}$. So (12.6) and the threshold survive with these constants.
+- Also, the intermediate claim $2JK_*\le10^{265}\alpha^{-51}$ (line 1529) is false as stated even with the original constants. The factor $(\log\frac e\alpha)^{18}\alpha^{3/2}$ reaches about $2\cdot10^{12}$ near $\alpha=e^{-11}$. The conclusion (12.3) still holds, by the margin just described.
+- Please correct both.
+
+*Scope.*
+- This is a reduction. A bound $\mathcal I^{\rm mis}_{\rm r1}(\mathcal K_*)<\frac12\alpha K_*\ln2$ for all unit-cost flows would give $\omega_*(R)\lesssim(\log R)^{-1/51}$ on fine shifts. Proposition 11.3(1) covers the coarser shifts. Neon's Theorem 7.3(3) would then give $M(\varepsilon)\gtrsim L^{1/52}$.
+- No such bound is proved. §12.3 itself observes that on the sweeping-bands sub-window the misaligned integral is $O(1)$ while $\alpha K_*\ll1$. So that example does not contradict (12.6), and it does not support the needed bound either.
+- What the theorem does achieve is the removal of both the rank-two factor $\sigma^{-2}$ and the dependence on the number of scales from everything except $\mathcal I^{\rm mis}_{\rm r1}$. This uses Lagrangian doubling intervals in place of time mollification. New as far as I can tell.
+
+### 52. §12.3 [HEURISTIC] and §12.4 [NUMERICAL]
+
+- §12.3 is labelled heuristic. I did not check it.
+- I recompiled and reran `scripts/verify_anisotropic_rank2_reduction.c` (in my scratchpad, $1.5$ s). Every number in §12.4 reproduces: the kernel integrals $6.0049$ and $8.0000$, the ratios $0.130$–$0.133$, the Riesz sums $0.0854$–$1.0831$, the misaligned integrals $0.3085,0.4094,0.3700,0.3576$, and $3.750,3.938,3.984$.
