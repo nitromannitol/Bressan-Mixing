@@ -25,6 +25,16 @@ The SHA-256 digests of the local copies are as follows.
 | `cooperman-shears.pdf` | `2d0d850841716e6f7547f48c8bcc7ea3fe7dd5bf6c5842ad13cffe7b9c494788` |
 | `brue-colombo-johansson.pdf` | `438841afa2f79cf8176b53ad864eeed87cdbb7d9e528fdfc7d42f2aa31262588` |
 
+## Cited by Mixing by turns and shears in two directions
+
+The paper [*Mixing by turns and shears in two directions*](../proofs/turns-and-shears-two-directions.pdf) also cites the following paper, of which this folder holds a local copy, and two books, of which it does not: Evans and Gariepy, *Measure Theory and Fine Properties of Functions*, revised edition (2015), Theorem 3.9 (change of variables for Lipschitz maps), and Folland, *A Guide to Advanced Real Analysis* (2009), Proposition 3.18 (a function of bounded variation has at most countably many discontinuities).
+
+| File | Reference | Use |
+| --- | --- | --- |
+| [grafakos-montgomery-smith.pdf](grafakos-montgomery-smith.pdf) | Loukas Grafakos and Stephen Montgomery-Smith, *Best constants for uncentred maximal functions*, Bull. London Math. Soc. 29 (1997), 60–64. The local copy is the preprint on Stephen Montgomery-Smith's web page. | Lemma 1, the rising sun lemma: for $0\leq f\in L^1(\mathbb R)$ and $\lambda>0$, the set where the right maximal function exceeds $\lambda$ has measure $\lambda^{-1}$ times the integral of $f$ over it. It gives the one-sided maximal inequality used in Section 4. |
+
+Its SHA-256 digest is `3cbf58c120bd2f00273bc93644cccd04b6d628fc691e396efe599c507ba0da99`.
+
 ## Works cited only in the research before the counterexample
 
 The research record in [history/](../history/README.md) cites the following works, of which there is no local copy. They are not needed for the counterexample.
