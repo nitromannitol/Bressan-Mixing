@@ -219,6 +219,14 @@ Updated 2026-11-27 04:49 EST, against `research.md` as of 2026-11-27 04:46 (4220
 
 *Update 07:39 EST: Neon adopted both §26 fixes. Lemmas 26.2 and 26.3 are now Correct.* The §26 introduction now states the scope correctly; only one cosmetic overstatement remains, in the §27 table. (CORE-FLAT) and (S1) remain open.
 
+*Update 07:48 EST: Neon §27 (all four lemmas Correct).*
+- 27.3(1) is new and unconditional for two-family straight shears: resets with $r_r\ge\mathrm{cost}(b|_{I_r})$ are $\le165000\,A$.
+- 27.1 and 27.2 handle exact steady shears and exact curved one-family coronas.
+- 27.4 removes $K^2/\sigma_{\min}$ from the set bounds, but not from reset counts: adjacent-sector configurations, and narrow cones without a reset inclusion, remain.
+- **(B-residual), (A1) and the rest of (A2) remain open, so (CORE-FLAT) and (S1) are still open.**
+
+*Update 07:55 EST: Carbon adopted the item-102 fix to 24.3, which is now Correct.* The concatenation remark is now labelled heuristic. There is no new claim toward (S1), (S2) or (S3).
+
 | Claim (location in `research.md`) | Verdict | One line |
 |---|---|---|
 | Proposition 1.1 (lines 23–85) | **Correct** | The baker map $\beta$ equals three affinely conjugated quarter turns plus a translation, realized smoothly at cost $\le36$. The closed form (1.1) of $F_s=\beta^{-s}S_{2^{-s}}\beta^s$ holds, at cost $\le72s+2^{1-s}$. Checked exactly with rational arithmetic; the agent's checks reproduce. This closes the realization question left open in `earlier/referee.md` #17. |

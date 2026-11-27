@@ -9,7 +9,7 @@ Background results used without a new check:
 
 ## Status table
 
-Updated 2026-11-27 07:08 EST, against `research.md` as of 2026-11-27 07:00 (3324 lines). §24 rows use the 07:00 numbering; §23 rows use the 05:54 numbering (unchanged); §22 rows use the 04:45 numbering (unchanged); §21 rows use the 04:03 numbering (unchanged); §20 rows use the 02:51 numbering; §19 rows use the 02:19 numbering (unchanged); §18 rows use the 01:31 numbering (unchanged); §17 rows use the 23:58 numbering (unchanged). §16 rows use the 21:45 numbering. §15 rows use the 20:53 numbering; lines up to 1700 are unchanged from 20:09 except line 1623. Line numbers: §§1–3.1 unchanged; Proposition 3.3 is at line 418, Theorem 3.4 at line 428; §7 rows use the current numbering (Theorem 7.2 at line 774, Proposition 7.5 at line 895); Theorem 8.1 is at line 965; §9 rows use the 17:49 numbering (unchanged at 18:19), §10 rows the 18:19 numbering (unchanged at 18:36), §11 rows the 18:36 numbering (unchanged at 19:08), §12 rows the 19:08 numbering (unchanged at 19:59), §13 rows the 19:59 numbering (unchanged at 20:09), §14 rows the 20:09 numbering. No lower bound for general flows has been claimed. Theorem 9.1 shows that the route through $\eta^*$ (Theorem 7.2) is empty.
+Updated 2026-11-27 07:55 EST, against `research.md` as of 2026-11-27 07:53 (3329 lines). §24 rows use the 07:53 numbering (24.1–24.2 unchanged since 07:00); §23 rows use the 05:54 numbering (unchanged); §22 rows use the 04:45 numbering (unchanged); §21 rows use the 04:03 numbering (unchanged); §20 rows use the 02:51 numbering; §19 rows use the 02:19 numbering (unchanged); §18 rows use the 01:31 numbering (unchanged); §17 rows use the 23:58 numbering (unchanged). §16 rows use the 21:45 numbering. §15 rows use the 20:53 numbering; lines up to 1700 are unchanged from 20:09 except line 1623. Line numbers: §§1–3.1 unchanged; Proposition 3.3 is at line 418, Theorem 3.4 at line 428; §7 rows use the current numbering (Theorem 7.2 at line 774, Proposition 7.5 at line 895); Theorem 8.1 is at line 965; §9 rows use the 17:49 numbering (unchanged at 18:19), §10 rows the 18:19 numbering (unchanged at 18:36), §11 rows the 18:36 numbering (unchanged at 19:08), §12 rows the 19:08 numbering (unchanged at 19:59), §13 rows the 19:59 numbering (unchanged at 20:09), §14 rows the 20:09 numbering. No lower bound for general flows has been claimed. Theorem 9.1 shows that the route through $\eta^*$ (Theorem 7.2) is empty.
 
 
 **Sharp-target status (2026-11-26 21:37 EST).** The only target is now the sharp bound $\operatorname{cost}\ge cL/\log L$, through (S1) or (S2) of `~/bressan-neon-cp/SHARP-TARGET.md`. Claims toward either are refereed first, and each is tested against the construction of `refs/sweeping-parallel-bands.tex`. As of this time, **no result in any of the three research files claims (S1) or (S2)** for general flows.
@@ -216,6 +216,14 @@ Updated 2026-11-27 07:08 EST, against `research.md` as of 2026-11-27 07:00 (3324
 
 *Update 07:39 EST: Neon adopted both §26 fixes. Lemmas 26.2 and 26.3 are now Correct.* The §26 introduction now states the scope correctly; only one cosmetic overstatement remains, in the §27 table. (CORE-FLAT) and (S1) remain open.
 
+*Update 07:48 EST: Neon §27 (all four lemmas Correct).*
+- 27.3(1) is new and unconditional for two-family straight shears: resets with $r_r\ge\mathrm{cost}(b|_{I_r})$ are $\le165000\,A$.
+- 27.1 and 27.2 handle exact steady shears and exact curved one-family coronas.
+- 27.4 removes $K^2/\sigma_{\min}$ from the set bounds, but not from reset counts: adjacent-sector configurations, and narrow cones without a reset inclusion, remain.
+- **(B-residual), (A1) and the rest of (A2) remain open, so (CORE-FLAT) and (S1) are still open.**
+
+*Update 07:55 EST: Carbon adopted the item-102 fix to 24.3, which is now Correct.* The concatenation remark is now labelled heuristic. There is no new claim toward (S1), (S2) or (S3).
+
 | Claim (location in `research.md`) | Verdict | One line |
 |---|---|---|
 | Proposition 1.1 (lines 28–45) | **Correct** | A divergence-free trigonometric polynomial is a finite sum of shears, and Fejér means do not increase the cost. Elementary; it is the same observation as Proposition 3.2 of the Neon notes in another form. |
@@ -285,7 +293,7 @@ Updated 2026-11-27 07:08 EST, against `research.md` as of 2026-11-27 07:00 (3324
 | Theorem 23.3 (lines 3040–3102) | **Correct** | (1) Advected half-space areas are conserved across each epoch in the other direction, with a $\frac18A$ rate. (2) The stopped energy $\mathcal E_{1/16}$ is monotone, bounded per epoch, and sandwiched by $\frac54A_VA_H+\frac1{16}|\mathcal M_{\rm fold}|$. A 4-epoch focusing flow makes the unstopped $\iint\mathcal I_V\mathcal I_H/(A_VA_H)\gtrsim1/\delta$ while $\mathcal E_{1/16}\le17.25A_VA_H$. |
 | Theorem 24.1 (lines 3141–3210) | **Correct** | Calculus of the record set for circle lifts. A sharp Lipschitz constant $\frac12$ (24.1); oscillation strictly inside a pocket has no effect (24.2); a lower bound under nonnegative perturbation (24.3). Pure $S_V+S_H$ flows: the Eulerian record-hull foliation (24.4) and an evolution inequality (24.5). Restricted class. |
 | Theorem 24.2 (lines 3218–3259) | **Correct** | (1a) The record hull and the advected half-space differ by $\le\frac12A_V\mathcal J^{\rm row}_{\rm rec}$ (24.6). (1b) Fold sets are $\le\frac{225}{89}\mathcal J_{\rm rec}$ (from 23.10 and Neon 23.1(1)). (2) A bound independent of switches, $\le\frac12\Lambda A_VA_H$, **conditional** on the crossing-concentration hypothesis $\Lambda$, which is open. |
-| Theorem 24.3 (lines 3269–3291) | **Correct after a stated local fix** | An unstacking cascade with $n_{\rm ep}\ge5$ epochs: one epoch makes $\Delta\mathcal J^{\rm row}_{\rm rec}\ge0.37L^2/N^2>\frac{L}{210}A_VA_H(I_{\rm last})$ while the column and half-space terms stay fixed. So no stepwise potential built from these quantities works. It is an obstruction, not a counterexample (the flow satisfies (S1)). Two slips in the case enumeration of the other rows have one-line fixes (item 102). |
+| Theorem 24.3 (lines 3269–3294) | **Correct** (local fix adopted 07:53) | An unstacking cascade with $n_{\rm ep}\ge5$ epochs: one epoch makes $\Delta\mathcal J^{\rm row}_{\rm rec}\ge0.37L^2/N^2>\frac{L}{210}A_VA_H(I_{\rm last})$ while the column and half-space terms stay fixed. So no stepwise potential built from these quantities works. It is an obstruction, not a counterexample (the flow satisfies (S1)). The two enumeration fixes of item 102 were adopted at 07:53. |
 
 ## Entries
 
@@ -1832,3 +1840,13 @@ New: §24 (lines 3115–3302), on record sets and half-space coupling for pure $
   - the switch-independent ratios $0.499$;
   - the unstacking ratios $0.0505,\ 0.0858,\ 0.1345$ (these include $\eta$ and differ in normalization from my $\eta\to0$ values);
   - (S1) ratios $0.0138$ and $0.0334$.
+
+*Addendum 2026-11-27 07:55 EST (snapshot 07:53, 3329 lines; Theorem 24.3 now at lines 3269–3294).*
+- **Item 102 adopted. Theorem 24.3 is now Correct.**
+  - The cross-wind bound is now $c<\frac{0.27}N$, so $v_{\rm core,1}\in[-\frac{0.27}N,\frac1N]$; for $L\ge2$, $c<\frac1{2LN}\le\frac{0.25}N$.
+  - The core-split rows now run over $[\frac{10}N-2\eta,\frac{4L+10.28}N]$, in two bullets.
+  - Top band $[\frac{4L+6.10}N,\frac{4L+10.28}N]$: $\widehat X_{t_*,2}\ge y_0-\frac{0.27}N-\frac{4L}N\ge\frac{5.83}N$, so $\psi\equiv0$. This is my fix (ii).
+  - Lower bands: a core-split row has $y_0\in[\frac{4s+6}N,\frac{4s+7.28}N]$ with $1\le s\le L$. On the compensation interval, $\widehat X_{t_*,1}\le\frac{11}{16}+\eta$ misses $\operatorname{supp}v_{\rm core,2}\subset(0,\frac7{16})$, so the height is $y_1>\frac{9.7}N$. Elsewhere, outside the ramps, $y_1\in\{y_0,y_0+\frac1N\}$ gives $y_1\bmod\frac4N\in[\frac2N,\frac4N)\cup[0,\frac{0.28}N]$, which misses $[\frac{5.25}N,\frac{5.75}N]$. This includes the rows in $[\frac{10}N,\frac{10.74}N)$ (my fix (i)).
+  - I checked that heights wrapping below $0$ land near $1$, away from $\operatorname{supp}h_{\rm last}$. The ramp measure is $(10L+6)\eta\le15L\eta$.
+- The concatenation remark is now a separate `[HEURISTIC]` paragraph, as suggested.
+- **Trivial new slip (no effect).** The $I_m$ paragraph now says $\widehat X_{1/2,2}(x_0,y_0)\equiv y_0$. Points with $x_0\in(\frac34,\frac34+\frac4N)$ are still moved by the vertical precursors, by $\le\frac\eta4$, as the 07:00 text said. The $2\eta$ margins absorb this.

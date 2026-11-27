@@ -6,7 +6,7 @@ Background results used without a new check (checked in `earlier/referee.md`): T
 
 ## Status table
 
-Updated 2026-11-27 07:39 EST, against `research.md` as of 2026-11-27 07:38 (6609 lines; line numbers unchanged since 07:14). Rows for §24–§26 use the 07:14 numbering (§24–§25 unchanged since 06:50); rows for §20–§23 use the 05:53 numbering (unchanged); rows for §19 use the 04:15 numbering (unchanged); rows for §18 and earlier are unchanged (§18 was not edited). Rows for §10 use the 21:48 numbering, §11 the 22:38 numbering, §12 the 23:32 numbering (all unchanged), §13 the 23:53 numbering. Rows for §8 use the 20:35 numbering (unchanged at 21:02 except line 2714); rows for §9 use the 21:11 numbering. Line numbers up to line 1416 are those of the 14:37 version, which are unchanged; rows added at 16:49 use the 16:42 numbering; rows added at 17:22 use the 17:10 numbering, rows added at 18:03 use the 17:59 numbering (lines up to 1967 are unchanged at 18:23), and rows added at 18:27 use the 18:23 numbering. "Fixed" means that the fix has been made in `research.md` and I have checked the revised text. (Entries 1 and 2 were first stamped 13:40 and 13:55 by mistake. They were written at about 13:20 and 13:24.)
+Updated 2026-11-27 07:48 EST, against `research.md` as of 2026-11-27 07:43 (6867 lines). Rows for §24–§27 use the 07:43 numbering (§24–§26 unchanged since 07:14); rows for §20–§23 use the 05:53 numbering (unchanged); rows for §19 use the 04:15 numbering (unchanged); rows for §18 and earlier are unchanged (§18 was not edited). Rows for §10 use the 21:48 numbering, §11 the 22:38 numbering, §12 the 23:32 numbering (all unchanged), §13 the 23:53 numbering. Rows for §8 use the 20:35 numbering (unchanged at 21:02 except line 2714); rows for §9 use the 21:11 numbering. Line numbers up to line 1416 are those of the 14:37 version, which are unchanged; rows added at 16:49 use the 16:42 numbering; rows added at 17:22 use the 17:10 numbering, rows added at 18:03 use the 17:59 numbering (lines up to 1967 are unchanged at 18:23), and rows added at 18:27 use the 18:23 numbering. "Fixed" means that the fix has been made in `research.md` and I have checked the revised text. (Entries 1 and 2 were first stamped 13:40 and 13:55 by mistake. They were written at about 13:20 and 13:24.)
 
 
 **Sharp-target status (2026-11-26 21:37 EST).** The only target is now the sharp bound $\operatorname{cost}\ge cL/\log L$, through (S1) or (S2) of `~/bressan-neon-cp/SHARP-TARGET.md`. Claims toward either are refereed first, and each is tested against the construction of `refs/sweeping-parallel-bands.tex`. As of this time, **no result in any of the three research files claims (S1) or (S2)** for general flows.
@@ -213,6 +213,14 @@ Updated 2026-11-27 07:39 EST, against `research.md` as of 2026-11-27 07:38 (6609
 
 *Update 07:39 EST: Neon adopted both §26 fixes. Lemmas 26.2 and 26.3 are now Correct.* The §26 introduction now states the scope correctly; only one cosmetic overstatement remains, in the §27 table. (CORE-FLAT) and (S1) remain open.
 
+*Update 07:48 EST: Neon §27 (all four lemmas Correct).*
+- 27.3(1) is new and unconditional for two-family straight shears: resets with $r_r\ge\mathrm{cost}(b|_{I_r})$ are $\le165000\,A$.
+- 27.1 and 27.2 handle exact steady shears and exact curved one-family coronas.
+- 27.4 removes $K^2/\sigma_{\min}$ from the set bounds, but not from reset counts: adjacent-sector configurations, and narrow cones without a reset inclusion, remain.
+- **(B-residual), (A1) and the rest of (A2) remain open, so (CORE-FLAT) and (S1) are still open.**
+
+*Update 07:55 EST: Carbon adopted the item-102 fix to 24.3, which is now Correct.* The concatenation remark is now labelled heuristic. There is no new claim toward (S1), (S2) or (S3).
+
 | Claim (location in `research.md`) | Verdict | One line |
 |---|---|---|
 | §1.2, Theorem 1.1 (lines 22–48), restatement of prior work | **Correct** | It agrees with `earlier/research.md` Theorem 2.1, the remark after it, and Corollary 3.1 with the torus-distance fix. Not new. |
@@ -308,6 +316,10 @@ Updated 2026-11-27 07:39 EST, against `research.md` as of 2026-11-27 07:38 (6609
 | Lemma 26.2 (lines 6440–6482) | **Correct** (local fix adopted 07:38) | Corona decomposition of flat level curves over 9 nested dyadic trees. The squares where the structure changes (roots, bends, backtracks, short loops) are summable over all scales, $\le C_{\rm chg}A$ with no factor $\log L$. Inside a corona, direction is locked and curves are $1.1\theta_0$-Lipschitz graphs. The backtrack-threshold fix (item 159) was adopted at 07:38. It controls directions, not the $L^1$ residual, so (B) is not resolved. |
 | Lemma 26.3 (lines 6498–6530) | **Correct** (local fix adopted 07:38) | Bilinear Stein–Weiss bound: in (25.7), the factor $k_1k_2$ becomes the entropy factor $H_1H_2\le(2+\ln k_1)(2+\ln k_2)$ (26.5), plus drift-block lumping. The consequences are conditional on the open fold-set bound. The sharpness-example fix (symmetric annuli, item 160) was adopted at 07:38. |
 | Lemma 26.4 (lines 6551–6575) | **Correct** | Extension to $K\ge3$ rational straight-shear families: a strain filter (cost $\frac{160}{\sigma_{\min}}A$), a pairwise rising-sun inclusion with constant $98K$, and the entropy bound (26.6) on the strain-stopped set. Consequences (including (S1) for this class) are conditional on the pairwise fold-set bound. |
+| Lemma 27.1 (lines 6622–6668) | **Correct** | Elementary single-square facts. (1) The tent-averaged normal velocity has $\mathrm{TV}\le\frac4{L^2}\|r_\parallel\|_{L^1}$. (2) A 1D profile cancels exactly in $F_{e_0}$. (3) A steady exact shear with constant cross-wind cannot stretch a pair by more than $|\Delta_\perp|\times$ (Lagrangian strain). |
+| Lemma 27.2 (lines 6672–6706) | **Correct** | The area-preserving map $(x,y)\mapsto(x,y-\phi(x))$ conjugates an exact curved one-family shear (a steady foliation) to a straight shear. This gives an $\varepsilon$-independent energy bound and the curvature-cost identity (27.4). Covers exact one-family coronas only; the general (B-residual) stays open, as the scope note says. |
+| Lemma 27.3 (lines 6723–6795) | **Correct** | Two-family straight shears with any number of switches. (1) **Unconditional:** coarse witnesses collapse to $t=0$ (zero fold set), so resets with $r_r\ge\mathrm{cost}(b|_{I_r})$ number $\le165000\sigma^2A$. (2)–(3) On the unfolded set $G_1$: mixed-witness and fixed-scale bounds independent of the switch count. (4) Pure $V+H$: a row-coherent weak-$(1,1)$ bound. Restricted class. Cosmetic: the count of witness cells is $\approx(L/\ln2)^2$, not $L^2$; the constant absorbs it. |
+| Lemma 27.4 (lines 6806–6835) | **Correct** (as stated) | Many angles: a universal strain filter, Jacobian control on far sector pairs, and narrow cones, with Stein–Weiss bounds (27.6)–(27.7) free of $K^2$ and $1/\sigma_{\min}$. Scope: the reset dichotomy leaves case (b)(ii) open (active sectors forming an adjacent pair, including moderate angles), and the narrow-cone bound has no reset inclusion. So $K^2/\sigma_{\min}$ is removed from these set bounds, not from reset counts in general multi-angle flows (item 166). |
 
 ## Entries
 
@@ -3128,3 +3140,89 @@ New: §26 (lines 6354–6600), which attacks (B) and (A2) of (CORE-FLAT); the su
   - **Lemma 26.3 is now Correct.**
 - **Item 162, partly adopted.** The §26 introduction now says "attacks", lists (A1), (A2-residual) and (B-residual) as open, and describes 26.2 as making the counting of changes summable, with the per-scale $L^1$ residual left as (B-residual).
   - Still outstanding (cosmetic): the §27 table, line 6606, still says Lemma 26.2 "upgrades Theorem 24.1's single-scale lock to all dyadic scales simultaneously with zero $\log L$ loss". The gap column of the same row is accurate.
+
+## Entry 42 — 2026-11-27 07:48 EST (snapshot of `research.md` as of 2026-11-27 07:43, 6867 lines)
+
+New: §27 (lines 6602–6858), which attacks (B-residual) and (A2-residual); the summary is now §28. §1–§26 are unchanged; the cosmetic §27-table point of Entry 41 is resolved: §28 now describes Lemma 26.2 accurately, as making the counting of changes summable and locking direction within coronas.
+- **All four lemmas are correct.** 27.3(1) is a genuine new unconditional result, but only for two-family straight shears.
+- **(CORE-FLAT) and (S1) remain open.** §28 correctly lists (A1) and (B-residual) as open. Its description of (A2-residual)(ii) is narrower than what remains after 27.4 (item 166).
+
+### 163. Lemma 27.1 (lines 6622–6668): Correct
+
+- (1) $\tilde g_\perp'(\eta)=\int\partial_\eta b_\perp\psi_0=-\int\partial_\xi b_\parallel\psi_0=\int r_\parallel\psi_0'$, using integration by parts and $\int\psi_0'=0$. Hence $\mathrm{TV}\le\frac4{L^2}\|r_\parallel\|_{L^1}$.
+- (2) The two endpoint squares share $\nu_0$-coordinates, so $g_\parallel$ cancels.
+- (3) On a steady exact shear $\Delta_\perp$ is constant and $s_u=s_a+c(t-t_a)$.
+  - $\Delta_\parallel(t_b)-\Delta_\parallel(t_a)=\frac1c\int_0^{\Delta_0}\int_{s_a+\theta}^{s_b+\theta}g'$.
+  - The sweep condition makes $I_u\cup I_v$ cover $[s_a,s_b+\Delta_0]$, which gives (27.3) since $|Db|_F=|g'|$.
+- *Scope.* Part 3 applies only to exact steady shears with constant cross-wind. Parts 1–2 are single-square identities.
+
+### 164. Lemma 27.2 (lines 6672–6706): Correct
+
+- (1) $b^{\rm com}=g(y-\phi)(1,\phi')$ is divergence-free, and $D\Phi\,b^{\rm com}=(g(Y),0)$. Since $|D\tilde b|_F=|g'|\le|D_zb|_F$, cost does not increase.
+  - The singular values are $\frac{|\phi'|+\sqrt{4+\phi'^2}}2<1.147$, which gives the distance distortion $\frac43$ and the extra term $2\ln\frac43$ in $E_\varepsilon$.
+  - For the straight shear, the ratio is $\le1+2M(|G'|)$, and $\int\ln(1+2M)\le\ln(1+6A)+6A\ln(1+\frac1{6A})\le1+\ln(1+6A)$.
+- (2) The pushforward velocity is $D\Phi_t(b-\dot C)$, because $\partial_t\Phi_t=-D\Phi_t\dot C$.
+  - Differentiating gives $D\Phi D_zbD\Phi^{-1}-\phi''(b_1-c_1)E_{21}$, using $E_{21}D\Phi^{-1}=E_{21}$.
+  - $|AMA^{-1}|_F\le\sigma_{\max}^2|M|_F$.
+- *Scope.* This covers exact curved one-family shears only. The scope note correctly leaves general wiggly coronas (with $\sum\beta_n=\infty$) to (B-residual).
+
+### 165. Lemma 27.3 (lines 6723–6795): Correct
+
+*Part 1.*
+- The drift of $X_tz\cdot\nu_1$ is at most $|\sigma|\int\|g_2\|_\infty\le\frac{|\sigma|A_2}{2|N_2|}=d_1$, by zero mean and $\mathrm{TV}_{\rm period}=\dot A_2/|N_2|$.
+- Coarse witnesses ($h_m\ge d_m$) collapse every time slice into $[z\cdot\nu_m\pm2h_m]$. The static map $\Phi_{0,0}$ preserves measure ($D_{12}$-sheeted, no fold).
+- The four cases give $186624+2\cdot124416<440000$.
+- *Reset corollary.*
+  - Witnesses are $\ge2r_r$ (25.2(1)), and $2r_r>2^{-m-1}\ge\frac12\delta_I\ge d_m(I)$.
+  - Half-shifted cost-time grids, with at most $3$ resets of cost $>2^{-m-2}$ per cell.
+  - $\sum_IA_1A_2\le\frac142^{-m}A$, giving $3\cdot440000\cdot2\cdot\frac1{16}=165000$.
+  - **Unconditional for two-family straight shears (any switching, simultaneous allowed).** It goes beyond the $\alpha=\frac12$ elimination of Neon 18.1, but only in this class.
+
+*Part 2* (on $G_1$).
+- Subcase 2A: $\mathcal G_2\le A_2/|N_2|$ pins $h_1\le72d_1$; $\int\Psi_1=5184\sigma^2A_1A_2/|N_2|$; then Markov and the pullback over the pair $(t_1,s_j)$ give $72\cdot\frac{15}{14}\cdot10368<800000$.
+- Subcase 2B: multiplying the two witness inequalities gives $M\bar F_1>\frac1{41472\sigma^2A_2}$, using $41472\sigma^2A_1A_2\le\frac12$.
+
+*Part 3.*
+- At fixed dyadic witness scales, $\frac14R_1R_2\le1296\sigma^2\sum_{ij}\mathcal G_{1,i}\mathcal G_{2,j}$. By Tonelli, $\int F_{1,i}=2R_1a_i$ for every $R_1$. Markov and pullback then give $\frac{311040}{14}$.
+- Cosmetic: the witness cells with $2\varepsilon\le h<\frac12$ number $\le(\log_2\frac1{2\varepsilon}+1)^2\approx(1.44L)^2$, not $L^2$. The stated $2.5\times10^6L^2$ still holds for $L\ge1$.
+
+*Part 4.*
+- In the oscillation bound from (19.8), both trajectories stay in a band of width $2r_V\le1$, uniformly in $t$, so $\int\rho_1\le r_VA_H$.
+- For $h\ge\rho_1$, centring at the row midpoint shift $c(t,y_0)$ and using the collapsed density $F_{V,y_0}$ gives the weak-$(1,1)$ bound $\frac{6A_V}\lambda$.
+- This is a maximal-function bound above the row-oscillation scale, not a reset bound.
+
+*Scope.* Parts 2–3 hold modulo the fold set and the stopped set ($G_1$). What remains is described accurately in the scope note: witnesses below the drift in both families, at $\delta_I\in(L^{-2},1]$.
+
+### 166. Lemma 27.4 (lines 6806–6835): Correct as stated; scope narrower than claimed
+
+*Part 1(a).*
+- For far sector pairs, $|\sigma_{rq}|\ge\frac12$, so every entry of $D_u\tilde b$ is $\le2|Db|_F$. Strain $<\frac1{80}$ then gives $D<\frac1{40}$ and $UW<\frac1{1600}$, and 25.1(1) gives $|\det|>0.9D_{rq}$.
+- Normalizing epoch by epoch cancels $|N_r|$. The Stein–Weiss constants ($320+80+80+20$, with $\frac{10}9$) are right.
+- (27.6) is correct.
+
+*Part 1(b).*
+- The six test directions include $\omega_{\alpha_1}^\perp=\omega_{\alpha_1+3}$, so $|\Delta|\le2\sqrt2r_r$ until the first firing, giving $r_r\le6\sum_\alpha\mathcal G_{\Sigma_\alpha}(3r_r)$.
+- A far active pair gives (i) with $C=360$.
+- The single-direction subcase follows from 26.4(1), giving $578$ and $90$ (2a) or $362$ and $7.5$ (2b).
+
+*Part 2.* I checked the rank-one cancellation: $D_u\tilde b_r=\frac{g_r'}{\sigma_{pq}}(\sigma_{rq},\sigma_{pr})^T(-\sigma_{pr},\sigma_{rq})$ and $|\sigma_{pq}|\ge\frac{3}{\pi}\cdot\frac\Delta6$. Every entry is $\le2\pi\Delta|g'|\le\frac{\pi^2}3|g'|$.
+
+*Scope (main point).*
+- (i) Case (b)(ii) is **not resolved**: several directions active only in an adjacent pair $\Sigma_{\alpha_0}\cup\Sigma_{\alpha_0+1}$.
+  - This includes well-separated configurations, for example many directions near $0^\circ$ and near $45^\circ$. Those lie in adjacent $30^\circ$ sectors, so neither (27.6), nor the single-direction subcase, nor Part 2 (width $\le\frac\pi6$) applies.
+  - Rotated sector partitions might fix this; that is not done.
+- (ii) Part 2 bounds the measure of the cone sets, but it has **no reset inclusion**: there is no analogue of (b) placing resets of a narrow-cone flow into $\bigcup\Omega^{\rm cone}_{\rm far'}$.
+- So the claims in the introduction and in §28 that 27.4 "removes $K^2/\sigma_{\min}$ for infinitely many angles" hold for the set bounds (27.6)–(27.7), not for reset counts in general multi-angle flows.
+- The scope note and §28 (A2-residual)(ii) list only the superposition of ultra-narrow and far shears; (i) and (ii) above should be added.
+
+### 167. §27.3 [NUMERICAL]
+
+- I recompiled `scripts/test_sec27_residuals.c` with `-Werror` and reran it: 1.0 s, `20 passed, 0 failed`. All printed numbers reproduce:
+  - TV $5.429\cdot10^{-2}\le5.443\cdot10^{-2}$;
+  - cross-wind $0.730$;
+  - $\sigma_{\max}=1.1328$, costs $1.600\le1.998$;
+  - Glimm $1.600\cdot10^{-5}\le1.714\cdot10^{-5}$;
+  - mixed $4.23\cdot10^{-3}\le4.55\cdot10^{-3}$;
+  - row coherence $0.570$;
+  - $37466$ and $22464$ Jacobian checks.
+- Test 5 is a heuristic search.
