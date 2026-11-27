@@ -119,7 +119,7 @@ Let $L=\log(1/\varepsilon)$, let $\rho$ be the total turn cost, and let $\sigma$
 | Consequence of (12) | `pairs_bound_coarse` | The same integral is at most $400(1+A)(1+\log(1+L))$ under the same hypotheses. [Statement](Bressan/TwoDirectionsStretch.lean) |
 | Main theorem, (1) | `lower_bound` | For $0<\kappa<1/2$ and $0<\varepsilon\leq e^{-16}$, suppose a valid word carries $A_1$ to within symmetric-difference area $\kappa/8$ of a measurable set $\kappa$-mixed at scale $\varepsilon$. Then $A\geq(\kappa/6400)L/\log L$. The endpoint of the scale range and the area tolerance are included. [Statement](Bressan/TwoDirectionsStatement.lean) |
 | Sharpness paragraph, Proposition 2 of *Mixing by turns and shears* | `construction_cost` | For integers $B\geq 8$ divisible by four and $J\geq 1$, a word of cost at most $2B+15J+3$ carries $A_1$ to stripes of period $B^{-J}$ up to a null set. The one-direction moves embed in the new class with the same map and cost. [Statement](Bressan/TwoDirectionsStatement.lean) |
-| Sharpness paragraph after (1) | `sharpness` | For each fixed $0<\kappa<1/2$ there are $C>0$ and $\varepsilon_0>0$ such that for every $0<\varepsilon<\varepsilon_0$ a word of cost at most $CL/\log L$ carries $A_1$ to a set $\kappa$-mixed at scale $\varepsilon$. The existential constants express the upper bound in the sharp-order assertion. [Statement](Bressan/TwoDirectionsStatement.lean) |
+| Sharpness paragraph after (1) | `sharpness` | For each fixed $0<\kappa<1/2$ there are $C>0$ and $\varepsilon_0>0$ such that for every $0<\varepsilon<\varepsilon_0$ a word of cost at most $CL/\log L$ carries $A_1$ to a set $\kappa$-mixed at scale $\varepsilon$. The existential constants express the upper bound in the sharp-order assertion. The proof takes $C=320$ and uses the explicit multiple of four from `SmallRadii.order` in place of the least admissible multiple. [Statement](Bressan/TwoDirectionsStatement.lean) |
 
 The model uses the same unit torus, Euclidean torus distance, open disks, measurable sets and initial half band as the one-direction paper. A valid word is a finite list in chronological order. The constructor `Move.ofVertical` includes both old kinds of operation, rectangle turns and vertical shears. A horizontal shear is the conjugate of a vertical shear by the coordinate swap. Both directions use pointwise periodic BV profiles with total variation on $[0,1]$, including the seam. Under the distributional convention one takes the right-continuous representative as in Section 3. The constants and scale restrictions in (1), (5) and (12) are those of the mathematical source.
 
@@ -129,18 +129,18 @@ The locators refer to the mathematical source above. Declarations in the table u
 
 | Source | Declaration and statement | Proof |
 | --- | --- | --- |
-| Opening paragraph | `Move.inv_valid`, `Move.inv_map` and `Move.map_inv` give a valid two-sided inverse for a move. | Open |
-| Opening paragraph | `Move.measurePreserving` and `measurePreserving_compose` give area preservation for a move and a word. | Open |
-| Opening paragraph | `valid_inverse`, `compose_inverse_compose` and `compose_compose_inverse` give a valid two-sided inverse word. | Open |
-| Opening paragraph | `turnCost_inverse` and `cost_inverse` preserve the costs on reversal. `turnCost_nonneg` and `shearCost_nonneg` give their signs. | Open |
+| Opening paragraph | `Move.inv_valid`, `Move.inv_map` and `Move.map_inv` give a valid two-sided inverse for a move. | Proved |
+| Opening paragraph | `Move.measurePreserving` and `measurePreserving_compose` give area preservation for a move and a word. | Proved |
+| Opening paragraph | `valid_inverse`, `compose_inverse_compose` and `compose_compose_inverse` give a valid two-sided inverse word. | Proved |
+| Opening paragraph | `turnCost_inverse` and `cost_inverse` preserve the costs on reversal. `turnCost_nonneg` and `shearCost_nonneg` give their signs. | Proved |
 | §1, one-sided maximal inequality | `Bressan.volume_oneSidedMaximalLevel_le` bounds each non-strict level set on the line by the integral divided by the level. | Proved |
 | §1, (3), and §2, (8), (11) | `Bressan.addHaar_image_le_lintegral_abs_det_of_lipschitz` and `Bressan.lintegral_image_eq_lintegral_abs_det_mul_of_lipschitz` give the area bound and injective change of variables. | Proved |
 | §1, (2) | `measurableSet_incrementSet` gives Borel witness sets. `monotone_horizontal_of_ae_partialU_nonneg` passes from a derivative sign to monotonicity on every horizontal line. | Proved |
 | §1, (3) | `exists_increment_homeomorph` constructs the coordinate change and bounds preimage area. `integral_partialV_comp_symm` integrates the transformed derivative. | Open |
 | §1, two cases after (3) | `volume_increment_reaching_le` and `volume_increment_not_reaching_le` bound the two alternatives by their one-sided maximal estimates. | Open |
 | Lemma 1 | `increments_bound` gives the bound on the union in each of the four orientations. | Open |
-| §2, variation on closed bands | `StepProfile.abs_value_sub_le_bandMass` bounds the change of a profile. `StepProfile.measurable_bandMass` and `StepProfile.integral_bandMass` give measurability and the mean band mass. | Open |
-| §2, (7) | `PlaneWord.exists_crossings` constructs centers satisfying the crossing equations for the one-sided ramp. | Open |
+| §2, variation on closed bands | `StepProfile.abs_value_sub_le_bandMass` bounds the change of a profile. `StepProfile.measurable_bandMass` and `StepProfile.integral_bandMass` give measurability and the mean band mass. | `StepProfile.abs_value_sub_le_bandMass`, `StepProfile.measurable_bandMass` proved. Others open. |
+| §2, (7) | `PlaneWord.exists_crossings` constructs centers satisfying the crossing equations for the one-sided ramp. | Proved |
 | §2, (8) | `PlaneWord.crossing_integrals` proves the derivative signs and the values of the three integrals. | Open |
 | §2, (11) | `PlaneWord.parameterMap_area` gives surjectivity of the parametrization and its image-area bound. | Open |
 | §2, (9)–(10) | `PlaneWord.exists_exceptional_set` bounds the discarded area and detects cuts along the actual word by increments of the ramps. | Open |
@@ -158,7 +158,7 @@ The locators refer to the mathematical source above. Declarations in the table u
 | Proposition 3 and its consequence | `pairs_bound_of_shear_area` passes to the BV limit using Lemma 2. `pairs_bound` and `pairs_bound_coarse` give (12) and its coarser bound. | Open |
 | §4, disk coupling | `exists_separated_pairs` gives mass at least $κ/8$ on pairs whose initial truncated distance equals $ε$ and whose images under the inverse are at distance at least $1/8$. | Open |
 | §4, (16)–(1) | `lower_bound_of_mass` gives the numerical estimate at $L≥16$. `lower_bound_of_pairs` applies (12) to the inverse. `lower_bound` gives (1). | Open |
-| Sharpness after (1) | `construction_cost` embeds Proposition 2. `stripes_disk_discrepancy` bounds the discrepancy fraction by $h/(2πε)$. `sharpness` gives the matching upper bound. | Open |
+| Sharpness after (1) | `construction_cost` embeds Proposition 2. `stripes_disk_discrepancy` bounds the discrepancy fraction by $h/(2πε)$. `sharpness` gives the matching upper bound. | Proved |
 
 ## How the formal proof of the paper on Conjecture 2 follows the paper
 

@@ -1,3 +1,4 @@
+import Bressan.FiniteCrossings
 import Bressan.TwoDirectionsAreaDefs
 import Bressan.TwoDirectionsIncrementsDefs
 
@@ -77,7 +78,27 @@ def Crossings (w : PlaneWord) (η : ℝ) (U W : w.Centers) : Prop :=
 
 /-- For the one-sided ramp, the graph centers satisfy the crossing equations (7). -/
 theorem exists_crossings (w : PlaneWord) {η : ℝ} (hη : 0 < η) :
-    ∃ U W : w.Centers, w.Crossings η U W := by sorry
+    ∃ U W : w.Centers, w.Crossings η U W := by
+  classical
+  refine Bressan.FiniteCrossings.exists_centers _ _ _ _ ?_ ?_ (ramp η) ?_ ?_ ?_ ?_
+  · intro i j
+    unfold rowCoeff
+    split_ifs
+    · linarith [neg_abs_le w[j].horizJump]
+    · simp
+  · intro j i
+    unfold colCoeff
+    split_ifs
+    · exact sub_nonneg.mpr (le_abs_self _)
+    · simp
+  · unfold ramp
+    fun_prop
+  · intro x y h
+    exact min_le_min_left 1 (max_le_max_left 0 (div_le_div_of_nonneg_right h hη.le))
+  · intro x
+    exact ⟨le_min zero_le_one (le_max_left _ _), min_le_left _ _⟩
+  · intro t ht
+    simp [ramp, max_eq_left (div_nonpos_of_nonpos_of_nonneg ht hη.le)]
 
 /-- The weighted sum `a` of the vertical decisions. -/
 def verticalRamp (w : PlaneWord) (η : ℝ) (W : w.Centers) (z : ℝ × ℝ) : ℝ :=
