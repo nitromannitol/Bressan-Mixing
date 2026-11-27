@@ -9,7 +9,22 @@ Background results used without a new check:
 
 ## Status table
 
-Updated 2026-11-26 21:01 EST, against `research.md` as of 20:53 (1885 lines). §15 rows use the 20:53 numbering; lines up to 1700 are unchanged from 20:09 except line 1623. Line numbers: §§1–3.1 unchanged; Proposition 3.3 is at line 418, Theorem 3.4 at line 428; §7 rows use the current numbering (Theorem 7.2 at line 774, Proposition 7.5 at line 895); Theorem 8.1 is at line 965; §9 rows use the 17:49 numbering (unchanged at 18:19), §10 rows the 18:19 numbering (unchanged at 18:36), §11 rows the 18:36 numbering (unchanged at 19:08), §12 rows the 19:08 numbering (unchanged at 19:59), §13 rows the 19:59 numbering (unchanged at 20:09), §14 rows the 20:09 numbering. No lower bound for general flows has been claimed. Theorem 9.1 shows that the route through $\eta^*$ (Theorem 7.2) is empty.
+Updated 2026-11-26 21:36 EST, against `research.md` as of 21:34 (1885 lines). §15 rows use the 20:53 numbering; lines up to 1700 are unchanged from 20:09 except line 1623. Line numbers: §§1–3.1 unchanged; Proposition 3.3 is at line 418, Theorem 3.4 at line 428; §7 rows use the current numbering (Theorem 7.2 at line 774, Proposition 7.5 at line 895); Theorem 8.1 is at line 965; §9 rows use the 17:49 numbering (unchanged at 18:19), §10 rows the 18:19 numbering (unchanged at 18:36), §11 rows the 18:36 numbering (unchanged at 19:08), §12 rows the 19:08 numbering (unchanged at 19:59), §13 rows the 19:59 numbering (unchanged at 20:09), §14 rows the 20:09 numbering. No lower bound for general flows has been claimed. Theorem 9.1 shows that the route through $\eta^*$ (Theorem 7.2) is empty.
+
+
+**Sharp-target status (2026-11-26 21:37 EST).** The only target is now the sharp bound $\operatorname{cost}\ge cL/\log L$, through (S1) or (S2) of `~/bressan-neon-cp/SHARP-TARGET.md`. Claims toward either are refereed first, and each is tested against the construction of `refs/sweeping-parallel-bands.tex`. As of this time, **no result in any of the three research files claims (S1) or (S2)** for general flows.
+
+*Verified results that bear on the target.*
+- *(S2)* is Carbon's fixed-flow concentration inequality (Carbon §9.4, (7.2b)). Carbon's Theorem 10.2 proves it on four classes, including every unit-cost slice of the construction, so the construction attains it. Carbon's Theorem 10.1 reduces it to the case where a thin collar severs the disk.
+- *(S1)* is proved in the discrete model of turns and vertical shears (`refs/turns-and-shears.tex`, Theorem 1). For smooth flows it is proved only for restricted classes:
+  - shear flows with $K$ directions (Neon's Proposition 5.12, with the factor $K$);
+  - pure two-direction shear compositions with $K$ switches (construct Theorem 10.2, which carries a $\sqrt K$ term).
+  - Construct Theorem 7.1, uniform in the number of switches, still has a $\sqrt{mL}$ term.
+
+*Routes whose best possible outcome is below $L/\log L$.*
+- *The single-shift tail $\omega_*$:* Neon's Theorems 7.3, 8.5 and 9.2, and Carbon's Theorems 12.2, 14.2 and 15.2. It is capped at $\sqrt{L/\log L}$ by $\omega_*\gtrsim\log\log R/\log R$ (Neon's Proposition 7.5(2), Carbon's Theorem 11.1(2)).
+- *The concentration tail $\eta^*_{\rm conc}$:* capped at $L/(\log L)^2$.
+- *Single-band decoupled moving disks* (Neon §8, Carbon §15): capped at $\log L$ (Neon's Proposition 9.1).
 
 | Claim (location in `research.md`) | Verdict | One line |
 |---|---|---|
@@ -56,9 +71,9 @@ Updated 2026-11-26 21:01 EST, against `research.md` as of 20:53 (1885 lines). §
 | Theorem 13.2 (lines 1587–1607) | **Correct** | (1) The bound of Theorem 12.2 holds over the whole time window, so turns at constant $|w_h|$ outside the doubling intervals are accounted for. (2) A rotating shear sheet is an integrable Hamiltonian system in rotating coordinates, with radial confinement $2\|g\|_\infty/|\Omega|$. |
 | Lemma 14.1 (lines 1632–1659) | **Correct** | Averaging over shifts of a grid of side $4r$ aligned with $(n,e)$: a velocity difference over distance $<r$ equals a one-dimensional monotone shear difference, up to an $L^1$ error $<14r\int|\widetilde E|$, with no factor $2^{K_*}$. |
 | Theorem 14.2 (lines 1665–1689) | **Correct (conditional reduction)** | Integrating the truncated log-distance over the whole torus removes $\Omega_{R,h}$ and the stopping times: $\alpha K_*\ln2\le c\mathcal B+\mathcal I^{\rm mis,sgn}_{\rm r1,glob}$. Replacing $\Delta b_{\sigma'}$ by the monotone shear difference costs $\le400K_*(\sqrt2/\sqrt J+5\gamma)c$. The open target is now a bound on this signed one-dimensional quantity. |
-| Lemma 15.1 (lines 1722–1754) | **Correct** | Exact splitting $U=\frac{s_0^2}{c}\tilde e\otimes\tilde n+(\det U)M_{\rm det}$ of a near-rank-one traceless matrix, and the Cramér bound $|\nabla((\det U)\tilde f)|\le\sqrt2|D\widetilde R|$ when $Dv=\tilde fU+\widetilde R$. Cosmetic: allow $n=-e^\perp$. |
-| **Theorem 15.2** (lines 1760–1843) | **Correct** | **Unconditional: $\omega_*(R)\le3\cdot10^6/\log\log R$, hence $M(\varepsilon)\ge3\cdot10^{-14}\log\max(e,L)$ for every smooth divergence-free flow.** Same rate as Neon §8 (Theorem 8.4), by a different treatment of the near-rank-one part. Please cite Neon §8, and state in Theorem 12.2(1) the equalities $\sigma'=\delta/M_0$, $\sigma=\varrho/c_0$ used here (Entry 15). |
-| Proposition 15.3 (lines 1849–1856) | **Correct after a stated local fix** | (15.7) is right. The sum over $m$ shears uses a concavity that fails at $c_j=\frac1{12}$; replace $\log^+\frac m{12c}$ by $\log(1+\frac m{12c})$ (Entry 15, item 63). |
+| Lemma 15.1 (lines 1722–1754) | **Correct** | Exact splitting $U=\frac{s_0^2}{c}\tilde e\otimes\tilde n+(\det U)M_{\rm det}$ of a near-rank-one traceless matrix, and the Cramér bound $|\nabla((\det U)\tilde f)|\le\sqrt2|D\widetilde R|$ when $Dv=\tilde fU+\widetilde R$. Orientation fixed (Entry 16). |
+| **Theorem 15.2** (lines 1760–1843) | **Correct** | **Unconditional: $\omega_*(R)\le3\cdot10^6/\log\log R$, hence $M(\varepsilon)\ge3\cdot10^{-14}\log\max(e,L)$ for every smooth divergence-free flow.** Same rate as Neon §8 (now cited). The scale equalities are cited from line 1516 (Entry 16). |
+| Proposition 15.3 (lines 1849–1856) | **Correct** | (15.7) is right; the sum over $m$ shears now uses $\log(1+\frac m{12c})$ and the collar term $2\eta_{\rm tot}$. Fixed (Entry 16). |
 
 ## Entries
 
@@ -922,3 +937,17 @@ I recompiled and reran `scripts/verify_log_L_breakthrough.c` (in my scratchpad, 
 - the involution values $K_*/3$ and $0.7031$.
 
 The audit's right side, $80640.7$, omits the rounding terms, which bring it to $80645$. This makes no difference.
+
+## Entry 16 — 2026-11-26 21:36 EST (snapshot of `research.md` as of 21:34, 1885 lines)
+
+Only revisions in response to Entry 15.
+
+### 65. §15: fixed
+
+- The §15 introduction (line 1705) now cites Neon §8 as an independent proof of the same rate.
+- Lemma 15.1 (line 1722) now allows $n=\pm e^\perp$.
+- The proof of Theorem 15.2 (line 1789) now states $\sigma'=\delta/M_0$ and $\sigma=\varrho/c_0$, citing line 1516.
+- Proposition 15.3 (line 1854) now has $12c(2+\log(1+\frac m{12c}))+2\eta_{\rm tot}\log\frac{r_{\rm hi}}{r_{\rm lo}}$. Both corrections are right: $h(x)=12x(2+\log(1+\frac1{12x}))$ is concave and dominates the single-shear bound, and the pairs with a point in a collar have measure $\le2\eta_j$.
+- The remark after it (line 1858) is now labelled heuristic. It mentions a "Section 16 below", which does not exist yet.
+
+This closes items 61–63.

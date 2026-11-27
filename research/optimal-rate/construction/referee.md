@@ -12,7 +12,22 @@ Background results used without a new check:
 
 ## Status table
 
-Updated 2026-11-26 21:26 EST, against `research.md` as of 21:22 (2436 lines). Rows for §12 use the 21:22 numbering; lines up to 2094 are unchanged. Rows for §§10–11 use the 20:39 numbering; lines up to 1786 are unchanged. Rows for §§1–3 keep the 17:05 line numbers (§3 moved down by 2 lines; Lemma 3.1 is now at line 399, Theorem 3.2 at line 433). No construction of cost $o(L/\log L)$ and no lower bound for general flows has been claimed.
+Updated 2026-11-26 21:37 EST, against `research.md` as of 21:36 (2436 lines). Rows for §12 use the 21:22 numbering; lines up to 2094 are unchanged. Rows for §§10–11 use the 20:39 numbering; lines up to 1786 are unchanged. Rows for §§1–3 keep the 17:05 line numbers (§3 moved down by 2 lines; Lemma 3.1 is now at line 399, Theorem 3.2 at line 433). No construction of cost $o(L/\log L)$ and no lower bound for general flows has been claimed.
+
+
+**Sharp-target status (2026-11-26 21:37 EST).** The only target is now the sharp bound $\operatorname{cost}\ge cL/\log L$, through (S1) or (S2) of `~/bressan-neon-cp/SHARP-TARGET.md`. Claims toward either are refereed first, and each is tested against the construction of `refs/sweeping-parallel-bands.tex`. As of this time, **no result in any of the three research files claims (S1) or (S2)** for general flows.
+
+*Verified results that bear on the target.*
+- *(S2)* is Carbon's fixed-flow concentration inequality (Carbon §9.4, (7.2b)). Carbon's Theorem 10.2 proves it on four classes, including every unit-cost slice of the construction, so the construction attains it. Carbon's Theorem 10.1 reduces it to the case where a thin collar severs the disk.
+- *(S1)* is proved in the discrete model of turns and vertical shears (`refs/turns-and-shears.tex`, Theorem 1). For smooth flows it is proved only for restricted classes:
+  - shear flows with $K$ directions (Neon's Proposition 5.12, with the factor $K$);
+  - pure two-direction shear compositions with $K$ switches (construct Theorem 10.2, which carries a $\sqrt K$ term).
+  - Construct Theorem 7.1, uniform in the number of switches, still has a $\sqrt{mL}$ term.
+
+*Routes whose best possible outcome is below $L/\log L$.*
+- *The single-shift tail $\omega_*$:* Neon's Theorems 7.3, 8.5 and 9.2, and Carbon's Theorems 12.2, 14.2 and 15.2. It is capped at $\sqrt{L/\log L}$ by $\omega_*\gtrsim\log\log R/\log R$ (Neon's Proposition 7.5(2), Carbon's Theorem 11.1(2)).
+- *The concentration tail $\eta^*_{\rm conc}$:* capped at $L/(\log L)^2$.
+- *Single-band decoupled moving disks* (Neon §8, Carbon §15): capped at $\log L$ (Neon's Proposition 9.1).
 
 | Claim (location in `research.md`) | Verdict | One line |
 |---|---|---|
@@ -51,7 +66,7 @@ Updated 2026-11-26 21:26 EST, against `research.md` as of 21:22 (2436 lines). Ro
 | Proposition 12.2 (lines 2253–2290) | **Correct** | Any smooth flow supported in a $w\times h$ box that half-turns it costs $\ge(1-\frac{2\gamma}{wh})\max(w,h)^2$; quarter turn of a square $\ge\frac{2\sqrt2}3(1-\frac{3\gamma}{\ell^2})\ell^2$; strip exchange $\ge2\sqrt2(\ell-\gamma)$. |
 | Theorem 12.3 (lines 2296–2329) | **Correct** | Drift-invariant exchange-flux bound and weighted multi-front crossing bound; any realization of the sweeping-bands exchanges across $x=t$ costs $\ge\frac4{\sqrt3}(2J-1-\frac4{B-1}-\eta)$. |
 | Lemma 12.4, Theorem 12.5 (lines 2335–2389) | **Correct** | Anisotropic space-time version of `refs/neon-notes.md` Proposition 4.1; cost $\gtrsim J/M_{\rm ov}$ for interleaved multi-width schemes with tube overlap $M_{\rm ov}$. |
-| Corollary 12.6 (lines 2391–2420) | **Correct** | Every smooth realization of `refs/sweeping-parallel-bands.tex` pays $\ge\frac7{928}J$ on its turns and $\ge\frac3{664}J-\frac3{1162}$ on its refinements ($M_{\rm ov}=1$). One "$=$" should be "$\ge$" (item 53). |
+| Corollary 12.6 (lines 2391–2420) | **Correct** | Every smooth realization of `refs/sweeping-parallel-bands.tex` pays $\ge\frac7{928}J$ on its turns and $\ge\frac3{664}J-\frac3{1162}$ on its refinements ($M_{\rm ov}=1$). Fixed (Entry 15). |
 
 ## Entries
 
@@ -852,3 +867,12 @@ The revised `scripts/opt_l2jac.c` gives pair integral $0.4495$ at $r=32$, which 
   - Part 4: $0.18778$, $0.13182$, $0.05127$, and overlaps $=0$.
 - The script labels Part 4 by older numbers ("Thm 12.1", "Lem 12.3", "Thm 12.4"). This is cosmetic.
 - §12.6.2 is labelled heuristic, and I did not check it.
+
+## Entry 15 — 2026-11-26 21:37 EST (snapshot of `research.md` as of 21:36, 2436 lines)
+
+### 55. Lines 2225 and 2405: fixed
+
+- Line 2225 (Theorem 12.1, Zone 3) now has the constant $\frac{\pi^2}{\sqrt3}s^{3/2}$.
+- Line 2405 (Corollary 12.6, Part 1) now states $|S_I^{\rm turn}|\ge\frac12(1-\frac5{2B})\ell_j$.
+
+This closes the two small points in items 49 and 53. No other change.
