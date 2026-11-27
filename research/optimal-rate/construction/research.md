@@ -3359,7 +3359,7 @@ $$
    U_{[t_-, t_+]}(w_*)\,W_{[t_-, t_+]}(w_*) \ \ge\ 1.
    \tag{16.2}
    $$
-   *The constant $1$ is sharp (attained by $H\circ V$ with $g_V' = 1$, $g_H' = -1$).*
+   *The constant $1$ is sharp (attained by $V\circ H$ with $h' = -1$, $v' = 1$, giving $d = 1 + v' h' = 0$ and $U W = 1$).*
 
 *Proof.*
 
@@ -3590,7 +3590,7 @@ $$
    $$
    *Moreover, $\pi_1(\mathcal D([0, 1])) \subset \Omega_{\mathrm{Lag}}^{(\ge\varepsilon)}(b)$ (and likewise on every sub-window $I \subset [0, 1]$). Consequently, for every admissible pair measure $\mu$ ($\mu_1, \mu_2 \le \mathrm{Leb}$) and every $A > 0$, the total count $m_{\mathrm{sh}}^{\le L^{-2}}(u, v)$ of all shear-direction resets of cost-length $\ell_r \le L^{-2}$ (including Regime 2B and Sub-regime 2D!) satisfies the unconditional $L$-free bound*
    $$
-   \iint m_{\mathrm{sh}}^{\le L^{-2}}(u, v)\,d\mu(u, v) \ \le\ 220{,}000\,A.
+   \iint m_{\mathrm{sh}}^{\le L^{-2}}(u, v)\,d\mu(u, v) \ \le\ 221{,}000\,A.
    \tag{16.14}
    $$
 
@@ -3666,7 +3666,7 @@ Since $L \ge \log 16 > 2.772$ implies $K = \lceil 2 L \rceil \le 2 L + 1 < 2.361
   \ \le\ 22{,}000\,L^2\,A \sum_{2^{-j} \le 4 L^{-2}} 2^{-j}
   \ \le\ 176{,}000\,A.
   $$
-Adding both classes yields $\iint m_{\mathrm{sh}}^{\le L^{-2}}\,d\mu \le 220{,}000\,A$.
+Adding Class I ($\le 64 A$ when $L < 8$, so $L^{-2} > \frac{1}{64}$), Class II ($\le 44{,}000 A$), and Class III ($\le 176{,}000 A$) yields $\iint m_{\mathrm{sh}}^{\le L^{-2}}\,d\mu \le 220{,}064\,A \le 221{,}000\,A$.
 
 **Part 2.** Set $K := \lceil 2\log(1000 M_*^3) \rceil \ge 14$, $\Lambda := 4(K + 1) \ge 60$, and $M := 6\Lambda = 24(K + 1)$. Run the exact same adaptive comoving-box recursion as Part 1, with two modifications:
 1. Replace the $\pm 3 b_Q, \pm 3 a_Q$ collars by $\pm 2 b_Q, \pm 2 a_Q$ collars (giving expected overlap $1 + \frac{4}{\Lambda} = 1 + \frac{1}{K + 1}$ per chop; at the first chop of an axis, $N = \lfloor \frac{1}{\Lambda b_Q} \rfloor \ge 6$ gives $W' \in [\Lambda b_Q, 2\Lambda b_Q] \subset (0, \frac16]$ and $W' + 4 b_Q < 0.25 < 1$, and every subsequent chop shrinks width by $\frac{\Lambda}{M} = \frac16 < e^{-1}$). At every ancestor chop of axis $1$, the drift of $\widehat X_{t, 1}(\tilde z)$ from $\tilde z_1 + c_{1, Q_{\mathrm{anc}}}(t)$ is at most $b_{Q_{\mathrm{anc}}}$, while the collar extends by $\pm 2 b_{Q_{\mathrm{anc}}}$; since $b_{Q_{\mathrm{anc}}} \ge \frac{1}{2\Lambda} W_1^{\mathrm{anc}} \ge \frac{1}{2\Lambda} W_1(Q)$ (equality $\frac{1}{\Lambda} W_1^{\mathrm{anc}}$ on subsequent chops and $\ge \frac{1}{2\Lambda} W_1^{\mathrm{anc}}$ on the first chop), the entire ball $B_1(t) := B(\widehat X_{t, 1}(\tilde z),\, \frac{1}{2\Lambda} W_1(Q))$ of exact length $\frac{1}{\Lambda} W_1(Q)$ is contained in $I_{1, Q}^{\mathrm{ext}}(t)$ for every $z \in Q$ and $t \in T_V$ (and symmetrically $B_2(t) := B(\widehat X_{t, 2}(\tilde z),\, \frac{1}{2\Lambda} W_2(Q)) \subset I_{2, Q}^{\mathrm{ext}}(t)$ for all $t \in T_H$).
@@ -3676,7 +3676,8 @@ Adding both classes yields $\iint m_{\mathrm{sh}}^{\le L^{-2}}\,d\mu \le 220{,}0
    $$
    Perform one final axis-balancing step (depth $K + 1$): if $b_Q < \frac{W_1}{M}$, chop axis $1$ once more (with random shift $\theta_1$, cost multiplier $1 + \frac{4}{\Lambda}$), yielding child width $W_1' \le 2\Lambda b_Q < M b_Q$; otherwise already $W_1 \le M b_Q$. In either case, every box $Q$ at depth $K + 1$ satisfies
    $$
-   \max(W_1, W_2) \ \le\ \frac{16}{15}\,M M_1\,e^{-K/2}
+   \max(W_1, W_2) \ \le\ \max\!\Big(1,\; \frac{16}{15}\,M M_1\Big)\,e^{-K/2}
+   \ \le\ \frac{16}{15}\,M M_*\,e^{-K/2}
    \ \le\ \frac{128}{5}\,\frac{(K + 1) M_*}{1000 M_*^3} \ <\ 1,
    $$
    so both axes have been chopped at least once.
@@ -3692,8 +3693,8 @@ Now inspect each surviving box $Q$ at depth $K + 1$:
   Writing $A_1 := \Lambda\frac{a_Q}{W_1}$, $A_2 := \Lambda\frac{b_Q}{W_2}$, $E_1 := \frac{1}{\Lambda} M_2 W_1$, $E_2 := \frac{1}{\Lambda} M_2 W_2$ and noting $\mathcal I_V(z), \mathcal I_H(z) \le M_1$, the elementary bound $\mathcal I_V \mathcal I_H \le A_1 A_2 + (E_1 + E_2) M_1$ (immediate if $\mathcal I_V \le E_1$ or $\mathcal I_H \le E_2$, and otherwise $(\mathcal I_V - E_1)(\mathcal I_H - E_2) \le A_1 A_2$) gives
   $$
   \mathcal I_V(z)\,\mathcal I_H(z)
-  \ <\ \frac{1}{32} + \frac{2}{\Lambda} M_1 M_2 \cdot \frac{16}{15} M M_1\,e^{-K/2}
-  \ =\ \frac{1}{32} + \frac{64}{5}\,M_1^2 M_2\,e^{-K/2}
+  \ <\ \frac{1}{32} + \frac{2}{\Lambda} M_1 M_2 \cdot \frac{16}{15} M M_*\,e^{-K/2}
+  \ =\ \frac{1}{32} + \frac{64}{5}\,M_1 M_2 M_*\,e^{-K/2}
   \ \le\ \frac{1}{32} + \frac{12.8}{1000} \ <\ 0.045 \ <\ \frac{1}{16}.
   $$
   Hence every such depth-$(K + 1)$ box is disjoint from $\{\mathcal I_V\mathcal I_H \ge \frac{1}{16}\}$.

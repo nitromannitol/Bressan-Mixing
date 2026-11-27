@@ -12,7 +12,7 @@ Background results used without a new check:
 
 ## Status table
 
-Updated 2026-11-27 02:05 EST, against `research.md` as of 2026-11-27 02:00:54 (3725 lines; the 02:00:01 version had 3726 lines, and my Entry 20 reviewed the 02:00:54 text). Rows for §16 use the 02:00 numbering; rows for §15 use the 01:00 numbering (unchanged); rows for §14 use the 23:21 numbering (unchanged). Rows for §13 use the 22:30 numbering. Rows for §12 use the 21:22 numbering; lines up to 2094 are unchanged. Rows for §§10–11 use the 20:39 numbering; lines up to 1786 are unchanged. Rows for §§1–3 keep the 17:05 line numbers (§3 moved down by 2 lines; Lemma 3.1 is now at line 399, Theorem 3.2 at line 433). No construction of cost $o(L/\log L)$ and no lower bound for general flows has been claimed.
+Updated 2026-11-27 02:05 EST, against `research.md` as of 2026-11-27 02:26 (3726 lines). Entry 20 reviewed the 02:00:54 text; the 02:26 changes are recorded in its addendum. Rows for §16 use the 02:00 numbering; rows for §15 use the 01:00 numbering (unchanged); rows for §14 use the 23:21 numbering (unchanged). Rows for §13 use the 22:30 numbering. Rows for §12 use the 21:22 numbering; lines up to 2094 are unchanged. Rows for §§10–11 use the 20:39 numbering; lines up to 1786 are unchanged. Rows for §§1–3 keep the 17:05 line numbers (§3 moved down by 2 lines; Lemma 3.1 is now at line 399, Theorem 3.2 at line 433). No construction of cost $o(L/\log L)$ and no lower bound for general flows has been claimed.
 
 
 **Sharp-target status (2026-11-26 21:37 EST).** The only target is now the sharp bound $\operatorname{cost}\ge cL/\log L$, through (S1) or (S2) of `~/bressan-neon-cp/SHARP-TARGET.md`. Claims toward either are refereed first, and each is tested against the construction of `refs/sweeping-parallel-bands.tex`. As of this time, **no result in any of the three research files claims (S1) or (S2)** for general flows.
@@ -106,6 +106,11 @@ Updated 2026-11-27 02:05 EST, against `research.md` as of 2026-11-27 02:00:54 (3
 - Neon Theorem 16.2(2): a moving vertical ribbon added to the modified construction forces $\gtrsim\log n$ transverse or tube resets per unit cost under the ramp-gated unsigned trigger. So **(H-COUPLE') is false**, and the 01:43 line above calling it "open" is wrong. The flow satisfies (S1).
 - **New repair** (Theorem 16.2(3), Correct): the **signed** tube-end rate $\gamma^{\rm end}_\omega$, which depends only on the relative velocity at scale $r_r$ near the ends of the tube. It keeps the bound $700$ and the expansion by $\frac32$. So **(H-COUPLE-END) implies (S1) and cost $\ge cL/\log L$**. (H-COUPLE-END) is open; it has been tested only at small parameters.
 - Theorem 15.1 is now Correct (torus constant fixed). Theorem 16.1 extends it to pointwise displacements relative to the tile.
+
+*Update 02:22 EST: Carbon §19 (both Correct, 19.1 after a constant fix).*
+- **(S3) passes the construction test** (Theorem 19.1(2)): every unit-cost slice of `refs/sweeping-parallel-bands.tex` changes $\mathcal H^{\log}_\varepsilon$ of every set by $\le12(1+\log L)$, and one slice attains $\gtrsim\log L$. So (S3) holds with equality up to constants on the construction. It is open for general flows.
+- **Reset route** (Theorem 19.2): a steady vortex independently refutes the unsigned (H-COUPLE). A signed time-integrated flux trigger gives a between-reset bound $<256(1+\mathcal R_*)$ with no Gronwall step. So (H-COUPLE$_{\rm net}$) implies (S1).
+- The live forms of the reset route are now Neon's (H-COUPLE-END) and Carbon's (H-COUPLE$_{\rm net}$). Both are open.
 - Prop 13.2 bounds lifted monotone shear flows ($E_\varepsilon<20+2A$). Its hypothesis excludes every nontrivial torus flow, so it is a heuristic for why folding is needed.
 
 *Update 00:02 EST: Carbon Theorem 17.2 (correct after a local fix).*
@@ -1291,3 +1296,10 @@ New: §16 (lines 3331–3726), three theorems on (Q0) for any number of switches
   - collar errors $0.0048$ and $0.0039$, constants $8952.9$ and $4213.2$, multiplicities $9,25,64$;
   - $\frac{22}{256}$, $\frac{20}{256}$, $1.09122$.
 - §16.4.2 (`scratch/`, simulated annealing) is heuristic. (PRODUCT-TV) and (GLOBAL-FOLD) are conjectures there.
+
+*Addendum 2026-11-27 02:27 EST (02:26 version).* The three cosmetic points of items 70 and 72 are fixed.
+- Theorem 16.1(2): the extremal example now reads $V\circ H$ with $h'=-1$, $v'=1$, $d=1+v'h'=0$.
+- (16.14): Class I ($\le64A$ when $L<8$) is added, so the total is now $\le221000A$.
+- Theorem 16.3(2): $\max(W_1,W_2)\le\max(1,\frac{16}{15}MM_1)e^{-K/2}\le\frac{16}{15}MM_*e^{-K/2}$, and the final term becomes $\frac{64}5M_1M_2M_*e^{-K/2}\le0.0128$. Correct.
+
+All verdicts are unchanged.

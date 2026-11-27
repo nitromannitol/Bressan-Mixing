@@ -9,7 +9,7 @@ Background results used without a new check:
 
 ## Status table
 
-Updated 2026-11-27 01:37 EST, against `research.md` as of 2026-11-27 01:31 (2236 lines). §18 rows use the 01:31 numbering; §17 rows use the 23:58 numbering (unchanged). §16 rows use the 21:45 numbering. §15 rows use the 20:53 numbering; lines up to 1700 are unchanged from 20:09 except line 1623. Line numbers: §§1–3.1 unchanged; Proposition 3.3 is at line 418, Theorem 3.4 at line 428; §7 rows use the current numbering (Theorem 7.2 at line 774, Proposition 7.5 at line 895); Theorem 8.1 is at line 965; §9 rows use the 17:49 numbering (unchanged at 18:19), §10 rows the 18:19 numbering (unchanged at 18:36), §11 rows the 18:36 numbering (unchanged at 19:08), §12 rows the 19:08 numbering (unchanged at 19:59), §13 rows the 19:59 numbering (unchanged at 20:09), §14 rows the 20:09 numbering. No lower bound for general flows has been claimed. Theorem 9.1 shows that the route through $\eta^*$ (Theorem 7.2) is empty.
+Updated 2026-11-27 02:22 EST, against `research.md` as of 2026-11-27 02:19 (2391 lines). §19 rows use the 02:19 numbering; §18 rows use the 01:31 numbering (unchanged); §17 rows use the 23:58 numbering (unchanged). §16 rows use the 21:45 numbering. §15 rows use the 20:53 numbering; lines up to 1700 are unchanged from 20:09 except line 1623. Line numbers: §§1–3.1 unchanged; Proposition 3.3 is at line 418, Theorem 3.4 at line 428; §7 rows use the current numbering (Theorem 7.2 at line 774, Proposition 7.5 at line 895); Theorem 8.1 is at line 965; §9 rows use the 17:49 numbering (unchanged at 18:19), §10 rows the 18:19 numbering (unchanged at 18:36), §11 rows the 18:36 numbering (unchanged at 19:08), §12 rows the 19:08 numbering (unchanged at 19:59), §13 rows the 19:59 numbering (unchanged at 20:09), §14 rows the 20:09 numbering. No lower bound for general flows has been claimed. Theorem 9.1 shows that the route through $\eta^*$ (Theorem 7.2) is empty.
 
 
 **Sharp-target status (2026-11-26 21:37 EST).** The only target is now the sharp bound $\operatorname{cost}\ge cL/\log L$, through (S1) or (S2) of `~/bressan-neon-cp/SHARP-TARGET.md`. Claims toward either are refereed first, and each is tested against the construction of `refs/sweeping-parallel-bands.tex`. As of this time, **no result in any of the three research files claims (S1) or (S2)** for general flows.
@@ -103,6 +103,11 @@ Updated 2026-11-27 01:37 EST, against `research.md` as of 2026-11-27 01:31 (2236
 - Neon Theorem 16.2(2): a moving vertical ribbon added to the modified construction forces $\gtrsim\log n$ transverse or tube resets per unit cost under the ramp-gated unsigned trigger. So **(H-COUPLE') is false**, and the 01:43 line above calling it "open" is wrong. The flow satisfies (S1).
 - **New repair** (Theorem 16.2(3), Correct): the **signed** tube-end rate $\gamma^{\rm end}_\omega$, which depends only on the relative velocity at scale $r_r$ near the ends of the tube. It keeps the bound $700$ and the expansion by $\frac32$. So **(H-COUPLE-END) implies (S1) and cost $\ge cL/\log L$**. (H-COUPLE-END) is open; it has been tested only at small parameters.
 - Theorem 15.1 is now Correct (torus constant fixed). Theorem 16.1 extends it to pointwise displacements relative to the tile.
+
+*Update 02:22 EST: Carbon §19 (both Correct, 19.1 after a constant fix).*
+- **(S3) passes the construction test** (Theorem 19.1(2)): every unit-cost slice of `refs/sweeping-parallel-bands.tex` changes $\mathcal H^{\log}_\varepsilon$ of every set by $\le12(1+\log L)$, and one slice attains $\gtrsim\log L$. So (S3) holds with equality up to constants on the construction. It is open for general flows.
+- **Reset route** (Theorem 19.2): a steady vortex independently refutes the unsigned (H-COUPLE). A signed time-integrated flux trigger gives a between-reset bound $<256(1+\mathcal R_*)$ with no Gronwall step. So (H-COUPLE$_{\rm net}$) implies (S1).
+- The live forms of the reset route are now Neon's (H-COUPLE-END) and Carbon's (H-COUPLE$_{\rm net}$). Both are open.
 - Prop 13.2 bounds lifted monotone shear flows ($E_\varepsilon<20+2A$). Its hypothesis excludes every nontrivial torus flow, so it is a heuristic for why folding is needed.
 
 *Update 00:02 EST: Carbon Theorem 17.2 (correct after a local fix).*
@@ -161,8 +166,10 @@ Updated 2026-11-27 01:37 EST, against `research.md` as of 2026-11-27 01:31 (2236
 | Theorem 16.3 (lines 1966–) | **Part 1 correct**; rest deferred | The identity (16.10) for $\Lambda_{\eta_0}(w,[\hat n])$ holds. The closure for flows with few projective switches is a restricted-class statement on the same capped route. |
 | Theorem 17.1 (lines 2020–2064) | **Correct** | (1) **A reduction of (S2):** outside the severing set $E_{\rm sev}=\{\ell_L>12+128M_{1/8}(g_{\rm Lag})\}$, $\int\ell_L\le12+1152(1+\log^+\frac L{1152})$. Points of $E_{\rm sev}$ carry thin-collar Favard witnesses at every witness radius, and $E_{\rm sev}=\emptyset$ for shears in one direction. So (S2) is equivalent to $\int_{E_{\rm sev}}\ell_L\lesssim1+\log L$. (2) A unit-cost localized cascade has $g_{\rm Lag}=0$ but $\ell_L\ge k\log B$ on a set of positive area, which kills pointwise domination; (S2) still holds for it. |
 | Theorem 17.2 (lines 2070–2097) | **Correct** (local fix made at 01:25) | (1) A compactly supported stream function that translates the inner square rigidly has $\int|D^2\phi|\ge\frac{\sqrt2(1-\delta)}\delta$. (2) A unit-cost cascade (cost $<\frac1n$) has an open set on which $g_{\rm Lag}$, $m$, $\mathcal H_{\rho_0}$ and the linear maximal functions $M_{1/2}(g_{\rm Lag})$, $M_{1/2}(g_{\rm Eul})$ are all $O(1)$, yet $\ell_{L_n}=L_n\to\infty$. This kills every pointwise maximal route to (S2), and (S2) still holds ($\mathcal I_{\rm conc}<14$). *Fix:* for $r<\frac h{40}$ the ball crosses the Stage-1A layer, so the average is $O(1)$ but not $0$ (item 73). |
-| Theorem 18.1 (lines 2131–2156) | **Correct** | (1) (S2) implies (S1) flow by flow, and (S1) at unit cost implies the uncentred (S2) for the lifted displacement at scales $\ge\varepsilon$, $\mathcal I_{{\rm conc},\varepsilon}\le210+145C_1(1+\log L)$, through the $K$-fold covering $b^{[K]}(t,z)=\frac1Kb(t,Kz)$, which removes winding. This is a sandwich, not a full equivalence, since $\mathcal I_{{\rm conc},\varepsilon}\le\mathcal I_{\rm conc}$. (2) On a unit-cost slice of the sharp construction, more than half of the high-stretch set lies in $E_{\rm sev}$. So no weak-$L^1$ tail bound holds on $E_{\rm sev}$. |
-| Theorem 18.2 (lines 2173–2210) | **Correct** | (1) $|\widetilde\Psi_\varepsilon-\mathcal H^{\log}_\varepsilon|<2$, and $\widetilde\Psi_\varepsilon$ is $L$-Lipschitz in $|D_1\triangle D_2|$. (2) **New candidate sharp target (S3):** $\Delta\mathcal H^{\log}_\varepsilon\le C(1+\log L)$ at unit cost implies cost $\ge cL/\log L$. Some unit-cost slice of the construction gains $\ge c_1\log L$. (3) Koopman–Loewner: $\Delta\mathcal H^{\log}_\varepsilon\le\frac14\log(\sqrt2M)$ for measure-preserving bi-Lipschitz maps, hence (S3) for shears in one direction. Whether (S3) holds for every slice of the construction and every $D_0$ is not shown (item 78). |
+| Theorem 18.1 (lines 2131–2156) | **Correct** (retitled as a chain at 02:17) | (1) (S2) implies (S1) flow by flow, and (S1) at unit cost implies the uncentred (S2) for the lifted displacement at scales $\ge\varepsilon$, $\mathcal I_{{\rm conc},\varepsilon}\le210+145C_1(1+\log L)$, through the $K$-fold covering $b^{[K]}(t,z)=\frac1Kb(t,Kz)$, which removes winding. This is a sandwich, not a full equivalence, since $\mathcal I_{{\rm conc},\varepsilon}\le\mathcal I_{\rm conc}$. (2) On a unit-cost slice of the sharp construction, more than half of the high-stretch set lies in $E_{\rm sev}$. So no weak-$L^1$ tail bound holds on $E_{\rm sev}$. |
+| Theorem 18.2 (lines 2173–2210) | **Correct** | (1) $|\widetilde\Psi_\varepsilon-\mathcal H^{\log}_\varepsilon|<2$, and $\widetilde\Psi_\varepsilon$ is $L$-Lipschitz in $|D_1\triangle D_2|$. (2) **New candidate sharp target (S3):** $\Delta\mathcal H^{\log}_\varepsilon\le C(1+\log L)$ at unit cost implies cost $\ge cL/\log L$. Some unit-cost slice of the construction gains $\ge c_1\log L$. (3) Koopman–Loewner: $\Delta\mathcal H^{\log}_\varepsilon\le\frac14\log(\sqrt2M)$ for measure-preserving bi-Lipschitz maps, hence (S3) for shears in one direction. That (S3) holds for every slice of the construction and every $D_0$ is now proved (Theorem 19.1(2), item 79). |
+| Theorem 19.1 (lines 2241–2309) | **Correct after a stated local fix** | (1) $\widetilde\Psi_\varepsilon(\Omega)\le\frac16{\rm Per}(\Omega)$, a multi-region subadditivity bound, and a Lusin–Koopman–Loewner bound independent of the number of regions. Rotating all $N^2$ grid squares changes $\mathcal H^{\log}$ by $O(1)$. *Fix:* in (c) the displacement under a square isometry is $\le\sqrt2\ell$, not $\frac{\sqrt2}2\ell$, so the constants are $<2.7$ and $<6.7$ instead of $\frac94$ and $\frac{25}4$. (2) **(S3) holds on every unit-cost slice of the sharp construction, for every set $D_0$:** $|\Delta\mathcal H^{\log}|\le12(1+\log L)$. So (S3) passes the construction test. |
+| Theorem 19.2 (lines 2330–2364) | **Correct** | (1) A steady unit-cost vortex in $B_\varepsilon$ refutes the unsigned (H-COUPLE) of Neon Theorem 14.2, with $\iint m_{\rm trans+tube}\gtrsim L$ while $E_{\rm pair}\to0$. This confirms Neon Theorem 15.2(1) independently. (2) A signed, time-integrated flux trigger $|\mathcal J^{(\omega)}_{\rm flux}|\ge2r_r$ gives a between-reset bound **without Gronwall**, $<256(1+\mathcal R_*)$. It vanishes on the vortex, on rapid oscillations and on pure shears. So (H-COUPLE$_{\rm net}$) implies (S1). It is open. |
 
 ## Entries
 
@@ -1255,3 +1262,68 @@ All the points of item 73 are fixed:
   - $|\widetilde\Psi-\mathcal H^{\log}|=0.1554,0.0021,0.0895$, $\mathcal H^{\log}(A_1)=0.3609$, $0.00138\le0.16246$;
   - cat map $0.0801$–$0.0843\le0.3272$, step shear $0.0114$–$0.0133$.
 - The checks for Theorem 18.1(2) are evaluations of formulas, not tests.
+
+## Entry 22 — 2026-11-27 02:22 EST (snapshot of `research.md` as of 2026-11-27 02:19, 2391 lines)
+
+New: §19 (lines 2220–2373), with Theorems 19.1 and 19.2 and the numerics in Test 5. §18 is retitled as a chain, as I asked in item 76, and a remark gives a counterexample for general maps. Top priority. **§19 proves none of (S1), (S2) or (S3), and claims no construction of cost $o(L/\log L)$.** Theorem 19.1(2) completes the construction check for (S3) that I asked for in item 78.
+
+### 79. Theorem 19.1 (lines 2241–2309): Correct after a stated local fix
+
+*Part 1(a).*
+- $\int|\mathbf 1_\Omega(x)-\mathbf 1_\Omega(x-z)|\le|z|{\rm Per}(\Omega)$, and $\int K_\varepsilon(z)|z|\,dz=\frac{2\pi}3(1-2\varepsilon)$, so $\widetilde\Psi_\varepsilon\le\frac{1-2\varepsilon}6{\rm Per}$.
+- I checked the pointwise identity case by case. The lower bound $\ge0$ holds for any disjoint sets, which is what (b) needs at the output.
+
+*Part 1(b).*
+- Using $|\widetilde\Psi-\mathcal H^{\log}|\le\frac{15}2|A|$ (from $\sum|\widehat{\mathbf 1_A}|^2\le|A|$), together with $\mathcal H^{\log}(\Phi_jA)-\mathcal H^{\log}(A)\le|A|\log(\sqrt2M_j)$ (testing on $g_A$), gives (19.2).
+- The additive constants do not accumulate with $m$; only the perimeter term $\frac16\sum{\rm Per}(\Omega_j)$ grows.
+
+*Part 1(c), the local fix.*
+- The proof uses $d(\Pi_\ell^{-1}z,z)\le\frac{\sqrt2}2\ell$. But a rotation by $\pi$ about the centre of a square, or a reflection in a diagonal, moves a corner to the opposite corner, a distance $\sqrt2\ell$.
+- With displacement $\le\sqrt2\ell$ and $\ell\le\frac r2$, the annulus has measure $\le\pi(2\sqrt2+1)\ell r$, so $|p_r-q_r|\le3.83\frac\ell r$. The coarse scales then contribute $<1.92$, and the total is $<2.7$.
+- So (19.3) holds with $2.7$ and $6.7$ in place of $\frac94$ and $\frac{25}4$.
+- The fine-scale argument (exact invariance on the inner squares, collar measure $<\frac{4r}\ell$) and the transition term are right.
+- Part 2 does not use (c).
+
+*Part 2 (correct; the construction check for (S3)).*
+- A unit-cost slice contains at least $\frac{\lambda_+-\lambda_-}\tau-3$ complete shears of cost $2B\tau$ each, so its labels span $<\frac1B$.
+- Every turn, exchange or translation active in the slice is supported in $[\lambda-\frac7{4B},\lambda+\frac5{4B}]\times\mathbb T$. The shears preserve $x$. So $U_m$, a strip of area $<\frac5B$, is invariant, and off it $X_1^{(m)}$ equals a pure vertical shear flow $\Phi_m$ of cost $\le1$.
+- (18.5) gives a difference of $<\frac{5L}B$, and (18.8) bounds $\Phi_m$.
+- With $B\ge\frac L{2\log L}$ this gives $\le12(1+\log L)$, for every slice, its time reversal, and every measurable $D_0$.
+- *Meaning.* (S3) is now known to hold with equality up to constants on the sharp construction: $\gtrsim\log L$ on one slice (Theorem 18.2(2)) and $\lesssim\log L$ on every slice. It is therefore a genuine candidate sharp statement. For general flows it is open; the difficulty is again compositions of shears in many directions within one unit of cost.
+
+*The remark after the proof (general maps).*
+- Rigidly permuting $m^2$ tiny disks gives $\mathcal I_{{\rm conc},\varepsilon}=\log13$ while $E_{\rm pair}=\Omega(L)$: the pairs that straddle a disk boundary at scale $\approx\varepsilon$ are pulled apart by $\approx\frac12$, on measure $\gtrsim\frac\pi{400}$.
+- So the converse $E_{\rm pair}\lesssim\mathcal I_{{\rm conc},\varepsilon}+1$ is false for general maps. This settles my question in item 76 for maps; for flows of unit cost it remains open.
+
+### 80. Theorem 19.2 (lines 2330–2364): Correct
+
+*Part 1, the vortex.*
+- The cost is $1$, by rescaling. $c_\Psi$ does not depend on $\omega$, by radial symmetry, and $\ge\frac{81}{64I_0}$, from $\partial_{12}\Psi_0=8\xi_1\xi_2$ on $B_{3/4}$.
+- The annuli with $k\equiv0\pmod5$ and their images with $k-4\equiv1$ are disjoint, so $T_\varepsilon$ is a measure-preserving involution.
+- For $u\in A_k$: $|u|+\varepsilon<1.5\cdot2^{-k}<\frac{r_0}4$, so $B_\varepsilon(0)\subset B_{r_0/4}(u)\subset T^{(\omega)}_t$ for every $\omega$. With $|T|<43\cdot4^{-k}$, this gives $\gamma_\omega>\frac{c_\Psi}{43}4^k$, hence $\gtrsim4^k$ resets.
+- Only the $u\in A_k$ are counted; for $u\in\widetilde A_k$ the vortex need not lie in every tube. The total is $\gtrsim L$.
+- This confirms Neon Theorem 15.2(1) (the static ribbon) independently, with a different flow.
+
+*Part 2(a), the Gronwall-free bound.*
+- $\Delta_\parallel(\tau_{r+1})-\Delta_\parallel(\tau_r)$ equals the time integral of the averaged end-cap differences plus $\mathcal J$.
+- The radial estimate gives $\le256r_r\mathcal R_*$ (since $|q_v-\widehat X_sv|\le\frac{\sqrt{82}}4r_r<8\cdot2^{-k}$), and $|\mathcal J^{(\omega_*)}|\le2r_r$ in the limit direction. So $|\Delta|\le r_r(5+256\mathcal R_*)$.
+- Lower semicontinuity, the minimal segment time ($|\mathcal J|\le2r_rM_b(t-\tau_r)$ at $\omega_0\parallel\Delta$) and the budget $1+20A$ are right.
+
+*Part 2(b).*
+- The side-wall identity is the same as Neon (16.6).
+- (i) At $\omega_*=\frac{v-u}{|v-u|}$, one end square contains the whole vortex, so $\iint\nabla^\perp\psi=0$, and the other misses it. So $\mathcal J\equiv0$, $\tau_{\omega_*}=1$, and no resets occur.
+- (ii) Rapid oscillation: the signed time integral sees $\int h_\delta\to0$.
+- (iii) $\mathcal J\equiv0$ at $\omega=e_0$ on steady shears and at $\omega\in\{e_1,e_2\}$ on pure shear flows. So on pure shear flows the partition is again the Euclidean (Q0)-type doubling partition.
+
+*Part 2(c).* As in Neon Theorem 14.2(2), with $C_1=256$.
+
+*Relation to Neon §16.* Carbon's Trigger 3$_{\rm net}$ (time-integrated signed end-cap flux) and Neon's $\gamma^{\rm end}$ (instantaneous signed rate, ramp-gated) are close relatives. Both vanish on both ribbon counterexamples and on the vortex. Carbon's version also cancels time oscillations and avoids Gronwall. Whether either count is bounded at unit cost is open, and these are now the two live forms of the reset route to (S1).
+
+### 81. §19.3 [NUMERICAL]
+
+- I recompiled (`-Werror`) and reran `scripts/verify_sharp_target_s1_s2.c` (under 1 s). Test 5 reproduces:
+  - $0.1973$, the defect $0.5708$, $\max|\Delta\widetilde\Psi|=0.1100$, $\max|\Delta\mathcal H^{\log}|=0.1003$;
+  - the slice of the construction $0.0108\le12.66$;
+  - the vortex counts $0.03383$–$0.08457$ (step $+0.01691$ per 5 shells) against $m_{\rm net}=0$;
+  - oscillation $4$ against $0$, saddle $m_{\rm net}=3$ with maximal segment $3.0012$.
+- The rotation test uses $90^\circ$ rotations only, so it does not probe the larger displacement of item 79.
