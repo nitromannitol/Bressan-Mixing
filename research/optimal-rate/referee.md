@@ -6,7 +6,7 @@ Background results used without a new check (checked in `earlier/referee.md`): T
 
 ## Status table
 
-Updated 2026-11-27 05:54 EST, against `research.md` as of 2026-11-27 05:53 (5851 lines). Rows for §20–§23 use the 05:53 numbering (line numbers unchanged); rows for §19 use the 04:15 numbering (unchanged); rows for §18 and earlier are unchanged (§18 was not edited). Rows for §10 use the 21:48 numbering, §11 the 22:38 numbering, §12 the 23:32 numbering (all unchanged), §13 the 23:53 numbering. Rows for §8 use the 20:35 numbering (unchanged at 21:02 except line 2714); rows for §9 use the 21:11 numbering. Line numbers up to line 1416 are those of the 14:37 version, which are unchanged; rows added at 16:49 use the 16:42 numbering; rows added at 17:22 use the 17:10 numbering, rows added at 18:03 use the 17:59 numbering (lines up to 1967 are unchanged at 18:23), and rows added at 18:27 use the 18:23 numbering. "Fixed" means that the fix has been made in `research.md` and I have checked the revised text. (Entries 1 and 2 were first stamped 13:40 and 13:55 by mistake. They were written at about 13:20 and 13:24.)
+Updated 2026-11-27 06:14 EST, against `research.md` as of 2026-11-27 06:11 (6100 lines). Rows for §24 use the 06:11 numbering; rows for §20–§23 use the 05:53 numbering (unchanged); rows for §19 use the 04:15 numbering (unchanged); rows for §18 and earlier are unchanged (§18 was not edited). Rows for §10 use the 21:48 numbering, §11 the 22:38 numbering, §12 the 23:32 numbering (all unchanged), §13 the 23:53 numbering. Rows for §8 use the 20:35 numbering (unchanged at 21:02 except line 2714); rows for §9 use the 21:11 numbering. Line numbers up to line 1416 are those of the 14:37 version, which are unchanged; rows added at 16:49 use the 16:42 numbering; rows added at 17:22 use the 17:10 numbering, rows added at 18:03 use the 17:59 numbering (lines up to 1967 are unchanged at 18:23), and rows added at 18:27 use the 18:23 numbering. "Fixed" means that the fix has been made in `research.md` and I have checked the revised text. (Entries 1 and 2 were first stamped 13:40 and 13:55 by mistake. They were written at about 13:20 and 13:24.)
 
 
 **Sharp-target status (2026-11-26 21:37 EST).** The only target is now the sharp bound $\operatorname{cost}\ge cL/\log L$, through (S1) or (S2) of `~/bressan-neon-cp/SHARP-TARGET.md`. Claims toward either are refereed first, and each is tested against the construction of `refs/sweeping-parallel-bands.tex`. As of this time, **no result in any of the three research files claims (S1) or (S2)** for general flows.
@@ -186,6 +186,12 @@ Updated 2026-11-27 05:54 EST, against `research.md` as of 2026-11-27 05:53 (5851
 - Unstopped folds are not controlled by pushforward TV, but stopped folds are.
 - This is consistent with Neon 23.1 (any fixed number of epochs, constant $100\cdot5^k$).
 
+*Update 06:14 EST: Neon §24 (both Correct).*
+- **Conditional chain (Theorem 24.2): (CORE-FLAT) $\Rightarrow$ (H-COUPLE-WEAK) $\Rightarrow$ (S1) $\Rightarrow$ cost $\ge cL/\log L$.**
+- For every smooth flow, all weak-coupling resets outside a "core" class (fine scale, slow for their scale, low strain, driven by flat sheets) are bounded by $C_{\rm red}A$.
+- (CORE-FLAT), the bound on the core resets, is open by design. It contains the open part of (Q0) plus a multi-scale gluing problem, and it holds on the sharp construction.
+- Theorem 24.1 gives the single-square local lemmas (flat-sheet straightening, local rigidity).
+
 | Claim (location in `research.md`) | Verdict | One line |
 |---|---|---|
 | §1.2, Theorem 1.1 (lines 22–48), restatement of prior work | **Correct** | It agrees with `earlier/research.md` Theorem 2.1, the remark after it, and Corollary 3.1 with the torus-distance fix. Not new. |
@@ -272,6 +278,8 @@ Updated 2026-11-27 05:54 EST, against `research.md` as of 2026-11-27 05:53 (5851
 | Theorem 23.1 (lines 5664–5722) | **Correct** | **Toward (Q0).** (1) For any degree-1 map, the row-pushforward TV is $\le\int_R(\partial_xX_1-1)_+$, where $R$ is the running-maximum record set; this has no negative-derivative term. (2) For every $2k$-epoch alternating pure $S_V+S_H$ flow on $\mathbb T^2$, induction on the cross maps $(x_{i-1},y_j)$ gives TV and $|\Omega_{\rm Lag}|\le100\cdot5^kA_VA_H$. Hence (Q0) holds for every pure shear flow whose dyadic cells of cost $\delta$ contain at most $\log(1/\delta)/\log5$ switches, in particular for any bounded number of switches. Cells with more switches remain open. |
 | Theorem 23.2 (lines 5730–5783) | **Correct** | Four-epoch oblique straight shears: $\mu\le1.9\cdot10^6\delta^2(1+\log\frac1\delta)+6600\delta^{6/5}$, uniformly in the angles, via an empty-shadow lemma and two-tier interpolation. Summed over cells with at most three switches: $\le4\cdot10^7A$. *Precision point adopted at 05:53:* the "in particular" now sums (23.4) directly over windows of four epochs, giving $<2.3\cdot10^7A$. |
 | Theorem 23.3 (lines 5791–5821) | **Correct** | An explicit 4-epoch cascade on $\mathbb Z_N^2$ in which a single horizontal step raises $\#{\rm empty}$ and ${\rm ncross}$ by $\ge L(L+1)\asymp K_V^2$. So no one-step or binary-merge incremental bound on these potentials can be independent of the number of switches. The cascade itself satisfies (Q0) and (S1) by 23.1. |
+| Theorem 24.1 (lines 5879–5985) | **Correct** | Single-square local lemmas for general flows. (1) Flat-sheet straightening in $L^1$ without $C^2$ (wiggly level curves allowed), and coherence of directions between adjacent squares ($\le14/M$). (2) After mollification, $\partial_{\tilde e}$ of the straight part vanishes, giving the tangential-derivative input for 20.2(2)(c). The non-flat residual is summable over all scales. (3) A four-regime local lock (aligned shear, $V+H$, one-axis shear, affine) and a reverse affine bound. Per scale only: the $O(\varepsilon_0^{1/8}R\|Db\|)$ term cannot be summed over the $\approx L$ scales, as the text says. |
+| Theorem 24.2 (lines 6012–6050) | **Correct** (conditional) | **Toward (S1).** (24.8): for every smooth flow, all weak-coupling resets except the core resets (C1)–(C5) number $\le C_{\rm red}A$ (six buckets: coarse, $\alpha=\frac12$, strained, small pieces, short loops, non-flat). So **(CORE-FLAT) $\Rightarrow$ (H-COUPLE-WEAK) $\Rightarrow$ (S1) $\Rightarrow$ cost $\ge cL/\log L$**. (CORE-FLAT) is by definition the bound on the remaining resets; it is open, and it holds on the sharp construction. |
 
 ## Entries
 
@@ -2838,3 +2846,65 @@ New: §23 (lines 5624–5842, induction on the number of switches). The summary 
   - I checked both constants. A reset lying in two overlapping windows is counted twice, which is harmless for an upper bound.
 - **Theorems 22.1 and 23.2 are now Correct without qualification.**
 - No points on Neon's report remain open.
+
+## Entry 39 — 2026-11-27 06:14 EST (snapshot of `research.md` as of 2026-11-27 06:11, 6100 lines)
+
+New: §24 (lines 5844–6091). The summary is now §25. Line 5720 (Theorem 23.1) now uses the correct closed form $\frac{5^{k+1}-20k-5}{16}$, as noted in item 147.
+- §24 claims a complete conditional chain to cost $\ge cL/\log L$ for all smooth flows, so I gave it top priority.
+- **Both theorems are correct.**
+- **No unconditional proof of (S1) is claimed.** The chain rests on the open hypothesis (CORE-FLAT).
+
+### 151. Theorem 24.1 (lines 5879–5985): Correct
+
+*Part 1.*
+- (a) Each flat arc meeting $\bar Q$ has length $\ge R$ in $2Q$ (two sub-arcs from a point of $\bar Q$ to $\partial(2Q)$), so $kR\le\mathcal H^1(\Gamma_\lambda\cap2Q)$.
+  - By 20.1(3) each arc lies in a strip of half-width $\varepsilon_0R$. Along direction $\tilde e$ the strip widens by $\frac{\sqrt2}2\sin\theta R$.
+  - Slices avoiding the union $I_\lambda$ (with $|I_\lambda|\le2k\tilde\varepsilon R$) carry a constant indicator. The others contribute $\le\frac12\mathcal H^1(Q_\eta)\le\frac{\sqrt2}2R$.
+  - Coarea then gives (24.1).
+- (b) Strips through $W'$: $|d_2|<2.22R$, and the strips meet within $0.226MR$. The end caps lie on opposite sides of $S_2$ ($6.02R$ against $3.09R$). The Jordan crosscut argument applies as in 20.1(3).
+
+*Part 2.*
+- (a) I checked the mollifier: $\int\phi_0=1$ and $\|\partial_1\phi_0\|_1=\frac{16}{3\pi}$.
+  - On $Q'$, $b^{(\rho)}_\iota=c+b^{\rm str}*\phi_\rho+r_\iota*\phi_\rho$, and $\partial_{\tilde e}(b^{\rm str}*\phi_\rho)\equiv0$ because $z-B_\rho\subset Q$.
+  - Young's inequality gives $\frac{C_\phi}\rho\|r_\iota\|_1$.
+- (b) 20.2(2)(c) applied to the divergence-free $b^{(\rho)}$ on $P'$, plus the mollification error $\rho\|Db\|$, gives (24.4): $5R'\cdot\frac2\rho\cdot2\varepsilon_0R\|Db\|\le\frac{20\varepsilon_0}{\delta_0}R\|Db\|$.
+- (c) Follows from the per-grid sums of 20.1(2)(b)–(d) over $q_0^2$ shifts.
+
+*Part 3.*
+- (A): $\varepsilon_0+\frac{\sqrt2}2|\sigma|<\varepsilon_0^{1/4}$. Then (24.3) for both components along $e_1$, together with (20.8) on $\tilde Q'$, gives $(\frac12+6.4)\varepsilon_0^{1/8}<7$.
+- (B1): only $\partial_xb_1$ is needed, through (20.11): $\frac12+4\sqrt2<7$.
+- (B2): the symmetry of $[-\frac L2,\frac L2]^2$ gives $\int|\gamma u_1|=\int|\gamma u_2|\le E_1+|\nu_{1,1}|\|b_1-\bar b_1\|$, using oddness ($|c+\gamma u|+|c-\gamma u|\ge2|\gamma u|$). Dividing the second line by $|\nu_{2,2}|>\varepsilon_0^{1/4}$ gives $27.5\varepsilon_0^{1/8}$, and $b_1$ is straightened along $e_x$ with $\sin\theta\le\varepsilon_0^{3/8}$.
+- (B3): $\operatorname{tr}M_P=\frac\gamma\sigma-\frac\gamma\sigma=0$. (24.7) follows by integrating by parts against the cutoff $\chi_0=\eta_0(u_1)\eta_0(u_2)$, with $\int\chi_0=\frac9{16}|P'|$ and $|\partial\chi_0|\le\frac8{R'}$.
+
+*Scope.* These are per-square statements. The precision note at the end (the $O(\varepsilon_0^{1/8}R\|Db\|)$ term is not summable over scales; affine patchworks below the scale in B3) is accurate. That is why the local lock enters Theorem 24.2 only as a descriptive property of core resets, not as a bound.
+
+### 152. Theorem 24.2 (lines 6012–6050): Correct (a conditional reduction)
+
+*Part 1 (24.8). I checked each bucket.*
+- 1. 19.2(1a) plus 19 shells of 19.2(1b), covering $[\frac1{1536M},\frac1{12})$, give $7364A$. The surviving $r_r<\frac1{960M}$ have $R\in(60r_r,120r_r]$, so $R\le2^{-16}=\frac1{16M}$. The $q_0^2=4096$ grids of mesh $R/64$ put both points within $0.036R<\frac R{20}<\frac7{32}\varepsilon_0^{1/4}R$ of a centre.
+- 2. 18.1(2) with $c_0=1$.
+- 3. 18.2(2) with $c_1=\frac1{100}$.
+- 4. 19.2(1c) with $\kappa=4M$. The complement is exactly (C4).
+- 5. 20.1(2b) at threshold $\frac R{960}$, a factor of $20$.
+- 6. Markov with (24.5) at threshold $\theta_{\rm nf}r_r$, where $\theta_{\rm nf}=\varepsilon_0^{9/8}/13900=1.12\cdot10^{-7}$. I recomputed $\frac{120}{\theta_{\rm nf}}\cdot\frac{q_0^2}4(1766\sqrt2M+72\sqrt2C_{\rm PJ}K^2M^3)\approx1.12\cdot10^{19}+8.0\cdot10^{30}C_{\rm PJ}$.
+- **Every reset outside the six buckets satisfies (C1)–(C5).** The flat part carries $>(\frac12-\frac18-10^{-6})r_r>\frac14r_r$ because $w^{\rm bent}+w^{\rm hair}\le\tilde{\mathcal N}^*$. The averaged non-flat error is $<\frac{139\theta_{\rm nf}}{\varepsilon_0^{9/8}}r_r=\frac1{100}r_r$.
+
+*Part 2.* Given (CORE-FLAT), (24.9) is immediate. (24.10) and (24.11) follow from Carbon 20.1(2) and Neon 11.1, both checked earlier.
+- The form $(1+A)(1+\log L)$ is weaker than (S1) when $A\ll1/L$. It still gives the mixing bound $cL/\log L$.
+
+*What it means.*
+- **(CORE-FLAT) is, by construction, the statement that the resets not removed by the six unconditional buckets are bounded at unit cost.** So the chain is valid, but its content is the bookkeeping of Part 1. The difficulty has been moved into (CORE-FLAT), not reduced.
+- The anatomy at the end of §24.2 is accurate. Part A (pure shear with many switches, which contains the open part of (Q0)) is still needed. So is Part B: gluing the single-scale local lock across all scales without loss of $\log L$, which Theorem 24.1 does not provide.
+- **Construction test.** (CORE-FLAT) holds on `refs/sweeping-parallel-bands.tex`, since $m^{\rm core}\le m_{\rm trans+weak}$ and (H-COUPLE-WEAK) holds on every unit-cost slice (Theorem 18.3, $\le38000$). So it is consistent with the sharp rate.
+- Table 24.1 is accurate: every dependency except the new 24.1 was verified Correct earlier, and 24.1 is verified here.
+
+### 153. §24.3 [NUMERICAL]
+
+- I recompiled `scripts/test_sec24_tangential_bridge.c` with `-Werror` and reran it: 0.3 s, `66 passed, 0 failed`. Every number reproduces:
+  - wiggly straightening ratios $0.0966\to0.0381$ (invariant under $C^2$ blowup), rotated $0.043$;
+  - $C_\phi=1.706$;
+  - regime ratios $\le4\cdot10^{-5}$, reverse affine $0.380$ and $0.290$ (patchwork);
+  - $\varepsilon_0=0.0031982$, $r_{\rm in}=0.0527$, clearance $0.0167$;
+  - $\theta_{\rm nf}=1.122\cdot10^{-7}$;
+  - the bucket constants;
+  - Riesz $12.26$.

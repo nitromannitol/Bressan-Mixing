@@ -192,6 +192,12 @@ Updated 2026-11-27 04:49 EST, against `research.md` as of 2026-11-27 04:46 (4220
 - Unstopped folds are not controlled by pushforward TV, but stopped folds are.
 - This is consistent with Neon 23.1 (any fixed number of epochs, constant $100\cdot5^k$).
 
+*Update 06:14 EST: Neon §24 (both Correct).*
+- **Conditional chain (Theorem 24.2): (CORE-FLAT) $\Rightarrow$ (H-COUPLE-WEAK) $\Rightarrow$ (S1) $\Rightarrow$ cost $\ge cL/\log L$.**
+- For every smooth flow, all weak-coupling resets outside a "core" class (fine scale, slow for their scale, low strain, driven by flat sheets) are bounded by $C_{\rm red}A$.
+- (CORE-FLAT), the bound on the core resets, is open by design. It contains the open part of (Q0) plus a multi-scale gluing problem, and it holds on the sharp construction.
+- Theorem 24.1 gives the single-square local lemmas (flat-sheet straightening, local rigidity).
+
 | Claim (location in `research.md`) | Verdict | One line |
 |---|---|---|
 | Proposition 1.1 (lines 23–85) | **Correct** | The baker map $\beta$ equals three affinely conjugated quarter turns plus a translation, realized smoothly at cost $\le36$. The closed form (1.1) of $F_s=\beta^{-s}S_{2^{-s}}\beta^s$ holds, at cost $\le72s+2^{1-s}$. Checked exactly with rational arithmetic; the agent's checks reproduce. This closes the realization question left open in `earlier/referee.md` #17. |

@@ -189,6 +189,12 @@ Updated 2026-11-27 05:57 EST, against `research.md` as of 2026-11-27 05:54 (3135
 - Unstopped folds are not controlled by pushforward TV, but stopped folds are.
 - This is consistent with Neon 23.1 (any fixed number of epochs, constant $100\cdot5^k$).
 
+*Update 06:14 EST: Neon §24 (both Correct).*
+- **Conditional chain (Theorem 24.2): (CORE-FLAT) $\Rightarrow$ (H-COUPLE-WEAK) $\Rightarrow$ (S1) $\Rightarrow$ cost $\ge cL/\log L$.**
+- For every smooth flow, all weak-coupling resets outside a "core" class (fine scale, slow for their scale, low strain, driven by flat sheets) are bounded by $C_{\rm red}A$.
+- (CORE-FLAT), the bound on the core resets, is open by design. It contains the open part of (Q0) plus a multi-scale gluing problem, and it holds on the sharp construction.
+- Theorem 24.1 gives the single-square local lemmas (flat-sheet straightening, local rigidity).
+
 | Claim (location in `research.md`) | Verdict | One line |
 |---|---|---|
 | Proposition 1.1 (lines 28–45) | **Correct** | A divergence-free trigonometric polynomial is a finite sum of shears, and Fejér means do not increase the cost. Elementary; it is the same observation as Proposition 3.2 of the Neon notes in another form. |
