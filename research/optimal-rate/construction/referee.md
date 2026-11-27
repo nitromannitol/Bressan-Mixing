@@ -12,7 +12,7 @@ Background results used without a new check:
 
 ## Status table
 
-Updated 2026-11-26 22:41 EST, against `research.md` as of 22:37 (2686 lines). Rows for §13 use the 22:30 numbering. Rows for §12 use the 21:22 numbering; lines up to 2094 are unchanged. Rows for §§10–11 use the 20:39 numbering; lines up to 1786 are unchanged. Rows for §§1–3 keep the 17:05 line numbers (§3 moved down by 2 lines; Lemma 3.1 is now at line 399, Theorem 3.2 at line 433). No construction of cost $o(L/\log L)$ and no lower bound for general flows has been claimed.
+Updated 2026-11-26 23:24 EST, against `research.md` as of 23:21 (2944 lines). Rows for §14 use the 23:21 numbering. Rows for §13 use the 22:30 numbering. Rows for §12 use the 21:22 numbering; lines up to 2094 are unchanged. Rows for §§10–11 use the 20:39 numbering; lines up to 1786 are unchanged. Rows for §§1–3 keep the 17:05 line numbers (§3 moved down by 2 lines; Lemma 3.1 is now at line 399, Theorem 3.2 at line 433). No construction of cost $o(L/\log L)$ and no lower bound for general flows has been claimed.
 
 
 **Sharp-target status (2026-11-26 21:37 EST).** The only target is now the sharp bound $\operatorname{cost}\ge cL/\log L$, through (S1) or (S2) of `~/bressan-neon-cp/SHARP-TARGET.md`. Claims toward either are refereed first, and each is tested against the construction of `refs/sweeping-parallel-bands.tex`. As of this time, **no result in any of the three research files claims (S1) or (S2)** for general flows.
@@ -52,6 +52,12 @@ Updated 2026-11-26 22:41 EST, against `research.md` as of 22:37 (2686 lines). Ro
 - *Reset reduction.* (S1) follows from pair resets with $\iint(1+m)\,d\mu\lesssim1+A$ and stretching between resets polynomial in the dyadic Riesz maximal quantity $\mathcal R_*$. For alternating shears, doubling resets give that polynomial stretching. What remains open is the bound on the number of resets.
 - *Routes it rules out:* reset rules that read only the fixed-time spatial rank-two part or the alignment error (a smooth box mixer with exactly rank-one aligned gradients still stretches exponentially in $\mathcal R_*$); per-step bounds on the global Cooperman functional; additive-in-time Bianchini–Seis bounds; and weak-log tail bounds of the form $CA/K$.
 - None of these flows violates (S1) or mixes cheaply.
+
+*Update 23:24 EST: construct §14 (all Correct; `~/bressan-construct/referee.md` Entry 18).*
+- Neon's reset reduction is a real reduction only for $q=0$; for $q>0$ it is equivalent to (S1).
+- **The sharp construction can be smoothed with total rank-two mass $\le\delta$** (uniform turn cost, determinant identity for the rounded-square turns). So resets toward (S1) must be charged to the turning of the shear direction, not to the rank-two part.
+- For pure two-direction shear flows (problem (Q0)), doubling resets at any single scale have mass $\le8A$; what is open is the overlap of scales.
+- Comoving nested rigid-disk turns cost $\gtrsim J$.
 
 | Claim (location in `research.md`) | Verdict | One line |
 |---|---|---|
@@ -95,6 +101,9 @@ Updated 2026-11-26 22:41 EST, against `research.md` as of 22:37 (2686 lines). Ro
 | Theorem 13.2 (lines 2520–2576) | **Correct** (convention now stated) | (1) A lacunary unit-cost flow with $E_{\rm pair}=O(1)$ has dyadic alignment defects summing to $\gtrsim\sqrt K$, so the Cauchy–Schwarz loss is sharp. (2a) Band-weighted Cooperman via $\mathrm{BMO}\times L^1$ loses a factor $Q$ on a step shear. (2b) One open set captures $O(1/M)$ of an $M$-scale interleaving map. |
 | Theorem 13.3 (lines 2580–2616) | **Correct** | (1) A unit-cost oscillating shear with $X_1=\mathrm{id}$ has $\iint\int(\frac d{dt}\log d_\varepsilon)_+\gtrsim L$. (2) A Pell-number cascade of cost $<1$ stretches one pair by $0.88J$ with zero gradient along both trajectories and bounded maximal averages. Kills positive-part and pointwise maximal routes. |
 | Theorem 13.4 (lines 2631–2673) | **Correct** | (1) Kantorovich duality for $E_{\rm pair}$. (2) $\int\log^+\mathcal M^{\mathbb T^2}_{{\rm conc},\varepsilon}\le\log2+288E_{\rm pair}$, so (S1) implies the truncated torus form of (S2). (3) Lipschitz truncation reduces (S1), up to $O(c\log\Lambda)$, to a signed radial integral of a singular velocity supported on area $\le225/\Lambda$. A sound reformulation; it proves neither (S1) nor (S2). |
+| Theorem 14.1 (lines 2715–2768) | **Correct** | (1) For $q>0$, resets at the levels $\Lambda^r$ ($\Lambda=C_1L^q$) always satisfy Neon's (11.2) with $M_{\rm pair}\le m+E_\varepsilon/\log\Lambda$, so Neon's Theorem 11.1 with $q>0$ is equivalent to (S1); only $q=0$ is a real reduction. (3a) One shear of cost $c$ already has $E_\varepsilon\ge\frac c{10}\log\frac1{4c}$. (3b) Completed doublings obey $\mu\le8c$. |
+| Theorem 14.2 (lines 2772–2834) | **Correct** | Exact determinant identities for the rounded-square turns, $\int\sqrt{|\det Dw_p|}<2\pi/\sqrt p$. Since the turn cost is uniform in $p$ (reference Lemma 4), **the sharp $L/\log L$ construction can be smoothed with total rank-two mass $\le\delta$**: resets toward (S1) cannot be paid by the rank-two part. |
+| Theorem 14.3 (lines 2838–2914) | **Correct** | (1) Comoving nested rigid-core rotations cost $\ge\sqrt2\sum\Theta|D|$, from symmetric strain on disjoint annuli. (2a) Doubling resets at a single scale have mass $\le8A$. (2b) Single-final-scale Cooperman bound $32+448A$ for shears in arbitrary rational directions. (3) Barriers by trace and AM–GM in a linear model. |
 
 ## Entries
 
@@ -987,3 +996,75 @@ I recompiled and reran `scripts/verify_sec13.c` (in my scratchpad, under 1 s). E
 - Theorem 13.2 (lines 2526, 2550) now uses the explicit Gaussian $g_\sigma$ with multipliers $e^{-2\pi^2|\xi|^2\sigma^2}$. It notes that the reference's $p_{\sigma^2}$ gives the same conclusion with constant $0.009\sqrt K$ (item 57).
 
 Both points are closed.
+
+## Entry 18 — 2026-11-26 23:24 EST (snapshot of `research.md` as of 23:21, 2944 lines)
+
+New: §14 (lines 2691–2944). It attacks Neon's reset reduction (`refs/neon-notes.md` Theorem 11.1) and the counterexample direction. **It finds no violation of (S1) and no construction of cost $o(L/\log L)$.** It proves three structural theorems, all correct. One of them, Theorem 14.2, is an important fact about the sharp construction.
+
+### 62. Theorem 14.1 (lines 2715–2768): Correct
+
+*Part 1.*
+- Take $m=\lfloor\log S/\log\Lambda\rfloor$ and first hitting times of the levels $\Lambda^rd_\varepsilon(u,v)$. These exist by the intermediate value theorem and are Borel. The segment ratios are exactly $\Lambda$, and the last is $<\Lambda$.
+- Then $m\le\log^+S/\log\Lambda$ gives (14.2).
+- The "if and only if" holds directly for $A\le1$, where $E_\varepsilon\lesssim1+\log L$ and $\log\Lambda\ge q\log L$. For general $A$ it holds by concatenating the resets of unit-cost slices.
+- So Neon's Theorem 11.1(1) with $q>0$ is a restatement of (S1), not a reduction. Its substance is the case $q=0$, which is the case Neon tests on the construction.
+
+*Part 2.* Immediate.
+
+*Part 3(a).*
+- $\frac{d_1^2}{d_0^2}=1+\frac{4sh+h^2}{8s^2}$, and $\log(1+x)\ge\frac45x$ for $x\le\frac12$.
+- So $E_\varepsilon\ge\frac h5\log\frac1{8h}=\frac c{10}\log\frac1{4c}$.
+- This agrees with (S1), but rules out any proof that sums $E_\varepsilon$, or fractional progress, over many shear steps of tiny cost. It is the same mechanism as Carbon's Proposition 15.3 and Neon's Proposition 5.12.
+
+*Part 3(b).*
+- A doubling forces $|\Delta\overline G|\ge d$, and the shift satisfies $\delta_s\le|k_q|d$, so $2|k_q|M_{\mathbb T}(|\overline G'|)\ge1$.
+- The one-dimensional covering lemma (two disjoint subfamilies) gives $|\{Mf>\lambda\}|\le\frac2\lambda\|f\|_1$. Hence the bound $8c$.
+
+### 63. Theorem 14.2 (lines 2772–2834): Correct
+
+*Part 1.*
+- I verified $\det D^2H_p=(2p-1)x^{2p-2}y^{2p-2}r^{4-4p}$ directly, using $1+(2p-1)^2-(2p-2)^2=2(2p-1)$.
+- $(\nabla^\perp H)^TD^2H\,\nabla^\perp H=2H\det D^2H$ follows from Euler's relation $D^2H\,z=\nabla H$ and the cofactor identity.
+- In generalized polar coordinates the angular factors cancel, giving $\pi\sqrt{2p-1}/p$.
+- $\int_0^{1/2}|(\lambda\chi^2)'|\le1$, using monotonicity on $[0,\beta]$ and an integration by parts on $[\beta,\frac12]$.
+
+*Part 2.*
+- The cost bound of the reference's Lemma 4 is uniform in $p$ ($\int_G|D^2H|\le8$ for every $p$). So taking $p\ge(36\pi n/\delta)^2$ keeps the cost $O(L/\log L)$.
+- $s_2\le\sqrt{|\det|}$ for traceless matrices.
+- The rescaling to rectangles preserves $\det$, and $\sqrt{|\det|}$ is homogeneous of degree $1$ in time.
+- The total rectangle area per width is $<9$.
+- *Significance for the target.* The sharp construction itself can be realized with arbitrarily small rank-two mass. So any proof of (S1) must charge its resets to the turning of the shear direction (in time, or in space across the miter joints), not to the rank-two part of $D_xb$. This sharpens `refs/neon-notes.md` Proposition 11.2(1), which used a mixer on a small area.
+
+### 64. Theorem 14.3 (lines 2838–2914): Correct
+
+*Part 1.*
+- On the pushed-forward annuli the coarser levels are rigid rotations: their gradients are skew, so their symmetric part is $0$.
+- The annuli are pairwise disjoint, and $|\mathcal S(D\tilde b_j)|_F=\frac{r|g'|}{\sqrt2}$.
+- Integrating gives $\sqrt2\Theta\pi r_{\rm in}^2$.
+- This closes the comoving nested rigid-disk scheme as a route to cost $o(J)$.
+
+*Part 2(a).*
+- Over $[\tau_r,\sigma_r]$ with $\sigma_r=\min(A_1,A_2)$, the other coordinate stays $\le2r_r$.
+- Integrating $|g_H'|$ over a band of width $4\cdot2^{-q}$ gives $\mu(E_q)\le8A$.
+- Summing over $\approx L$ scales gives only $\approx AL$: the overlap of scales is exactly the open part of (Q0).
+
+*Part 2(b).*
+- The 16 stripe sets separate every pair in the final shell; I confirmed the $\frac1{2\sqrt2}>\frac14$ argument.
+- The one-sided envelope for the time-reversed flow is right.
+- In the Cooperman kernel the split at $\frac{d_0}2$ gives $I\le2+8\sqrt2<14$.
+- So the bound is $2\cdot16(1+14A)$.
+
+*Part 3.* (a): $|\operatorname{tr}M|\le2+\frac{B\theta}J$ and $\rho\le1+\sqrt x+x$, then AM–GM in both regimes. This is a statement about the linear model with cost $c_0\theta$ per rotation. (b) is immediate.
+
+### 65. §14.4 [NUMERICAL / HEURISTIC]
+
+- I recompiled and reran `scripts/verify_sec14.c` (in my scratchpad, under 1 s). Every number in §14.4.1 reproduces:
+  - the level-hitting ratio $8.944272$;
+  - the tiny-shear values;
+  - the identities to $2.1\cdot10^{-14}$;
+  - $\int\sqrt{|\det Dw_p|}$ from $3.0927$ down to $0.6288$, with $\int|Dw_p|\to14.532$;
+  - the ratios $1.06499$ and $1.43210$;
+  - $11.1769<13.3137$;
+  - missed $=0$.
+- The adversarial audit in §14.4.2 uses scripts in `scratch/` that are not in `scripts/`. I did not rerun it. It is evidence, and is labelled numerical.
+- §14.4.3 is heuristic.

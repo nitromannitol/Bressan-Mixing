@@ -2684,3 +2684,261 @@ All four theorems were verified in `scripts/verify_sec13.c` (`clang -O2 -Wall -W
    - Oscillating step-jump shear ($\operatorname{cost} = 1$, $X_1 = \mathrm{id}$) across $\varepsilon \in \{2^{-6}, 2^{-8}, 2^{-10}, 2^{-12}\}$ gave $\iint\int_0^1 (\frac{d}{dt}\log d_\varepsilon)_+\,dt\,d\mu \in \{0.1300, 0.2166, 0.3032, 0.3899\} \ge \frac{5}{96}\log\frac{1}{8\varepsilon}$.
    - Pell-number alternating midpoint-jump cascade across $J \in \{4, 8, 12, 16, 20\}$ gave $\operatorname{cost} \to 0.7071 < 1$, $\max|D_x b(t, X_t u)| = \max|D_x b(t, X_t v)| = 0$, $\mathcal R_\varepsilon(u) = \mathcal R_\varepsilon(v) \to 30.60 < 340$, $\mathcal H_\varepsilon(u) = \mathcal H_\varepsilon(v) \to 2.61 < 100$, and $\log(d_1/d_0) \in \{3.446, 6.972, 10.497, 14.023, 17.548\} > 0.88\,J - 2$.
 4. **Theorem 13.4 (`test4_thm13_4_duality_and_mcshane`):** Exact Hungarian-algorithm dual verification on $16\times 16$ torus across four maps (step shear, $2$-cell dipole swap, global cat map, strip scramble) gave duality gap $\le 2.2\times 10^{-16}$, constraint violation $\le 4.4\times 10^{-16}$, and $\int\log^+\mathcal M_{\mathrm{conc}, \varepsilon}^{\mathbb T^2}\,du \in \{0.4890, 0.0901, 0.8047, 0.6007\} \le \log 2 + 288\,\mathcal E_{\mathrm{pair}}$; direct McShane truncation on a $64\times 64$ sharp-shear + cellular flow across $\Lambda \in \{4, 12, 30\}$ satisfied all bounds with $0$ violations.
+
+
+---
+
+## 14. Counterexample Attack on Neon's Theorem 11.1 and `(Q0)`: Exact $q > 0$ Equivalence, Rank-2 Vanishing on `sweeping-parallel-bands`, Obstructions to $o(L/\log L)$ Mixing, and Why Every Attempt Fails (2026-11-26 23:18 EST)
+
+Following the supervisor's directive on the counterexample side, we attack **Neon's Theorem 11.1** (`refs/neon-notes.md` §11.1, verified `Correct` in `refs/neon-referee.md` Entry 24), which reduces smooth `(S1)` — and hence the sharp $L/\log L$ lower bound — to constructing Borel pair-dependent reset partitions $0 = \tau_0(u, v) < \cdots < \tau_{m(u, v)}(u, v) \le 1$ with average count $M_{\mathrm{pair}} = \iint(1 + m)\,d\mu \le C(1 + A)$ enforcing
+$$
+\frac{d_\varepsilon(X_{\tau_{r+1}} u, X_{\tau_{r+1}} v)}{d_\varepsilon(X_{\tau_r} u, X_{\tau_r} v)} \ \le\ C_1\,L^q\,\big(1 + \mathcal R_*(u, v, r)\big)^p
+\qquad (0 \le r \le m(u, v)),
+$$
+and in the zero-turn pure-$S_V + S_H$ subproblem `(Q0)` reduces `(S1)` to the 2D-doubling reset bound $\iint m_{\mathrm{sh}}\,d\mu \le C(1 + A)$.
+
+We systematically attempt to **break** both Theorem 11.1 / `(Q0)` and the $L/\log L$ mixing rate using smooth turning/curved/rotating shear sheets, multi-angle rational lattice shears, dual sweeping step fronts, nested Pell/box cascades, comoving multi-scale rigid disk rotations, tiny-angle rotations with shears, and simulated-annealing optimization over pure $S_V + S_H$ flows. **Every counterexample attempt fails to violate `(Q0)`, `(S1)`, or $O(L/\log L)$ mixing** (across $24+$ adversarial smooth and pure-$S_V + S_H$ families and $2{,}000+$ simulated-annealing iterations, `m_sh / A <= 0.281` and `E_eps / A <= 0.811`). We establish three sharp theorems identifying **both** which candidate reset mechanisms fail and the **exact** analytic/geometric mechanisms responsible for preventing counterexamples:
+
+1. **Theorem 14.1 `[PROVED]` (Structural characterization of Neon's Theorem 11.1 and the tiny-cost shear subadditivity barrier):**
+   - *(Part 1 — Exact $q > 0$ equivalence with `(S1)`):* For **every** smooth divergence-free flow $b$, every $\mu$ ($\mu_1, \mu_2 \le \mathrm{Leb}$), and any $C_1 \ge 2, q > 0, p \ge 0$, explicit IVT level-hitting times satisfy Neon's segment bound (11.2) **even with $p = 0$** (ignoring $\mathcal R_*$ altogether) and $M_{\mathrm{pair}} \le \mu(\mathbb T^2\times\mathbb T^2) + \frac{E_\varepsilon(\mu, X_1)}{\log(C_1 L^q)}$. Thus breaking $M_{\mathrm{pair}} \le C(1 + A)$ for $q > 0$ is **logically equivalent** to refuting `(S1)` itself, while the non-tautological $q = 0$ form requires $1 + m(u, v) \ge \frac{\log^+(d_\varepsilon(X_1 u, X_1 v)/d_\varepsilon(u, v))}{\log C_1 + p\log(1 + \mathcal R_*(u, v; [0, 1]))}$.
+   - *(Part 2 — Sharp $c\log(1/c)$ single-shear barrier vs. $\log(1/c)$-free weak-$(1, 1)$ doubling law):* For every tiny cost $c \in (0, \frac14]$ and $\varepsilon \in (0, \frac{c}{8}]$, a single smooth vertical step shear $S_c$ of cost $c$ paired via $T(x_1, x_2) = (-x_1, x_2 - 2 x_1)$ achieves $E_\varepsilon(\mu, S_c) \ge \frac{c}{10}\log\frac{1}{4 c}$ and fractional reset progress $\ge \frac{c}{4\sqrt{2}}\log\frac{1}{4 c}$ (matching `refs/carbon-notes.md` Prop. 15.3 up to constants), killing any proof of `(S1)` or `(Q0)` that sums $E_\varepsilon$ or fractional progress across $m_{\mathrm{sw}} \gg 1$ tiny-cost shear steps. By contrast, **completed** factor-$2$ doublings obey the $\log(1/c)$-free linear weak-$(1, 1)$ law $\mu(\{d_\varepsilon(S u, S v) \ge 2 d_\varepsilon(u, v)\}) \le 8\,c$.
+2. **Theorem 14.2 `[PROVED]` (Exact miter-joint rank-2 vanishing on `refs/sweeping-parallel-bands.tex`):** For the rounded-square Hamiltonian $H_p(x, y) = \frac12(x^{2p} + y^{2p})^{1/p}$ ($p \ge 2$) and cutoff field $w_p = \chi(H_p)\nabla^\perp H_p$ of `refs/sweeping-parallel-bands.tex` Lemma 4, we prove the exact identities $\det D^2 H_p = (2p - 1)\frac{|x|^{2p-2}|y|^{2p-2}}{(x^{2p} + y^{2p})^{2 - 2/p}}$ and $\det D w_p = \frac{d}{d\lambda}(\lambda\chi(\lambda)^2)\big|_{\lambda = H_p}\det D^2 H_p$, yielding $\int_{G_p}\sqrt{|\det D w_p|} < \frac{2\pi}{\sqrt{p}}$. Consequently, for every $\varepsilon \in (0, \frac14)$ and every $\delta > 0$, `refs/sweeping-parallel-bands.tex` produces a smooth divergence-free flow mixing $A_1$ at scale $\varepsilon$ at cost $O(L/\log L)$ (and saturating `(S1)` on every unit-cost slice) whose total rank-2 mass satisfies $\int_0^1\|s_2(D_x b)\|_{L^1}\,dt \le \int_0^1\|\sqrt{|\det D_x b|}\|_{L^1}\,dt \le \delta$ — upgrading `refs/neon-notes.md` Prop. 11.2(1) from a tiny-area box mixer to the sharp $O(L/\log L)$ mixer itself and showing that its $90^\circ$ turns execute purely via $45^\circ$ diagonal miter-joint rank-1 shear sheets.
+3. **Theorem 14.3 `[PROVED]` (Exact obstructions closing comoving multi-scale rigid-disk turns, single-scale `(Q0)` / rotating-shear blowup, and tiny-angle shear amplification):**
+   - *(Part 1 — Symmetric-strain lower bound for comoving nested rigid-disk rotations):* Closing the high-overlap ($M_{\mathrm{ov}} = \omega(1)$) escape hatch of §12.6, any $J$-level comoving pushforward $F_t^{(J)} = X_t^{(1)}\circ\cdots\circ X_t^{(J)}$ of radial rigid-core vortices nested inside coarser rigid cores (eliminating §12.1's Jacobian blowup completely, with arbitrary $\pm$ signs for maximal Khintchine cancellation and arbitrary fat or thin annuli) has pairwise disjoint pushed-forward boundary annuli on which coarser rigid rotations have identically zero symmetric strain $\mathcal S(D_x\tilde b_k) \equiv 0$, forcing $\operatorname{cost}(b) \ge \sqrt{2}\sum_{j, \alpha}\Theta_{j, \alpha}|D_{j, \alpha}|$ ($\ge \frac{\pi}{2\sqrt{2}} J$ for $90^\circ$ turns on core area $\ge \frac12$).
+   - *(Part 2 — Unconditional single-scale `(Q0)` bound and self-contained single-final-scale Cooperman bound for arbitrary time-varying rational shear directions):* For every pure $S_V + S_H$ flow of cost $A$, every dyadic scale $q \ge 1$ satisfies $\mu(E_q) \le 8\,A$ (isolating multi-scale overlap on concentrated jumps as the sole obstruction to `(Q0)`). Moreover, for **every** finite alternation of smooth periodic shears in **arbitrary** rational directions $k_q \in \mathbb Z^2\setminus\{0\}$ (at arbitrary switching frequency) and every fixed final dyadic scale $k \ge 3$, a self-contained $16$-stripe Cooperman estimate proves $\iint_{\{d(X_1 u, X_1 v) \in [2^{-k-1}, 2^{-k})\}} \log^+\frac{d_\varepsilon(X_1 u, X_1 v)}{d_\varepsilon(u, v)}\,d\mu \le 32 + 448\,A$.
+   - *(Part 3 — Exact AM–GM barriers for tiny-angle $\theta$-rotations + steady shears and unbalanced pure-$S_V + S_H$ cascades):* Quantifies why tiny-angle turns ($\theta \ll 1$) cannot beat $L/\log L$ with either steady shears (cost $\ge c L$) or sweeping shears (Theorem 12.3 forces $\Omega(J)$ exchange cost independently of $\theta$).
+
+---
+
+### 14.1 Structural Characterization of Neon's Theorem 11.1 and the Tiny-Cost Shear Subadditivity Barrier [PROVED — 2026-11-26 23:18 EST]
+
+**Theorem 14.1 (Exact $q > 0$ equivalence of Theorem 11.1 with `(S1)`, $q = 0$ lower bound, and tiny-cost shear dichotomy).** *Let $\varepsilon \in (0, \frac{1}{16})$ ($L := \log(1/\varepsilon) > \log 16$).*
+1. *(Exact $q > 0$ equivalence with `(S1)`)* *Let $b \in C^\infty([0, 1]\times\mathbb T^2; \mathbb R^2)$ be divergence-free with flow $X_t$, and let $\mu$ be any positive Borel measure on $\mathbb T^2\times\mathbb T^2$ with $\mu_1, \mu_2 \le \mathrm{Leb}$. For any $C_1 \ge 2$, $q > 0$, and $p \ge 0$, there exist Borel-measurable $m : \mathbb T^2\times\mathbb T^2 \to \mathbb Z_{\ge 0}$ and $0 = \tau_0(u, v) < \tau_1(u, v) < \cdots < \tau_{m(u, v)}(u, v) \le 1$ (with $\tau_{m+1} := 1$) satisfying Neon's segment bound (`refs/neon-notes.md` eq. (11.2)) even with $p = 0$:*
+   $$
+   \frac{d_\varepsilon(X_{\tau_{r+1}} u, X_{\tau_{r+1}} v)}{d_\varepsilon(X_{\tau_r} u, X_{\tau_r} v)} \ \le\ C_1\,L^q \ \le\ C_1\,L^q\,\big(1 + \mathcal R_*(u, v, r)\big)^p \qquad \forall\, 0 \le r \le m(u, v),
+   \tag{14.1}
+   $$
+   *with average reset count*
+   $$
+   M_{\mathrm{pair}} \ =\ \iint_{\mathbb T^2\times\mathbb T^2} \big(1 + m(u, v)\big)\,d\mu(u, v) \ \le\ \mu(\mathbb T^2\times\mathbb T^2) + \frac{E_\varepsilon(\mu, X_1)}{\log(C_1 L^q)}.
+   \tag{14.2}
+   $$
+   *In particular, for any fixed $q > 0$, existence of admissible pair resets with $M_{\mathrm{pair}} \le C_0(1 + A)$ in `refs/neon-notes.md` Theorem 11.1(1) holds if and only if `(S1)` holds.*
+2. *(Necessary $q = 0$ reset-count lower bound)* *If a Borel reset partition $0 = \tau_0 < \cdots < \tau_m \le 1$ satisfies (11.2) with $q = 0$, $C_1 \ge 1$, and $p \ge 0$, then for every $(u, v)$ with $\log C_1 + p\log(1 + \mathcal R_*(u, v; [0, 1])) > 0$,*
+   $$
+   1 + m(u, v) \ \ge\ \frac{\log^+\!\dfrac{d_\varepsilon(X_1 u, X_1 v)}{d_\varepsilon(u, v)}}{\log C_1 + p\log\big(1 + \mathcal R_*(u, v; [0, 1])\big)}.
+   \tag{14.3}
+   $$
+3. *(Tiny-cost shear $c\log(1/c)$ subadditivity barrier vs. linear weak-$(1, 1)$ doubling law)*
+   - *(a)* *For every $c \in (0, \frac14]$ and every $\varepsilon \in (0, \frac{c}{8}]$, there exist a smooth steady vertical shear $b_c(x) = (0, g_c(x_1))$ of cost $\operatorname{cost}(b_c) = c$ (time-one map $S_c$) and an area-preserving bijection $T(x_1, x_2) = (-x_1, x_2 - 2 x_1) \bmod \mathbb Z^2$ (pairing measure $\mu := (\mathrm{Id}\times T)_\#\mathrm{Leb}$, $\mu_1 = \mu_2 = \mathrm{Leb}$) such that*
+     $$
+     E_\varepsilon(\mu, S_c) \ \ge\ \frac{c}{10}\log\frac{1}{4 c},
+     \qquad\text{and}\qquad
+     \iint \min\!\left(1,\, \frac{|g_c(v_1) - g_c(u_1)|}{d_\varepsilon(u, v)}\right) d\mu \ \ge\ \frac{c}{4\sqrt{2}}\log\frac{1}{4 c}.
+     \tag{14.4}
+     $$
+   - *(b)* *Conversely, for every primitive lattice vector $k_q \in \mathbb Z^2\setminus\{0\}$, every smooth periodic 1D shear $S(z) = z + \overline G(k_q\cdot z)\frac{k_q^\perp}{|k_q|}$ of cost $c := |k_q|\int_{\mathbb T}|\overline G'|\,ds$, and every Borel measure $\mu$ on $\mathbb T^2\times\mathbb T^2$ with $\mu_1, \mu_2 \le \mathrm{Leb}$,*
+     $$
+     \mu\Big(\big\{(u, v) : d_\varepsilon(S u, S v) \ge 2\,d_\varepsilon(u, v)\big\}\Big) \ \le\ 8\,c.
+     \tag{14.5}
+     $$
+
+*Proof.*
+**Part 1.** Set $\Lambda := C_1 L^q > 2$ (as $C_1 \ge 2$, $L > 1$, $q > 0$) and $S(u, v) := d_\varepsilon(X_1 u, X_1 v) / d_\varepsilon(u, v)$. Put $m(u, v) := 0$ if $S(u, v) \le \Lambda$, and $m(u, v) := \lfloor\frac{\log S(u, v)}{\log\Lambda}\rfloor \ge 1$ otherwise (so $\Lambda^m \le S(u, v) < \Lambda^{m+1}$ whenever $m \ge 1$). For $1 \le r \le m(u, v)$, define the first hitting time
+$$
+\tau_r(u, v) \ :=\ \inf\Big\{t \in [0, 1] : d_\varepsilon(X_t u, X_t v) \ge \Lambda^r\,d_\varepsilon(u, v)\Big\}.
+$$
+By continuity of $f(t) := d_\varepsilon(X_t u, X_t v)$ on $[0, 1]$ with $f(0) = d_\varepsilon(u, v) < \Lambda^r d_\varepsilon(u, v) \le f(1)$, the infimum is attained with $f(\tau_r) = \Lambda^r d_\varepsilon(u, v)$ by the Intermediate Value Theorem. Since $\Lambda^r$ is strictly increasing in $r$, $0 = \tau_0 < \tau_1 < \cdots < \tau_m \le 1$. Moreover, $S$ is continuous (so $m$ is Borel), and for every $a \in [0, 1]$ and $r \ge 1$, $\{\tau_r \le a\} = \{m \ge r\} \cap \{\max_{t \in [0, a]} d_\varepsilon(X_t u, X_t v) \ge \Lambda^r d_\varepsilon(u, v)\}$ is Borel (as $(u, v) \mapsto \max_{t \in [0, a]} d_\varepsilon(X_t u, X_t v)$ is continuous). For $0 \le r \le m - 1$, $f(\tau_{r+1})/f(\tau_r) = \Lambda$; for $r = m$, $f(1)/f(\tau_m) = S(u, v)/\Lambda^m < \Lambda$, proving (14.1). Since $m(u, v) \le \frac{\log^+ S(u, v)}{\log\Lambda}$ pointwise, integrating over $\mu$ yields (14.2). Combining (14.2) with `refs/neon-notes.md` Theorem 11.1(1) eq. (11.3) gives the equivalence with `(S1)`.
+
+**Part 2.** Since $I_r(u, v) \subset [0, 1]$ and $R_{2^{-k}} \ge 0$, $\mathcal R_*(u, v, r) \le \mathcal R_*(u, v; [0, 1])$ for every $0 \le r \le m(u, v)$. Telescoping $\log^+\frac{d_\varepsilon(X_1 u, X_1 v)}{d_\varepsilon(u, v)} \le \sum_{r=0}^m \log^+\frac{d_\varepsilon(X_{\tau_{r+1}} u, X_{\tau_{r+1}} v)}{d_\varepsilon(X_{\tau_r} u, X_{\tau_r} v)} \le (1 + m)(\log C_1 + p\log(1 + \mathcal R_*(u, v; [0, 1])))$ proves (14.3).
+
+**Part 3.**
+*(a)* Set $h := \frac{c}{2} \in (0, \frac18]$ and $\eta := \frac{h}{4} \le \frac{1}{32}$. Let $g_c \in C^\infty(\mathbb T; [0, h])$ equal $0$ on $[-\frac12 + \eta, -\eta]$, increase smoothly from $0$ to $h$ on $[-\eta, \eta]$, equal $h$ on $[\eta, \frac12 - \eta]$, and decrease smoothly from $h$ to $0$ on $[\frac12 - \eta, \frac12 + \eta]$, so $\operatorname{cost}(b_c) = \int_{\mathbb T}|g'_c| = 2 h = c$. The map $T(x_1, x_2) = (-x_1, x_2 - 2 x_1) \bmod \mathbb Z^2$ is a smooth bijection of $\mathbb T^2$ with $\det DT = -1$, so $\mu := (\mathrm{Id}\times T)_\#\mathrm{Leb}$ has $\mu_1 = \mu_2 = \mathrm{Leb}$. Restrict to $R := \{(-s, y) : s \in [h, \frac18],\; y \in \mathbb T\}$. For $u = (-s, y) \in R$, we have $v = T(u) = (+s, y + 2 s)$, $g_c(-s) = 0$, $g_c(+s) = h$ (as $s \ge h = 4\eta > \eta$ and $s \le \frac18 < \frac12 - \eta$), $d(u, v) = 2\sqrt{2}\,s \ge 2\sqrt{2}\,h > \frac{h}{4} \ge \varepsilon$, and since $2 s + h \le \frac14 + \frac18 = \frac38 < \frac12$, $d(S_c u, S_c v) = \sqrt{(2 s)^2 + (2 s + h)^2}$. Hence
+$$
+\frac{d_\varepsilon(S_c u, S_c v)^2}{d_\varepsilon(u, v)^2} \ =\ 1 + \frac{4 s h + h^2}{8 s^2} \ >\ 1 + \frac{h}{2 s}.
+$$
+Since $x := \frac{h}{2 s} \in (0, \frac12]$ satisfies $\log(1 + x) \ge (2\log\frac32) x > \frac45 x$, we have $\log\frac{d_\varepsilon(S_c u, S_c v)}{d_\varepsilon(u, v)} > \frac{h}{5 s}$ on $R$, and integrating over $s \in [h, \frac18]$ and $y \in \mathbb T$ gives $E_\varepsilon(\mu, S_c) \ge \frac{h}{5}\log\frac{1}{8 h} = \frac{c}{10}\log\frac{1}{4 c}$. Similarly, $\frac{|g_c(v_1) - g_c(u_1)|}{d_\varepsilon(u, v)} = \frac{h}{2\sqrt{2}\,s} \le \frac{1}{2\sqrt{2}} < 1$ on $R$ integrates to $\frac{h}{2\sqrt{2}}\log\frac{1}{8 h} = \frac{c}{4\sqrt{2}}\log\frac{1}{4 c}$, proving (14.4).
+
+*(b)* If $d_\varepsilon(S u, S v) \ge 2\,d_\varepsilon(u, v)$, then the triangle inequality $d_\varepsilon(S u, S v) \le d_\varepsilon(u, v) + |\overline G(k_q\cdot v) - \overline G(k_q\cdot u)|$ yields $|\overline G(k_q\cdot v) - \overline G(k_q\cdot u)| \ge d_\varepsilon(u, v) \ge d(u, v) > 0$. Setting $s_0 := k_q\cdot u \bmod 1 \in \mathbb T$ and $\delta_s := d_{\mathbb T}(k_q\cdot u, k_q\cdot v) \in (0, \frac12]$, a shortest lift $\hat v - \hat u \in \mathbb R^2$ satisfies $\delta_s \le |k_q\cdot(\hat v - \hat u)| \le |k_q|\,d(u, v)$, so
+$$
+d(u, v) \ \le\ |\overline G(k_q\cdot v) - \overline G(k_q\cdot u)| \ \le\ \int_{s_0 - \delta_s}^{s_0 + \delta_s} |\overline G'(\xi)|\,d\xi \ \le\ 2\delta_s\,M_{\mathbb T}(|\overline G'|)(s_0) \ \le\ 2|k_q|\,d(u, v)\,M_{\mathbb T}(|\overline G'|)(s_0),
+$$
+where $M_{\mathbb T} f(s) := \sup_{0 < r \le 1/2}\frac{1}{2 r}\int_{s - r}^{s + r}|f(\xi)|\,d\xi$. Dividing by $d(u, v)$ gives $2|k_q| M_{\mathbb T}(|\overline G'|)(s_0) \ge 1$. Extending $|\overline G'|$ periodically to $f := |\overline G'|\mathbf 1_{[-1/2, 3/2]} \in L^1(\mathbb R)$ ($\|f\|_{L^1(\mathbb R)} = 2\|\overline G'\|_{L^1(\mathbb T)}$), we have $M_{\mathbb T}(|\overline G'|)(s) \le M_{\mathbb R} f(s)$ on $[0, 1)$. For any compact $K \subset \{s \in [0, 1) : M_{\mathbb R} f(s) > \lambda\}$, every finite open-interval cover $\{I_j\}$ of $K$ with $\int_{I_j} f > \lambda|I_j|$ reduces to a minimal subcover (ordered by left endpoints) in which non-adjacent intervals $I_j, I_{j+2}$ are disjoint (otherwise $I_{j+1} \subset I_j \cup I_{j+2}$), splitting into two pairwise-disjoint subfamilies and yielding $|K| \le \frac{2}{\lambda}\|f\|_{L^1(\mathbb R)}$. Letting $\lambda \uparrow \frac{1}{2|k_q|}$ and using that $u \mapsto k_q\cdot u \bmod 1$ pushes 2D Lebesgue measure on $\mathbb T^2$ to 1D Lebesgue measure on $\mathbb T$ (with $\mu_1 \le \mathrm{Leb}$) yields $\mu(\{d_\varepsilon(S u, S v) \ge 2\,d_\varepsilon(u, v)\}) \le 2\cdot 2|k_q|\cdot 2\|\overline G'\|_{L^1(\mathbb T)} = 8\,c$, proving (14.5). $\square$
+
+---
+
+### 14.2 Exact Miter-Joint Rank-2 Vanishing on `refs/sweeping-parallel-bands.tex` [PROVED — 2026-11-26 23:18 EST]
+
+**Theorem 14.2 (Exact rounded-square determinant identity and arbitrarily small rank-2 mass of `refs/sweeping-parallel-bands.tex`).**
+1. *(Exact determinant identity and $O(p^{-1/2})$ decay for rounded-square turns)* *For every integer $p \ge 2$, let $H_p(x, y) := \frac12(x^{2p} + y^{2p})^{1/p}$ on $G_p := \{x^{2p} + y^{2p} < 1\}$, and let $w_p := \chi(H_p)\nabla^\perp H_p \in C_c^\infty(G_p; \mathbb R^2)$ where $\chi \in C_c^\infty((0, \frac12); [0, 1])$ is nondecreasing on $(0, \alpha]$, equals $1$ on $[\alpha, \beta]$, and is nonincreasing on $[\beta, \frac12)$ ($0 < \alpha < \beta < \frac12$). Then pointwise on $G_p\setminus\{0\}$,*
+   $$
+   \det D^2 H_p(x, y) \ =\ (2p - 1)\,\frac{|x|^{2p - 2}\,|y|^{2p - 2}}{(x^{2p} + y^{2p})^{2 - 2/p}},
+   \qquad
+   \det D w_p(x, y) \ =\ \left.\frac{d}{d\lambda}\big(\lambda\,\chi(\lambda)^2\big)\right|_{\lambda = H_p(x, y)}\,\det D^2 H_p(x, y),
+   \tag{14.6}
+   $$
+   *and hence*
+   $$
+   \int_{G_p} \sqrt{\det D^2 H_p(x, y)}\,dx\,dy \ =\ \pi\,\frac{\sqrt{2p - 1}}{p},
+   \qquad
+   \int_{G_p} \sqrt{\big|\det D w_p(x, y)\big|}\,dx\,dy \ \le\ \pi\sqrt{2}\,\frac{\sqrt{2p - 1}}{p} \ <\ \frac{2\pi}{\sqrt{p}},
+   \tag{14.7}
+   $$
+   *uniformly in $\alpha, \beta$, and the shape of $\chi$.*
+2. *(Arbitrarily small rank-2 mass on the sharp $O(L/\log L)$ mixer)* *For every sufficiently small $\varepsilon \in (0, \frac14)$ ($L := \log(1/\varepsilon)$) and every $\delta > 0$, there exists a smooth divergence-free velocity field $b \in C^\infty([0, 1]\times\mathbb T^2; \mathbb R^2)$ (the exact realization of `refs/sweeping-parallel-bands.tex` Theorem 1 & Corollary 2 with $B = J = n \asymp L/\log L$ and $p \ge \lceil(36\pi n/\delta)^2\rceil$) whose time-one map makes $X_1(A_1)$ $\frac14$-mixed at scale $\varepsilon$ (and saturates `(S1)` at $E_\varepsilon(\mu, X_1) \asymp \log L$ on every unit-cost slice) with $\operatorname{cost}(b) \le C\,L/\log L$ while*
+   $$
+   \int_0^1 \int_{\mathbb T^2} s_2\big(D_x b(t, z)\big)\,dz\,dt
+   \ \le\ \int_0^1 \int_{\mathbb T^2} \sqrt{\big|\det D_x b(t, z)\big|}\,dz\,dt
+   \ \le\ \delta.
+   \tag{14.8}
+   $$
+
+*Proof.*
+**Part 1.** Put $r := (x^{2p} + y^{2p})^{1/(2p)} > 0$ on $G_p\setminus\{0\}$, so $H_p = \frac12 r^2$, $\partial_x H_p = r^{2 - 2p} x^{2p - 1}$, $\partial_y H_p = r^{2 - 2p} y^{2p - 1}$, and
+$$
+\partial_{xx} H_p = r^{2 - 4p} x^{2p - 2}\big(x^{2p} + (2p - 1) y^{2p}\big), \quad
+\partial_{yy} H_p = r^{2 - 4p} y^{2p - 2}\big((2p - 1) x^{2p} + y^{2p}\big), \quad
+\partial_{xy} H_p = (2 - 2p) r^{2 - 4p} x^{2p - 1} y^{2p - 1}.
+$$
+Directly computing $\det D^2 H_p = H_{xx} H_{yy} - H_{xy}^2$ gives
+$$
+\det D^2 H_p
+\ =\ r^{4 - 8p} x^{2p - 2} y^{2p - 2}\Big[(2p - 1)(x^{4p} + y^{4p}) + \big(1 + (2p - 1)^2 - (2p - 2)^2\big) x^{2p} y^{2p}\Big]
+\ =\ (2p - 1) r^{4 - 8p} x^{2p - 2} y^{2p - 2}(x^{2p} + y^{2p})^2,
+$$
+which equals $(2p - 1)\frac{|x|^{2p - 2}|y|^{2p - 2}}{(x^{2p} + y^{2p})^{2 - 2/p}}$, the first identity in (14.6). Similarly,
+$$
+(\nabla^\perp H_p)^T (D^2 H_p)(\nabla^\perp H_p)
+\ =\ r^{4 - 4p}\big(H_{xx} y^{4p - 2} - 2 H_{xy} x^{2p - 1} y^{2p - 1} + H_{yy} x^{4p - 2}\big)
+\ =\ (2p - 1) r^{6 - 8p} x^{2p - 2} y^{2p - 2}(x^{2p} + y^{2p})^2
+\ =\ 2 H_p \det D^2 H_p.
+$$
+Setting $\Psi(\lambda) := \int_0^\lambda \chi(s)\,ds$, we have $w_p = \nabla^\perp(\Psi(H_p))$, so $D w_p = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix} D^2(\Psi(H_p))$ with $D^2(\Psi(H_p)) = \chi(H_p) D^2 H_p + \chi'(H_p)\nabla H_p\otimes\nabla H_p$. By the $2\times 2$ rank-1 determinant identity $\det(A + c\,v\otimes v) = \det A + c(v^\perp)^T A v^\perp$,
+$$
+\det D w_p \ =\ \chi(H_p)^2\det D^2 H_p + \chi(H_p)\chi'(H_p)(\nabla^\perp H_p)^T(D^2 H_p)(\nabla^\perp H_p)
+\ =\ \big(\chi(H_p)^2 + 2 H_p\chi(H_p)\chi'(H_p)\big)\det D^2 H_p,
+$$
+proving the second identity in (14.6).
+
+On the open first quadrant $G_p^+ := G_p \cap (0, \infty)^2$, change variables to generalized polar coordinates $x = \rho(\cos\theta)^{1/p}$, $y = \rho(\sin\theta)^{1/p}$ ($\rho \in (0, 1)$, $\theta \in (0, \frac{\pi}{2})$). Then $H_p = \frac12\rho^2$, the Jacobian determinant is $\frac{\partial(x, y)}{\partial(\rho, \theta)} = \frac{\rho}{p}(\cos\theta)^{1/p - 1}(\sin\theta)^{1/p - 1}$, and $\sqrt{\det D^2 H_p} = \sqrt{2p - 1}(\cos\theta)^{1 - 1/p}(\sin\theta)^{1 - 1/p}$. The angular factors cancel identically in the product: $\sqrt{\det D^2 H_p}\,dx\,dy = \frac{\sqrt{2p - 1}}{p}\rho\,d\rho\,d\theta$. Integrating over $4$ symmetric quadrants gives $\int_{G_p}\sqrt{\det D^2 H_p} = 4\cdot\frac{\sqrt{2p - 1}}{p}\cdot\frac12\cdot\frac{\pi}{2} = \pi\frac{\sqrt{2p - 1}}{p}$, and putting $f(\lambda) := \lambda\chi(\lambda)^2$ ($\lambda = \frac12\rho^2$, $d\lambda = \rho\,d\rho$) yields
+$$
+\int_{G_p} \sqrt{\big|\det D w_p\big|}\,dx\,dy
+\ =\ 2\pi\,\frac{\sqrt{2p - 1}}{p}\int_0^{1/2} \sqrt{|f'(\lambda)|}\,d\lambda.
+$$
+On $[0, \beta]$, $\chi' \ge 0 \implies f' \ge 0$, so $\int_0^\beta |f'| = f(\beta) - f(0) = \beta$. On $[\beta, \frac12]$, $\chi' \le 0$ and $\chi \in [0, 1]$ give $|f'| \le \chi^2 - \lambda(\chi^2)'$, so integration by parts yields $\int_\beta^{1/2}|f'| \le \beta + 2\int_\beta^{1/2}\chi^2 \le \beta + 2(\frac12 - \beta) = 1 - \beta$. Hence $\int_0^{1/2}|f'| \le 1$, and Cauchy–Schwarz gives $\int_0^{1/2}\sqrt{|f'|} \le \frac{1}{\sqrt{2}}$, proving (14.7).
+
+**Part 2.** For any traceless $2\times 2$ matrix $M$ with singular values $s_1 \ge s_2 \ge 0$, $s_1 s_2 = |\det M|$ implies $s_2 \le \sqrt{|\det M|}$. Under the anisotropic rescaling $z \mapsto (\frac{s_1}{2} z_1, \frac{s_2}{2} z_2)$ onto a rectangle $Z$ of sides $s_1, s_2$ and turn time $T \le 2|G_p| \le 8$ (`refs/sweeping-parallel-bands.tex` Lemma 4), $D w_Z$ is conjugate to $D w_p$ (preserving $\det$ pointwise) while $dX\,dY = \frac{s_1 s_2}{4}\,dx\,dy$, so $\int_Z \sqrt{|\det(T D w_Z)|}\,dX\,dY \le 2 s_1 s_2\cdot\frac{2\pi}{\sqrt{p}} = \frac{4\pi}{\sqrt{p}} s_1 s_2$ (invariant under smooth time-reparametrization by $1$-homogeneity of $\sqrt{|\det(\cdot)|}$). In `refs/sweeping-parallel-bands.tex` Theorem 1 ($B = J = n$), every shear $S_t$ and $T_{R_I}(\Delta)$ has $\det D_x b \equiv 0$; at each width $\ell_j$, the quarter turns $Q_I$ have total rectangle area $1$, and the two exchanges $E_I$ (each consisting per row of $4$ half-turns of areas $2\ell_j^2, \frac12\ell_j^2, \frac12\ell_j^2, \ell_j^2$) have total rectangle area $< 8$. Summing across $n$ widths gives $\int_0^1\int_{\mathbb T^2}\sqrt{|\det D_x b|}\,dz\,dt \le \frac{4\pi}{\sqrt{p}}\cdot 9 n = \frac{36\pi n}{\sqrt{p}} \le \delta$, proving (14.8). $\square$
+
+*Remark (Miter-joint mechanism).* As $p \to \infty$, $H_p(x, y) \to \frac12\max(|x|, |y|)^2$: on each of the four triangles $\{|x| > |y|\}$ and $\{|y| > |x|\}$ the velocity is an exact rank-1 shear ($(0, x)$ or $(-y, 0)$), and across the diagonals $x = \pm y$ the velocity jumps tangentially, forming pure rank-1 $45^\circ$ **miter-joint shear sheets**. Thus even on the sharp $O(L/\log L)$ mixer `refs/sweeping-parallel-bands.tex`, spatial rank-2 mass vanishes completely and every $90^\circ$ turn is paid purely by rank-1 shear mass whose direction turns across miter joints.
+
+---
+
+### 14.3 Obstructions Closing Comoving Nested Rigid-Disk Turns, Single-Scale `(Q0)` / Rotating Shears, and Tiny-Angle Shear Amplification [PROVED — 2026-11-26 23:18 EST]
+
+**Theorem 14.3 (Exact obstructions to $o(L/\log L)$ mixing and single-scale `(Q0)` / rotating-shear bounds).**
+1. *(Symmetric-strain lower bound for comoving nested rigid-disk rotations — closing the $M_{\mathrm{ov}} = \omega(1)$ escape hatch of §12.6)* *Let $J \ge 1$. For each $j = 1, \dots, J$, let $b_j \in C^\infty([0, 1]\times\mathbb T^2; \mathbb R^2)$ be a superposition of smooth radial vortices supported in pairwise disjoint disks $\{B_{R_{j, \alpha}}(c_{j, \alpha})\}_{\alpha \in \mathcal I_j}$ ($R_{j, \alpha} < \frac14$), given on $B_{R_{j, \alpha}}(c_{j, \alpha})$ (writing $r := |z - c_{j, \alpha}|$) by*
+   $$
+   b_j(t, z) \ =\ \dot\theta_{j, \alpha}(t)\,\omega_{j, \alpha}(r)\,(z - c_{j, \alpha})^\perp,
+   $$
+   *where $\omega_{j, \alpha} \in C^\infty([0, \infty); [0, 1])$ equals $1$ on $[0, r_{j, \alpha}]$ (rigid-rotation core $D_{j, \alpha} := B_{r_{j, \alpha}}(c_{j, \alpha})$) and $0$ on $[R_{j, \alpha}, \infty)$, with net angle variation $\Theta_{j, \alpha} := \int_0^1 |\dot\theta_{j, \alpha}(t)|\,dt$ (arbitrary signs allowed). Assume the zero-Jacobian-blowup nesting condition: for every $j \ge 2$ and $\alpha \in \mathcal I_j$, $B_{R_{j, \alpha}}(c_{j, \alpha}) \subset D_{j-1, \beta}$ for some $\beta \in \mathcal I_{j-1}$. Let $b(t, z)$ be the Eulerian velocity field generating the comoving composition $F_t^{(J)} := X_t^{(1)}\circ\cdots\circ X_t^{(J)}$. Then*
+   $$
+   \operatorname{cost}(b) \ \ge\ \sqrt{2}\sum_{j=1}^J \sum_{\alpha \in \mathcal I_j} \Theta_{j, \alpha}\,|D_{j, \alpha}|.
+   \tag{14.9}
+   $$
+   *In particular, if $\Theta_{j, \alpha} \ge \frac{\pi}{2}$ for all $j, \alpha$ and $|\bigcup_{\alpha\in\mathcal I_J} D_{J, \alpha}| \ge \frac12$, then $\operatorname{cost}(b) \ge \frac{\pi}{2\sqrt{2}}\,J > 1.11\,J$.*
+2. *(Single-scale `(Q0)` bound and self-contained single-final-scale Cooperman bound for arbitrary time-varying rational shear directions)*
+   - *(a)* *For every pure $S_V + S_H$ flow $b$ of cost $A$, every $\mu$ with $\mu_1, \mu_2 \le \mathrm{Leb}$, and every dyadic scale $q \ge 1$, the set $E_q := \{(u, v) : \exists\, r < m_{\mathrm{sh}}(u, v) \text{ with } r_r(u, v) \in [2^{-q-1}, 2^{-q})\}$ obeys*
+     $$
+     \mu(E_q) \ \le\ 8\,A.
+     \tag{14.10}
+     $$
+   - *(b)* *For every finite time-alternation $b$ on $[0, 1]\times\mathbb T^2$ of smooth periodic 1D shears in arbitrary rational directions $k_q \in \mathbb Z^2\setminus\{0\}$ (smooth on each subinterval of a finite partition of $[0, 1]$, with arbitrary switching frequency) of total cost $A$, every $\varepsilon \in (0, \frac{1}{16})$, every $\mu$ with $\mu_1, \mu_2 \le \mathrm{Leb}$, and every fixed final dyadic scale $k \ge 3$,*
+     $$
+     \iint_{\{d(X_1 u, X_1 v) \in [2^{-k-1}, 2^{-k})\}} \log^+\frac{d_\varepsilon(X_1 u, X_1 v)}{d_\varepsilon(u, v)}\,d\mu(u, v)
+     \ \le\ 32 + 448\,A.
+     \tag{14.11}
+     $$
+3. *(AM–GM barriers for tiny-angle $\theta$-rotations + steady shears and unbalanced pure-$S_V + S_H$ strip-global maps)*
+   - *(a)* *In any $J$-round linear composition $M^J$ where each round applies a vertical shear of slope $B/J$ (total steady shear cost $B$) and a rotation of angle $\theta \in (0, \frac{\pi}{2}]$ (cost $c_0\theta$ per round, total cost $B + c_0\theta J$), the spectral radius satisfies $\rho(M) \le 1 + \sqrt{\frac{B\theta}{J}} + \frac{B\theta}{J}$; hence achieving $\rho(M)^J \ge e^L$ forces $B + c_0\theta J \ge \sqrt{c_0}\,L$ (worse than $L/\log L$).*
+   - *(b)* *In any $J$-round unbalanced pure-$S_V + S_H$ strip-global map (vertical slope $B$ on $M$ strips of total area $\alpha$, horizontal slope $s_H$ on $\mathbb T$ with $B s_H \ge 1$), total cost $A = J(2 B\alpha + 2 s_H) \ge 4 J\sqrt{\alpha}$ forces $\alpha J \le \frac{A^2}{16 J} \le \frac{A^2}{16}$.*
+
+*Proof.*
+**Part 1.** Put $F_t^{(0)} := \mathrm{Id}$ and $F_t^{(j)} := X_t^{(1)}\circ\cdots\circ X_t^{(j)}$. By the chain rule, $b(t, z) = \sum_{j=1}^J \tilde b_j(t, z)$ where $\tilde b_j(t, z) := \big(D F_t^{(j-1)}((F_t^{(j-1)})^{-1}(z))\big)\,b_j(t, (F_t^{(j-1)})^{-1}(z))$. By induction on $j$ using the nesting hypothesis, on each support disk $B_{R_{j, \alpha}}(c_{j, \alpha})$, every coarser map $X_t^{(k)}$ ($1 \le k < j$) restricts to an exact rigid rotation, so $F_t^{(j-1)}$ restricts to an affine orientation-preserving isometry $w \mapsto c_{j, \alpha}(t) + Q_{j, \alpha}(t)(w - c_{j, \alpha})$ with $Q_{j, \alpha}(t) \in SO(2)$. Because $Q \in SO(2)$ commutes with $(\cdot)^\perp$, $\tilde b_j(t, z)$ is the exact radial vortex $\dot\theta_{j, \alpha}(t)\,\omega_{j, \alpha}(|z - c_{j, \alpha}(t)|)\,(z - c_{j, \alpha}(t))^\perp$ supported in $B_{R_{j, \alpha}}(c_{j, \alpha}(t))$.
+
+Define the pushed-forward open boundary annuli $A_{j, \alpha}(t) := F_t^{(j-1)}(B_{R_{j, \alpha}}(c_{j, \alpha}) \setminus \overline{D_{j, \alpha}})$ and $A_j(t) := \bigcup_{\alpha \in \mathcal I_j} A_{j, \alpha}(t)$. Since $\operatorname{supp}(b_m) \subset D_k := \bigcup_\beta D_{k, \beta}$ for every $m > k$, each $X_t^{(m)}$ preserves $D_k$, so $\operatorname{supp}(\tilde b_j(t)) \subset F_t^{(j-1)}(D_k) = F_t^{(k-1)}(D_k)$ for all $k < j$, which is disjoint from $A_k(t) = F_t^{(k-1)}(\operatorname{supp}(b_k)\setminus\overline{D_k})$. Therefore:
+- the open annuli $\{A_{j, \alpha}(t)\}_{1 \le j \le J,\, \alpha \in \mathcal I_j}$ are **pairwise disjoint** at every $t \in [0, 1]$;
+- on $A_{j, \alpha}(t)$, $\tilde b_k(t, \cdot) \equiv 0$ in a neighborhood for all $k > j$, while for every $k < j$, $A_{j, \alpha}(t) \subset F_t^{(k-1)}(D_k)$ lies inside a level-$k$ rigid core where $D_x\tilde b_k(t, z) = \dot\theta_{k, \gamma}(t)\begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$ is skew-symmetric and thus has **identically zero symmetric part** $\mathcal S(D_x\tilde b_k) := \frac12(D_x\tilde b_k + (D_x\tilde b_k)^T) \equiv 0$!
+
+Hence $\mathcal S(D_x b(t, z)) = \mathcal S(D_x\tilde b_j(t, z))$ pointwise on $A_{j, \alpha}(t)$. Writing $(x_1, x_2) := z - c_{j, \alpha}(t)$, $r := \sqrt{x_1^2 + x_2^2}$, and $g(r) := \dot\theta_{j, \alpha}(t)\,\omega_{j, \alpha}(r)$, direct differentiation gives
+$$
+\mathcal S(D_x\tilde b_j) \ =\ \frac{g'(r)}{2 r}\begin{pmatrix} -2 x_1 x_2 & x_1^2 - x_2^2 \\ x_1^2 - x_2^2 & 2 x_1 x_2 \end{pmatrix},
+\qquad
+\big|\mathcal S(D_x\tilde b_j)\big|_F \ =\ \frac{1}{\sqrt{2}}\,r\,|g'(r)| \ =\ \frac{1}{\sqrt{2}}\,r\,|\dot\theta_{j, \alpha}(t)|\,|\omega'_{j, \alpha}(r)|.
+$$
+Since $|M|_F \ge |\mathcal S(M)|_F$ pointwise and $\int_{r_{j, \alpha}}^{R_{j, \alpha}} |\omega'_{j, \alpha}(r)|\,dr \ge |\omega_{j, \alpha}(R_{j, \alpha}) - \omega_{j, \alpha}(r_{j, \alpha})| = 1$, integrating over the pairwise disjoint annuli $A_{j, \alpha}(t)$ and $t \in [0, 1]$ yields
+$$
+\operatorname{cost}(b)
+\ \ge\ \sum_{j=1}^J \sum_{\alpha \in \mathcal I_j} \int_0^1 |\dot\theta_{j, \alpha}(t)|\,dt \int_{r_{j, \alpha}}^{R_{j, \alpha}} \frac{1}{\sqrt{2}}\,r\,|\omega'_{j, \alpha}(r)| \cdot 2\pi r\,dr
+\ \ge\ \sqrt{2}\sum_{j=1}^J \sum_{\alpha \in \mathcal I_j} \Theta_{j, \alpha}\,\pi r_{j, \alpha}^2,
+$$
+proving (14.9). Because nesting implies $D_J \subset D_{J-1} \subset \cdots \subset D_1$, $|D_J| \ge \frac12$ gives $|D_j| \ge \frac12$ for all $j = 1, \dots, J$, yielding $\operatorname{cost}(b) \ge \frac{\pi}{2\sqrt{2}} J$.
+
+**Part 2.**
+*(a)* For every $(u, v) \in E_q$, pick the unique reset index $r < m_{\mathrm{sh}}(u, v)$ with $r_r(u, v) \in [2^{-q-1}, 2^{-q})$ (unique since $r_{r+1} \ge 2 r_r$), and let $\sigma_r := \min(A_1, A_2) \in (\tau_r, \tau_{r+1}]$. Split $E_q = E_q^{(H)} \cup E_q^{(V)}$ according to whether $\sigma_r = A_1$ or $\sigma_r = A_2$. On $E_q^{(H)}$, $\Delta_1$ increases from $\le r_r$ to $2 r_r$ during $[\tau_r, \sigma_r]$ while $\Delta_2(t) \le 2 r_r < 2\cdot 2^{-q}$, so
+$$
+2^{-q-1} \ \le\ r_r \ \le\ \int_{\tau_r}^{\sigma_r} \mathbf 1_{T_H}(t)\,|g_H(t, X_{t, 2} v) - g_H(t, X_{t, 2} u)|\,dt
+\ \le\ \int_0^1 \mathbf 1_{T_H}(t)\int_{X_{t, 2}(u) - 2\cdot 2^{-q}}^{X_{t, 2}(u) + 2\cdot 2^{-q}} |g'_H(t, y)|\,dy\,dt.
+$$
+Integrating over $(u, v) \in E_q^{(H)}$ using $\mu_1 \le \mathrm{Leb}$, area preservation of $X_t$, and Tonelli ($\mathrm{Leb}(\{z \in \mathbb T^2 : |z_2 - y| \le 2\cdot 2^{-q}\}) = 4\cdot 2^{-q}$) gives $2^{-q-1}\mu(E_q^{(H)}) \le 4\cdot 2^{-q} A_H$, so $\mu(E_q^{(H)}) \le 8 A_H$. Symmetrically $\mu(E_q^{(V)}) \le 8 A_V$, giving $\mu(E_q) \le 8(A_H + A_V) = 8 A$.
+
+*(b)* Fix $k \ge 3$ ($P := 2\cdot 2^{-k} \le \frac14$) and let $\mathcal D_k$ be the $16$ open stripe sets $V_m := \{(x_1, x_2) \in \mathbb T^2 : (x_1 - a_m) \bmod P \in (0, \frac{P}{2})\}$ and $H_m := \{(x_1, x_2) \in \mathbb T^2 : (x_2 - a_m) \bmod P \in (0, \frac{P}{2})\}$ ($a_m := \frac{m}{4} 2^{-k}$, $m = 0, \dots, 7$). Each $D \in \mathcal D_k$ has $|D| = \frac12$. For any $z, w \in \mathbb T^2$ with $d(z, w) \in [2^{-k-1}, 2^{-k})$ avoiding the null union of stripe boundaries, $\max(d_{\mathbb T}(z_1, w_1), d_{\mathbb T}(z_2, w_2)) \in [\frac{1}{2\sqrt{2}} 2^{-k}, 2^{-k})$; since $\frac{1}{2\sqrt{2}} > \frac14$ and $2^{-k} = \frac{P}{2}$, the shorter coordinate arc between $z_i$ and $w_i$ contains at least one grid point $a_m$ while its length is $< \frac{P}{2}$ (so it cannot contain $a_m + \frac{P}{2}$), putting $z$ and $w$ on opposite sides of some $D \in \mathcal D_k$.
+
+Now pass to the time-reversed flow $Y_t := X_{1 - t}\circ X_1^{-1}$ (generated by $\bar b(t, z) := -b(1 - t, z)$, same cost $A$, $Y_1 = X_1^{-1}$). For any fixed $D_0 \in \mathcal D_k$, put $D_t := Y_t(D_0)$ ($|D_t| = \frac12$), $d(t, z) := \operatorname{dist}_{\mathbb T^2}(z, D_t^c)$ (note $\pi d(t, z)^2 \le |D_t| = \frac12 \implies d(t, z) < 0.40 < \frac12$ everywhere, so $B_{d(t, z)}(z)$ embeds isometrically in $\mathbb T^2$), and
+$$
+\widetilde E_k(t) \ :=\ \int_{D_t} \log^+\frac{2^{-k}}{\max(\varepsilon, d(t, z))}\,dz \ =\ \int_{D_0} \log^+\frac{2^{-k}}{\max(\varepsilon, d(t, Y_t u))}\,du.
+$$
+At $t = 0$, $d(0, u) \le 2^{-k-1}$ on $D_0$, so $\widetilde E_k(0) \le \frac12\cdot\frac{2}{2^{-k}}\int_0^{2^{-k-1}}\log\frac{2^{-k}}{x}\,dx = \frac{\log 2 + 1}{2} < 1$. For each $u \in D_0$, $t \mapsto \ell(t, u) := \log^+\frac{2^{-k}}{\max(\varepsilon, d(t, Y_t u))}$ is uniformly Lipschitz on $[0, 1]$, has $\partial_t\ell = 0$ a.e. where $d(t, Y_t u) \notin (\varepsilon, 2^{-k})$, and for a.e. $(t, u)$ with $d(t, Y_t u) \in (\varepsilon, 2^{-k})$ (where $d(t, \cdot)$ is differentiable at $z := Y_t u$ with unique closest boundary point $f(z) = Y_t v_* \in \partial D_t$), comparing $d(t + h, Y_{t+h} u) \le d_{\mathbb T^2}(Y_{t+h} u, Y_{t+h} v_*)$ as $h \to 0^-$ yields $\partial_t d(t, Y_t u) \ge \frac{(\bar b(t, z) - \bar b(t, f(z)))\cdot(z - f(z))}{d(t, z)}$, whence
+$$
+\partial_t \ell(t, u) \ \le\ \frac{\big(\bar b(t, f(z)) - \bar b(t, z)\big)\cdot\big(z - f(z)\big)}{d(t, z)^2}.
+$$
+At a.e. $t \in [0, 1]$, $\bar b(t, \zeta) = g(t, \zeta\cdot n)\,e$ ($n \perp e$ unit vectors). Writing the unique shortest lift $f(z) - z = \alpha(z)\,n + \beta(z)\,e$ ($\alpha(z)^2 + \beta(z)^2 = d(t, z)^2 < 0.16$), every point $z + s\,n$ with $s$ strictly between $0$ and $\alpha(z)$ lies in $B_{d(t, z)}(z) \subset D_t$, so the Fundamental Theorem of Calculus gives $|\bar b(t, f(z)) - \bar b(t, z)| \le \int_{\min(0, \alpha(z))}^{\max(0, \alpha(z))} |D_x\bar b(t, z + s\,n)|_F\,ds$. Substituting $w := z + s\,n \in D_t$ (which preserves Lebesgue measure on $\mathbb T^2$ for every $n \in \mathbb S^1$) gives $\widetilde E'_k(t) \le \int_{D_t}|D_x\bar b(t, w)|_F\,I(w)\,dw$, where (putting $d_0 := d(t, w) > 0$)
+$$
+I(w) \ :=\ \int_{-1/2}^{1/2} \mathbf 1_{\{z := w - s n \in D_t,\; s \in [\min(0, \alpha(z)), \max(0, \alpha(z))]\}}\,\frac{\sqrt{d(t, z)^2 - \alpha(z)^2}}{d(t, z)^2}\,ds.
+$$
+By $1$-Lipschitzness of $d(t, \cdot)$, $d_0 - |s| \le d(t, z) \le d_0 + |s|$: on $\{|s| \le \frac12 d_0\}$, the integrand is $\le \frac{1}{d(t, z)} \le \frac{2}{d_0}$ (integral $\le 2$); on $\{|s| > \frac12 d_0\}$, $|\alpha(z)| \ge |s|$ gives $\frac{\sqrt{d(t, z)^2 - \alpha(z)^2}}{d(t, z)^2} \le \frac{\sqrt{2 d_0 |s| + d_0^2}}{|s|^2} \le \frac{2\sqrt{d_0}}{|s|^{3/2}}$ (since $d_0 < 2|s|$), integrating over both signs $\pm$ to $\le 4\sqrt{d_0}\int_{d_0/2}^\infty s^{-3/2}\,ds = 8\sqrt{2}$. Hence $I(w) \le 2 + 8\sqrt{2} < 14$ everywhere, giving $\widetilde E_k(1) \le 1 + 14\,A$. Finally, for $\mu$-a.e. $(u, v)$ with $d(X_1 u, X_1 v) \in [2^{-k-1}, 2^{-k})$, some $D \in \mathcal D_k$ separates $X_1 u$ and $X_1 v$, so either $u \in X_1^{-1}(D)$ and $d_\varepsilon(u, v) \ge \max(\varepsilon, \operatorname{dist}(u, X_1^{-1}(D^c)))$, or the symmetric condition holds for $v$. Summing $\widetilde E_k(1)$ over the $16$ sets $D \in \mathcal D_k$ and both marginals ($\mu_1, \mu_2 \le \mathrm{Leb}$) yields (14.11).
+
+**Part 3.**
+*(a)* For $M = \begin{pmatrix} 1 & 0 \\ B/J & 1 \end{pmatrix}\begin{pmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{pmatrix}$ ($\det M = 1$), $|\operatorname{tr} M| = |2\cos\theta - \frac{B}{J}\sin\theta| \le 2 + \frac{B\theta}{J}$. Setting $x := \frac{B\theta}{J} > 0$, $\rho(M) \le \frac{2 + x + \sqrt{(2 + x)^2 - 4}}{2} = 1 + \frac{x}{2} + \frac{\sqrt{4 x + x^2}}{2} \le 1 + \sqrt{x} + x$. Put $u := \frac{L}{J} > 0$; then $\rho(M)^J \ge e^L$ gives $\sqrt{x} + x \ge e^u - 1$. If $u \ge 1$, then either $u \ge \log 3$ (so $x + \sqrt{x} \ge 2 \implies x \ge 1 \implies 2 x \ge e^u - 1 \ge \frac23 e^u \implies x \ge \frac13 e^u > \frac14 e^u$) or $u \in [1, \log 3)$ (so $x + \sqrt{x} \ge e - 1 \implies \sqrt{x} > 0.902 \implies x > 0.81 > \frac34 > \frac14 e^u$); hence $x \ge \frac14 e^u$ for all $u \ge 1$. If $u \in (0, 1)$, then $x + \sqrt{x} \ge e^u - 1 \ge u$ gives $x \ge 1 > \frac14 u^2$ when $x \ge 1$ and $2\sqrt{x} \ge u \implies x \ge \frac14 u^2$ when $x < 1$. By AM–GM, $B + c_0\theta J \ge 2\sqrt{c_0 B\theta J} = 2\sqrt{c_0}\,J\sqrt{x}$: for $u \ge 1$ this is $\ge \sqrt{c_0}\,J e^{L/(2 J)} \ge \frac{e}{2}\sqrt{c_0}\,L > \sqrt{c_0}\,L$ (as $e^t \ge e t$), and for $u \in (0, 1)$ this is $\ge \sqrt{c_0}\,J u = \sqrt{c_0}\,L$.
+*(b)* Immediate from AM–GM: $A = 2 J(B\alpha + s_H) \ge 4 J\sqrt{B s_H \alpha} \ge 4 J\sqrt{\alpha}$. $\square$
+
+---
+
+### 14.4 Adversarial Counterexample Audit & Numerical Verification [NUMERICAL / HEURISTIC — 2026-11-26 23:18 EST]
+
+#### 1. Verification of Theorems 14.1–14.3 (`scripts/verify_sec14.c`) `[NUMERICAL]`
+Compiled with `clang -O2 -Wall -Wextra -Werror -lm` (`0` warnings, `TOTAL VIOLATIONS: 0`):
+- **Theorem 14.1 (`test1_thm14_1`):** Across $1{,}000$ continuous oscillating/growing pair trajectories ($\Lambda = 2\sqrt{20} = 8.944272$), exact IVT level-hitting partitions achieved $\max\text{ratio} = 8.944272 \le \Lambda$ (`0` violations). On the smooth tiny-cost vertical step shear $S_c$ paired via $T(x_1, x_2) = (-x_1, x_2 - 2 x_1)$ across $c \in \{10^{-1}, 10^{-2}, 10^{-3}, 10^{-4}\}$, $E_\varepsilon/c \in \{0.993, 1.586, 2.163, 2.739\}$ (growing by $+0.576 \approx \frac14\ln 10$ per decade, exceeding $\frac{1}{10}\log\frac{1}{4 c}$) and fractional progress $/c \in \{2.554, 4.182, 5.810, 7.438\}$ (growing by $+1.628 \approx \frac{1}{\sqrt2}\ln 10$ per decade), while completed factor-$2$ doublings $/c$ remained identically **`0.262 <= 8.0`** across all four orders of magnitude.
+- **Theorem 14.2 (`test2_thm14_2`):** Across $p \in \{2, 4, 8, 16, 32, 64\}$, pointwise determinant identities (14.6) matched to relative error $\le 2.1\times 10^{-14}$; singularity-free $8$-fold quadrature matched $\int_{G_p}\sqrt{\det D^2 H_p} = \pi\frac{\sqrt{2p - 1}}{p}$ to $4$–$5$ digits ($2.72070 \to 0.55313$ vs. exact $0.55319$), $\int_{G_p}\sqrt{|\det D w_p|} \in \{3.0927, 2.3621, 1.7289, 1.2427, 0.8858, 0.6288\} < \frac{2\pi}{\sqrt{p}}$, and $\int_{G_p} s_2(D^2 H_p)$ decayed $1.6319 \to 0.0925$, while $\int_{G_p}|D w_p|_F$ converged monotonically upward to **$14.532$** (miter-joint shear mass).
+- **Theorem 14.3 (`test3` & `test4`):** On $J = 1, \dots, 6$ nested alternating-sign ($\pm\frac{\pi}{2}$) comoving rigid-disk rotations, $\text{cost}_{\mathrm{sym}}/\mathrm{LB} = 1.06499$ (thin annuli) and $1.43210$ (fat annuli) identically across all $J$, with $\text{cost}_{\mathrm{full}}/\mathrm{LB} \in [1.52, 2.90]$ (`0` violations). Exact Cooperman kernel quadrature gave $11.176938 \le 2 + 8\sqrt{2} = 13.313708 < 14$; $16$-stripe separation across $k = 3, \dots, 10$ ($160{,}000$ random pairs) had **`missed = 0`**.
+
+#### 2. Comprehensive Adversarial Counterexample Audit Against `(Q0)` and `(S1)` (`scratch/explore_sec14*.c`) `[NUMERICAL]`
+Before establishing the obstructions above, we tested $24+$ adversarial smooth and pure-$S_V + S_H$ families — including exact Hungarian-algorithm maximization of $M_{\mathrm{sh}}$ and $E_\varepsilon$ over all $\mu_1, \mu_2 \le \mathrm{Leb}$ on $16\times 16$ grids, $2{,}000+$ simulated-annealing optimizations of $16$-step pure $S_V + S_H$ flows, and $12$ multiscale measure-preserving pairings down to $\varepsilon = 10^{-9}$ ($K_\varepsilon = 30$ dyadic scales):
+
+| Adversarial Family | Regime / Cost $A$ | Best $M_{\mathrm{sh}} / A$ | Best $E_\varepsilon / A$ | Notes |
+|---|---|---|---|---|
+| Dual sweeping step fronts $x = t, y = t$ ($h = 2, 8$) | Pure $S_V + S_H$, $A = 8, 32$ | $0.206$ | $0.180$ | Diagonal surfing strip width $r \implies \sum k r = O(1)$ |
+| Dyadic intersecting jumps at $(0, 0)$ ($16$ scales) | Pure $S_V + S_H$, $A = 1$ | **$0.281$** | **$0.811$** | Active box area $r^2 \implies \sum k r^2 = O(1)$ |
+| $256$ alternating tiny jumps (same / sweeping / golden / vdC) | Pure $S_V + S_H$, $A = 2$, $\varepsilon = 10^{-9}$ | $0.088$ | $0.263$ | Zero $\log Q$ accumulation across $Q = 256$ steps |
+| Cooperman random-duration sine shears ($A = 1, 4, 16, 64$) | Pure $S_V + S_H$, $\varepsilon = 10^{-9}$ | $0.167$ | $0.213$ | Max single-pair $m_{\mathrm{sh}} = 18$ at $A = 64$, linear in $A$ |
+| $16$ nested ramps & $1, 4, 16, 64$ diagonal box mixers | Pure $S_V + S_H$, $A = 1$, $\varepsilon = 10^{-9}$ | $0.048$ | $0.202$ | Flat across $64\times$ packing multiplicity |
+| Simulated annealing maximizing exact Hungarian $M_{\mathrm{sh}}$ | Pure $S_V + S_H$, $A \in [0.25, 4]$ | $0.250$ | $0.657$ | Saturates at $M_{\mathrm{sh}} = 1.00$ at $A = 4$ |
+| Rotating periodic/sharp/sweeping shear sheets ($\Omega \le 25$) | General smooth, $A \in [0.65, 7.23]$ | — | $0.281$ | Rotating-frame Hamiltonian saddle area $\times \lambda \sim \delta \ll 1$ |
+| Snaking curved shear sheets (steady / traveling / sweeping) | General smooth, $A \approx 20.5$ | — | $0.043$ | Near-integrable streamlines, linear separation |
+| Aref blinking vortices ($4\times, 12\times$, $r_0 = 0.03, 0.01$) | General smooth, $A \in [17, 38]$ | — | $0.135$ | $\max\log S = 11.10$ on small area; $(\log S/\log R)/A \le 0.031$ |
+| $16$-angle rational lattice pinwheel & sawtooth shears | Zero rank-2, $A \in [1, 8]$ | — | $0.226$ | Satisfies Theorem 14.3(2b) at every final scale |
+
+#### 3. Exact Synthesis of What Neon's Proof of `(Q0)` and `(S1)` Needs `[HEURISTIC]`
+Every counterexample attempt failed for structural reasons that directly pinpoint the mechanism required for Neon's proof of `(Q0)` and smooth `(S1)`:
+1. **Why rank-2 and fixed-time spatial detectors fail — and what replaces them:** By Theorem 14.2, even `refs/sweeping-parallel-bands.tex` has arbitrarily small total $\int\sqrt{|\det D_x b|} \le \delta$, executing every turn via $45^\circ$ diagonal miter-joint shear sheets. Resets cannot be charged to spatial rank-2; they must detect **transverse shear-direction turning** (in time, as in `(Q0)`, or in space across miter joints).
+2. **Why `(Q0)` fails under step-by-step linearization yet holds empirically ($\le 0.281 A$):** Writing $f_q(t, z_2)$ for the $y$-marginal density of pairs active in their scale-$2^{-q}$ horizontal doubling phase $[\tau_r, \tilde\sigma_r]$ ($\sum_q f_q \le 1$ pointwise), the instantaneous multi-scale weight $W_H(t, y) := \sum_q 2^q \int_{y - 2\cdot 2^{-q}}^{y + 2\cdot 2^{-q}} f_q(t, z_2)\,dz_2$ has spatial average $\int_{\mathbb T} W_H(t, y)\,dy \le 4$ (so flat gradients give $\le 8 A$), **yet** can spike to $W_H(0, 0) = K_\varepsilon$ at a single jump $y = 0$ (dyadic shells), and fractional progress per tiny step of cost $c$ blows up as $\frac{c}{4\sqrt2}\log\frac{1}{4 c}$ (Theorem 14.1(3a)). Every attempt to sustain $W_H(t, y_*(t)) \gg 1$ long enough to produce **completed** resets $m_{\mathrm{sh}} \gg A$ failed because: (i) on a stationary jump of height $h$, shell $q$ completes in time $2^{-q}/h$ and exits, summing $\sum_q 2^{-q} = O(1)$; (ii) on a sweeping jump $y = t$, keeping pairs straddling $y = t$ across $K$ dyadic scales requires a transverse vertical shear $b_V(t, x)$ of jump $\ge 1$ inside the $2^{-K}$-neighborhood of $u_1$ at entry time $t = u_2(0)$, restricting the surfing set to a 1D diagonal tube of area $O(2^{-K})$ per scale; and (iii) completed factor-$2$ doublings per step obey the $\log(1/c)$-free weak-$(1, 1)$ bound $\le 8 c$ (Theorem 14.1(3b)). Thus Neon's proof of `(Q0)` must couple **completed-doubling stopping times** (not fractional increments) with the **2D transversality** of $b_V(t, x)$ and $b_H(t, y)$ (or upgrade Theorem 14.3(2b)'s single-final-scale Cooperman bound across scales).
+3. **Why no tested construction beats $L/\log L$:** Steady multi-scale turns are killed by Theorem 12.1(2); sweeping-front exchanges by Theorem 12.3; low-overlap interleaved schemes by Theorem 12.5 / Corollary 12.6; comoving nested square turns by §12.1 Jacobian blowup; comoving nested rigid-disk turns by Theorem 14.3(1)'s symmetric-strain bound; tiny-angle rotations + steady/sweeping shears by Theorem 14.3(3a) & Theorem 12.3; and arbitrary rotating/multi-angle pure shears by Cooperman's Theorem 1 / Theorem 14.3(2b).

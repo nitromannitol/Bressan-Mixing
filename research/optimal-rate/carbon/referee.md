@@ -50,6 +50,12 @@ Updated 2026-11-26 21:50 EST, against `research.md` as of 21:49 (2014 lines). §
 - *Routes it rules out:* reset rules that read only the fixed-time spatial rank-two part or the alignment error (a smooth box mixer with exactly rank-one aligned gradients still stretches exponentially in $\mathcal R_*$); per-step bounds on the global Cooperman functional; additive-in-time Bianchini–Seis bounds; and weak-log tail bounds of the form $CA/K$.
 - None of these flows violates (S1) or mixes cheaply.
 
+*Update 23:24 EST: construct §14 (all Correct; `~/bressan-construct/referee.md` Entry 18).*
+- Neon's reset reduction is a real reduction only for $q=0$; for $q>0$ it is equivalent to (S1).
+- **The sharp construction can be smoothed with total rank-two mass $\le\delta$** (uniform turn cost, determinant identity for the rounded-square turns). So resets toward (S1) must be charged to the turning of the shear direction, not to the rank-two part.
+- For pure two-direction shear flows (problem (Q0)), doubling resets at any single scale have mass $\le8A$; what is open is the overlap of scales.
+- Comoving nested rigid-disk turns cost $\gtrsim J$.
+
 | Claim (location in `research.md`) | Verdict | One line |
 |---|---|---|
 | Proposition 1.1 (lines 28–45) | **Correct** | A divergence-free trigonometric polynomial is a finite sum of shears, and Fejér means do not increase the cost. Elementary; it is the same observation as Proposition 3.2 of the Neon notes in another form. |

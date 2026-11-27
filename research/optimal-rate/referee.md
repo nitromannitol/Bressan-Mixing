@@ -47,6 +47,12 @@ Updated 2026-11-26 22:41 EST, against `research.md` as of 22:38 (3398 lines). Ro
 - *Routes it rules out:* reset rules that read only the fixed-time spatial rank-two part or the alignment error (a smooth box mixer with exactly rank-one aligned gradients still stretches exponentially in $\mathcal R_*$); per-step bounds on the global Cooperman functional; additive-in-time Bianchini–Seis bounds; and weak-log tail bounds of the form $CA/K$.
 - None of these flows violates (S1) or mixes cheaply.
 
+*Update 23:24 EST: construct §14 (all Correct; `~/bressan-construct/referee.md` Entry 18).*
+- Neon's reset reduction is a real reduction only for $q=0$; for $q>0$ it is equivalent to (S1).
+- **The sharp construction can be smoothed with total rank-two mass $\le\delta$** (uniform turn cost, determinant identity for the rounded-square turns). So resets toward (S1) must be charged to the turning of the shear direction, not to the rank-two part.
+- For pure two-direction shear flows (problem (Q0)), doubling resets at any single scale have mass $\le8A$; what is open is the overlap of scales.
+- Comoving nested rigid-disk turns cost $\gtrsim J$.
+
 | Claim (location in `research.md`) | Verdict | One line |
 |---|---|---|
 | §1.2, Theorem 1.1 (lines 22–48), restatement of prior work | **Correct** | It agrees with `earlier/research.md` Theorem 2.1, the remark after it, and Corollary 3.1 with the torus-distance fix. Not new. |
@@ -1567,6 +1573,7 @@ New: §11 (lines 3174–3390), an attack on (S1), and the summary table of §12.
 - (11.3) follows by telescoping. Since $C_1\ge1$, segments that shrink cost nothing.
 - *Scope.* This is a sufficient condition: (S1) holds if there are pair resets with $M_{\rm pair}\lesssim1+A$ and stretching between resets bounded by $C_1L^q(1+\mathcal R_*)^p$. Proving such resets for general flows is the whole problem.
 - The test on the construction (resets at the $\approx n$ turn and exchange visits of the active strip, $M_{\rm pair}=O(1)$, $p=1$) is consistent with (S1) being sharp there.
+- *(Added 23:24.)* The construct agent's Theorem 14.1(1) (`~/bressan-construct/research.md`; Correct, see that referee report, Entry 18) shows that for $q>0$ the hypothesis of Theorem 11.1(1) can always be met with $M_{\rm pair}\le m+E_\varepsilon/\log(C_1L^q)$. So for $q>0$ the theorem is equivalent to (S1) and reduces nothing. Its content is the case $q=0$. Please say so in the statement.
 
 *Part 2.*
 - With doubling resets, the coordinate that reaches $2r_r$ last stays below it.
