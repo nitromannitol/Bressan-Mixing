@@ -133,9 +133,9 @@ The locators refer to the mathematical source above. Declarations in the table u
 | Opening paragraph | `Move.measurePreserving` and `measurePreserving_compose` give area preservation for a move and a word. | Open |
 | Opening paragraph | `valid_inverse`, `compose_inverse_compose` and `compose_compose_inverse` give a valid two-sided inverse word. | Open |
 | Opening paragraph | `turnCost_inverse` and `cost_inverse` preserve the costs on reversal. `turnCost_nonneg` and `shearCost_nonneg` give their signs. | Open |
-| §1, one-sided maximal inequality | `Bressan.volume_oneSidedMaximalLevel_le` bounds each non-strict level set on the line by the integral divided by the level. | Open |
-| §1, (3), and §2, (8), (11) | `Bressan.addHaar_image_le_lintegral_abs_det_of_lipschitz` and `Bressan.lintegral_image_eq_lintegral_abs_det_mul_of_lipschitz` give the area bound and injective change of variables. | Open |
-| §1, (2) | `measurableSet_incrementSet` gives Borel witness sets. `monotone_horizontal_of_ae_partialU_nonneg` passes from a derivative sign to monotonicity on every horizontal line. | Open |
+| §1, one-sided maximal inequality | `Bressan.volume_oneSidedMaximalLevel_le` bounds each non-strict level set on the line by the integral divided by the level. | Proved |
+| §1, (3), and §2, (8), (11) | `Bressan.addHaar_image_le_lintegral_abs_det_of_lipschitz` and `Bressan.lintegral_image_eq_lintegral_abs_det_mul_of_lipschitz` give the area bound and injective change of variables. | Proved |
+| §1, (2) | `measurableSet_incrementSet` gives Borel witness sets. `monotone_horizontal_of_ae_partialU_nonneg` passes from a derivative sign to monotonicity on every horizontal line. | Proved |
 | §1, (3) | `exists_increment_homeomorph` constructs the coordinate change and bounds preimage area. `integral_partialV_comp_symm` integrates the transformed derivative. | Open |
 | §1, two cases after (3) | `volume_increment_reaching_le` and `volume_increment_not_reaching_le` bound the two alternatives by their one-sided maximal estimates. | Open |
 | Lemma 1 | `increments_bound` gives the bound on the union in each of the four orientations. | Open |
@@ -151,10 +151,10 @@ The locators refer to the mathematical source above. Declarations in the table u
 | §3, turn contribution | `Stretch.turn_contributions` bounds the expected hit count by $2ρ$ and the integrated positive turn stretch by $10ρ$. | Open |
 | §3, (14) | `Stretch.charged_subset` places a completion in the cell's shear witness set. `Stretch.measurePreserving_referenceLabel` gives the distribution of its reference point. | Open |
 | §3, dyadic count | `Stretch.count_completions_eq_sum` counts completions once. `Stretch.level_charge_le` bounds their mass at each dyadic level. | Open |
-| §3, (15) | `Stretch.sum_level_min_le` sums the level bounds to $220σ$. `Stretch.integral_portionCount_le` bounds the integrated portion count. | Open |
+| §3, (15) | `Stretch.sum_level_min_le` sums the level bounds to $220σ$. `Stretch.integral_portionCount_le` bounds the integrated portion count. | `Stretch.sum_level_min_le` proved. Others open. |
 | §3, spatial radii | `Stretch.portion_ratio_le` bounds the ratio on one portion by $4+8Q$. `Stretch.integral_portionSum_le` bounds the integrated sum of spatial averages by $Dσ$. | Open |
 | §3, (12) for step profiles | `Stretch.stretch_le_tangent` bounds the telescoping sum. `Stretch.step_pairs_bound` integrates the estimate for each step word. | Open |
-| §3, BV approximation | `Stretch.exists_sampled_profile` samples profiles without increasing variation. `Stretch.exists_step_approximation` gives almost-everywhere convergence of the resulting words. | Open |
+| §3, BV approximation | `Stretch.exists_sampled_profile` samples profiles without increasing variation. `Stretch.exists_step_approximation` gives almost-everywhere convergence of the resulting words. | `Stretch.exists_sampled_profile` proved. Others open. |
 | Proposition 3 and its consequence | `pairs_bound_of_shear_area` passes to the BV limit using Lemma 2. `pairs_bound` and `pairs_bound_coarse` give (12) and its coarser bound. | Open |
 | §4, disk coupling | `exists_separated_pairs` gives mass at least $κ/8$ on pairs whose initial truncated distance equals $ε$ and whose images under the inverse are at distance at least $1/8$. | Open |
 | §4, (16)–(1) | `lower_bound_of_mass` gives the numerical estimate at $L≥16$. `lower_bound_of_pairs` applies (12) to the inverse. `lower_bound` gives (1). | Open |

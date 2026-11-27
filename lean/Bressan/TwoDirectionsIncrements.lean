@@ -13,14 +13,67 @@ namespace Bressan.TwoDirections
 /-- The sets in (2) are Borel for continuous profiles in each of the four orientations. -/
 theorem measurableSet_incrementSet {a b : ℝ × ℝ → ℝ} (ha : Continuous a) (hb : Continuous b)
     (k : ℝ) (uForward vForward : Bool) : MeasurableSet (incrementSet a b k uForward vForward) := by
-  sorry
+  let S : Set ((ℝ × ℝ) × (ℝ × ℝ)) := {q | Real.exp q.2.2 ≤
+      k * oneSidedIncrement (fun u => a (u, q.1.2)) q.1.1 (Real.exp q.2.1) uForward ∧
+    Real.exp q.2.1 ≤ k * oneSidedIncrement (fun v => b (q.1.1, v)) q.1.2 (Real.exp q.2.2) vForward}
+  have hS : IsClosed S := by
+    apply IsClosed.inter
+    · apply isClosed_le (f := fun q : (ℝ × ℝ) × (ℝ × ℝ) => Real.exp q.2.2)
+          (g := fun q => k * oneSidedIncrement (fun u => a (u, q.1.2)) q.1.1
+            (Real.exp q.2.1) uForward)
+      · fun_prop
+      · cases uForward <;> dsimp [oneSidedIncrement] <;> fun_prop
+    · apply isClosed_le (f := fun q : (ℝ × ℝ) × (ℝ × ℝ) => Real.exp q.2.1)
+          (g := fun q => k * oneSidedIncrement (fun v => b (q.1.1, v)) q.1.2
+            (Real.exp q.2.2) vForward)
+      · fun_prop
+      · cases vForward <;> dsimp [oneSidedIncrement] <;> fun_prop
+  have eq : incrementSet a b k uForward vForward = Prod.fst '' S := by
+    ext p
+    constructor
+    · rintro ⟨ℓ, hℓ, h, hh, hu, hv⟩
+      refine ⟨(p, Real.log ℓ, Real.log h), ?_, rfl⟩
+      simpa only [S, mem_setOf_eq, Real.exp_log hℓ, Real.exp_log hh] using And.intro hu hv
+    · rintro ⟨⟨z, s, t⟩, h, rfl⟩
+      exact ⟨_, Real.exp_pos s, _, Real.exp_pos t, h⟩
+  rw [eq]
+  obtain ⟨K, hK, hEq⟩ :=
+    (isSigmaCompact_univ.of_isClosed_subset hS (subset_univ _)).image continuous_fst
+  rw [← hEq]
+  exact MeasurableSet.iUnion fun n => (hK n).isClosed.measurableSet
+
+private lemma hasDerivAt_horizontal {a : ℝ × ℝ → ℝ} {x v : ℝ} (h : DifferentiableAt ℝ a (x,v)) :
+    HasDerivAt (fun t => a (t,v)) (partialU a (x,v)) x :=
+  h.hasFDerivAt.comp_hasDerivAt x ((hasDerivAt_id' x).prodMk (hasDerivAt_const x v))
 
 /-- A Lipschitz function whose first partial derivative is nonnegative almost everywhere is
 nondecreasing on each horizontal line. -/
 theorem monotone_horizontal_of_ae_partialU_nonneg {a : ℝ × ℝ → ℝ} {C : ℝ≥0}
     (ha : LipschitzWith C a) (h : ∀ᵐ p, 0 ≤ partialU a p) (v : ℝ) :
     Monotone fun u => a (u, v) := by
-  sorry
+  have hgrad := h.and (ha.ae_differentiableAt (μ := volume))
+  have hver := Measure.ae_ae_of_ae_prod (Measure.measurePreserving_swap.quasiMeasurePreserving.ae hgrad)
+  intro x y hxy
+  have hclosed : IsClosed {w : ℝ | a (x,w) ≤ a (y,w)} := isClosed_le
+    (ha.continuous.comp (continuous_const.prodMk continuous_id))
+    (ha.continuous.comp (continuous_const.prodMk continuous_id))
+  have hall : ∀ᵐ w, a (x,w) ≤ a (y,w) := by
+    filter_upwards [hver] with w hw
+    have hs : LipschitzWith C (fun u => a (u,w)) := by
+      apply lipschitzWith_iff_dist_le_mul.mpr
+      intro p q
+      simpa [Prod.dist_eq] using ha.dist_le_mul (p,w) (q,w)
+    have hd : 0 ≤ᵐ[volume] deriv (fun u => a (u,w)) := hw.mono fun u hu => by
+      rw [(hasDerivAt_horizontal hu.2).deriv]
+      exact hu.1
+    have hdiff := hs.lipschitzOnWith.absolutelyContinuousOnInterval
+      (a := x) (b := y) |>.integral_deriv_eq_sub
+    exact sub_nonneg.mp (hdiff ▸ intervalIntegral.integral_nonneg_of_ae hxy hd)
+  have hdense := Measure.dense_of_ae hall
+  have hl : closure {w : ℝ | a (x,w) ≤ a (y,w)} = univ := hdense.closure_eq
+  have hmem : v ∈ closure {w : ℝ | a (x,w) ≤ a (y,w)} := by rw [hl]; trivial
+  rw [hclosed.closure_eq] at hmem
+  exact hmem
 
 /-- The map `(u,v) ↦ (u - K b(u,v),v)` is bi-Lipschitz. Its inverse increases in the
 second coordinate along each vertical line, and its preimage does not increase area. -/

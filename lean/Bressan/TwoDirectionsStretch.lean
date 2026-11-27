@@ -1,4 +1,5 @@
-import Bressan.TwoDirectionsStretchDefs
+import Bressan.TwoDirectionsStretchSampling
+import Bressan.TwoDirectionsStretchNumbers
 import Bressan.TurnsStep1
 import Bressan.TurnsTheoremMeasure
 
@@ -64,7 +65,7 @@ theorem level_charge_le (harea : ShearAreaBound) {ε : ℝ} (hε : 0 < ε)
 /-- Summing the cell bounds over all levels costs at most $220σ$. -/
 theorem sum_level_min_le (a : ℕ) {σ : ℝ} (hσ : 0 ≤ σ) :
     ∑ j ∈ Finset.range a, min ((2:ℝ)^j) (3000 * σ^2 / (2:ℝ)^j) ≤ 220 * σ := by
-  sorry
+  exact sum_min_cells a hσ
 
 /-- Inequality (15) on the finite grid, including the terminal portion. -/
 theorem integral_portionCount_le (harea : ShearAreaBound) {ε : ℝ} (hε : 0 < ε) (hε₁ : ε < 1)
@@ -111,7 +112,7 @@ The sample at $x$ is taken at the grid point just to its left. -/
 theorem exists_sampled_profile {g : ℝ → ℝ} (hg : (Turns.Move.shear g).Valid) (n : ℕ) :
     ∃ f : StepProfile, f.variation ≤ (Turns.Move.shear g).shearCost ∧
       ∀ x : ℝ, f.value x = g (⌊(n+1:ℝ) * x⌋ / (n+1:ℝ)) := by
-  sorry
+  exact exists_grid_profile hg n
 
 /-- All tested transverse coordinates avoid the discontinuities of their BV profiles
 almost everywhere. Sampled words converge at these starts. -/
