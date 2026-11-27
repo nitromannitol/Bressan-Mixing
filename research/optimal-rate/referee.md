@@ -6,7 +6,7 @@ Background results used without a new check (checked in `earlier/referee.md`): T
 
 ## Status table
 
-Updated 2026-11-27 08:33 EST, against `research.md` as of 2026-11-27 08:32 (7058 lines; line numbers unchanged since 08:19). Rows for §24–§28 use the 08:19 numbering (§24–§27 unchanged since 07:43); rows for §20–§23 use the 05:53 numbering (unchanged); rows for §19 use the 04:15 numbering (unchanged); rows for §18 and earlier are unchanged (§18 was not edited). Rows for §10 use the 21:48 numbering, §11 the 22:38 numbering, §12 the 23:32 numbering (all unchanged), §13 the 23:53 numbering. Rows for §8 use the 20:35 numbering (unchanged at 21:02 except line 2714); rows for §9 use the 21:11 numbering. Line numbers up to line 1416 are those of the 14:37 version, which are unchanged; rows added at 16:49 use the 16:42 numbering; rows added at 17:22 use the 17:10 numbering, rows added at 18:03 use the 17:59 numbering (lines up to 1967 are unchanged at 18:23), and rows added at 18:27 use the 18:23 numbering. "Fixed" means that the fix has been made in `research.md` and I have checked the revised text. (Entries 1 and 2 were first stamped 13:40 and 13:55 by mistake. They were written at about 13:20 and 13:24.)
+Updated 2026-11-27 09:12 EST, against `research.md` as of 2026-11-27 09:12 (7322 lines; line numbers unchanged since 09:05). Rows for §24–§29 use the 09:05 numbering (+2 from line 6945 on); rows for §20–§23 use the 05:53 numbering (unchanged); rows for §19 use the 04:15 numbering (unchanged); rows for §18 and earlier are unchanged (§18 was not edited). Rows for §10 use the 21:48 numbering, §11 the 22:38 numbering, §12 the 23:32 numbering (all unchanged), §13 the 23:53 numbering. Rows for §8 use the 20:35 numbering (unchanged at 21:02 except line 2714); rows for §9 use the 21:11 numbering. Line numbers up to line 1416 are those of the 14:37 version, which are unchanged; rows added at 16:49 use the 16:42 numbering; rows added at 17:22 use the 17:10 numbering, rows added at 18:03 use the 17:59 numbering (lines up to 1967 are unchanged at 18:23), and rows added at 18:27 use the 18:23 numbering. "Fixed" means that the fix has been made in `research.md` and I have checked the revised text. (Entries 1 and 2 were first stamped 13:40 and 13:55 by mistake. They were written at about 13:20 and 13:24.)
 
 
 **Sharp-target status (2026-11-26 21:37 EST).** The only target is now the sharp bound $\operatorname{cost}\ge cL/\log L$, through (S1) or (S2) of `~/bressan-neon-cp/SHARP-TARGET.md`. Claims toward either are refereed first, and each is tested against the construction of `refs/sweeping-parallel-bands.tex`. As of this time, **no result in any of the three research files claims (S1) or (S2)** for general flows.
@@ -244,6 +244,16 @@ Updated 2026-11-27 08:33 EST, against `research.md` as of 2026-11-27 08:32 (7058
 - Obstructions to off-diagonal bilinear bounds, final-displacement norms, and separable slice-TV bounds.
 - Nothing new toward (S1), (S2) or (S3) for general flows.
 
+*Update 09:04 EST: Neon §29 (all Correct; (A1) not proved).*
+- A final-map topological reformulation of the fold set ($|\mathcal M_{\rm fold}|\le\frac{15}7$TV).
+- Refutations of raw-geometric and polygonal excess from 4 epochs on, a uniform (S1) for the horseshoe, and sharp discrete ncross $\le4K_VK_H$ for $\le5$ epochs.
+- **§30 wrongly lists (B) as closed.** The open core of (CORE-FLAT) is still (A1) + (B-residual) + part of (A2)(i).
+- The §28 fixes (items 168–169) are still pending. (S1) remains open.
+
+*Update 09:07 EST: Neon adopted all §28 fixes (items 168–169), so Theorems 28.1 and 28.2 are now Correct.* (A2-residual)(ii) is closed modulo (A1). The §30 claim that (B) is closed (item 175) is still uncorrected.
+
+*Update 09:12 EST: Neon corrected the status of (B) in §29 and §30 (item 175).* No open referee points remain on Neon. The open core of (CORE-FLAT) is (A1) + (B-residual) + (A2)(i), and (S1) is still open.
+
 | Claim (location in `research.md`) | Verdict | One line |
 |---|---|---|
 | §1.2, Theorem 1.1 (lines 22–48), restatement of prior work | **Correct** | It agrees with `earlier/research.md` Theorem 2.1, the remark after it, and Corollary 3.1 with the torus-distance fix. Not new. |
@@ -343,9 +353,12 @@ Updated 2026-11-27 08:33 EST, against `research.md` as of 2026-11-27 08:32 (7058
 | Lemma 27.2 (lines 6672–6706) | **Correct** | The area-preserving map $(x,y)\mapsto(x,y-\phi(x))$ conjugates an exact curved one-family shear (a steady foliation) to a straight shear. This gives an $\varepsilon$-independent energy bound and the curvature-cost identity (27.4). Covers exact one-family coronas only; the general (B-residual) stays open, as the scope note says. |
 | Lemma 27.3 (lines 6723–6795) | **Correct** | Two-family straight shears with any number of switches. (1) **Unconditional:** coarse witnesses collapse to $t=0$ (zero fold set), so resets with $r_r\ge\mathrm{cost}(b|_{I_r})$ number $\le165000\sigma^2A$. (2)–(3) On the unfolded set $G_1$: mixed-witness and fixed-scale bounds independent of the switch count. (4) Pure $V+H$: a row-coherent weak-$(1,1)$ bound. Restricted class. Cosmetic: the count of witness cells is $\approx(L/\ln2)^2$, not $L^2$; the constant absorbs it. |
 | Lemma 27.4 (lines 6806–6835) | **Correct** (as stated) | Many angles: a universal strain filter, Jacobian control on far sector pairs, and narrow cones, with Stein–Weiss bounds (27.6)–(27.7) free of $K^2$ and $1/\sigma_{\min}$. Scope: the reset dichotomy leaves case (b)(ii) open (active sectors forming an adjacent pair, including moderate angles), and the narrow-cone bound has no reset inclusion. So $K^2/\sigma_{\min}$ is removed from these set bounds, not from reset counts in general multi-angle flows (item 166). |
-| Theorem 28.1 (lines 6891–6943) | **Correct after a stated local fix** | Two-family straight shears, on the unfolded, unstopped set $G_1$. (1) A 1D Lagrangian maximal bound $\le\frac{26A_m}\lambda$ with no factor $\log m_{\rm sw}$. (2) (NON-MONO-BOX): $\iint_{P_*}UW\ge\frac5{27648}r_1r_2$. (3) $|\Omega^{\rm box\subset G_1}_{\rm Lag}|\le7\cdot10^6\sigma^2A_1A_2(5+\log^+)$. Fix: the "Furthermore" sentence of Part 3 is not proved, and it is modulo the open fold set (item 168). |
-| Theorem 28.2 (lines 6960–7004) | **Correct after a stated local fix** | **All angles at once.** A gap-8 Whitney decomposition of $\mathbb{RP}^1$, testing at the median direction, and stopping windows give the reset bound (28.4), $\le|\mathcal M^{\rm W}_{\rm fold}|+C_{\rm W}\delta_I^2(1+H+\ln^+\delta_I^{-2})^2$, with a universal constant (no dependence on $K$ or $1/\sigma_{\min}$). This resolves the case left open in item 166. Four local fixes (item 169). It is conditional on the Whitney fold-set bound (A1), which is open. |
-| Lemma 28.3 (lines 7016–7028) | **Correct** | Integrating Construct (18.12) term by term with zero-mean periodic inverses fails: $\|M_{0,1}\|_1\ge2S-2=\Theta(K_H)$ for a 4-epoch flow with $K_V=2$. Exact for $K=1$ ($\|M_{1,1}\|_1=4$). Reproduced independently. |
+| Theorem 28.1 (lines 6891–6943) | **Correct** (local fix adopted 09:05) | Two-family straight shears, on the unfolded, unstopped set $G_1$. (1) A 1D Lagrangian maximal bound $\le\frac{26A_m}\lambda$ with no factor $\log m_{\rm sw}$. (2) (NON-MONO-BOX): $\iint_{P_*}UW\ge\frac5{27648}r_1r_2$. (3) $|\Omega^{\rm box\subset G_1}_{\rm Lag}|\le7\cdot10^6\sigma^2A_1A_2(5+\log^+)$. The fix of item 168 (the "Furthermore" sentence is now a remark conditional on (A1)) was adopted at 09:05. |
+| Theorem 28.2 (lines 6962–7006) | **Correct** (local fix adopted 09:05) | **All angles at once.** A gap-8 Whitney decomposition of $\mathbb{RP}^1$, testing at the median direction, and stopping windows give the reset bound (28.4), $\le|\mathcal M^{\rm W}_{\rm fold}|+C_{\rm W}\delta_I^2(1+H+\ln^+\delta_I^{-2})^2$, with a universal constant (no dependence on $K$ or $1/\sigma_{\min}$). This resolves the case left open in item 166. The four fixes of item 169 were adopted at 09:05. It is conditional on the Whitney fold-set bound (A1), which is open. |
+| Lemma 28.3 (lines 7018–7030) | **Correct** | Integrating Construct (18.12) term by term with zero-mean periodic inverses fails: $\|M_{0,1}\|_1\ge2S-2=\Theta(K_H)$ for a 4-epoch flow with $K_V=2$. Exact for $K=1$ ($\|M_{1,1}\|_1=4$). Reproduced independently. |
+| Theorem 29.1 (lines 7092–7174) | **Correct** | Pure $S_V+S_H$ flows. (i) $\frac7{15}|\mathcal M_{\rm fold}|\le\mathcal E_{\rm stop}\le\mathcal E_{[\frac{14}{15},\frac{16}{15}]}\le\min(\frac{16}{15}|E_{\rm sun}|,\frac87{\rm TV},\frac12\mathcal E_{\rm geom})$, with four sharpness examples. (ii) $\mathcal E_{\rm geom}\le2A_VA_H$ for $\le3$ epochs; it grows linearly in $M$ at 4 epochs and exponentially on the $2^m$ horseshoe, continuum and discrete. Uniform (S1) $<5.12$ on the horseshoe. A reformulation of (A1), not a proof of it. |
+| Theorem 29.2 (lines 7191–7261) | **Correct** | Discrete $\mathbb Z_N^2$: the fresh-collision deficit lemma (29.2), and sharp $\mathrm{ncross}\le4K_VK_H$ for $\le5$ epochs (29.3), plus scope boundaries. Since set-union ncross does not control folds (Part 3(a)), the 5-epoch bound does not by itself bound $\#{\rm empty}$. Checked independently. |
+| Theorem 29.3 (lines 7267–7286) | **Correct** | A tiled swap with $\|X_1-{\rm id}\|_\infty\le\frac\delta4$ but $\mathcal E_{\rm good},{\rm TV}\ge\frac25$ and $|\mathcal M_{\rm fold}|\ge\frac45$. So final-map metric data cannot replace the factorization costs. Here $A_VA_H=1$, so this is not a counterexample to $\mathcal E\le CA_VA_H$. |
 
 ## Entries
 
@@ -3340,3 +3353,101 @@ I checked the Whitney geometry, the Jacobian bound, the two firing inequalities 
 - **Item 166 adopted.** The scope note of Lemma 27.4 now lists the three cases that 27.4 alone leaves open: adjacent $30^\circ$ sector pairs with several directions, the missing reset inclusion for narrow cones, and ultra-narrow plus far superpositions. It points to Theorem 28.2 for all three.
   - That matches my reading in item 169: 28.2 covers them modulo (A1) and the four fixes listed there.
 - §28 is unchanged, so the fixes of items 168–169 are still outstanding.
+
+## Entry 44 — 2026-11-27 09:04 EST (snapshot of `research.md` as of 2026-11-27 09:01, 7320 lines)
+
+New: §29 (lines 7051–7310), a topological attack on (A1); the summary is now §30. §1–§28 are unchanged, so the fixes of items 168–169 are still not adopted. Top priority, since (A1) is a core part of (CORE-FLAT).
+- **All three theorems are correct.**
+- **(A1) is not proved.** §29 reformulates (A1) as a bound on a final-map excess intersection count, and proves it for $\le3$ epochs (continuum) and $\le5$ epochs (discrete ncross only). It refutes the raw-geometric and polygonal variants.
+- **The §29 introduction and the §30 summary misstate the status of (B)** (item 175).
+
+### 172. Theorem 29.1 (lines 7090–7172): Correct
+
+*Part 1(a).*
+- On $X_s(\Omega_{t,s})$, $UW<\frac1{16}$ on $[s,t]$, so $\partial_{w_1}\widehat\Phi_1\in[\frac{14}{15},\frac{16}{15}]$ (25.1(1) with $D\equiv0$).
+- $\mathcal E_{\rm stop}\le\mathcal E_{[\lambda,\Lambda]}$ is immediate.
+- $\le\Lambda|E_{\rm sun}|$: modulo $1$, each regular $q$ has exactly one $R_+$ preimage (the bijection of 24.1(2a)), and the others lie in $E_{\rm sun}$; then use the area formula.
+- $\le\frac87$TV: $k\ge2$ preimages of slope $\le\frac{16}{15}$ give $\rho\ge\frac{15}{16}k\ge1+\frac78(k-1)$.
+- $\le\frac12\mathcal E_{\rm geom}$: $N^{[\lambda,\Lambda]}\le N^+=1+N^-$.
+- Lower bound: by the area formula and $\partial\Phi_1\ge\frac{14}{15}$, $|\mathcal M_{\rm fold}|\le\frac{15}{14}\iint k\mathbf 1_{k\ge2}\le\frac{15}7\mathcal E_{\rm stop}$.
+- Direct TV bound: $\rho\ge\frac{15}8$ on $F$.
+- This tightens Carbon 24.2(1b) from $\frac{225}{89}$ to $\frac{15}7$.
+
+*Part 1(c).*
+- (1) On $[\rho,\frac14-\rho]\times[\rho,\frac18-\rho]$, $X_{1,1}=\epsilon x_0-(1-\epsilon)y_0$ is nearly constant, and is re-attained on the ramp because $X_{1,1}(\frac14+\eta+\rho)<-(1-\epsilon)y_0-\epsilon$. The area is $>\frac1{34}$, while $(a_1)_-$ is confined to the ramp ($\le4.2\epsilon$).
+- (2) and (4) checked.
+- (3) follows from (2)(c).
+
+*Part 2.*
+- (a) Continuum: $(a_1)_-\le|h_1'||v_1'|$. Discrete: $\sum_{y_0}(\Delta_xX_{1,1})_-\le|\Delta v|K_H$, by telescoping over a window of $|\Delta v|$ rows.
+- (c), continuum: $\int(a_1)_-\ge3d$ on each of the $2^{m-2}$ swept intervals, over two twins and $y_0\in[0,d]$, giving $3\cdot2^md^2=\frac{2^m}{128m^2}A_VA_H$.
+- (c), discrete: the PL extension agrees with the map on $\mathbb Z^2$, with Lipschitz constant $41^m<2^{6m}=\frac d{16}$. So integer rounding costs $<\frac d{16}$, and the drop is $>\frac{23}8d$ per interval.
+- (d) Points outside $W_0$ never move, $|W_0|\le10d$ and $\|DX_1\|\le60^m$. Hence $E_\varepsilon\le2|W_0|m\log60<5.12$ uniformly in $m$ and $\varepsilon$.
+  - This proves the uniform (S1) that the proof of Carbon 25.2(2b) did not give (Carbon Entry 30, item 105). It is the area argument I suggested there.
+- (b) relies on Construct's (18.9) construction. The authors' script reproduces linear growth $0.388\to3.163$ for $M=4$ to $32$ (above the analytic bound).
+
+*Scope.* Part 1 reduces stopped folds to the bigon-filtered final-map excess, which is a reformulation. Part 2 shows which excess functionals can hold: raw geometric and polygonal excess are refuted from 4 epochs on, while the bigon-filtered one (A1) is open from 4 or 5 epochs.
+
+### 173. Theorem 29.2 (lines 7189–7259): Correct
+
+*Part 1 (29.2).*
+- Step 1: discrete rising sun on the cyclic extension; the non-records $E$ bound the collisions, and each block of $E$ has $b-a+1\le\sum(1-\Delta g)_+$.
+- Step 2: since $x'_i\notin A$, every transition of $v$ in $J_i$ is an interior endpoint, and $J_i$ is covered by the half-integer jump sets $K_y$ ($y\in(y_i,y_{i+1})$) and by $S_y$ ($y\in[y_i,y_{i+1})$).
+- Step 3: subadditivity, one-element deletion ($|K'_y|\le d_H(y)$), and summation over $x_0$ give $|A|D_H+2K_HD_V=4K_VK_H-|A||B|$. The signed version is analogous.
+
+*Part 2 (29.3).*
+- I checked that the six sets cover $(\cup S_V)\cap(\cup S_H)$ for $V_1H_1V_2H_2V_3$, by case analysis on membership in $S_{V,2}$, $S_{H,1}$, $S_{V,3}$ and $S_{V,1}$.
+- The four product cardinalities hold because shifts preserve rows or columns within an epoch.
+- Sets 5–6 are bounded by $|A_1||B_2|+E^{\rm fresh}_{\rm col}(V_2H_1)$ and its mirror. The two $|A_2||B_\cdot|$ deficits cancel exactly, giving $4K_VK_H$.
+
+*Part 3.* (a)–(c) are explicit finite computations, reproduced by the authors' script.
+
+*Independent check.* `referee-scripts/neon_sec29_ncross.py` gives:
+- $3000$ random 2-epoch maps with endpoint duplication: $0$ violations of either bound in (29.2);
+- $1500$ random 5-epoch words: $0$ violations of (29.3), with maximum ratio exactly $1.0000$ (sharp).
+
+*Scope.* By Part 3(a), set-union ncross does not control $\#{\rm empty}$ or folds. So (29.3) is a combinatorial law about boundary crossings, not a bound on (A1), even for $\le5$ epochs. The "unified strengthened law" is simulated-annealing evidence only.
+
+### 174. Theorem 29.3 (lines 7265–7284): Correct
+
+- $X_1=H_g\circ V_g$ with a $\delta$-periodic square wave $g$, amplitude $\frac\delta4$. On the bands, the two flat half-plateaus of each $x_0$-period land on the same $q$-interval: one shifts by $+\frac\delta4$, the other by $-\frac\delta4$.
+- Hence $N^{\rm stop}=N^{[\cdot]}=2$ and $\rho=2$ there, giving $0.92\cdot0.46>\frac25$. Also $\|g'\|_1=1$.
+- *Scope.* Since $A_VA_H=1$, this does not contradict $\mathcal E\le CA_VA_H$. It shows that $L^\infty$/$L^1$ displacement and half-space data cannot substitute for $A_V$ and $A_H$.
+
+### 175. §29.4 [NUMERICAL] and §30
+
+- I recompiled `scripts/test_sec29_topo_intersection.c` with `-Werror` and reran it: 0.6 s, `14 passed, 0 failed`. All printed numbers reproduce:
+  - sandwich chains;
+  - discrete horseshoe ratio $1.0231>1$ at $m=6$;
+  - deficit-lemma maxima $0.3571$ and $0.7143$;
+  - ncross maximum $1.0000$;
+  - $\mathrm{ncross}_{\rm mult}=17$ and $E^{\rm fresh}_{\rm col}=2$;
+  - tiled-swap values $\mathcal E_{\rm good}\approx0.47$, TV $\approx0.48$.
+- **Overstatement in the §29 introduction ("With (B) and (A2-residual) Part (ii) closed (Sections 26–28)") and in §30 ("(B) and (A2-residual) Part (ii) are closed"; "the sole surviving core ... is Part (ii) ... (A1) ... plus the residual ... (A2-residual) Part (i)").**
+  - (B) is not closed. Lemma 26.2 controls change counts and directions but not the per-scale $L^1$ residual (item 159). Lemma 27.2 straightens only exact curved one-family coronas, and its own scope note leaves the general wiggly case to (B-residual) (item 164).
+  - (A2-residual)(ii) is closed only modulo (A1) and the four fixes of item 169, which are not yet adopted.
+  - So the open core of (CORE-FLAT) is (A1) + (B-residual) + part of (A2)(i), not (A1) alone.
+  - Also, the "equivalently" in §30, linking the continuum $\mathcal E_{[\cdot]}$ bound, discrete $\#{\rm empty}\le2K_VK_H$, the unified ncross law and $\mathcal J_{\rm rec}\le CA_VA_H$, is not proved. These are related but distinct statements.
+- **(CORE-FLAT) and (S1) remain open.**
+
+*Addendum 2026-11-27 09:06 EST (snapshot 09:05, 7322 lines; only §28 changed).*
+- **Item 168 adopted. Theorem 28.1 is now Correct.**
+  - The globally unfolded case is now labelled a restricted class.
+  - The Part 3 Vitali sum now runs over the disjoint $P_{*,i}\subset G_1$.
+  - The former "Furthermore" sentence is now a separate remark, explicitly conditional on (A1). It names the block fold set $\mathcal M_{{\rm fold},\eta_I}$ and the $|B|\log$ cost with $|B|\ge|\mathcal M_{\rm fold}|$.
+- **Item 169 adopted. Theorem 28.2 is now Correct.** I checked each fix in the new text:
+  - (i) The branch analysis now runs with $\tilde g^{I_r}_r=\mathbf1_{\{E_r\cap I_r\ne\emptyset\}}\tilde g_r$, with $Q\ge Q^{I_r}$ and $S_{\rm stop}\ge S^{I_r}_{\rm stop}$.
+  - (ii) $\Lambda_2=5\cdot10^{-12}$, and the Branch A value $8.68\cdot10^{-12}>\Lambda_2$.
+  - (iii) Branch B2 (stopped) is split.
+    - In case $\Delta_*=\Delta_0$, necessarily $k_*=3$, because $\theta_r>\Delta_0$ forces $\Delta_{k_*}>\Delta_0/16$. Then $S_{\rm stop}\ge\frac{c_2\Delta_0}{16\cdot2400}\approx1.1\cdot10^{-10}$.
+    - In case $\Delta_*=\frac5{\widetilde\Lambda_1}$, $\widetilde\Lambda_1$ cancels.
+  - (iv) $\mathcal W^{\rm exp}_j$ now has radius $4$, and $\Omega^{\rm W,(j,\gamma,\beta)}$ is the union over windows of sectors within distance $4$ of either endpoint. In B2 the window of $\alpha_{j'}(r)$ therefore qualifies, and the degree bound is $144$.
+  - Part 1 constants: $|\sigma_{pq}|>\sin\frac{3\pi}{192}>\frac1{21}$ for $j\le2$; type (i) $<21$ (contribution $0.0035$); type (ii) $\frac{18.5^2}{2.98}<115$ (contribution $<0.0154$). Total $<0.019<\frac1{40}$, which matches my item 169 estimate.
+- **Item 175 is still outstanding.** The §29 introduction and §30 still call (B) "closed". The open core of (CORE-FLAT) remains (A1) + (B-residual) + part of (A2)(i). (A2)(ii) is now closed modulo (A1).
+
+*Addendum 2026-11-27 09:12 EST (snapshot 09:12; only the §29 introduction and §30 changed).*
+- **Item 175 adopted.**
+  - The §29 introduction now says (A2-residual)(ii) is closed modulo (A1), that Section 27 straightens only exact curved one-family coronas, and that (B-residual) and (A2)(i) remain open alongside (A1).
+  - §30 now lists the open core of (CORE-FLAT) as (1) (A1), (2) (B-residual) and (3) (A2-residual)(i). It calls the discrete and continuum targets "related" rather than "equivalent".
+- This matches my reading, so there are no open points on Neon §1–§30.
+- **(CORE-FLAT) and (S1) remain open.**

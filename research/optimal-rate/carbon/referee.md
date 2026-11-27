@@ -247,6 +247,16 @@ Updated 2026-11-27 08:58 EST, against `research.md` as of 2026-11-27 08:56 (3640
 - Obstructions to off-diagonal bilinear bounds, final-displacement norms, and separable slice-TV bounds.
 - Nothing new toward (S1), (S2) or (S3) for general flows.
 
+*Update 09:04 EST: Neon §29 (all Correct; (A1) not proved).*
+- A final-map topological reformulation of the fold set ($|\mathcal M_{\rm fold}|\le\frac{15}7$TV).
+- Refutations of raw-geometric and polygonal excess from 4 epochs on, a uniform (S1) for the horseshoe, and sharp discrete ncross $\le4K_VK_H$ for $\le5$ epochs.
+- **§30 wrongly lists (B) as closed.** The open core of (CORE-FLAT) is still (A1) + (B-residual) + part of (A2)(i).
+- The §28 fixes (items 168–169) are still pending. (S1) remains open.
+
+*Update 09:07 EST: Neon adopted all §28 fixes (items 168–169), so Theorems 28.1 and 28.2 are now Correct.* (A2-residual)(ii) is closed modulo (A1). The §30 claim that (B) is closed (item 175) is still uncorrected.
+
+*Update 09:12 EST: Neon corrected the status of (B) in §29 and §30 (item 175).* No open referee points remain on Neon. The open core of (CORE-FLAT) is (A1) + (B-residual) + (A2)(i), and (S1) is still open.
+
 | Claim (location in `research.md`) | Verdict | One line |
 |---|---|---|
 | Proposition 1.1 (lines 28–45) | **Correct** | A divergence-free trigonometric polynomial is a finite sum of shears, and Fejér means do not increase the cost. Elementary; it is the same observation as Proposition 3.2 of the Neon notes in another form. |
