@@ -24,7 +24,11 @@ def b(t, P):
 def pert(P):
     x, y = P[:,0], P[:,1]
     g = np.exp(-((x+0.04)**2+(y-0.01)**2)/0.04**2)
-    return 0.15*np.stack([2*(y-0.01)*g, -2*(x+0.04)*g], 1)
+    return PERT*np.stack([2*(y-0.01)*g, -2*(x+0.04)*g], 1)
+import sys
+PERT = float(sys.argv[1]) if len(sys.argv) > 1 else 0.15
+M = int(sys.argv[2]) if len(sys.argv) > 2 else 3000
+print('perturbation amplitude', PERT)
 Nt = 400; dt = 1.0/Nt; Nfreeze = 40   # v* frozen on Nfreeze subintervals
 def vstar(t, P):
     sk = (np.floor(t*Nfreeze)+0.5)/Nfreeze
@@ -36,7 +40,6 @@ K = 30000
 th = np.linspace(0, 2*np.pi, K, endpoint=False)
 bd = c0 + rho*np.stack([np.cos(th), np.sin(th)], 1)
 rng = np.random.RandomState(0)
-M = 3000
 rr = rho*np.sqrt(rng.uniform(0, 1, M)); aa = rng.uniform(0, 2*np.pi, M)
 pts = c0 + np.stack([rr*np.cos(aa), rr*np.sin(aa)], 1)
 phi = lambda r: np.log(rho/np.maximum(delta, r))
@@ -50,7 +53,7 @@ def integrand(t, bd, pts):
     r, p = dist_info(bd, pts)
     z = pts; act = r > delta
     t1 = np.linalg.norm(b(t, z)-vstar(t, z), axis=1)/delta
-    t2 = np.abs(((vstar(t, z)-vstar(t, p))*(p-z)).sum(1))/np.maximum(r, 1e-300)**2
+    t2 = np.abs(((vstar(t, z)-vstar(t, p))*(p-z)).sum(1))/np.maximum(r, delta/2)**2   # value irrelevant where r <= delta (masked)
     return np.where(act, t1+t2, 0.0)
 f_prev = integrand(0.0, bd, pts)
 for n in range(Nt):

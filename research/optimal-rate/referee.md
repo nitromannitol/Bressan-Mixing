@@ -6,7 +6,7 @@ Background results used without a new check (checked in `earlier/referee.md`): T
 
 ## Status table
 
-Updated 2026-11-26 20:52 EST, against `research.md` as of 20:35 (2825 lines). Rows for §8 use the 20:35 numbering; lines up to 2401 are unchanged from 20:31. Line numbers up to line 1416 are those of the 14:37 version, which are unchanged; rows added at 16:49 use the 16:42 numbering; rows added at 17:22 use the 17:10 numbering, rows added at 18:03 use the 17:59 numbering (lines up to 1967 are unchanged at 18:23), and rows added at 18:27 use the 18:23 numbering. "Fixed" means that the fix has been made in `research.md` and I have checked the revised text. (Entries 1 and 2 were first stamped 13:40 and 13:55 by mistake. They were written at about 13:20 and 13:24.)
+Updated 2026-11-26 21:09 EST, against `research.md` as of 21:02 (3013 lines). Rows for §8 use the 20:35 numbering (unchanged at 21:02 except line 2714); rows for §9 use the 21:02 numbering. Line numbers up to line 1416 are those of the 14:37 version, which are unchanged; rows added at 16:49 use the 16:42 numbering; rows added at 17:22 use the 17:10 numbering, rows added at 18:03 use the 17:59 numbering (lines up to 1967 are unchanged at 18:23), and rows added at 18:27 use the 18:23 numbering. "Fixed" means that the fix has been made in `research.md` and I have checked the revised text. (Entries 1 and 2 were first stamped 13:40 and 13:55 by mistake. They were written at about 13:20 and 13:24.)
 
 | Claim (location in `research.md`) | Verdict | One line |
 |---|---|---|
@@ -55,8 +55,11 @@ Updated 2026-11-26 20:52 EST, against `research.md` as of 20:35 (2825 lines). Ro
 | Lemma 8.1 (lines 2427–2459) | **Correct** | $\|g\|_\infty\le\frac32L^{2/3}\|g\|_1^{1/3}$ and $\|Tg\|_\infty\le5\|\nabla g\|_\infty^{2/3}\|g\|_1^{1/3}$ for the conjugate Beurling–Ahlfors transform. Elementary; constants checked. |
 | Lemma 8.2 (lines 2465–2570) | **Correct** | Proposition rank2 of `refs/explicit-lower-bound.tex`, applied to $s_2f$ in a frame where $U$ has zero diagonal, splits $v$ on a square into an exact shear (cost $\le126m$), a divergence-free part with $\|Dv_{\rm bd}\|_\infty\le2600m/r^2$, and a remainder bounded in $L^1$ by $365r\nu(1+\log^+\frac m\nu)$ and in $L^\infty$ (8.4b). No dependence on $\det U$. New. |
 | Proposition 8.3 (lines 2578–2692) | **Correct** | Moving-disk energy with points moved by $b$ and disks moved by a glued, piecewise-frozen approximation $v_*$: $\mathcal E(1)\le2+8\cdot10^6M+2\cdot10^{10}R_bM(1+\log(1+\sqrt J))/\sqrt J+5\cdot10^{15}R_b^2M/J^{1/6}$ on some band of $J$ bands of ratio $\approx16000R_b$. New. |
-| **Theorem 8.4** (lines 2698–2751) | **Correct** | **Unconditional: every smooth divergence-free flow that $\frac14$-mixes $A_1$ at scale $\varepsilon$ has $\operatorname{cost}\ge(2.6\cdot10^{10})^{-1}\log\log\frac1\varepsilon-1$, i.e. $M(\varepsilon)\gtrsim\log L$.** Supersedes Theorem 2.5. Every step and constant checked (Entry 18, items 79–85). |
+| **Theorem 8.4** (lines 2698–2751) | **Correct** | **Unconditional: every smooth divergence-free flow that $\frac14$-mixes $A_1$ at scale $\varepsilon$ has $\operatorname{cost}\ge(2.6\cdot10^{10})^{-1}\log\log\frac1\varepsilon-1$, i.e. $M(\varepsilon)\gtrsim\log L$.** Supersedes Theorem 2.5. Every step and constant checked (Entry 18, items 79–85). Cosmetic remark of item 82 fixed (Entry 19). |
 | Theorem 8.5 (lines 2755–2788) | **Correct** | $\omega_*(R;1)\le4\cdot10^8/\log\log R$, by Proposition 8.3 on the inverse flow and two-disk disjointness. |
+| Proposition 9.1 (lines 2828–2891) | **Correct after stated local fixes** | (1) immediate; (2) needs $\int|\varphi_w|=4/\pi^2$ instead of $1$; (3a) correct and elementary; (3b) cost constant $19$ (not $10$) and a corrected vortex. The proof of (3b) still contains visible false starts that should be removed (Entry 19, item 87). |
+| Theorem 9.2 (lines 2897–2953) | **Correct after a stated local fix (conditional reduction)** | Lemma 8.2 inserted into Carbon §13: if $\widetilde{\mathcal I}^{\rm mis}_{\rm gf}\le\frac12\alpha K_*$ for unit-cost flows, then $M(\varepsilon)\gtrsim L^{1/4}/\sqrt{\log L}$. Fixes: factor $2$ in (9.6), $\frac23$ (not $\frac34$) in Part 2, and coverage of $\frac1{16R}<|h|<\frac8R\sqrt{\log R/\log\log R}$ (item 88). |
+| Proposition 9.3 (lines 2964–2991) | **Correct after a stated local fix** | (1) $O(1)$ bound for linear fields via Bessel functions; (2) the 2-adic chirp gives $\mathcal D_\delta\ge0.003\log_2\frac1\delta$; the stated $0.005$ needs $\delta\le2^{-27}$ (item 89). |
 
 ## Entries
 
@@ -1287,3 +1290,114 @@ Everything in §8 rests on three steps. I checked each line by line.
 - (a) Proposition rank2 applied to $s_2f$ rather than to $f$ (Lemma 8.2, Step 2). This removes $\gamma$.
 - (b) The decoupled energy inequality of Proposition 8.3, Step 3. Points move by $b$, disks by $v_*^{(N)}$, and the penalty is $\frac1\delta\|b-v_*\|_1$. The lower bound of Theorem 8.4 uses only that $\widetilde X_1$ is an area-preserving bijection.
 - (c) Cooperman's static slice estimate, applied to each shear piece $v_i^{\rm sh}$ on the smooth domains $D_t(\hat c)$.
+
+*(Added 21:01.)* Carbon's `~/bressan-carbon-rate/research.md` §15 (posted 20:50) proves the same rate, $M(\varepsilon)\gtrsim\log L$, independently (Theorem 15.2). It also uses decoupled moving disks, but moves them by the mollified field itself and controls the near-rank-one part by a pointwise Cramér identity instead of Lemma 8.2. I checked it as Correct (`~/bressan-carbon-rate/referee.md` Entry 15). The two proofs share step (b) and Cooperman's estimate (c), but not step (a).
+
+## Entry 19 — 2026-11-26 21:09 EST (snapshot of `research.md` as of 21:02, 3013 lines)
+
+New: §9 (lines 2814–3000) and the summary table of §10 (lines 3002–3013). Revised: line 2714. No new unconditional bound is claimed. Theorem 9.2 is a new conditional reduction.
+
+### 86. Line 2714: fixed
+
+The proof of Theorem 8.4 now uses $1+\log(1+\sqrt J)<2+\frac12\log J$, together with the monotonicity of $e^{x/2}/(2+\frac x2)$. This closes my cosmetic remark in item 82.
+
+### 87. Proposition 9.1 (lines 2828–2891)
+
+*Part 1: Correct.* This is a statement about the method, and it follows at once from Proposition 7.5(2).
+- Unit-cost flows exist with $\alpha\approx\log\log R/\log R$.
+- For them, a single-band inequality $\frac12\alpha\log R_b\le C_0\operatorname{cost}$ gives a contradiction only if $R_b\ge e^{c/\alpha}$.
+
+*Part 2: Correct after a stated local fix.*
+- $\operatorname{cost}(w)\le\frac{\sqrt2}{4J}$ is right, and $\int w_1\varphi_w=\frac\rho{32\pi J}$.
+- *The fix.* The display bounds $\int|\varphi_w|$ by $1$ and then claims $\frac\rho{16\pi^2J}<\frac12\cdot\frac\rho{32\pi J}$. This is false: $\frac1{16\pi^2}=0.00633>\frac1{64\pi}=0.00497$.
+- With the exact value $\int_{\mathbb T^2}|\varphi_w|=\frac4{\pi^2}$, the bound becomes $\frac\rho{4\pi^4J}=0.00257\frac\rho J<\frac1{64\pi}\frac\rho J$, and (9.1) holds as stated. Please use $\frac4{\pi^2}$.
+- *The displacement bound.*
+  - On $\{\frac14\le\sin\tilde x_1\sin\tilde x_2\le\frac34\}$ one has $\sin^2\tilde x_1\cos^2\tilde x_2+\cos^2\tilde x_1\sin^2\tilde x_2\ge2s(1-s)\ge\frac38$, so $|w|\ge\frac\rho{16\pi J}$.
+  - Level sets are invariant, and the region has area fraction $0.446>\frac14$ per cell (computed).
+  - The bound $|X_1u-u|\ge\frac\rho{32\pi J}$ follows.
+- *Scope.* (9.1) concerns approximations with $\|D^2v_{*,1}\|_\infty\le\frac1{4\rho J}$, which is less curvature than $w$ itself has ($\frac\pi{2\rho J}$). The example shows that the Term 1b bound $R_b/J$ of §8 is attained by a flow that passes the pigeonhole, since its smoothed gradient at scale $\sigma\gg\rho$ vanishes. It does not show that §8's method is "exactly" capped, as §9's introduction and §10 say.
+
+*Part 3(a): Correct.*
+- $\phi(z)=\frac12|z|^2-\frac12r(z)^2$ is a supremum of affine functions, and $p(z)\in\partial\phi(z)$. Monotonicity gives $|w_\theta(z_1)-w_\theta(z_2)|\ge(1-\theta)|z_1-z_2|$.
+- So the pushforward density is $\le(1-\theta)^{-2}$, and Minkowski's inequality gives $\frac p{p-2}$.
+- This is an elementary and known property of nearest-point maps. The parenthetical about $(\rho/\sigma')^{2(1-1/p)}$ is heuristic.
+
+*Part 3(b): Correct after a stated local fix, but the written proof must be rewritten.*
+- The proof contains visible false starts: "— instead place …", "? Even simpler: …", "— no, …", "Wait: …", "OH!! BECAUSE …". Please delete them and keep only the final construction.
+- I checked the final construction.
+  - The rectangle $[-a,a]\times[0,\rho]$ is invariant, since $\psi=0$ on its boundary, and it lies in $B_\rho(\hat c)$: the farthest corners are at distance $\le0.66\rho$.
+  - So $D_T(\hat c)^c\cap B_{4r_k}(0)\subset[-a,a]\times[-4r_k,0]$.
+  - On the axis $x_1=0$ the saddle gives $p_0=(0,\frac a\rho y_-)$.
+  - For $z$ in the cone $A_+$, every $q$ with $q_2\le-2a$ is farther than $p_0$, since $|z-q|^2-|z-p_0|^2\ge2.6\,az_2$. Hence $p(z)\in[-a,a]\times[-2a,0]$ and $r(z)\in(\frac12r_k,2r_k)$.
+- *Fix 1 (cost constant).* The stated bump bounds give $\int|\partial_{11}\psi|\le\|\eta''\|_1\|\eta\|_1\rho^2\le16\rho^2$, not $\frac{\rho^2}2\cdot16$. So the total is $\le16\rho^2+32a\rho+16a^2<19\rho^2$, not $10\rho^2$. Either take $19$, or fix the bump; the bump in the script gives $1.85\rho^2$.
+- *Fix 2 (the vortex).*
+  - The stream function $c_wa\,\phi_0(|x-(2a,0)|/6a)$ has velocity $O(c_w)$, not $\gtrsim1/a$. It should be $c_w\phi_0(\cdot)$, which gives velocity $\approx c_w/a$ at cost $\approx c_w$.
+  - "$|w|\ge c'_w/a$ on $B_{3a}(0)$" cannot hold, because the vortex center $(2a,0)$ lies in $B_{3a}(0)$. What is needed, and true, is $|w|\gtrsim1/a$ on $[-a,a]\times[-2a,0]$, where $p(z)$ lies, at distance between $a$ and $4.3a$ from the center.
+- With these fixes, (9.3) holds with $c_0\approx\frac1{64\pi}$ times the vortex constant.
+
+### 88. Theorem 9.2 (lines 2897–2953): Correct after a stated local fix (conditional reduction)
+
+*Step 1.*
+- The blocks are nested, with $\sigma_{m+1}<320r_{k_{\rm top},m+1}\le\sigma'_m/2$.
+- The iterated kernels are supported in $B_{2\sigma}$, and $\mathcal M(K)$ is monotone, so some block has $\mathcal M(K'_m)-\mathcal M(K_m)\le c/J$.
+- The alignment and grid selection are as in Proposition 8.3.
+- Lemma 8.2, Steps 1–2, give $|\nabla V_2|\le|\phi_2|+|\widetilde E_i|$ with $|\phi_2|\le2m_i/r^2$ and $\int_{B_{r/2}}|\widetilde E_i|\le146\,\nu_i(1+\log^+\frac{m_i}{\nu_i})$.
+
+*Step 2.*
+- (9.8) is right. Polar coordinates around $z$ and $\int_t^D\rho\,d\rho\le\frac12D^2$ give the constant $\frac2\pi$.
+- *Item 1.* $\sum_k\frac{4\sigma'}{r_{k-1}}\le\frac{8\sigma'}{r_{k_0}}=\frac8{M_0}$.
+- *Item 2, bounded part.* $\frac1D\int_{B_D}\frac{2m_i/r^2}{|\zeta-z|}=\frac{4\pi m_i}{r^2}$, independently of $k$. With $|S_i|=r^2/400$, this gives $\frac{8\pi}{400}\cdot5300c<340c$.
+- *Item 2, error part.* $\frac1{r_{k-1}}\int_{B_{r_k}(\zeta)}\frac{dz}{|z-\zeta|}=4\pi$, and $u\mapsto X_t(u+h)$ preserves area. Jensen as in Proposition 8.3 then gives $<8\cdot10^7K_*c\,\frac{1+\log(1+\sqrt J)}{\sqrt J}$.
+- *Item 3.*
+  - In the coordinates $(x_1,x_2/\eta_0)$ the balls are round. Doing Tonelli there, $dz=\eta_0\,d\tilde z$ and $d\tilde\zeta=\eta_0^{-1}d\zeta$ cancel exactly, and $\int_{\tilde B}\frac{d\tilde z}{|\tilde z-\tilde\zeta|}=2\pi\sqrt2r_k$.
+  - (I first expected a factor $\log\frac1{\eta_0}$ from integrating over the thin ellipse in the original coordinates. It does not appear, because the kernel is $|\tilde\zeta-\tilde z|^{-1}$, not $|\zeta-z|^{-1}$.)
+  - So the bound is $36(\nu_i+\eta_0m_i)$ per tile and scale.
+
+*The fixes.*
+1. **Factor 2 in (9.6).** On $I_k(u)$, $\frac1{r_{k-1}}\le\frac2{|w_h|}$. So the bound is $\alpha K_*\le2c\,\mathcal B_{\rm gf}+\widetilde{\mathcal I}^{\rm mis}_{\rm gf}$, not $c\,\mathcal B_{\rm gf}+\widetilde{\mathcal I}^{\rm mis}_{\rm gf}$. The proof notices this ("Wait: check the factor 2!! …") but the statement was not corrected. Please fix the statement and remove the scratch text.
+2. **¾ versus ⅔.** I recomputed $c\,\mathcal B_{\rm gf}\le(0.0625+0.0625+0.024+10^{-5})\alpha K_*<0.15\alpha K_*$. So $2c\,\mathcal B_{\rm gf}<\frac13\alpha K_*$, and Part 2 gives $\widetilde{\mathcal I}^{\rm mis}_{\rm gf}>\frac23\alpha K_*$, as the proof says, not $\frac34\alpha K_*$ as the statement says. The conditional conclusion, from a bound $\le\frac12\alpha K_*$, is unaffected.
+3. **Range of $h$.**
+   - Theorem 9.2 assumes $|h|\le\frac1{16R}$, while Proposition 11.3(1) of Carbon covers only $|h|\ge\frac8R\sqrt{\log R/\log\log R}$. So (9.7) does not yet cover the shifts in between.
+   - Such shifts satisfy $|h|\le\frac1{16R'}$ with $R'\approx R/(128\sqrt{\log R})$, and $\Omega_{R,h}\subset\Omega_{R',h}$. Applying the theorem at $R'$ gives the same asymptotics. Please add this. (As far as I can see, the restriction $|h|\le\frac1{16R}$ is not otherwise used.)
+
+*Part 2, parameters.*
+- The budget is $JS+10\approx0.544\cdot10^{26}\alpha^{-3}(\log\frac e\alpha)^2$.
+- For $\alpha\ge10^9(\log\log R)^{2/3}(\log R)^{-1/3}$ this is $\le\log R/90<K_1$.
+- With Theorem 7.3: $\log R\approx N^3(\log N)^2$ gives $L\approx N^4(\log N)^2$, hence $N\gtrsim L^{1/4}/\sqrt{\log L}$. Right.
+
+*Scope.*
+- This is a reduction, of the same kind as Carbon's Theorem 12.2(2). Part 1 shows that $\widetilde{\mathcal I}^{\rm mis}_{\rm gf}>\frac23\alpha K_*$ for every flow with $\alpha$ in the stated range. So the hypothesis of Part 2 must be proved by an argument that rules out large $\alpha$ directly.
+- The gain over Carbon (exponent $\frac14$ against $\frac1{52}$) comes from removing $\gamma$ with Lemma 8.2. It is genuine.
+- §10 correctly calls the result conditional. New as far as I can tell.
+
+### 89. Proposition 9.3 (lines 2964–2991)
+
+*Part 1: Correct.*
+- The traceless quadratic form gives $(Au)\cdot u=r^2\kappa\cos(2\theta-\theta_0)$ with $\kappa\le|A|_F/\sqrt2$.
+- $\int_0^{2\pi}e^{is\cos\phi}\cos2\phi\,d\phi=-2\pi J_2(s)$, and the $\sin2\phi$ part vanishes.
+- $(J_1(s)/s)'=-J_2(s)/s$, and $J_1(s)/s\in[-0.07,\frac12]$.
+- Hence $|m_A|\le2\pi\kappa$, and $m_A(0)=0$.
+
+*Part 2: Correct after a stated local fix.*
+- I checked every case:
+  - the transition strip ($\le4\mu/\delta$);
+  - the return strip (oddness in $u_2$);
+  - the vanishing of all cross terms, because the Fourier modes of strip $m$ have 2-adic valuation exactly $m-3$ and all strips have mean zero;
+  - the sign of the symmetric contribution, which is again $u_2C(ku_2)\ge0$;
+  - the formula $\int v\sin(2\pi nv)(u_1^2+v^2)^{-2}dv=\frac{\pi^2n}{u_1}e^{-2\pi nu_1}$;
+  - the Leibniz bound;
+  - the tail estimate through $|P|\le\frac14$.
+- So the proof gives at least $0.0072$ per strip. Numerically the value is $0.01666$, and I reproduced it independently.
+- *The fix.* With $M-5=\lfloor\log_2\frac1\delta\rfloor-8$ strips, the proved bound $0.0072(M-5)$ exceeds $0.005\log_2\frac1\delta$ only when $\log_2\frac1\delta\ge27$. At $\delta=2^{-15}$ it gives $0.050<0.075$.
+- The proof's own final parenthesis concludes $0.003\log_2\frac1\delta$ for all $\delta\le2^{-15}$, which is correct.
+- Please change $0.005$ to $0.003$ in (9.10) and in §9's introduction, or restrict to $\delta\le2^{-27}$. Please also remove the scratch text ("? Check …", "in fact numerically …").
+
+### 90. §9.4 [NUMERICAL]
+
+- I recompiled and reran `scripts/test_sec9_power_L_program.c` (in my scratchpad, under 1 s). Every number reproduces:
+  - the retraction checks ($\ge0$ and $1.000000$);
+  - the saddle costs $2.1107\to1.8508$;
+  - $0.12800$–$0.13232$ and $0.5440$–$0.5442$;
+  - $3.94\cdot10^{-15}$, and $0.016659$ against $0.016653$.
+- Test 2 checks $c\,\mathcal B_{\rm gf}<0.25\alpha K_*$, which is the uncorrected form. With the factor $2$ of item 88, the relevant check is $2c\,\mathcal B_{\rm gf}<\frac13\alpha K_*$, which holds ($0.265$).
+- My own checks are in `referee-scripts/neon_sec9_checks.py`.

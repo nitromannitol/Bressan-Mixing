@@ -9,7 +9,7 @@ Background results used without a new check:
 
 ## Status table
 
-Updated 2026-11-26 20:12 EST, against `research.md` as of 20:09 (1712 lines). Line numbers: §§1–3.1 unchanged; Proposition 3.3 is at line 418, Theorem 3.4 at line 428; §7 rows use the current numbering (Theorem 7.2 at line 774, Proposition 7.5 at line 895); Theorem 8.1 is at line 965; §9 rows use the 17:49 numbering (unchanged at 18:19), §10 rows the 18:19 numbering (unchanged at 18:36), §11 rows the 18:36 numbering (unchanged at 19:08), §12 rows the 19:08 numbering (unchanged at 19:59), §13 rows the 19:59 numbering (unchanged at 20:09), §14 rows the 20:09 numbering. No lower bound for general flows has been claimed. Theorem 9.1 shows that the route through $\eta^*$ (Theorem 7.2) is empty.
+Updated 2026-11-26 21:01 EST, against `research.md` as of 20:53 (1885 lines). §15 rows use the 20:53 numbering; lines up to 1700 are unchanged from 20:09 except line 1623. Line numbers: §§1–3.1 unchanged; Proposition 3.3 is at line 418, Theorem 3.4 at line 428; §7 rows use the current numbering (Theorem 7.2 at line 774, Proposition 7.5 at line 895); Theorem 8.1 is at line 965; §9 rows use the 17:49 numbering (unchanged at 18:19), §10 rows the 18:19 numbering (unchanged at 18:36), §11 rows the 18:36 numbering (unchanged at 19:08), §12 rows the 19:08 numbering (unchanged at 19:59), §13 rows the 19:59 numbering (unchanged at 20:09), §14 rows the 20:09 numbering. No lower bound for general flows has been claimed. Theorem 9.1 shows that the route through $\eta^*$ (Theorem 7.2) is empty.
 
 | Claim (location in `research.md`) | Verdict | One line |
 |---|---|---|
@@ -56,6 +56,9 @@ Updated 2026-11-26 20:12 EST, against `research.md` as of 20:09 (1712 lines). Li
 | Theorem 13.2 (lines 1587–1607) | **Correct** | (1) The bound of Theorem 12.2 holds over the whole time window, so turns at constant $|w_h|$ outside the doubling intervals are accounted for. (2) A rotating shear sheet is an integrable Hamiltonian system in rotating coordinates, with radial confinement $2\|g\|_\infty/|\Omega|$. |
 | Lemma 14.1 (lines 1632–1659) | **Correct** | Averaging over shifts of a grid of side $4r$ aligned with $(n,e)$: a velocity difference over distance $<r$ equals a one-dimensional monotone shear difference, up to an $L^1$ error $<14r\int|\widetilde E|$, with no factor $2^{K_*}$. |
 | Theorem 14.2 (lines 1665–1689) | **Correct (conditional reduction)** | Integrating the truncated log-distance over the whole torus removes $\Omega_{R,h}$ and the stopping times: $\alpha K_*\ln2\le c\mathcal B+\mathcal I^{\rm mis,sgn}_{\rm r1,glob}$. Replacing $\Delta b_{\sigma'}$ by the monotone shear difference costs $\le400K_*(\sqrt2/\sqrt J+5\gamma)c$. The open target is now a bound on this signed one-dimensional quantity. |
+| Lemma 15.1 (lines 1722–1754) | **Correct** | Exact splitting $U=\frac{s_0^2}{c}\tilde e\otimes\tilde n+(\det U)M_{\rm det}$ of a near-rank-one traceless matrix, and the Cramér bound $|\nabla((\det U)\tilde f)|\le\sqrt2|D\widetilde R|$ when $Dv=\tilde fU+\widetilde R$. Cosmetic: allow $n=-e^\perp$. |
+| **Theorem 15.2** (lines 1760–1843) | **Correct** | **Unconditional: $\omega_*(R)\le3\cdot10^6/\log\log R$, hence $M(\varepsilon)\ge3\cdot10^{-14}\log\max(e,L)$ for every smooth divergence-free flow.** Same rate as Neon §8 (Theorem 8.4), by a different treatment of the near-rank-one part. Please cite Neon §8, and state in Theorem 12.2(1) the equalities $\sigma'=\delta/M_0$, $\sigma=\varrho/c_0$ used here (Entry 15). |
+| Proposition 15.3 (lines 1849–1856) | **Correct after a stated local fix** | (15.7) is right. The sum over $m$ shears uses a concavity that fails at $c_j=\frac1{12}$; replace $\log^+\frac m{12c}$ by $\log(1+\frac m{12c})$ (Entry 15, item 63). |
 
 ## Entries
 
@@ -802,3 +805,120 @@ for the signed integral, over the whole torus and all times, of one-dimensional 
 ### 60. §14.3 [NUMERICAL]
 
 I recompiled and reran `scripts/verify_global_signed_and_local_shear_proj.c` (in my scratchpad, under $1$ s). Every number in §14.3 reproduces: the unsigned values $0.002,\dots,0.008$, the positive-part values $8.26\cdot10^{-5},\dots,3.30\cdot10^{-4}$, the signed Stage-2 values $\le1.00\cdot10^{-20}$, and the projection ratios $0.1384\to0.1153$.
+
+## Entry 15 — 2026-11-26 21:01 EST (snapshot of `research.md` as of 20:53, 1885 lines)
+
+**New and revised.**
+- New: §15 (lines 1701–1868) and the changelog line 1885.
+- Revised: line 1623. The §14 introduction now records that Neon's Theorem 7.8 has $\alpha\le s\lesssim R^{-1/2}$, which agrees with my corrected item 57.
+
+**What §15 claims.** An unconditional lower bound for general flows: $M(\varepsilon)\ge3\cdot10^{-14}\log\max(e,L)$, i.e. $M(\varepsilon)\gtrsim\log\log\frac1\varepsilon$ (Theorem 15.2).
+
+**What I checked.** Every step, including the parts it uses of:
+- Theorem 12.2(1) and its proof (line 1516);
+- Proposition 11.3(1);
+- Lemma rank2vector of `refs/explicit-lower-bound.tex`;
+- Neon's Theorem 7.3 and Lemma 6.1(2b).
+
+**Verdict.** I find no gap in Theorem 15.2. Proposition 15.3 needs a local fix.
+
+**Relation to Neon §8.** `~/bressan-neon-cp/research.md` §8, posted at 20:30, proves the same rate by a related but different argument. I checked it as Correct (`~/bressan-neon-cp/referee.md` Entry 18).
+- Both arguments use a moving-disk energy in which points follow the true flow, reference disks follow a smooth approximation, and the price is $\frac1\delta\|b-v\|_1$.
+- Neon moves the disks by a glued shear-plus-bounded field. You move them by the mollified field itself.
+- §8 is in `refs/neon-notes.md`, but §15 does not cite it. Please add the citation.
+
+Notation: $U=U(\tau,x)$ is the coarse direction, $f=\langle F,U\rangle_+$, $E=F-fU$, $\tilde f=f*\rho_{\sigma'}\ge0$, $\widetilde R=E*\rho_{\sigma'}$, and $v=\bar b_{\sigma'}*\rho_{\sigma'}$.
+
+### 61. Lemma 15.1 (lines 1722–1754): Correct
+
+*Part 1.*
+- In the basis $(n,e)$, $U=\begin{pmatrix}a&b\\c&-a\end{pmatrix}$. Then $|U-e\otimes n|^2=2a^2+b^2+(c-1)^2$ and $\det U=-(a^2+bc)$.
+- I checked $U\tilde e=-\frac{\det U}{s_0}n$ and $U\tilde n=\frac{a(c-b)}{s_0}n+s_0e$ against the right side of (15.1).
+- $|M_{\rm det}|_F=1/c$.
+- *Orientation (cosmetic).* Lemma 3 of the reference gives $U$ within $5\gamma$ of $\iota\,e\otimes e^\perp$ with $\iota\in\{\pm1\}$. For $\iota=-1$, take $n=-e^\perp$. The proof uses only that $(n,e)$ is an orthonormal frame. Please say so, since the lemma states $n:=e^\perp$.
+
+*Part 2.*
+- Clairaut applied to $v_1$ and $v_2$ gives the system with matrix $\begin{pmatrix}-b&a\\a&c\end{pmatrix}$, of determinant $\det U$.
+- Its adjugate has Frobenius norm $\sqrt{c^2+2a^2+b^2}=1$, so $|\det U|\,|\nabla\tilde f|\le|\omega|\le\sqrt2|D\widetilde R|_F$.
+- This is a pointwise, differentiated form of the rigidity behind Proposition rank2 of the reference: a gradient equal to $\tilde f$ times a fixed non-nilpotent $U$ forces $\tilde f$ to be constant. New as far as I can tell.
+
+### 62. Theorem 15.2 (lines 1760–1843): Correct
+
+*Part 1, setup.*
+- Large $|h|$ is handled by Proposition 11.3(1).
+- (12.3) holds: $2^{31K_*}<e^{2.69\cdot10^6/\alpha}<\frac{\log R}e<K_1$.
+- So Theorem 12.2(1) applies with $\gamma=\frac1{16}$, $M_0=6$ and $\Lambda_0=1000\cdot4^{K_*}$.
+
+*Presentational point.* Pieces 1–4 use $\varrho/\sigma'=M_02^{K_*}$ and $\sigma/\sigma'=\frac{M_0}{c_0}2^{K_*}$.
+- These are equalities in the proof of Theorem 12.2(1): line 1516 sets $\sigma_j'=r_{\min\mathcal K_j-1}/M_0$ and $\sigma_j=r_{\max\mathcal K_j}/c_0$.
+- The statement of Theorem 12.2(1) records only $M_0\sigma'\le\delta$ and $\varrho\le c_0\sigma$.
+- Please state the equalities there, or cite line 1516.
+
+*Lower bound and energy.*
+- The equivariant Fubini identity (15.5) is right.
+- The two-disk disjointness argument takes place in $\mathbb R^2$. It uses $|h|=r_0\le\delta$ and $4\varrho<R|h|$.
+- (15.5) with $\Psi=\widehat X_1$ and with $\Psi=\widehat X_1(\cdot+h)$ gives $\alpha K_*\ln2\le\frac2{\pi\varrho^2}\int\widehat\Phi(1,\cdot)$.
+- The derivative bound is the decoupled one: points move by $\bar b$, disks by $v$. Since $\|\bar b-v\|_1\le(\sqrt\pi+1)\sigma'\|D\bar b\|_1$, the decoupling term is $\le6\sigma'c/\delta=c\le1$.
+
+*Piece 1 (Gaussian tail).*
+- $H_1(z)=\sup_{B_{2\varrho}(z)}|F|$ satisfies $\int H_1\le(4+8(\varrho/\sigma')^2)\|D\bar b\|_1$. I checked both regions, $d(\xi,z)\le4\varrho$ and $d(\xi,z)>4\varrho$.
+- The tail weight is $\int_{d>\beta\sigma}\bar p\le e^{-\beta^2/4}=\Lambda_0^{-1}$.
+- Total: $0.58$.
+
+*Piece 2 ($\bar F=0$).* There $|F|*\bar p=|F|*\bar p-|\bar F|$, whose integral is $\le c/J$.
+
+*Piece 3 ($|\det U|\ge\gamma$, with $\gamma=\frac1{16}$ fixed).*
+- Lemma rank2vector gives $\|\phi\|_\infty\le\frac{16}{\gamma\sigma^2}(m_i+4\nu_i/\gamma^{3/2})$.
+- $B_{\sigma'}(\zeta)\subset\mathcal E_{i,\lambda}$, because $\varrho+\sigma'\le\frac76c_0\sigma<\frac{\gamma\sigma}{64}$ and $\|P^{-1}\|\le2\gamma^{-1/2}$.
+- $|\hat z-w|<2\sigma$, so $\Phi^{\rm per}_\sigma>\frac1{25\pi\sigma^2}$, and Neon's Lemma 6.1(2b) gives $|F|*\Phi\le2|D\bar b|*\Phi$.
+- So the $m_i$ part is $\le2\cdot12800\pi c<80425$. **Because $\gamma$ is fixed, this is an absolute constant.**
+- The $\nu_i$ and $R$ terms follow Theorem 12.2, line 1527, and are killed by $J$.
+
+*Piece 4 ($|\det U|<\gamma$).*
+- $Dv=\tilde fU+\widetilde R$.
+- Along the leg in direction $\tilde n$, the shear part of (15.1) contributes $\frac{s_0^2}c\eta\int\tilde f$. Along the leg in direction $\tilde e$ it vanishes, since $(\tilde e\otimes\tilde n)\tilde e=0$.
+- Cooperman's change of variables uses only the geometry of $D$ and a nonnegative integrand, so it applies to $\tilde f$. With $\bar p(\hat z-x)\le4\bar p(\hat w-x)$ this gives $2\cdot4\cdot2\cdot11c=176c$.
+- Determinant part:
+  - its mean is $\le100\gamma\,(|D\bar b|*\Phi_{\tilde\sigma})$, contributing $<38$;
+  - its oscillation is $\le2\sqrt2(\beta+1)\sigma\|D\widetilde R\|_\infty$ by (15.2).
+- $\|\widetilde R\|_\infty$ and $\|D\widetilde R\|_\infty$ cost $\sigma'^{-2}$ and $\sigma'^{-3}$, which $J=2^{30K_*}$ kills.
+
+*The four $J$-terms at $K_*=125000$.* Their natural logarithms are $-2.08\cdot10^6$, $-9.5\cdot10^5$, $-1.30\cdot10^5$ and $-6.9\cdot10^5$ (`referee-scripts/carbon_sec15_checks.py` in `~/bressan-neon-cp`).
+
+*Step 4.* $125000\ln2=86643>80645$.
+
+*Part 2.*
+- Neon's Theorem 7.3, (7.6), applies with $\omega_*(R)\le\frac1{200N}$ and $R=\exp(\exp(6\cdot10^8N))$.
+- $N\log(4R)<e^{7\cdot10^8N}$ and $\sqrt L<L-\log32$, so $N>\frac{\log L}{1.4\cdot10^9}>1$. Hence $N\ge2$ and $M>N/2>3\cdot10^{-10}\log L$.
+- Small $L$ is handled by the cost floor $5\cdot10^{-5}$.
+
+*Significance.* This is a second proof that $M(\varepsilon)\gtrsim\log L$ for all smooth divergence-free flows, independent of Neon's. It treats the two kinds of gradient differently from Neon §8:
+- the near-rank-one part by the Cramér identity (15.2), with disks moved by $v$ itself;
+- the rank-two part by Lemma rank2vector at a fixed $\gamma$.
+
+### 63. Proposition 15.3 (lines 1849–1856): Correct after a stated local fix
+
+*(15.7).*
+- $\varphi(a)-\varphi(b)\le\log^+(a/b)$.
+- The two cases $|k\cdot w|\le\frac12$ and $|k\cdot w|>\frac12$ are right.
+- The weak $(1,1)$ constant $3$ on $\mathbb R$ is right.
+- Both cases of the layer-cake integral are right, using $\log(1+x)+1\le2x$ for $x\ge1$.
+
+*The local fix (second claim).*
+- The single-shear bounds $g(c_j)=12c_j(2+\log^+\frac1{12c_j})$ are summed "by concavity", but $g$ is not concave: $g'$ jumps from $12$ to $24$ at $c_j=\frac1{12}$.
+- Counterexample to the Jensen step: $m=2$, $c_1=\frac1{24}$, $c_2=\frac18$. Then $g(c_1)+g(c_2)=4.35>4=2g(\frac{c_1+c_2}2)$.
+- Fix: $g\le h$ with $h(x)=12x(2+\log(1+\frac1{12x}))$, which is concave. So the bound becomes $12c(2+\log(1+\frac m{12c}))$, at most $12c\log2$ larger. I checked it on 20000 random cases.
+- Also, per step, the pairs with a point in the collar have measure $\le2\eta$.
+
+The remark after the proposition is heuristic.
+
+### 64. §15.4 [NUMERICAL]
+
+I recompiled and reran `scripts/verify_log_L_breakthrough.c` (in my scratchpad, under 1 s). Every number in §15.4 reproduces:
+- $4.71\cdot10^{-16}$;
+- the ratios $0.3916$–$0.5262$;
+- the flat Cooperman ratios;
+- $86643.4>80640.7$, with largest log $J$-term $-129905.6$;
+- the involution values $K_*/3$ and $0.7031$.
+
+The audit's right side, $80640.7$, omits the rounding terms, which bring it to $80645$. This makes no difference.

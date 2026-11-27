@@ -1921,7 +1921,7 @@ $$
 E_\varepsilon(\pi, F)
 \ \le\ m|\log u| + K\,\psi_m\!\left(\frac{4 c_V}{K u}\right) + K\,\psi_m\!\left(\frac{4 u c_H}{K}\right).
 $$
-Assume without loss of generality $c_V = c_{\max} \ge c_{\min} = c_H$ (otherwise replace $u$ by $u^{-1}$), and set $u := \frac{4 c_{\max} + m}{\sqrt{16 c_V c_H + m^2}} \ge 1$. Then $|\log u| \le \log(1 + \frac{4 c_{\max}}{m})$, $\frac{4 c_{\max}}{u} \le 4\sqrt{c_V c_H} + m$, and $4 c_{\min} u = \frac{16 c_V c_H + 4 c_{\min} m}{\sqrt{16 c_V c_H + m^2}} \le 4\sqrt{c_V c_H} + m$ (since $(x + y)^2(x^2 + y^2) - (x^2 + x y)^2 = y^2(x + y)^2 + x^2 y^2 \ge 0$ at $x = 4\sqrt{c_V c_H}, y = m$). Monotonicity and subadditivity of $\psi_m$ give
+Assume without loss of generality $c_V = c_{\max} \ge c_{\min} = c_H$ (otherwise replace $u$ by $u^{-1}$), and set $u := \frac{4 c_{\max} + m}{\sqrt{16 c_V c_H + m^2}} \ge 1$. Then $|\log u| \le \log(1 + \frac{4 c_{\max}}{m})$, $\frac{4 c_{\max}}{u} \le 4\sqrt{c_V c_H} + m$, and $4 c_{\min} u = \frac{16 c_V c_H + 4 c_{\min} m}{\sqrt{16 c_V c_H + m^2}} \le 4\sqrt{c_V c_H} + m$ (since $(x + y)^2(x^2 + y^2) - (x^2 + x y)^2 = y^2(x + y)^2 \ge 0$ at $x = 4\sqrt{c_V c_H}, y = m$; typo fixed 2026-11-26 21:11 EST per `referee.md` Entry 12 item 41). Monotonicity and subadditivity of $\psi_m$ give
 $$
 K\,\psi_m\!\left(\frac{4\sqrt{c_V c_H} + m}{K}\right)
 \ \le\ K\,\psi_m\!\left(\frac{4\sqrt{c_V c_H}}{K}\right) + K\,\psi_m\!\left(\frac{m}{K}\right),
@@ -2077,12 +2077,12 @@ Collecting our verified theorems across Sections 4–11, any composition $F \in 
 |---|---|---|
 | 1 | $c_V + c_H = \omega(\log L)$, $A_{\mathrm{area}} = \omega(\log L)$, $J_{\mathrm{occ}} = \omega(\log L)$, and $S_{\mathrm{eff}}(c_V + c_H) = \Omega(L)$ | Theorem 5.1 & `refs/neon-notes.md` Thm 5.8 |
 | 2 | $m_{\mathrm{sw}} = L^{\omega(1)}$ shear direction switches (superpolynomial in $L$) | Theorem 4.1 (`refs/neon-notes.md` Thm 5.11) |
-| 3 | $N_S = \Omega(L/\log L)$ individual shear steps (if $N_S \le L/128$ and $A_R \le \kappa L/200$, $A_S > \frac{\kappa N_S}{32}(e^{L/(4 N_S)} - 1)$) | Corollary 10.3 |
+| 3 | $N_S > L/128$ individual shear steps (since $N\mapsto N(e^{L/(4N)} - 1)$ is decreasing, for $N_S \le L/128$ and $A_R \le \kappa L/200$, Corollary 10.3 forces $A_S > \frac{\kappa L}{4096}(e^{32}-1) > 10^{10}\kappa L$; strengthened 2026-11-26 21:11 EST per `referee.md` Entry 12 item 42) | Corollary 10.3 |
 | 4 | $N_C \ge \varepsilon^{-2 + o(1)}$ tiny turns | `refs/neon-notes.md` Cor 3.6b |
 | 5 | Either $1 + \min(c_V, c_H) = \Omega_\kappa(L^2 / M^3)$ or $A_{\mathrm{qtr}} = \Omega_\kappa(L / (M \log L))$ | Theorem 6.3 |
 | 6 | At least $K = \Omega_\kappa(L / M)$ turn-shear alternations, and non-separable Hellinger overlap $\sum_{r=1}^K \sqrt{a_r s_r} > \frac{\kappa\sqrt{L}}{3{,}840}$ across *every* coarse partition into $K \le \min\big(\frac{L}{192}, \frac{\kappa L}{1{,}843{,}200 M}\big)$ blocks | Corollary 7.2 & Corollary 8.3 |
 | 7 | Turn-footprint area $A_{\mathrm{foot}}(F) > \frac{\kappa}{32}$, and average contraction before first turn hit $\tau_1(z, w)$ is $O(\kappa\log(1 + c_{\max}/\kappa) + \sqrt{c_V c_H}) = o(L)$ | Theorem 11.1 |
-| 8 | Smooth interior stretching (for $C^1$ shears) $\int_{\mathbb T^2}\log\|DF\|_{\mathrm{op}}\,dz \le \frac{1}{2}(c_V + c_H) = o(L)$, so mixing must come from cutting/jumps rather than smooth stretching | Theorem 9.2(1) |
+| 8 | Smooth interior stretching (for $C^1$ shears) satisfies $\int_{\mathbb T^2}\log\|DF\|_{\mathrm{op}}\,dz \le \frac{1}{2}(c_V + c_H) = o(L)$ (so bulk $C^1$ stretching is exponentially too small to mix to $\varepsilon$; clarified 2026-11-26 21:11 EST per `referee.md` Entry 12 item 44) | Theorem 9.2(1) |
 
 In addition, three **proved sharp obstructions** delineate exactly which proof strategies cannot succeed:
 - **Proposition 5.2:** Localized single-shear pair-stretching obeys $m\log(1 + \frac{4 c}{m}) + 4 c\log(1 + \frac{m}{4 c})$ (sharp as $c \ll m$), refuting naive $m\log(1 + c/m) + c\sqrt{m}$.
