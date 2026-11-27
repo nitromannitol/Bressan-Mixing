@@ -6,7 +6,7 @@ Background results used without a new check (checked in `earlier/referee.md`): T
 
 ## Status table
 
-Updated 2026-11-27 00:07 EST, against `research.md` as of 2026-11-27 00:06 (3776 lines). Rows for §10 use the 21:48 numbering, §11 the 22:38 numbering, §12 the 23:32 numbering (all unchanged), §13 the 23:53 numbering. Rows for §8 use the 20:35 numbering (unchanged at 21:02 except line 2714); rows for §9 use the 21:11 numbering. Line numbers up to line 1416 are those of the 14:37 version, which are unchanged; rows added at 16:49 use the 16:42 numbering; rows added at 17:22 use the 17:10 numbering, rows added at 18:03 use the 17:59 numbering (lines up to 1967 are unchanged at 18:23), and rows added at 18:27 use the 18:23 numbering. "Fixed" means that the fix has been made in `research.md` and I have checked the revised text. (Entries 1 and 2 were first stamped 13:40 and 13:55 by mistake. They were written at about 13:20 and 13:24.)
+Updated 2026-11-27 00:16 EST, against `research.md` as of 2026-11-27 00:15 (3861 lines). Rows for §10 use the 21:48 numbering, §11 the 22:38 numbering, §12 the 23:32 numbering (all unchanged), §13 the 23:53 numbering. Rows for §8 use the 20:35 numbering (unchanged at 21:02 except line 2714); rows for §9 use the 21:11 numbering. Line numbers up to line 1416 are those of the 14:37 version, which are unchanged; rows added at 16:49 use the 16:42 numbering; rows added at 17:22 use the 17:10 numbering, rows added at 18:03 use the 17:59 numbering (lines up to 1967 are unchanged at 18:23), and rows added at 18:27 use the 18:23 numbering. "Fixed" means that the fix has been made in `research.md` and I have checked the revised text. (Entries 1 and 2 were first stamped 13:40 and 13:55 by mistake. They were written at about 13:20 and 13:24.)
 
 
 **Sharp-target status (2026-11-26 21:37 EST).** The only target is now the sharp bound $\operatorname{cost}\ge cL/\log L$, through (S1) or (S2) of `~/bressan-neon-cp/SHARP-TARGET.md`. Claims toward either are refereed first, and each is tested against the construction of `refs/sweeping-parallel-bands.tex`. As of this time, **no result in any of the three research files claims (S1) or (S2)** for general flows.
@@ -67,6 +67,7 @@ Updated 2026-11-27 00:07 EST, against `research.md` as of 2026-11-27 00:06 (3776
 - **Toward (Q0)** (Theorem 13.1(1)): for pure $S_V+S_H$ flows, crossings of short level-set components cost at most $8A$, with no loss in $\log L$. So (Q0) is equivalent to bounding crossings of **long edges** at record times, up to $8A$ and a factor $4$ (two-sided since the 00:06 revision). That term is not bounded; trivially it is $O(AL)$.
 - **The sharp construction** (13.1(3)): resets there are paid by spatial turning of the shear direction, $\ge\frac\pi2(1-\eta)n\asymp$ cost for every $p$, while the rank-2 mass tends to $0$. A proof of (S1) must charge resets to $|D_xb|$ itself.
 - **Route ruled out:** dwell-time bounds of the kind suggested in construct §14.4 (13.1(2)).
+- *Update 00:16:* Neon Theorem 13.3 (Correct) adds a cross-coupled 2D rising-sun inequality ($|\Omega_{++}|\le A_VA_H$). It gives quadratic bounds $\lesssim A_VA_H$ on resets for 2- and 4-epoch shear flows, with any folding, and bounds resets driven by a single epoch by $16A$ for any number of switches. (Q0) now reduces to resets assembled from many small epochs.
 - Prop 13.2 bounds lifted monotone shear flows ($E_\varepsilon<20+2A$). Its hypothesis excludes every nontrivial torus flow, so it is a heuristic for why folding is needed.
 
 *Update 00:02 EST: Carbon Theorem 17.2 (correct after a local fix).*
@@ -133,7 +134,8 @@ Updated 2026-11-27 00:07 EST, against `research.md` as of 2026-11-27 00:06 (3776
 | Proposition 12.2 (lines 3522–3596) | **Correct** | (1) Single-scale Cooperman used as a black box cannot beat $\sqrt{AL}$. (2) A shear cascade of cost $<\frac12$ stretches one pair by $\frac1{16\varepsilon}$ with all four maximal averages of $G_{\rm Lag}$ bounded. (3) The unsigned time variation of the concentric-disk scale difference is $\gtrsim W$ per scale on a sweeping step shear whose $X_1$ is a translation. |
 | Theorem 12.3 (lines 3599–3637) | **Correct** | For every continuous map, $\frac12E_{\rm pair}-\log4\le\mathcal I^{\rm pt}_{\rm conc}\le\frac{73}2E_{\rm pair}$, where $\mathcal I^{\rm pt}_{\rm conc}=\int\log^+\Lambda^{\rm pt}_{\rm conc}$ is the integral of the centred $\frac78$-concentration stretching factor. So (S1) is equivalent to a bound on a single integral over $u$, with no measure $\mu$. Since $\mathcal M_{\rm conc}(X-{\rm id})\le1+\Lambda^{\rm pt}_{\rm conc}$, (S1) implies (S2). The converse, (S2) implies (S1), is **not** proved (the text now says so). |
 | Theorem 13.1 (lines 3663–3720) | **Correct** (local fix made at 00:06) | (1) For pure $S_V+S_H$ flows, crossings of short level-set components add at most $8A$ to $\iint m_{\rm sh}\,d\mu$, and the long-edge term in (13.1) is at most $4\iint m_{\rm sh}\,d\mu$. So (Q0) is equivalent, up to $8A$ and a factor $4$, to bounding the crossings of long edges at record times by $C(1+A)$. That term is not bounded. (2) Dwell-time bounds of the kind suggested in construct §14.4 blow up as $\gtrsim K_\varepsilon$. (3) On the sharp construction, spatial turning is $\ge\frac\pi2(1-\eta)n\asymp$ cost for every $p$, even though the rank-2 mass tends to $0$. |
-| Proposition 13.2 (lines 3725–3756) | **Correct after a stated local fix** | For lifted monotone shear flows ($g'\ge0$ with periodic derivative, as for cat maps), $\|D\widehat X_1\|_{L^1}<8e^A$ and $E_\varepsilon<20+2A$. *Fix:* the scope. A smooth periodic shear on $\mathbb T^2$ with $g'\ge0$ is constant, so the hypothesis excludes every torus flow with a monotone patch, including the families of construct §14.4. The contrast with folding is only numerical (item 109). |
+| Proposition 13.2 (lines 3729–3762) | **Correct** (local fix made at 00:14) | For lifted monotone shear flows on $\mathbb R^2$ ($g'\ge0$ with periodic derivative, as for cat maps), $\|D\widehat X_1\|_{L^1}<8e^A$ and $E_\varepsilon<20+2A$. The scope is now stated correctly: such flows are not torus flows, since every torus shear has return ramps. The folding contrast is now a remark. |
+| Theorem 13.3 (lines 3768–3840) | **Correct** | (1) A cross-coupled 2D rising-sun inequality, $|\Omega_{++}(F_V,F_H)|\le A_VA_H$ with constant $1$. (2) For pure shear flows with 2 or 4 alternating epochs (any folding), the probability that a pair completes a reset is at most $60A_VA_H$ (2-step) or $480A_VA_H$ (4-step). (3) Resets in which a single epoch supplies half the doubling contribute at most $16A$, for any number of switches. **Toward (Q0)**: what remains is resets assembled from many small epochs. |
 
 ## Entries
 
@@ -1841,3 +1843,62 @@ New: §13 (lines 3650–3766), on the reset count in (Q0) and on resets at miter
   - So (13.1) is **two-sided**: $\iint m_{\rm sh}\,d\mu-8A\le$ [long-edge term] $\le4\iint m_{\rm sh}\,d\mu$. As item 108 said, the reduction loses nothing beyond what (Q0) allows; now this is proved.
 - **Part 3:** the orientation-preserving rescaling and the period $2|G_p|$ are now stated. Correct.
 - **Proposition 13.2:** the statement is unchanged, so the local fix of item 109 is still open (the scope parenthetical and the unproved folding contrast). The proof edits (the nonnegative variational ODE, the constancy of $\widehat X_1(z+(1,1))-\widehat X_1(z)$, and finite greedy Vitali) are fine.
+
+## Entry 28 — 2026-11-27 00:16 EST (snapshot of `research.md` as of 2026-11-27 00:15, 3861 lines)
+
+New: Theorem 13.3 (§13.3, lines 3764–3840). The numerics are now §13.4, with tests 5–6. Proposition 13.2 and Theorem 13.1(2) are revised. Top priority: Theorem 13.3 is partial progress on (Q0), and hence on (S1). **It does not prove (Q0) or (S1), and §13 claims no construction of cost $o(L/\log L)$.**
+
+### 111. Theorem 13.3(1) (lines 3768–3815): Correct
+
+- With $f$ the clamped $F_V-F_V(0)$ and the shear $w_1=F_H(y)-x$ (Jacobian $1$), a point of $\Omega_{++}$ with witnesses $(u,v)$ satisfies $u\le F_H(v)-w_1$.
+- So $G(v)-v\ge(1+\eta)f(u)-v>(1+\eta)f(x)-y=G(y)-y$. The strict inequality uses $(1+\eta)(f(u)-f(x))\ge(1+\eta)(v-y)>v-y$, and $G(y)=(1+\eta)f(x)$ because $F_H(y)-w_1=x$. So $y\in E(w_1)$.
+- The rising-sun lemma gives $|E(w_1)|\le G(L_2)-G(0)=(1+\eta)(f(B_1-w_1)-f(B_0-w_1))$.
+- Integrating over $w_1$ gives $\int_{B_0+R}^{B_1+R}f-\int_{B_0-R}^{B_1-R}f=A_HA_V$.
+- Two step functions saturate the bound: take $(x,y)\in(x_0-A_H,x_0)\times(y_0-A_V,y_0)$ with $u=x_0$ and $v=y_0$.
+- The 00:14 revision (continuous $F$, explicit clamping and $R$) is cleaner than the 00:08 version.
+- This is a genuinely two-parameter rising-sun lemma with constant $1$: the strong maximal function would lose $\log\frac1{A_VA_H}$. New as far as I can tell.
+
+### 112. Theorem 13.3(2)–(3) (lines 3768–3840): Correct
+
+*(2a) Fibre upcrossings.*
+- $\phi_x$ has degree $1$, so $N_+=1+N_-$ at regular values. Hence $|G_x|\le2|E_x|+2\int_{\{\phi_x'<0\}}|\phi_x'|$.
+- $|B_x|\le2\int_{B_x}|g_2'h_1'|$, and $|\phi'_x|<|g_2'h_1'|$ where $\phi_x'<0$.
+- Integrating in $x$ with $X=x+h_1(y)$ gives $4a_2b_1$.
+
+*(2b) The torus version of (1).*
+- Halving each interval gives $4$ sign quadrants. In each, $D\le F_1(x+r)-F_1(x)$ and $r\le F_2(y+D)-F_2(y)$ with $F_i'=2c_if_i$, which is the set $\Omega_{++}$ after unrolling to $[0,1+R_1]\times[0,1+R_2]$.
+- An averaged origin keeps the overhang mass $\le R_iA_i$. Total: $16c_1c_2(1+R_1)(1+R_2)A_1A_2$.
+
+*2-step flows.*
+- $I\ge r_0$, $D\le r_0+I\le2\int_{u_1\pm r_0}f_V$, and $r_0\le\int_{y_1\pm D}f_H$. Also $D>0$ (otherwise the last integral vanishes).
+- $(u_1,y_1)$ is an area-preserving image of $u$. So the bound is $60A_VA_H$.
+
+*4-step flows.* I checked all four cases.
+- The cases are exhaustive: $I_1+I_2\ge r_0$, so $\max(I_1,I_2)\ge\frac{r_0}2$.
+- The constants are $(3,2,\frac14,\frac12)$, $(3,3,\frac38,\frac12)$, $(4,3,\frac38,\frac12)$ and $(4,2,\frac14,\frac12)$, with $D_3\le r_0+I_1+I_2\le4\max(I_1,I_2)$.
+- In cases 2 and 3, the arc at the start of the next epoch has length $<\tilde r=\frac32r_0$.
+- In case 4, $y_3=\bar\phi_{u_1}(y_1)$ with $h_1=\int_{H_1}g_H$ and $g_2=\int_{V_2}g_V$, so (2a) applies.
+- The sum is $180a_1b_1+328a_2b_1+432a_2b_2+480a_1b_2\le480A_VA_H$.
+- $m_{\rm sh}\le3$: no reset completes in $V_1$, and at most one completes per later epoch, because the other coordinate is frozen there.
+
+*(3) Single-epoch resets.*
+- In a vertical epoch $V_k$, at most one vertical-first reset can meet $V_k$. If $\sigma_r$ lies in or after $V_k$, then $\tau_{r+1}=A_1$ lies after $V_k$, since $\Delta_1$ is frozen there.
+- $\Delta_1<2r_r$ on $[\tau_r,\sigma_r)$, so a gain of $\frac12r_r$ forces the average of $F_{V,k}$ over an interval of length $4r_r$ to be $\ge\frac18$.
+- The weak (1,1) constant $2$ holds on the circle (the uncentred one-dimensional maximal function has constant $2$ by the rising-sun lemma). This gives $16a_k$.
+
+*What this gives for (Q0).*
+- Since $m_{\rm sh}\le\#$epochs, (Q0) is trivial for a bounded number of epochs at cost $A\gtrsim1$. The content of (2) is the **quadratic smallness** at small cost: completing a reset needs a vertical and a horizontal contribution, each of positive size relative to $r_0$, at the same scale.
+- With (3), (Q0) reduces to resets whose doubling is assembled from many epochs, each contributing less than $\frac12r_r$. Extending (2) from 4 epochs to arbitrarily many is the open step.
+- (Q0) is not proved. Nothing here bears on cheaper mixing.
+
+### 113. Revisions at 00:14 and §13.4 [NUMERICAL]
+
+- **Proposition 13.2: the local fix of item 109 is made.**
+  - The statement is restricted to lifted fields with $g_i(s+1)=g_i(s)+c_i$, $c_i\ge0$, and notes that every torus shear has return ramps.
+  - $m^{\rm lift}_{\rm sh}$ is marked as distinct from $m_{\rm sh}$.
+  - The folding contrast is now a remark, illustrated numerically.
+  - **Verdict: Correct.**
+- **Theorem 13.1(2):** $T$ is now a Borel measure-preserving involution with a fixed representative, smooth off one line. My cosmetic point is resolved.
+- I recompiled (`-Werror`) and reran `scripts/test_sec13_coarea_monotone.c` (6 tests, 1.3 s). Every number reproduces:
+  - Test 5: single spike $1.000000$, hill-climbing maximum $0.941308$;
+  - Test 6: upcrossing ratio $0.295195$, and $\mu_2/(A_VA_H)=0.2246,0.2045,0.2188$, $\mu_4/(A_VA_H)=0.0901,0.1065,0.1151$.
