@@ -6,7 +6,7 @@ Background results used without a new check (checked in `earlier/referee.md`): T
 
 ## Status table
 
-Updated 2026-11-26 20:32 EST, against `research.md` as of 20:31 (2413 lines). Line numbers up to line 1416 are those of the 14:37 version, which are unchanged; rows added at 16:49 use the 16:42 numbering; rows added at 17:22 use the 17:10 numbering, rows added at 18:03 use the 17:59 numbering (lines up to 1967 are unchanged at 18:23), and rows added at 18:27 use the 18:23 numbering. "Fixed" means that the fix has been made in `research.md` and I have checked the revised text. (Entries 1 and 2 were first stamped 13:40 and 13:55 by mistake. They were written at about 13:20 and 13:24.)
+Updated 2026-11-26 20:52 EST, against `research.md` as of 20:35 (2825 lines). Rows for §8 use the 20:35 numbering; lines up to 2401 are unchanged from 20:31. Line numbers up to line 1416 are those of the 14:37 version, which are unchanged; rows added at 16:49 use the 16:42 numbering; rows added at 17:22 use the 17:10 numbering, rows added at 18:03 use the 17:59 numbering (lines up to 1967 are unchanged at 18:23), and rows added at 18:27 use the 18:23 numbering. "Fixed" means that the fix has been made in `research.md` and I have checked the revised text. (Entries 1 and 2 were first stamped 13:40 and 13:55 by mistake. They were written at about 13:20 and 13:24.)
 
 | Claim (location in `research.md`) | Verdict | One line |
 |---|---|---|
@@ -15,7 +15,7 @@ Updated 2026-11-26 20:32 EST, against `research.md` as of 20:31 (2413 lines). Li
 | Lemma 2.2 (lines 115–187) | **Correct** | Both parts checked line by line, and tested on five fields. As far as I can tell this quantitative statement is new. |
 | Lemma 2.3 (lines 189–197) | **Correct** | Elementary. |
 | Lemma 2.4 (lines 199–211) | **Correct** | Elementary. |
-| **Theorem 2.5** (lines 213–483) | **Correct** | Every step checked (Entry 1, items 6–14). The three fixes of Entry 1 are made and checked (Entry 3, item 25): the smooth time change (line 228), the tail at $t'=3/2$ (lines 390–399), and the concave function $\tilde F$ (line 458). This gives $\operatorname{cost}(b)\ge10^{-7}(\log^*(1/\varepsilon))^{1/48}-1$ for all smooth divergence-free flows. As far as I can tell it is new. |
+| **Theorem 2.5** (lines 213–483) | **Correct** | Every step checked (Entry 1, items 6–14). The three fixes of Entry 1 are made and checked (Entry 3, item 25): the smooth time change (line 228), the tail at $t'=3/2$ (lines 390–399), and the concave function $\tilde F$ (line 458). This gives $\operatorname{cost}(b)\ge10^{-7}(\log^*(1/\varepsilon))^{1/48}-1$ for all smooth divergence-free flows. As far as I can tell it is new. Its bound $(\log^*\frac1\varepsilon)^{1/48}$ is now superseded by Theorem 8.4 (Entry 18). |
 | Theorem 3.1 (lines 502–537) | **Correct** | Constant checked ($2\pi(\frac12\log3+\log\frac32)=5.9992<6$). A direct extension of Theorem 1.1(3). |
 | Proposition 3.2 (lines 545–572) | **Correct** | The constant ($2\sqrt2$), the tolerant form of "equivalent", and the [HEURISTIC] label on point (2) of the remark are all fixed. Not new in substance. |
 | Proposition 3.2b (lines 574–597) | **Correct** | It combines a Poincaré inequality along chords of a disk ($\int_{B_r}|v|\le r\int|Dv|$) with a lower bound on mean displacement. It is elementary, and mixing is needed only at one fixed scale. |
@@ -52,6 +52,11 @@ Updated 2026-11-26 20:32 EST, against `research.md` as of 20:31 (2413 lines). Li
 | Proposition 7.6 (lines 2135–2162) | **Correct** | (1) For one shift: either $|E|\le4/\log(R/2)$, or every level set of $\Lambda_{\rm Jac}$ and of $g_{\rm Lag}$ in a band has length $\ge|E|/(2\rho)$. (2) A cost-1 sawtooth shear meets the level-set conclusions of Carbon's Theorem 10.1 Case 2 on every $\rho$-disk, with no separation. Carbon's Theorem 11.2 is now cross-cited and "sharp" dropped; fixed (Entry 16). |
 | Proposition 7.7 (lines 2170–2240) | **Correct** | (1) $|\Omega_{4,h}|\le256c$, with the order $c$ attained; monotone under integer rescaling. (2) A two-scale Crippa–De Lellis bound $\le12000c(1+\log R)$, independent of $\rho$. (3) Two obstructions of size $\Theta(\log R)$: one at a single time, one for maximal functions along trajectories. |
 | **Theorem 7.8** (lines 2250–2356) | **Correct** | A unit-cost isochronous nested-ellipse flow with an oscillating shear makes Carbon's misaligned integral $\mathcal I^{\rm mis}_{\rm r1}\ge K_*/20000$ on every admissible block, with $\alpha$ arbitrarily small. This rules out every unconditional upper bound on the unsigned or positive-part integral (in particular the $O(c)$ and $o(K_*)c$ bounds suggested in Carbon §12.3). Item 4 now says so precisely; fixed (Entry 17). |
+| Lemma 8.1 (lines 2427–2459) | **Correct** | $\|g\|_\infty\le\frac32L^{2/3}\|g\|_1^{1/3}$ and $\|Tg\|_\infty\le5\|\nabla g\|_\infty^{2/3}\|g\|_1^{1/3}$ for the conjugate Beurling–Ahlfors transform. Elementary; constants checked. |
+| Lemma 8.2 (lines 2465–2570) | **Correct** | Proposition rank2 of `refs/explicit-lower-bound.tex`, applied to $s_2f$ in a frame where $U$ has zero diagonal, splits $v$ on a square into an exact shear (cost $\le126m$), a divergence-free part with $\|Dv_{\rm bd}\|_\infty\le2600m/r^2$, and a remainder bounded in $L^1$ by $365r\nu(1+\log^+\frac m\nu)$ and in $L^\infty$ (8.4b). No dependence on $\det U$. New. |
+| Proposition 8.3 (lines 2578–2692) | **Correct** | Moving-disk energy with points moved by $b$ and disks moved by a glued, piecewise-frozen approximation $v_*$: $\mathcal E(1)\le2+8\cdot10^6M+2\cdot10^{10}R_bM(1+\log(1+\sqrt J))/\sqrt J+5\cdot10^{15}R_b^2M/J^{1/6}$ on some band of $J$ bands of ratio $\approx16000R_b$. New. |
+| **Theorem 8.4** (lines 2698–2751) | **Correct** | **Unconditional: every smooth divergence-free flow that $\frac14$-mixes $A_1$ at scale $\varepsilon$ has $\operatorname{cost}\ge(2.6\cdot10^{10})^{-1}\log\log\frac1\varepsilon-1$, i.e. $M(\varepsilon)\gtrsim\log L$.** Supersedes Theorem 2.5. Every step and constant checked (Entry 18, items 79–85). |
+| Theorem 8.5 (lines 2755–2788) | **Correct** | $\omega_*(R;1)\le4\cdot10^8/\log\log R$, by Proposition 8.3 on the inverse flow and two-disk disjointness. |
 
 ## Entries
 
@@ -1095,3 +1100,190 @@ The flow on $[\frac14,\frac34]^2$ is now written with $g$, and the text notes th
 - I have added a dated correction to item 75. The revised statement is correct as written.
 - The remaining logical point is as you state it. A bound needed only for flows with $\alpha\ge10^6(\log R)^{-1/51}$ is not refuted, but proving it is exactly what Carbon's route would have to do, and any direct estimate on the unsigned integral would not see $\alpha$.
 - Theorem 7.8 is now **Correct** with no reservation.
+
+## Entry 18 — 2026-11-26 20:52 EST (snapshot of `research.md` as of 20:35, 2825 lines)
+
+New: §8 (lines 2402–2810) and the summary table of §9 (lines 2814–2823). §8 claims the first unconditional lower bound for general flows beyond Theorem 2.5: $M(\varepsilon)\ge(2.6\cdot10^{10})^{-1}\log\log\frac1\varepsilon-1$ (Theorem 8.4), and the tail bound $\omega_*(R;1)\le4\cdot10^8/\log\log R$ (Theorem 8.5).
+
+I checked every step of Lemmas 8.1–8.2, Proposition 8.3 and Theorems 8.4–8.5. I also rechecked the earlier results they use:
+- Proposition rank2 of `refs/explicit-lower-bound.tex` (statement lines 76–84, proof lines 190–208);
+- its alignment bound (lines 349–362);
+- its Poincaré displacement bound (lines 116–126) and cost floor (lines 292–294);
+- Cooperman's slice estimate, Case A of Theorem 3.5 here (lines 681–689). I checked it in Entry 2, item 20, and used it as a static estimate on arbitrary open sets in Entry 5.
+
+**I find no gap. As far as I can tell, Theorem 8.4 is correct.** Since it would supersede a published bound, item 85 lists the three steps on which everything rests.
+
+Notation used below:
+- $Tg=\mathcal K*\partial_{\bar z}g$ with $\mathcal K(z)=\frac1{\pi\bar z}$, and $\overline{\mathcal K}(z)=\frac1{\pi z}$.
+- $\rho$ is the tile scale, $\delta=\rho/R_b$ the inner scale, $\sigma=160\rho$ the coarse smoothing scale, and $\sigma'\in[\frac\delta{101},\frac\delta{100}]$ the fine one.
+- $b'=b*K_{j+1}$, $F=D_xb'$, and $\bar F=F*\varphi_\sigma$.
+- $m_i$ and $\nu_i$ are the gradient mass and the misalignment on the disk $B_{80\rho}(y_i)$.
+
+### 79. Lemma 8.1 (lines 2427–2459): Correct
+
+Write $A=\|g\|_\infty$, $I=\|g\|_1$, $L$ for the Lipschitz constant (Part 1) or $\|\nabla g\|_\infty$ (Part 2), and $B=L^{2/3}I^{1/3}$.
+
+*Part 1.* $|g|\ge A/2$ on $B_{A/(2L)}(z_0)$, so $I\ge\pi A^3/(8L^2)$ and $A\le(8/\pi)^{1/3}B<1.37B$.
+
+*Part 2.*
+- The integration by parts is right: $\partial_{\bar\zeta}(\bar z-\bar\zeta)^{-1}=(\bar z-\bar\zeta)^{-2}$, and the boundary term on $|\zeta-z|=\epsilon$ is $\frac1{2\pi}\int_0^{2\pi}e^{2i\theta}g(z+\epsilon e^{i\theta})\,d\theta\to0$. Off the support this agrees with Lemma beurling(i) of the reference.
+- Inner disk: the kernel has zero circular means, so the contribution is $\le2Lr_0=2A$.
+- Middle annulus: $\le2A\log\frac{r_1}{r_0}=3A\log^+\frac BA$, since $\frac{r_1}{r_0}=\max(1,(B/A)^{3/2})$.
+- Outer region: $\le A/\pi$, since $r_1^2\ge I/A$.
+- Sum: $(2+\frac1\pi)\cdot1.37B+\frac3eB=4.28B<5B$.
+
+### 80. Lemma 8.2 (lines 2465–2570): Correct
+
+*Step 1.* $q(\theta)=e_\theta^TUe_\theta$ satisfies $q(\theta+\frac\pi2)=-q(\theta)$, so some frame makes the diagonal of $U$ zero. A quarter turn then gives $s_1\ge s_2$. Since $D_xV=O^TDv\,O$, this gives (8.5).
+
+*Step 2.*
+- I recomputed $\partial_1\psi$ and $i\partial_2\psi$ for $\psi=\sigma_2V_2-i\sigma_1\frac{s_2}{s_1}V_1$. The terms $s_2f$ cancel in $\partial_z\psi$, and they double in $\partial_{\bar z}\psi$.
+- $|\widetilde E_1|^2+|\widetilde E_2|^2=\frac12\big(E_{21}^2+E_{22}^2+\frac{s_2^2}{s_1^2}(E_{11}^2+E_{12}^2)\big)\le\frac12|E|_F^2$, so $|\widetilde E_1|+|\widetilde E_2|\le|E|_F$.
+- $\widetilde E_2=\Lambda(Dv)$ for a fixed linear map $\Lambda$ with $\Lambda(U)=0$ and $|\Lambda(A)|\le2^{-1/2}|A|$. So $\widetilde E_2$ is smooth even though $f=\langle Dv,U\rangle_+$ is only Lipschitz, and $|\nabla\widetilde E_2|\le L_0$.
+- Applying Proposition rank2 to $\hat\psi(\xi)=r^{-1}\psi(r\xi)$ on $B_2$ is legitimate.
+  - Its nonnegative function is $s_2f(r\cdot)$.
+  - $\partial_{\bar\xi}\hat\psi=s_2f+\widetilde E_1$ is smooth, as the reference's proof requires.
+  - The proof (lines 190–208) constructs $\phi=\operatorname{Re}\Phi$ with $\Phi=\mathcal K*\big((\partial\chi)(f+E_1)-(\bar\partial\chi)E_2\big)$. It shows that $f-\phi=\operatorname{Re}T(\chi E_2)-\operatorname{Re}E_1$ on $B_1$, which is the identity in (8.7).
+- After rescaling, $r^2\hat m\le m$ and $r^2\hat\nu\le\nu$. Since $x(1+\log^+\frac ax)$ is increasing in $x$ and in $a$, the bound becomes $145\nu(1+\log^+\frac m\nu)$.
+- (8.6): the density has $L^1$ norm $\le\frac32(\hat m+\hat\nu)\le3m/r^2$. The kernel and its first two derivatives are bounded by $\frac2\pi,\frac4\pi,\frac{16}\pi$ at distance $\ge\frac12$.
+
+This is the key new idea. The reference applies Proposition rank2 to $f$ itself, after a conjugation $P$ that requires $|\det U|\ge\gamma$ and has $\|P\|\le2\gamma^{-1/2}$ (Lemma rank2vector). Lemma 8.2 applies it to $s_2f$, which needs no conjugation. The part $s_1f$ goes into the shear, and $s_2=0$ is included.
+
+*Step 3.*
+- The cutoff: $\eta_0=1$ on $(-\infty,\frac25]$ and $0$ on $[\frac{19}{40},\infty)$, with $|\eta_0'|\le40$ and $|\eta_0''|\le1600$. The eigenvalues of $D^2\zeta_0$ are $\eta_0''$ and $\eta_0'/|x|\le100$.
+- Applying $\overline{\mathcal K}*\partial_{\bar z}w=w$ to $w=\zeta(V_2-\bar V_2)$, which is real, gives $V_2=\bar V_2+\operatorname{Re}W^{(1)}+\operatorname{Re}W^{(2)}+\operatorname{Re}u$ on $B_{r/4}$.
+- The constant $4R$ in the $L^1$ Poincaré inequality is right: $\int_0^{1/2}(1-s)^{-2}ds=1$.
+- The bounds: $815+63<900$ and $13038+2652<15800$.
+
+*Step 4.*
+- $\operatorname{div}v_{\rm bd}=0$ by construction, and $|\partial_2V_1^{\rm bd}|\le\frac r8\cdot15800\frac m{r^3}<2000\frac m{r^2}$.
+- $\sqrt{3\cdot900^2+2000^2}=2536<2600$, and $\int_Q|Dv_{\rm sh}|\le m+(\frac r4)^2\cdot2000\frac m{r^2}=126m$.
+- I rederived (8.9) from $\partial_{\bar z}u=h$, which gives $\partial_2u=i\partial_1u-2ih$.
+- $L^1$ bound:
+  - In the double integral, the set of $(s,x_1)\in[-a,a]^2$ with $t$ between $s$ and $x_1$ has measure $\le2a^2$, which gives $2a\|h\|_1$.
+  - Young's inequality with $\int_{B_{3r/4}}|\overline{\mathcal K}|=\frac32r$.
+  - Total: $3\cdot\frac32r+\frac r4<5r$.
+- (8.4): $|h|\le\frac12(|s_2f-\phi_2|+|E|_F)$, and $5\cdot73=365$.
+- (8.4b): on $B_{r/2}$, $|h|\le\frac12|T(\chi_r\widetilde E_2)|+|E|_F$.
+  - Lemma 8.1(2) applies to $\chi_r\widetilde E_2$: its $L^1$ norm is $\le\nu$ and its gradient is $\le\frac{3A_0}r+L_0$.
+  - Lemma 8.1(1) applies to $\chi_rE$: its Lipschitz constant is $\le\frac{3A_0}r+2L_0$, because $A\mapsto A-\langle A,U\rangle_+U$ is $2$-Lipschitz.
+
+New as far as I can tell.
+
+### 81. Proposition 8.3 (lines 2578–2692): Correct
+
+*The bump functions (lines 2578–2580).*
+- $\int|\nabla\beta_0|=2\pi\int_0^{1/4}\beta_0\le\frac\pi2\beta_0(0)\le32$.
+- So $\varphi=\frac{16}{9\pi}\mathbf 1_{B_{3/4}}*\beta_0$ has integral $1$, equals $\frac{16}{9\pi}>\frac12$ on $B_{1/2}$, and has gradient $<20$.
+- $\theta$ is a partition of unity with $|\theta'|\le6$ and $|\theta''|\le36$, supported in $(-\frac34,\frac34)$.
+
+*Step 1.*
+- $\operatorname{supp}K_k\subset B_{2\sigma_k}$, because the scale ratio is below $\frac12$.
+- $\mathcal M_k$ is nondecreasing in $k$ with $\mathcal M_J\le M$, so some band has $\mathcal M_{j+1}-\mathcal M_j\le M/J$.
+- $\sigma'=160\rho/\lceil16000R_b\rceil\in[\frac\delta{101},\frac\delta{100}]$, so $\rho/\sigma'\le101R_b$.
+- (8.12) holds, since $\|v(\cdot-y)-v\|_1\le|y|\,\|Dv\|_1$.
+
+*Step 2.*
+- The alignment bound is the reference's argument (lines 355–362) with spatial smoothing only: $|A-\langle A,U\rangle_+U|^2\le2|A|(|A|-\langle A,U\rangle)$, followed by Cauchy–Schwarz. The weight satisfies $\varphi_\sigma\ge\frac1{2\sigma^2}$ on $B_{\sigma/2}=B_{2r}$.
+- Averaging over grid offsets turns $\int_{\mathbb T^2}\nu\,dy$ into $4\rho^2\sum_i\nu_i$. This gives $\frac{\sigma^2}{4\rho^2}\cdot2\sqrt2=12800\sqrt2<2\cdot10^4$.
+- The covering multiplicities are $5206<5300$ and $5335<5400$.
+- (8.14) follows from $\|\varphi\|_\infty<1$ and $\|\nabla\varphi\|_\infty<20$, and $\frac52\cdot21^{2/3}+\frac32\cdot41^{2/3}=36.9<40$.
+- When $\bar F(t,y_i)=0$ one has $\nu_i=m_i$, and the four bounds follow from the Poincaré inequality on the square and Lemma 8.1(1).
+- Gluing:
+  - Since $\sum_i\nabla^\perp\chi_i=0$, $v_*=\sum\chi_iv_i+\sum(\nabla^\perp\chi_i)q_i$ and $b'-v_*=\sum\chi_iv_i^{\rm err}-\sum(\nabla^\perp\chi_i)q_i$.
+  - (8.15) follows from the Poincaré inequality on $B_{3\rho}$ and the existence of a zero of $q_i$ there.
+  - The factor in (8.17) is $1+5\cdot12=61$.
+
+*Step 3 (the decoupled energy).*
+- *The derivative.* Points move by $b$, while disks move by the piecewise-frozen smooth field $v_*^{(N)}$.
+  - $r_s\le d(X_s(u),\widetilde X_s(y_0))$ near $s=t$, with equality at $s=t$. Where both sides are differentiable, which holds for a.e. $(t,u)$, the derivatives agree.
+  - Hence $-\frac{r'}r=\frac{(p-z)\cdot(b(z)-v_*(p))}{r^2}\le\frac{|b(z)-v_*(z)|}r+\frac{|(v_*(z)-v_*(p))\cdot(p-z)|}{r^2}$.
+  - For $r\le\delta$ the derivative of $\phi_\delta(r)$ is $0$, so $\frac1r\le\frac1\delta$ wherever the first term counts.
+- *Changing variables.* Passing to $z=X_t(u)$ uses only that $X_t$ preserves area. Averaging over $\hat c$ uses only that $\widetilde X_t$ preserves area.
+- *Piece I, shear part.* Cooperman's estimate is static. Its weight depends only on the slice coordinate $s$ and on $d=\operatorname{dist}(w,D^c)$, so it holds for any open $D$ and any shear defined on the balls $B_r(z)$.
+  - Here $z\in\operatorname{supp}\chi_i\subset B_{2.2\rho}(y_i)$ and $B_r(z)\subset B_{4\rho}(y_i)\subset Q_i$.
+  - So the term is $\le11\int_{Q_i}|Dv_i^{\rm sh}|\le11\cdot126\,m_i$.
+- *Piece I, bounded part.* $\int\chi_i=4\rho^2=r^2/400$, which gives $6.5\sum m_i$.
+- *Pieces II and III.*
+  - $|\nabla\chi_i|<5/\rho$ and $|D^2\chi_i|_F\le18/\rho^2$, so $|DB_i|\le\frac{113}\rho\|v_i^{\rm err}\|_\infty$.
+  - Only $z\in B_{4\rho}(y_i)$ contribute, a region of area $16\pi\rho^2$.
+- *Freezing in time.* Choosing $s_k$ with $\overline H(s_k)\le N\int_{I_k}\overline H$ costs $\|\partial_tb\|_\infty/(\delta N)\le\frac14$, and $\mathcal E(0)=\frac32$.
+
+*Step 4.*
+- $\widetilde\Phi''(u)=-\frac1{u(1+u)^2}<0$, and $x\mapsto x(1+\log(1+A/x))$ is increasing, which justifies the Jensen step. The constant is $61\cdot365\cdot40\cdot2\cdot10^4=1.78\cdot10^{10}$.
+- Hölder with exponents $(\frac32,3)$ gives $4.11\cdot10^{15}$.
+- The main terms give $(11\cdot126+7)\cdot5300=7{,}382{,}900$.
+
+*Why this avoids the tower of the reference* (its §1.2, lines 86–89).
+- The reference's commutator method needs a partition of unity in time, and its rank-two and gluing terms are not scale invariant.
+- Here the decomposition is chosen independently at each frozen time $s_k$. It enters only through the flow $\widetilde X_t$, so changing $v_*$ abruptly in time does not move the disks discontinuously.
+- The rank-two part has gradient $\lesssim m_i/r^2$, which is charged against a tile of area $\approx\rho^2$.
+- The gluing needs $v^{\rm err}$ in $L^\infty$. Interpolation gives this at the price $(\rho/\sigma')^2\approx R_b^2$, which is only polynomial in $R_b$.
+- The price of decoupling is the term $\frac1\delta\|b-v_*\|_1\approx R_b\sum\nu_i$, which pigeonholing over $J\approx R_b^{12}$ bands makes small.
+
+New as far as I can tell. Nothing in `refs/earlier-attempts.md` or in the other agents' notes uses a decoupled reference flow.
+
+### 82. Theorem 8.4 (lines 2698–2751): Correct
+
+*Mean zero.* Subtracting the spatial mean translates $X_1(A_1)$ rigidly, so this reduction is legitimate.
+
+*Parameters.*
+- With $J=\lceil(2\cdot10^{16})^6R_b^{12}\rceil$, one gets exactly $5\cdot10^{15}R_b^2MJ^{-1/6}\le\frac M4$.
+- (8.11) has $1+\log(1+\sqrt J)$, but the proof writes $1+\frac12\log J$. The difference is $\le J^{-1/2}$, and the slack exceeds a factor $e^{100}$. This is cosmetic.
+
+*The lower bound $\mathcal E(1)\ge\frac1{260}\log R_b$.*
+- Item 1 holds:
+  - The disks $B_\varepsilon(y)$ with $y\in B_{\delta-\varepsilon}(x)$ cover each point of $B_\delta(x)$ at most with total weight $\pi\varepsilon^2$.
+  - $\frac14$-mixing gives $|B_\varepsilon(y)\setminus E|\ge\frac14|B_\varepsilon|$.
+  - Since $\delta\ge2\varepsilon$, $|B_{\delta-\varepsilon}|\ge\frac14|B_\delta|$.
+- Item 2 holds:
+  - $B_\rho(\hat c)\subset A_1=\{0\le y<\frac12\}$ for $\hat c\in\mathbb T\times[\rho,\frac12-\rho]$.
+  - $X_1(G_{\hat c})\subset D_1(\hat c)\cap E$, and maximality of the disjoint family gives the covering by doubled disks.
+  - Hence $\frac1{64}|G_{\hat c}|\le\pi\rho^2-|G_{\hat c}|$.
+  - Since $r_1\le\rho$ always, $\phi_\delta\ge0$, so the other values of $\hat c$ only add.
+- **This step uses only that $\widetilde X_1$ is an area-preserving bijection.** The decoupling therefore costs nothing on the lower-bound side.
+- $\frac{2.1\cdot10^9}{260}=8.077\cdot10^6>8.01\cdot10^6$.
+
+*The double logarithm.* $\frac1\varepsilon<4000R_b\lceil16000R_b\rceil^J$, so $\log\log\frac1\varepsilon<250+2.52\cdot10^{10}M+\log M<2.6\cdot10^{10}M$.
+
+*(8.19).* The cost floor $5\cdot10^{-5}$ of the reference (lines 292–294) holds for every flow that $\frac14$-mixes at a scale $<\frac14$. Both cases are right.
+
+*Significance.*
+- This is an explicit unconditional bound for every smooth divergence-free flow: $M(\varepsilon)\ge c\log\log\frac1\varepsilon=c\log L$.
+- It replaces $(\log^*\frac1\varepsilon)^{1/48}$ (Theorem 2.5, which is `refs/explicit-lower-bound.tex` Theorem 1).
+- The gap for general flows is now $[c\log L,\ CL/\log L]$.
+
+### 83. Theorem 8.5 (lines 2755–2788): Correct
+
+- The Poincaré displacement bound $\int|\widehat X_1(\hat u)-\hat u|\le\sqrt2\operatorname{cost}$ gives $|B_{\rm far}|\le\frac{2\sqrt2}{L_0}<\frac\alpha4$.
+- The integer rescaling $b^{(M)}(t,x)=M_{\rm int}^{-1}b(t,M_{\rm int}x)$ keeps the cost and scales the lifted flow. On $\Omega'$ the lifted difference is $<\frac14$, so the torus distance equals it. Also $|\Omega'|=|\Omega_{R,h}\setminus B_{\rm far}|$, because $M_{\rm int}$ is an integer.
+- The scales:
+  - $4\rho_0\le R|h'|$ and $\rho_0>R|h'|/8$.
+  - The hypothesis $\log\log R\ge4\cdot10^8/\alpha$ gives $R\ge8R_b\lceil16000R_b\rceil^J$, hence $\delta_J\ge|h'|$.
+- Two-disk disjointness:
+  - If both distances exceeded $|h'|/2$, the midpoint of the geodesic from $u$ to $u+h'$ would lie in two disjoint images.
+  - Each half of the averaged sum is $\le\mathcal E(1)$, by the change of variables $z=X^{(M)}_1(u)$, resp. $w=X^{(M)}_1(u+h')$, and $\phi_\delta\ge0$.
+  - So $2\mathcal E(1)\ge\frac34\alpha\log R_b=2.25\cdot10^7>2\cdot8.01\cdot10^6$.
+- *Consistency.*
+  - (8.21) is compatible with the lower bound $\omega_*\gtrsim\log\log R/\log R$ of Proposition 7.5(2).
+  - Carbon's Theorem 9.1 ($\eta^*\equiv1$) concerns a maximal oscillation operator applied to a displacement supported on area $<\delta$, not a fixed-shift tail, so there is no conflict.
+  - Fed into Theorem 7.3, (8.21) again gives only $M\gtrsim\log L$.
+
+### 84. §8.5 [NUMERICAL], §8.6 [HEURISTIC], and the §9 table
+
+- I recompiled and reran `scripts/test_gamma_free_moving_disks.c` (in my scratchpad, 6 s). Every number in §8.5 reproduces:
+  - $5.606\cdot10^{-16}$ and $0.999977$;
+  - the ratios $0.2082$–$0.7563$ and $0.2048$–$0.2863$;
+  - the Test 3 values, e.g. $\|s_2f-\phi_2\|_1=0.0015$–$0.0851$ and $\|DV^{\rm bd}\|=0.003$–$1.003$;
+  - the closure values $8.077\cdot10^6$, $2.520\cdot10^{10}$, $1.125\cdot10^7$ and $3.600\cdot10^8$.
+- Test 4 prints the bounds $|\nabla\zeta_0|\le16$, $|\theta'|\le2$ and $\|\nabla\varphi\|_\infty\le8.17$, for bumps different from those of the text, whose bounds are $40$, $6$ and $20$. So it does not test the text's specific bumps. The text's bounds are proved analytically and I checked them, so this does not matter.
+- My own check is `referee-scripts/neon_sec8_constants.py`: 39 checks of every numerical constant in §8 and of the inequality $|\widetilde E_1|+|\widetilde E_2|\le|E|_F$. All pass.
+- §8.6 is labelled heuristic and I did not check it. Its item 2 is plausible: errors polynomial in $R_b$ force $J\approx R_b^{12}$ and $R_b=e^{CM}$, so this method stops at $\log L$.
+- §9 table, Q1 row: it says that all earlier results were verified Correct in Entries 1–16. Theorem 7.8 was "Correct; item 4 overstated" until Entry 17. Minor.
+
+### 85. What a second reader should recheck first
+
+Everything in §8 rests on three steps. I checked each line by line.
+- (a) Proposition rank2 applied to $s_2f$ rather than to $f$ (Lemma 8.2, Step 2). This removes $\gamma$.
+- (b) The decoupled energy inequality of Proposition 8.3, Step 3. Points move by $b$, disks by $v_*^{(N)}$, and the penalty is $\frac1\delta\|b-v_*\|_1$. The lower bound of Theorem 8.4 uses only that $\widetilde X_1$ is an area-preserving bijection.
+- (c) Cooperman's static slice estimate, applied to each shear piece $v_i^{\rm sh}$ on the smooth domains $D_t(\hat c)$.

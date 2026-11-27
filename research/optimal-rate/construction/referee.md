@@ -12,7 +12,7 @@ Background results used without a new check:
 
 ## Status table
 
-Updated 2026-11-26 20:31 EST, against `research.md` as of 20:30 (1786 lines). Rows for §§1–3 keep the 17:05 line numbers (§3 moved down by 2 lines; Lemma 3.1 is now at line 399, Theorem 3.2 at line 433). No construction of cost $o(L/\log L)$ and no lower bound for general flows has been claimed.
+Updated 2026-11-26 20:55 EST, against `research.md` as of 20:39 (2094 lines). Rows for §§10–11 use the 20:39 numbering; lines up to 1786 are unchanged. Rows for §§1–3 keep the 17:05 line numbers (§3 moved down by 2 lines; Lemma 3.1 is now at line 399, Theorem 3.2 at line 433). No construction of cost $o(L/\log L)$ and no lower bound for general flows has been claimed.
 
 | Claim (location in `research.md`) | Verdict | One line |
 |---|---|---|
@@ -42,6 +42,11 @@ Updated 2026-11-26 20:31 EST, against `research.md` as of 20:30 (1786 lines). Ro
 | Corollary 8.3 (lines 1498–1534) | **Correct** | For every split into $K\le L/192$ blocks: $A_R\gtrsim L$, or $A_S\gtrsim L/K$, or $\sum_r\sqrt{a_rs_r}\gtrsim\sqrt L$. Plus a combined inequality (8.5) for four kinds of block. This removes the purity hypothesis and the $\log L$ in the range of $K$ from Corollary 7.2. |
 | Theorem 9.1 (lines 1562–1683) | **Correct** | Pure vertical and horizontal shears, any number of switches, pairs at a $\frac18$-Lipschitz scale field $\rho(z)$: stretching $\le m(227+\log(1+c_{\max}/m))+220\sqrt{c_Vc_H}$, with no factor $L$ or $\sqrt L$. Proof by eight disjoint families of Whitney disks on $\mathbb T^2_\lambda$. |
 | Theorem 9.2 (lines 1689–1746) | **Correct** | For $C^1$ shears and turns: $\int\log\|DF\|_{\rm op}\le\frac12(c_V+c_H)$. For pure shears, pointwise $\le1+\sqrt{AB}+\log(1+\max(A,B))$. For three phases, $\int AB=c_Vc_H$ exactly. Sharpness is now stated correctly: $2\log\phi\approx0.962$ for $C^1$ torus automorphisms, and exactly $1$ under the absolutely continuous slope convention; fixed (Entry 11). |
+| Proposition 10.1 (lines 1805–1860) | **Correct** | Unit-cost stacked quarter-turn strip map in $S_V+R$: $\int(\log\|DF_r\|)^2\ge0.46r$, $\int_S\log\|DF_r\|\ge\log\phi$ on area $\frac1{2r}$, and a single-band pair integral $>0.42$ while the coarse turn charge $\to0$. Refutes `L2-Jac` and single-band $\theta$-gain when quarter turns are present. |
+| Theorem 10.2 (lines 1866–1955) | **Correct** | $\varepsilon$-free all-scales bound $m(2+2\log(1+K)+\log(1+\frac{4c_{\max}}m))+8\sqrt{Km}(c_Vc_H)^{1/4}$ with $K$ steps per direction; exponential cost for $K\le L/128$; $L^2$-Jacobian bound for any fixed $K$. One typo in an identity (item 41). |
+| Corollary 10.3 (lines 1962–1976) | **Correct** | With $N_S\le L/128$ shear steps and arbitrary turns, $A_R\le\frac{\kappa L}{200}$ forces $A_S>\frac{\kappa N_S}{32}(e^{L/(4N_S)}-1)$. Hence cost $o(L)$ needs more than $L/128$ shear steps (item 42). |
+| Theorem 11.1 (lines 1998–2061) | **Correct** | Maximal-in-time forms of (6.4) and (9.1) with halved constants; before the first turn hit pairs contract by $O(\kappa\log(1+c/\kappa)+\sqrt{c_Vc_H})$; cost $o(L)$ needs Lagrangian turn footprint $>\kappa/32$. |
+| §11.3 (lines 2072–2094) | Summary | Collects earlier checked results; no new proof. Row 3 can be strengthened to $N_S>L/128$. |
 
 ## Entries
 
@@ -645,3 +650,106 @@ Only a fix in response to Entry 10.
 - The new $C^1$ example is correct. $H_1\circ V_1(x,y)=(2x+y,x+y)$ is the cat map, so $(H_1\circ V_1)^r$ has $c_V=c_H=r$. Since the cat map is symmetric with eigenvalues $\phi^{\pm2}$, $\log\|DF\|_{\rm op}=2r\log\phi$, a ratio $2\log\phi\approx0.9624$ to $\sqrt{c_Vc_H}$.
 - The exact constant $1$ is now stated for piecewise-smooth shears under the convention that $c_V,c_H$ count $\int|g'|,\int|h'|$, with the a.e. validity of (9.6)–(9.7) noted.
 - This closes item 37. Nothing is open in this report.
+
+## Entry 12 — 2026-11-26 20:55 EST (snapshot of `research.md` as of 20:39, 2094 lines)
+
+New: §10 (lines 1791–1985) and §11 (lines 1990–2094). No construction of cost $o(L/\log L)$ and no lower bound for general flows is claimed. All results are in the discrete model of shears and turns.
+
+### 40. Proposition 10.1 (lines 1805–1860): Correct
+
+*The map.*
+- $g$ is continuous with $\operatorname{TV}(g)=6s$, so $c_V=6rs=3$.
+- Each $Q_j$ has $D^2=2s^2$. There are $2r$ squares per round and $r$ rounds, so $A_R=4r^2s^2=1$ and $A_{\rm area}=\frac12$.
+- On $S$, $DV=\begin{pmatrix}1&0\\-3&1\end{pmatrix}$, and on each $Q_j$ the turn has $DR=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$. Both maps preserve $S$.
+- $M=DR\,DV=\begin{pmatrix}3&-1\\1&0\end{pmatrix}$ has trace $3$ and determinant $1$, hence eigenvalues $\phi^{\pm2}$.
+
+*Parts 1–2.* $\log\|M^r\|_{\rm op}\ge2r\log\phi$ on a set of area $\frac1{2r}$. This gives $\ge2(\log\phi)^2r$ and $\ge\log\phi$.
+
+*Part 3.*
+- $v_-\propto(1,\phi^2)$ satisfies $Mv_-=\phi^{-2}v_-$, because $3-\phi^2=2-\phi=\phi^{-2}$.
+- $DV\,v_-\propto(1,-\phi^{-2})$, so the vertical gap before the $k$-th turn is $\eta_k=4\rho\phi^{-2k-2}/\sqrt{1+\phi^4}$.
+- A pair is separated at step $k$ only if $V(z_k)_y$ lies within $\eta_k$ above a cut line. $T_k$ preserves area on $S$, so this happens on area $\le2r\cdot s\cdot\eta_k=\eta_k$.
+- The identity $\sqrt{1+\phi^4}(1-\phi^{-2})=\sqrt{\phi^2+\phi^{-2}}=\sqrt3$ is right, since $\phi^2+\phi^{-2}=\operatorname{tr}M=3$. So the surviving area is $>(1-\frac4{\sqrt3}\cdot\frac1{100})s>0.9769s$.
+- On survivors the final distance is exactly $4\rho\phi^{-2r}\ge\delta$, so the integrand equals $2r\log\phi-\log4$.
+- $0.97(\log\phi-\frac{\log4}{32})=0.4248>0.42$ at $r=16$.
+- The coarse charge is $24\cdot2r^2\cdot\sqrt2s\cdot\rho=12\sqrt2\rho/m$.
+
+*Scope of the refutations.*
+- `L2-Jac` and the infinitesimal $\theta$-gain (§9.4, lines 1767–1780) are refuted in $S_V+R$. At fixed costs the left sides stay $\ge0.46r$ and $\ge\log\phi$ as $m\to0$, while the conjectured right sides stay bounded or tend to $0$.
+- For Part 3, all turns are coarse ($D=\sqrt2s\ge141\rho$). So within one band the only turn charge of Theorem 8.2 is $24\sum D_i\rho\to0$, and a single-band bound of the form $Cm^\theta A_S+Cm\log(1+A_S/m)$ plus Theorem 8.2's turn charges is refuted.
+- This is consistent with Theorem 8.2 itself, whose per-band shear charge $22A_S=66$ exceeds $0.42$.
+- The mechanism needs quarter turns: with half turns $DR=-I$ and $M$ is parabolic. The text says so.
+
+*Remark on $C^\infty$ shears.* Smoothing the three corners of $g$ keeps $\operatorname{TV}(g)$. Over $r$ rounds it changes $F_r$ on area $\le2r\eta$.
+
+### 41. Theorem 10.2 (lines 1866–1955): Correct
+
+*Part 1.*
+- The rescaling costs at most $m|\log u|$: $d\le M_\lambda d_\lambda$ and $d_\varepsilon(z,w)\ge M_\lambda^{-1}d_{\lambda,\varepsilon_\lambda}$.
+- A vertical shear on $\mathbb T^2_\lambda$ has $\tilde g'=\lambda^{-2}g'(\lambda^{-1}\cdot)$, so $\nu(\mathbb R/\lambda\mathbb Z)=\lambda^{-1}c_{V,k}$.
+- Distances grow by at most the factor $1+M^{\rm open}\nu(X)$.
+- The weak-type bound $4\nu/\tau$ is scale invariant, and the product with the circle of length $\lambda^{-1}$ gives $\min(m,\frac{4c_{V,k}}{u\tau})$.
+- The layer-cake integral against $\frac{d\tau}{1+\tau}$ gives exactly $\psi_m(a)=m\log(1+\frac am)+a\log(1+\frac ma)$.
+- $\psi_m$ is increasing, concave and subadditive, which justifies the Jensen step over the $K$ steps of each direction.
+- The choice of $u$ gives $\frac{4c_{\max}}u,\ 4c_{\min}u\le4\sqrt{c_Vc_H}+m$.
+  - *Typo:* $(x+y)^2(x^2+y^2)-(x^2+xy)^2=y^2(x+y)^2$, not $y^2(x+y)^2+x^2y^2$. The inequality is unaffected.
+- $K\psi_m(\frac mK)\le m(1+\log(1+K))$.
+- (10.2) follows from $\log(1+t)+t\log(1+\frac1t)\le2\sqrt t$.
+- The BV passage is as in Theorem 6.4.
+- The proof uses only that there are at most $K$ vertical and at most $K$ horizontal steps, in any order. So it applies to $F^{-1}$, as Part 2 requires.
+
+*Comparisons.*
+- Against Theorem 7.1 (7.1), $L$ is replaced by $K$ in both the logarithm and the square root, so the claim of improvement for $K=o(L)$ is right.
+- If $K\le C\sqrt{c_Vc_H}$, then $8\sqrt{Km}(c_Vc_H)^{1/4}\le8\sqrt C\sqrt m\sqrt{c_Vc_H}$, which is the form of Conjecture M′.
+
+*Part 2.* $\frac\kappa8\log\frac\kappa{16\varepsilon}>\frac12mL$ when $\varepsilon<(\kappa/16)^2$. With $2+2\log(1+K)\le\frac L8$ and $8\sqrt{c_Vc_H}\log(\cdot)\le2Km\le\frac{mL}{64}$, at least $\frac{23}{64}mL$ remains. Both alternatives follow.
+
+*Part 3.*
+- $\log\|\begin{pmatrix}1&0\\s&1\end{pmatrix}\|_{\rm op}=\operatorname{arcsinh}(|s|/2)\le\log(1+|s|)$, and conjugation by $\operatorname{diag}(\sqrt u,1/\sqrt u)$ scales the shear entries by $u^{\mp1}$.
+- $(\log(1+t))^2\le t$ and Cauchy–Schwarz give $3(\log u)^2+3K(c_V/u+uc_H)$. The choice of $u$ gives (10.3).
+- Jensen on $E_0$ and concavity across $k$ give (10.4).
+
+### 42. Corollary 10.3 (lines 1962–1976): Correct
+
+- Each turn contributes $\le6D_i^2$ (Corollary 7.2) and each shear $\le\psi_m(4c_k)$ (Proposition 5.2(2)). Concavity gives (10.5).
+- For (10.6): $6A_R\le0.24mL$, $4A_S\log(\cdot)\le mN_S\le\frac{mL}{128}$, and $0.5-0.24-0.008>\frac14$.
+- *Stronger consequence (not stated).* $N\mapsto N(e^{L/(4N)}-1)$ is decreasing. So for every $N_S\le L/128$, (10.6) gives $A_S>\frac{\kappa L}{4096}(e^{32}-1)>10^{10}\kappa L$.
+- Hence every composition with $A_R\le\frac{\kappa L}{200}$ and $A_S\le10^{10}\kappa L$, in particular every composition of cost $o(L)$, has **more than $L/128$ shear steps**. This is stronger than "$N_S=\Omega(L/\log L)$" in §11.3, row 3.
+
+### 43. Theorem 11.1 (lines 1998–2061): Correct
+
+*Part 1.*
+- For a pair with $d(z,w)\ge2\rho$ and every center $c\in B_{\rho_\lambda}(T_\lambda z)$, the partner lies outside $D_t(c)$ at every time. So $d(X_tz,X_tw)\ge M_\lambda^{-1}r_t$.
+- $\log\frac{\rho_\lambda}{r_t}\le\log\frac{\rho_\lambda}{r_0}+\int_0^1|\frac d{ds}\log r_s|$ uniformly in $t$, which handles the supremum over time.
+- Averaging over $c$ and integrating against the first marginal (density $\le1$) gives $\frac32m+m|\log u|$ plus the disk-averaged total variation.
+- Cooperman's estimate bounds that variation by $11(c_V/u+uc_H)$ (Lemma 6.1). It bounds $|\frac d{dt}\log r|$, not only its positive part, so it applies here.
+- With the usual choice of $u$, the total is $23.5m+m\log(1+\frac{c_{\max}}m)+22\sqrt{c_Vc_H}$.
+- The BV passage along a subsequence, simultaneously for the finitely many $F_k$, is fine.
+
+*Part 2.* Inserting the supremum in Step 3 of Theorem 9.1 leaves (9.3)–(9.4) unchanged. The constants $227$ and $220$ are those of Theorem 9.1 (line 1679).
+
+*Part 3.*
+- Turns are the identity off $\overline{\Omega_k}$. So $F_k=S_k$ on both points of a pair before its first turn hit, and (11.1) applied to $S_N$ with $\rho=\kappa/32$ gives (11.3).
+- (11.4):
+  - Pairs that never meet a turn are exactly $U_{\rm foot}^c\times U_{\rm foot}^c$, so the rest has $\pi$-mass $\le2A_{\rm foot}$.
+  - The restricted, rescaled measure has marginals $\le\mathrm{Leb}$, and $F=S_N$ on it. Its integrand equals $\log\frac{\kappa}{32\varepsilon}$.
+- Consequence: if $A_{\rm foot}\le\kappa/32$, then $m_*\ge\kappa/16$ and (11.4) forces cost $\Omega_\kappa(L)$.
+- The turn-footprint bound is new as far as I can tell. It says that turns which touch little area in the Lagrangian sense cannot help.
+
+### 44. §11.3 (lines 2072–2094)
+
+- Labelled [PROVED], but it is a summary of earlier results and contains no new proof.
+- I spot-checked rows 2, 3, 5, 6, 7 and 8 against the cited results, all checked earlier in this report. Row 5 correctly includes the fix "$1+\min$" (item 24).
+- Row 3 can be strengthened to $N_S>L/128$ (item 42).
+- In row 8, "mixing must come from cutting/jumps rather than smooth stretching" is an interpretation, not a theorem.
+- The frontier paragraph is fair. In particular, Proposition 10.1 rules out a single-band estimate in which coarse quarter turns inside a band are charged only $24\sum D_i\rho$.
+
+### 45. §10.4 and §11.2 [NUMERICAL]
+
+- I recompiled and reran `scripts/verify_sec10.c`, `scripts/verify_sec11.c`, `scripts/opt_l2jac.c` and `scripts/explore_pq.c` (in my scratchpad, each under 3 s). Every number in §10.4 and §11.2 reproduces:
+  - the survival fractions $0.9766$–$0.9780$;
+  - the pair integrals $0.3007,0.3858,0.4279,0.4494,0.4599$;
+  - $0$ violations;
+  - the maxima $R_{\rm diag}=0.4102$, $R_{\rm op}=0.4965$, $R_{\rm pos}=0.8474$;
+  - $E_{\max}=0.85646$ and $E_{\text{before }\tau_1}=0.03859$.
+- `opt_l2jac.c` Test 2 at $r=32$ prints survival $0.9342$ and pair integral $0.0045$, far below the proved bound $0.4458$. This is floating-point underflow. The final separation $4\rho\phi^{-64}\approx3\cdot10^{-17}$ is below double precision at unit coordinates. `verify_sec10.c` avoids this by tracking the offset exactly. §10.4 cites only the latter, so nothing in the text is affected. Please drop or fix that line of `opt_l2jac.c`.
