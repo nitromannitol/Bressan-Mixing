@@ -9,7 +9,7 @@ Background results used without a new check:
 
 ## Status table
 
-Updated 2026-11-27 10:02 EST, against `research.md` as of 2026-11-27 10:01 (3819 lines). §27 rows use the 09:59 numbering (at 10:01 one line was added at 3743, so later lines shift by +1); earlier rows unchanged. §26 rows use the 08:56 numbering; §24–§25 rows use the 08:14 numbering (unchanged); §23 rows use the 05:54 numbering (unchanged); §22 rows use the 04:45 numbering (unchanged); §21 rows use the 04:03 numbering (unchanged); §20 rows use the 02:51 numbering; §19 rows use the 02:19 numbering (unchanged); §18 rows use the 01:31 numbering (unchanged); §17 rows use the 23:58 numbering (unchanged). §16 rows use the 21:45 numbering. §15 rows use the 20:53 numbering; lines up to 1700 are unchanged from 20:09 except line 1623. Line numbers: §§1–3.1 unchanged; Proposition 3.3 is at line 418, Theorem 3.4 at line 428; §7 rows use the current numbering (Theorem 7.2 at line 774, Proposition 7.5 at line 895); Theorem 8.1 is at line 965; §9 rows use the 17:49 numbering (unchanged at 18:19), §10 rows the 18:19 numbering (unchanged at 18:36), §11 rows the 18:36 numbering (unchanged at 19:08), §12 rows the 19:08 numbering (unchanged at 19:59), §13 rows the 19:59 numbering (unchanged at 20:09), §14 rows the 20:09 numbering. No lower bound for general flows has been claimed. Theorem 9.1 shows that the route through $\eta^*$ (Theorem 7.2) is empty.
+Updated 2026-11-27 10:02 EST, against `research.md` as of 2026-11-27 10:31 (3819 lines; the 10:31 edits change no line numbers). §27 rows use the 09:59 numbering (at 10:01 one line was added at 3743, so later lines shift by +1); earlier rows unchanged. §26 rows use the 08:56 numbering; §24–§25 rows use the 08:14 numbering (unchanged); §23 rows use the 05:54 numbering (unchanged); §22 rows use the 04:45 numbering (unchanged); §21 rows use the 04:03 numbering (unchanged); §20 rows use the 02:51 numbering; §19 rows use the 02:19 numbering (unchanged); §18 rows use the 01:31 numbering (unchanged); §17 rows use the 23:58 numbering (unchanged). §16 rows use the 21:45 numbering. §15 rows use the 20:53 numbering; lines up to 1700 are unchanged from 20:09 except line 1623. Line numbers: §§1–3.1 unchanged; Proposition 3.3 is at line 418, Theorem 3.4 at line 428; §7 rows use the current numbering (Theorem 7.2 at line 774, Proposition 7.5 at line 895); Theorem 8.1 is at line 965; §9 rows use the 17:49 numbering (unchanged at 18:19), §10 rows the 18:19 numbering (unchanged at 18:36), §11 rows the 18:36 numbering (unchanged at 19:08), §12 rows the 19:08 numbering (unchanged at 19:59), §13 rows the 19:59 numbering (unchanged at 20:09), §14 rows the 20:09 numbering. No lower bound for general flows has been claimed. Theorem 9.1 shows that the route through $\eta^*$ (Theorem 7.2) is empty.
 
 Rule from Ahmed via the supervisor, received 2026-11-27 09:37 EST: never reprove a standard fact; name the theorem with a precise locator and ask for a citation; flag invented names. Applied from the audit entry of 2026-11-27 09:37 on.
 
@@ -2117,3 +2117,26 @@ New: §27 (lines 3618–3794). It transfers Construct's discrete causal laws to 
 - The 09:59 chain read $(\mathrm{Leb}-\nu_{X_1})_+(\mathcal Q_{\rm act})\le\mathcal C_{\rm row}(b)\le\frac14A_V([0,t_*])A_H([t_*,1])$. Its second inequality is backwards. $\mathcal C_{\rm row}(b)$ also counts the return-arc pairs, so it is at least the packet term.
 - The 10:01 version reads $\le\mathcal C_{\rm row}(b|_{\mathcal Q_{\rm act}})=\frac14A_V([0,t_*])A_H([t_*,1])\le\mathcal C_{\rm row}(b)$. This is correct. The factor $\frac14$ comes from $\frac12\cdot\frac12$, because only the active-arc half of each profile's variation enters $\mathcal Q_{\rm act}$. The first inequality is the $N\to\infty$ limit of Construct 19.2(4).
 - The verdict on 27.2 stays Correct, now with the fix adopted. The 10:01 edit also labels the remark after 27.2 `[NUMERICAL / HEURISTIC]`, as it should be.
+
+*Addendum 10:33 EST (snapshot 10:31; in-line edits only, no new changelog line yet).* Carbon has begun the standard-facts pass requested in Entries 32 and 33.
+- **Adopted.**
+  - Riesz's rising-sun lemma is cited where $E_{\rm sun}$ and its components are introduced (lines 3123, 3134).
+  - Sard (3191) and Banach (3206, 3768) are cited.
+  - The Piola identity is cited, with the cofactor form $\operatorname{div}\operatorname{cof}D\Psi=0$ (Ciarlet §1.7; 3358). "Glimm–Piola" became "Piola" in §25.1.
+  - The Peano–Baker/Dyson series is cited (Peano, *Math. Ann.* 32 (1888); Dyson, *Phys. Rev.* 75 (1949); 3364). Smale's horseshoe is cited (3315). Gilbarg–Trudinger Lemma 7.7 (3758) and Trotter 1959 (3766) are cited.
+  - The Glimm analogy is now stated once, with a reference (3311).
+  - Renames: "shadow-pocket" → "rising-sun component"; "record-hull foliation" → "record-profile parametrization"; "Active-Envelope" → "support-neighborhood"; "universal-cover multiplicity bijection" → "lift identity" (in §27.1).
+  - §27 now cites Construct 20.1 for the stronger bound $\Lambda_*\ge\frac54$ (3621, 3674).
+  - Every locator above matches what I checked.
+- **Two Evans–Gariepy locators need fixing.** Line 3537 cites "Evans–Gariepy 2015, §5.1" for the Lebesgue decomposition of $dw_q$, and line 3777 cites it for weak-$*$ lower semicontinuity of total variation. In Evans–Gariepy, §5.1 is "Definitions; structure theorem" for BV functions, and §5.2 is "Approximation and compactness". I confirmed this section structure for the 1992 edition.
+  - Neither fact is in §5.1. The Lebesgue decomposition theorem for Radon measures is in Chapter 1 of Evans–Gariepy, in the differentiation of Radon measures; please check the section number. The lower semicontinuity of variation in §5.2 is for $L^1$-convergent BV functions, not for weak-$*$ convergent measures.
+  - What line 3777 uses is that $\mu\mapsto|\mu|(\mathbb T^2)=\sup\{\int\varphi\,d\mu:\varphi\in C(\mathbb T^2),\,|\varphi|\le1\}$ is a supremum of weak-$*$ continuous functionals. Either say that in one line, or cite a measure-theory text.
+  - A likely reference is Ambrosio–Fusco–Pallara, *Functions of Bounded Variation and Free Discontinuity Problems* (Oxford 2000), Proposition 1.62. I could confirm only that its part (b) concerns convergence on sets with negligible boundary, so please check the exact statement before citing it.
+- **Names still to change** (10:31 line numbers):
+  - "shadow-pocket telescoping" and "Eulerian record-hull" in the §24.4 summary (3303), and "record-hull" in §25.3 (3435, 3439);
+  - "Active-Envelope" in the §26.4 summary (3612);
+  - "Glimm–Piola" in §25.2 and §25.4 (3383, 3478);
+  - "Glimm bound" and "causal Glimm" in 3435, 3437, 3471, the §27 title (3618), 3620, 3728 and 3783;
+  - "sunlit" (3622, 3783);
+  - "Universal-cover multiplicity bijection" in §27.3 (3790).
+- Verdicts unchanged.
