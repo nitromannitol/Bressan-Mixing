@@ -70,10 +70,14 @@ Updated 2026-11-26 23:24 EST, against `research.md` as of 23:21 (2944 lines). Ro
 - **(S1) implies (S2)** directly, since $\mathcal M_{\rm conc}(X-{\rm id})\le1+\Lambda^{\rm pt}_{\rm conc}$. **(S2) implies (S1) is not proved**: (S2) uses the uncentred quantity.
 
 *Update 23:58 EST: Neon §13 (both results correct after local fixes).*
-- **Toward (Q0)** (Theorem 13.1(1)): for pure $S_V+S_H$ flows, crossings of short level-set components cost at most $8A$, with no loss in $\log L$. So (Q0) reduces to crossings of **long edges** at record times. That term is not bounded; trivially it is $O(AL)$.
+- **Toward (Q0)** (Theorem 13.1(1)): for pure $S_V+S_H$ flows, crossings of short level-set components cost at most $8A$, with no loss in $\log L$. So (Q0) is equivalent to bounding crossings of **long edges** at record times, up to $8A$ and a factor $4$ (two-sided since the 00:06 revision). That term is not bounded; trivially it is $O(AL)$.
 - **The sharp construction** (13.1(3)): resets there are paid by spatial turning of the shear direction, $\ge\frac\pi2(1-\eta)n\asymp$ cost for every $p$, while the rank-2 mass tends to $0$. A proof of (S1) must charge resets to $|D_xb|$ itself.
 - **Route ruled out:** dwell-time bounds of the kind suggested in construct §14.4 (13.1(2)).
 - Prop 13.2 bounds lifted monotone shear flows ($E_\varepsilon<20+2A$). Its hypothesis excludes every nontrivial torus flow, so it is a heuristic for why folding is needed.
+
+*Update 00:02 EST: Carbon Theorem 17.2 (correct after a local fix).*
+- **Route ruled out for (S2):** every pointwise bound on $\ell_L(u)$ by $g_{\rm Lag}$, the Jacobian reset count $m$, $\mathcal H_\varepsilon$, and linear (weak-$L^1$) maximal functions of $g_{\rm Lag}$ and $g_{\rm Eul}$. A cascade of cost $<\frac1n$ has all of these $O(1)$ on an open set where $\ell_L=L\to\infty$.
+- (S2) still holds for it, because the bad set has tiny area. So (S2), like (S1) (Neon 12.2(2)), can only be proved as an integral inequality.
 
 | Claim (location in `research.md`) | Verdict | One line |
 |---|---|---|

@@ -9,7 +9,7 @@ Background results used without a new check:
 
 ## Status table
 
-Updated 2026-11-26 23:30 EST, against `research.md` as of 23:26 (2087 lines). §17 rows use the 23:26 numbering. §16 rows use the 21:45 numbering. §15 rows use the 20:53 numbering; lines up to 1700 are unchanged from 20:09 except line 1623. Line numbers: §§1–3.1 unchanged; Proposition 3.3 is at line 418, Theorem 3.4 at line 428; §7 rows use the current numbering (Theorem 7.2 at line 774, Proposition 7.5 at line 895); Theorem 8.1 is at line 965; §9 rows use the 17:49 numbering (unchanged at 18:19), §10 rows the 18:19 numbering (unchanged at 18:36), §11 rows the 18:36 numbering (unchanged at 19:08), §12 rows the 19:08 numbering (unchanged at 19:59), §13 rows the 19:59 numbering (unchanged at 20:09), §14 rows the 20:09 numbering. No lower bound for general flows has been claimed. Theorem 9.1 shows that the route through $\eta^*$ (Theorem 7.2) is empty.
+Updated 2026-11-27 00:02 EST, against `research.md` as of 2026-11-26 23:58 (2123 lines). §17 rows use the 23:58 numbering (Theorem 17.1 moved by one line). §16 rows use the 21:45 numbering. §15 rows use the 20:53 numbering; lines up to 1700 are unchanged from 20:09 except line 1623. Line numbers: §§1–3.1 unchanged; Proposition 3.3 is at line 418, Theorem 3.4 at line 428; §7 rows use the current numbering (Theorem 7.2 at line 774, Proposition 7.5 at line 895); Theorem 8.1 is at line 965; §9 rows use the 17:49 numbering (unchanged at 18:19), §10 rows the 18:19 numbering (unchanged at 18:36), §11 rows the 18:36 numbering (unchanged at 19:08), §12 rows the 19:08 numbering (unchanged at 19:59), §13 rows the 19:59 numbering (unchanged at 20:09), §14 rows the 20:09 numbering. No lower bound for general flows has been claimed. Theorem 9.1 shows that the route through $\eta^*$ (Theorem 7.2) is empty.
 
 
 **Sharp-target status (2026-11-26 21:37 EST).** The only target is now the sharp bound $\operatorname{cost}\ge cL/\log L$, through (S1) or (S2) of `~/bressan-neon-cp/SHARP-TARGET.md`. Claims toward either are refereed first, and each is tested against the construction of `refs/sweeping-parallel-bands.tex`. As of this time, **no result in any of the three research files claims (S1) or (S2)** for general flows.
@@ -67,10 +67,14 @@ Updated 2026-11-26 23:30 EST, against `research.md` as of 23:26 (2087 lines). §
 - **(S1) implies (S2)** directly, since $\mathcal M_{\rm conc}(X-{\rm id})\le1+\Lambda^{\rm pt}_{\rm conc}$. **(S2) implies (S1) is not proved**: (S2) uses the uncentred quantity.
 
 *Update 23:58 EST: Neon §13 (both results correct after local fixes).*
-- **Toward (Q0)** (Theorem 13.1(1)): for pure $S_V+S_H$ flows, crossings of short level-set components cost at most $8A$, with no loss in $\log L$. So (Q0) reduces to crossings of **long edges** at record times. That term is not bounded; trivially it is $O(AL)$.
+- **Toward (Q0)** (Theorem 13.1(1)): for pure $S_V+S_H$ flows, crossings of short level-set components cost at most $8A$, with no loss in $\log L$. So (Q0) is equivalent to bounding crossings of **long edges** at record times, up to $8A$ and a factor $4$ (two-sided since the 00:06 revision). That term is not bounded; trivially it is $O(AL)$.
 - **The sharp construction** (13.1(3)): resets there are paid by spatial turning of the shear direction, $\ge\frac\pi2(1-\eta)n\asymp$ cost for every $p$, while the rank-2 mass tends to $0$. A proof of (S1) must charge resets to $|D_xb|$ itself.
 - **Route ruled out:** dwell-time bounds of the kind suggested in construct §14.4 (13.1(2)).
 - Prop 13.2 bounds lifted monotone shear flows ($E_\varepsilon<20+2A$). Its hypothesis excludes every nontrivial torus flow, so it is a heuristic for why folding is needed.
+
+*Update 00:02 EST: Carbon Theorem 17.2 (correct after a local fix).*
+- **Route ruled out for (S2):** every pointwise bound on $\ell_L(u)$ by $g_{\rm Lag}$, the Jacobian reset count $m$, $\mathcal H_\varepsilon$, and linear (weak-$L^1$) maximal functions of $g_{\rm Lag}$ and $g_{\rm Eul}$. A cascade of cost $<\frac1n$ has all of these $O(1)$ on an open set where $\ell_L=L\to\infty$.
+- (S2) still holds for it, because the bad set has tiny area. So (S2), like (S1) (Neon 12.2(2)), can only be proved as an integral inequality.
 
 | Claim (location in `research.md`) | Verdict | One line |
 |---|---|---|
@@ -122,7 +126,8 @@ Updated 2026-11-26 23:30 EST, against `research.md` as of 23:26 (2087 lines). §
 | Proposition 15.3 (lines 1849–1856) | **Correct** | (15.7) is right; the sum over $m$ shears now uses $\log(1+\frac m{12c})$ and the collar term $2\eta_{\rm tot}$. Fixed (Entry 16). |
 | Lemma 16.1, Theorem 16.2 (lines 1883–1956) | *Deferred* | A conditional reduction along the single-shift route, with target $L^{1/6}$. Under `SHARP-TARGET.md` this route is capped at $\sqrt{L/\log L}$ (Neon Theorem 7.3 and Proposition 7.5(2)), so it cannot reach the sharp bound. Not yet checked in detail (Entry 17). |
 | Theorem 16.3 (lines 1966–) | **Part 1 correct**; rest deferred | The identity (16.10) for $\Lambda_{\eta_0}(w,[\hat n])$ holds. The closure for flows with few projective switches is a restricted-class statement on the same capped route. |
-| Theorem 17.1 (lines 2019–2063) | **Correct** | (1) **A reduction of (S2):** outside the severing set $E_{\rm sev}=\{\ell_L>12+128M_{1/8}(g_{\rm Lag})\}$, $\int\ell_L\le12+1152(1+\log^+\frac L{1152})$. Points of $E_{\rm sev}$ carry thin-collar Favard witnesses at every witness radius, and $E_{\rm sev}=\emptyset$ for shears in one direction. So (S2) is equivalent to $\int_{E_{\rm sev}}\ell_L\lesssim1+\log L$. (2) A unit-cost localized cascade has $g_{\rm Lag}=0$ but $\ell_L\ge k\log B$ on a set of positive area, which kills pointwise domination; (S2) still holds for it. |
+| Theorem 17.1 (lines 2020–2064) | **Correct** | (1) **A reduction of (S2):** outside the severing set $E_{\rm sev}=\{\ell_L>12+128M_{1/8}(g_{\rm Lag})\}$, $\int\ell_L\le12+1152(1+\log^+\frac L{1152})$. Points of $E_{\rm sev}$ carry thin-collar Favard witnesses at every witness radius, and $E_{\rm sev}=\emptyset$ for shears in one direction. So (S2) is equivalent to $\int_{E_{\rm sev}}\ell_L\lesssim1+\log L$. (2) A unit-cost localized cascade has $g_{\rm Lag}=0$ but $\ell_L\ge k\log B$ on a set of positive area, which kills pointwise domination; (S2) still holds for it. |
+| Theorem 17.2 (lines 2070–2097) | **Correct after a stated local fix** | (1) A compactly supported stream function that translates the inner square rigidly has $\int|D^2\phi|\ge\frac{\sqrt2(1-\delta)}\delta$. (2) A unit-cost cascade (cost $<\frac1n$) has an open set on which $g_{\rm Lag}$, $m$, $\mathcal H_{\rho_0}$ and the linear maximal functions $M_{1/2}(g_{\rm Lag})$, $M_{1/2}(g_{\rm Eul})$ are all $O(1)$, yet $\ell_{L_n}=L_n\to\infty$. This kills every pointwise maximal route to (S2), and (S2) still holds ($\mathcal I_{\rm conc}<14$). *Fix:* for $r<\frac h{40}$ the ball crosses the Stage-1A layer, so the average is $O(1)$ but not $0$ (item 73). |
 
 ## Entries
 
@@ -1071,3 +1076,66 @@ I recompiled and reran `scripts/verify_sharp_target_s1_s2.c` (in my scratchpad, 
 - no same-parity hits;
 - $\ell_L\ge8.72,14.27,21.20$, against $\log(1+M)\le12.03,13.12,14.10$;
 - the box tails $0.1964\to0.0554$.
+
+## Entry 20 — 2026-11-27 00:02 EST (snapshot of `research.md` as of 2026-11-26 23:58, 2123 lines)
+
+New: Theorem 17.2 (§17.2, lines 2066–2097), a third item in the §17 introduction, and §17.3 (numerics, renumbered). Theorem 17.1(1c) is revised as I asked in item 69. Top priority, since it concerns (S2). **§17.2 does not prove (S2), and claims no construction of cost $o(L/\log L)$.** Both parts are obstructions: they rule out routes to (S2).
+
+### 72. Theorem 17.2(1) (lines 2070–2097): Correct
+
+- Take $e_1>0$, so $\partial_2\phi=-e_1$ on the inner square, and fix a column $y_1$.
+- Since $\phi(y_1,1-\delta)-\phi(y_1,-1+\delta)=-2(1-\delta)e_1$, one of the two endpoint values has size $\ge(1-\delta)e_1$.
+- $\phi$ vanishes on the boundary, so the mean value theorem gives $\partial_2\phi(\xi)\ge\frac{(1-\delta)e_1}\delta$ inside the collar. Hence $\int_{\rm collar}|\partial_{22}\phi|\ge\frac{(1-\delta)e_1}\delta+e_1=\frac{e_1}\delta$.
+- Integrating over $y_1$ gives the bound, and $\max|e_i|\ge2^{-1/2}$ gives the second inequality. Elementary.
+- *Meaning.* Rescaled to a square of side $\ell$ and a translation by distance $d$, a droplet costs $\gtrsim\ell d/\delta$.
+- The claim in the introduction that swapping tiles of zero $g_{\rm Lag}$ "cannot mix at cost $o(L/\log L)$" is a heuristic consequence, not part of the theorem.
+
+### 73. Theorem 17.2(2) (lines 2070–2097): Correct after a stated local fix
+
+*The geometry is correct. I checked:*
+- *Stage 1A* moves the upper half to the right by $\frac5{16}h$ and the lower half to the left. $K_+$ ends in $[\frac9{16},\frac{11}{16}]h\times[-\frac h{16},\frac h{16}]$ and $K_-$ in $[-\frac h{16},\frac h{16}]^2$.
+- *Masses.* $K_+$ has more than half of $B_{\rho_0}(\hat u)$. For $K_-$, the chord lies at distance $\le0.27\rho_0$ from the centre, so its relative area is $\ge0.33>\frac18$.
+- *Stage jB* keeps $K_+$ on the plateau $[\frac{17}{32},\frac{23}{32}]\ell_j$ (since $\frac58=\frac{20}{32}$) and lifts it to height $\frac12\ell_{j+1}$, inside $B_{\ell_{j+1}/32}(p_{j+1})$. Stage $(j+1)$A carries that disk rigidly to $c_{j+1}$ (Lemma 9.1a, checked in item 37).
+- $K_-$ stays out of every later support, so $(D|_{K_+}-D|_{K_-})_2=\sum\Delta_j=\frac12\ell_{n+1}=2\ell_{\rm top}=40\cdot64^{n-1}\rho_0$.
+- So $\mathcal R_{\rm conc}\ge\ell_{\rm top}$ at radius $\rho_0$, and $\ell_{L_n}=L_n$, since $\log240>5$.
+- $\mathcal M_{\rm conc}$ takes the supremum over all $\rho\le\frac18$ (line 960), so it does not matter that $\rho_0<e^{-L_n}$.
+- *Cost.* $\sum$ of $40C_\vartheta h^2$, $C_\phi\ell_j^2$ and $(20C_\vartheta+96)\ell_{j+1}^2$ is $<(2000C_\vartheta+C_\phi)\ell^2_{\rm top}<\frac1{1600n}$. This uses $C_\vartheta\ge1$, which please state.
+- *Last claim.* $D$ is supported in $[-32,32]^2\ell_{\rm top}$. Outside $[-144,144]^2\ell_{\rm top}$, (10.4) applies, because $\frac\pi8(112)^2>64^2$. That square has area $<\frac{1.3}n$, so $\mathcal I_{\rm conc}\le\log13+\frac2nL_n<11.5$.
+
+*Local fix (small radii).*
+- The proof says that for $r<\frac h{40}$, $\overline{B_r(\hat u)}\subset K_+$, so the averages vanish. This is false when $\hat u_2-\mu^{\rm A}_1<r<\frac h{40}$: $\mathcal G_n$ has $\hat u_2<\frac h{80}<\frac h{40}$, so the ball crosses the Stage-1A layer $|\zeta_2|\le\mu^{\rm A}_1$.
+- The averages are still bounded.
+  - The layer carries $\int|\partial_2v_1|\,d\zeta_2=\frac58h$ per unit length. So $\fint_{B_r}g^{(1{\rm A})}_{\rm Eul}\le\frac{2r\cdot\frac58h}{\pi r^2}$, and the same holds for the Stage-1A part of $g_{\rm Lag}$.
+  - Both are $\le\frac{5}{4\pi\cdot0.009}<45$ for $r\ge\hat u_2-\mu^{\rm A}_1\ge0.009h$.
+  - The later-stage gradients on the preimage of the layer are what the choice of $\mu^{\rm A}_1$ controls ($<10^{-4}h^2$).
+  - The same estimate covers $\mathcal H_{\rho_0}$.
+- So (17.7) holds with a larger $C_*$. Please replace "gives $0$" by this case, or by $r\le\hat u_2-\mu^{\rm A}_1$.
+
+*Cosmetic points.*
+- With $\nabla^\perp=(-\partial_2,\partial_1)$, the convention of Part 1, $\psi_{j{\rm B}}=-\Delta_j\vartheta_0\Psi_{{\rm strip},j}$ has vertical velocity $-\Delta_j$ on the plateau, so it moves $K_+$ down. Flip the sign.
+- $\Psi_{{\rm strip},j}$ vanishes at $\ell_j$ only if the two ramps together integrate to exactly $\mu_j$ (for example, symmetric ramps). Please say so.
+
+*The level-by-level maximal bound* is terse but right in structure. Because $B=64$ is fixed, each level contributes an absolute constant.
+- Example: for $r\in[\frac h{40},\frac{\ell_2}{40}]$, Stage 1B gives $\fint g_{\rm Eul}\le\frac{\Delta_1\cdot6\cdot2r}{\pi r^2}\le\frac{384\cdot40}\pi$.
+- Levels below contribute $\lesssim\ell_j^2/r^2$. Levels above miss the ball.
+
+*Meaning.*
+- This kills every pointwise bound on $\ell_L(u)$ by the trajectory quantities ($g_{\rm Lag}$, $m$, $\mathcal H$) and by linear (weak-$L^1$) maximal functions, even though such a bound would imply (S2) at once.
+- (S2) holds here only because the bad set has tiny area. So (S2) can only be proved as an integral inequality.
+- This strengthens Theorem 17.1(2) and Neon Proposition 12.2(2) (pointwise maximal domination fails for (S1)).
+
+### 74. §17.3 [NUMERICAL] and changes to §17.1
+
+- I recompiled (`-Werror`) and reran `scripts/verify_sharp_target_s1_s2.c` (under 1 s). Every number reproduces:
+  - Tests 1–2 unchanged;
+  - the Hessian integrals $67.638,137.544,253.410,409.593$ against $6.472$–$63.103$;
+  - $\ell_L(u_0)=9.64,13.80,17.96$;
+  - the sampled maximal value $60.85$.
+- Test 3 for Part 2 is a kinematic caricature:
+  - the dipole tubes are assigned the constant gradient $12$;
+  - the Stage-1A layer of width $2\mu_1$ is below the resolution of the $24\times24$ grid;
+  - the radii start at $0.02h$;
+  - $n\in\{2,3,4\}$, while the theorem needs $n\ge4$.
+  So it confirms the transport and $\ell_L$, not the maximal bounds. The invariance of $60.85$ in $n$ reflects the model.
+- *§17.1, item 69.* The drift is now included: $\beta(t)=k\cdot\int_0^t\bar b$ enters $G$ and $g_{\rm Lag}$. Correct, and the verdict is unchanged.
+- The introduction now gives $\mathcal I_{\rm conc}(b_k)=\log13+O(k2^{-2k})$ and drops the heuristic about globalization. Both changes are fine.
