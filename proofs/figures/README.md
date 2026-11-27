@@ -11,6 +11,8 @@ The figures of *A counterexample to Bressan's mixing conjecture* ([LaTeX](../swe
 | `flow.png`, `refine.png`, `exchange.png` | Figures 1-3 for the README of the repository |
 | `construction.py` | Checks the statements behind the figures, then writes all the files above |
 
+The file `pairs.tex` is Figure 1 of *Mixing by turns and shears* ([LaTeX](../turns-and-shears.tex)), in TikZ: a turn moves one point of a pair, and vertical shears then move both points vertically. It is written by hand, not by `construction.py`.
+
 ## Regenerating
 
 From this folder, run `python3 construction.py` (it needs numpy, scipy and matplotlib, and pdflatex and pdftoppm for the PNG files; it takes a few seconds). It prints each check and stops at the first failure, before writing any file; the files it writes do not depend on the date or the machine. Then compile the paper from `proofs/`, with the auxiliary files outside the repository:

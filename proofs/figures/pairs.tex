@@ -1,0 +1,31 @@
+% Figure 1 of "Mixing by turns and shears", written by hand: a turn of
+% the rectangle Z moves the point z to phi(z) and fixes the point w
+% outside Z (dashed arrow).  Afterwards vertical shears move phi(z) and
+% w vertically (arrows).  On the horizontal axis: their horizontal
+% coordinates x_1 and x_2, and an arc Gamma of the family D containing
+% both.
+\begin{tikzpicture}[x=1.15cm,y=1.15cm,>={Stealth[length=4.5pt]}]
+  \definecolor{setblue}{HTML}{2F5F98}
+  \definecolor{pale}{HTML}{E6EBF1}
+  \fill[pale] (0,0.7) rectangle (3.2,2.3);
+  \draw[line width=0.5pt] (0,0.7) rectangle (3.2,2.3);
+  \node[anchor=south east] at (3.2,0.7) {$Z$};
+  \draw[black!45,densely dotted,line width=0.5pt] (0.4,1.15) -- (0.4,0);
+  \draw[black!45,densely dotted,line width=0.5pt] (3.65,1.6) -- (3.65,0);
+  \draw[->,dashed,line width=0.6pt,shorten >=2.5pt,shorten <=2.5pt] (2.8,1.85) to[bend right=35] (0.4,1.15);
+  \draw[->,line width=0.6pt,shorten <=2.5pt] (0.4,1.15) -- (0.4,1.95);
+  \draw[->,line width=0.6pt,shorten <=2.5pt] (3.65,1.6) -- (3.65,1.25);
+  \fill (2.8,1.85) circle (1.5pt);
+  \fill (0.4,1.15) circle (1.5pt);
+  \fill (3.65,1.6) circle (1.5pt);
+  \node[below] at (2.8,1.85) {$z$};
+  \node[anchor=north west,inner sep=1.5pt] at (0.43,1.12) {$\phi(z)$};
+  \node[right] at (3.65,1.6) {$w$};
+  \draw[line width=0.5pt] (-0.25,0) -- (4.15,0);
+  \draw[setblue,line width=2pt] (0.1,0) -- (4.1,0);
+  \node[above] at (2.1,0) {$\Gamma$};
+  \draw[line width=0.5pt] (0.4,-0.07) -- (0.4,0.07);
+  \draw[line width=0.5pt] (3.65,-0.07) -- (3.65,0.07);
+  \node[below] at (0.4,-0.07) {$x_1$};
+  \node[below] at (3.65,-0.07) {$x_2$};
+\end{tikzpicture}
