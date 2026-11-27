@@ -3,16 +3,15 @@ import Mathlib
 /-!
 # The statements checked by comparator
 
-This file imports only Mathlib. It states, with `sorry` in place of the proofs, the seventeen theorems
-that `Solution.lean` proves from the library `Bressan`. The comparator
+This file imports only Mathlib. It states, with `sorry` in place of the proofs, the theorems
+listed in `comparator.json`. The comparator
 (https://github.com/leanprover/comparator) checks that every definition used in these statements is
 identical in the two files, that the proofs in `Solution.lean` use no axioms beyond `propext`,
 `Classical.choice` and `Quot.sound`, and that the Lean kernel accepts them. A reader who trusts
 Mathlib therefore needs to read only this file to know what is proved.
 
-Everything between this comment and the statements at the end is a verbatim copy of
-`Bressan/Statement.lean`, so that the definitions, and the auxiliary lemmas Lean generates for them,
-are identical in the two files.
+The definitions below are copied verbatim from the statement modules. This also fixes the names
+of the auxiliary lemmas that Lean generates for their definitions.
 
 ## The setting
 
@@ -499,6 +498,215 @@ def PairsBound : Prop :=
 
 end Bressan.Turns
 
+/-! # Mixing by turns and shears in two directions
+
+All areas and distances are those of the unit flat torus. A word lists its moves
+in the order in which they act. -/
+
+noncomputable section
+open Set MeasureTheory
+open scoped symmDiff
+namespace Bressan.TwoDirections
+
+/-- A rectangle turn or a vertical shear from the one-direction class, or a horizontal shear. -/
+inductive Move
+  | ofVertical (m : Turns.Move)
+  | horizontal (g : ℝ → ℝ)
+
+/-- Both shear directions use the same periodicity and bounded variation on a closed period. -/
+def Move.Valid : Move → Prop
+  | .ofVertical m => m.Valid
+  | .horizontal g => (Turns.Move.shear g).Valid
+
+/-- Interchanging the coordinates gives the horizontal shear $(x,y) ↦ (x+g(y),y)$. -/
+def Move.map : Move → Turns.TwoTorus → Turns.TwoTorus
+  | .ofVertical m => m.map
+  | .horizontal g => Prod.swap ∘ (Turns.Move.shear g).map ∘ Prod.swap
+
+/-- A turn costs the square of its longer side. -/
+def Move.turnCost : Move → ℝ
+  | .ofVertical m => m.turnCost
+  | .horizontal _ => 0
+
+/-- A shear costs the total variation of its profile on one closed period. -/
+def Move.shearCost : Move → ℝ
+  | .ofVertical m => m.shearCost
+  | .horizontal g => (Turns.Move.shear g).shearCost
+
+/-- The composition of a finite word, starting at the first entry. -/
+def compose (ms : List Move) (z : Turns.TwoTorus) : Turns.TwoTorus :=
+  ms.foldl (fun p m => m.map p) z
+
+/-- The sum $ρ$ of the turn costs. -/
+def turnCost (ms : List Move) : ℝ := (ms.map Move.turnCost).sum
+
+/-- The sum $σ$ of the shear costs in both directions. -/
+def shearCost (ms : List Move) : ℝ := (ms.map Move.shearCost).sum
+
+/-- The cost $A = ρ + σ$ of the word. -/
+def cost (ms : List Move) : ℝ := turnCost ms + shearCost ms
+
+/-- Proposition 3, inequality (12), for a measure whose two marginals are dominated by area. -/
+def PairsBound : Prop :=
+  ∀ ε : ℝ, 0 < ε → ε < 1 → ∀ ms : List Move, (∀ m ∈ ms, m.Valid) →
+  ∀ μ : Measure (Turns.TwoTorus × Turns.TwoTorus), Turns.MarginalsLe μ →
+    ∫ p, max 0 (Real.log (Turns.truncDist ε (compose ms p.1) (compose ms p.2) /
+      Turns.truncDist ε p.1 p.2)) ∂μ ≤
+      10 * turnCost ms + (μ.real univ + 220 * cost ms) * Real.log (5 + 2 * Real.log (1 / ε))
+
+/-- The lower bound (1) for a measurable set mixed at scale $ε$. -/
+def LowerBound : Prop :=
+  ∀ κ ε : ℝ, 0 < κ → κ < 1 / 2 → 0 < ε → ε ≤ Real.exp (-16) →
+  ∀ ms : List Move, (∀ m ∈ ms, m.Valid) →
+  ∀ E : Set Turns.TwoTorus, MeasurableSet E → Turns.Mixed E κ ε →
+    volume.real ((compose ms '' Turns.stripes 1) ∆ E) ≤ κ / 8 →
+      κ / 6400 * Real.log (1 / ε) / Real.log (Real.log (1 / ε)) ≤ cost ms
+
+/-- Proposition 2 of *Mixing by turns and shears*, in the class allowing both shear directions. -/
+def ConstructionCost : Prop :=
+  ∀ B J : ℕ, 8 ≤ B → 4 ∣ B → 1 ≤ J → ∃ ms : List Move, (∀ m ∈ ms, m.Valid) ∧
+    cost ms ≤ 2 * B + 15 * J + 3 ∧
+    volume ((compose ms '' Turns.stripes 1) ∆ Turns.stripes (1 / (B ^ J : ℕ))) = 0
+
+/-- For each fixed mixing fraction the upper bound has order $L / \log L$ at every
+sufficiently small radius. -/
+def Sharpness : Prop :=
+  ∀ κ : ℝ, 0 < κ → κ < 1 / 2 → ∃ C > (0 : ℝ), ∃ ε₀ > (0 : ℝ), ∀ ε ∈ Ioo 0 ε₀,
+    ∃ ms : List Move, (∀ m ∈ ms, m.Valid) ∧ Turns.Mixed (compose ms '' Turns.stripes 1) κ ε ∧
+      cost ms ≤ C * Real.log (1 / ε) / Real.log (Real.log (1 / ε))
+
+end Bressan.TwoDirections
+
+/-! # Two increments of monotone functions on the plane -/
+noncomputable section
+open Set MeasureTheory
+open scoped NNReal
+
+namespace Bressan.TwoDirections
+
+/-- Partial derivative in the first coordinate. -/
+def partialU (f : ℝ × ℝ → ℝ) (p : ℝ × ℝ) : ℝ := fderiv ℝ f p (1, 0)
+
+/-- Partial derivative in the second coordinate. -/
+def partialV (f : ℝ × ℝ → ℝ) (p : ℝ × ℝ) : ℝ := fderiv ℝ f p (0, 1)
+
+/-- The Jacobian determinant of the map with coordinates `a` and `b`. -/
+def jacobianDensity (a b : ℝ × ℝ → ℝ) (p : ℝ × ℝ) : ℝ :=
+  partialU a p * partialV b p - partialV a p * partialU b p
+
+/-- The increment of `f` on the interval of length `r` with left or right endpoint `x`. -/
+def oneSidedIncrement (f : ℝ → ℝ) (x r : ℝ) (forward : Bool) : ℝ :=
+  if forward then f (x + r) - f x else f x - f (x - r)
+
+/-- The base points admitting the two lengths in (2). Each Boolean selects a forward interval
+when true and a backward interval when false. -/
+def incrementSet (a b : ℝ × ℝ → ℝ) (k : ℝ) (uForward vForward : Bool) : Set (ℝ × ℝ) :=
+  {p | ∃ ℓ > 0, ∃ h > 0,
+    h ≤ k * oneSidedIncrement (fun u => a (u, p.2)) p.1 ℓ uForward ∧
+    ℓ ≤ k * oneSidedIncrement (fun v => b (p.1, v)) p.2 h vForward}
+
+/-- Lemma 1, with both choices of interval in each coordinate. -/
+def IncrementsBound : Prop :=
+  ∀ (a b : ℝ × ℝ → ℝ) (C₁ C₂ : ℝ≥0),
+    LipschitzWith C₁ a → LipschitzWith C₂ b →
+    Bornology.IsBounded (range a) → Bornology.IsBounded (range b) →
+    (∀ᵐ p, 0 ≤ partialU a p ∧ 0 ≤ partialV a p ∧ partialU b p ≤ 0 ∧ 0 ≤ partialV b p) →
+    Integrable (partialV a) → Integrable (fun p => -partialU b p) →
+    Integrable (jacobianDensity a b) →
+    ∀ k > 0, ∀ uForward vForward : Bool,
+      let T := ∫ p, partialV a p
+      let S := ∫ p, -partialU b p
+      let J := ∫ p, jacobianDensity a b p
+      volume (incrementSet a b k uForward vForward) ≤ ENNReal.ofReal
+        (if uForward = vForward then 2 * k * (T + 2 * k * J) + 4 * k * S
+         else 2 * k * (S + 2 * k * J) + 4 * k * T)
+
+end Bressan.TwoDirections
+
+/-! ## Variation on closed intervals along a word of shears -/
+
+noncomputable section
+
+open Set MeasureTheory
+open scoped BigOperators
+
+namespace Bressan.TwoDirections
+
+/-- A right-continuous periodic step profile. The base value is the limit from the left at zero.
+The cuts in one period have distinct positions, and the signed jumps sum to zero. -/
+structure StepProfile where
+  base : ℝ
+  cuts : Finset ℝ
+  jump : ℝ → ℝ
+  cuts_mem : ∀ p ∈ cuts, p ∈ Ico 0 1
+  sum_jump : ∑ p ∈ cuts, jump p = 0
+
+/-- The value of the profile, including the jump at a cut on its right-hand side. -/
+def StepProfile.value (g : StepProfile) (x : ℝ) : ℝ :=
+  g.base + ∑ p ∈ g.cuts, if p ≤ Int.fract x then g.jump p else 0
+
+/-- Total variation in one period, including the jump at zero. -/
+def StepProfile.variation (g : StepProfile) : ℝ :=
+  ∑ p ∈ g.cuts, |g.jump p|
+
+/-- Variation measure of the closed interval from `x-r` to `x+r`. A cut at `p` contributes once
+for each integer `n` with `x-r ≤ p+n ≤ x+r`. -/
+def StepProfile.bandMass (g : StepProfile) (x r : ℝ) : ℝ :=
+  ∑ p ∈ g.cuts, |g.jump p| * (Finset.Icc ⌈x - r - p⌉ ⌊x + r - p⌋).card
+
+/-- A vertical or horizontal shear with a periodic step profile. -/
+inductive StepShear
+  | vertical (g : StepProfile)
+  | horizontal (g : StepProfile)
+
+/-- The torus map of a step shear. -/
+def StepShear.map : StepShear → Turns.TwoTorus → Turns.TwoTorus
+  | .vertical g, (x, y) => (x, y + (g.value (AddCircle.equivIco 1 0 x) : UnitAddCircle))
+  | .horizontal g, (x, y) => (x + (g.value (AddCircle.equivIco 1 0 y) : UnitAddCircle), y)
+
+/-- The sum of the vertical variations in a period. -/
+def verticalVariation : List StepShear → ℝ
+  | [] => 0
+  | .vertical g :: ms => g.variation + verticalVariation ms
+  | .horizontal _ :: ms => verticalVariation ms
+
+/-- The sum of the horizontal variations in a period. -/
+def horizontalVariation : List StepShear → ℝ
+  | [] => 0
+  | .vertical _ :: ms => horizontalVariation ms
+  | .horizontal g :: ms => g.variation + horizontalVariation ms
+
+/-- The vertical band mass `V_z(d)`, measured at the first coordinate before each vertical shear. -/
+def verticalBand : List StepShear → Turns.TwoTorus → ℝ → ℝ
+  | [], _, _ => 0
+  | .vertical g :: ms, z, d =>
+    g.bandMass (AddCircle.equivIco 1 0 z.1) d + verticalBand ms ((StepShear.vertical g).map z) d
+  | .horizontal g :: ms, z, d => verticalBand ms ((StepShear.horizontal g).map z) d
+
+/-- The horizontal band mass `H_z(e)`, measured at the second coordinate before each horizontal shear. -/
+def horizontalBand : List StepShear → Turns.TwoTorus → ℝ → ℝ
+  | [], _, _ => 0
+  | .vertical g :: ms, z, e => horizontalBand ms ((StepShear.vertical g).map z) e
+  | .horizontal g :: ms, z, e =>
+    g.bandMass (AddCircle.equivIco 1 0 z.2) e + horizontalBand ms ((StepShear.horizontal g).map z) e
+
+/-- The set `E_c` of starts with positive radii satisfying both inequalities in (4). -/
+def shearWitnessSet (ms : List StepShear) (c : ℝ) : Set Turns.TwoTorus :=
+  {z | ∃ d > 0, ∃ e > 0, e ≤ c * verticalBand ms z d ∧ d ≤ c * horizontalBand ms z e}
+
+/-- Lemma 2. The area of `E_c` is bounded by a multiple of the product of the two variations.
+At `c = 2` the factor is `2917`. -/
+def ShearAreaBound : Prop :=
+  ∀ (ms : List StepShear) (c : ℝ), 0 < c →
+    let V := verticalVariation ms
+    let H := horizontalVariation ms
+    let k := 6 * c
+    MeasurableSet (shearWitnessSet ms c) ∧
+      volume.real (shearWitnessSet ms c) ≤ (37 + 48 * k + 16 * k ^ 2) * V * H ∧
+      volume.real (shearWitnessSet ms 2) ≤ 2917 * V * H
+
+end Bressan.TwoDirections
+
 /-! ## The statements -/
 
 namespace Bressan
@@ -563,3 +771,28 @@ theorem stripes_lower_bound : StripesLowerBound := sorry
 theorem pairs_bound : PairsBound := sorry
 
 end Bressan.Turns
+
+namespace Bressan.TwoDirections
+
+open Set MeasureTheory
+
+theorem increments_bound : IncrementsBound := sorry
+
+theorem shear_area_bound : ShearAreaBound := sorry
+
+theorem pairs_bound : PairsBound := sorry
+
+theorem pairs_bound_coarse {ε : ℝ} (hε : 0 < ε) (hε₁ : ε < 1) (ms : List Move)
+    (hms : ∀ m ∈ ms, m.Valid) {μ : Measure (Turns.TwoTorus × Turns.TwoTorus)}
+    (hμ : Turns.MarginalsLe μ) :
+    (∫ p, max 0 (Real.log (Turns.truncDist ε (compose ms p.1) (compose ms p.2) /
+      Turns.truncDist ε p.1 p.2)) ∂μ) ≤
+      400 * (1 + cost ms) * (1 + Real.log (1 + Real.log (1/ε))) := sorry
+
+theorem lower_bound : LowerBound := sorry
+
+theorem construction_cost : ConstructionCost := sorry
+
+theorem sharpness : Sharpness := sorry
+
+end Bressan.TwoDirections

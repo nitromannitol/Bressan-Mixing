@@ -18,7 +18,14 @@
     "Bressan.Turns.lower_bound",
     "Bressan.Turns.construction_cost",
     "Bressan.Turns.stripes_lower_bound",
-    "Bressan.Turns.pairs_bound"
+    "Bressan.Turns.pairs_bound",
+    "Bressan.TwoDirections.increments_bound",
+    "Bressan.TwoDirections.shear_area_bound",
+    "Bressan.TwoDirections.pairs_bound",
+    "Bressan.TwoDirections.pairs_bound_coarse",
+    "Bressan.TwoDirections.lower_bound",
+    "Bressan.TwoDirections.construction_cost",
+    "Bressan.TwoDirections.sharpness"
   ],
   "definition_names": [],
   "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],

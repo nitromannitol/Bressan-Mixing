@@ -8,6 +8,8 @@ It also contains a Lean 4 proof of Theorems 1 and 2 of the paper on Conjecture 2
 
 It also contains a Lean 4 proof of Theorem 1, Proposition 2, Corollary 3 and Lemma 4 of the paper *Mixing by turns and shears* by the same authors, which shows that the construction of the paper on Conjecture 1 is optimal among compositions of turns of rectangles and vertical shears. [Paper](../proofs/turns-and-shears.pdf) · [LaTeX source](../proofs/turns-and-shears.tex)
 
+The section on *Mixing by turns and shears in two directions* gives the statements, the mathematical conventions and the status of their proofs. [Two-direction results](#mixing-by-turns-and-shears-in-two-directions)
+
 ## The conjectures
 
 Color the lower half of the unit torus $\mathbb T^2=\mathbb R^2/\mathbb Z^2$ blue and the upper half white. Let $b(t,x)$ be a smooth velocity field on the torus for $0\leq t\leq1$, and let $X_t$ be its flow. Bressan (2003, Conjecture 1) stated the following. Let $0<\kappa<1/2$ and $\kappa'>0$. There is $C(\kappa,\kappa')>0$ such that, whenever every measurable set $\Omega$ satisfies $\kappa'|\Omega|\leq|X_t(\Omega)|\leq|\Omega|/\kappa'$ for $0\leq t\leq1$ and every disk of radius $\varepsilon$ is at least a fraction $\kappa$ blue and at least a fraction $\kappa$ white at time one,
@@ -41,7 +43,7 @@ The file [Statement.lean](Bressan/Statement.lean) uses only Mathlib. The torus i
 
 ## Compared theorems
 
-The comparator checks the seventeen theorems in the table, as described in [Checking the statements with comparator](#checking-the-statements-with-comparator). In the table, the blue fraction of a disk $K$ at time one is $|K\cap X_1(H)|/|K|$.
+The first seventeen statements in the comparator configuration are the theorems in the table, as described in [Checking the statements with comparator](#checking-the-statements-with-comparator). In the table, the blue fraction of a disk $K$ at time one is $|K\cap X_1(H)|/|K|$.
 
 | Declaration | Statement |
 | --- | --- |
@@ -104,6 +106,59 @@ For each compared theorem, this section gives the statement in the paper it come
 **`stripes_lower_bound` (Corollary 3 of the paper *Mixing by turns and shears*).** The paper states: if $0<h<1/8192$, $1/h$ is an integer and $|\Phi(A_1)\triangle A_h|\leq1/32$, then the cost of $\Phi$ is at least $\frac{\log(1/(2h))}{128(6+\log(1+32\log(1/(2h))))}-1$. `StripesLowerBound` states this with $h=1/n$ for a natural number $n$. There is no other difference.
 
 **`construction_cost` (Proposition 2 of the paper *Mixing by turns and shears*).** The paper states: for every multiple of four $B\geq8$ and every integer $J\geq1$, with $h=B^{-J}$, there is a composition $\Phi$ of turns and vertical shears of cost at most $2B+15J+3$ such that $|\Phi(A_1)\triangle A_h|=0$. `ConstructionCost` states this with `stripes (1/B^J)`. There is no other difference.
+
+## Mixing by turns and shears in two directions
+
+Let $L=\log(1/\varepsilon)$, let $\rho$ be the total turn cost, and let $\sigma$ be the total variation of the shear profiles summed over both directions. The cost of a word is $A=\rho+\sigma$. The seven declarations below belong to `Bressan.TwoDirections`. Their statements are included in the comparator configuration. [Mathematical source](../research/optimal-rate/turns-and-shears-two-directions/PROOF.md)
+
+| Source | Lean declaration | Statement and conventions |
+| --- | --- | --- |
+| Lemma 1, (2) | `increments_bound` | For bounded Lipschitz functions on the plane with the four a.e. derivative signs and finite integrals $T,S,J$, the area of the increment set is at most $2k(T+2kJ)+4kS$ for $k>0$. Exactly one backward interval exchanges $S$ and $T$. Two Booleans select the interval orientations. The derivative signs make the three densities nonnegative a.e., so integrability states the required finiteness. The plane is a pair of reals with product Lebesgue measure. Its maximum norm gives the same Lipschitz functions as the Euclidean norm. The Lipschitz constants are quantified and do not enter the estimate. [Definitions](Bressan/TwoDirectionsIncrementsDefs.lean) |
+| Lemma 2, (4)–(5) | `shear_area_bound` | For each finite word of periodic step shears and each $c>0$, the set $E_c$ is Borel. Its area is at most $(37+48k+16k^2)VH$ for $k=6c$, and the bound at $c=2$ is $2917VH$. A profile gives its left limit at zero and its finite set of signed jumps in $[0,1)$, summing to zero. Evaluation includes the jump at the current cut. A zero jump adds nothing. Closed bands count every integer translate of each cut, even when a band is longer than one period. [Definitions](Bressan/TwoDirectionsAreaDefs.lean) |
+| Proposition 3, (12) | `pairs_bound` | For $0<\varepsilon<1$ and every measure on pairs with both marginals dominated by area, the integral of the positive logarithmic stretch of truncated distance is at most $10\rho+(m+220A)\log(5+2L)$. Here $m$ is the measure of the whole pair space. The marginal bound on the whole torus implies finiteness. [Statement](Bressan/TwoDirectionsStatement.lean) |
+| Consequence of (12) | `pairs_bound_coarse` | The same integral is at most $400(1+A)(1+\log(1+L))$ under the same hypotheses. [Statement](Bressan/TwoDirectionsStretch.lean) |
+| Main theorem, (1) | `lower_bound` | For $0<\kappa<1/2$ and $0<\varepsilon\leq e^{-16}$, suppose a valid word carries $A_1$ to within symmetric-difference area $\kappa/8$ of a measurable set $\kappa$-mixed at scale $\varepsilon$. Then $A\geq(\kappa/6400)L/\log L$. The endpoint of the scale range and the area tolerance are included. [Statement](Bressan/TwoDirectionsStatement.lean) |
+| Sharpness paragraph, Proposition 2 of *Mixing by turns and shears* | `construction_cost` | For integers $B\geq 8$ divisible by four and $J\geq 1$, a word of cost at most $2B+15J+3$ carries $A_1$ to stripes of period $B^{-J}$ up to a null set. The one-direction moves embed in the new class with the same map and cost. [Statement](Bressan/TwoDirectionsStatement.lean) |
+| Sharpness paragraph after (1) | `sharpness` | For each fixed $0<\kappa<1/2$ there are $C>0$ and $\varepsilon_0>0$ such that for every $0<\varepsilon<\varepsilon_0$ a word of cost at most $CL/\log L$ carries $A_1$ to a set $\kappa$-mixed at scale $\varepsilon$. The existential constants express the upper bound in the sharp-order assertion. [Statement](Bressan/TwoDirectionsStatement.lean) |
+
+The model uses the same unit torus, Euclidean torus distance, open disks, measurable sets and initial half band as the one-direction paper. A valid word is a finite list in chronological order. The constructor `Move.ofVertical` includes both old kinds of operation, rectangle turns and vertical shears. A horizontal shear is the conjugate of a vertical shear by the coordinate swap. Both directions use pointwise periodic BV profiles with total variation on $[0,1]$, including the seam. Under the distributional convention one takes the right-continuous representative as in Section 3. The constants and scale restrictions in (1), (5) and (12) are those of the mathematical source.
+
+### Frozen inputs
+
+The locators refer to the mathematical source above. Declarations in the table use the namespace `Bressan.TwoDirections` unless another namespace is indicated. “Open” means that the declaration has a provisional proof. A build containing such a declaration checks its type.
+
+| Source | Declaration and statement | Proof |
+| --- | --- | --- |
+| Opening paragraph | `Move.inv_valid`, `Move.inv_map` and `Move.map_inv` give a valid two-sided inverse for a move. | Open |
+| Opening paragraph | `Move.measurePreserving` and `measurePreserving_compose` give area preservation for a move and a word. | Open |
+| Opening paragraph | `valid_inverse`, `compose_inverse_compose` and `compose_compose_inverse` give a valid two-sided inverse word. | Open |
+| Opening paragraph | `turnCost_inverse` and `cost_inverse` preserve the costs on reversal. `turnCost_nonneg` and `shearCost_nonneg` give their signs. | Open |
+| §1, one-sided maximal inequality | `Bressan.volume_oneSidedMaximalLevel_le` bounds each non-strict level set on the line by the integral divided by the level. | Open |
+| §1, (3), and §2, (8), (11) | `Bressan.addHaar_image_le_lintegral_abs_det_of_lipschitz` and `Bressan.lintegral_image_eq_lintegral_abs_det_mul_of_lipschitz` give the area bound and injective change of variables. | Open |
+| §1, (2) | `measurableSet_incrementSet` gives Borel witness sets. `monotone_horizontal_of_ae_partialU_nonneg` passes from a derivative sign to monotonicity on every horizontal line. | Open |
+| §1, (3) | `exists_increment_homeomorph` constructs the coordinate change and bounds preimage area. `integral_partialV_comp_symm` integrates the transformed derivative. | Open |
+| §1, two cases after (3) | `volume_increment_reaching_le` and `volume_increment_not_reaching_le` bound the two alternatives by their one-sided maximal estimates. | Open |
+| Lemma 1 | `increments_bound` gives the bound on the union in each of the four orientations. | Open |
+| §2, variation on closed bands | `StepProfile.abs_value_sub_le_bandMass` bounds the change of a profile. `StepProfile.measurable_bandMass` and `StepProfile.integral_bandMass` give measurability and the mean band mass. | Open |
+| §2, (7) | `PlaneWord.exists_crossings` constructs centers satisfying the crossing equations for the one-sided ramp. | Open |
+| §2, (8) | `PlaneWord.crossing_integrals` proves the derivative signs and the values of the three integrals. | Open |
+| §2, (11) | `PlaneWord.parameterMap_area` gives surjectivity of the parametrization and its image-area bound. | Open |
+| §2, (9)–(10) | `PlaneWord.exists_exceptional_set` bounds the discarded area and detects cuts along the actual word by increments of the ramps. | Open |
+| §2, planar form of (5) | `PlaneWord.measure_witnesses_le` bounds the area for a finite chronological list of half-plane shifts. | Open |
+| §2, periodic passage | `measurableSet_boundedShearWitnessSet` gives Borel tests. `exists_truncated_plane_word` preserves bounded-radius witnesses on growing squares with the stated boundary costs. | Open |
+| Lemma 2, (5) | `shear_area_bound` gives the periodic bound, including the explicit value at two. | Open |
+| §3, (13) | `Stretch.exists_dyadic_refinement` splits shears into slots of bounded displacement without changing the word map or costs. | Open |
+| §3, turn contribution | `Stretch.turn_contributions` bounds the expected hit count by $2ρ$ and the integrated positive turn stretch by $10ρ$. | Open |
+| §3, (14) | `Stretch.charged_subset` places a completion in the cell's shear witness set. `Stretch.measurePreserving_referenceLabel` gives the distribution of its reference point. | Open |
+| §3, dyadic count | `Stretch.count_completions_eq_sum` counts completions once. `Stretch.level_charge_le` bounds their mass at each dyadic level. | Open |
+| §3, (15) | `Stretch.sum_level_min_le` sums the level bounds to $220σ$. `Stretch.integral_portionCount_le` bounds the integrated portion count. | Open |
+| §3, spatial radii | `Stretch.portion_ratio_le` bounds the ratio on one portion by $4+8Q$. `Stretch.integral_portionSum_le` bounds the integrated sum of spatial averages by $Dσ$. | Open |
+| §3, (12) for step profiles | `Stretch.stretch_le_tangent` bounds the telescoping sum. `Stretch.step_pairs_bound` integrates the estimate for each step word. | Open |
+| §3, BV approximation | `Stretch.exists_sampled_profile` samples profiles without increasing variation. `Stretch.exists_step_approximation` gives almost-everywhere convergence of the resulting words. | Open |
+| Proposition 3 and its consequence | `pairs_bound_of_shear_area` passes to the BV limit using Lemma 2. `pairs_bound` and `pairs_bound_coarse` give (12) and its coarser bound. | Open |
+| §4, disk coupling | `exists_separated_pairs` gives mass at least $κ/8$ on pairs whose initial truncated distance equals $ε$ and whose images under the inverse are at distance at least $1/8$. | Open |
+| §4, (16)–(1) | `lower_bound_of_mass` gives the numerical estimate at $L≥16$. `lower_bound_of_pairs` applies (12) to the inverse. `lower_bound` gives (1). | Open |
+| Sharpness after (1) | `construction_cost` embeds Proposition 2. `stripes_disk_discrepancy` bounds the discrepancy fraction by $h/(2πε)$. `sharpness` gives the matching upper bound. | Open |
 
 ## How the formal proof of the paper on Conjecture 2 follows the paper
 
@@ -217,14 +272,14 @@ lake build
 lake env lean scripts/Axioms.lean
 ```
 
-The last command prints the axioms of the seventeen compared theorems. Each depends only on the axioms `propext`, `Classical.choice` and `Quot.sound`.
+The last command prints the axioms of the 24 declarations in the comparator configuration. A provisional proof appears as `sorryAx` in this output.
 
 ## Checking the statements with comparator
 
-The file [Challenge.lean](Challenge.lean) imports only Mathlib. It consists of a verbatim copy of [Statement.lean](Bressan/Statement.lean), which defines every object in the seventeen compared theorems, followed by the seventeen statements with `sorry` in place of the proofs. The copy is verbatim because the comparator also compares the auxiliary lemmas that Lean generates while elaborating a definition, and their names depend on the preceding declarations of the file. The file [Solution.lean](Solution.lean) imports the library, which proves the seventeen theorems under the same names. The [comparator](https://github.com/leanprover/comparator) builds both files, exports their environments with lean4export, and checks three things. Every definition used in the seventeen statements is identical in the two environments. The proofs use no axioms other than `propext`, `Classical.choice` and `Quot.sound`. The Lean kernel and the independent nanoda kernel accept the proofs. A reader who trusts Mathlib and the comparator therefore needs to read only `Challenge.lean` to know what is proved. The configuration is [comparator.json](comparator.json).
+The file [Challenge.lean](Challenge.lean) imports only Mathlib. It contains the verbatim definitions from [Statement.lean](Bressan/Statement.lean), [TwoDirectionsStatement.lean](Bressan/TwoDirectionsStatement.lean), [TwoDirectionsIncrementsDefs.lean](Bressan/TwoDirectionsIncrementsDefs.lean) and [TwoDirectionsAreaDefs.lean](Bressan/TwoDirectionsAreaDefs.lean), followed by the 24 theorem statements. Keeping the definitions verbatim preserves the auxiliary lemmas that Lean generates while elaborating them. The comparator builds the challenge and the solution and exports their environments with lean4export. Acceptance requires agreement on the definitions used in the statements, proofs using only `propext`, `Classical.choice` and `Quot.sound`, and acceptance by the Lean and nanoda kernels. [Configuration](comparator.json) · [Solution](Solution.lean) · [Comparator](https://github.com/leanprover/comparator)
 
 To run the check, build [landrun](https://github.com/Zouuup/landrun) at commit `811cfff51ceaf3d9843708aa6d22e9b84ccac8b4`, [lean4export](https://github.com/leanprover/lean4export) at tag `v4.32.0`, [nanoda](https://github.com/ammkrn/nanoda_lib) at commit `68d5ca9db226849b41a6fff59d796ff19d0a8840` and the comparator at commit `575674928e239f5bc452aab72d1dd7b0f1326494`. With `landrun`, `lean4export` and `nanoda_bin` on the path, run `lake env path/to/comparator comparator.json` from this directory. It ends with `Your solution is okay!` when every check passes. The comparator README also recommends running it under `systemd-run` with Unix sockets disabled, which closes a known escape from the landrun sandbox; this matters only when the solution file may be adversarial.
 
 ## Continuous integration
 
-Two GitHub Actions workflows run on every push to `main` and on every pull request, on a self-hosted Linux runner on one of the authors' computers, and the badges at the top of this file show the result of the latest run on `main`. The workflow [Lean build](../.github/workflows/lean.yml) downloads the Mathlib cache and builds the library and `Solution.lean`. It fails if some declaration uses `sorry`, if the library contains the word `sorry` or `admit` or declares an axiom, or if one of the seventeen compared theorems depends on an axiom other than the three above. The workflow [Comparator](../.github/workflows/comparator.yml) builds the four tools at the versions above, keeps them for later runs, and runs the comparator on `comparator.json`, without `systemd-run`. Both workflows delete the compiled files of this package before building, so every run compiles the library again; only the compiled Mathlib is kept between runs.
+Two GitHub Actions workflows run on every push to `main` and on every pull request, on a self-hosted Linux runner on one of the authors' computers, and the badges at the top of this file show the result of the latest run on `main`. The workflow [Lean build](../.github/workflows/lean.yml) downloads the Mathlib cache and builds the library and `Solution.lean`. It fails if some declaration uses `sorry`, if the library contains the word `sorry` or `admit` or declares an axiom, or if one of the 24 compared theorems depends on an axiom other than the three above. The workflow [Comparator](../.github/workflows/comparator.yml) builds the four tools at the versions above, keeps them for later runs, and runs the comparator on `comparator.json`, without `systemd-run`. Both workflows delete the compiled files of this package before building, so every run compiles the library again; only the compiled Mathlib is kept between runs.

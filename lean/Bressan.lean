@@ -75,3 +75,7 @@ import Bressan.TurnsConstructionCost
 import Bressan.TurnsPairsWeakBasic
 import Bressan.TurnsPairsWeakArcs
 import Bressan.TurnsPairsWeakCount
+import Bressan.TwoDirectionsTheorem
+import Bressan.TwoDirectionsSharpness
+import Bressan.TwoDirectionsArea
+import Bressan.TwoDirectionsIncrements

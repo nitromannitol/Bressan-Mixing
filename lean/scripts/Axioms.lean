@@ -17,3 +17,10 @@ import Bressan
 #print axioms Bressan.Turns.construction_cost
 #print axioms Bressan.Turns.stripes_lower_bound
 #print axioms Bressan.Turns.pairs_bound
+#print axioms Bressan.TwoDirections.increments_bound
+#print axioms Bressan.TwoDirections.shear_area_bound
+#print axioms Bressan.TwoDirections.pairs_bound
+#print axioms Bressan.TwoDirections.pairs_bound_coarse
+#print axioms Bressan.TwoDirections.lower_bound
+#print axioms Bressan.TwoDirections.construction_cost
+#print axioms Bressan.TwoDirections.sharpness
