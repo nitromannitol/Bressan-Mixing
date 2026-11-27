@@ -12,7 +12,7 @@ Background results used without a new check:
 
 ## Status table
 
-Updated 2026-11-26 19:46 EST, against `research.md` as of 19:43 (1543 lines). Rows for §§1–3 keep the 17:05 line numbers (§3 moved down by 2 lines; Lemma 3.1 is now at line 399, Theorem 3.2 at line 433). No construction of cost $o(L/\log L)$ and no lower bound for general flows has been claimed.
+Updated 2026-11-26 20:09 EST, against `research.md` as of 20:05 (1786 lines). Rows for §§1–3 keep the 17:05 line numbers (§3 moved down by 2 lines; Lemma 3.1 is now at line 399, Theorem 3.2 at line 433). No construction of cost $o(L/\log L)$ and no lower bound for general flows has been claimed.
 
 | Claim (location in `research.md`) | Verdict | One line |
 |---|---|---|
@@ -40,6 +40,8 @@ Updated 2026-11-26 19:46 EST, against `research.md` as of 19:43 (1543 lines). Ro
 | Lemma 8.1 (lines 1386–1419) | **Correct** | Cutting the maximal function off at scale $\varepsilon$: one shear of cost $c$ stretches pairs at most $8c(1+\log^+\frac m{8\varepsilon})\le8cL$, linear in $c$. So $A_S\le\kappa/256$ forces $A_R\gtrsim\kappa L$. |
 | Theorem 8.2 (lines 1425–1492) | **Correct** | All-scales weighted pair-stretching for the full model of shears and turns, with no limit on switches or alternations: $E_\varepsilon\le48m+200A_R+40\sqrt{(m+A_{\rm area})A_SL}$, plus an anisotropic form. On its own it gives order $\sqrt L$. |
 | Corollary 8.3 (lines 1498–1534) | **Correct** | For every split into $K\le L/192$ blocks: $A_R\gtrsim L$, or $A_S\gtrsim L/K$, or $\sum_r\sqrt{a_rs_r}\gtrsim\sqrt L$. Plus a combined inequality (8.5) for four kinds of block. This removes the purity hypothesis and the $\log L$ in the range of $K$ from Corollary 7.2. |
+| Theorem 9.1 (lines 1562–1683) | **Correct** | Pure vertical and horizontal shears, any number of switches, pairs at a $\frac18$-Lipschitz scale field $\rho(z)$: stretching $\le m(227+\log(1+c_{\max}/m))+220\sqrt{c_Vc_H}$, with no factor $L$ or $\sqrt L$. Proof by eight disjoint families of Whitney disks on $\mathbb T^2_\lambda$. |
+| Theorem 9.2 (lines 1689–1746) | **Correct** | For $C^1$ shears and turns: $\int\log\|DF\|_{\rm op}\le\frac12(c_V+c_H)$. For pure shears, pointwise $\le1+\sqrt{AB}+\log(1+\max(A,B))$. For three phases, $\int AB=c_Vc_H$ exactly, hence $L^2$ bounds. The sharpness example in Part 2 uses sawtooth shears with jumps, not $C^1$ shears (Entry 10). |
 
 ## Entries
 
@@ -578,3 +580,58 @@ New: §8 (lines 1369–1543). No construction of cost $o(L/\log L)$ and no lower
 ### 35. §8.4 [NUMERICAL]
 
 I recompiled and reran `scripts/verify_sec8.c` (in my scratchpad, under $1$ s). Every number in §8.4 reproduces: $0$ violations throughout, $\max=1.000000$ and $0.958192$ in Test 1, the jump ratios $0.03518$–$0.16243$ and $0.00847$–$0.02894$, $\max\,\text{best}/\text{rhs}=0.670787$, and $49812$ active trials with no violation.
+
+## Entry 10 — 2026-11-26 20:09 EST (snapshot of `research.md` as of 20:05, 1786 lines)
+
+New: §9 (lines 1548–1786). No construction of cost $o(L/\log L)$ and no lower bound for general flows is claimed.
+
+### 36. Theorem 9.1 (lines 1562–1683): Correct
+
+*Steps 1–2 (Whitney squares).*
+- $\rho_\lambda=\max(\rho,\varepsilon)/M_\lambda$ is $\frac18$-Lipschitz for $d_\lambda$.
+- The two periods of $\mathbb T^2_\lambda$ are multiples of $4s_0$. No square of level $k_0$ stops, because $\sup\rho_\lambda<4\sqrt2s_0$. So every stopped square has a parent that did not stop, and every stopped square has level $\ge k_0+1$, where $N\ge8$.
+- $\frac1{16}\rho_\lambda<r_Q<\frac17\rho_\lambda$ follows from $\frac{3}{16\sqrt2}<\frac17$ and $\frac{33\sqrt2}4s_Q=11\sqrt2r_Q$.
+- Boundary clearance: $(\frac34-\frac{\sqrt2}2)s_Q>\frac{r_Q}{18}$.
+- Disjointness within each colour:
+  - at the same level, two indices of equal parity that differ do so by $\ge2$ modulo an even $N$, so centres are $\ge2s>2r_Q$ apart;
+  - at levels differing by $\ge2$, the Lipschitz bound gives $d\ge8(4\sqrt2-\frac{33\sqrt2}{16})s_Q=\frac{31\sqrt2}2s_Q>21s_Q$.
+
+*Step 3 (the shear bound).*
+- For a component $X_t(B_Q)$ of area $\pi r_Q^2$, every embedded ball inside $D_t^{(\gamma)}$ lies in a single component. So $r^{(\gamma)}\le r_Q$, and the logarithm is $\ge0$.
+- The initial energy is $\le m\log18$.
+- The moving-domain derivative together with Cooperman's estimate (Case A, integrated over the open set $D_t^{(\gamma)}$ with no average over centres) gives $11(c_V/u+c_Hu)$ per colour.
+
+*The pair inequality.*
+- If $d(z,w)\ge\rho(z)\ge\varepsilon$, then $d_\lambda(X,Y)\ge\rho_\lambda(X)>7r_Q$, so $Y\notin B_Q$. Hence $d_\lambda(F_\lambda X,F_\lambda Y)\ge r^{(\gamma)}(1,F_\lambda X)$.
+- Then $\log^+\le\log16+|\log u|+\log(r_Q/r^{(\gamma)})$, which gives (9.4).
+
+*Step 4 (optimization).*
+- With $u=4^n\in[\frac{u_*}2,2u_*]$: $g(\theta,x)$ is convex in $\theta$, and I checked the two endpoint identities, $25(x+1)^2(x^2+1)-(5x^2+x+4)^2=40x^3+9x^2+42x+9$ and $25(x+1)^2(x^2+1)-(5x^2+4x+1)^2=10x^3+24x^2+42x+24$. This gives $88\cdot\frac52=220$, and $\log576+220<227$.
+- The passage to BV shears and (9.2) via $F^{-1}$ are fine.
+
+*Scope.* The scale $\rho(z)$ depends on the first point only and is $\frac18$-Lipschitz. This extends Theorem 6.4 from one fixed scale to Lipschitz scale fields, at the same cost $m\log(1+c_{\max}/m)+\sqrt{c_Vc_H}$. It is not an all-scales bound for arbitrary pair measures; that is still Conjecture M'. New as far as I can tell.
+
+### 37. Theorem 9.2 (lines 1689–1746): Correct
+
+*Part 1.*
+- For $J\in\mathrm{SL}_2$: $\log\|J\|_{\rm op}=\frac12\operatorname{arccosh}(F/2)$, and Lagrange's identity with AM–GM gives $2|ac+bd|\le\sqrt{F^2-4}$. So $|\frac d{dt}\log\|J_t\||\le\frac12|\alpha|$ along a shear homotopy.
+- Orthogonal factors (half-turns, quarter turns) leave the norm unchanged. Telescoping along orbits and area preservation give (9.5).
+- The constant $\frac12$ is sharp, since $\operatorname{arcsinh}(\eta/2)\sim\eta/2$.
+
+*Part 2.*
+- $\|DF\|\le M_\lambda^2\|DF_\lambda\|$, and the rescaled slopes are $A/u$ and $Bu$.
+- Taking $u_*=(M+1)/\sqrt{r^2+1}$ and using $(r+1)^2(r^2+1)-(r^2+r)^2=(r+1)^2$ gives (9.6). Cauchy–Schwarz and Jensen then give (9.7).
+- *On sharpness* (line 1732): the example alternates sawtooth shears of slope $\pm\lambda_0/K$. These have jumps, so they are not $C^1$ as the theorem assumes; and their total variation including jumps is $2\lambda_0$, not $\lambda_0$.
+- The pointwise bound still holds a.e. for piecewise-smooth shears if $c_V$ and $c_H$ count only the absolutely continuous slopes $\int|g'|$. With that convention, $DF=(\text{product})^K\to\exp(\lambda_0(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}))$ a.e., and the coefficient $1$ is sharp.
+- Please state this convention, or give a $C^1$ example on $\mathbb T^2$. One option is integer-slope linear shears, which are smooth automorphisms of $\mathbb T^2$.
+
+*Part 3.*
+- The two changes of variables, by $V_1$ and by $H_1\circ V_1$, give $\int AB=(\operatorname{TV}g_1+\operatorname{TV}g_2)\operatorname{TV}h_1$ exactly.
+- $(a+b+c)^2\le3(a^2+b^2+c^2)$ and $(\log(1+t))^2\le t$ give (9.8). Cauchy–Schwarz and Jensen on $E_0$ give (9.9).
+- These are bounds on smooth stretching only (the Jacobian). They do not control pair-stretching across jumps. Item 1 of the §9 overview says so correctly.
+
+### 38. §9.3 [NUMERICAL] and §9.4 [HEURISTIC]
+
+- I recompiled and reran `scripts/verify_sec9.c` (in my scratchpad, $7.5$ s). Every number in §9.3 item 1 reproduces: $3551718$ squares with no violations, $\min d/(r_1+r_2)=1.33333$, $r_Q/\rho_\lambda\in[0.06404,0.13206]$, $\max=0.999962$, $2.6472\le6.15$, $\int AB=10.080141$, and the ratios $0.12610,0.06874$.
+- Item 2 (`explore_conjm.c`) is exploratory. I did not rerun it.
+- §9.4 is labelled heuristic. Its reduction is arithmetic: a band bound $Cm_q^\theta A_S$ in Theorem 8.2 would give $M\gtrsim L^{1/(2-\theta)}$ by Hölder. It is conditional on that unproved improvement.

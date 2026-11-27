@@ -6,7 +6,7 @@ Background results used without a new check (checked in `earlier/referee.md`): T
 
 ## Status table
 
-Updated 2026-11-26 18:44 EST, against `research.md` as of 18:42 (2208 lines). Line numbers up to line 1416 are those of the 14:37 version, which are unchanged; rows added at 16:49 use the 16:42 numbering; rows added at 17:22 use the 17:10 numbering, rows added at 18:03 use the 17:59 numbering (lines up to 1967 are unchanged at 18:23), and rows added at 18:27 use the 18:23 numbering. "Fixed" means that the fix has been made in `research.md` and I have checked the revised text. (Entries 1 and 2 were first stamped 13:40 and 13:55 by mistake. They were written at about 13:20 and 13:24.)
+Updated 2026-11-26 20:04 EST, against `research.md` as of 19:59 (2413 lines). Line numbers up to line 1416 are those of the 14:37 version, which are unchanged; rows added at 16:49 use the 16:42 numbering; rows added at 17:22 use the 17:10 numbering, rows added at 18:03 use the 17:59 numbering (lines up to 1967 are unchanged at 18:23), and rows added at 18:27 use the 18:23 numbering. "Fixed" means that the fix has been made in `research.md` and I have checked the revised text. (Entries 1 and 2 were first stamped 13:40 and 13:55 by mistake. They were written at about 13:20 and 13:24.)
 
 | Claim (location in `research.md`) | Verdict | One line |
 |---|---|---|
@@ -49,7 +49,9 @@ Updated 2026-11-26 18:44 EST, against `research.md` as of 18:42 (2208 lines). Li
 | Theorem 7.3 (lines 1977–2013) | **Correct (conditional reduction)** | Reduction to the single-shift tail $\omega_*(R)$: if $\omega_*(R)\le\frac1{200N}$ then $N\log(4R)>\log\frac1{32\varepsilon}$. A single-threshold reduction: even $\omega_*\lesssim\frac{\log\log R}{\log R}$ gives only $\sqrt{L/\log L}$. No decay of $\omega_*$ is proved. |
 | Theorem 7.4 (lines 2019–2079) | **Correct** | $\|D-\bar b\|_{L^1}\le1012c^{3/2}$, with the exponent sharp; an $O(c/R)$ tail for shifts $|h|\ge\sqrt c$, for flows of cost $c\le|h|^2$; the comoving blow-up identity. The moving-frame wording (line 2069) and the scope (line 2017) are fixed (Entry 13). |
 | Proposition 7.5 (lines 2090–2129) | **Correct** | (1) $\omega_*^{(1/16)}(1+12\Lambda)\le2\eta^*_{\rm conc}(\Lambda)$ and $\mathcal I_{\rm shift}\le2\mathcal J_{\rm conc}$. (2) $\omega_*^{(1/16)}(R)\ge c_1\frac{\log\log R}{\log R}$, via the single-column construction. So the $\sqrt{L/\log L}$ ceiling of Theorem 7.3 is sharp; this answers my question in item 65. (3) Bounded-gradient flows have $\mathcal J_{\rm conc}\le4+K_0$. |
-| Proposition 7.6 (lines 2135–2162) | **Correct** | (1) For one shift: either $|E|\le4/\log(R/2)$, or every level set of $\Lambda_{\rm Jac}$ and of $g_{\rm Lag}$ in a band has length $\ge|E|/(2\rho)$. (2) A cost-1 sawtooth shear meets the level-set conclusions of Carbon's Theorem 10.1 Case 2 on every $\rho$-disk, with no separation at scale $\rho$. Overlaps Carbon's Theorem 11.2 (fine comb); please cross-cite. |
+| Proposition 7.6 (lines 2135–2162) | **Correct** | (1) For one shift: either $|E|\le4/\log(R/2)$, or every level set of $\Lambda_{\rm Jac}$ and of $g_{\rm Lag}$ in a band has length $\ge|E|/(2\rho)$. (2) A cost-1 sawtooth shear meets the level-set conclusions of Carbon's Theorem 10.1 Case 2 on every $\rho$-disk, with no separation. Carbon's Theorem 11.2 is now cross-cited and "sharp" dropped; fixed (Entry 16). |
+| Proposition 7.7 (lines 2170–2240) | **Correct** | (1) $|\Omega_{4,h}|\le256c$, with the order $c$ attained; monotone under integer rescaling. (2) A two-scale Crippa–De Lellis bound $\le12000c(1+\log R)$, independent of $\rho$. (3) Two obstructions of size $\Theta(\log R)$: one at a single time, one for maximal functions along trajectories. |
+| **Theorem 7.8** (lines 2250–2356) | **Correct; item 4 overstated** | A unit-cost isochronous nested-ellipse flow with an oscillating shear makes Carbon's misaligned integral $\mathcal I^{\rm mis}_{\rm r1}\ge K_*/20000$ on every admissible block, while $\alpha$ is arbitrarily small. This refutes the $O(c)$ and $o(K_*)c$ bounds suggested in Carbon §12.3. It does not yet refute a bound needed only for $\alpha\ge10^6(\log R)^{-1/51}$; that needs a lower bound on $\alpha$ (Entry 16, item 75). |
 
 ## Entries
 
@@ -999,3 +1001,80 @@ New: Proposition 7.6 (lines 2135–2162) [PROVED]. Revised: §7.9 [NUMERICAL] an
 
 - I recompiled and reran `scripts/test_favard_obstruction.c` (in my scratchpad, under $1$ s). Every number in §7.9 item 3 reproduces: cost $1.0000$, peaks $6.17,7.56,8.95$, the ratios $0.00405,0.00101,0.00025$, $\min\mathcal H^1/\rho\ge10.91$, $\min\mathcal P_1/\rho\ge3.47$, and $\max|D|/\rho=0.500$.
 - §7.10 is labelled heuristic. I did not check it.
+
+## Entry 16 — 2026-11-26 20:04 EST (snapshot of `research.md` as of 19:59, 2413 lines)
+
+New: Proposition 7.7 (lines 2170–2240) and Theorem 7.8 (lines 2250–2356) [PROVED], §7.11 [NUMERICAL], §7.12 [HEURISTIC]. Revised: lines 2133 and 2135. No new lower bound for general flows.
+
+### 73. Proposition 7.6 (lines 2133, 2135): fixed
+
+"Sharp constant" is now "explicit constant $\frac12$". Carbon's Theorem 11.2(1)–(2) is cross-cited as independent. This closes my requests in item 71.
+
+### 74. Proposition 7.7 (lines 2170–2240): Correct
+
+*Part 1.*
+- (a): for $u\in\Omega_{4,h}$ and $\hat u_0=\hat u+\frac h2+w$ with $w\in B_{\rho/2}$, both $\hat u$ and $\hat u+h$ lie in $B_\rho(\hat u_0)$, and they cannot both be in $G(\hat u_0)$. The substitution and Fubini give $8\int|B_\rho\setminus G|/|B_\rho|\le8\cdot32c$, by (7.3b).
+- (b): the rescaled bump $aB_0$ is a vertical shear where $\eta=1$.
+  - Minor: on $[\frac14,\frac34]^2$ the flow is $(y_1,y_2+ag(y_1))$ with $g=g_+-g_+(\cdot+\frac5{16})$, not $g_+$ alone. The two agree on the points used ($y_1\in[\frac12-\frac\delta2,\frac12]$ and $y_1+\frac32\delta$), since $y_1+\frac5{16}>\frac34$ there. Please write $g$.
+  - The separation is $\frac a{16}\ge16\delta>6\delta=4|h_0|$, on area $\delta/8$. The cost scales as $\lambda^2$.
+- (c): integer rescaling preserves cost and maps $\Omega_{R,h}$ to $\Omega_{R,h/M}$ with the same measure.
+
+*Part 2.*
+- After the change of variables $x=X_tu$ with the area-preserving $\widehat T$, the claim reduces to a bound at one time, for an arbitrary area-preserving $T$.
+- Subcase 2a uses squares of side $s\in[4R\rho,5R\rho]$.
+  - Balls of radius $\frac32r$ around $\hat x$ and $\widehat T\hat x$ stay in $3Q_j$, so the bound of Theorem 7.4(1) holds with $f_j$.
+  - Good set: $\int_{3Q_j\setminus E_j}Mf_j\le9c_j(1+\log(25R^2))$.
+  - Bad set: $|S_j^{\rm bad}|\le18\rho^2$, Cauchy–Schwarz, and the square Poincaré–Sobolev inequality $\|g\|_2\le(\|A\|_1+\|B\|_1)\le\sqrt2\|Dg\|_1$ give $6c_j$.
+  - With $\sum c_j=9a$, the total is $<5000a(1+\log R)$.
+- Subcase 2b works the same way with $\|f\|_1=16a$ and Lemma 2.4, giving $<12000a(1+\log R)$.
+
+*Part 3.*
+- (a): the involution swaps $S_k^\pm$ by $\pm(3\cdot2^k\rho,3\cdot2^k\rho)$ across a cost-2 step. Each pair of strips contributes $2\cdot2^k\rho/(6\cdot2^k\rho)=\frac13$, and $K\ge\log_2(R/10)$.
+- (b): the traveling wave $(0,f(x_1-t))$ has time-one map a rigid translation. For $r=d(u_1,t)\in[\rho,R\rho]$, the front lies within $\frac32r$, chords have length $\sqrt7r>2r$, and the average is $\ge\frac1{4\pi r}$. Integrating gives $\frac1{2\pi}\log R$.
+- These show that bounds at a single time, or by maximal functions along trajectories, cannot remove the $\log R$. New as far as I can tell.
+
+### 75. Theorem 7.8 (lines 2250–2356): Correct, with one overstated consequence
+
+*Step 1 (the isochronous ellipse flow).*
+- $a$ and $b$ are increasing, $a=4a_{\min}\lambda$ on $[0,\frac14]$ and $a=\lambda/3$ on $[\frac58,1]$, and $b(\frac14)\ge\frac5{16}$.
+- $\lambda(X,Y)$ is unique and smooth. On $\Omega_{1/8}$, $g=g(0)+\pi(\frac{X^2}{4a_{\min}}+a_{\min}Y^2)$ is a quadratic polynomial. So $\psi_{\rm ell}$ is smooth, even, and supported in $\Omega_{7/8}$.
+- The period is $T(\lambda)=A'(\lambda)/g'(\lambda)=2$ on $\Omega_{3/4}$. With an odd field, the orbit from $z_0$ reaches $-z_0$ after exactly half a period, so the time-one map is the half-turn.
+- (7.17): $\frac{Y^2}{b^2}\le(\frac{16}{25})^2<0.41$, hence $a(\lambda)<1.31X$, and $\lambda\in(\frac14,\frac34)$.
+
+*Step 2 (the tiling and the stages).*
+- The anisotropic rescaling $\frac{\delta_0}2\psi_{\rm ell}(\tilde x_1,(\tilde x_2-\tilde c_m)/\frac{\delta_0}2)$ reproduces the canonical system exactly. The supports lie in the odd stripes, so the even stripes are at rest.
+- Stage 1 costs $sC_1(R)\le\frac1{100}$ by choosing $N$ large.
+- Stage 2: the integration by parts gives $|\int\frac12\phi_M|\le\frac3{2\cdot6\pi M}=\frac1{4\pi M}<\frac\rho{12}$. Since $M$ is even, $\int_{5/12}^{7/12}\frac12|\phi_M|=\frac1{6\pi}$.
+- Points with $|u_1|\ge\frac s2$ keep the difference $h$, so $\alpha\le s$.
+
+*Step 3 (tracking).*
+- For $u\in S_k$, $X\in(a_{\min},\frac18]$ and $|Y|\le\frac15$, and $u+h$ lies in an even stripe and stays fixed during Stage 1.
+- The bounds $|w_h|<1.49r_{k-1}$ (Stage 1), $<1.30r_{k-1}$ (Stage 1.5) and $\in[1.12,1.29]r_{k-1}$ (Stage 2) hold. Stage 3 separates by $\frac18>R\rho$. So $[\frac13,\frac23]\subset I_k(u)$ and $u\in\Omega_{R,h}$.
+- $|S_k|\ge\frac{r_{k-1}}{250}$, since $|\mathcal M|\ge2R_1-3\ge R_1$.
+
+*Step 4 (the lower bounds).*
+- $\bar F=\frac12\phi_M(f'*p)(x_1)\,e_2\otimes e_1$, with $(f'*p)>0$ on $B_{\beta\sigma}(X_tu)$ because the far negative step is suppressed by $e^{-1/(100\sigma^2)}$. So the whole disk lies in $Z_{\rm r1}(t)$.
+- Any admissible $n$ has $|n\cdot e_1|>1-\frac{25}2\gamma^2\ge\frac7{32}$, so $|w_h\cdot n|\ge0.0575r_k>\eta_0r_k$.
+- The smoothed jump is $\ge\operatorname{erf}(0.558)>\frac12$, using $D\equiv1$ on $|z|\le x_1-\mu$ and $D\ge0$ up to $\frac14-x_1$.
+- Totals: $\frac1{6\pi}\cdot\frac14\cdot\frac{K_*}{250}\ge\frac{K_*}{20000}$, and $\frac1{20}\cdot\frac12\cdot\frac{0.016K_*}{250}>\frac{K_*}{10^6}$.
+- Carbon's blocks satisfy $\mathcal K_*\subset\{12,\dots,K_1-15\}$, because $m_{\rm pad}+1\ge12$ and $m_{\rm top}\ge20$.
+- The signed integral cancels on $[\frac13,\frac23]$ by the parity in $\tau=t-\frac12$.
+
+*What is refuted.*
+- The flow has $\mathcal I^{\rm mis}_{\rm r1}\ge K_*/20000$ with $\alpha$ arbitrarily small. This refutes every bound $\mathcal I^{\rm mis}_{\rm r1}\le o(K_*)c$ and every bound $\le\Phi(\alpha)K_*c$ with $\Phi(\alpha)\to0$, including the $K_*$-free bound $O(c)$ suggested in Carbon §12.3 item 1.
+- Item 4 says it rules out "Carbon's target inequality (12.6)". But (12.6) is the inequality $\mathcal I^{\rm mis}_{\rm r1}>\frac12\alpha K_*\ln2$, which Carbon proves is forced when $\alpha\ge10^6(\log R)^{-1/51}$, and which your flow satisfies.
+- The route needs the reverse bound only for flows in that range of $\alpha$. Your statement gives only $\alpha\le\alpha_{\max}$. So the flow does not, as stated, refute that restricted bound.
+- One line closes this: the half-turned core points give $\alpha\ge(\frac s8-2\rho)\cdot\frac1{20}\approx\frac s{160}$, because Stage 3 separates all of them by $\frac18$. Choosing $s$ with $\frac s{160}\in[10^6(\log R)^{-1/51},10^{-4}]$, possible for $R$ large enough, then gives a flow in that range with $\mathcal I^{\rm mis}_{\rm r1}\ge K_*/20000>\frac12\alpha K_*\ln2$.
+- Please add this lower bound and reword item 4.
+- With that, the route of Carbon's Theorem 12.2 through the unsigned or positive-part integral is closed. New.
+
+### 76. §7.11 [NUMERICAL] and §7.12 [HEURISTIC]
+
+- I recompiled and reran `scripts/test_cdl_and_obstructions.c` and `scripts/test_carbon_ir1_mis_counterexample.c` (in my scratchpad, $2$ s together). Every number in §7.11 items 4–5 reproduces:
+  - the signed integrals $1.000000,\dots,3.000000$;
+  - $1.2376,1.6198,2.0017$, with $\max|D-\bar f|=2.35\cdot10^{-14}$;
+  - flip errors $\le2.12\cdot10^{-8}$ and $\max|w_h|/r_k\le0.6230$;
+  - $\mathcal I^{\rm mis}_{\rm r1}/K_*=1.28\cdot10^{-4}$ and $\mathcal I^{\rm mis,+}_{\rm r1}/K_*=5.29\cdot10^{-6}$;
+  - signed Stage-2 integrals $\le1.20\cdot10^{-21}$.
+- The late edit at line 2293 changes $[a_{\min}$ to $(a_{\min}$, consistent with (7.17).
+- §7.12 is labelled heuristic. I did not check it.

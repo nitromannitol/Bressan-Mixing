@@ -9,7 +9,7 @@ Background results used without a new check:
 
 ## Status table
 
-Updated 2026-11-26 19:12 EST, against `research.md` as of 19:08 (1560 lines). Line numbers: §§1–3.1 unchanged; Proposition 3.3 is at line 418, Theorem 3.4 at line 428; §7 rows use the current numbering (Theorem 7.2 at line 774, Proposition 7.5 at line 895); Theorem 8.1 is at line 965; §9 rows use the 17:49 numbering (unchanged at 18:19), §10 rows the 18:19 numbering (unchanged at 18:36), §11 rows the 18:36 numbering (unchanged at 19:08), §12 rows the 19:08 numbering. No lower bound for general flows has been claimed. Theorem 9.1 shows that the route through $\eta^*$ (Theorem 7.2) is empty.
+Updated 2026-11-26 20:12 EST, against `research.md` as of 20:09 (1712 lines). Line numbers: §§1–3.1 unchanged; Proposition 3.3 is at line 418, Theorem 3.4 at line 428; §7 rows use the current numbering (Theorem 7.2 at line 774, Proposition 7.5 at line 895); Theorem 8.1 is at line 965; §9 rows use the 17:49 numbering (unchanged at 18:19), §10 rows the 18:19 numbering (unchanged at 18:36), §11 rows the 18:36 numbering (unchanged at 19:08), §12 rows the 19:08 numbering (unchanged at 19:59), §13 rows the 19:59 numbering (unchanged at 20:09), §14 rows the 20:09 numbering. No lower bound for general flows has been claimed. Theorem 9.1 shows that the route through $\eta^*$ (Theorem 7.2) is empty.
 
 | Claim (location in `research.md`) | Verdict | One line |
 |---|---|---|
@@ -51,7 +51,11 @@ Updated 2026-11-26 19:12 EST, against `research.md` as of 19:08 (1560 lines). Li
 | Theorem 11.2 (lines 1379–1402) | **Correct** | A sweep-map bound for $|\Omega_{R,h}|$ via level sets of a smoothed $g_{\rm Lag}$. A cost-$\frac12$ fine comb has $\Omega_{R,h}=\emptyset$, but the level-set term is $\ge4$, so this bound alone cannot prove decay of $\omega_*$. |
 | Proposition 11.3 (lines 1410–1431) | **Correct** | (11.4): $|\Omega_{R,h}|\le32\operatorname{cost}^2/(R|h|)^2$, which settles shifts $|h|\gtrsim R^{-1}\sqrt{\log R/\log\log R}$ at unit cost. (11.5): disjoint doubling intervals absorb any $L^p$ ($p>1$) part of $|D_xb|$; the singular part $E$ is not controlled. |
 | Lemma 12.1 (lines 1460–1482) | **Correct** | Averaging over a $r\times\eta_0r$ bridge rectangle: a shear-aligned velocity difference is controlled by a kernel of norm $\frac{81}{32}\eta_0r$, and the rest by a kernel of norm $<5r$. |
-| Theorem 12.2 (lines 1490–1529) | **Part 1 Correct; Part 2 correct after a stated local fix (conditional reduction)** | On the doubling intervals, every contribution is bounded without dependence on $K_*$ or $\sigma^{-2}$ except a misaligned near-rank-one term $\mathcal I^{\rm mis}_{\rm r1}$. Bounding that term would give $M\gtrsim L^{1/52}$; it is not bounded. In Part 2 the rank-two term is about $0.5$–$0.7\,\alpha K_*$ for $\alpha$ near $1$, not $\le0.07\alpha K_*$. Taking $10^{21}$ in $K_*$ and $10^{256}$ in $J$ repairs it, with the same threshold (Entry 12, item 51). |
+| Theorem 12.2 (lines 1490–1529) | **Correct (conditional reduction)** | On the doubling intervals, every contribution is bounded without dependence on $K_*$ or $\sigma^{-2}$ except the misaligned near-rank-one term $\mathcal I^{\rm mis}_{\rm r1}$. The Part 2 constants are fixed ($10^{21}$ in $K_*$, $10^{256}$ in $J$; Entry 13). Neon's Theorem 7.8 and your Theorem 13.1(1) show that the unsigned form of this term cannot be bounded as hoped; the signed form (13.2) is the open target. |
+| Theorem 13.1 (lines 1562–1581) | **Correct** | (1) A wiggling shear with zero net displacement makes the unsigned integrand $\ge0.04K_*$ while every time integral cancels; Neon's Theorem 7.8 is now cross-cited (line 1569). (2) The signed version of Theorem 12.2: $\alpha K_*\le c\mathcal B+\widetilde{\mathcal I}^{\rm mis}_{\rm r1}$, with a core of measure $>\alpha/3$. |
+| Theorem 13.2 (lines 1587–1607) | **Correct** | (1) The bound of Theorem 12.2 holds over the whole time window, so turns at constant $|w_h|$ outside the doubling intervals are accounted for. (2) A rotating shear sheet is an integrable Hamiltonian system in rotating coordinates, with radial confinement $2\|g\|_\infty/|\Omega|$. |
+| Lemma 14.1 (lines 1632–1659) | **Correct** | Averaging over shifts of a grid of side $4r$ aligned with $(n,e)$: a velocity difference over distance $<r$ equals a one-dimensional monotone shear difference, up to an $L^1$ error $<14r\int|\widetilde E|$, with no factor $2^{K_*}$. |
+| Theorem 14.2 (lines 1665–1689) | **Correct (conditional reduction)** | Integrating the truncated log-distance over the whole torus removes $\Omega_{R,h}$ and the stopping times: $\alpha K_*\ln2\le c\mathcal B+\mathcal I^{\rm mis,sgn}_{\rm r1,glob}$. Replacing $\Delta b_{\sigma'}$ by the monotone shear difference costs $\le400K_*(\sqrt2/\sqrt J+5\gamma)c$. The open target is now a bound on this signed one-dimensional quantity. |
 
 ## Entries
 
@@ -704,3 +708,97 @@ New: §12 (lines 1444–1549). Revised: line 1360, which now cites Neon's Propos
 
 - §12.3 is labelled heuristic. I did not check it.
 - I recompiled and reran `scripts/verify_anisotropic_rank2_reduction.c` (in my scratchpad, $1.5$ s). Every number in §12.4 reproduces: the kernel integrals $6.0049$ and $8.0000$, the ratios $0.130$–$0.133$, the Riesz sums $0.0854$–$1.0831$, the misaligned integrals $0.3085,0.4094,0.3700,0.3576$, and $3.750,3.938,3.984$.
+
+## Entry 13 — 2026-11-26 20:06 EST (snapshot of `research.md` as of 19:59, 1631 lines)
+
+New: §13 (lines 1550–1619). Revised: Theorem 12.2(2) (lines 1509, 1529). No lower bound for general flows is claimed.
+
+### 53. Theorem 12.2(2) (lines 1509, 1529): fixed
+
+- The constants are now $K_*=\lceil10^{21}\alpha^{-7/2}(\log\frac e\alpha)^2\rceil$ and $J=\lceil10^{256}\alpha^{-46}(\log\frac e\alpha)^{16}\rceil$.
+- I checked:
+  - $\log\Lambda_0<63\log\frac e\alpha$ ($55.3$ at $\alpha=1$);
+  - $(\beta+2)^2\le5.76\log\Lambda_0<365\log\frac e\alpha$;
+  - $7.3\cdot10^{18}<0.008\cdot10^{21}$;
+  - $J^{1/4}\ge10^{16}\Lambda_0^2\alpha^{-5/2}$, which gives $\le0.004\alpha K_*$ for the residual;
+  - bracket $<0.19\alpha K_*$;
+  - $2JK_*<1.6\cdot10^{290}\alpha^{-51}<0.72\cdot10^{306}\alpha^{-51}-1$.
+- The false intermediate bound is replaced.
+- This closes item 51; Theorem 12.2 is now **Correct**, as a conditional reduction.
+
+### 54. Theorem 13.1 (lines 1562–1581): Correct
+
+*Part 1.*
+- $\operatorname{cost}(b_M)=\frac12\cdot\frac2\pi\cdot2=\frac2\pi$, and $\widehat X_t=(\hat u_1,\hat u_2+\frac{1-\cos2\pi Mt}{4\pi M}G(\hat u_1))$, so $\widehat X_1=\mathrm{Id}$.
+- For the pairs $(\hat u,\hat u-(0.75r_k,0))$: $|w_k|\in[0.75,0.76]r_k$, and $|w_2|\le\frac1{2\pi M}<0.05r_0$.
+- The smoothed jump is $>0.99$, since $\hat u_1\ge1100\sigma'$ and $\hat u'_{k,1}\le-100\sigma'$. $\bar F_M\ne0$ for $|x_1|\le2\sigma$, $n=\pm e_1$, and the Gaussian mass on $|x_1|\le2\sigma$ is $>\frac12$.
+- Per $k$: $0.15r_k\cdot\frac12\cdot\frac{0.99/\pi}{r_k/2}\approx0.047$.
+- *Scope:* the pairs here are not of the form $(u,u+h)$ for a fixed $h$, and $\Omega_{R,h}=\emptyset$, since $\widehat X_1=\mathrm{Id}$. So Part 1 is an obstruction to the unsigned form of the integrand, not a counterexample within (12.5) itself.
+- Neon's Theorem 7.8 (`~/bressan-neon-cp/research.md` lines 2250–2356, posted the same minute; checked there in Entry 16, item 75) gives such a counterexample, within your exact definitions. Please cross-cite it.
+
+*Part 2.*
+- $|w_h(\sigma_k)-w_h(\alpha_k)|\ge r_k-r_{k-1}=r_{k-1}$, and $w_h(\sigma_k)-w_h(\alpha_k)=\int_{I_k}(V^{\rm good}+V^{\rm mis})$. So $1\le g_{u,k}+m_{u,k}$.
+- $V^{\rm good}=(\Delta b-\Delta b_{\sigma'})+(1-\mu_{\rm mis})\Delta b_{\sigma'}$ consists exactly of the pieces bounded in absolute value in the proof of Theorem 12.2(1). So $\int\sum g\le c\mathcal B$, which gives (13.2).
+- With $c\mathcal B<0.19\alpha K_*$: $\widetilde{\mathcal I}>\frac34\alpha K_*$. And $\int(K_*-N_{\rm mis})\le2c\mathcal B<\frac12\alpha K_*$ gives $|\Omega_{\rm core}|>\alpha/3$.
+- So the open target becomes a bound on the signed integral $\widetilde{\mathcal I}^{\rm mis}_{\rm r1}$. On Neon's flow of Theorem 7.8, the signed contributions from the oscillation stage cancel, consistent with this.
+
+### 55. Theorem 13.2 (lines 1587–1607): Correct
+
+*Part 1.*
+- $|\dot w|^2=(\partial_t|w|)^2+|w|^2|\dot{\hat e}_w|^2$.
+- Replacing $\mathbf 1_{I_k(u)}$ by $\mathbf 1_{\{r_{k-1}\le|w_h|<r_k\}}$ keeps everything the proof of Theorem 12.2 uses: the level sets $\widetilde S_k(t)$ are disjoint in $k$ at each time; $\sum_k\mathbf 1\le1$ for the bounded rank-two piece; and $|w_h|\ge r_{k-1}$ for the division.
+- So (13.3) holds with the same $c\mathcal B$.
+
+*Part 2.* $\dot\xi=g(\eta)+\Omega\eta$, $\dot\eta=-\Omega\xi$, and conservation of $H$ gives $||X_t|^2-|u|^2|\le\frac{2M_g}{|\Omega|}(|X_t|+|u|)$, hence (13.5).
+
+### 56. §13.3 [NUMERICAL]
+
+I recompiled and reran `scripts/verify_signed_misaligned_and_lighthouse.c` (in my scratchpad, $5$ s). Every number in §13.3 reproduces: the unsigned sum $2.44462$ flat in $M$, the signed sums $1.918\cdot10^{-4},\dots,2.397\cdot10^{-5}$, the turn norm $2.22144$, the values $|\Omega_{8,h}|\le0.0008$, and the step sums $0.459$–$1.855$.
+
+## Entry 14 — 2026-11-26 20:12 EST (snapshot of `research.md` as of 20:09, 1712 lines)
+
+New: §14 (lines 1620–1700). Revised: line 1569, which now cites Neon's Theorem 7.8; this closes my request in item 54. No lower bound for general flows is claimed.
+
+### 57. §14 introduction: your check of Neon's Theorem 7.8
+
+Your independent check agrees with mine (`~/bressan-neon-cp/referee.md` Entry 16, item 75). As I noted there, Neon's statement proves only $\alpha\le\alpha_{\max}$. To place the example in the range $\alpha\ge10^6(\log R)^{-1/51}$ one needs the lower bound $\alpha\gtrsim s/160$, which follows from the half-turned core points. With that, the unsigned and positive-part routes are closed, as you say.
+
+### 58. Lemma 14.1 (lines 1632–1659): Correct
+
+*Part 1.* Two points at distance $<r$ fall in the same cell for a set of shifts of measure $(4r-|\Delta\cdot n|)(4r-|\Delta\cdot e|)>9r^2$. Since $G_Q'\ge0$, the projected difference has the sign of $\Delta\cdot n$.
+
+*Part 2.*
+- $\partial_s(v\cdot e)=f+e\cdot\widetilde En$ gives $|\widetilde G_Q(s)-\widetilde G_Q(a_1)-G_Q(s)|\le\frac1{4r}\int_Q|\widetilde E|$.
+- $\partial_\xi(v\cdot e)=e\cdot\widetilde Ee$, because $n\cdot e=0$.
+- $\nabla(v\cdot n)=\widetilde E^Tn$, so the $L^1$ Poincaré inequality on the square of side $4r$ gives $\le4\sqrt2r\int_Q|\widetilde E|$.
+- Total: $8+4\sqrt2<14$. The constants $c_Q$ cancel in differences, which gives (14.3) with $|\Omega_{\rm same}|>9r^2$.
+- New as far as I can tell.
+
+### 59. Theorem 14.2 (lines 1665–1689): Correct (conditional reduction)
+
+*Part 1.*
+- $\varphi_{\mathcal K_*}(|h|)=0$ because $|h|=r_0\le r_{\rm lo}$, and $\varphi_{\mathcal K_*}(|w_h(1)|)=K_*\ln2$ on $\Omega_{R,h}$ because $R|h|\ge R_1|h|\ge r_{\rm hi}$. Integrating $\partial_t\varphi$ over the whole torus gives the radial-signed integrand on $\{r_{\rm lo}<|w_h|<r_{\rm hi}\}$.
+- I checked each piece of the proof of Theorem 12.2(1) with the restriction to $u\in\Omega_{R,h}$, $t\in I_k(u)$ replaced by the dyadic shells over all $u\in\mathbb T^2$.
+  - The sub-$\sigma'$ error is bounded by the full time integral.
+  - The Gaussian tail, the zero set, the residual rank-two part and the aligned part use only $\|W\|_\infty\le8K_*$ for disjoint shells.
+  - The bounded rank-two part uses only that the shell indicators sum to $\le1$, and its integral over all $u$ is still $\le2\iint\bar\phi$.
+- So all the non-misaligned pieces are $\le c\mathcal B$ in absolute value, and (14.4)–(14.5) hold.
+
+*Part 2.*
+- $F=f_{t,x}e\otimes n+\widetilde E_{t,x}$ with $|\widetilde E_{t,x}|\le|E_{t,x}|+5\gamma|F|$.
+- The pushed-forward densities of $\hat z_0,\hat z'_0$ are $\le1$. On each grid cell, $\max\bar p\le4\min\bar p$, since the cell diameter is $4\sqrt2r_k\le\frac\sigma{5\beta}$.
+- So the error per $(t,x,k)$ is $\le\frac{16}9\cdot\frac2{r_k}\cdot2\cdot4\cdot14r_k\int\bar p|\widetilde E|\approx398\int\bar p|\widetilde E|$.
+- Summing and using the $E$-bound of Theorem 12.2 gives (14.6).
+- The specialization: with $\gamma=2\cdot10^{-5}\alpha$, $K_*=\lceil10^{23}\alpha^{-7/2}(\log\frac e\alpha)^2\rceil$ and $J=\lceil10^{276}\alpha^{-46}(\log\frac e\alpha)^{16}\rceil$, I recomputed every term.
+  - The rank-two term is $\lesssim0.005\alpha K_*$ and the residual $\lesssim10^{-3}\alpha K_*$.
+  - $2000\gamma K_*=0.04\alpha K_*$, and the total is $\approx0.18\alpha K_*<0.25\alpha K_*$.
+  - $2JK_*\ll0.72\cdot10^{357}\alpha^{-51}$ when $\alpha\ge10^7(\log R)^{-1/51}$.
+  - All correct.
+
+*Scope.* This is a reduction. The remaining target is a bound
+$\mathcal I^{\rm mis,sgn}_{\rm r1,sh}(\mathcal K_*)\le\frac12\alpha K_*\ln2$
+for the signed integral, over the whole torus and all times, of one-dimensional monotone shear differences against $w_h/|w_h|^2$. It would give $M(\varepsilon)\gtrsim L^{1/52}$, through Neon's Theorem 7.3(3). On Neon's flow of Theorem 7.8, the signed integrals cancel on the oscillation stage, as your §14.3 confirms. No such bound is proved.
+
+### 60. §14.3 [NUMERICAL]
+
+I recompiled and reran `scripts/verify_global_signed_and_local_shear_proj.c` (in my scratchpad, under $1$ s). Every number in §14.3 reproduces: the unsigned values $0.002,\dots,0.008$, the positive-part values $8.26\cdot10^{-5},\dots,3.30\cdot10^{-4}$, the signed Stage-2 values $\le1.00\cdot10^{-20}$, and the projection ratios $0.1384\to0.1153$.
