@@ -1,5 +1,6 @@
 import Bressan.TwoDirectionsIncrementsDefs
-import Bressan.OneSidedMaximal
+import Bressan.TwoDirectionsIncrementOrientations
+import Bressan.TwoDirectionsMaximalSlices
 import Bressan.LipschitzArea
 
 /-! # The estimate for two increments on the plane -/
@@ -327,7 +328,31 @@ theorem volume_increment_reaching_le {a b : ℝ × ℝ → ℝ} {k : ℝ} (hk : 
     volume {p : ℝ × ℝ | ∃ ℓ h, ForwardWitness a b k p ℓ h ∧
       p.1 + ℓ ≤ (e.symm ((e p).1, p.2 + 2*h)).1} ≤
       ENNReal.ofReal (2 * k * ∫ p, partialV (a ∘ e.symm) p) := by
-  sorry
+  let F := a ∘ e.symm
+  have hsnd (q : ℝ × ℝ) : q.2 = (e.symm q).2 := by
+    simpa only [e.apply_symm_apply] using congrArg Prod.snd (he (e.symm q))
+  have hEq (q : ℝ × ℝ) : e.symm q = ((e.symm q).1,q.2) := Prod.ext rfl (hsnd q).symm
+  have hmono (w : ℝ) : Monotone fun v => F (w,v) := by
+    intro v v' hv
+    change a (e.symm (w,v)) ≤ a (e.symm (w,v'))
+    rw [hEq (w,v), hEq (w,v')]
+    exact (hau v (hU w hv)).trans (hav _ hv)
+  let t := 1/(2*k)
+  apply le_trans _ (le_trans (hvol _ (measurableSet_verticalSlopeSet hcomp.continuous t))
+    ((volume_verticalSlopeSet_le hcomp hmono hint (show 0 < t by dsimp [t]; positivity)).trans_eq ?_))
+  · apply measure_mono
+    rintro p ⟨ℓ,h,⟨hℓ,hh,hx,hy⟩, hreach⟩
+    have hE : (e p).2 = p.2 := by rw [he]
+    refine ⟨2*h, by positivity, ?_⟩
+    change t*(2*h) ≤ a (e.symm ((e p).1, (e p).2+2*h)) - a (e.symm (e p))
+    rw [e.symm_apply_apply, hE, hEq]
+    have HH := (hau p.2 hreach).trans (hav _ (by linarith : p.2 ≤ p.2+2*h))
+    dsimp only [t, Prod.snd] at *
+    field_simp
+    nlinarith [mul_le_mul_of_nonneg_left HH hk.le]
+  · congr 1
+    dsimp [t]
+    field_simp
 
 /-- The second case of (2) is bounded by two one-sided maximal estimates, first in `u` and
 then in `v`. -/
@@ -339,10 +364,171 @@ theorem volume_increment_not_reaching_le {a b : ℝ × ℝ → ℝ} {k : ℝ} (h
     volume {p : ℝ × ℝ | ∃ ℓ h, ForwardWitness a b k p ℓ h ∧
       (e.symm ((e p).1, p.2 + 2*h)).1 < p.1 + ℓ} ≤
       ENNReal.ofReal (4 * k * ∫ p, -partialU b p) := by
-  sorry
+  let g (q : ℝ × ℝ) := -b q.swap
+  let t := 1/(2*k)
+  let Y := Prod.swap ⁻¹' verticalSlopeSet g t
+  have hswap : MeasurePreserving (@Prod.swap ℝ ℝ) volume volume := Measure.measurePreserving_swap
+  have hg : LipschitzWith C g := by
+    apply LipschitzWith.of_dist_le_mul
+    intro x y
+    simpa only [g, dist_neg_neg, Prod.dist_eq, Prod.fst_swap, Prod.snd_swap,
+      max_comm (dist x.2 y.2)] using hb.dist_le_mul x.swap y.swap
+  have hY : MeasurableSet Y := measurable_swap (measurableSet_verticalSlopeSet hg.continuous t)
+  have hd : partialV g =ᵐ[volume] fun q => -partialU b q.swap := by
+    filter_upwards [hswap.quasiMeasurePreserving.ae (hb.ae_differentiableAt (μ := volume))]
+      with q hq
+    have hdS : HasFDerivAt (@Prod.swap ℝ ℝ)
+        ((ContinuousLinearMap.snd ℝ ℝ ℝ).prod (ContinuousLinearMap.fst ℝ ℝ ℝ)) q :=
+      hasFDerivAt_snd.prodMk hasFDerivAt_fst
+    exact congrArg (fun D : ℝ × ℝ →L[ℝ] ℝ => D (0,1)) ((hq.hasFDerivAt.comp q hdS).neg.fderiv)
+  have hgint : Integrable (partialV g) := hint.swap.congr hd.symm
+  have htot : (∫ q, partialV g q) = ∫ p, -partialU b p :=
+    (integral_congr_ae hd).trans (hswap.integral_comp MeasurableEquiv.prodComm.measurableEmbedding (fun p => -partialU b p))
+  have hvol : volume Y ≤ ENNReal.ofReal ((∫ p, -partialU b p) / t) := by
+    rw [show volume Y = volume (verticalSlopeSet g t) from
+      hswap.measure_preimage (measurableSet_verticalSlopeSet hg.continuous t).nullMeasurableSet]
+    rw [← htot]
+    apply volume_verticalSlopeSet_le hg (fun u x y h => neg_le_neg (hbu u h)) hgint
+    dsimp [t]; positivity
+  let S : Set (ℝ × ℝ) := {p | ∃ ℓ > 0, ∃ h > 0, ℓ ≤ k*(b (p.1,p.2+h)-b p) ∧
+    (e.symm ((e p).1,p.2+2*h)).1 ≤ p.1+ℓ}
+  have hS : MeasurableSet S := by
+    let W := {q : (ℝ × ℝ) × (ℝ × ℝ) | Real.exp q.2.1 ≤
+      k*(b (q.1.1,q.1.2+Real.exp q.2.2)-b q.1) ∧
+      (e.symm ((e q.1).1,q.1.2+2*Real.exp q.2.2)).1 ≤ q.1.1+Real.exp q.2.1}
+    have hW : IsClosed W := by
+      have hbc := hb.continuous
+      apply IsClosed.inter
+      · apply isClosed_le (f := fun q : (ℝ × ℝ) × (ℝ × ℝ) => Real.exp q.2.1)
+          (g := fun q => k*(b (q.1.1,q.1.2+Real.exp q.2.2)-b q.1)) <;> fun_prop
+      · apply isClosed_le (f := fun q : (ℝ × ℝ) × (ℝ × ℝ) => (e.symm ((e q.1).1,q.1.2+2*Real.exp q.2.2)).1)
+          (g := fun q => q.1.1+Real.exp q.2.1) <;> fun_prop
+    have hEq : S = Prod.fst '' W := by
+      ext p
+      constructor
+      · rintro ⟨ℓ,hℓ,h,hh,hh1,hh2⟩
+        refine ⟨(p,Real.log ℓ,Real.log h),?_,rfl⟩
+        simpa only [W,mem_setOf_eq,Real.exp_log hℓ,Real.exp_log hh] using And.intro hh1 hh2
+      · rintro ⟨⟨p,u,v⟩,hw,rfl⟩
+        exact ⟨_,Real.exp_pos u,_,Real.exp_pos v,hw⟩
+    rw [hEq]
+    exact measurableSet_image_fst_of_isClosed hW
+  have hinc : {p : ℝ × ℝ | ∃ ℓ h, ForwardWitness a b k p ℓ h ∧
+      (e.symm ((e p).1,p.2+2*h)).1 < p.1+ℓ} ⊆ S := by
+    rintro p ⟨ℓ,h,⟨hℓ,hh,-,h2⟩,hg'⟩
+    exact ⟨ℓ,hℓ,h,hh,h2,hg'.le⟩
+  let f := Y.indicator (fun _ => (1:ℝ))
+  have hfin := hvol.trans_lt ENNReal.ofReal_lt_top
+  have hfi : Integrable f := (integrableOn_const hfin.ne).integrable_indicator hY
+  have hfi0 : 0 ≤ᵐ[volume] f := ae_of_all _ (fun _ => indicator_nonneg (fun _ _ => zero_le_one) _)
+  have hfirst : volume S ≤ ENNReal.ofReal ((∫ q, f q) / (1/2:ℝ)) := by
+    apply volume_le_of_vertical_averages hS hfi hfi0 (by norm_num)
+    apply ae_of_all
+    rintro u v ⟨ℓ,hℓ,h,hh,hv,hbound⟩
+    let p := (u,v)
+    let w := (e p).1
+    have hew : w = u-2*k*b p := by simp [w, p, he]
+    have hYmem (y : ℝ) (hy : y ∈ Icc (v+h) (v+2*h)) : (u,y) ∈ Y := by
+      let U := (e.symm (w,y)).1
+      have hU' : U ≤ u+ℓ := (hU w hy.2).trans hbound
+      have hEq := he (e.symm (w,y))
+      rw [e.apply_symm_apply] at hEq
+      have hsnd : (e.symm (w,y)).2 = y := (congrArg Prod.snd hEq).symm
+      have hid : U-2*k*b (U,y) = w := by
+        have h1 := (congrArg Prod.fst hEq).symm
+        change U-2*k*b (e.symm (w,y)) = w at h1
+        rwa [show e.symm (w,y) = (U,y) from Prod.ext rfl hsnd] at h1
+      have hincr := hbv u hy.1
+      have hdecr := hbu y hU'
+      refine ⟨ℓ,hℓ,?_⟩
+      change (1/(2*k))*ℓ ≤ -b (u+ℓ,y)- -b (u,y)
+      rw [one_div_mul_eq_div, div_le_iff₀ (by positivity)]
+      change ℓ ≤ k * (b (u,v+h) - b (u,v)) at hv
+      dsimp only [p] at hew
+      nlinarith [mul_le_mul_of_nonneg_left hincr hk.le, mul_le_mul_of_nonneg_left hdecr hk.le]
+    refine ⟨2*h, by positivity, ?_⟩
+    have hlo : v ≤ v+h := by linarith
+    have hhi : v+h ≤ v+2*h := by linarith
+    have hconst : (∫ y in v+h..v+2*h, f (u,y)) = h := by
+      rw [intervalIntegral.integral_congr (g := fun _ => (1:ℝ)) ?_, intervalIntegral.integral_const]
+      · simp; ring
+      · intro y hy
+        exact indicator_of_mem (hYmem y (uIcc_of_le hhi ▸ hy)) _
+    have hsint (l r : ℝ) : IntervalIntegrable (fun y => f (u,y)) volume l r := by
+      apply (intervalIntegrable_const (c := (1:ℝ))).mono_fun'
+      · exact ((measurable_const.indicator hY).comp (measurable_const.prodMk measurable_id)).aestronglyMeasurable
+      · apply ae_of_all
+        intro y
+        by_cases hy : (u,y) ∈ Y <;> simp [f, hy]
+    rw [← intervalIntegral.integral_add_adjacent_intervals (hsint v (v+h))
+      (hsint (v+h) (v+2*h)), hconst]
+    have hnn : 0 ≤ ∫ y in v..v+h, f (u,y) := intervalIntegral.integral_nonneg_of_forall hlo (fun y =>
+      indicator_nonneg (s := Y) (fun _ _ => zero_le_one) (u,y))
+    linarith
+  have h0 : 0 ≤ ∫ p, -partialU b p := by
+    rw [← htot]
+    apply integral_nonneg_of_ae
+    filter_upwards [hg.ae_differentiableAt (μ := volume)] with p hp
+    exact (hasDerivAt_vertical hp).nonneg_of_monotone (fun x y h => neg_le_neg (hbu p.1 h))
+  have hto : volume.real Y ≤ (∫ p, -partialU b p) / t := by
+    have H := (ENNReal.toReal_le_toReal hfin.ne ENNReal.ofReal_ne_top).mpr hvol
+    rwa [ENNReal.toReal_ofReal (div_nonneg h0 (show 0 ≤ t by dsimp [t]; positivity))] at H
+  rw [show (∫ q, f q) = volume.real Y from integral_indicator_one hY] at hfirst
+  apply (measure_mono hinc).trans (hfirst.trans (ENNReal.ofReal_le_ofReal _))
+  dsimp [t] at hto
+  field_simp at hto ⊢
+  linarith
 
 /-- Lemma 1 of *Mixing by turns and shears in two directions*. -/
 theorem increments_bound : IncrementsBound := by
-  sorry
+  apply increments_bound_of_forward
+  intro a b C₁ C₂ ha hb ba bb hsign hT hS hJ k hk
+  have monotoneV {f : ℝ × ℝ → ℝ} {C : ℝ≥0} (hf : LipschitzWith C f)
+      (hF : ∀ᵐ p, 0 ≤ partialV f p) (u : ℝ) : Monotone fun v => f (u,v) := by
+    have hswap : MeasurePreserving (@Prod.swap ℝ ℝ) volume volume := Measure.measurePreserving_swap
+    have hL : LipschitzWith C (f ∘ Prod.swap) := by
+      apply LipschitzWith.of_dist_le_mul
+      intro x y
+      simpa only [Function.comp_apply,Prod.dist_eq,Prod.fst_swap,Prod.snd_swap,
+        max_comm (dist x.2 y.2)] using hf.dist_le_mul x.swap y.swap
+    apply monotone_horizontal_of_ae_partialU_nonneg (a := f ∘ Prod.swap) hL _ u
+    filter_upwards [hswap.quasiMeasurePreserving.ae (hF.and (hf.ae_differentiableAt (μ := volume)))]
+      with p hp
+    have hdSwap : HasFDerivAt (@Prod.swap ℝ ℝ)
+        ((ContinuousLinearMap.snd ℝ ℝ ℝ).prod (ContinuousLinearMap.fst ℝ ℝ ℝ)) p :=
+      hasFDerivAt_snd.prodMk hasFDerivAt_fst
+    unfold partialU
+    rw [(hp.2.hasFDerivAt.comp p hdSwap).fderiv]
+    exact hp.1
+  have hau := monotone_horizontal_of_ae_partialU_nonneg ha (hsign.mono (fun _ h => h.1))
+  have hav := monotoneV ha (hsign.mono (fun _ h => h.2.1))
+  have hbu (v : ℝ) : Antitone fun u => b (u,v) := by
+    have hneg : ∀ᵐ p, 0 ≤ partialU (-b) p := by
+      filter_upwards [hsign,hb.ae_differentiableAt (μ := volume)] with p hp hd
+      simpa only [partialU,hd.hasFDerivAt.neg.fderiv,neg_apply,neg_nonneg]
+        using hp.2.2.1
+    have hm := monotone_horizontal_of_ae_partialU_nonneg hb.neg hneg v
+    exact fun x y h => neg_le_neg_iff.mp (hm h)
+  have hbv := monotoneV hb (hsign.mono (fun _ h => h.2.2.2))
+  obtain ⟨e, he, -, ⟨C,he'⟩, hU, hVol⟩ := exists_increment_homeomorph hb bb hbu hbv
+    (K := 2*k) (by positivity)
+  obtain ⟨hint,heq⟩ := integral_partialV_comp_symm ha hb (by positivity : 0 < 2*k)
+    e he he' (hsign.mono fun _ h => h.2.2.1) hT hJ
+  have hA := volume_increment_reaching_le hk hau hav e he hU hVol (ha.comp he') hint
+  have hB := volume_increment_not_reaching_le (a := a) hk hb hbu hbv hS e he hU
+  rw [heq] at hA
+  have hnonnegT : 0 ≤ ∫ p, partialV a p := integral_nonneg_of_ae (hsign.mono (fun _ h => h.2.1))
+  have hnonnegS : 0 ≤ ∫ p, -partialU b p := integral_nonneg_of_ae (hsign.mono (fun _ h => neg_nonneg.mpr h.2.2.1))
+  have hnonnegJ : 0 ≤ ∫ p, jacobianDensity a b p := integral_nonneg_of_ae
+    (hsign.mono (fun _ h => sub_nonneg.mpr ((mul_nonpos_of_nonneg_of_nonpos h.2.1 h.2.2.1).trans
+      (mul_nonneg h.1 h.2.2.2))))
+  rw [ENNReal.ofReal_add (by positivity) (by positivity)]
+  apply le_trans _ (add_le_add hA hB)
+  apply le_trans _ (measure_union_le _ _)
+  apply measure_mono
+  rintro p ⟨ℓ,hℓ,h,hh,hx,hy⟩
+  rcases le_or_gt (p.1+ℓ) (e.symm ((e p).1,p.2+2*h)).1 with hle | hlt
+  · exact Or.inl ⟨ℓ,h,⟨hℓ,hh,hx,hy⟩,hle⟩
+  · exact Or.inr ⟨ℓ,h,⟨hℓ,hh,hx,hy⟩,hlt⟩
 
 end Bressan.TwoDirections

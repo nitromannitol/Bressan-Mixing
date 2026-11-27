@@ -64,4 +64,23 @@ theorem lintegral_image_eq_lintegral_abs_det_mul_of_lipschitz
     (hs.inter (measurableSet_of_differentiableAt ℝ f))
     (fun _ hx => hx.2.hasFDerivAt.hasFDerivWithinAt) (hinj.mono inter_subset_left) g
 
+/-- A bijective Lipschitz map gives the Bochner change of variables, including integrability. -/
+theorem integrable_integral_abs_det_of_lipschitz_bijective (hf : LipschitzWith C f)
+    (hbij : Function.Bijective f) {g : E → ℝ} (hg : Integrable g μ) :
+    Integrable (fun x => |(fderiv ℝ f x).det| * g (f x)) μ ∧
+      (∫ x, |(fderiv ℝ f x).det| * g (f x) ∂μ) = ∫ y, g y ∂μ := by
+  let D := {x | DifferentiableAt ℝ f x}
+  have hm : MeasurableSet D := measurableSet_of_differentiableAt ℝ f
+  have hD : D =ᵐ[μ] univ := ae_eq_univ.mpr (hf.ae_differentiableAt (μ := μ))
+  have him : f '' D =ᵐ[μ] univ := by
+    simpa only [univ_inter, image_univ, hbij.2.range_eq] using
+      (ae_eq_image_inter_differentiable μ (s := univ) hf).symm
+  have hd (x) (hx : x ∈ D) := (hx : DifferentiableAt ℝ f x).hasFDerivAt.hasFDerivWithinAt (s := D)
+  have hI := integrableOn_image_iff_integrableOn_abs_det_fderiv_smul μ hm hd hbij.1.injOn g
+  have hJ := integral_image_eq_integral_abs_det_fderiv_smul μ hm hd hbij.1.injOn g
+  rw [integrableOn_congr_set_ae him, integrableOn_univ, integrableOn_congr_set_ae hD,
+    integrableOn_univ] at hI
+  rw [setIntegral_congr_set him, setIntegral_univ, setIntegral_congr_set hD, setIntegral_univ] at hJ
+  exact ⟨hI.mp hg, hJ.symm⟩
+
 end Bressan

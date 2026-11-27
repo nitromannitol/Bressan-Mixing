@@ -138,8 +138,8 @@ The locators refer to the mathematical source above. Declarations in the table u
 | §1, (2) | `measurableSet_incrementSet` gives Borel witness sets. `monotone_horizontal_of_ae_partialU_nonneg` passes from a derivative sign to monotonicity on every horizontal line. | Proved |
 | §1, (3) | `exists_increment_homeomorph` constructs the coordinate change and bounds preimage area. `integral_partialV_comp_symm` integrates the transformed derivative. | Proved |
 | §1, two cases after (3) | `volume_increment_reaching_le` and `volume_increment_not_reaching_le` bound the two alternatives by their one-sided maximal estimates. | Open |
-| Lemma 1 | `increments_bound` gives the bound on the union in each of the four orientations. | Open |
-| §2, variation on closed bands | `StepProfile.abs_value_sub_le_bandMass` bounds the change of a profile. `StepProfile.measurable_bandMass` and `StepProfile.integral_bandMass` give measurability and the mean band mass. | `StepProfile.abs_value_sub_le_bandMass`, `StepProfile.measurable_bandMass` proved. Others open. |
+| Lemma 1 | `increments_bound` gives the bound on the union in each of the four orientations. | Proved |
+| §2, variation on closed bands | `StepProfile.abs_value_sub_le_bandMass` bounds the change of a profile. `StepProfile.measurable_bandMass` and `StepProfile.integral_bandMass` give measurability and the mean band mass. | Proved |
 | §2, (7) | `PlaneWord.exists_crossings` constructs centers satisfying the crossing equations for the one-sided ramp. | Proved |
 | §2, (8) | `PlaneWord.crossing_integrals` proves the derivative signs and the values of the three integrals. | Open |
 | §2, (11) | `PlaneWord.parameterMap_area` gives surjectivity of the parametrization and its image-area bound. | Open |
