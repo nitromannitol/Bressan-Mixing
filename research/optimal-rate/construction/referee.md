@@ -181,6 +181,17 @@ Updated 2026-11-27 04:49 EST, against `research.md` as of 2026-11-27 04:46 (4220
 
 *Update 05:14 EST:* Neon adopted both §21 fixes. Theorems 21.1 and 21.2 are now Correct: the pair-stretching bound is stated for unit cost on $\mathbb R^2$, and the cone bound for localized resets only.
 
+*Update 05:53 EST: Neon §23 (all three theorems Correct). Significant progress on (Q0).*
+- **Theorem 23.1:** a record-set pushforward inequality plus induction over the cross maps gives $|\Omega_{\rm Lag}|\le100\cdot5^kA_VA_H$ for $2k$-epoch pure $S_V+S_H$ flows.
+- **So (Q0), and with it (S1), holds for pure shear flows with any bounded number of switches**, and whenever cells of cost $\delta$ have at most $\log(1/\delta)/\log5$ switches.
+- (Q0) remains open for cells with many more switches. Theorem 23.3 shows that switch-independent incremental potentials cannot close it.
+- Four-epoch oblique straight shears are bounded uniformly in the angles (23.2).
+
+*Update 05:57 EST: Carbon §23 (all three theorems Correct).*
+- Continuum non-monotone pure shear flows on $\mathbb T^2$ are controlled for 3 and 4 epochs: $|\Omega_{\rm Lag}|\le512A_VA_H$ and fold sets $\le256A_VA_H$.
+- Unstopped folds are not controlled by pushforward TV, but stopped folds are.
+- This is consistent with Neon 23.1 (any fixed number of epochs, constant $100\cdot5^k$).
+
 | Claim (location in `research.md`) | Verdict | One line |
 |---|---|---|
 | Proposition 1.1 (lines 23–85) | **Correct** | The baker map $\beta$ equals three affinely conjugated quarter turns plus a translation, realized smoothly at cost $\le36$. The closed form (1.1) of $F_s=\beta^{-s}S_{2^{-s}}\beta^s$ holds, at cost $\le72s+2^{1-s}$. Checked exactly with rational arithmetic; the agent's checks reproduce. This closes the realization question left open in `earlier/referee.md` #17. |

@@ -2835,6 +2835,283 @@ Verified in `Test 8` of `scripts/verify_sharp_target_s1_s2.c` (`clang -O2 -Wall 
 
 ---
 
+## 23. Continuum Non-Monotone Folding Cascades on $\mathbb T^2$: Monotone-Envelope Pocket Law, Continuous-Time $3$- and $4$-Epoch Bounds, Stopped Fold-to-TV Dominance, and All-$m_{\mathrm{sw}}$ Invariants
+
+With curved shear filaments, thin product-form dipole packets, and $\le 1$-switch straight-filament cost windows closed in Section 22 (`referee.md` Entry 27: Theorems 22.1–22.3 `Correct`), and general smooth divergence-free flows locally reduced at fine unstrained scales to flat, through-crossing straight sheets in `refs/neon-notes.md` Theorems 20.1–20.2, the remaining core of `(H-COUPLE-WEAK)` — and hence of `(S1)` and $\operatorname{cost}(b) \ge c\,L/\log L$ — is **multi-epoch non-monotone folding cascades** (`(Q0)`) with $\ge 2$ direction switches ($n_{\mathrm{ep}} \ge 3$ alternating epochs) inside small cost windows ($r \ll \delta$). While `refs/construct-notes.md` §§17–18 attacks this core combinatorially on $\mathbb Z_N^2$, we analyze it directly in the **continuum on $\mathbb T^2$**.
+
+**Continuum setup and why monotone invariants vanish on $\mathbb T^2$.** Let $b(t, x, y) = \mathbf 1_{T_H}(t)\,g_H(t, y)\,e_1 + \mathbf 1_{T_V}(t)\,g_V(t, x)\,e_2$ be a smooth pure $S_V + S_H$ flow on $[0, 1]\times\mathbb T^2$, where $[0, 1] = T_V \sqcup T_H$ is partitioned into $n_{\mathrm{ep}} = m_{\mathrm{sw}} + 1$ alternating intervals and $g_V(t, \cdot), g_H(t, \cdot) \in C^\infty(\mathbb T)$ have directional costs
+$$
+A_V \ :=\ \int_{T_V}\int_{\mathbb T}|g'_V(t, x)|\,dx\,dt,
+\qquad
+A_H \ :=\ \int_{T_H}\int_{\mathbb T}|g'_H(t, y)|\,dy\,dt,
+\qquad
+A \ :=\ A_V + A_H \ =\ \operatorname{cost}(b).
+$$
+Three structural features govern any continuum invariant on $\mathbb T^2$:
+1. *Unavoidable non-monotonicity and vanishing signed Jacobian excess:* Periodicity forces $\int_{\mathbb T} g'_V(t, x)\,dx = \int_{\mathbb T} g'_H(t, y)\,dy = 0$, so every nonzero torus shear changes sign. Writing $D X_t(z) = \begin{pmatrix} a_t(z) & b_t(z) \\ c_t(z) & d_t(z) \end{pmatrix}$ ($\det D X_t \equiv 1$), periodicity of $X_t(z) - z$ forces $\iint_{\mathbb T^2}(a_t(z) - 1)\,dz = \iint_{\mathbb T^2}(d_t(z) - 1)\,dz \equiv 0$ identically, so the $\mathbb R^2$ monotone conservation law $\iint_{\mathbb R^2}((a_1 - 1) + (d_1 - 1))\,dz = A_V A_H$ (`refs/construct-notes.md` Theorem 18.1(2a)) collapses to $0 = 0$ on $\mathbb T^2$, while $\iint_{\mathbb T^2}|a_1 - 1|\,dz$ blows up exponentially ($\gtrsim 4^K\delta^2$) on localized horseshoes (`refs/construct-notes.md` Theorem 15.3(3)).
+2. *Anisotropic scaling:* Rescaling $(x, y) \mapsto (\rho_1 x, \rho_2 y)$ via $g_V^{(\rho_1, \rho_2)}(t, x) = \rho_2 g_V(t, x/\rho_1)$ and $g_H^{(\rho_1, \rho_2)}(t, y) = \rho_1 g_H(t, y/\rho_2)$ multiplies $A_V$ by $\rho_2$, $A_H$ by $\rho_1$, and 2D area by $\rho_1\rho_2$, singling out $A_V A_H$ as the unique scale-consistent quadratic cost functional.
+3. *Trajectories, fold sets, and `(LRS)` sets:* Passing to the comoving frame $\tilde z = z - \int_0^t\bar b(\tau)\,d\tau$ shifts $X_t(z)$ by a spatial constant $c(t)$ without changing $A_V, A_H$, shear derivatives, or equal-time/two-time coordinate collisions, so we assume $\int_{\mathbb T} g_V(t, x)\,dx = \int_{\mathbb T} g_H(t, y)\,dy = 0$ whenever convenient. Define:
+   - the accumulated Lagrangian strains $U(t, z) := \int_{[0, t]\cap T_V}|g'_V(\tau, X_{\tau, 1} z)|\,d\tau$ and $W(t, z) := \int_{[0, t]\cap T_H}|g'_H(\tau, X_{\tau, 2} z)|\,d\tau$, with $\mathcal I_V(z) := U(1, z)$ and $\mathcal I_H(z) := W(1, z)$;
+   - the stopping time $\tau_{c_*}(z) := \inf\{t \in [0, 1] : U(t, z) W(t, z) \ge c_*\}$ ($\inf\emptyset := +\infty$, $\tau := \tau_{1/16}$), unstopped open sets $\Omega_{t, s} := \{z \in \mathbb T^2 : \tau(z) > \max(t, s)\}$, two-time cross maps $\Psi_{t, s}(z) := (X_{t, 1}(z),\, X_{s, 2}(z))$, stopped pair fold sets $\mathcal M_{\mathrm{fold}}^{(t, s)}(b) := \{z \in \Omega_{t, s} : \exists\, z' \in \Omega_{t, s}\setminus\{z\},\ \Psi_{t, s}(z') = \Psi_{t, s}(z)\}$, global stopped fold set $\mathcal M_{\mathrm{fold}}(b) := \bigcup_{t, s \in [0, 1]}\mathcal M_{\mathrm{fold}}^{(t, s)}(b)$, and unstopped continuous-time all-pairs fold set
+     $$
+     \mathcal M_{\mathrm{fold}}^{\mathrm{all}}(b) \ :=\ \big\{z \in \mathbb T^2 : \exists\, z' \in \mathbb T^2\setminus\{z\},\ \exists\, t, s \in [0, 1] \text{ with } \Psi_{t, s}(z') = \Psi_{t, s}(z)\big\} \ \supset\ \mathcal M_{\mathrm{fold}}(b)
+     \tag{23.1}
+     $$
+     (writing $\mathcal M_{\mathrm{fold}}^{\mathrm{ep}}(b) \subset \mathcal M_{\mathrm{fold}}^{\mathrm{all}}(b)$ when $t, s$ are restricted to discrete epoch endpoints);
+   - the windowed variations $\mathcal G_V(z; D) := \int_{T_V}\int_{X_{t, 1}(z) - D}^{X_{t, 1}(z) + D}|g'_V(t, \xi)|\,d\xi\,dt$ and $\mathcal G_H(z; r) := \int_{T_H}\int_{X_{t, 2}(z) - r}^{X_{t, 2}(z) + r}|g'_H(t, \eta)|\,d\eta\,dt$, fixed-scale Sub-regime 2D set $\Omega(r, D) := \{z \in \mathbb T^2 : \mathcal G_H(z; r) \ge \frac12 D,\ \mathcal G_V(z; D) \ge \frac12 r\}$ ($r, D \in (0, \frac12]$), and all-scales torus `(LRS)` set $\Omega_{\mathrm{Lag}}(b) := \bigcup_{r, D \in (0, 1/2]}\Omega(r, D)$.
+
+In this section we prove three theorems:
+1. **Theorem 23.1 (§23.1):** Establishes an exact Sard-free 1D **monotone-envelope pocket identity** on $\mathbb T$ (replacing unbounded total variation across interior horseshoe folds by outer pocket oscillation), a **log-free torus cross-rising-sun bound** $|\Omega_{\mathrm{cross}}(w_V, w_H)| \le 64\,A_V A_H$ in unit-Jacobian level-set coordinates, and a complete continuous-time non-monotone **3-epoch theorem** on $\mathbb T^2$: exact cross-energy conservation $\iint_{\mathbb T^2}\mathcal I_V\mathcal I_H\,dz = A_V A_H$, continuous-time all-pairs fold bound $|\mathcal M_{\mathrm{fold}}^{\mathrm{all}}(b)| \le 66\,A_V A_H$ (extending `refs/construct-notes.md` Theorem 16.2(2) from the $4$ discrete epoch endpoints to all uncountably many $(t, s) \in [0, 1]^2$), and log-free all-scales $|\Omega_{\mathrm{Lag}}(b)| \le 512\,A_V A_H$ (removing the logarithmic loss of `refs/construct-notes.md` Theorem 15.2(1)).
+2. **Theorem 23.2 (§23.2):** Proves a sharp **continuum fold-to-TV dichotomy** separating $\mathbb T^2$ from $\mathbb Z_N^2$: (i) an explicit $C^\infty$ bi-balanced $\pm 3$ sawtooth $2$-step family refutes any unstopped bound $|\mathcal M_{\mathrm{fold}}^{\mathrm{ep}}(b)| \le C\,\|\nu_\Phi - \mathrm{Leb}\|_{\mathrm{TV}}$ on $\mathbb T^2$ (in contrast to $\#\mathcal M_{\mathrm{fold}}^{\mathrm{ep}} \le 2\,\#\mathrm{empty}$ on $\mathbb Z_N^2$), while obeying `(S1)` (no $o(L/\log L)$ mixing); (ii) stopping at $\tau = \tau_{1/16}$ restores universal continuum dominance $|\mathcal M_{\mathrm{fold}}^{(t, s)}(b)| \le \frac{225}{89}\|\nu_{X_{s\to t}} - \mathrm{Leb}\|_{\mathrm{TV}}$ for all $m_{\mathrm{sw}} = \infty$; and (iii) every smooth **4-epoch non-monotone** flow on $\mathbb T^2$ (where constant-$1$ `(CAUSAL-TV)` and midpoint $L^1$-Jacobian bounds already fail) unconditionally obeys $|\mathcal M_{\mathrm{fold}}(b)| \le |\mathcal M_{\mathrm{fold}}^{\mathrm{all}}(b)| \le 256\,A_V A_H$, $|\{\mathcal I_V\mathcal I_H \ge \frac{1}{16}\}| \le 276\,A_V A_H$, and $|\Omega(r, D)| \le 296\,A_V A_H$ for all $(r, D) \in (0, \frac12]^2$.
+3. **Theorem 23.3 (§23.3):** Identifies two all-$m_{\mathrm{sw}}$ continuum invariants: (i) exact directional conservation of advected half-space symmetric-difference areas $\mathcal A_V(t, y_0), \mathcal A_H(t, x_0)$ with sharp $\frac14$-coarea growth rate; and (ii) the **epoch-capped monotone stopped-energy law** for $\mathcal E_{c_*}(t) := \iint_{\mathbb T^2} U(\tau_{c_*}\wedge t, z) W(\tau_{c_*}\wedge t, z)\,dz$, its exact two-sided fold-set sandwich at $c_* = \frac{1}{16}$, and an explicit $C^\infty$ $4$-epoch sheet-focusing flow on which **unstopped** $\iint_{\mathbb T^2}\mathcal I_V\mathcal I_H\,dz / (A_V A_H) > \frac{4}{3\delta} \to +\infty$ as $\delta \to 0^+$ while $\mathcal E_{1/16}(1) \le 17.25\,A_V A_H$ (and `(S1)` holds).
+
+*Scope note:* Unconditional $m_{\mathrm{sw}}$-independent bounds on $|\mathcal M_{\mathrm{fold}}(b)|$ or $\mathcal E_{1/16}(1)$ for $n_{\mathrm{ep}} \ge 5$ alternating non-monotone epochs ($m_{\mathrm{sw}} \ge 4$), and varying-scale Sub-regime 2D bounds for $n_{\mathrm{ep}} \ge 4$, remain open; neither full `(S1)` nor an $o(L/\log L)$ counterexample is claimed here.
+
+---
+
+### 23.1 Monotone-Envelope Pocket Identity, Log-Free Torus Cross-Rising-Sun, and Complete Continuous-Time $3$-Epoch Non-Monotone Theorem [PROVED]
+
+**Theorem 23.1 (1D Pocket Identity, Log-Free $\Omega_{\mathrm{cross}}$, and Continuous-Time $3$-Epoch Non-Monotone Resolution on $\mathbb T^2$).**
+
+1. *(Sard-free 1D monotone-envelope pocket identity)* Let $g \in C(\mathbb T; \mathbb R)$ be any continuous $1$-periodic function ($\operatorname{osc}_{\mathbb T}(g) := \max_{\mathbb T} g - \min_{\mathbb T} g$, total variation $\operatorname{TV}_{\mathbb T}(g) \in [0, \infty]$), and set $\psi(y) := y + g(y) \bmod 1$ and $F(\psi) := \{y \in \mathbb T : \exists\, y' \in \mathbb T\setminus\{y\},\ \psi(y') = \psi(y)\}$. For any $\epsilon \in (0, 1)$, define on $\mathbb R$
+   $$
+   \widehat\psi_\epsilon(y) \ :=\ (1 - \epsilon) y + g(y),
+   \qquad
+   \underline\psi_\epsilon(y) \ :=\ \inf_{\eta \ge y}\widehat\psi_\epsilon(\eta),
+   \qquad
+   \overline\psi_\epsilon(y) \ :=\ \sup_{\eta \le y}\widehat\psi_\epsilon(\eta).
+   \tag{23.2}
+   $$
+   Then $\underline\psi_\epsilon, \overline\psi_\epsilon$ are finite, continuous, and nondecreasing on $\mathbb R$ with $\underline\psi_\epsilon(y + 1) = \underline\psi_\epsilon(y) + 1 - \epsilon$ and $\overline\psi_\epsilon(y + 1) = \overline\psi_\epsilon(y) + 1 - \epsilon$; the $1$-periodic open sets $E_+(\psi_\epsilon) := \{\widehat\psi_\epsilon > \underline\psi_\epsilon\}$ and $E_-(\psi_\epsilon) := \{\widehat\psi_\epsilon < \overline\psi_\epsilon\}$ cover all folds, $F(\psi) \subset (E_+(\psi_\epsilon)\cup E_-(\psi_\epsilon))\bmod 1$; and every connected component $(a_i, b_i)$ of $E_+(\psi_\epsilon)$ and $(c_j, d_j)$ of $E_-(\psi_\epsilon)$ satisfies the exact boundary telescoping law
+   $$
+   (1 - \epsilon)(b_i - a_i) \ =\ g(a_i) - g(b_i) \ \le\ \operatorname{osc}_{\mathbb T}(g),
+   \qquad
+   (1 - \epsilon)(d_j - c_j) \ =\ g(c_j) - g(d_j) \ \le\ \operatorname{osc}_{\mathbb T}(g).
+   \tag{23.3}
+   $$
+   Consequently, whenever $\operatorname{osc}_{\mathbb T}(g) < 1 - \epsilon$, letting $\mathcal C_\pm(\psi_\epsilon)$ denote the $\mathbb Z$-orbits of connected components of $E_\pm(\psi_\epsilon)$,
+   $$
+   |F(\psi)| \ \le\ \big|(E_+(\psi_\epsilon)\cup E_-(\psi_\epsilon))\bmod 1\big|
+   \ \le\ \frac{|\mathcal C_+(\psi_\epsilon)| + |\mathcal C_-(\psi_\epsilon)|}{1 - \epsilon}\,\operatorname{osc}_{\mathbb T}(g),
+   \tag{23.4}
+   $$
+   and for **every** $g \in C(\mathbb T)$ (without any small-oscillation or smoothness assumption), $|F(\psi)| \le \operatorname{TV}_{\mathbb T}(g)$.
+
+2. *(Log-free torus cross-rising-sun bound)* For any $w_V, w_H \in L^1(\mathbb T; [0, \infty))$ with $A_V := \int_{\mathbb T} w_V\,dx$ and $A_H := \int_{\mathbb T} w_H\,dy$, the Borel ($F_\sigma$) cross-coupled set
+   $$
+   \Omega_{\mathrm{cross}}(w_V, w_H)
+   \ :=\ \Big\{(x, y) \in \mathbb T^2 : \exists\, r_1, r_2 \in (0, \tfrac12] \text{ with } r_2 \le \int_{x - r_1}^{x + r_1} w_V(\xi)\,d\xi \text{ and } r_1 \le \int_{y - r_2}^{y + r_2} w_H(\eta)\,d\eta\Big\}
+   $$
+   satisfies
+   $$
+   \big|\Omega_{\mathrm{cross}}(w_V, w_H)\big| \ \le\ 64\,A_V A_H.
+   \tag{23.5}
+   $$
+
+3. *(Complete continuous-time $3$-epoch non-monotone theorem on $\mathbb T^2$)* Let $b$ be **any** smooth $3$-epoch non-monotone pure $S_V + S_H$ flow on $[0, 1]\times\mathbb T^2$ ($V_1 \to H_1 \to V_2$ on $[0, t_1]\sqcup[t_1, t_2]\sqcup[t_2, 1]$ or $H_1 \to V_1 \to H_2$, arbitrary time-dependent smooth profiles). Then:
+   - *(a) Exact Lagrangian cross-energy conservation:*
+     $$
+     \iint_{\mathbb T^2}\mathcal I_V(z)\,\mathcal I_H(z)\,dz \ =\ A_V A_H,
+     \qquad\text{hence}\qquad
+     \Big|\Big\{z \in \mathbb T^2 : \mathcal I_V(z) \ge \lambda,\ \mathcal I_H(z) \ge \frac{1}{\lambda}\Big\}\Big| \ \le\ A_V A_H
+     \quad (\forall\,\lambda > 0).
+     \tag{23.6}
+     $$
+   - *(b) Unstopped continuous-time all-pairs fold bound:* $\mathcal M_{\mathrm{fold}}^{\mathrm{all}}(b)$ is $F_\sigma$ (hence Borel) and obeys
+     $$
+     \big|\mathcal M_{\mathrm{fold}}(b)\big| \ \le\ \big|\mathcal M_{\mathrm{fold}}^{\mathrm{all}}(b)\big| \ \le\ 66\,A_V A_H.
+     \tag{23.7}
+     $$
+   - *(c) Log-free all-scales torus `(LRS)` bound:*
+     $$
+     \big|\Omega_{\mathrm{Lag}}(b)\big| \ \le\ 512\,A_V A_H.
+     \tag{23.8}
+     $$
+
+*Proof.*
+1. Since $g$ is bounded and uniformly continuous on $\mathbb R$ (by $1$-periodicity) and $(1 - \epsilon)\eta \to \pm\infty$ as $\eta \to \pm\infty$, $\underline\psi_\epsilon$ and $\overline\psi_\epsilon$ are finite, nondecreasing, satisfy $\underline\psi_\epsilon(y + 1) = \underline\psi_\epsilon(y) + 1 - \epsilon$ and $\overline\psi_\epsilon(y + 1) = \overline\psi_\epsilon(y) + 1 - \epsilon$, and obey $|\underline\psi_\epsilon(y + h) - \underline\psi_\epsilon(y)| \le \sup_{s \ge 0}|\widehat\psi_\epsilon(y + h + s) - \widehat\psi_\epsilon(y + s)| \to 0$ as $h \to 0$ (and symmetrically for $\overline\psi_\epsilon$), so $E_\pm(\psi_\epsilon)$ are $1$-periodic open sets.
+
+   Let $y_0 \in \mathbb R$ represent a point of $F(\psi)$, and pick the unique lift $y'_0 \in (y_0, y_0 + 1)$ of its collision partner. Writing $\widehat\psi(y) := y + g(y)$, we have $\widehat\psi(y'_0) - \widehat\psi(y_0) = k \in \mathbb Z$. If $k \le 0$, then $\widehat\psi_\epsilon(y'_0) - \widehat\psi_\epsilon(y_0) = k - \epsilon(y'_0 - y_0) < 0$ with $y'_0 > y_0$, so $\underline\psi_\epsilon(y_0) \le \widehat\psi_\epsilon(y'_0) < \widehat\psi_\epsilon(y_0)$ and $y_0 \in E_+(\psi_\epsilon)$. If $k \ge 1$, put $y''_0 := y'_0 - 1 \in (y_0 - 1, y_0)$; then $\widehat\psi(y_0) - \widehat\psi(y''_0) = 1 - k \le 0$, so $\widehat\psi_\epsilon(y_0) - \widehat\psi_\epsilon(y''_0) = (1 - k) - \epsilon(y_0 - y''_0) < 0$ with $y''_0 < y_0$, giving $\overline\psi_\epsilon(y_0) \ge \widehat\psi_\epsilon(y''_0) > \widehat\psi_\epsilon(y_0)$ and $y_0 \in E_-(\psi_\epsilon)$. Hence $F(\psi) \subset (E_+(\psi_\epsilon)\cup E_-(\psi_\epsilon))\bmod 1$ (and $F(\psi) = \bigcup_{n \ge 3}\{y \in \mathbb T : \exists\, y' \in \mathbb T,\ d_{\mathbb T}(y', y) \ge \frac1n,\ \psi(y') = \psi(y)\}$ is $F_\sigma$, hence Borel).
+
+   For any connected component $(a_i, b_i)$ of $E_+(\psi_\epsilon)$, $\widehat\psi_\epsilon(\eta) - \widehat\psi_\epsilon(y) \ge (1 - \epsilon)(\eta - y) - \operatorname{osc}_{\mathbb T}(g) > 0$ when $\eta - y > \frac{\operatorname{osc}_{\mathbb T}(g)}{1 - \epsilon}$, so $(a_i, b_i)$ is bounded with $a_i, b_i \notin E_+(\psi_\epsilon)$. For any $y \in (a_i, b_i)$, $\inf_{\eta \ge y}\widehat\psi_\epsilon(\eta)$ cannot be attained at any $\eta_* \in [y, b_i)$, since that would give $\widehat\psi_\epsilon(\eta_*) = \underline\psi_\epsilon(\eta_*)$, contradicting $\eta_* \in E_+(\psi_\epsilon)$. Thus $\underline\psi_\epsilon(y) = \inf_{\eta \ge b_i}\widehat\psi_\epsilon(\eta) = \underline\psi_\epsilon(b_i)$ on $(a_i, b_i)$, and continuity yields $\widehat\psi_\epsilon(a_i) = \underline\psi_\epsilon(a_i) = \underline\psi_\epsilon(b_i) = \widehat\psi_\epsilon(b_i)$, which is $(1 - \epsilon)(b_i - a_i) = g(a_i) - g(b_i) \le \operatorname{osc}_{\mathbb T}(g)$; reversing orientation ($y \mapsto -y, g \mapsto -g(-\cdot)$) gives the $(c_j, d_j)$ identity in (23.3). When $\operatorname{osc}_{\mathbb T}(g) < 1 - \epsilon$, every component has length $< 1$, so distinct $\mathbb Z$-orbits project to pairwise disjoint open arcs in $\mathbb T$ and summing (23.3) yields (23.4). Finally, for general $g \in C(\mathbb T)$, if $\operatorname{TV}_{\mathbb T}(g) \ge 1$ then $|F(\psi)| \le 1 \le \operatorname{TV}_{\mathbb T}(g)$ trivially; if $\operatorname{TV}_{\mathbb T}(g) < 1$, then $\operatorname{osc}_{\mathbb T}(g) \le \frac12\operatorname{TV}_{\mathbb T}(g) < \frac12$, and for every $\epsilon \in (0, \frac12)$, summing $g(a_i) - g(b_i) \le V^-_{(a_i, b_i)}(g)$ over pairwise disjoint arcs $(a_i, b_i) \bmod 1$ gives $|E_+(\psi_\epsilon)\bmod 1| \le \frac{1}{1 - \epsilon} V^-_{\mathbb T}(g) = \frac{1}{2(1 - \epsilon)}\operatorname{TV}_{\mathbb T}(g)$ (since $1$-periodicity forces positive and negative variations on $\mathbb T$ to agree), and likewise $|E_-(\psi_\epsilon)\bmod 1| \le \frac{1}{2(1 - \epsilon)}\operatorname{TV}_{\mathbb T}(g)$; letting $\epsilon \downarrow 0^+$ gives $|F(\psi)| \le \operatorname{TV}_{\mathbb T}(g)$.
+
+2. Since $\Omega_{\mathrm{cross}}(w_V, w_H) = \bigcup_{n \ge 3}\operatorname{pr}_{\mathbb T^2}\{(x, y, r_1, r_2) \in \mathbb T^2\times[\frac1n, \frac12]^2 : r_2 \le \int_{x - r_1}^{x + r_1} w_V,\ r_1 \le \int_{y - r_2}^{y + r_2} w_H\}$ is a countable union of continuous projections of compact sets, it is $F_\sigma$ (hence Borel). If $\min(A_V, A_H) \ge \frac14$, then $A_V A_H \ge \frac{1}{16}$ and $|\Omega_{\mathrm{cross}}(w_V, w_H)| \le 1 \le 16\,A_V A_H \le 64\,A_V A_H$. Assume now $\min(A_V, A_H) < \frac14$; by exact symmetry of $\Omega_{\mathrm{cross}}(w_V, w_H)$ under $(x, r_1, w_V) \leftrightarrow (y, r_2, w_H)$, assume WLOG $A_H = \min(A_V, A_H) < \frac14$.
+
+   Splitting $[x - r_1, x + r_1] = [x - r_1, x]\cup[x, x + r_1]$ and $[y - r_2, y + r_2] = [y - r_2, y]\cup[y, y + r_2]$ covers $\Omega_{\mathrm{cross}}(w_V, w_H)$ by four quadrants $(\sigma_1, \sigma_2) \in \{+, -\}^2$. By reflections $x \mapsto -x$ and/or $y \mapsto -y$, all four have the same bound as the $(+, +)$ quadrant
+   $$
+   \Omega_{++}^{\mathbb T} \ :=\ \Big\{(x, y) \in [0, 1)^2 : \exists\, r_1, r_2 \in (0, \tfrac12] \text{ with } r_2 \le 2\int_x^{x + r_1} w_V(\xi)\,d\xi \text{ and } r_1 \le 2\int_y^{y + r_2} w_H(\eta)\,d\eta\Big\}.
+   $$
+   Extend $w_V, w_H$ $1$-periodically to $\mathbb R$, put $\widetilde F_V(x) := \int_0^x w_V(\xi)\,d\xi$ and $\widetilde F_H(y) := \int_0^y w_H(\eta)\,d\eta$ (both continuous and nondecreasing on $\mathbb R$), and apply the unit-Jacobian shear change of variables $(x, y) \in [0, 1)^2 \mapsto (w, y)$ with $w := 2\widetilde F_H(y) - x$ ($dx = -dw$ for each fixed $y$). Because $x \in [0, 1)$ and $0 \le \widetilde F_H(y) \le A_H$, every $(x, y) \in [0, 1)^2$ has $w \in (-1,\, 2 A_H)$. Fix $\epsilon > 0$, and for each $w \in (-1, 2 A_H)$ define the continuous nondecreasing function $G_w(\eta) := 2(1 + \epsilon)\widetilde F_V(2\widetilde F_H(\eta) - w)$ on $\eta \in [0, \frac32]$. Whenever $(x, y) \in \Omega_{++}^{\mathbb T}$ with witnesses $r_1, r_2 \in (0, \frac12]$, setting $y' := y + r_2 \in (y, \frac32]$ gives $2\widetilde F_H(y') - w = x + 2(\widetilde F_H(y') - \widetilde F_H(y)) \ge x + r_1$, so monotonicity of $\widetilde F_V$ yields
+   $$
+   G_w(y') - G_w(y) \ \ge\ 2(1 + \epsilon)\big(\widetilde F_V(x + r_1) - \widetilde F_V(x)\big) \ \ge\ (1 + \epsilon) r_2 \ >\ y' - y.
+   $$
+   Thus $y$ lies in the open rising-sun set $E_w := \{\eta \in (0, \frac32) : \exists\, \eta' \in (\eta, \frac32]\text{ with } G_w(\eta') - \eta' > G_w(\eta) - \eta\}$ (up to the null point $y = 0$). By Riesz's 1D Rising-Sun Lemma on $[0, \frac32]$, $|E_w| \le G_w(\frac32) - G_w(0) = 2(1 + \epsilon)(\widetilde F_V(C - w) - \widetilde F_V(-w))$ where $C := 2\widetilde F_H(\frac32) \le 4 A_H$. Integrating over $w \in (-1, 2 A_H)$ (substituting $u = -w \in (-2 A_H, 1) \subset (-1, 1)$ since $2 A_H < \frac12 < 1$, so $\int_{-2 A_H}^1 w_V(u + s)\,du \le \int_{-1}^1 w_V(u + s)\,du = 2 A_V$ for every $s \in [0, C]$) and Tonelli's theorem give
+   $$
+   \big|\Omega_{++}^{\mathbb T}\big|
+   \ \le\ \int_{-1}^{2 A_H}|E_w|\,dw
+   \ \le\ 2(1 + \epsilon)\int_0^C\left(\int_{-2 A_H}^1 w_V(u + s)\,du\right) ds
+   \ \le\ 2(1 + \epsilon)\cdot (4 A_H)\cdot (2 A_V).
+   $$
+   Letting $\epsilon \downarrow 0^+$ gives $|\Omega_{++}^{\mathbb T}| \le 16\,A_V A_H$; multiplying by $4$ quadrants proves (23.5).
+
+3. Assume WLOG the $3$ epochs are $V_1$ on $I_1 = [0, t_1]$, $H_1$ on $I_2 = [t_1, t_2]$, and $V_2$ on $I_3 = [t_2, 1]$ (swapping $x \leftrightarrow y$ handles $H_1 \to V_1 \to H_2$). Put $w_{V_1}(x) := \int_0^{t_1}|g'_V(\tau, x)|\,d\tau$, $w_{H_1}(y) := \int_{t_1}^{t_2}|g'_H(\tau, y)|\,d\tau$, and $w_{V_2}(x) := \int_{t_2}^1|g'_V(\tau, x)|\,d\tau$ ($L^1$ norms $A_{V_1}$, $A_{H_1} = A_H$, $A_{V_2}$ with $A_{V_1} + A_{V_2} = A_V$). Since $X_{\tau, 1}(z) \equiv x_0$ on $I_1$, $X_{\tau, 2}(z) \equiv y_1 := X_{t_1, 2}(z)$ on $I_2$, and $X_{\tau, 1}(z) \equiv x_2 := X_{t_2, 1}(z)$ on $I_3$, we have $\mathcal I_V(z) = w_{V_1}(x_0) + w_{V_2}(x_2)$ and $\mathcal I_H(z) = w_{H_1}(y_1)$.
+   - *(a)* Both $z \mapsto X_{t_1}(z) = (x_0, y_1)$ and $z \mapsto X_{t_2}(z) = (x_2, y_1)$ are area-preserving diffeomorphisms of $\mathbb T^2$. Hence Fubini gives $\iint_{\mathbb T^2} w_{V_1}(x_0) w_{H_1}(y_1)\,dz = \iint_{\mathbb T^2} w_{V_1}(x) w_{H_1}(y)\,dx\,dy = A_{V_1} A_{H_1}$ and $\iint_{\mathbb T^2} w_{V_2}(x_2) w_{H_1}(y_1)\,dz = A_{V_2} A_{H_1}$; summing proves $\iint_{\mathbb T^2}\mathcal I_V\mathcal I_H\,dz = A_V A_H$, and Markov's inequality yields (23.6).
+   - *(b)* Writing $\mathcal M_{\mathrm{fold}}^{\mathrm{all}}(b) = \bigcup_{n \ge 3}\operatorname{pr}_z\{(z, z', t, s) \in \mathbb T^2\times\mathbb T^2\times[0, 1]^2 : d_{\mathbb T^2}(z', z) \ge \frac1n,\ \Psi_{t, s}(z') = \Psi_{t, s}(z)\}$ shows $\mathcal M_{\mathrm{fold}}^{\mathrm{all}}(b)$ is $F_\sigma$ (hence Borel). Pass to the zero-mean comoving frame and partition $[0, 1]^2 = \bigcup_{a, b \in \{1, 2, 3\}}(I_a \times I_b)$:
+     - On the $5$ blocks $I_1\times I_1$, $I_1\times I_2$, $I_2\times I_2$, $I_3\times I_2$, and $I_3\times I_3$, $\Psi_{t, s}$ is injective on $\mathbb T^2$: on $I_1\times I_1$ (resp. $I_3\times I_3$), $X_{t, 1}(z) \equiv x_0$ (resp. $x_2$) fixes the first coordinate of $X_0(z)$ (resp. $X_{t_2}(z)$) and then $X_{s, 2}$ fixes the second; on $I_2\times I_2$, $X_{s, 2}(z) \equiv y_1$ fixes the second coordinate of $X_{t_1}(z)$ and $X_{t, 1}$ fixes the first; on $I_1\times I_2$ (resp. $I_3\times I_2$), $\Psi_{t, s} \equiv X_{t_1}$ (resp. $X_{t_2}$).
+     - On $I_1\times I_3$: $X_{t, 1}(z) \equiv x_0$ forces $x'_0 = x_0$ and $y'_1 \ne y_1$ in $(x_0, y_1) = X_{t_1}(z)$, while $X_{s, 2}(z) = y_1 + V_2(s, x_0 + h_1(y_1)) \bmod 1$ with $h_1(y) := \int_{t_1}^{t_2} g_H(\tau, y)\,d\tau$ ($\|h'_1\|_1 \le A_{H_1}$) and $V_2(s, x) := \int_{t_2}^s g_V(\tau, x)\,d\tau$ ($|\partial_x V_2(s, x)| \le w_{V_2}(x)$). Choosing the lift $\tilde y'_1 \in [\tilde y_1 - \frac12, \tilde y_1 + \frac12]\setminus\{\tilde y_1\}$ (put $r := |\tilde y'_1 - \tilde y_1| \in (0, \frac12]$), $\tilde y'_1 - \tilde y_1 + V_2(s, x_0 + h_1(\tilde y'_1)) - V_2(s, x_0 + h_1(\tilde y_1)) = k \in \mathbb Z$ forces $|V_2(s, x_0 + h_1(\tilde y'_1)) - V_2(s, x_0 + h_1(\tilde y_1))| = |k \mp r| \ge r$ for **every** $k \in \mathbb Z$, so the $s$-independent density $\mu_{x_0}(\eta) := w_{V_2}(x_0 + h_1(\eta))|h'_1(\eta)|$ obeys either $\int_{y_1}^{y_1 + r}\mu_{x_0}(\eta)\,d\eta \ge r$ (if $\tilde y'_1 > \tilde y_1$) or $\int_{y_1 - r}^{y_1}\mu_{x_0}(\eta)\,d\eta \ge r$ (if $\tilde y'_1 < \tilde y_1$). By Riesz's 1D Rising-Sun Lemma in both directions on $\mathbb T$, for each $x_0$ the $y_1$-measure is $\le 2\|\mu_{x_0}\|_{L^1(\mathbb T)}$; integrating over $x_0 \in \mathbb T$ gives $\le 2\|w_{V_2}\|_{L^1}\|h'_1\|_{L^1} \le 2\,A_{V_2} A_{H_1}$. Symmetrically in $(x_2, y_1) = X_{t_2}(z)$, $I_3\times I_1$ contributes $\le 2\,A_{V_1} A_{H_1}$.
+     - On $I_2\times I_1$: in $(x_0, y_1) = X_{t_1}(z)$, put $r_1 := d_{\mathbb T}(x'_0, x_0)$ and $r_2 := d_{\mathbb T}(y'_1, y_1)$ (not both $0$ since $z' \ne z$). Since $X_{\tau, 1} \equiv x_0$ on $[s, t_1]$ with $X_{s, 2}(z') = X_{s, 2}(z)$, $r_2 \le \int_{x_0 - r_1}^{x_0 + r_1} w_{V_1}(\xi)\,d\xi$; since $X_{\tau, 2} \equiv y_1$ on $[t_1, t]$ with $X_{t, 1}(z') = X_{t, 1}(z)$, $r_1 \le \int_{y_1 - r_2}^{y_1 + r_2} w_{H_1}(\eta)\,d\eta$. Hence $r_1, r_2 \in (0, \frac12]$ and $(x_0, y_1) \in \Omega_{\mathrm{cross}}(w_{V_1}, w_{H_1})$, giving measure $\le 64\,A_{V_1} A_{H_1}$ by Part 2. Symmetrically in $(x_2, y_1) = X_{t_2}(z)$, $I_2\times I_3$ lies in $X_{t_2}^{-1}(\Omega_{\mathrm{cross}}(w_{V_2}, w_{H_1}))$ of measure $\le 64\,A_{V_2} A_{H_1}$.
+
+     Summing all $9$ blocks gives $|\mathcal M_{\mathrm{fold}}^{\mathrm{all}}(b)| \le 66(A_{V_1} + A_{V_2}) A_{H_1} = 66\,A_V A_H$, proving (23.7).
+   - *(c)* For any $z \in \Omega_{\mathrm{Lag}}(b)$ with witnesses $r, D \in (0, \frac12]$, we have $D \le \int_{y_1 - r}^{y_1 + r}(2 w_{H_1})(\eta)\,d\eta$ and $\frac12 r \le \int_{x_0 - D}^{x_0 + D} w_{V_1}(\xi)\,d\xi + \int_{x_2 - D}^{x_2 + D} w_{V_2}(\xi)\,d\xi$, so either $X_{t_1}(z) = (x_0, y_1) \in \Omega_{\mathrm{cross}}(4 w_{V_1}, 2 w_{H_1})$ or $X_{t_2}(z) = (x_2, y_1) \in \Omega_{\mathrm{cross}}(4 w_{V_2}, 2 w_{H_1})$. Part 2 and area preservation of $X_{t_1}, X_{t_2}$ give $|\Omega_{\mathrm{Lag}}(b)| \le 64(4 A_{V_1})(2 A_{H_1}) + 64(4 A_{V_2})(2 A_{H_1}) = 512\,A_V A_H$, proving (23.8). $\square$
+
+---
+
+### 23.2 Continuum Fold-to-TV Dichotomy and Unconditional Continuous-Time $4$-Epoch Non-Monotone Resolution [PROVED]
+
+On the discrete torus $\mathbb Z_N^2$, every composition of elementary shears obeys the unstopped bound $\#\mathcal M_{\mathrm{fold}}^{\mathrm{ep}} \le 2\,\#\mathrm{empty}$ (`refs/construct-notes.md` Theorem 18.2(2c)). Theorem 23.2 shows that in the continuum $\mathbb T^2$, the natural pushforward-TV analogue $\nu_\Phi := (\Phi_1, \mathrm{pr}_2)_\#\mathrm{Leb}_{\mathbb T^2}$ (with $\|\mu\|_{\mathrm{TV}} := \sup_{E\subset\mathbb T^2\text{ Borel}}|\mu(E)| = \frac12\|\mu\|_{\mathcal M}$) **cannot** control unstopped folds even for $2$-step flows, because $3$-to-$1$ branches of slopes $+4, -2, +4$ and $-2, +4, -2$ cancel to exact unit density $\frac14 + \frac12 + \frac14 \equiv 1$ simultaneously on both $\pm S$ ramps — yet stopping at $\tau = \tau_{1/16}$ restores universal continuum fold-to-TV dominance for all $m_{\mathrm{sw}} = \infty$, and combining Theorem 23.1 with $2$-step fiber pushforward bounds resolves all continuous-time **4-epoch non-monotone** flows unconditionally.
+
+**Theorem 23.2 (Unstopped-vs.-Stopped Continuum Fold-to-TV Dichotomy and Continuous-Time $4$-Epoch Non-Monotone Bounds).**
+
+1. *(Continuum refutation of unstopped fold-to-pushforward-TV dominance)* For every $\delta \in (0, \frac12]$ and every $\eta > 0$, there exists a smooth $2$-step pure $S_V + S_H$ flow $b_\eta$ on $[0, 1]\times\mathbb T^2$ ($\Phi_\eta = X_1 = H_1\circ V_1$) with $A_V \le \delta$ and $A_H \le \delta$ such that
+   $$
+   \big|\mathcal M_{\mathrm{fold}}^{\mathrm{ep}}(b_\eta)\big| \ >\ \frac14\,\delta^2 \ \ge\ \frac14\,A_V A_H,
+   \qquad\text{while}\qquad
+   \big\|\nu_{\Phi_\eta} - \mathrm{Leb}\big\|_{\mathrm{TV}} \ <\ \eta.
+   \tag{23.9}
+   $$
+   *(Sharp-target audit: $b_\eta$ has $m_{\mathrm{sw}} = 1$, so `(S1)` holds unconditionally on $b_\eta$ and it cannot mix at cost $o(L/\log L)$; its folds lie inside $\{U(1, z) W(1, z) = 3 \ge \frac{1}{16}\}$ and are eliminated by $\tau_{1/16}$.)*
+
+2. *(Universal stopped fold-to-pushforward-TV dominance — all $m_{\mathrm{sw}} = \infty$)* Let $b$ be **any** smooth non-monotone pure $S_V + S_H$ flow on $[0, 1]\times\mathbb T^2$ ($m_{\mathrm{sw}} = \infty$). For every $0 \le s \le t \le 1$, putting $\Phi_{s\to t} := X_t\circ X_s^{-1}$ and $\nu_{X_{s\to t}} := ((\Phi_{s\to t})_1, \mathrm{pr}_2)_\#\mathrm{Leb}_{\mathbb T^2}$,
+   $$
+   \big|\mathcal M_{\mathrm{fold}}^{(t, s)}(b)\big| \ \le\ \frac{225}{89}\,\big\|\nu_{X_{s\to t}} - \mathrm{Leb}\big\|_{\mathrm{TV}}
+   \qquad\Big(\text{and }\big|\mathcal M_{\mathrm{fold}}^{(t, 0)}(b)\big| \ \le\ \frac{15}{7}\,\big\|\nu_{X_t} - \mathrm{Leb}\big\|_{\mathrm{TV}}\Big),
+   \tag{23.10}
+   $$
+   and symmetrically for $0 \le t \le s \le 1$, $|\mathcal M_{\mathrm{fold}}^{(t, s)}(b)| \le \frac{225}{89}\|\tilde\nu_{X_{t\to s}} - \mathrm{Leb}\|_{\mathrm{TV}}$ with $\tilde\nu_{X_{t\to s}} := (\mathrm{pr}_1, (\Phi_{t\to s})_2)_\#\mathrm{Leb}_{\mathbb T^2}$.
+
+3. *(Unconditional continuous-time $4$-epoch non-monotone fold, `(TOY-2B)`, and fixed-scale Sub-regime 2D bounds)* For **every** smooth $4$-epoch non-monotone pure $S_V + S_H$ flow $b$ on $[0, 1]\times\mathbb T^2$ ($V_1 \to H_1 \to V_2 \to H_2$ or $H_1 \to V_1 \to H_2 \to V_2$, arbitrary time-dependent smooth profiles),
+   $$
+   \big|\mathcal M_{\mathrm{fold}}(b)\big| \ \le\ \big|\mathcal M_{\mathrm{fold}}^{\mathrm{all}}(b)\big| \ \le\ 256\,A_V A_H,
+   \qquad
+   \Big|\Big\{z \in \mathbb T^2 : \mathcal I_V(z)\,\mathcal I_H(z) \ge \frac{1}{16}\Big\}\Big| \ \le\ 276\,A_V A_H,
+   \tag{23.11}
+   $$
+   and for every fixed pair $(r, D) \in (0, \frac12]^2$, $|\Omega(r, D)| \le 296\,A_V A_H$.
+
+*Proof.*
+1. Define the continuous $1$-periodic bi-balanced sawtooth $u_{\mathrm{PL}}(s)$ equal to $3 s$ on $[0, \frac14]$, $\frac32 - 3 s$ on $[\frac14, \frac34]$, and $3 s - 3$ on $[\frac34, 1]$ ($\operatorname{TV}_{[0, 1]}(u_{\mathrm{PL}}) = 3$, $\|u_{\mathrm{PL}}\|_\infty = \frac34$). Check both $1$-periodic maps $\phi_\pm(s) := s \pm u_{\mathrm{PL}}(s) \bmod 1$:
+   - $\phi_+(s)$ maps $[0, \frac14]$, $[\frac14, \frac34]$, and $[\frac34, 1]$ affinely onto $[0, 1]$ with slopes $+4, -2, +4$, so $(\phi_+)_\#\mathrm{Leb}_{\mathbb T}$ has constant density $\frac14 + \frac12 + \frac14 \equiv 1$ ($3$-to-$1$ a.e.);
+   - on $\mathbb R$, $k + \phi_-(s)$ maps $[0, \frac14]$ onto $[k - \frac12, k]$ (slope $-2$), $[\frac14, \frac34]$ onto $[k - \frac12, k + \frac32]$ (length $2$, slope $+4$, covering $\mathbb R$ $2$-to-$1$ as $k$ varies over $\mathbb Z$), and $[\frac34, 1]$ onto $[k + 1, k + \frac32]$ (slope $-2$), so summing over $k \in \mathbb Z$ gives $(\phi_-)_\#\mathrm{Leb}_{\mathbb T}$ exact constant density $\frac12 + 2\cdot\frac14 \equiv 1$ (also $3$-to-$1$ a.e.).
+
+   Now fix $\delta \in (0, \frac12]$, put $S := \frac{3}{\delta} \ge 6$ and $w_y := \frac16\delta^2 \le \frac{1}{24}$ ($2 w_y < \frac{1}{12}$), and for integer $N \ge 64$ and $\sigma \in (0, \frac{1}{64})$ let $v_{1, \mathrm{PL}}(x) := \frac{1}{N S} u_{\mathrm{PL}}(N x)$ ($\operatorname{TV}_{\mathbb T}(v_{1, \mathrm{PL}}) = \frac{3}{S} = \delta$, $\|v_{1, \mathrm{PL}}\|_\infty = \frac{3}{4 N S}$) and let $h_{1, \mathrm{PL}}(y)$ ($1$-periodic) equal $S y$ on $[0, w_y]$, $S(2 w_y - y)$ on $[w_y, 2 w_y]$, and $0$ on $[2 w_y, 1]$ ($\operatorname{TV}_{\mathbb T}(h_{1, \mathrm{PL}}) = 2 S w_y = \delta$). Convolving with a symmetric nonnegative mollifier $\phi_r \in C_c^\infty(-r, r)$ ($\int\phi_r = 1$), set $v_1 := v_{1, \mathrm{PL}} * \phi_{\sigma/N} \in C^\infty(\mathbb T)$ and $h_1 := h_{1, \mathrm{PL}} * \phi_{1/(N S)} \in C^\infty(\mathbb T)$, generating $\Phi = H_1\circ V_1$ with $A_V, A_H \le \delta$ and fiber map $T_{y_0}(x_0) := \Phi_1(x_0, y_0) = x_0 + h_1(y_0 + v_1(x_0)) \bmod 1$.
+   - Outside $B_x := \{x_0 \in \mathbb T : \operatorname{dist}(N x_0 \bmod 1, \{0, \frac14, \frac34\}) < \sigma\}$ ($|B_x| \le 6\sigma$), $v_1(x_0) = v_{1, \mathrm{PL}}(x_0)$.
+   - For $y_0 \in Y_{\mathrm{good}} := [\frac{2}{N S}, w_y - \frac{2}{N S}]\cup[w_y + \frac{2}{N S}, 2 w_y - \frac{2}{N S}]$ ($|Y_{\mathrm{good}}| = \frac13\delta^2 - \frac{8}{N S}$), $|v_1(x_0)| \le \frac{3}{4 N S} < \frac{1}{N S}$ keeps $y_0 + v_1(x_0)$ at distance $> \frac{1}{N S}$ from $\{0, w_y, 2 w_y\}$, where $h_1$ is exact affine of slope $\pm S$. Hence $T_{y_0}$ agrees outside $B_x$ with $T_{y_0}^{\mathrm{PL}}(x_0) = \frac{k + \phi_\pm(s)}{N} + c_\pm(y_0) \bmod 1$ ($x_0 = \frac{k + s}{N}$), which satisfies $(T_{y_0}^{\mathrm{PL}})_\#\mathrm{Leb}_{\mathbb T} = \mathrm{Leb}_{\mathbb T}$, so for every Borel $E \subset \mathbb T$, $|(T_{y_0})_\#\mathrm{Leb}(E) - |E|| = |\mathrm{Leb}(T_{y_0}^{-1}(E)) - \mathrm{Leb}((T_{y_0}^{\mathrm{PL}})^{-1}(E))| \le |B_x| \le 6\sigma$. Moreover, on the $+S$ strip (and similarly on the $-S$ strip), every $s \in [\sigma, 1 - \sigma]$ with $\phi_+(s) \in (4\sigma, 1 - 4\sigma)$ (measure $\ge 1 - 8\sigma$) has a distinct partner $s' \ne s$ outside the $\sigma$-corners with $\phi_+(s') = \phi_+(s)$ (and on $-S$, every target outside a $4\sigma$-set has $\ge 2$ preimages outside $B_x$), giving $|\mathcal M_{\mathrm{fold}}^{\mathrm{ep}}| \ge (\frac13\delta^2 - \frac{8}{N S})(1 - 12\sigma)$.
+   - For $y_0 \notin [-\frac{2}{N S}, 2 w_y + \frac{2}{N S}]$, $h_1(y_0 + v_1(x_0)) \equiv 0$, so $(T_{y_0})_\#\mathrm{Leb} = \mathrm{Leb}_{\mathbb T}$; the three transition strips around $0, w_y, 2 w_y$ (total $y_0$-measure $\frac{12}{N S}$) contribute $\le \frac{12}{N S} = \frac{4\delta}{N}$ to $\|\nu_\Phi - \mathrm{Leb}\|_{\mathrm{TV}}$.
+
+   Thus $\|\nu_\Phi - \mathrm{Leb}\|_{\mathrm{TV}} \le 2 w_y\cdot 6\sigma + \frac{4\delta}{N} = 2\delta^2\sigma + \frac{4\delta}{N}$; choosing $\sigma = \min(\frac{1}{100}, \frac{\eta}{4\delta^2})$ and $N > \max(\frac{64}{\delta^3}, \frac{8\delta}{\eta})$ yields (23.9).
+
+2. If $s = t$, $\Psi_{t, t} = X_t$ is a global bijection and $\mathcal M_{\mathrm{fold}}^{(t, t)}(b) = \emptyset$. Fix $0 \le s < t \le 1$. First recall the $4$-line stopped-Jacobian clamp (`refs/construct-notes.md` Theorem 15.2(3a)): for $z \in \Omega_{t, s}$, $r := \max(t, s) < \tau(z)$ implies $U(r, z) W(r, z) \le \frac{1}{16}$; from $\dot a = \mathbf 1_{T_H} g'_H c$ and $\dot c = \mathbf 1_{T_V} g'_V a$ with $(a_0, c_0) = (1, 0)$, putting $A_* := \sup_{\theta \in [0, r]}|a_\theta(z) - 1|$ gives $|c_\theta(z)| \le (1 + A_*) U(\theta, z)$ and $A_* \le (1 + A_*) U(r, z) W(r, z) \le \frac{1}{16}(1 + A_*)$, so $A_* \le \frac{1}{15}$, $|c_\theta(z)| \le \frac{16}{15} U(\theta, z)$, and symmetrically $|d_\theta(z) - 1| \le \frac{1}{15}$ and $|b_\theta(z)| \le \frac{16}{15} W(\theta, z)$. Hence $\det D\Psi_{t, s}(z) = a_t(z) d_s(z) - b_t(z) c_s(z) \in [\frac{196 - 16}{225}, \frac{256 + 16}{225}] = [\frac{4}{5}, \frac{272}{225}]$ (and at $s = 0$, $\det D\Psi_{t, 0}(z) = a_t(z) \in [\frac{14}{15}, \frac{16}{15}]$).
+
+   Under the area-preserving diffeomorphism $z_* = (x_*, y_*) := X_s(z)$, we have $(\Psi_{t, s}\circ X_s^{-1})(x_*, y_*) = (T_{y_*}(x_*), y_*)$ with $T_{y_*}(x_*) := (\Phi_{s\to t})_1(x_*, y_*)$, so $\det D X_s \equiv 1$ gives $T'_{y_*}(x_*) = \det D\Psi_{t, s}(z) \in [\frac{4}{5}, \frac{272}{225}]$ everywhere on $G_{t, s} := X_s(\Omega_{t, s})$. Set $F_{t, s} := X_s(\mathcal M_{\mathrm{fold}}^{(t, s)}(b))$ ($F_\sigma$, hence $\sigma$-compact) and $Q_{t, s} := (\Psi_{t, s}\circ X_s^{-1})(F_{t, s}) \subset \mathbb T^2$ ($\sigma$-compact, hence Borel). Every $(x_{**}, y_*) \in Q_{t, s}$ has $k(x_{**}, y_*) \ge 2$ preimages $x_1, \dots, x_k$ with $(x_j, y_*) \in F_{t, s}$ and $T_{y_*}(x_j) = x_{**}$, so $S(x_{**}, y_*) := \sum_{j=1}^k(T'_{y_*}(x_j))^{-1} \ge 2\cdot\frac{225}{272} = \frac{225}{136}$ (and $\ge \frac{15}{8}$ when $s = 0$). By the 1D smooth area formula on $F_{t, s}$ (where $T'_{y_*} \ge \frac45 > 0$), $|\mathcal M_{\mathrm{fold}}^{(t, s)}(b)| = |F_{t, s}| = \iint_{Q_{t, s}} S(x_{**}, y_*)\,dx_{**}\,dy_* \ge \frac{225}{136}|Q_{t, s}|$, while $F_{t, s} \subset (\Psi_{t, s}\circ X_s^{-1})^{-1}(Q_{t, s})$ gives $\nu_{X_{s\to t}}(Q_{t, s}) \ge |F_{t, s}|$. Subtracting yields
+   $$
+   \big\|\nu_{X_{s\to t}} - \mathrm{Leb}\big\|_{\mathrm{TV}}
+   \ \ge\ \nu_{X_{s\to t}}(Q_{t, s}) - |Q_{t, s}|
+   \ \ge\ \Big(1 - \frac{136}{225}\Big)|F_{t, s}|
+   \ =\ \frac{89}{225}\,\big|\mathcal M_{\mathrm{fold}}^{(t, s)}(b)\big|
+   $$
+   (and $\ge (1 - \frac{8}{15})|F_{t, 0}| = \frac{7}{15}|\mathcal M_{\mathrm{fold}}^{(t, 0)}(b)|$ at $s = 0$), proving (23.10). Swapping $x \leftrightarrow y$ gives the $0 \le t \le s \le 1$ bound.
+
+3. Assume WLOG $b$ has epochs $V_1$ on $[0, t_1]$, $H_1$ on $[t_1, t_2]$, $V_2$ on $[t_2, t_3]$, and $H_2$ on $[t_3, 1]$ (costs $A_{V_1} + A_{V_2} = A_V$, $A_{H_1} + A_{H_2} = A_H$), in the zero-mean comoving frame. Cover $[0, 1]^2$ by four regions:
+   - *Region I ($[0, t_3]^2$):* $b|_{[0, t_3]}$ is $3$-epoch ($V_1\to H_1\to V_2$), contributing $\le 66(A_{V_1} + A_{V_2}) A_{H_1}$ by Theorem 23.1(3b).
+   - *Region II ($[0, t_1]\times(t_3, 1]$):* $X_{t, 1}(z) \equiv X_{0, 1}(z)$ on $[0, t_1]$ and $X_{s, 2}(z) \equiv X_{t_3, 2}(z)$ on $[t_3, 1]$, so $\Psi_{t, s} \equiv \Psi_{0, t_3}$, which is already counted in Region I ($0$ extra measure).
+   - *Region III ($[t_1, 1]^2$):* $X_\tau\circ X_{t_1}^{-1}$ on $[t_1, 1]$ is $3$-epoch ($H_1\to V_2\to H_2$), contributing $\le 66 A_{V_2}(A_{H_1} + A_{H_2})$ by Theorem 23.1(3b) and area preservation of $X_{t_1}$.
+   - *Region IV ($(t_3, 1]\times[0, t_1)$):* Suppose $z \ne z'$ satisfy $\Psi_{t, s}(z') = \Psi_{t, s}(z)$ for some $t \in (t_3, 1]$ and $s \in [0, t_1)$. Put $\rho_0 := d_{\mathbb T}(x'_0, x_0)$, $\rho_1 := d_{\mathbb T}(y'_1, y_1)$, $\rho_2 := d_{\mathbb T}(x'_2, x_2)$, and $\rho_3 := d_{\mathbb T}(y'_3, y_3)$ (where $(x_0, y_1) = X_{t_1}(z)$, $(x_2, y_1) = X_{t_2}(z)$, $(x_2, y_3) = X_{t_3}(z)$). Since $X_{\tau, 1} \equiv x_0$ on $[0, t_1]$ and $X_{s, 2}(z') = X_{s, 2}(z)$, bijectivity of $X_s$ forces $\rho_0 \in (0, \frac12]$, and integrating over $[s, t_1]$ gives $\rho_1 \le \int_{x_0 - \rho_0}^{x_0 + \rho_0} w_{V_1}(\xi)\,d\xi$.
+     - *Case A ($\rho_2 \le \frac12\rho_0$):* On $[t_1, t_2]$ ($X_{\tau, 2} \equiv y_1$), $d_{\mathbb T}(x'_2 - x'_0, x_2 - x_0) \ge \rho_0 - \rho_2 \ge \frac12\rho_0 > 0$, forcing $\rho_1 > 0$ and $\rho_0 \le \int_{y_1 - \rho_1}^{y_1 + \rho_1}(2 w_{H_1})(\eta)\,d\eta$; thus $X_{t_1}(z) \in \Omega_{\mathrm{cross}}(w_{V_1}, 2 w_{H_1})$, contributing $\le 128\,A_{V_1} A_{H_1}$ by Theorem 23.1(2).
+     - *Case B ($\rho_2 > \frac12\rho_0 > 0$):* On $[t_3, t]$ ($X_{\tau, 2} \equiv y_3$, $X_{t_3, 1} = x_2$, and $X_{t, 1}(z') = X_{t, 1}(z)$), we get $\rho_2 \le \int_{y_3 - \rho_3}^{y_3 + \rho_3} w_{H_2}(\eta)\,d\eta$, forcing $\rho_3 > 0$.
+       - If $\rho_3 \le 2\rho_1$, put $\tilde\rho_1 := \min(\frac12, 2\rho_1) \in [\rho_3, \frac12]$: then $\tilde\rho_1 \le \int_{x_0 - \rho_0}^{x_0 + \rho_0}(2 w_{V_1})$ and $\rho_0 < 2\rho_2 \le \int_{y_3 - \tilde\rho_1}^{y_3 + \tilde\rho_1}(2 w_{H_2})$, so $(x_0, y_3) = F(X_{t_1}(z)) \in S := \Omega_{\mathrm{cross}}(2 w_{V_1}, 2 w_{H_2})$ ($|S| \le 256 A_{V_1} A_{H_2}$), where $F(x_0, y_1) := (x_0,\, y_1 + v_2(x_0 + h_1(y_1)))$ ($h_1 := \int_{t_1}^{t_2} g_H(\tau, \cdot)\,d\tau$, $v_2 := \int_{t_2}^{t_3} g_V(\tau, \cdot)\,d\tau$) is a smooth degree-$1$ map of $\mathbb T^2$ with $\det D F(x_0, y_1) - 1 = v'_2(x_0 + h_1(y_1)) h'_1(y_1)$. By the degree-$1$ TV lemma (`refs/construct-notes.md` Theorem 18.2(1a): writing $Z := \{\det D F = 0\}$, $\|F_\#\mathrm{Leb} - \mathrm{Leb}\|_{\mathrm{TV}} \le \frac12(|Z| + \iint_{\mathbb T^2\setminus Z}|\sum_{w\in F^{-1}(q)}|\det D F(w)|^{-1} - 1|\,dq) \le \frac12\iint_{\mathbb T^2}|\det D F - 1| = \frac12\|v'_2\|_1\|h'_1\|_1 \le \frac12 A_{V_2} A_{H_1}$), this subcase has measure $|F^{-1}(S)| \le |S| + \frac12 A_{V_2} A_{H_1} \le 256\,A_{V_1} A_{H_2} + \frac12\,A_{V_2} A_{H_1}$.
+       - If $\rho_3 > 2\rho_1$, then on $[t_2, t_3]$ ($X_{\tau, 1} \equiv x_2$), $\frac12\rho_3 < \rho_3 - \rho_1 \le \int_{x_2 - \rho_2}^{x_2 + \rho_2} w_{V_2}(\xi)\,d\xi$, so $X_{t_3}(z) = (x_2, y_3) \in \Omega_{\mathrm{cross}}(2 w_{V_2}, w_{H_2})$, contributing $\le 128\,A_{V_2} A_{H_2}$.
+
+   Summing Regions I–IV gives $|\mathcal M_{\mathrm{fold}}^{\mathrm{all}}(b)| \le 194 A_{V_1} A_{H_1} + 256 A_{V_1} A_{H_2} + 132.5 A_{V_2} A_{H_1} + 194 A_{V_2} A_{H_2} \le 256\,A_V A_H$. Combining $|\mathcal M_{\mathrm{fold}}(b)| \le 256 A_V A_H$ with $|\{\mathcal I_V\mathcal I_H \ge \frac{1}{16}\}| \le |\mathcal M_{\mathrm{fold}}(b)| + 20 A_V A_H$ (proved in Theorem 23.3(2) below; cf. `refs/construct-notes.md` Theorem 15.2(3b)) and $|\Omega(r, D)| \le |\mathcal M_{\mathrm{fold}}(b)| + 40 A_V A_H$ (`refs/construct-notes.md` Theorem 17.3(2)) completes (23.11). $\square$
+
+---
+
+### 23.3 All-$m_{\mathrm{sw}}$ Advected Half-Space Conservation, Epoch-Capped Monotone Stopped Energy, and $4$-Epoch Blowup of Unstopped Cross-Energy [PROVED]
+
+**Theorem 23.3 (Advected Half-Space Conservation Law, Epoch-Capped Stopped Energy $\mathcal E_{c_*}(t)$, and $4$-Epoch Unstopped Blowup).**
+
+1. *(All-$m_{\mathrm{sw}}$ advected half-space conservation and sharp $\frac14$-coarea rate)* Let $b$ be any smooth pure $S_V + S_H$ flow on $[0, 1]\times\mathbb T^2$ ($m_{\mathrm{sw}} = \infty$) in the zero-mean comoving frame ($\int_{\mathbb T} g_V(t, x)\,dx = \int_{\mathbb T} g_H(t, y)\,dy = 0$), and let $\widehat X_t : \mathbb R^2 \to \mathbb R^2$ ($\widehat X_0 = \mathrm{id}_{\mathbb R^2}$) be its $\mathbb Z^2$-equivariant lift with inverse $(\xi_t, \eta_t) := \widehat X_t^{-1}$. For each $y_0, x_0 \in \mathbb R$, define
+   $$
+   \mathcal A_V(t, y_0) \ :=\ \frac12\int_0^1\int_{-\infty}^\infty\big|\mathbf 1_{\{\eta_t(x, y) \le y_0\}} - \mathbf 1_{\{y \le y_0\}}\big|\,dy\,dx,
+   \qquad
+   \mathcal A_H(t, x_0) \ :=\ \frac12\int_0^1\int_{-\infty}^\infty\big|\mathbf 1_{\{\xi_t(x, y) \le x_0\}} - \mathbf 1_{\{x \le x_0\}}\big|\,dx\,dy.
+   $$
+   Then $\mathcal A_V(t, y_0)$ is **identically constant in $t$** on every horizontal subinterval of $T_H$ for every $y_0 \in \mathbb R$ (and $\mathcal A_H(t, x_0)$ on $T_V$ for every $x_0 \in \mathbb R$), is $1$-periodic in $y_0$ with $\int_0^1\mathcal A_V(t, y_0)\,dy_0 = \frac12\iint_{[0, 1)^2}|\widehat X_{t, 2}(z) - z_2|\,dz$, and satisfies for all $0 \le t_1 \le t_2 \le 1$:
+   $$
+   \left|\int_0^1\mathcal A_V(t_2, y_0)\,dy_0 - \int_0^1\mathcal A_V(t_1, y_0)\,dy_0\right| \ \le\ \frac18\,A_V([t_1, t_2]),
+   \qquad
+   \left|\int_0^1\mathcal A_H(t_2, x_0)\,dx_0 - \int_0^1\mathcal A_H(t_1, x_0)\,dx_0\right| \ \le\ \frac18\,A_H([t_1, t_2]).
+   \tag{23.12}
+   $$
+
+2. *(Epoch-capped monotone stopped-energy law, fold-set sandwich, and $4$-epoch unstopped cross-energy blowup)* For any $c_* > 0$ and any smooth pure $S_V + S_H$ flow $b$ on $[0, 1]\times\mathbb T^2$ ($m_{\mathrm{sw}} = \infty$), define the stopped cross-energy
+   $$
+   \mathcal E_{c_*}(t) \ :=\ \iint_{\mathbb T^2} U\big(\tau_{c_*}(z)\wedge t,\, z\big)\,W\big(\tau_{c_*}(z)\wedge t,\, z\big)\,dz \qquad (t \in [0, 1]).
+   \tag{23.13}
+   $$
+   - *(a)* $\mathcal E_{c_*}(t)$ is continuous and nondecreasing on $[0, 1]$ with $\mathcal E_{c_*}(0) = 0$, obeys the epoch-capped increment bound across every horizontal epoch $H_m = [s_m, \tilde s_m] \subset T_H$ (with $w_{H_m}(y) := \int_{s_m}^{\tilde s_m}|g'_H(t, y)|\,dt$)
+     $$
+     0 \ \le\ \mathcal E_{c_*}(\tilde s_m) - \mathcal E_{c_*}(s_m)
+     \ \le\ \iint_{\mathbb T^2}\min\!\Big(c_*,\; \mathbf 1_{\{\tau_{c_*}(X_{s_m}^{-1}(x, y)) > s_m\}}\,U\big(s_m, X_{s_m}^{-1}(x, y)\big)\,w_{H_m}(y)\Big)\,dx\,dy
+     \tag{23.14}
+     $$
+     (and symmetrically across every vertical epoch $V_k \subset T_V$), and at $c_* = \frac{1}{16}$ satisfies the universal two-sided sandwich
+     $$
+     \frac{1}{16}\,\Big|\Big\{z \in \mathbb T^2 : \mathcal I_V(z)\,\mathcal I_H(z) \ge \frac{1}{16}\Big\}\Big|
+     \ \le\ \mathcal E_{1/16}(1)
+     \ \le\ \frac54\,A_V A_H \;+\; \frac{1}{16}\,\big|\mathcal M_{\mathrm{fold}}(b)\big|
+     \tag{23.15}
+     $$
+     (in particular, $\mathcal E_{1/16}(1) \le 17.25\,A_V A_H$ for every $4$-epoch non-monotone flow by Theorem 23.2(3)).
+   - *(b)* In sharp contrast to the $3$-epoch conservation law (23.6), for every $\delta \in (0, \frac14)$ there exists a $4$-epoch $C^\infty$ pure $S_V + S_H$ flow $b_\delta$ on $[0, 1]\times\mathbb T^2$ with $A_V < \frac14\delta$ and $A_H \le \frac32\delta$ such that
+     $$
+     \iint_{\mathbb T^2}\mathcal I_V(z)\,\mathcal I_H(z)\,dz \ \ge\ \frac{39}{64}\,\delta \ >\ \frac{4}{3\delta}\,A_V A_H \ \xrightarrow{\delta \to 0^+}\ +\infty,
+     \tag{23.16}
+     $$
+     while $\mathcal E_{1/16}(1) \le 17.25\,A_V A_H < \frac{26}{4}\,\delta^2$ (and $b_\delta$ has $m_{\mathrm{sw}} = 3$, hence satisfies `(S1)`).
+
+*Proof.*
+1. Since $|\eta_t(x, y) - y| \le \int_0^t\|g_V(\tau)\|_\infty\,d\tau < \infty$, the integrand of $\mathcal A_V(t, y_0)$ vanishes for $|y - y_0|$ large. On any $[t_a, t_b] \subset T_H$, $\eta_t(x, y) = \eta_{t_a}(x - \int_{t_a}^t g_H(\tau, y)\,d\tau,\, y)$ and $1$-periodicity in $x$ give $\mathcal A_V(t, y_0) \equiv \mathcal A_V(t_a, y_0)$. Because $\eta_t(x, \tilde y + k) = \eta_t(x, \tilde y) + k$ ($k \in \mathbb Z$), $\mathcal A_V(t, y_0 + 1) = \mathcal A_V(t, y_0)$, and tiling $\mathbb R = \bigsqcup_{k\in\mathbb Z}[-k, 1 - k)$ in Tonelli's theorem gives $\int_0^1\mathcal A_V(t, y_0)\,dy_0 = \frac12\iint_{[0, 1)^2}|\eta_t(x, \tilde y) - \tilde y|\,dx\,d\tilde y = \frac12\iint_{[0, 1)^2}|\widehat X_{t, 2}(z) - z_2|\,dz$ by area preservation of $\widehat X_t \bmod \mathbb Z^2$. For any $g \in C^\infty(\mathbb T)$ with $\int_{\mathbb T} g = 0$, writing $E_\lambda := \{x \in \mathbb T : g(x) > \lambda\}$ (so $\#\partial E_\lambda \ge 2$ for a.e. $\lambda \in (\min g, \max g)$ on the circle $\mathbb T$) and applying the 1D coarea formula gives
+   $$
+   \|g\|_{L^1(\mathbb T)}
+   \ =\ \int_{\mathbb T}\Big|\int_{\mathbb T}\big(g(x) - g(x')\big)\,dx'\Big|\,dx
+   \ \le\ \iint_{\mathbb T^2}|g(x) - g(x')|\,dx\,dx'
+   \ =\ \int_{-\infty}^\infty 2|E_\lambda|(1 - |E_\lambda|)\,d\lambda
+   \ \le\ \frac14\int_{-\infty}^\infty \#\partial E_\lambda\,d\lambda
+   \ =\ \frac14\,\|g'\|_{L^1(\mathbb T)}.
+   $$
+   Hence $\big|\int_0^1\mathcal A_V(t_2, y_0)\,dy_0 - \int_0^1\mathcal A_V(t_1, y_0)\,dy_0\big| \le \frac12\int_{[t_1, t_2]\cap T_V}\iint_{[0, 1)^2}|g_V(\tau, X_{\tau, 1} z)|\,dz\,d\tau \le \frac18 A_V([t_1, t_2])$, proving (23.12).
+
+2. *(a)* For every $z \in \mathbb T^2$, $t \mapsto P(t, z) := U(\tau_{c_*}(z)\wedge t, z) W(\tau_{c_*}(z)\wedge t, z)$ is continuous, nondecreasing, starts at $0$, and satisfies $P(t, z) \le c_*$ everywhere (with equality $P(1, z) = c_*$ on $\{\mathcal I_V\mathcal I_H \ge c_*\}$). On $H_m = [s_m, \tilde s_m]$, $P(\tilde s_m, z) - P(s_m, z)$ vanishes when $\tau_{c_*}(z) \le s_m$, while when $\tau_{c_*}(z) > s_m$ it is bounded both by $P(\tilde s_m, z) \le c_*$ and by $U(s_m, z)(W(\tilde s_m, z) - W(s_m, z)) = U(s_m, z)\,w_{H_m}(X_{s_m, 2} z)$; changing variables $(x, y) = X_{s_m}(z)$ proves (23.14). At $c_* = \frac{1}{16}$, $P(1, z) = \frac{1}{16}$ on $\{\mathcal I_V\mathcal I_H \ge \frac{1}{16}\}$ gives the lower bound in (23.15). For the upper bound, put $G := \mathbb T^2\setminus\mathcal M_{\mathrm{fold}}(b)$: on $\mathcal M_{\mathrm{fold}}(b)$ we have $P(1, z) \le \frac{1}{16}$, while on $G$, Tonelli's theorem gives $\iint_G P(1, z)\,dz = \int_{T_V}\int_{T_H}\big(\iint_{G\cap\Omega_{t, s}}|g'_V(t, \Psi_{t, s, 1} z)|\,|g'_H(s, \Psi_{t, s, 2} z)|\,dz\big)\,ds\,dt \le \frac54 A_V A_H$ since $\Psi_{t, s}$ is injective on $G\cap\Omega_{t, s}$ with $\det D\Psi_{t, s} \ge \frac45$ (Theorem 23.2(2) proof; cf. `refs/construct-notes.md` Theorem 15.2(3b)), proving (23.15).
+
+   *(b)* Fix $\delta \in (0, \frac14)$, put $M := \lceil\frac{4}{\delta}\rceil \ge 16$, $p := \frac{1}{M}$, $\sigma := \frac{\delta}{16 M}$, $\gamma := \frac{\sigma}{16}$, $\beta := \frac{p}{32}$ ($\sigma < \frac12\beta$), $y_* := -\frac12 M\gamma\sigma$, and $\rho_y := \frac14 M\gamma\sigma$, and let $\phi_r \in C_c^\infty(-r, r)$ be a symmetric nonnegative mollifier ($\int\phi_r = 1$). Run four uniform-in-time epochs of duration $\frac14$ (multiplying spatial profiles by $4$) generating $X_1 = H_2\circ V_2\circ H_1\circ V_1$ (extending the $3$-step focusing map of `refs/construct-notes.md` Theorem 16.2(3) by a focused $4$th shear $H_2$):
+   - $g_{V_1} := g_{V_1, \mathrm{PL}} * \phi_{\sigma/8}$, with $g_{V_1, \mathrm{PL}}$ $p$-periodic equal to $s$ on $[0, \sigma]$, $2\sigma - s$ on $[\sigma, 2\sigma]$, and $0$ on $[2\sigma, p]$ ($A_{V_1} \le 2 M\sigma = \frac{\delta}{8}$; $g'_{V_1}(x_0) = 1$ for $x_0\bmod p \in [\frac18\sigma, \frac78\sigma]$);
+   - $g_{H_1} := g_{H_1, \mathrm{PL}} * \phi_{\gamma/128}$, with $g_{H_1, \mathrm{PL}}$ equal to $\frac{y}{M\gamma}$ on $[0, \gamma]$, $\frac{2\gamma - y}{M\gamma}$ on $[\gamma, 2\gamma]$, and $0$ on $[2\gamma, 1]$ ($A_{H_1} \le \frac{2}{M} \le \frac{\delta}{2}$; $g_{H_1}(y_1) = \frac{y_1}{M\gamma}$ on $[\frac{1}{128}\gamma, \frac{127}{128}\gamma]$);
+   - $g_{V_2} := g_{V_2, \mathrm{PL}} * \phi_{\beta/2}$, with $g_{V_2, \mathrm{PL}}$ $p$-periodic equal to $-M\gamma s$ on $[0, \frac78 p]$ and returning linearly to $0$ on $[\frac78 p, p]$ ($A_{V_2} \le \frac74 M\gamma < \frac{\delta}{128}$; $g_{V_2}(x) = -M\gamma s$ for $s := x\bmod p \in [\beta, \frac78 p - \beta]$);
+   - $g_{H_2} := g_{H_2, \mathrm{PL}} * \phi_{\rho_y/8}$, with $g_{H_2, \mathrm{PL}}$ the symmetric tent on $[y_* - \rho_y, y_* + \rho_y]$ of peak $\frac12\delta$ ($A_{H_2} \le \delta$; $|g'_{H_2}(y)| = \frac{\delta}{2\rho_y}$ for $|y - y_*| \in [\frac18\rho_y, \frac78\rho_y]$).
+
+   In Eulerian coordinates $(x, y) := X_{3/4}(z)$ (area-preserving), whenever $|y - y_*| \in [\frac18\rho_y, \frac78\rho_y]$ ($y$-measure $\frac32\rho_y$) and $s := x\bmod p \in [\beta, \frac78 p - \beta]$ ($x$-measure $\frac{13}{16}$), writing $y = y_* + \tilde y$ ($|\tilde y| \le \rho_y$) gives $y_1 := y - g_{V_2}(x) = M\gamma(s - \frac12\sigma) + \tilde y \in (\frac{5}{256}\gamma, \frac78\gamma) \subset [\frac{1}{128}\gamma, \frac{127}{128}\gamma]$, so $g_{H_1}(y_1) = s - \frac12\sigma + \frac{\tilde y}{M\gamma}$ and $x_0 := x - g_{H_1}(y_1) \equiv \frac12\sigma - \frac{\tilde y}{M\gamma} \in [\frac14\sigma, \frac34\sigma] \pmod p$. Hence $\mathcal I_V(z) \ge |g'_{V_1}(x_0)| = 1$ and $\mathcal I_H(z) \ge |g'_{H_2}(y)| = \frac{\delta}{2\rho_y}$ on a set of area $\frac{13}{16}\cdot\frac32\rho_y = \frac{39}{32}\rho_y$, yielding $\iint_{\mathbb T^2}\mathcal I_V\mathcal I_H\,dz \ge \frac{39}{64}\delta$, while $A_V < \frac14\delta$ and $A_H \le \frac32\delta$ give $A_V A_H < \frac38\delta^2$ and $\frac{39/64}{3/8} = \frac{13}{8} > \frac43$, proving (23.16). $\square$
+
+---
+
+### 23.4 Numerical Verification of Theorems 23.1–23.3 [NUMERICAL]
+
+Verified in `Test 9` of `scripts/verify_sharp_target_s1_s2.c` (`clang -O2 -Wall -Wextra -Werror -lm`, zero warnings, all assertions passing across `Tests 1–9`):
+1. **Theorem 23.1 (1D monotone-envelope pocket identity, log-free $\Omega_{\mathrm{cross}}$, and continuous-time $3$-epoch conservation & fold bound):** On a $64$-oscillation single-pocket continuous $1$-periodic profile ($\epsilon = 0.01$, $4096$ nodes, $\operatorname{TV}_{\mathbb T}(g) = 10.68$), every folded point lay inside $(E_+(\psi_\epsilon)\cup E_-(\psi_\epsilon))\bmod 1$ ($0$ uncovered folds, $|\mathcal C_+| = |\mathcal C_-| = 1$) with $|F(\psi)| = 0.2473 \le |(E_+\cup E_-)\bmod 1| = 0.2517 \le \frac{|\mathcal C_+| + |\mathcal C_-|}{1 - \epsilon}\operatorname{osc}_{\mathbb T}(g) = 0.8818 \ll \operatorname{TV}_{\mathbb T}(g) = 10.68$. On a steep $3$-epoch non-monotone trigonometric flow $V_1\to H_1\to V_2$ ($\max|v'_1 h'_1| = 1.208 > 1$, $200\times 200$ grid, $7$ time slices), $\iint_{\mathbb T^2}\mathcal I_V\mathcal I_H/(A_V A_H) = 0.999720 \approx 1$, $|\Omega_{\mathrm{cross}}(w_V, w_H)|/(A_V A_H) = 1.052 \le 64$, and $|\mathcal M_{\mathrm{fold}}^{\mathrm{all}}|/(A_V A_H) = 0.292 \le 66$.
+2. **Theorem 23.2(1)–(2) (Unstopped sawtooth blowup vs. stopped fold-to-TV dominance):** On the smoothed bi-balanced $\pm 3$ sawtooth $2$-step flow ($\delta = 0.24$, $N \in \{8, 32, 256\}$), $|\mathcal M_{\mathrm{fold}}^{\mathrm{ep}}|/\delta^2 = (0.259, 0.289, 0.328) > \frac14$ stayed bounded below while $\|\nu_\Phi - \mathrm{Leb}\|_{\mathrm{TV}} = (0.01217, 0.00493, 0.00029) \to 0$ (ratio $> 65\times$ at $N = 256$). On a genuinely non-empty stopped-fold plateau-swap flow ($|\mathcal M_{\mathrm{fold}}^{(1, 0)}| > 0$), $|\mathcal M_{\mathrm{fold}}^{(1, 0)}|/\|\nu_\Phi - \mathrm{Leb}\|_{\mathrm{TV}} = 1.964 \le \frac{15}{7} \approx 2.143 \le \frac{225}{89} \approx 2.528$.
+3. **Theorem 23.2(3) & Theorem 23.3 (Advected half-space conservation, sharp $\frac14$-coarea, and $4$-epoch focusing blowup vs. stopped energy):** Across $4$ cuts $y_0$, horizontal shear advection preserved $\mathcal A_V(t, y_0)$ (smooth diff $7.11\times 10^{-7}$, sharp indicator diff $3.81\times 10^{-5}$), and a steepened zero-mean square wave attained $\|g\|_{L^1}/\|g'\|_{L^1} = 0.2486 \le \frac14$. On the $4$-epoch sheet-focusing cascade across $\delta \in \{0.24, 0.12, 0.06\}$, **unstopped** $\iint_{\mathbb T^2}\mathcal I_V\mathcal I_H/(A_V A_H) = (18.79, 37.40, 74.37)$ doubled at each halving of $\delta$, whereas **stopped** $\mathcal E_{1/16}(1)/(A_V A_H) = (0.329, 0.329, 0.332) \le 17.25$ and $|\{\mathcal I_V\mathcal I_H \ge \frac{1}{16}\}|/(A_V A_H) \le 276$ remained uniformly bounded.
+
+---
+
 ## Changelog of Revisions Following `referee.md`
 
 - **2026-11-26 15:15 EST (`referee.md` Entry 1, item 12):** Revised the heading of §3 and the heading and introductory scope statement of §3.2 to state accurately that Proposition 3.3 and Theorem 3.4 address decompositions at a single spatial scale $\rho$ with fixed shear count $K$ (and do not exclude multiscale decompositions across regions of varying sizes or $K = K(\rho) \to \infty$); also moved the heuristic rate remark formerly at the end of §3.2 into its own subsection §3.4 `[HEURISTIC]`.

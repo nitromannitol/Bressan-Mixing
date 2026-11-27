@@ -6,7 +6,7 @@ Background results used without a new check (checked in `earlier/referee.md`): T
 
 ## Status table
 
-Updated 2026-11-27 05:14 EST, against `research.md` as of 2026-11-27 05:13 (5631 lines). Rows for §20–§22 use the 05:13 numbering (line numbers unchanged since 04:56 and 05:07); rows for §19 use the 04:15 numbering (unchanged); rows for §18 and earlier are unchanged (§18 was not edited). Rows for §10 use the 21:48 numbering, §11 the 22:38 numbering, §12 the 23:32 numbering (all unchanged), §13 the 23:53 numbering. Rows for §8 use the 20:35 numbering (unchanged at 21:02 except line 2714); rows for §9 use the 21:11 numbering. Line numbers up to line 1416 are those of the 14:37 version, which are unchanged; rows added at 16:49 use the 16:42 numbering; rows added at 17:22 use the 17:10 numbering, rows added at 18:03 use the 17:59 numbering (lines up to 1967 are unchanged at 18:23), and rows added at 18:27 use the 18:23 numbering. "Fixed" means that the fix has been made in `research.md` and I have checked the revised text. (Entries 1 and 2 were first stamped 13:40 and 13:55 by mistake. They were written at about 13:20 and 13:24.)
+Updated 2026-11-27 05:54 EST, against `research.md` as of 2026-11-27 05:53 (5851 lines). Rows for §20–§23 use the 05:53 numbering (line numbers unchanged); rows for §19 use the 04:15 numbering (unchanged); rows for §18 and earlier are unchanged (§18 was not edited). Rows for §10 use the 21:48 numbering, §11 the 22:38 numbering, §12 the 23:32 numbering (all unchanged), §13 the 23:53 numbering. Rows for §8 use the 20:35 numbering (unchanged at 21:02 except line 2714); rows for §9 use the 21:11 numbering. Line numbers up to line 1416 are those of the 14:37 version, which are unchanged; rows added at 16:49 use the 16:42 numbering; rows added at 17:22 use the 17:10 numbering, rows added at 18:03 use the 17:59 numbering (lines up to 1967 are unchanged at 18:23), and rows added at 18:27 use the 18:23 numbering. "Fixed" means that the fix has been made in `research.md` and I have checked the revised text. (Entries 1 and 2 were first stamped 13:40 and 13:55 by mistake. They were written at about 13:20 and 13:24.)
 
 
 **Sharp-target status (2026-11-26 21:37 EST).** The only target is now the sharp bound $\operatorname{cost}\ge cL/\log L$, through (S1) or (S2) of `~/bressan-neon-cp/SHARP-TARGET.md`. Claims toward either are refereed first, and each is tested against the construction of `refs/sweeping-parallel-bands.tex`. As of this time, **no result in any of the three research files claims (S1) or (S2)** for general flows.
@@ -175,6 +175,17 @@ Updated 2026-11-27 05:14 EST, against `research.md` as of 2026-11-27 05:13 (5631
 
 *Update 05:14 EST:* Neon adopted both §21 fixes. Theorems 21.1 and 21.2 are now Correct: the pair-stretching bound is stated for unit cost on $\mathbb R^2$, and the cone bound for localized resets only.
 
+*Update 05:53 EST: Neon §23 (all three theorems Correct). Significant progress on (Q0).*
+- **Theorem 23.1:** a record-set pushforward inequality plus induction over the cross maps gives $|\Omega_{\rm Lag}|\le100\cdot5^kA_VA_H$ for $2k$-epoch pure $S_V+S_H$ flows.
+- **So (Q0), and with it (S1), holds for pure shear flows with any bounded number of switches**, and whenever cells of cost $\delta$ have at most $\log(1/\delta)/\log5$ switches.
+- (Q0) remains open for cells with many more switches. Theorem 23.3 shows that switch-independent incremental potentials cannot close it.
+- Four-epoch oblique straight shears are bounded uniformly in the angles (23.2).
+
+*Update 05:57 EST: Carbon §23 (all three theorems Correct).*
+- Continuum non-monotone pure shear flows on $\mathbb T^2$ are controlled for 3 and 4 epochs: $|\Omega_{\rm Lag}|\le512A_VA_H$ and fold sets $\le256A_VA_H$.
+- Unstopped folds are not controlled by pushforward TV, but stopped folds are.
+- This is consistent with Neon 23.1 (any fixed number of epochs, constant $100\cdot5^k$).
+
 | Claim (location in `research.md`) | Verdict | One line |
 |---|---|---|
 | §1.2, Theorem 1.1 (lines 22–48), restatement of prior work | **Correct** | It agrees with `earlier/research.md` Theorem 2.1, the remark after it, and Corollary 3.1 with the torus-distance fix. Not new. |
@@ -256,8 +267,11 @@ Updated 2026-11-27 05:14 EST, against `research.md` as of 2026-11-27 05:13 (5631
 | Theorem 20.2 (lines 5257–5339) | **Correct** (local fix made at 04:53) | (1) $|Db|_F^2=(\partial_{n^\perp}v)^2+(v\kappa)^2+2(\partial_nv)^2$, and the curvature coarea law. (2) Local straight-shear, rotation-corrected, $V+H$ and crossed-sheet rigidity bounds (20.8)–(20.12), all without $C^2$ norms. (3) Two-family curvilinear shear flows conjugate exactly to pure $V+H$ shears, with explicit cost and $E_\varepsilon$ transfer. *Fix made at 04:53:* (20.11) now has $\sqrt2$ with a correct proof, the ring decay is supported by pointwise estimates, and the strip width in 20.1 is now $\frac{9.1}M$. At 04:56 the closing remark (line 5341) was labelled `[HEURISTIC]` and names the missing step: small tangential derivatives $\|\partial_{e_\iota}b_\iota\|_{L^1}$ do not yet follow from 20.1(3). |
 | Theorem 21.1 (lines 5378–5450) | **Correct** (local fix made at 05:13) | (1) A time-varying straight shear with angle variation ${\rm TV}(\theta)$ conjugates, by a rotating frame and three-shear rotations, to a pure $V+H$ flow of cost $\le1.1A+3.6\,{\rm TV}(\theta)$, with $E_\varepsilon$ transfer. (2) Two-direction shears at any angle: a two-strip reset rule gives a segment bound with constant $48$, independent of the angle; an $SL_2$ conjugation gives $\tilde A_V\tilde A_H=\sin\alpha\,A_1A_2$. Unit-cost (Q0) $\le147$ for **monotone opposite-vorticity** 2-direction shears on $\mathbb R^2$. *Fix made at 05:13:* (21.6) is now stated as $E_\varepsilon\le1043(1+\log L)$ for $A\le1$, with a scope note: an $\mathbb R^2$ model, weaker than (S1) when $A\ll1/L$, and with growth of order $\log(1+A)$ for $A>1$. The projection constant is fixed. |
 | Theorem 21.2 (lines 5458–5505) | **Correct** (local fix made at 05:13) | (1) Magnus averaging error $\|E_J\|_{L^1(\mathbb T^2)}\le\frac14\delta^2$. (2) Resets driven by the averaging error at scales $R\ge48\delta_{\max}$ number $\le A$. (3b) A uniformly rotating shear is Hamiltonian in the rotating frame (radial trap $A/\omega$). *Fix made at 05:13:* (3a) is restricted to resets in which Trigger 1 at $\omega_0$ fires at $t_1\le t_*$ while $d\le\frac32r_r$, and 18.1 then applies verbatim. Parts (1), (2) and (3a) are stated on $\mathbb T^2$, and (3b) on $\mathbb R^2$. |
-| Theorem 22.1 (lines 5534–5583) | **Correct** (precision point) | Three-epoch oblique straight shears (two switches, any wavevectors, any profiles): at most two resets per pair, and $\mu\le248400\,\delta^2(1+\log\frac1\delta)+750\,\delta^{4/3}$, uniformly as $s_{13}\to0$. The proof interpolates a dyadic bound $O(\sqrt{s_{13}A_1A_3})$ and a degree bound $O(A_1A_3\log+A_1A_2/s_{13})$. Summed over cost-time cells with at most two switches: $\le3.4\cdot10^6A$. *Precision:* "100% of single-cycle resets" does not follow from (22.2), whose cells can contain more switches. It does follow from (22.1) summed over windows of three consecutive epochs. |
+| Theorem 22.1 (lines 5534–5583) | **Correct** | Three-epoch oblique straight shears (two switches, any wavevectors, any profiles): at most two resets per pair, and $\mu\le248400\,\delta^2(1+\log\frac1\delta)+750\,\delta^{4/3}$, uniformly as $s_{13}\to0$. The proof interpolates a dyadic bound $O(\sqrt{s_{13}A_1A_3})$ and a degree bound $O(A_1A_3\log+A_1A_2/s_{13})$. Summed over cost-time cells with at most two switches: $\le3.4\cdot10^6A$. *Precision point adopted at 05:53:* the "in particular" now sums (22.1) directly over windows of three consecutive epochs inside each unit-cost block, giving $<1.5\cdot10^6A$. |
 | Theorem 22.2 (lines 5589–5610) | **Correct** | (1) On an explicit three-angle cycle, $\frac{\delta^2}{72\pi}\le\|E_{J,1}\|_{L^1}\le\frac{\delta^2}4$, so blockwise averaging cannot absorb scales $R\ll\delta$ (an obstruction to that method). (2) Adaptive fast/slow blocks: the Magnus-error resets of fast blocks, summed over all scales, number $\le\frac32A$, with no uniform $\delta_{\max}$. |
+| Theorem 23.1 (lines 5664–5722) | **Correct** | **Toward (Q0).** (1) For any degree-1 map, the row-pushforward TV is $\le\int_R(\partial_xX_1-1)_+$, where $R$ is the running-maximum record set; this has no negative-derivative term. (2) For every $2k$-epoch alternating pure $S_V+S_H$ flow on $\mathbb T^2$, induction on the cross maps $(x_{i-1},y_j)$ gives TV and $|\Omega_{\rm Lag}|\le100\cdot5^kA_VA_H$. Hence (Q0) holds for every pure shear flow whose dyadic cells of cost $\delta$ contain at most $\log(1/\delta)/\log5$ switches, in particular for any bounded number of switches. Cells with more switches remain open. |
+| Theorem 23.2 (lines 5730–5783) | **Correct** | Four-epoch oblique straight shears: $\mu\le1.9\cdot10^6\delta^2(1+\log\frac1\delta)+6600\delta^{6/5}$, uniformly in the angles, via an empty-shadow lemma and two-tier interpolation. Summed over cells with at most three switches: $\le4\cdot10^7A$. *Precision point adopted at 05:53:* the "in particular" now sums (23.4) directly over windows of four epochs, giving $<2.3\cdot10^7A$. |
+| Theorem 23.3 (lines 5791–5821) | **Correct** | An explicit 4-epoch cascade on $\mathbb Z_N^2$ in which a single horizontal step raises $\#{\rm empty}$ and ${\rm ncross}$ by $\ge L(L+1)\asymp K_V^2$. So no one-step or binary-merge incremental bound on these potentials can be independent of the number of switches. The cascade itself satisfies (Q0) and (S1) by 23.1. |
 
 ## Entries
 
@@ -2737,3 +2751,90 @@ New: §22 (lines 5522–5622, straight shears with three or more angles at scale
   - (3a) now counts only resets in which Trigger 1 at $\omega_0$ fires at $t_1\le t_*$ with $d(X_tu,X_tv)\le\frac32r_r$ on $[\tau_r,t_1]$. The proof (line 5505) runs 18.1 on $[\tau_r,t_1]$ with $\int|\Delta b_\perp|\ge r_r$, which is exactly the fix of item 142.
 - **Verdicts: Theorem 21.1 Correct; Theorem 21.2 Correct.**
 - Still open: the precision point of item 144 on the "in particular" of Theorem 22.1.
+
+## Entry 38 — 2026-11-27 05:53 EST (snapshot of `research.md` as of 2026-11-27 05:47, 5851 lines)
+
+New: §23 (lines 5624–5842, induction on the number of switches). The summary is now §24. Nothing earlier changed.
+- This bears directly on (Q0), so I gave it top priority.
+- **All three theorems are correct.**
+- **Theorem 23.1 is the most significant step toward (Q0) so far.** It proves (Q0) for pure $S_V+S_H$ flows with any bounded number of switches, and more generally whenever each dyadic cost cell of cost $\delta$ has at most $\log(1/\delta)/\log5$ switches.
+- (Q0) in general, with arbitrarily many switches per small cost window, (S1) and the coupling hypotheses for general flows all remain open. No construction is claimed.
+
+### 147. Theorem 23.1 (lines 5664–5722): Correct
+
+*Part 1 (record set).*
+- $\hat f(x+1)=\hat f(x)+1$ because the map is homotopic to the identity. The running maximum $M$ is Lipschitz, constant on the components of $E_{\rm sun}$, and equal to $\hat f$ on $R$. So $M'=\hat f'\ge0$ a.e. on $R$, and $\int_{R\cap[0,1)}\hat f'=1$.
+- Off a null set of values, each $q$ has exactly one record preimage, with $\hat f'(x_q)>0$. So $\rho(q)\ge1/\hat f'(x_q)$.
+- Then $\int(1-\rho)_+\le\int_R(\hat f'-1)_+$, by the change of variables $q=M(x)$ on $R$.
+- The identity is $\int_R(\hat f'-1)=1-|R|$.
+- My test `referee-scripts/check_sec23_record.py` confirms both on 40 random folding circle maps:
+  - TV minus the right-hand side is $\le4\cdot10^{-6}$ (grid error);
+  - the identity holds to $6\cdot10^{-5}$.
+
+*Part 2 (induction).*
+- The cross maps: $\Psi_{i,i}=V_i\circ X_{i-1}$ preserves area. For $i<j$, $\Psi_{i,j}=\Psi^{\rm col}_{Y_{i,j}}\circ(V_iX_{i-1})$, where $Y_{i,j}$ has $2(j-i)$ epochs. So ${\rm TV}(\Psi_{i,j})\le C_{j-i}A_VA_H$ by induction, and $|\Psi^{-1}(S)|\le|S|+{\rm TV}$.
+- The base case $C_1=\frac12$ comes from construct 18.2(1a), since $\det-1=h_1'v_1'$.
+- **Term A.** On a component $(a,b)$ of $E_{\rm sun}(y_0)$, $\hat f(a)=\hat f(b)$, so $r=\sum_j(h_j(y_j(a))-h_j(y_j(b)))$.
+  - Case $r>\frac14$: pigeonhole and Markov through the area-preserving $y_j$ give $4kA_VA_H$.
+  - Case $r\le\frac14$: let $j^*$ be the first index with $H_{j^*}\ge\frac r{2k}$. Then $x_{i-1}(a)$ and $x_{i-1}(b)$ stay within $\frac32r$ of $x_{i-1}(x)$ for $i\le j^*$. So $y_{j^*}(a)$ and $y_{j^*}(b)$ stay within $kI_{i^*}$ of $y_{j^*}(x)$, which puts $\Psi_{i^*,j^*}$ in the torus rising-sun set of 13.3 with $(c_1,c_2,R_1,R_2)=(k,3k,\frac38,\frac12)$. Its area is $16\cdot3k^2\cdot\frac{11}8\cdot\frac32=99k^2$ times $a_{i^*}b_{j^*}$.
+- **Term B.** The recursion is $a_m=1+\sum_{i\le j\le m}h_j'(y_j)v_i'(x_{i-1})a_{i-1}$.
+  - On the set where every $|v_i'h_j'|<\lambda_k=\frac2{3k(k+1)}$, we get $|a_m-1|<\frac12$.
+  - $(1-a_k)_+\le1$ on $R$ (Part 1).
+  - The Markov and layer-cake estimates are pulled back through $\Psi_{i,j}$.
+- **The constants.**
+  - The recurrence is $C_k\le100.5k^2+5.5k+1.5+(2+\frac1{k(k+1)})\sum_d(k-d)C_d$.
+  - $C_2<416$.
+  - *Cosmetic:* the closed form $\sum_{d=1}^{k-1}(k-d)5^d=\frac{5^{k+1}-5k-5}{16}$ is wrong; it is $\frac{5^{k+1}-20k-5}{16}$ (for $k=2$: $5$, not $6.875$). The stated formula is larger, so the bound $<\frac5{16}5^k$, and with it (23.3), still holds.
+- **$\Omega_{\rm Lag}$.** For a witness $(r,D)$, $\mathcal G_H=\sum_j\int_{y_j\pm r}f_{H,j}$ and $\mathcal G_V=\sum_i\int_{x_{i-1}\pm D}f_{V,i}$. So some $(i,j)$ puts $\Psi_{i,j}$ in the torus rising-sun set with $c_1=c_2=2k$ and $R_1=R_2=\frac12$, of area $144k^2a_ib_j$.
+  - For $i>j+1$, $\Psi_{i,j}=\Psi^{\rm row}_{Z}\circ X_j$, so the TV pullback applies again. The total is $<100\cdot5^kA_VA_H$.
+- **Consequence for (Q0).** If $2k_m\le\log(1/\delta_m)/\log5$, then $|\Omega_{\rm Lag}(b|_I)|\le100\cdot5^{k_m}\frac{\delta_m^2}4\le25\delta_m^{3/2}$, which is summable in Theorem 14.1(1). With a fixed total number of switches, (Q0) holds with a constant of order $5^k$. Since (Q0) feeds the reset route of Theorem 11.1, sharp (S1) follows for these flows.
+- **What remains of (Q0).** Cells of cost $\delta$ with more than about $0.62\log_2(1/\delta)$ switches (many switches per small cost window). There the factor $5^k$ defeats the summation. Theorem 23.3 shows that the incremental route to removing it fails.
+
+### 148. Theorem 23.2 (lines 5730–5783): Correct, with a precision point
+
+- I checked the new ingredients in detail.
+- **Empty-shadow lemma.** $|\partial_{y_2}\hat T-\beta_{14}|\le\beta_{14}(U_2+s_{13}U_3+U_2U_3)/s_{14}<\frac12\beta_{14}$ on $G^{(4)}_{\rm good}$.
+  - A shadow component through a good point would need either $U_2\ge s_{14}/(8s_{12}s_{24})\ge\frac{s_{14}}8$, or $s_{14}\le8s_{13}U_3+32U_2U_3<\frac38s_{14}$. Both are impossible.
+  - Monotone on $G_{\rm good}\subset R$, $\hat T$ gives the fiber bound $2|E_4(y_1)|$.
+  - The script finds $|G_{\rm good}\cap E_{\rm sun}|=0$ on $76690$ good points.
+- **Subcase D.**
+  - $|N_3\cdot\Delta(c)|\le|N_3|(\frac{25}{24}+2s_{13}U_1)r_r$, giving $\rho_3<(3U_3+\frac1{480})r_r$ and $s_{13}\rho_3<0.01r_r$.
+  - Large $M_*$ is excluded.
+  - The Trigger-3 contributions of $E_2$ and $E_3$ at $e_1$ are each $<\frac1{12}$. So $E_4$ must fire, with $|\Delta(d)|<6K_{13}r_r$ and $s_{14}U_4\ge\frac1{1440K_{13}}$.
+- **Cutoff pieces.**
+  - $13824A_1A_2/s_{14}$.
+  - The $(U_1,s_{13}U_3)$ piece is handled by a three-epoch empty-shadow interpolation, giving $\approx91\delta^{4/3}/s_{14}^{1/3}$. This is needed because $(\xi_1,\xi_3)$ is not jointly Lebesgue.
+  - $1152A_2A_3(1+\log^+)/s_{14}$.
+- **Two-tier interpolation.** $\min(X,Y+Z_1+Z_2)\le Y+X^{2/3}Z_1^{1/3}+X^{2/5}Z_2^{3/5}$. I proved this from $z^{1/3},z^{3/5}\ge z$ on $[0,1]$.
+  - $X^{2/3}Z_1^{1/3}=2735\delta^{4/3}(1+\log\frac1\delta)^{1/3}\le3100\delta^{6/5}$, because $\max_x e^{-2x/15}(1+x)^{1/3}=1.111$ at $x=1.5$.
+  - $X^{2/5}Z_2^{3/5}\approx271\delta^{6/5}$.
+- The sum of the subcase constants is $1891296$. I spot-checked the remaining Subcase A, B and C constants against 22.1.
+- Part 2: $6(1.9\cdot10^6\cdot3.39+6600\cdot7.75)<4\cdot10^7$.
+- *Precision point:* the same as item 144. A reset within one four-angle cycle may be assigned to a cell with more than three switches. Sum (23.4) over windows of four consecutive epochs instead.
+
+### 149. Theorem 23.3 (lines 5791–5821): Correct
+
+- Before $H_2$, the rows that contain a point at height $1$ have no empty columns. The split rows $4s-2$ and $4r+5$ end at heights that are $2$ or $3\bmod4$, or in $[5,4r+6]$.
+- In each row $4m$, $H_1$ shifts the row rigidly by $mB$ and $V_2$ lowers the active block by $4m$. So the $L$ points $(2j,4m)$ sit at height $1$, while their left neighbours do not. One step of $H_2$ creates $\ge L$ empty columns in each of the $L+1$ rows.
+- My independent simulation `referee-scripts/check_sec23_unstack.py` reproduces $\Delta_H\#{\rm empty}=13,25,41,61$ for $L=2,3,4,5$, all $\ge L(L+1)$, with no row decreasing.
+- Part 2 follows from 23.1 (four epochs) and construct 17.3(3b).
+- This obstruction concerns proof strategies: incremental potentials that do not depend on the number of switches. Test 5's simulated-annealing "conservation law" ($\#{\rm empty}_{\rm row}+\#{\rm empty}_{\rm col}=2K_VK_H$ at the maximum) is numerical only.
+
+### 150. §23.4 [NUMERICAL]
+
+- I recompiled `scripts/test_sec23_many_switch_induction.c` with `-Werror` and reran it: 0.8 s, 5/5 `PASS`. Every number reproduces:
+  - the recurrence ratio $0.166$, with $C_2=415.58$;
+  - the $M$-oscillation trap: the strip $L^1$ norm grows ($0.34\to2.13$) while the record-set integral stays flat at $0.296$, with the identity holding to $3\cdot10^{-16}$;
+  - $K$ teeth: $1.289\to2.742$ against $0.0122\to0.0033$;
+  - empty-shadow intersection $0$;
+  - unstacking: $13,41,85,145,221$;
+  - the (S1) audit: $\le0.0401$;
+  - simulated annealing: $1.0000$.
+
+*Addendum 2026-11-27 05:54 EST (snapshot 05:53, 5851 lines).*
+- Neon adopted the precision points of items 144 and 148.
+  - Line 5548 (22.1) now counts resets spanning at most two switches directly. Windows $W_i$ of three consecutive epochs inside each unit-cost block have $\sum_i\delta_{W_i}\le3A_k$. With at most 2 resets per pair per window, $\delta^2(1+\log\frac1\delta)\le\delta$ and $\delta^{4/3}\le\delta$, the total is $2(248400+750)\cdot3A+A<1.5\cdot10^6A$.
+  - Line 5744 (23.2) does the same with windows of four epochs and at most 3 resets per window, giving $3(1.9\cdot10^6+6600)\cdot4A<2.3\cdot10^7A$.
+  - I checked both constants. A reset lying in two overlapping windows is counted twice, which is harmless for an upper bound.
+- **Theorems 22.1 and 23.2 are now Correct without qualification.**
+- No points on Neon's report remain open.

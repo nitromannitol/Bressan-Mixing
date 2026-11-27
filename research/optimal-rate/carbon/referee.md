@@ -9,7 +9,7 @@ Background results used without a new check:
 
 ## Status table
 
-Updated 2026-11-27 04:49 EST, against `research.md` as of 2026-11-27 04:45 (2858 lines). §22 rows use the 04:45 numbering; §21 rows use the 04:03 numbering (unchanged); §20 rows use the 02:51 numbering; §19 rows use the 02:19 numbering (unchanged); §18 rows use the 01:31 numbering (unchanged); §17 rows use the 23:58 numbering (unchanged). §16 rows use the 21:45 numbering. §15 rows use the 20:53 numbering; lines up to 1700 are unchanged from 20:09 except line 1623. Line numbers: §§1–3.1 unchanged; Proposition 3.3 is at line 418, Theorem 3.4 at line 428; §7 rows use the current numbering (Theorem 7.2 at line 774, Proposition 7.5 at line 895); Theorem 8.1 is at line 965; §9 rows use the 17:49 numbering (unchanged at 18:19), §10 rows the 18:19 numbering (unchanged at 18:36), §11 rows the 18:36 numbering (unchanged at 19:08), §12 rows the 19:08 numbering (unchanged at 19:59), §13 rows the 19:59 numbering (unchanged at 20:09), §14 rows the 20:09 numbering. No lower bound for general flows has been claimed. Theorem 9.1 shows that the route through $\eta^*$ (Theorem 7.2) is empty.
+Updated 2026-11-27 05:57 EST, against `research.md` as of 2026-11-27 05:54 (3135 lines). §23 rows use the 05:54 numbering; §22 rows use the 04:45 numbering (unchanged); §21 rows use the 04:03 numbering (unchanged); §20 rows use the 02:51 numbering; §19 rows use the 02:19 numbering (unchanged); §18 rows use the 01:31 numbering (unchanged); §17 rows use the 23:58 numbering (unchanged). §16 rows use the 21:45 numbering. §15 rows use the 20:53 numbering; lines up to 1700 are unchanged from 20:09 except line 1623. Line numbers: §§1–3.1 unchanged; Proposition 3.3 is at line 418, Theorem 3.4 at line 428; §7 rows use the current numbering (Theorem 7.2 at line 774, Proposition 7.5 at line 895); Theorem 8.1 is at line 965; §9 rows use the 17:49 numbering (unchanged at 18:19), §10 rows the 18:19 numbering (unchanged at 18:36), §11 rows the 18:36 numbering (unchanged at 19:08), §12 rows the 19:08 numbering (unchanged at 19:59), §13 rows the 19:59 numbering (unchanged at 20:09), §14 rows the 20:09 numbering. No lower bound for general flows has been claimed. Theorem 9.1 shows that the route through $\eta^*$ (Theorem 7.2) is empty.
 
 
 **Sharp-target status (2026-11-26 21:37 EST).** The only target is now the sharp bound $\operatorname{cost}\ge cL/\log L$, through (S1) or (S2) of `~/bressan-neon-cp/SHARP-TARGET.md`. Claims toward either are refereed first, and each is tested against the construction of `refs/sweeping-parallel-bands.tex`. As of this time, **no result in any of the three research files claims (S1) or (S2)** for general flows.
@@ -178,6 +178,17 @@ Updated 2026-11-27 04:49 EST, against `research.md` as of 2026-11-27 04:45 (2858
 
 *Update 05:14 EST:* Neon adopted both §21 fixes. Theorems 21.1 and 21.2 are now Correct: the pair-stretching bound is stated for unit cost on $\mathbb R^2$, and the cone bound for localized resets only.
 
+*Update 05:53 EST: Neon §23 (all three theorems Correct). Significant progress on (Q0).*
+- **Theorem 23.1:** a record-set pushforward inequality plus induction over the cross maps gives $|\Omega_{\rm Lag}|\le100\cdot5^kA_VA_H$ for $2k$-epoch pure $S_V+S_H$ flows.
+- **So (Q0), and with it (S1), holds for pure shear flows with any bounded number of switches**, and whenever cells of cost $\delta$ have at most $\log(1/\delta)/\log5$ switches.
+- (Q0) remains open for cells with many more switches. Theorem 23.3 shows that switch-independent incremental potentials cannot close it.
+- Four-epoch oblique straight shears are bounded uniformly in the angles (23.2).
+
+*Update 05:57 EST: Carbon §23 (all three theorems Correct).*
+- Continuum non-monotone pure shear flows on $\mathbb T^2$ are controlled for 3 and 4 epochs: $|\Omega_{\rm Lag}|\le512A_VA_H$ and fold sets $\le256A_VA_H$.
+- Unstopped folds are not controlled by pushforward TV, but stopped folds are.
+- This is consistent with Neon 23.1 (any fixed number of epochs, constant $100\cdot5^k$).
+
 | Claim (location in `research.md`) | Verdict | One line |
 |---|---|---|
 | Proposition 1.1 (lines 28–45) | **Correct** | A divergence-free trigonometric polynomial is a finite sum of shears, and Fejér means do not increase the cost. Elementary; it is the same observation as Proposition 3.2 of the Neon notes in another form. |
@@ -242,6 +253,9 @@ Updated 2026-11-27 04:49 EST, against `research.md` as of 2026-11-27 04:45 (2858
 | Theorem 22.1 (lines 2690–2731) | **Correct** | (1) Combining Neon 18.1 (resets cheap for their scale), Neon 18.2(2) (strained resets) and 21.1 bounds the counts by $O(A)$ plus $48\iint W^{\rm sev}_{\rm ov}|Db|$, where the overlap is taken only over the remaining unstrained resets below the $\frac12$ exponent. A bookkeeping combination. (2) A 1D flux-squeezing lemma, and a $\operatorname{div}$-free rigidity bound: a curved filament of width $\eta$ separating plateaus costs $\gtrsim\ell|\Delta U|\mathcal D_{\rm line}/\eta$ unless the velocity on its side collars deviates. |
 | Theorem 22.2 (lines 2739–2785) | **Correct** | Disjoint comoving packets $\beta\nabla^\perp(\rho^2\chi(\xi)p(\zeta))$ with arbitrarily thin filaments ($|p''|\le C_2/\eta$): $\iint m\le40N_0\,\mathrm{cost}+C\sum|Q_\alpha|$, independent of $\eta$, of the Lipschitz norms, and of $L$. A restricted class of packet flows. |
 | Theorem 22.3 (lines 2793–2825) | **Correct** | Two-epoch straight-streamline shears with arbitrary wavevectors $N_1,N_2$: at most one reset per pair, $\Phi_{I\#}{\rm Leb}={\rm Leb}$, and $\mu(\text{reset})\le648A_1A_2(1+\log^+\frac1{18A_2})$, with no Lipschitz norm. Summed over cost-time cells with at most one direction switch: $\le2100A$. Cells with $\ge2$ switches, the multi-angle analogue of (Q0), remain open. |
+| Theorem 23.1 (lines 2874–2965) | **Correct** | **Toward (Q0).** (1) A pocket identity on $\mathbb T$ with a monotone envelope: the fold set of $y+g(y)$ has measure $\le{\rm TV}(g)$. (2) A log-free torus cross rising-sun bound, $|\Omega_{\rm cross}(w_V,w_H)|\le64A_VA_H$. (3) Three-epoch non-monotone pure shear flows on $\mathbb T^2$: $\iint\mathcal I_V\mathcal I_H=A_VA_H$ exactly, the all-times fold set has measure $\le66A_VA_H$, and $|\Omega_{\rm Lag}|\le512A_VA_H$. |
+| Theorem 23.2 (lines 2973–3034) | **Correct** | (1) A smooth 2-step sawtooth with folds $>\frac14\delta^2$ but pushforward TV $\to0$: unstopped folds are not controlled by TV in the continuum. (2) Stopped folds are: $|\mathcal M^{(t,s)}_{\rm fold}|\le\frac{225}{89}\,{\rm TV}$ for any number of switches. (3) Four-epoch non-monotone flows: $|\mathcal M^{\rm all}_{\rm fold}|\le256A_VA_H$, $|\{\mathcal I_V\mathcal I_H\ge\frac1{16}\}|\le276A_VA_H$, $|\Omega(r,D)|\le296A_VA_H$. |
+| Theorem 23.3 (lines 3040–3102) | **Correct** | (1) Advected half-space areas are conserved across each epoch in the other direction, with a $\frac18A$ rate. (2) The stopped energy $\mathcal E_{1/16}$ is monotone, bounded per epoch, and sandwiched by $\frac54A_VA_H+\frac1{16}|\mathcal M_{\rm fold}|$. A 4-epoch focusing flow makes the unstopped $\iint\mathcal I_V\mathcal I_H/(A_VA_H)\gtrsim1/\delta$ while $\mathcal E_{1/16}\le17.25A_VA_H$. |
 
 ## Entries
 
@@ -1644,3 +1658,74 @@ This bookkeeping is correct, and $\iint W|Db|\le M_{\rm ov}A$. It is a reformula
   - tiled dipoles: core minimum $1$, at most $1$ reset, with $M_0$ from $23.4$ to $1500$;
   - oblique filaments: $\mu=(0.00097,0.00063,0.00032)$, ratio $0.0198$, and $(0.00065,0.00059,0.00065)$ as $\eta\to0$.
 - Test 8a has an empty escape set, so it checks the bound only trivially.
+
+## Entry 28 — 2026-11-27 05:57 EST (snapshots of `research.md` as of 2026-11-27 05:47 and 05:54, 3135 lines)
+
+New: §23 (lines 2838–3113, non-monotone folding cascades in the continuum on $\mathbb T^2$). The 05:54 revision only reformats inline asides.
+- This bears on (Q0), so I gave it top priority.
+- **All three theorems are correct.**
+- The scope note is accurate. Bounds independent of the number of switches, for $\ge5$ epochs, are not claimed. Neither (S1) nor a construction is claimed.
+- These results are independent of Neon's §23. Neon's Theorem 23.1 covers any fixed number of epochs with constant $100\cdot5^k$. Carbon's give smaller constants for 3 and 4 epochs ($512$ and $296$), plus fold-set and stopped-energy control.
+
+### 96. Theorem 23.1 (lines 2874–2965): Correct
+
+- **(1) Pocket identity.** A fold partner with $\hat\psi(y_0')-\hat\psi(y_0)=k$ puts $y_0$ in $E_+$ (when $k\le0$) or in $E_-$ (when $k\ge1$, using $y_0'-1$).
+  - On each component the envelope is constant, which gives $(1-\epsilon)(b-a)=g(a)-g(b)$.
+  - For ${\rm TV}<1$, the components are disjoint arcs, and the descents add up to $\le V^-=\frac12{\rm TV}$ (and likewise for $E_-$). So $|F|\le{\rm TV}$.
+- **(2) Cross rising-sun.**
+  - Four quadrants. The unit-Jacobian change $w=2\tilde F_H(y)-x$ makes $G_w(\eta)=2(1+\epsilon)\tilde F_V(2\tilde F_H(\eta)-w)$ nondecreasing.
+  - A witness gives $G_w(y')-G_w(y)>y'-y$, so the Riesz rising-sun lemma gives $|E_w|\le G_w(\frac32)-G_w(0)$.
+  - Integrating over $w$ gives $2\cdot4A_H\cdot2A_V$, which uses $C\le4A_H$ and a window of length $<2$. The total is $16\cdot4=64$.
+- **(3) Three epochs.**
+  - (a) $(x_0,y_1)=X_{t_1}$ and $(x_2,y_1)=X_{t_2}$ both preserve area, so $\iint\mathcal I_V\mathcal I_H=A_{V_1}A_{H_1}+A_{V_2}A_{H_1}$ exactly.
+  - (b) Five of the nine time blocks are injective, as I checked.
+    - For $I_1\times I_3$: $|k\mp r|\ge r$ for $r\in(0,\frac12]$ and every integer $k$. The one-sided rising-sun bound for $\mu_{x_0}=w_{V_2}(x_0+h_1)|h_1'|$ then gives $2A_{V_2}A_{H_1}$.
+    - For $I_2\times I_1$: $r_2\le\int w_{V_1}$ and $r_1\le\int w_{H_1}$ (with $r_1=0$ forcing $r_2=0$), so $\Omega_{\rm cross}$ gives $64$.
+    - The total is $66A_VA_H$.
+  - (c) One of the two $V$ epochs carries $\frac14r$, so $\Omega_{\rm cross}(4w_V,2w_H)$ gives $512$.
+
+### 97. Theorem 23.2 (lines 2973–3034): Correct
+
+- **(1)** I checked the sawtooth $u_{\rm PL}$.
+  - $\phi_+$ has slopes $4,-2,4$, giving density $\frac14+\frac12+\frac14$.
+  - $\phi_-$ has slopes $-2,4,-2$, and the middle branch covers twice, giving density $\frac12+2\cdot\frac14$.
+  - With $v_1=\frac1{NS}u(Nx)$ (${\rm TV}=\delta$) and a tent $h_1$ of slope $\pm S$ on $[0,2w_y]$ (${\rm TV}=\delta$), the fiber maps on the good strips are $(k+\phi_\pm(s))/N+c$.
+  - So the folds have measure $\approx\frac13\delta^2>\frac14\delta^2$, while TV $\le2\delta^2\sigma+\frac{4\delta}N$.
+  - This refutes "fold $\le C\cdot$TV" without stopping. The folds sit where $UW=3$, so stopping removes them.
+- **(2)** On $\Omega_{t,s}$, $\det D\Psi_{t,s}\in[\frac45,\frac{272}{225}]$ (construct 15.2(3a)).
+  - Fold partners lie in $\Omega_{t,s}$, so every image point has $\ge2$ preimages in $F$, and $S\ge\frac{225}{136}$.
+  - Then $|F|\ge\frac{225}{136}|Q|$ and $\nu(Q)\ge|F|$ give TV $\ge\frac{89}{225}|F|$.
+- **(3)** The four regions cover $[0,1]^2$. Region II reduces to $\Psi_{0,t_3}$, and Regions I and III are 3-epoch problems.
+  - In Region IV, $\rho_0>0$ by bijectivity of $X_s$.
+    - Case A ($\rho_2\le\frac12\rho_0$): $\Omega_{\rm cross}(w_{V_1},2w_{H_1})$.
+    - Case B, $\rho_3\le2\rho_1$: $(x_0,y_3)=F(X_{t_1}z)\in\Omega_{\rm cross}(2w_{V_1},2w_{H_2})$, pulled back through the degree-1 map $F$ with TV $\le\frac12A_{V_2}A_{H_1}$. This uses construct 18.2(1a) correctly, not the corrected (1b).
+    - Case B, $\rho_3>2\rho_1$: $\Omega_{\rm cross}(2w_{V_2},w_{H_2})$.
+  - The coefficients are $194,256,132.5,194$, so $\le256$.
+
+### 98. Theorem 23.3 (lines 3040–3102): Correct
+
+- **(1)**
+  - On a horizontal epoch, $\eta_t(x,y)=\eta_{t_a}(x-\int g_H,y)$, and periodicity in $x$ makes $\mathcal A_V$ constant.
+  - Its $y_0$-average is $\frac12\iint|\hat X_{t,2}-z_2|$.
+  - $\|g\|_1\le\iint|g(x)-g(x')|=\int2|E_\lambda|(1-|E_\lambda|)\le\frac14\int\#\partial E_\lambda=\frac14{\rm TV}$, which gives the rate $\frac18$.
+- **(2a)**
+  - $U$ is frozen during horizontal epochs, which gives the per-epoch bound (23.14).
+  - Lower bound: $P(1)=\frac1{16}$ on $\{\mathcal I_V\mathcal I_H\ge\frac1{16}\}$.
+  - Upper bound: on the complement of the fold set, $\Psi_{t,s}$ is injective on $\Omega_{t,s}$ with $\det\ge\frac45$. So $\iint_GP(1)\le\frac54A_VA_H$, and $\frac1{16}$ is bounded by $|\mathcal M_{\rm fold}|$.
+- **(2b)** I checked the parameters.
+  - $A_{V_1}\le\frac\delta8$, $A_{H_1}\le\frac2M\le\frac\delta2$, $A_{V_2}=\frac74M\gamma<\frac\delta{128}$ (with $M\gamma=\frac\delta{256}$), $A_{H_2}\le\delta$.
+  - $y_1=M\gamma(s-\frac\sigma2)+\tilde y\in(\frac5{256}\gamma,\frac78\gamma)$, using $M\gamma\sigma=\gamma\delta/16$ and $\rho_y=\gamma\delta/64$.
+  - $x_0\equiv\frac\sigma2-\tilde y/(M\gamma)\in[\frac\sigma4,\frac{3\sigma}4]$, with $|\tilde y|/(M\gamma)\le\frac\sigma4$.
+  - The area is $\frac{13}{16}\cdot\frac32\rho_y$, which gives $\frac{39}{64}\delta$ against $A_VA_H<\frac38\delta^2$.
+- **What it means.** Unstopped cross-energy is not conserved from 4 epochs on, but the stopped energy is controlled by the fold set. Combined with (23.11), 4-epoch flows are fully controlled, and the open part is $\ge5$ epochs. Neon 23.1 covers any fixed number of epochs with constant $5^k$.
+
+### 99. §23.4 [NUMERICAL]
+
+- I recompiled `scripts/verify_sharp_target_s1_s2.c` with `-Werror` and reran it: 1.8 s, Tests 1–9 pass. Test 9 reproduces:
+  - $0.2473\le0.2517\le0.8818$;
+  - $0.999720$, $1.052$, $0.292$;
+  - sawtooth folds $(0.259,0.289,0.328)$ against TV $(0.01217,0.00493,0.00029)$;
+  - stopped ratio $1.964$;
+  - half-space differences $7\cdot10^{-7}$;
+  - coarea $0.2486$;
+  - unstopped $(18.79,37.40,74.37)$ against stopped $(0.329,0.329,0.332)$.
