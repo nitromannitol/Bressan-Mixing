@@ -156,8 +156,8 @@ The locators refer to the mathematical source above. Declarations in the table u
 | §3, (12) for step profiles | `Stretch.stretch_le_tangent` bounds the telescoping sum. `Stretch.step_pairs_bound` integrates the estimate for each step word. | Open |
 | §3, BV approximation | `Stretch.exists_sampled_profile` samples profiles without increasing variation. `Stretch.exists_step_approximation` gives almost-everywhere convergence of the resulting words. | `Stretch.exists_sampled_profile` proved. Others open. |
 | Proposition 3 and its consequence | `pairs_bound_of_shear_area` passes to the BV limit using Lemma 2. `pairs_bound` and `pairs_bound_coarse` give (12) and its coarser bound. | Open |
-| §4, disk coupling | `exists_separated_pairs` gives mass at least $κ/8$ on pairs whose initial truncated distance equals $ε$ and whose images under the inverse are at distance at least $1/8$. | Open |
-| §4, (16)–(1) | `lower_bound_of_mass` gives the numerical estimate at $L≥16$. `lower_bound_of_pairs` applies (12) to the inverse. `lower_bound` gives (1). | Open |
+| §4, disk coupling | `exists_separated_pairs` gives mass at least $κ/8$ on pairs whose initial truncated distance equals $ε$ and whose images under the inverse are at distance at least $1/8$. | Proved |
+| §4, (16)–(1) | `lower_bound_of_mass` gives the numerical estimate at $L≥16$. `lower_bound_of_pairs` applies (12) to the inverse. `lower_bound` gives (1). | `lower_bound_of_mass`, `lower_bound_of_pairs` proved. Others open. |
 | Sharpness after (1) | `construction_cost` embeds Proposition 2. `stripes_disk_discrepancy` bounds the discrepancy fraction by $h/(2πε)$. `sharpness` gives the matching upper bound. | Proved |
 
 ## How the formal proof of the paper on Conjecture 2 follows the paper

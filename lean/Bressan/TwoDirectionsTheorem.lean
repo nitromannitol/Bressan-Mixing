@@ -6,6 +6,6 @@ import Bressan.TwoDirectionsStretch
 namespace Bressan.TwoDirections
 
 /-- The main theorem, inequality (1). -/
-theorem lower_bound : LowerBound := by sorry
+theorem lower_bound : LowerBound := lower_bound_of_pairs pairs_bound
 
 end Bressan.TwoDirections
