@@ -2207,7 +2207,7 @@ Before attacking Carbon's Theorem 12.2 misaligned near-rank-1 term $\mathcal I_{
    \ \le\ 8\cdot 32\,c \ =\ 256\,c
    $$
    by Proposition 7.1(3) eq. (7.3b).
-   *(b)* Fix $\eta \in C_c^\infty((\frac18, \frac78); [0, 1])$ with $\eta \equiv 1$ on $[\frac14, \frac34]$. For any $\delta \in (0, \frac{1}{16})$, pick $g_+ \in C_c^\infty((\frac12, \frac34); [0, \frac{1}{16}])$ increasing smoothly from $0$ to $\frac{1}{16}$ on $[\frac12, \frac12 + \delta]$, constant $\frac{1}{16}$ on $[\frac12 + \delta, \frac58]$, and decreasing smoothly to $0$ on $[\frac58, \frac34]$; set $g(s) := g_+(s) - g_+(s + \frac{5}{16}) \in C_c^\infty((\frac18, \frac78))$ and $\phi(y_1) := \int_0^{y_1} g(s)\,ds \in C_c^\infty((\frac18, \frac78))$. Then $|\phi| \le \frac{1}{64}$, $|\phi'| \le \frac{1}{16}$, and $\int_0^1 |\phi''| = \frac14$ independently of $\delta$, so $B_0 := \nabla^\perp(\phi(y_1)\eta(y_2)) \in C_c^\infty((0, 1)^2; \mathbb R^2)$ has $\operatorname{cost}(B_0) \le \frac14 + \frac18\|\eta'\|_{L^1} + \frac{1}{64}\|\eta''\|_{L^1} =: \overline C_0$ independently of $\delta$. Setting $a := \min(1, \overline C_0^{-1})$ and $\delta := \min(\frac{1}{32}, \frac{a}{256})$, every trajectory of $a B_0$ starting in $[\frac14, \frac34]\times[\frac38, \frac58]$ stays in $[\frac14, \frac34]^2$ (as $|a\phi'| \le \frac{1}{16} < \frac18$), where $\eta \equiv 1$ and $\Phi_1(y_1, y_2) = (y_1, y_2 + a g_+(y_1))$. With $h_0 := (\frac32\delta, 0)$, every $(y_1, y_2) \in [\frac12 - \frac{\delta}{2}, \frac12]\times[\frac38, \frac58]$ (area $c_0 := \frac{\delta}{8} > 0$) has $g_+(y_1) = 0$ and $g_+(y_1 + \frac32\delta) = \frac{1}{16}$, giving $|\Phi_1(y + h_0) - \Phi_1(y)| \ge \frac{a}{16} \ge 16\delta > 4|h_0|$. For any $c \in (0, 1]$, rescaling $b_c(x) := a\lambda B_0(x/\lambda)\mathbf 1_{(0, \lambda)^2}(x)$ ($\lambda := \sqrt{c}$, $h_c := \lambda h_0$, $|h_c| \le \frac{3}{64} < \frac{1}{16}$) gives $\operatorname{cost}(b_c) \le c$ and $|\Omega_{4, h_c}(b_c)| \ge \lambda^2 c_0 = c_0 c$.
+   *(b)* Fix $\eta \in C_c^\infty((\frac18, \frac78); [0, 1])$ with $\eta \equiv 1$ on $[\frac14, \frac34]$. For any $\delta \in (0, \frac{1}{16})$, pick $g_+ \in C_c^\infty((\frac12, \frac34); [0, \frac{1}{16}])$ increasing smoothly from $0$ to $\frac{1}{16}$ on $[\frac12, \frac12 + \delta]$, constant $\frac{1}{16}$ on $[\frac12 + \delta, \frac58]$, and decreasing smoothly to $0$ on $[\frac58, \frac34]$; set $g(s) := g_+(s) - g_+(s + \frac{5}{16}) \in C_c^\infty((\frac18, \frac78))$ and $\phi(y_1) := \int_0^{y_1} g(s)\,ds \in C_c^\infty((\frac18, \frac78))$. Then $|\phi| \le \frac{1}{64}$, $|\phi'| \le \frac{1}{16}$, and $\int_0^1 |\phi''| = \frac14$ independently of $\delta$, so $B_0 := \nabla^\perp(\phi(y_1)\eta(y_2)) \in C_c^\infty((0, 1)^2; \mathbb R^2)$ has $\operatorname{cost}(B_0) \le \frac14 + \frac18\|\eta'\|_{L^1} + \frac{1}{64}\|\eta''\|_{L^1} =: \overline C_0$ independently of $\delta$. Setting $a := \min(1, \overline C_0^{-1})$ and $\delta := \min(\frac{1}{32}, \frac{a}{256})$, every trajectory of $a B_0$ starting in $[\frac14, \frac34]\times[\frac38, \frac58]$ stays in $[\frac14, \frac34]^2$ (as $|a\phi'| \le \frac{1}{16} < \frac18$), where $\eta \equiv 1$ and $\Phi_1(y_1, y_2) = (y_1, y_2 + a g(y_1))$. With $h_0 := (\frac32\delta, 0)$, every $(y_1, y_2) \in [\frac12 - \frac{\delta}{2}, \frac12]\times[\frac38, \frac58]$ (area $c_0 := \frac{\delta}{8} > 0$) has $y_1 + \frac{5}{16} > \frac34$ and $y_1 + \frac32\delta + \frac{5}{16} > \frac34$, so $g$ agrees with $g_+$ at both $y_1$ and $y_1 + \frac32\delta$, giving $g(y_1) = 0$ and $g(y_1 + \frac32\delta) = \frac{1}{16}$, hence $|\Phi_1(y + h_0) - \Phi_1(y)| \ge \frac{a}{16} \ge 16\delta > 4|h_0|$. For any $c \in (0, 1]$, rescaling $b_c(x) := a\lambda B_0(x/\lambda)\mathbf 1_{(0, \lambda)^2}(x)$ ($\lambda := \sqrt{c}$, $h_c := \lambda h_0$, $|h_c| \le \frac{3}{64} < \frac{1}{16}$) gives $\operatorname{cost}(b_c) \le c$ and $|\Omega_{4, h_c}(b_c)| \ge \lambda^2 c_0 = c_0 c$.
    *(c)* Given $b$ of cost $\le c$ and $|h| = \rho$, $\tilde b(t, y) := M^{-1} b(t, M y)$ is smooth, $\mathbb Z^2$-periodic, divergence-free, has $D_y\tilde b(t, y) = D_x b(t, M y)$ (hence $\operatorname{cost}(\tilde b) = \operatorname{cost}(b) \le c$), and lifted flow $\widetilde X_1(\hat y) = M^{-1}\widehat X_1(M\hat y)$, so $|\Omega_{R, h/M}(\tilde b)| = |\Omega_{R, h}(b)|$.
 2. Set $Z(t, u) := \widehat X_t(\hat u + h) - \widehat X_t(\hat u)$ and define the Lipschitz radial function $\varphi(r) := \log\max(1, \frac{\min(R\rho, r)}{2\rho})$, so $\varphi(|Z(0, u)|) = \varphi(\rho) = 0$ and $|\varphi'(r)| = r^{-1}\mathbf 1_{(2\rho, R\rho)}(r)$ a.e. Differentiating $t \mapsto \varphi(|Z(t, u)|)$, integrating over $t \in [0, 1]$ and $u \in \mathbb T^2$, and substituting $x = X_t u$ (with $\widehat T(\hat x) := \widehat X_t(\widehat X_t^{-1}(\hat x) + h)$), it suffices to show at every fixed $t \in [0, 1]$, writing $v := b(t, \cdot)$ and $a := \|D_x v\|_{L^1(\mathbb T^2)}$, that
    $$
@@ -2259,7 +2259,7 @@ We now construct an explicit unit-cost smooth divergence-free flow on $[0, 1]\ti
    \mathcal I_{\mathrm{r1}}^{\mathrm{mis, +}}(\mathcal K_*) \ \ge\ \frac{K_*}{10^6};
    \tag{7.16b}
    $$
-4. *(Consequence)* *Choosing $\alpha_{\max} < 10^{-7}$ yields $\mathcal I_{\mathrm{r1}}^{\mathrm{mis}}(\mathcal K_*) \ge \frac{K_*}{20000} \gg \frac12\alpha K_*\ln 2$ and $\mathcal I_{\mathrm{r1}}^{\mathrm{mis, +}}(\mathcal K_*) \ge \frac{K_*}{10^6} \gg \frac12\alpha K_*\ln 2$, ruling out every universal $o(K_*)\,c$ bound, every $\Phi(\alpha) K_*\,c$ bound with $\Phi(\alpha) \to 0$, and Carbon's target inequality (12.6) for both the unsigned and positive-part integrals. Conversely, on the exact same flow, the **full signed** radial integral $\mathcal I_{\mathrm{r1}}^{\mathrm{mis, sgn}}(\mathcal K_*)$ cancels identically to $0$ on the oscillation stage $[\frac13, \frac23]$.*
+4. *(Consequence — clarified per `referee.md` Entry 16, item 75)* *Choosing $\alpha_{\max} < 10^{-7}$ yields $\mathcal I_{\mathrm{r1}}^{\mathrm{mis}}(\mathcal K_*) \ge \frac{K_*}{20000} \gg \frac12\alpha K_*\ln 2$ and $\mathcal I_{\mathrm{r1}}^{\mathrm{mis, +}}(\mathcal K_*) \ge \frac{K_*}{10^6} \gg \frac12\alpha K_*\ln 2$, ruling out every universal $o(K_*)\,c$ bound (including the $K_*$-free $O(c)$ bound suggested in `refs/carbon-notes.md` §12.3 item 1), every $\Phi(\alpha) K_*\,c$ bound with $\Phi(\alpha) \to 0$, and every unconditional upper bound $\mathcal I_{\mathrm{r1}}^{\mathrm{mis}}(\mathcal K_*) < \frac12\alpha K_*\ln 2$ (and likewise for $\mathcal I_{\mathrm{r1}}^{\mathrm{mis, +}}$) valid for all unit-cost flows. (Note: the half-turned core points satisfy $\alpha \ge (\frac{s}{8} - 2\rho)\cdot\frac{1}{20}$, while the cost constraint $s C_1(R) \le \frac{1}{100}$ keeps $s = O(R^{-1/2}) \ll (\log R)^{-1/51}$; indeed, if $\omega_*(R) < 10^6(\log R)^{-1/51}$ holds, no unit-cost flow can lie in Carbon's target regime $\alpha \ge 10^6(\log R)^{-1/51}$, so an upper bound restricted solely to that regime would be vacuous. What is unconditionally ruled out is any direct upper estimate on the unsigned or positive-part integral without already assuming $\alpha$ is large.) Conversely, on the exact same flow, the **full signed** radial integral $\mathcal I_{\mathrm{r1}}^{\mathrm{mis, sgn}}(\mathcal K_*)$ cancels identically to $0$ on the oscillation stage $[\frac13, \frac23]$.*
 
 *Proof.*
 **Step 1 (Isochronous nested-ellipse reference Hamiltonian on $(-1/2, 1/2)\times(-1, 1)$).**
@@ -2399,11 +2399,423 @@ Our investigation of Candidate (a) alongside Carbon's §§8–12 maps the exact 
 
 ---
 
-## 8. Summary of Results and Open Gaps (2026-11-26 19:55 EST)
+## 8. Unconditional $M(\varepsilon) \ge c\log\log(1/\varepsilon)$ and $\omega_*(R; 1) \le C/\log\log R$ via $\gamma$-Free SVD Decomposition and Decoupled Moving Disks (2026-11-26 20:30 EST)
+
+Following the supervisor's two inputs — (1) checking whether the all-scales moving-disk / Hellinger mechanism of `refs/construct-notes.md` Theorem 8.2 & §8.3 transfers to smooth near-rank-1 fields to resolve the residual dilemma of §7.12 item 3, and (2) building on the signed-integral shift in `refs/carbon-notes.md` §13 (Theorems 13.1–13.2) — we resolve **both** scale-non-invariant obstructions identified in `refs/explicit-lower-bound.tex` §1.2 (the $\gamma^{-5/2}\sigma^{-2}$ rank-2 blowup and the $\sigma^{-1}$ partition-of-unity gluing blowup) simultaneously. This transfers Construct Theorem 8.2's temporal direction-switching immunity ($m_{\mathrm{sw}} = \infty$) to **all** smooth divergence-free flows and yields two unconditional breakthroughs:
+- **Theorem 8.4 `[PROVED]`:** For **every** smooth divergence-free flow $b$ on $[0, 1]\times\mathbb T^2$ whose time-one map $\frac14$-mixes $A_1$ at scale $\varepsilon \in (0, \frac{1}{16})$,
+  $$
+  \operatorname{cost}(b) \ \ge\ \frac{1}{2.6\cdot 10^{10}}\log\log\frac{1}{\varepsilon} - 1,
+  \qquad\text{and}\qquad
+  \operatorname{cost}(b) \ \ge\ 10^{-15}\log\log\frac{1}{\varepsilon},
+  $$
+  unconditionally shattering the iterated-logarithm barrier $(\log^*(1/\varepsilon))^{1/48}$ of Theorem 2.5 (`refs/explicit-lower-bound.tex` Theorem 1).
+- **Theorem 8.5 `[PROVED]`:** For **every** unit-cost smooth divergence-free flow ($\operatorname{cost}(b) \le 1$) and **every** $R \ge e^e$,
+  $$
+  \omega_*(R; 1) \ :=\ \sup_{\operatorname{cost}(b)\le 1,\ h\in\mathbb R^2\setminus\{0\}} \big|\Omega_{R, h}(b)\big| \ \le\ \frac{4\cdot 10^8}{\log\log R},
+  $$
+  unconditionally proving $\omega_*(R; 1) \to 0$ with an explicit quantitative decay rate.
+
+The proof rests on three new mechanisms:
+1. **$\gamma$-free $SO(2)$ traceless normal form & Local Decomposition Lemma (Lemma 8.2):** Every traceless unit $2\times 2$ matrix $U$ has an exact $SO(2)$-frame $O^T U O = \begin{pmatrix} 0 & \sigma_1 s_1 \\ \sigma_2 s_2 & 0 \end{pmatrix}$ ($s_1 \ge s_2 \ge 0$, $\sigma_1, \sigma_2 \in \{\pm 1\}$). Applying `refs/explicit-lower-bound.tex` Proposition~\ref{prop:rank2} to the scaled complex potential $\psi := \sigma_2 V_2 - i\sigma_1\frac{s_2}{s_1} V_1$ bounds **$s_2 f$ directly** on a Euclidean disk $B_{2r}$ with **universal constant $1$ and zero $\gamma$-dependence** (completely eliminating the determinant cutoff $\gamma$, the conjugation matrix $P$, and the $\gamma^{-5/2}$ blowup!). Inverting $\partial_{\bar z}$ on $V_2$ and exploiting the exact identity $\partial_2(\overline{\mathcal K}*h) = i\partial_1(\overline{\mathcal K}*h) - 2i h$ splits $v = v_{\mathrm{sh}} + v_{\mathrm{bd}} + v_{\mathrm{err}}$ locally into an exact 1D shear, an exact divergence-free field with $\|D v_{\mathrm{bd}}\|_{L^\infty} \le 2600\,m/r^2$, and an $L^1$/$L^\infty$-controlled remainder with no singular integral in $V_1^{\mathrm{err}}$.
+2. **Scale-invariant $L^\infty$ Beurling–Ahlfors interpolation (Lemma 8.1):** $\|T g\|_{L^\infty(\mathbb C)} \le 5\,\|\nabla g\|_{L^\infty}^{2/3}\|g\|_{L^1}^{1/3}$ controls the glued partition-of-unity remainder in $L^\infty$ at scale $\sigma'$, multiplying the alignment error only by $(\rho/\sigma')^2 \sim R_b^2$ (completely independent of $\rho$ and $\sigma$!).
+3. **Decoupled moving-disk flow + 6-line Vitali lower bound (Proposition 8.3 & Theorem 8.4):** Evolving $X_t(u)$ by the true flow $b$ while evolving the reference disks $D_t(\hat c) := \widetilde X_t(B_\rho(\hat c))$ by a piecewise-frozen-in-time, $C^\infty$-in-space glued divergence-free approximation $v_*^{(N)} = \nabla^\perp(\sum_i \chi_i \psi_i)$ keeps the remainder $b - v_*$ strictly on the interior point $z = X_t(u)$ (avoiding slit-tip focusing on $\partial D_t(\hat c)$), preserves Construct Theorem 8.2's complete immunity to arbitrary temporal direction switching ($m_{\mathrm{sw}} = \infty$, no time smoothing $\tau$!), cancels the $\rho^{-2}$ factor in $\|D v_i^{\mathrm{bd}}\|_{L^\infty}$ against the tile area $|Q_i| = 4\rho^2$, and still forces $\mathcal E(1) \ge \frac{1}{260}\log R_b$ by a 6-line Vitali covering argument (Theorem 8.4) and $2\mathcal E(1) \ge \frac34\alpha\log R_b$ by two-disk disjointness (Theorem 8.5).
+
+---
+
+### 8.1 Scale-Invariant $L^\infty$ Interpolation for the Conjugate Beurling–Ahlfors Transform [PROVED — 2026-11-26 20:30 EST]
+
+**Lemma 8.1 (Scale-invariant $L^\infty$ interpolation for $T$).** *Let $\mathcal K(z) := \frac{1}{\pi\bar z}$ and $T g := \mathcal K * \partial_{\bar z} g$ be the conjugate Beurling–Ahlfors transform of `refs/explicit-lower-bound.tex` Lemma~\ref{lem:beurling}.*
+1. *For every compactly supported Lipschitz function $g : \mathbb R^2 \to \mathbb R^d$ with Lipschitz constant $L := \operatorname{Lip}(g)$,*
+   $$
+   \|g\|_{L^\infty(\mathbb R^2)} \ \le\ \frac{3}{2}\,L^{2/3}\,\|g\|_{L^1(\mathbb R^2)}^{1/3}.
+   \tag{8.1}
+   $$
+2. *For every $g \in C_c^\infty(\mathbb C)$ with $\|\nabla g\|_{L^\infty} := \sup_{z\in\mathbb C}\big(|\partial_1 g(z)|^2 + |\partial_2 g(z)|^2\big)^{1/2}$,*
+   $$
+   \|T g\|_{L^\infty(\mathbb C)} \ \le\ 5\,\|\nabla g\|_{L^\infty}^{2/3}\,\|g\|_{L^1(\mathbb C)}^{1/3}.
+   \tag{8.2}
+   $$
+
+*Proof.* If $g \equiv 0$, both bounds are trivial; assume $A := \|g\|_{L^\infty} > 0$, $I := \|g\|_{L^1} > 0$, and $L > 0$, and set $B := L^{2/3} I^{1/3}$.
+
+*Part 1.* Pick $z_0 \in \mathbb R^2$ with $|g(z_0)| = A$. For every $z \in B_{A/(2L)}(z_0)$, $|g(z)| \ge A - L|z - z_0| \ge \frac{A}{2}$. Integrating over $B_{A/(2L)}(z_0)$ gives $I \ge \frac{A}{2}\cdot\pi\big(\frac{A}{2L}\big)^2 = \frac{\pi A^3}{8 L^2}$, so $A \le \big(\frac{8}{\pi}\big)^{1/3} B < 1.37\,B < \frac{3}{2} B$, proving (8.1).
+
+*Part 2.* Note $\operatorname{Lip}(g) \le L := \|\nabla g\|_{L^\infty}$, so $A \le 1.37\,B$ by Part 1. Fix $z \in \mathbb C$. Integrating by parts on $\Omega_\epsilon := \{\zeta \in \mathbb C : |\zeta - z| > \epsilon\}$ using $\partial_{\bar\zeta}\big((\bar z - \bar\zeta)^{-1}\big) = (\bar z - \bar\zeta)^{-2}$ and the divergence theorem (with outward unit normal $-\frac{\zeta - z}{\epsilon} = -e^{i\theta}$ on $|\zeta - z| = \epsilon$),
+$$
+\int_{\Omega_\epsilon} \frac{\partial_{\bar\zeta} g(\zeta)}{\pi(\bar z - \bar\zeta)}\,d\zeta
+= -\frac{1}{\pi}\int_{\Omega_\epsilon} \frac{g(\zeta)}{(\bar z - \bar\zeta)^2}\,d\zeta
++ \frac{1}{2\pi}\int_0^{2\pi} e^{2i\theta}\,g(z + \epsilon e^{i\theta})\,d\theta.
+$$
+As $\epsilon \downarrow 0$, the boundary integral tends to $\frac{g(z)}{2\pi}\int_0^{2\pi} e^{2i\theta}\,d\theta = 0$, giving the exact principal-value formula $T g(z) = -\frac{1}{\pi}\lim_{\epsilon\downarrow 0}\int_{\Omega_\epsilon} g(\zeta)(\bar z - \bar\zeta)^{-2}\,d\zeta$. Put $r_0 := A/L > 0$ and $r_1 := \max(r_0,\, \sqrt{I/A})$, noting $\frac{r_1}{r_0} = \max\big(1,\, (B/A)^{3/2}\big)$. Splitting $\Omega_\epsilon$ at $r_0$ and $r_1$:
+- *Inner disk ($\epsilon < |\zeta - z| < r_0$):* Since $\int_{\epsilon < |\zeta - z| < r_0} (\bar z - \bar\zeta)^{-2}\,d\zeta = 0$ by angular symmetry, subtracting $g(z)$ and using $|g(\zeta) - g(z)| \le L|\zeta - z|$ gives magnitude $\le \frac{1}{\pi}\int_0^{r_0}\frac{L}{s}\cdot 2\pi s\,ds = 2 L r_0 = 2 A$.
+- *Middle annulus ($r_0 \le |\zeta - z| < r_1$):* Using $|g(\zeta)| \le A$ gives magnitude $\le \frac{A}{\pi}\int_{r_0}^{r_1}\frac{2\pi s}{s^2}\,ds = 2 A\log\frac{r_1}{r_0} = 3 A\log^+\frac{B}{A}$.
+- *Outer region ($|\zeta - z| \ge r_1$):* Since $r_1^2 \ge I/A$, $|\bar z - \bar\zeta|^{-2} \le A/I$, giving magnitude $\le \frac{A}{\pi I}\int_{\mathbb C}|g| = \frac{A}{\pi}$.
+
+Summing all three and using $t\log^+(1/t) \le e^{-1}$ for $t = A/B > 0$ yields
+$$
+|T g(z)| \ \le\ \left(2 + \frac{1}{\pi}\right) A + 3 A\log^+\frac{B}{A}
+\ \le\ \left(2 + \frac{1}{\pi}\right)(1.37\,B) + \frac{3}{e}\,B \ <\ 4.3\,B \ <\ 5\,B,
+$$
+proving (8.2). $\square$
+
+---
+
+### 8.2 $\gamma$-Free $SO(2)$ Normal Form and Local Decomposition Lemma [PROVED — 2026-11-26 20:30 EST]
+
+**Lemma 8.2 ($\gamma$-free local decomposition of smooth divergence-free fields).** *Let $r > 0$, $y_0 \in \mathbb R^2$, and let $v \in C^\infty(\overline{B_{2r}(y_0)}; \mathbb R^2)$ satisfy $\operatorname{div} v \equiv 0$. Let $U \in \mathbb R^{2\times 2}$ satisfy $\operatorname{tr} U = 0$ and $|U|_F = 1$ (with no lower bound on $|\det U|$). Define $f(z) := \langle D v(z), U\rangle_+ \ge 0$, $E(z) := D v(z) - f(z)\,U$, $m := \int_{B_{2r}(y_0)} |D v|_F$, and $\nu := \int_{B_{2r}(y_0)} |E|_F \le m$. Then there exist a positively oriented orthonormal frame $\{e, n\}$ ($n = e^\perp$) and, on the rotated square $Q := y_0 + \{x_1 e + x_2 n : |x_1|, |x_2| \le r/8\} \subset B_{r/4}(y_0)$, smooth vector fields $v_{\mathrm{sh}}, v_{\mathrm{bd}}, v_{\mathrm{err}} \in C^\infty(Q; \mathbb R^2)$ such that $v = v_{\mathrm{sh}} + v_{\mathrm{bd}} + v_{\mathrm{err}}$ on $Q$ and:*
+1. *(Exact 1D shear)* $v_{\mathrm{sh}}(z) = g_{\mathrm{sh}}\big((z - y_0)\cdot n\big)\,e$ *(so $\operatorname{div} v_{\mathrm{sh}} \equiv 0$) with $\int_Q |D v_{\mathrm{sh}}|_F \le 126\,m$;*
+2. *(Exact divergence-free bounded-gradient part, no $\gamma$)* $\operatorname{div} v_{\mathrm{bd}} \equiv 0$ *on $Q$ and*
+   $$
+   \|D v_{\mathrm{bd}}\|_{L^\infty(Q)} \ \le\ \frac{2600\,m}{r^2};
+   \tag{8.3}
+   $$
+3. *(Remainder in $L^1(Q)$ and $L^\infty(Q)$, no $\gamma$)*
+   $$
+   \|v_{\mathrm{err}}\|_{L^1(Q)} \ \le\ 365\,r\,\nu\left(1 + \log^+\frac{m}{\nu}\right)
+   \tag{8.4}
+   $$
+   *(interpreted as $0$ when $\nu = 0$), and whenever $v$ satisfies $\|D v\|_{L^\infty(B_{2r}(y_0))} \le A_0$ and $\sup_{B_{2r}(y_0)}(|\partial_1 D v|_F^2 + |\partial_2 D v|_F^2)^{1/2} \le L_0$,*
+   $$
+   \|v_{\mathrm{err}}\|_{L^\infty(Q)} \ \le\ 5\,r\left(\frac{5}{2}\left(\frac{3 A_0}{r} + L_0\right)^{2/3} + \frac{3}{2}\left(\frac{3 A_0}{r} + 2 L_0\right)^{2/3}\right)\nu^{1/3}.
+   \tag{8.4b}
+   $$
+
+*Proof.*
+**Step 1 (Exact $SO(2)$ traceless normal form).** Write $U = \begin{pmatrix} a & b \\ c & -a \end{pmatrix}$ ($2 a^2 + b^2 + c^2 = 1$). The continuous function $q(\theta) := e_\theta^T U e_\theta = a\cos(2\theta) + \frac{b + c}{2}\sin(2\theta)$ satisfies $q(\theta + \frac{\pi}{2}) = -q(\theta)$, so $q(\theta_0) = 0$ for some $\theta_0 \in [0, \frac{\pi}{2})$. Setting $O := [e_{\theta_0}, e_{\theta_0}^\perp] \in SO(2)$ gives $O^T U O = \begin{pmatrix} 0 & B \\ C & 0 \end{pmatrix}$ with $B^2 + C^2 = 1$. If $|C| > |B|$, post-multiply $O$ by $\begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix} \in SO(2)$ (mapping $(B, C) \mapsto (-C, -B)$). Put $e := O e_1$, $n := O e_2 = e^\perp$, $s_1 := |B| \in [2^{-1/2}, 1]$, $s_2 := |C| \in [0, s_1]$, $\sigma_1 := \operatorname{sign}(B) \in \{\pm 1\}$, and $\sigma_2 := \operatorname{sign}(C) \in \{\pm 1\}$ (with $\operatorname{sign}(0) := +1$). Then
+$$
+O^T U O \ =\ \begin{pmatrix} 0 & \sigma_1 s_1 \\ \sigma_2 s_2 & 0 \end{pmatrix}, \qquad s_1 \ge s_2 \ge 0,\quad s_1^2 + s_2^2 = 1,\quad \sigma_1, \sigma_2 \in \{\pm 1\}.
+$$
+Switch to rotated coordinates $x = (x_1, x_2) \in B_{2r}(0)$ with $z = y_0 + x_1 e + x_2 n$, and put $V_1(x) := v(z)\cdot e$, $V_2(x) := v(z)\cdot n$, $E_{jk}(x) := (O^T E(z) O)_{jk}$ ($\sum_{j,k} E_{jk}^2 = |E(z)|_F^2$). Then $D_x V = f\begin{pmatrix} 0 & \sigma_1 s_1 \\ \sigma_2 s_2 & 0 \end{pmatrix} + E_{\mathrm{rot}}$ on $B_{2r}(0)$, i.e.,
+$$
+\partial_1 V_1 = E_{11}, \qquad \partial_2 V_1 = \sigma_1 s_1 f + E_{12}, \qquad \partial_1 V_2 = \sigma_2 s_2 f + E_{21}, \qquad \partial_2 V_2 = E_{22}.
+\tag{8.5}
+$$
+
+**Step 2 ($\gamma$-free Cauchy–Riemann reduction for $s_2 f$).** Define the smooth complex function $\psi := \sigma_2 V_2 - i\sigma_1\frac{s_2}{s_1} V_1 \in C^\infty(\overline{B_{2r}(0)}; \mathbb C)$ (well-defined since $s_1 \ge 2^{-1/2}$). By (8.5),
+$$
+\partial_1\psi = s_2 f + \sigma_2 E_{21} - i\sigma_1\frac{s_2}{s_1} E_{11},
+\qquad
+i\partial_2\psi = s_2 f + \sigma_1\frac{s_2}{s_1} E_{12} + i\sigma_2 E_{22}.
+$$
+Hence $\partial_{\bar z}\psi = \frac12(\partial_1\psi + i\partial_2\psi) = s_2 f + \widetilde E_1$ and $\partial_z\psi = \frac12(\partial_1\psi - i\partial_2\psi) = \widetilde E_2$ on $B_{2r}(0)$, where
+$$
+\widetilde E_1 := \frac12\Big(\sigma_2 E_{21} + \sigma_1\frac{s_2}{s_1} E_{12}\Big) + \frac{i}{2}\Big(\sigma_2 E_{22} - \sigma_1\frac{s_2}{s_1} E_{11}\Big),
+\qquad
+\widetilde E_2 := \frac12\Big(\sigma_2 E_{21} - \sigma_1\frac{s_2}{s_1} E_{12}\Big) - \frac{i}{2}\Big(\sigma_2 E_{22} + \sigma_1\frac{s_2}{s_1} E_{11}\Big).
+$$
+Since $s_2/s_1 \le 1$, direct expansion gives $|\widetilde E_1|^2 + |\widetilde E_2|^2 = \frac12\big(E_{21}^2 + E_{22}^2 + \frac{s_2^2}{s_1^2}(E_{11}^2 + E_{12}^2)\big) \le \frac12 |E|_F^2$, so $|\widetilde E_1| + |\widetilde E_2| \le |E|_F$ and $|\widetilde E_1|, |\widetilde E_2| \le 2^{-1/2}|E|_F$. Crucially, $\widetilde E_2 = \partial_z\psi$ is smooth on $B_{2r}(0)$ with $|\nabla\widetilde E_2| \le 2^{-1/2}(|\partial_1 D v|_F^2 + |\partial_2 D v|_F^2)^{1/2} \le L_0$ (applying the same identity to $\partial_j D_x V$).
+
+Apply `refs/explicit-lower-bound.tex` Proposition~\ref{prop:rank2} (lines 190–210) to $\hat\psi(\xi) := r^{-1}\psi(r\xi)$ on $B_2(0)$, using its radial cutoff $\chi \in C_c^\infty(B_2(0))$ ($\chi \equiv 1$ on $B_{3/2}(0)$, $|\nabla\chi| \le 3$, $|\partial_\xi\chi|, |\partial_{\bar\xi}\chi| \le \frac32$). Writing $\hat m := r^{-2}\int_{B_{2r}} s_2 f \le r^{-2} m$ and $\hat\nu := r^{-2}\int_{B_{2r}}(|\widetilde E_1| + |\widetilde E_2|) \le r^{-2}\nu \le r^{-2} m$, we obtain the smooth real function $\phi_2(x) := \operatorname{Re}\hat\Phi(r^{-1} x)$ on $B_r(0)$, where $\hat\Phi := \mathcal K * \big[(\partial_\xi\chi)(s_2 f(r\cdot) + \widetilde E_1(r\cdot)) - (\partial_{\bar\xi}\chi)\widetilde E_2(r\cdot)\big]$. Since the convolved density is supported in $B_2\setminus B_{3/2}$ and has $L^1$ norm $\le \frac32(\hat m + \hat\nu) \le 3 m / r^2$, while for $\xi \in B_1$ and $\eta \in B_2\setminus B_{3/2}$ we have $|\xi - \eta| \ge \frac12$ and $|\mathcal K(\xi-\eta)| \le \frac{2}{\pi}$, $|\partial_j\mathcal K(\xi-\eta)| \le \frac{4}{\pi}$, $|\partial_{jk}\mathcal K(\xi-\eta)| \le \frac{16}{\pi}$, rescaling to $B_r(0)$ yields:
+$$
+\|\phi_2\|_{L^\infty(B_r)} \le \frac{2 m}{r^2},
+\qquad
+\|\partial_j\phi_2\|_{L^\infty(B_r)} \le \frac{4 m}{r^3},
+\qquad
+\|\partial_{jk}\phi_2\|_{L^\infty(B_r)} \le \frac{16 m}{r^4}.
+\tag{8.6}
+$$
+Moreover, by `refs/explicit-lower-bound.tex` (lines 195 & 208) and the scale invariance of $T$ (with $\chi_r(x) := \chi(x/r) \in C_c^\infty(B_{2r}(0))$):
+$$
+\int_{B_{r/2}(0)} |s_2 f - \phi_2|\,dx \ \le\ 145\,\nu\left(1 + \log^+\frac{m}{\nu}\right),
+\qquad
+s_2 f - \phi_2 \ =\ \operatorname{Re}\big(T(\chi_r\widetilde E_2)\big) - \operatorname{Re}(\widetilde E_1) \quad\text{on } B_r(0).
+\tag{8.7}
+$$
+
+**Step 3 (Exact reconstruction of $V_2 = V_2^{\mathrm{bd}} + V_2^{\mathrm{err}}$ on $B_{r/4}(0)$).** Let $u_1 := 40\,\mathbf 1_{[-1/80, 1/80]}$, let $u_2 \in C_c^\infty((-1/80, 1/80); [0, \infty))$ be a smooth probability density, and define $\eta_0 := \mathbf 1_{(-\infty, 7/16]} * u_1 * u_1 * u_2 \in C^\infty(\mathbb R; [0, 1])$. Then $\eta_0 \equiv 1$ on $(-\infty, \frac25] \supset (-\infty, \frac38]$, $\eta_0 \equiv 0$ on $[\frac{19}{40}, \infty) \supset [\frac12, \infty)$, $|\eta_0'| \le \|u_1\|_{L^\infty} = 40$, and $|\eta_0''| = |\delta_{7/16} * (40\delta_{-1/80} - 40\delta_{1/80}) * u_1 * u_2| \le 40\cdot 40 = 1600$. Setting $\zeta_0(x) := \eta_0(|x|) \in C_c^\infty(B_{1/2}(0))$ gives $\zeta_0 \equiv 1$ on $B_{3/8}(0)$, $|\partial_j\zeta_0| \le 40$, $|\partial_{\bar z}\zeta_0| = \frac12|\nabla\zeta_0| \le 20$, and $|\partial_{jk}\zeta_0| \le \max(|\eta_0''|, |\eta_0'|/|x|) \le 1600$ (as the eigenvalues of the symmetric matrix $D^2\zeta_0$ are $\eta_0''(|x|)$ and $\eta_0'(|x|)/|x|$). Put $\zeta(x) := \zeta_0(x/r) \in C_c^\infty(B_{r/2}(0))$ and $\bar V_2 := \fint_{B_{r/2}(0)} V_2$.
+
+By (8.5), $\partial_{\bar z} V_2 = \frac12(\partial_1 V_2 + i\partial_2 V_2) = \frac{\sigma_2}{2}\phi_2 + \frac12(\widetilde E_{21} + i\widetilde E_{22})$ on $B_r(0)$, where $\widetilde E_{21} := \sigma_2(s_2 f - \phi_2) + E_{21}$ and $\widetilde E_{22} := E_{22}$. Define $h := \zeta\cdot\frac12(\widetilde E_{21} + i\widetilde E_{22}) = \zeta(\partial_{\bar z} V_2 - \frac{\sigma_2}{2}\phi_2) \in C_c^\infty(B_{r/2}(0))$, noting $h$ is genuinely $C_c^\infty$ because $V_2$ and $\phi_2$ are smooth on $B_r(0)$. Taking the complex conjugate of `refs/explicit-lower-bound.tex` Lemma~\ref{lem:beurling}(i) gives $\overline{\mathcal K} * \partial_{\bar z} w = w$ for all $w \in C_c^\infty(\mathbb C)$, where $\overline{\mathcal K}(z) := \frac{1}{\pi z}$. Applying this to $w := \zeta(V_2 - \bar V_2) \in C_c^\infty(B_{r/2}(0))$ and taking real parts yields, for every $x \in B_{r/4}(0)$ (where $\zeta(x) = 1$), $V_2(x) = V_2^{\mathrm{bd}}(x) + V_2^{\mathrm{err}}(x)$ with
+$$
+V_2^{\mathrm{bd}} := \bar V_2 + \operatorname{Re} W^{(1)} + \operatorname{Re} W^{(2)},
+\qquad
+V_2^{\mathrm{err}} := \operatorname{Re} u,
+$$
+where $W^{(1)} := \overline{\mathcal K} * [(\partial_{\bar z}\zeta)(V_2 - \bar V_2)]$, $W^{(2)} := \overline{\mathcal K} * (\frac{\sigma_2}{2}\zeta\phi_2)$, and $u := \overline{\mathcal K} * h \in C^\infty(\mathbb C)$.
+
+We bound $D V_2^{\mathrm{bd}}$ and $D^2 V_2^{\mathrm{bd}}$ on $B_{r/4}(0)$:
+- *Elementary convex $L^1$ Poincaré inequality on $B_R$:* For any mean-zero $q \in C^1(\overline{B_R})$, $|q(x)| \le \frac{2R}{|B_R|}\int_{B_R}\int_0^1 |\nabla q((1-s)x + s w)|\,ds\,dw$; integrating over $x \in B_R$ and changing variables $y = (1-s)x + sw$ in $x$ for $s\in[0,\frac12]$ (Jacobian $(1-s)^{-2}$, $\int_0^{1/2}(1-s)^{-2}\,ds = 1$) and in $w$ for $s\in[\frac12, 1]$ ($\int_{1/2}^1 s^{-2}\,ds = 1$) yields $\|q\|_{L^1(B_R)} \le 4 R\|\nabla q\|_{L^1(B_R)}$. Thus $\|V_2 - \bar V_2\|_{L^1(B_{r/2})} \le 2 r m$.
+- *$W^{(1)}$:* Since $\operatorname{supp}(\partial_{\bar z}\zeta) \subset B_{r/2}\setminus B_{3r/8}$, for $x \in B_{r/4}$ and $w \in \operatorname{supp}(\partial_{\bar z}\zeta)$ we have $|x - w| \ge r/8$, so $|\partial_j\overline{\mathcal K}(x - w)| \le \frac{64}{\pi r^2}$ and $|\partial_{jk}\overline{\mathcal K}(x - w)| \le \frac{1024}{\pi r^3}$. Using $|\partial_{\bar z}\zeta| \le 20/r$ gives $|\partial_j W^{(1)}| \le \frac{64}{\pi r^2}\cdot\frac{20}{r}\cdot 2r m < \frac{820\,m}{r^2}$ and $|\partial_{jk} W^{(1)}| \le \frac{1024}{\pi r^3}\cdot\frac{20}{r}\cdot 2r m < \frac{13100\,m}{r^3}$.
+- *$W^{(2)}$:* By (8.6) and the bounds on $\zeta$, $g_0 := \frac{\sigma_2}{2}\zeta\phi_2 \in C_c^\infty(B_{r/2})$ satisfies $|\partial_j g_0| \le \frac12(\frac{40\cdot 2 + 4}{r^3})m = \frac{42\,m}{r^3}$ and $|\partial_{jk} g_0| \le \frac12(\frac{1600\cdot 2 + 2\cdot 40\cdot 4 + 16}{r^4})m = \frac{1768\,m}{r^4}$. Since $\nabla^k W^{(2)} = \overline{\mathcal K} * \nabla^k g_0$ and $|x - w| < \frac34 r$ for $x \in B_{r/4}, w \in B_{r/2}$ (with $\int_{B_{3r/4}}|\overline{\mathcal K}| = \frac32 r$), we obtain $|\partial_j W^{(2)}| \le \frac{63\,m}{r^2}$ and $|\partial_{jk} W^{(2)}| \le \frac{2652\,m}{r^3}$.
+
+Combining $W^{(1)}$ and $W^{(2)}$ gives, on $B_{r/4}(0)$,
+$$
+|\partial_j V_2^{\mathrm{bd}}| \ <\ \frac{900\,m}{r^2},
+\qquad
+|\partial_{jk} V_2^{\mathrm{bd}}| \ <\ \frac{15800\,m}{r^3}.
+\tag{8.8}
+$$
+
+**Step 4 (Exact divergence-free reconstruction of $V_1 = V_1^{\mathrm{sh}} + V_1^{\mathrm{bd}} + V_1^{\mathrm{err}}$ on $Q = [-a, a]^2$, $a := r/8$).** Define on $Q \subset B_{r/4}(0)$:
+$$
+V_1^{\mathrm{bd}}(x_1, x_2) := -\int_0^{x_1} \partial_2 V_2^{\mathrm{bd}}(t, x_2)\,dt,
+\qquad
+V_1^{\mathrm{sh}}(x_2) := \frac{1}{2a}\int_{-a}^a \big(V_1 - V_1^{\mathrm{bd}}\big)(s, x_2)\,ds,
+\qquad
+V_1^{\mathrm{err}} := V_1 - V_1^{\mathrm{sh}} - V_1^{\mathrm{bd}},
+$$
+and rotate back to $v_{\mathrm{sh}} := V_1^{\mathrm{sh}}\,e$, $v_{\mathrm{bd}} := V_1^{\mathrm{bd}}\,e + V_2^{\mathrm{bd}}\,n$, $v_{\mathrm{err}} := V_1^{\mathrm{err}}\,e + V_2^{\mathrm{err}}\,n$. By construction, $\operatorname{div} v_{\mathrm{bd}} = \partial_1 V_1^{\mathrm{bd}} + \partial_2 V_2^{\mathrm{bd}} \equiv 0$. By (8.8), $|\partial_1 V_1^{\mathrm{bd}}| = |\partial_2 V_2^{\mathrm{bd}}| < \frac{900\,m}{r^2}$ and $|\partial_2 V_1^{\mathrm{bd}}| \le a\cdot\frac{15800\,m}{r^3} < \frac{2000\,m}{r^2}$ on $Q$, giving $\|D v_{\mathrm{bd}}\|_{L^\infty(Q)} \le \sqrt{3\cdot 900^2 + 2000^2}\,\frac{m}{r^2} < \frac{2600\,m}{r^2}$, which proves (8.3). Differentiating $V_1^{\mathrm{sh}}$ yields $\int_Q |D v_{\mathrm{sh}}|_F \le \int_Q(|\partial_2 V_1| + |\partial_2 V_1^{\mathrm{bd}}|) \le m + (2a)^2\frac{2000\,m}{r^2} = 126\,m$, proving Claim 1.
+
+To bound $V_1^{\mathrm{err}}$ with no singular integral, use $\operatorname{div} V = \operatorname{div} V^{\mathrm{bd}} = 0$, which gives $\partial_1(V_1 - V_1^{\mathrm{bd}}) = -\partial_2(V_2 - V_2^{\mathrm{bd}}) = -\partial_2 V_2^{\mathrm{err}} = -\operatorname{Re}(\partial_2 u)$. Since $u = \overline{\mathcal K} * h$ satisfies $\partial_{\bar z} u = \frac12(\partial_1 u + i\partial_2 u) = h$ pointwise on $\mathbb C$, multiplying by $-i$ gives the exact identity $\partial_2 u = i\partial_1 u - 2i h$. Integrating in $x_1$ from $s$ to $x_1$, taking minus the real part, and averaging over $s \in [-a, a]$ gives
+$$
+V_1^{\mathrm{err}}(x_1, x_2)
+\ =\ \operatorname{Im} u(x_1, x_2) - \frac{1}{2a}\int_{-a}^a \operatorname{Im} u(s, x_2)\,ds - \frac{1}{a}\int_{-a}^a \int_s^{x_1} \operatorname{Im} h(t, x_2)\,dt\,ds.
+\tag{8.9}
+$$
+Since $h$ is supported in $B_{r/2}(0)$ and $|x - w| < \frac34 r$ for $x \in Q, w \in B_{r/2}(0)$ ($\int_{B_{3r/4}}|\overline{\mathcal K}| = \frac32 r$), Young's inequality gives $\|u\|_{L^1(Q)} \le \frac32 r\|h\|_{L^1(B_{r/2})}$ and $\|u\|_{L^\infty(Q)} \le \frac32 r\|h\|_{L^\infty(B_{r/2})}$. Moreover, $\frac{1}{a}\int_{-a}^a |x_1 - s|\,ds = a + \frac{x_1^2}{a} \le 2a = \frac{r}{4}$, so (8.9) and $V_2^{\mathrm{err}} = \operatorname{Re} u$ give
+$$
+\|v_{\mathrm{err}}\|_{L^1(Q)} \ \le\ 3\|u\|_{L^1(Q)} + 2a\|h\|_{L^1(Q)} \ \le\ 5 r\,\|h\|_{L^1(B_{r/2})},
+\qquad
+\|v_{\mathrm{err}}\|_{L^\infty(Q)} \ \le\ 3\|u\|_{L^\infty(Q)} + 2a\|h\|_{L^\infty(Q)} \ \le\ 5 r\,\|h\|_{L^\infty(B_{r/2})}.
+$$
+Since $|h| \le \frac12(|s_2 f - \phi_2| + |E|_F)$, (8.7) gives $\|h\|_{L^1(B_{r/2})} \le \frac12(1 + 145)\nu(1 + \log^+\frac{m}{\nu}) = 73\,\nu(1 + \log^+\frac{m}{\nu})$, yielding $\|v_{\mathrm{err}}\|_{L^1(Q)} \le 365\,r\,\nu(1 + \log^+\frac{m}{\nu})$ and proving (8.4). Finally, on $B_{r/2}(0)$ (where $\chi_r \equiv 1$), (8.7) and $|\widetilde E_1| \le |E|_F$ give $|h| \le \frac12|T(\chi_r\widetilde E_2)| + |\chi_r E|_F$. Here $g_2 := \chi_r\widetilde E_2 \in C_c^\infty(B_{2r})$ satisfies $\|g_2\|_{L^1} \le \nu$ and $\|\nabla g_2\|_{L^\infty} \le \frac{3 A_0}{r} + L_0$, while $g_E := \chi_r E$ is compactly supported Lipschitz with $\|g_E\|_{L^1} \le \nu$ and $\operatorname{Lip}(g_E) \le \frac{3 A_0}{r} + 2 L_0$ (as $A \mapsto A - \langle A, U\rangle_+ U$ is $2$-Lipschitz). Applying Lemma 8.1 to $g_2$ and $g_E$ gives $\|h\|_{L^\infty(B_{r/2})} \le \big(\frac52(\frac{3 A_0}{r} + L_0)^{2/3} + \frac32(\frac{3 A_0}{r} + 2 L_0)^{2/3}\big)\nu^{1/3}$, and multiplying by $5 r$ proves (8.4b). $\square$
+
+---
+
+### 8.3 Scale-Invariant Single-Band Decoupled Moving-Disk Inequality [PROVED — 2026-11-26 20:30 EST]
+
+We now fix an explicit compactly supported smoothing kernel $\varphi$ and partition of unity $\theta$ with elementary analytic derivative bounds, build a geometric ladder of $J$ bands with **constant scale ratio** (no tower!), and prove a scale-invariant single-band energy bound for the decoupled moving-disk functional.
+
+**Explicit bump functions.**
+1. *Radial smoothing kernel $\varphi \in C_c^\infty(B_1(0))$:* Pick a nonzero $\psi_1 \in C_c^\infty((\frac18, \frac14); [0, \infty))$ and define the radial nonincreasing density $\beta_0(x) := c_0\int_{|x|}^{1/4}\psi_1(t)\,dt\cdot\mathbf 1_{B_{1/4}(0)}(x)$ normalized by $\int_{B_{1/4}}\beta_0 = 1$. Since $\beta_0$ is constant on $B_{1/8}(0)$ and nonincreasing, $\pi(\frac18)^2\beta_0(0) \le 1 \implies \beta_0(0) \le \frac{64}{\pi}$, and integrating by parts gives $\int_{B_{1/4}}|\nabla\beta_0| = \int_0^{1/4}(-\beta_0'(s))2\pi s\,ds = 2\pi\int_0^{1/4}\beta_0(s)\,ds \le \frac{\pi}{2}\beta_0(0) \le 32$. Set $\varphi := \frac{16}{9\pi}\mathbf 1_{B_{3/4}(0)} * \beta_0 \in C_c^\infty(B_1(0))$. Then $\varphi \ge 0$, $\int_{\mathbb R^2}\varphi = 1$, $\varphi \equiv \frac{16}{9\pi} > \frac12$ on $B_{1/2}(0)$, $\|\varphi\|_{L^\infty} = \frac{16}{9\pi} < 1$, and $\|\,|\nabla\varphi|\,\|_{L^\infty} \le \frac{16}{9\pi}\cdot 32 < 20$. For $s > 0$, put $\varphi_s(x) := s^{-2}\varphi(x/s)$.
+2. *1D partition of unity $\theta \in C_c^\infty((-1, 1))$:* Let $w_1 := 6\,\mathbf 1_{[-1/12, 1/12]}$ and let $w_2 \in C_c^\infty((-1/12, 1/12); [0, \infty))$ be a smooth probability density; set $\theta := \mathbf 1_{[-1/2, 1/2]} * w_1 * w_1 * w_2 \in C_c^\infty((-\frac34, \frac34); [0, 1])$. Then $\sum_{k\in\mathbb Z}\theta(t - k) \equiv 1$, $\int_{\mathbb R}\theta = 1$, $|\theta'| \le \|w_1\|_{L^\infty} = 6$, and $|\theta''| \le \|(6\delta_{-1/12} - 6\delta_{1/12})*w_1\|_{L^\infty} = 36$.
+
+**Proposition 8.3 (Scale-invariant single-band decoupled moving-disk energy bound).** *Let $b \in C^\infty([0, 1]\times\mathbb T^2; \mathbb R^2)$ satisfy $\operatorname{div}_x b \equiv 0$, $\int_{\mathbb T^2} b(t, x)\,dx \equiv 0$, and $\operatorname{cost}(b) \le M$ ($M \ge 1$), with flow $X_t$. Fix any band ratio $R_b \ge e^6$, any integer $J \ge 1$, and any starting grid integer $N_{g, 0} \ge 1000$. Define inductively $N_{g, j+1} := \lceil 16000 R_b\rceil\, N_{g, j}$ ($0 \le j < J$), $\rho_j := \frac{1}{2 N_{g, j}}$, $\sigma_j := 160\rho_j = \frac{80}{N_{g, j}}$, and $\delta_j := \frac{\rho_j}{R_b}$ ($0 \le j \le J$). Then there exist an index $j \in \{0, \dots, J - 1\}$ and a globally area-preserving, bi-Lipschitz flow $\widetilde X_t$ ($t \in [0, 1]$, $\widetilde X_0 = \mathrm{id}$, generated by a piecewise-constant-in-time, $C^\infty$-in-space divergence-free velocity field $v_*^{(N)}$) such that, setting $D_t(\hat c) := \widetilde X_t(B_{\rho_j}(\hat c))$, $r_t(u, \hat c) := \operatorname{dist}(X_t(u),\, \mathbb T^2\setminus D_t(\hat c))$, and $\phi_{\delta_j}(r) := \log\frac{\rho_j}{\max(\delta_j, r)}$, the decoupled moving-disk energy*
+$$
+\mathcal E(t) \ :=\ \frac{1}{\pi\rho_j^2}\int_{\mathbb T^2}\int_{B_{\rho_j}(\hat c)} \phi_{\delta_j}\big(r_t(u, \hat c)\big)\,du\,d\hat c
+\tag{8.10}
+$$
+*satisfies*
+$$
+\mathcal E(1) \ \le\ 2 + 8\cdot 10^6\,M + 2\cdot 10^{10}\,R_b\,\frac{M\big(1 + \log(1 + \sqrt{J})\big)}{\sqrt{J}} + 5\cdot 10^{15}\,R_b^2\,\frac{M}{J^{1/6}}.
+\tag{8.11}
+$$
+
+*Proof.*
+**Step 1 (Compactly supported nested smoothings and pigeonhole band).** Define the iterated kernels on $\mathbb R^2$ by $K_J := \varphi_{\sigma_J}$ and $K_j := \varphi_{\sigma_j} * K_{j+1}$ for $j = J - 1, \dots, 0$. Since $\sigma_{k+1}/\sigma_k = \lceil 16000 R_b\rceil^{-1} < \frac12$, $\operatorname{supp}(K_k) \subset B_{2\sigma_k}(0)$ for all $k$ (and $2\sigma_0 \le 0.16 < \frac12$, so $K_k$ embeds injectively on $\mathbb T^2$). Put $\mathcal M_k := \int_0^1 \|(D_x b) * K_k\|_{L^1(\mathbb T^2)}\,dt$. Because $K_k = \varphi_{\sigma_k} * K_{k+1}$ with $\varphi_{\sigma_k}$ a probability density, $0 \le \mathcal M_0 \le \mathcal M_1 \le \cdots \le \mathcal M_J \le M$. Fix $j \in \{0, \dots, J - 1\}$ with $\mathcal M_{j+1} - \mathcal M_j \le \frac{M}{J}$, and drop the subscript $j$: write $\rho := \rho_j$, $\delta := \delta_j = \rho/R_b$, $\sigma := \sigma_j = 160\rho$, $\sigma' := \sigma_{j+1} \in [\frac{\delta}{101}, \frac{\delta}{100}]$ (so $\frac{\rho}{\sigma'} \le 101 R_b$), $r := 40\rho$ (so $2r = 80\rho = \frac{\sigma}{2}$), $b' := b * K_{j+1}$, $F := D_x b' = (D_x b) * K_{j+1}$, and $\bar F := (D_x b) * K_j = F * \varphi_\sigma$. Put $G := D_x b * K_{j+2}$ if $j < J - 1$ and $G := D_x b$ if $j = J - 1$, so $F = \varphi_{\sigma'} * G$ and $\|G(t)\|_{L^1(\mathbb T^2)} \le M(t) := \|D_x b(t)\|_{L^1(\mathbb T^2)}$. Since $\operatorname{supp}(K_{j+1}) \subset B_{2\sigma'}(0)$,
+$$
+\|b(t) - b'(t)\|_{L^1(\mathbb T^2)} \ \le\ 2\sigma'\,M(t) \ \le\ \frac{\delta}{50}\,M(t).
+\tag{8.12}
+$$
+
+**Step 2 (Grid selection and global divergence-free approximation $v_*(t, \cdot)$).** Let $U(t, y) := \bar F(t, y)/|\bar F(t, y)|_F$ where $\bar F(t, y) \ne 0$ and $U(t, y) := 0$ otherwise; put $E_{t, y}(z) := F(t, z) - \langle F(t, z), U(t, y)\rangle_+ U(t, y)$ and $\nu(t, y) := \int_{B_{2r}(y)} |E_{t, y}(z)|_F\,dz$. Since $\varphi_\sigma(y - z) \ge \frac{1}{2\sigma^2}$ on $B_{\sigma/2}(y) = B_{2r}(y)$, the exact Cauchy–Schwarz bound of `refs/explicit-lower-bound.tex` (lines 355–360) gives
+$$
+\int_0^1\int_{\mathbb T^2} \nu(t, y)\,dy\,dt
+\ \le\ 2\sigma^2\int_0^1\int_{\mathbb T^2}\int_{\mathbb T^2} |E_{t, y}(z)|_F\,\varphi_\sigma(y - z)\,dz\,dy\,dt
+\ \le\ 2\sigma^2\sqrt{2\,\mathcal M_{j+1}(\mathcal M_{j+1} - \mathcal M_j)}
+\ \le\ 2\sqrt{2}\,\sigma^2\,\frac{M}{\sqrt{J}}.
+$$
+Tile $\mathbb T^2$ by the exact $N_g\times N_g$ grid $y_i(\xi) := \xi + (2\rho)\,i \bmod \mathbb Z^2$ ($i \in \{0, \dots, N_g - 1\}^2$, $2\rho = 1/N_g$). Averaging over $\xi \in [0, 2\rho)^2$ and using $\frac{\sigma^2}{4\rho^2} = 6400$ gives a fixed offset $\xi_0 \in [0, 2\rho)^2$ (write $y_i := y_i(\xi_0)$, $\nu_i(t) := \nu(t, y_i)$) such that
+$$
+\int_0^1 \sum_i \nu_i(t)\,dt \ \le\ 12800\sqrt{2}\,\frac{M}{\sqrt{J}} \ <\ 2\cdot 10^4\,\frac{M}{\sqrt{J}}.
+\tag{8.13}
+$$
+Put $m_i(t) := \int_{B_{2r}(y_i)} |F(t, z)|_F\,dz$ and $\widetilde m_i(t) := \int_{B_{81\rho}(y_i)} |G(t, z)|_F\,dz$. Every $z \in \mathbb T^2$ lies in $B_{R_0}(y_i)$ only if the disjoint open square $y_i + (-\rho, \rho)^2$ (area $4\rho^2$) lies inside $B_{R_0 + \sqrt2\rho}(z)$, so the covering multiplicities satisfy $\#\{i : z \in B_{80\rho}(y_i)\} \le \frac{\pi(80 + \sqrt2)^2}{4} < 5300$ and $\#\{i : z \in B_{81\rho}(y_i)\} \le \frac{\pi(81 + \sqrt2)^2}{4} < 5400$; hence $\sum_i m_i(t) \le 5300\,M(t)$ and $\sum_i \widetilde m_i(t) \le 5400\,M(t)$. Since $F = \varphi_{\sigma'} * G$ with $\operatorname{supp}(\varphi_{\sigma'}) \subset B_{\sigma'}(0)$ ($\sigma' < \rho$), Minkowski's integral inequality gives on $B_{2r}(y_i)$:
+$$
+A_{0, i} := \|F(t)\|_{L^\infty(B_{2r}(y_i))} \le \frac{\widetilde m_i(t)}{\sigma'^2},
+\qquad
+L_{0, i} := \sup_{B_{2r}(y_i)}\big(|\partial_1 F|_F^2 + |\partial_2 F|_F^2\big)^{1/2} \le \frac{20\,\widetilde m_i(t)}{\sigma'^3}.
+\tag{8.14}
+$$
+(Note that $\frac{3 A_{0, i}}{r} \le \frac{3\widetilde m_i}{40\rho\sigma'^2} < \frac{\widetilde m_i}{\sigma'^3}$, so $\frac{3 A_{0, i}}{r} + L_{0, i} < \frac{21\widetilde m_i}{\sigma'^3}$ and $\frac{3 A_{0, i}}{r} + 2 L_{0, i} < \frac{41\widetilde m_i}{\sigma'^3}$, giving $\frac52(21)^{2/3} + \frac32(41)^{2/3} < 37 < 40$!)
+
+For each fixed $t \in [0, 1]$ and tile $i$:
+- If $\bar F(t, y_i) \ne 0$, apply Lemma 8.2 to $b'(t, \cdot)$ on $B_{2r}(y_i)$ with $U_i(t) := U(t, y_i)$ to obtain $b'(t, \cdot) = v_i^{\mathrm{sh}} + v_i^{\mathrm{bd}} + v_i^{\mathrm{err}}$ on the rotated square $Q_i(t)$ of half-side $a = r/8 = 5\rho$ (so $B_{5\rho}(y_i) \subset Q_i(t)$!), with $v_i := v_i^{\mathrm{sh}} + v_i^{\mathrm{bd}}$ smooth and divergence-free on $Q_i(t)$, $\int_{Q_i} |D v_i^{\mathrm{sh}}|_F \le 126 m_i$, $\|D v_i^{\mathrm{bd}}\|_{L^\infty(Q_i)} \le \frac{2600 m_i}{r^2}$, $\|v_i^{\mathrm{err}}\|_{L^1(Q_i)} \le 365\,r\,\nu_i(1 + \log^+\frac{m_i}{\nu_i})$, and $\|v_i^{\mathrm{err}}\|_{L^\infty(Q_i)} \le \frac{200\,r}{\sigma'^2}\widetilde m_i^{2/3}\nu_i^{1/3}$.
+- If $\bar F(t, y_i) = 0$ (so $\nu_i = m_i$), take $Q_i(t) := y_i + [-5\rho, 5\rho]^2$, $v_i^{\mathrm{sh}} := 0$, $v_i^{\mathrm{bd}} := \fint_{Q_i} b'(t, \cdot)$ (constant, $D v_i^{\mathrm{bd}} \equiv 0$), and $v_i^{\mathrm{err}} := b' - v_i^{\mathrm{bd}}$; by Poincaré on $Q_i$ (diameter $\le \frac{r}{2}$) and Lemma 8.1(1) applied to $\chi_r F$ (matching $F$ on $Q_i$), all four bounds hold with smaller constants.
+
+Since $\int_{\mathbb T^2} b'(t, \cdot) = 0$ and $\operatorname{div} b' = 0$, $b'(t, \cdot) = \nabla^\perp\psi'(t, \cdot)$ for a unique smooth mean-zero periodic stream function $\psi'$ on $\mathbb T^2$. On each $Q_i$, choose the smooth stream function $\psi_i$ of $v_i = \nabla^\perp\psi_i$ normalized so $q_i := \psi_i - \psi'$ has $\int_{B_{3\rho}(y_i)} q_i = 0$. Since $|\nabla q_i| = |v_i - b'| = |v_i^{\mathrm{err}}|$, the convex $L^1$ Poincaré bound of Lemma 8.2 Step 3 and the mean-value theorem on $B_{3\rho}(y_i)$ give
+$$
+\|q_i\|_{L^1(B_{3\rho}(y_i))} \ \le\ 12\rho\,\|v_i^{\mathrm{err}}\|_{L^1(Q_i)},
+\qquad
+\|q_i\|_{L^\infty(B_{3\rho}(y_i))} \ \le\ 6\rho\,\|v_i^{\mathrm{err}}\|_{L^\infty(Q_i)}.
+\tag{8.15}
+$$
+Define the partition of unity $\chi_i(z) := \theta(\frac{z_1 - y_{i,1}}{2\rho})\theta(\frac{z_2 - y_{i,2}}{2\rho})$ ($\sum_i \chi_i \equiv 1$, $\operatorname{supp}\chi_i \subset y_i + [-\frac32\rho, \frac32\rho]^2 \subset B_{3\rho}(y_i)$, $\int_{\mathbb T^2}\chi_i = 4\rho^2$, $|\nabla\chi_i| \le \frac{6\sqrt2}{2\rho} < \frac{5}{\rho}$, $|D^2\chi_i|_F \le \frac{18}{\rho^2}$). Set $\psi_*(t, x) := \sum_i \chi_i(x)\psi_i(t, x)$ and $v_*(t, x) := \nabla^\perp\psi_*(t, x) \in C^\infty(\mathbb T^2; \mathbb R^2)$. Since $\sum_i \nabla^\perp\chi_i \equiv 0$,
+$$
+v_*(t, x) \ =\ \sum_i \chi_i(x)\,v_i(t, x) + \sum_i \big(\nabla^\perp\chi_i(x)\big)\,q_i(t, x) \ =:\ A(t, x) + B(t, x),
+\tag{8.16}
+$$
+which is **globally smooth and divergence-free** on $\mathbb T^2$ at every $t \in [0, 1]$, and satisfies $b' - v_* = \sum_i \chi_i v_i^{\mathrm{err}} - \sum_i (\nabla^\perp\chi_i) q_i$, hence by (8.15),
+$$
+\frac{1}{\delta}\|b'(t) - v_*(t)\|_{L^1(\mathbb T^2)}
+\ \le\ \frac{1 + 5\cdot 12}{\delta}\sum_i \|v_i^{\mathrm{err}}\|_{L^1(Q_i)}
+\ \le\ 61\cdot 365\cdot 40\,R_b \sum_i \nu_i(t)\left(1 + \log^+\frac{m_i(t)}{\nu_i(t)}\right).
+\tag{8.17}
+$$
+
+**Step 3 (Piecewise-frozen-in-time flow $\widetilde X_t$ and spatial bound on $\frac{d}{dt}\mathcal E(t)$).** Define the bounded Borel-measurable function on $[0, 1]$:
+$$
+\overline H(t) := \frac{1}{50} M(t) + 61\cdot 365\cdot 40\,R_b\sum_i \nu_i(t)\left(1 + \log^+\frac{m_i(t)}{\nu_i(t)}\right)
++ (11\cdot 126 + 7)\sum_i m_i(t)
++ 16\pi\cdot 120\cdot 8000\,\frac{\rho^2}{\sigma'^2}\sum_i \widetilde m_i(t)^{2/3}\nu_i(t)^{1/3}.
+$$
+Fix an integer $N \ge \frac{4}{\delta}(\|\partial_t b\|_{L^\infty([0,1]\times\mathbb T^2)} + 1)$ and partition $[0, 1]$ into $N$ subintervals $I_k := [\frac{k-1}{N}, \frac{k}{N})$. On each $I_k$, choose $s_k \in I_k$ with $\overline H(s_k) \le N\int_{I_k}\overline H(\tau)\,d\tau$, and define $v_*^{(N)}(t, x) := v_*(s_k, x)$ for $t \in I_k$. Because $v_*^{(N)}$ is piecewise constant in $t$ and $C^\infty$ divergence-free in $x$, its flow $\widetilde X_t$ is globally well-defined, bi-Lipschitz, piecewise $C^\infty$ in $t$, $C^\infty$ in $x$, and exactly area-preserving, so $|D_t(\hat c)| = \pi\rho^2$, $\operatorname{dist}(z, D_t(\hat c)^c) \le \rho$, and $\frac{1}{\pi\rho^2}\int_{\mathbb T^2}\mathbf 1_{D_t(\hat c)}(z)\,d\hat c \equiv 1$.
+
+Moreover, $r_t(u, \hat c) = \inf_{y_0 \in \mathbb T^2\setminus B_\rho(\hat c)} d(X_t(u), \widetilde X_t(y_0))$ identically everywhere (including when $X_t(u) \notin D_t(\hat c)$, where $y_0 = \widetilde X_t^{-1}(X_t(u))$ gives $0$), so $t \mapsto r_t(u, \hat c)$ is Lipschitz on $[0, 1]$, and $t \mapsto \phi_\delta(r_t(u, \hat c))$ is Lipschitz on $[0, 1]$. For each fixed $\hat c$, by Rademacher's theorem and Fubini, for a.e. $t \in I_k$ and a.e. $u \in B_\rho(\hat c)$: if $r_t(u, \hat c) \le \delta$ then $\frac{d}{dt}\phi_\delta(r_t) = 0$; if $r = r_t(u, \hat c) \in (\delta, \rho]$ then $z := X_t(u) \in D_t(\hat c)$ has a unique closest boundary point $p = p(t, z, \hat c) \in \partial D_t(\hat c)$ ($|p - z| = r \le \rho < \frac14$). Letting $y_0 := \widetilde X_t^{-1}(p) \in \partial B_\rho(\hat c)$, $r_s(u, \hat c) \le d(X_s(u), \widetilde X_s(y_0))$ with equality at $s = t$, so
+$$
+\frac{d}{dt}\phi_\delta(r_t(u, \hat c))
+\ =\ -\frac{r'_t}{r}
+\ \le\ \mathbf 1_{\{r > \delta\}}\left[\frac{\big|b(t, z) - v_*(s_k, z)\big|}{\delta} + \frac{\big|\big(v_*(s_k, z) - v_*(s_k, p)\big)\cdot(p - z)\big|}{r^2}\right].
+$$
+Since the bracket is nonnegative and $r > \delta \implies z \in D_t(\hat c)$, replacing $\mathbf 1_{\{u \in B_\rho(\hat c)\}}$ by $\mathbf 1_{\{z \in D_t(\hat c)\}}$ and changing variables $z = X_t(u)$ (area-preserving) gives, for a.e. $t \in I_k$,
+$$
+\frac{d}{dt}\mathcal E(t)
+\ \le\ \frac{1}{\delta}\int_{\mathbb T^2} |b(t, z) - v_*(s_k, z)|\,dz
++ \frac{1}{\pi\rho^2}\int_{\mathbb T^2}\int_{D_t(\hat c)} \frac{\big|\big(v_*(s_k, z) - v_*(s_k, p)\big)\cdot(p - z)\big|}{r(t, z)^2}\,dz\,d\hat c.
+$$
+By the triangle inequality, (8.12), and (8.17), the first term is at most $\frac{1}{\delta N}\|\partial_t b\|_{L^\infty} + \frac{1}{50} M(s_k) + 61\cdot 365\cdot 40\,R_b\sum_i \nu_i(s_k)(1 + \log^+\frac{m_i(s_k)}{\nu_i(s_k)})$. For the second term, write (at time $s_k$, suppressing $s_k$):
+$$
+v_*(z) - v_*(p)
+\ =\ \underbrace{\sum_i \chi_i(z)\big(v_i(z) - v_i(p)\big)}_{\text{Piece I}}
++ \underbrace{\sum_i \big(\chi_i(z) - \chi_i(p)\big)\big(v_i(p) - b'(p)\big)}_{\text{Piece II}}
++ \underbrace{\sum_i \big(B_i(z) - B_i(p)\big)}_{\text{Piece III}},
+$$
+where $B_i := (\nabla^\perp\chi_i) q_i$ (using $\sum_i (\chi_i(z) - \chi_i(p)) = 0$ to insert $-b'(p)$ in Piece II):
+- *Piece I ($v_i^{\mathrm{sh}}$ and $v_i^{\mathrm{bd}}$):* Whenever $\chi_i(z) > 0$, $z \in B_{3\rho}(y_i)$ and $r \le \rho$, so $B_r(z) \subset B_{4\rho}(y_i) \subset Q_i$. For $v_i^{\mathrm{sh}}$, Cooperman's exact local normal-leg slice estimate (`research.md` lines 681–689) stays strictly inside $B_r(z) \subset D_t(\hat c)\cap Q_i$ (with $|s| \le r \le \rho < \frac14$ ensuring injectivity on $\mathbb T^2$) and yields $\int_{D_t(\hat c)}\chi_i(z)\frac{|(v_i^{\mathrm{sh}}(z) - v_i^{\mathrm{sh}}(p))\cdot(p-z)|}{r^2}\,dz \le 11\int_{D_t(\hat c)\cap Q_i}|D v_i^{\mathrm{sh}}|_F\,dw$; averaging over $\hat c$ and summing over $i$ gives $\le 11\sum_i 126\,m_i$. For $v_i^{\mathrm{bd}}$, $|v_i^{\mathrm{bd}}(z) - v_i^{\mathrm{bd}}(p)|/r \le \|D v_i^{\mathrm{bd}}\|_{L^\infty(Q_i)} \le \frac{2600 m_i}{r^2}$; averaging over $\hat c$ and using $\int_{\mathbb T^2}\chi_i = 4\rho^2 = \frac{r^2}{400}$ gives $\le \frac{2600}{400}\sum_i m_i < 7\sum_i m_i$.
+- *Pieces II and III (gluing terms):* Because $\operatorname{supp}\chi_i \subset B_{3\rho}(y_i)$ and $|p - z| = r \le \rho$, both $\chi_i(z) - \chi_i(p)$ and $B_i(z) - B_i(p)$ vanish unless $z \in B_{4\rho}(y_i)$, in which case $[z, p] \subset B_{5\rho}(y_i) \subset Q_i$ and $p \in B_{5\rho}(y_i) \subset Q_i$. In Piece II, $\frac{|\chi_i(z) - \chi_i(p)|}{r}|v_i^{\mathrm{err}}(p)| \le \frac{5}{\rho}\|v_i^{\mathrm{err}}\|_{L^\infty(Q_i)}$. In Piece III, $|D B_i|_F \le |D^2\chi_i|_F|q_i| + |\nabla\chi_i|\,|\nabla q_i| \le (\frac{18}{\rho^2}\cdot 6\rho + \frac{5}{\rho})\|v_i^{\mathrm{err}}\|_{L^\infty(Q_i)} = \frac{113}{\rho}\|v_i^{\mathrm{err}}\|_{L^\infty(Q_i)}$ by (8.15). Summing Pieces II and III ($5 + 113 < 120$), integrating over $z \in D_t(\hat c)$ against $\mathbf 1_{B_{4\rho}(y_i)}(z)$ ($|B_{4\rho}| = 16\pi\rho^2$), averaging over $\hat c$, and substituting $\|v_i^{\mathrm{err}}\|_{L^\infty(Q_i)} \le \frac{200\cdot 40\rho}{\sigma'^2}\widetilde m_i^{2/3}\nu_i^{1/3}$ gives $\le 16\pi\cdot 120\cdot 8000\frac{\rho^2}{\sigma'^2}\sum_i \widetilde m_i^{2/3}\nu_i^{1/3}$.
+
+Hence $\frac{d}{dt}\mathcal E(t) \le \frac{1}{\delta N}\|\partial_t b\|_{L^\infty} + \overline H(s_k)$ for a.e. $t \in I_k$. Integrating over $I_k$, summing $k = 1, \dots, N$, and noting $\mathcal E(0) \le \frac{1}{\pi\rho^2}\int_0^\rho 2\pi s\log\frac{\rho}{\rho - s}\,ds = \frac32$ and $\frac{1}{\delta N}\|\partial_t b\|_{L^\infty} \le \frac14$ yields $\mathcal E(1) \le 2 + \int_0^1 \overline H(t)\,dt$.
+
+**Step 4 (Evaluating $\int_0^1 \overline H(t)\,dt$).**
+- *Main terms:* $\frac{1}{50} M + (11\cdot 126 + 7)\cdot 5300 M = 7{,}382{,}900.02\,M < 8\cdot 10^6 M$.
+- *Term 1b (concave Jensen):* Since $\widetilde\Phi(u) := u(1 + \log(1 + 1/u))$ satisfies $\widetilde\Phi(u) \ge u(1 + \log^+(1/u))$ and $\widetilde\Phi''(u) = -\frac{1}{u(1+u)^2} < 0$ on $(0, \infty)$, Jensen's inequality with weights $m_i(t)/A_m$ ($A_m := \int_0^1\sum_i m_i \le 5300 M$, $A_\nu := \int_0^1\sum_i \nu_i \le 2\cdot 10^4 M/\sqrt{J}$) and monotonicity of $x \mapsto x(1 + \log(1 + A_m/x))$ give
+  $$
+  61\cdot 365\cdot 40\,R_b\int_0^1\sum_i \nu_i\left(1 + \log^+\frac{m_i}{\nu_i}\right) dt
+  \ \le\ 8.91\cdot 10^5\,R_b\,A_\nu\left(1 + \log\!\left(1 + \frac{A_m}{A_\nu}\right)\right)
+  \ <\ 2\cdot 10^{10}\,R_b\,\frac{M(1 + \log(1 + \sqrt{J}))}{\sqrt{J}}.
+  $$
+- *Pieces II and III (Hölder):* Using $\frac{\rho^2}{\sigma'^2} \le 101^2 R_b^2 = 10201 R_b^2$ and Hölder's inequality ($p = 3/2, q = 3$) over $(t, i)$ with $\int_0^1\sum_i \widetilde m_i \le 5400 M$ and (8.13):
+  $$
+  16\pi\cdot 120\cdot 8000\cdot 10201\,R_b^2\,(5400 M)^{2/3}\left(\frac{2\cdot 10^4 M}{\sqrt{J}}\right)^{1/3}
+  \ <\ 4.12\cdot 10^{15}\,R_b^2\,\frac{M}{J^{1/6}}
+  \ <\ 5\cdot 10^{15}\,R_b^2\,\frac{M}{J^{1/6}}.
+  $$
+Summing all terms proves (8.11). $\square$
+
+---
+
+### 8.4 Main Unconditional Theorems: $M(\varepsilon) \ge c\log\log(1/\varepsilon)$ and $\omega_*(R; 1) \le C/\log\log R$ [PROVED — 2026-11-26 20:30 EST]
+
+**Theorem 8.4 (Unconditional $\log\log(1/\varepsilon)$ stirring-cost lower bound for all smooth divergence-free flows).** *Let $b \in C^\infty([0, 1]\times\mathbb T^2; \mathbb R^2)$ satisfy $\operatorname{div}_x b \equiv 0$, and let $X_t$ be its flow. If $X_1(A_1)$ is $\frac14$-mixed at scale $\varepsilon \in (0, \frac{1}{16})$, then*
+$$
+\operatorname{cost}(b) \ =\ \int_0^1\int_{\mathbb T^2} |D_x b(t, x)|_F\,dx\,dt
+\ \ge\ \frac{1}{2.6\cdot 10^{10}}\log\log\frac{1}{\varepsilon} - 1,
+\tag{8.18}
+$$
+*and unconditionally for all $\varepsilon \in (0, \frac{1}{16})$,*
+$$
+\operatorname{cost}(b) \ \ge\ 10^{-15}\log\log\frac{1}{\varepsilon}.
+\tag{8.19}
+$$
+
+*Proof.* Replacing $b(t, x)$ by $b(t, x) - \int_{\mathbb T^2} b(t, y)\,dy$ leaves $\operatorname{cost}(b)$ unchanged and translates $X_1(A_1)$ rigidly (preserving $\frac14$-mixing at scale $\varepsilon$); thus assume $\int_{\mathbb T^2} b(t, \cdot) \equiv 0$. Put $M := \max(\operatorname{cost}(b), 1) \ge 1$, $R_b := \exp(2.1\cdot 10^9 M) \ge e^6$, $J := \lceil (2\cdot 10^{16})^6 R_b^{12}\rceil$, and $N_{g, 0} := 1000$. Suppose for a contradiction that $2\varepsilon \le \delta_J = \frac{1}{2000 R_b}\lceil 16000 R_b\rceil^{-J}$.
+
+Apply Proposition 8.3 to obtain a band $j \in \{0, \dots, J - 1\}$ (with $2\varepsilon \le \delta_J \le \delta_j < \rho_j \le \frac{1}{2000} < \frac18$) and an area-preserving flow $\widetilde X_t$ satisfying (8.11). By choice of $J$:
+- $5\cdot 10^{15} R_b^2 M J^{-1/6} \le \frac14 M$;
+- since $\log J > 224 + 12\log R_b$ and $x \mapsto e^{x/2}/(1 + x/2)$ is increasing, $2\cdot 10^{10} R_b M(1 + \frac12\log J) J^{-1/2} < \frac14 M$.
+
+Hence (8.11) yields
+$$
+\mathcal E(1) \ \le\ 2 + \left(8\cdot 10^6 + \frac12\right) M \ <\ 8.01\cdot 10^6\,M.
+\tag{8.20}
+$$
+
+We now prove the matching Vitali lower bound $\mathcal E(1) \ge \frac{1}{260}\log R_b$ for **any** area-preserving map $\widetilde X_1$. Put $E := X_1(A_1)$ and write $\rho := \rho_j, \delta := \delta_j \in [2\varepsilon, \frac18]$.
+1. *Coarse-scale mixing at radius $\delta \ge 2\varepsilon$:* For every $x \in \mathbb T^2$, since $B_{\delta - \varepsilon}(x)\cap B_\varepsilon(z) = \emptyset$ unless $z \in B_\delta(x)$ and $|B_\varepsilon(y)\setminus E| \ge \frac14\pi\varepsilon^2$ for all $y$,
+   $$
+   |B_\delta(x)\setminus E|
+   \ \ge\ \frac{1}{\pi\varepsilon^2}\int_{B_{\delta - \varepsilon}(x)} |B_\varepsilon(y)\setminus E|\,dy
+   \ \ge\ \frac14 |B_{\delta - \varepsilon}(x)|
+   \ \ge\ \frac{1}{16}|B_\delta(x)|.
+   $$
+2. *Equal-radius Vitali covering inside $D_1(\hat c)$:* Fix any $\hat c \in \mathbb T\times[\rho, \frac12 - \rho]$ (area $\frac12 - 2\rho \ge \frac14$, with $B_\rho(\hat c) \subset A_1$), and set $G_{\hat c} := \{u \in B_\rho(\hat c) : r_1(u, \hat c) > \delta\}$. For every $u \in G_{\hat c}$, $B_\delta(X_1(u)) \subset D_1(\hat c)$. Since $X_1$ and $\widetilde X_1$ preserve area and $G_{\hat c} \subset A_1$, $X_1(G_{\hat c}) \subset D_1(\hat c)\cap E$ has area $|G_{\hat c}|$, so $|D_1(\hat c)\setminus E| \le |D_1(\hat c)| - |X_1(G_{\hat c})| = \pi\rho^2 - |G_{\hat c}|$. Pick a maximal pairwise disjoint finite collection $\{B_\delta(x_\ell)\}_{\ell=1}^m$ with $x_\ell \in X_1(G_{\hat c})$. By maximality, $X_1(G_{\hat c}) \subset \bigcup_{\ell=1}^m B_{2\delta}(x_\ell)$, so $|G_{\hat c}| \le 4\sum_{\ell=1}^m |B_\delta(x_\ell)|$. Since $B_\delta(x_\ell) \subset D_1(\hat c)$ are pairwise disjoint,
+   $$
+   \frac{1}{64}|G_{\hat c}|
+   \ \le\ \frac{1}{16}\sum_{\ell=1}^m |B_\delta(x_\ell)|
+   \ \le\ \sum_{\ell=1}^m |B_\delta(x_\ell)\setminus E|
+   \ \le\ |D_1(\hat c)\setminus E|
+   \ \le\ \pi\rho^2 - |G_{\hat c}|,
+   $$
+   whence $|B_\rho(\hat c)\setminus G_{\hat c}| = \pi\rho^2 - |G_{\hat c}| \ge \frac{1}{65}\pi\rho^2$. On $B_\rho(\hat c)\setminus G_{\hat c}$, $\phi_\delta(r_1(u, \hat c)) = \log R_b$. Integrating over $\hat c \in \mathbb T\times[\rho, \frac12 - \rho]$ gives
+   $$
+   \mathcal E(1) \ \ge\ \frac14\cdot\frac{1}{65}\log R_b \ =\ \frac{1}{260}\log R_b \ =\ \frac{2.1\cdot 10^9}{260}\,M \ >\ 8.07\cdot 10^6\,M,
+   $$
+   contradicting (8.20)!
+
+Therefore $2\varepsilon > \delta_J$, so $\frac{1}{\varepsilon} < \frac{2}{\delta_J} = 4000 R_b\lceil 16000 R_b\rceil^J$. Since $J \le 2(2\cdot 10^{16})^6 R_b^{12} < e^{226 + 12\log R_b}$, $\log\frac{1}{\varepsilon} < 2 J\log(16001 R_b)$, and taking a second logarithm yields
+$$
+\log\log\frac{1}{\varepsilon}
+\ <\ \log 2 + 226 + 12\log R_b + \log(\log 16001 + \log R_b)
+\ <\ 250 + 2.52\cdot 10^{10} M + \log M
+\ <\ 2.6\cdot 10^{10} M.
+$$
+Since $M = \max(\operatorname{cost}(b), 1) \le \operatorname{cost}(b) + 1$, this proves (8.18). Finally, by `refs/explicit-lower-bound.tex` (line 296), every smooth divergence-free flow $\frac14$-mixing $A_1$ at scale $\varepsilon < \frac14$ satisfies $\operatorname{cost}(b) \ge 5\cdot 10^{-5}$. If $\operatorname{cost}(b) \ge 1$, then $M = \operatorname{cost}(b)$ gives $\operatorname{cost}(b) > 3.8\cdot 10^{-11}\log\log(1/\varepsilon)$; if $\operatorname{cost}(b) < 1$, then $M = 1$ gives $\log\log(1/\varepsilon) < 2.6\cdot 10^{10}$, so $\operatorname{cost}(b) \ge 5\cdot 10^{-5} > 10^{-15}\log\log(1/\varepsilon)$, proving (8.19). $\square$
+
+---
+
+**Theorem 8.5 (Unconditional quantitative decay of the single-shift tail $\omega_*(R; 1)$).** *For every smooth divergence-free velocity field $b \in C^\infty([0, 1]\times\mathbb T^2; \mathbb R^2)$ with $\operatorname{cost}(b) \le 1$, every $h \in \mathbb R^2\setminus\{0\}$, and every $R \ge e^e$,*
+$$
+\big|\Omega_{R, h}(b)\big| \ :=\ \Big|\Big\{u \in \mathbb T^2 : \big|\widehat X_1(\hat u + h) - \widehat X_1(\hat u)\big| > R|h|\Big\}\Big|
+\ \le\ \frac{4\cdot 10^8}{\log\log R}.
+\tag{8.21}
+$$
+
+*Proof.* Subtracting $\int_{\mathbb T^2} b(t, \cdot)$ leaves both $\operatorname{cost}(b)$ and $|\widehat X_1(\hat u + h) - \widehat X_1(\hat u)|$ unchanged; assume $\int_{\mathbb T^2} b(t, \cdot) \equiv 0$. Put $\alpha := |\Omega_{R, h}(b)| \in [0, 1]$. If $\alpha = 0$ or $\log\log R < \frac{4\cdot 10^8}{\alpha}$, (8.21) holds trivially (since $\alpha \le 1$). Assume $\alpha > 0$ and $\log\log R \ge \frac{4\cdot 10^8}{\alpha}$.
+
+**Step 1 (Integer scale-down to identify lifted and torus distances).** By Poincaré on $\mathbb T^2$ (`refs/explicit-lower-bound.tex` line 294), $\int_{\mathbb T^2}|\widehat X_1(\hat u) - \hat u|\,du \le \sqrt{2}\operatorname{cost}(b) \le \sqrt{2}$. Setting $L_0 := \frac{16}{\alpha}$, the set $B_{\mathrm{far}} := \{u : |\widehat X_1(\hat u) - \hat u| > L_0 \text{ or } |\widehat X_1(\hat u + h) - (\hat u + h)| > L_0\}$ has measure $\le \frac{2\sqrt2}{L_0} < \frac{\alpha}{4}$. Put $M_{\mathrm{int}} := \max\big(\lceil 4(2 L_0 + |h| + 1)\rceil,\, \lceil 2000 R|h|\rceil\big) \in \mathbb N$, $h' := h / M_{\mathrm{int}}$, and define the rescaled flow $b^{(M)}(t, x) := M_{\mathrm{int}}^{-1} b(t, M_{\mathrm{int}} x)$ (as in Proposition 7.7(1c): still smooth, divergence-free, spatial mean zero, and $\operatorname{cost}(b^{(M)}) = \operatorname{cost}(b) \le 1$). Its lifted flow satisfies $\widehat X_1^{(M)}(\hat u + h') - \widehat X_1^{(M)}(\hat u) = M_{\mathrm{int}}^{-1}\big(\widehat X_1(M_{\mathrm{int}}\hat u + h) - \widehat X_1(M_{\mathrm{int}}\hat u)\big)$. On the good set $\Omega' := \{u \in \mathbb T^2 : M_{\mathrm{int}} u \bmod \mathbb Z^2 \in \Omega_{R, h}(b)\setminus B_{\mathrm{far}}\}$ (area $|\Omega'| = |\Omega_{R, h}(b)\setminus B_{\mathrm{far}}| \ge \frac34\alpha$):
+$$
+R|h'| \ <\ \big|\widehat X_1^{(M)}(\hat u + h') - \widehat X_1^{(M)}(\hat u)\big| \ \le\ \frac{2 L_0 + |h|}{M_{\mathrm{int}}} \ <\ \frac14,
+$$
+so the torus distance equals the lifted Euclidean distance: $d_{\mathbb T^2}(X_1^{(M)}(u + h'), X_1^{(M)}(u)) > R|h'|$. Moreover, $R|h'| \le \frac{1}{2000}$ and $|h'| < \frac14$, so $d_{\mathbb T^2}(u + h', u) = |h'|$.
+
+**Step 2 (Two-disk disjointness on the inverse flow).** Set $b_{\mathrm{inv}}(t, x) := -b^{(M)}(1 - t, x)$, which has $\operatorname{cost}(b_{\mathrm{inv}}) \le 1$ and time-one map $X_1^{\mathrm{inv}} = (X_1^{(M)})^{-1}$. Choose $R_b := \exp(\frac{3\cdot 10^7}{\alpha}) \ge e^6$, $J := \lceil (2\cdot 10^{16})^6 R_b^{12}\rceil$, and $N_{g, 0} := \lceil \frac{2}{R|h'|}\rceil \ge 4000$. Then $4\rho_0 = \frac{2}{N_{g, 0}} \le R|h'|$ and $\rho_0 = \frac{1}{2 N_{g, 0}} > \frac{R|h'|}{8}$, so $\delta_J = \frac{\rho_0}{R_b}\lceil 16000 R_b\rceil^{-J} > \frac{R|h'|}{8 R_b\lceil 16000 R_b\rceil^J}$. Since
+$$
+\log\log\big(8 R_b\lceil 16000 R_b\rceil^J\big)
+\ <\ \log 2 + 226 + 12\log R_b + \log(\log 16001 + \log R_b)
+\ <\ \frac{3.6\cdot 10^8}{\alpha} + 260 + \log\frac{1}{\alpha}
+\ <\ \frac{4\cdot 10^8}{\alpha} \ \le\ \log\log R,
+$$
+we have $R \ge 8 R_b\lceil 16000 R_b\rceil^J$ and hence $\delta_j \ge \delta_J \ge |h'|$ for every $j \in \{0, \dots, J - 1\}$.
+
+Apply Proposition 8.3 to $b_{\mathrm{inv}}$ (with $M = 1$) to obtain a band $j$ ($\delta := \delta_j \ge |h'|$, $4\rho := 4\rho_j \le R|h'|$) and an area-preserving flow $\widetilde X_t$ satisfying (8.11):
+$$
+\mathcal E(1) \ \le\ 2 + 8\cdot 10^6 + \frac14 + \frac14 \ <\ 8.01\cdot 10^6.
+\tag{8.22}
+$$
+On the other hand, for every $u \in \Omega'$, put $z := X_1^{(M)}(u)$ and $w := X_1^{(M)}(u + h')$, so $d_{\mathbb T^2}(z, w) > R|h'| \ge 4\rho$ while $X_1^{\mathrm{inv}}(z) = u$ and $X_1^{\mathrm{inv}}(w) = u + h'$ satisfy $d_{\mathbb T^2}(u, u + h') = |h'| \le \delta$. For **every** $(\hat c_1, \hat c_2) \in B_\rho(z)\times B_\rho(w)$, $d_{\mathbb T^2}(\hat c_1, \hat c_2) > 2\rho$, so $B_\rho(\hat c_1)\cap B_\rho(\hat c_2) = \emptyset$, and since $\widetilde X_1$ is a bijection, $D_1(\hat c_1)\cap D_1(\hat c_2) = \emptyset$. Therefore $\min(r_1(z, \hat c_1), r_1(w, \hat c_2)) \le \frac{|h'|}{2} < \delta$ (otherwise the midpoint of the shortest geodesic between $u$ and $u + h'$ would lie in both $D_1(\hat c_1)$ and $D_1(\hat c_2)$), giving $\phi_\delta(r_1(z, \hat c_1)) + \phi_\delta(r_1(w, \hat c_2)) \ge \log R_b$. Averaging over $(\hat c_1, \hat c_2) \in B_\rho(z)\times B_\rho(w)$, integrating over $u \in \Omega'$ (measure $\ge \frac34\alpha$), and changing variables $z = X_1^{(M)}(u)$ and $w = X_1^{(M)}(u + h')$ (both area-preserving, with $\mathbf 1_{B_\rho(z)}(\hat c) = \mathbf 1_{B_\rho(\hat c)}(z)$) yields
+$$
+2\,\mathcal E(1) \ \ge\ \frac34\alpha\log R_b \ =\ 2.25\cdot 10^7 \ \implies\ \mathcal E(1) \ \ge\ 1.125\cdot 10^7,
+$$
+contradicting (8.22) and proving (8.21). $\square$
+
+---
+
+### 8.5 Numerical Verification of Lemmas 8.1–8.2, Proposition 8.3, and Theorems 8.4–8.5 [NUMERICAL — 2026-11-26 20:30 EST]
+
+All four components of Section 8 were verified directly in `scripts/test_gamma_free_moving_disks.c` (`clang -O2 -Wall -Wextra -lm`, zero warnings, exit code `0`):
+1. **Test 1 ($SO(2)$ traceless normal form & CR identity, $N = 100{,}000$ random matrices including $|\det U|$ down to $10^{-14}$, pure saddles, and pure rotations):** $\max |U - (\sigma_1 s_1 e\otimes n + \sigma_2 s_2 n\otimes e)|_F = 5.61\times 10^{-16}$, $\max(|\widetilde E_1|^2 + |\widetilde E_2|^2)/(\frac12 |E|_F^2) = 0.999977 \le 1.000000$, and $0$ Cauchy–Riemann mismatches across $10{,}000$ random $(f, E)$ pairs.
+2. **Test 2 (Scale-invariant Beurling–Ahlfors $L^\infty$ interpolation, $256\times 256$ 2D FFT across $7$ profiles — isotropic Gaussian, $1{:}4/1{:}16/1{:}32$ needles, oscillatory wavepacket, ring, dipole):** $\|g\|_{L^\infty}/B \in [0.2082, 0.7563] < 1.5$ and $\|T g\|_{L^\infty}/B \in [0.2048, 0.2863] < 5.0$.
+3. **Test 3 (Direct 2D grid verification of Lemma 8.2 on $B_{2r}$, $160\times 160$ grid across $6$ fields: near-rank-1 saddle+shear for $\varepsilon \in \{10^{-1}, 10^{-3}, 10^{-6}, 0\}$, near-rank-1 rotation+shear $\varepsilon = 10^{-1}$, and pure vortex):** zero blowup as $s_2 \to 0$: $\|s_2 f - \phi_2\|_{L^1(B_{r/2})} \in [0.0015, 0.0851]$ (vs bound $260\text{–}705$), $\|D V^{\mathrm{bd}}\|_{L^\infty(Q)} \in [0.003, 1.003]$ (recovering exact gradient $1.003$ on the pure vortex and dropping to $0.003$ on pure shear!), $\max|\operatorname{div} V^{\mathrm{bd}}| \le 1.23\times 10^{-5}$, and $\|V^{\mathrm{err}}\|_{L^1(Q)} \in [0.0002, 0.0007]$.
+4. **Test 4 (Analytic bump constants and algebraic closure of Theorems 8.4–8.5):** verified explicit bounds for $\zeta_0$, $\theta$, $\varphi$, concavity $\widetilde\Phi''(u) < 0$, and full algebraic closure for Theorem 8.4 ($M \in \{1, 2, 10, 100\}$: $\text{LHS}/M = 8.077\times 10^6 > \text{RHS}/M = 8.000\times 10^6$, $\log\log(2/\delta_J)/M = 2.520\times 10^{10} < 2.6\times 10^{10}$) and Theorem 8.5 ($\alpha \in \{1, 0.1, 0.01, 0.001\}$: $\text{LHS} = 1.125\times 10^7 > \text{RHS} = 8.000\times 10^6$, $\alpha\log\log R = 3.600\times 10^8 < 4\times 10^8$).
+
+---
+
+### 8.6 Structural Assessment: From $c\log L$ Toward $c L^\alpha$ and Relation to Construct §8 & Carbon §13 [HEURISTIC — 2026-11-26 20:30 EST]
+
+1. **Exact resolution of the §7.12 dilemma and the `refs/explicit-lower-bound.tex` §1.2 tower:** Section 8 confirms that `refs/construct-notes.md` Theorem 8.2's moving-disk immunity to arbitrary temporal direction switching ($m_{\mathrm{sw}} = \infty$) transfers **unconditionally** to all smooth divergence-free flows once paired with our $\gamma$-free Local Decomposition (Lemma 8.2), scale-invariant Beurling–Ahlfors $L^\infty$ interpolation (Lemma 8.1), and decoupled reference flow $v_*^{(N)}$ (Proposition 8.3). Both sources of the tower in `refs/explicit-lower-bound.tex` §1.2 are eliminated at once:
+   - the $\gamma^{-5/2}\sigma^{-2}$ rank-2 blowup vanishes because Lemma 8.2 bounds $s_2 f$ directly (no $\gamma$) and $|Q_i| = 4\rho^2$ cancels $r^{-2} = (40\rho)^{-2}$;
+   - the $\sigma^{-1}$ partition-of-unity gluing blowup vanishes because $\chi_i$ has gradient $O(\rho^{-1})$ matched to the tile scale $\rho$, and $v_i^{\mathrm{err}}$ is controlled in $L^\infty$ at scale $\sigma' = \Theta(\rho/R_b)$.
+2. **Why $c\log L$ (and $\omega_*(R; 1) \le C/\log\log R$) is the exact natural barrier of the single-band decoupled method:** On a single band $[\delta, \rho]$ of ratio $R_b = \rho/\delta$, the sharp single-band Cooperman upper bound $\mathcal E(1) \le C M$ vs the lower bound $c\log R_b$ forces $R_b = e^{C M}$ (for Theorem 8.4) and $R_b = e^{C/\alpha}$ (for Theorem 8.5) — indeed, a unit-cost rescaled cat map inside a $\sqrt{\alpha}\times\sqrt{\alpha}$ box genuinely achieves $\alpha\log R = \Theta(1)$ on a single band, so $C M$ cannot be replaced by $C\alpha M$ without restricting to the active set. Meanwhile, both Term 1b ($\frac{1}{\delta}\|b' - v_*\|_{L^1} \sim R_b M/\sqrt{J}$) and Pieces II–III ($R_b^2 M / J^{1/6}$) scale polynomially in $R_b$, forcing $J \sim R_b^{12} = e^{12 C M}$ bands of constant ratio $16000 R_b$ and therefore $L \sim J\log R_b \sim e^{C' M}$, i.e., $M \gtrsim \log L$.
+3. **Next frontier ($c\log L \to c L^\alpha$) via Carbon §13 + Lemma 8.2 + Construct §8.3:** Breaking beyond $c\log L$ to $c L^\alpha$ requires eliminating the polynomial dependence on $R_b = e^{C/\alpha}$ from the error term, so that only $J = \operatorname{poly}(1/\alpha)$ bands are needed (giving $\omega_*(R; 1) \le (\log R)^{-c}$ and $M(\varepsilon) \ge c L^{c'}$ via Theorem 7.3(3)). Two concrete routes now stand wide open:
+   - *Combining Lemma 8.2 with `refs/carbon-notes.md` §13 (Theorems 13.1–13.2):* Inserting our $\gamma$-free Lemma 8.2 into Carbon's spatial-only decomposition eliminates Carbon's $Z_{\mathrm{two}}$ and $\gamma^{-5/2}$ loss completely, leaving only pure local 1D shears $v_i^{\mathrm{sh}}$ + bounded-gradient fields $v_i^{\mathrm{bd}}$; the sole remaining term is Carbon Theorem 13.1's signed vector doubling integral $\widetilde{\mathcal I}_{\mathrm{r1}}^{\mathrm{mis}}(\mathcal K_*)$, where Carbon Theorem 13.2(1) already controls all non-misaligned rotations across the entire traversal window $T_{\mathcal K_*}(u)$.
+   - *Multi-band active-set localization (`refs/construct-notes.md` §8.2–8.3):* Using fixed-ratio bands $R_b = e^6$ (so $\text{err} \sim J^{-1/6}$ has **no** exponential $e^{CM}$!) and summing over $Q$ bands, provided one can replace the unweighted global shear cost $M$ on band $q$ by an active-set cost (or Hellinger time-overlap bound analogous to `refs/construct-notes.md` Corollary 8.3).
+
+---
+
+## 9. Summary of Results and Open Gaps (2026-11-26 20:30 EST)
 
 | Goal (`brief.md`) | Main proved results in `research.md` | Sharpness / remaining gap |
 |---|---|---|
-| **Q1 (All smooth divergence-free flows)** | **Theorem 2.5** (via **Lemmas 2.1–2.4**; verified `Correct` in `referee.md` Entries 1 & 3 and `second-referee-thm25.md`): $M(\varepsilon) \ge c_0\big(\log^*(1/\varepsilon)\big)^{1/48}$ unconditionally. **Lemma 6.1, Theorem 6.2 & Corollary 6.3** (verified `Correct` in `referee.md` Entries 9–10): scale-invariant weighted $L^2(W)$ heat-flow telescoping completely eliminates the $\sigma_k^{-2}$ rank-2 localization blowup in Theorem 2.5, isolating $\Sigma_{\mathrm{sw}}^*$ as the sole tower source inside Ambrosio's framework. **§7 Quantitative Lagrangian program (Propositions 7.1–7.2, Theorems 7.3–7.4, and Propositions 7.5–7.6 all verified `Correct` in `referee.md` Entries 11–15; Proposition 7.7 and Theorem 7.8 newly proved):** Proposition 7.1 gives exact scale-invariant affine and rigid approximate-flow cylinder lateral-flux bounds (constant $32$); Proposition 7.2 proves single-ball Carbon (8.4)–(8.5) admits arbitrary $\Lambda \to \infty$ at $\fint_{B_\rho} g_{\mathrm{Lag}} < 3.2$; **Theorem 7.3** proves a single-shift reduction eliminating $\sup_\rho$ and Vitali coverings (any decay $\omega_*^{(1/16)}(R) \le C(\log\log\log R)^{-\gamma}$ beats $\log^*(1/\varepsilon)$, up to $\sqrt{L/\log L}$); **Theorem 7.4** proves the sharp universal $L^1$-linearization $\|D - \bar b\|_{L^1} \le 1012\,c^{3/2}$ and the exact comoving blow-up identity (7.9); **Proposition 7.5** establishes $\omega_*^{(1/16)}(1 + 12\Lambda) \le 2\eta_{\mathrm{conc}}^*(\Lambda)$, $\mathcal I_{\mathrm{shift}}(b, L) \le 2\mathcal J_{\mathrm{conc}}(b, L)$, the sharp matching lower bound $\omega_*^{(1/16)}(R) \ge c_1\frac{\log\log R}{\log R}$, and $O(1)$ stability of $\mathcal J_{\mathrm{conc}}$ on bounded-gradient flows; **Proposition 7.6** establishes the explicit single-shift Favard/coarea dichotomy (constant $\frac12$) for both $g_{\mathrm{Lag}}$ and $\Lambda_{\mathrm{Jac}}$ and the periodic-sawtooth obstruction to Carbon Theorem 10.1 Case 2 (cf. Carbon Theorem 11.2); **Proposition 7.7** proves the scale-invariant small-cost bound $|\Omega_{4, h}(b)| \le 256 c$ (sharp linearly in $c$), integer scale-down monotonicity, the scale-invariant two-scale Crippa–De Lellis inequality $\Phi_{\rho, R}(b, h) \le 12000\,c\,(1 + \log R)$, and exact $\Theta(\log R)$ obstructions for both the single-time signed dot-product supremum and Lagrangian maximal functions (traveling-wave rigid translation); **Theorem 7.8** constructs an explicit unit-cost smooth flow (isochronous nested-ellipse $180^\circ$ flips + linear tilt + oscillating vertical shear + finishing steady vertical shear) making **both** Carbon's unsigned misaligned near-rank-1 integral $\mathcal I_{\mathrm{r1}}^{\mathrm{mis}}(\mathcal K_*) \ge \frac{K_*}{20000}$ and its positive-part refinement $\mathcal I_{\mathrm{r1}}^{\mathrm{mis, +}}(\mathcal K_*) \ge \frac{K_*}{10^6}$ grow linearly in $K_*$ on every admissible block while $\alpha = |\Omega_{R, h}(b)| \to 0$, closing the unsigned and positive-part routes of Carbon Theorem 12.2 unconditionally. **Theorem 5.9**: exact $\Omega(L)$ for $K$-shears + macroscopic-core radial vortices + $W^{1,p}$ ($p > 2$). | Unconditional bound for all smooth divergence-free flows remains $(\log^*(1/\varepsilon))^{1/48}$. Theorem 7.8 closes Carbon Theorem 12.2's unsigned and positive-part $\mathcal I_{\mathrm{r1}}^{\mathrm{mis}}(\mathcal K_*)$ routes; any further progress via Theorem 12.2 must work with the **exact signed** radial integral $\mathcal I_{\mathrm{r1}}^{\mathrm{mis, sgn}}(\mathcal K_*)$ while remaining immune to rapid temporal switching of the shear direction $n(t, x)$ (which costs zero rank-2 mass in spatial-only $\mathcal M_{\mathrm{sp}}(\sigma)$). |
+| **Q1 (All smooth divergence-free flows)** | **Theorems 8.4 & 8.5 (NEW BREAKTHROUGH, via Lemmas 8.1–8.2 & Proposition 8.3):** Unconditionally breaks the $(\log^*(1/\varepsilon))^{1/48}$ tower barrier of Theorem 2.5 (`refs/explicit-lower-bound.tex` Theorem 1) for **all** smooth divergence-free flows on $\mathbb T^2$, proving **$M(\varepsilon) \ge \frac{1}{2.6\cdot 10^{10}}\log\log\frac{1}{\varepsilon} - 1$** and **$M(\varepsilon) \ge 10^{-15}\log\log\frac{1}{\varepsilon}$** ($\forall\,\varepsilon\in(0, \frac{1}{16})$), as well as the unconditional quantitative single-shift tail decay **$\omega_*(R; 1) \le \frac{4\cdot 10^8}{\log\log R}$** ($\forall\, R \ge e^e$). Achieved by eliminating both tower obstructions of `refs/explicit-lower-bound.tex` §1.2 simultaneously via our $\gamma$-free $SO(2)$ SVD Local Decomposition Lemma (Lemma 8.2), scale-invariant Beurling–Ahlfors $L^\infty$ interpolation (Lemma 8.1), and decoupled moving-disk flow (Proposition 8.3) transferring Construct Theorem 8.2's $m_{\mathrm{sw}} = \infty$ temporal-switching immunity to smooth flows. **Earlier Q1 results (all verified `Correct` in `referee.md` Entries 1–16):** Theorem 2.5 ($(\log^*(1/\varepsilon))^{1/48}$); Lemma 6.1, Theorem 6.2 & Corollary 6.3 (scale-invariant weighted $L^2(W)$ rank-2 elimination); Propositions 7.1–7.2, Theorems 7.3–7.4, Propositions 7.5–7.7, and Theorem 7.8 (approximate-flow cylinders, single-shift reduction, sharp $c^{3/2}$ $L^1$-linearization, sawtooth/single-time/traveling-wave obstructions, and the linear-$K_*$ counterexample closing the unsigned and positive-part routes of Carbon Theorem 12.2); Theorem 5.9 (exact $\Omega(L)$ for $K$-shears + macroscopic-core radial vortices + $W^{1,p}$, $p > 2$). | General unconditional lower bound is now **$\Omega(\log L) = \Omega(\log\log(1/\varepsilon))$** (and $\omega_*(R; 1) = O(1/\log\log R)$), narrowing the general-flow gap from $[(\log^*(1/\varepsilon))^{1/48},\, L/\log L]$ to **$[\log L,\, L/\log L]$**. Reaching $M(\varepsilon) \ge c L^\alpha$ requires removing the $R_b = e^{CM}$ factor from the alignment-error penalty (either via Carbon §13's signed vector integral $\widetilde{\mathcal I}_{\mathrm{r1}}^{\mathrm{mis}}(\mathcal K_*)$ enhanced with Lemma 8.2, or via active-set multi-band localization / Construct §8.3 Hellinger time-overlap). |
 | **Q2, Item 1 ($S_V + S_H + R$, combining HSSS §6.3 & §7)** | **Theorem 5.11** (verified `Correct` in `referee.md` Entry 9; exponentially upgrading **Corollary 3.4**): $\frac{\kappa}{16} L \le \widetilde A_C + 2\Phi(A_{\mathrm{area}}, 28 L A_S) + \Phi(m, 6 A_S)$, giving **exact $\Omega(L/\log L)$** up to **any polynomial number of direction-switching phases $m \le L^K$** (with arbitrarily many tiny shears and turns per phase) and **$\Omega(L^\alpha) \gg \sqrt{L}$** up to $m \le \exp(L^{1-\alpha})$. **Proposition 5.12**: phase-count-free $O((1 + K A_S)\log L)$ bound on $\varepsilon$-scale pair-stretching for pure $K$-shears. **Theorem 5.8** (sharpening **Theorem 5.1 & Corollaries 5.2–5.3**): unconditional $A_C$-linear bilinear bound $\frac{\kappa}{16}\log\frac{\kappa}{64\varepsilon} \le (1 + \frac{32 A_{\mathrm{area}}}{\kappa})(3 + 22 A_S) + 90 A_C$, yielding $A_S + A_C \ge c_\kappa\sqrt{L} - 1$ unconditionally, $A_C = \Omega(L)$ for any $A_S = O(1)$, and $A_S + A_C = \Omega(L/\log L)$ whenever $A_S = O(\log L)$ or $A_{\mathrm{area}} = O(\log L)$. **Theorem 5.7**: Bianchini semi-norm extension of HSSS (2018) Theorem 7.1. **Corollary 3.6b**: beating $\Omega(L)$ requires $P_C \ge \varepsilon^{-1+o(1)}$ and $N_C \ge \varepsilon^{-2+o(1)}$. | Gap narrowed to $[\sqrt{L},\, L/\log L]$ only when $A_S = \omega(\log L)$, $A_{\mathrm{area}} = \omega(\log L)$, $A_S A_{\mathrm{area}} = \Omega(L)$, $m = L^{\omega(1)}$ (specifically $m_{\mathrm{tiny}}(L^{-K}) = L^{\omega(1)}$ for every $K > 0$ by (5.25), and $m \ge \exp(\Omega(\sqrt{L}))$ to approach $\sqrt{L}$), and $N_C \ge \varepsilon^{-2+o(1)}$. |
 | **Q2, Item 2 (Finite / arbitrary shear directions + turns)** | **Theorem 3.3, Corollary 3.4 & Theorem 5.11**: exact $\Omega(L/\log L)$ up to $m \le L^K$ phases of arbitrary primitive rational directions (constants independent of $|k|$), and $\Omega(L^\alpha)$ up to $m \le \exp(L^{1-\alpha})$. **Theorem 3.5, Corollaries 3.6–3.6b, Theorem 5.1, Corollaries 5.2–5.3, Theorems 5.7–5.8**: arbitrary interleavings of time-varying $K$-shears or arbitrary rational BV shears ($K=1$) + convex bi-Lipschitz maps satisfy (5.13) and $K A_S + A_{\mathrm{Lip}} + A_C \ge c_\kappa\sqrt{L} - 1$ unconditionally. | Same $[\sqrt{L},\, L/\log L]$ gap in the fully unrestricted regime ($m \ge \exp(\Omega(\sqrt{L}))$, $K A_S, A_{\mathrm{area}} = \omega(\log L)$). |
 | **Q2, Item 3 (Non-axis-parallel rectangle turns)** | **Theorem 3.1**: exact $\widetilde A_C + A_S \ge c_\kappa L/\log L$ for arbitrary injectively embedded convex bi-Lipschitz domains (including arbitrary-angle rectangle half-turns, square quarter-turns, and disk rotations of radius $\le 1/4$) + vertical shears; combined with arbitrary-direction shears in Theorems 3.3, 3.5, 5.1, 5.7, 5.8, and 5.11. | **Completely settled** (matches $O(L/\log L)$) for single shear direction and for $m \le L^K$ shear phases; $\Omega(\sqrt{L})$ unconditionally with $m = \infty$. |

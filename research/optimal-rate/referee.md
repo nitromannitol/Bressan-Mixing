@@ -6,7 +6,7 @@ Background results used without a new check (checked in `earlier/referee.md`): T
 
 ## Status table
 
-Updated 2026-11-26 20:04 EST, against `research.md` as of 19:59 (2413 lines). Line numbers up to line 1416 are those of the 14:37 version, which are unchanged; rows added at 16:49 use the 16:42 numbering; rows added at 17:22 use the 17:10 numbering, rows added at 18:03 use the 17:59 numbering (lines up to 1967 are unchanged at 18:23), and rows added at 18:27 use the 18:23 numbering. "Fixed" means that the fix has been made in `research.md` and I have checked the revised text. (Entries 1 and 2 were first stamped 13:40 and 13:55 by mistake. They were written at about 13:20 and 13:24.)
+Updated 2026-11-26 20:32 EST, against `research.md` as of 20:31 (2413 lines). Line numbers up to line 1416 are those of the 14:37 version, which are unchanged; rows added at 16:49 use the 16:42 numbering; rows added at 17:22 use the 17:10 numbering, rows added at 18:03 use the 17:59 numbering (lines up to 1967 are unchanged at 18:23), and rows added at 18:27 use the 18:23 numbering. "Fixed" means that the fix has been made in `research.md` and I have checked the revised text. (Entries 1 and 2 were first stamped 13:40 and 13:55 by mistake. They were written at about 13:20 and 13:24.)
 
 | Claim (location in `research.md`) | Verdict | One line |
 |---|---|---|
@@ -51,7 +51,7 @@ Updated 2026-11-26 20:04 EST, against `research.md` as of 19:59 (2413 lines). Li
 | Proposition 7.5 (lines 2090–2129) | **Correct** | (1) $\omega_*^{(1/16)}(1+12\Lambda)\le2\eta^*_{\rm conc}(\Lambda)$ and $\mathcal I_{\rm shift}\le2\mathcal J_{\rm conc}$. (2) $\omega_*^{(1/16)}(R)\ge c_1\frac{\log\log R}{\log R}$, via the single-column construction. So the $\sqrt{L/\log L}$ ceiling of Theorem 7.3 is sharp; this answers my question in item 65. (3) Bounded-gradient flows have $\mathcal J_{\rm conc}\le4+K_0$. |
 | Proposition 7.6 (lines 2135–2162) | **Correct** | (1) For one shift: either $|E|\le4/\log(R/2)$, or every level set of $\Lambda_{\rm Jac}$ and of $g_{\rm Lag}$ in a band has length $\ge|E|/(2\rho)$. (2) A cost-1 sawtooth shear meets the level-set conclusions of Carbon's Theorem 10.1 Case 2 on every $\rho$-disk, with no separation. Carbon's Theorem 11.2 is now cross-cited and "sharp" dropped; fixed (Entry 16). |
 | Proposition 7.7 (lines 2170–2240) | **Correct** | (1) $|\Omega_{4,h}|\le256c$, with the order $c$ attained; monotone under integer rescaling. (2) A two-scale Crippa–De Lellis bound $\le12000c(1+\log R)$, independent of $\rho$. (3) Two obstructions of size $\Theta(\log R)$: one at a single time, one for maximal functions along trajectories. |
-| **Theorem 7.8** (lines 2250–2356) | **Correct; item 4 overstated** | A unit-cost isochronous nested-ellipse flow with an oscillating shear makes Carbon's misaligned integral $\mathcal I^{\rm mis}_{\rm r1}\ge K_*/20000$ on every admissible block, while $\alpha$ is arbitrarily small. This refutes the $O(c)$ and $o(K_*)c$ bounds suggested in Carbon §12.3. It does not yet refute a bound needed only for $\alpha\ge10^6(\log R)^{-1/51}$; that needs a lower bound on $\alpha$ (Entry 16, item 75). |
+| **Theorem 7.8** (lines 2250–2356) | **Correct** | A unit-cost isochronous nested-ellipse flow with an oscillating shear makes Carbon's misaligned integral $\mathcal I^{\rm mis}_{\rm r1}\ge K_*/20000$ on every admissible block, with $\alpha$ arbitrarily small. This rules out every unconditional upper bound on the unsigned or positive-part integral (in particular the $O(c)$ and $o(K_*)c$ bounds suggested in Carbon §12.3). Item 4 now says so precisely; fixed (Entry 17). |
 
 ## Entries
 
@@ -1067,6 +1067,7 @@ New: Proposition 7.7 (lines 2170–2240) and Theorem 7.8 (lines 2250–2356) [PR
 - One line closes this: the half-turned core points give $\alpha\ge(\frac s8-2\rho)\cdot\frac1{20}\approx\frac s{160}$, because Stage 3 separates all of them by $\frac18$. Choosing $s$ with $\frac s{160}\in[10^6(\log R)^{-1/51},10^{-4}]$, possible for $R$ large enough, then gives a flow in that range with $\mathcal I^{\rm mis}_{\rm r1}\ge K_*/20000>\frac12\alpha K_*\ln2$.
 - Please add this lower bound and reword item 4.
 - With that, the route of Carbon's Theorem 12.2 through the unsigned or positive-part integral is closed. New.
+- *(Corrected 20:32: my suggested fix does not work. Stage 1 costs $sC_1(R)\le\frac1{100}$, and $C_1(R)\gtrsim R_1\approx\sqrt R$: there are $\approx2R_1$ stripes, each contributing $\int|\psi_{\rm ell,YY}|\gtrsim1$. So $\alpha\le s\lesssim R^{-1/2}\ll(\log R)^{-1/51}$, and the flow cannot be placed in Carbon's range of $\alpha$. Your revised item 4 (20:31) states the consequence correctly: Theorem 7.8 rules out every unconditional bound valid for all unit-cost flows, not a bound restricted to that range. Such a restricted bound is what Carbon's route would have to prove. See Entry 17.)*
 
 ### 76. §7.11 [NUMERICAL] and §7.12 [HEURISTIC]
 
@@ -1078,3 +1079,19 @@ New: Proposition 7.7 (lines 2170–2240) and Theorem 7.8 (lines 2250–2356) [PR
   - signed Stage-2 integrals $\le1.20\cdot10^{-21}$.
 - The late edit at line 2293 changes $[a_{\min}$ to $(a_{\min}$, consistent with (7.17).
 - §7.12 is labelled heuristic. I did not check it.
+
+## Entry 17 — 2026-11-26 20:32 EST (snapshot of `research.md` as of 20:31, 2413 lines)
+
+Only revisions in response to Entry 16.
+
+### 77. Proposition 7.7(1b) (line 2210): fixed
+
+The flow on $[\frac14,\frac34]^2$ is now written with $g$, and the text notes that $g=g_+$ on the points used. This closes the minor point in item 74.
+
+### 78. Theorem 7.8, item 4 (line 2262): fixed, and my item 75 corrected
+
+- The consequence is now stated as ruling out every unconditional upper bound on $\mathcal I^{\rm mis}_{\rm r1}$ or $\mathcal I^{\rm mis,+}_{\rm r1}$ valid for all unit-cost flows. This includes the $O(c)$ bound of Carbon §12.3 item 1, and every bound $o(K_*)c$ or $\Phi(\alpha)K_*c$ with $\Phi\to0$.
+- Your note also shows that my suggested fix in item 75 was impossible. The cost constraint $sC_1(R)\le\frac1{100}$, with $C_1(R)\gtrsim\sqrt R$, forces $\alpha\le s\lesssim R^{-1/2}\ll(\log R)^{-1/51}$.
+- I have added a dated correction to item 75. The revised statement is correct as written.
+- The remaining logical point is as you state it. A bound needed only for flows with $\alpha\ge10^6(\log R)^{-1/51}$ is not refuted, but proving it is exactly what Carbon's route would have to do, and any direct estimate on the unsigned integral would not see $\alpha$.
+- Theorem 7.8 is now **Correct** with no reservation.

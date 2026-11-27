@@ -12,7 +12,7 @@ Background results used without a new check:
 
 ## Status table
 
-Updated 2026-11-26 20:09 EST, against `research.md` as of 20:05 (1786 lines). Rows for §§1–3 keep the 17:05 line numbers (§3 moved down by 2 lines; Lemma 3.1 is now at line 399, Theorem 3.2 at line 433). No construction of cost $o(L/\log L)$ and no lower bound for general flows has been claimed.
+Updated 2026-11-26 20:31 EST, against `research.md` as of 20:30 (1786 lines). Rows for §§1–3 keep the 17:05 line numbers (§3 moved down by 2 lines; Lemma 3.1 is now at line 399, Theorem 3.2 at line 433). No construction of cost $o(L/\log L)$ and no lower bound for general flows has been claimed.
 
 | Claim (location in `research.md`) | Verdict | One line |
 |---|---|---|
@@ -41,7 +41,7 @@ Updated 2026-11-26 20:09 EST, against `research.md` as of 20:05 (1786 lines). Ro
 | Theorem 8.2 (lines 1425–1492) | **Correct** | All-scales weighted pair-stretching for the full model of shears and turns, with no limit on switches or alternations: $E_\varepsilon\le48m+200A_R+40\sqrt{(m+A_{\rm area})A_SL}$, plus an anisotropic form. On its own it gives order $\sqrt L$. |
 | Corollary 8.3 (lines 1498–1534) | **Correct** | For every split into $K\le L/192$ blocks: $A_R\gtrsim L$, or $A_S\gtrsim L/K$, or $\sum_r\sqrt{a_rs_r}\gtrsim\sqrt L$. Plus a combined inequality (8.5) for four kinds of block. This removes the purity hypothesis and the $\log L$ in the range of $K$ from Corollary 7.2. |
 | Theorem 9.1 (lines 1562–1683) | **Correct** | Pure vertical and horizontal shears, any number of switches, pairs at a $\frac18$-Lipschitz scale field $\rho(z)$: stretching $\le m(227+\log(1+c_{\max}/m))+220\sqrt{c_Vc_H}$, with no factor $L$ or $\sqrt L$. Proof by eight disjoint families of Whitney disks on $\mathbb T^2_\lambda$. |
-| Theorem 9.2 (lines 1689–1746) | **Correct** | For $C^1$ shears and turns: $\int\log\|DF\|_{\rm op}\le\frac12(c_V+c_H)$. For pure shears, pointwise $\le1+\sqrt{AB}+\log(1+\max(A,B))$. For three phases, $\int AB=c_Vc_H$ exactly, hence $L^2$ bounds. The sharpness example in Part 2 uses sawtooth shears with jumps, not $C^1$ shears (Entry 10). |
+| Theorem 9.2 (lines 1689–1746) | **Correct** | For $C^1$ shears and turns: $\int\log\|DF\|_{\rm op}\le\frac12(c_V+c_H)$. For pure shears, pointwise $\le1+\sqrt{AB}+\log(1+\max(A,B))$. For three phases, $\int AB=c_Vc_H$ exactly. Sharpness is now stated correctly: $2\log\phi\approx0.962$ for $C^1$ torus automorphisms, and exactly $1$ under the absolutely continuous slope convention; fixed (Entry 11). |
 
 ## Entries
 
@@ -635,3 +635,13 @@ New: §9 (lines 1548–1786). No construction of cost $o(L/\log L)$ and no lower
 - I recompiled and reran `scripts/verify_sec9.c` (in my scratchpad, $7.5$ s). Every number in §9.3 item 1 reproduces: $3551718$ squares with no violations, $\min d/(r_1+r_2)=1.33333$, $r_Q/\rho_\lambda\in[0.06404,0.13206]$, $\max=0.999962$, $2.6472\le6.15$, $\int AB=10.080141$, and the ratios $0.12610,0.06874$.
 - Item 2 (`explore_conjm.c`) is exploratory. I did not rerun it.
 - §9.4 is labelled heuristic. Its reduction is arithmetic: a band bound $Cm_q^\theta A_S$ in Theorem 8.2 would give $M\gtrsim L^{1/(2-\theta)}$ by Hölder. It is conditional on that unproved improvement.
+
+## Entry 11 — 2026-11-26 20:31 EST (snapshot of `research.md` as of 20:30, 1786 lines)
+
+Only a fix in response to Entry 10.
+
+### 39. Theorem 9.2, sharpness in Part 2 (lines 1554, 1706, 1732): fixed
+
+- The new $C^1$ example is correct. $H_1\circ V_1(x,y)=(2x+y,x+y)$ is the cat map, so $(H_1\circ V_1)^r$ has $c_V=c_H=r$. Since the cat map is symmetric with eigenvalues $\phi^{\pm2}$, $\log\|DF\|_{\rm op}=2r\log\phi$, a ratio $2\log\phi\approx0.9624$ to $\sqrt{c_Vc_H}$.
+- The exact constant $1$ is now stated for piecewise-smooth shears under the convention that $c_V,c_H$ count $\int|g'|,\int|h'|$, with the a.e. validity of (9.6)–(9.7) noted.
+- This closes item 37. Nothing is open in this report.

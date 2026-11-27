@@ -1551,7 +1551,7 @@ This section establishes two structural results toward Conjecture M' and the unc
 1. **Theorem 9.1 (`[PROVED]`):** Removes the $\sqrt{L}$ factor of Theorem 7.1 completely for arbitrary pure $S_V + S_H$ ($m_{\mathrm{sw}} = \infty$) whenever pairs are evaluated at a $\frac{1}{8}$-Lipschitz spatial scale field $\rho : \mathbb T^2 \to [0, 1/4]$ (e.g. $\rho(z) = \frac{1}{8}\operatorname{dist}(z, K)$ for any closed interface, curve, or fractal $K$, even when the scale spread $M_1(\pi)$ in Theorem 7.1(2) is $\Theta(L)$). The proof replaces the single-radius family $\{B_\rho(c)\}$ by **8 pairwise-disjoint multi-scale Whitney disk packings** on the rescaled torus $\mathbb T^2_\lambda$ ($\lambda = 2^n$, $u = 4^n$) and applies Cooperman's unweighted open-set shear bound directly to each color class without averaging over centers.
 2. **Theorem 9.2 (`[PROVED]`):** Establishes sharp $L^1$ and $L^2$ smooth Jacobian bounds:
    - *(Part 1, full $S_V + S_H + R$, $K = \infty$, $m_{\mathrm{sw}} = \infty$):* For any composition of $C^1$ shears and arbitrary rectangle half-turns / square quarter-turns, $\int_{\mathbb T^2}\log\|DF(z)\|_{\mathrm{op}}\,dz \le \frac{1}{2}(c_V + c_H)$ (sharp to first order as $c_V + c_H \to 0$). Thus every $o(L)$ mixing mechanism in $S_V + S_H + R$ must rely on cutting/jumps rather than smooth interior stretching.
-   - *(Part 2, pure $C^1$ $S_V + S_H$, $m_{\mathrm{sw}} = \infty$):* Pointwise anisotropic bound $\log\|DF(z)\|_{\mathrm{op}} \le 1 + \sqrt{A(z) B(z)} + \log(1 + \max(A(z), B(z)))$ (sharp coefficient $1$ on $\sqrt{c_V c_H}$).
+   - *(Part 2, pure $C^1$ $S_V + S_H$, $m_{\mathrm{sw}} = \infty$):* Pointwise anisotropic bound $\log\|DF(z)\|_{\mathrm{op}} \le 1 + \sqrt{A(z) B(z)} + \log(1 + \max(A(z), B(z)))$ (coefficient $1$ on $\sqrt{c_V c_H}$ matched to within $3.8\%$ by $C^1$ torus automorphisms and attained exactly for piecewise-smooth shears under the absolutely continuous slope convention).
    - *(Part 3, exact 3-switch $L^2$-Jacobian and Infinitesimal Conjecture M'):* For $F = V_2\circ H_1\circ V_1$ or $H_2\circ V_1\circ H_1$, the exact identity $\int_{\mathbb T^2} A(z) B(z)\,dz = c_V c_H$ yields $\int_{\mathbb T^2}(\log\|DF\|_{\mathrm{op}})^2\,dz \le 3 + 3 c_V c_H + 3(c_V + c_H)$ and, for every measurable $E_0 \subset \mathbb T^2$ of area $m \in (0, 1]$, $\int_{E_0}\log\|DF\|_{\mathrm{op}}\,dz \le m\big(1 + \log(1 + \frac{c_V + c_H}{m})\big) + \sqrt{m\, c_V c_H}$.
 3. **§9.4 (`[HEURISTIC]`):** Records the **Unit-Cost / $\theta$-Gain Reduction** — showing that improving Theorem 8.2's single-band shear charge from $22 A_S$ to $C m_q^\theta A_S + C m_q\log(1 + A_S/m_q)$ for *any* $\theta \in (0, 1/2]$ immediately yields an unconditional lower bound $M \gtrsim L^{\frac{1}{2-\theta}}$ for full balanced $S_V + S_H + R$ (reaching $L^{2/3}$ at $\theta = 1/2$ via the scale-invariant $L^2$ Cooperman energy) — together with two explicit counterexamples showing why instantaneous time derivatives cannot prove the $L^2$ bounds.
 
@@ -1703,7 +1703,7 @@ Finally, for (9.2), define $\tilde\pi := (F \times F)_\#(\pi \llcorner \{\rho(Fz
    \int_{\mathbb T^2} \log\|DF(z)\|_{\mathrm{op}}\,dz \ \le\ 1 + \sqrt{c_V\, c_H} + \log(1 + c_V + c_H).
    \tag{9.7}
    $$
-   *The coefficient $1$ on $\sqrt{c_V c_H}$ is sharp.*
+   *The coefficient $1$ on $\sqrt{c_V c_H}$ is sharp up to the factor $2\log\phi = 0.9624\ldots$ for $C^1$ torus automorphisms, and exact ($1$) for piecewise-smooth shears when $c_V, c_H$ measure the absolutely continuous slope integrals $\int |g'|, \int |h'|$ (clarified 2026-11-26 20:30 EST in response to `referee.md` Entry 10, item 37).*
 3. *(Exact 3-switch $L^2$-Jacobian and Infinitesimal Conjecture M')* *If $F = V_2 \circ H_1 \circ V_1$ or $F = H_2 \circ V_1 \circ H_1$ is a $C^1$ pure shear composition with at most $3$ direction phases, then $\int_{\mathbb T^2} A(z)\, B(z)\,dz = c_V\, c_H$ identically, and consequently*
    $$
    \int_{\mathbb T^2} \big(\log\|DF(z)\|_{\mathrm{op}}\big)^2\,dz \ \le\ 3 + 3\, c_V\, c_H + 3(c_V + c_H),
@@ -1729,7 +1729,7 @@ wherever $F(t) > 2$, so $|\log\|J_1\|_{\mathrm{op}} - \log\|J_0\|_{\mathrm{op}}|
 $$
 \log\|DF(z)\|_{\mathrm{op}} \ \le\ |\log u| + \frac{1}{2}\left(\frac{A(z)}{u} + u\, B(z)\right).
 $$
-Fix $z$, write $M := \max(A(z), B(z))$, $m_0 := \min(A(z), B(z))$, $r := \sqrt{A(z) B(z)}$, and choose $u_* := \frac{M + 1}{\sqrt{r^2 + 1}} \ge 1$ (setting $u = u_*$ if $A(z) \ge B(z)$ and $u = u_*^{-1}$ otherwise). Then $|\log u| = \log u_* \le \log(1 + M)$, $\frac{M}{u_*} = \frac{M\sqrt{r^2 + 1}}{M + 1} \le \sqrt{r^2 + 1} \le r + 1$, and $m_0 u_* = \frac{r^2 + m_0}{\sqrt{r^2 + 1}} \le \frac{r^2 + r}{\sqrt{r^2 + 1}} \le r + 1$ (since $(r + 1)^2(r^2 + 1) - (r^2 + r)^2 = (r + 1)^2 > 0$). Averaging the two terms gives (9.6). Integrating (9.6) over $\mathbb T^2$ using Cauchy–Schwarz ($\int\sqrt{AB} \le \sqrt{c_V c_H}$) and Jensen ($\int\log(1 + \max(A, B)) \le \log(1 + \int(A + B)) = \log(1 + c_V + c_H)$) yields (9.7). Approximating the linear hyperbolic flow $\dot x = \lambda_0 y, \dot y = \lambda_0 x$ (on a smooth cutoff domain, or piecewise-linearly via sawtooth shears of slope $\pm \lambda_0 / K$ repeated $K \to \infty$ times) gives $c_V = c_H = \lambda_0$ and $\log\|DF\|_{\mathrm{op}} = \lambda_0 = \sqrt{c_V c_H}$ on $(1 - o(1))$ of $\mathbb T^2$, showing that the constant $1$ on $\sqrt{c_V c_H}$ is sharp.
+Fix $z$, write $M := \max(A(z), B(z))$, $m_0 := \min(A(z), B(z))$, $r := \sqrt{A(z) B(z)}$, and choose $u_* := \frac{M + 1}{\sqrt{r^2 + 1}} \ge 1$ (setting $u = u_*$ if $A(z) \ge B(z)$ and $u = u_*^{-1}$ otherwise). Then $|\log u| = \log u_* \le \log(1 + M)$, $\frac{M}{u_*} = \frac{M\sqrt{r^2 + 1}}{M + 1} \le \sqrt{r^2 + 1} \le r + 1$, and $m_0 u_* = \frac{r^2 + m_0}{\sqrt{r^2 + 1}} \le \frac{r^2 + r}{\sqrt{r^2 + 1}} \le r + 1$ (since $(r + 1)^2(r^2 + 1) - (r^2 + r)^2 = (r + 1)^2 > 0$). Averaging the two terms gives (9.6). Integrating (9.6) over $\mathbb T^2$ using Cauchy–Schwarz ($\int\sqrt{AB} \le \sqrt{c_V c_H}$) and Jensen ($\int\log(1 + \max(A, B)) \le \log(1 + \int(A + B)) = \log(1 + c_V + c_H)$) yields (9.7). For $C^1$ torus automorphisms $V_1(x, y) = (x, y + x \bmod 1)$ and $H_1(x, y) = (x + y \bmod 1, y)$, the iterate $(H_1 \circ V_1)^r$ has $c_V = c_H = r$ and $\int_{\mathbb T^2}\log\|DF\|_{\mathrm{op}}\,dz = 2 r\log\phi = (2\log\phi)\sqrt{c_V c_H}$ ($2\log\phi = 0.9624\ldots$, within $3.8\%$ of $1$). Moreover, (9.6)–(9.7) remain valid a.e. for piecewise-smooth shears when $c_V, c_H$ count only the absolutely continuous slope integrals $\sum\int |g'_k|, \sum\int |h'_k|$; under that convention, iterating piecewise-linear shears of constant slope $\lambda_0/K$ converges to $DF = \exp(\lambda_0\begin{pmatrix}0 & 1\\ 1 & 0\end{pmatrix})$ a.e. with $\log\|DF\|_{\mathrm{op}} = \lambda_0 = \sqrt{c_V c_H}$, attaining the exact constant $1$ (clarified 2026-11-26 20:30 EST, `referee.md` Entry 10 item 37).
 
 **Part 3.** Assume without loss of generality $F = V_2 \circ H_1 \circ V_1$, writing $(x_0, y_0) \mapsto (x_0, y_1) = V_1(x_0, y_0) \mapsto (x_2, y_1) = H_1(x_0, y_1) \mapsto V_2(x_2, y_1)$. Then $A(z) = |g'_1(x_0)| + |g'_2(x_2)|$ and $B(z) = |h'_1(y_1)|$. Changing variables by the area-preserving diffeomorphisms $V_1 : (x_0, y_0) \mapsto (x_0, y_1)$ on the first term and $H_1 \circ V_1 : (x_0, y_0) \mapsto (x_2, y_1)$ on the second yields the exact identity
 $$
@@ -1784,3 +1784,311 @@ which is (9.8). Finally, integrating (9.6) over any measurable $E_0 \subset \mat
    - *Sawtooth-on-strip (for `L2-Jac`):* Apply $V_1$ of slope $1/w$ on $[0, w] \times \mathbb T$ (cost $2$), then periodic sawtooth $H_1$ of slope $\pm 1$ and period $w$ (cost $2$), then $V_2$ of slope $1/w$ on $[0, w] \times \mathbb T$ (cost $2$). At the onset of $V_2$, $\frac{d}{dt}\int(\log\|J_t\|_F)^2\,dz = \Omega(\log(1/w)) \to \infty$ as $w \to 0$, even though the final $L^2$ integral is only $O(w(\log(1/w))^2) \to 0$.
 
    Therefore any proof of `L2-Jac` (for $m_{\mathrm{sw}} \ge 4$), `L2-Coop`, or single-scale $\theta$-gain must be **non-instantaneous**.
+
+
+---
+
+## 10. Sharp Obstruction to Localized $\theta$-Gain with Quarter-Turns, and Switch-Indexed All-Scales & $L^2$-Jacobian Bounds (2026-11-26 20:30 EST)
+
+This section resolves two structural questions raised by Section 9:
+1. **Proposition 10.1 (`[PROVED]`):** Constructs an explicit unit-cost family $F_r \in S_V + R$ ($c_V = 3, c_H = 0, A_R = 1, A_{\mathrm{area}} = \frac{1}{2}$, the *stacked quarter-turn strip map*) on a strip $S = (0, \frac{1}{2 r}) \times \mathbb T$ of area $m = \frac{1}{2 r} \to 0$ that **rigorously refutes** all three localized / $L^2$ bounds when square quarter-turns are present:
+   - $\int_{\mathbb T^2}(\log\|DF_r\|_{\mathrm{op}})^2\,dz \ge 2(\log\phi)^2 r \to \infty$ (refuting `L2-Jac` in $S_V + R$ and $S_V + S_H + R$);
+   - $\int_S \log\|DF_r\|_{\mathrm{op}}\,dz \ge \log\phi > 0.48$ as $m \to 0$ (refuting Infinitesimal $\theta$-gain in $S_V + R$);
+   - For every $\rho \le \frac{m}{100}$ and $\delta \le 4\rho\phi^{-2 r}$, $\iint_{\{d \ge 4\rho\}} \log^+\frac{\rho}{\max(d(F_r z, F_r w), \delta)}\,d\pi > 0.42$ ($r \ge 16$) uniformly as $m \to 0$ and $\rho/m \to 0$, even though the coarse-turn charge is $O(\rho/m) \to 0$ (refuting the single-band $m_q^\theta(A_S + A_R)$ strategy of §9.4 whenever quarter-turns appear inside a band; note this mechanism does *not* exist in pure $S_V + S_H$ or $S_V + S_H + R_{\mathrm{half}}$).
+2. **Theorem 10.2 (`[PROVED]`):** Establishes an $\varepsilon$-independent, anisotropic, switch-indexed all-scales pair-stretching bound for arbitrary pure $S_V + S_H$ with $m_{\mathrm{sw}} \le 2 K$ phases (proving **all-scales Conjecture M'** whenever $K = O(\sqrt{c_V c_H})$, strictly improving Theorem 7.1 for all $K = o(L)$, forcing exponential shear cost $\sqrt{c_V c_H} = \Omega(\kappa K e^{L/(12 K)})$ for $K \le L/128$), together with the multi-switch smooth $L^2$-Jacobian and Infinitesimal Conjecture M' bounds extending Theorem 9.2(3) from $m_{\mathrm{sw}} \le 3$ to every fixed $m_{\mathrm{sw}} = 2 K$.
+3. **Corollary 10.3 (`[PROVED]`):** Extends the step-by-step exponential lower bound to full $S_V + S_H + R$ with **arbitrarily many** multiscale turns ($N_C = \infty$) and $N_S \le L/128$ shear steps: whenever $A_R \le \frac{\kappa L}{200}$, necessarily $A_S > \frac{\kappa N_S}{32}(e^{L/(4 N_S)} - 1)$.
+
+---
+
+### 10.1 Stacked Quarter-Turn Strip Map: Refutation of `L2-Jac` and Single-Scale $\theta$-Gain in $S_V + R$ [PROVED]
+
+**Proposition 10.1 (Refutation of `L2-Jac` and single-scale $\theta$-gain in $S_V + R$).** *Let $\phi := \frac{1 + \sqrt{5}}{2}$. For every integer $r \ge 4$, set $s := \frac{1}{2 r}$ and define $F_r := (R_{\mathrm{strip}} \circ V)^r \in S_V + R$ on $\mathbb T^2$, where:*
+- *$V(x, y) := (x, y + g(x) \bmod 1)$ is the continuous piecewise-linear vertical shear with $g(x) := -3 x$ on $[0, s]$, $g(x) := -3(2 s - x)$ on $[s, 2 s]$, and $g(x) := 0$ on $[2 s, 1]$ (total shear cost $c_V(F_r) = 6 r s = 3$, $c_H(F_r) = 0$);*
+- *$R_{\mathrm{strip}}$ is the composition of $2 r$ pairwise-disjoint counterclockwise square quarter-turns on the squares $Q_j := (0, s) \times (j s, (j + 1) s)$ ($j = 0, \dots, 2 r - 1$), mapping $(x, y) \mapsto (s - (y - j s),\, j s + x)$ on $Q_j$ (total turn area $A_{\mathrm{area}}(F_r) = r\cdot 2 r s^2 = \frac{1}{2}$ and total turn cost $A_R(F_r) = r\cdot 2 r\cdot 2 s^2 = 1$).*
+
+*Let $S := (0, s) \times \mathbb T$ (area $m := |S| = s = \frac{1}{2 r}$). Then:*
+1. *(Blowup of `L2-Jac` at unit cost)* *Away from a null set of line segments, $DF_r(z) = M^r$ on $S$ with $M = \begin{pmatrix} 3 & -1 \\ 1 & 0 \end{pmatrix}$, giving*
+   $$
+   \int_{\mathbb T^2} \big(\log\|DF_r(z)\|_{\mathrm{op}}\big)^2\,dz
+   \ \ge\ 2(\log\phi)^2\, r \ >\ 0.46\, r \ \to\ +\infty \qquad (r \to \infty).
+   $$
+2. *(Failure of Infinitesimal $\theta$-gain)* *$\int_S \log\|DF_r(z)\|_{\mathrm{op}}\,dz \ge \log\phi > 0.48$, uniformly as $m = |S| = \frac{1}{2 r} \to 0$.*
+3. *(Failure of single-scale finite-scale $\theta$-gain)* *For every $\rho \in (0, \frac{s}{100}]$ and every $\delta \in (0, 4\rho\phi^{-2 r}]$, let $v_- := (1, \phi^2)/\sqrt{1 + \phi^4}$ and let $\pi$ be the pushforward of $\mathrm{Leb}\llcorner S$ under $z \mapsto (z, z + 4\rho v_- \bmod \mathbb Z^2)$ (so $\pi$ has mass $m = s$ and marginals $\pi_1, \pi_2 \le \mathrm{Leb}$). Then*
+   $$
+   \iint_{\{d(z, w) \ge 4\rho\}} \log^+\frac{\rho}{\max(d(F_r z, F_r w),\, \delta)}\,d\pi(z, w)
+   \ >\ 0.97\left(\log\phi - \frac{\log 4}{2 r}\right)
+   $$
+   *(which exceeds $0.42$ for all $r \ge 16$), even though $c_V = 3, c_H = 0, A_R = 1, A_{\mathrm{area}} = \frac{1}{2}$ are fixed and the coarse-turn charge of Theorem 8.2 is $24\sum_i D_i \rho = 12\sqrt{2}\frac{\rho}{m} \to 0$ as $\rho/m \to 0$.*
+
+*(Remark on $C^\infty$ shears: smoothing the three corners $x \in \{0, s, 2 s\}$ of $g$ on intervals of width $\eta > 0$ preserves monotonicity on $[0, s]$ and $[s, 2 s]$, hence preserves $\operatorname{TV}(g) = 6 s$ and $c_V = 3$ identically, while altering $F_r$ and $DF_r$ on at most $2 r\eta \to 0$ of $S$.)*
+
+*Proof.* Since $2 s = \frac{1}{r} \le \frac{1}{4} < 1$, $g$ is continuous and $1$-periodic with $\operatorname{TV}(g) = 3 s + 3 s = 6 s$, so $c_V(F_r) = 6 r s = 3$. Each $Q_j$ has area $s^2$ and diameter $D = \sqrt{2} s$, so $A_{\mathrm{area}}(F_r) = 2 r^2 s^2 = \frac{1}{2}$ and $A_R(F_r) = 2 r^2 (2 s^2) = 1$.
+
+Both $V$ and $R_{\mathrm{strip}}$ preserve $S = (0, s) \times \mathbb T$ up to null sets. On $S$, $DV = \begin{pmatrix} 1 & 0 \\ -3 & 1 \end{pmatrix}$; on each $Q_j$, $DR_{\mathrm{strip}} = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$. Hence for a.e. $z \in S$ (away from the preimages of the finitely many cut lines $\bigcup_{j=0}^{2r-1}([0, s] \times \{j s\})$ under the first $r$ iterates), $DF_r(z) = M^r$ where
+$$
+M \ =\ \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}\begin{pmatrix} 1 & 0 \\ -3 & 1 \end{pmatrix} \ =\ \begin{pmatrix} 3 & -1 \\ 1 & 0 \end{pmatrix}.
+$$
+The eigenvalues of $M$ are $\frac{3 \pm \sqrt{5}}{2} = \phi^{\pm 2}$, so $\|M^r\|_{\mathrm{op}} \ge \rho_{\mathrm{spec}}(M^r) = \phi^{2 r}$ and $\log\|DF_r(z)\|_{\mathrm{op}} \ge 2 r\log\phi$ for a.e. $z \in S$. Integrating $(\log\|DF_r\|_{\mathrm{op}})^2$ and $\log\|DF_r\|_{\mathrm{op}}$ over $S$ (area $m = \frac{1}{2 r}$) immediately yields Parts 1 and 2 (using $2(\log\phi)^2 = 0.4631\ldots > 0.46$ and $\log\phi = 0.4812\ldots > 0.48$).
+
+For Part 3, notice that $v_- = (1, \phi^2)/\sqrt{1 + \phi^4}$ is a unit eigenvector of $M$ with $M v_- = \phi^{-2} v_-$ (since $3 - \phi^2 = 2 - \phi = \phi^{-2}$), and $DV\cdot v_- = (1, \phi^2 - 3)/\sqrt{1 + \phi^4} = (1, -\phi^{-2})/\sqrt{1 + \phi^4}$. Since $z \mapsto z + 4\rho v_- \bmod \mathbb Z^2$ is a torus translation, $\pi_1, \pi_2 \le \mathrm{Leb}$, and every pair $(z, w) \in \operatorname{supp}(\pi)$ has $d(z, w) = 4\rho$ (as $4\rho \le \frac{s}{25} < \frac{1}{2}$).
+
+Write $(z_k, w_k) := (R_{\mathrm{strip}} \circ V)^k(z, w)$ for $k = 0, \dots, r$. We say $z \in S$ *survives* if:
+- $z_0 = z \in S$ and $w_0 = z + 4\rho v_- \in S$ (which fails only when $z_x \ge s - 4\rho/\sqrt{1 + \phi^4}$, a set $B_{\mathrm{init}} \subset S$ of area $4\rho/\sqrt{1 + \phi^4}$); and
+- for every $k = 0, \dots, r - 1$, $V(z_k)$ and $V(w_k)$ lie in the same open square $Q_j$.
+
+By induction on $k$, for any surviving $z$ we have $z_k, w_k \in S$ and $w_k - z_k = M^k(4\rho v_-) = 4\rho\phi^{-2 k} v_-$, so $V(w_k) - V(z_k) = 4\rho\phi^{-2 k}(DV\cdot v_-)$ has vertical component $-\eta_k$ where $\eta_k := \frac{4\rho\phi^{-2 k - 2}}{\sqrt{1 + \phi^4}} \in (0, s)$. Hence, given survival through step $k - 1$, $V(z_k)$ and $V(w_k)$ fail to lie in the same $Q_j$ only if $V(z_k)_y \in \bigcup_{j=0}^{2r-1} [j s, j s + \eta_k] \pmod 1$. Because $T_k := V \circ (R_{\mathrm{strip}} \circ V)^k$ is area-preserving on $S$, the set of $z \in S$ failing at step $k$ has area at most $s \cdot 2 r \cdot \eta_k = \eta_k$. Using the exact identity
+$$
+\sqrt{1 + \phi^4}\,(1 - \phi^{-2})
+\ =\ \sqrt{1 + \phi^4}\,\phi^{-1}
+\ =\ \sqrt{\phi^{-2} + \phi^2}
+\ =\ \sqrt{3},
+$$
+the total non-surviving area in $S$ is at most
+$$
+\frac{4\rho}{\sqrt{1 + \phi^4}} + \sum_{k=0}^{r-1} \frac{4\rho\phi^{-2 k - 2}}{\sqrt{1 + \phi^4}}
+\ <\ \frac{4\rho}{\sqrt{1 + \phi^4}\,(1 - \phi^{-2})}
+\ =\ \frac{4\rho}{\sqrt{3}}
+\ <\ 2.31\,\rho
+\ \le\ 0.0231\, s.
+$$
+Thus the surviving set $S_{\mathrm{ok}} \subset S$ has area $|S_{\mathrm{ok}}| > 0.9769\, s > 0.97\, s$. For every $z \in S_{\mathrm{ok}}$, $d(F_r z, F_r w) = 4\rho\phi^{-2 r} \ge \delta$ and $\log^+\frac{\rho}{\max(d(F_r z, F_r w), \delta)} = 2 r\log\phi - \log 4 > 0$ (for $r \ge 4$). Integrating over $S_{\mathrm{ok}}$ gives
+$$
+\iint_{\{d(z, w) \ge 4\rho\}} \log^+\frac{\rho}{\max(d(F_r z, F_r w),\, \delta)}\,d\pi(z, w)
+\ >\ 0.97\, s\,(2 r\log\phi - \log 4)
+\ =\ 0.97\left(\log\phi - \frac{\log 4}{2 r}\right).
+$$
+Finally, $24\sum_i D_i\rho = 24\cdot r\cdot 2 r\cdot (\sqrt{2} s)\cdot\rho = 12\sqrt{2}\frac{\rho}{m}$, since $2 r s = 1$ and $m = s$. $\square$
+
+---
+
+### 10.2 Switch-Indexed All-Scales Pair-Stretching and Multi-Switch $L^2$-Jacobian in Pure $S_V + S_H$ [PROVED]
+
+**Theorem 10.2 (Anisotropic switch-indexed all-scales pair-stretching and $L^2$-Jacobian for pure $S_V + S_H$).** *Let $K \ge 1$ and let $F = H_K \circ V_K \circ \cdots \circ H_1 \circ V_1 \in S_V + S_H$ be any pure shear composition with at most $2 K$ direction phases (any factor may be $\mathrm{id}$) and total BV shear costs $c_V, c_H \ge 0$, $c_{\max} := \max(c_V, c_H)$. Use the convention $0\log(1 + \cdot/0) := 0$.*
+1. *(All-scales BV pair-stretching, independent of $\varepsilon$ and $L$)* *For every $\varepsilon > 0$ and every pair measure $\pi$ on $\mathbb T^2 \times \mathbb T^2$ of mass $m \in (0, 1]$ with $\pi_1, \pi_2 \le \mathrm{Leb}$,*
+   $$
+   \begin{aligned}
+   E_\varepsilon(\pi, F)
+   &\ \le\ m\left(2 + 2\log(1 + K) + \log\!\left(1 + \frac{4 c_{\max}}{m}\right)\right)
+   + 2 K m\log\!\left(1 + \frac{4\sqrt{c_V c_H}}{K m}\right)
+   + 8\sqrt{c_V c_H}\log\!\left(1 + \frac{K m}{4\sqrt{c_V c_H}}\right)
+   \end{aligned}
+   \tag{10.1}
+   $$
+   $$
+   \ \le\ m\left(2 + 2\log(1 + K) + \log\!\left(1 + \frac{4 c_{\max}}{m}\right)\right)
+   + 8\sqrt{K m}\,(c_V c_H)^{1/4}.
+   \tag{10.2}
+   $$
+   *In particular, (10.2) establishes all-scales Conjecture M' whenever $K = O(\sqrt{c_V c_H})$, and strictly improves Theorem 7.1 whenever $K = o(L)$.*
+2. *(Exponential mixing lower bound for $K \le L/128$)* *If $\kappa \in (0, 1/2)$, $\varepsilon \in (0, (\kappa/16)^2)$ with $L := \log(1/\varepsilon) \ge 128$, $1 \le K \le L/128$, and $|F(A_1) \triangle E| \le \kappa/8$ for a set $E$ that is $\kappa$-mixed at scale $\varepsilon$, then at least one of the following holds:*
+   $$
+   c_{\max} \ >\ \frac{\kappa}{32}\big(e^{L/6} - 1\big)
+   \qquad \text{or} \qquad
+   \sqrt{c_V c_H} \ >\ \frac{\kappa K}{32}\big(e^{L/(12 K)} - 1\big).
+   $$
+3. *(Smooth $m_{\mathrm{sw}} \le 2 K$ $L^2$-Jacobian and Infinitesimal Conjecture M')* *If every shear $V_k, H_k$ is $C^1$, then*
+   $$
+   \int_{\mathbb T^2} \big(\log\|DF(z)\|_{\mathrm{op}}\big)^2\,dz
+   \ \le\ 3\Big(\log\!\big(1 + K c_{\max}\big)\Big)^2 + 6 K\sqrt{c_V c_H} + 6,
+   \tag{10.3}
+   $$
+   *and for every measurable $E_0 \subset \mathbb T^2$ of area $m \in (0, 1]$,*
+   $$
+   \int_{E_0} \log\|DF(z)\|_{\mathrm{op}}\,dz
+   \ \le\ m\left(2 + \log\!\left(1 + \frac{c_{\max}}{m}\right)\right) + 2 K m\log\!\left(1 + \frac{\sqrt{c_V c_H}}{K m}\right)
+   \ \le\ m\left(2 + \log\!\left(1 + \frac{c_{\max}}{m}\right)\right) + 2\sqrt{K m}\,(c_V c_H)^{1/4}.
+   \tag{10.4}
+   $$
+
+*Proof.* **Part 1.** Assume first that all shears $V_k, H_k$ are smooth ($C^\infty(\mathbb T)$). Fix $u > 0$, set $\lambda := \sqrt{u}$, $M_\lambda := \max(\lambda, \lambda^{-1})$, $\varepsilon_\lambda := \varepsilon / M_\lambda$, and conjugate $F$ to $F_\lambda = T_\lambda \circ F \circ T_\lambda^{-1} = H_{K, \lambda} \circ V_{K, \lambda} \circ \cdots \circ H_{1, \lambda} \circ V_{1, \lambda}$ on $\mathbb T^2_\lambda = (\mathbb R/\lambda\mathbb Z) \times (\mathbb R/\lambda^{-1}\mathbb Z)$. Since $d(Fz, Fw) \le M_\lambda d_\lambda(F_\lambda X, F_\lambda Y)$, $d(z, w) \ge M_\lambda^{-1} d_\lambda(X, Y)$, and $\varepsilon = M_\lambda \varepsilon_\lambda \ge M_\lambda^{-1}\varepsilon_\lambda$, we have
+$$
+\frac{d_\varepsilon(Fz, Fw)}{d_\varepsilon(z, w)}
+\ \le\ M_\lambda^2\, \frac{d_{\lambda, \varepsilon_\lambda}(F_\lambda X, F_\lambda Y)}{d_{\lambda, \varepsilon_\lambda}(X, Y)},
+$$
+where $d_{\lambda, \varepsilon_\lambda}(P, Q) := \max(d_\lambda(P, Q), \varepsilon_\lambda)$. Taking $\log^+$ and integrating against $\pi$ gives $E_\varepsilon(\pi, F) \le m|\log u| + E_{\varepsilon_\lambda}(\pi_\lambda, F_\lambda)$, where $\pi_\lambda := (T_\lambda \times T_\lambda)_\#\pi$ has mass $m$ and marginals $\le \mathrm{Leb}_{\mathbb T^2_\lambda}$.
+
+Now bound a single smooth vertical shear $V_\lambda(X, Y) = (X, Y + \tilde g(X))$ on $\mathbb T^2_\lambda$ with $\tilde g(X) = \lambda^{-1} g(\lambda^{-1} X)$ (cost $c_{V, k} = \int_{\mathbb T}|g'|$, so $\nu := |\tilde g'(X)|\,dX$ has total mass $\lambda^{-1} c_{V, k}$ on $\mathbb R/\lambda\mathbb Z$) against any pair measure $\mu$ of mass $m$ with $\mu_1, \mu_2 \le \mathrm{Leb}_{\mathbb T^2_\lambda}$. For $Z = (X, Y), W = (X', Y') \in \mathbb T^2_\lambda$, letting $\gamma \subset \mathbb R/\lambda\mathbb Z$ be a shortest arc joining $X$ to $X'$ (length $\delta_X = d_{\mathbb R/\lambda\mathbb Z}(X, X') \le d_\lambda(Z, W)$), we have $|\tilde g(X) - \tilde g(X')| \le \nu(\gamma) \le \delta_X\, M^{\mathrm{open}}_{\mathbb R/\lambda\mathbb Z}\nu(X)$, where $M^{\mathrm{open}}_{\mathbb R/\lambda\mathbb Z}\nu(X) := \sup_{I \ni X} \nu(I)/|I|$ over open arcs $I \subset \mathbb R/\lambda\mathbb Z$. Hence $d_\lambda(V_\lambda Z, V_\lambda W) \le (1 + M^{\mathrm{open}}_{\mathbb R/\lambda\mathbb Z}\nu(X))\, d_\lambda(Z, W)$, so
+$$
+\log^+\frac{d_{\lambda, \varepsilon_\lambda}(V_\lambda Z, V_\lambda W)}{d_{\lambda, \varepsilon_\lambda}(Z, W)}
+\ \le\ \log\big(1 + M^{\mathrm{open}}_{\mathbb R/\lambda\mathbb Z}\nu(X)\big).
+$$
+Rescaling Theorem 4.1 Step 1 from $\mathbb T$ to $\mathbb R/\lambda\mathbb Z$ gives $|\{X \in \mathbb R/\lambda\mathbb Z : M^{\mathrm{open}}_{\mathbb R/\lambda\mathbb Z}\nu(X) > \tau\}| \le \frac{4\nu(\mathbb R/\lambda\mathbb Z)}{\tau} = \frac{4\lambda^{-1} c_{V, k}}{\tau}$ for every $\tau > 0$. Taking the product with $\mathbb R/\lambda^{-1}\mathbb Z$ gives $\mu_1(\{M^{\mathrm{open}}_{\mathbb R/\lambda\mathbb Z}\nu > \tau\}) \le \min\big(m,\, \frac{4 c_{V, k}}{u\tau}\big)$. Splitting the layer-cake integral at $\tau_0 = \frac{4 c_{V, k}}{m u}$ yields $E_{\varepsilon_\lambda}(\mu, V_\lambda) \le \psi_m(\frac{4 c_{V, k}}{u})$, where
+$$
+\psi_m(t) \ :=\ m\log\!\left(1 + \frac{t}{m}\right) + t\log\!\left(1 + \frac{m}{t}\right) \qquad (t > 0,\ \psi_m(0) := 0).
+$$
+By symmetry, each horizontal shear $H_{k, \lambda}$ contributes at most $\psi_m(4 u c_{H, k})$. Since $\psi'_m(t) = \log(1 + m/t) > 0$ and $\psi''_m(t) = -\frac{m}{t(t + m)} < 0$, $\psi_m$ is strictly increasing, strictly concave, and subadditive ($\psi_m(a + b) \le \psi_m(a) + \psi_m(b)$). Telescoping $E_{\varepsilon_\lambda}(\pi_\lambda, F_\lambda)$ across the $2 K$ shears and applying Jensen to the $K$ vertical and $K$ horizontal steps gives
+$$
+E_\varepsilon(\pi, F)
+\ \le\ m|\log u| + K\,\psi_m\!\left(\frac{4 c_V}{K u}\right) + K\,\psi_m\!\left(\frac{4 u c_H}{K}\right).
+$$
+Assume without loss of generality $c_V = c_{\max} \ge c_{\min} = c_H$ (otherwise replace $u$ by $u^{-1}$), and set $u := \frac{4 c_{\max} + m}{\sqrt{16 c_V c_H + m^2}} \ge 1$. Then $|\log u| \le \log(1 + \frac{4 c_{\max}}{m})$, $\frac{4 c_{\max}}{u} \le 4\sqrt{c_V c_H} + m$, and $4 c_{\min} u = \frac{16 c_V c_H + 4 c_{\min} m}{\sqrt{16 c_V c_H + m^2}} \le 4\sqrt{c_V c_H} + m$ (since $(x + y)^2(x^2 + y^2) - (x^2 + x y)^2 = y^2(x + y)^2 + x^2 y^2 \ge 0$ at $x = 4\sqrt{c_V c_H}, y = m$). Monotonicity and subadditivity of $\psi_m$ give
+$$
+K\,\psi_m\!\left(\frac{4\sqrt{c_V c_H} + m}{K}\right)
+\ \le\ K\,\psi_m\!\left(\frac{4\sqrt{c_V c_H}}{K}\right) + K\,\psi_m\!\left(\frac{m}{K}\right),
+$$
+and $K\psi_m(\frac{m}{K}) = K m\log(1 + \frac{1}{K}) + m\log(1 + K) \le m(1 + \log(1 + K))$. Summing the two directions yields (10.1) for smooth shears; passing to general BV shears by $L^1$ approximation in measure (with bounded continuous integrand $0 \le \log^+\frac{d_\varepsilon(F^{(j)} z, F^{(j)} w)}{d_\varepsilon(z, w)} \le \log\frac{1}{\sqrt{2}\varepsilon}$) proves (10.1) in full generality. Finally, applying $\log(1 + s) \le \sqrt{s}$ at $s = t$ and $s = 1/t$ gives $\log(1 + t) + t\log(1 + 1/t) \le 2\sqrt{t}$ for all $t > 0$; setting $t = \frac{4\sqrt{c_V c_H}}{K m}$ yields $2 K\psi_m(\frac{4\sqrt{c_V c_H}}{K}) \le 8\sqrt{K m}\,(c_V c_H)^{1/4}$, proving (10.2).
+
+**Part 2.** Taking the scale-$\varepsilon$ matching $\tilde\pi$ of mass $m = \kappa/8$ gives $\frac{1}{2} m L = \frac{\kappa}{16} L < \frac{\kappa}{8}\log\frac{\kappa}{16\varepsilon} \le E_\varepsilon(\tilde\pi, F^{-1})$, and $F^{-1}$ also has at most $2 K$ direction phases with costs $c_V, c_H$. For $L \ge 128$ and $1 \le K \le L/128$:
+- $2 + 2\log(1 + K) \le 2 + 2\log(1 + L/128) \le \frac{L}{8}$ (at $L = 128$, $2 + 2\log 2 < 16$, and $\frac{d}{dL}(2 + 2\log(1 + L/128)) < \frac{1}{8}$);
+- $8\sqrt{c_V c_H}\log(1 + \frac{K m}{4\sqrt{c_V c_H}}) \le 2 K m \le \frac{1}{64} m L$ (since $\log(1 + y) \le y$).
+
+Subtracting these from (10.1) leaves $m\log(1 + \frac{4 c_{\max}}{m}) + 2 K m\log(1 + \frac{4\sqrt{c_V c_H}}{K m}) > (\frac{1}{2} - \frac{1}{8} - \frac{1}{64}) m L = \frac{23}{64} m L > \frac{1}{3} m L$. Hence one of the two terms exceeds $\frac{1}{6} m L$, yielding the stated dichotomy.
+
+**Part 3.** Conjugating $DF(z)$ by $T_{\sqrt{u}} = \operatorname{diag}(\sqrt{u}, 1/\sqrt{u})$ and using submultiplicativity of $\|\cdot\|_{\mathrm{op}}$ together with $\log\left\|\begin{pmatrix} 1 & 0 \\ s & 1 \end{pmatrix}\right\|_{\mathrm{op}} = \operatorname{arcsinh}(|s|/2) \le \log(1 + |s|)$ gives, for every $u > 0$,
+$$
+\log\|DF(z)\|_{\mathrm{op}}
+\ \le\ |\log u| + \sum_{k=1}^K \log\!\left(1 + \frac{|\alpha_k(z)|}{u}\right) + \sum_{k=1}^K \log\!\big(1 + u\,|\beta_k(z)|\big),
+$$
+where $\alpha_k(z) = g'_k(x_{k-1}(z))$ and $\beta_k(z) = h'_k(y_k(z))$ satisfy $\int_{\mathbb T^2}|\alpha_k| = c_{V, k}$, $\int_{\mathbb T^2}|\beta_k| = c_{H, k}$.
+
+For (10.3), squaring via $(a + b + c)^2 \le 3(a^2 + b^2 + c^2)$, applying Cauchy–Schwarz to each $K$-term sum, and using $(\log(1 + t))^2 \le t$ gives
+$$
+\int_{\mathbb T^2} \big(\log\|DF\|_{\mathrm{op}}\big)^2\,dz
+\ \le\ 3(\log u)^2 + 3 K\left(\frac{c_V}{u} + u c_H\right).
+$$
+Choosing $u = \frac{c_{\max} + 1/K}{\sqrt{c_V c_H + 1/K^2}}$ (for $c_V \ge c_H$, else $u^{-1}$) gives $|\log u| \le \log(1 + K c_{\max})$ and $\frac{c_{\max}}{u} + c_{\min} u \le 2\sqrt{c_V c_H} + \frac{2}{K}$, proving (10.3).
+
+For (10.4), integrating over $E_0$ (area $m$) and applying Jensen on each $E_{k-1}', E_k$ (area $m$) and concavity of $\log(1 + t)$ across $k = 1, \dots, K$ gives
+$$
+\int_{E_0} \log\|DF\|_{\mathrm{op}}\,dz
+\ \le\ m|\log u| + K m\log\!\left(1 + \frac{c_V}{K m u}\right) + K m\log\!\left(1 + \frac{u c_H}{K m}\right).
+$$
+Setting $u = \frac{c_{\max} + m}{\sqrt{c_V c_H + m^2}}$ (for $c_V \ge c_H$, else $u^{-1}$) gives $|\log u| \le \log(1 + c_{\max}/m)$ and $\frac{c_{\max}}{u}, c_{\min} u \le \sqrt{c_V c_H} + m$. Using $\log(1 + a + b) \le \log(1 + a) + \log(1 + b)$ with $b = 1/K$ adds $2 K m\log(1 + 1/K) \le 2 m$, proving the first inequality of (10.4); $\log(1 + s) \le \sqrt{s}$ gives the second. $\square$
+
+---
+
+### 10.3 Exponential Mixing Lower Bound for Arbitrary Turns + Few Shears [PROVED]
+
+**Corollary 10.3 (Arbitrary multiscale turns with $N_S \le L/128$ shear steps).** *Let $\kappa \in (0, 1/2)$, $\varepsilon \in (0, (\kappa/16)^2)$ ($L := \log(1/\varepsilon) \ge 128$), and let $F = f_N \circ \cdots \circ f_1 \in S_V + S_H + R$ consist of arbitrarily many rectangle half-turns and square quarter-turns ($N_C = \infty$, total turn cost $A_R$) interleaved with $N_S \ge 1$ individual BV shear steps (total shear cost $A_S = c_V + c_H$). If $|F(A_1) \triangle E| \le \kappa/8$ for a set $E$ that is $\kappa$-mixed at scale $\varepsilon$, then*
+$$
+\frac{\kappa}{8}\log\frac{\kappa}{16\varepsilon}
+\ \le\ 6 A_R + \frac{\kappa}{8} N_S\log\!\left(1 + \frac{32 A_S}{\kappa N_S}\right) + 4 A_S\log\!\left(1 + \frac{\kappa N_S}{32 A_S}\right).
+\tag{10.5}
+$$
+*In particular, whenever $1 \le N_S \le L/128$ and $A_R \le \frac{\kappa L}{200}$, necessarily*
+$$
+A_S \ >\ \frac{\kappa N_S}{32}\Big(e^{L/(4 N_S)} - 1\Big).
+\tag{10.6}
+$$
+
+*Proof.* Take the scale-$\varepsilon$ matching $\tilde\pi$ of mass $m = \kappa/8$ so $\frac{\kappa}{8}\log\frac{\kappa}{16\varepsilon} \le E_\varepsilon(\tilde\pi, F^{-1})$, and telescope $E_\varepsilon(\tilde\pi, F^{-1})$ step by step across the factors of $F^{-1}$ (at $u = 1$). Each turn factor contributes at most $6 D_i^2$ by the all-scales crossing-pair bound of Corollary 7.2, and each shear factor of cost $c_k$ contributes at most $\psi_m(4 c_k)$ by Proposition 5.2(2). Summing over all $N_S$ shears by concavity of $\psi_m$ yields (10.5). When $\varepsilon < (\kappa/16)^2$, $1 \le N_S \le L/128$, and $A_R \le \frac{\kappa L}{200}$, we have LHS $> \frac{1}{2} m L$, $6 A_R \le \frac{6}{200}\kappa L = 0.24 m L$, and $4 A_S\log(1 + \frac{\kappa N_S}{32 A_S}) \le m N_S \le \frac{1}{128} m L < 0.008 m L$, leaving $m N_S\log(1 + \frac{32 A_S}{\kappa N_S}) > (0.5 - 0.24 - 0.008) m L > \frac{1}{4} m L$, which rearranges to (10.6). $\square$
+
+---
+
+### 10.4 Numerical Verification of Section 10 and Adversarial Search on `L2-Jac` [NUMERICAL]
+
+1. **Verification of Proposition 10.1, Theorem 10.2, and Corollary 10.3 (`scripts/verify_sec10.c`, `clang -O2 -Wall -Wextra -lm`, 0 warnings):**
+   - *Test 1 (Proposition 10.1):* Verified $\sqrt{1 + \phi^4}(1 - \phi^{-2}) = \sqrt{3}$ to $4.44\times 10^{-16}$. Across $r \in \{4, 8, 16, 32, 64\}$ ($50{,}000$ random pairs in $S = (0, \frac{1}{2 r}) \times \mathbb T$ at $\rho = s/100$, exact offset-tracked simulation cross-checked against direct 2-point iteration for $r \le 16$): `viol = 0`, survival fractions $0.9766$–$0.9780$ (theoretical lower bound $0.9769$), pair-stretching integrals $E_{\mathrm{ex}} = 0.3007, 0.3858, 0.4279, 0.4494, 0.4599$ (exceeding the theoretical lower bounds $0.2987, 0.3827, 0.4248, 0.4458, 0.4563$; direct 2-point values at $r = 4, 8, 16$: $0.3007, 0.3858, 0.4263$), and $L^2$-Jacobian lower bounds $1.853, 3.705, 7.410, 14.820, 29.640$ at fixed cost $c_V = 3, A_R = 1$.
+   - *Test 2 (Theorem 10.2):* Across $50{,}000$ random $(K, m, c_V, c_H)$ tuples: `0` violations of (10.1) ($\max r = 0.999848$), (10.2) ($\max r = 1.000000$), (10.3) ($\max r = 1.000000$), and (10.4) ($\max r = 0.999902$). Across $50{,}000$ mixing-dichotomy trials ($6{,}516$ active): `0` violations.
+   - *Test 3 (Corollary 10.3):* Across $50{,}000$ trials ($721$ active): `0` violations of (10.6).
+2. **Adversarial hill-climbing on scale-invariant `L2-Jac` (`scripts/opt_l2jac.c` and `scripts/explore_pq.c`):**
+   Testing the scale-invariant pure-$S_V + S_H$ conjecture $R_{\mathrm{diag}} := \frac{\int_{\mathbb T^2}(\log^+\max(|a|, |d|))^2\,dz}{c_V c_H} \le C$ (proved with $C = 1$ for $m_{\mathrm{sw}} \le 3$), $R_{\mathrm{op}} := \frac{\int (\log\|DF\|_{\mathrm{op}})^2\,dz}{1 + c_V c_H + c_{\max}}$, and the positive upper-solution ratio $R_{\mathrm{pos}} := \frac{\int (\log\max(\overline P, \overline Q))^2\,dz}{1 + c_V c_H + c_{\max}}$ across invariant signed localized cat maps ($r = 5..30$), 30-round hyperbolic flows, 20-round strip sawtooths, and $15 \times 80 = 1{,}200$ coordinate-ascent hill-climbing steps on 20-switch flows (40k quadrature evaluation): every tested pure $S_V + S_H$ flow remained bounded with $\max R_{\mathrm{diag}} = 0.4102$, $\max R_{\mathrm{op}} = 0.4965$, and $\max R_{\mathrm{pos}} = 0.8474$.
+
+
+---
+
+## 11. Maximal-in-Time Pair-Stretching, Turn-Footprint Lower Bound, and Synthesis of Necessary Conditions (2026-11-26 20:37 EST)
+
+This section upgrades the moving-disk shear estimates of Sections 6 and 9 to **maximal-in-time** bounds (valid simultaneously over all intermediate steps $0 \le k \le N$, hence under arbitrary pair-dependent stopping times $\tau(z, w)$), halves the single-scale constants of Theorems 6.2 and 6.4 via a single-disk argument, and deduces two universal consequences for full $S_V + S_H + R$ ($K = \infty, m_{\mathrm{sw}} = \infty, N_C = \infty$): the **first-turn-hit contraction barrier** and the **sharp turn-footprint lower bound**.
+
+---
+
+### 11.1 Maximal-in-Time Pure-Shear Bounds and Turn-Footprint Inequality in Full $S_V + S_H + R$ [PROVED]
+
+**Theorem 11.1 (Maximal-in-time pair-stretching and turn-footprint lower bound).**
+1. *(Maximal-in-time single-scale bound in pure $S_V + S_H$)* *Let $F = f_N \circ \cdots \circ f_1 \in S_V + S_H$ be any finite composition of vertical and horizontal BV shears ($m_{\mathrm{sw}} = \infty$, costs $c_V, c_H \ge 0$, $c_{\max} := \max(c_V, c_H)$), with partial compositions $F_k := f_k \circ \cdots \circ f_1$ ($F_0 := \mathrm{id}$). For every $\rho \in (0, 1/4]$, every $\varepsilon > 0$, and every pair measure $\pi$ on $\mathbb T^2 \times \mathbb T^2$ of mass $m \in (0, 1]$ with $\pi_1, \pi_2 \le \mathrm{Leb}$,*
+   $$
+   \iint_{\{d(z, w) \ge 2\rho\}} \max_{0 \le k \le N} \log^+\frac{\rho}{\max(d(F_k z, F_k w),\, \varepsilon)}\,d\pi(z, w)
+   \ \le\ m\left(24 + \log\!\left(1 + \frac{c_{\max}}{m}\right)\right) + 22\sqrt{c_V\, c_H}.
+   \tag{11.1}
+   $$
+   *(For smooth shear flows $X_t$, $t \in [0, 1]$, the same bound holds with $\sup_{t \in [0, 1]}$ in place of $\max_{0 \le k \le N}$.)*
+2. *(Maximal-in-time Whitney-Lipschitz bound in pure $S_V + S_H$)* *Under the hypotheses of Theorem 9.1 (any $\frac{1}{8}$-Lipschitz $\rho : \mathbb T^2 \to [0, 1/4]$),*
+   $$
+   \iint_{\{d(z, w) \ge \rho(z)\}} \max_{0 \le k \le N} \log^+\frac{\rho(z)}{\max(d(F_k z, F_k w),\, \varepsilon)}\,d\pi(z, w)
+   \ \le\ m\left(227 + \log\!\left(1 + \frac{c_{\max}}{m}\right)\right) + 220\sqrt{c_V\, c_H}.
+   \tag{11.2}
+   $$
+3. *(First-turn-hit contraction barrier and sharp turn-footprint lower bound in full $S_V + S_H + R$)* *Let $\kappa \in (0, 1/2)$, $\varepsilon \in (0, \kappa/32)$, and let $F = f_N \circ \cdots \circ f_1 \in S_V + S_H + R$ (arbitrary $K, m_{\mathrm{sw}}, N_C$, shear costs $c_V, c_H$, partial maps $F_k := f_k \circ \cdots \circ f_1$) satisfy $|F(A_1) \triangle E| \le \kappa/8$ for a set $E$ that is $\kappa$-mixed at scale $\varepsilon$. Let $\pi$ be the scale-$\varepsilon$ matching of mass $\kappa/8$ ($\pi_1, \pi_2 \le \mathrm{Leb}$, $d(z, w) \ge \kappa/16$, $d(Fz, Fw) < \varepsilon$ for $\pi$-a.e. $(z, w)$), and define the first turn-hit time $\tau_1(z, w) := \min(\{k \in \mathcal C : F_{k-1}(z) \in \overline{\Omega_k} \text{ or } F_{k-1}(w) \in \overline{\Omega_k}\} \cup \{N + 1\})$ and the turn-footprint area $A_{\mathrm{foot}}(F) := \big|\bigcup_{k \in \mathcal C} F_{k-1}^{-1}(\overline{\Omega_k})\big| \le \min(1, A_{\mathrm{area}}(F))$.*
+   - *(a) First-turn-hit contraction barrier (for arbitrary $A_{\mathrm{foot}} \le 1$):*
+     $$
+     \iint \max_{0 \le k < \tau_1(z, w)} \log^+\frac{\kappa/32}{\max(d(F_k z, F_k w),\, \varepsilon)}\,d\pi(z, w)
+     \ \le\ \frac{\kappa}{8}\left(24 + \log\!\left(1 + \frac{8 c_{\max}}{\kappa}\right)\right) + 22\sqrt{c_V\, c_H}.
+     \tag{11.3}
+     $$
+   - *(b) Sharp turn-footprint lower bound:* *Whenever $A_{\mathrm{foot}}(F) < \frac{\kappa}{16}$, setting $m_* := \frac{\kappa}{8} - 2 A_{\mathrm{foot}}(F) > 0$,*
+     $$
+     m_*\log\frac{\kappa}{32\varepsilon}
+     \ \le\ m_*\left(24 + \log\!\left(1 + \frac{c_{\max}}{m_*}\right)\right) + 22\sqrt{c_V\, c_H},
+     \tag{11.4}
+     $$
+     *independently of $A_R, A_{\mathrm{area}}, N_C, K$, and $m_{\mathrm{sw}}$. In particular, any composition of cost $o_\kappa(L)$ must satisfy $A_{\mathrm{foot}}(F) > \frac{\kappa}{32}$; and at $A_{\mathrm{foot}}(F) = 0$ (pure $S_V + S_H$), (11.4) sharpens Theorem 6.2 (6.4) by a factor of $2$.*
+
+*Proof.*
+**Part 1.** Assume first that every $f_k$ is smooth ($C^\infty(\mathbb T)$), realized by a piecewise-smooth shear flow $X_t$ ($t \in [0, 1]$) with $X_{t_k} = F_k$. Fix $u > 0$, set $\lambda := \sqrt{u}$, $M_\lambda := \max(\lambda, \lambda^{-1})$, and rescale to $\mathbb T^2_\lambda$ via $T_\lambda(x, y) = (\lambda x, \lambda^{-1} y)$ with flow $X_t^\lambda := T_\lambda \circ X_t \circ T_\lambda^{-1}$ and radius $\rho_\lambda := \rho / M_\lambda \le \frac{1}{4 M_\lambda}$.
+
+For any $(z, w)$ with $d(z, w) \ge 2\rho$, write $X = T_\lambda z$, $Y = T_\lambda w$; then $d_\lambda(X, Y) \ge \frac{1}{M_\lambda} d(z, w) \ge 2\rho_\lambda$. For every center $c \in B_{\rho_\lambda}(X) \subset \mathbb T^2_\lambda$, $d_\lambda(Y, c) \ge d_\lambda(X, Y) - d_\lambda(X, c) > \rho_\lambda$, so $Y \notin B_{\rho_\lambda}(c) =: D_0(c)$. Since $X_t^\lambda$ is a diffeomorphism of $\mathbb T^2_\lambda$, for every $t \in [0, 1]$ we have $X_t^\lambda(X) \in D_t(c) := X_t^\lambda(B_{\rho_\lambda}(c))$ and $X_t^\lambda(Y) \notin D_t(c)$, hence
+$$
+d(X_t z, X_t w) \ \ge\ \frac{1}{M_\lambda}\, d_\lambda(X_t^\lambda X, X_t^\lambda Y) \ \ge\ \frac{1}{M_\lambda}\, r_t(X, c),
+$$
+where $r_t(X, c) := \operatorname{dist}_\lambda(X_t^\lambda X, D_t(c)^c) \le \rho_\lambda$ (since $|D_t(c)| = \pi\rho_\lambda^2$ and $\rho_\lambda \le \frac{1}{4 M_\lambda}$). Because $s \mapsto \log r_s(X, c)$ is uniformly Lipschitz on $[0, 1]$ for a.e. $(X, c)$ with $X \in B_{\rho_\lambda}(c)$,
+$$
+\log^+\frac{\rho}{\max(d(X_t z, X_t w), \varepsilon)}
+\ \le\ \log\frac{M_\lambda\rho_\lambda}{M_\lambda^{-1} r_t(X, c)}
+\ =\ |\log u| + \log\frac{\rho_\lambda}{r_0(X, c)} + \int_0^t \left(-\frac{d}{ds}\log r_s(X, c)\right) ds
+\ \le\ |\log u| + \log\frac{\rho_\lambda}{r_0(X, c)} + \int_0^1 \left|\frac{d}{ds}\log r_s(X, c)\right| ds.
+$$
+The right-hand side is independent of $t \in [0, 1]$ and nonnegative. Taking $\sup_{t \in [0, 1]}$ (which dominates $\max_{0 \le k \le N}$), averaging over $c \in B_{\rho_\lambda}(X)$, and integrating against $\mu_1 := (T_\lambda)_\# \pi_1 \le \mathrm{Leb}_{\mathbb T^2_\lambda}$ (density $f \in [0, 1]$, mass $m$) gives
+$$
+\iint_{\{d(z, w) \ge 2\rho\}} \sup_{t \in [0, 1]} \log^+\frac{\rho}{\max(d(X_t z, X_t w), \varepsilon)}\,d\pi(z, w)
+\ \le\ m\left(\frac{3}{2} + |\log u|\right) + \int_0^1 \frac{1}{\pi\rho_\lambda^2}\int_{\mathbb T^2_\lambda} \int_{B_{\rho_\lambda}(c)} \left|\frac{d}{ds}\log r_s(X, c)\right| dX\,dc\,ds,
+$$
+where we used $2\int_0^1 s\log\frac{1}{1-s}\,ds = \frac{3}{2}$, $f \le 1$, and Tonelli's theorem. Changing variables $Z = X_s^\lambda(X) \in D_s(c)$ and applying Cooperman's slice bound on $\mathbb T^2_\lambda$ (Lemma 6.1 and `refs/neon-notes.md` Theorem 3.5 Case A) bounds the triple integral by $11(c_V / u + u c_H)$. Optimizing at $u = \frac{c_{\max} + m}{\sqrt{c_V c_H + m^2}}$ (for $c_V \ge c_H$, else $u^{-1}$) gives $|\log u| \le \log(1 + c_{\max}/m)$ and $11(c_V / u + u c_H) \le 22(\sqrt{c_V c_H} + m)$; since $\frac{3}{2} + 22 = 23.5 < 24$, this proves (11.1) for smooth shears.
+
+For general BV shears, approximate each $f_k$ in $L^1(\mathbb T)$ by smooth shears $f_k^{(j)}$ of non-increasing total variation. Since $N$ is finite, passing to a subsequence gives $F_k^{(j)}(z) \to F_k(z)$ and $F_k^{(j)}(w) \to F_k(w)$ for $\pi$-a.e. $(z, w)$ and all $k = 0, \dots, N$ simultaneously; dominated convergence on the bounded continuous integrand $\max_{0 \le k \le N} \log^+\frac{\rho}{\max(d(F_k^{(j)} z, F_k^{(j)} w), \varepsilon)} \in [0, \log^+\frac{\rho}{\varepsilon}]$ yields (11.1).
+
+**Part 2.** In Step 3 of Theorem 9.1, for every $t \in [0, 1]$ and $X \in Q \in \mathcal W_\gamma$,
+$$
+\log\frac{r_{Q(X)}}{r^{(\gamma)}(t, X_t(X))}
+\ \le\ \log\frac{r_{Q(X)}}{r^{(\gamma)}(0, X)} + \int_0^1 \left|\frac{d}{ds}\log r^{(\gamma)}(s, X_s(X))\right| ds.
+$$
+Taking $\sup_{t \in [0, 1]}$ before integrating against $f_\gamma$ leaves (9.3)–(9.4) and the $u = 4^n$ optimization completely unchanged, and the same finite-subsequence dominated convergence argument passes (11.2) to BV shears.
+
+**Part 3.** Let $S_k \in S_V + S_H$ ($k = 0, \dots, N$) denote the pure shear composition obtained from $F_k$ by omitting all turn factors ($j \in \mathcal C$, $j \le k$). By induction on $k < \tau_1(z, w)$, neither $F_{j-1}(z)$ nor $F_{j-1}(w)$ lies in $\overline{\Omega_j}$ for any turn $j \le k$, so $F_k(z) = S_k(z)$ and $F_k(w) = S_k(w)$ for all $0 \le k < \tau_1(z, w)$. Applying (11.1) to the pure shear composition $S_N$ (whose partial compositions include every $S_k$, $0 \le k \le N$, with the same shear costs $c_V, c_H$) with $\rho := \kappa/32 < 1/64$ (so $d(z, w) \ge \kappa/16 = 2\rho$ for $\pi$-a.e. $(z, w)$) immediately yields (11.3).
+
+For (11.4), let $B_{\mathrm{free}} := \{(z, w) : \tau_1(z, w) = N + 1\} = U_{\mathrm{foot}}(F)^c \times U_{\mathrm{foot}}(F)^c$. Since $\pi_1, \pi_2 \le \mathrm{Leb}$, $\pi(B_{\mathrm{free}}^c) \le \pi_1(U_{\mathrm{foot}}) + \pi_2(U_{\mathrm{foot}}) \le 2 A_{\mathrm{foot}}(F)$, so $m_0 := \pi(B_{\mathrm{free}}) \ge \frac{\kappa}{8} - 2 A_{\mathrm{foot}}(F) = m_* > 0$. Setting $\pi_* := \frac{m_*}{m_0}(\pi \llcorner B_{\mathrm{free}})$ yields a pair measure of exact mass $m_*$ with $\pi_{*, 1}, \pi_{*, 2} \le \mathrm{Leb}$ on which $S_N(z) = F(z)$, $S_N(w) = F(w)$, $d(z, w) \ge 2\rho$, and $d(S_N z, S_N w) < \varepsilon$ $\pi_*$-a.e. Applying (11.1) to $S_N$ and $\pi_*$ at $\rho = \kappa/32$ gives (11.4). $\square$
+
+---
+
+### 11.2 Numerical Verification of Section 11 [NUMERICAL]
+
+Executed in `scripts/verify_sec11.c` (`clang -O2 -Wall -Wextra -lm`, 0 warnings):
+1. **Test 1 (Constants of (11.1)):** Across $50{,}000$ random $(m, c_V, c_H)$ tuples: `0` violations, $\max\mathrm{val}/\mathrm{rhs} = 1.000000$.
+2. **Test 2 (Direct Monte Carlo check of Maximal-in-Time (11.1)):** On a $20$-step oscillatory cat-and-uncat map ($5$ rounds of $H_1 \circ V_1$ followed by $5$ inverse rounds, $c_V = c_H = 10$, $m = 0.25$, $\rho = 0.0625$, pairs separated by $0.25\, v_-$ along the contracting eigenvector of $H_1 \circ V_1$, $50{,}000$ samples): final contraction $E_{\mathrm{final}} = 0.00000$, while peak maximal-in-time contraction $E_{\max} = 0.85646 \le \mathrm{rhs} = 226.93$ (ratio $0.00377$).
+3. **Test 3 (First-turn-hit barrier (11.3)):** On a $6$-round hybrid map combining $[0, 0.2]^2$ quarter-turns with $H_1 \circ V_1$ ($\kappa = 0.25, \rho = \kappa/32, m = \kappa/8$, $50{,}000$ samples, $47.8\%$ hit fraction): $E_{\text{before }\tau_1} = 0.03859 \le \mathrm{rhs} = 132.91$ (ratio $0.00029$).
+
+---
+
+### 11.3 Synthesis: Proved Necessary Conditions for $o(L/\log L)$ Mixing in Balanced $S_V + S_H + R$, Sharp Obstructions, and Remaining Open Frontier [PROVED]
+
+Collecting our verified theorems across Sections 4–11, any composition $F \in S_V + S_H + R$ that $\kappa$-mixes $A_1$ to scale $\varepsilon$ ($L = \log(1/\varepsilon)$) at total cost $M = A_R + c_V + c_H = o(L/\log L)$ **must simultaneously satisfy all 8 proved constraints**:
+
+| # | Necessary condition for cost $M = o(L/\log L)$ | Source (all verified in `referee.md` through §9; §§10–11 new) |
+|---|---|---|
+| 1 | $c_V + c_H = \omega(\log L)$, $A_{\mathrm{area}} = \omega(\log L)$, $J_{\mathrm{occ}} = \omega(\log L)$, and $S_{\mathrm{eff}}(c_V + c_H) = \Omega(L)$ | Theorem 5.1 & `refs/neon-notes.md` Thm 5.8 |
+| 2 | $m_{\mathrm{sw}} = L^{\omega(1)}$ shear direction switches (superpolynomial in $L$) | Theorem 4.1 (`refs/neon-notes.md` Thm 5.11) |
+| 3 | $N_S = \Omega(L/\log L)$ individual shear steps (if $N_S \le L/128$ and $A_R \le \kappa L/200$, $A_S > \frac{\kappa N_S}{32}(e^{L/(4 N_S)} - 1)$) | Corollary 10.3 |
+| 4 | $N_C \ge \varepsilon^{-2 + o(1)}$ tiny turns | `refs/neon-notes.md` Cor 3.6b |
+| 5 | Either $1 + \min(c_V, c_H) = \Omega_\kappa(L^2 / M^3)$ or $A_{\mathrm{qtr}} = \Omega_\kappa(L / (M \log L))$ | Theorem 6.3 |
+| 6 | At least $K = \Omega_\kappa(L / M)$ turn-shear alternations, and non-separable Hellinger overlap $\sum_{r=1}^K \sqrt{a_r s_r} > \frac{\kappa\sqrt{L}}{3{,}840}$ across *every* coarse partition into $K \le \min\big(\frac{L}{192}, \frac{\kappa L}{1{,}843{,}200 M}\big)$ blocks | Corollary 7.2 & Corollary 8.3 |
+| 7 | Turn-footprint area $A_{\mathrm{foot}}(F) > \frac{\kappa}{32}$, and average contraction before first turn hit $\tau_1(z, w)$ is $O(\kappa\log(1 + c_{\max}/\kappa) + \sqrt{c_V c_H}) = o(L)$ | Theorem 11.1 |
+| 8 | Smooth interior stretching (for $C^1$ shears) $\int_{\mathbb T^2}\log\|DF\|_{\mathrm{op}}\,dz \le \frac{1}{2}(c_V + c_H) = o(L)$, so mixing must come from cutting/jumps rather than smooth stretching | Theorem 9.2(1) |
+
+In addition, three **proved sharp obstructions** delineate exactly which proof strategies cannot succeed:
+- **Proposition 5.2:** Localized single-shear pair-stretching obeys $m\log(1 + \frac{4 c}{m}) + 4 c\log(1 + \frac{m}{4 c})$ (sharp as $c \ll m$), refuting naive $m\log(1 + c/m) + c\sqrt{m}$.
+- **Proposition 5.3:** Pushing a moving disk of radius $\rho$ through a turn of diameter $D \ll \rho$ incurs an unavoidable signed loss $\ge \frac{1}{250} D\rho$.
+- **Proposition 10.1:** The stacked quarter-turn strip map $F_r \in S_V + R$ ($c_V = 3, A_R = 1, m = \frac{1}{2 r} \to 0$) refutes `L2-Jac`, infinitesimal $\theta$-gain, and single-scale finite-scale $\theta$-gain whenever quarter-turns appear inside a band.
+
+**Exact remaining frontier:**
+1. *Pure $S_V + S_H$ (and $S_V + S_H + R_{\mathrm{half}}$) at $m_{\mathrm{sw}} = \infty$:* Prove the scale-invariant $L^2$-Jacobian inequality $\int_{\mathbb R^2}(\log^+\max(|a|, |d|))^2\,dz \le C c_V c_H$ (proved with $C = 1$ for $m_{\mathrm{sw}} \le 3$ in Theorem 9.2(3), bounded for every fixed $m_{\mathrm{sw}} = O(1)$ in Theorem 10.2(3), and supported with ratio $\le 0.42$ under adversarial hill-climbing in §10.4) and its finite-scale single-band $\theta$-gain counterpart — which by §9.4 would immediately improve Question A below $\sqrt{L}$, Corollary 7.2 to $\Omega(L/\sqrt{K})$, and balanced $S_V + S_H + R_{\mathrm{half}}$ unconditionally to $\Omega(L^{\frac{1}{2-\theta}})$ (up to $L^{2/3}$ at $\theta = \frac{1}{2}$).
+2. *Full balanced $S_V + S_H + R$ with quarter-turns:* By Proposition 10.1, breaking $\Omega(\sqrt{L})$ unconditionally when quarter-turns are present cannot pass through a single-band $m_q^\theta$ estimate; it requires a genuinely multi-scale / cross-band charging mechanism (analogous to the turn-hit segment decomposition of `refs/turns-and-shears.tex`, but capable of controlling pure 2D $S_V + S_H$ segments between turn hits).

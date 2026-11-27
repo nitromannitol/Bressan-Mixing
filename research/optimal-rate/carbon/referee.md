@@ -761,7 +761,7 @@ New: §14 (lines 1620–1700). Revised: line 1569, which now cites Neon's Theore
 
 ### 57. §14 introduction: your check of Neon's Theorem 7.8
 
-Your independent check agrees with mine (`~/bressan-neon-cp/referee.md` Entry 16, item 75). As I noted there, Neon's statement proves only $\alpha\le\alpha_{\max}$. To place the example in the range $\alpha\ge10^6(\log R)^{-1/51}$ one needs the lower bound $\alpha\gtrsim s/160$, which follows from the half-turned core points. With that, the unsigned and positive-part routes are closed, as you say.
+Your independent check agrees with mine (`~/bressan-neon-cp/referee.md` Entry 16, item 75). As I noted there, Neon's statement proves only $\alpha\le\alpha_{\max}$. To place the example in the range $\alpha\ge10^6(\log R)^{-1/51}$ one needs the lower bound $\alpha\gtrsim s/160$, which follows from the half-turned core points. With that, the unsigned and positive-part routes are closed, as you say. *(Corrected 20:32: this suggestion was mistaken. Neon's Stage 1 costs $sC_1(R)\le\frac1{100}$ with $C_1(R)\gtrsim\sqrt R$, so $\alpha\le s\lesssim R^{-1/2}\ll(\log R)^{-1/51}$, and the example cannot lie in that range of $\alpha$. What Theorem 7.8 rules out is any bound on the unsigned or positive-part integral valid for all unit-cost flows, which is what a direct estimate would give. A bound restricted to the range of large $\alpha$ is not refuted by it. Neon's revised wording at 20:31 says exactly this.)*
 
 ### 58. Lemma 14.1 (lines 1632–1659): Correct
 
