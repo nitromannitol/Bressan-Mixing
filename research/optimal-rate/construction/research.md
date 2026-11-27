@@ -4482,3 +4482,235 @@ Theorem 19.2 isolates the **exact** remaining core of `(COMB-TV)` and `(COMB-FOL
   $$
   (and on $\mathbb Z_N^2$ with interval shifts, $\#\mathrm{empty}_{\mathrm{row}}(P) \le 2\,\#\{(a, b) : V_{I_a} \text{ before } H_{J_b}\}$). Summing rows and columns immediately yields $\#\mathrm{empty}_{\mathrm{row}} + \#\mathrm{empty}_{\mathrm{col}} \le 2 K_V K_H$ and $|\mathcal M_{\mathrm{fold}}^{\mathrm{ep}}| \le 4 K_V K_H$ with exact constant $1$.
 - **Exact open step:** Extend Theorem 19.2(4) from $2$ color blocks (`BLUE` $\circ$ `RED`, where the $K_1$ non-increasing $R$-fronts $X_k$ and $K_2$ non-decreasing $B$-fronts $Y_l$ intersect at most once) to $3$ color blocks (`BLUE`$_2$ $\circ$ `RED`$_1$ $\circ$ `BLUE`$_1$, which already contains all $2$-epoch interval maps $H \circ V$ with arbitrary $m_{\mathrm{sw}} = \infty$ inside each block) and general $r$ color blocks. Note that `DEL-MIN` for the causal law — $\exists k \in \{1, \dots, m\}:\; \#\mathrm{empty}_{\mathrm{row}}(P) - \#\mathrm{empty}_{\mathrm{row}}(P \setminus \{S_k\}) \le C_{\mathrm{row}}(P) - C_{\mathrm{row}}(P \setminus \{S_k\})$ — also survived $19{,}200$ SA evaluations at $m = 10, 14$ with `max excess = 0` (`scratch/test_3block_and_delmin_causal.c`) and offers a second independent inductive entry point.
+
+
+---
+
+## 20. Exact Refutation at 3 Color Blocks of Injective Front Charging, `#empty_row <= C_row`, and the Torus Sum Law `#empty_row + #empty_col <= 2 K_V K_H`; 4-Sign Ghost-Point Envelope, TV-Contraction & Unconditional Cubic Bound ($m_{\mathrm{sw}} = \infty$) (2026-11-27 09:44 EST)
+
+Extending Theorem 19.2(4) from two color blocks (`BLUE` $\circ$ `RED`) to three color blocks (`BLUE`$_2$ $\circ$ `RED`$_1$ $\circ$ `BLUE`$_1$) produces a sharp surprise: **not only** does incremental block-by-block injective front charging fail at three blocks (even with unbounded ratio on the 3-block unstacking cascade $P_{W, R}^{\mathrm{3blk}}$), **the 4-sign causal master conjecture $\#\mathrm{empty}_{\mathrm{row}}(P) \le C_{\mathrm{row}}(P)$ and the conjectured exact torus sum law $\#\mathrm{empty}_{\mathrm{row}} + \#\mathrm{empty}_{\mathrm{col}} \le 2 K_V K_H$ BOTH fail at three blocks / four epochs**! We establish the exact minimal half-plane counterexample $P_2$ ($m = 6$ steps, provably minimal by exhaustive decoupling verification over $\mathbb Z^4$ and $\mathbb Z^5$), an infinite 3-block amplification family $P_R$ with $\#\mathrm{excess}_{\mathrm{row}} / X_{\mathrm{row}} = R \to \infty$ and $\#\mathrm{empty}_{\mathrm{row}} = \frac54 C_{\mathrm{row}}$, and a mirrored 4-epoch torus interval family `P2_mir(D)` violating $\#\mathrm{empty}_{\mathrm{row}} + \#\mathrm{empty}_{\mathrm{col}} \le 2 K_V K_H$ by exact ratio $\frac{19}{18}$ (persisting in the smooth continuum limit on $\mathbb T^2$ as $\|\nu_{\mathrm{row}} - \mathrm{Leb}\|_{\mathrm{TV}} + \|\nu_{\mathrm{col}} - \mathrm{Leb}\|_{\mathrm{TV}} > \frac12 A_V A_H$), while verifying that it does **not** amplify or yield $o(L/\log L)$ mixing and that the three core laws $\|M^{\mathrm{row}} - 1\|_1 \le L_V L_H$ (i.e. single-direction torus $\#\mathrm{empty}_{\mathrm{row}} \le 2 K_V K_H$), $\mathcal J_{\mathrm{rec}}^{\mathrm{row}} \le \frac12 L_V L_H$, and $|\mathcal M_{\mathrm{fold}}^{\mathrm{all}}| \le 4 K_V K_H$ all survive untouched. On the positive side, we generalize the 3-sign backward ghost-point construction of Theorem 19.2(3) to **all 4-sign words with $m_{\mathrm{sw}} = \infty$** via a monotone $x_{\max}$-envelope (`Var A`), proving an exact TV-contraction law, exact ghost/up-crossing and flat-edge conservation identities, an unconditional cubic global bound $\#\mathrm{empty}_{\mathrm{row}}(P) \le C_{\mathrm{row}}(P) + \min(\sum_{t \in T_V} L_H^+(> t) L_H^-(> t),\; \sum_{s \in T_H} L_V^+(< s) L_V^-(< s))$ (improving Theorem 19.2(5) on $\mathbb Z^2$ by an entire power of $\max(L_V, L_H)$ and giving quadratic $O(L_V L_H)$ bounds for all nearly-3-sign words with arbitrary $m_{\mathrm{sw}} = \infty$), and an unconditional 5-line proof of $\|M^{\mathrm{row}}(P) - 1\|_1 \le L_V L_H$ for all 4-sign words with $\le 3$ epochs.
+
+---
+
+### 20.1 Exact 3-Block / 4-Epoch Refutations: Minimal $m = 6$ Half-Plane Witness $P_2$, Amplification Family $P_R$, 3-Block Unstacking Cascade $P_{W, R}^{\mathrm{3blk}}$, and Torus Refutation `P2_mir(D)` [PROVED — 2026-11-27 09:44 EST]
+
+**Theorem 20.1 (Exact 3-Block Refutations of Incremental Front Charging, `#empty_row <= C_row`, `#excess_row <= C X_row`, and the Torus Sum Law `#empty_row + #empty_col <= 2 K_V K_H`).**
+1. *(Minimal $m = 6$ 3-block half-plane counterexample $P_2$ on $\mathbb Z^2$, and sharpness at $m \le 5$)* Consider the $6$-step, $3$-block (`BLUE`$_2 \circ$ `RED`$_1 \circ$ `BLUE`$_1$), $4$-epoch half-plane composition on $\mathbb Z^2$:
+   $$
+   P_2 \ :=\ \underbrace{H_1^+}_{B_2} \;\circ\; \underbrace{(V_{-1}^+)^2 \circ (H_0^-)^2}_{R_1} \;\circ\; \underbrace{V_0^-}_{B_1}
+   \qquad (L_V = 3,\; L_H = 3,\; C_{\mathrm{row}} = 4,\; X_{\mathrm{row}} = 1,\; C_{\mathrm{col}} = 0,\; X_{\mathrm{col}} = 4).
+   \tag{20.1}
+   $$
+   Then $\#\mathrm{empty}_{\mathrm{row}}(R_1 \circ B_1) = 2$, while on $P_2 = B_2 \circ R_1 \circ B_1$:
+   $$
+   \#\mathrm{empty}_{\mathrm{row}}(P_2) = 5 > 4 = C_{\mathrm{row}}(P_2),
+   \qquad
+   \#\mathrm{excess}_{\mathrm{row}}(P_2) = 2 > 1 = X_{\mathrm{row}}(P_2),
+   \qquad
+   \|M^{\mathrm{row}}(P_2) - 1\|_1 = 7 > 5 = \#\{V < H\},
+   $$
+   $$
+   \|M^{\mathrm{row}}(P_2) - 1\|_1 + \|M^{\mathrm{col}}(P_2) - 1\|_1 \ =\ 7 + 4 \ =\ 11 \ >\ 9 \ =\ L_V L_H.
+   \tag{20.2}
+   $$
+   In particular, $P_2$ breaks incremental block-by-block charging ($\Delta_{B_2}\#\mathrm{empty}_{\mathrm{row}} = 3 > 2 = L_V^+(R_1) L_H^+(B_2)$), refutes `#empty_row <= C_row`, refutes `DEL-MIN` for `#empty_row <= C_row`, and refutes $\|M^{\mathrm{row}} - 1\|_1 + \|M^{\mathrm{col}} - 1\|_1 \le L_V L_H$. Moreover, $m = 6$ is minimal: by exact cut-gap decoupling ($\Delta_x \le 4 L_H + 1$, $\Delta_y \le 2 L_V + 1$) and exhaustive evaluation over all $4$-sign words of lengths $m = 4$ ($4$ patterns, $836$ configs) and $m = 5$ ($36$ patterns, $263{,}196$ configs) in `scripts/verify_sec20.c`, every half-plane word on $\mathbb Z^2$ with $m \le 5$ satisfies $\#\mathrm{empty}_{\mathrm{row}}(P) \le C_{\mathrm{row}}(P)$.
+2. *(Infinite 3-block amplification family $P_R$: unbounded $\#\mathrm{excess}_{\mathrm{row}} / X_{\mathrm{row}}$ and sustained $\frac54$ ratio)* For every integer $R \ge 2$, let $P_R = B_2 \circ R_1 \circ B_1$ ($m = 4 R - 2$, $L_V = L_H = 2 R - 1$, $4$ epochs) be
+   $$
+   P_R \ :=\ H_{2 R - 1}^+ \;\circ\; \Big(\prod_{s=1}^{R-1} (V_{-2 s + 1}^+)^2\Big) \;\circ\; \Big(\prod_{s=1}^{R-1} (H_{2 s}^-)^2\Big) \;\circ\; V_0^-.
+   \tag{20.3}
+   $$
+   Then $C_{\mathrm{row}}(P_R) = 4(R - 1)$, $X_{\mathrm{row}}(P_R) = 1$, $C_{\mathrm{col}}(P_R) = 0$, $X_{\mathrm{col}}(P_R) = 4(R - 1)^2$, and **exact** occupancy counts are
+   $$
+   \#\mathrm{excess}_{\mathrm{row}}(P_R) = R = R\,X_{\mathrm{row}}(P_R),
+   \qquad
+   \#\mathrm{empty}_{\mathrm{row}}(P_R) = 5(R - 1) = \frac{5}{4}\,C_{\mathrm{row}}(P_R),
+   \qquad
+   \frac{\|M^{\mathrm{row}}(P_R) - 1\|_1}{\#\{V < H\}} = \frac{6 R - 5}{4 R - 3} \xrightarrow{R \to \infty} \frac{3}{2},
+   \tag{20.4}
+   $$
+   with $\#\mathrm{empty}_{\mathrm{col}}(P_R) = 0$, $\#\mathrm{excess}_{\mathrm{col}}(P_R) = 4(R - 1)^2$, and $\|M^{\mathrm{row}}(P_R) - 1\|_1 + \|M^{\mathrm{col}}(P_R) - 1\|_1 = L_V L_H + 2(R - 1)$. In particular, no constant-$C$ bound $\#\mathrm{excess}_{\mathrm{row}} \le C X_{\mathrm{row}}$ holds even at $3$ color blocks.
+3. *(3-block Unstacking Cascade $P_{W, R}^{\mathrm{3blk}}$: unbounded failure of incremental block-by-block front charging even when $\#\mathrm{empty}_{\mathrm{row}} \ll C_{\mathrm{row}}$)* For any integers $W \ge 2$, $R \ge 2$, set $B := 2 W$ and define the $3$-block word $P_{W, R}^{\mathrm{3blk}} = B_2 \circ R_1 \circ B_1$ by
+   $$
+   B_1 := \prod_{j=0}^{W-1} V_{2 j + 3}^-,
+   \qquad
+   R_1 := \Big(\prod_{s=1}^{R-1} (V_{-(s - 1) B + 2}^+)^2\Big) \Big(\prod_{s=1}^{R-1} (H_{2 s + 4}^-)^B\Big) \Big(\prod_{j=0}^{W-1} V_{2 j + 2}^+\Big),
+   \qquad
+   B_2 := H_{2 R + 3}^+.
+   \tag{20.5}
+   $$
+   Then $K_1^- = W$, $L_1^+ = W + 2(R - 1)$, $L_1^- = 2 W(R - 1)$, $K_2^+ = 1$, and
+   $$
+   \#\mathrm{empty}_{\mathrm{row}}(R_1 \circ B_1) = W(R - 1),
+   \qquad
+   \#\mathrm{empty}_{\mathrm{row}}(P_{W, R}^{\mathrm{3blk}}) = (2 W + 2)(R - 1) + W,
+   $$
+   so appending the single step $B_2$ increases $\#\mathrm{empty}_{\mathrm{row}}$ by $\Delta_{B_2}\#\mathrm{empty}_{\mathrm{row}} = W R + 2(R - 1) = L_1^+ K_2^+ + W(R - 1)$, yielding $\Delta_{B_2}\#\mathrm{empty}_{\mathrm{row}} / (L_1^+ K_2^+) \sim W/3 \to \infty$ at $W = R$, while $\#\mathrm{empty}_{\mathrm{row}}(P_{W, R}^{\mathrm{3blk}}) \ll 2 W^2(R - 1) + W + 2(R - 1) = C_{\mathrm{row}}(P_{W, R}^{\mathrm{3blk}})$.
+4. *(Direct torus refutation `P2_mir(D)` of `#empty_row + #empty_col <= 2 K_V K_H` and continuum $\|\nu_{\mathrm{row}} - \mathrm{Leb}\|_{\mathrm{TV}} + \|\nu_{\mathrm{col}} - \mathrm{Leb}\|_{\mathrm{TV}} \le \frac12 A_V A_H$, while $|\mathcal M_{\mathrm{fold}}^{\mathrm{all}}| < 4 K_V K_H$ survives)* For every integer $D \ge 1$, set $W := 10 D + 16$, $N := 2 W$, and define the $4$-epoch interval-shift composition `P2_mir(D)` on $\mathbb Z_N^2$ ($K_V = 3$, $K_H = 3 D$, $2 K_V K_H = 18 D$, $4 K_V K_H = 36 D$) by:
+   $$
+   \text{Epoch 1: } V_{[2 D,\; W + 1 - 2 D)}^-, \quad
+   \text{Epoch 2: } \big(H_{[2,\; W - 1)}^-\big)^{2 D}, \quad
+   \text{Epoch 3: } \big(V_{[D,\; W + 1 - D)}^+\big)^2, \quad
+   \text{Epoch 4: } \big(H_{[3,\; W - 2)}^+\big)^D
+   \tag{20.6}
+   $$
+   (and at $D = 1$ even on $\mathbb Z_{32}^2$: $V_{[2, 15)}^-,\; (H_{[2, 15)}^-)^2,\; (V_{[1, 16)}^+)^2,\; H_{[3, 14)}^+$). Then the four corner neighborhoods decouple completely and give exact counts:
+   $$
+   \#\mathrm{empty}_{\mathrm{row}} = 11 D, \qquad
+   \#\mathrm{empty}_{\mathrm{col}} = 8 D, \qquad
+   \#\mathrm{empty}_{\mathrm{row}} + \#\mathrm{empty}_{\mathrm{col}} = 19 D > 18 D = 2 K_V K_H \quad \Big(\text{ratio } \frac{19}{18}\Big),
+   \tag{20.7}
+   $$
+   $$
+   \|M^{\mathrm{row}} - 1\|_1 + \|M^{\mathrm{col}} - 1\|_1 = 38 D > 36 D = 4 K_V K_H,
+   \qquad\text{whereas}\qquad
+   |\mathcal M_{\mathrm{fold}}^{\mathrm{final}}| = |\mathcal M_{\mathrm{fold}}^{\mathrm{ep}}| = |\mathcal M_{\mathrm{fold}}^{\mathrm{all}}| = 34 D < 36 D = 4 K_V K_H.
+   \tag{20.8}
+   $$
+   Rescaling to $\mathbb T^2 = (\mathbb R/\mathbb Z)^2$ and smoothing the four step profiles over transition layers of width $\eta \to 0^+$ yields a $C^\infty$ $4$-epoch pure-shear flow with $\|\nu_{\Phi, \mathrm{row}} - \mathrm{Leb}\|_{\mathrm{TV}} + \|\nu_{\Phi, \mathrm{col}} - \mathrm{Leb}\|_{\mathrm{TV}} = (\frac{19}{36} - O(\eta)) A_V A_H > \frac12 A_V A_H$.
+
+*Proof.*
+**Part 1.** Direct row-by-row evaluation of $P_2 = H_1^+ \circ (V_{-1}^+)^2 \circ (H_0^-)^2 \circ V_0^-$:
+- For $y_0 \le -2$: after $V_0^-$ all $y \le -2 < 0$ (no $H_0^-$); after $(V_{-1}^+)^2$ all $y \le 0 < 1$ (no $H_1^+$); empty $=$ excess $= 0$.
+- For $y_0 = -1$: $V_0^-$ sends $x_0 \le -1$ to $y = -1$ and $x_0 \ge 0$ to $y = -2$ (no $H_0^-$); $(V_{-1}^+)^2$ lifts $x_0 = -1$ to $(-1, 1)$ and $x_0 \ge 0$ to $(x_0, 0)$ while fixing $x_0 \le -2$ at $(x_0, -1)$; $H_1^+$ moves only $(-1, 1) \mapsto (0, 1)$, leaving $x_1 = -1$ empty and colliding with $x_0 = 0$ at $x_1 = 0$ (empty $= 1$, excess $= 1$).
+- For $y_0 = 0$: $V_0^-$ sends $x_0 \le -1$ to $y = 0$ and $x_0 \ge 0$ to $y = -1$; $(H_0^-)^2$ shifts $x_0 \le -1$ to $x \le -3$ and fixes $x_0 \ge 0$ at $x \ge 0$ (creating the gap $\{-2, -1\}$, so $\#\mathrm{empty}_{\mathrm{row}}(R_1 \circ B_1) = 2$); $(V_{-1}^+)^2$ lifts $x_0 \ge 0$ to $y = 1$ while fixing $x_0 \le -1$ at $y = 0$; $H_1^+$ shifts $x_0 \ge 0$ to $x \ge 1$, leaving $\{-2, -1, 0\}$ empty (empty $= 3$, excess $= 0$).
+- For $y_0 = 1$: after $V_0^-$, $y \ge 0$ everywhere so $(H_0^-)^2$ shifts the entire row rigidly by $-2$: $x_0 \le -1 \mapsto (x_0 - 2, 1)$ ($x \le -3$), $x_0 = 0 \mapsto (-2, 0)$, $x_0 \ge 1 \mapsto (x_0 - 2, 0)$ ($x \ge -1$). Then $(V_{-1}^+)^2$ lifts $x_0 \ge 1$ to $y = 2$ while leaving $x_0 \le 0$ unchanged; $H_1^+$ shifts $x_0 \le -1$ to $x \le -2$ (colliding with $x_0 = 0$ at $x_1 = -2$) and $x_0 \ge 1$ to $x \ge 0$, leaving $x_1 = -1$ empty (empty $= 1$, excess $= 1$).
+- For $y_0 \ge 2$: all points stay $\ge 1$ after $V_0^-$ and $(V_{-1}^+)^2$, shifting rigidly by $-2 + 1 = -1$ (empty $=$ excess $= 0$).
+
+Summing gives $\#\mathrm{empty}_{\mathrm{row}}(P_2) = 1 + 3 + 1 = 5 > 4 = C_{\mathrm{row}}(P_2)$ and $\#\mathrm{excess}_{\mathrm{row}}(P_2) = 1 + 0 + 1 = 2 > 1 = X_{\mathrm{row}}(P_2)$. Since $C_{\mathrm{col}}(P_2) = 0$ and $X_{\mathrm{col}}(P_2) = 4$, Theorem 19.2(1),(3) yield $\#\mathrm{empty}_{\mathrm{col}}(P_2) = 0$ and $\#\mathrm{excess}_{\mathrm{col}}(P_2) = 4$, proving (20.2).
+
+For minimality at $m \le 5$: any word omitting one of the $4$ signs obeys $\#\mathrm{empty}_{\mathrm{row}} \le C_{\mathrm{row}}$ by Theorem 19.2(3), and stripping any leading $H$-step or trailing $V$-step preserves both $M^{\mathrm{row}}$ and $C_{\mathrm{row}}$ while reducing $m$; hence any counterexample of length $m \le 5$ contains all $4$ signs, starts with $V$ (WLOG $V^-$ by global sign flip $(x, y) \mapsto (-x, -y)$), and ends with $H$. By translation invariance we set $\min_i a_i = 0$ and $\min_j b_j = 0$. If two adjacent sorted vertical cuts satisfy $a_{k+1} - a_k \ge 4 L_H + 2$, then every $x_0 \in [a_k + L_H + 1,\; a_{k+1} - L_H - 1]$ (an interval of length $\ge 2 L_H + 1$) never crosses any vertical cut and shifts rigidly by some $g(y_0)$ with $|g(y_0)| \le L_H$, covering $[a_k + 2 L_H + 1,\; a_{k+1} - 2 L_H - 1]$ with multiplicity $1$ while all $x_0 \le a_k + L_H$ land $\le a_k + 2 L_H$ and all $x_0 \ge a_{k+1} - L_H$ land $\ge a_{k+1} - 2 L_H$; reducing $a_{k+1}, \dots, a_{L_V}$ by $1$ removes one multiplicity-$1$ column without changing $\#\mathrm{empty}_{\mathrm{row}}$. Symmetrically, if $b_{k+1} - b_k \ge 2 L_V + 2$, every row $y_0 \in [b_k + L_V + 1,\; b_{k+1} - L_V - 1]$ avoids all horizontal cuts and has zero empties, so reducing $b_{k+1}, \dots, b_{L_H}$ by $1$ leaves $\#\mathrm{empty}_{\mathrm{row}}$ unchanged. Thus every $4$-sign word of length $m \in \{4, 5\}$ reduces to sorted gaps $\Delta_x \le 4 L_H + 1$ and $\Delta_y \le 2 L_V + 1$; exhaustive evaluation of all $836$ ($m = 4$) and $263{,}196$ ($m = 5$) configurations in `scripts/verify_sec20.c` yields $\max(\#\mathrm{empty}_{\mathrm{row}} - C_{\mathrm{row}}) = 0$.
+
+**Part 2.** In $P_R$ ($R \ge 2$):
+- On every **odd row** $y_0 = 2 m + 1$ ($0 \le m \le R - 1$): after $V_0^-$, $x_0 \le -1$ has $y = 2 m + 1$ and $x_0 \ge 0$ has $y = 2 m$; both lie in $[2 m, 2 m + 2)$ and trigger the exact same $m$ pairs $(H_{2 s}^-)^2$ ($1 \le s \le m$), shifting the entire row rigidly by $-2 m$ so that $x_0 = -1$ lands at $x = -2 m - 1$ ($y = 2 m + 1$) immediately left of $x_0 = 0$ at $x = -2 m$ ($y = 2 m$). Under $\prod_{s=1}^{R-1}(V_{-2 s + 1}^+)^2$, the cuts $a_s = -2 s + 1 \le -2 m - 1$ (equivalently $a_s \le -2 m$) are precisely $s = m + 1, \dots, R - 1$ ($R - 1 - m$ pairs), lifting both $x = -2 m - 1$ and $x = -2 m$ by $+2(R - 1 - m)$ onto heights $2 R - 1$ and $2 R - 2$ respectively! Meanwhile:
+  - For $m = 0$: $x \le -2$ has height $\le 2 R - 3 < 2 R - 1$ and $x \ge 0$ has height $2 R - 2 < 2 R - 1$, so $H_{2 R - 1}^+$ shifts only $x = -1$ onto $x = 0$ (`er = 1, exr = 1`).
+  - For $1 \le m \le R - 2$: $x \le -2 m - 2$ stays $\le 2 R - 3$, $x = -2 m - 1$ ($y = 2 R - 1$) shifts onto $x = -2 m$ ($y = 2 R - 2$), and $x \ge -2 m + 1$ has height $\ge 2 R$ and shifts to $\ge -2 m + 2$, leaving $-2 m - 1$ and $-2 m + 1$ empty (`er = 2, exr = 1`).
+  - For $m = R - 1$: all $x \le -2 R + 1$ have height $2 R - 1$ and shift right onto $x \le -2 R + 2$ (colliding with $x = -2 R + 2$ at height $2 R - 2$), while $x \ge -2 R + 3$ jump to height $2 R$ and shift to $\ge -2 R + 4$, leaving $-2 R + 3$ empty (`er = 1, exr = 1`).
+  Summing over $m = 0, \dots, R - 1$ gives `exr = R` and `er = 1 + 2(R - 2) + 1 = 2 R - 2`.
+- On every **even row** $y_0 = 2 m$ ($1 \le m \le R - 1$): $x_0 \le -1$ ($y = 2 m$) shifts by $-2 m$ to $x \le -2 m - 1$ while $x_0 \ge 0$ ($y = 2 m - 1$) shifts by $-2(m - 1)$ to $x \ge -2 m + 2$ (gap $\{-2 m, -2 m + 1\}$). Under $V^+$, $x \le -2 m - 1$ stays $\le 2 R - 2 < 2 R - 1$, while $x \ge -2 m + 2$ lifts by $\ge 2(R - m)$ onto $\ge 2 R - 1$ and shifts right to $\ge -2 m + 3$, leaving $\{-2 m, -2 m + 1, -2 m + 2\}$ empty (`er = 3, exr = 0`).
+- Rows $y_0 \le 0$ stay $\le 2 R - 2 < 2 R - 1$ and rows $y_0 \ge 2 R$ stay $\ge 2 R - 1$ everywhere (`er = exr = 0`).
+
+Summing yields $\#\mathrm{excess}_{\mathrm{row}}(P_R) = R$, $\#\mathrm{empty}_{\mathrm{row}}(P_R) = (2 R - 2) + 3(R - 1) = 5(R - 1)$, and $C_{\mathrm{col}} = 0 \implies \#\mathrm{empty}_{\mathrm{col}} = 0,\; \#\mathrm{excess}_{\mathrm{col}} = X_{\mathrm{col}} = 4(R - 1)^2$, proving (20.4).
+
+**Part 3.** In $P_{W, R}^{\mathrm{3blk}}$: $B_1$ and the first $W$ steps $\prod_{j=0}^{W-1} V_{2 j + 2}^+$ of $R_1$ form a $W$-tooth single-column comb raising columns $x = 2 j + 2$ ($0 \le j < W$) by $+1$. Under $\prod_{s=1}^{R-1} (H_{2 s + 4}^-)^B$:
+- Each row $y_0 = 2 m + 2$ ($1 \le m \le R$) has heights $\{2 m + 2, 2 m + 3\} \subset [2 m + 2, 2 m + 4)$, so the entire row shifts rigidly left by $-(m - 1) B$, placing its $W$ teeth in $[-(m - 1) B + 2,\; -(m - 1) B + 2 W]$, pairwise disjoint across $m = 1, \dots, R$. The final $2(R - 1)$ steps $\prod_{s=1}^{R-1}(V_{-(s-1)B+2}^+)^2$ lift block $m$ by $+2(R - m)$, stacking all $R$ blocks of $W$ teeth onto heights $\{2 R + 2, 2 R + 3\}$; hence $B_2 = H_{2 R + 3}^+$ creates $W$ empty columns on each of the $R$ rows $y_0 = 2 m + 2$ (plus $1$ empty column at each of the $2(R - 1)$ block-transition lifts on the remaining rows), giving $\Delta_{B_2}\#\mathrm{empty}_{\mathrm{row}} = W R + 2(R - 1)$ while $\#\mathrm{empty}_{\mathrm{row}}(R_1 \circ B_1) = W(R - 1)$ (on the $R - 1$ boundary rows $y_0 = 2 s + 3$, where each of the $W$ teeth at height $2 s + 4$ shifts left by $-B$ past the base at height $2 s + 3$, leaving $W$ gaps per boundary row).
+
+**Part 4.** In `P2_mir(D)` on $\mathbb Z_N^2$ ($W = 10 D + 16$, $N = 2 W$), the left and right interval endpoints are separated by $\ge W - 4 D - 5 = 6 D + 11 > 2(K_V + K_H) = 6 D + 6$, so the four corner neighborhoods decouple completely into four exact half-plane problems on $\mathbb Z^2$:
+- **Corner $(0, 0)$:** $H_3^{+D} \circ V_D^{+2} \circ H_2^{-2 D} \circ V_{2 D}^-$, which is $P_2$ stretched horizontally by factor $D$ (each $x$-column replaced by a $D$-block), contributing $(\#\mathrm{empty}_{\mathrm{row}}, \#\mathrm{excess}_{\mathrm{row}}, \#\mathrm{empty}_{\mathrm{col}}, \#\mathrm{excess}_{\mathrm{col}}) = (5 D, 2 D, 0, 4 D)$.
+- **Corner $(W, 0)$:** crossing the right $V$-endpoints $x_1 = W + 1 - 2 D$, $x_2 = W + 1 - D = x_1 + D$ near $y = 2, 3$ yields (up to constant baseline shifts) $H_3^{+D} \circ V_{x_2}^{-2} \circ H_2^{-2 D} \circ V_{x_1}^+$, which directly gives $(D, 4 D, 4 D, 0)$ (empty $[x_1 - 2 D, x_1 - D)$ on $y_0 = 2$; excesses on $y_0 = 1, 2, 3$; columns $C_{\mathrm{col}} = 4 D, X_{\mathrm{col}} = 0$).
+- **Corner $(0, W)$:** crossing the left $V$-endpoints near the right $H$-endpoints $y_1 = W - 1, y_2 = W - 2$ yields $H_{W - 2}^{-D} \circ V_D^{+2} \circ H_{W - 1}^{+2 D} \circ V_{2 D}^-$, giving $(D, 4 D, 4 D, 0)$ (empty $[D, 2 D)$ on $y_0 = W - 4$; excesses on $y_0 = W - 4, W - 3, W - 1$; columns $C_{\mathrm{col}} = 4 D, X_{\mathrm{col}} = 0$).
+- **Corner $(W, W)$:** entering from the exterior via $u = W - x, v = W - y$ yields $H_3^{-D} \circ V_D^{-2} \circ H_2^{+2 D} \circ V_{2 D}^+$ (note that $V_D^{-2}$ sits left of $V_{2 D}^+$ while $H_2^{+2 D}$ shifts right, giving $C_{\mathrm{row}} = 4 D, X_{\mathrm{row}} = D$ with exact row empties $2 D, 0, D, D$ on $v_0 = 1, 2, 3, 4$ and excess $D$ on $v_0 = 4$), contributing $(4 D, D, 0, 4 D)$.
+
+Summing all four corners gives $\#\mathrm{empty}_{\mathrm{row}} = (5 + 1 + 1 + 4) D = 11 D$, $\#\mathrm{excess}_{\mathrm{row}} = (2 + 4 + 4 + 1) D = 11 D$, $\#\mathrm{empty}_{\mathrm{col}} = \#\mathrm{excess}_{\mathrm{col}} = 8 D$, proving (20.7) and the first half of (20.8). Furthermore, every row-colliding column has multiplicity $2$ (contributing $2 \cdot 11 D = 22 D$ row-folded particles) and every column-colliding row has multiplicity $2$ (contributing $2 \cdot 8 D = 16 D$ column-folded particles), with exact overlap $4 D$ particles folded in both row and column (and no transient folds vanish between epochs), yielding $|\mathcal M_{\mathrm{fold}}^{\mathrm{final}}| = |\mathcal M_{\mathrm{fold}}^{\mathrm{ep}}| = |\mathcal M_{\mathrm{fold}}^{\mathrm{all}}| = 22 D + 16 D - 4 D = 34 D < 36 D = 4 K_V K_H$, proving (20.8). Rescaling $(x, y) \mapsto (x/N, y/N) \in \mathbb T^2$ and replacing each indicator shift by a $C^\infty$ monotone ramp of width $\eta \ll 1/N$ preserves $A_V = \frac{2 K_V}{N}$, $A_H = \frac{2 K_H}{N}$ ($A_V A_H = \frac{4 K_V K_H}{N^2}$) while perturbing the row/column pushforwards in TV by $O(\eta A_V A_H)$, yielding $\|\nu_{\Phi, \mathrm{row}} - \mathrm{Leb}\|_{\mathrm{TV}} + \|\nu_{\Phi, \mathrm{col}} - \mathrm{Leb}\|_{\mathrm{TV}} = (\frac{19}{36} - O(\eta)) A_V A_H > \frac12 A_V A_H$. $\square$
+
+---
+
+### 20.2 4-Sign Backward Ghost-Point Envelope (`Var A`), Exact TV-Contraction, Unconditional All-4-Sign Cubic Bound ($m_{\mathrm{sw}} = \infty$), and 3-Epoch Single-Direction Law [PROVED — 2026-11-27 09:44 EST]
+
+Theorem 20.1 proves that the exact constant-$1$ causal law $\#\mathrm{empty}_{\mathrm{row}} \le C_{\mathrm{row}}$ fails at $3$ blocks / $4$ epochs. We now generalize the backward ghost-point construction of Theorem 19.2(3) to **arbitrary 4-sign words ($m_{\mathrm{sw}} = \infty$)** without assuming monotonicity of the envelope, obtaining an exact TV-contraction mechanism and an unconditional cubic bound that strictly improves Theorem 19.2(5) on $\mathbb Z^2$ and yields quadratic $O(L_V L_H)$ bounds whenever any one of the four signs has bounded count.
+
+**Theorem 20.2 (4-Sign Backward Ghost-Point Envelope, Exact TV-Contraction & Conservation Laws, Unconditional Cubic Global Bound for All $m_{\mathrm{sw}} = \infty$, and Exact 3-Epoch $\|M^{\mathrm{row}} - 1\|_1 \le L_V L_H$).** *Let $P = S_m \cdots S_1$ be any finite composition of half-plane unit shifts $V_a^\pm, H_b^\pm$ on $\mathbb Z^2$ ($m_{\mathrm{sw}} = \infty$) with sign counts $(L_V^+, L_V^-, L_H^+, L_H^-)$ ($L_V = L_V^+ + L_V^-$, $L_H = L_H^+ + L_H^-$).*
+1. *(4-sign backward ghost-point envelope `Var A` and exact conservation)* Define $g_t : \mathbb Z \times \mathbb Z \to \mathbb Z$ inductively from $t = m$ down to $t = 0$ by $g_m(x_1, y) \equiv x_1$, and for $t = m, \dots, 1$:
+   - if $S_t = H_b^\varepsilon$ ($\varepsilon \in \{\pm 1\}$): $g_{t-1}(x_1, y) := g_t(x_1, y) - \varepsilon\,\mathbf 1_{y \ge b}$;
+   - if $S_t = V_a^\delta$ ($\delta \in \{\pm 1\}$):
+     $$
+     g_{t-1}(x_1, y) \ :=\ \Phi_a\big(g_t(x_1, y),\; g_t(x_1, y + \delta)\big)
+     \ :=\ \begin{cases}
+     g_t(x_1, y + \delta) & \text{if } g_t(x_1, y + \delta) \ge a, \\
+     \min\big(g_t(x_1, y),\; a\big) & \text{if } g_t(x_1, y + \delta) < a,
+     \end{cases}
+     \tag{20.9}
+     $$
+     with step ghost count $G_t := \#\{(x_1, y) : g_t(x_1, y) \ge a > g_t(x_1, y + \delta)\}$ and up-crossing count $U_t := \#\{(x_1, y) : g_t(x_1, y) < a \le g_t(x_1, y + \delta)\}$.
+   Then $x_1 \mapsto g_t(x_1, y)$ is non-decreasing for all $t, y$, and setting $G_{\max}(P) := \sum_{t \in T_V} G_t$ and $U_{\max}(P) := \sum_{t \in T_V} U_t$:
+   $$
+   \#\mathrm{empty}_{\mathrm{row}}(P) \ \le\ G_{\max}(P),
+   \qquad
+   G_{\max}(P) - U_{\max}(P) \ =\ C_{\mathrm{row}}(P) - X_{\mathrm{row}}(P).
+   \tag{20.10}
+   $$
+   Moreover, the total horizontal flat-edge count $F(t) := \#\{(x_1, y) : g_t(x_1 + 1, y) = g_t(x_1, y)\}$ and excess jump count $J(t) := \sum_{x_1, y} (g_t(x_1 + 1, y) - g_t(x_1, y) - 1)_+$ satisfy $J(t) - F(t) = X_{\mathrm{row}}(> t) - C_{\mathrm{row}}(> t)$ identically, and at every $S_t = V_a^\delta$, $G_t = (F(t - 1) - F(t)) + \mathrm{c1g}_t + \mathrm{fdel}_t$ where $\mathrm{c1g}_t$ counts Case-1 rows with $g_t(X(y + \delta), y + \delta) > a$ and $\mathrm{fdel}_t$ counts flat edges overwritten on Case-2 rows.
+2. *(Exact upward/downward TV-contraction)* For every $t \in \{0, \dots, m\}$ and every $x_1 \in \mathbb Z$, the operator $\Phi_a$ never increases $\mathrm{TV}_y(g_t(x_1, \cdot))$, and consequently the downward variation $D(g_t(x_1, \cdot)) := \sum_y (g_t(x_1, y) - g_t(x_1, y + 1))_+$ and upward variation $U(g_t(x_1, \cdot)) := \sum_y (g_t(x_1, y + 1) - g_t(x_1, y))_+$ obey unconditionally:
+   $$
+   D\big(g_t(x_1, \cdot)\big) \ \le\ L_H^+(> t),
+   \qquad
+   U\big(g_t(x_1, \cdot)\big) \ \le\ L_H^-(> t),
+   \qquad
+   x_1 - L_H^+(> t) \ \le\ g_t(x_1, y) \ \le\ x_1 + L_H^-(> t).
+   \tag{20.11}
+   $$
+3. *(Exact per-step crossing bound and unconditional all-4-sign cubic global bound for $m_{\mathrm{sw}} = \infty$)* At every vertical step $S_t = V_a^+$ (resp. $V_a^-$), $G_t \le L_H^+(> t)\big(1 + L_H^-(> t)\big)$ (resp. $G_t \le L_H^-(> t)\big(1 + L_H^+(> t)\big)$). Summing over $t \in T_V$ and applying the time-reversal-swap symmetry $P \mapsto S P^{-1} S^{-1}$ yields unconditionally for **every** 4-sign word $P$ on $\mathbb Z^2$ ($m_{\mathrm{sw}} = \infty$):
+   $$
+   \#\mathrm{empty}_{\mathrm{row}}(P)
+   \ \le\ C_{\mathrm{row}}(P) \;+\; \min\!\left(\sum_{t \in T_V} L_H^+(> t)\,L_H^-(> t),\;\; \sum_{s \in T_H} L_V^+(< s)\,L_V^-(< s)\right)
+   \ \le\ C_{\mathrm{row}}(P) \;+\; \min\!\big(L_V L_H^+ L_H^-,\;\; L_H L_V^+ L_V^-\big).
+   \tag{20.12}
+   $$
+   In particular:
+   - *(a)* **(Unified 3-sign and nearly-3-sign quadratic bound):** whenever $M := \min(L_V^+, L_V^-, L_H^+, L_H^-) = 0$, (20.12) recovers all four 3-sign theorems (Theorem 19.2(3)) in one stroke; whenever $M \ge 1$ is bounded, $\#\mathrm{empty}_{\mathrm{row}}(P) \le (M + 1)\,L_V L_H$ for all $m_{\mathrm{sw}} = \infty$.
+   - *(b)* **(Unconditional all-4-sign cubic bound on $\mathbb Z^2$):** $\#\mathrm{empty}_{\mathrm{row}}(P) \le C_{\mathrm{row}}(P) + \frac14 L_V L_H \min(L_V, L_H)$ for all $m_{\mathrm{sw}} = \infty$ (and for finite-support interval shifts on $\mathbb Z^2$ with $L_V^+ = L_V^- = K_V$, $L_H^+ = L_H^- = K_H$, $\#\mathrm{empty}_{\mathrm{row}}(P) \le 2 K_V K_H + 2 K_V K_H \min(K_V, K_H)$, improving Theorem 19.2(5) by a full factor of $\max(K_V, K_H)$).
+   - *(c)* **(3-block specialization):** for $P = B_2 \circ R_1 \circ B_1$, the $t \in B_2$ terms in $\sum_{t \in T_V} L_H^+(> t) L_H^-(> t)$ vanish identically (and the $s \in B_1$ terms in $\sum_{s \in T_H} L_V^+(< s) L_V^-(< s)$ vanish identically), giving
+     $$
+     \#\mathrm{empty}_{\mathrm{row}}(B_2 \circ R_1 \circ B_1) \ \le\ C_{\mathrm{row}}(P) + \min\!\Big(\big(K_1^-(K_1^+ + K_2^+) + L_1^+ K_2^+\big) L_1^-,\;\; L_1^+\big(K_1^- L_1^- + K_2^+(K_1^- + K_2^-)\big)\Big).
+     \tag{20.13}
+     $$
+4. *(Unconditional exact single-direction law for all $\le 3$-epoch 4-sign words)* For **every** 4-sign composition $P$ on $\mathbb Z^2$ with at most $3$ epochs (arbitrary $H \circ V$, $V \circ H \circ V$, or $H \circ V \circ H$),
+   $$
+   \|M^{\mathrm{row}}(P) - 1\|_1 \ =\ \#\mathrm{empty}_{\mathrm{row}}(P) + \#\mathrm{excess}_{\mathrm{row}}(P) \ \le\ L_V L_H.
+   \tag{20.14}
+   $$
+
+*Proof.*
+**Part 1.** Inductively maintain supersets $\widetilde B_t(x_1) = B_t(x_1) \cup G_t(x_1)$ of $B_t(x_1) := P_{> t}^{-1}(\{x_1\} \times \mathbb Z)$ with $\pi_y(\widetilde B_t(x_1)) = \mathbb Z$, $x_{\max}(\widetilde B_t(x_1); y) = g_t(x_1, y)$, and asymptotic values $g_t(x_1, -\infty) = x_1$, $g_t(x_1, +\infty) = x_1 - L_H^+(> t) + L_H^-(> t)$. At $t = m$, $\widetilde B_m(x_1) = \{x_1\} \times \mathbb Z$ has $G_m = \emptyset$. Under $S_t = H_b^\varepsilon$, $S_t^{-1}$ shifts row $y$ rigidly by $-\varepsilon\mathbf 1_{y \ge b}$ with zero new ghosts. Under $S_t = V_a^\delta$, row $y$ of $B' := V_a^{-\delta}(\widetilde B_t(x_1))$ is $(\widetilde B_t(x_1)_y \cap (-\infty, a)) \cup (\widetilde B_t(x_1)_{y + \delta} \cap [a, \infty))$:
+- if $g_t(x_1, y + \delta) \ge a$, the second piece is nonempty with $\max = g_t(x_1, y + \delta) \ge a$;
+- if $g_t(x_1, y) < a$ and $g_t(x_1, y + \delta) < a$, the first piece equals $\widetilde B_t(x_1)_y \ne \emptyset$ with $\max = g_t(x_1, y) < a$;
+- if $g_t(x_1, y) \ge a > g_t(x_1, y + \delta)$, we add one ghost point $(a, y)$ to $G_{t-1}(x_1)$, yielding $\widetilde B_{t-1}(x_1)_y \ne \emptyset$ with $\max = a$.
+
+In all three cases $x_{\max}(\widetilde B_{t-1}(x_1); y) = \Phi_a(g_t(x_1, y), g_t(x_1, y + \delta))$, which is non-decreasing in both arguments (for fixed $q \ge a$, $\Phi_a(p, q) = q$; for fixed $q < a$, $\Phi_a(p, q) = \min(p, a)$), preserving non-decreasingness in $x_1$ and preserving asymptotics $g_{t-1}(x_1, \pm\infty) = g_t(x_1, \pm\infty)$. Since every $S_t^{-1}$ is bijective and every empty cell $(x_1, y_0)$ requires a ghost in row $y_0$ of $\widetilde B_0(x_1)$, $\#\mathrm{empty}_{\mathrm{row}}(P) \le \sum_{x_1}|G_0(x_1)| = G_{\max}(P)$. For each $S_t = V_a^\delta$ and each $x_1 \in \mathbb Z$, the 1D crossing-number identity gives $\#\{y : g_t(x_1, y) \ge a > g_t(x_1, y + \delta)\} - \#\{y : g_t(x_1, y) < a \le g_t(x_1, y + \delta)\} = \delta(\mathbf 1_{g_t(x_1, -\infty) \ge a} - \mathbf 1_{g_t(x_1, +\infty) \ge a})$; summing over $x_1 \in \mathbb Z$ yields $G_t - U_t = \delta(L_H^+(> t) - L_H^-(> t))$, and summing over $t \in T_V$ gives $G_{\max}(P) - U_{\max}(P) = C_{\mathrm{row}}(P) - X_{\mathrm{row}}(P)$, proving (20.10).
+
+For the flat-edge identity: at fixed $t, y$, $g_t(x_1, y) - x_1$ approaches $\phi_t(y)$ as $x_1 \to -\infty$ and $\phi_t(y + \sigma_t)$ as $x_1 \to +\infty$ (more precisely, summing $\Delta_{x_1} g_t - 1$ over $x_1, y$ telescopes to $X_{\mathrm{row}}(> t) - C_{\mathrm{row}}(> t)$ inductively: unchanged by $H_b^\varepsilon$, and shifted by $U_t - G_t$ at $V_a^\delta$). At $S_t = V_a^\delta$ and row $y$, let $X(z) := \min\{x_1 : g_t(x_1, z) \ge a\}$; since $g_t(X(z) - 1, z) < a \le g_t(X(z), z)$, the boundary edge $(X(z) - 1, X(z))$ is never flat, so $f(g_t(\cdot, z)) = f_<(g_t(\cdot, z)) + f_\ge(g_t(\cdot, z))$. On Case-1 rows ($X(y) < X(y + \delta)$), $g_{t-1}(\cdot, y)$ inserts a flat plateau of value $a$ on $[X(y), X(y + \delta) - 1]$, adding $G_t(y) - \mathbf 1_{g_t(X(y + \delta), y + \delta) > a}$ flat edges to $f_<(g_t(\cdot, y)) + f_\ge(g_t(\cdot, y + \delta))$; on Case-2 rows ($X(y + \delta) < X(y)$), it drops the flat edges of $g_t(\cdot, y)$ in $[X(y + \delta) - 1, X(y) - 1]$. Summing over $y \in \mathbb Z$ (so $\sum_y (f_<(y) + f_\ge(y + \delta)) = F(t)$) yields $F(t - 1) - F(t) = G_t - \mathrm{c1g}_t - \mathrm{fdel}_t$.
+
+**Part 2.** Fix $g : \mathbb Z \to \mathbb Z$ constant near $\pm\infty$, $a \in \mathbb Z$, and $\delta \in \{\pm 1\}$ (WLOG $\delta = +1$ by $y \mapsto -y$), and set $g' := \Phi_a(g(\cdot), g(\cdot + 1))$. Split $g = g_+ + g_- - a$ with $g_+ := \max(g, a) \ge a$ and $g_- := \min(g, a) \le a$. For every $y \in \mathbb Z$, $|g(y + 1) - g(y)| = |g_+(y + 1) - g_+(y)| + |g_-(y + 1) - g_-(y)|$, so $\mathrm{TV}_y(g) = \mathrm{TV}_y(g_+) + \mathrm{TV}_y(g_-)$. Direct inspection of (20.9) gives identically
+$$
+g'_+(y) \ =\ g_+(y + 1),
+\qquad
+g'_-(y) \ =\ \begin{cases} a & \text{if } g_-(y + 1) = a, \\ g_-(y) & \text{if } g_-(y + 1) < a. \end{cases}
+$$
+Thus $\mathrm{TV}_y(g'_+) = \mathrm{TV}_y(g_+)$. Let $S := \{y \in \mathbb Z : g_-(y + 1) = a\}$, a finite union of maximal contiguous intervals $I_j = [u_j, v_j]$ (possibly with $u_1 = -\infty$ or $v_r = +\infty$). On any finite block $[u, v] \subset S$, $u - 1 \notin S$ and $v + 1 \notin S$ while $v \in S \implies g_-(v + 1) = a = g'_-(v + 1)$; hence on the edges $\{(u - 1, u), \dots, (v, v + 1)\}$, $g'_-$ jumps directly from $g_-(u - 1)$ to $a$ and stays at $a$, contributing $|a - g_-(u - 1)| = |g_-(v + 1) - g_-(u - 1)| \le \sum_{y = u - 1}^v |g_-(y + 1) - g_-(y)|$ by the triangle inequality (and identically for semi-infinite rays, where the infinite endpoint already equals $a$). Since distinct maximal blocks are separated by $\ge 1$ point outside $S$, their edge sets are pairwise disjoint, proving $\mathrm{TV}_y(g'_-) \le \mathrm{TV}_y(g_-)$ and hence $\mathrm{TV}_y(g') \le \mathrm{TV}_y(g)$.
+
+Inducting from $t = m$ ($\mathrm{TV}_y(g_m) = 0$) down to $t = 0$ — each $H_b^\varepsilon$ changes $\mathrm{TV}_y$ by at most $+1$ and each $V_a^\delta$ does not increase $\mathrm{TV}_y$ — gives $D(g_t) + U(g_t) = \mathrm{TV}_y(g_t) \le L_H^+(> t) + L_H^-(> t)$. Combining with the exact telescoping identity $D(g_t) - U(g_t) = g_t(x_1, -\infty) - g_t(x_1, +\infty) = L_H^+(> t) - L_H^-(> t)$ yields $D(g_t) \le L_H^+(> t)$ and $U(g_t) \le L_H^-(> t)$, and integrating from $y = -\infty$ gives $x_1 - L_H^+(> t) \le g_t(x_1, y) \le x_1 + L_H^-(> t)$, proving (20.11).
+
+**Part 3.** Fix $S_t = V_a^+$ ($\delta = +1$; the case $\delta = -1$ is identical by $y \mapsto -y$, swapping $p \leftrightarrow q$) and write $p := L_H^+(> t)$, $q := L_H^-(> t)$, and $c(x_1) := \#\{y \in \mathbb Z : g_t(x_1, y) \ge a > g_t(x_1, y + 1)\}$. By (20.11), $c(x_1) = 0$ whenever $x_1 < a - q$ (since $g_t \le x_1 + q < a$) or $x_1 \ge a + p$ (since $g_t \ge x_1 - p \ge a$).
+- For $x_1 = a - j$ ($1 \le j \le q$): if $c := c(a - j) \ge 1$ with down-crossings $y_1 < \dots < y_c$, then $c \le D(g_t) \le p$; also $g_t(a - j, -\infty) = a - j$, so $U(g_t)$ accumulates at least $a - (a - j) = j$ on $(-\infty, y_1]$ and at least $1$ on each edge-disjoint interval $[y_{i-1} + 1, y_i]$ ($2 \le i \le c$), giving $q \ge j + (c - 1) \implies c(a - j) \le \min(p,\; q - j + 1)$.
+- For $x_1 = a + k$ ($0 \le k \le p - 1$): if $c := c(a + k) \ge 1$ with down-crossings $y_1 < \dots < y_c$, then $y_i \ge y_{i-1} + 2$ for $i \ge 2$ (since $g_t(y_{i-1} + 1) < a \le g_t(y_i)$), so $D(g_t)$ accumulates at least $(a + k) - (a - 1) = k + 1$ on $(-\infty, y_1 + 1]$ and at least $1$ on each edge $(y_i, y_i + 1)$ ($2 \le i \le c$), giving $p \ge k + c \implies c \le p - k$; simultaneously $U(g_t) \ge c - 1$ on $[y_{i-1} + 1, y_i]$ gives $c \le 1 + q$, so $c(a + k) \le \min(p - k,\; 1 + q)$.
+
+Summing over $x_1 \in [a - q,\; a + p - 1]$:
+- If $p \ge q$: $G_t \le \sum_{r=1}^q r + (p - q)(1 + q) + \sum_{r=1}^q r = q(q + 1) + (p - q)(1 + q) = p(1 + q)$.
+- If $p < q$: $G_t \le \big((q - p) p + \sum_{r=1}^p r\big) + \sum_{r=1}^p r = (q - p) p + p(p + 1) = p(1 + q)$.
+
+Hence $G_t \le p(1 + q)$ for all $p, q \ge 0$. Summing over $t \in T_V$ gives $\#\mathrm{empty}_{\mathrm{row}}(P) \le G_{\max}(P) \le C_{\mathrm{row}}(P) + \sum_{t \in T_V} L_H^+(> t) L_H^-(> t)$. Applying the same bound to $P^* := S P^{-1} S^{-1}$ (where $S(x, y) = (y, x)$), which obeys $M^{\mathrm{row}}(P^*) = (M^{\mathrm{row}}(P))^T$, $C_{\mathrm{row}}(P^*) = C_{\mathrm{row}}(P)$, and swaps $(L_V^+, L_V^-, L_H^+, L_H^-) \mapsto (L_H^-, L_H^+, L_V^-, L_V^+)$ while reversing time, yields the symmetric bound $C_{\mathrm{row}}(P) + \sum_{s \in T_H} L_V^+(< s) L_V^-(< s)$, proving (20.12) and its specializations *(a)*–*(c)*.
+
+**Part 4.** Leading horizontal steps permute each row $\mathbb Z \times \{y_0\}$ bijectively and trailing vertical steps preserve $X_1$, so every $\le 3$-epoch word reduces without changing $M^{\mathrm{row}}$ to a $2$-epoch word $H \circ V$ with $V(x, y) = (x,\; y + f(x))$, $H(x, y) = (x + g(y),\; y)$, $\mathrm{TV}(f) \le L_V$, $\mathrm{TV}(g) \le L_H$. For each fixed $y_0$, write $h(x) := X_1(x, y_0) = x + g(y_0 + f(x))$. Since $h(x) - x$ is constant near $\pm\infty$, every empty column $x' \notin h(\mathbb Z)$ has $x_* := \max\{x : h(x) < x'\}$ finite with $h(x_*) < x' < h(x_* + 1)$, so $\#\mathrm{empty}(h) \le \sum_x (h(x + 1) - h(x) - 1)_+$; combining with $\#\mathrm{empty}(h) - \#\mathrm{excess}(h) = \sum_x (h(x + 1) - h(x) - 1)$ gives $\#\mathrm{excess}(h) \le \sum_x (1 - (h(x + 1) - h(x)))_+$ and hence
+$$
+\|M^{\mathrm{row}}_{(\cdot, y_0)} - 1\|_1 \ =\ \#\mathrm{empty}(h) + \#\mathrm{excess}(h) \ \le\ \sum_{x \in \mathbb Z} \big|g(y_0 + f(x + 1)) - g(y_0 + f(x))\big|.
+$$
+Summing over $y_0 \in \mathbb Z$ using $\sum_{y_0}|g(y_0 + \Delta) - g(y_0)| \le |\Delta|\,\mathrm{TV}(g)$ yields $\|M^{\mathrm{row}}(H \circ V) - 1\|_1 \le \mathrm{TV}(f)\,\mathrm{TV}(g) \le L_V L_H$, proving (20.14). $\square$
+
+---
+
+### 20.3 Verification Suite, Negative Mixing Test, and Surviving Sharp Core Conjectures (`scripts/verify_sec20.c`) [NUMERICAL / HEURISTIC — 2026-11-27 09:44 EST]
+
+#### 1. Reproducible Verification (`scripts/verify_sec20.c`) `[NUMERICAL]`
+Compiled with `clang -O2 -Wall -Wextra -Werror -lm` (`0` warnings, `TOTAL VIOLATIONS: 0`):
+- **Test 1 (Theorem 20.1(1)):** Exact verification of $P_2$ (`m = 6`: `er_pre = 2, er = 5 > 4 = Cr, exr = 2 > 1 = Xr, L1row = 7 > 5, totL1 = 11 > 9, jrec = 3.5`) and $w_7$ (`m = 7`: `er = 6 > 5, totL1 = 14 > 12`), plus completely exhaustive verification over all decoupled cut tuples in $\mathbb Z^m$ for $m = 4$ (`4` patterns, `836` configs) and $m = 5$ (`36` patterns, `263,196` configs): `max(er - Cr) = +0`.
+- **Test 2 (Theorem 20.1(2)–(3)):** Exact match with (20.4) across $P_R$ ($R = 2, 3, 4, 5, 8, 10$: `er/Cr = 1.2500`, `exr = R`, `L1row/(V<H) -> 1.50`) and with (20.5) across $P_{W, R}^{\mathrm{3blk}}$ (`(2,2)` through `(4,4)`: `Delta - L1+*K2+ = W(R - 1)`).
+- **Test 3 (Theorem 20.1(4) & Negative Mixing Test):** Exact match on $\mathbb Z_{32}^2$ (`er = 11, ec = 8, sum = 19 > 18, M_fold^all = 34 < 36`) and `P2_mir(D)` ($D = 1..4$ on $\mathbb Z_{52}^2..\mathbb Z_{112}^2$: `sum/(2KVKH) = 1.05556 = 19/18`, `M_fold^all/(4KVKH) = 0.94444 = 17/18`). Testing whether `P2_mir` amplifies toward cheaper $o(L/\log L)$ mixing fails completely: `P2_mir(D)` has only $4$ epochs (where Neon Theorem 23.1 and Carbon Theorem 23 unconditionally imply $|\Omega_{\mathrm{Lag}}| \le O(A_V A_H)$ and `(S1)`), $r$-turn spirals `(H^+ V^+ H^- V^-)^r` ($r = 1..5$) decay monotonically as $1/r$ (`totL1/(LV*LH) = 1.2222, 0.6111, 0.4074, 0.3056, 0.2533`), and 2-scale nested $P_2$ (`scratch/test_survivors.c`) stays $\le 1.1221 < 1.25$ in `er/Cr` and $\le 1.0227 < 1.2222$ in `totL1/(LV*LH)`.
+- **Test 4 (Theorem 20.2):** `0` violations across `300` random 4-sign words ($m = 16$) of TV-contraction (`tv_a <= tv_b`), $D \le L_H^+(> t)$, $U \le L_H^-(> t)$, $G_{\max} - U_{\max} = C_{\mathrm{row}} - X_{\mathrm{row}}$, $J - F = X_{\mathrm{row}} - C_{\mathrm{row}}$, flat-edge identity $G_t = \Delta F_t + \mathrm{c1g}_t + \mathrm{fdel}_t$, per-step bound $G_t \le p(1 + q)$, and cubic global bound (20.12); also verified `0` violations of (20.14) across `300` random 3-epoch 4-sign words. Note that `G_max(Var A)` itself can exceed $L_V L_H$ on aligned $k = 2$ spikes (`K = 2, R = 6, D = 30`: `G_max = 620 = 1.2917 * 480`, and `K = 2, R = 8, D = 50`: `G_max = 1428 = 1.3945 * 1024`, asymptotically approaching $2 L_V L_H$ as $R, D \to \infty$), while never exceeding $2 L_V L_H$ in any SA or ping-pong chain-reaction attack (`scratch/test_varA_epoch_sa.c`, `scratch/pingpong_exact.c`).
+- **Test 5 (Surviving Exact-Constant-1 Core Audit):** Across both half-plane SA (`20 x 250`, $m = 16$; plus epoch SA up to $E = 12$ in `scratch/test_survivors.c`) and `P2_mir`-seeded torus SA on $\mathbb Z_{32}^2$ (`15 x 150`, $E = 6$; plus $E = 4, 8, 12$ in `scratch/deep_ratio_search2.c`), `0` violations occurred for all three surviving sharp laws:
+  - **Single-direction $L^1$ law on $\mathbb Z^2$:** $\|M^{\mathrm{row}}(P) - 1\|_1 \le L_V L_H$ (`max = 1.00000`) $\Longleftrightarrow$ $\#\mathrm{empty}_{\mathrm{row}}(P) \le C_{\mathrm{row}}(P) + \frac12 \#\{H < V\}$, which on $\mathbb Z_N^2$ yields $\#\mathrm{empty}_{\mathrm{row}}(P) \le 2 K_V K_H$ (`max = 1.00000`) and in the continuum yields Carbon's Theorem 24.2 ($\|\nu_{\Phi, \mathrm{row}} - \mathrm{Leb}\|_{\mathrm{TV}} \le \frac12 A_V A_H$, i.e. $\Lambda = 1$).
+  - **Balanced record law:** $\mathcal J_{\mathrm{rec}}^{\mathrm{row}}(P) \le \frac12 L_V L_H$ (`max = 1.00000`, implied by $\|M^{\mathrm{row}} - 1\|_1 \le L_V L_H$).
+  - **Fold-set law on $\mathbb Z_N^2$:** $|\mathcal M_{\mathrm{fold}}^{\mathrm{all}}(P)| \le 4 K_V K_H$ (`max = 1.00000`, holding strictly at $34 D < 36 D$ even on `P2_mir(D)`).
+
+#### 2. Updated Core Target After Section 20 `[HEURISTIC]`
+Theorem 20.1 rules out proving `(COMB-TV)` via the overly strong causal bound $\#\mathrm{empty}_{\mathrm{row}} \le C_{\mathrm{row}}$ (or the constant-$1$ summed torus bound $\#\mathrm{empty}_{\mathrm{row}} + \#\mathrm{empty}_{\mathrm{col}} \le 2 K_V K_H$). The exact surviving target for $m_{\mathrm{sw}} = \infty$ is now sharply isolated in two clean forms:
+1. **Prove $G_{\max}(P) \le 2 L_V L_H$** for our `Var A` backward ghost-point envelope of Theorem 20.2 (which already satisfies `#empty_row <= G_max` unconditionally and reached max ratio $1.3945 < 2$ across all aligned-spike, ping-pong, and epoch-SA attacks; by (20.10), this is equivalent to bounding the total up-crossings $U_{\max}(P) \le L_V L_H + X_{\mathrm{row}}(P) - C_{\mathrm{row}}(P)$, or equivalently amortizing the overwritten flat edges $\sum_t \mathrm{fdel}_t$ in Theorem 20.2(1)). Even $G_{\max}(P) \le C L_V L_H$ for any universal constant $C$ immediately settles `(COMB-TV)` and `(Q0)` for all $m_{\mathrm{sw}} = \infty$.
+2. **Or prove the exact single-direction law $\|M^{\mathrm{row}}(P) - 1\|_1 \le L_V L_H$** (equivalently $\#\mathrm{empty}_{\mathrm{row}}(P) \le C_{\mathrm{row}}(P) + \frac12 \#\{H < V\}$, proved unconditionally in Theorem 20.2(4) for $\le 3$ epochs and in Theorem 19.2 for all 2-sign, 3-sign, and 2-block 4-sign words, with `0` violations across all 4-sign and torus audits). Note that on `P_2`, `P_R`, and `P2_mir(D)`, the extra empties above $C_{\mathrm{row}}$ are paid for by $\#\{H < V\}$ ($X_{\mathrm{col}}$), explaining why the single-direction law survives while the summed causal law failed.

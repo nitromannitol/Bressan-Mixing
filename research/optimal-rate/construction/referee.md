@@ -14,6 +14,8 @@ Background results used without a new check:
 
 Updated 2026-11-27 08:55 EST, against `research.md` as of 2026-11-27 08:51 (4484 lines). Rows for §19 use the 08:51 numbering; rows for §18 use the 04:46 numbering (unchanged); rows for §17 use the 03:39 numbering (unchanged). Rows for §16 use the 02:00 numbering (Entry 20 reviewed the 02:00:54 text; the 02:26 changes are recorded in its addendum); rows for §15 use the 01:00 numbering (unchanged); rows for §14 use the 23:21 numbering (unchanged). Rows for §13 use the 22:30 numbering. Rows for §12 use the 21:22 numbering; lines up to 2094 are unchanged. Rows for §§10–11 use the 20:39 numbering; lines up to 1786 are unchanged. Rows for §§1–3 keep the 17:05 line numbers (§3 moved down by 2 lines; Lemma 3.1 is now at line 399, Theorem 3.2 at line 433). No construction of cost $o(L/\log L)$ and no lower bound for general flows has been claimed.
 
+Rule from Ahmed via the supervisor, received 2026-11-27 09:37 EST: never reprove a standard fact; name the theorem with a precise locator and ask for a citation; flag invented names. Applied from the audit entry of 2026-11-27 09:37 on.
+
 
 **Sharp-target status (2026-11-26 21:37 EST).** The only target is now the sharp bound $\operatorname{cost}\ge cL/\log L$, through (S1) or (S2) of `~/bressan-neon-cp/SHARP-TARGET.md`. Claims toward either are refereed first, and each is tested against the construction of `refs/sweeping-parallel-bands.tex`. As of this time, **no result in any of the three research files claims (S1) or (S2)** for general flows.
 
@@ -260,6 +262,11 @@ Updated 2026-11-27 08:55 EST, against `research.md` as of 2026-11-27 08:51 (4484
 
 *Update 09:12 EST: Neon corrected the status of (B) in §29 and §30 (item 175).* No open referee points remain on Neon. The open core of (CORE-FLAT) is (A1) + (B-residual) + (A2)(i), and (S1) is still open.
 
+*Update 09:37 EST: new rule from Ahmed (cite standard facts, flag invented names). I ran a standard-facts audit of the current frontier.* Verdicts are unchanged.
+- **Neon (Entry 45, items 176–177):** the Poincaré–Miranda theorem (25.1(1), 28.1), the three-lattice theorem and the David–Semmes corona decomposition (26.2), the Stein–Weiss lemma (26.3), and Riesz's rising-sun lemma (29.1) are reproved and should be cited. A list of invented names is flagged.
+- **Carbon (Entry 32):** Riesz's rising-sun lemma (24.1) and the Piola identity (25.1) should be cited. Invented names are flagged.
+- **Construct (Entry 24):** mostly invented names ("Jump-Front Theorem", "causal Glimm", "ghost points"), plus Riesz's rising-sun lemma.
+
 | Claim (location in `research.md`) | Verdict | One line |
 |---|---|---|
 | Proposition 1.1 (lines 23–85) | **Correct** | The baker map $\beta$ equals three affinely conjugated quarter turns plus a translation, realized smoothly at cost $\le36$. The closed form (1.1) of $F_s=\beta^{-s}S_{2^{-s}}\beta^s$ holds, at cost $\le72s+2^{1-s}$. Checked exactly with rational arithmetic; the agent's checks reproduce. This closes the realization question left open in `earlier/referee.md` #17. |
@@ -317,7 +324,7 @@ Updated 2026-11-27 08:55 EST, against `research.md` as of 2026-11-27 08:51 (4484
 | Theorem 18.1 (lines 4002–4133) | **Correct** | **Monotone** pure $S_V+S_H$ flows on $\mathbb R^2$ ($g_V',g_H'\ge0$, any number of switches), a restricted model: there is no monotone periodic shear on $\mathbb T^2$. (1) Truncated-Green bound: $\iint_{2R}(\partial_x\Delta_1+\partial_y\Delta_2)\ge\frac16Dr$. (2) $\iint(a-1+d-1)=A_VA_H$. A Vitali argument at each aspect ratio gives $768A_VA_H$; summing the tails over aspect ratios gives (18.5), and unit-cost (Q0) holds with bound $139$. (3) A global bound $|\Omega_{++}|+|\Omega_{--}|\le80A_VA_H$ via the rising-sun lemma along curved level sets. |
 | Theorem 18.2 (lines 4141–4201) | **Correct** (local fix made at 04:46) | (1a) For degree-1 maps, the pushforward TV is $\le\frac12\int|\det-1|$. (1c) An exact 4-step Jacobian identity, and a smooth trap with $\int|\det D\Theta-1|\ge0.0279M\delta^2$. (2a) Sharp cone tilting $\le(\frac{S+\sqrt{S^2+4}}2)^2$. (2b) A commutator identity and an $L^2$-blowup witness. (2c) $\#{\rm empty}\le2K_VK_H$ when $\min(K_V,K_H)=1$. *Fix made at 04:46:* (1b) now states $|\Psi(E)|\ge|E|-\varepsilon$ for continuous $\Psi$, and the two-sided bound for homeomorphisms; the original upper bound failed for a measure-preserving fold. |
 | Theorem 19.1 (lines 4235–4314) | **Correct** | Obstructions to linear "Glimm" integrations of (18.12). Per-pair blowup $\|M_{ab}\|_1\ge2(L+1)$ on Neon's cascade. Rot90: summed over all pairs, $\ge4L^2(L-1)$ at unit-step level and $\ge L^3$ at epoch level (four-corner argument). Bubble-sort and 1D-integrated versions fail; unsigned time integrals fail; single-cut charging is refuted. These concern proof strategies, not (Q0). |
-| Theorem 19.2 (lines 4342–4455) | **Correct** | Half-plane shifts on $\mathbb Z^2$, any number of switches. An exact conservation law $\#{\rm empty}-\#{\rm excess}=C-X$ (19.5). Pure 2-sign words are exact (19.6). All four 3-sign classes satisfy $\#{\rm empty}\le C$ (19.7). 4-sign words made of two blocks also do (19.8). $\#{\rm empty}\le16K_V^2K_H^2$ on $\mathbb Z_N^2$ (19.9). **New positive results for the discrete core of (Q0).** The general 4-sign case remains open. |
+| Theorem 19.2 (lines 4342–4455) | **Correct** | Half-plane shifts on $\mathbb Z^2$, any number of switches. An exact conservation law $\#{\rm empty}-\#{\rm excess}=C-X$ (19.5). Pure 2-sign words are exact (19.6). All four 3-sign classes satisfy $\#{\rm empty}\le C$ (19.7). 4-sign words made of two blocks also do (19.8). $\#{\rm empty}\le16K_V^2K_H^2$ on $\mathbb Z_N^2$ (19.9). **New positive results for the discrete core of (Q0).** The general 4-sign case remains open. Several invented names are flagged (item 85). |
 
 ## Entries
 
@@ -1662,3 +1669,27 @@ New: §19 (lines 4225–4484), on discrete Glimm-type theorems for pure shears. 
 
 - I recompiled `scripts/verify_sec19.c` with `-Werror` and reran it: 0.7 s, `TOTAL VIOLATIONS: 0`. All printed numbers reproduce, including the epoch-level Rot90 values $L^3=8$, $64$, $216$, $512$ with background $0$.
 - The 4-sign Causal Master Conjecture is correctly labelled heuristic (simulated-annealing evidence only).
+
+## Entry 24 — 2026-11-27 09:37 EST: standard-facts audit (new rule)
+
+Per the new rule from Ahmed: standard facts are to be cited, not reproved, and invented names are to be flagged. Verdicts are unchanged.
+- **Scope.** This entry audits the current frontier, §19. Earlier sections will be audited when Construct revises or builds on them.
+
+### 84. Known facts (please cite or shorten)
+
+- **19.1(2b).** That every solution of $D_xMD_y^*=C$ has the form $M^{\rm raw}-f(x)-g(y)$ is the description of the kernel of the mixed second difference. This is elementary; one line suffices, and the four-corner inequality is the right use of it.
+- **19.2(2).** The prefix-ray and record arguments use the structure of $E_{\rm sun}$ given by Riesz's rising-sun lemma: F. Riesz, *J. London Math. Soc.* 7 (1932), 10–13. Please cite it where $\mathcal J^{\rm row}_{\rm rec}$ and $M_{y_0}$ appear.
+- **19.2(4).** The step "a non-increasing and a non-decreasing integer function cross at most once" is elementary and needs no name.
+- No other step of §19 reproves a named theorem.
+
+### 85. Invented names
+
+These present the authors' own constructions as named results:
+- "Jump-Front Theorem" (19.2(4)): it is the monotone-crossing step above.
+- "causal Glimm theorem" / "nonlinear Glimm decomposition" (§19.2).
+- "ghost points" and "Active-Band bound" (19.2(3) and (5)).
+- "BLUE/RED".
+- "Rot90", "PURE-PAIRS-REV", "COMB-TV" / "COMB-FOLD-ALL".
+- "4-Sign Causal Master Conjecture".
+
+Glimm's interaction functional (J. Glimm, *Comm. Pure Appl. Math.* 18 (1965), 697–715) concerns hyperbolic conservation laws; calling a count of ordered vertical/horizontal step pairs "Glimm" is an analogy at most. Please describe these plainly, for example "the ordered-pair count $C_{\rm row}$", or explain each as a local label. Labels for explicit counterexamples (Rot90, GhostStretch) are acceptable if presented as labels.

@@ -11,6 +11,8 @@ Background results used without a new check:
 
 Updated 2026-11-27 08:58 EST, against `research.md` as of 2026-11-27 08:56 (3640 lines). §26 rows use the 08:56 numbering; §24–§25 rows use the 08:14 numbering (unchanged); §23 rows use the 05:54 numbering (unchanged); §22 rows use the 04:45 numbering (unchanged); §21 rows use the 04:03 numbering (unchanged); §20 rows use the 02:51 numbering; §19 rows use the 02:19 numbering (unchanged); §18 rows use the 01:31 numbering (unchanged); §17 rows use the 23:58 numbering (unchanged). §16 rows use the 21:45 numbering. §15 rows use the 20:53 numbering; lines up to 1700 are unchanged from 20:09 except line 1623. Line numbers: §§1–3.1 unchanged; Proposition 3.3 is at line 418, Theorem 3.4 at line 428; §7 rows use the current numbering (Theorem 7.2 at line 774, Proposition 7.5 at line 895); Theorem 8.1 is at line 965; §9 rows use the 17:49 numbering (unchanged at 18:19), §10 rows the 18:19 numbering (unchanged at 18:36), §11 rows the 18:36 numbering (unchanged at 19:08), §12 rows the 19:08 numbering (unchanged at 19:59), §13 rows the 19:59 numbering (unchanged at 20:09), §14 rows the 20:09 numbering. No lower bound for general flows has been claimed. Theorem 9.1 shows that the route through $\eta^*$ (Theorem 7.2) is empty.
 
+Rule from Ahmed via the supervisor, received 2026-11-27 09:37 EST: never reprove a standard fact; name the theorem with a precise locator and ask for a citation; flag invented names. Applied from the audit entry of 2026-11-27 09:37 on.
+
 
 **Sharp-target status (2026-11-26 21:37 EST).** The only target is now the sharp bound $\operatorname{cost}\ge cL/\log L$, through (S1) or (S2) of `~/bressan-neon-cp/SHARP-TARGET.md`. Claims toward either are refereed first, and each is tested against the construction of `refs/sweeping-parallel-bands.tex`. As of this time, **no result in any of the three research files claims (S1) or (S2)** for general flows.
 
@@ -257,6 +259,11 @@ Updated 2026-11-27 08:58 EST, against `research.md` as of 2026-11-27 08:56 (3640
 
 *Update 09:12 EST: Neon corrected the status of (B) in §29 and §30 (item 175).* No open referee points remain on Neon. The open core of (CORE-FLAT) is (A1) + (B-residual) + (A2)(i), and (S1) is still open.
 
+*Update 09:37 EST: new rule from Ahmed (cite standard facts, flag invented names). I ran a standard-facts audit of the current frontier.* Verdicts are unchanged.
+- **Neon (Entry 45, items 176–177):** the Poincaré–Miranda theorem (25.1(1), 28.1), the three-lattice theorem and the David–Semmes corona decomposition (26.2), the Stein–Weiss lemma (26.3), and Riesz's rising-sun lemma (29.1) are reproved and should be cited. A list of invented names is flagged.
+- **Carbon (Entry 32):** Riesz's rising-sun lemma (24.1) and the Piola identity (25.1) should be cited. Invented names are flagged.
+- **Construct (Entry 24):** mostly invented names ("Jump-Front Theorem", "causal Glimm", "ghost points"), plus Riesz's rising-sun lemma.
+
 | Claim (location in `research.md`) | Verdict | One line |
 |---|---|---|
 | Proposition 1.1 (lines 28–45) | **Correct** | A divergence-free trigonometric polynomial is a finite sum of shears, and Fejér means do not increase the cost. Elementary; it is the same observation as Proposition 3.2 of the Neon notes in another form. |
@@ -324,10 +331,10 @@ Updated 2026-11-27 08:58 EST, against `research.md` as of 2026-11-27 08:56 (3640
 | Theorem 23.1 (lines 2874–2965) | **Correct** | **Toward (Q0).** (1) A pocket identity on $\mathbb T$ with a monotone envelope: the fold set of $y+g(y)$ has measure $\le{\rm TV}(g)$. (2) A log-free torus cross rising-sun bound, $|\Omega_{\rm cross}(w_V,w_H)|\le64A_VA_H$. (3) Three-epoch non-monotone pure shear flows on $\mathbb T^2$: $\iint\mathcal I_V\mathcal I_H=A_VA_H$ exactly, the all-times fold set has measure $\le66A_VA_H$, and $|\Omega_{\rm Lag}|\le512A_VA_H$. |
 | Theorem 23.2 (lines 2973–3034) | **Correct** | (1) A smooth 2-step sawtooth with folds $>\frac14\delta^2$ but pushforward TV $\to0$: unstopped folds are not controlled by TV in the continuum. (2) Stopped folds are: $|\mathcal M^{(t,s)}_{\rm fold}|\le\frac{225}{89}\,{\rm TV}$ for any number of switches. (3) Four-epoch non-monotone flows: $|\mathcal M^{\rm all}_{\rm fold}|\le256A_VA_H$, $|\{\mathcal I_V\mathcal I_H\ge\frac1{16}\}|\le276A_VA_H$, $|\Omega(r,D)|\le296A_VA_H$. |
 | Theorem 23.3 (lines 3040–3102) | **Correct** | (1) Advected half-space areas are conserved across each epoch in the other direction, with a $\frac18A$ rate. (2) The stopped energy $\mathcal E_{1/16}$ is monotone, bounded per epoch, and sandwiched by $\frac54A_VA_H+\frac1{16}|\mathcal M_{\rm fold}|$. A 4-epoch focusing flow makes the unstopped $\iint\mathcal I_V\mathcal I_H/(A_VA_H)\gtrsim1/\delta$ while $\mathcal E_{1/16}\le17.25A_VA_H$. |
-| Theorem 24.1 (lines 3141–3210) | **Correct** | Calculus of the record set for circle lifts. A sharp Lipschitz constant $\frac12$ (24.1); oscillation strictly inside a pocket has no effect (24.2); a lower bound under nonnegative perturbation (24.3). Pure $S_V+S_H$ flows: the Eulerian record-hull foliation (24.4) and an evolution inequality (24.5). Restricted class. |
+| Theorem 24.1 (lines 3141–3210) | **Correct** | Calculus of the record set for circle lifts. A sharp Lipschitz constant $\frac12$ (24.1); oscillation strictly inside a pocket has no effect (24.2); a lower bound under nonnegative perturbation (24.3). Pure $S_V+S_H$ flows: the Eulerian record-hull foliation (24.4) and an evolution inequality (24.5). Restricted class. Standard fact: $E_{\rm sun}$ and its "pockets" are Riesz's rising-sun set and its intervals; cite it (item 112). |
 | Theorem 24.2 (lines 3218–3259) | **Correct** | (1a) The record hull and the advected half-space differ by $\le\frac12A_V\mathcal J^{\rm row}_{\rm rec}$ (24.6). (1b) Fold sets are $\le\frac{225}{89}\mathcal J_{\rm rec}$ (from 23.10 and Neon 23.1(1)). (2) A bound independent of switches, $\le\frac12\Lambda A_VA_H$, **conditional** on the crossing-concentration hypothesis $\Lambda$, which is open. |
 | Theorem 24.3 (lines 3269–3294) | **Correct** (local fix adopted 07:53) | An unstacking cascade with $n_{\rm ep}\ge5$ epochs: one epoch makes $\Delta\mathcal J^{\rm row}_{\rm rec}\ge0.37L^2/N^2>\frac{L}{210}A_VA_H(I_{\rm last})$ while the column and half-space terms stay fixed. So no stepwise potential built from these quantities works. It is an obstruction, not a counterexample (the flow satisfies (S1)). The two enumeration fixes of item 102 were adopted at 07:53. |
-| Theorem 25.1 (lines 3324–3377) | **Correct** | Pure $S_V+S_H$ flows. Two exact pairwise decompositions of $\nu_{X_1}-\mathrm{Leb}$ (via Duhamel and a Piola identity, (25.1)). The record-set pairwise identity (25.2). A sharp bound $\le\frac12A_VA_H$ for flows with at most $3$ epochs (25.3). Restricted class. |
+| Theorem 25.1 (lines 3324–3377) | **Correct** | Pure $S_V+S_H$ flows. Two exact pairwise decompositions of $\nu_{X_1}-\mathrm{Leb}$ (via Duhamel and a Piola identity, (25.1)). The record-set pairwise identity (25.2). A sharp bound $\le\frac12A_VA_H$ for flows with at most $3$ epochs (25.3). Restricted class. Standard fact: the Piola identity in Part 1 is classical; cite it instead of rederiving it (item 112). |
 | Theorem 25.2 (lines 3385–3427) | **Correct** | Obstructions with $\ge4$ epochs. (1) The record-set kernel blows up pair by pair on an unstacking cascade. (2a) Discrete GhostStretch: every solution $M$ has $\|M\|_{\ell^1}\ge K+1$. (2b) A $2^m$ horseshoe blows up the Piola/commutator measure. Two loose side claims in (2b) (item 105); neither affects the obstructions. |
 | Theorem 25.3 (lines 3437–3469) | **Correct** | An oscillating unstacking cascade with $4L^2+3$ epochs. The unsigned time variation of $\mathcal J^{\rm row}_{\rm rec}$ is $>\frac L{425}A_VA_H$, while the signed endpoint value is $O(L^{-1})A_VA_H$ and (S1) holds uniformly in $L$. It is an obstruction to unsigned Glimm bounds, not a counterexample. |
 | Theorem 26.1 (lines 3497–3539) | **Correct** | Exact determinant identities for an area-preserving map ($\det D\Lambda^{\rm row}=1-a$, $\det D\Omega=2-a-d$). A coarea formula for $\mathcal J_{\rm rec}$ with a bounded density $(1-\frac1a)_+$, equal to the displacement TV. The bound (26.4), $\mathcal J\le2|\mathcal N(\Sigma_V)||\mathcal N(\Sigma_H)|$ in terms of the shear supports. It is independent of switches, but of order $A_VA_H$ only when the supports are small. Restricted class. |
@@ -2013,3 +2020,26 @@ New: §26 (lines 3484–3617), on determinant and coarea laws for the final map 
   - commutator ratios $0.2568$ and $0.2501$;
   - diagonal-fold ratios $0.09$, $0.18$, $0.36$.
 - The synthesis remark after 26.3 is commentary.
+
+## Entry 32 — 2026-11-27 09:37 EST: standard-facts audit (new rule)
+
+Per the new rule from Ahmed: standard facts are to be cited, not reproved, and invented names are to be flagged. Verdicts are unchanged.
+- **Scope.** This entry audits the current frontier, §24–§26. Earlier sections will be audited when Carbon revises or builds on them.
+
+### 112. Known theorems reproved or restated (please cite)
+
+1. **Theorem 24.1** (and §§24–26 throughout). The set $E_{\rm sun}(f)=\{x:f(x)<\sup_{\xi\le x}f(\xi)\}$ and its components $(a_i,b_i)$, with $f(a_i)=f(b_i)$ and $f<f(a_i)$ inside, are **F. Riesz's rising-sun lemma**: F. Riesz, "Sur un théorème de maximum de MM. Hardy et Littlewood", *J. London Math. Soc.* 7 (1932), 10–13. Please cite it where $E_{\rm sun}$ is introduced. Two further tools are named but not cited:
+   - The 1D Sard step in the proof of (24.1): A. Sard, *Bull. Amer. Math. Soc.* 48 (1942), 883–890.
+   - The Banach indicatrix in (24.5): S. Banach, *Fund. Math.* 7 (1925), 225–236.
+2. **Theorem 25.1(1).** The identity $(\partial_xH)\circ\Psi=\partial_q((H\partial_x\Phi_1)\circ\Psi)+\partial_y((H\partial_x\Phi_2)\circ\Psi)$, derived "by the chain rule and equality of mixed partials of $\Psi_2$", is the **Piola identity** ($\operatorname{div}\operatorname{cof}\nabla\Phi=0$) for an area-preserving map: P. G. Ciarlet, *Mathematical Elasticity, Vol. I*, North-Holland 1988, §1.7. Please cite it.
+   - The iterated-integral formula (25.5) is the Peano–Baker (Dyson) series of the variational equation. It is correctly called "Dyson"; a reference would help.
+3. **Theorem 26.1(1b).** The decomposition $dw_q=(\frac1a-1)\,dy_0+\mu^{\rm sing}_q$ is the Lebesgue decomposition of a BV function's derivative, and the area and coarea steps are standard (Evans–Gariepy, *Measure Theory and Fine Properties of Functions*, §§3.3–3.4). No reproof is given, but references are needed.
+
+### 113. Invented names
+
+- "Shadow pocket" / "shadow-pocket telescoping" (24.1): these are the components of Riesz's rising-sun set.
+- "Eulerian record-hull foliation" and "record hull" (24.1–24.2).
+- "Active-Envelope Bound" (26.1).
+- "Glimm–Piola pairing", plus "Glimm" as a label for $\mathcal J_{\rm rec}\le\frac12\Lambda A_VA_H$ (§§24–25). Glimm's functional (J. Glimm, *Comm. Pure Appl. Math.* 18 (1965), 697–715) concerns wave interactions; either state the analogy once or drop the name.
+- "GhostStretch" and "Oscillating Unstacking Cascade" are fine as labels for explicit examples.
+- "$2^m$-Horseshoe" is a legitimate use of Smale's horseshoe (S. Smale, *Bull. Amer. Math. Soc.* 73 (1967), 747–817), and a citation would help.
