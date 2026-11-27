@@ -12,7 +12,7 @@ Background results used without a new check:
 
 ## Status table
 
-Updated 2026-11-26 19:43 EST, against `research.md` as of 19:41 (1365 lines). Rows for §§1–3 keep the 17:05 line numbers (§3 moved down by 2 lines; Lemma 3.1 is now at line 399, Theorem 3.2 at line 433). No construction of cost $o(L/\log L)$ and no lower bound for general flows has been claimed.
+Updated 2026-11-26 19:46 EST, against `research.md` as of 19:43 (1543 lines). Rows for §§1–3 keep the 17:05 line numbers (§3 moved down by 2 lines; Lemma 3.1 is now at line 399, Theorem 3.2 at line 433). No construction of cost $o(L/\log L)$ and no lower bound for general flows has been claimed.
 
 | Claim (location in `research.md`) | Verdict | One line |
 |---|---|---|
@@ -37,6 +37,9 @@ Updated 2026-11-26 19:43 EST, against `research.md` as of 19:41 (1365 lines). Ro
 | Theorem 6.4 (lines 1129–1155) | **Correct** | Pure vertical and horizontal shears at one fixed scale: stretching $\le m(47+\log(1+\max/m))+44\sqrt{c_Vc_H}$, for any number of switches. |
 | Theorem 7.1 (lines 1196–1281) | **Correct** | Pure vertical and horizontal shears, any number of switches, all scales: stretching $\le m(51+\log(1+2Lc_{\max}/m))+24\sqrt{mL}(c_Vc_H)^{1/4}$, plus an adaptive bound (7.2) in terms of the distribution of final distances. |
 | **Corollary 7.2** (lines 1287–1333) | **Correct** | $K$ rounds of arbitrary turn blocks alternating with mixed-direction shear blocks: cost $>\kappa L/(147456K)$. So order $L$ for $K=O(1)$, where only order $\sqrt L$ was known; and any $o(L/\log L)$ composition needs $\Omega(L/M)$ alternations. New. |
+| Lemma 8.1 (lines 1386–1419) | **Correct** | Cutting the maximal function off at scale $\varepsilon$: one shear of cost $c$ stretches pairs at most $8c(1+\log^+\frac m{8\varepsilon})\le8cL$, linear in $c$. So $A_S\le\kappa/256$ forces $A_R\gtrsim\kappa L$. |
+| Theorem 8.2 (lines 1425–1492) | **Correct** | All-scales weighted pair-stretching for the full model of shears and turns, with no limit on switches or alternations: $E_\varepsilon\le48m+200A_R+40\sqrt{(m+A_{\rm area})A_SL}$, plus an anisotropic form. On its own it gives order $\sqrt L$. |
+| Corollary 8.3 (lines 1498–1534) | **Correct** | For every split into $K\le L/192$ blocks: $A_R\gtrsim L$, or $A_S\gtrsim L/K$, or $\sum_r\sqrt{a_rs_r}\gtrsim\sqrt L$. Plus a combined inequality (8.5) for four kinds of block. This removes the purity hypothesis and the $\log L$ in the range of $K$ from Corollary 7.2. |
 
 ## Entries
 
@@ -523,3 +526,55 @@ Only a wording fix in response to Entry 7.
 ### 31. Theorem 7.1, Case 3 (line 1233): fixed
 
 The subcases are now split by $\lceil t\rceil>\lceil L\rceil$, where $Q=\lceil L\rceil$ and $t>Q$, versus $\lceil t\rceil\le\lceil L\rceil$, where $Q=\lceil t\rceil$. Ties go to the second subcase. Both bounds are correct as stated. This closes item 28. Nothing is open in this report.
+
+## Entry 9 — 2026-11-26 19:46 EST (snapshot of `research.md` as of 19:43, 1543 lines)
+
+New: §8 (lines 1369–1543). No construction of cost $o(L/\log L)$ and no lower bound for general flows is claimed.
+
+### 32. Lemma 8.1 (lines 1386–1419): Correct
+
+- The truncated centred maximal function satisfies $M_{\ge\varepsilon_*}\nu\le c/(2\varepsilon)$ and $M_{\ge\varepsilon_*}\nu\le M_{\mathbb T}\nu$, with weak bound $4c/\lambda$.
+- With $\tilde r=\max(\delta,\varepsilon_*)\le|k|d_\varepsilon(z,w)$: $|g(x_1)-g(x_2)|\le2d_\varepsilon(z,w)M_{\ge\varepsilon_*}\nu(x_1)$. So $\log^+\le\log(1+2M_{\ge\varepsilon_*}\nu)$.
+- Case 1 ($m\le8\varepsilon$): $m\log(1+c/\varepsilon)\le m\log(1+8c/m)$.
+- Case 2: the split at $\lambda_0=4c/m$ gives the last factor $<\min(1+\frac m{8c},\frac m{8\varepsilon})$.
+- The consequence: $6A_R+8A_SL\ge\frac{\kappa L}{16}$, with $A_S\le\kappa/256$, gives $A_R>\kappa L/192$.
+
+### 33. Theorem 8.2 (lines 1425–1492): Correct
+
+*Step 1.*
+- The three cases of the pointwise inequality hold. In the third case, $\delta_{q_1}<R_bd_0$ and $4\rho_{q_2}\ge d_1/(2\sqrt2M_\lambda^2R_b)$, and each $q\in[q_1,q_2]$ contributes exactly $\log R_b$, because $d_\lambda(T_\lambda z,T_\lambda w)\le d_0\le\delta_q$ and $d_\lambda'\ge4\rho_q>\varepsilon_\lambda$.
+- The occupancy count follows from $R_b^{q_{\max}-q_{\min}}<d_1/(4d_0)$.
+
+*Step 2.*
+- This is the weighted moving-disk argument of Lemma 6.1(2), now with turns on $\mathbb T^2_\lambda$ as in Lemma 6.1(1).
+- The step bounds for shears, coarse turns (Case B, pointwise $\log^+$) and frozen turns all bound positive parts, so the weights $f_i\le1$ cost nothing. The initial energy is $\frac32m_q$ per marginal.
+- Summing over the bands: turn sums $\le90A_{C,\lambda}+2A_{\rm area}L_\lambda/Q$, as in Theorem 6.3. $3\sum m_q\le3m+\frac12E$, since $\log R_b\ge6$. Then absorbing $\frac12E$, which is finite since $E\le mL$.
+
+*Step 3.*
+- $L_\lambda/Q_{\max}<9$, using $Q_{\max}\ge2$.
+- The four cases ($B=0$; $t\ge Q_{\max}$; $1\le t<Q_{\max}$; $t<1$) are exhaustive and each checks. In the last, $mL_\lambda<\frac12\sqrt{4mL_\lambda B}\le\sqrt{ABL_\lambda}$.
+- $3\sqrt{176}=12\sqrt{11}<40$.
+
+*Scope.*
+- With $m=\kappa/8$ and total cost $M$, (8.2) gives $L\lesssim M+\sqrt{(1+M)ML}$, that is order $\sqrt L$. This is the order of Theorem 5.8 of `refs/neon-notes.md`, reached here by pair-stretching.
+- The new feature is the weight $m+A_{\rm area}$: the term of order $m\sqrt L$ disappears when $A_S\to0$. That is what Corollary 8.3 uses.
+- New as far as I can tell.
+
+### 34. Corollary 8.3 (lines 1498–1534): Correct
+
+*(8.4).*
+- (8.2) is applied to each block with $m=\kappa/8$. With $\sqrt{\kappa/8+a_r}\le\sqrt{\kappa/8}+\sqrt{a_r}$ and Cauchy–Schwarz, $40\sqrt{\kappa/8}\sqrt{KLA_S}=10\sqrt{2\kappa KLA_S}$.
+- For $K\le L/192$, $6\kappa K\le\kappa L/32$. So one of the three remaining terms exceeds $\kappa L/96$, which gives the constants $19200$, $200\cdot96^2=1843200$ and $3840$.
+- The "in particular": if $K\le\kappa L/(1843200M)$, the second alternative would need $A_S>M$.
+
+*(8.5).*
+- Single-direction blocks: the pointwise bound of Theorem 2.3 Step 2 is a sum of nonnegative terms, so it bounds $\log^+$. Turns are charged $6D_i^2$, and Jensen as in Theorem 4.1 Step 3 handles $P$ blocks of one phase each.
+- Turn-plus-tiny-shear blocks: $6D_i^2$ per turn, and $8c_kL$ per shear by Lemma 8.1.
+- Pure shear blocks: Theorem 7.1 with Jensen and Hölder.
+- Mixed blocks: (8.4).
+
+*Scope.* This removes from Corollary 7.2 the requirement that blocks be pure and the factor $\log L$ in the range of $K$. The claim in the §8 overview about up to $L^C$ sweeping-bands modules interleaved with $K=o(\sqrt L)$ two-direction shear blocks follows from (8.5) by the same arithmetic. It is still a statement about the discrete model.
+
+### 35. §8.4 [NUMERICAL]
+
+I recompiled and reran `scripts/verify_sec8.c` (in my scratchpad, under $1$ s). Every number in §8.4 reproduces: $0$ violations throughout, $\max=1.000000$ and $0.958192$ in Test 1, the jump ratios $0.03518$–$0.16243$ and $0.00847$–$0.02894$, $\max\,\text{best}/\text{rhs}=0.670787$, and $49812$ active trials with no violation.
