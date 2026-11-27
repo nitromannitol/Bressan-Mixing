@@ -261,6 +261,14 @@ Rule from Ahmed via the supervisor, received 2026-11-27 09:37 EST: never reprove
 - **Carbon (Entry 32):** Riesz's rising-sun lemma (24.1) and the Piola identity (25.1) should be cited. Invented names are flagged.
 - **Construct (Entry 24):** mostly invented names ("Jump-Front Theorem", "causal Glimm", "ghost points"), plus Riesz's rising-sun lemma.
 
+*Update 09:49 EST: Construct §20 (both Correct).*
+- **The exact-constant discrete targets are refuted:** $\#{\rm empty}_{\rm row}\le C_{\rm row}$, and the torus sum law $\#{\rm empty}_{\rm row}+\#{\rm empty}_{\rm col}\le2K_VK_H$ (ratio $\frac{19}{18}$; continuum TV sum $\frac{19}{36}A_VA_H>\frac12A_VA_H$ at 4 epochs). I reproduced the counterexamples independently.
+- A bound with some constant $C$, which is all (Q0) and (A1) need, is not refuted.
+- New positive results: a cubic bound for every 4-sign word, and $\|M^{\rm row}-1\|_1\le L_VL_H$ for $\le3$ epochs.
+- Neon §30's discrete target "$\le2K_VK_H$" should now read "$\le C\,K_VK_H$".
+
+*Update 09:55 EST: Carbon fixed the two cosmetic points in §26.* The standard-facts requests (Carbon Entry 32) are still pending.
+
 | Claim (location in `research.md`) | Verdict | One line |
 |---|---|---|
 | §1.2, Theorem 1.1 (lines 22–48), restatement of prior work | **Correct** | It agrees with `earlier/research.md` Theorem 2.1, the remark after it, and Corollary 3.1 with the torus-distance fix. Not new. |

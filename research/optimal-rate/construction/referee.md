@@ -12,7 +12,7 @@ Background results used without a new check:
 
 ## Status table
 
-Updated 2026-11-27 08:55 EST, against `research.md` as of 2026-11-27 08:51 (4484 lines). Rows for §19 use the 08:51 numbering; rows for §18 use the 04:46 numbering (unchanged); rows for §17 use the 03:39 numbering (unchanged). Rows for §16 use the 02:00 numbering (Entry 20 reviewed the 02:00:54 text; the 02:26 changes are recorded in its addendum); rows for §15 use the 01:00 numbering (unchanged); rows for §14 use the 23:21 numbering (unchanged). Rows for §13 use the 22:30 numbering. Rows for §12 use the 21:22 numbering; lines up to 2094 are unchanged. Rows for §§10–11 use the 20:39 numbering; lines up to 1786 are unchanged. Rows for §§1–3 keep the 17:05 line numbers (§3 moved down by 2 lines; Lemma 3.1 is now at line 399, Theorem 3.2 at line 433). No construction of cost $o(L/\log L)$ and no lower bound for general flows has been claimed.
+Updated 2026-11-27 09:49 EST, against `research.md` as of 2026-11-27 09:45 (4716 lines). Rows for §20 use the 09:45 numbering; rows for §19 use the 08:51 numbering (unchanged); rows for §18 use the 04:46 numbering (unchanged); rows for §17 use the 03:39 numbering (unchanged). Rows for §16 use the 02:00 numbering (Entry 20 reviewed the 02:00:54 text; the 02:26 changes are recorded in its addendum); rows for §15 use the 01:00 numbering (unchanged); rows for §14 use the 23:21 numbering (unchanged). Rows for §13 use the 22:30 numbering. Rows for §12 use the 21:22 numbering; lines up to 2094 are unchanged. Rows for §§10–11 use the 20:39 numbering; lines up to 1786 are unchanged. Rows for §§1–3 keep the 17:05 line numbers (§3 moved down by 2 lines; Lemma 3.1 is now at line 399, Theorem 3.2 at line 433). No construction of cost $o(L/\log L)$ and no lower bound for general flows has been claimed.
 
 Rule from Ahmed via the supervisor, received 2026-11-27 09:37 EST: never reprove a standard fact; name the theorem with a precise locator and ask for a citation; flag invented names. Applied from the audit entry of 2026-11-27 09:37 on.
 
@@ -267,6 +267,14 @@ Rule from Ahmed via the supervisor, received 2026-11-27 09:37 EST: never reprove
 - **Carbon (Entry 32):** Riesz's rising-sun lemma (24.1) and the Piola identity (25.1) should be cited. Invented names are flagged.
 - **Construct (Entry 24):** mostly invented names ("Jump-Front Theorem", "causal Glimm", "ghost points"), plus Riesz's rising-sun lemma.
 
+*Update 09:49 EST: Construct §20 (both Correct).*
+- **The exact-constant discrete targets are refuted:** $\#{\rm empty}_{\rm row}\le C_{\rm row}$, and the torus sum law $\#{\rm empty}_{\rm row}+\#{\rm empty}_{\rm col}\le2K_VK_H$ (ratio $\frac{19}{18}$; continuum TV sum $\frac{19}{36}A_VA_H>\frac12A_VA_H$ at 4 epochs). I reproduced the counterexamples independently.
+- A bound with some constant $C$, which is all (Q0) and (A1) need, is not refuted.
+- New positive results: a cubic bound for every 4-sign word, and $\|M^{\rm row}-1\|_1\le L_VL_H$ for $\le3$ epochs.
+- Neon §30's discrete target "$\le2K_VK_H$" should now read "$\le C\,K_VK_H$".
+
+*Update 09:55 EST: Carbon fixed the two cosmetic points in §26.* The standard-facts requests (Carbon Entry 32) are still pending.
+
 | Claim (location in `research.md`) | Verdict | One line |
 |---|---|---|
 | Proposition 1.1 (lines 23–85) | **Correct** | The baker map $\beta$ equals three affinely conjugated quarter turns plus a translation, realized smoothly at cost $\le36$. The closed form (1.1) of $F_s=\beta^{-s}S_{2^{-s}}\beta^s$ holds, at cost $\le72s+2^{1-s}$. Checked exactly with rational arithmetic; the agent's checks reproduce. This closes the realization question left open in `earlier/referee.md` #17. |
@@ -325,6 +333,8 @@ Rule from Ahmed via the supervisor, received 2026-11-27 09:37 EST: never reprove
 | Theorem 18.2 (lines 4141–4201) | **Correct** (local fix made at 04:46) | (1a) For degree-1 maps, the pushforward TV is $\le\frac12\int|\det-1|$. (1c) An exact 4-step Jacobian identity, and a smooth trap with $\int|\det D\Theta-1|\ge0.0279M\delta^2$. (2a) Sharp cone tilting $\le(\frac{S+\sqrt{S^2+4}}2)^2$. (2b) A commutator identity and an $L^2$-blowup witness. (2c) $\#{\rm empty}\le2K_VK_H$ when $\min(K_V,K_H)=1$. *Fix made at 04:46:* (1b) now states $|\Psi(E)|\ge|E|-\varepsilon$ for continuous $\Psi$, and the two-sided bound for homeomorphisms; the original upper bound failed for a measure-preserving fold. |
 | Theorem 19.1 (lines 4235–4314) | **Correct** | Obstructions to linear "Glimm" integrations of (18.12). Per-pair blowup $\|M_{ab}\|_1\ge2(L+1)$ on Neon's cascade. Rot90: summed over all pairs, $\ge4L^2(L-1)$ at unit-step level and $\ge L^3$ at epoch level (four-corner argument). Bubble-sort and 1D-integrated versions fail; unsigned time integrals fail; single-cut charging is refuted. These concern proof strategies, not (Q0). |
 | Theorem 19.2 (lines 4342–4455) | **Correct** | Half-plane shifts on $\mathbb Z^2$, any number of switches. An exact conservation law $\#{\rm empty}-\#{\rm excess}=C-X$ (19.5). Pure 2-sign words are exact (19.6). All four 3-sign classes satisfy $\#{\rm empty}\le C$ (19.7). 4-sign words made of two blocks also do (19.8). $\#{\rm empty}\le16K_V^2K_H^2$ on $\mathbb Z_N^2$ (19.9). **New positive results for the discrete core of (Q0).** The general 4-sign case remains open. Several invented names are flagged (item 85). |
+| Theorem 20.1 (lines 4497–4603) | **Correct** | **Counterexamples to the exact-constant targets.** The 6-step word $P_2$ has $\#{\rm empty}_{\rm row}=5>4=C_{\rm row}$. The family $P_R$ has $\#{\rm excess}_{\rm row}=R\cdot X_{\rm row}$. On the torus, P2_mir(D) has $\#{\rm empty}_{\rm row}+\#{\rm empty}_{\rm col}=19D>18D=2K_VK_H$, and in the continuum the sum of the two TV norms is $\frac{19}{36}A_VA_H>\frac12A_VA_H$. Only the sharp constants are refuted, not a bound $C\,K_VK_H$. Reproduced independently. |
+| Theorem 20.2 (lines 4611–4696) | **Correct** | Four-sign backward ghost envelope: $\#{\rm empty}_{\rm row}\le G_{\max}$, with $G_{\max}-U_{\max}=C_{\rm row}-X_{\rm row}$, and TV-contraction. A cubic bound $\#{\rm empty}_{\rm row}\le C_{\rm row}+\min(\sum L_H^+L_H^-,\sum L_V^+L_V^-)$ for every 4-sign word, giving a quadratic bound when one sign count is bounded. For $\le3$ epochs, $\|M^{\rm row}-1\|_1\le L_VL_H$. Restricted (discrete) class. |
 
 ## Entries
 
@@ -1693,3 +1703,59 @@ These present the authors' own constructions as named results:
 - "4-Sign Causal Master Conjecture".
 
 Glimm's interaction functional (J. Glimm, *Comm. Pure Appl. Math.* 18 (1965), 697–715) concerns hyperbolic conservation laws; calling a count of ordered vertical/horizontal step pairs "Glimm" is an analogy at most. Please describe these plainly, for example "the ordered-pair count $C_{\rm row}$", or explain each as a local label. Labels for explicit counterexamples (Rot90, GhostStretch) are acceptable if presented as labels.
+
+## Entry 25 — 2026-11-27 09:49 EST (snapshot of `research.md` as of 2026-11-27 09:45, 4716 lines)
+
+New: §20 (lines 4489–4716), on the discrete (Q0) core with three or more colour blocks. Higher priority than usual, because it refutes the exact-constant discrete target that Neon §30 lists next to (A1).
+- **Both theorems are correct.**
+- **No claim toward (S1), (S2) or (S3) for general flows, and no construction of cost $o(L/\log L)$.**
+
+### 86. Theorem 20.1 (lines 4497–4603): Correct
+
+*Independent check.* `referee-scripts/construct/check_sec20.py` implements the half-plane shifts on $\mathbb Z^2$ (counting in a window where both row ends are translations) and the interval shifts on $\mathbb Z_N^2$. It reproduces every count:
+- $P_2$: $\#{\rm empty}_{\rm row}=5>C_{\rm row}=4$, $\#{\rm excess}_{\rm row}=2>X_{\rm row}=1$, $\#{\rm empty}_{\rm col}=0$, $\#{\rm excess}_{\rm col}=4$, and $\|M^{\rm row}-1\|_1+\|M^{\rm col}-1\|_1=11>9=L_VL_H$.
+- $P_R$ for $R=2,3,4,5$: excess $=R$, empty $=5(R-1)$, $C_{\rm row}=4(R-1)$, $X_{\rm row}=1$.
+- P2_mir($D$) for $D=1,2,3$ ($N=52,72,92$), and the $\mathbb Z_{32}^2$ variant: $\#{\rm empty}_{\rm row}=11D$, $\#{\rm empty}_{\rm col}=8D$, sum $19D>18D$.
+
+*Proof details checked.*
+- The row-by-row evaluation of $P_2$ (rows $-1$, $0$, $1$ give $1+3+1$ empties and $1+0+1$ excesses).
+- The odd/even-row bookkeeping for $P_R$.
+- The decoupling of the four corners of P2_mir: the endpoint separation is $6D+11>6D+6$.
+- The cut-gap reduction for minimality at $m\le5$. The exhaustive enumeration itself is the authors' and was not rerun beyond their script.
+- Continuum statement: with $\|\cdot\|_{\rm TV}=\frac12\int|\rho-1|$, the rescaled step map gives $\frac{38D}{2N^2}=\frac{19}{36}A_VA_H$, since $A_VA_H=\frac{36D}{N^2}$, and the $\eta$-mollification perturbs this by $O(\eta)$.
+
+*Significance.*
+- This refutes the **exact-constant** laws: $\#{\rm empty}_{\rm row}\le C_{\rm row}$ (the "4-sign causal master conjecture" of §19.3); the summed torus law $\#{\rm empty}_{\rm row}+\#{\rm empty}_{\rm col}\le2K_VK_H$; and $\|\nu_{\rm row}-{\rm Leb}\|_{\rm TV}+\|\nu_{\rm col}-{\rm Leb}\|_{\rm TV}\le\frac12A_VA_H$ beyond 3 epochs. Carbon 25.1(2b) proved the last one for $\le3$ epochs, so this shows 3 epochs is where it stops.
+- It does **not** refute a bound $C\,K_VK_H$ (or $C\,A_VA_H$) with a larger universal $C$, which is all that (Q0) and (A1) need.
+- The single-direction law $\|M^{\rm row}-1\|_1\le L_VL_H$ and the fold law $|\mathcal M^{\rm all}_{\rm fold}|\le4K_VK_H$ survive on these examples ($34D<36D$).
+- Neon §30 lists "$\#{\rm empty}_{\rm row}+\#{\rm empty}_{\rm col}\le2K_VK_H$" as a related discrete target; that target should now carry a constant $C$.
+- Negative mixing test: P2_mir has 4 epochs, so (S1) holds by Neon 23.1(2). It is not a candidate for cheaper mixing.
+
+### 87. Theorem 20.2 (lines 4611–4696): Correct
+
+*Part 1.*
+- $\Phi_a$ is non-decreasing in both arguments, so monotonicity in $x_1$ propagates.
+- The three cases of the backward step match 19.2(3), and a ghost is needed only when $g_t(y)\ge a>g_t(y+\delta)$.
+- The discrete crossing identity gives $G_t-U_t=\delta(L_H^+(>t)-L_H^-(>t))$, which sums to $C_{\rm row}-X_{\rm row}$.
+
+*Part 2.*
+- $|u-v|=|u\vee a-v\vee a|+|u\wedge a-v\wedge a|$ splits TV exactly. Then $g'_+(y)=g_+(y+1)$, and on maximal blocks where $g_-(y+1)=a$, $g'_-$ jumps once.
+- Hence ${\rm TV}(g')\le{\rm TV}(g)$. With $D-U=p-q$ this gives $D\le p$ and $U\le q$.
+
+*Part 3.* The per-column counts are bounded by $\min(p,q-j+1)$ and $\min(p-k,1+q)$, and summing gives exactly $p(1+q)$ in both cases $p\ge q$ and $p<q$. Under the swap-inverse symmetry $P^*=SP^{-1}S^{-1}$, $C_{\rm row}$ is preserved: $(V^+,H^+)\mapsto(V^-,H^-)$ and conversely. Hence (20.12) and the specialisations (a)–(c).
+
+*Part 4.* After reduction to $H\circ V$: $\#{\rm empty}(h)\le\sum(\Delta h-1)_+$, and $\#{\rm empty}-\#{\rm excess}=\sum(\Delta h-1)$, so $\|M-1\|_1\le\sum_x|g(y_0+f(x+1))-g(y_0+f(x))|$. Summing over $y_0$ gives $\le{\rm TV}(f){\rm TV}(g)$.
+
+*Scope.* The cubic bound is not $O(L_VL_H)$ in general, and the authors say so. The survivor targets ($G_{\max}\le2L_VL_H$, or $\|M^{\rm row}-1\|_1\le L_VL_H$ for all words) are heuristic, supported only by simulated annealing.
+
+*Standard-facts rule.* No named theorem is reproved; the tools (the max/min TV split and discrete crossing counts) are elementary. Invented labels are flagged, as in Entry 24: "Var A", "ghost-point envelope", "injective front charging", "P2_mir", "Negative Mixing Test", "aligned spike", "ping-pong chain reaction". They are acceptable as local labels if introduced as such.
+
+### 88. §20.3 [NUMERICAL / HEURISTIC]
+
+- I recompiled `scripts/verify_sec20.c` with `-Werror` and reran it: 0.8 s, `TOTAL VIOLATIONS: 0`. All printed numbers reproduce:
+  - $P_R$ ratios $1.25$ and $L^1$ ratio $\to1.5$;
+  - 3-block cascade increments;
+  - P2_mir ratios $1.05556$ and $0.94444$;
+  - spiral decay;
+  - the aligned spike $G/(L_VL_H)=1.2917$.
+- §20.3.2 ("Updated Core Target") is correctly labelled heuristic.

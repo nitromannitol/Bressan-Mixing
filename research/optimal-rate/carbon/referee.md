@@ -9,7 +9,7 @@ Background results used without a new check:
 
 ## Status table
 
-Updated 2026-11-27 08:58 EST, against `research.md` as of 2026-11-27 08:56 (3640 lines). §26 rows use the 08:56 numbering; §24–§25 rows use the 08:14 numbering (unchanged); §23 rows use the 05:54 numbering (unchanged); §22 rows use the 04:45 numbering (unchanged); §21 rows use the 04:03 numbering (unchanged); §20 rows use the 02:51 numbering; §19 rows use the 02:19 numbering (unchanged); §18 rows use the 01:31 numbering (unchanged); §17 rows use the 23:58 numbering (unchanged). §16 rows use the 21:45 numbering. §15 rows use the 20:53 numbering; lines up to 1700 are unchanged from 20:09 except line 1623. Line numbers: §§1–3.1 unchanged; Proposition 3.3 is at line 418, Theorem 3.4 at line 428; §7 rows use the current numbering (Theorem 7.2 at line 774, Proposition 7.5 at line 895); Theorem 8.1 is at line 965; §9 rows use the 17:49 numbering (unchanged at 18:19), §10 rows the 18:19 numbering (unchanged at 18:36), §11 rows the 18:36 numbering (unchanged at 19:08), §12 rows the 19:08 numbering (unchanged at 19:59), §13 rows the 19:59 numbering (unchanged at 20:09), §14 rows the 20:09 numbering. No lower bound for general flows has been claimed. Theorem 9.1 shows that the route through $\eta^*$ (Theorem 7.2) is empty.
+Updated 2026-11-27 09:55 EST, against `research.md` as of 2026-11-27 09:54 (3640 lines; line numbers unchanged since 08:56). §26 rows use the 08:56 numbering; §24–§25 rows use the 08:14 numbering (unchanged); §23 rows use the 05:54 numbering (unchanged); §22 rows use the 04:45 numbering (unchanged); §21 rows use the 04:03 numbering (unchanged); §20 rows use the 02:51 numbering; §19 rows use the 02:19 numbering (unchanged); §18 rows use the 01:31 numbering (unchanged); §17 rows use the 23:58 numbering (unchanged). §16 rows use the 21:45 numbering. §15 rows use the 20:53 numbering; lines up to 1700 are unchanged from 20:09 except line 1623. Line numbers: §§1–3.1 unchanged; Proposition 3.3 is at line 418, Theorem 3.4 at line 428; §7 rows use the current numbering (Theorem 7.2 at line 774, Proposition 7.5 at line 895); Theorem 8.1 is at line 965; §9 rows use the 17:49 numbering (unchanged at 18:19), §10 rows the 18:19 numbering (unchanged at 18:36), §11 rows the 18:36 numbering (unchanged at 19:08), §12 rows the 19:08 numbering (unchanged at 19:59), §13 rows the 19:59 numbering (unchanged at 20:09), §14 rows the 20:09 numbering. No lower bound for general flows has been claimed. Theorem 9.1 shows that the route through $\eta^*$ (Theorem 7.2) is empty.
 
 Rule from Ahmed via the supervisor, received 2026-11-27 09:37 EST: never reprove a standard fact; name the theorem with a precise locator and ask for a citation; flag invented names. Applied from the audit entry of 2026-11-27 09:37 on.
 
@@ -263,6 +263,14 @@ Rule from Ahmed via the supervisor, received 2026-11-27 09:37 EST: never reprove
 - **Neon (Entry 45, items 176–177):** the Poincaré–Miranda theorem (25.1(1), 28.1), the three-lattice theorem and the David–Semmes corona decomposition (26.2), the Stein–Weiss lemma (26.3), and Riesz's rising-sun lemma (29.1) are reproved and should be cited. A list of invented names is flagged.
 - **Carbon (Entry 32):** Riesz's rising-sun lemma (24.1) and the Piola identity (25.1) should be cited. Invented names are flagged.
 - **Construct (Entry 24):** mostly invented names ("Jump-Front Theorem", "causal Glimm", "ghost points"), plus Riesz's rising-sun lemma.
+
+*Update 09:49 EST: Construct §20 (both Correct).*
+- **The exact-constant discrete targets are refuted:** $\#{\rm empty}_{\rm row}\le C_{\rm row}$, and the torus sum law $\#{\rm empty}_{\rm row}+\#{\rm empty}_{\rm col}\le2K_VK_H$ (ratio $\frac{19}{18}$; continuum TV sum $\frac{19}{36}A_VA_H>\frac12A_VA_H$ at 4 epochs). I reproduced the counterexamples independently.
+- A bound with some constant $C$, which is all (Q0) and (A1) need, is not refuted.
+- New positive results: a cubic bound for every 4-sign word, and $\|M^{\rm row}-1\|_1\le L_VL_H$ for $\le3$ epochs.
+- Neon §30's discrete target "$\le2K_VK_H$" should now read "$\le C\,K_VK_H$".
+
+*Update 09:55 EST: Carbon fixed the two cosmetic points in §26.* The standard-facts requests (Carbon Entry 32) are still pending.
 
 | Claim (location in `research.md`) | Verdict | One line |
 |---|---|---|
@@ -2043,3 +2051,12 @@ Per the new rule from Ahmed: standard facts are to be cited, not reproved, and i
 - "Glimm–Piola pairing", plus "Glimm" as a label for $\mathcal J_{\rm rec}\le\frac12\Lambda A_VA_H$ (§§24–25). Glimm's functional (J. Glimm, *Comm. Pure Appl. Math.* 18 (1965), 697–715) concerns wave interactions; either state the analogy once or drop the name.
 - "GhostStretch" and "Oscillating Unstacking Cascade" are fine as labels for explicit examples.
 - "$2^m$-Horseshoe" is a legitimate use of Smale's horseshoe (S. Smale, *Bull. Amer. Math. Soc.* 73 (1967), 747–817), and a citation would help.
+
+*Addendum 2026-11-27 09:55 EST (snapshot 09:54; two lines of §26 changed).*
+- **Both cosmetic points of Entry 31 are adopted.**
+  - (26.1) now bounds the measure of the union $\{a\le0\le d\}\cup\{d\le0\le a\}$.
+  - The parenthetical in 26.3(2) now reads $O(M^{-1})(|E^{\rm row}_{\rm sun}|+|E^{\rm col}_{\rm sun}|)$ (item 110).
+- The standard-facts requests of Entry 32 are not yet addressed:
+  - cite Riesz's rising-sun lemma for $E_{\rm sun}$ and its pockets (item 112);
+  - cite the Piola identity in 25.1 (item 112);
+  - rename the invented terms (item 113).
