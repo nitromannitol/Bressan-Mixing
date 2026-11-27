@@ -1122,7 +1122,7 @@
       setHTML(out, tallyHTML([
         { name: 'Fraction of K in E', value: fmt(f, 3) },
         { name: 'Range over a grid of centers', value: fmt(range[0], 3) + ' to ' + fmt(range[1], 3) },
-        { name: 'E is κ-mixed at scale ε', value: kappa > 0.0005 ? 'for κ ≤ ' + fmt(kappa, 3) : 'for no κ > 0', cls: 'note' },
+        { name: 'E is κ-mixed at scale ε', value: kappa > 0.0005 ? 'for κ up to about ' + fmt(kappa, 3) : 'for no κ > 0', cls: 'note' },
       ]));
     }
     function resize() {
