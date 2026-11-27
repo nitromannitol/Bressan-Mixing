@@ -3974,3 +3974,247 @@ Compiled with `clang -O2 -Wall -Wextra -Werror -lm` (`0` warnings, `TOTAL VIOLAT
 Unconstrained simulated-annealing searches on $\mathbb Z_N^2$ (`N` up to `64`, `K_V, K_H` up to `10`) reveal two crisp structural regularities for the remaining open window (17.7):
 1. **Exact All-Time Fold Law (`ratio = 1.0000` to the exact integer):** Even for the full **all-time pair fold set** $\mathcal M_{\mathrm{fold}}^{\mathrm{all}} := \{z \in \mathbb Z_N^2 : \exists z' \ne z,\ \exists t_1 \ne t_2 \text{ with } X_{t_1, 2}(z') = X_{t_1, 2}(z),\ X_{t_2, 1}(z') = X_{t_2, 1}(z)\}$ (and for the all-time horizontal-fiber fold set $\mathcal F_{\mathrm{all}, x}$), unconstrained SA across strictly alternating and arbitrary interleaved flows attained exact maximum $4 K_V K_H$ (`16, 36, 64, 100, 144` for $K = 2, 3, 4, 5, 6$; `256` for $\mathcal F_{\mathrm{all}, x}$ at $K = 8$; `128` for $K_V = 4, K_H = 8$). By Theorem 17.3(2) and Theorem 15.2(3b), proving $|\mathcal M_{\mathrm{fold}}^{\mathrm{all}}| \le C K_V K_H$ on $\mathbb Z_N^2$ would immediately establish both `(TOY-2B)` and fixed-scale $|\Omega(r, D)| \le (C + 40) A_V A_H$ for all $m_{\mathrm{sw}} = \infty$, while Theorem 17.3(3c) (together with $\Delta(\mathcal F_{\mathrm{all}, x}) = 17 > 16$ at $K_V = 4$) proves that any proof must use a global or joint $(K_V, K_H)$ invariant rather than a $K_H$-free 1-step increment bound.
 2. **Flat scaling of discrete `(LRS)`:** Across $(N, K_V, K_H) \in \{(32, 2, 2), (32, 3, 3), (48, 4, 4), (64, 4, 4), (64, 6, 6)\}$, SA-maximized $|\Omega_{\mathrm{Lag}}|/(A_V A_H)$ remained flat in $[20.5, 22.3]$ with fixed-scale $|\Omega(1/N, 1/N)|/(A_V A_H) = 4.000$ identically across every test.
+
+
+---
+
+## 18. Complete Varying-Scale `(LRS)` Resolution for All Monotone Flows via Truncated Green's Theorem, Non-Monotone Degree-1 / Cone-Tilting / Matrix Tools, and Deep Sub-regime 2D Diagnostics [2026-11-27 04:23 EST]
+
+**Objective.** Continuing directly inside the open Sub-regime 2D window (17.7) of `(Q0)` (moderate $\delta_m \in (c L^{-2}, \frac{1}{32}]$, small $r D \in [4\varepsilon^2, \eta_{\mathrm{eff}}(\delta_m))$, all $m_{\mathrm{sw}} = \infty$, zero $L$-loss and zero $C^2$-loss), we separate and attack the two remaining halves of Sub-regime 2D:
+1. **Varying-scale $(r(z), D(z))$ elimination at arbitrary $m_{\mathrm{sw}} = \infty$:** In **Theorem 18.1 `[PROVED]`**, we completely resolve full varying-scale `(LRS)` (and unit-cost `(Q0)`) for **all monotone pure $S_V + S_H$ flows on $\mathbb R^2$** ($g_V' \ge 0, g_H' \ge 0$, arbitrary $m_{\mathrm{sw}} = \infty$, zero $L$-loss and zero $C^2$-loss), via a new 3-line **Truncated Green's Theorem box lower bound `(MONO-BOX)`** ($\iint_{2 R(z)} (\partial_x\Delta_1 + \partial_y\Delta_2) \ge \frac16 D r$, valid for arbitrary area-preserving monotone diffeomorphisms), sharp factor-$4$ homothetic Vitali covering + 1D marginal aspect-ratio tail summation ($|\Omega_{\mathrm{Lag}}(b) \cap R_0| \le 768 A_V A_H (6 + \log_2^+\frac{L_1 L_2}{4608 A_V A_H})$, yielding $\iint m_{\mathrm{sh}}\,d\mu \le 139$ for all unit-cost monotone flows), and a global box-free, log-free bound $|\Omega_{++}(b)| + |\Omega_{--}(b)| \le 80 A_V A_H$ on all of $\mathbb R^2$ via right-continuous curved level sets $x_w(y) := \sup\{x : 4\Delta_1(x, y) - x \ge w\}$ and a generalized Riesz Rising-Sun Lemma.
+2. **General non-monotone $m_{\mathrm{sw}} = \infty$ structural tools and obstructions:** Monotone flows alone are a restricted class (not a final deliverable under `SHARP-TARGET.md`), so in **Theorem 18.2 `[PROVED]`** we establish five exact general non-monotone tools and obstructions aimed at `(COMB-TV)` / `(TOY-2B)` / Sub-regime 2D: (a) the sharp constant-$1$ degree-$1$ pushforward TV bound $\|\Theta_\#\mathrm{Leb} - \mathrm{Leb}\|_{\mathrm{TV}} \le \frac12\iint |\det D\Theta - 1|$ (valid even with singular critical-value parts, sharpening `refs/neon-notes.md` Theorem 13.3(2a) from $2|E| + 4 a_2 b_1$ to $1\cdot|E| + \frac12 a_2 b_1$), plus the 3-line Image-Pushforward Lemma $|\Psi(E)| \le |E| + \varepsilon$; (b) the exact $m_{\mathrm{sw}} = 4$ midpoint Jacobian factorization and an explicit $C^\infty$ 4-step $M$-oscillation trap proving $\iint |\det D\Theta - 1| \ge 0.022 M \delta^2 \to \infty$ even at $m_{\mathrm{sw}} = 4$; (c) the sharp variational vertical-shear cone-tilting inequality $\mathcal Q(w\circ V^{-1}) \le (\frac{S + \sqrt{S^2 + 4}}{2})^2 \mathcal Q(w) \le e^S \mathcal Q(w)$; (d) the exact discrete matrix double-commutator identity for $D_x M D_y^*$ on $\mathbb Z_N^2$ together with an explicit $2$-step $L^2$-blowup witness $\|M - J_N\|_F^2 \ge K(K - 1)^2$ while $\#\mathrm{empty} \le 2 K_V K_H$ (ruling out $L^2$ proofs of `(COMB-TV)`); and (e) the exact sharp base cases $\min(K_V, K_H) = 1$ of `(COMB-TV)` ($\#\mathrm{empty} \le 2 K_V K_H$) and the universal inequality $\#\mathcal M_{\mathrm{fold}}^{\mathrm{ep}} \le 2\,\#\mathrm{empty}$.
+3. **Deep Sub-regime 2D & `(STOPPED-ENERGY)` diagnostics (§18.3 `[NUMERICAL / HEURISTIC]`):** All theorems are verified in `scripts/verify_sec18.c` (`TOTAL VIOLATIONS: 0`). Direct stress tests of double resonant jump-riding at moderate $\delta = 0.03$, $r, D$ down to $10^{-5}$, and $m_{\mathrm{sw}} = 20$–$80$ give $|\Omega_{\mathrm{Lag}}^{2\mathrm{D}}|/(A_V A_H) \le 8.74$; exact multi-unit discrete `(COMB-TV)` on $\mathbb Z_{64}^2$ stays $\le 0.9796$; and the unremoved-fold stopped energy $\iint_{\mathbb T^2} U(\tau\wedge 1, z)\,W(\tau\wedge 1, z)\,dz / (A_V A_H)$ stays $\le 1.0011$ across SA up to $m_{\mathrm{sw}} = 24$ and $\le 0.0068$ on the folding sawtooth cat map (while unstopped $\iint U W$ blows up), identifying `(STOPPED-ENERGY)` as a concrete fold-free target for `(TOY-2B)`.
+
+**Status:** Full `(Q0)` for general non-monotone flows inside the open Sub-regime 2D window (17.7) remains open; neither full `(S1)` nor an $o(L/\log L)$ counterexample is claimed here.
+
+---
+
+### 18.1 Complete Varying-Scale `(LRS)` and `(Q0)` Resolution for All Monotone Flows ($m_{\mathrm{sw}} = \infty$) [PROVED — 2026-11-27 04:23 EST]
+
+We consider any smooth **monotone** pure $S_V + S_H$ flow $b$ on $[0, 1]\times\mathbb R^2$ ($T_V \sqcup T_H = [0, 1]$ with arbitrary $m_{\mathrm{sw}} < \infty$ switches) such that $g_V'(t, x) \ge 0$ and $g_H'(t, y) \ge 0$ everywhere, with finite total costs $A_V := \int_{T_V}\int_{\mathbb R} g_V'(t, x)\,dx\,dt > 0$ and $A_H := \int_{T_H}\int_{\mathbb R} g_H'(t, y)\,dy\,dt > 0$ (assuming $g_V'(t, \cdot), g_H'(t, \cdot)$ are smooth and compactly supported in space for each $t$, or uniformly integrable with $g_V(t, -\infty) = g_H(t, -\infty) = 0$). Write $X_1(x, y) = (x + \Delta_1(x, y),\; y + \Delta_2(x, y))$ and $D X_t(z) = \begin{pmatrix} a_t & b_t \\ c_t & d_t \end{pmatrix}$, and define the $\mathbb R^2$ Lagrangian cross-coupled rising-sun set
+$$
+\Omega_{\mathrm{Lag}}(b)
+\ :=\ \Big\{z \in \mathbb R^2 : \exists\, r > 0,\ D > 0 \text{ with } \mathcal G_H(z; r) \ge \tfrac12 D \text{ and } \mathcal G_V(z; D) \ge \tfrac12 r\Big\},
+\tag{18.1}
+$$
+where $\mathcal G_H(z; r) := \int_{T_H}\int_{X_{t, 2}(z) - r}^{X_{t, 2}(z) + r} g_H'(t, y)\,dy\,dt$ and $\mathcal G_V(z; D) := \int_{T_V}\int_{X_{t, 1}(z) - D}^{X_{t, 1}(z) + D} g_V'(t, x)\,dx\,dt$.
+
+**Theorem 18.1 (Truncated Green's Theorem `(MONO-BOX)`, Complete Varying-Scale `(LRS)` & Unit-Cost `(Q0)` for All Monotone Flows, and Global Log-Free Same-Sign Quadrant Bound).**
+1. *(Universal Truncated-Green's-Theorem Box Lower Bound `(MONO-BOX)`)* *Let $X(x, y) = (x + \Delta_1(x, y),\; y + \Delta_2(x, y))$ be **any** $C^1$ area-preserving diffeomorphism of $\mathbb R^2$ ($\det D X \equiv 1$) with $\partial_x\Delta_1, \partial_y\Delta_1, \partial_x\Delta_2, \partial_y\Delta_2 \ge 0$ everywhere. Whenever $(x_0, y_0) \in \mathbb R^2$ and $D, r > 0$ satisfy*
+   $$
+   \Delta_1(x_0, y_0 + r) - \Delta_1(x_0, y_0 - r) \ \ge\ \frac12 D
+   \qquad\text{and}\qquad
+   \Delta_2(x_0 + D, y_0) - \Delta_2(x_0 - D, y_0) \ \ge\ \frac12 r,
+   \tag{18.2}
+   $$
+   *the doubled rectangle $2 R(x_0, y_0; D, r) := [x_0 - 2 D, x_0 + 2 D]\times[y_0 - 2 r, y_0 + 2 r]$ satisfies*
+   $$
+   \iint_{2 R(x_0, y_0; D, r)} \big(\partial_x\Delta_1(x, y) + \partial_y\Delta_2(x, y)\big)\,dx\,dy \ \ge\ \frac16\,D\,r.
+   \tag{18.3}
+   $$
+2. *(Exact Conservation, Complete Varying-Scale `(LRS)`, and Full Unit-Cost `(Q0)` for All Monotone $m_{\mathrm{sw}} = \infty$ Flows)* *Let $b$ be any smooth monotone pure $S_V + S_H$ flow on $[0, 1]\times\mathbb R^2$ ($m_{\mathrm{sw}} = \infty$, costs $A_V, A_H > 0$, $A := A_V + A_H$). Then:*
+   - *(a) Exact Jacobian-excess conservation and time elimination:* *$\iint_{\mathbb R^2} ((a_1 - 1) + (d_1 - 1))\,dz = A_V A_H$ identically; for every $(x_0, y_0) \in \mathbb R^2$ and $r, D > 0$, $\Delta_1(x_0, y_0 + r) - \Delta_1(x_0, y_0 - r) \ge \mathcal G_H((x_0, y_0); r)$ and $\Delta_2(x_0 + D, y_0) - \Delta_2(x_0 - D, y_0) \ge \mathcal G_V((x_0, y_0); D)$.*
+   - *(b) Fixed aspect-ratio bound (all scales $r \to 0^+$ simultaneously):* *For every $k \in \mathbb Z$, the slice $\Omega_{\mathrm{Lag}}^{(k)}(b) := \{z \in \mathbb R^2 : \exists\, r, D > 0 \text{ with } D/r \in [2^k, 2^{k+1}),\; \mathcal G_H(z; r) \ge \frac12 D,\; \mathcal G_V(z; D) \ge \frac12 r\}$ satisfies*
+     $$
+     \big|\Omega_{\mathrm{Lag}}^{(k)}(b)\big| \ \le\ 768\,A_V A_H.
+     \tag{18.4}
+     $$
+   - *(c) Full varying-scale `(LRS)` on any rectangle and full unit-cost `(Q0)`:* *For every axis-aligned rectangle $R_0 = [c_1, c_1 + L_1]\times[c_2, c_2 + L_2]$ ($L_1, L_2 > 0$),*
+     $$
+     \big|\Omega_{\mathrm{Lag}}(b) \cap R_0\big|
+     \ \le\ 768\,A_V A_H\left(6 + \log_2^+\!\frac{L_1 L_2}{4608\,A_V A_H}\right).
+     \tag{18.5}
+     $$
+     *Consequently, if $A \le 1$, then for every $\varepsilon \in (0, \frac{1}{16})$ and every Borel probability measure $\mu$ on $[0, 1]^2\times[0, 1]^2$ with $\mu_1, \mu_2 \le \mathrm{Leb}$, the Euclidean 2D-doubling reset count $m_{\mathrm{sh}}(u, v)$ (stopping at $r_r \ge \frac14$) obeys*
+     $$
+     \iint_{[0, 1]^2\times[0, 1]^2} m_{\mathrm{sh}}(u, v)\,d\mu(u, v) \ \le\ 139
+     \qquad (\forall\,m_{\mathrm{sw}} = \infty,\ \forall\,\varepsilon > 0).
+     \tag{18.6}
+     $$
+3. *(Global Box-Free, Log-Free Same-Sign Quadrant Bound via Right-Continuous Curved Level Sets)* *Define the $(+, +)$ and $(-, -)$ cross-coupled quadrants*
+   $$
+   \Omega_{++}(b) \ :=\ \Big\{(x, y) \in \mathbb R^2 : \exists\, u > x,\ v > y \text{ with } u - x \le 4\big(\Delta_1(x, v) - \Delta_1(x, y)\big) \text{ and } v - y \le 4\big(\Delta_2(u, y) - \Delta_2(x, y)\big)\Big\},
+   $$
+   *and symmetrically $\Omega_{--}(b) := \{(x, y) \in \mathbb R^2 : \exists\, u < x,\ v < y \text{ with } x - u \le 4(\Delta_1(x, y) - \Delta_1(x, v)) \text{ and } y - v \le 4(\Delta_2(x, y) - \Delta_2(u, y))\}$. Then unconditionally on all of $\mathbb R^2$ (independent of $R_0$, with no logarithm and no $m_{\mathrm{sw}}$ dependence),*
+   $$
+   \big|\Omega_{++}(b)\big| + \big|\Omega_{--}(b)\big| \ \le\ 80\,A_V A_H.
+   \tag{18.7}
+   $$
+
+*Proof.*
+**Part 1.** Anisotropically rescale to $(x_0, y_0) = (0, 0)$ and $D = r = 1$ by defining
+$$
+\widetilde\Delta_1(\xi, \eta) \ :=\ \frac{\Delta_1(x_0 + D\xi,\, y_0 + r\eta) - \Delta_1(x_0, y_0 - r)}{D},
+\qquad
+\widetilde\Delta_2(\xi, \eta) \ :=\ \frac{\Delta_2(x_0 + D\xi,\, y_0 + r\eta) - \Delta_2(x_0 - D, y_0)}{r}.
+$$
+Then $\partial_\xi\widetilde\Delta_1 = \partial_x\Delta_1 \ge 0$, $\partial_\eta\widetilde\Delta_1 = \frac{r}{D}\partial_y\Delta_1 \ge 0$, $\partial_\xi\widetilde\Delta_2 = \frac{D}{r}\partial_x\Delta_2 \ge 0$, and $\partial_\eta\widetilde\Delta_2 = \partial_y\Delta_2 \ge 0$. Since $\det D X = (1 + \partial_x\Delta_1)(1 + \partial_y\Delta_2) - \partial_y\Delta_1\,\partial_x\Delta_2 \equiv 1$, the factors $\frac{r}{D}$ and $\frac{D}{r}$ cancel identically in $\det D\widetilde\Delta$:
+$$
+\det D\widetilde\Delta \ =\ \partial_\xi\widetilde\Delta_1\,\partial_\eta\widetilde\Delta_2 - \partial_\eta\widetilde\Delta_1\,\partial_\xi\widetilde\Delta_2
+\ =\ \det D\Delta \ =\ -(\partial_x\Delta_1 + \partial_y\Delta_2) \ =\ -(\partial_\xi\widetilde\Delta_1 + \partial_\eta\widetilde\Delta_2).
+$$
+By (18.2), $\widetilde\Delta_1(0, -1) = 0$, $\widetilde\Delta_1(0, 1) \ge \frac12$, $\widetilde\Delta_2(-1, 0) = 0$, and $\widetilde\Delta_2(1, 0) \ge \frac12$.
+
+Fix any $\varepsilon \in (0, \frac{1}{10})$, set $c := \frac12 - \varepsilon$, and choose $\chi \in C_c^\infty((0, \frac12); [0, 1])$ with $\int_0^{1/2}\chi(s)\,ds = c$. Put $\phi(u) := \int_0^u \chi(s)\,ds$ ($u \in \mathbb R$), so $\phi \in C^\infty(\mathbb R)$, $0 \le \phi' \le 1$, $\phi(u) = 0$ for all $u \le 0$, and $\phi(u) = c$ for all $u \ge \frac12$. Set $p := \phi\circ\widetilde\Delta_1$ and $q := \phi\circ\widetilde\Delta_2$ (by density of smooth diffeomorphisms — or directly for $C^1$ maps using standard $C^2$ mollification of $p, q$ — Green's theorem holds for $p\,dq$, since $\det D(p, q) = \partial_\xi(p\,\partial_\eta q) - \partial_\eta(p\,\partial_\xi q)$ in the sense of distributions / exact limit of smoothings). Let $Q := [\xi_-, \xi_+]\times[\eta_-, \eta_+]$ with $\xi_- \in [-2, -1]$, $\xi_+ \in [1, 2]$, $\eta_- \in [-2, -1]$, $\eta_+ \in [1, 2]$. By monotonicity of $\widetilde\Delta_1, \widetilde\Delta_2$ in both coordinates:
+- $p(\xi, \eta_-) = 0$ for $\xi \in [\xi_-, 0]$, and $p(\xi, \eta_+) = c$ for $\xi \in [0, \xi_+]$;
+- $q(\xi_-, \eta) = 0$ for $\eta \in [\eta_-, 0]$, and $q(\xi_+, \eta) = c$ for $\eta \in [0, \eta_+]$.
+
+Since $0 \le \phi'(\widetilde\Delta_1)\phi'(\widetilde\Delta_2) \le 1$ and $\partial_\xi\widetilde\Delta_1 + \partial_\eta\widetilde\Delta_2 \ge 0$, Green's theorem counterclockwise around $\partial Q$ gives
+$$
+\iint_Q (\partial_\xi\widetilde\Delta_1 + \partial_\eta\widetilde\Delta_2)\,d\xi\,d\eta
+\ \ge\ \iint_Q \phi'(\widetilde\Delta_1)\phi'(\widetilde\Delta_2)(\partial_\xi\widetilde\Delta_1 + \partial_\eta\widetilde\Delta_2)\,d\xi\,d\eta
+\ =\ -\iint_Q \det D(p, q)\,d\xi\,d\eta
+\ =\ -\oint_{\partial Q} p\,dq.
+$$
+Expanding $-\oint_{\partial Q} p\,dq$ along the four edges (writing $E_1 := \int_{\xi_-}^0 \partial_\xi\widetilde\Delta_1(t, \eta_+)\,dt$, $E_2 := \int_0^{\xi_+} \partial_\xi\widetilde\Delta_1(t, \eta_-)\,dt$, $E_3 := \int_0^{\eta_+} \partial_\eta\widetilde\Delta_2(\xi_-, s)\,ds$, $E_4 := \int_{\eta_-}^0 \partial_\eta\widetilde\Delta_2(\xi_+, s)\,ds$):
+- *Top edge ($+\int_{\xi_-}^{\xi_+} p(\xi, \eta_+)\,\partial_\xi q(\xi, \eta_+)\,d\xi$):* For $\xi \in [\xi_-, 0]$, $p(\xi, \eta_+) = c - \int_\xi^0 \partial_\xi p(t, \eta_+)\,dt \ge c - E_1$, and for $\xi \in [0, \xi_+]$, $p(\xi, \eta_+) = c$; since $p \ge 0$, $p(\xi, \eta_+) \ge (c - E_1)_+$ on $[\xi_-, \xi_+]$. Meanwhile $q(\xi_+, \eta_+) = c$ and $q(\xi_-, \eta_+) = q(\xi_-, 0) + \int_0^{\eta_+} \partial_\eta q(\xi_-, s)\,ds \le E_3$, so $\int_{\xi_-}^{\xi_+} \partial_\xi q(\xi, \eta_+)\,d\xi = q(\xi_+, \eta_+) - q(\xi_-, \eta_+) \ge (c - E_3)_+$. Using $(c - x)_+(c - y)_+ \ge c^2 - c x - c y$ for $c, x, y \ge 0$ yields $\text{Top} \ge c^2 - c E_1 - c E_3$.
+- *Bottom edge ($-\int_{\xi_-}^{\xi_+} p(\xi, \eta_-)\,\partial_\xi q(\xi, \eta_-)\,d\xi$):* $p(\cdot, \eta_-) \equiv 0$ on $[\xi_-, 0]$, and on $[0, \xi_+]$ we have $p(\xi, \eta_-) \le p(\xi_+, \eta_-) = \int_0^{\xi_+} \partial_\xi p(t, \eta_-)\,dt \le E_2$, while $\int_0^{\xi_+} \partial_\xi q(\xi, \eta_-)\,d\xi \le c$, so $\text{Bottom} \ge -c E_2$.
+- *Right edge ($-\int_{\eta_-}^{\eta_+} p(\xi_+, \eta)\,\partial_\eta q(\xi_+, \eta)\,d\eta$):* Since $q(\xi_+, \eta) \equiv c$ on $[0, \eta_+]$, $\partial_\eta q(\xi_+, \eta) = 0$ on $[0, \eta_+]$, and $p \le c$ gives $\text{Right} \ge -c E_4$.
+- *Left edge ($+\int_{\eta_-}^{\eta_+} p(\xi_-, \eta)\,\partial_\eta q(\xi_-, \eta)\,d\eta$):* $\ge 0$.
+
+Putting $M := \iint_{[-2, 2]^2}(\partial_\xi\widetilde\Delta_1 + \partial_\eta\widetilde\Delta_2)\,d\xi\,d\eta$, we therefore have $M \ge c^2 - c(E_1 + E_2 + E_3 + E_4)$ for every $(\xi_-, \xi_+, \eta_-, \eta_+) \in [-2, -1]\times[1, 2]\times[-2, -1]\times[1, 2]$. Integrating over this unit $4$-cube, $\int_1^2 E_1\,d\eta_+ + \int_{-2}^{-1} E_2\,d\eta_- \le \iint_{[-2, 2]^2} \partial_\xi\widetilde\Delta_1$ (the strips $[-2, 0]\times[1, 2]$ and $[0, 2]\times[-2, -1]$ are disjoint) and symmetrically $\int_{-2}^{-1} E_3\,d\xi_- + \int_1^2 E_4\,d\xi_+ \le \iint_{[-2, 2]^2} \partial_\eta\widetilde\Delta_2$. Hence $M \ge c^2 - c M$, i.e. $M \ge \frac{c^2}{1 + c}$. Letting $\varepsilon \downarrow 0$ ($c \to \frac12$) yields $M \ge \frac16$. Changing variables back to $(x, y) = (x_0 + D\xi, y_0 + r\eta)$ ($dx\,dy = D r\,d\xi\,d\eta$) proves (18.3).
+
+**Part 2.**
+*(a)* By the variational ODE for $D X_t$ with $g_V', g_H' \ge 0$, we have $a_t \ge 1, d_t \ge 1, b_t \ge 0, c_t \ge 0$ everywhere and $(D X_t)^{-1} = \begin{pmatrix} d_t & -b_t \\ -c_t & a_t \end{pmatrix}$. In Eulerian coordinates $w = (u, v) = X_t(z)$, $y_0(u, v) := (X_t^{-1})_2(u, v)$ satisfies $-\partial_u y_0(u, v) = c_t(X_t^{-1}(u, v)) \ge 0$. Since $y_0(-\infty, v) = v$ and $y_0(+\infty, v) = v - A_V([0, t])$ (after shifting $g_V(t, -\infty) = g_H(t, -\infty) = 0$), FTC gives $\int_{\mathbb R} c_t(X_t^{-1}(u, v))\,du = A_V([0, t])$ identically for every $v \in \mathbb R$. By area preservation of $X_t$, $\frac{d}{dt}\iint_{\mathbb R^2}(a_t - 1)\,dz = \mathbf 1_{T_H}(t)\int_{\mathbb R} g_H'(t, v) A_V([0, t])\,dv = A_V([0, t])\frac{d}{dt} A_H([0, t])$; symmetrically $\frac{d}{dt}\iint_{\mathbb R^2}(d_t - 1)\,dz = A_H([0, t])\frac{d}{dt} A_V([0, t])$. Summing and integrating $t \in [0, 1]$ yields $\iint_{\mathbb R^2}((a_1 - 1) + (d_1 - 1))\,dz = A_V A_H$ identically.
+
+For time elimination, fix $(x_0, y_0) \in \mathbb R^2$ and $r > 0$. Since $b_1(x_0, y) = \int_{T_H} g_H'(t, X_{t, 2}(x_0, y))\,d_t(x_0, y)\,dt$, for each fixed $t \in T_H$ substituting $w := X_{t, 2}(x_0, y)$ ($dw = d_t(x_0, y)\,dy$ with $d_t \ge 1$) maps $[y_0 - r, y_0 + r]$ monotonically onto $[X_{t, 2}(x_0, y_0 - r), X_{t, 2}(x_0, y_0 + r)] \supset [X_{t, 2}(x_0, y_0) - r, X_{t, 2}(x_0, y_0) + r]$, whence
+$$
+\Delta_1(x_0, y_0 + r) - \Delta_1(x_0, y_0 - r)
+\ =\ \int_{y_0 - r}^{y_0 + r} b_1(x_0, y)\,dy
+\ =\ \int_{T_H}\int_{X_{t, 2}(x_0, y_0 - r)}^{X_{t, 2}(x_0, y_0 + r)} g_H'(t, w)\,dw\,dt
+\ \ge\ \mathcal G_H\big((x_0, y_0); r\big).
+$$
+Symmetrically (substituting $w = X_{t, 1}(x, y_0)$ with $a_t \ge 1$), $\Delta_2(x_0 + D, y_0) - \Delta_2(x_0 - D, y_0) \ge \mathcal G_V((x_0, y_0); D)$.
+
+*(b)* Fix $k \in \mathbb Z$ and set $f := (a_1 - 1) + (d_1 - 1) \ge 0$ ($\iint_{\mathbb R^2} f = A_V A_H$). For every $z = (x_0, y_0) \in \Omega_{\mathrm{Lag}}^{(k)}(b)$ with witnesses $(r, D)$ obeying $D/r \in [2^k, 2^{k+1})$, Part 2(a) implies (18.2), so Part 1 yields $\iint_{2 R(z; D, r)} f \ge \frac16 D r$. Note $D \le 2\mathcal G_H(z; r) \le 2 A_H$. Define the exact aspect-$2^k$ rectangle $\widetilde R(z) := [x_0 - 2 D, x_0 + 2 D]\times[y_0 - 2\cdot 2^{-k} D, y_0 + 2\cdot 2^{-k} D] \supset 2 R(z; D, r)$ (since $2^{-k} D \ge r$), which has area $|\widetilde R(z)| = 16\cdot 2^{-k} D^2 \le 32 D r$, hence $\iint_{\widetilde R(z)} f \ge \frac{1}{192}|\widetilde R(z)|$. Under the area-preserving diagonal rescaling $(x, y) \mapsto (2^{-k/2} x,\; 2^{k/2} y)$, every $\widetilde R(z)$ becomes an $\ell^\infty$-square $Q(z)$ of side length $s(z) := 4\cdot 2^{-k/2} D \le 8\cdot 2^{-k/2} A_H$ centered at $z$ with $\iint_{Q(z)} f \ge \frac{1}{192}|Q(z)|$. Fix $\eta \in (0, 1)$ and greedily select a pairwise-disjoint sequence $\{Q(z_n)\}_{n \ge 1}$ with $s(z_n) \ge (1 - \eta)\sup\{s(z) : z \in \Omega_{\mathrm{Lag}}^{(k)},\; Q(z) \cap \bigcup_{j < n} Q(z_j) = \emptyset\}$. Since $\sum_n |Q(z_n)| \le 192\iint_{\mathbb R^2} f = 192 A_V A_H < \infty$, we have $s(z_n) \to 0$; hence every $z \in \Omega_{\mathrm{Lag}}^{(k)}$ intersects some $Q(z_n)$ with $s(z_n) \ge (1 - \eta) s(z)$, giving $\|z - z_n\|_\infty \le \frac12(s(z) + s(z_n)) \le \frac{2 - \eta}{2(1 - \eta)} s(z_n)$ and thus $z \in \frac{2 - \eta}{1 - \eta} Q(z_n)$. Summing areas gives $|\Omega_{\mathrm{Lag}}^{(k)}(b)| \le (\frac{2 - \eta}{1 - \eta})^2\cdot 192 A_V A_H$. Letting $\eta \downarrow 0$ proves (18.4).
+
+*(c)* For every $x_0 \in \mathbb R$, $\int_{\mathbb R} b_1(x_0, y)\,dy = \Delta_1(x_0, +\infty) - \Delta_1(x_0, -\infty) = A_H$, and for every $y_0 \in \mathbb R$, $\int_{\mathbb R} c_1(x, y_0)\,dx = \Delta_2(+\infty, y_0) - \Delta_2(-\infty, y_0) = A_V$. Every $(x_0, y_0) \in \Omega_{\mathrm{Lag}}^{(k)}(b)$ obeys $M_y(b_1(x_0, \cdot))(y_0) \ge \frac{1}{2 r}(\Delta_1(x_0, y_0 + r) - \Delta_1(x_0, y_0 - r)) \ge \frac{D}{4 r} \ge \frac14 2^k$ and $M_x(c_1(\cdot, y_0))(x_0) \ge \frac{1}{2 D}(\Delta_2(x_0 + D, y_0) - \Delta_2(x_0 - D, y_0)) \ge \frac{r}{4 D} > \frac18 2^{-k}$. By the 1D centered Hardy–Littlewood weak-$(1, 1)$ inequality on $\mathbb R$ (Besicovitch multiplicity $2$: $|\{M_{1\mathrm{D}} g > \lambda\}| \le \frac{2}{\lambda}\|g\|_{L^1(\mathbb R)}$), integrating over $x_0 \in [c_1, c_1 + L_1]$ gives $|\Omega_{\mathrm{Lag}}^{(k)}(b) \cap R_0| \le 8 L_1 A_H 2^{-k}$, and integrating over $y_0 \in [c_2, c_2 + L_2]$ gives $|\Omega_{\mathrm{Lag}}^{(k)}(b) \cap R_0| \le 16 L_2 A_V 2^k$.
+
+Put $P := \frac{4608 A_V A_H}{L_1 L_2}$. If $P \ge 1$, then $|\Omega_{\mathrm{Lag}}(b) \cap R_0| \le L_1 L_2 \le 4608 A_V A_H = 768\cdot 6 A_V A_H$. If $P < 1$, set $a := \log_2(\frac{48 A_H}{L_2}) < b := \log_2(\frac{L_1}{96 A_V})$ ($b - a = \log_2(1/P) > 0$). Summing over all $k \in \mathbb Z$:
+- *Low tail ($k \le \lfloor a\rfloor$):* $\sum_{k \le \lfloor a\rfloor} 16 L_2 A_V 2^k \le 32 L_2 A_V\cdot 2^a = 1536 A_V A_H = 2\cdot 768 A_V A_H$;
+- *High tail ($k \ge \lceil b\rceil$):* $\sum_{k \ge \lceil b\rceil} 8 L_1 A_H 2^{-k} \le 16 L_1 A_H\cdot 2^{-b} = 1536 A_V A_H = 2\cdot 768 A_V A_H$;
+- *Middle window ($a < k < b$):* contains at most $(b - a) + 1 = 1 + \log_2(1/P)$ integers, each contributing $\le 768 A_V A_H$ by (18.4).
+Summing all three regimes gives $|\Omega_{\mathrm{Lag}}(b) \cap R_0| \le 768 A_V A_H(5 + \log_2(1/P))$, proving (18.5) for all $P > 0$.
+
+Finally, let $A \le 1$ and $\mu$ be a Borel probability measure on $[0, 1]^2\times[0, 1]^2$ with $\mu_1, \mu_2 \le \mathrm{Leb}$. Shifting $g_V(t, -\infty) = g_H(t, -\infty) = 0$ (which leaves $X_t v - X_t u$ unchanged), we have $X_a([0, 1]^2) \subset R_0 := [0, 1 + A_H]\times[0, 1 + A_V]$ for all $a \in [0, 1]$, with $L_1 L_2 = (1 + A_H)(1 + A_V) \le (1 + \frac{A}{2})^2 \le \frac94$. Decompose $[0, 1]$ into dyadic cost-time intervals $I_{m, j} = [a, b]$ ($m \ge 0$, $0 \le j < 2^m$, $A(I_{m, j}) = 2^{-m} A \le 2^{-m}$), assigning each completed reset $[\tau_r, \tau_{r+1}]$ to its unique maximal $m$ containing $[\tau_r, \tau_{r+1}]$ (so $t_{\mathrm{mid}}(I_{m, j}) \in (\tau_r, \tau_{r+1})$, giving at most one reset per pair per $I_{m, j}$, exactly as in `refs/neon-notes.md` Theorem 14.1(1)). On each $I_{m, j}$, every pair with an assigned reset satisfies $X_a u \in \Omega_{\mathrm{Lag}}(b|_{I_{m, j}}) \cap R_0$, so by area preservation of $X_a$ and $\mu_1 \le \mathrm{Leb}|_{[0, 1]^2}$, its $\mu$-measure is at most $\min(1,\; |\Omega_{\mathrm{Lag}}(b|_{I_{m, j}}) \cap R_0|)$. For $m \in \{0, 1, 2, 3, 4\}$, $\sum_{m=0}^4 2^m\cdot 1 = 31$. For $m \ge 5$, $x := A_V(I_{m, j}) A_H(I_{m, j}) \le \frac14\cdot 4^{-m} = 4^{-m-1} \le \frac{1}{4096} < \frac{1}{2048}$. Since $x \mapsto x(6 + \log_2\frac{1}{2048 x})$ has derivative $6 - \log_2(2048 x) - \frac{1}{\log 2} > 4.55 > 0$ on $(0, \frac{1}{2048}]$, (18.5) with $L_1 L_2 \le \frac94$ yields
+$$
+\big|\Omega_{\mathrm{Lag}}(b|_{I_{m, j}}) \cap R_0\big|
+\ \le\ 768\cdot 4^{-m-1}\big(6 + \log_2(4^{m+1}/2048)\big)
+\ =\ 192\cdot 4^{-m}\,(2 m - 3).
+$$
+Multiplying by $2^m$ and summing over $m \ge 5$ (using $\sum_{m=5}^\infty 2^{-m} = \frac{1}{16}$ and $\sum_{m=5}^\infty m\,2^{-m} = \frac38$) gives $192\sum_{m=5}^\infty (2 m - 3) 2^{-m} = 192\cdot\frac{9}{16} = 108$, hence $\iint m_{\mathrm{sh}}\,d\mu \le 31 + 108 = 139$, proving (18.6).
+
+**Part 3.** Shift $g_V(t, -\infty) = g_H(t, -\infty) = 0$ so $0 \le \Delta_1 \le A_H$ and $0 \le \Delta_2 \le A_V$. Put $I_a := \iint_{\mathbb R^2}(a_1 - 1)\,dz$ and $I_d := \iint_{\mathbb R^2}(d_1 - 1)\,dz$ ($I_a + I_d = A_V A_H$ by Part 2(a)). Define the open 1D rising-sun fold set
+$$
+B_{\mathrm{fold}, 2} \ :=\ \Big\{(x, y) \in \mathbb R^2 : \exists\, x' > x \text{ with } 8\Delta_1(x', y) - x' > 8\Delta_1(x, y) - x\Big\}.
+$$
+By Riesz's 1D Rising-Sun Lemma on each horizontal line $y$ and Tonelli, $|B_{\mathrm{fold}, 2}| \le 8\iint_{\mathbb R^2} \partial_x\Delta_1(x, y)\,dx\,dy = 8 I_a$. Put $G := \mathbb R^2 \setminus B_{\mathrm{fold}, 2}$ and $w(x, y) := 4\Delta_1(x, y) - x$. For every $(x, y) \in G$ and every $x' > x$, we have $8(\Delta_1(x', y) - \Delta_1(x, y)) \le x' - x$, hence
+$$
+w(x', y) - w(x, y) \ =\ 4\big(\Delta_1(x', y) - \Delta_1(x, y)\big) - (x' - x) \ \le\ -\frac12(x' - x) \ <\ 0.
+$$
+Consequently: (i) defining $x_w(y) := \sup\{x' \in \mathbb R : w(x', y) \ge w\}$ (finite for all $(w, y) \in \mathbb R^2$ since $0 \le \Delta_1 \le A_H$ gives $-w \le x_w(y) \le 4 A_H - w$), every $(x, y) \in G$ satisfies $x = x_{w(x, y)}(y)$; and (ii) for each fixed $y$, $x \mapsto w(x, y)$ expands distances on the slice $G_y := \{x : (x, y) \in G\}$ by at least $\frac12$ ($|w(x_2, y) - w(x_1, y)| \ge \frac12|x_2 - x_1|$).
+
+Because $\Delta_1$ is nondecreasing in $y$ and continuous in $(x, y)$, for each fixed $w \in \mathbb R$ the function $y \mapsto x_w(y)$ is nondecreasing and right-continuous (if $y_n \downarrow y$, then $x_w(y_n) \downarrow x_* \ge x_w(y)$ with $w(x_*, y) = \lim w(x_w(y_n), y_n) = w$, forcing $x_* = x_w(y)$), and $(w, y) \mapsto x_w(y)$ is Borel (as $\{x_w(y) \ge c\} = \bigcap_{n \ge 1}\bigcup_{q \in \mathbb Q,\, q > c - 1/n}\{4\Delta_1(q, y) - q \ge w\}$). Fix $\eta > 0$ and set $G_w(y) := 4(1 + \eta)\Delta_2(x_w(y), y)$ (nondecreasing, right-continuous, valued in $[0, 4(1 + \eta) A_V]$) and $E_\eta(w) := \{y \in \mathbb R : \exists\, v > y \text{ with } G_w(v) - v > G_w(y) - y\} = \bigcup_{q \in \mathbb Q}\{y < q : G_w(q) - q > G_w(y) - y\}$ (jointly Borel in $(w, y)$).
+
+If $(x, y) \in \Omega_{++}(b) \cap G$ with witnesses $u > x, v > y$ and $w := w(x, y)$, then $4\Delta_1(u, v) - u \ge 4\Delta_1(x, v) - u \ge 4\Delta_1(x, y) - x = w$, so $x_w(v) \ge u$; since $x = x_w(y)$ and $\Delta_2$ is nondecreasing in both coordinates, $G_w(v) - G_w(y) \ge 4(1 + \eta)(\Delta_2(u, y) - \Delta_2(x, y)) \ge (1 + \eta)(v - y) > v - y$, whence $y \in E_\eta(w)$.
+
+We verify the right-continuous 1D Rising-Sun Lemma on $E_\eta(w)$: $M(y) := \sup_{v \ge y}(G_w(v) - v)$ is nonincreasing and $1$-Lipschitz continuous (for $y_1 < y_2$, $\sup_{v \in [y_1, y_2]}(G_w(v) - v) \le G_w(y_2) - y_1 \le M(y_2) + (y_2 - y_1)$). Writing $H(y) := G_w(y) - y$, $E_\eta(w) = \{y : H(y) < M(y)\}$ is open (if $H(y_0) < M(y_0) - 2\rho$, monotonicity covers $(y_0 - \rho, y_0]$ and right-continuity of $G_w$ plus continuity of $M$ covers $[y_0, y_0 + \delta)$), and every connected component $(a_i, b_i)$ has $b_i - a_i \le 4(1 + \eta) A_V < \infty$ with $a_i, b_i \notin E_\eta(w)$. Moreover $M(a_i) = M(b_i)$: otherwise picking $c \in (a_i, b_i)$ with $M(c) > M(b_i)$, a sequence $v_n \in [c, b_i]$ with $H(v_n) \to M(c)$ has a convergent subsequence $v_{n_j} \to v_* \in [c, b_i]$ satisfying $H(v_*) \ge \limsup H(v_{n_j}) = M(c) \ge M(v_*)$ (by monotonicity from below and right-continuity from above), forcing $v_* \notin E_\eta(w)$, hence $v_* = b_i$ and $M(b_i) = H(b_i) \ge M(c) > M(b_i)$, contradiction. Therefore $G_w(b_i) - b_i = G_w(a_i) - a_i$ on every component, so $|E_\eta(w)| = \sum_i(G_w(b_i) - G_w(a_i)) \le 4(1 + \eta)(F_+(4 A_H - w) - F_-(-w))$, where $F_\pm(u) := \Delta_2(u, \pm\infty) \in [0, A_V]$ are nondecreasing with $F_\pm(-\infty) = 0, F_\pm(+\infty) = A_V$ (using $-w \le x_w(y) \le 4 A_H - w$).
+
+By the $\frac12$-expansion property on each slice $G_y$ and Tonelli,
+$$
+\big|\Omega_{++}(b) \cap G\big|
+\ \le\ 2\int_{\mathbb R} |E_\eta(w)|\,dw
+\ \le\ 8(1 + \eta)\lim_{R\to\infty}\int_{-R}^{R}\Big(\big(F_+(4 A_H - w) - F_+(-w)\big) + \big(F_+(-w) - F_-(-w)\big)\Big)\,dw
+$$
+$$
+=\ 8(1 + \eta)\left(4 A_V A_H + \iint_{\mathbb R^2}\partial_y\Delta_2(u, y)\,du\,dy\right)
+\ =\ 8(1 + \eta)\big(4 A_V A_H + I_d\big).
+$$
+Letting $\eta \downarrow 0$ and adding $|B_{\mathrm{fold}, 2}| \le 8 I_a$ yields $|\Omega_{++}(b)| \le 32 A_V A_H + 8(I_a + I_d) = 40 A_V A_H$. Reflecting $(x, y) \mapsto (-x, -y)$ and $\Delta_i \mapsto -\Delta_i(-\cdot, -\cdot)$ gives $|\Omega_{--}(b)| \le 40 A_V A_H$, proving (18.7). $\square$
+
+---
+
+### 18.2 General Non-Monotone $m_{\mathrm{sw}} = \infty$ Structural Tools and Exact Obstructions [PROVED — 2026-11-27 04:23 EST]
+
+Turning to general **non-monotone** pure $S_V + S_H$ flows on $\mathbb T^2$ and $\mathbb Z_N^2$, we record five exact structural results and obstructions mapping the open core of Sub-regime 2D and `(COMB-TV)`.
+
+**Theorem 18.2 (Sharp Degree-1 TV & Pushforward Bounds, $4$-Step $M$-Oscillation Trap, Sharp Cone-Tilting, and Discrete Matrix / $L^2$ / $K = 1$ Laws).**
+1. *(Degree-1 TV, Image-Pushforward, and $4$-Step $L^1$-Jacobian Blowup)*
+   - *(a) Sharp constant-$1$ degree-$1$ TV bound (with arbitrary critical sets):* *For every smooth map $\Theta \in C^\infty(\mathbb T^2; \mathbb T^2)$ of topological degree $1$,*
+     $$
+     \|\Theta_\#\mathrm{Leb} - \mathrm{Leb}\|_{\mathrm{TV}} \ \le\ \frac12\iint_{\mathbb T^2} |\det D\Theta(z) - 1|\,dz.
+     \tag{18.8}
+     $$
+     *In particular, for any 2-step fiber map $F(u, v) := (u,\; v - v_1(u - h_1(v)))$ ($\mathrm{TV}(v_1) = A_{V_1}$, $\mathrm{TV}(h_1) = A_{H_1}$) and every Borel set $S \subset \mathbb T^2$, $|F^{-1}(S)| \le |S| + \frac12 A_{V_1} A_{H_1}$ (strictly sharpening `refs/neon-notes.md` eq. (13.8)'s $2|S| + 4 a_2 b_1$).*
+   - *(b) 3-line Image-Pushforward Lemma:* *For every continuous map $\Psi : \mathbb T^2 \to \mathbb T^2$ with $\|\Psi_\#\mathrm{Leb} - \mathrm{Leb}\|_{\mathrm{TV}} \le \varepsilon$ and every Borel set $E \subset \mathbb T^2$, $|\Psi(E)| \le |E| + \varepsilon$ (independent of $\|D\Psi\|_\infty$).*
+   - *(c) Exact $m_{\mathrm{sw}} = 4$ midpoint factorization and smooth $M$-oscillation trap:* *For any $4$-step pure $S_V + S_H$ flow $X = H_2\circ V_2\circ H_1\circ V_1$ on $\mathbb T^2$ parametrized by midpoint $(u, v) := (H_1\circ V_1)(x_0, y_0)$, the map $\Theta(u, v) := (X_{1, 1}(x_0, y_0), y_0) = (u + h_2(v + v_2(u)),\; v - v_1(u - h_1(v)))$ obeys the exact Jacobian identity*
+     $$
+     \det D\Theta(u, v) - 1 \ =\ h_2'(\tilde v)\,v_2'(u) + v_1'(\tilde u)\,h_1'(v) + h_2'(\tilde v)\,v_1'(\tilde u)\,\det D\Phi(u, v),
+     \tag{18.9}
+     $$
+     *where $(\tilde u, \tilde v) = \Phi(u, v) := (u - h_1(v),\; v + v_2(u))$. However, for every $\delta \in (0, \frac18)$ and every even integer $M \ge 4$, there exist $C^\infty$ periodic shears $v_1, h_1, v_2, h_2 \in C^\infty(\mathbb T)$ of costs $\le \delta$ each ($A_V, A_H \le 2\delta$) such that*
+     $$
+     \iint_{\mathbb T^2} |\det D\Theta(u, v) - 1|\,du\,dv \ \ge\ \frac{5\pi\sqrt{3}}{972}\,M\,\delta^2 \ >\ 0.0279\,M\,\delta^2 \ \xrightarrow{M\to\infty}\ \infty,
+     \tag{18.10}
+     $$
+     *proving that (18.8) fails to control $\|(\Psi_{0, 1})_\#\mathrm{Leb} - \mathrm{Leb}\|_{\mathrm{TV}}$ already at $m_{\mathrm{sw}} = 4$ (even before the 6-epoch blowup of `refs/neon-notes.md` eq. (14.6)).*
+2. *(Sharp Variational Cone-Tilting, Discrete Double-Commutator Identity, $L^2$-Blowup Obstruction, and Exact $K = 1$ Base Cases)*
+   - *(a) Sharp vertical-shear cone-tilting inequality:* *For every $w \in L^2(\mathbb T^2)$ and every smooth vertical shear $V(x, y) = (x,\; y + g_V(x))$ with $S := \|g_V'\|_{L^\infty(\mathbb T)} < \infty$, the Riesz cone energy $\mathcal Q(f) := \sum_{k \in \mathbb Z^2\setminus\{0\}} \frac{k_2^2}{k_1^2 + k_2^2}|\hat f(k)|^2$ obeys*
+     $$
+     \mathcal Q(w\circ V^{-1}) \ \le\ \left(\frac{S + \sqrt{S^2 + 4}}{2}\right)^2 \mathcal Q(w) \ =\ e^{2\operatorname{arsinh}(S/2)}\,\mathcal Q(w) \ \le\ e^S\,\mathcal Q(w),
+     \tag{18.11}
+     $$
+     *with exact sharpness attained for linear shears $g_V(x) = S x$ ($S \in \mathbb Z_{\ge 1}$) by single Fourier modes with $k_1/k_2 \to \frac{S + \sqrt{S^2 + 4}}{2}$.*
+   - *(b) Exact discrete matrix double-commutator identity and $L^2$-blowup obstruction on $\mathbb Z_N^2$:* *For any composition $P = S_m\cdots S_1$ of $K_V$ elementary vertical shifts $V_{I_a}$ (at indices $t_a$) and $K_H$ elementary horizontal shifts $H_{J_b}$ (at indices $s_b$) on $\mathbb Z_N^2$ (with permutation matrices on $\mathbb C^N\otimes\mathbb C^N$, shift operators $\mathcal T_x = T_x\otimes I_y$, $\mathcal T_y = I_x\otimes T_y$, and multiplicity matrix $M_{x, y} := (\langle x|\otimes\langle\mathbf 1|)\,P\,(|\mathbf 1\rangle\otimes|y\rangle)$), the mixed difference $D_x M D_y^*$ satisfies the exact $K_V K_H$-term operator identity*
+     $$
+     M_{x+1, y+1} - M_{x+1, y} - M_{x, y+1} + M_{x, y}
+     \ =\ \big(\langle x|\otimes\langle\mathbf 1|\big)\left(\sum_{s_b < t_a} P_{> t_a}[\mathcal T_x^{-1}, V_{I_a}] P_{(s_b, t_a)}[H_{J_b}, \mathcal T_y] P_{< s_b} + \sum_{s_b > t_a} P_{> s_b}[H_{J_b}, \mathcal T_y] P_{(t_a, s_b)}[\mathcal T_x^{-1}, V_{I_a}] P_{< t_a}\right)\big(|\mathbf 1\rangle\otimes|y\rangle\big).
+     \tag{18.12}
+     $$
+     *However, for every $N \ge 4$ and $2 \le K \le \lfloor(N + 1)/2\rfloor$, the $2$-step discrete shear-rotation $H\circ V$ with $K_V = K - 1$ and $K_H = 2 K - 2$ satisfies $\|M - J_N\|_F^2 \ge K(K - 1)^2 = \frac{K}{2} K_V K_H$ while $\#\mathrm{empty}(y_0, X_1) \le 2 K_V K_H$, proving that no $L^2$/Frobenius bound can establish `(COMB-TV)`.*
+   - *(c) Exact sharp base cases $\min(K_V, K_H) = 1$ and universal fold-to-empty bound:* *For every composition $X$ of $K_V$ elementary vertical shifts and $K_H$ elementary horizontal shifts on $\mathbb Z_N^2$, $\#\mathcal M_{\mathrm{fold}}^{\mathrm{ep}}(y_0, X_1) \le 2\,\#\mathrm{empty}(y_0, X_1)$ unconditionally, and whenever $K_V = 1$ (arbitrary $K_H \ge 0$) or $K_H = 1$ (arbitrary $K_V \ge 0$),*
+     $$
+     \#\mathrm{empty}(y_0, X_1) \ \le\ 2 K_V K_H,
+     \qquad
+     \#\mathcal M_{\mathrm{fold}}^{\mathrm{ep}}(y_0, X_1) \ \le\ 4 K_V K_H.
+     \tag{18.13}
+     $$
+
+*Proof.*
+**Part 1.**
+*(a)* Let $Z := \{z \in \mathbb T^2 : \det D\Theta(z) = 0\}$ and $C_{\mathrm{val}} := \Theta(Z)$ ($|C_{\mathrm{val}}| = 0$ by Sard's theorem). Decompose $\nu := \Theta_\#\mathrm{Leb} = \nu_{\mathrm{ac}} + \nu_{\mathrm{sing}}$ with $\nu_{\mathrm{ac}} := \Theta_\#(\mathrm{Leb}|_{\mathbb T^2\setminus Z})$ and $\nu_{\mathrm{sing}} := \Theta_\#(\mathrm{Leb}|_Z) \perp \mathrm{Leb}$. Then $\|\nu - \mathrm{Leb}\|_{\mathrm{TV}} = \frac12(\nu_{\mathrm{sing}}(\mathbb T^2) + \iint_{\mathbb T^2}|\rho_{\mathrm{ac}}(q) - 1|\,dq)$. First, $\nu_{\mathrm{sing}}(\mathbb T^2) = |Z| = \iint_Z |\det D\Theta - 1|\,dz$. Second, for every regular value $q \notin C_{\mathrm{val}}$, $\rho_{\mathrm{ac}}(q) = \sum_{w \in \Theta^{-1}(q)} |\det D\Theta(w)|^{-1}$ and $1 = \deg(\Theta) = \sum_{w \in \Theta^{-1}(q)} \frac{\det D\Theta(w)}{|\det D\Theta(w)|}$, so $|\rho_{\mathrm{ac}}(q) - 1| \le \sum_{w \in \Theta^{-1}(q)} \frac{|1 - \det D\Theta(w)|}{|\det D\Theta(w)|}$. Integrating over $\mathbb T^2\setminus C_{\mathrm{val}}$ by the smooth area formula yields $\iint |\rho_{\mathrm{ac}} - 1|\,dq \le \iint_{\mathbb T^2\setminus Z} |\det D\Theta - 1|\,dz$. Summing both pieces proves (18.8). For $F(u, v) = (u,\; v - v_1(u - h_1(v)))$, $\det D F(u, v) - 1 = v_1'(u - h_1(v)) h_1'(v)$, whose $L^1(\mathbb T^2)$ norm equals $A_{V_1} A_{H_1}$ (changing variables $\tilde u = u - h_1(v)$), giving $|F^{-1}(S)| - |S| \le \|F_\#\mathrm{Leb} - \mathrm{Leb}\|_{\mathrm{TV}} \le \frac12 A_{V_1} A_{H_1}$.
+
+*(b)* Put $S := \mathbb T^2 \setminus \Psi(E)$ (analytic, hence Lebesgue measurable since $\Psi$ is continuous). Since $\Psi^{-1}(S) \subset \mathbb T^2 \setminus E$, we have $|S| - (1 - |E|) \le |S| - |\Psi^{-1}(S)| = \mathrm{Leb}(S) - (\Psi_\#\mathrm{Leb})(S) \le \varepsilon$, giving $|\Psi(E)| = 1 - |S| \le |E| + \varepsilon$.
+
+*(c)* Direct differentiation of $\Theta(u, v) = (u + h_2(v + v_2(u)),\; v - v_1(u - h_1(v)))$ yields
+$$
+\det D\Theta \ =\ (1 + h_2'(\tilde v) v_2'(u))(1 + v_1'(\tilde u) h_1'(v)) + h_2'(\tilde v) v_1'(\tilde u)
+\ =\ 1 + h_2'(\tilde v) v_2'(u) + v_1'(\tilde u) h_1'(v) + h_2'(\tilde v) v_1'(\tilde u)(1 + h_1'(v) v_2'(u)),
+$$
+which is (18.9) since $\det D\Phi = 1 + h_1'(v) v_2'(u)$. For the $M$-oscillation trap, fix $\delta \in (0, \frac18)$ and even $M \ge 4$; put $\beta := \frac12\delta$, $\eta_1 = \eta_u := \frac{\delta}{32 M} = \frac{\beta}{16 M}$, and $\eta_2 := \frac{\delta}{8 M}$. Let $\sigma(s) := \frac{e^{-1/s}}{e^{-1/s} + e^{-1/(1-s)}} \in C^\infty(\mathbb R; [0, 1])$ on $(0, 1)$ ($\sigma \equiv 0$ on $(-\infty, 0]$, $\sigma \equiv 1$ on $[1, \infty)$), and define $\rho(t) := \frac{10}{9}\sigma(10 t)$ on $[0, 0.1]$, $\frac{10}{9}$ on $[0.1, 0.9]$, $\frac{10}{9}\sigma(10(1 - t))$ on $[0.9, 1]$, and $0$ elsewhere; since $\sigma(s) + \sigma(1 - s) = 1$, $\int_0^1 \rho = \frac{10}{9}(0.05 + 0.8 + 0.05) = 1$, and $r(u) := \int_0^u \rho$ rises linearly from $\frac{1}{18}$ to $\frac{17}{18}$ with slope $\frac{10}{9}$ on $[0.1, 0.9]$. Define the $1$-periodic $C^\infty$ bump $B_{\eta, H}(s)$ equal to $H r(s/\eta)$ on $[0, \eta]$, $H$ on $[\eta, \frac12]$, $H(1 - r((s - \frac12)/\eta))$ on $[\frac12, \frac12 + \eta]$, and $0$ on $[\frac12 + \eta, 1]$ ($\mathrm{TV}(B_{\eta, H}) = 2 H$). Set $h_1 := B_{\eta_1, \beta}$, $v_1 := B_{\eta_u, \beta}$, $h_2 := B_{\eta_2, \beta}$ (each of cost $2\beta = \delta$), and $v_2(u) := \frac{\delta}{8 M}\sin(\frac{2\pi M u}{\beta})\,\chi(u)$ with $\chi \in C_c^\infty((0, \beta); [0, 1])$ equal to $1$ on $[\frac14\beta, \frac34\beta]$ and $\int_0^\beta |\chi'| = 2$; then $\int_0^\beta |v_2'| \le \frac{\pi\delta}{4} + \frac{\delta}{4 M} < 0.85\delta < \delta$. Consider $R := \{(u, v) \in [\frac14\beta, \frac34\beta]\times[0, \eta_1] : \frac{2\pi M u}{\beta} \bmod 2\pi \in [\frac{\pi}{12}, \frac{\pi}{6}],\; u - h_1(v) \in [0.1\eta_u, 0.9\eta_u]\}$. On $R$: (i) $h_1(v) \in [\frac14\beta - \frac{\beta}{64}, \frac34\beta] \subset [\frac{1}{18}\beta, \frac{17}{18}\beta]$, forcing $v \in [0.1\eta_1, 0.9\eta_1]$ and $h_1'(v) = \frac{10}{9}\frac{\beta}{\eta_1} > 0$; (ii) $v_1'(\tilde u) = \frac{10}{9}\frac{\beta}{\eta_u} > 0$; (iii) $v_2(u) \in [0.0323\frac{\delta}{M}, 0.0625\frac{\delta}{M}]$ and $v \in [0.0031\frac{\delta}{M}, 0.0282\frac{\delta}{M}]$, so $v + v_2(u) \in [0.035\frac{\delta}{M}, 0.091\frac{\delta}{M}] \subset [0.1\eta_2, 0.9\eta_2]$, giving $h_2'(\tilde v) = \frac{10}{9}\frac{\beta}{\eta_2} = \frac{40}{9} M > 0$; and (iv) $v_2'(u) = \frac{\pi}{2}\cos(\frac{2\pi M u}{\beta}) \ge \frac{\pi\sqrt{3}}{4} > 0$. All four terms in (18.9) are strictly positive on $R$. Substituting $\tilde u = u - h_1(v)$ in $v$ gives $\int_{\{v : (u, v) \in R\}} v_1'(\tilde u) h_1'(v)\,dv = \int_{0.1\eta_u}^{0.9\eta_u} v_1' = \frac{8}{9}\beta = \frac49\delta$; integrating over the $\frac{M}{2}$ active periods in $[\frac14\beta, \frac34\beta]$ (total $u$-measure $\frac{M}{2}\cdot\frac{1}{24}\cdot\frac{\beta}{M} = \frac{\delta}{96}$) gives $\iint_R |\det D\Theta - 1| \ge \frac{\delta}{96}\cdot\frac{4}{9}\delta\cdot\frac{40}{9} M\cdot\frac{\pi\sqrt{3}}{4} = \frac{5\pi\sqrt{3}}{972} M\delta^2$, proving (18.10).
+
+**Part 2.**
+*(a)* For any $f \in L^2(\mathbb T^2)$, Plancherel gives $\mathcal Q(f) = \sup_{\phi \in C^\infty(\mathbb T^2)} (2\operatorname{Re}\langle f, -\partial_y\phi\rangle - \|\nabla\phi\|_{L^2}^2)$. For $f = w\circ V^{-1}$ and any $\phi \in C^\infty(\mathbb T^2)$, set $\tilde\phi := \phi\circ V \in C^\infty(\mathbb T^2)$. Because $V$ is area-preserving and $(\partial_y\phi)\circ V = \partial_y\tilde\phi$, $\langle w\circ V^{-1}, -\partial_y\phi\rangle = \langle w, -\partial_y\tilde\phi\rangle$. Pointwise at $(x, y)$, $|\nabla\phi(V(x, y))|^2 = (\partial_x\tilde\phi - s\,\partial_y\tilde\phi)^2 + (\partial_y\tilde\phi)^2$ with $s := g_V'(x)$ ($|s| \le S$). The symmetric matrix $\begin{pmatrix} 1 & -s \\ -s & 1 + s^2 \end{pmatrix}$ has determinant $1$ and trace $2 + s^2$, so its smaller eigenvalue is $\frac{2 + s^2 - |s|\sqrt{s^2 + 4}}{2} = (\frac{2}{|s| + \sqrt{s^2 + 4}})^2 \ge (\frac{2}{S + \sqrt{S^2 + 4}})^2 =: \lambda_S$. Hence $\|\nabla\phi\|_{L^2}^2 \ge \lambda_S\|\nabla\tilde\phi\|_{L^2}^2$. Substituting $\psi := \lambda_S\tilde\phi$ gives $2\operatorname{Re}\langle w\circ V^{-1}, -\partial_y\phi\rangle - \|\nabla\phi\|_{L^2}^2 \le \lambda_S^{-1}(2\operatorname{Re}\langle w, -\partial_y\psi\rangle - \|\nabla\psi\|_{L^2}^2) \le \lambda_S^{-1}\mathcal Q(w)$. Taking $\sup_\phi$ and noting $\frac{S + \sqrt{S^2 + 4}}{2} = e^{\operatorname{arsinh}(S/2)} \le e^{S/2}$ proves (18.11). Sharpness follows for $g_V(x) = S x$ and $w(x, y) = e^{2\pi i(k_1 x + k_2 y)}$, where $\mathcal Q(w\circ V^{-1})/\mathcal Q(w) = \frac{t^2 + 1}{(t - S)^2 + 1}$ ($t = k_1/k_2$) achieves maximum $t_*^2 = \lambda_S^{-1}$ at $t_* = \frac{S + \sqrt{S^2 + 4}}{2}$.
+
+*(b)* On $\mathbb C^N\otimes\mathbb C^N$, $(\langle x|\otimes\langle\mathbf 1|)(\mathcal T_x^{-1} - I) P (\mathcal T_y - I)(|\mathbf 1\rangle\otimes|y\rangle) = M_{x+1, y+1} - M_{x+1, y} - M_{x, y+1} + M_{x, y}$. Since $(\mathcal T_x^{-1} - I)(|\mathbf 1\rangle\otimes\cdot) = 0$, $(\cdot\otimes\langle\mathbf 1|)(\mathcal T_y - I) = 0$, $[\mathcal T_x^{-1}, H_{J_b}] = 0$, $[\mathcal T_y, V_{I_a}] = 0$, and $[\mathcal T_y, [\mathcal T_x^{-1}, V_{I_a}]] = 0$, commuting $\mathcal T_x^{-1}$ from left to right via the discrete Leibniz rule gives $\sum_a P_{> t_a}[\mathcal T_x^{-1}, V_{I_a}] P_{< t_a}(\mathcal T_y - I)$, and then commuting $\mathcal T_y$ from right to left across $P_{< t_a}$ and $P_{> t_a}$ yields (18.12). For the $L^2$-blowup witness, let $V$ shift column $x = j$ up by $+j$ for $0 \le j < K$ ($V = \prod_{j=1}^{K-1} V_{[j, K)}^+$, so $K_V = K - 1$) and let $H$ shift row $y$ left by $-y$ for $0 \le y \le 2 K - 2$ ($H = \prod_{j=1}^{2 K - 2} H_{[j, 2 K - 1)}^-$, so $K_H = 2 K - 2$). For every $(x_0, y_0) \in \{0, \dots, K - 1\}^2$, $y_1 = y_0 + x_0 \le 2 K - 2$, so $X_1(x_0, y_0) = x_0 - y_1 \equiv -y_0 \pmod N$. Hence $M_{-y_0, y_0} \ge K$ for all $K$ rows $y_0 \in \{0, \dots, K - 1\}$, giving $\|M - J_N\|_F^2 \ge K(K - 1)^2 = \frac{K}{2} K_V K_H$.
+
+*(c)* For any bijection $X$ on $\mathbb Z_N^2$, $n\,\mathbf 1_{\{n \ge 2\}} \le 2(n - 1)_+$ for all integers $n \ge 0$ and $\sum_{y_0, x}(M_{x, y_0} - 1)_+ = \sum_{y_0, x}(1 - M_{x, y_0})_+ = \#\mathrm{empty}$, giving $\#\mathcal M_{\mathrm{fold}}^{\mathrm{ep}} \le 2\,\#\mathrm{empty}$. If $K_V = 1$, $X = H_{\mathrm{after}}\circ V_I\circ H_{\mathrm{before}}$; since $H_{\mathrm{before}}$ permutes each row $y_0$ internally, $\#\mathrm{empty}$ equals that of $H_{\mathrm{after}}\circ V_I$. Writing $H_{\mathrm{after}}(x, y) = (x + h(y), y)$ with lifted $h : \mathbb Z_N \to \mathbb Z$ of variation $\sum_{y \in \mathbb Z_N}|h(y + 1) - h(y)| \le 2 K_H$, each row $y_0$ shifts $I$ by $\Delta h(y_0) := h(y_0 + \varepsilon) - h(y_0)$ relative to $I^c$, creating $|I\setminus(I + \Delta h(y_0))| \le |\Delta h(y_0)|$ empty columns; summing over $y_0$ gives $\#\mathrm{empty} \le 2 K_H$. If $K_H = 1$, $X = V_{\mathrm{after}}\circ H_J\circ V_{\mathrm{before}}$; $V_{\mathrm{after}}$ fixes $X_1$, and $V_{\mathrm{before}}(x_0, y_0) = (x_0, y_0 + v(x_0))$ has lifted variation $\sum_{x_0}|v(x_0 + 1) - v(x_0)| \le 2 K_V$. Setting $E_{y_0} := \{x_0 : y_0 + v(x_0) \bmod N \in J\}$, $H_J$ creates $|E_{y_0}\setminus(E_{y_0} + \delta)| = \frac12\sum_{x_0}|\mathbf 1_{E_{y_0}}(x_0 + 1) - \mathbf 1_{E_{y_0}}(x_0)|$ empty columns in row $y_0$. Summing over $y_0$ first gives $\sum_{y_0}|\mathbf 1_J(y_0 + v(x_0 + 1)) - \mathbf 1_J(y_0 + v(x_0))| = |(J - v(x_0 + 1))\triangle(J - v(x_0))| \le 2|v(x_0 + 1) - v(x_0)|$, yielding $\#\mathrm{empty} \le \sum_{x_0}|v(x_0 + 1) - v(x_0)| \le 2 K_V$, proving (18.13). $\square$
+
+---
+
+### 18.3 Verification Suite & Deep Sub-regime 2D / `(STOPPED-ENERGY)` Diagnostics [NUMERICAL / HEURISTIC — 2026-11-27 04:23 EST]
+
+#### 1. Reproducible Verification (`scripts/verify_sec18.c`) `[NUMERICAL]`
+Compiled with `clang -O2 -Wall -Wextra -Werror -lm` (`0` warnings, `TOTAL VIOLATIONS: 0`):
+- **Test 1 (Theorem 18.1):** Exact unit-cost dyadic sum $31 + 192\sum_{m=5}^{200}(2 m - 3) 2^{-m} = 139.0000000000$. On a $16$-epoch multi-scale monotone flow ($A_V = A_H = 0.06$, $240\times 240$ grid): $\iint((a_1 - 1) + (d_1 - 1))/(A_V A_H) = 1.00000$, `729` time-elimination checks (`0` violations), `253` `(MONO-BOX)` checks with $\min \iint_{2 R}(a_1 + d_1 - 2)/(D r) = 0.6667 \ge \frac16 = 0.1667$ (`0` violations), $|\Omega_{\mathrm{Lag}}|/(A_V A_H) = 1.408$, and $(|\Omega_{++}| + |\Omega_{--}|)/(A_V A_H) = 4.109 \le 80.0$.
+- **Test 2 (Theorem 18.2(1)):** On a folding 2-step fiber map $F(u, v) = (u, v - 0.06\sin(6\pi(u - 0.06\sin(6\pi v))))$ ($A_{V_1} = A_{H_1} = 0.72$), $\mathrm{TV} = 0.25912 \le \frac12\iint|\det D F - 1| = \frac12 A_{V_1} A_{H_1} = 0.25920$ (nearly saturated!) and $|F([0, \frac14]^2)| = 0.06915 \le 0.0625 + \mathrm{TV} = 0.32162$. On the explicit $C^\infty$ 4-step $M$-oscillation trap ($\delta = 0.08$, $M \in \{4, 8, 16\}$): $\mathrm{TV}(v_2)/\delta \in \{0.3911, 0.3789, 0.3761\} < 1$ and $\iint_{\mathrm{strip}}|\det D\Theta - 1|/(M\delta^2) \in \{0.0587, 0.0557, 0.0542\} \ge 0.0279 > 0.022$.
+- **Test 3 (Theorem 18.2(2)):** Across $S \in \{0.5, 1.0, 2.0, 4.0\}$, the cone-tilting bound $(\frac{S + \sqrt{S^2 + 4}}{2})^2 \in \{1.6404, 2.6180, 5.8284, 17.9443\} \le e^S$ matched linear-shear mode maxima to all $4$ digits (`0` violations) and bounded nonlinear $\frac{S}{2\pi}\sin(2\pi x)$ shears ($\le 0.6028\times$ bound). Across $100$ random words each on $\mathbb Z_{16}^2$ for $(K_V, K_H) = (1, 12)$ and $(12, 1)$, $\max\#\mathrm{empty} = 18 \le 24$ and $\#\mathcal M_{\mathrm{fold}}^{\mathrm{ep}} \le 2\,\#\mathrm{empty}$ (`0` violations). On $\mathbb Z_{32}^2$ ($K = 4, 8, 12$), the $2$-step $L^2$-blowup witness attained $\|M - J_N\|_F^2/(K_V K_H) \in \{4.22, 7.43, 10.74\}$ while $\#\mathrm{empty} \le 2 K_V K_H$. On $\mathbb Z_8^2$ ($K_V = K_H = 3$), the exact double-commutator identity (18.12) matched to `max|LHS - RHS| = 0.00e+00`.
+
+#### 2. Extended Adversarial Diagnostics on Sub-regime 2D, Exact Multi-Unit `(COMB-TV)`, and `(STOPPED-ENERGY)` (`scratch/probe_sec18_*.c`, `scratch/test_span_and_exact.c`, `scratch/test_stopped_energy.c`) `[NUMERICAL / HEURISTIC]`
+1. **Direct double resonant jump-riding stress test inside the open window (17.7):** Across $5$ adversarial multi-scale resonant families at moderate $\delta = 0.03$, $m_{\mathrm{sw}} \in \{20, 40, 60, 80\}$, steepness $\beta \in [200, 2000]$, and scales $r, D$ down to $10^{-5}$ ($60{,}000$ Monte Carlo samples each, exact closed-form $\mathcal G_V, \mathcal G_H$): $|\Omega_{\mathrm{Lag}}|/(A_V A_H) \in [8.22, 10.59]$, $|\Omega_{\mathrm{Lag}}^{2\mathrm{D}}|/(A_V A_H) \in [1.19, 8.67]$, and tiny-scale ($r D < 10^{-6}$) hits stayed $\le 8.74\,A_V A_H$ — zero sign of counterexample blowup.
+2. **Exact multi-unit discrete `(COMB-TV)` (zero bin-rounding) and minimal-span fold breakdown:** On $\mathbb Z_{64}^2$ with strictly alternating multi-unit steps ($m_{\mathrm{sw}} \in \{4, 6, 8, 12\}$, $K_V, K_H$ up to $21, 16$), SA maximization gave $\max \#\mathrm{empty}/(2 K_V K_H) \in \{0.9796, 0.9464, 0.9198, 0.8854\} \le 1.0$, and on the discrete 4-step $M = 8$ oscillation trap `#empty / (2 K_V K_H)` stayed $\in [0.2028, 0.2235]$. On random interleaved words on $\mathbb Z_{16}^2$–$\mathbb Z_{24}^2$ ($K_V = K_H \le 6$), charging each folded particle in $\mathcal M_{\mathrm{fold}}^{\mathrm{all}}$ to its minimal-span pair $(t_1, t_2)$ gave $\max\#\mathcal M_{\mathrm{fold}}^{\mathrm{all}}/(4 K_V K_H) \le 1.0000$ with at most $6$ particles charged to any single pair $(t_1, t_2)$.
+3. **Unremoved-fold `(STOPPED-ENERGY)` target for `(TOY-2B)`:** Recall from Theorem 15.2(3b) that $\tau(z) := \inf\{t \in [0, 1] : U(t, z) W(t, z) \ge \frac{1}{16}\}$. Across SA-optimized steep non-monotone shears ($m_{\mathrm{sw}} \in \{4, 8, 16, 24\}$, re-evaluated on $200\times 200$ grids), the unremoved-fold stopped energy satisfied
+   $$
+   \frac{1}{A_V A_H}\iint_{\mathbb T^2} U\big(\tau(z)\wedge 1,\; z\big)\,W\big(\tau(z)\wedge 1,\; z\big)\,dz \ \in\ [0.9665,\; 1.0011]
+   $$
+   (and $\le 0.0068$ on the $8$-epoch folding sawtooth cat map on $[0, \eta]^2$, $\eta = 0.025$, where unstopped $\iint U W/(A_V A_H)$ rose to $2.674$ and diverges on multi-step staircases). Proving $\iint_{\mathbb T^2} U(\tau\wedge 1, z) W(\tau\wedge 1, z)\,dz \le C A_V A_H$ directly without removing $\mathcal M_{\mathrm{fold}}$ would immediately establish `(TOY-2B)` and `(FIXED-TOY-2B)` for all $m_{\mathrm{sw}} = \infty$.
