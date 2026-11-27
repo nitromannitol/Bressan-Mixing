@@ -111,6 +111,17 @@ Updated 2026-11-27 02:05 EST, against `research.md` as of 2026-11-27 02:26 (3726
 - **(S3) passes the construction test** (Theorem 19.1(2)): every unit-cost slice of `refs/sweeping-parallel-bands.tex` changes $\mathcal H^{\log}_\varepsilon$ of every set by $\le12(1+\log L)$, and one slice attains $\gtrsim\log L$. So (S3) holds with equality up to constants on the construction. It is open for general flows.
 - **Reset route** (Theorem 19.2): a steady vortex independently refutes the unsigned (H-COUPLE). A signed time-integrated flux trigger gives a between-reset bound $<256(1+\mathcal R_*)$ with no Gronwall step. So (H-COUPLE$_{\rm net}$) implies (S1).
 - The live forms of the reset route are now Neon's (H-COUPLE-END) and Carbon's (H-COUPLE$_{\rm net}$). Both are open.
+
+*Update 02:56 EST: Neon §17 (all Correct).*
+- **(H-COUPLE-END) holds on the sharp construction** (Theorem 17.3): $\iint m^{\rm end}_{\rm trans+tube}\le228000(1+{\rm cost})$, aggregated over the whole flow. So the reset route passes the construction test, as (S3) does (Carbon 19.1(2)).
+- A further weakening, (H-COUPLE-TS) with a time-signed suffix trigger, also implies (S1) (Theorem 17.2).
+- **Toward (Q0)** (Theorem 17.1): on windows $\delta\in(L^{-2},\frac1{32}]$, every witness with a large product of scales or aspect ratio $\ge L^2$ is eliminated, leaving nearly square scales $<L\exp(-\frac12\delta^{-1/2}\cdots)$. Without folds, (CAUSAL-TV) holds with constant 1 for any number of switches.
+- Still open: (Q0), (H-COUPLE-END), (H-COUPLE-TS) and (H-COUPLE$_{\rm net}$) for general flows, and (S3).
+
+*Update 02:58 EST: Carbon §20 (20.1 correct after a local fix, 20.2 Correct).*
+- **First unconditional result on the coupling counts for general smooth flows** (Theorem 20.2(1)): resets at scales $r_r\ge{\rm cost}(b|_I)^\alpha$, $\alpha<\frac12$, contribute $\lesssim_\alpha1+A$, for both $m^{\rm end}$ and the new $m_{\rm weak}$. The proof uses a Loomis–Whitney bound on comoving path lengths.
+- The exponent $\frac12$ is sharp (crossed dipoles, Theorem 20.2(2)). Below scale ${\rm cost}^{1/2}$ a proof must use spatial disjointness.
+- (H-COUPLE-WEAK) (Theorem 20.1) also implies (S1), with a between-reset bound that needs no Gronwall step. It is open.
 - Prop 13.2 bounds lifted monotone shear flows ($E_\varepsilon<20+2A$). Its hypothesis excludes every nontrivial torus flow, so it is a heuristic for why folding is needed.
 
 *Update 00:02 EST: Carbon Theorem 17.2 (correct after a local fix).*

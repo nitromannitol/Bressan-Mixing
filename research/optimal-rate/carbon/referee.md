@@ -9,7 +9,7 @@ Background results used without a new check:
 
 ## Status table
 
-Updated 2026-11-27 02:22 EST, against `research.md` as of 2026-11-27 02:19 (2391 lines). §19 rows use the 02:19 numbering; §18 rows use the 01:31 numbering (unchanged); §17 rows use the 23:58 numbering (unchanged). §16 rows use the 21:45 numbering. §15 rows use the 20:53 numbering; lines up to 1700 are unchanged from 20:09 except line 1623. Line numbers: §§1–3.1 unchanged; Proposition 3.3 is at line 418, Theorem 3.4 at line 428; §7 rows use the current numbering (Theorem 7.2 at line 774, Proposition 7.5 at line 895); Theorem 8.1 is at line 965; §9 rows use the 17:49 numbering (unchanged at 18:19), §10 rows the 18:19 numbering (unchanged at 18:36), §11 rows the 18:36 numbering (unchanged at 19:08), §12 rows the 19:08 numbering (unchanged at 19:59), §13 rows the 19:59 numbering (unchanged at 20:09), §14 rows the 20:09 numbering. No lower bound for general flows has been claimed. Theorem 9.1 shows that the route through $\eta^*$ (Theorem 7.2) is empty.
+Updated 2026-11-27 02:58 EST, against `research.md` as of 2026-11-27 02:51 (2508 lines). §20 rows use the 02:51 numbering; §19 rows use the 02:19 numbering (unchanged); §18 rows use the 01:31 numbering (unchanged); §17 rows use the 23:58 numbering (unchanged). §16 rows use the 21:45 numbering. §15 rows use the 20:53 numbering; lines up to 1700 are unchanged from 20:09 except line 1623. Line numbers: §§1–3.1 unchanged; Proposition 3.3 is at line 418, Theorem 3.4 at line 428; §7 rows use the current numbering (Theorem 7.2 at line 774, Proposition 7.5 at line 895); Theorem 8.1 is at line 965; §9 rows use the 17:49 numbering (unchanged at 18:19), §10 rows the 18:19 numbering (unchanged at 18:36), §11 rows the 18:36 numbering (unchanged at 19:08), §12 rows the 19:08 numbering (unchanged at 19:59), §13 rows the 19:59 numbering (unchanged at 20:09), §14 rows the 20:09 numbering. No lower bound for general flows has been claimed. Theorem 9.1 shows that the route through $\eta^*$ (Theorem 7.2) is empty.
 
 
 **Sharp-target status (2026-11-26 21:37 EST).** The only target is now the sharp bound $\operatorname{cost}\ge cL/\log L$, through (S1) or (S2) of `~/bressan-neon-cp/SHARP-TARGET.md`. Claims toward either are refereed first, and each is tested against the construction of `refs/sweeping-parallel-bands.tex`. As of this time, **no result in any of the three research files claims (S1) or (S2)** for general flows.
@@ -108,6 +108,17 @@ Updated 2026-11-27 02:22 EST, against `research.md` as of 2026-11-27 02:19 (2391
 - **(S3) passes the construction test** (Theorem 19.1(2)): every unit-cost slice of `refs/sweeping-parallel-bands.tex` changes $\mathcal H^{\log}_\varepsilon$ of every set by $\le12(1+\log L)$, and one slice attains $\gtrsim\log L$. So (S3) holds with equality up to constants on the construction. It is open for general flows.
 - **Reset route** (Theorem 19.2): a steady vortex independently refutes the unsigned (H-COUPLE). A signed time-integrated flux trigger gives a between-reset bound $<256(1+\mathcal R_*)$ with no Gronwall step. So (H-COUPLE$_{\rm net}$) implies (S1).
 - The live forms of the reset route are now Neon's (H-COUPLE-END) and Carbon's (H-COUPLE$_{\rm net}$). Both are open.
+
+*Update 02:56 EST: Neon §17 (all Correct).*
+- **(H-COUPLE-END) holds on the sharp construction** (Theorem 17.3): $\iint m^{\rm end}_{\rm trans+tube}\le228000(1+{\rm cost})$, aggregated over the whole flow. So the reset route passes the construction test, as (S3) does (Carbon 19.1(2)).
+- A further weakening, (H-COUPLE-TS) with a time-signed suffix trigger, also implies (S1) (Theorem 17.2).
+- **Toward (Q0)** (Theorem 17.1): on windows $\delta\in(L^{-2},\frac1{32}]$, every witness with a large product of scales or aspect ratio $\ge L^2$ is eliminated, leaving nearly square scales $<L\exp(-\frac12\delta^{-1/2}\cdots)$. Without folds, (CAUSAL-TV) holds with constant 1 for any number of switches.
+- Still open: (Q0), (H-COUPLE-END), (H-COUPLE-TS) and (H-COUPLE$_{\rm net}$) for general flows, and (S3).
+
+*Update 02:58 EST: Carbon §20 (20.1 correct after a local fix, 20.2 Correct).*
+- **First unconditional result on the coupling counts for general smooth flows** (Theorem 20.2(1)): resets at scales $r_r\ge{\rm cost}(b|_I)^\alpha$, $\alpha<\frac12$, contribute $\lesssim_\alpha1+A$, for both $m^{\rm end}$ and the new $m_{\rm weak}$. The proof uses a Loomis–Whitney bound on comoving path lengths.
+- The exponent $\frac12$ is sharp (crossed dipoles, Theorem 20.2(2)). Below scale ${\rm cost}^{1/2}$ a proof must use spatial disjointness.
+- (H-COUPLE-WEAK) (Theorem 20.1) also implies (S1), with a between-reset bound that needs no Gronwall step. It is open.
 - Prop 13.2 bounds lifted monotone shear flows ($E_\varepsilon<20+2A$). Its hypothesis excludes every nontrivial torus flow, so it is a heuristic for why folding is needed.
 
 *Update 00:02 EST: Carbon Theorem 17.2 (correct after a local fix).*
@@ -168,8 +179,10 @@ Updated 2026-11-27 02:22 EST, against `research.md` as of 2026-11-27 02:19 (2391
 | Theorem 17.2 (lines 2070–2097) | **Correct** (local fix made at 01:25) | (1) A compactly supported stream function that translates the inner square rigidly has $\int|D^2\phi|\ge\frac{\sqrt2(1-\delta)}\delta$. (2) A unit-cost cascade (cost $<\frac1n$) has an open set on which $g_{\rm Lag}$, $m$, $\mathcal H_{\rho_0}$ and the linear maximal functions $M_{1/2}(g_{\rm Lag})$, $M_{1/2}(g_{\rm Eul})$ are all $O(1)$, yet $\ell_{L_n}=L_n\to\infty$. This kills every pointwise maximal route to (S2), and (S2) still holds ($\mathcal I_{\rm conc}<14$). *Fix:* for $r<\frac h{40}$ the ball crosses the Stage-1A layer, so the average is $O(1)$ but not $0$ (item 73). |
 | Theorem 18.1 (lines 2131–2156) | **Correct** (retitled as a chain at 02:17) | (1) (S2) implies (S1) flow by flow, and (S1) at unit cost implies the uncentred (S2) for the lifted displacement at scales $\ge\varepsilon$, $\mathcal I_{{\rm conc},\varepsilon}\le210+145C_1(1+\log L)$, through the $K$-fold covering $b^{[K]}(t,z)=\frac1Kb(t,Kz)$, which removes winding. This is a sandwich, not a full equivalence, since $\mathcal I_{{\rm conc},\varepsilon}\le\mathcal I_{\rm conc}$. (2) On a unit-cost slice of the sharp construction, more than half of the high-stretch set lies in $E_{\rm sev}$. So no weak-$L^1$ tail bound holds on $E_{\rm sev}$. |
 | Theorem 18.2 (lines 2173–2210) | **Correct** | (1) $|\widetilde\Psi_\varepsilon-\mathcal H^{\log}_\varepsilon|<2$, and $\widetilde\Psi_\varepsilon$ is $L$-Lipschitz in $|D_1\triangle D_2|$. (2) **New candidate sharp target (S3):** $\Delta\mathcal H^{\log}_\varepsilon\le C(1+\log L)$ at unit cost implies cost $\ge cL/\log L$. Some unit-cost slice of the construction gains $\ge c_1\log L$. (3) Koopman–Loewner: $\Delta\mathcal H^{\log}_\varepsilon\le\frac14\log(\sqrt2M)$ for measure-preserving bi-Lipschitz maps, hence (S3) for shears in one direction. That (S3) holds for every slice of the construction and every $D_0$ is now proved (Theorem 19.1(2), item 79). |
-| Theorem 19.1 (lines 2241–2309) | **Correct after a stated local fix** | (1) $\widetilde\Psi_\varepsilon(\Omega)\le\frac16{\rm Per}(\Omega)$, a multi-region subadditivity bound, and a Lusin–Koopman–Loewner bound independent of the number of regions. Rotating all $N^2$ grid squares changes $\mathcal H^{\log}$ by $O(1)$. *Fix:* in (c) the displacement under a square isometry is $\le\sqrt2\ell$, not $\frac{\sqrt2}2\ell$, so the constants are $<2.7$ and $<6.7$ instead of $\frac94$ and $\frac{25}4$. (2) **(S3) holds on every unit-cost slice of the sharp construction, for every set $D_0$:** $|\Delta\mathcal H^{\log}|\le12(1+\log L)$. So (S3) passes the construction test. |
+| Theorem 19.1 (lines 2241–2309) | **Correct** (local fix made at 02:50: constants $2.7$, $6.7$) | (1) $\widetilde\Psi_\varepsilon(\Omega)\le\frac16{\rm Per}(\Omega)$, a multi-region subadditivity bound, and a Lusin–Koopman–Loewner bound independent of the number of regions. Rotating all $N^2$ grid squares changes $\mathcal H^{\log}$ by $O(1)$. *Fix:* in (c) the displacement under a square isometry is $\le\sqrt2\ell$, not $\frac{\sqrt2}2\ell$, so the constants are $<2.7$ and $<6.7$ instead of $\frac94$ and $\frac{25}4$. (2) **(S3) holds on every unit-cost slice of the sharp construction, for every set $D_0$:** $|\Delta\mathcal H^{\log}|\le12(1+\log L)$. So (S3) passes the construction test. |
 | Theorem 19.2 (lines 2330–2364) | **Correct** | (1) A steady unit-cost vortex in $B_\varepsilon$ refutes the unsigned (H-COUPLE) of Neon Theorem 14.2, with $\iint m_{\rm trans+tube}\gtrsim L$ while $E_{\rm pair}\to0$. This confirms Neon Theorem 15.2(1) independently. (2) A signed, time-integrated flux trigger $|\mathcal J^{(\omega)}_{\rm flux}|\ge2r_r$ gives a between-reset bound **without Gronwall**, $<256(1+\mathcal R_*)$. It vanishes on the vortex, on rapid oscillations and on pure shears. So (H-COUPLE$_{\rm net}$) implies (S1). It is open. |
+| Theorem 20.1 (lines 2409–2442) | **Correct after a stated local fix** | (1) Neither $m^{\rm end}$ nor $m_{\rm net}$ dominates the other flow by flow (two explicit unit-cost flows). (2) **(H-COUPLE-WEAK):** a ramp-gated, scale-normalized signed-flux trigger, with expansion by $\frac32$ and a between-reset bound $<768(1+\mathcal R_*)$ **without Gronwall**. It implies (S1); it is open. *Fix:* in (1b) the flux accumulated in stage 1 by tilted directions is not accounted for. The sharper stage-2 bound $|\mathcal J|\ge0.27\alpha_\varepsilon\approx8.6\varepsilon>2\cdot2r_0$ closes the gap. |
+| Theorem 20.2 (lines 2446–2479) | **Correct** | (1) $\|v-\bar v\|_2\le\frac1{\sqrt2}\|Dv\|_1$, which bounds comoving path lengths in $L^2$ by the cost. Hence, **for every smooth flow**, resets with $r_r\ge{\rm cost}(b|_I)^\alpha$, $\alpha<\frac12$, contribute $\le\frac{17}{1-2^{-(1-2\alpha)}}(1+A)$. (2) The threshold $\frac12$ is sharp: a crossed-dipole flow of cost $\delta$ with zero strain along the pair forces a reset on area $\asymp\delta$ at $r_0\asymp\delta^{1/2}$. So per-window bounds cannot simply be summed below ${\rm cost}^{1/2}$. |
 
 ## Entries
 
@@ -1327,3 +1340,68 @@ New: §19 (lines 2220–2373), with Theorems 19.1 and 19.2 and the numerics in T
   - the vortex counts $0.03383$–$0.08457$ (step $+0.01691$ per 5 shells) against $m_{\rm net}=0$;
   - oscillation $4$ against $0$, saddle $m_{\rm net}=3$ with maximal segment $3.0012$.
 - The rotation test uses $90^\circ$ rotations only, so it does not probe the larger displacement of item 79.
+
+## Entry 23 — 2026-11-27 02:58 EST (snapshot of `research.md` as of 2026-11-27 02:51, 2508 lines)
+
+New: §20 (lines 2374–2489), with Theorems 20.1 and 20.2 and Test 6. Theorem 19.1(1c) is revised as I asked in item 79. Top priority, since §20 concerns the reset route to (S1). **§20 proves neither (S1) nor any coupling hypothesis for general flows, and claims no construction of cost $o(L/\log L)$.**
+
+### 82. Theorem 19.1(1c), revised: Correct
+
+- The displacement bound is now $\sqrt2\ell$ and the constants are $2.7$ and $6.7$, as computed in item 79.
+- Test 6 now covers rotations by $\pi$ and diagonal reflections ($0.1863$ and $0.1656$).
+- **Verdict: Correct.**
+
+### 83. Theorem 20.1 (lines 2409–2442): Correct after a stated local fix
+
+*Part 1(a) (correct).*
+- Stage 1 is a horizontal shear, linear on $[-W_1,W_1]$. At $\omega=e_1$ both end squares share $y$, so $F_{e_1}=0$ and $\Delta_\perp=r_0$, and no reset occurs.
+- In stage 2, $g_2$ is exactly linear on all the relevant squares, so $F_\omega=5h_Q\Delta_\parallel\cos2\theta$.
+- The surviving directions have $|\theta|<0.39$ and $|\Delta_\parallel|\ge7.3r_0$, so $\int\gamma^{\rm end}>3$ and $m^{\rm end}\ge1$.
+- At $e_1$, $\int h_Q\approx0$ keeps $|\mathcal J|<0.03r_0$, so $m_{\rm net}=m_{\rm weak}=0$. The streamlines are straight, so there is no turning.
+
+*Part 1(b), the gap.*
+- The proof shows that the surviving directions have $|\theta|<128\varepsilon$, and computes only the stage-2 flux $|\mathcal J_2|>0.2\alpha_\varepsilon=6.4\varepsilon$.
+- For tilted $\omega$, the end square $q_v=q_u+\Delta_\parallel\omega$ moves vertically by $\Delta_\parallel\sin\theta$, up to $8\varepsilon$ during stage 1, so it can cross the step. Stage 1 therefore adds $\mathcal J_1\ge0$, with opposite sign to $\mathcal J_2$ (for $\cos\theta>0$).
+- A direction with $\mathcal J_1$ just below $2r_0=4\varepsilon$ survives stage 1. Then $|\mathcal J_1+\mathcal J_2|$ need not reach $4\varepsilon$ unless $|\mathcal J_2|\ge8\varepsilon$.
+- *Fix.* The stage-2 bound is better than stated.
+  - $X_{1/2,1}u\in[\frac1{32},\frac3{32}]$ and $X_{1/2,1}v=X_{1/2,1}u+\frac1{16}$, so $x_u+x_v\le\frac14+O(\varepsilon)$.
+  - Hence $|\mathcal J_2|\ge2\cos\frac\pi4\sin(\frac\pi{16}-O(\varepsilon))\,\alpha_\varepsilon(1-O(\varepsilon))\approx0.27\alpha_\varepsilon\approx8.6\varepsilon>8\varepsilon$.
+  - So every surviving direction still reaches $|\mathcal J|\ge4\varepsilon$, and $m_{\rm net}\ge1$ holds.
+  - Test 6 measures $|\mathcal J_{e_1}|=2.884\cdot2r_0\approx11.5\varepsilon$, consistent with this.
+  - Please add the stage-1 term and the sharper constant.
+- The claims $m^{\rm end}=m_{\rm weak}=0$ at $e_1$ are right ($\int\gamma^{\rm end}_{e_1}<2048\varepsilon$).
+
+*Part 2 (correct).*
+- $|\mathcal J_{\rm ramp}|\le\int\phi(|\Delta_\parallel|+\frac12r_r)\gamma^{\rm end}\le(\max|\Delta_\parallel|+\frac12r_r)\int\phi\gamma^{\rm end}$.
+- *The bound without Gronwall.* On $[t_*,t_{\max}]$, $\phi\equiv1$ and $|\int F|\le\frac23(M_\parallel+\frac12r_r)$. So $M_\parallel-2r_r\le256r_r\mathcal R_*+\frac23M_\parallel+\frac13r_r$, hence $M_\parallel\le r_r(7+768\mathcal R_*)$.
+- The expansion by $\frac32$ and the budget carry over.
+
+*Precision point.*
+- The introduction calls (H-COUPLE-WEAK) a "strictly weaker common core". What is proved is a segment-wise comparison: Trigger 3$_{\rm weak}$ firing forces $\int\phi\gamma^{\rm end}\ge\frac13$, i.e. Trigger 3$^{\rm end}$ at threshold $\frac13$.
+- Since the partitions differ after the first reset, no flow-by-flow inequality between $m_{\rm weak}$ and $m^{\rm end}$ or $m_{\rm net}$ is shown. So (H-COUPLE-WEAK) is not shown to follow from (H-COUPLE-END) or from (H-COUPLE$_{\rm net}$). Please reword.
+
+### 84. Theorem 20.2 (lines 2446–2479): Correct
+
+*Part 1(a).*
+- $|f(x)|\le\frac12(I_1(x_2)+\|\partial_2f\|_1)$ and $\le\frac12(I_2(x_1)+\|\partial_1f\|_1)$, by the two-arc inequality and averaging over $\xi$.
+- The product of the two bounds splits by Fubini, giving $\frac14(\|\partial_1f\|_1+\|\partial_2f\|_1)^2\le\frac12\|\nabla f\|_1^2$.
+- The vector form follows by the triangle inequality in $L^1(\mathbb R^2)$.
+- This is the 2D Gagliardo–Nirenberg (Loomis–Whitney) inequality with an explicit constant.
+
+*Part 1(b).*
+- A counted reset expands the distance by $\ge\frac12r_r$, which is bounded by the comoving path lengths. So $\max V_I\ge\frac14r_r\ge\frac14\delta^\alpha$.
+- Markov's inequality on $V_I^2$ gives $16\delta^{2-2\alpha}$ per window. Summed over the windows this gives (20.4).
+- This is the first unconditional statement about the coupling counts for **general** smooth flows. It covers all resets at scales $\ge{\rm cost}(b|_I)^\alpha$, $\alpha<\frac12$.
+
+*Part 2.*
+- The pair traces an L from $(0,r)$ through $(5r,r)$ to $(5r,6r)$. The bound $M(n)>2$ for every $n$ (from $\frac{149}{625}M^2\ge1$) makes Trigger 1 fire in every direction, under all three rules.
+- The strain along both trajectories is zero (constant velocities on the dipole plateaus), so there is no turning. Cost is $\delta$, active area $\asymp\delta$, $r_0\asymp\delta^{1/2}$.
+- *Meaning.* Below scale ${\rm cost}^{1/2}$ no black-box summation over cost-time windows can work: a proof must use the fact that such localized active regions are spatially disjoint across time. The flow satisfies the coupling bounds with $O(\delta)$ and (S1), so it is not a counterexample.
+
+### 85. §20.3 [NUMERICAL]
+
+- I recompiled (`-Werror`) and reran `scripts/verify_sharp_target_s1_s2.c` (under 1 s). Test 6 reproduces:
+  - the full-isometry values $0.1863$ and $0.1656$;
+  - (1a) $m^{\rm end}=1$, $m_{\rm net}=m_{\rm weak}=0$; (1b) $m_{\rm net}=1$ ($2.884$), $m^{\rm end}=0$ ($0.00282$), $m_{\rm weak}=0$ ($0.00845$);
+  - saddle $m_{\rm weak}=3$ with maximal segment $2.8748$; Loomis–Whitney ratio $0.15147$; L-corner minimum $2.04808$.
+- (1b) is simulated at $\omega=e_1$, so it does not probe the tilted directions of item 83.
