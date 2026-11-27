@@ -12,7 +12,7 @@ Background results used without a new check:
 
 ## Status table
 
-Updated 2026-11-27 03:40 EST, against `research.md` as of 2026-11-27 03:39 (3976 lines). Rows for §17 use the 03:39 numbering. Rows for §16 use the 02:00 numbering (Entry 20 reviewed the 02:00:54 text; the 02:26 changes are recorded in its addendum); rows for §15 use the 01:00 numbering (unchanged); rows for §14 use the 23:21 numbering (unchanged). Rows for §13 use the 22:30 numbering. Rows for §12 use the 21:22 numbering; lines up to 2094 are unchanged. Rows for §§10–11 use the 20:39 numbering; lines up to 1786 are unchanged. Rows for §§1–3 keep the 17:05 line numbers (§3 moved down by 2 lines; Lemma 3.1 is now at line 399, Theorem 3.2 at line 433). No construction of cost $o(L/\log L)$ and no lower bound for general flows has been claimed.
+Updated 2026-11-27 04:31 EST, against `research.md` as of 2026-11-27 04:25 (4220 lines). Rows for §18 use the 04:25 numbering; rows for §17 use the 03:39 numbering (unchanged). Rows for §16 use the 02:00 numbering (Entry 20 reviewed the 02:00:54 text; the 02:26 changes are recorded in its addendum); rows for §15 use the 01:00 numbering (unchanged); rows for §14 use the 23:21 numbering (unchanged). Rows for §13 use the 22:30 numbering. Rows for §12 use the 21:22 numbering; lines up to 2094 are unchanged. Rows for §§10–11 use the 20:39 numbering; lines up to 1786 are unchanged. Rows for §§1–3 keep the 17:05 line numbers (§3 moved down by 2 lines; Lemma 3.1 is now at line 399, Theorem 3.2 at line 433). No construction of cost $o(L/\log L)$ and no lower bound for general flows has been claimed.
 
 
 **Sharp-target status (2026-11-26 21:37 EST).** The only target is now the sharp bound $\operatorname{cost}\ge cL/\log L$, through (S1) or (S2) of `~/bressan-neon-cp/SHARP-TARGET.md`. Claims toward either are refereed first, and each is tested against the construction of `refs/sweeping-parallel-bands.tex`. As of this time, **no result in any of the three research files claims (S1) or (S2)** for general flows.
@@ -74,6 +74,11 @@ Updated 2026-11-27 03:40 EST, against `research.md` as of 2026-11-27 03:39 (3976
 - **The sharp construction** (13.1(3)): resets there are paid by spatial turning of the shear direction, $\ge\frac\pi2(1-\eta)n\asymp$ cost for every $p$, while the rank-2 mass tends to $0$. A proof of (S1) must charge resets to $|D_xb|$ itself.
 - **Route ruled out:** dwell-time bounds of the kind suggested in construct §14.4 (13.1(2)).
 - *Update 00:16:* Neon Theorem 13.3 (Correct) adds a cross-coupled 2D rising-sun inequality ($|\Omega_{++}|\le A_VA_H$). It gives quadratic bounds $\lesssim A_VA_H$ on resets for 2- and 4-epoch shear flows, with any folding, and bounds resets driven by a single epoch by $16A$ for any number of switches. (Q0) now reduces to resets assembled from many small epochs.
+- Prop 13.2 bounds lifted monotone shear flows ($E_\varepsilon<20+2A$). Its hypothesis excludes every nontrivial torus flow, so it is a heuristic for why folding is needed.
+
+*Update 00:02 EST: Carbon Theorem 17.2 (correct after a local fix).*
+- **Route ruled out for (S2):** every pointwise bound on $\ell_L(u)$ by $g_{\rm Lag}$, the Jacobian reset count $m$, $\mathcal H_\varepsilon$, and linear (weak-$L^1$) maximal functions of $g_{\rm Lag}$ and $g_{\rm Eul}$. A cascade of cost $<\frac1n$ has all of these $O(1)$ on an open set where $\ell_L=L\to\infty$.
+- (S2) still holds for it, because the bad set has tiny area. So (S2), like (S1) (Neon 12.2(2)), can only be proved as an integral inequality.
 
 *Update 00:59 EST: Neon §14 (both theorems Correct; both are conditional reductions).*
 - **Toward (Q0)** (Theorem 14.1): (Q0) follows from a one-particle Lagrangian rising-sun bound (LRS), $|\Omega_{\rm Lag}(b)|\le C_0A\varphi(A)$. The large-scale and low-drift regimes are settled unconditionally. What remains is particles that drift farther than the witnessing scales in both directions.
@@ -145,11 +150,17 @@ Updated 2026-11-27 03:40 EST, against `research.md` as of 2026-11-27 03:39 (3976
 - The tiled dipoles $b_{\delta,N}$ satisfy (S1), and mixing with them costs $\Omega(L)$ (19.1).
 
 *Update 04:04 EST:* Carbon adopted the fixes to Theorems 21.2 and 21.3, which are now both Correct.
-- Prop 13.2 bounds lifted monotone shear flows ($E_\varepsilon<20+2A$). Its hypothesis excludes every nontrivial torus flow, so it is a heuristic for why folding is needed.
 
-*Update 00:02 EST: Carbon Theorem 17.2 (correct after a local fix).*
-- **Route ruled out for (S2):** every pointwise bound on $\ell_L(u)$ by $g_{\rm Lag}$, the Jacobian reset count $m$, $\mathcal H_\varepsilon$, and linear (weak-$L^1$) maximal functions of $g_{\rm Lag}$ and $g_{\rm Eul}$. A cascade of cost $<\frac1n$ has all of these $O(1)$ on an open set where $\ell_L=L\to\infty$.
-- (S2) still holds for it, because the bad set has tiny area. So (S2), like (S1) (Neon 12.2(2)), can only be proved as an integral inequality.
+*Update 04:31 EST: construct §18.*
+- Theorem 18.1 (Correct) settles (LRS) and unit-cost (Q0), with bound $139$, for **monotone** shear flows on $\mathbb R^2$. This is a restricted model with no analogue on $\mathbb T^2$.
+- Theorem 18.2 (Correct after a local fix): its image lemma (1b) is false as stated (counterexample in construct item 79); the other tools are correct.
+- (Q0) on $\mathbb T^2$ is still open.
+
+*Update 04:37 EST: Neon §20 (20.1 Correct; 20.2 correct after a local fix).*
+- **For every smooth flow, at all scales** (Theorem 20.1): resets driven by short level-set loops, bent squares (Jones's $\beta$-numbers) or hairpins contribute $O_{M,K}(A)$.
+- What remains are resets driven by flat, through-crossing, nearly parallel long level curves (angle spread $\le6/M$). (Q0) lies entirely in this class.
+- Two-family curvilinear shear flows conjugate exactly to pure $V+H$ shears (Theorem 20.2(3)).
+- The claimed "quantitative lock" to straight, $V+H$ or affine flows on each square is heuristic.
 
 | Claim (location in `research.md`) | Verdict | One line |
 |---|---|---|
@@ -205,6 +216,8 @@ Updated 2026-11-27 03:40 EST, against `research.md` as of 2026-11-27 03:39 (3976
 | Theorem 17.1 (lines 3766–3856) | **Correct** | (1) Local column/row comoving frames bound the witnesses with $r\ge a_V^{(1)}(i)$ or $D\ge a_H^{(1)}(j)$ by $2\psi(384A_VA_H)$. (2) A depth-$K$ random-shift trisection tree, with $\sum a_Va_H\le A_VA_H$ at every depth, gives $|\Omega^{(rD\ge\frac143^{-K})}_{\rm Lag}|\le4(K+1)\psi(192A_VA_H)+1152K^2A_VA_H$ for any number of switches. This sharpens Theorem 16.3(1). |
 | Theorem 17.2 (lines 3864–3910) | **Correct** | Through Neon's dyadic reduction (14.1) with depth $K_m\approx2^{m/2}/m^2$: resets with $rD\ge\eta_{\rm eff}(\delta)=\frac14e^{-\delta^{-1/2}/(2\log^2(1/\delta))}$ contribute $\le305+306A$. *Precision point adopted at 03:39:* the statement now gives the open window as $\delta\in(cL^{-2},\frac1{32}]$ with $rD<\eta_{\rm eff}(\delta)$, and notes that $\eta_{\rm eff}$ is moderate at larger $\delta$ ($0.198$ at $\frac1{32}$, $0.018$ at $10^{-6}$). |
 | Theorem 17.3 (lines 3918–3960) | **Correct** | (1) A uniform bound on the 2D sub-regime implies the linearized bound (17.8) (by appending two small shears). (2) At a fixed pair of scales, $|\Omega(r,D)|\le|\mathcal M_{\rm fold}|+40A_VA_H$ (area formula before the stopping time). (3) On $\mathbb Z_N^2$, row-jump laws $B_t\le2K_VN$ and $\max_yJ_t(y)\le K_V(K_V+1)$, sharp at $K_V=2$. There is also a witness showing that a single horizontal step can raise the empty count by $7>2K_V$. |
+| Theorem 18.1 (lines 4002–4133) | **Correct** | **Monotone** pure $S_V+S_H$ flows on $\mathbb R^2$ ($g_V',g_H'\ge0$, any number of switches), a restricted model: there is no monotone periodic shear on $\mathbb T^2$. (1) Truncated-Green bound: $\iint_{2R}(\partial_x\Delta_1+\partial_y\Delta_2)\ge\frac16Dr$. (2) $\iint(a-1+d-1)=A_VA_H$. A Vitali argument at each aspect ratio gives $768A_VA_H$; summing the tails over aspect ratios gives (18.5), and unit-cost (Q0) holds with bound $139$. (3) A global bound $|\Omega_{++}|+|\Omega_{--}|\le80A_VA_H$ via the rising-sun lemma along curved level sets. |
+| Theorem 18.2 (lines 4141–4201) | **Correct after a stated local fix** | (1a) For degree-1 maps, the pushforward TV is $\le\frac12\int|\det-1|$. (1c) An exact 4-step Jacobian identity, and a smooth trap with $\int|\det D\Theta-1|\ge0.0279M\delta^2$. (2a) Sharp cone tilting $\le(\frac{S+\sqrt{S^2+4}}2)^2$. (2b) A commutator identity and an $L^2$-blowup witness. (2c) $\#{\rm empty}\le2K_VK_H$ when $\min(K_V,K_H)=1$. **(1b) is false as stated:** a continuous, measure-preserving, degree-1 fold map of $\mathbb T^2$ triples the area of a strip. *Fix:* assume $\Psi$ injective, or state $|\Psi(E)|\ge|E|-\varepsilon$. Nothing else uses (1b). |
 
 ## Entries
 
@@ -1413,3 +1426,80 @@ New: §17 (lines 3727–3975, appended; nothing earlier changed). It attacks Sub
   - (17.7) now starts at $cL^{-2}$ and credits Theorem 16.3(1);
   - a new line 3881 gives $\eta_{\rm eff}(\frac1{32})\approx0.198$, $\eta_{\rm eff}(10^{-6})\approx0.018$ and $\eta_{\rm eff}(10^{-8})\approx10^{-7}$, and says that at moderate $\delta$ nearly all small scales remain open.
 - No mathematics changed. Lines after 3880 move down by one. All three verdicts stand (Correct), and no fixes are outstanding in §17.
+
+## Entry 22 — 2026-11-27 04:31 EST (snapshot of `research.md` as of 2026-11-27 04:25, 4220 lines)
+
+New: §18 (lines 3981–4220, appended; nothing earlier changed).
+- **Theorem 18.1** settles (LRS) and unit-cost (Q0) for **monotone** shear flows on $\mathbb R^2$.
+- **Theorem 18.2** collects tools for the non-monotone case.
+- **§18.3** gives numerical and heuristic diagnostics.
+- The status line is accurate: full (Q0) for non-monotone flows on $\mathbb T^2$ remains open, and neither (S1) nor a construction of cost $o(L/\log L)$ is claimed. The monotone model is a restricted class: a monotone shear on $\mathbb T^2$ would be constant.
+
+### 78. Theorem 18.1 (lines 4002–4133): Correct
+
+*Part 1 (MONO-BOX).*
+- $\det DX=1$ gives $\det D\Delta=-(\partial_x\Delta_1+\partial_y\Delta_2)$. This survives the anisotropic rescaling, because the factors $r/D$ and $D/r$ cancel.
+- With $p=\phi(\tilde\Delta_1)$, $q=\phi(\tilde\Delta_2)$ and $0\le\phi'\le1$, we have $\iint(\partial_\xi\tilde\Delta_1+\partial_\eta\tilde\Delta_2)\ge-\iint\det D(p,q)=-\oint p\,dq$.
+- Monotonicity fixes $p$ and $q$ on half of each edge. I checked the four edge estimates: top $\ge(c-E_1)_+(c-E_3)_+$, bottom $\ge-cE_2$, right $\ge-cE_4$, left $\ge0$.
+- Averaging over the unit 4-cube of box sizes bounds $E_1+E_2$ by $\iint\partial_\xi\tilde\Delta_1$ (disjoint strips), and likewise $E_3+E_4$. So $M\ge c^2/(1+c)\to\frac16$.
+
+*Part 2.*
+- (a) The variational equation keeps $a,d\ge1$ and $b,c\ge0$. The $(1,2)$ entry of $DX_1$ is $\int_{T_H}g_H'(X_{t,2})\,d_t$. Substituting $w=X_{t,2}(x_0,\cdot)$ (with $d_t\ge1$) gives $\Delta_1(x_0,y_0+r)-\Delta_1(x_0,y_0-r)\ge\mathcal G_H$.
+- (b)
+  - $\tilde R(z)\supset2R$ and $|\tilde R|\le32Dr$, so the density on $\tilde R$ is $\ge\frac1{192}$.
+  - $D\le2A_H$ bounds the sizes, the greedy Vitali selection has dilation factor $\to2$, and $\iint f=A_VA_H$. This gives $768A_VA_H$.
+- (c)
+  - $\int b_1(x_0,\cdot)=A_H$ and $\int c_1(\cdot,y_0)=A_V$.
+  - Weak (1,1) with constant $2$ gives $8L_1A_H2^{-k}$ and $16L_2A_V2^k$.
+  - Tails: $1536A_VA_H$ each. The middle has at most $1+\log_2(1/P)$ terms.
+- Unit-cost (Q0): one reset per pair per dyadic window, and $x\mapsto x(6+\log_2\frac1{2048x})$ is increasing. So each level $m\ge5$ contributes $192(2m-3)2^{-m}$, which sums to $108$; with the $31$ windows of levels $m\le4$ this gives $139$.
+
+*Part 3.*
+- The rising-sun set $B_{\rm fold,2}$ has area $\le8I_a$.
+- Off it, $w=4\Delta_1-x$ decreases with slope $\le-\frac12$ along rows, so a point is determined by its level $w$ through $x=x_w(y)$.
+- For $(x,y)\in\Omega_{++}$, the witnesses give $x_w(v)\ge u$, and $G_w(v)-G_w(y)>v-y$.
+- The right-continuous rising-sun lemma:
+  - $M(y)=\sup_{v\ge y}H$ is continuous.
+  - $E$ is open.
+  - Since $H$ is upper semicontinuous, $M$ is constant on each component, so $H(a_i)=H(b_i)$.
+- Hence $|E_\eta(w)|\le4(1+\eta)(F_+(4A_H-w)-F_-(-w))$. Integrating over $w$ gives $4A_VA_H+I_d$.
+- Total: $32A_VA_H+8(I_a+I_d)=40A_VA_H$ for each of $\Omega_{++}$ and $\Omega_{--}$.
+
+### 79. Theorem 18.2 (lines 4141–4201): Correct after a stated local fix
+
+*Part 1.*
+- (a) $\|\nu-{\rm Leb}\|_{\rm TV}=\frac12(\nu_{\rm sing}+\int|\rho_{\rm ac}-1|)$. At a regular value, $|\sum_w|J_w|^{-1}-\sum_w{\rm sgn}J_w|\le\sum_w|1-J_w|/|J_w|$ (degree $1$), and the area formula finishes the proof. The 2-step fiber map has $\int|\det DF-1|=A_{V_1}A_{H_1}$.
+- **(b) is false as stated.** The proof shows $|S|\le1-|E|+\varepsilon$ for $S=\mathbb T^2\setminus\Psi(E)$. That gives $|\Psi(E)|\ge|E|-\varepsilon$, not $\le|E|+\varepsilon$.
+  - *Counterexample:* $\Psi(x,y)=(\phi(x),y)$, where $\phi$ is a degree-1 piecewise-linear Z-fold of $\mathbb T$. It is the identity off $[q,p]$; on $[q,p]$ it has three branches of slope $+3,-3,+3$, each mapping onto $[q,p]$.
+  - $\phi_\#{\rm Leb}={\rm Leb}$ exactly, so $\varepsilon=0$. But the strip $E=[q,q+\frac{p-q}3]\times\mathbb T$ has $|\Psi(E)|=3|E|$.
+  - My script `referee-scripts/construct/check_sec18_image.py` confirms it: pushforward density $1\pm0.002$ on a grid, $|E|=0.1$, $|\Psi(E)|=0.3$.
+  - The degree-2 map $x\mapsto2x$ is a simpler counterexample to the statement as written, which assumes only continuity.
+  - *Fix:* add the hypothesis that $\Psi$ is injective, i.e. a homeomorphism. Then $\Psi^{-1}(\Psi(E))=E$, and $|\Psi(E)|-|E|={\rm Leb}(\Psi(E))-\Psi_\#{\rm Leb}(\Psi(E))\le\varepsilon$. Alternatively, state the lower bound $|\Psi(E)|\ge|E|-\varepsilon$.
+  - (1b) is not used elsewhere in §18. Test 2a in the script checks a case with small image and does not detect the problem.
+- (c)
+  - I rederived the identity (18.9): $\det D\Theta=(1+h_2'v_2')(1+v_1'h_1')+h_2'v_1'$.
+  - For the trap, I checked (i)–(iv) on $R$: the linear part of $r$ on $[0.1,0.9]$; $v+v_2\in[0.035,0.091]\frac\delta M\subset[0.1\eta_2,0.9\eta_2]$; $h_2'=\frac{40}9M$; $v_2'\ge\frac{\pi\sqrt3}4$.
+  - Then $|\det-1|\ge h_2'v_2'v_1'h_1'$. Integrating in $v$ gives $\frac49\delta$, and the active $u$-measure is $\frac\delta{96}$. So the bound is $\frac{5\pi\sqrt3}{972}M\delta^2\approx0.0280M\delta^2$.
+
+*Part 2.*
+- (a)
+  - The variational form of $\mathcal Q$ is correct.
+  - The quadratic form of $|\nabla\phi\circ V|^2$ in $\nabla\tilde\phi$ has determinant $1$ and smallest eigenvalue $(2/(|s|+\sqrt{s^2+4}))^2$.
+  - Sharpness is approached by single modes with $k_1/k_2\to t_*$. At $S=1$ the ratio $(t^2+1)/((t-S)^2+1)$ peaks at $t_*^2=2.618$.
+- (b) In the witness, column $x$ moves up by $x$ and row $y$ moves left by $y$, so $X_1(x_0,y_0)\equiv-y_0$ on the $K\times K$ block. Hence $M_{-y_0,y_0}\ge K$ and $\|M-J\|_F^2\ge K(K-1)^2$. I did not re-derive the operator identity (18.12) by hand. The script checks it exactly on $\mathbb Z_8^2$ (difference $0$).
+- (c)
+  - $n\mathbf 1_{n\ge2}\le2(n-1)_+$ gives fold $\le2\,$empty.
+  - $K_V=1$: the empty set in row $y_0$ is $I\setminus(I+\Delta h)$, so $\#{\rm empty}\le{\rm TV}(h)\le2K_H$.
+  - $K_H=1$: the empty set is $E_{y_0}\setminus(E_{y_0}+\delta)$. Summing over $y_0$ first gives $\le{\rm TV}(v)\le2K_V$.
+
+### 80. §18.3 [NUMERICAL / HEURISTIC]
+
+- I recompiled `scripts/verify_sec18.c` with `-Werror` and reran it: 0.3 s, `TOTAL VIOLATIONS: 0`. Every number reproduces:
+  - $139$, $1.00000$, MONO-BOX minimum $0.6667$, $1.408$, $4.109$;
+  - TV $0.25912\le0.25920$;
+  - trap ratios $0.0587$, $0.0557$, $0.0542$ (all $\ge0.022$);
+  - cone bounds $1.6404$, $2.6180$, $5.8284$, $17.9443$;
+  - base cases $18\le24$;
+  - $L^2$ witnesses $76$, $728$, $2598$, with empty counts $24$, $126$, $307$ ($\le2K_VK_H$);
+  - commutator difference $0$.
+- §18.3.2 (adversarial searches, the STOPPED-ENERGY observation) is heuristic, labelled as such, and not used in any proof.

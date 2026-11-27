@@ -71,6 +71,11 @@ Updated 2026-11-27 04:04 EST, against `research.md` as of 2026-11-27 04:03 (2677
 - **The sharp construction** (13.1(3)): resets there are paid by spatial turning of the shear direction, $\ge\frac\pi2(1-\eta)n\asymp$ cost for every $p$, while the rank-2 mass tends to $0$. A proof of (S1) must charge resets to $|D_xb|$ itself.
 - **Route ruled out:** dwell-time bounds of the kind suggested in construct §14.4 (13.1(2)).
 - *Update 00:16:* Neon Theorem 13.3 (Correct) adds a cross-coupled 2D rising-sun inequality ($|\Omega_{++}|\le A_VA_H$). It gives quadratic bounds $\lesssim A_VA_H$ on resets for 2- and 4-epoch shear flows, with any folding, and bounds resets driven by a single epoch by $16A$ for any number of switches. (Q0) now reduces to resets assembled from many small epochs.
+- Prop 13.2 bounds lifted monotone shear flows ($E_\varepsilon<20+2A$). Its hypothesis excludes every nontrivial torus flow, so it is a heuristic for why folding is needed.
+
+*Update 00:02 EST: Carbon Theorem 17.2 (correct after a local fix).*
+- **Route ruled out for (S2):** every pointwise bound on $\ell_L(u)$ by $g_{\rm Lag}$, the Jacobian reset count $m$, $\mathcal H_\varepsilon$, and linear (weak-$L^1$) maximal functions of $g_{\rm Lag}$ and $g_{\rm Eul}$. A cascade of cost $<\frac1n$ has all of these $O(1)$ on an open set where $\ell_L=L\to\infty$.
+- (S2) still holds for it, because the bad set has tiny area. So (S2), like (S1) (Neon 12.2(2)), can only be proved as an integral inequality.
 
 *Update 00:59 EST: Neon §14 (both theorems Correct; both are conditional reductions).*
 - **Toward (Q0)** (Theorem 14.1): (Q0) follows from a one-particle Lagrangian rising-sun bound (LRS), $|\Omega_{\rm Lag}(b)|\le C_0A\varphi(A)$. The large-scale and low-drift regimes are settled unconditionally. What remains is particles that drift farther than the witnessing scales in both directions.
@@ -142,11 +147,17 @@ Updated 2026-11-27 04:04 EST, against `research.md` as of 2026-11-27 04:03 (2677
 - The tiled dipoles $b_{\delta,N}$ satisfy (S1), and mixing with them costs $\Omega(L)$ (19.1).
 
 *Update 04:04 EST:* Carbon adopted the fixes to Theorems 21.2 and 21.3, which are now both Correct.
-- Prop 13.2 bounds lifted monotone shear flows ($E_\varepsilon<20+2A$). Its hypothesis excludes every nontrivial torus flow, so it is a heuristic for why folding is needed.
 
-*Update 00:02 EST: Carbon Theorem 17.2 (correct after a local fix).*
-- **Route ruled out for (S2):** every pointwise bound on $\ell_L(u)$ by $g_{\rm Lag}$, the Jacobian reset count $m$, $\mathcal H_\varepsilon$, and linear (weak-$L^1$) maximal functions of $g_{\rm Lag}$ and $g_{\rm Eul}$. A cascade of cost $<\frac1n$ has all of these $O(1)$ on an open set where $\ell_L=L\to\infty$.
-- (S2) still holds for it, because the bad set has tiny area. So (S2), like (S1) (Neon 12.2(2)), can only be proved as an integral inequality.
+*Update 04:31 EST: construct §18.*
+- Theorem 18.1 (Correct) settles (LRS) and unit-cost (Q0), with bound $139$, for **monotone** shear flows on $\mathbb R^2$. This is a restricted model with no analogue on $\mathbb T^2$.
+- Theorem 18.2 (Correct after a local fix): its image lemma (1b) is false as stated (counterexample in construct item 79); the other tools are correct.
+- (Q0) on $\mathbb T^2$ is still open.
+
+*Update 04:37 EST: Neon §20 (20.1 Correct; 20.2 correct after a local fix).*
+- **For every smooth flow, at all scales** (Theorem 20.1): resets driven by short level-set loops, bent squares (Jones's $\beta$-numbers) or hairpins contribute $O_{M,K}(A)$.
+- What remains are resets driven by flat, through-crossing, nearly parallel long level curves (angle spread $\le6/M$). (Q0) lies entirely in this class.
+- Two-family curvilinear shear flows conjugate exactly to pure $V+H$ shears (Theorem 20.2(3)).
+- The claimed "quantitative lock" to straight, $V+H$ or affine flows on each square is heuristic.
 
 | Claim (location in `research.md`) | Verdict | One line |
 |---|---|---|

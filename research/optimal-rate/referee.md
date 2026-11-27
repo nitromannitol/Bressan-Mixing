@@ -6,7 +6,7 @@ Background results used without a new check (checked in `earlier/referee.md`): T
 
 ## Status table
 
-Updated 2026-11-27 04:16 EST, against `research.md` as of 2026-11-27 04:15 (5154 lines). Rows for §19 use the 04:15 numbering (the same as 03:54); rows for §18 and earlier are unchanged (§18 was not edited). Rows for §10 use the 21:48 numbering, §11 the 22:38 numbering, §12 the 23:32 numbering (all unchanged), §13 the 23:53 numbering. Rows for §8 use the 20:35 numbering (unchanged at 21:02 except line 2714); rows for §9 use the 21:11 numbering. Line numbers up to line 1416 are those of the 14:37 version, which are unchanged; rows added at 16:49 use the 16:42 numbering; rows added at 17:22 use the 17:10 numbering, rows added at 18:03 use the 17:59 numbering (lines up to 1967 are unchanged at 18:23), and rows added at 18:27 use the 18:23 numbering. "Fixed" means that the fix has been made in `research.md` and I have checked the revised text. (Entries 1 and 2 were first stamped 13:40 and 13:55 by mistake. They were written at about 13:20 and 13:24.)
+Updated 2026-11-27 04:37 EST, against `research.md` as of 2026-11-27 04:31 (5363 lines; the 04:27 and 04:31 texts are identical). Rows for §20 use the 04:31 numbering; rows for §19 use the 04:15 numbering (unchanged); rows for §18 and earlier are unchanged (§18 was not edited). Rows for §10 use the 21:48 numbering, §11 the 22:38 numbering, §12 the 23:32 numbering (all unchanged), §13 the 23:53 numbering. Rows for §8 use the 20:35 numbering (unchanged at 21:02 except line 2714); rows for §9 use the 21:11 numbering. Line numbers up to line 1416 are those of the 14:37 version, which are unchanged; rows added at 16:49 use the 16:42 numbering; rows added at 17:22 use the 17:10 numbering, rows added at 18:03 use the 17:59 numbering (lines up to 1967 are unchanged at 18:23), and rows added at 18:27 use the 18:23 numbering. "Fixed" means that the fix has been made in `research.md` and I have checked the revised text. (Entries 1 and 2 were first stamped 13:40 and 13:55 by mistake. They were written at about 13:20 and 13:24.)
 
 
 **Sharp-target status (2026-11-26 21:37 EST).** The only target is now the sharp bound $\operatorname{cost}\ge cL/\log L$, through (S1) or (S2) of `~/bressan-neon-cp/SHARP-TARGET.md`. Claims toward either are refereed first, and each is tested against the construction of `refs/sweeping-parallel-bands.tex`. As of this time, **no result in any of the three research files claims (S1) or (S2)** for general flows.
@@ -68,6 +68,11 @@ Updated 2026-11-27 04:16 EST, against `research.md` as of 2026-11-27 04:15 (5154
 - **The sharp construction** (13.1(3)): resets there are paid by spatial turning of the shear direction, $\ge\frac\pi2(1-\eta)n\asymp$ cost for every $p$, while the rank-2 mass tends to $0$. A proof of (S1) must charge resets to $|D_xb|$ itself.
 - **Route ruled out:** dwell-time bounds of the kind suggested in construct §14.4 (13.1(2)).
 - *Update 00:16:* Neon Theorem 13.3 (Correct) adds a cross-coupled 2D rising-sun inequality ($|\Omega_{++}|\le A_VA_H$). It gives quadratic bounds $\lesssim A_VA_H$ on resets for 2- and 4-epoch shear flows, with any folding, and bounds resets driven by a single epoch by $16A$ for any number of switches. (Q0) now reduces to resets assembled from many small epochs.
+- Prop 13.2 bounds lifted monotone shear flows ($E_\varepsilon<20+2A$). Its hypothesis excludes every nontrivial torus flow, so it is a heuristic for why folding is needed.
+
+*Update 00:02 EST: Carbon Theorem 17.2 (correct after a local fix).*
+- **Route ruled out for (S2):** every pointwise bound on $\ell_L(u)$ by $g_{\rm Lag}$, the Jacobian reset count $m$, $\mathcal H_\varepsilon$, and linear (weak-$L^1$) maximal functions of $g_{\rm Lag}$ and $g_{\rm Eul}$. A cascade of cost $<\frac1n$ has all of these $O(1)$ on an open set where $\ell_L=L\to\infty$.
+- (S2) still holds for it, because the bad set has tiny area. So (S2), like (S1) (Neon 12.2(2)), can only be proved as an integral inequality.
 
 *Update 00:59 EST: Neon §14 (both theorems Correct; both are conditional reductions).*
 - **Toward (Q0)** (Theorem 14.1): (Q0) follows from a one-particle Lagrangian rising-sun bound (LRS), $|\Omega_{\rm Lag}(b)|\le C_0A\varphi(A)$. The large-scale and low-drift regimes are settled unconditionally. What remains is particles that drift farther than the witnessing scales in both directions.
@@ -139,11 +144,17 @@ Updated 2026-11-27 04:16 EST, against `research.md` as of 2026-11-27 04:15 (5154
 - The tiled dipoles $b_{\delta,N}$ satisfy (S1), and mixing with them costs $\Omega(L)$ (19.1).
 
 *Update 04:04 EST:* Carbon adopted the fixes to Theorems 21.2 and 21.3, which are now both Correct.
-- Prop 13.2 bounds lifted monotone shear flows ($E_\varepsilon<20+2A$). Its hypothesis excludes every nontrivial torus flow, so it is a heuristic for why folding is needed.
 
-*Update 00:02 EST: Carbon Theorem 17.2 (correct after a local fix).*
-- **Route ruled out for (S2):** every pointwise bound on $\ell_L(u)$ by $g_{\rm Lag}$, the Jacobian reset count $m$, $\mathcal H_\varepsilon$, and linear (weak-$L^1$) maximal functions of $g_{\rm Lag}$ and $g_{\rm Eul}$. A cascade of cost $<\frac1n$ has all of these $O(1)$ on an open set where $\ell_L=L\to\infty$.
-- (S2) still holds for it, because the bad set has tiny area. So (S2), like (S1) (Neon 12.2(2)), can only be proved as an integral inequality.
+*Update 04:31 EST: construct §18.*
+- Theorem 18.1 (Correct) settles (LRS) and unit-cost (Q0), with bound $139$, for **monotone** shear flows on $\mathbb R^2$. This is a restricted model with no analogue on $\mathbb T^2$.
+- Theorem 18.2 (Correct after a local fix): its image lemma (1b) is false as stated (counterexample in construct item 79); the other tools are correct.
+- (Q0) on $\mathbb T^2$ is still open.
+
+*Update 04:37 EST: Neon §20 (20.1 Correct; 20.2 correct after a local fix).*
+- **For every smooth flow, at all scales** (Theorem 20.1): resets driven by short level-set loops, bent squares (Jones's $\beta$-numbers) or hairpins contribute $O_{M,K}(A)$.
+- What remains are resets driven by flat, through-crossing, nearly parallel long level curves (angle spread $\le6/M$). (Q0) lies entirely in this class.
+- Two-family curvilinear shear flows conjugate exactly to pure $V+H$ shears (Theorem 20.2(3)).
+- The claimed "quantitative lock" to straight, $V+H$ or affine flows on each square is heuristic.
 
 | Claim (location in `research.md`) | Verdict | One line |
 |---|---|---|
@@ -222,6 +233,8 @@ Updated 2026-11-27 04:16 EST, against `research.md` as of 2026-11-27 04:15 (5154
 | Theorem 19.1 (lines 4987–5007) | **Correct** | The tiled dipole flow $b_{\delta,N}$, and any composition of shifted, rotated or rescaled copies of it, has $E_\varepsilon(\mu,X_1^{\pm1})\le\frac{2\log C_{\rm Lip}}{C_0}A$. Mixing $A_1$ therefore costs $\Omega(L)$: this family is not a counterexample. |
 | Theorem 19.2 (lines 5031–5090) | **Correct** (precision points adopted at 04:15) | For every smooth flow and all three couplings: (a) resets with $r_r\ge\frac1{12}$: $\le24\sqrt2A$; (b) each dyadic shell: $\le192A$ (so $\lesssim AL$ in total); (c) **resets driven by level-set components of perimeter $\le\kappa R$, summed over all scales: $\le384\sqrt2\kappa A$**. (2) A localized form of 18.1 for components supported on material regions. (3) What remains: resets that are slow for their scale, have low strain, and are driven by large sheets. Pure shears lie entirely there. *Precision points adopted at 04:15:* the statement now limits "100%" to each tiling's own active scale with support area $\le\frac12$, and (3)(iii) now says "driven by the part carried by components of perimeter $>\kappa R$". The §19 introduction (lines 4978–4980) and §20 still use the old wording. |
 | Theorem 19.3 (lines 5098–5131) | **Correct** | (1) For any pure $S_V+S_H$ flow, even with folding: $\int\operatorname{osc}_{x_0}(\hat X_{t,1}-x_0)\,dy_0\le\min(1,A_V)A_H$, and $W_\infty$ is at most half of that. (2) $\#{\rm empty}(x+f(x))\le\frac12{\rm TV}(f)$ on $\mathbb Z_N$, and $\sum_{y_0}\operatorname{osc}\le2K_VK_H$, sharp. |
+| Theorem 20.1 (lines 5187–5249) | **Correct** | (1) A multiscale peak-cap lemma: $\sum_nH_n|\mathcal P_n(f)|\le4\,{\rm TV}(f)$. (2) **For every smooth flow, summed over all scales**: resets driven by short level-set loops ($\le4345MA$), bent squares ($\le4888C_{\rm PJ}K^2M^3A$, by Jones's traveling-salesman theorem) or hairpins ($\le1.18\cdot10^5MA$) are bounded. (3) In the remaining flat squares, all long level-curve arcs of $b_\iota$ cross through $MQ$ and are parallel to within $\sin\theta\le6/M$ (Jordan crosscut). A genuine general-flow reduction. *Cosmetic:* the final strip width should be about $2(\frac1K+\frac{9.1}M)R$, not $2(\frac1K+\frac{6\sqrt2}M)R$. |
+| Theorem 20.2 (lines 5257–5339) | **Correct after a stated local fix** | (1) $|Db|_F^2=(\partial_{n^\perp}v)^2+(v\kappa)^2+2(\partial_nv)^2$, and the curvature coarea law. (2) Local straight-shear, rotation-corrected, $V+H$ and crossed-sheet rigidity bounds (20.8)–(20.12), all without $C^2$ norms. (3) Two-family curvilinear shear flows conjugate exactly to pure $V+H$ shears, with explicit cost and $E_\varepsilon$ transfer. *Fix:* the cost bound in (20.11) is proved only with constant $\sqrt2$; the Jensen step does not give $1$. The decay claim for a circular ring is numerical only. The "quantitative lock" in the closing remark and in §21 is heuristic: 20.1 does not give small $\int|\partial_{e_\iota}b_\iota|$. |
 
 ## Entries
 
@@ -2457,3 +2470,91 @@ New: §19 (lines 4971–5146), with Theorems 19.1–19.3. The summary is now §2
   - Line 5081 (the proof) adds the support-area condition.
 - The introduction (lines 4978–4980) and the summary in §20 (line 5151) still use the old wording ("100% of ... arbitrary overlapping ... compositions", "level-set component perimeters $\ell_\nu>\kappa R$"). This is cosmetic: please align them with the statement.
 - The verdict stands: Correct.
+
+## Entry 35 — 2026-11-27 04:37 EST (snapshot of `research.md` as of 2026-11-27 04:31, 5363 lines)
+
+New: §20 (lines 5147–5355). The summary is now §21. The introduction of §19 (lines 4978, 4980) now uses the corrected wording of 19.2, and §19 is otherwise unchanged.
+- §20 is a structural reduction for **general** smooth flows on the reset route to (S1), so I gave it top priority.
+- It proves neither (S1) nor (H-COUPLE-WEAK/TS/END) for general flows, and claims no construction.
+- Theorem 20.1 is correct. Theorem 20.2 is correct after a local fix.
+
+### 137. Theorem 20.1 (lines 5187–5249): Correct
+
+*Part 1 (peak caps).*
+- (i) The global maximizer and $k=\lfloor2f(s_{**})/H\rfloor-1$ give a cap strictly inside $(s_1,s_2)$.
+- (ii) Caps of one scale are disjoint.
+- (iii)
+  - For $y$ in the band $I_{J,k}$ of width $H/4$, the component $C_J(y)$ has height in $(H/4,H)$, an interval of ratio $4$. So at most two scales $n$ use the same component, and at most one cap per scale.
+  - For $y$ off the countable set of local-minimum values, distinct interior components have distinct endpoints, so their number is $\le\frac12\#f^{-1}(y)$.
+  - Banach's indicatrix then gives $\frac14\sum_nH_n|\mathcal P_n|\le{\rm TV}(f)$.
+
+*Part 2 (four-way split).*
+- The short-loop filling identity is correct.
+  - $\mathbf 1_E$ and $\sigma_j\mathbf 1_{D(\gamma_j)}$ have the same jump across each short loop.
+  - Every component of the complement of the long loops contains a point outside the (disjoint, nested) short disks, because its boundary contains a whole long loop of diameter $>4MR$.
+- The four-category inequality for $|b(X_tv)-b(X_tu)|$ follows by splitting the $\lambda$-integral according to the category of the common square.
+- (b) $2|D|\le2d_j^2\le d_j\mathcal H^1(\gamma_j)$, and $\sum_{2^n\le4M/d_j}2^n<8M/d_j$, so the total is $3072\sqrt2MA$.
+- (c)
+  - $\widehat{MQ}_\alpha\subset3Q^*$, so $\beta(3Q^*)\ge\frac13\beta$.
+  - At most $4M^2$ squares (over the 4 grids) map to each $Q^*$.
+  - Chebyshev gives $9K^2M^2\beta^2$, and $\ell(Q^*)=MR$ gives the factor $36K^2M^3$. Jones's theorem for the connected lift $\hat\gamma_j$ (length $\le2\mathcal H^1(\gamma_j)$) finishes. Only $X_tu$ is used, so the factor is $48$.
+- (d)
+  - The end caps are separated: the normal offset is $<0.9R$ and the tangential distance is $>(\frac M2-0.1)R$.
+  - For a hairpin, the projection onto a direction $u_q$ within $\frac\pi{16}$ of $-e_L$ has a peak of height $>0.49MR-0.99R\ge\frac M3R$, and Part 1(i) gives a cap.
+  - At most $4(M+1)^2$ squares share a cap maximizer, and the sixteen directions give $16\,\mathcal H^1(\hat\gamma_j)$. This yields $1734M$.
+
+*Part 3 (parallelism).*
+- If $\sin\theta>6/M$, the two strips meet only within $0.29MR$ of the center. Then $z\cdot n_1-d_1$ has opposite signs, of size $>1.27R$, on the two end caps of $\alpha_0$.
+- The through-crossing arc $\alpha_1\subset S_1$ is a crosscut of $\widehat{MQ}$, and the boundary arcs between its endpoints contain $E_0^+$ and $E_0^-$ respectively. So $\alpha_0$ must meet $\alpha_1$, which contradicts disjointness of level curves.
+- *Cosmetic:* the rotation pivot on $\{z\cdot e_Q=0\}$ can lie up to about $0.8R$ from the center, outside $\hat Q$. The final strip width is then about $2(\frac1K+\frac{9.1}M)R$ rather than $2(\frac1K+\frac{6\sqrt2}M)R$. This changes no conclusion.
+
+*What it means.* This is a real all-scale reduction for **every** smooth flow, with constants polynomial in $M$ and $K$. Resets driven by short loops, curved level sets or hairpins are bounded by $O_{M,K}(A)$. What remains are resets driven by flat, through-crossing, nearly parallel long level curves of $b_1$ and $b_2$. That remainder contains all of (Q0).
+
+### 138. Theorem 20.2 (lines 5257–5339): Correct after a stated local fix
+
+*Part 1.*
+- In the frame $\{n,n^\perp\}$, the entries of $D\tilde b$ are $\partial_nv$, $\partial_{n^\perp}v$, $v\kappa_e$ and $-\partial_nv$ (the trace is $0$). This gives (20.6).
+- The coarea formula with $|\nabla\psi|=v$ gives (20.7).
+- Here "streamline rotation along trajectories" means the advective turning $|(b\cdot\nabla)n|=|v\kappa_e|$, as in Theorem 12.1(2).
+
+*Part 2.*
+- The 1D Poincaré constant $\frac R2$ is sharp.
+- (a)
+  - $r_\parallel$ comes from Poincaré in $\xi$. For $r_\perp$, the mean-zero 2D bound uses $\partial_\eta b_\perp=-\partial_\xi b_\parallel$.
+  - Since $|a|+\frac12|b|\le\frac{\sqrt5}2|(a,b)|$, this gives (20.8).
+  - For (20.9): the Loomis–Whitney product gives the $\perp$ bound. For the $\parallel$ bound, $\|h\|_2^2\le\|\partial_\xi h\|_1(\|\partial_\xi h\|_1+\|\partial_\eta h\|_1)$, and $\|\partial_\eta h\|_1\le2\|\partial_\eta b_\parallel\|_1$.
+  - (20.10): $\omega_Q(z-z_Q)^\perp=\omega_Q\xi e^\perp-\omega_Q\eta e$, so $\tilde r_\parallel=r_\parallel$ and $\tilde r_\perp$ has mean $0$.
+  - The "in particular" claim, that for a circular shear ring the rotation-corrected residual decays like $O(\kappa_0R)$, is **not proved** in the text. Test 3B supports it numerically. It is plausible, since $\partial_\xi b_\perp-\omega_Q$ varies by $O(\kappa_0R|v'|)$ across $Q$. Please prove it or label it numerical.
+- (b) The residual bound is correct: $\frac R2+\frac R2$, using $\partial_yb_2=-\partial_xb_1$.
+  - **The cost bound $\int_Q|Db^{VH}|_F\le\int_Q|Db|_F$ is not proved.** The two averaged entries $F(y)=\overline{\partial_yb_1}^x$ and $G(x)=\overline{\partial_xb_2}^y$ average over *different* variables. So Jensen applied to $|(F,G)|$ does not compare with $\int|(\partial_yb_1,\partial_xb_2)|$ at the same point.
+  - What Jensen does give is $\int|Db^{VH}|_F\le\int(|F|+|G|)\le\int(|\partial_yb_1|+|\partial_xb_2|)\le\sqrt2\int|Db|_F$.
+  - I tested constant $1$ numerically (`referee-scripts/check_sec20_vh.py`). For $\psi=g(x/s)g(y/s)$ with $g=\sin^2(\pi\cdot)$ the ratio is $0.72$–$0.95$. A corner analysis of plateau bumps gives negative corner terms ($-0.12$, $-0.19$). So I found no counterexample, but no proof either.
+  - *Fix:* state the cost bound with $\sqrt2$, or supply a proof.
+- (c)
+  - I checked the identity $\partial_{u_2}F_1-\partial_{u_1}F_2=\sigma w+(e_1\cdot e_2)(\partial_{u_1}F_1-\partial_{u_2}F_2)$, using $e_2\cdot\nu_1=\sigma=-e_1\cdot\nu_2$, together with $|\mathcal R|\le2X$, where $X:=|\partial_{e_1}b_1|+|\partial_{e_2}b_2|$.
+  - The good slices $a_1$ and $b_1$ have average $\le\frac4L$.
+  - I checked $\int|\tilde F_1'-\gamma|\le\frac2L\iint(|\mathcal R|+8|\partial_{u_2}F_2|)$, then Poincaré, then multiplication by $|\sigma|$. This gives $10X\cdot\frac R2=5RX$ for the first line.
+  - The affine limit is divergence-free: $\partial_1b_1=\gamma/\sigma=-\partial_2b_2$.
+  - In the consequences (i)–(ii), dividing by $\nu_{1,1}$ or $\nu_{2,2}$ reintroduces factors $1/|\nu_{i,i}|$, which the text mentions.
+
+*Part 3.*
+- $D\Phi\,\nabla^\perp\phi_1=(0,\det D\Phi)=(0,1)$ and $D\Phi\,\nabla^\perp\phi_2=(-1,0)$. So the conjugate flow is exactly a pure $V+H$ shear.
+- The cost: $D\tilde b=D\Phi\,Db\,D\Phi^{-1}+M\,D\Phi^{-1}$ with $|M|_F\le|D^2\Phi|_F|b|$. Also $\|b\|_1\le\frac1{\sqrt2}\|Db\|_1$, since $b=\nabla^\perp H$ has mean $0$. This gives (20.13).
+- (20.14) uses the bi-Lipschitz bound on $d_\varepsilon$ (with $M_{\rm Lip}\ge1$) and subadditivity of $\log^+$.
+- This is a correct transfer: a sharp (S1) bound for pure $V+H$ shears would extend to these curvilinear flows, with constants depending on $\Phi$.
+
+*The closing remark and §21 (heuristic, not proved).* The remark says that $\operatorname{div}b=0$ "quantitatively locks each square" to a straight shear, a $V+H$ shear or an affine flow. This combines 20.1 and 20.2(2)(c), but the bridge is missing.
+- Theorem 20.1(3) gives only the geometry of the flat long-sheet level curves of each $b_\iota$: they lie in thin, nearly parallel strips.
+- Theorem 20.2(2)(c) needs $\int_P(|\partial_{e_1}b_1|+|\partial_{e_2}b_2|)$ to be small compared with what drives the reset. 20.1 does not give this.
+- So the description of the remaining gap in §21 ("locks each square to...") should be marked heuristic.
+
+### 139. §20.3 [NUMERICAL]
+
+- I recompiled `scripts/test_sec20_sheet_straightening.c` with `-Werror` and reran it: 1.1 s, 5/5 `PASS`. Every number reproduces:
+  - peak caps $1.0000$, $0.7904$, $1.0287$;
+  - Jones sums $0.11110$, $0.06737$, $0.05329$;
+  - $\sin\theta$ $0.14436$ and $0.07498$;
+  - identity error $1.10\cdot10^{-15}$;
+  - ring ratios $0.03799\to0.02969$ (raw) and $0.03932\to0.00466$ (rotation-corrected);
+  - conjugation error $1.08\cdot10^{-13}$, cost ratio $0.8702$;
+  - rigidity ratios $\le0.01985$.
