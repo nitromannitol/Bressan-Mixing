@@ -2092,3 +2092,345 @@ In addition, three **proved sharp obstructions** delineate exactly which proof s
 **Exact remaining frontier:**
 1. *Pure $S_V + S_H$ (and $S_V + S_H + R_{\mathrm{half}}$) at $m_{\mathrm{sw}} = \infty$:* Prove the scale-invariant $L^2$-Jacobian inequality $\int_{\mathbb R^2}(\log^+\max(|a|, |d|))^2\,dz \le C c_V c_H$ (proved with $C = 1$ for $m_{\mathrm{sw}} \le 3$ in Theorem 9.2(3), bounded for every fixed $m_{\mathrm{sw}} = O(1)$ in Theorem 10.2(3), and supported with ratio $\le 0.42$ under adversarial hill-climbing in §10.4) and its finite-scale single-band $\theta$-gain counterpart — which by §9.4 would immediately improve Question A below $\sqrt{L}$, Corollary 7.2 to $\Omega(L/\sqrt{K})$, and balanced $S_V + S_H + R_{\mathrm{half}}$ unconditionally to $\Omega(L^{\frac{1}{2-\theta}})$ (up to $L^{2/3}$ at $\theta = \frac{1}{2}$).
 2. *Full balanced $S_V + S_H + R$ with quarter-turns:* By Proposition 10.1, breaking $\Omega(\sqrt{L})$ unconditionally when quarter-turns are present cannot pass through a single-band $m_q^\theta$ estimate; it requires a genuinely multi-scale / cross-band charging mechanism (analogous to the turn-hit segment decomposition of `refs/turns-and-shears.tex`, but capable of controlling pure 2D $S_V + S_H$ segments between turn hits).
+
+
+---
+
+## 12. Isochronous Nested-Ellipse Flows, Exact Small-Case Costs, and $\Omega(J)$ Lower Bounds for Interleaved Multi-Width Smooth Turns & Exchanges (2026-11-26 21:15 EST)
+
+Following the supervisor's new lead — testing whether Neon's smooth isochronous nested-ellipse Hamiltonian flow (`refs/neon-notes.md` §7.10, Theorem 7.8) or any other smooth divergence-free flow can perform the turns ($Q_I$) or exchanges ($E_I$) of $J$ widths simultaneously at total cost $o(J)$ while preserving the interleaving required to bypass `refs/neon-notes.md` Corollary 4.2 — we carry out exact small-case smooth cost computations (§12.1) and prove four complementary structural theorems (§§12.2–12.5):
+1. **Exact small-case costs (`scripts/verify_sec12.c`, §12.1 `[NUMERICAL]`):** We compute exact analytic-Hessian smooth costs of (a) Neon's isochronous nested-ellipse flow $\psi_{\mathrm{ell}}$ ($\Theta(\sqrt{J})$ scaling: $9.066$ at $J=2$ to $15.577$ at $J=48$) vs. an improved uniform-$O(1)$ isochronous nested-ellipse flow $\psi_{\mathrm{ell}}^*$ (converging to $7.373$ at $R_1 = 2^{48}$); (b) the rounded-square $H_p$ realization of `refs/sweeping-parallel-bands.tex` for $(B, J) \in \{4, 8\} \times \{1, 2, 3, 4\}$ (matching discrete $\max(s_1, s_2)^2$ cost $15 J$ and exact smooth cost $\approx 152.8 J$ at $p = 16$); and (c) simultaneous multi-scale checkerboard superpositions — where static superposition suffers complete **advective decoherence** ($L^1$ distance $0.0713$ from $T_2$ vs. $0.0300$ from coarse $Q_1$ alone), while the exact comoving pushforward flow $X_t = X_t^{(1)} \circ \cdots \circ X_t^{(J)}$ dips via Khintchine cancellation to $0.765\times$ sequential at $J = 4$ before **exploding exponentially** past sequential cost at $J = 8$ ($1.059\times$, Layer 8 reaching $4.90\times$ Layer 1) due to intermediate non-rigid square distortion ($\|D X_{1/2}^{(\infty)}\|_{\mathrm{op}} = \phi$).
+2. **Isochronous nested-ellipse sharpening & steady-flow obstructions (Theorem 12.1 `[PROVED]`):** We prove analytically that $\psi_{\mathrm{ell}}^*$ achieves exact half-turns across arbitrary scale ratio $R_1 = 2^J$ at **uniform $O(1)$ smooth cost** independent of $J$, and simultaneously prove **why** neither $\psi_{\mathrm{ell}}^*$ nor *any* steady autonomous smooth divergence-free flow can perform $J$ widths of area-$\Theta(1)$ turns: every steady flow partitions $\mathbb T^2$ into disjoint orbit-diameter shells ($\sum_{j=1}^J |S_j| \le 1$), and $90^\circ$ isochronous quarter-turns on nested ellipses force $a(\lambda) \equiv b(\lambda)$ (zero aspect-ratio variation).
+3. **Exact box-turn and strip-exchange lower bounds (Proposition 12.2 `[PROVED]`):** Any smooth divergence-free flow supported in a $w \times h$ box executing a half-turn costs $\ge (1 - \frac{2\gamma}{w h})\max(w, h)^2$ (matching `refs/sweeping-parallel-bands.tex` Lemma 2 up to an absolute constant and proving $C_1(R) \ge c R_1$ for any smooth realization of Neon's `psi_unit`), a square quarter-turn costs $\ge \frac{2\sqrt{2}}{3}(1 - \frac{3\gamma}{\ell^2})\ell^2$, and *any* strip exchange $E_I$ inside $[0, 2\ell]\times\mathbb T$ — even without cutting into rows of height $\ell$ — costs $\ge 2\sqrt{2}(\ell - \gamma)$.
+4. **Unconditional global exchange lower bound across single/multiple fronts (Theorem 12.3 `[PROVED]`):** Upgrading Theorem 1.2, any global smooth divergence-free field $b_{\mathrm{rest}}$ (isochronous, non-local, simultaneous, time-dependent) obeys an instantaneous **bidirectional exchange flux bound** completely invariant under arbitrary oscillating rigid drifts $\bar v_1(t)$ and front speeds $\gamma'(t)$, plus a weighted multi-front crossing bound forcing $\operatorname{cost}(b_{\mathrm{rest}}) \ge \frac{4}{\sqrt{3}}(2 J - 1 - \frac{4}{B - 1} - \eta) = \Omega(J)$ for the exchanges of `refs/sweeping-parallel-bands.tex`.
+5. **Space-time localized displacement rigidity & $\Omega(J / M_{\mathrm{ov}})$ lower bound for interleaved smooth schemes (Lemma 12.4, Theorem 12.5, Corollary 12.6 `[PROVED]`):** Generalizing `refs/neon-notes.md` Proposition 4.1 and Corollary 4.2 to **anisotropic space-time tubes** $\mathcal T_{j, \alpha}$ (horizontal halo $\kappa_0\ell_j$, vertical halo $\frac{5}{8}\ell_j$), we prove $\operatorname{cost}(b) \ge c(\theta_0, \kappa_0)\,\frac{J}{M_{\mathrm{ov}}}$ for *arbitrary* interleaved multi-width smooth divergence-free schemes of space-time tube overlap multiplicity $M_{\mathrm{ov}}$. In `refs/sweeping-parallel-bands.tex` (for all $B \ge 8$, $J \ge 1$, and global error $\eta \le \frac{1}{16}$), the interior active column tubes ($2\ell_j \le e \le 1 - 2\ell_j$) have **exact space-time disjointness $M_{\mathrm{ov}} = 1$** and **zero intersection with all smoothed shears $S_t$** (missing both the moving front $x = t$ and the return edge $x = 0 \equiv 1$), yielding unconditional $\Omega(J)$ lower bounds both for the turns alone ($\operatorname{cost}(b_{\mathrm{turns}}) \ge \frac{7}{928} J$) and for the combined turn-and-exchange flow ($\operatorname{cost}(b_{\mathrm{turns+exch}}) \ge \frac{3}{664} J - \frac{3}{1162}$). Thus any smooth divergence-free scheme performing $J$ widths of turns at cost $o(J)$ **must** force space-time tube overlap $M_{\mathrm{ov}} = \omega(1)$ (which §12.1 and §12.6 show collides directly with advective decoherence and non-rigid intermediate distortion).
+
+---
+
+### 12.1 Exact Small-Case Smooth Costs and Multi-Width Superposition Tests [NUMERICAL — 2026-11-26 21:15 EST]
+
+All computations were executed in compiled C (`scripts/verify_sec12.c`, `clang -O2 -Wall -Wextra -lm`, $0$ warnings, exact analytic Hessians with adaptive multi-zone quadrature).
+
+#### 1. Exact smooth cost $\int_{\Omega_1}|D^2\psi|_F\,dX\,dY$ of a single isochronous nested-ellipse half-turn ($R_1 = 2^J$, $J \in \{2,\dots,48\}$)
+
+Using 5-zone adaptive quadrature ($\lambda \in [0,\frac18], [\frac18,\frac14], [\frac14,\frac34], [\frac34,\frac78]$ with cubic clustering near $\lambda = \frac14$ and $\frac{\pi}{2} - \theta = \frac{\pi}{2} s^6$ resolving the top boundary layer down to $r^{-1/2} \sim 2^{-24}$):
+
+| $J$ ($R_1 = 2^J$) | Neon Mode A (`[1/4,3/4]`) | Neon Mode A **TOTAL** | Mode B $b = b_0 + \frac12 a$ (`[1/8,1/4]`) | Mode B (`[1/4,3/4]`) | Mode B **TOTAL** (`XX`, `XY`, `YY`) |
+|---|---|---|---|---|---|
+| $2$ ($4$) | $2.670$ | **$9.066$** | $1.154$ | $1.484$ | **$6.596$** ($4.65,\ 1.50,\ 2.12$) |
+| $4$ ($16$) | $3.627$ | **$10.017$** | $1.112$ | $1.894$ | **$6.904$** ($4.89,\ 1.59,\ 2.12$) |
+| $8$ ($256$) | $4.789$ | **$11.178$** | $1.180$ | $2.180$ | **$7.240$** ($5.20,\ 1.61,\ 2.12$) |
+| $16$ ($65{,}536$) | $6.172$ | **$12.562$** | $1.220$ | $2.273$ | **$7.371$** ($5.33,\ 1.61,\ 2.12$) |
+| $24$ ($1.68\times 10^7$) | $7.147$ | **$13.536$** | $1.223$ | $2.279$ | **$7.380$** ($5.34,\ 1.61,\ 2.12$) |
+| $32$ ($4.29\times 10^9$) | $7.929$ | **$14.319$** | $1.215$ | $2.280$ | **$7.372$** ($5.33,\ 1.61,\ 2.12$) |
+| $48$ ($2.81\times 10^{14}$) | $9.188$ | **$15.577$** | $1.215$ | $2.280$ | **$7.373$** ($5.33,\ 1.61,\ 2.12$) |
+
+- Neon's Mode A (`[0,1/8]=0.617`, `[1/8,1/4]=0.900`, `[3/4,7/8]=4.872`) grows steadily as $\Theta(\sqrt{J})$ on $[\frac14, \frac34]$, whereas our optimized Mode B (`[0,1/8]=0.617`, `[3/4,7/8]=3.261`) converges uniformly to **$7.373$** even at aspect ratio $R_1 = 2^{48}$.
+- Direct adaptive-step RK4 integration of Mode B at $R_1 = 2^{12}$ ($Y_0 = 0.15$, $X_0 = 0.6\cdot 2^{-(k+2)}$, $k \in \{2, 4, 6, 8\}$, $2393\text{–}2638$ steps) confirmed the exact half-turn $(X(1), Y(1)) = (-X_0, -Y_0)$ with relative $X$-error $\le 1.93\times 10^{-8}$, absolute $Y$-error $\le 1.56\times 10^{-8}$, and zero overshoot $\max_{t\in[0,1]} |X(t)|/X_0 \in [1.0809, 1.0909] < 1.31$ ($0$ failures).
+
+#### 2. Exact 3-zone smooth cost of `refs/sweeping-parallel-bands.tex` turns ($Q_I$) and exchanges ($E_I$)
+
+Using exact analytic Hessians of $H_p(z) = \frac{1}{2}\|z\|_{2p}^2$ on $(-1, 1)^2$ with 3-zone radial quadrature separating inner cutoff, core, and outer cutoff $\varepsilon_{\mathrm{out}} = 0.01/p$:
+
+| $p$ | Bad area frac | Isolated Sq Q-turn / $\ell^2$ | Isolated Sq H-turn / $\ell^2$ | Checkerboard Q-turn / $\ell^2$ (no outer cutoff) | $2\ell\times\ell$ H-turn / $\ell^2$ | One Exchange $E_I$ ($4$ H-turns) / $\ell^2$ |
+|---|---|---|---|---|---|---|
+| $1$ | $0.2319$ | $4.143$ | $8.287$ | $1.745$ | $22.126$ | $41.476$ |
+| $2$ | $0.0841$ | $5.517$ | $11.034$ | $2.475$ | $28.679$ | $54.053$ |
+| $4$ | $0.0284$ | $6.604$ | $13.209$ | $3.119$ | $33.695$ | $63.751$ |
+| $8$ | $0.0103$ | $7.251$ | $14.502$ | $3.515$ | $36.652$ | $69.480$ |
+| $16$ | $0.0048$ | $7.604$ | $15.208$ | $3.737$ | $38.250$ | $72.583$ |
+| $32$ | $0.0030$ | $7.792$ | $15.583$ | $3.858$ | $39.091$ | $74.219$ |
+| $\infty$ (analytic) | $0$ | $8.000$ | $16.000$ | $4.000$ | $\approx 39.9$ | $\approx 75.9$ |
+
+Exact small-case breakdown of `refs/sweeping-parallel-bands.tex` at $p = 16$ ($\varepsilon_{\mathrm{out}} = 5\times 10^{-4}$, bad area $0.45\%$ per turn), compared with the discrete $\max(s_1, s_2)^2$ weight ($1\cdot\ell^2$ per $Q_I$ plus $2\cdot(4 + 2 + 1)\ell^2 = 14\ell^2$ per active column $\to 15 J$):
+
+| $(B, J)$ | Shear $2 B$ | Turns $Q$ | Exchanges $2 E$ | Last 2 cols | **Total Smooth Cost** | $(\text{Total} - \text{Shear})/J$ | Discrete $\max^2$ weight |
+|---|---|---|---|---|---|---|---|
+| $(4, 1)$ | $8.00$ | $7.61$ | $72.60$ | $2.000$ | **$90.20$** | $82.20$ | $8.00$ |
+| $(4, 2)$ | $8.00$ | $15.21$ | $199.65$ | $2.500$ | **$225.36$** | $108.68$ | $21.25$ |
+| $(4, 3)$ | $8.00$ | $22.82$ | $340.31$ | $2.625$ | **$373.75$** | $121.92$ | $35.81$ |
+| $(4, 4)$ | $8.00$ | $30.42$ | $484.37$ | $2.656$ | **$525.45$** | $129.36$ | $50.70$ |
+| $(8, 1)$ | $16.00$ | $7.61$ | $108.90$ | $2.000$ | **$134.50$** | $118.50$ | $11.50$ |
+| $(8, 2)$ | $16.00$ | $15.21$ | $249.56$ | $2.250$ | **$283.02$** | $133.51$ | $26.06$ |
+| $(8, 3)$ | $16.00$ | $22.82$ | $394.19$ | $2.281$ | **$435.29$** | $139.76$ | $41.01$ |
+| $(8, 4)$ | $16.00$ | $30.42$ | $539.32$ | $2.285$ | **$588.03$** | $143.01$ | $56.00$ |
+
+Asymptotically at large $B$, per-width smooth cost at $p = 16$ is $7.61$ (turns $Q$) $+ 145.20$ (exchanges $2 E$) $= 152.80$ per width (matching $15.00$ per width in discrete $\max(s_1, s_2)^2$ units).
+
+#### 3. Testing simultaneous multi-width checkerboard superpositions: Khintchine cancellation vs. advective decoherence & comoving Lyapunov blowup
+
+An alternating checkerboard of $+90^\circ$ and $-90^\circ$ rounded-square turns ($H_p$) has continuous velocity across all square edges (cutting per-width smooth cost in half, from $8$ to $4$, and giving mean-zero $D^2\psi_j$). Evaluating the **static superposition** $\psi_J = \sum_{j=1}^J \psi_{\mathrm{chk}, j}$ ($B = 4$, `explore_multiwidth.c` Part 3a) indeed exhibits sublinear Khintchine cancellation ($p = 8$: $3.591, 5.139, 7.793, 11.734$ at $J = 1, 2, 4, 8$, i.e. $0.409\times$ linear; scaling $\asymp \sqrt{J p}$). However, **both** dynamical realizations of simultaneous multi-width turns fail:
+- **Static superposition $b = b_{M=1} + b_{M=4}$ (`verify_sec12.c` Part 3b, $64\times 64$ grid, 160 RK4 steps, $p = 8$):** The coarse velocity ($\sim \ell_1$) sweeps fine cells ($\ell_2 = \ell_1/4$) rapidly across multiple fine vortices, averaging out the fine rotation (*advective decoherence*): $\|X_1^{\mathrm{sup}} - T_2\|_{L^1} = 0.07132$ (worse than the coarse turn $Q_1$ alone, $\|T_2 - Q_1\|_{L^1} = 0.06727$), while $\|X_1^{\mathrm{sup}} - Q_1\|_{L^1} = 0.03000$.
+- **Exact comoving pushforward $X_t = X_t^{(1)} \circ \cdots \circ X_t^{(J)}$ (`verify_sec12.c` Part 3a, $B = 2$, $p = 8$, exact leading pushforward gradient $A_j = D F_t^{(j-1)} (D b_j) (D F_t^{(j-1)})^{-1}$, $8$ time slices $\times$ $2000$ Halton points):** Eliminating advective decoherence by pushing fine vortices forward along the coarse flow initially saves $23.5\%$ via Khintchine cancellation at $J = 4$, but because rotating a square inside itself forces intermediate shear $\|D X_{1/2}^{(\infty)}\|_{\mathrm{op}} = \phi \approx 1.618$, the cumulative Jacobian $\|D F_t^{(j-1)}\|_F$ grows geometrically ($\sim 1.092^j$), driving each layer's cost up by $\sim 1.30\times$ per level and overtaking sequential cost by $J = 8$:
+
+| $J$ | $\mathbb E[\|D F_t^{(J-1)}\|_F]$ | Pushforward Layer $J$ cost | Comoving Sum $\int \|\sum_{j=1}^J A_j\|_F$ | Sequential $J \times L_1$ | Ratio Comov / Seq |
+|---|---|---|---|---|---|
+| $1$ | $1.414$ | $3.536$ | $3.536$ | $3.536$ | $1.0000$ |
+| $2$ | $1.574$ | $4.121$ | $5.633$ | $7.073$ | $0.7965$ |
+| $3$ | $1.715$ | $5.153$ | $8.281$ | $10.609$ | $0.7805$ |
+| $4$ | $1.867$ | $6.395$ | $10.826$ | $14.145$ | **$0.7653$** (min) |
+| $5$ | $2.033$ | $7.978$ | $13.943$ | $17.682$ | $0.7886$ |
+| $6$ | $2.215$ | $10.202$ | $17.821$ | $21.218$ | $0.8399$ |
+| $7$ | $2.414$ | $13.144$ | $23.147$ | $24.754$ | $0.9351$ |
+| $8$ | $2.636$ | **$17.319$** ($4.90\times L_1$) | **$29.953$** | $28.291$ | **$1.0588$** (blowup) |
+
+---
+
+### 12.2 Uniform-$O(1)$ Isochronous Nested-Ellipse Flow and Steady-Flow Obstructions [PROVED — 2026-11-26 21:15 EST]
+
+We first sharpen `refs/neon-notes.md` §7.10 Step 1 to uniform $O(1)$ smooth cost across arbitrary exponential aspect ratios, and then prove the exact topological and symmetry obstructions explaining why neither it nor any steady autonomous Hamiltonian flow can perform $J$ widths of area-$\Theta(1)$ turns.
+
+**Theorem 12.1 (Uniform-$O(1)$ isochronous nested-ellipse flow vs. steady-flow & symmetry obstructions).**
+1. *(Uniform-$O(1)$ isochronous nested-ellipse Hamiltonian)* *Fix any $R_1 \ge 4$, put $a_{\min} := \frac{1}{4 R_1} \le \frac{1}{16}$, and let $\chi_0, \chi_1, \chi_2$ be the smooth cutoffs of `refs/neon-notes.md` §7.10 Step 1, with $\chi_0$ symmetric about $\lambda = \frac{3}{16}$ (so $\int_{1/8}^{1/4} 2(1 - \chi_0) = \frac{1}{8}$). Keep $a(\lambda) := 4 a_{\min}\lambda\exp(\kappa\int_0^\lambda \chi_1)$ ($\kappa := \frac{1}{I_1}\log(\frac{R_1}{3})$), replace Neon's $b(\lambda)$ by*
+   $$
+   b_0(\lambda) \ :=\ \int_0^\lambda 2\big(1 - \chi_0(\xi)\big)\,d\xi,
+   \qquad
+   b(\lambda) \ :=\ b_0(\lambda) + \frac{1}{2} a(\lambda),
+   \tag{12.1}
+   $$
+   *and define $\psi_{\mathrm{ell}}^*(X, Y) := g(\lambda(X, Y))$ on $\Omega_1$ ($0$ outside) with $g(\lambda) := -\frac{1}{2}\int_\lambda^1 \chi_2(\xi)\,A'(\xi)\,d\xi$, $A(\lambda) := \pi a(\lambda) b(\lambda)$. Then $\psi_{\mathrm{ell}}^* \in C_c^\infty((-1/2, 1/2)\times(-1, 1))$, its Hamiltonian flow $\nabla^\perp\psi_{\mathrm{ell}}^*$ has exact period $T \equiv 2$ on $\Omega_{3/4}\setminus\{0\}$, maps every $(X, Y) \in \Omega_{3/4}$ to $(-X, -Y)$ at $\tau = 1$ with no overshoot ($X \le a(\lambda) < 1.19\,X < \frac{1}{4}$ for $X \in (a_{\min}, \frac{1}{8}], |Y| \le \frac{1}{5}$), and satisfies the **$R_1$-independent** smooth cost bound*
+   $$
+   \int_{\Omega_1} \big|D^2\psi_{\mathrm{ell}}^*(X, Y)\big|_F\,dX\,dY \ \le\ C_0(\chi_0, \chi_2) \ <\ \infty,
+   \tag{12.2}
+   $$
+   *where $C_0(\chi_0, \chi_2)$ depends only on the fixed cutoffs $\chi_0, \chi_2$ and is completely independent of $R_1 = 2^J$ (numerically $\le 7.39$ for all $R_1 \ge 4$).*
+2. *(Topological disjointness of orbit-diameter shells for ALL steady flows)* *Let $b(z)$ be **any** steady (time-independent) $C^1$ divergence-free velocity field on $\mathbb T^2$ with flow $X_t$. Define each point's orbit diameter $d_{\mathrm{orb}}(z) := \sup_{s, t \in [0, 1]} d(X_s(z), X_t(z))$. Then for any factor $B \ge 4$ and widths $\ell_j = B^{-j}$ ($j = 1, \dots, J$), the scale shells $S_j := \{z \in \mathbb T^2 : d_{\mathrm{orb}}(z) \in [\frac{1}{2}\ell_j,\, 2\ell_j)\}$ are pairwise disjoint, so*
+   $$
+   \sum_{j=1}^J |S_j| \ \le\ 1.
+   \tag{12.3}
+   $$
+   *In particular, no steady flow — isochronous or otherwise — can rotate area $\Theta(1)$ at $J$ well-separated widths simultaneously (at most one scale shell can exceed area $\frac{1}{2}$, and the average area across $J$ shells is $\le 1/J$).*
+3. *(4-fold symmetry rigidity for nested-ellipse quarter-turns)* *If a nested-ellipse Hamiltonian $\psi(X, Y) = g(\lambda(X, Y))$ (strictly increasing $a, b$, $g' > 0$ on $(\lambda_1, \lambda_2)$) has time-$\tau_0$ map agreeing with a $90^\circ$ rotation $(X, Y) \mapsto (-Y, X)$ on an open annulus $\Omega_{\lambda_2}\setminus\overline{\Omega_{\lambda_1}}$, then $a(\lambda) \equiv b(\lambda)$ on $(\lambda_1, \lambda_2)$ (circles only; zero aspect-ratio variation).*
+
+*Proof.*
+**Part 1.** Since $b_0(\lambda) = 2\lambda$ on $[0, \frac{1}{8}]$, $b_0'(\lambda) = 2(1 - \chi_0(\lambda)) \in [0, 2]$ is nonincreasing on $[\frac{1}{8}, \frac{1}{4}]$ with $b_0(\frac{1}{4}) = \frac{1}{4} + \frac{1}{8} = \frac{3}{8}$, and $b_0 \equiv \frac{3}{8}$ on $[\frac{1}{4}, 1]$, we have $a', b' > 0$ on $[0, 1]$, $a(1) = \frac{1}{3} < \frac{1}{2}$, and $b(1) = \frac{3}{8} + \frac{1}{6} = \frac{13}{24} < 1$. On $\Omega_{1/8}$, $a(\lambda) = 4 a_{\min}\lambda$ and $b(\lambda) = 2(1 + a_{\min})\lambda$, so $\psi_{\mathrm{ell}}^*$ is a quadratic polynomial near $0$ and vanishes outside $\Omega_{7/8}$, hence $\psi_{\mathrm{ell}}^* \in C_c^\infty((-1/2, 1/2)\times(-1, 1))$. Exact period $T \equiv 2$ on $\Omega_{3/4}\setminus\{0\}$ and the half-turn at $\tau = 1$ follow verbatim from `refs/neon-notes.md` §7.10 Step 1. For $X \in (a_{\min}, \frac{1}{8}]$ and $|Y| \le \frac{1}{5}$, necessarily $\lambda > \frac{1}{4}$, so $b(\lambda) \ge \frac{3}{8}$, $\frac{Y^2}{b(\lambda)^2} \le \frac{64}{225} < 0.285$, $\frac{X^2}{a(\lambda)^2} > 0.715$, and $X \le a(\lambda) < 1.19\,X < \frac{1}{4} = a(\frac{3}{4})$.
+
+To prove (12.2), we first record four elementary integrals for any $p, q > 0$ and $J_\theta := p\cos^2\theta + q\sin^2\theta$ on $[0, \frac{\pi}{2}]$:
+- $\int_0^{\pi/2} \frac{d\theta}{J_\theta} = \frac{\pi}{2\sqrt{p q}}$, $\int_0^{\pi/2}\frac{\cos^2\theta\,d\theta}{J_\theta} \le \frac{\pi}{2 p}$, and $\int_0^{\pi/2}\frac{\sin^2\theta\,d\theta}{J_\theta} \le \frac{\pi}{2\sqrt{p q}}$;
+- $\int_0^{\pi/2} \frac{\sin\theta\cos\theta\,d\theta}{J_\theta} = \frac{\log(p/q)}{2(p - q)} \le \frac{1 + |\log(p/q)|}{2\max(p, q)}$ (using $x\log(1/x) \le 1 - x$ for $x = \min(p, q)/\max(p, q) \in (0, 1]$);
+- $\int_0^{\pi/2} \frac{\cos^2\theta\sin^2\theta\,d\theta}{J_\theta^2} \le \frac{1}{p}\int_0^{\pi/2}\frac{\sin^2\theta\,d\theta}{J_\theta} \le \frac{\pi}{2 p\sqrt{p q}}$ and $\int_0^{\pi/2}\frac{\sin^4\theta\,d\theta}{J_\theta^2} \le \frac{\pi}{2 q\sqrt{p q}}$;
+- $\int_0^{\pi/2} \frac{\cos\theta\sin^3\theta\,d\theta}{J_\theta^2} = \frac{1}{2}\int_0^1 \frac{s\,ds}{(p(1 - s) + q s)^2} \le \frac{1}{2 p q}$ (since for $u = p/q > 0$, $\frac{u - 1 - \log u}{(u - 1)^2} \le \frac{1}{u} \iff 1 - u + u\log u \ge 0$).
+
+In elliptical coordinates $(X, Y) = (a(\lambda)\cos\theta, b(\lambda)\sin\theta)$, $dX\,dY = J\,d\lambda\,d\theta$ with $J := a' b\cos^2\theta + a b'\sin^2\theta =: p\cos^2\theta + q\sin^2\theta$, $\lambda_X = \frac{b\cos\theta}{J}$, $\lambda_Y = \frac{a\sin\theta}{J}$, and implicit differentiation of $F(X, Y, \lambda) = \frac{X^2}{a^2} + \frac{Y^2}{b^2} - 1 = 0$ gives $2\lambda_{XX} J = a b(F_{XX} + 2 F_{X\lambda}\lambda_X + F_{\lambda\lambda}\lambda_X^2)$ (and analogously for $\lambda_{XY}, \lambda_{YY}$), with $\psi_{XX} = g''\lambda_X^2 + g'\lambda_{XX}$, etc. Crucially, whenever $a''(\lambda) \equiv 0$, the leading $a^{-2}$ terms in $F_{XX} + 2 F_{X\lambda}\lambda_X + F_{\lambda\lambda}\lambda_X^2$ factor exactly as
+$$
+\frac{2}{a^2} - \frac{8 a' b\cos^2\theta}{a^2 J} + \frac{6 a'^2 b^2\cos^4\theta}{a^2 J^2}
+\ =\ \frac{2}{a^2}\!\left(1 - \frac{p\cos^2\theta}{J}\right)\!\left(1 - \frac{3 p\cos^2\theta}{J}\right)
+\ =\ \frac{2 q\sin^2\theta}{a^2 J}\!\left(1 - \frac{3 p\cos^2\theta}{J}\right),
+\tag{12.4}
+$$
+cancelling one power of $a$ against $q = a b'$. Using $|D^2\psi|_F \le |\psi_{XX}| + \sqrt{2}|\psi_{XY}| + |\psi_{YY}|$ and $4$-quadrant symmetry, we split $\Omega_{7/8}$ into four zones:
+- *Zone 1 ($\lambda \in [0, \frac{1}{8}]$):* $\psi_{\mathrm{ell}}^* = g(0) + \frac{\pi}{2}(\frac{b_1}{a_1} X^2 + \frac{a_1}{b_1} Y^2)$ with $a_1 = 4 a_{\min}$, $b_1 = 2(1 + a_{\min}) \le \frac{17}{8}$, so $\int_{\Omega_{1/8}}|D^2\psi_{\mathrm{ell}}^*|_F \le \frac{\pi^2}{64}(b_1^2 + a_1^2) < 0.72$.
+- *Zone 4 ($\lambda \in [\frac{3}{4}, \frac{7}{8}]$):* Here $a(\lambda) = \frac{1}{3}\lambda$ and $b(\lambda) = \frac{3}{8} + \frac{1}{6}\lambda$ are completely independent of $R_1$, so $\int_{\Omega_{7/8}\setminus\Omega_{3/4}} |D^2\psi_{\mathrm{ell}}^*|_F = C_4(\chi_2) < \infty$ is independent of $R_1$.
+- *Zone 3 ($\lambda \in [\frac{1}{4}, \frac{3}{4}]$):* Here $\chi_2 \equiv 1$ and $b(\lambda) = \frac{3}{8} + \frac{1}{2} a(\lambda)$, so reparametrizing the level curves by $s := a(\lambda) \in [a_{\min}, \frac{1}{4}]$ leaves $\psi_{\mathrm{ell}}^*$ invariant while giving $a(s) = s$ ($a' = 1, a'' = 0$), $b(s) = \frac{3}{8} + \frac{1}{2} s \in [\frac{3}{8}, \frac{1}{2}]$ ($b' = \frac{1}{2}, b'' = 0$), $g'(s) = \frac{\pi}{2}(\frac{3}{8} + s) < 1$, $g''(s) = \frac{\pi}{2}$, $p = b \in [\frac{3}{8}, \frac{1}{2}]$, and $q = \frac{1}{2} s < p$. Applying the four elementary integrals and (12.4) yields, for every $s \in [a_{\min}, \frac{1}{4}]$:
+  - $\int_0^{\pi/2} |g''|\big(\lambda_X^2 + \sqrt{2}\lambda_X\lambda_Y + \lambda_Y^2\big) J_s\,d\theta \le \frac{\pi^2}{8} + \frac{\sqrt{2}\pi}{4} s(1 + \log\frac{1}{s}) + \frac{\pi^2}{2} s^{3/2}$;
+  - by (12.4), $|\lambda_{XX} J_s| \le \frac{b\sin^2\theta}{J_s} + \frac{3 s b\cos^2\theta\sin^2\theta}{4 J_s^2}$, so $\int_0^{\pi/2} |\lambda_{XX} J_s|\,d\theta \le \frac{\pi}{\sqrt{2 s}}(\sqrt{b} + \frac{3 s}{4\sqrt{b}}) \le \frac{3}{\sqrt{s}}$;
+  - $|\lambda_{XY} J_s| \le (5 b + \frac{5}{2} s)\frac{\cos\theta\sin\theta}{J_s} \le 4\frac{\cos\theta\sin\theta}{J_s}$, so $\int_0^{\pi/2}|\lambda_{XY} J_s|\,d\theta \le 6(1 + \log\frac{1}{s})$;
+  - $|\lambda_{YY} J_s| \le \frac{s}{b} + \frac{4 s}{b}\frac{q\sin^2\theta}{J_s} + 6\frac{p\cos^2\theta}{J_s}\frac{q\sin^2\theta}{J_s} + \frac{3 s}{b}(\frac{q\sin^2\theta}{J_s})^2 \le 12$, so $\int_0^{\pi/2}|\lambda_{YY} J_s|\,d\theta \le 6\pi < 19$.
+  Since $s^{-1/2}$ and $\log(1/s)$ are integrable on $(0, \frac{1}{4}]$, integrating over $s \in [a_{\min}, \frac{1}{4}]$ and multiplying by $4$ gives $\int_{\Omega_{3/4}\setminus\Omega_{1/4}} |D^2\psi_{\mathrm{ell}}^*|_F < 65$, uniformly in $a_{\min}$.
+- *Zone 2 ($\lambda \in [\frac{1}{8}, \frac{1}{4}]$):* Here $a(\lambda) = 4 a_{\min}\lambda \in [\frac{1}{2} a_{\min}, a_{\min}]$ ($a' = 4 a_{\min}, a'' = 0$), $b(\lambda) \in [\frac{1}{4}, \frac{1}{2}]$, $b' = b_0' + 2 a_{\min} \in [2 a_{\min}, 2 + 2 a_{\min}]$ is nonincreasing ($b'' = b_0'' \le 0$), $p = a' b \in [a_{\min}, 2 a_{\min}]$, $q = a b' \in [\frac{1}{2} a_{\min} b', a_{\min} b']$, $g' < 7 a_{\min}$, and $|g''| \le \frac{\pi}{2} a_{\min}(8 b' + |b''|)$. Applying (12.4) and the four elementary integrals gives:
+  - the $g''$ terms integrate over $\theta \in [0, \frac{\pi}{2}]$ to at most $C_1(8 b' + |b''| + a_{\min}\frac{8 b' + |b''|}{\sqrt{b'}})$ (using $a_{\min}(1 + \log\frac{2}{a_{\min}}) \le 1$);
+  - $g'\int_0^{\pi/2}|\lambda_{XX} J|\,d\theta \le 14\cdot\frac{\pi}{2} + \frac{7\pi\sqrt{2}}{4}\big(3(b')^{3/2} + \frac{|b''|}{2\sqrt{b'}}\big)$;
+  - $g'\int_0^{\pi/2}|\lambda_{XY} J|\,d\theta \le 35 a_{\min}(1 + \log\frac{2}{a_{\min}}) + \frac{7}{2} a_{\min}\frac{|b''|}{b'}$;
+  - $g'\int_0^{\pi/2}|\lambda_{YY} J|\,d\theta \le 40 + 7\pi\sqrt{2}\,a_{\min}^2\frac{|b''|}{(b')^{3/2}}$.
+  Because $b'' \le 0$, integrating every singular term against $d\lambda$ over $[\frac{1}{8}, \frac{1}{4}]$ evaluates purely at the endpoints $b'(\frac{1}{4}) = 2 a_{\min}$ and $b'(\frac{1}{8}) = 2 + 2 a_{\min}$:
+  $$
+  \int_{1/8}^{1/4} \frac{|b''|}{\sqrt{b'}}\,d\lambda \le 2\sqrt{3}, \qquad
+  a_{\min}\int_{1/8}^{1/4} \frac{|b''|}{b'}\,d\lambda = a_{\min}\log\!\left(1 + \frac{1}{a_{\min}}\right) < 1, \qquad
+  a_{\min}^2\int_{1/8}^{1/4} \frac{|b''|}{(b')^{3/2}}\,d\lambda < \sqrt{2}\,a_{\min}^{3/2} < 1.
+  $$
+  Summing all four zones gives (12.2) with an explicit constant completely independent of $R_1$.
+
+**Part 2.** Since $B \ge 4$, $\frac{1}{2}\ell_j = \frac{1}{2} B\ell_{j+1} \ge 2\ell_{j+1}$, so the intervals $[\frac{1}{2}\ell_j, 2\ell_j)$ are pairwise disjoint for $j = 1, \dots, J$. Because $d_{\mathrm{orb}}(z)$ is a single well-defined real number for each $z \in \mathbb T^2$, the preimages $S_j = d_{\mathrm{orb}}^{-1}([\frac{1}{2}\ell_j, 2\ell_j))$ are pairwise disjoint measurable subsets of $\mathbb T^2$, hence $\sum_{j=1}^J |S_j| \le |\mathbb T^2| = 1$.
+
+**Part 3.** Since $\psi$ is conserved along the Hamiltonian flow, the time-$\tau_0$ map carries each level curve $\partial\Omega_\lambda$ ($\lambda \in (\lambda_1, \lambda_2)$) onto itself. If it agrees with $(X, Y) \mapsto (-Y, X)$ on $\partial\Omega_\lambda$, then $(a(\lambda), 0) \in \partial\Omega_\lambda$ maps to $(0, a(\lambda)) \in \partial\Omega_\lambda$, forcing $a(\lambda) = b(\lambda)$. $\square$
+
+---
+
+### 12.3 Exact Box-Turn and Strip-Exchange Lower Bounds for Arbitrary Smooth Flows [PROVED — 2026-11-26 21:15 EST]
+
+The following 4-line exact Poincaré/trace bounds show that `refs/sweeping-parallel-bands.tex` Lemma 2 ($\le C\max(w, h)^2$) is sharp up to an absolute constant for **all** smooth divergence-free flows, and that replacing $4$ row-cut half-turns in $E_I$ by any tall or isochronous flow inside $[0, 2\ell]\times\mathbb T$ still costs $\Omega(\ell)$ per column ($\Omega(1)$ per width).
+
+**Proposition 12.2 (Exact box half-turn, square quarter-turn, and strip-exchange lower bounds).** *Let $b \in C^\infty([0, 1]\times\mathbb T^2; \mathbb R^2)$ be any divergence-free velocity field with time-one map $X_1$, and let $E \subset \mathbb T^2$ be measurable with $|E| \le \gamma$.*
+1. *(Box half-turn)* *If $\operatorname{supp}(b(t, \cdot)) \subset Z := [0, w]\times[0, h]$ ($w, h \in (0, 1)$) for all $t \in [0, 1]$, and $X_1(x, y) = (w - x, h - y)$ on $Z \setminus E$, then*
+   $$
+   \operatorname{cost}(b) \ \ge\ \left(1 - \frac{2\gamma}{w h}\right)\max(w, h)^2.
+   \tag{12.5}
+   $$
+   *(In particular, any smooth divergence-free realization of Neon's stacked-stripe unit $\psi_{\mathrm{unit}}$ of `refs/neon-notes.md` §7.10 Step 2 — $R_1$ disjoint $1\times\delta_0$ half-turns — obeys $C_1(R) \ge c\,R_1$.)*
+2. *(Square quarter-turn)* *If $\operatorname{supp}(b(t, \cdot)) \subset Z := [0, \ell]^2$ ($\ell \in (0, 1)$) and $X_1$ agrees on $Z\setminus E$ with either quarter-turn of $Z$ about its center, then*
+   $$
+   \operatorname{cost}(b) \ \ge\ \frac{2\sqrt{2}}{3}\left(1 - \frac{3\gamma}{\ell^2}\right)\ell^2.
+   \tag{12.6}
+   $$
+3. *(Strip exchange without row-cutting)* *If $\operatorname{supp}(b(t, \cdot)) \subset Z := [0, 2\ell]\times\mathbb T$ ($0 < 2\ell < 1$) and $X_1$ maps $R := [0, \frac{\ell}{2})\times\mathbb T$ into $[\frac{3\ell}{2}, 2\ell)\times\mathbb T$ and $P := [\frac{3\ell}{2}, 2\ell)\times\mathbb T$ into $[0, \frac{\ell}{2})\times\mathbb T$ on $(R\cup P)\setminus E$, then*
+   $$
+   \operatorname{cost}(b) \ \ge\ 2\sqrt{2}\,(\ell - \gamma).
+   \tag{12.7}
+   $$
+
+*Proof.*
+1. By symmetry assume $w \ge h$. Since $b$ is compactly supported in $Z$, every trajectory starting in $Z$ remains in $Z$, and $b_1(t, x, 0) = b_1(t, x, h) = 0$ for all $(t, x) \in [0, 1]\times[0, w]$. Hence $2|b_1(t, x, y)| \le \int_0^h |\partial_2 b_1(t, x, y')|\,dy'$ for all $y \in [0, h]$. Integrating over $(t, x, y) \in [0, 1]\times Z$, using area preservation of $X_t$, the Fundamental Theorem of Calculus along trajectories, and $\int_0^w |w - 2 u_1|\,du_1 = \frac{1}{2} w^2$ (with $|w - 2 u_1| \le w$ on $E$), we obtain
+   $$
+   \frac{h}{2}\operatorname{cost}(b)
+   \ \ge\ \frac{h}{2}\int_0^1\int_Z |\partial_2 b_1|\,dz\,dt
+   \ \ge\ \int_0^1\int_Z |b_1(t, X_t(u))|\,du\,dt
+   \ \ge\ \int_{Z\setminus E} |w - 2 u_1|\,du
+   \ \ge\ \frac{1}{2} w^2 h - \gamma w,
+   $$
+   and dividing by $h/2$ gives (12.5).
+2. On $Z = [0, \ell]^2$, the same boundary vanishing gives $2|b_1| \le \int_0^\ell |\partial_2 b_1|\,dy'$ and $2|b_2| \le \int_0^\ell |\partial_1 b_2|\,dx'$. Integrating over $[0, 1]\times Z$ and using $|\partial_2 b_1| + |\partial_1 b_2| \le \sqrt{2}|D_x b|_F$ yields $\int_0^1\int_Z (|b_1| + |b_2|)\,dz\,dt \le \frac{\ell}{\sqrt{2}}\operatorname{cost}(b)$. For the counterclockwise quarter-turn $(u_1, u_2) \mapsto (\ell - u_2, u_1)$ (clockwise is symmetric), $\int_0^\ell\int_0^\ell (|\ell - u_2 - u_1| + |u_1 - u_2|)\,du_1\,du_2 = \frac{2}{3}\ell^3$ while $|X_{1,1} - u_1| + |X_{1,2} - u_2| \le 2\ell$ on $Z$, giving $\frac{\ell}{\sqrt{2}}\operatorname{cost}(b) \ge \frac{2}{3}\ell^3 - 2\gamma\ell$, i.e. (12.6).
+3. Every $u \in (R \cup P) \setminus E$ starts on one side of the vertical midline $x = \ell$ and ends on the opposite side while remaining in $Z$, so its trajectory crosses $x = \ell$ at least once ($N_{\mathrm{cross}}(u; \ell) \ge 1$). Since $|(R\cup P)\setminus E| \ge \ell - \gamma$, the area-formula crossing bound of Theorem 1.2 Step 2 at fixed $x_0(t) \equiv \ell$ gives $\ell - \gamma \le \int_Z N_{\mathrm{cross}}(u; \ell)\,du \le \int_0^1\int_{\mathbb T}|b_1(t, \ell, y)|\,dy\,dt$. Since $b_1(t, 0, y) = b_1(t, 2\ell, y) = 0$ and $\operatorname{div} b = 0$ ($\partial_2 b_2 = -\partial_1 b_1$, hence $\sqrt{2}|\partial_1 b_1| \le |D_x b|_F$), we have
+   $$
+   \ell - \gamma
+   \ \le\ \frac{1}{2}\int_0^1\int_0^{2\ell}\int_{\mathbb T} |\partial_1 b_1(t, x, y)|\,dy\,dx\,dt
+   \ \le\ \frac{1}{2\sqrt{2}}\,\operatorname{cost}(b),
+   $$
+   proving (12.7). $\square$
+
+---
+
+### 12.4 Unconditional Multi-Front & Bidirectional Exchange Lower Bound for Global Smooth Flows [PROVED — 2026-11-26 21:15 EST]
+
+Dropping all localization assumptions ($\operatorname{supp}(b) \subset Z$) completely, we upgrade Theorem 1.2 to show that **no** global smooth divergence-free flow $b_{\mathrm{rest}}$ (isochronous, simultaneous across all $J$ widths, non-local, or time-dependent) can perform the $J$-width exchanges across a single or multiple moving vertical fronts at cost $o(J)$ — even in the presence of arbitrary zero-cost oscillating rigid horizontal drifts $\bar v_1(t)$.
+
+**Theorem 12.3 (Instantaneous bidirectional exchange flux and multi-front crossing bounds).** *Let $b = b_{\mathrm{front}} + b_{\mathrm{rest}} \in C^\infty([0, 1]\times\mathbb T^2; \mathbb R^2)$ be divergence-free with $b_{\mathrm{front}, 1} \equiv 0$, and put $\bar v_1(t) := \int_{\mathbb T^2} b_{\mathrm{rest}, 1}(t, z)\,dz$.*
+1. *(Drift- and speed-invariant bidirectional exchange flux)* *For every $C^1$ front $\gamma : [0, 1] \to \mathbb R$,*
+   $$
+   2\int_0^1 \min\!\left(\int_{\mathbb T} \big(b_{\mathrm{rest}, 1}(t, \gamma(t)\bmod 1, y) - \gamma'(t)\big)_+\,dy,\ \int_{\mathbb T} \big(b_{\mathrm{rest}, 1}(t, \gamma(t)\bmod 1, y) - \gamma'(t)\big)_-\,dy\right) dt
+   \ \le\ \frac{\sqrt{3}}{4}\,\operatorname{cost}(b_{\mathrm{rest}}).
+   \tag{12.8}
+   $$
+2. *(Weighted multi-front crossing bound)* *For any finite family of $C^1$ fronts $\gamma_1, \dots, \gamma_M : [0, 1] \to \mathbb R$ and weights $w_1, \dots, w_M \ge 0$ with $\sum_{m=1}^M w_m = 1$,*
+   $$
+   \operatorname{cost}(b_{\mathrm{rest}})
+   \ \ge\ \frac{4}{\sqrt{3}}\sum_{m=1}^M w_m\left(\int_{\mathbb T^2} N_{\mathrm{cross}}(z; \gamma_m)\,dz - \int_0^1 |\gamma'_m(t) - \bar v_1(t)|\,dt\right).
+   \tag{12.9}
+   $$
+3. *(Consequence for `refs/sweeping-parallel-bands.tex` exchanges)* *In any smooth realization $b = b_{\mathrm{front}} + b_{\mathrm{rest}}$ of the sweeping schedule of `refs/sweeping-parallel-bands.tex` ($B \ge 8$, $J \ge 1$, global error area $\le \eta$) in which the front $x_0(t) = t$ advances across $\mathbb T$ with $\int_0^1 |1 - \bar v_1(t)|\,dt = 1$ (e.g. $\bar v_1 \equiv 0$) and each active column $I$ executes its two strip exchanges across $x = t$ (regardless of how $b_{\mathrm{rest}}$ implements them),*
+   $$
+   \operatorname{cost}(b_{\mathrm{rest}}) \ \ge\ \frac{4}{\sqrt{3}}\left(2 J - 1 - \frac{4}{B - 1} - \eta\right) \ =\ \Omega(J).
+   \tag{12.10}
+   $$
+
+*Proof.*
+1. Fix $t \in [0, 1]$ and put $f(y) := b_{\mathrm{rest}, 1}(t, \gamma(t)\bmod 1, y) - \gamma'(t)$. Since $\operatorname{div} b_{\mathrm{rest}} = 0$, $\frac{d}{dx}\int_{\mathbb T} b_{\mathrm{rest}, 1}(t, x, y)\,dy = -\int_{\mathbb T}\partial_y b_{\mathrm{rest}, 2}(t, x, y)\,dy = 0$, so $\int_{\mathbb T} b_{\mathrm{rest}, 1}(t, x, y)\,dy = \bar v_1(t)$ for all $x \in \mathbb T$. Hence $\mu := \int_{\mathbb T} f(y)\,dy = \bar v_1(t) - \gamma'(t)$. Writing $a := \int_{\mathbb T} f_+$ and $c := \int_{\mathbb T} f_-$ gives $a + c = \int_{\mathbb T}|f|$ and $a - c = \mu$, so by the reverse triangle inequality and Theorem 1.2(1) applied to $b_{\mathrm{rest}}(t, \cdot) - (\bar v_1(t), 0)$,
+   $$
+   2\min(a, c)
+   \ =\ (a + c) - |a - c|
+   \ =\ \int_{\mathbb T}|f(y)|\,dy - |\mu|
+   \ \le\ \int_{\mathbb T}|f(y) - \mu|\,dy
+   \ =\ \int_{\mathbb T}\big|b_{\mathrm{rest}, 1}(t, \gamma(t)\bmod 1, y) - \bar v_1(t)\big|\,dy
+   \ \le\ \frac{\sqrt{3}}{4}\|D_x b_{\mathrm{rest}}(t)\|_{L^1(\mathbb T^2)}.
+   $$
+   Integrating over $t \in [0, 1]$ gives (12.8).
+2. Apply Theorem 1.2(2) eq. (1.5) to each $\gamma_m$ and take the $w_m$-weighted sum.
+3. At each width $\ell_j = B^{j-1} h$, each of the $\frac{1}{\ell_j} - 2$ active columns $I$ moves $R_I \cup P_I$ (area $\ell_j$) across $x = t$ twice, on pairwise disjoint exchange bursts of total error area $\le \eta$. Summing crossings over all bursts yields $\int_{\mathbb T^2} N_{\mathrm{cross}}(z; t)\,dz \ge \sum_{j=1}^J 2\ell_j(\frac{1}{\ell_j} - 2) - \eta > 2 J - \frac{4}{B - 1} - \eta$; substituting into (12.9) ($M = 1, \gamma_1(t) = t$) yields (12.10). $\square$
+
+---
+
+### 12.5 Anisotropic Space-Time Localized Displacement Rigidity and $\Omega(J / M_{\mathrm{ov}})$ Lower Bound for Interleaved Smooth Schemes [PROVED — 2026-11-26 21:15 EST]
+
+In `refs/neon-notes.md` §4.1–4.2, Corollary 4.2 proves $\operatorname{cost}(b) \ge J / 512$ only for *uninterleaved* sequential flows that pass globally through $A_{\ell_J}, \dots, A_{\ell_1}$ at distinct times. We now localize `refs/neon-notes.md` Proposition 4.1 **both in space-time and anisotropically** (shrinking the horizontal halo to $\delta_1 = \kappa_0\ell_j$ independently of the vertical shift $h = (0, \ell_j/2)$), extending Corollary 4.2 to **interleaved** multi-width smooth schemes — including `refs/sweeping-parallel-bands.tex`, where the active column tubes are strictly disjoint in space-time ($M_{\mathrm{ov}} = 1$) and miss the sweeping shear front $x = t$ completely.
+
+**Lemma 12.4 (Anisotropic space-time localized $L^1$ displacement rigidity).** *Let $b \in C^\infty([0, 1]\times\mathbb T^2; \mathbb R^2)$ be divergence-free with lifted flow $X_t : \mathbb R^2 \to \mathbb R^2$, and write $X_{a\to t} := X_t \circ X_a^{-1}$ for $0 \le a \le t \le c \le 1$. Fix $h = (h_1, h_2) \in \mathbb R^2\setminus\{0\}$ and $\delta_1, \delta_2 > 0$ such that $L_1 := |h_1| + \delta_1 \le \frac{1}{4}$ and $L_2 := |h_2| + \delta_2 \le \frac{1}{4}$, and put $Q := [-L_1, L_1]\times[-L_2, L_2]$. For any measurable set $E \subset \mathbb T^2$, define $w(t, u) := X_{a\to t}(u + h) - X_{a\to t}(u) - h = (w_1, w_2)$ and the anisotropic stopping time*
+$$
+\tau(u) \ :=\ \inf\big\{t \in [a, c] : |w_1(t, u)| \ge \delta_1 \text{ or } |w_2(t, u)| \ge \delta_2\big\} \qquad (\inf\emptyset := c).
+$$
+*Then for **every** measurable space-time set $\mathcal T \subset [a, c]\times\mathbb T^2$ containing the trajectory $Q$-tube*
+$$
+\mathcal T_{\mathrm{traj}}(E) \ :=\ \Big\{(t, \zeta) \in [a, c]\times\mathbb T^2 : \exists\, u \in E \text{ with } t \le \tau(u) \text{ and } \zeta \in \big(X_{a\to t}(u) + Q\big) \cup \big(X_{a\to t}(u + h) + Q\big)\Big\},
+$$
+*we have*
+$$
+\int_E \min\!\left(\frac{|w_1(c, u)|}{\delta_1} + \frac{|w_2(c, u)|}{\delta_2},\ 1\right) du
+\ \le\ 4\iint_{\mathcal T} \left(\frac{L_1}{\delta_1}|\partial_1 b_1| + \frac{L_2}{\delta_1}|\partial_2 b_1| + \frac{L_1}{\delta_2}|\partial_1 b_2| + \frac{L_2}{\delta_2}|\partial_2 b_2|\right) d\zeta\,dt
+\tag{12.11a}
+$$
+$$
+\ \le\ 4\sqrt{(L_1^2 + L_2^2)\!\left(\frac{1}{\delta_1^2} + \frac{1}{\delta_2^2}\right)}\iint_{\mathcal T} |D_x b(t, \zeta)|_F\,d\zeta\,dt.
+\tag{12.11b}
+$$
+*(In particular, for any compact $K \subset E$, the closed tube $\overline{\mathcal T}(K) := \{(t, \zeta) : \exists\, u \in K,\ \max_{s\in[a,t]}\max(\frac{|w_1(s, u)|}{\delta_1}, \frac{|w_2(s, u)|}{\delta_2}) \le 1,\ \zeta \in (X_{a\to t}(u) + Q)\cup(X_{a\to t}(u+h) + Q)\}$ is compact, hence Borel measurable, and contains $\mathcal T_{\mathrm{traj}}(K)$.)*
+
+*Proof.* By continuity of $t \mapsto w(t, u)$, if $\tau(u) < c$ then $|w_1(\tau(u), u)|/\delta_1 + |w_2(\tau(u), u)|/\delta_2 \ge 1$; hence for every $u \in E$,
+$$
+\min\!\left(\frac{|w_1(c, u)|}{\delta_1} + \frac{|w_2(c, u)|}{\delta_2},\ 1\right)
+\ \le\ \int_a^{\tau(u)} \left(\frac{|b_1(t, z') - b_1(t, z)|}{\delta_1} + \frac{|b_2(t, z') - b_2(t, z)|}{\delta_2}\right) dt,
+$$
+where $z := X_{a\to t}(u)$ and $z' := X_{a\to t}(u + h)$. For every $t \in [a, \tau(u)]$, we have $|z'_1 - z_1| \le |h_1| + \delta_1 = L_1$ and $|z'_2 - z_2| \le |h_2| + \delta_2 = L_2$. Define the rectangular midpoint box
+$$
+R(z, z') \ :=\ \left[\frac{z_1 + z'_1}{2} - \frac{L_1}{2},\ \frac{z_1 + z'_1}{2} + \frac{L_1}{2}\right] \times \left[\frac{z_2 + z'_2}{2} - \frac{L_2}{2},\ \frac{z_2 + z'_2}{2} + \frac{L_2}{2}\right],
+$$
+which has area $L_1 L_2$, contains both $z$ and $z'$, and satisfies $R(z, z') \subset (z + Q) \cap (z' + Q)$ (since $|y_i - z_i| \le \frac{L_i}{2} + \frac{|z'_i - z_i|}{2} \le L_i$). For any smooth $\mathbb Z^2$-periodic scalar function $f$ on $\mathbb R^2$, writing $R(z, z') = z + R_0$ (with $0 \in R_0 \subset Q$, convex), integrating along rays from $z$ to $z + y$ ($y \in R_0$), and changing variables $\xi = s y \in s R_0 \subset R_0 \subset Q$ ($dy = s^{-2}\,d\xi$, $s \in [\max(|\xi_1|/L_1, |\xi_2|/L_2), 1]$) gives
+$$
+\left|\fint_{R(z, z')} f - f(z)\right|
+\ \le\ \frac{1}{L_1 L_2}\int_Q \big(|\xi_1||\partial_1 f(z + \xi)| + |\xi_2||\partial_2 f(z + \xi)|\big)\!\left(\int_{\max(|\xi_1|/L_1,\, |\xi_2|/L_2)}^1 \frac{ds}{s^3}\right) d\xi.
+$$
+Because $2 L_1, 2 L_2 \le \frac{1}{2} < 1$, $Q$ embeds injectively in $\mathbb T^2$, and for every $u \in E$ with $t \le \tau(u)$ and every $\xi \in Q$, both $(t, z + \xi)$ and $(t, z' + \xi)$ lie in $\mathcal T$. Adding the symmetric bound for $z'$, integrating over $u \in E$ and $t \in [a, c]$, using that $u \mapsto X_{a\to t}(u)$ and $u \mapsto X_{a\to t}(u + h)$ preserve Lebesgue measure on $\mathbb T^2$, and evaluating the exact kernel integrals over $\xi = (L_1 u_1, L_2 u_2) \in Q$ via Tonelli:
+$$
+\frac{1}{L_1 L_2}\int_Q |\xi_1|\!\left(\int_{\max(|\xi_1|/L_1,\, |\xi_2|/L_2)}^1 \frac{ds}{s^3}\right) d\xi
+\ =\ L_1\int_0^1 \frac{ds}{s^3}\!\left(\int_{-s}^s |u_1|\,du_1\right)\!\left(\int_{-s}^s du_2\right)
+\ =\ L_1\int_0^1 \frac{2 s^3}{s^3}\,ds \ =\ 2 L_1,
+$$
+and symmetrically $2 L_2$ for $|\xi_2|$, yields $4 L_1\iint_{\mathcal T}|\partial_1 f| + 4 L_2\iint_{\mathcal T}|\partial_2 f|$ for $|f(z') - f(z)|$. Applying this to $f = b_1$ (divided by $\delta_1$) and $f = b_2$ (divided by $\delta_2$) proves (12.11a), and Cauchy–Schwarz gives (12.11b). $\square$
+
+**Theorem 12.5 ($\Omega(J / M_{\mathrm{ov}})$ lower bound for interleaved multi-width smooth schemes).** *Let $b \in C^\infty([0, 1]\times\mathbb T^2; \mathbb R^2)$ be any divergence-free velocity field with flow $X_t$. Fix widths $\ell_1, \dots, \ell_J \in (0, \frac{1}{4}]$, a horizontal halo parameter $\kappa_0 \in (0, \frac{1}{8}]$, and for each $j \in \{1, \dots, J\}$ a finite collection of measurable sets $\{E_{j, \alpha}\}_{\alpha \in \mathcal I_j}$ in $\mathbb T^2$ with active time windows $[a_{j, \alpha}, c_{j, \alpha}] \subset [0, 1]$. Put $h_j := (0, \frac{\ell_j}{2})$, $\delta_{1, j} := \kappa_0\ell_j$, $\delta_{2, j} := \frac{\ell_j}{8}$ (so $L_{1, j} = \kappa_0\ell_j \le \frac{1}{32}$, $L_{2, j} = \frac{5}{8}\ell_j \le \frac{5}{32}$), and suppose for each $(j, \alpha)$ there is a measurable space-time set $\mathcal T_{j, \alpha} \subset [a_{j, \alpha}, c_{j, \alpha}]\times\mathbb T^2$ containing $\mathcal T_{\mathrm{traj}}(E_{j, \alpha}; h_j, \delta_{1, j}, \delta_{2, j})$ and a subset $G_{j, \alpha} \subset E_{j, \alpha}$ on which either $|w_1(c_{j, \alpha}, u)| \ge \kappa_0\ell_j$ or $|w_2(c_{j, \alpha}, u)| \ge \frac{\ell_j}{8}$. Define the maximum space-time overlap multiplicity*
+$$
+M_{\mathrm{ov}} \ :=\ \left\|\sum_{j=1}^J \sum_{\alpha \in \mathcal I_j} \mathbf 1_{\mathcal T_{j, \alpha}}\right\|_{L^\infty([0, 1]\times\mathbb T^2)}.
+$$
+*Then, on $\mathcal U := \bigcup_{j, \alpha} \mathcal T_{j, \alpha}$,*
+$$
+\iint_{\mathcal U} |D_x b(t, \zeta)|_F\,d\zeta\,dt
+\ \ge\ \frac{1}{4\sqrt{(\kappa_0^2 + \frac{25}{64})(\kappa_0^{-2} + 64)}\,M_{\mathrm{ov}}}\sum_{j=1}^J \sum_{\alpha \in \mathcal I_j} |G_{j, \alpha}|.
+\tag{12.12}
+$$
+*In particular, if $\sum_{\alpha \in \mathcal I_j} |G_{j, \alpha}| \ge \theta_0$ for every $j = 1, \dots, J$, then $\operatorname{cost}(b) \ge \frac{\theta_0}{4\sqrt{(\kappa_0^2 + 25/64)(\kappa_0^{-2} + 64)}}\,\frac{J}{M_{\mathrm{ov}}}$.*
+
+*Proof.* On $G_{j, \alpha} \subset E_{j, \alpha}$, $\min(|w_1(c_{j, \alpha}, u)|/\delta_{1, j} + |w_2(c_{j, \alpha}, u)|/\delta_{2, j}, 1) = 1$. Applying Lemma 12.4 (12.11b) to each $(j, \alpha)$ and summing over all $j, \alpha$ using $\sum_{j, \alpha} \mathbf 1_{\mathcal T_{j, \alpha}} \le M_{\mathrm{ov}}\,\mathbf 1_{\mathcal U}$ yields (12.12). $\square$
+
+**Corollary 12.6 (Unconditional $\Omega(J)$ lower bounds for `refs/sweeping-parallel-bands.tex` — turns alone and full interleaved refinement, completely disjoint from all shears $S_t$).** *Let $B \ge 8$ be a multiple of $4$, $J \ge 1$, $h = B^{-J}$, $\ell_j = B^{j-1} h$, and let $b \in C^\infty([0, 1]\times\mathbb T^2; \mathbb R^2)$ be any smooth realization of the sweeping-bands composition $W$ of `refs/sweeping-parallel-bands.tex` Theorem 1 (or of $W^{-1}$, by time reversal $t \mapsto 1 - t$) with global error set $\mathcal B_0$ of area $|\mathcal B_0| \le \eta \le \frac{1}{16}$ (where each smooth turn $Q_I$ is supported in $I$, each smooth exchange $E_I$ is supported in $[e - \frac{1}{2}\ell_j, e + \frac{3}{2}\ell_j]\times\mathbb T$, and each smoothed shear $S_t$ has convolution width $\sigma_S < \frac{1}{4}\ell_1$).*
+1. *(Turns alone, $Q_I$)* *Restricting to the union $\mathcal U_{\mathrm{turns}}$ of the smooth turn intervals $[a_I, a'_I]$ of all $Q_I$,*
+   $$
+   \operatorname{cost}\big(b|_{\mathcal U_{\mathrm{turns}}}\big) \ \ge\ \frac{1}{29}\left(\frac{11}{32} - 2\eta\right) J \ \ge\ \frac{7}{928}\,J \ >\ \frac{J}{133}.
+   \tag{12.13}
+   $$
+2. *(Full interleaved refinement $F_I$, completely disjoint from $\operatorname{supp}(D_x S_t)$)* *Let $\mathcal U_{\mathrm{ref}}$ be the union of the active space-time tubes $\mathcal T_I$ ($\kappa_0 = \frac{1}{32}$) of all interior active columns $I = [e - \ell_j, e)\times\mathbb T$ ($2\ell_j \le e \le 1 - 2\ell_j$) over their full refinement windows $[a_I, c_I]$ from $Q_I$ through the second $E_I$. Then the tubes $\{\mathcal T_I\}$ are **pairwise disjoint** ($M_{\mathrm{ov}} = 1$) across all $J$ widths and all interior active columns, and are **completely disjoint from $\operatorname{supp}(D_x S_t)$** (missing both the moving front $\{x = t\}$ and the return edge $\{x = 0 \equiv 1\}$), giving*
+   $$
+   \operatorname{cost}\big(b|_{\mathcal U_{\mathrm{ref}}}\big) \ \ge\ \frac{1}{83}\left(\left(\frac{1}{2} - 2\eta\right) J - \frac{3}{2(B - 1)}\right) \ \ge\ \frac{3}{664}\,J - \frac{3}{1162}.
+   \tag{12.14}
+   $$
+
+*Proof.* Fix any width $\ell_j$ ($1 \le j \le J$) and any column $I = [e - \ell_j, e)\times\mathbb T$. By `refs/sweeping-parallel-bands.tex` Lemma 1 (Steps 1–4), every finer column $I' \subset I$ of width $r \le \ell_j / B$ ($B \ge 8$) has $e' \le e$ and $t_2(I') = e' + \frac{3 r}{4} \le e + \frac{3\ell_j}{32} < e + \frac{\ell_j}{4} = t_1(I)$, while every shear $S_t$ with $t < e$ and every $T_{P_{I_c}}(-\Delta_c)$ touching $I$ also precedes $t_1(I)$, and every map of coarser columns containing $I$ follows $t_1(I)$. Hence on $I \setminus \mathcal B_I$ ($\mathcal B_I := X_{a_I}(\mathcal B_0)$), the prefix flow $X_{a_I}$ agrees identically with $F_{\ell_{j-1}}\circ\cdots\circ F_{\ell_1}\circ V$, which preserves every column $I$ of width $\ell_j$ and carries $A_h \cap I$ to $A_{\ell_j} \cap I$. Since $X_{a_I}(I \setminus \mathcal B_0) \subset I$ and $X_{a_I}$ preserves area, $|I \cap \mathcal B_I| \le |I \cap \mathcal B_0|$; because $I + h_j = I$ ($h_j = (0, \frac{\ell_j}{2})$), also $|I \cap (\mathcal B_I - h_j)| = |I \cap \mathcal B_I| \le |I \cap \mathcal B_0|$, so summing over all disjoint columns $I$ of width $\ell_j$ gives $\sum_I |I \cap (\mathcal B_I \cup (\mathcal B_I - h_j))| \le 2|\mathcal B_0| \le 2\eta$.
+
+1. *Part 1 (Turns alone):* Set $E_I := I \setminus (\mathcal B_I \cup (\mathcal B_I - h_j))$ on $[a_I, a'_I]$ with $\kappa_0 = \frac{1}{8}$ ($4\sqrt{(\frac{1}{64} + \frac{25}{64})(64 + 64)} = 4\sqrt{52} < 29$). On $E_I$, $X_{a_I \to a'_I} = Q_I$ maps $A_{\ell_j} \cap I$ to $V_{\ell_j}^{(B)} := T_{R_I}(-\Delta_j)(A_{B\ell_j}) \cap I$. Let $S_I^{\mathrm{turn}} := \{z \in I : \operatorname{dist}(z, \partial V_{\ell_j}) \ge \frac{\ell_j}{8}\text{ and }\operatorname{dist}(z, \partial A_{B\ell_j}) \ge \frac{5}{8}\ell_j\}$, which has area $|S_I^{\mathrm{turn}}| = \frac{1}{2}(1 - \frac{5}{2 B})\ell_j \ge \frac{11}{32}\ell_j$ (for $B \ge 8$). For every $u \in G_I^{\mathrm{turn}} := \{u \in E_I : Q_I(u) \in S_I^{\mathrm{turn}}\}$, $u$ and $u + h_j$ have opposite colors in $A_{\ell_j}$, whereas $Q_I(u)$ and $Q_I(u) + h_j$ have the same color in $V_{\ell_j}^{(B)}$ and lie at distance $\ge \frac{\ell_j}{8}$ from $\partial V_{\ell_j}^{(B)}$, forcing $\max(|w_1(a'_I, u)|, |w_2(a'_I, u)|) \ge \frac{\ell_j}{8}$. Since $|G_I^{\mathrm{turn}}| \ge \frac{11}{32}\ell_j - 2|I \cap \mathcal B_0|$ and all turn intervals $[a_I, a'_I]$ are pairwise disjoint in time ($M_{\mathrm{ov}} = 1$), Theorem 12.5 gives (12.13).
+
+2. *Part 2 (Full interleaved refinement):* Restrict to interior active columns $I$ ($2\ell_j \le e \le 1 - 2\ell_j$, $\frac{1}{\ell_j} - 3$ columns of total area $1 - 3\ell_j$) and set $\kappa_0 = \frac{1}{32}$ ($4\sqrt{(\frac{1}{1024} + \frac{25}{64})(1024 + 64)} = 4\sqrt{426.0625} < 83$). Define the core $E_I^{\mathrm{core}} := \{(x, y) \in [e - \frac{31}{32}\ell_j, e - \frac{1}{32}\ell_j)\times\mathbb T : \operatorname{dist}(y, \frac{\ell_j}{2}\mathbb Z) \ge \frac{1}{32}\ell_j\}$ (area $\frac{105}{128}\ell_j$, invariant under $+h_j$) and $E_I := E_I^{\mathrm{core}} \setminus (\mathcal B_I \cup (\mathcal B_I - h_j))$. Let $\mathcal T_I$ be the union of:
+   - $[a_I, a''_I]\times [e - \frac{33}{32}\ell_j, e + \frac{49}{32}\ell_j]\times\mathbb T$ and $[c''_I, c_I]\times [e - \frac{33}{32}\ell_j, e + \frac{49}{32}\ell_j]\times\mathbb T$ (covering $Q_I$ and both exchanges $E_I$, with horizontal halo $L_{1, j} = \frac{1}{32}\ell_j$);
+   - $(a''_I, c''_I)\times \big(([e - \ell_j, e - \frac{1}{2}\ell_j] \cup [e + \ell_j, e + \frac{3}{2}\ell_j])\times\mathbb T\big)$ (covering the dwell period, since $Q_I$ maps $\operatorname{dist}(y, \frac{\ell_j}{2}\mathbb Z) \ge \frac{1}{32}\ell_j$ to $\operatorname{dist}(x, \frac{\ell_j}{2}\mathbb Z) \ge \frac{1}{32}\ell_j$, so adding $L_{1, j} = \frac{1}{32}\ell_j$ stays inside $L_I \cup P_I$).
+
+   Clearly $\mathcal T_I$ is Borel measurable and contains $\mathcal T_{\mathrm{traj}}(E_I)$. Since $2\ell_j \le e \le 1 - 2\ell_j$, every point of $\mathcal T_I$ has $x \in [\frac{31}{32}\ell_j, 1 - \frac{15}{32}\ell_j]$ (at distance $\ge \frac{15}{32}\ell_j > \sigma_S$ from the return edge $x = 0 \equiv 1$); moreover, during $[a_I, a''_I]$ and $[c''_I, c_I]$ the shears $S_t$ are off, and during $(a''_I, c''_I)$ every active shear $S_t$ has front $t \in (e + \frac{\ell_j}{4}, e + \frac{3\ell_j}{4})$ (at distance $\ge \frac{1}{4}\ell_j > \sigma_S$ from $L_I \cup P_I$). Hence $\mathcal T_I \cap \operatorname{supp}(D_x S_t) = \emptyset$. To check $M_{\mathrm{ov}} = 1$: distinct columns of the same width $\ell_j$ have disjoint time windows $[a_I, c_I] \subset (e, e + \ell_j)$; if a finer column $I$ of width $r \le \ell_c / B$ ($B \ge 8$) overlaps in time with a coarser column $I_c = [e_c - \ell_c, e_c)\times\mathbb T$, since $t_1(I_c)$ and $t_2(I_c)$ are integer multiples of $r$ while $[t_1(I), t_2(I)] \subset (e, e + r)$, the entire fine interval lies strictly in $(t_1(I_c), t_2(I_c)) = (e_c + \frac{\ell_c}{4}, e_c + \frac{3\ell_c}{4})$, so its time window lies in $(a''_{I_c}, c''_{I_c})$ while its entire tube $x$-span satisfies
+   $$
+   e - \frac{33}{32} r \ =\ t_1(I) - \frac{41}{32} r \ >\ e_c + \frac{\ell_c}{4} - \frac{41}{256}\ell_c \ =\ e_c + \frac{23}{256}\ell_c \ >\ e_c,
+   $$
+   $$
+   e + \frac{49}{32} r \ =\ t_1(I) + \frac{41}{32} r \ <\ e_c + \frac{3\ell_c}{4} + \frac{41}{256}\ell_c \ =\ e_c + \frac{233}{256}\ell_c \ <\ e_c + \ell_c,
+   $$
+   strictly inside the coarse gap $(e_c, e_c + \ell_c)$ and thus disjoint from $\mathcal T_{I_c}$. Finally, on $E_I$, $X_{a_I \to c_I} = F_I$ carries $A_{\ell_j} \cap I$ to $A_{B\ell_j} \cap I$. Setting $S_{B\ell_j} := \{z \in I : \operatorname{dist}(z, \partial A_{B\ell_j}) \ge \frac{5}{8}\ell_j\}$ ($|I \setminus S_{B\ell_j}| = \frac{5}{2 B}\ell_j \le \frac{5}{16}\ell_j$) and $G_I^{\mathrm{ref}} := \{u \in E_I : F_I(u) \in S_{B\ell_j}\}$, every $u \in G_I^{\mathrm{ref}}$ has $|w_2(c_I, u)| \ge \frac{\ell_j}{8}$, with $|G_I^{\mathrm{ref}}| \ge (\frac{105}{128} - \frac{40}{128})\ell_j - 2|I \cap \mathcal B_0| > \frac{1}{2}\ell_j - 2|I \cap \mathcal B_0|$. Summing over interior active columns ($\sum_{j=1}^J (1 - 3\ell_j) > J - \frac{3}{B - 1}$) and applying Theorem 12.5 yields (12.14). $\square$
+
+---
+
+### 12.6 Numerical Stress Verification of Theorems 12.1–12.6 and Structural Takeaway [NUMERICAL / HEURISTIC — 2026-11-26 21:15 EST]
+
+#### 1. Stress verification (`scripts/verify_sec12.c` Part 4 & fixed `scripts/opt_l2jac.c` — `0` violations)
+- **Theorem 12.3(1) (Bidirectional exchange flux, Test 4a):** Across $20$ divergence-free flows with huge oscillating rigid drifts $\bar v_1 \in [-15, 42]$ and front speeds $\gamma' \in [-10, 33.7]$, $\max \mathrm{LHS}/\mathrm{RHS} = 0.18778 \le 1.0$ ($0$ violations).
+- **Proposition 12.2 (Box half-turn & quarter-turn bounds, Test 4b):** Across $10$ exact $H_p$ realizations ($p \in \{2, 4, 8, 16, 32\}$), $\max \mathrm{LB}/\mathrm{cost} = 0.13182 \le 1.0$ ($0$ violations).
+- **Lemma 12.4 (Anisotropic space-time tube rigidity, Test 4c):** Across $16/16$ active trials (cellular vortex and horizontal shear across aspect ratios $\delta_1/\delta_2 \in [1/4, 2]$), exact componentwise bound (12.11a) held with $\max \mathrm{LHS}/\mathrm{RHS} = 0.05127 \le 1.0$ ($0$ violations).
+- **Corollary 12.6 (Space-time tube disjointness $M_{\mathrm{ov}} = 1$, Test 4d):** Exhaustive check of all $575$ interior active columns and all $165{,}025$ column pairs of `refs/sweeping-parallel-bands.tex` at $(B, J) = (8, 3)$ verified **`overlaps = 0`**, **`front_hits = 0`** (separating every tube from both $\{x = t\}$ and $\{x = 0 \equiv 1\}$ by $> \frac{1}{4}\ell_1$), total violations $= 0$.
+- **Fix for `referee.md` Entry 12 item 45 (`scripts/opt_l2jac.c` Test 2):** Replaced direct 2-point double iteration by exact eigenvector-contraction tracking; at $r = 32$, `surv = 0.9781` and `E_pair = 0.4495` (matching `verify_sec10.c`'s `0.4494`).
+
+#### 2. Structural diagnosis & exact remaining barrier to $o(L/\log L)$ `[HEURISTIC]`
+Together, Theorems 12.1–12.6 give a complete answer to the multi-width isochronous / smooth-turn question:
+1. **Isochronous nested ellipses cannot reduce $O(J)$ to $o(J)$:** Even after optimizing Neon's $\psi_{\mathrm{ell}}$ to strict uniform $O(1)$ smooth cost ($\le 7.39$ at $R_1 = 2^{48}$, Theorem 12.1(1)), its shell at width $\ell_j$ has area $O(\ell_j)$ rather than $\Theta(1)$ (and every steady flow obeys $\sum_j |S_j| \le 1$, Theorem 12.1(2)), while tiling it to cover area $\Theta(1)$ at width $\ell_j$ pays $\Omega(\max(w, h)^2)$ per box (Proposition 12.2), restoring $\Omega(J)$.
+2. **Sweeping-front exchanges cannot drop below $\Omega(J)$:** By Theorem 12.3, *any* global smooth divergence-free replacement of the exchanges $E_I$ across one or many moving vertical fronts must pay $\Omega(J)$.
+3. **Interleaved multi-width turns/refinements with $M_{\mathrm{ov}} = O(1)$ cannot drop below $\Omega(J)$:** By Theorem 12.5 and Corollary 12.6, *any* interleaved smooth divergence-free scheme whose column refinement/turn tubes have bounded space-time overlap $M_{\mathrm{ov}} = O(1)$ — specifically including every smooth realization of `refs/sweeping-parallel-bands.tex` — must pay $\Omega(J)$ for turns alone and $\Omega(J)$ for turns+exchanges, cleanly generalizing `refs/neon-notes.md` Corollary 4.2 to interleaved schemes.
+4. **The sole surviving escape hatch — high space-time overlap $M_{\mathrm{ov}} = \omega(1)$ — is obstructed dynamically:** To beat $\Omega(J)$ in Theorem 12.5, a non-steady smooth flow must overlap $\omega(1)$ widths at the *same* space-time points $(t, \zeta)$. Our exact small-case tests (§12.1 item 3) reveal the sharp dynamical dilemma blocking $M_{\mathrm{ov}} = \omega(1)$: static multi-scale superposition achieves $\sqrt{J}$ static gradient cost via Khintchine cancellation but fails by advective decoherence, while comoving pushforward eliminates decoherence only at the cost of exponential intermediate-time Jacobian blowup ($\|D X_{1/2}^{(\infty)}\|_{\mathrm{op}} = \phi \implies \text{cost} \sim e^{c J}$). Proving an unconditional $\Omega(J)$ (or $\omega(1)$) lower bound for pure multi-scale turn/exchange targets such as $T_J = Q_{2^{-J}}\circ\cdots\circ Q_{2^{-1}}$ or $M_J(x, y) = (\sigma_J(x), \sigma_J(y))$ *without* any assumption on $M_{\mathrm{ov}}$ (ruling out $M_{\mathrm{ov}} = \omega(1)$ altogether) is the next natural milestone toward the general $\Omega(L/\log L)$ lower bound.

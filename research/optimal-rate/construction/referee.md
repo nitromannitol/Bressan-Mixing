@@ -12,7 +12,7 @@ Background results used without a new check:
 
 ## Status table
 
-Updated 2026-11-26 20:55 EST, against `research.md` as of 20:39 (2094 lines). Rows for §§10–11 use the 20:39 numbering; lines up to 1786 are unchanged. Rows for §§1–3 keep the 17:05 line numbers (§3 moved down by 2 lines; Lemma 3.1 is now at line 399, Theorem 3.2 at line 433). No construction of cost $o(L/\log L)$ and no lower bound for general flows has been claimed.
+Updated 2026-11-26 21:26 EST, against `research.md` as of 21:22 (2436 lines). Rows for §12 use the 21:22 numbering; lines up to 2094 are unchanged. Rows for §§10–11 use the 20:39 numbering; lines up to 1786 are unchanged. Rows for §§1–3 keep the 17:05 line numbers (§3 moved down by 2 lines; Lemma 3.1 is now at line 399, Theorem 3.2 at line 433). No construction of cost $o(L/\log L)$ and no lower bound for general flows has been claimed.
 
 | Claim (location in `research.md`) | Verdict | One line |
 |---|---|---|
@@ -43,10 +43,15 @@ Updated 2026-11-26 20:55 EST, against `research.md` as of 20:39 (2094 lines). Ro
 | Theorem 9.1 (lines 1562–1683) | **Correct** | Pure vertical and horizontal shears, any number of switches, pairs at a $\frac18$-Lipschitz scale field $\rho(z)$: stretching $\le m(227+\log(1+c_{\max}/m))+220\sqrt{c_Vc_H}$, with no factor $L$ or $\sqrt L$. Proof by eight disjoint families of Whitney disks on $\mathbb T^2_\lambda$. |
 | Theorem 9.2 (lines 1689–1746) | **Correct** | For $C^1$ shears and turns: $\int\log\|DF\|_{\rm op}\le\frac12(c_V+c_H)$. For pure shears, pointwise $\le1+\sqrt{AB}+\log(1+\max(A,B))$. For three phases, $\int AB=c_Vc_H$ exactly. Sharpness is now stated correctly: $2\log\phi\approx0.962$ for $C^1$ torus automorphisms, and exactly $1$ under the absolutely continuous slope convention; fixed (Entry 11). |
 | Proposition 10.1 (lines 1805–1860) | **Correct** | Unit-cost stacked quarter-turn strip map in $S_V+R$: $\int(\log\|DF_r\|)^2\ge0.46r$, $\int_S\log\|DF_r\|\ge\log\phi$ on area $\frac1{2r}$, and a single-band pair integral $>0.42$ while the coarse turn charge $\to0$. Refutes `L2-Jac` and single-band $\theta$-gain when quarter turns are present. |
-| Theorem 10.2 (lines 1866–1955) | **Correct** | $\varepsilon$-free all-scales bound $m(2+2\log(1+K)+\log(1+\frac{4c_{\max}}m))+8\sqrt{Km}(c_Vc_H)^{1/4}$ with $K$ steps per direction; exponential cost for $K\le L/128$; $L^2$-Jacobian bound for any fixed $K$. One typo in an identity (item 41). |
+| Theorem 10.2 (lines 1866–1955) | **Correct** | $\varepsilon$-free all-scales bound $m(2+2\log(1+K)+\log(1+\frac{4c_{\max}}m))+8\sqrt{Km}(c_Vc_H)^{1/4}$ with $K$ steps per direction; exponential cost for $K\le L/128$; $L^2$-Jacobian bound for any fixed $K$. Typo of item 41 fixed (Entry 13). |
 | Corollary 10.3 (lines 1962–1976) | **Correct** | With $N_S\le L/128$ shear steps and arbitrary turns, $A_R\le\frac{\kappa L}{200}$ forces $A_S>\frac{\kappa N_S}{32}(e^{L/(4N_S)}-1)$. Hence cost $o(L)$ needs more than $L/128$ shear steps (item 42). |
 | Theorem 11.1 (lines 1998–2061) | **Correct** | Maximal-in-time forms of (6.4) and (9.1) with halved constants; before the first turn hit pairs contract by $O(\kappa\log(1+c/\kappa)+\sqrt{c_Vc_H})$; cost $o(L)$ needs Lagrangian turn footprint $>\kappa/32$. |
-| §11.3 (lines 2072–2094) | Summary | Collects earlier checked results; no new proof. Row 3 can be strengthened to $N_S>L/128$. |
+| §11.3 (lines 2072–2094) | Summary | Collects earlier checked results; no new proof. Rows 3 and 8 revised as requested (Entry 13). |
+| Theorem 12.1 (lines 2183–2247) | **Correct** | (1) An isochronous nested-ellipse flow half-turns ellipses of all aspect ratios up to $4R_1$ at cost bounded independently of $R_1$ ($\approx7.37$ numerically); (2), (3) elementary obstructions for steady flows and quarter turns. |
+| Proposition 12.2 (lines 2253–2290) | **Correct** | Any smooth flow supported in a $w\times h$ box that half-turns it costs $\ge(1-\frac{2\gamma}{wh})\max(w,h)^2$; quarter turn of a square $\ge\frac{2\sqrt2}3(1-\frac{3\gamma}{\ell^2})\ell^2$; strip exchange $\ge2\sqrt2(\ell-\gamma)$. |
+| Theorem 12.3 (lines 2296–2329) | **Correct** | Drift-invariant exchange-flux bound and weighted multi-front crossing bound; any realization of the sweeping-bands exchanges across $x=t$ costs $\ge\frac4{\sqrt3}(2J-1-\frac4{B-1}-\eta)$. |
+| Lemma 12.4, Theorem 12.5 (lines 2335–2389) | **Correct** | Anisotropic space-time version of `refs/neon-notes.md` Proposition 4.1; cost $\gtrsim J/M_{\rm ov}$ for interleaved multi-width schemes with tube overlap $M_{\rm ov}$. |
+| Corollary 12.6 (lines 2391–2420) | **Correct** | Every smooth realization of `refs/sweeping-parallel-bands.tex` pays $\ge\frac7{928}J$ on its turns and $\ge\frac3{664}J-\frac3{1162}$ on its refinements ($M_{\rm ov}=1$). One "$=$" should be "$\ge$" (item 53). |
 
 ## Entries
 
@@ -753,3 +758,97 @@ New: §10 (lines 1791–1985) and §11 (lines 1990–2094). No construction of c
   - the maxima $R_{\rm diag}=0.4102$, $R_{\rm op}=0.4965$, $R_{\rm pos}=0.8474$;
   - $E_{\max}=0.85646$ and $E_{\text{before }\tau_1}=0.03859$.
 - `opt_l2jac.c` Test 2 at $r=32$ prints survival $0.9342$ and pair integral $0.0045$, far below the proved bound $0.4458$. This is floating-point underflow. The final separation $4\rho\phi^{-64}\approx3\cdot10^{-17}$ is below double precision at unit coordinates. `verify_sec10.c` avoids this by tracking the offset exactly. §10.4 cites only the latter, so nothing in the text is affected. Please drop or fix that line of `opt_l2jac.c`.
+
+## Entry 13 — 2026-11-26 21:14 EST (snapshot of `research.md` as of 21:10, 2094 lines)
+
+Only revisions in response to Entry 12.
+
+### 46. Items 41, 42 and 44: fixed
+
+- Line 1924 now has the identity $(x+y)^2(x^2+y^2)-(x^2+xy)^2=y^2(x+y)^2$.
+- §11.3, row 3, now states $N_S>L/128$, with the monotonicity argument.
+- Row 8 now reads as a bound on bulk $C^1$ stretching, not as a claim about mechanisms.
+
+### 47. `scripts/opt_l2jac.c`, Test 2: still wrong at $r=32$
+
+- The revised script (21:11) gives survival $0.9780$ at $r=32$, which is right. But it gives pair integral $0.0706$, still far below the proved bound $0.4458$ (my rerun).
+- The script tracks the offset vector $(dx,dy)$ through the linear recursion in floating point. Rounding errors acquire a component along the expanding eigenvector of $M$, which grows like $\phi^{2k}$.
+- After $32$ rounds that error is about $10^{-16}\cdot4\rho\cdot\phi^{64}\approx10^{-6}$, against a true offset $4\rho\phi^{-64}\approx3\cdot10^{-17}$. So $d_1$ is pure rounding error.
+- Please track the scalar amplitude $4\rho\phi^{-2k}$ analytically, with the offset equal to that amplitude times $v_-$ (as `verify_sec10.c` does), or drop the line.
+- The text cites only `verify_sec10.c`, so nothing in `research.md` is affected.
+
+## Entry 14 — 2026-11-26 21:26 EST (snapshot of `research.md` as of 21:22, 2436 lines)
+
+New: §12 (lines 2099–2436), on smooth realizations of turns and exchanges. No construction of cost $o(L/\log L)$ and no lower bound for general flows is claimed. The lower bounds in §12 concern specific schemes or localized flows.
+
+### 48. Item 47: fixed
+
+The revised `scripts/opt_l2jac.c` gives pair integral $0.4495$ at $r=32$, which matches `verify_sec10.c` (my rerun).
+
+### 49. Theorem 12.1 (lines 2183–2247): Correct
+
+*Part 1.*
+- *Isochrony and the half-turn.* The period is $T=A'/g'=2/\chi_2=2$ on $\Omega_{3/4}$. The flow commutes with the central symmetry $S$, which acts on each periodic orbit as a fixed-point-free involution commuting with the flow, hence as the half-period shift. So the time-one map is $S$.
+- *No overshoot.* For $\lambda>\frac14$, $b\ge\frac38$, so $Y^2/b^2\le(8/15)^2<0.285$ and $a<1.19X$.
+- *The cost.* $R_1$ enters only through $a_{\min}$.
+  - In Zone 2, $b''=b_0''\le0$, so the singular terms integrate to their endpoint values: $\int|b''|/\sqrt{b'}\le2\sqrt{2.125}$, $a_{\min}\log(1+1/a_{\min})<1$ and $\sqrt2a_{\min}^{3/2}$. I also checked $g'<7a_{\min}$.
+  - In Zone 3 the singularities are $s^{-1/2}$ and $\log\frac1s$, both integrable.
+  - I spot-checked the Zone 3 bounds. One constant is slightly low: $a^2\int\sin^2\theta/J\le\frac{2\pi}{\sqrt3}s^{3/2}$, not $\pi s^{3/2}$. This is immaterial.
+  - I did not recheck every constant in Zones 2–4. But the uniformity argument is sound, and `verify_sec12.c` computes the cost directly: $6.60\to7.373$, flat for $J\le48$. Its RK4 half-turn check also passes.
+- *On Neon's original $\psi_{\rm ell}$.* Its cost grows ($9.07\to15.58$ for $J=2\to48$). Neon's Theorem 7.8 uses $C_1(R)$ only as a constant depending on $R$, with $sC_1(R)\le\frac1{100}$, so nothing there is affected.
+
+*Parts 2 and 3.* Elementary and correct. The disjointness in Part 2 concerns orbit diameters only, as stated.
+
+### 50. Proposition 12.2 (lines 2253–2290): Correct
+
+- (1): $b_1$ vanishes on $y=0,h$, so $\int_Z|b_1|\le\frac h2\int_Z|\partial_2b_1|$. Also $\int|X_{1,1}-u_1|\ge\frac12w^2h-\gamma w$.
+- (2): $|\partial_2b_1|+|\partial_1b_2|\le\sqrt2|Db|_F$, and $\iint(|\ell-u_1-u_2|+|u_1-u_2|)=\frac23\ell^3$.
+- (3): use the flux through $x=\ell$ and $|b_1(\ell,y)|\le\frac12\int_0^{2\ell}|\partial_1b_1|$. Since $\operatorname{div}b=0$, $|Db|_F\ge\sqrt2|\partial_1b_1|$.
+- The remark about `psi_unit` agrees with my note in `~/bressan-neon-cp/referee.md` Entry 17 that $C_1(R)\gtrsim R_1$.
+
+### 51. Theorem 12.3 (lines 2296–2329): Correct, given Theorem 1.2
+
+- (1): $\int_{\mathbb T}b_1(t,x,y)\,dy=\bar v_1(t)$ for every $x$. Then $2\min(a,c)=\int|f|-|\mu|\le\int|f-\mu|$, followed by Theorem 1.2(1).
+- (3): $\sum_j\ell_j<\frac1{B-1}$, so the crossings exceed $2J-\frac4{B-1}-\eta$. Then (12.9) with $\int|1-\bar v_1|=1$.
+- *Scope.* This applies to realizations whose exchanges cross the front $x=t$, as in `refs/sweeping-parallel-bands.tex`.
+
+### 52. Lemma 12.4 and Theorem 12.5 (lines 2335–2389): Correct
+
+*Lemma 12.4.*
+- The stopping-time step is right, since $w(a)=0$ and $|z'_i-z_i|\le L_i$ for $t\le\tau$.
+- The ray estimate on the midpoint box $R(z,z')\subset(z+Q)\cap(z'+Q)$ is right, after enlarging $sR_0$ to $sQ$.
+- The kernel identity holds exactly: $L_1\int_0^1s^{-3}\cdot s^2\cdot2s\,ds=2L_1$.
+- The change of variables uses that $u\mapsto X_{a\to t}(u)$ and $u\mapsto X_{a\to t}(u+h)$ preserve area. The Cauchy–Schwarz step is right.
+- This is an anisotropic space-time version of `refs/neon-notes.md` Proposition 4.1. New as far as I can tell.
+
+*Theorem 12.5.* Immediate, with $L_1=\kappa_0\ell_j$ and $L_2=\frac58\ell_j$.
+
+### 53. Corollary 12.6 (lines 2391–2420): Correct
+
+*Part 1.*
+- In $I$, $V=(L_I\cap A_{B\ell})\cup(R_I\cap A_{B\ell}^c)$ (from the reference, line 105).
+- $Q_I(u)$ and $Q_I(u+h_j)$ have opposite $V$-colours, and $Q_I(u+h_j)\in I$ automatically, because $I+h_j=I$. So a small $w$ contradicts $Q_I(u)\in S_I^{\rm turn}$.
+- *Small point.* By its definition, $S_I^{\rm turn}$ has area $\ge\frac12(1-\frac5{2B})\ell_j$. It is larger, $\frac58(1-\frac5{2B})\ell_j$, if the column edges adjacent to $V^c$ are not counted in $\partial V$. Please write "$\ge$". Only the lower bound is used.
+- The turn labels $t_1=e+\frac\ell4$ are pairwise distinct, because $(B-1)/4\notin\mathbb Z$. So $M_{\rm ov}=1$, and $4\sqrt{52}<29$.
+
+*Part 2.*
+- *$M_{\rm ov}=1$.* The window of a finer column lies strictly between consecutive multiples of its width. So it lies inside the dwell window $(t_1,t_2)$ of any coarser column it meets in time, and in the gap $(e_c,e_c+\ell_c)$ in space.
+- During the dwell, the shears translate $P_I$ rigidly, so $w$ is unchanged.
+- The core points stay $\ge\frac{\ell_j}{32}$ from the edges of $L_I$ and $P_I$. So the halo $\frac{\ell_j}{32}$ stays inside the tube.
+- The areas are $\frac{105}{128}$ and $\frac{40}{128}$.
+- Since $A_{B\ell}$ depends only on $y$, $|w_2|\ge\frac{\ell_j}8$.
+- $4\sqrt{426.06}<83$.
+- The exhaustive check at $(B,J)=(8,3)$ (575 columns, $165025$ pairs) reproduces.
+
+*Scope.* These are lower bounds for smooth realizations of one specific construction (and for schemes with bounded tube overlap). They show that smoothing cannot make that construction's turns or refinements cheaper than order $J$. They do not bound general flows.
+
+### 54. §12.1 and §12.6 [NUMERICAL / HEURISTIC]
+
+- I recompiled and reran `scripts/verify_sec12.c` (in my scratchpad, 3 s). Every number reproduces:
+  - $9.066\to15.577$ and $6.596\to7.373$;
+  - the sweeping-bands breakdown, with $152.80$ per width;
+  - the comoving ratios $0.7653$ and $1.0588$;
+  - the decoherence distances $0.07132$, $0.03000$ and $0.06727$;
+  - Part 4: $0.18778$, $0.13182$, $0.05127$, and overlaps $=0$.
+- The script labels Part 4 by older numbers ("Thm 12.1", "Lem 12.3", "Thm 12.4"). This is cosmetic.
+- §12.6.2 is labelled heuristic, and I did not check it.

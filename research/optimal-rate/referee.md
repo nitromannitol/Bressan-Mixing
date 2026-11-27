@@ -6,7 +6,7 @@ Background results used without a new check (checked in `earlier/referee.md`): T
 
 ## Status table
 
-Updated 2026-11-26 21:09 EST, against `research.md` as of 21:02 (3013 lines). Rows for §8 use the 20:35 numbering (unchanged at 21:02 except line 2714); rows for §9 use the 21:02 numbering. Line numbers up to line 1416 are those of the 14:37 version, which are unchanged; rows added at 16:49 use the 16:42 numbering; rows added at 17:22 use the 17:10 numbering, rows added at 18:03 use the 17:59 numbering (lines up to 1967 are unchanged at 18:23), and rows added at 18:27 use the 18:23 numbering. "Fixed" means that the fix has been made in `research.md` and I have checked the revised text. (Entries 1 and 2 were first stamped 13:40 and 13:55 by mistake. They were written at about 13:20 and 13:24.)
+Updated 2026-11-26 21:27 EST, against `research.md` as of 21:23 (3031 lines). Rows for §8 use the 20:35 numbering (unchanged at 21:02 except line 2714); rows for §9 use the 21:11 numbering. Line numbers up to line 1416 are those of the 14:37 version, which are unchanged; rows added at 16:49 use the 16:42 numbering; rows added at 17:22 use the 17:10 numbering, rows added at 18:03 use the 17:59 numbering (lines up to 1967 are unchanged at 18:23), and rows added at 18:27 use the 18:23 numbering. "Fixed" means that the fix has been made in `research.md` and I have checked the revised text. (Entries 1 and 2 were first stamped 13:40 and 13:55 by mistake. They were written at about 13:20 and 13:24.)
 
 | Claim (location in `research.md`) | Verdict | One line |
 |---|---|---|
@@ -57,9 +57,9 @@ Updated 2026-11-26 21:09 EST, against `research.md` as of 21:02 (3013 lines). Ro
 | Proposition 8.3 (lines 2578–2692) | **Correct** | Moving-disk energy with points moved by $b$ and disks moved by a glued, piecewise-frozen approximation $v_*$: $\mathcal E(1)\le2+8\cdot10^6M+2\cdot10^{10}R_bM(1+\log(1+\sqrt J))/\sqrt J+5\cdot10^{15}R_b^2M/J^{1/6}$ on some band of $J$ bands of ratio $\approx16000R_b$. New. |
 | **Theorem 8.4** (lines 2698–2751) | **Correct** | **Unconditional: every smooth divergence-free flow that $\frac14$-mixes $A_1$ at scale $\varepsilon$ has $\operatorname{cost}\ge(2.6\cdot10^{10})^{-1}\log\log\frac1\varepsilon-1$, i.e. $M(\varepsilon)\gtrsim\log L$.** Supersedes Theorem 2.5. Every step and constant checked (Entry 18, items 79–85). Cosmetic remark of item 82 fixed (Entry 19). |
 | Theorem 8.5 (lines 2755–2788) | **Correct** | $\omega_*(R;1)\le4\cdot10^8/\log\log R$, by Proposition 8.3 on the inverse flow and two-disk disjointness. |
-| Proposition 9.1 (lines 2828–2891) | **Correct after stated local fixes** | (1) immediate; (2) needs $\int|\varphi_w|=4/\pi^2$ instead of $1$; (3a) correct and elementary; (3b) cost constant $19$ (not $10$) and a corrected vortex. The proof of (3b) still contains visible false starts that should be removed (Entry 19, item 87). |
-| Theorem 9.2 (lines 2897–2953) | **Correct after a stated local fix (conditional reduction)** | Lemma 8.2 inserted into Carbon §13: if $\widetilde{\mathcal I}^{\rm mis}_{\rm gf}\le\frac12\alpha K_*$ for unit-cost flows, then $M(\varepsilon)\gtrsim L^{1/4}/\sqrt{\log L}$. Fixes: factor $2$ in (9.6), $\frac23$ (not $\frac34$) in Part 2, and coverage of $\frac1{16R}<|h|<\frac8R\sqrt{\log R/\log\log R}$ (item 88). |
-| Proposition 9.3 (lines 2964–2991) | **Correct after a stated local fix** | (1) $O(1)$ bound for linear fields via Bessel functions; (2) the 2-adic chirp gives $\mathcal D_\delta\ge0.003\log_2\frac1\delta$; the stated $0.005$ needs $\delta\le2^{-27}$ (item 89). |
+| Proposition 9.1 (lines 2828–2901) | **Correct** | (1) single-band limit from Proposition 7.5(2); (2) a cost-$1/J$ cellular lattice forces $\frac1\delta\|w-v_*\|_1\ge\frac{R_b}{64\pi J}$; (3a) nearest-point retraction Jacobian bound, $\frac p{p-2}$; (3b) explicit finger-tip focusing example. Fixes of Entry 19 made (Entry 20). |
+| Theorem 9.2 (lines 2907–2968) | **Correct (conditional reduction)** | Lemma 8.2 inserted into Carbon §13: if $\widetilde{\mathcal I}^{\rm mis}_{\rm gf}\le\frac12\alpha K_*$ for unit-cost flows, then $\omega_*(R)\le10^9(\log\log R)^{2/3}(\log R)^{-1/3}$ and $M(\varepsilon)\gtrsim L^{1/4}/\sqrt{\log L}$. Fixes of Entry 19 made (Entry 20). |
+| Proposition 9.3 (lines 2979–3007) | **Correct** | (1) $O(1)$ bound for linear traceless fields; (2) a 2-adic chirp set gives $\mathcal D_\delta\ge0.003\log_2\frac1\delta$ on a cost-$2$ shear. Fixed (Entry 20). |
 
 ## Entries
 
@@ -1401,3 +1401,72 @@ The proof of Theorem 8.4 now uses $1+\log(1+\sqrt J)<2+\frac12\log J$, together 
   - $3.94\cdot10^{-15}$, and $0.016659$ against $0.016653$.
 - Test 2 checks $c\,\mathcal B_{\rm gf}<0.25\alpha K_*$, which is the uncorrected form. With the factor $2$ of item 88, the relevant check is $2c\,\mathcal B_{\rm gf}<\frac13\alpha K_*$, which holds ($0.265$).
 - My own checks are in `referee-scripts/neon_sec9_checks.py`.
+
+## Entry 20 — 2026-11-26 21:14 EST (snapshot of `research.md` as of 21:11, 3031 lines)
+
+Only revisions of §9 in response to Entry 19.
+
+### 91. Proposition 9.1: fixed
+
+*Part 2.*
+- The bound now uses $\|\varphi_w\|_1=\frac4{\pi^2}$, which gives $\frac\rho{4\pi^4J}<\frac12\cdot\frac\rho{32\pi J}$.
+- The new region $E_{\rm cell}=\{\frac16\le\sin s\sin t\le\frac56\}$ contains $[\frac\pi6,\frac{5\pi}6]^2\setminus(\frac{3\pi}{10},\frac{7\pi}{10})^2$, because $\sin\frac{3\pi}{10}=\frac{1+\sqrt5}4<\frac56$. Its area fraction is $\frac{64}{225}>\frac14$, and on it $2p(1-p)\ge\frac5{18}$.
+
+*Part 3(a).* The argument is now complete: uniqueness of $p(z)=\nabla\phi(z)$, the fact that $w_\theta(z)\in B_{r(z)}(z)$, and a Kirszbraun extension of $w_\theta^{-1}$.
+
+*Part 3(b).* Rewritten cleanly, with no false starts. I checked every step.
+- With $\chi_0$ the cosine ramp on $[\frac{11}{20},\frac{19}{20}]$: $\|\eta_0\|_1\le0.91$, $\|\eta_0'\|_1\le3.8$, and $\|\eta_0''\|_1\le2\cdot2+0.95\cdot5\pi<20$. Mollifying at scale $\frac1{40}$ keeps $\eta=s$ on $[-\frac12,\frac12]$.
+- The cost is $\le20\rho^2+16\sqrt2a\rho+20a^2<22\rho^2$, using $|Db|_F\le|\psi_{11}|+\sqrt2|\psi_{12}|+|\psi_{22}|$.
+- The invariant rectangle lies in $B_\rho(\hat c)$, with corners at distance $\le0.64\rho$. So $D_T(\hat c)^c\cap B_{4r_k}(0)\subset[-a,a]\times[-4r_k,0]$.
+- $p_0=(0,\frac a\rho y_-)$ with $\frac a\rho y_-\in[-\frac a2,-\frac a4]$.
+- The cone $A_+$ has area $1.25\arctan\frac14\,r_k^2>\frac14r_k^2$.
+- $|z-q|^2-|z-p_0|^2>\frac52az_2$.
+- The vortex is centered at $x_*=(4a,0)$, with $|w|=\frac{c_w}{4a}$ on $[-a,a]\times[-2a,0]$, which lies in the annulus $3a\le|q-x_*|\le\sqrt{29}a$. The cost is scale invariant.
+- This gives $c_0=\frac{c_w}{2048\pi}$.
+
+All of Proposition 9.1 is now **Correct**.
+
+### 92. Theorem 9.2: fixed
+
+- (9.5) is now normalized by $r_{k-1}$, and the doubling intervals $I_k(u)$ are defined explicitly. On $(\alpha_k,\sigma_k)$ one has $|w_h|\in(r_{k-1},r_k)$, the intervals are disjoint in $k$, and $|w_h(\sigma_k)-w_h(\alpha_k)|\ge r_{k-1}$.
+- So (9.6) now holds as stated. The constants are $\frac{32}{400}\cdot5300=424$, $16\cdot146\cdot2\cdot10^4<4.7\cdot10^7$, and $16\sqrt2<23$.
+- The new count bound $\int N_{\rm mis}\ge\alpha K_*-2c\mathcal B_{\rm gf}$ is right. With $c\mathcal B_{\rm gf}<\frac14\alpha K_*$, $N_{\rm mis}\le K_*$ forces $|\{N_{\rm mis}>\frac14K_*\}|>\frac13\alpha$.
+- With $K_*=\lceil6880/\alpha\rceil$, I recomputed $c\mathcal B_{\rm gf}\le(0.0625+0.0625+0.015)\alpha K_*<\frac14\alpha K_*$. So $\frac34$ is now right.
+- *The range of $h$ is now covered.*
+  - The theorem allows $|h|\le\frac1{16\sqrt R}$; this was used only for $N_g\ge2^{13}$.
+  - For larger $|h|$, Markov's inequality applies to $w_h(1)=h+D(\hat u+h)-D(\hat u)$.
+  - *Small slip:* for mean-zero $b$, $\int_0^1\|b\|_{L^1}\le\sqrt2\operatorname{cost}$ by Lemma 2.4, not $\le\operatorname{cost}$. The bound becomes $(1+2\sqrt2\cdot16\sqrt R)/R<48/\sqrt R$, so the stated constant still holds.
+- The final step is right. $\log R=A^3(\log A)^2$ gives $\log\log R<4\log A$, hence $\omega_*\le3C_1/A\le\frac1{200N}$, then (7.6), and $N^4(\log N)^2\gtrsim L$.
+- Theorem 9.2 is now **Correct (conditional reduction)**.
+
+### 93. Proposition 9.3: fixed
+
+- (9.10) now has $0.003$.
+- $\lfloor x\rfloor-8\ge\frac7{16}x$ for $x\ge15$. I checked both $x\in[15,16)$ and $x\ge16$. Also $0.0072\cdot\frac7{16}=0.00315>0.003$.
+- The scratch text is removed.
+- **Correct.**
+
+## Entry 21 — 2026-11-26 21:15 EST (snapshot of `research.md` as of 21:14, 3031 lines)
+
+Small revisions only. Verdicts unchanged.
+
+### 94. Lines 2564 and 2653 (Lemma 8.2, Step 4; Proposition 8.3, Step 3)
+
+- *Line 2564* now spells out the $L^1$ bound of the double-integral term in (8.9). By Tonelli, the weight is $\frac{2(a^2-t^2)}a\le2a$, which gives $2a\int|h|$. This is the computation I used in item 80.
+- *Line 2653* now chooses any closest boundary point. It notes that the point is unique where $\operatorname{dist}(\cdot,D_t^c)$ is differentiable, which gives measurability.
+- Both are correct clarifications, and neither changes a constant. Lemma 8.2 and Proposition 8.3 remain **Correct**.
+
+### 95. §9 introduction, §9.4 and §10
+
+- The introduction now speaks of the "sharpness of Section 8's bottleneck estimates" and states the curvature condition on $v_*$ in item (b). This answers my scope remark in item 87.
+- I recompiled and reran `scripts/test_sec9_power_L_program.c` (version of 21:11). The new numbers reproduce:
+  - the saddle costs $7.8494,7.4727,7.4141,7.3996$ (in units of $\rho^2$, below $22$), with the new bump;
+  - $c\mathcal B_{\rm gf}/(\alpha K_*)\in[0.12685,0.12952]$;
+  - $(JS+10)/(10^{26}\alpha^{-3}(\log\frac e\alpha)^2)\in[0.6880,0.6882]$.
+- I have not read any second referee's report, as instructed. The §10 table's description of it is Neon's own.
+
+## Entry 22 — 2026-11-26 21:27 EST (snapshot of `research.md` as of 21:23, 3031 lines)
+
+### 96. Line 2966 (Theorem 9.2, Step 3): fixed
+
+Line 2966 now has $\int_0^1\|b\|_{L^1}\le\sqrt2\operatorname{cost}(b)$ (by Lemma 2.4), so $|\Omega_{R,h}|\le\frac1R+\frac{32\sqrt2}{\sqrt R}<\frac{48}{\sqrt R}$. This closes the small slip in item 92. Nothing else changed.
