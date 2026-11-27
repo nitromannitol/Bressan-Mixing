@@ -2,8 +2,8 @@
    state computed by construction.js; the motion between two endpoints is an
    illustrative interpolation (a strip slides, a square turns rigidly while
    shrinking so that it stays inside its place, two strips slide past each
-   other).  The stirring flow of the first figure and the flow of Lemma 4 are
-   drawn exactly at every time. */
+   other).  The flow of Figure 1, the baker's map of Figure 4 and the flow of
+   Lemma 4 in Figure 11 are drawn exactly at every time. */
 (function () {
   'use strict';
   const C = Construction.make();
@@ -406,7 +406,7 @@
       this.draw();
     }
     duration(k) {
-      const st = this.steps[Math.min(this.n - 1, k)];
+      const st = this.steps[Math.max(0, Math.min(this.n - 1, k))];
       return (this.scene.dur ? this.scene.dur(st, k, this) : 1.2) / this.speed;
     }
     play() {
@@ -454,14 +454,15 @@
     requestAnimationFrame(loop);
   }
   function loop(t) {
-    const dt = Math.min(0.1, (t - lastT) / 1000);
+    // The time stamp of the first frame can precede the time at which the loop was started.
+    const dt = Math.max(0, Math.min(0.1, (t - lastT) / 1000));
     lastT = t;
     let any = false;
     for (const p of players) if (p.playing) { p.advance(dt); any = true; }
     if (any) requestAnimationFrame(loop); else looping = false;
   }
 
-  // Keyboard: the chapter last touched, or else the one most in view.
+  // Keyboard: the figure last touched, or else the one most in view.
   document.addEventListener('keydown', (ev) => {
     const tag = (document.activeElement && document.activeElement.tagName) || '';
     if (['INPUT', 'SELECT', 'TEXTAREA'].includes(tag) && document.activeElement.type !== 'range') return;
@@ -502,14 +503,14 @@
     }
   }, { threshold: [0, 0.55] });
 
-  // "Play all chapters": each chapter of the counterexample in turn.
+  // "Play all animations of this section": each figure of the disproof in turn.
   let tour = null;
   function stopTour(except) {
     if (!tour) return;
     const t = tour; tour = null;
     for (const p of t.list) if (p !== except) { p.onEnd = null; }
     const btn = document.getElementById('tour');
-    if (btn) btn.textContent = 'Play all chapters';
+    if (btn) btn.textContent = 'Play all animations of this section';
   }
   function startTour() {
     const list = players.filter((p) => p.fig.dataset.tour === 'yes');
@@ -528,7 +529,7 @@
     next();
   }
 
-  // ------------------------------------------------------------------ chapter scenes
+  // ------------------------------------------------------------------ the figures of the disproof
   const stepsOf = (sc) => sc.steps;
 
   // The torus, as one square view with optional margins.
@@ -569,11 +570,11 @@
     return { sh: sh, tu: tu };
   }
 
-  // Chapter 1: the goal.
+  // Figure 5: two refinements.
   const scenes = {};
   scenes.goal = {
     steps: stepsOf(SC.scenes.goal), init: SC.scenes.goal.init, noMarkers: true, markersOn: false,
-    alt: 'The torus with the blue set A_1, refined by quarter turns to A_1/8 and A_1/64.',
+    alt: 'The lower half of the torus, carried to the stripes of period 1/8 and then to the stripes of period 1/64.',
     layout: (w) => torusLayout(w, 0, 0, 460),
     dur: (st) => (st.part === 'T' ? 1.6 : 2.2),
     draw(P, ctx, k, a) {
@@ -583,18 +584,18 @@
       if (st && st.width === 64 && (k < 2 || (k === 2 && a === 0))) squareGrid(ctx, v, 0, N, 64, theme.veil);
       frame(ctx, v);
     },
-    stepWord: (i) => (i < 2 ? 'Width 1/8, ' : 'Width 1/64, ') + (i % 2 === 0 ? 'translation: ' : 'turns: '),
+    stepWord: (i) => (i < 2 ? 'Width 1/8, ' : 'Width 1/64, ') + (i % 2 === 0 ? 'translations: ' : 'quarter turns: '),
     readout(P, el, k) {
-      const t = ['The lower half A<sub>1</sub>: stripes of period 1.',
-        'Right halves translated by half a period: every square of side 1/8 is half blue.',
-        'The stripes A<sub>1/8</sub>: the period is divided by B = 8.',
-        'Right halves of the columns of width 1/64 translated: every square of side 1/64 is half blue.',
-        'The stripes A<sub>h</sub>, h = B<sup>−J</sup> = 1/64: the period is divided by B again.'][k];
+      const t = ['The lower half A<sub>1</sub>.',
+        'The right half of every column of width 1/8 has been translated by 1/2: one half of every square of side 1/8 is blue.',
+        'The stripes A<sub>1/8</sub>.',
+        'The right half of every column of width 1/64 has been translated by 1/16: one half of every square of side 1/64 is blue.',
+        'The stripes A<sub>1/64</sub>.'][k];
       setHTML(el, '<p>' + t + '</p>');
     },
   };
 
-  // Chapter 2: one column.
+  // Figure 6: one column.
   {
     const sc = SC.scenes.column, e = sc.e, l = sc.l;
     const targets = [[e - 10.5, N / 2 - 160.5], [e - 22.5, N / 2 + 96.5], [17.5, 60.5]];
@@ -603,11 +604,11 @@
       markers: [{ p0: targets[0], shape: 'circle' }, { p0: targets[1], shape: 'square', color: 'ink' }, { p0: targets[2], shape: 'triangle' }],
       alt: 'One column of width 1/8: its right half translated by half a period, then each square turned a quarter turn.',
       layout(w) {
-        // On a narrow screen, show the column and its neighbours larger instead of the whole torus.
-        const height = Math.min(420, Math.max(340, 1.3 * w)), s = height / N;
+        // Show the column and as much of the torus to its right as fits in the stage.
+        const height = Math.min(440, Math.max(400, 1.3 * w)), s = height / N;
         const x1 = Math.min(N, Math.floor(w / s / 8) * 8);
         const v = makeView(0, x1, Math.round((w - x1 * s) / 2), 26, x1 * s);
-        return { width: w, height: height + 32, view: v };
+        return { width: w, height: height + 54, view: v };   // 26 above for the bracket of R_I, 28 below for that of I
       },
       dur: (st) => (st.part === 'T' ? 2.2 : 2.8),
       draw(P, ctx, k, a) {
@@ -630,20 +631,20 @@
         frame(ctx, v);
         label(ctx, 'I', v.sx(e / 2), v.top + v.height + 22, { align: 'center' });
       },
-      stepWord: (i) => (i === 0 ? 'Step 1 of 2: translate R_I, ' : 'Step 2 of 2: turn the squares, '),
+      stepWord: (i) => (i === 0 ? 'Map 1 of 2, translation of the right half: ' : 'Map 2 of 2, quarter turns of the squares: '),
       readout(P, el, k) {
-        const t = ['The column holds A<sub>Bℓ</sub>: every square is blue or white.',
-          'Each square is now half blue: on the left in the lower four squares, on the right in the upper four.',
-          'Each square has its blue half at the bottom: the column holds A<sub>ℓ</sub>.'][k];
+        const t = ['In the column the blue set is A<sub>Bℓ</sub>: each square is blue or white.',
+          'In the lower four squares the left half is blue, and in the upper four the right half.',
+          'The lower half of each square is blue: in the column the blue set is A<sub>ℓ</sub>.'][k];
         setHTML(el, '<p>' + t + '</p>');
       },
     };
   }
 
-  // Chapter 3: direct translations and their cost.
+  // Figure 7: a separate shear at each width, and its cost.
   scenes.direct = {
     steps: stepsOf(SC.scenes.direct), init: SC.scenes.direct.init, noMarkers: true, markersOn: false,
-    alt: 'Refining twice with direct translations, with the displacement profile of each translation and a running cost.',
+    alt: 'The two refinements, with the profile of each shear below the torus and the cost of the maps applied so far.',
     layout(w) { const L = torusLayout(w, 0, 112, 440); L.profileTop = L.view.top + L.view.height + 14; return L; },
     dur: (st) => (st.part === 'T' ? 2.0 : 2.0),
     draw(P, ctx, k, a) {
@@ -667,22 +668,22 @@
         ctx.fillText(jumps + ' jumps of size ' + delta.replace(/\\tfrac\{(\d+)\}\{(\d+)\}/, '$1/$2') + ', total variation ' + fmt(jumps * d / N, 0), v.left, base + h + 18);
       } else {
         ctx.fillStyle = theme.muted; ctx.font = '12px system-ui, sans-serif';
-        ctx.fillText('Displacement profile of the translation (none in this step)', v.left, base + h + 18);
+        ctx.fillText('Profile of the shear (this map is not a shear)', v.left, base + h + 18);
       }
       ctx.restore();
     },
-    stepWord: (i) => (i < 2 ? 'Width 1/8, ' : 'Width 1/64, ') + (i % 2 === 0 ? 'translation: ' : 'turns: '),
+    stepWord: (i) => (i < 2 ? 'Width 1/8, ' : 'Width 1/64, ') + (i % 2 === 0 ? 'translations: ' : 'quarter turns: '),
     readout(P, el, k, a) {
       const t = tally(P.steps, k, a);
       setHTML(el, tallyHTML([
-        { name: 'Shears, total variation', value: fmt(t.sh, 2) },
-        { name: 'Turns, Σ side²', value: fmt(t.tu, 2) + ' <span class="unit">× C</span>' },
-        { name: 'Shears for J = 2 widths', value: 'BJ = 16', cls: 'note' },
+        { name: 'Cost of the shears', value: fmt(t.sh, 2) },
+        { name: 'Cost of the turns, at most', value: fmt(t.tu, 2) + ' <span class="unit">× C</span>' },
+        { name: 'Cost of the shears at both widths', value: 'BJ = 16', cls: 'note' },
       ]));
     },
   };
 
-  // Chapters 4 and 5: one column, zoomed in, with the space-time diagram.
+  // Figures 8 and 9: one column, enlarged, with the diagram of positions against labels.
   function sweepScene(sc, nested) {
     const e = sc.e, l = sc.l, t1 = sc.t1, t2 = sc.t2, x1 = sc.window[1];
     const steps = stepsOf(sc);
@@ -713,8 +714,8 @@
     };
     return {
       steps: steps, init: sc.init, markers: marks,
-      alt: nested ? 'The exchange of one column of width 1/8, with the finer exchanges between its two labels, and the space-time diagram.'
-        : 'One column of width 1/8: the sweeping line, the exchange of its right half with a strip ahead of the line, the lift by the shears, and the return.',
+      alt: nested ? 'One column of width 1/8 with every map whose label lies between its right edge and its second label, and the diagram of positions against labels.'
+        : 'One column of width 1/8: the line x = t, the exchange of the right half of the column with a strip to the right of the line, the translation by the shears, and the second exchange.',
       layout(w) {
         const side = Math.min(210, w);
         const left = Math.round((w - side) / 2), top = 24;
@@ -780,14 +781,14 @@
         const lift = (lifts + partial) / 32;
         const t = tally(steps, k, a);
         const pct = Math.min(100, lift / 0.5 * 100);
-        let html = '<div class="lift"><div class="lift-head"><span>Lift of the parked half-column</span><b>' +
+        let html = '<div class="lift"><div class="lift-head"><span>Translation of the content of <i>R<sub>I</sub></i> by the shears</span><b>' +
           (lifts + (partial > 0 ? 1 : 0)) + ' × Bτ = ' + fmt(lift, 3) + '</b></div>' +
           '<div class="meter" role="meter" aria-valuemin="0" aria-valuemax="0.5" aria-valuenow="' + fmt(lift, 3) + '"><i style="width:' + pct.toFixed(1) + '%"></i></div>' +
           '<div class="lift-foot"><span>0</span><span>Δ = Bℓ/2 = 1/2</span></div></div>';
         html += tallyHTML([
-          { name: 'Shears so far', value: fmt(t.sh, 3) },
-          { name: 'Turns so far, Σ side²', value: fmt(t.tu, 3) + ' <span class="unit">× C</span>' },
-          { name: nested ? 'Separate translations of the same half-columns' : 'A separate translation of R<sub>I</sub>', value: nested ? '1 + 6 × 1/8 = 1.75' : '2Δ = 1', cls: 'note' },
+          { name: 'Cost of the shears so far', value: fmt(t.sh, 3) },
+          { name: 'Cost of the turns so far, at most', value: fmt(t.tu, 3) + ' <span class="unit">× C</span>' },
+          { name: nested ? 'Cost of separate shears for the same right halves' : 'Cost of a separate shear for <i>R<sub>I</sub></i>', value: nested ? '1 + 6 × 1/8 = 1.75' : '2Δ = 1', cls: 'note' },
         ]);
         setHTML(el, html);
       },
@@ -796,7 +797,7 @@
   scenes.sweep = sweepScene(SC.scenes.sweep, false);
   scenes.nested = sweepScene(SC.scenes.nested, true);
 
-  // Chapter 6: the whole torus.
+  // Figure 10: the whole torus.
   {
     const sc = SC.scenes.whole, fw = sc.forward;
     const marks = [];
@@ -810,7 +811,7 @@
     }
     scenes.whole = {
       steps: steps, init: sc.init, markers: marks,
-      alt: 'The whole map W on the torus, in the order of the labels, and then its inverse.',
+      alt: 'The maps of W on the torus in increasing order of their labels, followed by their inverses in the reverse order.',
       layout: (w) => torusLayout(w, 16, 22, 560),
       dur(st, k) {
         const back = k >= fw ? 0.45 : 1;
@@ -849,15 +850,15 @@
       readout(P, el, k, a) {
         const t = tally(P.steps, k, a, fw);
         setHTML(el, tallyHTML([
-          { name: 'Shears, total variation', value: fmt(t.sh, 2) },
-          { name: 'Turns, Σ side²', value: fmt(t.tu, 2) + ' <span class="unit">× C</span>' },
-          { name: 'Direct translations instead', value: 'BJ = 16', cls: 'note' },
-        ]) + '<p class="hint">Click the picture to add a marker; it is followed through every map.</p>');
+          { name: 'Cost of the shears and translations of W', value: fmt(t.sh, 2) },
+          { name: 'Cost of the turns of W, at most', value: fmt(t.tu, 2) + ' <span class="unit">× C</span>' },
+          { name: 'Cost of a separate shear at each width', value: 'BJ = 16', cls: 'note' },
+        ]) + '<p class="hint">A click on the picture adds a marker, which the maps then move.</p>');
       },
     };
   }
 
-  // Chapter 7: Lemma 4.
+  // Figure 11: Lemma 4.
   {
     let p = 4, tf = Construction.turnFlow(4), costs = {};
     const R = 220;
@@ -868,7 +869,7 @@
     scenes.lemma4 = {
       steps: [{ tex: '\\text{the flow of } w=\\chi(H)\\nabla^\\perp H \\text{ for a quarter of the period } 2|G|' }],
       init: () => null, raster: false, noMarkers: false, markersOn: true,
-      alt: 'The level curves of H in the square, and a half-blue square turned by the flow of w.',
+      alt: 'The level curves of H in the square, and the image of the left half of the square under the flow of w.',
       extraControls: '<label class="pick">p <select id="lemma4-p" aria-label="The exponent p">' + [1, 2, 4, 8, 16].map((v) => '<option' + (v === 4 ? ' selected' : '') + '>' + v + '</option>').join('') + '</select></label>',
       setup(P, bar) {
         bar.querySelector('#lemma4-p').addEventListener('change', (ev) => { p = +ev.target.value; tf = Construction.turnFlow(p); P.draw(); });
@@ -925,16 +926,16 @@
         const s = (k >= 1 ? 1 : a) * tf.period / 4;
         setHTML(el, tallyHTML([
           { name: 'p', value: String(p) },
-          { name: 'Period 2|G| of every level curve', value: fmt(tf.period, 4) },
+          { name: 'Period 2|G| on every level curve', value: fmt(tf.period, 4) },
           { name: 'Time', value: fmt(s, 3) + ' of ' + fmt(tf.period / 4, 3) },
           { name: 'Cost of the quarter turn of (−1,1)²', value: fmt(costOf(p), 1) },
-          { name: 'Of a square of side s', value: fmt(costOf(p) / 4, 1) + ' s²', cls: 'note' },
+          { name: 'Cost of the quarter turn of a square of side s', value: fmt(costOf(p) / 4, 1) + ' s²', cls: 'note' },
         ]));
       },
     };
   }
 
-  // Chapter 8: the bill.
+  // Figure 12: the cost of the shears.
   {
     const ns = []; for (let n = 8; n <= 64; n += 4) ns.push(n);
     const row = (n) => {
@@ -947,7 +948,7 @@
     scenes.bill = {
       steps: ns.map((n) => ({ tex: 'B=J=' + n + ',\\quad h=' + n + '^{-' + n + '}' })),
       init: () => null, raster: false, noMarkers: true,
-      alt: 'The cost of the shears divided by log(1/h), for direct translations and for one family of shears, as n grows.',
+      alt: 'The cost of the shears divided by log(1/h), with a separate shear at each width and with one family of shears, as n grows.',
       layout(w) { return { width: w, height: Math.min(300, Math.max(220, w * 0.55)) }; },
       dur: () => 0.9,
       setup(P) {
@@ -961,7 +962,7 @@
       },
       draw(P, ctx, k, a) {
         const W = P.lay.width, Ht = P.lay.height;
-        const padL = 44, padR = 96, padT = 30, padB = 34;
+        const padL = 44, padR = 112, padT = 30, padB = 34;
         const xmin = 8, xmax = 64, ymax = 16;
         const X = (n) => padL + (n - xmin) / (xmax - xmin) * (W - padL - padR);
         const Y = (v) => padT + (1 - v / ymax) * (Ht - padT - padB);
@@ -977,8 +978,8 @@
         ctx.fillText('n = B = J', (padL + W - padR) / 2, Ht - 4);
         ctx.textAlign = 'left'; ctx.fillText('Cost of the shears divided by log(1/h)', padL - 30, 12);
         const series = [
-          { key: 'direct', color: theme.ink, name: 'direct translations' },
-          { key: 'sweep', color: theme.accent, name: 'one family of shears' },
+          { key: 'direct', color: theme.ink, name: 'separate shears' },
+          { key: 'sweep', color: theme.accent, name: 'one family' },
         ];
         const shown = Math.min(rows.length, k + 1 + (a > 0 ? 1 : 0));
         for (const s of series) {
@@ -1001,22 +1002,24 @@
         setHTML(el, tallyHTML([
           { name: 'n = B = J', value: String(r.n) },
           { name: 'log(1/h) = n log n', value: fmt(r.L, 1) },
-          { name: 'Shears, direct: BJ', value: String(r.direct) },
-          { name: 'Shears, one family: 2B + 2BΣℓ', value: fmt(r.sweep, 2) },
-          { name: 'Turns and exchanges, Σ side²', value: '≤ ' + fmt(r.turns, 0) + ' <span class="unit">× C</span>' },
+          { name: 'A separate shear at each width: BJ', value: String(r.direct) },
+          { name: 'One family of shears', value: fmt(r.sweep, 2) },
+          { name: 'Turns and exchanges, at most', value: fmt(r.turns, 0) + ' <span class="unit">× C</span>' },
         ]));
       },
     };
   }
 
-  // ------------------------------------------------------------------ the stirring flow (Section 1)
-  // Six alternating sine shears, each acting for a time 1/6; the flow and its
-  // inverse are explicit, so the blue set is computed exactly at every time.
+  // ------------------------------------------------------------------ the flow of Figure 1
+  // Six sine shears, alternately vertical and horizontal, each acting for a
+  // time 1/6; the flow and its inverse are explicit, so the blue set is computed
+  // exactly at every time.  The first shear is vertical: a horizontal shear
+  // would leave the lower half of the torus unchanged.
   const STIR = { phases: [0.1, 0.37, 0.71, 0.23, 0.9, 0.55], amp: 0.22 };
   function stirPreimage(x, y, k, a) {     // X_t^{-1}(x, y) at t = (k + a)/6
     for (let i = k - (a > 0 ? 0 : 1); i >= 0; i--) {
       const f = i === k ? a : 1;
-      if (i % 2 === 0) x -= f * STIR.amp * Math.sin(2 * Math.PI * (y + STIR.phases[i]));
+      if (i % 2 === 1) x -= f * STIR.amp * Math.sin(2 * Math.PI * (y + STIR.phases[i]));
       else y -= f * STIR.amp * Math.sin(2 * Math.PI * (x + STIR.phases[i]));
     }
     return [((x % 1) + 1) % 1, ((y % 1) + 1) % 1];
@@ -1042,36 +1045,36 @@
     const R = 256, paint = fieldPainter(R);
     let field = null;
     scenes.stir = {
-      steps: STIR.phases.map((_, i) => ({ tex: i % 2 === 0 ? 'b=(c\\sin 2\\pi(y+\\phi),\\,0)' : 'b=(0,\\,c\\sin 2\\pi(x+\\phi))' })),
+      steps: STIR.phases.map(() => ({})),
       init: () => null, raster: false, noMarkers: true,
-      alt: 'The image of the lower half of the torus under a stirring flow made of six sine shears.',
+      alt: 'The image of the lower half of the torus under a flow made of six shears with sinusoidal profiles.',
       layout(w) { const side = Math.min(w, 320); return { width: w, height: side + 2, side: side, left: Math.round((w - side) / 2) }; },
       dur: () => 1.4,
       draw(P, ctx, k, a) {
         field = sampleSet(R, (x, y) => stirPreimage(x, y, k, a)[1] < 0.5);
         paint(ctx, field, P.lay.left, 1, P.lay.side);
       },
-      stepWord: (i) => 'Shear ' + (i + 1) + ' of 6: ',
+      stepWord: (i) => 'Shear ' + (i + 1) + ' of 6, ' + (i % 2 === 0 ? 'vertical' : 'horizontal'),
       readout(P, el, k, a) {
         let blue = 0;
         for (let i = 0; i < field.length; i++) blue += field[i];
         setHTML(el, tallyHTML([
           { name: 'Time t', value: fmt((k + a) / 6, 2) },
-          { name: 'Area of the blue set (sampled)', value: fmt(blue / field.length, 3) },
-          { name: 'Cost so far', value: fmt(4 * STIR.amp * (k + a), 2) },
+          { name: 'Area of the blue set, on a grid', value: fmt(blue / field.length, 3) },
+          { name: 'Cost up to time t', value: fmt(4 * STIR.amp * (k + a), 2) },
         ]));
       },
     };
   }
 
-  // ------------------------------------------------------------------ a disk of radius epsilon (Section 2)
+  // ------------------------------------------------------------------ a disk of radius epsilon (Figure 2)
   function diskWidget(fig) {
     const R = 256, paint = fieldPainter(R);
     const sets = {
-      a1: { name: 'A₁', make: () => sampleSet(R, (x, y) => y < 0.5) },
-      a8: { name: 'A₁/₈', make: () => sampleSet(R, (x, y) => (y * 8) % 1 < 0.5) },
-      a64: { name: 'A₁/₆₄', make: () => sampleSet(R, (x, y) => (y * 64) % 1 < 0.5) },
-      stir: { name: 'X₁(A₁) for the stirring flow', make: () => sampleSet(R, (x, y) => stirPreimage(x, y, 6, 0)[1] < 0.5) },
+      a1: { name: 'lower half', make: () => sampleSet(R, (x, y) => y < 0.5) },
+      a8: { name: 'stripes of height 1/16', make: () => sampleSet(R, (x, y) => (y * 8) % 1 < 0.5) },
+      a64: { name: 'stripes of height 1/128', make: () => sampleSet(R, (x, y) => (y * 64) % 1 < 0.5) },
+      stir: { name: 'final set of Figure 1', make: () => sampleSet(R, (x, y) => stirPreimage(x, y, 6, 0)[1] < 0.5) },
     };
     let key = 'stir', field = sets[key].make(), eps = 1 / 16, disk = [0.45, 0.4], drag = false, range = null;
     const stage = fig.querySelector('.stage'), canvas = document.createElement('canvas');
@@ -1081,7 +1084,7 @@
     stage.appendChild(canvas);
     const ctx = canvas.getContext('2d');
     const bar = fig.querySelector('.controls'), out = fig.querySelector('.readout');
-    bar.innerHTML = '<div class="opts"><label class="pick">Set <select id="disk-set">' +
+    bar.innerHTML = '<div class="opts"><label class="pick">E <select id="disk-set">' +
       Object.keys(sets).map((k) => '<option value="' + k + '"' + (k === key ? ' selected' : '') + '>' + sets[k].name + '</option>').join('') +
       '</select></label><label class="pick">ε <select id="disk-eps">' +
       [['1/8', 0.125], ['1/16', 0.0625], ['1/32', 0.03125]].map(([s, v]) => '<option value="' + v + '"' + (s === '1/16' ? ' selected' : '') + '>' + s + '</option>').join('') +
@@ -1117,9 +1120,9 @@
       const f = fraction(disk[0], disk[1]);
       const kappa = Math.min(range[0], 1 - range[1]);
       setHTML(out, tallyHTML([
-        { name: 'Blue fraction of this disk', value: fmt(f, 3) },
-        { name: 'Over all disks of radius ε', value: fmt(range[0], 3) + ' to ' + fmt(range[1], 3) },
-        { name: 'κ-mixed at scale ε', value: kappa > 0.0005 ? 'for κ ≤ ' + fmt(kappa, 3) : 'for no κ > 0', cls: 'note' },
+        { name: 'Fraction of K in E', value: fmt(f, 3) },
+        { name: 'Range over a grid of centers', value: fmt(range[0], 3) + ' to ' + fmt(range[1], 3) },
+        { name: 'E is κ-mixed at scale ε', value: kappa > 0.0005 ? 'for κ up to about ' + fmt(kappa, 3) : 'for no κ > 0', cls: 'note' },
       ]));
     }
     function resize() {
@@ -1144,7 +1147,7 @@
     return { redraw: draw };
   }
 
-  // ------------------------------------------------------------------ the baker's map (Section 4)
+  // ------------------------------------------------------------------ the baker's map (Figure 4)
   {
     const R = 256, img = document.createElement('canvas'); img.width = img.height = R;
     const ictx = img.getContext('2d'), idata = ictx.createImageData(R, R), ipx = new Uint32Array(idata.data.buffer);
@@ -1180,8 +1183,8 @@
         }
         ctx.restore();
       },
-      stepWord: (i) => 'Step ' + (i + 1) + ' of 6: ',
-      readout(P, el, k) { setHTML(el, '<p>Stripes of period 1/' + Math.pow(2, k) + (k === 0 ? ': the lower half A<sub>1</sub>' : '') + '.</p>'); },
+      stepWord: (i) => 'Application ' + (i + 1) + ' of 6: ',
+      readout(P, el, k) { setHTML(el, '<p>' + (k === 0 ? 'The lower half A<sub>1</sub>.' : 'The stripes of period 1/' + Math.pow(2, k) + '.') + '</p>'); },
     };
   }
 
@@ -1238,9 +1241,9 @@
       let okBack = true;
       for (let k = 0; k < s.length; k++) if (s[k] !== ah[k]) { okBack = false; break; }
       const el = document.getElementById('selfcheck');
-      if (el) el.textContent = (okForward && okBack)
-        ? 'Checked in this browser just now: the ' + SC.W.length + ' maps of W carry A_h exactly onto A_1, and their inverses carry A_1 back onto A_h, on all ' + (N * N).toLocaleString('en-US') + ' cells (' + Math.round(performance.now() - t0) + ' ms).'
-        : 'The check in this browser FAILED: W does not carry A_h onto A_1.';
+      if (el) el.innerHTML = (okForward && okBack)
+        ? 'Check of identity (2) in this browser: the ' + SC.W.length + ' maps of <i>W</i> carry <i>A</i><sub>1/64</sub> onto <i>A</i><sub>1</sub>, and their inverses carry <i>A</i><sub>1</sub> onto <i>A</i><sub>1/64</sub>, on all ' + (N * N).toLocaleString('en-US') + ' cells of the grid (' + Math.round(performance.now() - t0) + ' ms).'
+        : 'The check of identity (2) in this browser failed: the maps of <i>W</i> do not carry <i>A</i><sub>1/64</sub> onto <i>A</i><sub>1</sub>.';
     };
     (window.requestIdleCallback || ((f) => setTimeout(f, 600)))(run);
   }

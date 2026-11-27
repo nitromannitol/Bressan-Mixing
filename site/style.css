@@ -52,9 +52,8 @@ p { margin: 0 0 0.9rem; }
 
 h1 {
   font: 400 2.1rem/1.2 var(--display);
-  margin: 2.2rem 0 0.25rem; padding-bottom: 0.3rem; border-bottom: 1px solid var(--rule);
+  margin: 2.2rem 0 1.1rem; padding-bottom: 0.3rem; border-bottom: 1px solid var(--rule);
 }
-.tagline { font: 0.84rem/1.4 var(--sans); color: var(--muted); margin: 0.3rem 0 1.2rem; }
 h2 {
   clear: both;
   font: 400 1.55rem/1.25 var(--display);
@@ -142,21 +141,28 @@ figure.thumb figcaption { margin-top: 0.45rem; min-width: 0; }
 
 /* Displays and statements */
 .katex { font-size: 1.03em; }
-.katex-display { margin: 0.7rem 0; overflow-x: auto; overflow-y: hidden; padding: 0.1rem 0; }
+.katex-display { position: relative; margin: 0.7rem 0; overflow-x: auto; overflow-y: hidden; padding: 0.1rem 0; }
 blockquote.statement {
   margin: 1rem 0; padding: 0.5rem 0.9rem; border-left: 3px solid var(--rule); background: var(--surface);
   overflow: hidden;
 }
 blockquote.statement p:last-child { margin-bottom: 0; }
 .statement .name { font: 600 0.86rem/1.4 var(--sans); display: block; margin-bottom: 0.25rem; }
-table.results { border-collapse: collapse; width: 100%; font: 0.78rem/1.4 var(--sans); }
-table.results th, table.results td { border-top: 1px solid var(--rule); padding: 0.3rem 0.3rem; text-align: left; vertical-align: top; }
-table.results th { font-weight: 600; }
+/* position: relative keeps KaTeX's hidden, absolutely positioned MathML inside
+   the scrolling box, so that a wide table or formula does not widen the page. */
+.tablecap { clear: both; font-size: 0.92rem; margin: 1.1rem 0 0.4rem; }
+.tablewrap { position: relative; overflow-x: auto; margin: 0 0 1.2rem; }
+table.results { border-collapse: collapse; width: 100%; min-width: 30rem; font: 0.84rem/1.45 var(--sans); background: var(--surface); }
+table.results th, table.results td { border: 1px solid var(--rule); padding: 0.35rem 0.55rem; text-align: left; vertical-align: top; }
+table.results th { font-weight: 600; background: var(--shade); }
+ul.maps { margin: 0 0 0.9rem; padding-left: 1.4rem; }
+ul.maps li { margin-bottom: 0.3rem; }
+ul.seealso { margin: 0 0 0.9rem; padding-left: 1.4rem; }
 .tourbar { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: center; font: 0.84rem/1.45 var(--sans); color: var(--muted); margin: 0 0 1rem; }
 .tourbar button { font: 600 0.84rem/1 var(--sans); padding: 0.5rem 0.8rem; border-radius: 6px; border: 1px solid var(--ink); background: var(--ink); color: var(--bg); cursor: pointer; }
 .keys kbd { font: 0.74rem/1 var(--mono); border: 1px solid var(--rule); border-bottom-width: 2px; border-radius: 3px; padding: 0.1rem 0.3rem; background: var(--surface); color: var(--ink); }
-.exactness { font: 0.86rem/1.5 var(--sans); color: var(--muted); border: 1px solid var(--rule); background: var(--surface); padding: 0.6rem 0.8rem; overflow: hidden; }
-#selfcheck { color: var(--ink); }
+.exactness { font: 0.9rem/1.5 var(--serif); }
+.exactness p:last-child { margin-bottom: 0; }
 
 /* References and notes */
 ol.references { font: 0.88rem/1.5 var(--serif); padding-left: 2rem; }
@@ -166,6 +172,11 @@ ol.references li:target { background: var(--shade); }
 .clear { clear: both; }
 
 @media (max-width: 760px) {
+  /* The first paragraph of the lead comes before the infobox. */
+  .lead { display: flex; flex-direction: column; }
+  .lead > p { order: 2; }
+  .lead > p:first-of-type { order: 0; }
+  .lead > .infobox { order: 1; }
   .infobox, figure.thumb, figure.thumb.small { float: none; width: auto; margin: 1rem 0; }
   figure.thumb.wide { grid-template-columns: minmax(0, 1fr); }
   .toc { display: block; }

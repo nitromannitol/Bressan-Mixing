@@ -1,5 +1,5 @@
-/* The sequences of maps shown in the chapters of index.html, built from the
-   exact maps of construction.js.  Shared by index.html and check.mjs, so that
+/* The sequences of maps shown in Figures 5 to 10 of index.html, built from the
+   exact maps of construction.js.  Shared by index.html and check.js, so that
    the checks run on exactly the sequences the page draws. */
 (function (root) {
   'use strict';
@@ -24,17 +24,17 @@
     function describe(m, dir) {
       const inv = dir < 0 ? '^{-1}' : '';
       if (m.kind === 'S') return 'S_t' + inv + ',\\ t=' + f(m.t);
-      if (m.kind === 'Q') return 'Q_I' + inv + ',\\ I=' + interval(m.e - m.l, m.e) + '\\times\\mathbb T';
-      if (m.kind === 'E') return 'E_I,\\ I=' + interval(m.e - m.l, m.e) + '\\times\\mathbb T' +
+      if (m.kind === 'Q') return 'Q_I' + inv + ',\\ I=' + interval(m.e - m.l, m.e) + '\\times(\\mathbb R/\\mathbb Z)';
+      if (m.kind === 'E') return 'E_I,\\ I=' + interval(m.e - m.l, m.e) + '\\times(\\mathbb R/\\mathbb Z)' +
         (m.role === 'out' ? ',\\ \\text{label } t_1' : ',\\ \\text{label } t_2');
-      if (m.kind === 'T') return 'T_{R_I}(\\Delta)' + inv + ',\\ I=' + interval(m.e - m.l, m.e) + '\\times\\mathbb T';
+      if (m.kind === 'T') return 'T_{R_I}(\\Delta)' + inv + ',\\ I=' + interval(m.e - m.l, m.e) + '\\times(\\mathbb R/\\mathbb Z)';
       return '';
     }
 
     const W = C.eventsW();
     const sc = {};
 
-    // Chapters 1 and 3: the refinements of Section 2 at the widths 1/8 and
+    // Figures 5 and 7: the refinements of Section 2 of the paper at the widths 1/8 and
     // 1/64, in the direction of the flow, with the translations made directly.
     const refine = [
       step(C.rightHalves(coarse, -B * coarse / 2), 1,
@@ -47,7 +47,7 @@
     sc.goal = { init: () => C.stripes(N), steps: refine, after: [N, coarse, coarse, fine, fine] };
     sc.direct = { init: () => C.stripes(N), steps: refine };
 
-    // Chapter 2: one column I = [0, 1/8), by itself, in the direction of the flow.
+    // Figure 6: one column I = [0, 1/8), by itself, in the direction of the flow.
     sc.column = {
       e: coarse, l: coarse,
       init: () => C.stripes(N),
@@ -57,7 +57,7 @@
       ],
     };
 
-    // Chapter 4: one column I = [0, 1/8) of width l = 1/8 and the shears, in
+    // Figure 8: one column I = [0, 1/8) of width l = 1/8 and the shears, in
     // the order of W, without the maps of the finer width.  Column I holds A_l,
     // the rest of the torus A_h.
     const e = coarse, l = coarse, t1 = e + l / 4, t2 = e + 3 * l / 4;
@@ -79,7 +79,7 @@
         [step(coarseBack, 1, describe(coarseBack, 1))]),
     };
 
-    // Chapter 5: the same column, now with every map of W whose label lies
+    // Figure 9: the same column, now with every map of W whose label lies
     // in (e, t2], starting from the image of A_h under the maps with labels
     // at most e.
     sc.nested = {
@@ -93,7 +93,7 @@
         .map((m) => step(m, 1, describe(m, 1), { lift: m.kind === 'S' && m.t > t1 && m.t < t2 })),
     };
 
-    // Chapter 6: W in the paper's order, then W^{-1}.
+    // Figure 10: W in the paper's order, then W^{-1}.
     sc.whole = {
       init: () => C.stripes(H),
       forward: W.length,

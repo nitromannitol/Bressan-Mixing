@@ -10,7 +10,7 @@
    Cell (i, j) is [i/N, (i+1)/N) x [j/N, (j+1)/N); its index is j*N + i, so
    that row j = 0 is the bottom of the torus.
 
-   This file is used by index.html and by check.mjs; make() takes the
+   This file is used by index.html and by check.js; make() takes the
    parameters, and make({broken: ...}) breaks the construction on purpose. */
 (function (root) {
   'use strict';
@@ -120,7 +120,7 @@
     }
 
     // The same map acting on a point (x, y), in cell units.  At the center of a
-    // cell it gives the center of the image cell (checked in check.mjs).
+    // cell it gives the center of the image cell (checked in check.js).
     function mapPoint(p, m, dir) {
       dir = dir || 1;
       let x = p[0], y = p[1];
