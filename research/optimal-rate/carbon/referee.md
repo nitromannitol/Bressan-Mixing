@@ -214,6 +214,8 @@ Updated 2026-11-27 07:08 EST, against `research.md` as of 2026-11-27 07:00 (3324
 - An extension to $K\ge3$ shear families (26.4).
 - **(B) is reduced, not resolved.** The $L^1$ residual per scale is still not summable without loss of $\log L$. (CORE-FLAT) and (S1) remain open.
 
+*Update 07:39 EST: Neon adopted both §26 fixes. Lemmas 26.2 and 26.3 are now Correct.* The §26 introduction now states the scope correctly; only one cosmetic overstatement remains, in the §27 table. (CORE-FLAT) and (S1) remain open.
+
 | Claim (location in `research.md`) | Verdict | One line |
 |---|---|---|
 | Proposition 1.1 (lines 28–45) | **Correct** | A divergence-free trigonometric polynomial is a finite sum of shears, and Fejér means do not increase the cost. Elementary; it is the same observation as Proposition 3.2 of the Neon notes in another form. |
