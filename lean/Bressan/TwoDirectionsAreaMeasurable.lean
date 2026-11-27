@@ -91,8 +91,8 @@ private theorem monotone_word_bands (ms : List StepShear) (z : Turns.TwoTorus) :
     | horizontal g =>
       exact ⟨(ih _).1, (g.monotone_bandMass _).add (ih _).2⟩
 
-/-- For bounded radii each band mass takes values in a finite set. Enlarging a witness to
-the next value of the opposite band mass reduces (4) to finitely many Borel tests. -/
+/-- The band masses take values in a countable set. Enlarging the two witness radii in (2)
+expresses the bounded-radius witness set as a countable union of Borel sets. -/
 theorem measurableSet_boundedShearWitnessSet (ms : List StepShear) {c R : ℝ} (hc : 0 < c) :
     MeasurableSet (boundedShearWitnessSet ms c R) := by
   obtain ⟨S,T,hS,hT,hST⟩ := countable_word_bands ms

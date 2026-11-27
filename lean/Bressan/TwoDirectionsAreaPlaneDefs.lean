@@ -45,16 +45,16 @@ def vertBand (w : PlaneWord) (z : ℝ × ℝ) (d : ℝ) : ℝ :=
 def horizBand (w : PlaneWord) (z : ℝ × ℝ) (e : ℝ) : ℝ :=
   ∑ j : Fin w.length, if |(w.trajectory j z).2 - w[j].cut| ≤ e then |w[j].horizJump| else 0
 
-/-- Planar starting points satisfying (4). -/
+/-- Planar starting points satisfying the two band inequalities (2). -/
 def witnesses (w : PlaneWord) (c : ℝ) : Set (ℝ × ℝ) :=
   {z | ∃ d > 0, ∃ e > 0, e ≤ c * w.vertBand z d ∧ d ≤ c * w.horizBand z e}
 
-/-- The coefficients in the tested first coordinate in (6). Indices with zero horizontal weight
+/-- The coefficients in the tested first coordinate in (8). Indices with zero horizontal weight
 leave the sum unchanged. -/
 def rowCoeff (w : PlaneWord) (i j : Fin w.length) : ℝ :=
   |w[j].horizJump| + if j < i then w[j].horizJump else 0
 
-/-- The coefficients in the tested second coordinate in (6). -/
+/-- The coefficients in the tested second coordinate in (8). -/
 def colCoeff (w : PlaneWord) (j i : Fin w.length) : ℝ :=
   |w[i].vertJump| - if i < j then w[i].vertJump else 0
 

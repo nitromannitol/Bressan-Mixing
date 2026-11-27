@@ -110,7 +110,7 @@ private theorem witnesses_area (ms : List StepShear) {c : ℝ} (hc : 0 < c) :
     exact ENNReal.ofReal_le_ofReal (bounded_witnesses_area ms hc (by positivity : (0:ℝ) < (n:ℝ)+1)))
   simpa only [ENNReal.toReal_ofReal hB] using ENNReal.toReal_mono ENNReal.ofReal_ne_top hh
 
-/-- Lemma 2 of *Mixing by turns and shears in two directions*. -/
+/-- Lemma 3 of *Mixing by turns and shears in two directions*. -/
 theorem shear_area_bound : ShearAreaBound := by
   intro ms c hc
   obtain ⟨hm, hb⟩ := witnesses_area ms hc

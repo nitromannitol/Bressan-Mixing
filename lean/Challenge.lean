@@ -79,14 +79,13 @@ total variation of `g` over a period. A composition is a list of moves, applied 
 * `Bressan.Turns.stripes_lower_bound`: Corollary 3 of the same paper, `StripesLowerBound`.
 * `Bressan.Turns.pairs_bound`: Lemma 4 of the same paper, `PairsBound`.
 
-* In `Bressan.TwoDirections`, `increments_bound` and `shear_area_bound` are Lemmas 1 and 2 of
-  *Mixing by turns and shears in two directions*. They estimate the areas of an increment set
-  in the plane and a set of trajectories of periodic step shears.
-* `pairs_bound` and `pairs_bound_coarse` give Proposition 3 and its consequence for the
-  integrated positive logarithmic stretch of truncated distance.
-* `lower_bound` gives the lower bound (1) for turns and periodic BV shears in either direction.
-  The declarations `construction_cost` and `sharpness` give the explicit construction cost
-  and the matching order for every fixed mixing fraction.
+* In `Bressan.TwoDirections`, `lower_bound` gives Theorem 1 of *Mixing by turns and shears
+  in two directions*. The declarations `construction_cost` and `sharpness` give the construction
+  cost used after Theorem 1 and the matching order for each fixed mixing fraction.
+* `pairs_bound` proves Proposition 2 with the positive part of the logarithm. The declaration
+  `pairs_bound_coarse` gives a further bound using that the measure of pairs has mass at most one.
+* `shear_area_bound` gives Lemma 3 and the value of its constant at two. The declaration
+  `increments_bound` gives the orientation-dependent estimate proved in Section 4.1 for Lemma 4.
 -/
 
 /-! Bressan's unit torus is represented by periodic lifts to the Euclidean plane.
@@ -555,7 +554,7 @@ def shearCost (ms : List Move) : ℝ := (ms.map Move.shearCost).sum
 /-- The cost $A = ρ + σ$ of the word. -/
 def cost (ms : List Move) : ℝ := turnCost ms + shearCost ms
 
-/-- Proposition 3, inequality (12), for a measure whose two marginals are dominated by area. -/
+/-- A strengthening of Proposition 2, equation (1), for the positive part of the logarithm. -/
 def PairsBound : Prop :=
   ∀ ε : ℝ, 0 < ε → ε < 1 → ∀ ms : List Move, (∀ m ∈ ms, m.Valid) →
   ∀ μ : Measure (Turns.TwoTorus × Turns.TwoTorus), Turns.MarginalsLe μ →
@@ -563,7 +562,8 @@ def PairsBound : Prop :=
       Turns.truncDist ε p.1 p.2)) ∂μ ≤
       10 * turnCost ms + (μ.real univ + 220 * cost ms) * Real.log (5 + 2 * Real.log (1 / ε))
 
-/-- The lower bound (1) for a measurable set mixed at scale $ε$. -/
+/-- Theorem 1. A word carrying the lower half band close to a Borel set mixed at scale $ε$
+has cost at least $(κ/6400)L/\log L$. -/
 def LowerBound : Prop :=
   ∀ κ ε : ℝ, 0 < κ → κ < 1 / 2 → 0 < ε → ε ≤ Real.exp (-16) →
   ∀ ms : List Move, (∀ m ∈ ms, m.Valid) →
@@ -571,13 +571,15 @@ def LowerBound : Prop :=
     volume.real ((compose ms '' Turns.stripes 1) ∆ E) ≤ κ / 8 →
       κ / 6400 * Real.log (1 / ε) / Real.log (Real.log (1 / ε)) ≤ cost ms
 
-/-- Proposition 2 of *Mixing by turns and shears*, in the class allowing both shear directions. -/
+/-- The construction from Proposition 2 of *Mixing by turns and shears*, used in the
+sharpness paragraph following Theorem 1 of the two-direction paper. -/
 def ConstructionCost : Prop :=
   ∀ B J : ℕ, 8 ≤ B → 4 ∣ B → 1 ≤ J → ∃ ms : List Move, (∀ m ∈ ms, m.Valid) ∧
     cost ms ≤ 2 * B + 15 * J + 3 ∧
     volume ((compose ms '' Turns.stripes 1) ∆ Turns.stripes (1 / (B ^ J : ℕ))) = 0
 
-/-- The coarser inequality following (12), with the mass of the coupling bounded by one. -/
+/-- A corollary of the positive-logarithm form of Proposition 2 using the bound of one on
+the mass of the coupling. -/
 def PairsBoundCoarse : Prop :=
   ∀ {ε : ℝ} (hε : 0 < ε) (hε₁ : ε < 1) (ms : List Move)
     (hms : ∀ m ∈ ms, m.Valid) {μ : Measure (Turns.TwoTorus × Turns.TwoTorus)}
@@ -586,7 +588,7 @@ def PairsBoundCoarse : Prop :=
       Turns.truncDist ε p.1 p.2)) ∂μ) ≤
       400 * (1 + cost ms) * (1 + Real.log (1 + Real.log (1/ε)))
 
-/-- For each fixed mixing fraction the upper bound has order $L / \log L$ at every
+/-- Sharpness after Theorem 1. For each fixed mixing fraction the upper bound has order $L / \log L$ at every
 sufficiently small radius. -/
 def Sharpness : Prop :=
   ∀ κ : ℝ, 0 < κ → κ < 1 / 2 → ∃ C > (0 : ℝ), ∃ ε₀ > (0 : ℝ), ∀ ε ∈ Ioo 0 ε₀,
@@ -616,14 +618,15 @@ def jacobianDensity (a b : ℝ × ℝ → ℝ) (p : ℝ × ℝ) : ℝ :=
 def oneSidedIncrement (f : ℝ → ℝ) (x r : ℝ) (forward : Bool) : ℝ :=
   if forward then f (x + r) - f x else f x - f (x - r)
 
-/-- The base points admitting the two lengths in (2). Each Boolean selects a forward interval
+/-- The base points admitting the two lengths in (5). Each Boolean selects a forward interval
 when true and a backward interval when false. -/
 def incrementSet (a b : ℝ × ℝ → ℝ) (k : ℝ) (uForward vForward : Bool) : Set (ℝ × ℝ) :=
   {p | ∃ ℓ > 0, ∃ h > 0,
     h ≤ k * oneSidedIncrement (fun u => a (u, p.2)) p.1 ℓ uForward ∧
     ℓ ≤ k * oneSidedIncrement (fun v => b (p.1, v)) p.2 h vForward}
 
-/-- Lemma 1, with both choices of interval in each coordinate. -/
+/-- The orientation-dependent bound in the proof of Lemma 4, Section 4.1.
+The lemma states the common upper bound $6k\max(J_1,J_2)+4k^2J_3$. -/
 def IncrementsBound : Prop :=
   ∀ (a b : ℝ × ℝ → ℝ) (C₁ C₂ : ℝ≥0),
     LipschitzWith C₁ a → LipschitzWith C₂ b →
@@ -708,12 +711,12 @@ def horizontalBand : List StepShear → Turns.TwoTorus → ℝ → ℝ
   | .horizontal g :: ms, z, e =>
     g.bandMass (AddCircle.equivIco 1 0 z.2) e + horizontalBand ms ((StepShear.horizontal g).map z) e
 
-/-- The set `E_c` of starts with positive radii satisfying both inequalities in (4). -/
+/-- The set `E_c` of starts with positive radii satisfying both inequalities in (2). -/
 def shearWitnessSet (ms : List StepShear) (c : ℝ) : Set Turns.TwoTorus :=
   {z | ∃ d > 0, ∃ e > 0, e ≤ c * verticalBand ms z d ∧ d ≤ c * horizontalBand ms z e}
 
-/-- Lemma 2. The area of `E_c` is bounded by a multiple of the product of the two variations.
-At `c = 2` the factor is `2917`. -/
+/-- Lemma 3. With $k=6c$ the coefficient $37+48k+16k^2$ equals the paper's
+$37+288c+576c^2$. Its value at $c=2$ is $2917$. -/
 def ShearAreaBound : Prop :=
   ∀ (ms : List StepShear) (c : ℝ), 0 < c →
     let V := verticalVariation ms

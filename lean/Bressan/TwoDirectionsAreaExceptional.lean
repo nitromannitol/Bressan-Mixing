@@ -135,7 +135,7 @@ private theorem exists_strip_set (w : PlaneWord) {η : ℝ} (hη : 0 < η) (U W 
     exact ⟨fun i => hH (.inl i), fun j => hV (.inl j),fun i j => hV (.inr (i,j)),
       fun i j => hH (.inr (i,j))⟩
 
-/-- The two maximal inequalities and the four strip families give the exceptional set in (9). -/
+/-- The two maximal inequalities and the four strip families (11) bound the exceptional area. -/
 theorem exceptional_set_of_integrals (w : PlaneWord) {η : ℝ} (hη : 0 < η)
     {U W : w.Centers} (hw : w.Crossings η U W) {K : ℝ≥0} (ha : LipschitzWith K (w.verticalRamp η W))
     (hb : LipschitzWith K (w.horizontalRamp η U)) (hT : Integrable (partialV (w.verticalRamp η W)))

@@ -92,7 +92,8 @@ private theorem variations_nonneg (l : List StepShear) :
     | vertical f => exact ⟨add_nonneg (Finset.sum_nonneg fun _ _ => abs_nonneg _) ih.1, ih.2⟩
     | horizontal f => exact ⟨ih.1, add_nonneg (Finset.sum_nonneg fun _ _ => abs_nonneg _) ih.2⟩
 
-/-- The mass bound at one dyadic level from (5) and the inclusion of completed intervals. -/
+/-- Step 4 of the proof of Proposition 2 bounds the mass at one dyadic level
+by applying Lemma 3 at the midpoint of each block. -/
 theorem level_charge_from_area (harea : ShearAreaBound) {ε : ℝ} (w : List StepMove)
     {a j : ℕ} (hj : j < a)
     (hslot : ∀ m ∈ w, m.variation ≤ 2 * totalVariation w / (2:ℝ)^a)

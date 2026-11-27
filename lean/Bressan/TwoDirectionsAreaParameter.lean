@@ -93,8 +93,8 @@ theorem det_plane (L : (ℝ × ℝ) →L[ℝ] (ℝ × ℝ)) :
   rw [← LinearMap.det_toMatrix (Module.Basis.finTwoProd ℝ), Matrix.det_fin_two]
   simp [LinearMap.toMatrix_apply]
 
-/-- The image estimate (11) for nonnegative primary derivatives, with the two transverse
-derivatives of opposite signs. -/
+/-- The image estimate at the end of Section 4.2, for nonnegative primary derivatives
+and transverse derivatives of opposite signs. -/
 theorem measure_image_add_sub_le {a b : ℝ × ℝ → ℝ} {K : ℝ≥0} (ha : LipschitzWith K a)
     (hb : LipschitzWith K b)
     (hsign : ∀ᵐ z, 0 ≤ partialU a z ∧ 0 ≤ partialV a z ∧ partialU b z ≤ 0 ∧ 0 ≤ partialV b z)

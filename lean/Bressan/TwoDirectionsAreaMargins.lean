@@ -218,8 +218,8 @@ private theorem counted_le_increment {η x cut h d : ℝ} (hη : 0 < η) (hd : �
     norm_num
   · exact sub_nonneg.mpr (ramp_mono hη (by linarith))
 
-/-- Under the maximal and strip tests in (9), every cut in the trajectory band contributes its
-jump to the corresponding increment of the ramps. -/
+/-- Away from the maximal sets and the strips (11), the margins (12) ensure that every cut
+in a trajectory band contributes its jump to the corresponding ramp increment. -/
 theorem bands_le_ramp_increments (w : PlaneWord) {η : ℝ} (hη : 0 < η)
     {U W : w.Centers} (hw : w.Crossings η U W) (p : ℝ × ℝ)
     (hrow : ∀ i, η < |p.1 - w.rowGraph η W i p.2|)

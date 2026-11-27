@@ -37,7 +37,7 @@ theorem verticalMass_nonneg (w : PlaneWord) : 0 ≤ w.verticalMass :=
 theorem horizontalMass_nonneg (w : PlaneWord) : 0 ≤ w.horizontalMass :=
   Finset.sum_nonneg (fun _ _ => abs_nonneg _)
 
-/-- Each coefficient in (6) lies between zero and twice its jump size. -/
+/-- Each coefficient in (8) lies between zero and twice its jump size. -/
 theorem rowCoeff_mem (w : PlaneWord) (i j : Fin w.length) :
     w.rowCoeff i j ∈ Icc 0 (2 * |w[j].horizJump|) := by
   unfold rowCoeff

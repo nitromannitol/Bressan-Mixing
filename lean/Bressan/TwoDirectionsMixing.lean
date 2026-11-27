@@ -34,7 +34,7 @@ private theorem mixed_pair_area {κ ε : ℝ} (hκ : 0 < κ) (hε : 0 < ε) (hr 
   have h := ENNReal.toReal_mono (measure_ne_top _ _) key
   rwa [ENNReal.toReal_mul, ENNReal.toReal_ofReal (by positivity)] at h
 
-/-- The disk coupling in Section 4, stated for the inverse map $Ψ$. -/
+/-- The disk coupling in the proof of Theorem 1 in Section 2, stated for the inverse map $Ψ$. -/
 theorem exists_separated_pairs {κ ε : ℝ} (hκ : 0 < κ) (hε : 0 < ε) (hε' : ε < 1/8)
     {Ψ : Turns.TwoTorus → Turns.TwoTorus} (hΨ : MeasurePreserving Ψ volume volume)
     {E : Set Turns.TwoTorus} (hE : MeasurableSet E) (hmix : Turns.Mixed E κ ε)
@@ -75,7 +75,7 @@ theorem exists_separated_pairs {κ ε : ℝ} (hκ : 0 < κ) (hε : 0 < ε) (hε'
     have hs := le_tdist_of_band (κ := 2) hp.2.1 hp.2.2
     exact ⟨max_eq_right (le_of_lt hp.1), by linarith⟩
 
-/-- The logarithmic estimates after (16). -/
+/-- The numerical estimate for $L≥16$ at the end of the proof of Theorem 1 in Section 2. -/
 theorem lower_bound_of_mass {κ L m A : ℝ} (hκ : 0 < κ) (hL : 16 ≤ L) (hA : 0 ≤ A)
     (hm : κ / 8 ≤ m)
     (h : m * (L - Real.log 8 - Real.log (5 + 2 * L)) ≤ (10 + 220 * Real.log (5 + 2 * L)) * A) :
@@ -105,7 +105,7 @@ theorem lower_bound_of_mass {κ L m A : ℝ} (hκ : 0 < κ) (hL : 16 ≤ L) (hA 
   apply (div_le_iff₀ (by linarith : 0 < Real.log L)).mpr
   nlinarith [mul_le_mul_of_nonneg_right hm hL0.le]
 
-/-- Inequality (12) applied to the inverse word gives the lower bound (1). -/
+/-- The positive-logarithm form of Proposition 2 applied to the inverse word gives Theorem 1. -/
 theorem lower_bound_of_pairs (hpairs : PairsBound) : LowerBound := by
   intro κ ε hκ _ hε hε' ms hms E hE hmix hδ
   have ht : Real.exp (-(16:ℝ)) < 1/8 := by

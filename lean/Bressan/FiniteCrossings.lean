@@ -2,9 +2,9 @@ import Mathlib
 
 /-! # Crossings of finitely many rows and columns
 
-A row moves downward after each of its crossings. A column moves upward after each
-of its crossings. A continuous nondecreasing ramp that vanishes on the negative
-half-line allows the crossings to be assigned in increasing order of height. -/
+In equation (9) of *Mixing by turns and shears in two directions*, assigning a crossing
+subtracts a ramp from its row and adds a ramp to its column. The ramp vanishes at and below
+its center. Choosing crossings by height, then by first coordinate, preserves earlier crossings. -/
 
 noncomputable section
 open Finset

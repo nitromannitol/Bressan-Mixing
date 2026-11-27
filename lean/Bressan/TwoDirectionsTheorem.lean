@@ -8,11 +8,11 @@ open scoped symmDiff
 
 namespace Bressan.TwoDirections
 
-/-- The main theorem, inequality (1). -/
+/-- Theorem 1 of *Mixing by turns and shears in two directions*. -/
 theorem lower_bound : LowerBound := lower_bound_of_pairs pairs_bound
 
 
-/-- Inequality (1) also holds for a set measurable with respect to completed Lebesgue area.
+/-- The conclusion of Theorem 1 also holds for a set measurable with respect to completed Lebesgue area.
 Passing to a Borel representative preserves both the area error and the mass of every disk. -/
 theorem lower_bound_of_nullMeasurableSet {κ ε : ℝ} (hκ : 0 < κ) (hκ' : κ < 1/2)
     (hε : 0 < ε) (hε' : ε ≤ Real.exp (-16)) (ms : List Move) (hv : ∀ m ∈ ms, m.Valid)

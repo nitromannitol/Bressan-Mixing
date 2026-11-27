@@ -70,7 +70,7 @@ private lemma integral_weighted_sum {X ι : Type*} [MeasurableSpace X] {μ : Mea
 
 namespace PlaneWord
 
-/-- Equation (8) for arbitrary centers of the crossing ramps. -/
+/-- Equation (10) for arbitrary centers of the crossing ramps. -/
 theorem crossing_ramp_integrals (w : PlaneWord) {η : ℝ} (hη : 0 < η) (U W : w.Centers) :
     let a := w.verticalRamp η W
     let b := w.horizontalRamp η U

@@ -16,7 +16,8 @@ private theorem compose_ofVertical (ms : List Turns.Move) (z : Turns.TwoTorus) :
   | nil => rfl
   | cons m ms ih => exact ih (m.map z)
 
-/-- The one-direction construction has the same cost in the two-direction class. -/
+/-- The sharpness paragraph after Theorem 1 uses Proposition 2 of *Mixing by turns and
+shears*. Its construction has the same cost in the two-direction class. -/
 theorem construction_cost : ConstructionCost := by
   intro B J hB hdiv hJ
   obtain ⟨ms, hms, price, image⟩ := Turns.construction_cost B J hB hdiv hJ
@@ -52,7 +53,7 @@ theorem stripes_disk_discrepancy {M : ℕ} (hM : 0 < M) {ε : ℝ}
   rw [area]
   simpa only [lift, zero_div, add_zero] using bound
 
-/-- The sharpness assertion following (1). -/
+/-- The sharpness assertion following Theorem 1. -/
 theorem sharpness : Sharpness := by
   intro κ _ hκ
   let gap := 1/2 - κ

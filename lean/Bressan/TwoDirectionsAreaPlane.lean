@@ -12,7 +12,7 @@ open scoped ENNReal NNReal
 namespace Bressan.TwoDirections
 namespace PlaneWord
 
-/-- For the one-sided ramp, the graph centers satisfy the crossing equations (7). -/
+/-- For the one-sided ramp, the graph centers satisfy the crossing equations (9). -/
 theorem exists_crossings (w : PlaneWord) {η : ℝ} (hη : 0 < η) :
     ∃ U W : w.Centers, w.Crossings η U W := by
   classical
@@ -36,7 +36,7 @@ theorem exists_crossings (w : PlaneWord) {η : ℝ} (hη : 0 < η) :
   · intro t ht
     simp [ramp, max_eq_left (div_nonpos_of_nonpos_of_nonneg ht hη.le)]
 
-/-- The derivative signs and the three integrals in (8). -/
+/-- The derivative signs and the three integrals in (10). -/
 theorem crossing_integrals (w : PlaneWord) {η : ℝ} (hη : 0 < η) (U W : w.Centers) :
     let a := w.verticalRamp η W
     let b := w.horizontalRamp η U
@@ -50,7 +50,7 @@ theorem crossing_integrals (w : PlaneWord) {η : ℝ} (hη : 0 < η) (U W : w.Ce
       (∫ z, jacobianDensity a b z) = w.verticalMass * w.horizontalMass :=
   w.crossing_ramp_integrals hη U W
 
-/-- The parametrization is onto and satisfies the image area bound (11). -/
+/-- The parametrization is onto and satisfies the image area bound at the end of Section 4.2. -/
 theorem parameterMap_area (w : PlaneWord) {η : ℝ} (hη : 0 < η) (U W : w.Centers) :
     Function.Surjective (w.parameterMap η U W) ∧
     ∀ D : Set (ℝ × ℝ), MeasurableSet D →
@@ -65,7 +65,7 @@ theorem parameterMap_area (w : PlaneWord) {η : ℝ} (hη : 0 < η) (U W : w.Cen
   rw [hTI,hSI,hJI]
   linarith [w.weighted_rowCoeff_le, w.weighted_colCoeff_le]
 
-/-- Away from an exceptional set of area at most `32 VH` plus the strips (9), all cuts within
+/-- Away from an exceptional set of area at most `32 VH` plus the strips (11), all cuts within
 the tested radii contribute their weights to the increments of the two ramps. -/
 theorem exists_exceptional_set (w : PlaneWord) {η : ℝ} (hη : 0 < η)
     {U W : w.Centers} (hUW : w.Crossings η U W) (R : ℝ) (hR : 0 ≤ R) :
@@ -143,7 +143,7 @@ private theorem measure_boundedStarts_le (w : PlaneWord) {c : ℝ} (hc : 0 < c) 
   have hmeas := hD.union (MeasurableSet.iUnion (fun i : Bool × Bool =>
     measurableSet_incrementSet ha.continuous hb.continuous k i.1 i.2))
   /- Every inverse image lies in a box independent of the ramp width. Outside the exceptional
-  set, (10) gives the two one-sided increments for one of the four orientations. -/
+  set, the margins (12) give the two one-sided increments for one of the four orientations. -/
   have cover : boundedStarts w c n ⊆ P '' (D ∪ ⋃ i,I i) := by
     rintro z ⟨hx,hy,d,hd,e,he,hev,hdh⟩
     obtain ⟨p,hp⟩ := (w.parameterMap_area hη U W).1 z
@@ -183,7 +183,7 @@ private theorem measure_boundedStarts_le (w : PlaneWord) {c : ℝ} (hc : 0 < c) 
          dsimp [k,R,V,H,B,E]
          ring
 
-/-- The area estimate for finitely many signed half-plane shifts. -/
+/-- The area estimate (7) for finitely many signed half-plane shifts. -/
 theorem measure_witnesses_le (w : PlaneWord) {c : ℝ} (hc : 0 < c) :
     let k := 6*c
     volume (w.witnesses c) ≤ ENNReal.ofReal

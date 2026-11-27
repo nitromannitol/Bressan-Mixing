@@ -1,7 +1,7 @@
 import Bressan.TwoDirectionsIncrementsDefs
 import Bressan.OneSidedMaximal
 
-/-! # One-sided and uncentered maximal estimates on vertical lines -/
+/-! # The one-sided and uncentered maximal estimates of Section 4.1 on vertical lines -/
 noncomputable section
 open Set MeasureTheory MeasureTheory.Measure
 open scoped NNReal ENNReal

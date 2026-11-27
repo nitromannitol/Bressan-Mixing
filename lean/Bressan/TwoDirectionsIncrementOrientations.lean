@@ -1,6 +1,6 @@
 import Bressan.TwoDirectionsIncrementsDefs
 
-/-! # The four orientations of the increment estimate -/
+/-! # The four orientations in Lemma 4 (Section 4.1) -/
 noncomputable section
 open Set MeasureTheory MeasureTheory.Measure
 open scoped NNReal ENNReal
@@ -148,7 +148,7 @@ private lemma rotate_estimate {s t : Bool} (h : OrientationEstimate s t) :
       convert H using 2
       cases s <;> cases t <;> simp only [IncrementData.estimate,hT,hS,hJ] <;> rfl
 
-/-- Reflecting the coordinates and exchanging the two profiles gives the four orientations of (2)
+/-- Reflecting the coordinates and exchanging the two profiles gives the four orientations of (5)
 from the estimate for two forward intervals. -/
 theorem increments_bound_of_forward
     (hfwd : ∀ (a b : ℝ × ℝ → ℝ) (C₁ C₂ : ℝ≥0),

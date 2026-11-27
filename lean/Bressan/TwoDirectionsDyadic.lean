@@ -2,9 +2,9 @@ import Bressan.TwoDirectionsStretchDefs
 
 /-! # The dyadic cell of a completed interval
 
-For two distinct slots, the smallest block containing them both is the first
-height at which their slot indices have the same quotient by a power of two.
-At the preceding height they belong to the two children of that block. -/
+Step 4 of the proof of Proposition 2 assigns each complete portion to its smallest dyadic block.
+Two slots first belong to the same block at the height at which their indices have the same
+quotient by a power of two. At the preceding height they belong to different children. -/
 
 namespace Bressan.TwoDirections.Stretch
 

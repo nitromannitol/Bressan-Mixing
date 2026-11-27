@@ -13,8 +13,9 @@ import Bressan.TurnsTheoremMeasure
 
 /-! # Stretch of pairs
 
-Proposition 3 uses the positive part of the logarithm. The proof counts completed
-intervals on a dyadic time grid and averages the variation over dyadic spatial radii. -/
+Proposition 2 bounds the integral of the logarithm of the truncated distance ratio.
+Counting complete portions on a dyadic time grid and averaging shear variation over
+dyadic radii gives the same bound for the positive part of the logarithm. -/
 
 noncomputable section
 open Set Filter MeasureTheory
@@ -61,7 +62,8 @@ theorem count_completions_eq_sum {ε : ℝ} (hε : 0 < ε) (w : List StepMove)
         (charged ε w a j i).indicator (fun _ => (1:ℝ)) p := by
   exact count_completions ε hε w hl p
 
-/-- At each level the trivial bound and Lemma 2 give the two entries of the minimum. -/
+/-- In Step 4 of the proof of Proposition 2, the mass bound and Lemma 3 give the two
+entries of the minimum at each dyadic level. -/
 theorem level_charge_le (harea : ShearAreaBound) {ε : ℝ} (hε : 0 < ε)
     (w : List StepMove) (hw : ∀ m ∈ w, m.Valid) {a j : ℕ} (hl : w.length = 2^a) (hj : j < a)
     (hslot : ∀ m ∈ w, m.variation ≤ 2 * totalVariation w / (2:ℝ)^a)
@@ -76,7 +78,8 @@ theorem sum_level_min_le (a : ℕ) {σ : ℝ} (hσ : 0 ≤ σ) :
     ∑ j ∈ Finset.range a, min ((2:ℝ)^j) (3000 * σ^2 / (2:ℝ)^j) ≤ 220 * σ := by
   exact sum_min_cells a hσ
 
-/-- Inequality (15) on the finite grid, including the terminal portion. -/
+/-- The mean number of portions, including the terminal portion, is at most $N_*$
+in Step 5 of the proof of Proposition 2. -/
 theorem integral_portionCount_le (harea : ShearAreaBound) {ε : ℝ} (hε : 0 < ε) (hε₁ : ε < 1)
     (w : List StepMove) (hw : ∀ m ∈ w, m.Valid) {a : ℕ} (hl : w.length = 2^a)
     (hslot : ∀ m ∈ w, m.variation ≤ 2 * totalVariation w / (2:ℝ)^a)
@@ -109,7 +112,7 @@ theorem stretch_le_tangent {ε : ℝ} (hε : 0 < ε) (hε₁ : ε < 1)
       portionCount ε w p * (Real.log K + 4/K - 1) + 8/K * portionSum ε w p.1 0 w.length := by
   exact tangent_stretch hε hε₁ w hslot p
 
-/-- Proposition 3 for step profiles. -/
+/-- Steps 1–5 of the proof of Proposition 2 bound the integral of the positive part for step profiles. -/
 theorem step_pairs_bound (harea : ShearAreaBound) {ε : ℝ} (hε : 0 < ε) (hε₁ : ε < 1)
     (w : List StepMove) (hw : ∀ m ∈ w, m.Valid) {μ : Measure Pair} (hμ : Turns.MarginalsLe μ) :
     (∫ p, positiveStretch ε (compose (w.map StepMove.toMove)) p ∂μ) ≤
@@ -183,7 +186,8 @@ namespace Bressan.TwoDirections
 
 open Stretch
 
-/-- Dominated convergence carries (12) from periodic step profiles to BV profiles. -/
+/-- In Step 6, dominated convergence extends the bound on the positive part of the logarithm
+from periodic step profiles to BV profiles. -/
 theorem pairs_bound_of_shear_area (harea : ShearAreaBound) : PairsBound := by
   intro ε hε hε₁ ms hms μ hμ
   haveI := finiteMeasure hμ
@@ -212,11 +216,32 @@ theorem pairs_bound_of_shear_area (harea : ShearAreaBound) : PairsBound := by
   · exact add_le_add le_rfl (mul_le_mul_of_nonneg_left (add_le_add le_rfl (hσ n)) (by norm_num))
   · exact Real.log_nonneg (by linarith [Real.log_nonneg ((one_le_div hε).2 hε₁.le)])
 
-/-- Proposition 3 of *Mixing by turns and shears in two directions*. -/
+/-- The estimate in Proposition 2 holds for the positive part of the logarithm. -/
 theorem pairs_bound : PairsBound := by
   exact pairs_bound_of_shear_area shear_area_bound
 
-/-- The coarser bound following (12), using that the mass of the coupling is at most one. -/
+/-- Proposition 2, inequality (1), for the signed logarithm of the truncated distance ratio. -/
+theorem pairs_bound_log (ε : ℝ) (hε : 0 < ε) (hε₁ : ε < 1) (ms : List Move)
+    (hms : ∀ m ∈ ms, m.Valid) (μ : Measure (Turns.TwoTorus × Turns.TwoTorus))
+    (hμ : Turns.MarginalsLe μ) :
+    (∫ p, Real.log (Turns.truncDist ε (compose ms p.1) (compose ms p.2) /
+      Turns.truncDist ε p.1 p.2) ∂μ) ≤
+      10 * turnCost ms + (μ.real univ + 220 * (turnCost ms + shearCost ms)) *
+        Real.log (5 + 2 * Real.log (1 / ε)) := by
+  haveI := finiteMeasure hμ
+  let f (p : Turns.TwoTorus × Turns.TwoTorus) :=
+    Real.log (Turns.truncDist ε (compose ms p.1) (compose ms p.2) / Turns.truncDist ε p.1 p.2)
+  have hf : Integrable f μ := by
+    refine Integrable.of_bound ?_ (Real.log (1 / ε)) (ae_of_all μ fun p => ?_)
+    · exact ((Turns.TheoremOne.measurable_truncDist_comp ε (measurePreserving_compose hms).measurable).div
+        (Turns.TheoremOne.measurable_truncDist_comp ε measurable_id)).log.aestronglyMeasurable
+    · rw [Real.norm_eq_abs]
+      exact Turns.TheoremOne.abs_log_div_truncDist_le hε hε₁.le _ _ _ _
+  have hpos : Integrable (fun p => max 0 (f p)) μ := by
+    simpa only [max_comm] using hf.pos_part
+  exact (integral_mono hf hpos (fun p => le_max_right 0 (f p))).trans (pairs_bound ε hε hε₁ ms hms μ hμ)
+
+/-- Bounding the mass of the coupling by one gives a coarser estimate for the positive part. -/
 theorem pairs_bound_coarse : PairsBoundCoarse := by
   intro ε hε hε₁ ms hms μ hμ
   apply (pairs_bound ε hε hε₁ ms hms μ hμ).trans

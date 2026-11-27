@@ -3,7 +3,7 @@ import Bressan.TwoDirectionsIncrementOrientations
 import Bressan.TwoDirectionsMaximalSlices
 import Bressan.LipschitzArea
 
-/-! # The estimate for two increments on the plane -/
+/-! # The estimate for two increments on the plane (Section 4.1) -/
 noncomputable section
 open Set MeasureTheory
 open scoped NNReal
@@ -11,7 +11,7 @@ open scoped ENNReal
 
 namespace Bressan.TwoDirections
 
-/-- The sets in (2) are Borel for continuous profiles in each of the four orientations. -/
+/-- The sets in (5) are Borel for continuous profiles in each of the four orientations. -/
 theorem measurableSet_incrementSet {a b : ℝ × ℝ → ℝ} (ha : Continuous a) (hb : Continuous b)
     (k : ℝ) (uForward vForward : Bool) : MeasurableSet (incrementSet a b k uForward vForward) := by
   let S : Set ((ℝ × ℝ) × (ℝ × ℝ)) := {q | Real.exp q.2.2 ≤
@@ -240,7 +240,7 @@ private lemma hasFDerivAt_coords {b : ℝ × ℝ → ℝ} {p} (hd : Differentiab
       (((ContinuousLinearMap.fst ℝ ℝ ℝ) - K • fderiv ℝ b p).prod (ContinuousLinearMap.snd ℝ ℝ ℝ)) p :=
   (hasFDerivAt_fst.sub (hd.hasFDerivAt.const_smul K)).prodMk hasFDerivAt_snd
 
-/-- Formula (3) for the change of coordinates `w = u - K b(u,v)`. -/
+/-- Formula (6) for the change of coordinates `w = u - K b(u,v)`. -/
 theorem integral_partialV_comp_symm {a b : ℝ × ℝ → ℝ} {C₁ C₂ : ℝ≥0}
     (ha : LipschitzWith C₁ a) (hb : LipschitzWith C₂ b) {K : ℝ} (hK : 0 < K)
     (e : (ℝ × ℝ) ≃ₜ (ℝ × ℝ)) (he : ∀ p, e p = (p.1 - K * b p, p.2))
@@ -312,12 +312,12 @@ theorem integral_partialV_comp_symm {a b : ℝ × ℝ → ℝ} {C₁ C₂ : ℝ�
   exact ⟨htrans.mpr hsrc, heint.trans ((integral_congr_ae hdensity).trans (by
     rw [integral_add hT (hJ.const_mul K), integral_const_mul]))⟩
 
-/-- A forward witness in (2), with the two lengths specified. -/
+/-- A forward witness in (5), with the two lengths specified. -/
 def ForwardWitness (a b : ℝ × ℝ → ℝ) (k : ℝ) (p : ℝ × ℝ) (ℓ h : ℝ) : Prop :=
   0 < ℓ ∧ 0 < h ∧ h ≤ k * (a (p.1 + ℓ, p.2) - a p) ∧
     ℓ ≤ k * (b (p.1, p.2 + h) - b p)
 
-/-- The first case of (2), where the inverse coordinate reaches the far endpoint, is bounded
+/-- The first case of (5), where the inverse coordinate reaches the far endpoint, is bounded
 by the forward maximal inequality in `v`. -/
 theorem volume_increment_reaching_le {a b : ℝ × ℝ → ℝ} {k : ℝ} (hk : 0 < k)
     (hau : ∀ v, Monotone fun u => a (u, v)) (hav : ∀ u, Monotone fun v => a (u, v))
@@ -354,7 +354,7 @@ theorem volume_increment_reaching_le {a b : ℝ × ℝ → ℝ} {k : ℝ} (hk : 
     dsimp [t]
     field_simp
 
-/-- The second case of (2) is bounded by two one-sided maximal estimates, first in `u` and
+/-- The second case of (5) is bounded by two one-sided maximal estimates, first in `u` and
 then in `v`. -/
 theorem volume_increment_not_reaching_le {a b : ℝ × ℝ → ℝ} {k : ℝ} (hk : 0 < k)
     {C : ℝ≥0} (hb : LipschitzWith C b) (hbu : ∀ v, Antitone fun u => b (u, v))
@@ -479,7 +479,8 @@ theorem volume_increment_not_reaching_le {a b : ℝ × ℝ → ℝ} {k : ℝ} (h
   field_simp at hto ⊢
   linarith
 
-/-- Lemma 1 of *Mixing by turns and shears in two directions*. -/
+/-- The orientation-dependent bound proved in Lemma 4 of
+*Mixing by turns and shears in two directions*. -/
 theorem increments_bound : IncrementsBound := by
   apply increments_bound_of_forward
   intro a b C₁ C₂ ha hb ba bb hsign hT hS hJ k hk
@@ -530,5 +531,29 @@ theorem increments_bound : IncrementsBound := by
   rcases le_or_gt (p.1+ℓ) (e.symm ((e p).1,p.2+2*h)).1 with hle | hlt
   · exact Or.inl ⟨ℓ,h,⟨hℓ,hh,hx,hy⟩,hle⟩
   · exact Or.inr ⟨ℓ,h,⟨hℓ,hh,hx,hy⟩,hlt⟩
+
+
+/-- Lemma 4. The set in (5) is Borel in every orientation, with area bounded by the same
+expression in the three integrals. -/
+theorem increments_bound_symmetric (a b : ℝ × ℝ → ℝ) (C₁ C₂ : ℝ≥0)
+    (ha : LipschitzWith C₁ a) (hb : LipschitzWith C₂ b)
+    (hba : Bornology.IsBounded (range a)) (hbb : Bornology.IsBounded (range b))
+    (hsign : ∀ᵐ p, 0 ≤ partialU a p ∧ 0 ≤ partialV a p ∧ partialU b p ≤ 0 ∧ 0 ≤ partialV b p)
+    (h₁ : Integrable (partialV a)) (h₂ : Integrable (fun p => -partialU b p))
+    (h₃ : Integrable (jacobianDensity a b)) (k : ℝ) (hk : 0 < k) (uForward vForward : Bool) :
+    let J₁ := ∫ p, partialV a p
+    let J₂ := ∫ p, -partialU b p
+    let J₃ := ∫ p, jacobianDensity a b p
+    MeasurableSet (incrementSet a b k uForward vForward) ∧
+      volume (incrementSet a b k uForward vForward) ≤ ENNReal.ofReal (6*k*max J₁ J₂ + 4*k^2*J₃) := by
+  let J₁ := ∫ p, partialV a p
+  let J₂ := ∫ p, -partialU b p
+  have hmax₁ := mul_le_mul_of_nonneg_left (le_max_left J₁ J₂) hk.le
+  have hmax₂ := mul_le_mul_of_nonneg_left (le_max_right J₁ J₂) hk.le
+  refine ⟨measurableSet_incrementSet ha.continuous hb.continuous k uForward vForward, ?_⟩
+  apply (increments_bound a b C₁ C₂ ha hb hba hbb hsign h₁ h₂ h₃ k hk uForward vForward).trans
+  apply ENNReal.ofReal_le_ofReal
+  dsimp only [J₁,J₂] at hmax₁ hmax₂
+  split <;> nlinarith only [hmax₁,hmax₂]
 
 end Bressan.TwoDirections
