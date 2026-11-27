@@ -6,7 +6,7 @@ Background results used without a new check (checked in `earlier/referee.md`): T
 
 ## Status table
 
-Updated 2026-11-26 21:27 EST, against `research.md` as of 21:23 (3031 lines). Rows for §8 use the 20:35 numbering (unchanged at 21:02 except line 2714); rows for §9 use the 21:11 numbering. Line numbers up to line 1416 are those of the 14:37 version, which are unchanged; rows added at 16:49 use the 16:42 numbering; rows added at 17:22 use the 17:10 numbering, rows added at 18:03 use the 17:59 numbering (lines up to 1967 are unchanged at 18:23), and rows added at 18:27 use the 18:23 numbering. "Fixed" means that the fix has been made in `research.md` and I have checked the revised text. (Entries 1 and 2 were first stamped 13:40 and 13:55 by mistake. They were written at about 13:20 and 13:24.)
+Updated 2026-11-26 21:48 EST, against `research.md` as of 21:48 (3185 lines). Rows for §10 use the 21:48 numbering. Rows for §8 use the 20:35 numbering (unchanged at 21:02 except line 2714); rows for §9 use the 21:11 numbering. Line numbers up to line 1416 are those of the 14:37 version, which are unchanged; rows added at 16:49 use the 16:42 numbering; rows added at 17:22 use the 17:10 numbering, rows added at 18:03 use the 17:59 numbering (lines up to 1967 are unchanged at 18:23), and rows added at 18:27 use the 18:23 numbering. "Fixed" means that the fix has been made in `research.md` and I have checked the revised text. (Entries 1 and 2 were first stamped 13:40 and 13:55 by mistake. They were written at about 13:20 and 13:24.)
 
 
 **Sharp-target status (2026-11-26 21:37 EST).** The only target is now the sharp bound $\operatorname{cost}\ge cL/\log L$, through (S1) or (S2) of `~/bressan-neon-cp/SHARP-TARGET.md`. Claims toward either are refereed first, and each is tested against the construction of `refs/sweeping-parallel-bands.tex`. As of this time, **no result in any of the three research files claims (S1) or (S2)** for general flows.
@@ -22,6 +22,17 @@ Updated 2026-11-26 21:27 EST, against `research.md` as of 21:23 (3031 lines). Ro
 - *The single-shift tail $\omega_*$:* Neon's Theorems 7.3, 8.5 and 9.2, and Carbon's Theorems 12.2, 14.2 and 15.2. It is capped at $\sqrt{L/\log L}$ by $\omega_*\gtrsim\log\log R/\log R$ (Neon's Proposition 7.5(2), Carbon's Theorem 11.1(2)).
 - *The concentration tail $\eta^*_{\rm conc}$:* capped at $L/(\log L)^2$.
 - *Single-band decoupled moving disks* (Neon §8, Carbon §15): capped at $\log L$ (Neon's Proposition 9.1).
+
+*Update 2026-11-26 21:55 EST.* The goal is widened: a smooth flow that $\frac14$-mixes $A_1$ at scale $\varepsilon$ with cost $o(L/\log L)$ counts equally with the sharp bound. Any claimed construction of this kind is refereed with top priority: its exact maps, its cost, its mixing, and a rerun of its checks. As of this time, **no file claims such a construction.**
+
+*Verified constraints on such a construction.*
+- *In Neon's model of shears plus convex bi-Lipschitz turns:*
+  - polynomially many shear-direction phases are not enough (Neon's Theorem 5.11);
+  - cheaper than order $L$ needs very many small turns (Neon's Corollary 3.6b).
+- *In the discrete model of vertical shears, horizontal shears and turns ($S_V+S_H+R$):*
+  - more than $L/128$ shear steps, $L^{\omega(1)}$ direction switches, and a turn footprint $>\kappa/32$ (construct §11.3 and Corollary 10.3);
+  - for smooth multi-width schemes, unbounded space-time overlap of the turn tubes (construct Theorem 12.5).
+- No constraint beyond $\operatorname{cost}\gtrsim\log L$ (Neon's Theorem 8.4, Carbon's Theorem 15.2) is proved for general smooth flows.
 
 | Claim (location in `research.md`) | Verdict | One line |
 |---|---|---|
@@ -75,6 +86,8 @@ Updated 2026-11-26 21:27 EST, against `research.md` as of 21:23 (3031 lines). Ro
 | Proposition 9.1 (lines 2828–2901) | **Correct** | (1) single-band limit from Proposition 7.5(2); (2) a cost-$1/J$ cellular lattice forces $\frac1\delta\|w-v_*\|_1\ge\frac{R_b}{64\pi J}$; (3a) nearest-point retraction Jacobian bound, $\frac p{p-2}$; (3b) explicit finger-tip focusing example. Fixes of Entry 19 made (Entry 20). |
 | Theorem 9.2 (lines 2907–2968) | **Correct (conditional reduction)** | Lemma 8.2 inserted into Carbon §13: if $\widetilde{\mathcal I}^{\rm mis}_{\rm gf}\le\frac12\alpha K_*$ for unit-cost flows, then $\omega_*(R)\le10^9(\log\log R)^{2/3}(\log R)^{-1/3}$ and $M(\varepsilon)\gtrsim L^{1/4}/\sqrt{\log L}$. Fixes of Entry 19 made (Entry 20). |
 | Proposition 9.3 (lines 2979–3007) | **Correct** | (1) $O(1)$ bound for linear traceless fields; (2) a 2-adic chirp set gives $\mathcal D_\delta\ge0.003\log_2\frac1\delta$ on a cost-$2$ shear. Fixed (Entry 20). |
+| Theorem 10.1 (lines 3047–3113) | **Correct (main steps checked)** | $E_\varepsilon(\mu,X_1)\le210m+10^{28}\max(\sqrt{mcL},\,cL/\log(e+cL/\Delta_*))$. **Not (S1):** at $m,c\approx1$ it gives $\sqrt L$ where (S1) needs $\log L$, because each band pays the full cost $c$. Off target (intermediate rate). |
+| Proposition 10.2 (lines 3117–3163) | **Correct** (Part 1 fully; Parts 2–4 main steps) | Obstructions inside the moving-disk routes, which are already below $L/\log L$. Part 1: on unit-cost steady shears, unweighted fixed-ratio band energies sum to $\ge\frac\alpha4Q\log R_b$. |
 
 ## Entries
 
@@ -1485,3 +1498,44 @@ Small revisions only. Verdicts unchanged.
 ### 96. Line 2966 (Theorem 9.2, Step 3): fixed
 
 Line 2966 now has $\int_0^1\|b\|_{L^1}\le\sqrt2\operatorname{cost}(b)$ (by Lemma 2.4), so $|\Omega_{R,h}|\le\frac1R+\frac{32\sqrt2}{\sqrt R}<\frac{48}{\sqrt R}$. This closes the small slip in item 92. Nothing else changed.
+
+## Entry 23 — 2026-11-26 21:48 EST (snapshot of `research.md` as of 21:48, 3185 lines)
+
+New: §10 (lines 3020–3172) and the summary table of §11. Under the supervisor's new priority (`SHARP-TARGET.md`, 21:35), only claims toward (S1) or (S2) are first priority. **§10 makes no such claim.** I checked it at the level stated below.
+
+### 97. §10 and the sharp target
+
+- Theorem 10.1 is an all-scales pair-stretching bound, but it is **not** (S1). For $m$ and $c$ of order $1$, (10.2) gives $\sqrt{L}$, while (S1) requires $C(1+c)(1+\log(1+Lc))\approx\log L$.
+- The loss is structural. In Step 2 each of the $Q$ bands pays the full main term $1.6\cdot10^7c$ of Proposition 8.3, not a share weighted by its occupancy $m_q$. Balancing $4mL/Q$ against $Qc$ gives $\sqrt{mcL}$.
+- Proposition 10.2(1) shows that this weighting cannot be obtained for unweighted, untimed fixed-ratio bands.
+- So §10 closes these moving-disk variants as routes to (S1). Its positive corollaries ($\log L$, and $L^\gamma$ for flows with tiny $\Delta_*$) are intermediate.
+- *Test on the construction.* (10.2) is weaker than what the construction attains (pair stretching about $\log L$ per unit-cost slice), so it is consistent with it.
+
+### 98. Theorem 10.1 (lines 3047–3113): Correct (main steps checked)
+
+- *Step 1.*
+  - Multiplying the pointwise derivative bound of Proposition 8.3 by $f\le1$ keeps the unweighted rate, so the main term is not weighted.
+  - $\int\sum\nu_i\le12800\sqrt{2c\Delta}$ follows from Cauchy–Schwarz with $\Delta=\mathcal M(K_{\rm bot})-\mathcal M(K_{\rm top})$.
+  - $x(1+\log(1+\frac1x))\le2x^{1/3}$ on $(0,1]$ turns Term 1b into $c^{5/6}\Delta^{1/6}$. Hölder gives the same order for Pieces II–III.
+- *Step 2.*
+  - $\log^+\frac{d_1}{d_0}\le9+2\log R_b+S(z,w)$. With $q_1\le q\le q_2$, each band contributes $\log\hat R_b$ to $S$, and $d_1/d_0\le1426R_b^2R_b^{q_2-q_1+1}$.
+  - Band occupancy: $\sum m_q\le m+E/\log R_b$.
+  - With three strides, consecutive kernels in a stride are nested ($\sigma_{q'}<\frac12\sigma'_q$), so the $\Delta_q$ telescope to $\le c-\mathcal M(K_{q_0})\le\Delta_*(b)$.
+  - The per-band two-disk estimate applies to the weighted energies of both marginals.
+  - Absorbing $\frac4{\log R_b}E\le0.4E$ gives (10.5).
+- *Step 3.* I checked the branches. The optimization reproduces (10.2) (script Test 1: 10000 tuples, no violation).
+- *Part 2.* Subadditivity over time blocks, and the matching of construct Corollary 8.3.
+
+### 99. Proposition 10.2 (lines 3117–3163): Correct (Part 1 fully; Parts 2–4 main steps)
+
+- *Part 1.*
+  - The steady shear has slope $M=\frac1{3\alpha}$ on $[0,\alpha]$ and cost $\le2M\cdot1.02\alpha<0.7$.
+  - The image ellipse has semi-minor axis $<\rho_q/M=3\alpha\rho_q\le\frac12\delta_q$. So $\mathcal E_q(1)=\frac\alpha2\log R_b$, while $\mathcal E_q(0)\le\frac34\alpha\le\frac\alpha4\log R_b$.
+- *Part 2.* I checked that the nearest point $q_*$ lies in $\{x_1>t+\mu\}$, using the law of cosines with margin $(-0.024+0.035)\rho_q^2$. The integrand is $>0.0032/\rho_q$. The script gives $1.28\cdot10^{-7}$ per band at every scale.
+- *Part 3.* The fraction of points shifted into the complement is $\ge\frac14\cdot\frac1{2B}$. With $B\approx\log J/\log\log J$, this gives $\mathcal E(1)\ge\frac1{20B}\log R_b$.
+- *Part 4.*
+  - By symmetry, $w_1=0$ on the slit axis. So the integrand vanishes when $p(z)$ is on the slit, and it is $\frac{Wz_2}{|z|^2}>0$ when $p(z)$ is the tip.
+  - The outer integral is $2W(\frac\rho4-24a)$.
+  - The script gives $a\cdot$(signed value) $\approx0.71$.
+- These obstructions concern Neon's own moving-disk routes, which are capped below $L/\log L$ (item 97 and the status note).
+- I recompiled and reran `scripts/test_sec10_multiband.c`. Every number in §10.3 reproduces.

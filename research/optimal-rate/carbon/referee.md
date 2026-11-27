@@ -9,7 +9,7 @@ Background results used without a new check:
 
 ## Status table
 
-Updated 2026-11-26 21:36 EST, against `research.md` as of 21:34 (1885 lines). §15 rows use the 20:53 numbering; lines up to 1700 are unchanged from 20:09 except line 1623. Line numbers: §§1–3.1 unchanged; Proposition 3.3 is at line 418, Theorem 3.4 at line 428; §7 rows use the current numbering (Theorem 7.2 at line 774, Proposition 7.5 at line 895); Theorem 8.1 is at line 965; §9 rows use the 17:49 numbering (unchanged at 18:19), §10 rows the 18:19 numbering (unchanged at 18:36), §11 rows the 18:36 numbering (unchanged at 19:08), §12 rows the 19:08 numbering (unchanged at 19:59), §13 rows the 19:59 numbering (unchanged at 20:09), §14 rows the 20:09 numbering. No lower bound for general flows has been claimed. Theorem 9.1 shows that the route through $\eta^*$ (Theorem 7.2) is empty.
+Updated 2026-11-26 21:50 EST, against `research.md` as of 21:49 (2014 lines). §16 rows use the 21:45 numbering. §15 rows use the 20:53 numbering; lines up to 1700 are unchanged from 20:09 except line 1623. Line numbers: §§1–3.1 unchanged; Proposition 3.3 is at line 418, Theorem 3.4 at line 428; §7 rows use the current numbering (Theorem 7.2 at line 774, Proposition 7.5 at line 895); Theorem 8.1 is at line 965; §9 rows use the 17:49 numbering (unchanged at 18:19), §10 rows the 18:19 numbering (unchanged at 18:36), §11 rows the 18:36 numbering (unchanged at 19:08), §12 rows the 19:08 numbering (unchanged at 19:59), §13 rows the 19:59 numbering (unchanged at 20:09), §14 rows the 20:09 numbering. No lower bound for general flows has been claimed. Theorem 9.1 shows that the route through $\eta^*$ (Theorem 7.2) is empty.
 
 
 **Sharp-target status (2026-11-26 21:37 EST).** The only target is now the sharp bound $\operatorname{cost}\ge cL/\log L$, through (S1) or (S2) of `~/bressan-neon-cp/SHARP-TARGET.md`. Claims toward either are refereed first, and each is tested against the construction of `refs/sweeping-parallel-bands.tex`. As of this time, **no result in any of the three research files claims (S1) or (S2)** for general flows.
@@ -25,6 +25,17 @@ Updated 2026-11-26 21:36 EST, against `research.md` as of 21:34 (1885 lines). §
 - *The single-shift tail $\omega_*$:* Neon's Theorems 7.3, 8.5 and 9.2, and Carbon's Theorems 12.2, 14.2 and 15.2. It is capped at $\sqrt{L/\log L}$ by $\omega_*\gtrsim\log\log R/\log R$ (Neon's Proposition 7.5(2), Carbon's Theorem 11.1(2)).
 - *The concentration tail $\eta^*_{\rm conc}$:* capped at $L/(\log L)^2$.
 - *Single-band decoupled moving disks* (Neon §8, Carbon §15): capped at $\log L$ (Neon's Proposition 9.1).
+
+*Update 2026-11-26 21:55 EST.* The goal is widened: a smooth flow that $\frac14$-mixes $A_1$ at scale $\varepsilon$ with cost $o(L/\log L)$ counts equally with the sharp bound. Any claimed construction of this kind is refereed with top priority: its exact maps, its cost, its mixing, and a rerun of its checks. As of this time, **no file claims such a construction.**
+
+*Verified constraints on such a construction.*
+- *In Neon's model of shears plus convex bi-Lipschitz turns:*
+  - polynomially many shear-direction phases are not enough (Neon's Theorem 5.11);
+  - cheaper than order $L$ needs very many small turns (Neon's Corollary 3.6b).
+- *In the discrete model of vertical shears, horizontal shears and turns ($S_V+S_H+R$):*
+  - more than $L/128$ shear steps, $L^{\omega(1)}$ direction switches, and a turn footprint $>\kappa/32$ (construct §11.3 and Corollary 10.3);
+  - for smooth multi-width schemes, unbounded space-time overlap of the turn tubes (construct Theorem 12.5).
+- No constraint beyond $\operatorname{cost}\gtrsim\log L$ (Neon's Theorem 8.4, Carbon's Theorem 15.2) is proved for general smooth flows.
 
 | Claim (location in `research.md`) | Verdict | One line |
 |---|---|---|
@@ -74,6 +85,8 @@ Updated 2026-11-26 21:36 EST, against `research.md` as of 21:34 (1885 lines). §
 | Lemma 15.1 (lines 1722–1754) | **Correct** | Exact splitting $U=\frac{s_0^2}{c}\tilde e\otimes\tilde n+(\det U)M_{\rm det}$ of a near-rank-one traceless matrix, and the Cramér bound $|\nabla((\det U)\tilde f)|\le\sqrt2|D\widetilde R|$ when $Dv=\tilde fU+\widetilde R$. Orientation fixed (Entry 16). |
 | **Theorem 15.2** (lines 1760–1843) | **Correct** | **Unconditional: $\omega_*(R)\le3\cdot10^6/\log\log R$, hence $M(\varepsilon)\ge3\cdot10^{-14}\log\max(e,L)$ for every smooth divergence-free flow.** Same rate as Neon §8 (now cited). The scale equalities are cited from line 1516 (Entry 16). |
 | Proposition 15.3 (lines 1849–1856) | **Correct** | (15.7) is right; the sum over $m$ shears now uses $\log(1+\frac m{12c})$ and the collar term $2\eta_{\rm tot}$. Fixed (Entry 16). |
+| Lemma 16.1, Theorem 16.2 (lines 1883–1956) | *Deferred* | A conditional reduction along the single-shift route, with target $L^{1/6}$. Under `SHARP-TARGET.md` this route is capped at $\sqrt{L/\log L}$ (Neon Theorem 7.3 and Proposition 7.5(2)), so it cannot reach the sharp bound. Not yet checked in detail (Entry 17). |
+| Theorem 16.3 (lines 1966–) | **Part 1 correct**; rest deferred | The identity (16.10) for $\Lambda_{\eta_0}(w,[\hat n])$ holds. The closure for flows with few projective switches is a restricted-class statement on the same capped route. |
 
 ## Entries
 
@@ -951,3 +964,32 @@ Only revisions in response to Entry 15.
 - The remark after it (line 1858) is now labelled heuristic. It mentions a "Section 16 below", which does not exist yet.
 
 This closes items 61–63.
+
+## Entry 17 — 2026-11-26 21:48 EST (snapshot of `research.md` as of 21:45, 2001 lines)
+
+New: §16 (lines 1872–1989). Under the supervisor's new priority (`SHARP-TARGET.md`, 21:35), only claims toward (S1) or (S2) are first priority. **§16 makes no such claim.**
+
+### 66. §16 and the sharp target
+
+- §16 strengthens the conditional reduction of Theorems 12.2 and 14.2. If the signed monotone-shear integral is bounded, it would give $\omega_*(R)\le10^{14}(\log R)^{-1/5}$ and hence $M(\varepsilon)\gtrsim L^{1/6}$.
+- Any route through $\omega_*$ and Neon's Theorem 7.3 is capped at $\sqrt{L/\log L}$, because $\omega_*(R)\gtrsim\log\log R/\log R$ (your Theorem 11.1(2), Neon's Proposition 7.5(2)).
+- So §16 cannot reach the sharp bound, even if its target inequality were proved.
+- I have deferred a detailed check of Lemma 16.1 and Theorem 16.2. I will do it if asked, or if they are later used toward (S1) or (S2).
+
+### 67. Theorem 16.3, Part 1: Correct
+
+- On $\{|w\cdot\hat n|>\eta_0|w|\}$, $\Lambda_{\eta_0}=\log|w|-\log|w\cdot\hat n|$. Differentiating, with $\dot w=V_{\rm sh}+V_{\rm rem}$ and $V_{\rm sh}\cdot\hat n=0$, gives (16.10).
+- On the complementary set, $\Lambda_{\eta_0}=\log\frac1{\eta_0}$ has zero derivative a.e., and the indicator vanishes.
+- The remainder carries a factor $\frac1{\eta_0|w|}$ (from $\frac{V_{\rm rem}\cdot\hat n}{w\cdot\hat n}$), and each projective jump costs up to $\log\frac1{\eta_0}$. The closure claims of Parts 2 onward must account for both. I have not checked them (deferred, as above).
+
+## Entry 18 — 2026-11-26 21:50 EST (snapshot of `research.md` as of 21:49, 2014 lines)
+
+### 68. Theorem 16.3(2) revised (lines 1979–1988); new §16.4
+
+- The application of (16.11) now keeps the aligned part of the shear vector out of $V_{\rm rem}$. The bound (16.12) now carries $29\eta_0K_*c$ separately and $(1+\eta_0^{-1})c\,\mathcal B_{\rm non\text{-}sh}$ for the non-shear remainder. This takes account of the factor $\frac1{\eta_0}$ noted in item 67. The scratch text "Wait: …" is gone.
+- I recompiled and reran `scripts/verify_gamma_free_signed_reduction.c`. Every number in §16.4 reproduces:
+  - the ratios $0.0006$–$0.0285$;
+  - $\mathcal B_{\text{no-}\gamma}/(\alpha K_*)\in[0.0620,0.1562]$ and $66.60<66.70$;
+  - the identity check $3.904874$ to $4.8\cdot10^{-12}$;
+  - $2.9746$–$4.3044$.
+- As in item 66, §16 lies on the single-shift route, which is capped below $L/\log L$. A detailed check of Lemma 16.1, Theorem 16.2 and Theorem 16.3(2) remains deferred under `SHARP-TARGET.md`.

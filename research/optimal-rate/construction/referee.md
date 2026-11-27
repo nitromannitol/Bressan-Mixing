@@ -29,6 +29,17 @@ Updated 2026-11-26 21:37 EST, against `research.md` as of 21:36 (2436 lines). Ro
 - *The concentration tail $\eta^*_{\rm conc}$:* capped at $L/(\log L)^2$.
 - *Single-band decoupled moving disks* (Neon §8, Carbon §15): capped at $\log L$ (Neon's Proposition 9.1).
 
+*Update 2026-11-26 21:55 EST.* The goal is widened: a smooth flow that $\frac14$-mixes $A_1$ at scale $\varepsilon$ with cost $o(L/\log L)$ counts equally with the sharp bound. Any claimed construction of this kind is refereed with top priority: its exact maps, its cost, its mixing, and a rerun of its checks. As of this time, **no file claims such a construction.**
+
+*Verified constraints on such a construction.*
+- *In Neon's model of shears plus convex bi-Lipschitz turns:*
+  - polynomially many shear-direction phases are not enough (Neon's Theorem 5.11);
+  - cheaper than order $L$ needs very many small turns (Neon's Corollary 3.6b).
+- *In the discrete model of vertical shears, horizontal shears and turns ($S_V+S_H+R$):*
+  - more than $L/128$ shear steps, $L^{\omega(1)}$ direction switches, and a turn footprint $>\kappa/32$ (construct §11.3 and Corollary 10.3);
+  - for smooth multi-width schemes, unbounded space-time overlap of the turn tubes (construct Theorem 12.5).
+- No constraint beyond $\operatorname{cost}\gtrsim\log L$ (Neon's Theorem 8.4, Carbon's Theorem 15.2) is proved for general smooth flows.
+
 | Claim (location in `research.md`) | Verdict | One line |
 |---|---|---|
 | Proposition 1.1 (lines 23–85) | **Correct** | The baker map $\beta$ equals three affinely conjugated quarter turns plus a translation, realized smoothly at cost $\le36$. The closed form (1.1) of $F_s=\beta^{-s}S_{2^{-s}}\beta^s$ holds, at cost $\le72s+2^{1-s}$. Checked exactly with rational arithmetic; the agent's checks reproduce. This closes the realization question left open in `earlier/referee.md` #17. |
