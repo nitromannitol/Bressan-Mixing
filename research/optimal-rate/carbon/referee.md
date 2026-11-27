@@ -234,6 +234,8 @@ Updated 2026-11-27 08:19 EST, against `research.md` as of 2026-11-27 08:14 (3505
 - 28.1 settles globally unfolded two-family flows without a factor $\log m_{\rm sw}$. Its narrowing of the residual gap is unproved and holds only modulo (A1).
 - **(A1), (B-residual) and part of (A2)(i) remain open, so (CORE-FLAT) and (S1) are still open.**
 
+*Update 08:33 EST: Neon adopted the cosmetic point on 27.3 and the scope point on 27.4.* The fixes to §28 (items 168–169) are still pending.
+
 | Claim (location in `research.md`) | Verdict | One line |
 |---|---|---|
 | Proposition 1.1 (lines 28–45) | **Correct** | A divergence-free trigonometric polynomial is a finite sum of shears, and Fejér means do not increase the cost. Elementary; it is the same observation as Proposition 3.2 of the Neon notes in another form. |

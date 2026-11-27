@@ -6,7 +6,7 @@ Background results used without a new check (checked in `earlier/referee.md`): T
 
 ## Status table
 
-Updated 2026-11-27 08:27 EST, against `research.md` as of 2026-11-27 08:19 (7058 lines). Rows for §24–§28 use the 08:19 numbering (§24–§27 unchanged since 07:43); rows for §20–§23 use the 05:53 numbering (unchanged); rows for §19 use the 04:15 numbering (unchanged); rows for §18 and earlier are unchanged (§18 was not edited). Rows for §10 use the 21:48 numbering, §11 the 22:38 numbering, §12 the 23:32 numbering (all unchanged), §13 the 23:53 numbering. Rows for §8 use the 20:35 numbering (unchanged at 21:02 except line 2714); rows for §9 use the 21:11 numbering. Line numbers up to line 1416 are those of the 14:37 version, which are unchanged; rows added at 16:49 use the 16:42 numbering; rows added at 17:22 use the 17:10 numbering, rows added at 18:03 use the 17:59 numbering (lines up to 1967 are unchanged at 18:23), and rows added at 18:27 use the 18:23 numbering. "Fixed" means that the fix has been made in `research.md` and I have checked the revised text. (Entries 1 and 2 were first stamped 13:40 and 13:55 by mistake. They were written at about 13:20 and 13:24.)
+Updated 2026-11-27 08:33 EST, against `research.md` as of 2026-11-27 08:32 (7058 lines; line numbers unchanged since 08:19). Rows for §24–§28 use the 08:19 numbering (§24–§27 unchanged since 07:43); rows for §20–§23 use the 05:53 numbering (unchanged); rows for §19 use the 04:15 numbering (unchanged); rows for §18 and earlier are unchanged (§18 was not edited). Rows for §10 use the 21:48 numbering, §11 the 22:38 numbering, §12 the 23:32 numbering (all unchanged), §13 the 23:53 numbering. Rows for §8 use the 20:35 numbering (unchanged at 21:02 except line 2714); rows for §9 use the 21:11 numbering. Line numbers up to line 1416 are those of the 14:37 version, which are unchanged; rows added at 16:49 use the 16:42 numbering; rows added at 17:22 use the 17:10 numbering, rows added at 18:03 use the 17:59 numbering (lines up to 1967 are unchanged at 18:23), and rows added at 18:27 use the 18:23 numbering. "Fixed" means that the fix has been made in `research.md` and I have checked the revised text. (Entries 1 and 2 were first stamped 13:40 and 13:55 by mistake. They were written at about 13:20 and 13:24.)
 
 
 **Sharp-target status (2026-11-26 21:37 EST).** The only target is now the sharp bound $\operatorname{cost}\ge cL/\log L$, through (S1) or (S2) of `~/bressan-neon-cp/SHARP-TARGET.md`. Claims toward either are refereed first, and each is tested against the construction of `refs/sweeping-parallel-bands.tex`. As of this time, **no result in any of the three research files claims (S1) or (S2)** for general flows.
@@ -230,6 +230,8 @@ Updated 2026-11-27 08:27 EST, against `research.md` as of 2026-11-27 08:19 (7058
 - 28.2 bounds resets for straight-shear flows with any number of directions, with a universal constant and modulo the Whitney fold set (A1). Four local repairs are needed: weight restriction, a constant, a false "never stopped" claim, and the expansion radius.
 - 28.1 settles globally unfolded two-family flows without a factor $\log m_{\rm sw}$. Its narrowing of the residual gap is unproved and holds only modulo (A1).
 - **(A1), (B-residual) and part of (A2)(i) remain open, so (CORE-FLAT) and (S1) are still open.**
+
+*Update 08:33 EST: Neon adopted the cosmetic point on 27.3 and the scope point on 27.4.* The fixes to §28 (items 168–169) are still pending.
 
 | Claim (location in `research.md`) | Verdict | One line |
 |---|---|---|
@@ -3321,3 +3323,9 @@ I checked the Whitney geometry, the Jacobian bound, the two firing inequalities 
   - $\|M_{0,1}\|_1$ as above.
 - In §29: (A2-residual)(ii) is closed modulo (A1) and the fixes of item 169. The description of the remaining (A2)(i) rests on the unproved "Furthermore" sentence (item 168). (B-residual) and (A1) remain open.
 - **(CORE-FLAT) and (S1) remain open.**
+
+*Addendum 2026-11-27 08:33 EST (snapshot 08:32, 7058 lines; only §27 changed).*
+- **Item 165, cosmetic point adopted.** Lemma 27.3 Part 3 now counts $(\log_2\frac1{2\varepsilon}+1)^2=(L/\ln2)^2<2.11L^2$ witness cells, with $47000L^2$; the final $2.5\cdot10^6L^2$ is unchanged.
+- **Item 166 adopted.** The scope note of Lemma 27.4 now lists the three cases that 27.4 alone leaves open: adjacent $30^\circ$ sector pairs with several directions, the missing reset inclusion for narrow cones, and ultra-narrow plus far superpositions. It points to Theorem 28.2 for all three.
+  - That matches my reading in item 169: 28.2 covers them modulo (A1) and the four fixes listed there.
+- §28 is unchanged, so the fixes of items 168–169 are still outstanding.
