@@ -3724,3 +3724,252 @@ Extended unconstrained simulated-annealing experiments in `scratch/` across $m_{
   1. **`(PRODUCT-TV)`:** $\|\nu_\Phi - \mathrm{Leb}\|_{\mathrm{TV}} \le A_V A_H$ (equivalently $|\Phi^{-1}(E)| \le |E| + \frac12 A_V A_H$, generalizing Neon's fiber-upcrossing inequality to all $m_{\mathrm{sw}} = \infty$);
   2. **`(GLOBAL-FOLD)`:** $|\mathcal M_{\mathrm{fold}}^{\mathrm{unstopped}}| \le A_V A_H$ (proved at $m_{\mathrm{sw}} \le 3$ by Theorem 16.2(2); proving even $|\mathcal M_{\mathrm{fold}}| \le C\delta^{1+\theta}$ immediately proves `(TOY-2B)` by Theorem 15.2(3b)).
 - **Exact remaining gap for full `(Q0)`:** Combining Theorem 15.1 (Regimes 1 & 2A), `refs/neon-notes.md` Theorem 14.1 (large-scale & low-drift regimes), and Theorem 16.3(1) (all $\ell_r \le L^{-2}$), full `(Q0)` without $L$-loss is now reduced solely to bounding $\mu(\mathcal D_{2B}(I))$ for cost-windows of length $\delta \in (L^{-2}, \frac{1}{32}]$ in the high-drift Sub-regime 2D ($V_{1, I} > D$, $V_{2, I} > r$).
+
+
+---
+
+## 17. Direct Attack on Sub-regime 2D of `(LRS)`: Adaptive Local Comoving-Box Tree, Super-Exponential Scale Elimination, Fixed-Scale Reduction, and Exact Combinatorial Structure [2026-11-27 03:21 EST]
+
+**Objective.** Following the supervisor's directive after §16 and `refs/neon-notes.md` Theorem 14.1 — which resolves `(Q0)` for all $m_{\mathrm{sw}} = \infty$ in every regime except **Sub-regime 2D of `(LRS)`** (simultaneous high-drift small-scale trajectories $r < V_{2, I}(z) \le \frac12 A_V$ and $D < V_{1, I}(z) \le \frac12 A_H$ with $\mathcal G_{H, I}(z; r) \ge \frac12 D$ and $\mathcal G_{V, I}(z; D) \ge \frac12 r$, i.e. double resonant jump-riding) — we attack Sub-regime 2D directly for arbitrary $m_{\mathrm{sw}} = \infty$, without redoing any already-resolved regime.
+
+We prove three main theorems, all independent of $m_{\mathrm{sw}}$ and $\|D^2 b\|_{L^\infty}$:
+- **Theorem 17.1 `[PROVED]` (No-Time-Chopping Adaptive Local Comoving-Box Tree):**
+  1. *(Level-1 Local Comoving-Frame Elimination — zero $K$-loss):* Strictly strengthens Neon's low-drift bound (eq. (14.3) of `refs/neon-notes.md`) by passing to local column/row comoving frames of widths $W_1 \in [2 A_H, 3 A_H]$ and $W_2 \in [2 A_V, 3 A_V]$, unconditionally resolving every Sub-regime 2D witness with $r \ge a_V^{(1)}(i)$ or $D \ge a_H^{(1)}(j)$ (typically $O(A_V A_H)$ instead of $O(A)$) with bound $768\,A_V A_H(1 + \log^+\frac{1}{384 A_V A_H})$.
+  2. *(Depth-$K$ Random-Shift Trisection Tree — zero time-chopping, exact supermartingale, product-scale bound):* Replaces the time-chopping and collar-enlargement factors of Theorem 16.3(1) by a $K$-level random-shift adaptive trisection tree on $[0, 1)^K$ with **exact** multiplicity $1$ ($\sum_{Q \text{ at depth } k} a_V(Q) a_H(Q) \le A_V A_H$ at every depth $k$), no time-chopping, and an explicit product-scale bound $|\Omega_{\mathrm{Lag}}^{(r D \ge \frac14 3^{-K})}(b|_I)| \le 4(K + 1)\,\psi(192 A_V A_H) + 1152 K^2 A_V A_H$ (a $\approx 3\times$ constant improvement over Theorem 16.3(1) and working on $r D$ rather than $\min(r, D)$).
+- **Theorem 17.2 `[PROVED]` (Unconditional Super-Exponential Scale Elimination in Sub-regime 2D — Zero $L$-Loss, Zero $C^2$-Loss, All $m_{\mathrm{sw}} = \infty$):**
+  Applying Theorem 17.1(2) on every dyadic cost-time window $I_{k, m, j}$ of cost $\delta_m = 2^{-m}$ with adaptive depth $K_m := \lceil 2^{m/2}/m^2\rceil$ eliminates **all** Sub-regime 2D resets whose witness product obeys $r D \ge \eta_{\mathrm{eff}}(\delta_m) := \frac14\exp(-\frac{\delta_m^{-1/2}}{2(\log(1/\delta_m))^2})$ with unconditional total count $\iint m_{\mathrm{sh}}^{\mathrm{non\text{-}superexp}}\,d\mu \le 305 + 306\,A$ (zero $L$-loss, zero $C^2$-loss, zero $m_{\mathrm{sw}}$-loss). This unconditionally eliminates every macro, polynomial, and stretched-exponential scale across all dyadic cost windows, and every scale $\ge \varepsilon$ on all windows $\delta \le 10^{-6} L^{-2}(\log(e L))^{-4}$, isolating the sole remaining open piece of `(Q0)` to super-exponentially microscopic scales $r D < \eta_{\mathrm{eff}}(\delta)$ on $\delta \in (10^{-6} L^{-2}(\log(e L))^{-4},\; \frac{1}{32}]$.
+- **Theorem 17.3 `[PROVED]` (Exact Linearized Necessity, Fixed-Scale Fold-Set Reduction, and Exact Combinatorial Laws on $\mathbb Z_N^2$):**
+  1. *(Necessity of `(FIXED-TOY-2B)`):* Proves that any $m_{\mathrm{sw}}$- and $C^2$-uniform bound $|\Omega_{\mathrm{Lag}}^{2\mathrm{D}}(b)| \le C_0 A\varphi(A)$ necessarily implies the linearized fixed-ratio bound $|\{\mathcal I_V \ge \lambda,\ \mathcal I_H \ge 1/\lambda\}| \le C_0 A\varphi(A)$ for every $\lambda > 0$.
+  2. *(Exact Fixed-Scale Sub-regime 2D Reduction to $\mathcal M_{\mathrm{fold}}$):* Proves that for every fixed pair $(r, D) \in (0, \frac12]^2$ (arbitrarily small, down to $0^+$) and all $m_{\mathrm{sw}} = \infty$, $|\Omega(r, D)| \le |\mathcal M_{\mathrm{fold}}| + 40\,A_V A_H$.
+  3. *(Exact Combinatorial Color-Boundary & Row-Jump Theorems on $\mathbb Z_N^2$, plus $K_H = \infty$ 1-Step Obstruction):* For arbitrary compositions of $K_V$ vertical unit-step shifts and **arbitrary ($K_H = \infty$)** horizontal unit-step shifts on $\mathbb Z_N^2$, proves exact global horizontal boundary conservation $B_t \le 2 K_V N$ and the sharp pointwise row-jump bound $\max_{y \in \mathbb Z_N} J_t(y) \le K_V(K_V + 1)$ (attained at $K_V = 2$: $J_t(1) = 6$ on $\mathbb Z_8^2$), while exhibiting an explicit $K_V = 3$ witness on $\mathbb Z_{16}^2$ where a single $H_J$ step increases $\#\mathrm{empty}(y_0, X_1)$ by $7 > 6 = 2 K_V$ ($\Delta L^1 = 14 > 12$), proving that `(PRODUCT-TV)` / `(GLOBAL-FOLD)` cannot be proved by a $K_H$-independent 1-step increment bound.
+
+---
+
+### 17.1 Adaptive Local Comoving-Box Tree Without Time-Chopping [PROVED — 2026-11-27 03:21 EST]
+
+Let $b(t, z) = \mathbf 1_{T_V}(t)(0, g_V(t, z_1)) + \mathbf 1_{T_H}(t)(g_H(t, z_2), 0)$ be a smooth pure $S_V + S_H$ flow on $I = [a, b]$ ($m_{\mathrm{sw}} = \infty$) in the mean-zero comoving frame ($\int_{\mathbb T} g_V(t, \cdot) = \int_{\mathbb T} g_H(t, \cdot) = 0$) with partial costs $A_V := A_V(I)$, $A_H := A_H(I)$, and $A := A_V + A_H \le \frac{1}{16}$. Recall Neon's Lagrangian cross-coupled rising-sun set $\Omega_{\mathrm{Lag}}(b|_I)$ (`refs/neon-notes.md` §14.1):
+$$
+\Omega_{\mathrm{Lag}}(b|_I)
+\ :=\ \Big\{z \in \mathbb T^2 : \exists\, r, D \in (0, \tfrac12] \text{ with } D \le 2\mathcal G_{H, I}(z; r) \text{ and } r \le 2\mathcal G_{V, I}(z; D)\Big\}.
+$$
+Define the globally $C^1$, concave, nondecreasing function $\psi : [0, \infty) \to [0, 1]$ by
+$$
+\psi(u) \ :=\ \begin{cases} 0, & u = 0, \\ u\big(1 + \log(1/u)\big), & u \in (0, 1], \\ 1, & u > 1. \end{cases}
+\tag{17.1}
+$$
+Note $\psi(u) \le u(1 + \log^+(1/u))$ for all $u \ge 0$, and for any rectangle $Q$ of area $|Q| = W_1 W_2 > 0$ and any $S \ge 0$,
+$$
+\int_0^{W_1} \min\!\Big(W_2,\; \frac{S}{s}\Big)\,ds \ =\ |Q|\,\psi\!\left(\frac{S}{|Q|}\right).
+\tag{17.2}
+$$
+
+**Theorem 17.1 (Level-1 Local Comoving-Frame Elimination and Depth-$K$ Random-Shift Trisection Tree).** *Let $b$ be any smooth pure $S_V + S_H$ flow on $I = [a, b]$ ($m_{\mathrm{sw}} = \infty$, mean-zero comoving frame) with $A = A_V + A_H \le \frac{1}{16}$.*
+1. *(Level-1 Local Comoving-Frame Elimination — zero $K$-loss)* *Assume $A_V, A_H > 0$. Partition $\mathbb T$ into $N_1 := \lfloor \frac{1}{2 A_H}\rfloor \ge 8$ equal arcs $I_i = [(i - 1) W_1, i W_1)$ ($W_1 := 1/N_1 \in [2 A_H, \frac{16}{7} A_H]$) with midpoints $x_i$ and $\frac12 A_H$-enlargements $I_i^{(1)} := [(i - 1) W_1 - \frac12 A_H, i W_1 + \frac12 A_H] \bmod 1$, and set $a_V^{(1)}(i) := \int_{I\cap T_V}\int_{I_i^{(1)}} |g_V'(t, x)|\,dx\,dt$. Symmetrically partition $\mathbb T$ into $N_2 := \lfloor \frac{1}{2 A_V}\rfloor \ge 8$ equal arcs $J_j$ of length $W_2 := 1/N_2$ with $\frac12 A_V$-enlargements $J_j^{(1)}$ and $a_H^{(1)}(j) := \int_{I\cap T_H}\int_{J_j^{(1)}} |g_H'(t, y)|\,dy\,dt$. Let $\Omega_{\mathrm{Lag}}^{\mathrm{loc}\text{-}1}(b|_I)$ be the set of $z \in \Omega_{\mathrm{Lag}}(b|_I)$ admitting witnesses $(r, D)$ with either $(z_1 \in I_i,\ r \ge a_V^{(1)}(i),\ D \le \frac12 A_H)$ or $(z_2 \in J_j,\ D \ge a_H^{(1)}(j),\ r \le \frac12 A_V)$. Then unconditionally for all $m_{\mathrm{sw}} = \infty$,*
+   $$
+   \big|\Omega_{\mathrm{Lag}}^{\mathrm{loc}\text{-}1}(b|_I)\big|
+   \ \le\ 2\,\psi(384\,A_V A_H)
+   \ \le\ 768\,A_V A_H\left(1 + \log^+\frac{1}{384\,A_V A_H}\right).
+   \tag{17.3}
+   $$
+2. *(Depth-$K$ Random-Shift Adaptive Trisection Tree — zero time-chopping, product-scale bound)* *For every integer $K \ge 1$, let $\Omega_{\mathrm{Lag}}^{(r D \ge \frac14 3^{-K})}(b|_I)$ be the $F_\sigma$ (hence Borel) set of $z \in \Omega_{\mathrm{Lag}}(b|_I)$ admitting witnesses $(r, D) \in (0, \frac12]^2$ with $r D \ge \frac14 3^{-K}$. Then unconditionally for all $m_{\mathrm{sw}} = \infty$,*
+   $$
+   \big|\Omega_{\mathrm{Lag}}^{(r D \ge \frac14 3^{-K})}(b|_I)\big|
+   \ \le\ 4(K + 1)\,\psi(192\,A_V A_H) \;+\; 1152\,K^2\,A_V A_H.
+   \tag{17.4}
+   $$
+
+*Proof.*
+**Part 1.** Consider the vertical-column subset $E_1 := \bigcup_{i=1}^{N_1} \{z \in (I_i \times \mathbb T) \cap \Omega_{\mathrm{Lag}}(b|_I) : \exists\text{ witnesses } (r, D) \text{ with } r \ge a_V^{(1)}(i),\ D \le \frac12 A_H\}$. For each $i$, define $I_i^{(2)} := [(i - 1) W_1 - A_H, i W_1 + A_H] \bmod 1$ and $a_V^{(2)}(i) := \int_{I\cap T_V}\int_{I_i^{(2)}} |g_V'(t, x)|\,dx\,dt$. Since $A_H \le \frac12 W_1$, $I_i^{(2)} \subset [(i - \frac32) W_1, (i + \frac12) W_1] \bmod 1$ (an arc of length $2 W_1$), so a.e. $x \in \mathbb T$ belongs to at most $2$ arcs $I_i^{(2)}$, yielding $\sum_{i=1}^{N_1} a_V^{(2)}(i) \le 2 A_V$. Put $c_{2, i}(t) := \int_a^t \mathbf 1_{T_V}(s)\,g_V(s, x_i)\,ds$. For every $z \in I_i \times \mathbb T$ and every $t \in I$, $d_{\mathbb T}(z_1, x_i) \le \frac12 W_1$ and $d_{\mathbb T}(X_{t, a, 1}(z), z_1) \le V_{1, I}(z) \le \frac12 A_H$ (since $\frac12 W_1 + \frac12 A_H \le \frac{23}{14} A_H < \frac18 < \frac12$), so the shorter arc between $x_i$ and $X_{t, a, 1}(z)$ stays inside $I_i^{(1)}$. Consequently,
+$$
+d_{\mathbb T}\big(X_{t, a, 2}(z),\; z_2 + c_{2, i}(t)\big)
+\ \le\ \int_a^t \mathbf 1_{T_V}(s)\,\big|g_V(s, X_{s, a, 1}(z)) - g_V(s, x_i)\big|\,ds
+\ \le\ a_V^{(1)}(i) \qquad \forall t \in I.
+$$
+Now let $z \in E_1 \cap (I_i \times \mathbb T)$ with witnesses $(r, D)$ obeying $r \ge a_V^{(1)}(i)$ and $D \le \frac12 A_H$. Then $d_{\mathbb T}(X_{t, a, 2}(z), z_2 + c_{2, i}(t)) \le r$ for all $t \in I$, so defining $f_{H, i}(y) := \int_{I\cap T_H} |g_H'(t, y + c_{2, i}(t))|\,dt$ (which obeys $\int_{\mathbb T} f_{H, i} = A_H$ identically) yields
+$$
+\frac12 D \ \le\ \mathcal G_{H, I}(z; r) \ \le\ \int_{z_2 - \min(\frac12, 2 r)}^{z_2 + \min(\frac12, 2 r)} f_{H, i}(y)\,dy \ =:\ F_{H, i}(z_2, r) \ \le\ 4 r\,M_{1\mathrm{D}}(f_{H, i})(z_2).
+$$
+Setting $H_{0, i}(t, z_2) := \int_a^t \mathbf 1_{T_H}(s)\,g_H(s, z_2 + c_{2, i}(s))\,ds$ (independent of $z_1$), the shorter arc between $X_{s, a, 2}(z)$ and $z_2 + c_{2, i}(s)$ lies in $[z_2 + c_{2, i}(s) - r, z_2 + c_{2, i}(s) + r]$, so $d_{\mathbb T}(X_{t, a, 1}(z), z_1 + H_{0, i}(t, z_2)) \le F_{H, i}(z_2, r)$ for all $t \in I$. Putting $D_* := \min(\frac12, 3 F_{H, i}(z_2, r))$, since $X_{t, a, 1}(z) \in I_i^{(1)}$ and $D \le \frac12 A_H$, we have $[X_{t, a, 1}(z) - D, X_{t, a, 1}(z) + D] \subset I_i^{(2)} \cap [z_1 + H_{0, i}(t, z_2) - D_*, z_1 + H_{0, i}(t, z_2) + D_*]$ for every $t \in I$. Defining $\widetilde f_{V, i, z_2}(x) := \int_{I\cap T_V} |g_V'(t, x + H_{0, i}(t, z_2))|\,\mathbf 1_{I_i^{(2)}}(x + H_{0, i}(t, z_2))\,dt$ (which obeys $\int_{\mathbb T} \widetilde f_{V, i, z_2} = a_V^{(2)}(i)$ identically for every $z_2 \in \mathbb T$), we obtain
+$$
+\frac12 r \ \le\ \mathcal G_{V, I}(z; D) \ \le\ \int_{z_1 - D_*}^{z_1 + D_*} \widetilde f_{V, i, z_2}(x)\,dx
+\ \le\ 2 D_*\,M_{1\mathrm{D}}(\widetilde f_{V, i, z_2})(z_1)
+\ \le\ 24 r\,M_{1\mathrm{D}}(f_{H, i})(z_2)\,M_{1\mathrm{D}}(\widetilde f_{V, i, z_2})(z_1),
+$$
+whence $M_{1\mathrm{D}}(\widetilde f_{V, i, z_2})(z_1) \ge \frac{1}{48 M_{1\mathrm{D}}(f_{H, i})(z_2)}$ (noting $M_{1\mathrm{D}}(f_{H, i})(z_2) \ge \frac{D}{8 r} > 0$). By the 1D weak-$(1, 1)$ maximal inequality on $\mathbb T$ (constant $2$, Theorem 15.2(1)), for each fixed $z_2 \in \mathbb T$ the $z_1$-measure in $I_i$ is $\le \min(W_1,\; 96\,a_V^{(2)}(i)\,M_{1\mathrm{D}}(f_{H, i})(z_2))$. Integrating over $z_2 \in \mathbb T$ using $|\{96\,a_V^{(2)}(i)\,M_{1\mathrm{D}}(f_{H, i}) > s\}| \le \min(1, S_i / s)$ with $S_i := 192\,a_V^{(2)}(i)\,A_H$ and applying (17.2) gives $|E_1 \cap (I_i \times \mathbb T)| \le W_1\,\psi(S_i / W_1)$. Because $\psi$ is $C^1$, concave, and nondecreasing on $[0, \infty)$ with $\sum_{i=1}^{N_1} W_1 = 1$ and $\sum_{i=1}^{N_1} S_i \le 384\,A_V A_H$, Jensen's inequality yields $|E_1| \le \psi(384\,A_V A_H)$. Adding the symmetric row-partition bound proves (17.3).
+
+**Part 2.** If $A_V = 0$ or $A_H = 0$, then $\Omega_{\mathrm{Lag}}(b|_I) = \emptyset$ and (17.4) is trivial. Fix $K \ge 1$, set $\Lambda := 8 K \ge 8$, and let $U = (U_0, \dots, U_{K-1})$ be drawn uniformly from $[0, 1)^K$ (Lebesgue measure). For each $U \in [0, 1)^K$, we construct inductively a finite adaptive tree of boxes at depths $k = 0, 1, \dots, K$, where every active node $Q$ carries:
+- a rectangular domain $Q = I_Q \times J_Q$ of widths $W_1(Q), W_2(Q) \in (0, 1]$ and a nonempty open core $Q^\circ = I_Q^\circ \times J_Q^\circ \subset Q$;
+- flags $\mathrm{split}_x(Q), \mathrm{split}_y(Q) \in \{0, 1\}$ recording whether an $x$-split or $y$-split has occurred along the branch from the root;
+- continuous reference drift curves $\hat c_{1, Q}, \hat c_{2, Q} : I \to \mathbb R$ with $\hat c_{i, Q}(a) = 0$;
+- moving tube intervals $S_{1, Q}(t), S_{2, Q}(t) \subset \mathbb T$ (for $t \in I$), lifted to connected intervals $\widehat S_{1, Q}(t) \subset \mathbb R$ of length $\le \frac13$ whenever $\mathrm{split}_x(Q) = 1$ (and $= \mathbb T$ when $\mathrm{split}_x(Q) = 0$), and symmetrically for $S_{2, Q}(t)$;
+- local tube costs $a_V(Q) := \int_{I\cap T_V}\int_{S_{1, Q}(t)} |g_V'(t, x)|\,dx\,dt$ and $a_H(Q) := \int_{I\cap T_H}\int_{S_{2, Q}(t)} |g_H'(t, y)|\,dy\,dt$;
+- parent buffer scales $p_x(Q) := a_H(\text{most recent } x\text{-split ancestor of } Q)$ (when $\mathrm{split}_x(Q) = 1$) and $p_y(Q) := a_V(\text{most recent } y\text{-split ancestor of } Q)$ (when $\mathrm{split}_y(Q) = 1$).
+
+*Root ($k = 0$):* $Q_0 = Q_0^\circ = \mathbb T^2$, $W_1(Q_0) = W_2(Q_0) = 1$, $\mathrm{split}_x = \mathrm{split}_y = 0$, $S_{1, Q_0}(t) = S_{2, Q_0}(t) = \mathbb T$, $\hat c_{1, Q_0} \equiv \hat c_{2, Q_0} \equiv 0$, $a_V(Q_0) = A_V$, $a_H(Q_0) = A_H$.
+
+*Inductive invariants at depth $k$ (for every active node $Q$):*
+- **(T1)** *(Disjointness & supermartingale)* The rectangles $\{Q\}$ at depth $k$ are pairwise disjoint in $\mathbb T^2$, and $\sum_{Q \text{ at depth } k} a_V(Q)\,a_H(Q) \le A_V A_H$.
+- **(T2)** *(Local drift & ball-in-tube confinement)* For every $z \in Q^\circ$ (with continuous lifted trajectory $\widehat X_{t, a}(z)$ started at $z \in I_Q \times J_Q$) and every $t \in I$:
+  $$
+  \big|(\widehat X_{t, a, 1}(z) - z_1) - \hat c_{1, Q}(t)\big| \ \le\ a_H(Q),
+  \qquad
+  \big|(\widehat X_{t, a, 2}(z) - z_2) - \hat c_{2, Q}(t)\big| \ \le\ a_V(Q),
+  $$
+  and $B_{\mathbb R}(\widehat X_{t, a, 1}(z), p_x(Q)) \subset \widehat S_{1, Q}(t)$ whenever $\mathrm{split}_x(Q) = 1$, $B_{\mathbb R}(\widehat X_{t, a, 2}(z), p_y(Q)) \subset \widehat S_{2, Q}(t)$ whenever $\mathrm{split}_y(Q) = 1$.
+- **(T3)** *(Box-cost dominance)* $2 a_H(Q) \le W_1(Q)$ and $2 a_V(Q) \le W_2(Q)$ (with strict inequality whenever $a_H(Q) > 0$ or $a_V(Q) > 0$ respectively).
+
+At $k = 0$, **(T1)**–**(T3)** hold immediately from $A_V, A_H \le \frac{1}{16} < \frac12$ and Poincaré ($|\widehat X_{t, a, 1}(z) - z_1| \le \frac12 A_H \le a_H(Q_0)$, $|\widehat X_{t, a, 2}(z) - z_2| \le \frac12 A_V \le a_V(Q_0)$).
+
+*Transition $k \to k + 1$ ($k < K$):* For each active node $Q$ at depth $k$:
+- If $W_1(Q) \le 3\Lambda a_H(Q)$ **and** $W_2(Q) \le 3\Lambda a_V(Q)$, stop $Q$ and place it in the heavy-heavy leaf family $\mathcal L_{\mathrm{HH}}$ (it carries forward unchanged to depth $k + 1$ as a terminal leaf, with $|Q| = W_1(Q) W_2(Q) \le 9\Lambda^2 a_V(Q) a_H(Q) = 576 K^2 a_V(Q) a_H(Q)$).
+- Otherwise, split $Q$ along one axis by random-shift **trisection** ($m = 3$): if $W_1(Q) > 3\Lambda a_H(Q)$, trisect $x$; otherwise ($W_2(Q) > 3\Lambda a_V(Q)$) trisect $y$. We detail the $x$-trisection ($y$-trisection is completely symmetric):
+  Put $w := \frac13 W_1(Q) > \Lambda a_H(Q) \ge 8 a_H(Q)$ and $\theta_Q := U_k w \in [0, w)$.
+  - *First $x$-split ($\mathrm{split}_x(Q) = 0$, $W_1(Q) = 1$):* Define the $3$ cyclic cut points $\xi_j := \theta_Q + j w$ ($j = 0, 1, 2$), lifted arcs $I_{Q'_j} := [\xi_j, \xi_j + \frac13)$ of width $\frac13$, open cores $I_{Q'_j}^\circ := (\xi_j + 2 a_H(Q), \xi_j + \frac13 - 2 a_H(Q))$ (nonempty since $\frac13 > 8 a_H(Q)$), and tubes $\widehat S_{1, Q'_j}(t) := I_{Q'_j} + \hat c_{1, Q}(t)$ (length $\frac13$). Their mod-$1$ projections partition $\mathbb T$ pairwise disjointly at every $t \in I$.
+  - *Subsequent $x$-split ($\mathrm{split}_x(Q) = 1$, $I_Q = [u_0, u_0 + W_1]$, $W_1 \le \frac13$):* Define the $3$ cut points $\xi_j := u_0 + \theta_Q + j w$ ($j = 0, 1, 2$) and the $4$ pairwise-disjoint intervals partitioning $\mathbb R$: $L_0 := (-\infty, \xi_0)$, $L_1 := [\xi_0, \xi_1)$, $L_2 := [\xi_1, \xi_2)$, $L_3 := [\xi_2, +\infty)$. Set $I_{Q'_j} := I_Q \cap L_j$ (width $\le w = \frac13 W_1(Q)$), $I_{Q'_j}^\circ := I_Q^\circ \cap L_j^{(-2 a_H(Q))}$ (removing closed distance $2 a_H(Q)$ from each finite endpoint of $L_j$), and $\widehat S_{1, Q'_j}(t) := \widehat S_{1, Q}(t) \cap (L_j + \hat c_{1, Q}(t))$. Because $|\widehat S_{1, Q}(t)| \le \frac13 < 1$ and $\{L_j + \hat c_{1, Q}(t)\}_{j=0}^3$ are pairwise disjoint in $\mathbb R$, the mod-$1$ projections $S_{1, Q'_j}(t)$ are pairwise-disjoint subsets of $S_{1, Q}(t)$ at every $t \in I$.
+  - For every child $Q'_j$ with $Q'^\circ_j = I_{Q'_j}^\circ \times J_Q^\circ \ne \emptyset$: set $\mathrm{split}_x(Q'_j) := 1$, $p_x(Q'_j) := a_H(Q)$, keep $J_{Q'_j} := J_Q$, $J_{Q'_j}^\circ := J_Q^\circ$, $S_{2, Q'_j} := S_{2, Q}$, $\hat c_{1, Q'_j} := \hat c_{1, Q}$ (hence $a_H(Q'_j) = a_H(Q)$), and update $\hat c_{2, Q'_j}(t) := \widehat X_{t, a, 2}(z_{Q'_j}) - z_{Q'_j, 2}$ using the midpoint $z_{Q'_j}$ of the open rectangle $Q'^\circ_j$.
+
+*Verification of **(T1)**–**(T3)** for the children:*
+- **(T1):** Disjointness of $S_{1, Q'_j}(t) \subset S_{1, Q}(t)$ gives $\sum_j a_V(Q'_j) \le a_V(Q)$, hence $\sum_j a_V(Q'_j) a_H(Q'_j) = a_H(Q)\sum_j a_V(Q'_j) \le a_V(Q) a_H(Q)$.
+- **(T2):** For $z \in Q'^\circ_j$, $z_1$ lies at distance $> 2 a_H(Q)$ from every finite endpoint of $L_j$ (or $\partial I_{Q'_j}$ on the first split), while $|(\widehat X_{t, a, 1}(z) - z_1) - \hat c_{1, Q}(t)| \le a_H(Q)$ by parent **(T2)**; hence $B_{\mathbb R}(\widehat X_{t, a, 1}(z), a_H(Q)) \subset L_j + \hat c_{1, Q}(t)$. When $\mathrm{split}_x(Q) = 1$, monotonicity $a_H(Q) \le p_x(Q)$ and parent **(T2)** also give $B_{\mathbb R}(\widehat X_{t, a, 1}(z), a_H(Q)) \subset \widehat S_{1, Q}(t)$, proving $B_{\mathbb R}(\widehat X_{t, a, 1}(z), p_x(Q'_j)) \subset \widehat S_{1, Q'_j}(t)$. Since both $\widehat X_{s, a, 1}(z)$ and $\widehat X_{s, a, 1}(z_{Q'_j})$ lie in the connected interval $\widehat S_{1, Q'_j}(s)$ of length $\le \frac13$ for all $s \in I$, integrating $|g_V'(s, \cdot)|$ along the segment between them gives $|(\widehat X_{t, a, 2}(z) - z_2) - \hat c_{2, Q'_j}(t)| \le a_V(Q'_j)$, while the horizontal drift bound is inherited unchanged as $a_H(Q'_j) = a_H(Q)$.
+- **(T3):** For any child with $I_{Q'_j}^\circ \ne \emptyset$, $I_{Q'_j}$ contains an open interval at distance $> 2 a_H(Q)$ from at least one endpoint of $I_{Q'_j}$ (both on interior pieces), giving $W_1(Q'_j) > 2 a_H(Q) = 2 a_H(Q'_j)$ when $a_H(Q) > 0$ (and $W_1(Q'_j) > 0$ when $a_H(Q) = 0$), while $W_2(Q'_j) = W_2(Q) \ge 2 a_V(Q) \ge 2 a_V(Q'_j)$.
+
+*Survival probability:* Let $\mathrm{Surv}(U) \subset \mathbb T^2$ be the union of $Q^\circ$ over all depth-$K$ active nodes (including terminal leaves in $\mathcal L_{\mathrm{HH}}$). Fix any $z \in \mathbb T^2$ and any $k \in \{0, \dots, K - 1\}$. Conditioned on $(U_0, \dots, U_{k-1})$, $z$ either was already discarded, lies in a stopped leaf in $\mathcal L_{\mathrm{HH}}$, or lies in a unique splitting node $Q$ at depth $k$; in the third case (say $x$-trisection), $z \notin \bigcup_j Q'^\circ_j$ occurs iff $\theta_Q = U_k w$ falls within distance $2 a_H(Q)$ modulo $w$ of $z_1$ (or $z_1 - u_0$), which has $U_k$-probability at most $\frac{4 a_H(Q)}{w} < \frac{4}{\Lambda} = \frac{1}{2 K}$. Integrating over $(U_0, \dots, U_{k-1})$ and taking a union bound over $k = 0, \dots, K - 1$ gives $\mathbb P_U(z \in \mathrm{Surv}(U)) \ge 1 - K\cdot\frac{1}{2 K} = \frac12$ for every $z \in \mathbb T^2$.
+
+*Covering $\Omega_{\mathrm{Lag}}^{(r D \ge \frac14 3^{-K})}(b|_I) \cap \mathrm{Surv}(U)$:* Fix $U \in [0, 1)^K$ and $z \in \Omega_{\mathrm{Lag}}^{(r D \ge \frac14 3^{-K})}(b|_I) \cap \mathrm{Surv}(U)$ with witnesses $(r, D)$ satisfying $r D \ge \frac14 3^{-K}$. Let $Q_0 \supset Q_1 \supset \dots \supset Q_K$ be the unique branch containing $z$ ($z \in Q_k^\circ$ for all $k \le K$).
+- If $Q_K \in \mathcal L_{\mathrm{HH}}$, then $z \in \bigcup_{Q \in \mathcal L_{\mathrm{HH}}} Q$, whose total area is at most $576 K^2 \sum_{Q \in \mathcal L_{\mathrm{HH}}} a_V(Q) a_H(Q) \le 576 K^2 A_V A_H$ by **(T1)**.
+- Otherwise, $Q_K$ was trisected at all $K$ levels, so $|Q_K| = W_1(Q_K) W_2(Q_K) \le 3^{-K}$. By **(T3)**, $a_V(Q_K) a_H(Q_K) \le \frac14 |Q_K| \le \frac14 3^{-K} \le r D$, so we cannot have both $r < a_V(Q_K)$ and $D < a_H(Q_K)$. Hence there exists a **smallest** depth $j \in \{0, 1, \dots, K\}$ such that $r \ge a_V(Q_j)$ or $D \ge a_H(Q_j)$.
+  Assume WLOG $r \ge a_V(Q_j)$ (symmetric if $D \ge a_H(Q_j)$). By minimality of $j$, for every $i < j$ we have $r < a_V(Q_i)$ and $D < a_H(Q_i)$, so $D < p_x(Q_j)$ whenever $\mathrm{split}_x(Q_j) = 1$ and $r < p_y(Q_j)$ whenever $\mathrm{split}_y(Q_j) = 1$. By **(T2)**, for **every** $t \in I$:
+  $$
+  B_{\mathbb T}\big(X_{t, a, 1}(z),\; D\big) \ \subset\ S_{1, Q_j}(t),
+  \qquad
+  B_{\mathbb T}\big(X_{t, a, 2}(z),\; r\big) \ \subset\ S_{2, Q_j}(t),
+  \qquad
+  d_{\mathbb T}\big(X_{t, a, 2}(z),\; z_2 + \hat c_{2, Q_j}(t)\big) \ \le\ a_V(Q_j) \ \le\ r.
+  $$
+  Note this forces $a_V(Q_j) \ge \mathcal G_{V, I}(z; D) \ge \frac12 r > 0$ and $a_H(Q_j) \ge \mathcal G_{H, I}(z; r) \ge \frac12 D > 0$. Repeating the exact Part 1 calculation inside $Q_j$ with $f_{H, Q_j}(y) := \int_{I\cap T_H} |g_H'(t, y + \hat c_{2, Q_j}(t))|\,\mathbf 1_{S_{2, Q_j}(t)}(y + \hat c_{2, Q_j}(t))\,dt$ ($\|f_{H, Q_j}\|_{L^1(\mathbb T)} = a_H(Q_j)$), $H_{0, Q_j}(t, z_2) := \int_a^t \mathbf 1_{T_H}(s)\,g_H(s, z_2 + \hat c_{2, Q_j}(s))\,ds$ (noting the shorter arc between $X_{s, a, 2}(z)$ and $z_2 + \hat c_{2, Q_j}(s)$ lies in $B_{\mathbb T}(X_{s, a, 2}(z), r) \subset S_{2, Q_j}(s)$), and $\widetilde f_{V, Q_j, z_2}(x) := \int_{I\cap T_V} |g_V'(t, x + H_{0, Q_j}(t, z_2))|\,\mathbf 1_{S_{1, Q_j}(t)}(x + H_{0, Q_j}(t, z_2))\,dt$ ($\|\widetilde f_{V, Q_j, z_2}\|_{L^1(\mathbb T)} = a_V(Q_j)$) yields $M_{1\mathrm{D}}(f_{H, Q_j})(z_2)\,M_{1\mathrm{D}}(\widetilde f_{V, Q_j, z_2})(z_1) \ge \frac{1}{48}$. Integrating over $(z_1, z_2) \in I_{Q_j} \times J_{Q_j}$ via (17.2) bounds the measure inside $Q_j$ by $|Q_j|\,\psi(S(Q_j)/|Q_j|)$ where $S(Q_j) := 192\,a_V(Q_j)\,a_H(Q_j)$. Summing over all active nodes $Q_j$ at depth $j$ (pairwise disjoint, $\sum |Q_j| \le 1$, $\sum S(Q_j) \le 192 A_V A_H$ by **(T1)**; padding with $(1 - \sum |Q_j|)\,\psi(0) = 0$) gives $\le \psi(192 A_V A_H)$ by concavity of $\psi$.
+
+Summing over $j \in \{0, \dots, K\}$ and both orientations ($r \ge a_V(Q_j)$ and $D \ge a_H(Q_j)$) yields, for every $U \in [0, 1)^K$,
+$$
+\big|\Omega_{\mathrm{Lag}}^{(r D \ge \frac14 3^{-K})}(b|_I) \cap \mathrm{Surv}(U)\big|
+\ \le\ 2(K + 1)\,\psi(192\,A_V A_H) \;+\; 576\,K^2\,A_V A_H.
+$$
+Because all node boundaries and costs depend piecewise-continuously (hence Borel-measurably) on $U \in [0, 1)^K$, applying Tonelli on $[0, 1)^K \times \mathbb T^2$ and using $\mathbb P_U(z \in \mathrm{Surv}(U)) \ge \frac12$ multiplies by $2$ and proves (17.4). $\square$
+
+---
+
+### 17.2 Unconditional Super-Exponential Scale Elimination in Sub-regime 2D [PROVED — 2026-11-27 03:21 EST]
+
+Applying Theorem 17.1(2) with a $\delta$-adaptive depth $K_m$ on every dyadic cost-time window $I_{k, m, j}$ of `refs/neon-notes.md` Theorem 14.1(1) unconditionally eliminates all non-super-exponential scales in Sub-regime 2D with zero $L$-loss and zero $C^2$-loss.
+
+**Theorem 17.2 (Unconditional Super-Exponential Scale Elimination for Full $m_{\mathrm{sw}} = \infty$ `(Q0)`).** *Let $b$ be any smooth pure $S_V + S_H$ flow on $[0, 1]\times\mathbb T^2$ ($m_{\mathrm{sw}} = \infty$, total cost $A \ge 0$), let $\varepsilon \in (0, \frac{1}{16})$ ($L := \log(1/\varepsilon) > \log 16$), and let $\mu$ be any Borel probability measure on $\mathbb T^2\times\mathbb T^2$ with $\mu_1, \mu_2 \le \mathrm{Leb}$. Let $\{I_{k, m, j}\}$ ($1 \le k \le N := \lfloor A\rfloor + 1$, $m \ge 0$, $0 \le j < 2^m$, $A(I_{k, m, j}) < \delta_m := 2^{-m}$) be the dyadic cost-time intervals of `refs/neon-notes.md` Theorem 14.1(1), and for $\delta \in (0, \frac{1}{32}]$ define the super-exponential product-scale threshold*
+$$
+\eta_{\mathrm{eff}}(\delta) \ :=\ \frac14\,\exp\!\left(-\frac{\delta^{-1/2}}{2\,(\log(1/\delta))^2}\right).
+\tag{17.5}
+$$
+*Let $m_{\mathrm{sh}}^{\mathrm{non\text{-}superexp}}(u, v)$ count all completed resets $r < m_{\mathrm{sh}}(u, v)$ that either cross a unit-cost block endpoint $t_1, \dots, t_{N-1}$, or have minimal dyadic cost-time interval $I = I_{k, m, j}$ with $m \le 4$ ($\delta_m \ge \frac{1}{16}$), or have $m \ge 5$ ($\delta_m \le \frac{1}{32}$) with reset witnesses $(r, D)$ satisfying $r D \ge \eta_{\mathrm{eff}}(\delta_m)$. Then unconditionally for all $m_{\mathrm{sw}} = \infty$,*
+$$
+\iint_{\mathbb T^2\times\mathbb T^2} m_{\mathrm{sh}}^{\mathrm{non\text{-}superexp}}(u, v)\,d\mu(u, v) \ \le\ 305 + 306\,A.
+\tag{17.6}
+$$
+*In particular, since every completed reset obeys $r \ge 2\varepsilon$ and $D \ge 2\varepsilon$ ($r D \ge 4\varepsilon^2 = 4 e^{-2 L}$), every completed reset on any dyadic window of cost $\delta_m \le 10^{-6}\,L^{-2}\,(\log(e L))^{-4}$ is unconditionally counted in (17.6), narrowing the entire remaining open regime of `(Q0)` strictly to Sub-regime 2D resets with*
+$$
+\delta_m \ \in\ \Big(10^{-6}\,L^{-2}\,(\log(e L))^{-4},\; \frac{1}{32}\Big],
+\qquad
+4\varepsilon^2 \ \le\ r D \ <\ \frac14\,\exp\!\left(-\frac{\delta_m^{-1/2}}{2\,(\log(1/\delta_m))^2}\right).
+\tag{17.7}
+$$
+
+*Proof.* By the proof of Theorem 14.1(1) in `refs/neon-notes.md` (eq. (14.1)), at most $\lfloor A\rfloor \le A$ completed resets per pair cross block endpoints $t_1, \dots, t_{N-1}$, and for each block $k \in \{1, \dots, N\}$ and each $(m, j)$ with $m \ge 0$, $0 \le j < 2^m$, the $\mu$-measure of pairs with a reset assigned to $I = I_{k, m, j}$ obeying $r D \ge \eta_{\mathrm{eff}}(\delta_m)$ (for $m \ge 5$) is at most $|\Omega_{\mathrm{Lag}}^{(r D \ge \eta_{\mathrm{eff}}(\delta_m))}(b|_I)|$ (and trivially $\le 1$ for $m \le 4$).
+
+For $m \in \{0, 1, 2, 3, 4\}$, summing $1$ over $2^m$ intervals gives $\sum_{m=0}^4 2^m = 31$ per block. For $m \ge 5$, we have $A(I) < \delta_m = 2^{-m} \le \frac{1}{32} < \frac{1}{16}$ and $A_V(I) A_H(I) \le \frac14\delta_m^2 = 4^{-m-1}$. Set $K_m := \lceil 2^{m/2}/m^2\rceil \ge 1$. Because $m = \frac{\log(1/\delta_m)}{\log 2}$ and $(\log 3)(\log 2)^2 = 0.527832\dots > \frac12$, we have
+$$
+\frac14\,3^{-K_m} \ \le\ \frac14\,\exp\!\left(-(\log 3)\,\frac{2^{m/2}}{m^2}\right)
+\ =\ \frac14\,\exp\!\left(-\frac{(\log 3)(\log 2)^2\,\delta_m^{-1/2}}{(\log(1/\delta_m))^2}\right)
+\ <\ \eta_{\mathrm{eff}}(\delta_m),
+$$
+so $\Omega_{\mathrm{Lag}}^{(r D \ge \eta_{\mathrm{eff}}(\delta_m))}(b|_I) \subset \Omega_{\mathrm{Lag}}^{(r D \ge \frac14 3^{-K_m})}(b|_I)$. Applying Theorem 17.1(2) (eq. (17.4)) with $192 A_V(I) A_H(I) \le 48\cdot 4^{-m} < 1$ (since $48 < 1024$) and monotonicity of $\psi$ gives
+$$
+\big|\Omega_{\mathrm{Lag}}^{(r D \ge \eta_{\mathrm{eff}}(\delta_m))}(b|_I)\big|
+\ \le\ 4(K_m + 1)\cdot 48\cdot 4^{-m}\,\big(1 + m\log 4 - \log 48\big) \;+\; 288\,K_m^2\cdot 4^{-m}.
+$$
+Multiplying by $2^m$ intervals per level $m \ge 5$ and summing:
+- *(Heavy-heavy sum):* Since $K_m < 1 + 2^{m/2}/m^2$, $K_m^2 < 2 + 2\cdot 2^m/m^4$, giving
+  $$
+  \sum_{m=5}^\infty 288\,K_m^2\,2^{-m}
+  \ <\ 576\sum_{m=5}^\infty 2^{-m} + 576\sum_{m=5}^\infty \frac{1}{m^4}
+  \ <\ 36 + 576\cdot 0.005 \ <\ 39.
+  $$
+- *(Low-drift sum):* Since $1 - \log 48 < -2.87 < 0$ and $\log 4 < 1.4$, we have $1 + m\log 4 - \log 48 < 1.4 m$. Using $K_m + 1 < 2 + 2^{m/2}/m^2$, $\sum_{m=5}^\infty m\,2^{-m} = \frac38$, and $\sum_{m=5}^\infty \frac{2^{-m/2}}{m} \le \frac15\sum_{m=5}^\infty 2^{-m/2} = \frac{\sqrt{2} + 1}{20} < 0.121$,
+  $$
+  \sum_{m=5}^\infty 192(K_m + 1)\cdot 1.4 m\cdot 2^{-m}
+  \ <\ 268.8\left(\frac34 + 0.121\right) \ <\ 235.
+  $$
+Thus each unit-cost block contributes $< 31 + 39 + 235 = 305$. Summing over $N \le 1 + A$ blocks and adding $\lfloor A\rfloor \le A$ boundary resets proves (17.6).
+
+Finally, for $L > \log 16$ and $u := \log(e L) > 2.019$, put $x := 1/\delta_m$. For $x \ge x_0 := 10^6 L^2 u^4 > e^4$, the function $x \mapsto \sqrt{x}/(\log x)^2$ is strictly increasing and obeys $\log x_0 = \log(10^6) + 2(u - 1) + 4\log u < 10 u$ (as $\frac{13.82 + 2(2.019 - 1) + 4\log(2.019)}{2.019} < 9.25 < 10$ and the ratio decreases for $u \ge 2.019$), whence $\frac{\sqrt{x}}{(\log x)^2} \ge \frac{1000 L u^2}{100 u^2} = 10 L > 4 L$, giving $\eta_{\mathrm{eff}}(\delta_m) < \frac14 e^{-2 L} < 4 e^{-2 L} = 4\varepsilon^2 \le r D$ and establishing (17.7). $\square$
+
+---
+
+### 17.3 Necessity of `(FIXED-TOY-2B)`, Fixed-Scale Fold-Set Reduction, and Exact Combinatorial Structure on $\mathbb Z_N^2$ [PROVED — 2026-11-27 03:21 EST]
+
+To map the exact remaining obstruction inside the super-exponential window (17.7), we prove three structural theorems linking Sub-regime 2D directly to `(FIXED-TOY-2B)`, the global fold set $\mathcal M_{\mathrm{fold}}$, and exact combinatorial invariants on $\mathbb Z_N^2$.
+
+**Theorem 17.3 (Linearized Necessity, Fixed-Scale Reduction to $\mathcal M_{\mathrm{fold}}$, and Exact Combinatorial Laws on $\mathbb Z_N^2$).**
+1. *(Necessity of `(FIXED-TOY-2B)` for any uniform Sub-regime 2D bound)* *Suppose there exist a constant $C_0 > 0$ and a continuous nondecreasing function $\varphi : (0, \frac{1}{16}] \to (0, \infty)$ such that every smooth pure $S_V + S_H$ flow $b$ ($m_{\mathrm{sw}} = \infty$, mean-zero comoving frame, $A(b) \le \frac{1}{16}$) obeys $|\Omega_{\mathrm{Lag}}^{2\mathrm{D}}(b)| \le C_0\,A(b)\,\varphi(A(b))$. Then for every smooth pure $S_V + S_H$ flow $b$ of cost $A \in (0, \frac{1}{32}]$ ($m_{\mathrm{sw}} = \infty$) and every $\lambda > 0$,*
+   $$
+   \Big|\Big\{z \in \mathbb T^2 : \mathcal I_V(z) \ge \lambda \text{ and } \mathcal I_H(z) \ge \frac{1}{\lambda}\Big\}\Big|
+   \ \le\ C_0\,A\,\varphi(A).
+   \tag{17.8}
+   $$
+2. *(Exact Fixed-Scale Sub-regime 2D Reduction to $\mathcal M_{\mathrm{fold}}$ — all $m_{\mathrm{sw}} = \infty$, zero $r, D, C^2$ loss)* *For every smooth pure $S_V + S_H$ flow $b$ on $I = [0, 1]$ ($m_{\mathrm{sw}} = \infty$) and every fixed pair $(r, D) \in (0, \frac12]^2$, with $\mathcal M_{\mathrm{fold}}$ the stopping-time fold set of Theorem 15.2(3b),*
+   $$
+   \big|\Omega(r, D)\big|
+   \ :=\ \Big|\Big\{z \in \mathbb T^2 : \mathcal G_{H, I}(z; r) \ge \tfrac12 D \text{ and } \mathcal G_{V, I}(z; D) \ge \tfrac12 r\Big\}\Big|
+   \ \le\ \big|\mathcal M_{\mathrm{fold}}\big| \;+\; 40\,A_V A_H.
+   \tag{17.9}
+   $$
+3. *(Exact Combinatorial Color-Boundary & Row-Jump Laws on $\mathbb Z_N^2$, plus $K_H = \infty$ 1-Step Obstruction)* *On the discrete torus $\mathbb Z_N^2$ ($N \ge 4$), let $X_t$ be any composition of $K_V$ elementary vertical unit-step shifts $V_I(x, y) := (x,\; y + \varepsilon_I\mathbf 1_I(x))$ ($I \subset \mathbb Z_N$ cyclic interval, $\varepsilon_I \in \{\pm 1\}$) and **arbitrary ($K_H = \infty$)** elementary horizontal unit-step shifts $H_J(x, y) := (x + \varepsilon_J\mathbf 1_J(y),\; y)$, and put $c_t(x, y) := (X_t^{-1})_2(x, y) \in \mathbb Z_N$.*
+   - *(a) Exact global horizontal color-boundary bound `(MIRACLE-1)`:* *$B_t := \sum_{x, y \in \mathbb Z_N} \mathbf 1_{\{c_t(x + 1, y) \ne c_t(x, y)\}}$ is exactly invariant under every $H_J$ and satisfies $B_t \le 2 K_V N$ unconditionally for all $K_H = \infty$.*
+   - *(b) Sharp pointwise row-jump bound `(OMG-QUADRATIC)`:* *For every row $y \in \mathbb Z_N$, $J_t(y) := \sum_{x \in \mathbb Z_N} \mathbf 1_{\{c_t(x + 1, y) \ne c_t(x, y)\}}$ satisfies*
+     $$
+     \max_{y \in \mathbb Z_N} J_t(y) \ \le\ K_V(K_V + 1) \qquad (\forall\,K_H = \infty),
+     \tag{17.10}
+     $$
+     *and (17.10) is sharp at $K_V = 1, 2$ (attained on $\mathbb Z_8^2$ by $V_2\circ H_1\circ V_1$ with $V_1 = +1_{[2, 4)}$, $H_1$ shifting row $y = 1$ right by $+4$, $V_2 = +1_{[1, 5)}$, giving $J(1) = 6 = 2\cdot 3$).*
+   - *(c) Explicit refutation of $K_H$-independent 1-step increment bounds:* *At $K_V = 3$ on $\mathbb Z_{16}^2$, there exists an explicit composition $X_t$ (verified in `scripts/verify_sec17.c`) with $3$ vertical unit-step shifts and prior horizontal row shifts such that applying a single horizontal unit-step shift $H_{[0, 8)}$ increases $\#\mathrm{empty}(y_0, X_1) := \sum_{y_0} \#\{x \in \mathbb Z_N : \#\{x_0 : X_{1}(x_0, y_0) = x\} = 0\}$ from $29$ to $36$ — a 1-step jump of $\Delta(\#\mathrm{empty}) = 7 > 6 = 2 K_V$ ($\Delta L^1 = 14 > 12 = 4 K_V$).*
+
+*Proof.*
+**Part 1.** Fix $b$ of cost $A \in (0, \frac{1}{32}]$ (mean-zero comoving frame) and $\lambda > 0$. For any $\eta \in (0, \frac{1}{256})$, append to $b$ two brief terminal epochs (rescaling time back to $[0, 1]$) consisting of a vertical shear $\eta\sin(2\pi x)$ (cost $4\eta$) followed by a horizontal shear $\eta\sin(2\pi y)$ (cost $4\eta$), yielding a mean-zero pure $S_V + S_H$ flow $b_\eta$ of cost $A_\eta = A + 8\eta \le \frac{1}{16}$ with $\mathcal I_V^{(b_\eta)}(z) \ge \mathcal I_V(z)$ and $\mathcal I_H^{(b_\eta)}(z) \ge \mathcal I_H(z)$ pointwise everywhere. If $V_{2, [0, 1]}^{(b_\eta)}(z) = 0$, then $X_{t, 2}^{(b_\eta)}(z) \equiv z_2$ for all $t$, forcing $\sin(2\pi X_{1, 1}(z)) = 0$ (which has measure $0$ by area preservation of $X_1$); symmetrically $V_{1, [0, 1]}^{(b_\eta)}(z) = 0$ has measure $0$. For every $z$ with $\mathcal I_V(z) \ge \lambda$, $\mathcal I_H(z) \ge \frac{1}{\lambda}$, $V_1^{(b_\eta)}(z) > 0$, and $V_2^{(b_\eta)}(z) > 0$, setting $D := r / \lambda$ and letting $r \to 0^+$ gives $\frac{1}{2 D}\mathcal G_V^{(b_\eta)}(z; D) \to \mathcal I_V^{(b_\eta)}(z) \ge \lambda > \frac{\lambda}{4} = \frac{r}{4 D}$ and $\frac{1}{2 r}\mathcal G_H^{(b_\eta)}(z; r) \to \mathcal I_H^{(b_\eta)}(z) \ge \frac{1}{\lambda} > \frac{1}{4\lambda} = \frac{D}{4 r}$ while $r < V_2^{(b_\eta)}(z)$ and $D < V_1^{(b_\eta)}(z)$ for all sufficiently small $r > 0$. Hence $\{z : \mathcal I_V(z) \ge \lambda,\ \mathcal I_H(z) \ge \frac{1}{\lambda}\}$ is contained up to a null set in $\Omega_{\mathrm{Lag}}^{2\mathrm{D}}(b_\eta)$, giving measure $\le C_0(A + 8\eta)\varphi(A + 8\eta)$. Letting $\eta \to 0^+$ by continuity of $\varphi$ proves (17.8).
+
+**Part 2.** Recall from Theorem 15.2(3a)–(3b) the stopping time $\tau(z) := \inf\{t \in [0, 1] : U(t, z) W(t, z) \ge \frac{1}{16}\}$ ($\inf\emptyset := \infty$), $\Omega_{t, s} := \{z : \max(t, s) < \tau(z)\wedge 1\}$, $G := \mathbb T^2 \setminus \mathcal M_{\mathrm{fold}}$, and $G_1 := G \cap \{\tau = \infty\} = \{z \notin \mathcal M_{\mathrm{fold}} : U(1, z) W(1, z) < \frac{1}{16}\}$. By Theorem 15.2(3b) (eq. (15.15)), $|G \cap \{\tau \le 1\}| \le |G \cap \{\mathcal I_V \mathcal I_H \ge \frac{1}{16}\}| \le 20 A_V A_H$. For every $(t_1, t_2) \in (T_V \cap [0, 1)) \times (T_H \cap [0, 1))$, we have $G_1 \subset \Omega_{t_1, t_2}$, so $\Psi_{t_1, t_2}(z) := (X_{t_1, 1}(z), X_{t_2, 2}(z))$ is injective on $G_1$ (by definition of $\mathcal M_{\mathrm{fold}}$) with $\det D\Psi_{t_1, t_2}(z) \ge \frac45$ everywhere on $G_1$ (by Theorem 15.2(3a)). By Tonelli and the smooth area formula,
+$$
+\iint_{G_1} \mathcal G_{V, I}(z; D)\,\mathcal G_{H, I}(z; r)\,dz
+\ =\ \int_{T_V}\int_{T_H}\int_{\mathbb T}|g_V'(t_1, x)|\int_{\mathbb T}|g_H'(t_2, y)|\,\big|\{z \in G_1 : \Psi_{t_1, t_2}(z) \in I(x, D)\times I(y, r)\}\big|\,dy\,dx\,dt_2\,dt_1
+$$
+$$
+\ \le\ \frac54\cdot(2 D)(2 r)\,A_V A_H \ =\ 5\,D\,r\,A_V A_H.
+$$
+By Markov at threshold $\frac14 D r$, $|\Omega(r, D) \cap G_1| \le 20 A_V A_H$. Summing $|\mathcal M_{\mathrm{fold}}| + |G \cap \{\tau \le 1\}| + |\Omega(r, D) \cap G_1|$ proves (17.9).
+
+**Part 3.**
+*(a)* Initially $c_0(x, y) = y$, so $B_0 = 0$. Each horizontal step $H_J$ shifts each row $y$ rigidly in $x$, preserving $J_t(y)$ for every $y \in \mathbb Z_N$ and hence preserving $B_t$ identically. Each vertical unit-step $V_I$ changes $c_t(x, y) \to c_t(x, y - \varepsilon_I \mathbf 1_I(x))$, which preserves $\mathbf 1_{\{c_t(x + 1, y) \ne c_t(x, y)\}}$ (up to a cyclic vertical shift of the column pair) for every column pair $(x, x + 1)$ not straddling the $2$ endpoints of $I$, and can create at most $N$ new jumps along each of the $2$ endpoint boundaries of $I$, increasing $B_t$ by at most $2 N$. Hence $B_t \le 2 K_V N$.
+
+*(b)* For any $t$, $y \in \mathbb Z_N$, and integer $m \ge 1$, put $\Sigma_t(y, m) := \sum_{j=0}^{m-1} J_t(y + j)$ and $M_k(m) := \max_{y \in \mathbb Z_N} \Sigma(y, m)$ after $k$ vertical steps (and arbitrary horizontal steps). Horizontal steps leave every $J_t(y)$ — and hence $\Sigma_t(y, m)$ — invariant. Under a vertical unit-step $V_I$ with $\varepsilon_I = +1$ (symmetric for $-1$), every edge $(x, x + 1)$ in row $y + j$ ($0 \le j \le m - 1$) satisfies: (i) if $x, x + 1 \in I$, it equals the pre-step jump indicator at $(x, y + j - 1)$; (ii) if $x, x + 1 \notin I$, it equals the pre-step jump indicator at $(x, y + j)$; (iii) if $(x, x + 1)$ straddles one of the $2$ endpoints of $I$, it contributes at most $2$ per row ($2 m$ across $m$ rows). Because the column sets in (i) and (ii) are disjoint and both index subsets of the $(m + 1)$-row band $\{y - 1, y, \dots, y + m - 1\}$, we obtain $\Sigma_{t+1}(y, m) \le \Sigma_t(y - 1, m + 1) + 2 m$, whence $M_k(m) \le M_{k-1}(m + 1) + 2 m$. Since $M_0(m) = 0$, unrolling $K_V$ steps yields $M_{K_V}(1) \le \sum_{j=1}^{K_V} 2 j = K_V(K_V + 1)$, proving (17.10). On $\mathbb Z_8^2$, applying $V_1 = +1_{[2, 4)}$, then shifting row $y = 1$ right by $+4$, then $V_2 = +1_{[1, 5)}$ yields row $y = 1$ colors $(c(0, 1), \dots, c(7, 1)) = (1, 0, 7, 7, 0, 1, 0, 0)$, which has exactly $6 = 2(2 + 1)$ cyclic transitions.
+
+*(c)* On $\mathbb Z_{16}^2$, applying $V_1 = +1_{[15, 5)}$, horizontal row shifts $(y = 1: +5,\ y = 8: +7)$, $V_2 = +1_{[7, 1)}$, horizontal row shifts $(y = 6: +9,\ y = 7: +1,\ y = 8: +7,\ y = 9: +2,\ y = 14: +6)$, and $V_3 = -1_{[9, 15)}$ ($K_V = 3$) produces $\#\mathrm{empty}(y_0, X_1) = 29$; applying the single horizontal unit-step $H_{[0, 8)}$ (shift $-1$ on $y \in [0, 8)$) increases $\#\mathrm{empty}$ to $36$, giving $\Delta(\#\mathrm{empty}) = 7 > 6 = 2 K_V$ ($\Delta L^1 = 14 > 12 = 4 K_V$), directly verified in `scripts/verify_sec17.c`. $\square$
+
+---
+
+### 17.4 Verification Suite & Empirical Diagnostics [NUMERICAL / HEURISTIC — 2026-11-27 03:21 EST]
+
+#### 1. Reproducible Verification (`scripts/verify_sec17.c`) `[NUMERICAL]`
+Compiled with `clang -O2 -Wall -Wextra -Werror -lm` (`0` warnings, `TOTAL VIOLATIONS: 0`):
+- **Test 1 (Theorem 17.1(1)–(2)):** Across steep 8-epoch localized-step flows ($\beta = 30$, exact closed-form antiderivative for $\int |g'|$ to $10^{-15}$): Level-1 $\max \sum a_V^{(2)}/(2 A_V) = 1.000000$; Depth-$K$ ($K = 3, \Lambda = 24$) random-shift trisection tree gave $\max\sum a_V(Q) a_H(Q)/(A_V A_H) = 1.000000$ (exact supermartingale), $\max |(\widehat X - z) - \hat c|/a = 0.893856 \le 1.0$, `189,738` ball-in-tube inclusion checks with `0` violations, $\min\mathbb P_U(\mathrm{Surv}) = 0.7490 \ge 0.5000$, and $\max |\mathcal L_{\mathrm{HH}}|/(9\Lambda^2 A_V A_H) = 0.482253 \le 1.0$.
+- **Test 2 (Theorem 17.2):** Verified $(\log 3)(\log 2)^2 = 0.527832 > 0.5$, exact dyadic sums $\sum_{m=5}^{200} 288 K_m^2 2^{-m} = 18.0292 < 39$, $\sum_{m=5}^{200} 192(K_m + 1)(1 + \log^+\frac{1}{48\cdot 4^{-m}}) 2^{-m} = 130.8136 < 235$, total per block $= 179.8428 < 305.0$, and verified $\sqrt{x}/(\log x)^2 \ge 4 L$ at $x = 10^6 L^2 (\log(e L))^4$ across $L \in [\log 16, 52]$ (`0` violations).
+- **Test 3 (Theorem 17.3(1)–(2)):** Across steep 8-epoch flows ($\beta = 90$, $A_V = A_H = 0.05$, $160\times 160$ grid): non-trivial hits $\Omega(0.002, 0.002) = 222$ (all $222$ in Sub-regime 2D) with $\max |\Omega(r, D)|/(A_V A_H) = 0.9844 \ll 40$, and $14/14$ points in $\{\mathcal I_V \ge 1,\ \mathcal I_H \ge 1\}$ verified inside $\Omega_{\mathrm{Lag}}^{2\mathrm{D}}$ at $r_{\mathrm{tiny}} = 10^{-5}$ (`0` misses).
+- **Test 4 (Theorem 17.3(3)):** Across $500$ random flows on $\mathbb Z_{24}^2$ ($K_V \in \{1, \dots, 6\}$, $K_H = 24$), $\max B/(2 K_V N) = 1.0000$ (`0` violations) and $\max J/(K_V(K_V + 1)) = 1.0000$ (`0` violations); explicit $\mathbb Z_8^2$ $K_V = 2$ witness gave $J(1) = 6$; explicit $\mathbb Z_{16}^2$ $K_V = 3$ witness gave $\mathrm{emp}_0 = 29, \mathrm{emp}_+ = 33, \mathrm{emp}_- = 36$, $\Delta(\#\mathrm{empty}) = 7 > 6 = 2 K_V$.
+
+#### 2. Extended Empirical Findings on `(COMB-FOLD-ALL)` and Nonlinear `(LRS)` (`scratch/probe_sec17_*.c`) `[NUMERICAL / HEURISTIC]`
+Unconstrained simulated-annealing searches on $\mathbb Z_N^2$ (`N` up to `64`, `K_V, K_H` up to `10`) reveal two crisp structural regularities for the remaining super-exponential window (17.7):
+1. **Exact All-Time Fold Law (`ratio = 1.0000` to the exact integer):** Even for the full **all-time pair fold set** $\mathcal M_{\mathrm{fold}}^{\mathrm{all}} := \{z \in \mathbb Z_N^2 : \exists z' \ne z,\ \exists t_1 \ne t_2 \text{ with } X_{t_1, 2}(z') = X_{t_1, 2}(z),\ X_{t_2, 1}(z') = X_{t_2, 1}(z)\}$ (and for the all-time horizontal-fiber fold set $\mathcal F_{\mathrm{all}, x}$), unconstrained SA across strictly alternating and arbitrary interleaved flows attained exact maximum $4 K_V K_H$ (`16, 36, 64, 100, 144` for $K = 2, 3, 4, 5, 6$; `256` for $\mathcal F_{\mathrm{all}, x}$ at $K = 8$; `128` for $K_V = 4, K_H = 8$). By Theorem 17.3(2) and Theorem 15.2(3b), proving $|\mathcal M_{\mathrm{fold}}^{\mathrm{all}}| \le C K_V K_H$ on $\mathbb Z_N^2$ would immediately establish both `(TOY-2B)` and fixed-scale $|\Omega(r, D)| \le (C + 40) A_V A_H$ for all $m_{\mathrm{sw}} = \infty$, while Theorem 17.3(3c) (together with $\Delta(\mathcal F_{\mathrm{all}, x}) = 17 > 16$ at $K_V = 4$) proves that any proof must use a global or joint $(K_V, K_H)$ invariant rather than a $K_H$-free 1-step increment bound.
+2. **Flat scaling of discrete `(LRS)`:** Across $(N, K_V, K_H) \in \{(32, 2, 2), (32, 3, 3), (48, 4, 4), (64, 4, 4), (64, 6, 6)\}$, SA-maximized $|\Omega_{\mathrm{Lag}}|/(A_V A_H)$ remained flat in $[20.5, 22.3]$ with fixed-scale $|\Omega(1/N, 1/N)|/(A_V A_H) = 4.000$ identically across every test.
