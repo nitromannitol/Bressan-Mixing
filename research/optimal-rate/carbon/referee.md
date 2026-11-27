@@ -207,6 +207,13 @@ Updated 2026-11-27 07:08 EST, against `research.md` as of 2026-11-27 07:00 (3324
 - An unstacking-cascade obstruction with $n_{\rm ep}\ge5$ epochs to stepwise potentials for (Q0). The flow satisfies (S1), so it is not a counterexample.
 - Restricted class only. Nothing new toward (S1), (S2) or (S3) for general flows.
 
+*Update 07:21 EST: Neon §26 (26.1 and 26.4 Correct; 26.2 and 26.3 Correct after stated local fixes).*
+- Rigidity without mollification (26.1).
+- A corona decomposition of flat level curves, with change counts summable over all scales and Lipschitz locking (26.2).
+- An entropy bound replacing $k_1k_2$ by $(2+\ln k_1)(2+\ln k_2)$, conditional on the fold-set bound (26.3).
+- An extension to $K\ge3$ shear families (26.4).
+- **(B) is reduced, not resolved.** The $L^1$ residual per scale is still not summable without loss of $\log L$. (CORE-FLAT) and (S1) remain open.
+
 | Claim (location in `research.md`) | Verdict | One line |
 |---|---|---|
 | Proposition 1.1 (lines 28–45) | **Correct** | A divergence-free trigonometric polynomial is a finite sum of shears, and Fejér means do not increase the cost. Elementary; it is the same observation as Proposition 3.2 of the Neon notes in another form. |

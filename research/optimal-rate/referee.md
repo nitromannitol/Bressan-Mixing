@@ -6,7 +6,7 @@ Background results used without a new check (checked in `earlier/referee.md`): T
 
 ## Status table
 
-Updated 2026-11-27 07:00 EST, against `research.md` as of 2026-11-27 06:50 (6361 lines). Rows for §24–§25 use the 06:50 numbering (§24 unchanged since 06:11); rows for §20–§23 use the 05:53 numbering (unchanged); rows for §19 use the 04:15 numbering (unchanged); rows for §18 and earlier are unchanged (§18 was not edited). Rows for §10 use the 21:48 numbering, §11 the 22:38 numbering, §12 the 23:32 numbering (all unchanged), §13 the 23:53 numbering. Rows for §8 use the 20:35 numbering (unchanged at 21:02 except line 2714); rows for §9 use the 21:11 numbering. Line numbers up to line 1416 are those of the 14:37 version, which are unchanged; rows added at 16:49 use the 16:42 numbering; rows added at 17:22 use the 17:10 numbering, rows added at 18:03 use the 17:59 numbering (lines up to 1967 are unchanged at 18:23), and rows added at 18:27 use the 18:23 numbering. "Fixed" means that the fix has been made in `research.md` and I have checked the revised text. (Entries 1 and 2 were first stamped 13:40 and 13:55 by mistake. They were written at about 13:20 and 13:24.)
+Updated 2026-11-27 07:21 EST, against `research.md` as of 2026-11-27 07:14 (6609 lines). Rows for §24–§26 use the 07:14 numbering (§24–§25 unchanged since 06:50); rows for §20–§23 use the 05:53 numbering (unchanged); rows for §19 use the 04:15 numbering (unchanged); rows for §18 and earlier are unchanged (§18 was not edited). Rows for §10 use the 21:48 numbering, §11 the 22:38 numbering, §12 the 23:32 numbering (all unchanged), §13 the 23:53 numbering. Rows for §8 use the 20:35 numbering (unchanged at 21:02 except line 2714); rows for §9 use the 21:11 numbering. Line numbers up to line 1416 are those of the 14:37 version, which are unchanged; rows added at 16:49 use the 16:42 numbering; rows added at 17:22 use the 17:10 numbering, rows added at 18:03 use the 17:59 numbering (lines up to 1967 are unchanged at 18:23), and rows added at 18:27 use the 18:23 numbering. "Fixed" means that the fix has been made in `research.md` and I have checked the revised text. (Entries 1 and 2 were first stamped 13:40 and 13:55 by mistake. They were written at about 13:20 and 13:24.)
 
 
 **Sharp-target status (2026-11-26 21:37 EST).** The only target is now the sharp bound $\operatorname{cost}\ge cL/\log L$, through (S1) or (S2) of `~/bressan-neon-cp/SHARP-TARGET.md`. Claims toward either are refereed first, and each is tested against the construction of `refs/sweeping-parallel-bands.tex`. As of this time, **no result in any of the three research files claims (S1) or (S2)** for general flows.
@@ -204,6 +204,13 @@ Updated 2026-11-27 07:00 EST, against `research.md` as of 2026-11-27 06:50 (6361
 - An unstacking-cascade obstruction with $n_{\rm ep}\ge5$ epochs to stepwise potentials for (Q0). The flow satisfies (S1), so it is not a counterexample.
 - Restricted class only. Nothing new toward (S1), (S2) or (S3) for general flows.
 
+*Update 07:21 EST: Neon §26 (26.1 and 26.4 Correct; 26.2 and 26.3 Correct after stated local fixes).*
+- Rigidity without mollification (26.1).
+- A corona decomposition of flat level curves, with change counts summable over all scales and Lipschitz locking (26.2).
+- An entropy bound replacing $k_1k_2$ by $(2+\ln k_1)(2+\ln k_2)$, conditional on the fold-set bound (26.3).
+- An extension to $K\ge3$ shear families (26.4).
+- **(B) is reduced, not resolved.** The $L^1$ residual per scale is still not summable without loss of $\log L$. (CORE-FLAT) and (S1) remain open.
+
 | Claim (location in `research.md`) | Verdict | One line |
 |---|---|---|
 | §1.2, Theorem 1.1 (lines 22–48), restatement of prior work | **Correct** | It agrees with `earlier/research.md` Theorem 2.1, the remark after it, and Corollary 3.1 with the torus-distance fix. Not new. |
@@ -295,6 +302,10 @@ Updated 2026-11-27 07:00 EST, against `research.md` as of 2026-11-27 06:50 (6361
 | Theorem 25.1 (lines 6122–6172) | **Correct** | Elementary Jacobian lemmas in oblique coordinates for any smooth flow. (1) A Brouwer-degree argument: a pair doubling in both oblique coordinates forces strained points carrying image area $>\frac12r_u^2$, unless strain reaches the boundary. (2) A fold barrier: a collision after a common fiber forces one point with $e^{2D}UW\ge1$ (for two-family shears, $\mathcal I_1\mathcal I_2\ge1/\sigma^2$, sharp). |
 | Theorem 25.2 (lines 6187–6259) | **Correct** | (1) For two-family straight shears at any angle (not monotone, any number of switches), every weak or tube-end reset puts $X_au$ in the oblique rising-sun set $\Omega_{\rm Lag,36}$. (2) Monotone opposite-vorticity two-family shears on $\mathbb R^2$ (an $\mathbb R^2$ model, as in Construct 18.1, extended to any angle and simultaneous shears): a Green conservation law, an area bound and $\iint m\,d\mu\le2355$. Restricted class. The parenthetical claim of (S1) on $[0,1]^2$ (constant $<31000$) is not proved here. |
 | Theorem 25.3 (lines 6273–6328) | **Correct** | (1) Alternating rational two-family shears on $\mathbb T^2$: $|\Omega_{\rm Lag,36}|\le|\mathcal M_{\rm fold}|+92000\sigma^2(\sum\sqrt{a_i})^2(\sum\sqrt{b_j})^2$ (25.7). The consequences (i)–(ii) are **conditional** on the open fold-set bound. (2) Same-vorticity monotone shears on $\mathbb R^2$: pair rotation is monotone, and a signed conservation law holds. Restricted class. |
+| Lemma 26.1 (lines 6368–6418) | **Correct** | Rigidity by duality with the weak divergence: if $b$ is $L^1$-close (residual $r$) to a straight shear or to crossed sheets, then $b$ is close to the rigid form, with error $\le9\|r\|_{L^1}$ divided by $\min(|\nu_{1,1}|,|\nu_{2,2}|)$, and no term $\rho\|Db\|$. Scope: the residual from (24.1) is itself $\sim\varepsilon_0R\|\nabla b\|_{L^1(2Q)}$ in each square, so the per-scale error is still not summable over the scales. |
+| Lemma 26.2 (lines 6440–6482) | **Correct after a stated local fix** | Corona decomposition of flat level curves over 9 nested dyadic trees. The squares where the structure changes (roots, bends, backtracks, short loops) are summable over all scales, $\le C_{\rm chg}A$ with no factor $\log L$. Inside a corona, direction is locked and curves are $1.1\theta_0$-Lipschitz graphs. Fix: the backtrack threshold (item 159). It controls directions, not the $L^1$ residual, so (B) is not resolved. |
+| Lemma 26.3 (lines 6498–6530) | **Correct after a stated local fix** | Bilinear Stein–Weiss bound: in (25.7), the factor $k_1k_2$ becomes the entropy factor $H_1H_2\le(2+\ln k_1)(2+\ln k_2)$ (26.5), plus drift-block lumping. The consequences are conditional on the open fold-set bound. Fix: in the sharpness example (Part 3), the annuli must be symmetric about the atom (item 160). |
+| Lemma 26.4 (lines 6551–6575) | **Correct** | Extension to $K\ge3$ rational straight-shear families: a strain filter (cost $\frac{160}{\sigma_{\min}}A$), a pairwise rising-sun inclusion with constant $98K$, and the entropy bound (26.6) on the strain-stopped set. Consequences (including (S1) for this class) are conditional on the pairwise fold-set bound. |
 
 ## Entries
 
@@ -3011,3 +3022,99 @@ New: §25 (lines 6093–6352), "Attacking (CORE-FLAT)". The summary is now §26.
 - Test 3 checks (25.7) only vacuously (bound $143451>1$); only the pullback inequality is tested non-trivially.
 - Test 5 (the adversarial cascades) is a heuristic search, not evidence for (CORE-FLAT).
 - In §26, the split of (CORE-FLAT) into (A1), (A2) and (B) is a description, not a proved reduction. (A1) and (A2) concern two-family straight shears only, and no theorem shows (CORE-FLAT) follows from them together with (B).
+
+## Entry 41 — 2026-11-27 07:21 EST (snapshot of `research.md` as of 2026-11-27 07:14, 6609 lines)
+
+New: §26 (lines 6354–6600), which attacks (B) and (A2) of (CORE-FLAT); the summary is now §27. §1–§25 are unchanged. This was top priority, since (B) is part of the chain to (S1).
+- **Verdict: 26.1 and 26.4 are correct; 26.2 and 26.3 are correct after stated local fixes.**
+- **(CORE-FLAT), and hence (S1), remain open.** §26 sharpens the counting, but it does not remove the obstacle that loses a factor $\log L$.
+- The statement in the §26 introduction that it "resolves the two complementary structural gaps inside (CORE-FLAT)", and the line in §27 that 26.2 "upgrades Theorem 24.1's single-scale lock to all dyadic scales ... with zero $\log L$ loss", overstate what is proved (item 162). The gap column of the §27 table is accurate.
+
+### 158. Lemma 26.1 (lines 6368–6418): Correct
+
+- I checked the median-duality step: $h\in\{\pm1,\alpha\}$ with $|\alpha|\le1$, $\int h=0$, $\chi=\int h$, $\|\chi\|_\infty\le\frac L4$ and $\int f\chi'=\int|f-c|$.
+- Part 1. Testing $\operatorname{div}b=0$ against $\psi_0(\xi)\chi_2(\eta)$ kills $g_\parallel$, since $\int\psi_0'=0$. This leaves $\int|g_\perp-c|\le\frac1L\|r_\parallel\|+\frac2L\|r_\perp\|\le\frac{\sqrt5}L\|r\|$.
+- Part 2. $\sigma\operatorname{div}b=\partial_{u_2}(b\cdot\nu_1)-\partial_{u_1}(b\cdot\nu_2)$, and the cross terms vanish because $\int\chi'=0$.
+  - With $\chi_1=\psi_0$, I get $\int(\nu_{1,1}g_1-\gamma u_2)\chi_2'=\mathcal E$, which gives $\frac3L$ and then $\frac52$.
+  - With $\chi_2=\tilde\psi_0$, I get $\frac8L$, plus $|\tilde\gamma-\gamma|\frac{L^2}{16}\le\frac3L$, which gives $\frac{13}2$.
+  - When $\nu_{1,1}=0$, the first line is trivial and the second still follows, because $\tilde\gamma=0$.
+  - Dividing by $\min|\nu_{\iota,\iota}|$ gives $\frac9{\min}$.
+
+*Scope.*
+- The lemma removes the mollification term. But its input, the residual $\|r\|$, comes from (24.1) and is $\sqrt2(\varepsilon_0+\ldots)R\|\nabla b_\iota\|_{L^1(2Q)}$ in each square.
+- Summed over one scale and normalized by $R$, that is $\sim\varepsilon_0\|\nabla b\|_{L^1}$, so over $L$ scales the error is still $\sim L\varepsilon_0A$.
+- So 26.1 removes only the mollification part of the non-summable term noted in the 24.1 precision note, not the straightening part. Wiggles of amplitude $\varepsilon_0R$ at every scale are compatible with flatness at every scale.
+
+### 159. Lemma 26.2 (lines 6440–6482): Correct after a stated local fix
+
+*Part 1.*
+- Short loops, bends and hairpins: the per-grid constants $442M+18C_{\rm PJ}K^2M^3$ match 24.1(2c) (times $\sqrt2$ when summed over $\iota$).
+- Backtracks: a peak-cap from 20.1(1)(i)/(iii) is charged to at most $(M+1)^2$ squares, giving $256(M+1)^2\mathcal H^1$.
+- Corona roots. I rederived the telescoping step. Chords add along the arc ($v_0=\sum v_j+\sum w_\ell$); children satisfy $v_j\cdot e_0\le\cos(\theta_0/2)|v_j|$ and $w_\ell\cdot e_0\le\mathcal H^1(\beta_\ell)$. This gives $\mathrm{Ex}(\alpha_0)\ge\sum\mathrm{Ex}(\alpha_j)+(1-\cos\frac{\theta_0}2)\sum|v_j|$.
+  - Hence $\sum_{\rm roots}|v|\le(1+\frac1{1-\cos(\theta_0/2)})\mathcal H^1$, together with $1-\cos\frac{\theta_0}2\ge\frac{11}{96}\theta_0^2$ and $R(\alpha)\le2|v(\alpha)|$.
+- Then coarea, and Markov over disjoint resets with $r_r\ge\frac R{120}$.
+
+*Part 2.*
+- An arc that is not a root has chord angle $<\frac{\theta_0}2$ from its minimal ancestor root. Otherwise its maximal large-angle ancestor below that root would be a child root containing it.
+- (26.4) should read $\arcsin\frac4K$ in place of $\frac4K$ (cosmetic), and the bound still holds since $\theta_0\ge32\varepsilon_0$.
+
+*Part 3.* $\frac2KR+\rho\sin(\frac{\theta_0}2+\frac4K)\le(\frac{16}K+\frac{\theta_0}2)\rho\le\theta_0\rho$, using $K\ge32/\theta_0$.
+
+*Local fix (backtrack threshold).*
+- The step "if $\alpha_{\rm arc}$ had both endpoints on $S_Q^+$ ... creating a $\frac13R$-backtrack" needs a displacement along $e_L$ of at least $\frac13R$ from $S_Q^+$ to $p_0\in\overline{\frac13Q}$.
+- Both points lie in the strip of half-width $\frac RK$, so writing $s-p_0=ae_L+be_L^\perp$ with $|b|\le\frac{2R}K$ only gives $a\ge\frac R3-|b|\ge(\frac13-\frac2K)R$.
+- Fix: define $\mathcal G_{\rm back}$ with threshold $\frac14R$. Then the coordinate peak is $\ge(\frac1{4\sqrt2}-\frac2K)R>\frac R9$ for $K\ge32$, and $H_n=\frac R9$ changes $256(M+1)^2$ to $288(M+1)^2$. Nothing else changes; the chord bound becomes $|v|\ge(\frac23-\frac4K)R>\frac R2$.
+
+*Scope (the main point).*
+- 26.2 controls the **combinatorics and directions**: how many scales see a change, plus directional and Lipschitz locking inside coronas.
+- It does not control the $L^1$ residual of the local lock across scales. Inside a corona, curves are $1.1\theta_0$-Lipschitz graphs, which allows $\beta_n\sim\theta_0$ at every scale; only $\sum\beta_n^2$ is controlled (Jones), not $\sum\beta_n$.
+- So the per-scale straightening and rigidity errors are still not summable without loss of $\log L$. This is exactly the "(B-residual)" that §26's scope note and the §27 table list.
+- **(B) is reduced to the gluing of a single corona, not resolved.**
+
+### 160. Lemma 26.3 (lines 6498–6530): Correct after a stated local fix
+
+*Part 1.*
+- Witnesses give $\frac{1}{2h_1}\mathcal G_1\le G_1^*+2A_1$ (using $\lceil2\tilde h\rceil<4\tilde h$ for $\tilde h>\frac12$), hence $(G_1^*+2A_1)(G_2^*+2A_2)\ge\frac{1}{5184\sigma^2}$, so one of three terms is $\ge\Lambda$.
+- The Stein–Weiss split at $\ell_i=\frac{\lambda a_i}{2A_1}$, $u=\frac\lambda2$ gives $\int g^{\rm mid}\le3a_i(1+\ln\frac{A_1}{a_i})$ and $|\{G^*>\lambda\}|\le\frac{6AH}\lambda$.
+- The bilinear pullback on $G_1$ (25.3) applies to the four pieces: $309,\ 155,\ 155,\ 78$, totalling $\le\frac{500}\Lambda A_1A_2H_1H_2$ since $H\ge2$.
+- Tails and middle window: $2^{b-a}=\frac{\Lambda}{868A_1A_2H_1H_2}$. Final constant $3.14\times10^7<4.4\times10^7$.
+- (26.5) is correct.
+- The switch cap $\exp(C_s\delta^{-1/3})$ is **conditional** on the open fold-set bound, as stated.
+
+*Part 2.*
+- Within a block the $e_2$-drift of $X_tz\cdot\nu_1$ is $\le\eta$, and the number of blocks follows from $\|g_2\|_\infty\le\frac{\dot A_2}{2|N_2|}$.
+- Resets with $r_r\ge\eta$ have witnesses $\ge2r_r$ by 25.2(1).
+- "Closes $\delta_I\le L^{-3}$ unconditionally on the unfolded set" still leaves the block fold set $\mathcal M_{{\rm fold},\eta}$, which is open.
+
+*Part 3 (local fix).*
+- With $A_m=[\frac{2^{m-1}}N,\frac{2^m}N)$ one-sided as written, a centred ball around $T_iz\in A_m$ containing the atom at $0$ needs radius $h\ge|T_iz|$, up to $\frac{2^m}N$. So $M^{\rm Lag}(z)\ge\frac{2^m\cdot A/k}{2\cdot2^m/N}=\frac12$, not $1$; the same holds for $S_0$.
+- The script `test_sec26_gluing_and_a2.c` divides by the one-sided width $\frac{2^m}N$ rather than $2h$, so it computes a different, one-sided maximal function.
+- Fix: take $A_0=(-\frac1{2N},\frac1{2N})$ and the symmetric annuli $A_m=\{\frac{2^{m-2}}N\le|x|<\frac{2^{m-1}}N\}$, which have the same measures. Then $M^{\rm Lag}\ge1$ on $\bigsqcup S_m$, and "$=$" should read "$\ge$".
+- The $\Theta(\log k)$ sharpness conclusion stands.
+
+### 161. Lemma 26.4 (lines 6551–6575): Correct
+
+*Part 1.*
+- The strain filter is 18.2(2) with $c_1=\frac{\sigma_{\min}}{80}$, giving $\frac{2A}{c_1}=\frac{160A}{\sigma_{\min}}$. Surviving resets containing $t_{\rm mid}$ lie in $J_{\rm str}(X_{t_{\rm mid}}u)$.
+- Before the first firing among the $K$ directions, every $|\Delta\cdot\nu_m|\le2r_r$, so the FTC estimate of 25.2(1) gives $r_r\le6\sum_m\mathcal G_m(5r_r)$.
+- Active-set cases: Case 1 gives $60K$. In Subcase 2a, $|\Delta\cdot\nu_m|\le L_*+2r_r$ and the window is $\le L_*+0.36r_r<\widetilde H$, giving $96K+2$ and $30(K-1)$. In Subcase 2b, integrating $\dot\Delta_\parallel$ to the exit time gives $2r_r+\mathcal G_{p_*}\le\sum_{m\ne p_*}\mathcal G_m(H')$, hence $60K+2$ and $\frac52(K-1)$. All are $\le98K$, with witnesses $<\frac5{16}$.
+
+*Part 2.*
+- In the $(e_p,e_q)$ frame every entry of $D_u\tilde b$ is $\le|Db|_F/\sigma_{\min}$, so on $\Omega^{\rm str}_{t,s}$ we have $D<\frac1{40}$ and $UW<\frac1{1600}$, and 25.1(1) gives $|\det|>0.917D_{pq}$.
+- The anchors $t^*_{q,i}$ are fixed times, and $E_{q,i}\cap J_{\rm str}\ne\emptyset$ implies $t^*_{q,i}\in J_{\rm str}$, so the bilinear pullback holds on $\Omega^{\rm str}_{ij}\setminus\mathcal M^{\rm str}$.
+- The Stein–Weiss constants with $\Lambda_K=\frac1{16(98K)^2}$ are right.
+- The consequences, including (S1) and cost $\ge c(K,\sigma_{\min})L/\log L$ for this class, are **conditional** on the pairwise fold-set bound.
+
+### 162. §26.3 [NUMERICAL] and §27
+
+- I recompiled `scripts/test_sec26_gluing_and_a2.c` with `-Werror` and reran it: 0.6 s, `33 passed, 0 failed`. All printed numbers reproduce:
+  - rigidity ratios $0.1845$, $0.072$–$0.128$, $0.008$–$0.112$;
+  - roots $5.58$, $8.23$, $4.47$, $5.47$;
+  - Lipschitz slope $0.0871$;
+  - 9360 Jacobian checks, and 380 resets with 0 misses.
+- The "abstract sharpness 4.0000" uses the one-sided normalization (item 160).
+- **Overstatements.**
+  - The §26 introduction says it "resolves the two complementary structural gaps inside (CORE-FLAT)".
+  - The §27 table says Lemma 26.2 "upgrades Theorem 24.1's single-scale lock to all dyadic scales simultaneously with zero $\log L$ loss".
+  - Both should say that 26.2 makes the *counting of changes* in structure and direction summable over scales and locks the direction within each corona. The $L^1$ residual per scale is not summable, and (B-residual), (A1) and (A2-residual) remain open. The right-hand column of §27 already says this.
+- **Construction test.** (CORE-FLAT) holds on the sharp construction (Entry 39), so nothing here is inconsistent with the sharp rate.
