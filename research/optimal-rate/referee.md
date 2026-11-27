@@ -6,7 +6,7 @@ Background results used without a new check (checked in `earlier/referee.md`): T
 
 ## Status table
 
-Updated 2026-11-26 23:34 EST, against `research.md` as of 23:32 (3657 lines). Rows for §10 use the 21:48 numbering, §11 the 22:38 numbering (both unchanged), §12 the 23:32 numbering. Rows for §8 use the 20:35 numbering (unchanged at 21:02 except line 2714); rows for §9 use the 21:11 numbering. Line numbers up to line 1416 are those of the 14:37 version, which are unchanged; rows added at 16:49 use the 16:42 numbering; rows added at 17:22 use the 17:10 numbering, rows added at 18:03 use the 17:59 numbering (lines up to 1967 are unchanged at 18:23), and rows added at 18:27 use the 18:23 numbering. "Fixed" means that the fix has been made in `research.md` and I have checked the revised text. (Entries 1 and 2 were first stamped 13:40 and 13:55 by mistake. They were written at about 13:20 and 13:24.)
+Updated 2026-11-26 23:58 EST, against `research.md` as of 23:53 (3775 lines). Rows for §10 use the 21:48 numbering, §11 the 22:38 numbering, §12 the 23:32 numbering (all unchanged), §13 the 23:53 numbering. Rows for §8 use the 20:35 numbering (unchanged at 21:02 except line 2714); rows for §9 use the 21:11 numbering. Line numbers up to line 1416 are those of the 14:37 version, which are unchanged; rows added at 16:49 use the 16:42 numbering; rows added at 17:22 use the 17:10 numbering, rows added at 18:03 use the 17:59 numbering (lines up to 1967 are unchanged at 18:23), and rows added at 18:27 use the 18:23 numbering. "Fixed" means that the fix has been made in `research.md` and I have checked the revised text. (Entries 1 and 2 were first stamped 13:40 and 13:55 by mistake. They were written at about 13:20 and 13:24.)
 
 
 **Sharp-target status (2026-11-26 21:37 EST).** The only target is now the sharp bound $\operatorname{cost}\ge cL/\log L$, through (S1) or (S2) of `~/bressan-neon-cp/SHARP-TARGET.md`. Claims toward either are refereed first, and each is tested against the construction of `refs/sweeping-parallel-bands.tex`. As of this time, **no result in any of the three research files claims (S1) or (S2)** for general flows.
@@ -62,6 +62,12 @@ Updated 2026-11-26 23:34 EST, against `research.md` as of 23:32 (3657 lines). Ro
 *Update 23:34 EST: Neon Theorem 12.3 (Correct).*
 - For every continuous map, $\frac12E_{\rm pair}-\log4\le\int\log^+\Lambda^{\rm pt}_{\rm conc}\le\frac{73}2E_{\rm pair}$, where $\Lambda^{\rm pt}_{\rm conc}$ is the centred $\frac78$-concentration stretching factor. So **(S1) is equivalent to a single integral bound with no $\mu$**.
 - **(S1) implies (S2)** directly, since $\mathcal M_{\rm conc}(X-{\rm id})\le1+\Lambda^{\rm pt}_{\rm conc}$. **(S2) implies (S1) is not proved**: (S2) uses the uncentred quantity.
+
+*Update 23:58 EST: Neon §13 (both results correct after local fixes).*
+- **Toward (Q0)** (Theorem 13.1(1)): for pure $S_V+S_H$ flows, crossings of short level-set components cost at most $8A$, with no loss in $\log L$. So (Q0) reduces to crossings of **long edges** at record times. That term is not bounded; trivially it is $O(AL)$.
+- **The sharp construction** (13.1(3)): resets there are paid by spatial turning of the shear direction, $\ge\frac\pi2(1-\eta)n\asymp$ cost for every $p$, while the rank-2 mass tends to $0$. A proof of (S1) must charge resets to $|D_xb|$ itself.
+- **Route ruled out:** dwell-time bounds of the kind suggested in construct §14.4 (13.1(2)).
+- Prop 13.2 bounds lifted monotone shear flows ($E_\varepsilon<20+2A$). Its hypothesis excludes every nontrivial torus flow, so it is a heuristic for why folding is needed.
 
 | Claim (location in `research.md`) | Verdict | One line |
 |---|---|---|
@@ -121,7 +127,9 @@ Updated 2026-11-26 23:34 EST, against `research.md` as of 23:32 (3657 lines). Ro
 | Proposition 11.2 (lines 3295–3379) | **Correct** | Four obstructions. (1) A unit-cost alternating-shear box mixer with exactly rank-one aligned gradients at every time and scale stretches by $(3+2\sqrt2)^K$ with $\mathcal R_*<80\pi K$, so resets must detect the turning of the shear direction in time. (2) A tooth half-turn raises global Cooperman by $\ge\frac14\ell^{3/2}$ at cost $\approx\ell^2$. (3) Turns change the Bianchini–Seis energy by $\le12D_H^2$; a tiny step shear raises its positive part by $\gtrsim s\log\frac1s$. (4) Weak-log tail on the construction, and a flux bound. |
 | Theorem 12.1 (lines 3404–3516) | **Correct** | (1) For flows that are a shear at each time (any switching): $\int_{D_0}\mathrm{TV}_t\log\max(\varepsilon,r_t(X_tu))\,du\le2\pi\int_{D_0}G_{\rm Lag}$. This sharpens Cooperman's constant to $2\pi$, takes total variation in time, and localizes. Consequences: a single-scale tail $384\pi A$, an $L^2$ pair bound $768\pi AL$, and $E_\varepsilon\le\log384+384\pi\int\mathcal O\,G^Y_{\rm Lag}$, which settles (Q0) for boundedly overlapping final shells. (2) Streamline-frame turning law. |
 | Proposition 12.2 (lines 3522–3596) | **Correct** | (1) Single-scale Cooperman used as a black box cannot beat $\sqrt{AL}$. (2) A shear cascade of cost $<\frac12$ stretches one pair by $\frac1{16\varepsilon}$ with all four maximal averages of $G_{\rm Lag}$ bounded. (3) The unsigned time variation of the concentric-disk scale difference is $\gtrsim W$ per scale on a sweeping step shear whose $X_1$ is a translation. |
-| Theorem 12.3 (lines 3599–3637) | **Correct** | For every continuous map, $\frac12E_{\rm pair}-\log4\le\mathcal I^{\rm pt}_{\rm conc}\le\frac{73}2E_{\rm pair}$, where $\mathcal I^{\rm pt}_{\rm conc}=\int\log^+\Lambda^{\rm pt}_{\rm conc}$ is the integral of the centred $\frac78$-concentration stretching factor. So (S1) is equivalent to a bound on a single integral over $u$, with no measure $\mu$. Since $\mathcal M_{\rm conc}(X-{\rm id})\le1+\Lambda^{\rm pt}_{\rm conc}$, (S1) implies (S2). The converse, (S2) implies (S1), is **not** proved. |
+| Theorem 12.3 (lines 3599–3637) | **Correct** | For every continuous map, $\frac12E_{\rm pair}-\log4\le\mathcal I^{\rm pt}_{\rm conc}\le\frac{73}2E_{\rm pair}$, where $\mathcal I^{\rm pt}_{\rm conc}=\int\log^+\Lambda^{\rm pt}_{\rm conc}$ is the integral of the centred $\frac78$-concentration stretching factor. So (S1) is equivalent to a bound on a single integral over $u$, with no measure $\mu$. Since $\mathcal M_{\rm conc}(X-{\rm id})\le1+\Lambda^{\rm pt}_{\rm conc}$, (S1) implies (S2). The converse, (S2) implies (S1), is **not** proved (the text now says so). |
+| Theorem 13.1 (lines 3663–3719) | **Correct after a stated local fix** | (1) For pure $S_V+S_H$ flows, crossings of short level-set components add at most $8A$ to $\iint m_{\rm sh}\,d\mu$, so (Q0) reduces to crossings of long edges at record times, (13.1). This is a reduction: the long-edge term is not bounded. (2) Dwell-time bounds of the kind suggested in construct §14.4 blow up as $\gtrsim K_\varepsilon$. *Fix:* for non-dyadic $\varepsilon$ the last shell can be empty, so $K_\varepsilon-5$ should be $K_\varepsilon-6$ (item 108). (3) On the sharp construction, spatial turning of the shear direction is $\ge\frac\pi2(1-\eta)n\asymp$ cost for every $p$, even though the rank-2 mass tends to $0$. |
+| Proposition 13.2 (lines 3725–3756) | **Correct after a stated local fix** | For lifted monotone shear flows ($g'\ge0$ with periodic derivative, as for cat maps), $\|D\widehat X_1\|_{L^1}<8e^A$ and $E_\varepsilon<20+2A$. *Fix:* the scope. A smooth periodic shear on $\mathbb T^2$ with $g'\ge0$ is constant, so the hypothesis excludes every torus flow with a monotone patch, including the families of construct §14.4. The contrast with folding is only numerical (item 109). |
 
 ## Entries
 
@@ -1731,3 +1739,86 @@ New: Theorem 12.3 (new §12.3, lines 3599–3637). The numerics are now §12.4, 
   - $0$ pointwise violations on both maps;
   - $E_{\rm nn}=0.2995$ and $1.8977$.
 - Note that $E_{\rm nn}$ uses one particular coupling, not the supremum over $\mu$. So the test checks the pointwise left inequality, not (12.12) itself.
+
+*Addendum 2026-11-26 23:51 EST (23:50 version).*
+- The text now states Theorem 12.3 as I asked in item 106, at lines 3399 and 3601: (S1) is equivalent to the centred bound, which implies (S2), and the converse is not claimed.
+- Test 5 is described accurately at line 3646: a nearest-neighbour coupling, and the pointwise left inequality.
+- The §13 summary row (item 107) still says "equivalently". It is not graded.
+- All verdicts are unchanged.
+
+## Entry 27 — 2026-11-26 23:58 EST (snapshot of `research.md` as of 23:53, 3775 lines)
+
+New: §13 (lines 3650–3766), on the reset count in (Q0) and on resets at miter joints. The old summary is now §14. Top priority. **§13 proves neither (Q0) nor (S1), and claims no construction of cost $o(L/\log L)$.** It contains one reduction, two obstructions, a check against the construction, and a bound for a restricted class.
+
+### 108. Theorem 13.1 (lines 3663–3719): Correct after a stated local fix
+
+*Part 1 (correct). I checked every step.*
+- Horizontal-first completed resets have $r_r\in[\varepsilon,\frac14]$, so the shell index $q\in\{2,\dots,K_\varepsilon\}$ is unique.
+- The running maximum: $M_1(\tau_r)=\Delta_1(\tau_r)\le r_r$ and $M_1(\sigma_r)=2r_r$. Almost everywhere, $M_1'=\Delta_1'$ on $\{M_1'>0\}$ and $0$ elsewhere. So $1\le2^q\int_{E^{\rm rec}_r}|\Delta_1'|$.
+- The layer-cake identity for $|g(y_2)-g(y_1)|$ is right.
+- The intervals $[\tau_r,\sigma_r)$ are disjoint, so at each $t$ a pair lies in at most one $\mathcal A_q(t)$.
+- *Short crossings.*
+  - The sets $\mathcal A_q(t)$ are disjoint, $\mu_i\le$ Leb and $X_t$ preserves area, so $\sum_qf^{(i)}_q\le1$.
+  - Hence for each component $I$: $\sum_{2^q\le4/|I|}2^q\int_I(f^{(1)}_q+f^{(2)}_q)\le\frac4{|I|}\cdot2|I|=8$, and the same for each $J$.
+  - That gives $16N=8\#\partial S_\lambda$ per level, and the coarea formula gives $8A_H$.
+- *Long crossings.* On $[\tau_r,\sigma_r)$ we have $\Delta_2<2r_r<4\cdot2^{-q}<|I_\alpha|$, since $\sigma_r=A_1\le A_2$. So the shorter arc leaves $I_\alpha$ through an endpoint $a$ with $|I_a|>4\cdot2^{-q}$. This gives (13.1).
+- *Scope.* (13.1) is a reduction, and the long-edge term is not bounded.
+  - Each boundary point $a$ gets at most $\sum_q2^q\int_{|y-a|<4\cdot2^{-q}}f_q$. Since $\sum_qf_q\le1$, this can be $\asymp K_\varepsilon$, for example with dyadic shells concentrated at one long edge, as in Part 2.
+  - So the trivial bound on the remainder is still $O(AL)$. The whole of (Q0) now sits in the long-edge term, and the reduction loses nothing beyond what (Q0) allows.
+
+*Part 2 (correct up to the local fix).*
+- (a) I checked:
+  - the costs ($2$ in stage 1, $\le8$ in stage 2);
+  - $|\Delta_1(t)-\Delta_1(0)|\le\frac\varepsilon{16}<r_0$ in stage 1;
+  - that $\Delta_2$ is constant until $\frac34$ and $\Delta_1$ constant after $\frac34$, so $m_{\rm sh}\le1$ everywhere;
+  - on $R$: $\Delta_1(\frac34)=\frac{17}2s$, $A_1\in(\frac12,\frac34)$ and $A_2\in(\frac34,1)$;
+  - the shell masses $\frac1{32}2^{-q}$ and the straddling of $[-\eta,\eta]$.
+- (b) $\Delta_1$ increases strictly from $\frac s2$ to $\frac{3s}4$, so the support of $\tau_0$ consists of record times. Then $\int|\phi'_{\rm dip}+\frac14|\ge\frac74$ gives $\frac7{256}$ per shell.
+- *Local fix.*
+  - The shells used are $q=5,\dots,K_\varepsilon-1$, but shell $K_\varepsilon-1$ is $s\in[2^{-K_\varepsilon},2^{1-K_\varepsilon})$, and $R$ requires $s\ge\varepsilon\ge2^{-K_\varepsilon}$. For non-dyadic $\varepsilon$ this shell can be nearly empty.
+  - So the proof gives $\frac{K_\varepsilon-6}{32}$ and $\frac{7(K_\varepsilon-6)}{256}$, or the stated constants for $\varepsilon=2^{-K}$. The conclusion is unchanged.
+- *Cosmetic points.*
+  - $T(x_1,x_2)=(x_1-\frac12x_2,-x_2)$ is not well defined on $\mathbb T^2$, since $x_2\mapsto x_2+1$ shifts $x_1$ by $\frac12$. It is a measure-preserving involution once a representative $x_2\in(-\frac12,\frac12]$ is fixed, which is all the proof uses (only $R$ matters). Please do not call it smooth.
+  - "$\Delta_2(1)=36s$" ($37s$ in (b)) is the lifted displacement. On the torus it wraps when $s>\frac1{72}$. Since $A_2$ is reached when $\Delta_2=4s\le\frac18$, before any wrap, nothing changes.
+- *Meaning.*
+  - Construct §14.4 item 2 is a heuristic, so these are obstructions to two natural ways of bounding the long-edge term, not refutations of proved claims.
+  - Both flows have $m_{\rm sh}\le1$ and do not mix.
+
+*Part 3 (correct).*
+- On the core, $w_p=\nabla^\perp H_p$ is steady.
+- $H_p$ is homogeneous of degree $2$, so the period is $\frac{d}{dc}|\{H_p<c\}|=2|G_p|$ for every level, and the quarter-turn symmetry gives $X_{T_q}=R_{\pi/2}$ (`refs/sweeping-parallel-bands.tex`, Lemma turn).
+- The level curves are convex, so the direction $e$ turns monotonically. Its total turning is $2\pi$ per period, split equally among the four quarters by symmetry, hence exactly $\frac\pi2$ (and $\pi$ per half turn after a diagonal rescaling).
+- Area preservation then gives (13.4).
+- In Theorem 1 of the reference with $B=J=n$, the squares turned at each of the $J$ widths tile the torus, and the non-core area can be made $<\eta$.
+- *Meaning.* In the sharp construction, the resets are paid by spatial turning of the shear direction, of the order of the cost. Theorem 12.1(2) bounds that turning by $|D_xb|_F$, so this is consistent with construct Theorem 14.2. Any proof of (S1) must charge such resets to $|D_xb|$ itself, not to its rank-2 part.
+
+### 109. Proposition 13.2 (lines 3725–3756): Correct after a stated local fix
+
+*The estimates are correct.*
+- $D\widehat X_t$ has nonnegative entries, since the matrix ODE has nonnegative off-diagonal coefficients.
+- $\dot W_x\le(1+W_y)c_H$, and Gronwall gives $W(1)\le4e^A$.
+- The four integrals $\int F_x$, $\int F_y$, $\int G_x$, $\int G_y$ are each $\le W_x$ or $W_y$, so the total is $<8e^A$.
+- Radial integration over $B_{r/2}(m)\subset B_r(\hat u)$ gives $\frac2\pi\int_{B_r}\frac{|D\widehat X|}{|w-\hat u|}$, and dyadic annuli give $\le4\pi rM_2$. So $|\widehat X\hat u-\widehat X\hat v|\le8r(M_2(u)+M_2(v))$.
+- *Far pairs.* The ratio is $<2\sqrt2<3$. Since $\widehat X(z+(1,1))-\widehat X(z)$ is constant, the lifted $\infty$-distance is $<4e^A$.
+- Vitali with constant $9$ and the layer-cake integral give $\int\log(1+16M_2)\le1+\log(1+1152e^A)<8.1+A$.
+- *Monotonicity of the displacement.* In quadrants I and III both $|\Delta_i|$ are nondecreasing. In quadrants II and IV both are nonincreasing until the displacement leaves. So the supremum of $d_\infty$ over time is attained at $t=0$ or $t=1$, and $2^{m^{\rm lift}_{\rm sh}}\le$ the final ratio.
+- So (13.5) and (13.6) hold.
+
+*Local fix (scope).*
+- A smooth periodic shear $g(t,\cdot)$ on $\mathbb T$ has $\int g'=0$. So $g'\ge0$ forces $g'\equiv0$.
+- The hypothesis therefore holds only for lifted fields with $g(y+1)=g(y)+c$, $c>0$, such as the shears that realize cat maps. These are not velocity fields on $\mathbb T^2$, and their "cost" is not the torus cost.
+- In particular, the parenthetical "all compactly supported monotone patches away from return ramps" is not covered: on $\mathbb T^2$ every such patch has a return ramp, where $g'<0$. The same goes for the claim to explain the monotone families of construct §14.4, all of which are torus flows with return ramps.
+- Also, $m^{\rm lift}_{\rm sh}$ is not the $m_{\rm sh}$ of (Q0).
+- The final sentence of the statement, the folding sawtooth cat map with $\|DX_1\|_{L^1}\ge\frac1{K^2}\phi^{2K}$ at cost $4$, is not proved; it is only tested numerically (Test 4). Please move it to a remark.
+- With these changes, the proposition is a correct heuristic: monotone pieces cost only $\log\|DX\|_{L^1}\lesssim A$, and a violation of (Q0) needs folding. It does not apply to torus flows as stated.
+
+### 110. §13.3 [NUMERICAL] and the §14 summary
+
+- I recompiled (`-Werror`) and reran `scripts/test_sec13_coarea_monotone.c` (under 1 s). Every number reproduces:
+  - $0.563232$;
+  - the values of Test 2;
+  - the turning ratio $1.00000000$ for all $p$, and the rank-2 integrals $2.72070\to0.55319$;
+  - $\|D\widehat X_1\|_{L^1}=2.5692,3.3016,5.4245$;
+  - the folding values.
+- Test 2 does not simulate the flows. It re-evaluates the proof's arithmetic at dyadic $\varepsilon=2^{-K}$, where the shell issue of item 108 does not arise.
+- *§14, row 1.* "Resolving (Q0) ... (equivalently bounding $\int\log^+\Lambda^{\rm pt}_{\rm conc}$ ... for pure $S_V+S_H$)": by Theorem 12.3 that bound is (S1) restricted to pure shear flows. (Q0) implies it, but the converse is not shown. Not graded.
