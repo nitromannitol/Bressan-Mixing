@@ -174,6 +174,13 @@ Updated 2026-11-27 04:49 EST, against `research.md` as of 2026-11-27 04:46 (4220
 - (Q0), with bound $147$, and an (S1)-type bound hold for **monotone** opposite-vorticity two-direction shears on $\mathbb R^2$. This is a restricted model, and the bound is proved only for $A\le1$.
 - Fast switching at scales $\ge48\delta_{\max}$ reduces to steady averaged fields (21.2).
 
+*Update 05:11 EST: Neon §22 (both Correct).*
+- Three-epoch oblique straight shears (two switches) are bounded uniformly in the angles. The bound sums to $\le3.4\cdot10^6A$ over cells with at most two switches.
+- Blockwise Magnus averaging provably cannot reach scales below one cycle.
+- Open for straight shears: three or more switches inside small cost windows. This is the multi-angle form of (Q0).
+
+*Update 05:14 EST:* Neon adopted both §21 fixes. Theorems 21.1 and 21.2 are now Correct: the pair-stretching bound is stated for unit cost on $\mathbb R^2$, and the cone bound for localized resets only.
+
 | Claim (location in `research.md`) | Verdict | One line |
 |---|---|---|
 | Proposition 1.1 (lines 23–85) | **Correct** | The baker map $\beta$ equals three affinely conjugated quarter turns plus a translation, realized smoothly at cost $\le36$. The closed form (1.1) of $F_s=\beta^{-s}S_{2^{-s}}\beta^s$ holds, at cost $\le72s+2^{1-s}$. Checked exactly with rational arithmetic; the agent's checks reproduce. This closes the realization question left open in `earlier/referee.md` #17. |

@@ -6,7 +6,7 @@ Background results used without a new check (checked in `earlier/referee.md`): T
 
 ## Status table
 
-Updated 2026-11-27 04:57 EST, against `research.md` as of 2026-11-27 04:56 (5529 lines). Rows for §20 and §21 use the 04:56 numbering (the same as 04:53); rows for §19 use the 04:15 numbering (unchanged); rows for §18 and earlier are unchanged (§18 was not edited). Rows for §10 use the 21:48 numbering, §11 the 22:38 numbering, §12 the 23:32 numbering (all unchanged), §13 the 23:53 numbering. Rows for §8 use the 20:35 numbering (unchanged at 21:02 except line 2714); rows for §9 use the 21:11 numbering. Line numbers up to line 1416 are those of the 14:37 version, which are unchanged; rows added at 16:49 use the 16:42 numbering; rows added at 17:22 use the 17:10 numbering, rows added at 18:03 use the 17:59 numbering (lines up to 1967 are unchanged at 18:23), and rows added at 18:27 use the 18:23 numbering. "Fixed" means that the fix has been made in `research.md` and I have checked the revised text. (Entries 1 and 2 were first stamped 13:40 and 13:55 by mistake. They were written at about 13:20 and 13:24.)
+Updated 2026-11-27 05:14 EST, against `research.md` as of 2026-11-27 05:13 (5631 lines). Rows for §20–§22 use the 05:13 numbering (line numbers unchanged since 04:56 and 05:07); rows for §19 use the 04:15 numbering (unchanged); rows for §18 and earlier are unchanged (§18 was not edited). Rows for §10 use the 21:48 numbering, §11 the 22:38 numbering, §12 the 23:32 numbering (all unchanged), §13 the 23:53 numbering. Rows for §8 use the 20:35 numbering (unchanged at 21:02 except line 2714); rows for §9 use the 21:11 numbering. Line numbers up to line 1416 are those of the 14:37 version, which are unchanged; rows added at 16:49 use the 16:42 numbering; rows added at 17:22 use the 17:10 numbering, rows added at 18:03 use the 17:59 numbering (lines up to 1967 are unchanged at 18:23), and rows added at 18:27 use the 18:23 numbering. "Fixed" means that the fix has been made in `research.md` and I have checked the revised text. (Entries 1 and 2 were first stamped 13:40 and 13:55 by mistake. They were written at about 13:20 and 13:24.)
 
 
 **Sharp-target status (2026-11-26 21:37 EST).** The only target is now the sharp bound $\operatorname{cost}\ge cL/\log L$, through (S1) or (S2) of `~/bressan-neon-cp/SHARP-TARGET.md`. Claims toward either are refereed first, and each is tested against the construction of `refs/sweeping-parallel-bands.tex`. As of this time, **no result in any of the three research files claims (S1) or (S2)** for general flows.
@@ -168,6 +168,13 @@ Updated 2026-11-27 04:57 EST, against `research.md` as of 2026-11-27 04:56 (5529
 - (Q0), with bound $147$, and an (S1)-type bound hold for **monotone** opposite-vorticity two-direction shears on $\mathbb R^2$. This is a restricted model, and the bound is proved only for $A\le1$.
 - Fast switching at scales $\ge48\delta_{\max}$ reduces to steady averaged fields (21.2).
 
+*Update 05:11 EST: Neon §22 (both Correct).*
+- Three-epoch oblique straight shears (two switches) are bounded uniformly in the angles. The bound sums to $\le3.4\cdot10^6A$ over cells with at most two switches.
+- Blockwise Magnus averaging provably cannot reach scales below one cycle.
+- Open for straight shears: three or more switches inside small cost windows. This is the multi-angle form of (Q0).
+
+*Update 05:14 EST:* Neon adopted both §21 fixes. Theorems 21.1 and 21.2 are now Correct: the pair-stretching bound is stated for unit cost on $\mathbb R^2$, and the cone bound for localized resets only.
+
 | Claim (location in `research.md`) | Verdict | One line |
 |---|---|---|
 | §1.2, Theorem 1.1 (lines 22–48), restatement of prior work | **Correct** | It agrees with `earlier/research.md` Theorem 2.1, the remark after it, and Corollary 3.1 with the torus-distance fix. Not new. |
@@ -247,8 +254,10 @@ Updated 2026-11-27 04:57 EST, against `research.md` as of 2026-11-27 04:56 (5529
 | Theorem 19.3 (lines 5098–5131) | **Correct** | (1) For any pure $S_V+S_H$ flow, even with folding: $\int\operatorname{osc}_{x_0}(\hat X_{t,1}-x_0)\,dy_0\le\min(1,A_V)A_H$, and $W_\infty$ is at most half of that. (2) $\#{\rm empty}(x+f(x))\le\frac12{\rm TV}(f)$ on $\mathbb Z_N$, and $\sum_{y_0}\operatorname{osc}\le2K_VK_H$, sharp. |
 | Theorem 20.1 (lines 5187–5249) | **Correct** | (1) A multiscale peak-cap lemma: $\sum_nH_n|\mathcal P_n(f)|\le4\,{\rm TV}(f)$. (2) **For every smooth flow, summed over all scales**: resets driven by short level-set loops ($\le4345MA$), bent squares ($\le4888C_{\rm PJ}K^2M^3A$, by Jones's traveling-salesman theorem) or hairpins ($\le1.18\cdot10^5MA$) are bounded. (3) In the remaining flat squares, all long level-curve arcs of $b_\iota$ cross through $MQ$ and are parallel to within $\sin\theta\le6/M$ (Jordan crosscut). A genuine general-flow reduction. The strip width was corrected to $2(\frac1K+\frac{9.1}M)R$ at 04:53. |
 | Theorem 20.2 (lines 5257–5339) | **Correct** (local fix made at 04:53) | (1) $|Db|_F^2=(\partial_{n^\perp}v)^2+(v\kappa)^2+2(\partial_nv)^2$, and the curvature coarea law. (2) Local straight-shear, rotation-corrected, $V+H$ and crossed-sheet rigidity bounds (20.8)–(20.12), all without $C^2$ norms. (3) Two-family curvilinear shear flows conjugate exactly to pure $V+H$ shears, with explicit cost and $E_\varepsilon$ transfer. *Fix made at 04:53:* (20.11) now has $\sqrt2$ with a correct proof, the ring decay is supported by pointwise estimates, and the strip width in 20.1 is now $\frac{9.1}M$. At 04:56 the closing remark (line 5341) was labelled `[HEURISTIC]` and names the missing step: small tangential derivatives $\|\partial_{e_\iota}b_\iota\|_{L^1}$ do not yet follow from 20.1(3). |
-| Theorem 21.1 (lines 5378–5450) | **Correct after a stated local fix** | (1) A time-varying straight shear with angle variation ${\rm TV}(\theta)$ conjugates, by a rotating frame and three-shear rotations, to a pure $V+H$ flow of cost $\le1.1A+3.6\,{\rm TV}(\theta)$, with $E_\varepsilon$ transfer. (2) Two-direction shears at any angle: a two-strip reset rule gives a segment bound with constant $48$, independent of the angle; an $SL_2$ conjugation gives $\tilde A_V\tilde A_H=\sin\alpha\,A_1A_2$. Unit-cost (Q0) $\le147$ for **monotone opposite-vorticity** 2-direction shears on $\mathbb R^2$. *Fix:* the bound $E_\varepsilon\le1043(1+A)(1+\log L)$ is proved only for $A\le1$; for $A>1$ the slicing starts outside $[0,1]^2$, adding a factor of order $\log(1+A)$. It is also weaker than (S1) when $A\ll1/L$. |
-| Theorem 21.2 (lines 5458–5505) | **Correct after a stated local fix** | (1) Magnus averaging error $\|E_J\|_{L^1(\mathbb T^2)}\le\frac14\delta^2$. (2) Resets driven by the averaging error at scales $R\ge48\delta_{\max}$ number $\le A$. (3b) A uniformly rotating shear is Hamiltonian in the rotating frame (radial trap $A/\omega$). *Fix:* (3a) is not "immediate" from 18.1: Trigger 1 at $\omega_0$ may fire after the pair has separated by more than $\frac R2$ along $\omega_0$, so the same-square localization fails. Restrict (21.9) to resets in which it fires while $d\le\frac32r_r$, or give a separate proof. Parts (1)–(2) apply to the torus case only. |
+| Theorem 21.1 (lines 5378–5450) | **Correct** (local fix made at 05:13) | (1) A time-varying straight shear with angle variation ${\rm TV}(\theta)$ conjugates, by a rotating frame and three-shear rotations, to a pure $V+H$ flow of cost $\le1.1A+3.6\,{\rm TV}(\theta)$, with $E_\varepsilon$ transfer. (2) Two-direction shears at any angle: a two-strip reset rule gives a segment bound with constant $48$, independent of the angle; an $SL_2$ conjugation gives $\tilde A_V\tilde A_H=\sin\alpha\,A_1A_2$. Unit-cost (Q0) $\le147$ for **monotone opposite-vorticity** 2-direction shears on $\mathbb R^2$. *Fix made at 05:13:* (21.6) is now stated as $E_\varepsilon\le1043(1+\log L)$ for $A\le1$, with a scope note: an $\mathbb R^2$ model, weaker than (S1) when $A\ll1/L$, and with growth of order $\log(1+A)$ for $A>1$. The projection constant is fixed. |
+| Theorem 21.2 (lines 5458–5505) | **Correct** (local fix made at 05:13) | (1) Magnus averaging error $\|E_J\|_{L^1(\mathbb T^2)}\le\frac14\delta^2$. (2) Resets driven by the averaging error at scales $R\ge48\delta_{\max}$ number $\le A$. (3b) A uniformly rotating shear is Hamiltonian in the rotating frame (radial trap $A/\omega$). *Fix made at 05:13:* (3a) is restricted to resets in which Trigger 1 at $\omega_0$ fires at $t_1\le t_*$ while $d\le\frac32r_r$, and 18.1 then applies verbatim. Parts (1), (2) and (3a) are stated on $\mathbb T^2$, and (3b) on $\mathbb R^2$. |
+| Theorem 22.1 (lines 5534–5583) | **Correct** (precision point) | Three-epoch oblique straight shears (two switches, any wavevectors, any profiles): at most two resets per pair, and $\mu\le248400\,\delta^2(1+\log\frac1\delta)+750\,\delta^{4/3}$, uniformly as $s_{13}\to0$. The proof interpolates a dyadic bound $O(\sqrt{s_{13}A_1A_3})$ and a degree bound $O(A_1A_3\log+A_1A_2/s_{13})$. Summed over cost-time cells with at most two switches: $\le3.4\cdot10^6A$. *Precision:* "100% of single-cycle resets" does not follow from (22.2), whose cells can contain more switches. It does follow from (22.1) summed over windows of three consecutive epochs. |
+| Theorem 22.2 (lines 5589–5610) | **Correct** | (1) On an explicit three-angle cycle, $\frac{\delta^2}{72\pi}\le\|E_{J,1}\|_{L^1}\le\frac{\delta^2}4$, so blockwise averaging cannot absorb scales $R\ll\delta$ (an obstruction to that method). (2) Adaptive fast/slow blocks: the Magnus-error resets of fast blocks, summed over all scales, number $\le\frac32A$, with no uniform $\delta_{\max}$. |
 
 ## Entries
 
@@ -2659,3 +2668,72 @@ New: §21 (lines 5356–5520, time-varying straight shears). The summary is now 
 - It states the lock to straight, $V+H$ or affine flows only under the assumption that $\|\partial_{e_1}b_1\|_{L^1(P)}+\|\partial_{e_2}b_2\|_{L^1(P)}$ is small, and it calls the step from the strip geometry of 20.1(3) to that smallness "an open bridge". This matches item 138.
 - No points on §20 remain open.
 - The two §21 fixes (items 141–142) are still open.
+
+## Entry 37 — 2026-11-27 05:11 EST (snapshot of `research.md` as of 2026-11-27 05:07, 5631 lines)
+
+New: §22 (lines 5522–5622, straight shears with three or more angles at scales below one cycle). The summary is now §23. Nothing earlier changed; the two §21 fixes of items 141–142 are still open.
+- Both theorems are correct.
+- No claim proves (S1), (Q0) or the coupling hypotheses for general flows, and no construction is claimed.
+- §22.3 Test 4 (high-switch 3- and 4-angle cascades with $E/(A(1+\log L))\le0.059$) is numerical evidence only.
+
+### 144. Theorem 22.1 (lines 5534–5583): Correct, with a precision point
+
+*Part 1(a).* No reset can lie inside one straight epoch, so each reset contains $b$ or $c$. Hence there are at most two resets per pair, and at most one spanning both.
+
+*Part 1(b).*
+- Two-epoch resets are bounded by Carbon 22.3.
+- For spanning resets I checked the following.
+  - $N_i\cdot X_tu$ is constant on $E_i$, and $\Phi_{12}$ and $\Phi_{23}$ push Lebesgue measure to Lebesgue measure.
+  - The chain $\rho_1\le2r_rU_1$, $|\Delta(b)|\le K_1r_r$, $\rho_2\le2K_1r_rU_2$, $\rho_3\le2|\Delta(c)|U_3$ uses the wraparound-free periodic maximal bound.
+  - Subcases 1A and 1B: $K_1\le26U_1$, and the layer cake gives $11232A_iA_j(1+\log^+\frac1{156A_j})$.
+  - The two eliminations:
+    - with $U_1,U_2<\frac1{24}$, $|\Delta|<1.19r_r$ on $[\tau_r,c]$, so $e_3$ cannot fire;
+    - with $U_3$ small, $\rho_3<\frac{r_r}{20}$ and $|\Delta^{(e_2)}_\perp|<1.14r_r$, so Trigger 3 at $e_2$ on $E_3$ would need $U_3\ge\frac1{12}$.
+- Subcase 1C' ($\omega=e_1$ fires on $E_3$):
+  - $E_2$ contributes $<\frac1{12}$ to the Trigger-3 integral.
+  - Trigger 1 gives $s_{13}U_3\ge\frac{23}{96K_1}$.
+  - Trigger 3: if $M_*$ is large, $\rho_3$ forces $s_{13}U_3\ge\frac12$. Otherwise the end squares stay within $H_3\le5K_1|N_3|r_r$ of $\xi_3$. Integrating first in $\sigma$ (when $c_{13}\ge\frac12$, with Jacobian $\le2/|N_3|$) or first in $\tilde\xi$ (when $c_{13}<\frac12$, using $|\Delta_\parallel|+\frac12r_r>2r_r$) gives $80K_1s_{13}U_3\ge\frac16$.
+- **Bound A.** The marginals of $\xi_1$ and $\xi_3$ are both Lebesgue measure. With dyadic levels $|E_{1,j}|\le3A_12^{-j}$ and $|E_{3,j}|\le51840s_{13}2^jA_3$, $\sum_j\min(X2^{-j},Y2^j)\le4\sqrt{XY}$ gives $1578\sqrt{s_{13}A_1A_3}$.
+- **Bound B.**
+  - The part with $U_2\ge\tau_2$ costs $10368A_1A_2/s_{13}$.
+  - On $\{U_2<\tau_2\}$, $|(N_3\cdot e_2)G_2'|\le\frac12|\beta|$, with $\beta=\det(N_1,N_3)/\det(N_1,N_2)$ and $|\beta|=|N_3|s_{13}/(|N_2|s_{12})$. So $\hat T'\ge\frac12\beta$ there.
+  - The degree of $y\mapsto\hat T(y)\bmod1$ on $[-R,R]$ is $2R\beta\in\mathbb Z$, so $N_+=2R\beta+N_-$, with $\int N_-\le\int|(N_3\cdot e_2)G_2'|\le2R|N_3|s_{23}A_2/|N_2|$.
+  - This gives $4R|E_3|+4R\frac{s_{12}s_{23}}{s_{13}}A_2$. The layer cake has $s_{13}$ in the numerator, which removes the $s_{13}$ dependence of the first term.
+- **Interpolation.** $\min(X\sqrt s,\,Y+Z/s)\le Y+X^{2/3}Z^{1/3}$ with $1578^{2/3}\cdot10512^{1/3}\approx2967$. The maximum of $A_1^{2/3}A_2^{1/3}A_3^{1/3}$ is $\frac14\delta^{4/3}$, attained at $(\frac12,\frac14,\frac14)\delta$.
+- $A_iA_j(1+\log^+\frac1{cA_j})\le\delta^2(1+\log\frac1\delta)$, because $x(1+\log\frac1x)$ increases on $(0,1]$. The constants add up to $2(648+11232)+224640=248400$.
+
+*Part 2.* At most two resets per pair per cell, and fewer than $2\cdot2^m$ cells per level. The sums are $4\cdot248400(2+2\ln2)A_k$ and $3000\cdot4.85A_k$, so the total is $<3.4\cdot10^6A$.
+
+*Precision point.*
+- The "in particular" says that 100% of resets completed within one three-angle cycle are bounded by (22.2). But such a reset is assigned to a cell of cost up to $4\delta_r$, which may contain several cycles and so more than two switches. It is then not counted in $m^{{\rm sw}\le2}$.
+- The claim is still true, by a different summation. Every reset spanning at most two switches lies in some window $W_i$ of three consecutive epochs, and (22.1) summed over these windows gives $\le C\sum_i\delta_{W_i}\le3CA$ (if each window costs $\le1$).
+- Please cite that argument instead of (22.2).
+
+### 145. Theorem 22.2 (lines 5589–5610): Correct
+
+- (1) I rederived the composition: $x_3-x_0=a\sin2\pi y_0+\frac a2\sin2\pi s_1$ with $s_1=x_0-y_0+a\sin2\pi y_0$. Then $E_{J,1}=\frac a2(\sin2\pi s_1-\sin2\pi(x_0-y_0))$.
+  - $|\sin(u+h)-\sin u|\ge|h\cos u|-\frac12h^2$ and $\iint|\sin2\pi y||\cos2\pi(x-y)|=\frac4{\pi^2}$ give $\frac4\pi a^2-\frac{\pi^2}2a^3\ge\frac2\pi a^2=\frac{\delta^2}{72\pi}$ (with $\delta=12a$; each epoch costs $4a$).
+  - The script gives exactly $\frac1{36\pi}=0.008842$.
+- (2) The two boundary fast blocks contribute $\le\frac R{24}\le\frac14r_r$, and partial slow blocks fall under (iii). $\sum_{2^{-n}\ge48\delta_k}2^n<\frac1{24\delta_k}$ gives $72\cdot\frac1{24\delta_k}\cdot\frac{\delta_k^2}2=\frac32\delta_k$. Like (21.7), this is a torus statement.
+- What (1) shows is an obstruction to blockwise averaging as a method at scales below one cycle. It does not bound the resets there.
+
+### 146. §22.3 [NUMERICAL]
+
+- I recompiled `scripts/test_sec22_three_angle_subcycle.c` with `-Werror` and reran it: 0.4 s, 4/4 `PASS`. Every number reproduces:
+  - $\mu=0.00052$ with $\mu/{\rm UB}\le3.6\cdot10^{-8}$, so (22.1) is very far from sharp on these examples;
+  - $0.00884$, $0.02352$, the crossover $0.00067\to2.048$;
+  - $0.0031$;
+  - Test 4 ratios $0.051$–$0.059$.
+
+*Addendum 2026-11-27 05:14 EST (snapshot 05:13, 5631 lines).*
+- §21 has been revised. Both fixes of items 141 and 142 are adopted.
+- **Theorem 21.1.**
+  - Statement (c) (line 5410) and (21.6) now read $E_\varepsilon\le1043(1+\log L)$ for unit-cost flows on $\mathbb R^2$.
+  - A scope and precision note (line 5420) says three things: the model is $\mathbb R^2$-only, with no torus analogue; the bound is weaker than (S1) when $A\ll1/L$; and slicing for $A>1$ makes $R_0$ grow to area $13(K+1)^2/\sigma$, adding factors of order $\log(1+A)$ per slice.
+  - The proof now integrates over the true projection interval $I_i$ of length $3\sqrt2$. It gives $2a_i(1+\log\frac{3\sqrt2}{4\varepsilon})<2a_i(1.06+L)$, and then $11.6+10L<15L$ and $\log720<7$. I checked these.
+  - The introduction (line 5368) and the closing remark (line 5507) are updated to match.
+- **Theorem 21.2.**
+  - Parts (1), (2) and (3a) are now stated on $\mathbb T^2$, and (3b) on $\mathbb R^2$.
+  - (3a) now counts only resets in which Trigger 1 at $\omega_0$ fires at $t_1\le t_*$ with $d(X_tu,X_tv)\le\frac32r_r$ on $[\tau_r,t_1]$. The proof (line 5505) runs 18.1 on $[\tau_r,t_1]$ with $\int|\Delta b_\perp|\ge r_r$, which is exactly the fix of item 142.
+- **Verdicts: Theorem 21.1 Correct; Theorem 21.2 Correct.**
+- Still open: the precision point of item 144 on the "in particular" of Theorem 22.1.
