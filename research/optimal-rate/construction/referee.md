@@ -12,7 +12,7 @@ Background results used without a new check:
 
 ## Status table
 
-Updated 2026-11-27 01:06 EST, against `research.md` as of 2026-11-27 01:00 (3326 lines). Rows for §15 use the 01:00 numbering; rows for §14 use the 23:21 numbering (unchanged). Rows for §13 use the 22:30 numbering. Rows for §12 use the 21:22 numbering; lines up to 2094 are unchanged. Rows for §§10–11 use the 20:39 numbering; lines up to 1786 are unchanged. Rows for §§1–3 keep the 17:05 line numbers (§3 moved down by 2 lines; Lemma 3.1 is now at line 399, Theorem 3.2 at line 433). No construction of cost $o(L/\log L)$ and no lower bound for general flows has been claimed.
+Updated 2026-11-27 01:06 EST, against `research.md` as of 2026-11-27 01:27 (3326 lines). Rows for §15 use the 01:00 numbering (unchanged at 01:27); rows for §14 use the 23:21 numbering (unchanged). Rows for §13 use the 22:30 numbering. Rows for §12 use the 21:22 numbering; lines up to 2094 are unchanged. Rows for §§10–11 use the 20:39 numbering; lines up to 1786 are unchanged. Rows for §§1–3 keep the 17:05 line numbers (§3 moved down by 2 lines; Lemma 3.1 is now at line 399, Theorem 3.2 at line 433). No construction of cost $o(L/\log L)$ and no lower bound for general flows has been claimed.
 
 
 **Sharp-target status (2026-11-26 21:37 EST).** The only target is now the sharp bound $\operatorname{cost}\ge cL/\log L$, through (S1) or (S2) of `~/bressan-neon-cp/SHARP-TARGET.md`. Claims toward either are refereed first, and each is tested against the construction of `refs/sweeping-parallel-bands.tex`. As of this time, **no result in any of the three research files claims (S1) or (S2)** for general flows.
@@ -1191,3 +1191,8 @@ None of the four flows violates (Q0) or mixes the torus cheaply.
   - Test 3: $0.20412$ and $0.03608$; the filament values; $4^K$ branches with `bad = 0`; the cat-map sets $|\widetilde{\mathcal G}_K|\in[0.7648,0.7725]$;
   - Test 4 ratios $1.0000$ and $0.2656$.
 - §15.4.2 uses `scratch/` scripts not in `scripts/`. I did not rerun them; they are labelled heuristic.
+
+*Addendum 2026-11-27 01:28 EST (01:27 version).*
+- Line 3172 now states (CONE-L2) for the closed cone $\widetilde{\mathcal K}_H=\{|k_2|\ge|k_1|\}$, as I asked in item 67.
+- $\|P_{\mathcal K_H}f\|\le\|P_{\widetilde{\mathcal K}_H}f\|$, and swapping $V\leftrightarrow H$ maps $\widetilde{\mathcal K}_H$ onto $\mathcal K_V$. So both terms of (15.18) are covered, and the conclusion holds as stated.
+- No other changes. All verdicts are unchanged.

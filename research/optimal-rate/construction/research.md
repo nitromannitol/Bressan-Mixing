@@ -3169,7 +3169,7 @@ $$
      \mathcal C(I_L, I_R) \ \le\ \ell^2 + \sqrt{\ell}\,\big(\|P_{\mathcal K_H} f\|_{L^2(\mathbb T^2)} + \|P_{\mathcal K_V} h\|_{L^2(\mathbb T^2)}\big).
      \tag{15.18}
      $$
-     *In particular, if every smooth pure $S_V + S_H$ flow of cost $\ell \in (0, 1]$ satisfies **`(CONE-L2)`**: $\|P_{\mathcal K_H}(\min(\mathcal I_V\circ X_1^{-1}, 1))\|_{L^2} \le C_*\,\ell^{1/2+\theta}$ for some $C_*, \theta > 0$ (independent of $m_{\mathrm{sw}}$), then $\int_{\mathbb T^2}\min(\mathcal I_V, 1)\min(\mathcal I_H, 1)\,du \le A^2 + \frac{2 C_*}{2^\theta - 1}\,A^{1+\theta}$ for all $A \le 1$, proving `(TOY-2B)`.*
+     *In particular, if every smooth pure $S_V + S_H$ flow of cost $\ell \in (0, 1]$ satisfies the symmetric cone bound **`(CONE-L2)`**: $\|P_{\widetilde{\mathcal K}_H}(\min(\mathcal I_V\circ X_1^{-1}, 1))\|_{L^2} \le C_*\,\ell^{1/2+\theta}$ for the closed horizontal cone $\widetilde{\mathcal K}_H := \{k \in \mathbb Z^2\setminus\{0\} : |k_2| \ge |k_1|\}$ (so swapping $V \leftrightarrow H$ yields the same bound for $P_{\mathcal K_V}$ applied to $\min(\mathcal I_H\circ X_1^{-1}, 1)$) for some $C_*, \theta > 0$ (independent of $m_{\mathrm{sw}}$), then $\int_{\mathbb T^2}\min(\mathcal I_V, 1)\min(\mathcal I_H, 1)\,du \le A^2 + \frac{2 C_*}{2^\theta - 1}\,A^{1+\theta}$ for all $A \le 1$, proving `(TOY-2B)`.*
    - *(b) (Sharp constant-$1$ 1D oscillatory-phase cone theorem) For any $v \in L^2(\mathbb T)$ and any single smooth horizontal shear $H(x, y) = (x + g_H(y), y)$ with $c_H := \|g'_H\|_{L^1(\mathbb T)}$,*
      $$
      \mathcal Q(v\circ H^{-1}) \ :=\ \sum_{k \in \mathbb Z^2\setminus\{0\}} \frac{k_2^2}{k_1^2 + k_2^2}\,|\widehat{v\circ H^{-1}}(k)|^2 \ \le\ c_H\,\|v\|_{L^2(\mathbb T)}^2,
