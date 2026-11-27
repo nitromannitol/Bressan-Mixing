@@ -9,7 +9,7 @@ Background results used without a new check:
 
 ## Status table
 
-Updated 2026-11-27 08:19 EST, against `research.md` as of 2026-11-27 08:14 (3505 lines). §24–§25 rows use the 08:14 numbering (§24 unchanged since 07:53); §23 rows use the 05:54 numbering (unchanged); §22 rows use the 04:45 numbering (unchanged); §21 rows use the 04:03 numbering (unchanged); §20 rows use the 02:51 numbering; §19 rows use the 02:19 numbering (unchanged); §18 rows use the 01:31 numbering (unchanged); §17 rows use the 23:58 numbering (unchanged). §16 rows use the 21:45 numbering. §15 rows use the 20:53 numbering; lines up to 1700 are unchanged from 20:09 except line 1623. Line numbers: §§1–3.1 unchanged; Proposition 3.3 is at line 418, Theorem 3.4 at line 428; §7 rows use the current numbering (Theorem 7.2 at line 774, Proposition 7.5 at line 895); Theorem 8.1 is at line 965; §9 rows use the 17:49 numbering (unchanged at 18:19), §10 rows the 18:19 numbering (unchanged at 18:36), §11 rows the 18:36 numbering (unchanged at 19:08), §12 rows the 19:08 numbering (unchanged at 19:59), §13 rows the 19:59 numbering (unchanged at 20:09), §14 rows the 20:09 numbering. No lower bound for general flows has been claimed. Theorem 9.1 shows that the route through $\eta^*$ (Theorem 7.2) is empty.
+Updated 2026-11-27 08:58 EST, against `research.md` as of 2026-11-27 08:56 (3640 lines). §26 rows use the 08:56 numbering; §24–§25 rows use the 08:14 numbering (unchanged); §23 rows use the 05:54 numbering (unchanged); §22 rows use the 04:45 numbering (unchanged); §21 rows use the 04:03 numbering (unchanged); §20 rows use the 02:51 numbering; §19 rows use the 02:19 numbering (unchanged); §18 rows use the 01:31 numbering (unchanged); §17 rows use the 23:58 numbering (unchanged). §16 rows use the 21:45 numbering. §15 rows use the 20:53 numbering; lines up to 1700 are unchanged from 20:09 except line 1623. Line numbers: §§1–3.1 unchanged; Proposition 3.3 is at line 418, Theorem 3.4 at line 428; §7 rows use the current numbering (Theorem 7.2 at line 774, Proposition 7.5 at line 895); Theorem 8.1 is at line 965; §9 rows use the 17:49 numbering (unchanged at 18:19), §10 rows the 18:19 numbering (unchanged at 18:36), §11 rows the 18:36 numbering (unchanged at 19:08), §12 rows the 19:08 numbering (unchanged at 19:59), §13 rows the 19:59 numbering (unchanged at 20:09), §14 rows the 20:09 numbering. No lower bound for general flows has been claimed. Theorem 9.1 shows that the route through $\eta^*$ (Theorem 7.2) is empty.
 
 
 **Sharp-target status (2026-11-26 21:37 EST).** The only target is now the sharp bound $\operatorname{cost}\ge cL/\log L$, through (S1) or (S2) of `~/bressan-neon-cp/SHARP-TARGET.md`. Claims toward either are refereed first, and each is tested against the construction of `refs/sweeping-parallel-bands.tex`. As of this time, **no result in any of the three research files claims (S1) or (S2)** for general flows.
@@ -236,6 +236,17 @@ Updated 2026-11-27 08:19 EST, against `research.md` as of 2026-11-27 08:14 (3505
 
 *Update 08:33 EST: Neon adopted the cosmetic point on 27.3 and the scope point on 27.4.* The fixes to §28 (items 168–169) are still pending.
 
+*Update 08:55 EST: Carbon adopted the item-105 fixes to 25.2(2b).* (S1) is now stated per $m$, and the identity region is now correct.
+*Update 08:55 EST: Construct §19 (both Correct).*
+- Discrete half-plane pure-shear words: an exact conservation law, and $\#{\rm empty}\le C_{\rm row}$ for all 3-sign words and all 2-block 4-sign words, independent of switches. This is new positive progress on the discrete (Q0) core.
+- Three agents now independently obstruct linear Glimm integrations.
+- General 4-sign words, and the continuum fold set (A1), remain open. Nothing new for general flows.
+
+*Update 08:58 EST: Carbon §26 (all Correct; restricted class).*
+- Final-map determinant and coarea laws ($\det DX_1=1$), and a switch-independent bound on $\mathcal J_{\rm rec}$ in terms of the support envelope.
+- Obstructions to off-diagonal bilinear bounds, final-displacement norms, and separable slice-TV bounds.
+- Nothing new toward (S1), (S2) or (S3) for general flows.
+
 | Claim (location in `research.md`) | Verdict | One line |
 |---|---|---|
 | Proposition 1.1 (lines 28–45) | **Correct** | A divergence-free trigonometric polynomial is a finite sum of shears, and Fejér means do not increase the cost. Elementary; it is the same observation as Proposition 3.2 of the Neon notes in another form. |
@@ -309,6 +320,9 @@ Updated 2026-11-27 08:19 EST, against `research.md` as of 2026-11-27 08:14 (3505
 | Theorem 25.1 (lines 3324–3377) | **Correct** | Pure $S_V+S_H$ flows. Two exact pairwise decompositions of $\nu_{X_1}-\mathrm{Leb}$ (via Duhamel and a Piola identity, (25.1)). The record-set pairwise identity (25.2). A sharp bound $\le\frac12A_VA_H$ for flows with at most $3$ epochs (25.3). Restricted class. |
 | Theorem 25.2 (lines 3385–3427) | **Correct** | Obstructions with $\ge4$ epochs. (1) The record-set kernel blows up pair by pair on an unstacking cascade. (2a) Discrete GhostStretch: every solution $M$ has $\|M\|_{\ell^1}\ge K+1$. (2b) A $2^m$ horseshoe blows up the Piola/commutator measure. Two loose side claims in (2b) (item 105); neither affects the obstructions. |
 | Theorem 25.3 (lines 3437–3469) | **Correct** | An oscillating unstacking cascade with $4L^2+3$ epochs. The unsigned time variation of $\mathcal J^{\rm row}_{\rm rec}$ is $>\frac L{425}A_VA_H$, while the signed endpoint value is $O(L^{-1})A_VA_H$ and (S1) holds uniformly in $L$. It is an obstruction to unsigned Glimm bounds, not a counterexample. |
+| Theorem 26.1 (lines 3497–3539) | **Correct** | Exact determinant identities for an area-preserving map ($\det D\Lambda^{\rm row}=1-a$, $\det D\Omega=2-a-d$). A coarea formula for $\mathcal J_{\rm rec}$ with a bounded density $(1-\frac1a)_+$, equal to the displacement TV. The bound (26.4), $\mathcal J\le2|\mathcal N(\Sigma_V)||\mathcal N(\Sigma_H)|$ in terms of the shear supports. It is independent of switches, but of order $A_VA_H$ only when the supports are small. Restricted class. |
+| Theorem 26.2 (lines 3547–3572) | **Correct** | Obstructions to off-diagonal bilinear bounds. A 3-epoch quartic spike gives $\iint_{R_+\cap R_+}b_1c_1\ge\frac{\delta^3}{64\eta}\to\infty$ at fixed cost. On the $2^m$ horseshoe, $\iint_{\{a_1<0\}}((-bc)_++(\det D\Omega)_+)\ge\frac{2^m}{3840m^2}A_VA_H$. |
+| Theorem 26.3 (lines 3580–3603) | **Correct** | (1) Small-strain commutators: $\mathcal J=\frac14A_VA_H$ while bilinear final-displacement norms are $O(\epsilon^4)$. (2) Rook-disjoint diagonal folds: $|E_{\rm sun}|/(\sup\mathrm{TV}_u\sup\mathrm{TV}_v)=c_0M$, with uniform (S1). One cosmetic exponent slip (item 110). |
 
 ## Entries
 
@@ -1930,3 +1944,62 @@ New: §25 (lines 3309–3483), Glimm pairwise decompositions for pure $S_V+S_H$ 
   - oscillating cascade, unsigned $0.0253$, $0.0429$, $0.0672$ against signed $0.0140$, $0.0041$, $0.0021$ (consistent with $\ge\frac L{425}$);
   - (S1) ratios $0.0374$, $0.0161$.
 - The synthesis remark after 25.3 is commentary.
+
+*Addendum 2026-11-27 08:52 EST (snapshot 08:52; only §25.2 text changed).*
+- **Item 105 adopted. Both loose side claims are fixed.**
+  - (i) 25.2(2b) now says $b^{\rm hs}_m$ satisfies (S1) at each $m$, with an $m$-dependent constant. Uniform cost-scaled (S1) is claimed only for the fixed-$d$ family. This is accurate.
+  - (ii) The non-mixing region is now $(\frac5{16},\frac38)\times(\frac18,\frac38)$. I checked that $X_1$ is the identity there: the region avoids $\operatorname{supp}v_0\subset[0,\frac14+\rho]\cup[\frac12-\rho,\frac34+\rho]$, $\operatorname{supp}v_{\rm hs}$ (near $x\in\{0,\frac12\}$, width $\le2d\le\frac1{16}$), and $\operatorname{supp}h_{\rm hs}$ (near $y\in[-d,2d]\cup[\frac12-d,\frac12+2d]$). Since none of its points ever moves, they stay outside these supports.
+- The minor support range $[\frac4N,\frac{2L+1}N]$ in 25.2(1) is corrected too.
+
+## Entry 31 — 2026-11-27 08:58 EST (snapshot of `research.md` as of 2026-11-27 08:56, 3640 lines)
+
+New: §26 (lines 3484–3617), on determinant and coarea laws for the final map and obstructions to bilinear bounds, for pure $S_V+S_H$ flows. This is restricted-class (Q0) work, so lower priority.
+- **All three theorems are correct.**
+- **No claim toward (S1), (S2) or (S3) for general flows, and no construction of cost $o(L/\log L)$.**
+
+### 108. Theorem 26.1 (lines 3497–3539): Correct
+
+*Part 1.*
+- (a) On $\{ad\le0\}$ we have $1-ad=-bc\ge1$.
+  - Cosmetic: the two sets in (26.1) overlap on $\{a=d=0\}$, so the left side should be the measure of their union.
+  - Rigidity: $ad\equiv1$ forces $a>0$, by connectedness and $\int_0^1a\,dx=1$, and then $\iint\frac{(a-1)^2}a=\iint a+\iint d-2=0$.
+- (b) $\det D\Lambda^{\rm row}=a(d-1)-bc=1-a$, $\det D\Lambda^{\rm col}=1-d$, and $\det D\Omega=2-a-d$, all from $ad-bc=1$.
+- The area formula on $S_+^{\rm row}$ gives the multiplicity form of (26.3). The change of variables $dq=a\,dx$ (24.1(2a)) gives $\iint(1-\frac1a)_+$.
+- Since $dw_q=(\frac1a-1)dy_0+\mu^{\rm sing}_q$ with $\mu^{\rm sing}_q\ge0$ and zero total mass over a period, $\frac12\mathrm{TV}(w_q)=(dw_q)_-(\mathbb T)=\int(1-\frac1a)_+$.
+
+*Part 2.*
+- By (25.5), $a_1>1$ needs some $t<s$ with $X_{t,1}\in\Sigma_V$ and $X_{s,2}\in\Sigma_H$. The zero-mean drifts are $\le\frac12A_H$ and $\le\frac12A_V$, which places $(q,y_0)\in\mathcal N_{A_H/2}(\Sigma_V)\times\mathcal N_{A_V/2}(\Sigma_H)$.
+- The column case is symmetric. This gives (26.4).
+- Horseshoe check: $4d+48md\le\frac{52}{24}A_H$ and $6d+32md\le\frac{38}{16}A_V$, so the constant is $\frac{247}{24}$.
+- *Scope.* (26.4) controls $\mathcal J$ by the measure of the support neighbourhoods. It closes the three named obstructions, whose supports are small relative to cost. It is not an $O(A_VA_H)$ bound for distributed multi-band cascades, as the synthesis remark says.
+
+### 109. Theorem 26.2 (lines 3547–3572): Correct
+
+- (1) $b_1c_1=h_1'(v_1'+v_2'(1+h_1'v_1'))$.
+  - On $E_\eta$, all three arguments lie in $[\frac\eta2,\frac{3\eta}2]$, where $\psi'>\frac\delta{2\eta}$ (since $\sigma'\ge\frac{270}{256}$ on $[\frac14,\frac34]$). This uses $|\psi(y_1)-\frac\delta2|\le\frac{15\delta}{16\eta}\cdot\frac{\eta^2}{4\delta}<\frac\eta4$.
+  - $|E_\eta|=\frac{\eta^3}{4\delta}$ gives $\frac{\delta^3}{64\eta}$.
+  - I checked the record-set membership via the monotone window $[-\frac18,\frac18]$.
+- (2) Along each of the $2^{m-2}$ subintervals the last $H$ step makes $\Phi_1$ drop by $\ge3d$. The twin lobe doubles the count, giving $\frac1{10}2^md^2$.
+  - Pointwise on $\{a_1<0\}$: if $d_1\ge1$ then $(-bc)_+\ge1-a_1$; otherwise $(\det D\Omega)_+>1-a_1$.
+
+### 110. Theorem 26.3 (lines 3580–3603): Correct
+
+- (1) $u_\epsilon\approx-2\pi\epsilon^2\cos2\pi y\sin2\pi x$ and $v_\epsilon\approx2\pi\epsilon^2\cos2\pi x\sin2\pi y$.
+  - Hence $a,d=1\mp4\pi^2\epsilon^2\cos\cos$, and $\mathcal J=2\cdot4\pi^2\epsilon^2\cdot\frac2{\pi^2}=16\epsilon^2=\frac14A_VA_H$.
+  - The bilinear norms are $O(\epsilon^4)$.
+- (2) $F^{(1)}=\mathrm{id}$ outside $(-\frac52,\frac52)^2$ (checked for $|\xi|\ge\frac52$ and for $|\eta|\ge\frac52$), and $\partial_\xi F^{(1)}_1(0)=1-\frac{9\pi^2}4<0$.
+  - Rook-disjoint boxes give $|E_{\rm sun}|=M\delta^2e_1$, with sup-TVs $\delta\tau_H$ and $\delta\tau_V$, hence ratio $c_0M$.
+  - $\|DX_1\|_\infty=L_0$ is independent of $M$, which gives (S1) uniformly. The cost is $O(1)$.
+- **Cosmetic slip.** In the parenthetical "$\|\nabla u\|_{L^1}\|\nabla v\|_{L^1}=O(M^{-2})(|E^{\rm row}_{\rm sun}|+|E^{\rm col}_{\rm sun}|)$", each gradient norm is $\Theta(M\delta^2)=\Theta(M^{-1})$ while $|E_{\rm sun}|=\Theta(M^{-1})$. So the product is $O(M^{-1})\cdot|E_{\rm sun}|$, not $O(M^{-2})\cdot|E_{\rm sun}|$. The conclusion (it is still $o(|E_{\rm sun}|)$) is unchanged.
+
+### 111. §26.4 [NUMERICAL]
+
+- I recompiled `scripts/verify_sharp_target_s1_s2.c` with `-Werror` and reran it: 6.7 s, all tests passing. Test 12 reproduces every printed number:
+  - determinant error $8.9\cdot10^{-16}$;
+  - displacement TV $0.07821=\mathcal J_{\rm rec}$;
+  - the envelope ratios;
+  - $b_1c_1$ ratios $0.400$, $1.497$, $5.873\sim\eta^{-1}$;
+  - horseshoe values $13.2$, $2632.5$, $453381$;
+  - commutator ratios $0.2568$ and $0.2501$;
+  - diagonal-fold ratios $0.09$, $0.18$, $0.36$.
+- The synthesis remark after 26.3 is commentary.

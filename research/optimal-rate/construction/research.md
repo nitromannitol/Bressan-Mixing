@@ -4218,3 +4218,267 @@ Compiled with `clang -O2 -Wall -Wextra -Werror -lm` (`0` warnings, `TOTAL VIOLAT
    \frac{1}{A_V A_H}\iint_{\mathbb T^2} U\big(\tau(z)\wedge 1,\; z\big)\,W\big(\tau(z)\wedge 1,\; z\big)\,dz \ \in\ [0.9665,\; 1.0011]
    $$
    (and $\le 0.0068$ on the $8$-epoch folding sawtooth cat map on $[0, \eta]^2$, $\eta = 0.025$, where unstopped $\iint U W/(A_V A_H)$ rose to $2.674$ and diverges on multi-step staircases). Proving $\iint_{\mathbb T^2} U(\tau\wedge 1, z) W(\tau\wedge 1, z)\,dz \le C A_V A_H$ directly without removing $\mathcal M_{\mathrm{fold}}$ would immediately establish `(TOY-2B)` and `(FIXED-TOY-2B)` for all $m_{\mathrm{sw}} = \infty$.
+
+
+---
+
+## 19. Resolution of Linear Glimm-Type Integrations of (18.12), Exact Causal Conservation & 3-Sign / 2-Block 4-Sign Nonlinear Glimm Theorems ($m_{\mathrm{sw}} = \infty$) (2026-11-27 08:47 EST)
+
+We systematically test the Supervisor's `GLIMM-HINT.md` proposal — integrating Construct's exact double-commutator identity (18.12) once in $x$ and once in $y$ into a global pairwise sum $M - J_N = \sum_{a, b} M_{ab}$ with $\|M_{ab}\|_1 \le 4$ (and its continuum time-integrated record-set analogue in `refs/carbon-notes.md` Theorem 24.2) — on $K = 1$, Neon's Theorem 23.3 discrete Unstacking Cascade, and a new 4-epoch $90^\circ$-rotation obstruction. We then pivot from **linear** operator integrations to **nonlinear** monotone-envelope / jump-front accounting on $\mathbb Z^2$, obtaining the first switch-independent ($m_{\mathrm{sw}} = \infty$) sharp constant-$1$ causal Glimm theorems covering **all four 3-sign half-plane classes** (including Neon's cascade and every $2 k$-epoch 3-sign unstacking cascade), **all 4-sign 2-block compositions** (`BLUE` $\circ$ `RED` and `RED` $\circ$ `BLUE`), and a 4-line unconditional $O(K_V^2 K_H^2)$ global bound independent of $N$ and $m_{\mathrm{sw}}$.
+
+---
+
+### 19.1 Universal Obstructions to Linear Glimm Integrations of (18.12), Unsigned Time-Integrated Record Bounds, and Single-Cut Charging [PROVED — 2026-11-27 08:47 EST]
+
+For any composition $P = S_m \cdots S_1$ of $K_V$ elementary vertical interval shifts $V_{I_a}$ (at indices $t_a$) and $K_H$ elementary horizontal interval shifts $H_{J_b}$ (at indices $s_b$) on $\mathbb Z_N^2$, let $C_{ab} \in \mathbb R^{N \times N}$ denote the $(a, b)$-pair term in Construct's exact identity (18.12), so that $D_x (M - J_N) D_y^* = \sum_{a=1}^{K_V}\sum_{b=1}^{K_H} C_{ab}$, where $(D_x F D_y^*)_{x, y} := F_{x+1, y+1} - F_{x+1, y} - F_{x, y+1} + F_{x, y}$. Every pair term $C_{ab}$ has zero row and column sums, so $M_{ab}^{\mathrm{canon}} := D_x^+ C_{ab} (D_y^*)^+$ (the unique zero-row-sum, zero-column-sum inverse) satisfies $\sum_{a, b} M_{ab}^{\mathrm{canon}} = M - J_N$; any other solution of $D_x M_{ab} D_y^* = C_{ab}$ has the form $M_{ab}(x, y) = M_{ab}^{\mathrm{canon}}(x, y) - f_{ab}(x) - g_{ab}(y)$.
+
+**Theorem 19.1 (Complete Obstruction Landscape for Linear Operator Integrations of (18.12), Unsigned Record-Set Time Integrals, and Single-Cut Charging).**
+1. *($K = 1$ exactness vs. Neon's Theorem 23.3 per-pair blowup)*
+   - *(a)* For $K_V = K_H = 1$ on $\mathbb Z_N^2$ ($N \ge 4$, $1 \le |I|, |J| \le N - 1$), $M_{11}^{\mathrm{canon}} = 0$ for $P = V_I H_J$, while for $P = H_J V_I$ ($I = [l, r)$, $J = [b_1, b_2)$, unit shifts $\varepsilon = \delta = +1$), $M_{11}^{\mathrm{canon}}(x, y) = (\delta_{x, r} - \delta_{x, l})(\delta_{y, b_1 - 1} - \delta_{y, b_2 - 1})$ has exact $4$-point support and $\|M_{11}^{\mathrm{canon}}\|_1 = 4$ ($\#\mathrm{empty} = 2 = 2 K_V K_H$).
+   - *(b)* On the discrete $4$-epoch Neon Theorem 23.3 Unstacking Cascade $P_L^{\mathrm{Neon}} = H_2 \circ V_2 \circ H_1 \circ V_1$ on $\mathbb Z_N^2$ ($L \ge 2$, $B := 2 L$, $N \ge 2 L^2 + 12$, $K_V = 3 L$, $K_H = 2 L(L - 1) + 1$), where
+     - $V_1 = \prod_{j=0}^{L-1} V_{\{2 j + 2\}}^+$,
+     - $H_1 = \prod_{s=1}^{L-1} (H_{[2 s + 4,\; 2 L + 6)}^+)^B$,
+     - $V_2 = \prod_{s=0}^{L-1} (V_{[s B + 2,\; L B + 4)}^-)^2$,
+     - $H_2 = H_{\{3\}}^+$,
+     appending the single final step $H_2$ raises $\#\mathrm{empty}$ by at least $L^2$ (while $\#\mathrm{empty}(P_L^{\mathrm{Neon}}) \le 2 K_V K_H$), and for every $j \in \{0, \dots, L - 1\}$ the single pair $(a = V_1[j],\; b = H_2)$ has $\|C_{ab}\|_1 \ge 8(L + 1)$ (with $\max_{a, b}\|C_{ab}\|_1 = 16 L$). Consequently, by the universal triangle inequality $\|C_{ab}\|_1 = \|D_x M_{ab} D_y^*\|_1 \le 4\|M_{ab}\|_1$, **every** matrix $M_{ab}$ solving $D_x M_{ab} D_y^* = C_{ab}$ (independent of periodic integration constants $f_{ab}(x) + g_{ab}(y)$) obeys $\|M_{ab}\|_1 \ge 2(L + 1) \to \infty$, refuting $\|M_{ab}\|_1 \le 4$ per pair.
+2. *(Universal $4$-epoch $90^\circ$-rotation obstruction `Rot90` killing ALL 2D integrations of (18.12) at both unit-step and epoch/continuum levels)*
+   - *(a) Unit-step level:* For every integer $L \ge 2$, set $R := 2 L$, $N := 4(L + R) + 16 = 12 L + 16$, $W := N / 2$, $x_0 := 4$, $y_0 := 4$, and define the $4$-epoch composition $P_L^{\mathrm{rot}} := H_2 \circ V_2 \circ H_1 \circ V_0$ on $\mathbb Z_N^2$ with $K_V = K_H = R + L - 1 = 3 L - 1$:
+     - $V_0$: $R$ copies of $V_{[x_0 + 1,\; x_0 + 1 + W)}^+$,
+     - $H_1$: $\prod_{j=1}^{L-1} H_{[y_0 + j,\; y_0 + L + R + 4)}^+$,
+     - $V_2$: $\prod_{j=1}^{L-1} V_{[x_0 + j,\; x_0 + L + R + 4)}^-$,
+     - $H_2$: $R$ copies of $H_{[y_0 + 1,\; y_0 + 1 + W)}^+$.
+     Then for **every** pair $(a, b) \in V_0 \times H_2$ ($R^2 = 4 L^2$ pairs), $\|C_{ab}\|_1 \ge 4(L - 1)$. Hence for **every** family of matrices $\{M_{ab}\}$ solving $D_x M_{ab} D_y^* = C_{ab}$ (regardless of any $f_{ab}(x) + g_{ab}(y)$ chosen on $\mathbb Z_N^2$):
+     $$
+     \sum_{a=1}^{K_V}\sum_{b=1}^{K_H} \|M_{ab}\|_1
+     \ \ge\ \frac{1}{4}\sum_{a \in V_0}\sum_{b \in H_2}\|C_{ab}\|_1
+     \ \ge\ R^2(L - 1)
+     \ =\ 4 L^2(L - 1)
+     \ >\ \frac{L - 1}{9}\cdot(4 K_V K_H)
+     \ \xrightarrow{L \to \infty}\ \infty.
+     \tag{19.1}
+     $$
+   - *(b) Epoch / continuum level (without splitting $V_0$ or $H_2$ into unit steps):* For every integer $L \ge 2$, take $R := L$, $L_{\mathrm{ramp}} := 2 L$, $N := 16 L + 32$, $W := N / 2 = 8 L + 16$, $x_0 := L + 4$, $y_0 := L + 4$, and the $4$-epoch map $P_L^{\mathrm{ep}} := H_2 \circ V_2 \circ H_1 \circ V_0$ (with $K_V = K_H = 3 L - 1$, $V_0$ shifting $[x_0 + 1, x_0 + 1 + W)$ by $+L$, $H_1$ ramping $d \mapsto +d$ on $[y_0, y_0 + 2 L)$ and flat $2 L - 1$ on $[y_0 + 2 L, y_0 + 3 L + 4)$, $V_2$ ramping $d \mapsto -d$ on $[x_0, x_0 + 2 L)$ and flat $-(2 L - 1)$ on $[x_0 + 2 L, x_0 + 3 L + 4)$, and $H_2$ shifting $[y_0 + 1, y_0 + 1 + W)$ by $+L$). Then **every** matrix $M_{V_0, H_2}$ solving the epoch-level equation $D_x M_{V_0, H_2} D_y^* = C_{V_0, H_2}$ satisfies
+     $$
+     \min_{f, g : \mathbb Z_N \to \mathbb R} \big\|M_{V_0, H_2}(x, y) - f(x) - g(y)\big\|_1
+     \ \ge\ L^3
+     \ >\ \frac{L}{36}\cdot(4 K_V K_H)
+     \ \xrightarrow{L \to \infty}\ \infty.
+     \tag{19.2}
+     $$
+3. *(Obstructions to bubble-sort, 1D-integrated, unsigned time-integrated record-set, and single-cut charging routes)*
+   - *(a) Bubble-sort commutator decompositions:* Sorting all $V_{I_a}$'s to the left of all $H_{J_b}$'s via $H_{J_b} V_{I_a} = V_{I_a} H_{J_b} + [H_{J_b}, V_{I_a}]$ gives the exact identity $M - J_N = \sum_{t_a < s_b} (\langle x, \mathbf 1|)\widetilde P_>^{(a, b)}[H_{J_b}, V_{I_a}]\widetilde P_<^{(a, b)}(|\mathbf 1, y\rangle)$. Already at $2$ epochs on the Theorem 18.2(2b) shear-rotation (`ShearRot`), $\sum_{t_a < s_b}\|M_{ab}^{\mathrm{bub}}\|_1 \gtrsim K\cdot(4 K_V K_H) \to \infty$.
+   - *(b) 1D-integrated decompositions of (18.12):* Summing (18.12) over $a$ (resp. $b$) integrates out $D_x$ (resp. $D_y^*$) trivially, yielding $M - J_N = \sum_{b=1}^{K_H} M_{\bullet, b}$ with $(M_{\bullet, b} D_y^*)_{x, y} = (\langle x, \mathbf 1|)P_{> s_b}[H_{J_b}, \mathcal T_y]P_{< s_b}(|\mathbf 1, y\rangle)$ (and symmetrically $M - J_N = \sum_{a=1}^{K_V} M_{a, \bullet}$). Appending $R = 2 L^2$ copies of $H_2 = H_{\{3\}}^+$ to $P_L^{\mathrm{Neon}}$ ($K_V = 3 L$, $K_H = 4 L^2 - 2 L$) gives $\|M_{\bullet, b} D_y^*\|_1 \ge 4 L^2$ for every copy of $H_2$, whence by $\|M_{\bullet, b} D_y^*\|_1 \le 2\|M_{\bullet, b}\|_1$,
+     $$
+     \sum_{b=1}^{K_H}\|M_{\bullet, b}\|_1
+     \ \ge\ \frac{1}{2}\sum_{b=1}^{K_H}\|M_{\bullet, b} D_y^*\|_1
+     \ \ge\ 4 L^4
+     \ >\ \frac{L}{12}\cdot(4 K_V K_H)
+     \ \xrightarrow{L \to \infty}\ \infty
+     \tag{19.3}
+     $$
+     (and on the local Cat map $(H_{\mathrm{ramp}} V_{\mathrm{ramp}})^r$, both $\sum_b\|M_{\bullet, b}\|_1$ and $\sum_a\|M_{a, \bullet}\|_1$ grow linearly in $r\cdot(4 K_V K_H)$).
+   - *(c) Oscillating Unstacking Cascade refuting time-integrated unsigned Carbon Theorem 24.2:* Replacing the final horizontal epoch $h_{\mathrm{last}}$ of `refs/carbon-notes.md` Theorem 24.3's smooth Unstacking Cascade (or $H_2$ of $P_L^{\mathrm{Neon}}$) by $R = L^2$ alternating pairs $(+h_{\mathrm{last}}, -h_{\mathrm{last}})$ keeps $A_V = O(L/N)$ and $A_H = O(L^2/N)$ (so $A_V A_H = O(L^3/N^2)$), returns the final map to the pre-$h_{\mathrm{last}}$ state, yet makes $\mathcal J_{\mathrm{rec}}^{\mathrm{row}}(X_t)$ oscillate up and down by $\ge 0.37\,L^2/N^2$ across each of the $2 R = 2 L^2$ half-strokes. Thus
+     $$
+     \frac{1}{2}\int_{T_H}\int_{\mathbb T} |g'_H(t, y)|\,\mathcal C_V^{\mathrm{rec}}(t, y)\,dy\,dt
+     \ \ge\ \int_0^1 \left|\frac{d}{dt}\mathcal J_{\mathrm{rec}}^{\mathrm{row}}(X_t)\right|\,dt
+     \ \ge\ \frac{0.74\,L^4}{N^2}
+     \ \gtrsim\ L\,A_V A_H
+     \ \xrightarrow{L \to \infty}\ \infty.
+     \tag{19.4}
+     $$
+     Hence **neither** pointwise-in-$t$ $\Lambda = O(1)$ **nor** time-integrated unsigned $\frac12\int_{T_H}\int_{\mathbb T}|g'_H|\mathcal C_V^{\mathrm{rec}}\,dy\,dt \le C A_V A_H$ (nor $\int_0^1|\frac{d}{dt}\mathcal J_{\mathrm{rec}}^{\mathrm{row}}|\,dt \le C A_V A_H$) can hold uniformly.
+   - *(d) Refutation of single-cut charging (`PURE-PAIRS-REV` $m \le L_V^-$):* Reversing time on the $(W, R)$ discrete Neon Unstacking Cascade from the single final horizontal half-plane cut $H_{[3, \infty)}^+$ (with $x \mapsto -x$) yields a collision-free half-plane composition on $\mathbb Z^2$ with $m = W R$ strictly ordered pairs $(p_i, q_i)$ ($x_0(q_i) = x_0(p_i) + 1$, $y_0(p_i) = 2 < 3 = y_0(q_i)$, $x_t(p_i) < x_t(q_i)$ for all $t$, all $m$ pairs meeting in $y$), using only $L_V^- = W + 2(R - 1)$ vertical `V^-` half-plane cuts (and $L_H = 2 W(R - 1)$ `H^+` cuts). For $(W, R) = (3, 2)$ ($14$ steps): $m = 6 > 5 = L_V^-$; for $W = R = L \ge 3$: $m = L^2 > 3 L - 2 = L_V^-$, refuting any $L_H$-independent single-cut bound $m \le L_V^-$.
+
+*Proof.*
+**Part 1.** Explicit matrix computation of $[\mathcal T_x^{-1}, V_I] = (|l - 1\rangle\langle l| - |r - 1\rangle\langle r|)\otimes(T_y^\varepsilon - I_y)$ and $[H_J, \mathcal T_y] = (T_x^\delta - I_x)\otimes(|b_1\rangle\langle b_1 - 1| - |b_2\rangle\langle b_2 - 1|)$ yields *(a)* immediately: $(\langle x, \mathbf 1|)[\mathcal T_x^{-1}, V_I] = 0$ kills $V_I H_J$, while for $H_J V_I$, $C_{11} = D_x(\delta_{r} - \delta_l)\otimes D_y^*(\delta_{b_1 - 1} - \delta_{b_2 - 1})$ integrates uniquely to $M_{11}^{\mathrm{canon}} = (\delta_{x, r} - \delta_{x, l})(\delta_{y, b_1 - 1} - \delta_{y, b_2 - 1})$. For *(b)*, in $P_L^{\mathrm{Neon}}$, each row $y_0 = 2 m + 2$ ($1 \le m \le L$) satisfies $y_1 = y_0 + \mathbf 1_{x_0 \in \{2j+2\}} \in \{2 m + 2, 2 m + 3\}$, which shifts rigidly by $+(m - 1) B$ under $H_1$ and drops by $-2 m$ under $V_2$ onto $\{2, 3\}$; hence $H_2 = H_{\{3\}}^+$ creates $L$ empty columns in each of the $L$ rows $y_0 = 2 m + 2$, raising $\#\mathrm{empty}$ by at least $L^2$. For $a = V_1[j]$ (single-column shift at $x = 2 j + 2$) and $b = H_2$, $[\mathcal T_x^{-1}, V_1[j]]$ outputs vertical dipoles at columns $2 j + 1$ and $2 j + 2$ across all $L$ rows $y_0 = 2 m + 2$ (plus the boundary row $y_0 = 2$), which $V_2 H_1$ maps to disjoint columns $(m - 1) B + 2 j + 1, (m - 1) B + 2 j + 2$ on rows $\{2, 3\}$, where $[H_2, \mathcal T_y]$ produces distinct horizontal second differences in each of those $L + 1$ rows $y_0$, giving $\|C_{ab}\|_1 = 8(L + 1)$ (and $\|M_{ab}\|_1 \ge \frac14\|C_{ab}\|_1 = 2(L + 1)$ for every antiderivative $M_{ab}$).
+
+**Part 2.**
+*(a)* Fix any $a \in \{0, \dots, R - 1\}$ in $V_0$ and any $b \in \{0, \dots, R - 1\}$ in $H_2$. At the left endpoint $u = x_0 + 1$ of $I_a = [x_0 + 1, x_0 + 1 + W)$, the preceding $a$ steps of $V_0$ send $(x_0 + 1, y_{\mathrm{init}}) \mapsto (x_0 + 1, y_{\mathrm{init}} + a)$, and $[\mathcal T_x^{-1}, V_{I_a}]$ produces $|x_0, y_{\mathrm{init}} + a + 1\rangle - |x_0, y_{\mathrm{init}} + a\rangle$. Since $x_0 \notin I_a$, the remaining $R - 1 - a$ steps of $V_0$ fix both points. For every $d \in \{0, \dots, L - 2\}$ and $y_{\mathrm{init}} := y_0 - a + d$, both $y_0 + d$ and $y_0 + d + 1$ lie in the linear ramp $[y_0, y_0 + L - 1]$ of $H_1$, so $H_1$ sends them to $(x_0 + d, y_0 + d)$ and $(x_0 + d + 1, y_0 + d + 1)$, and $V_2$ flattens both onto row $y_0$: $(x_0 + d, y_0)$ and $(x_0 + d + 1, y_0)$. Since $y_0 \notin J_b = [y_0 + 1, y_0 + 1 + W)$, the first $b$ copies of $H_2$ fix both points; $[H_{J_b}, \mathcal T_y]$ then produces $|x_0 + d + 2, y_0 + 1\rangle - 2|x_0 + d + 1, y_0 + 1\rangle + |x_0 + d, y_0 + 1\rangle$, and the remaining $R - 1 - b$ copies of $H_2$ shift row $y_0 + 1$ rigidly by $+(R - 1 - b)$. Meanwhile, the right endpoint $u = x_0 + 1 + W$ of $I_a$ outputs at column $x_0 + W = 6 L + 12$, which misses $\operatorname{supp}(V_2)$ and lands in $[x_0 + W, x_0 + W + L + R] \subset \mathbb Z_N$, disjoint from $[x_0, x_0 + L + R]$ because $W = 6 L + 8 > 3 L + 4$. Thus each of the $L - 1$ distinct rows $y_{\mathrm{init}} = y_0 - a + d$ contributes $L^1$ mass $4$ to $C_{ab}$, proving $\|C_{ab}\|_1 \ge 4(L - 1)$ for all $R^2 = 4 L^2$ pairs $(a, b) \in V_0 \times H_2$. Summing and using $\|M_{ab}\|_1 \ge \frac14\|C_{ab}\|_1$ yields (19.1) since $4 K_V K_H = 4(3 L - 1)^2 < 36 L^2$.
+
+*(b)* In $P_L^{\mathrm{ep}}$ ($N = 16 L + 32$, $W = 8 L + 16$, $x_0 = y_0 = L + 4$), the left endpoint $u = x_0 + 1$ of the epoch $V_0$ sends $|x_0 + 1, y'\rangle \mapsto |x_0, y' + L\rangle - |x_0, y'\rangle$, while the right endpoint outputs at $x_0 + W = 9 L + 20$ and stays in $[9 L + 20, 12 L + 20]$, disjoint from $[0, 8 L + 12]$. On $x \in [0, 8 L + 12]$, trace $C_{V_0, H_2}(x, y')$:
+- For $y' \in [0, y_0 - L - 1] = [0, 3]$, neither $y'$ nor $y' + L$ enters $[y_0, y_0 + 2 L)$ or hits boundary row $y_0$ of $H_2$, so $C_{V_0, H_2}(x, y') = 0$.
+- For $y' = y_0 - L + s$ ($0 \le s < L$), $y' + L = y_0 + s$ hits $V_2 H_1$ onto $(x_0 + s, y_0)$ while $y' < y_0$ misses row $y_0$, giving $C_{V_0, H_2}(x, y_0 - L + s) = \delta_{x, x_0 + s + L} - \delta_{x, x_0 + s}$ and $x$-antiderivative $S_x(x, y_0 - L + s) := \sum_{x'=0}^{x-1} C_{V_0, H_2}(x', y_0 - L + s) = -\mathbf 1_{[x_0 + s + 1,\; x_0 + s + L]}(x)$.
+- For $y' = y_0 + d$ ($0 \le d < L$), both $y'$ and $y' + L$ lie in the linear ramp $[y_0, y_0 + 2 L)$ of $H_1$ and flatten onto $(x_0 + d, y_0)$ and $(x_0 + d + L, y_0)$, giving $C_{V_0, H_2}(x, y_0 + d) = \delta_{x, x_0 + d + 2 L} - 2\delta_{x, x_0 + d + L} + \delta_{x, x_0 + d}$ and $S_x(x, y_0 + d) = \mathbf 1_{[x_0 + d + 1,\; x_0 + d + L]}(x) - \mathbf 1_{[x_0 + d + L + 1,\; x_0 + d + 2 L]}(x)$.
+- For $y' = y_0 + L + r$ ($0 \le r < L$), $y'$ maps to $(x_0 + L + r, y_0)$ while $y' + L = y_0 + 2 L + r$ shifts to row $y_0 + 1 + r \ge y_0 + 1$ (missing boundary row $y_0$ of $H_2$), giving $S_x(x, y_0 + L + r) = +\mathbf 1_{[x_0 + L + r + 1,\; x_0 + 2 L + r]}(x)$; for $y' \in [y_0 + 2 L, y_0 + 5 L + 12]$, neither $y'$ nor $y' + L$ lands on row $y_0$ or $y_0 + W$, so $S_x(x, y') = 0$.
+
+Define the zero-background antiderivative $M^{\mathrm{raw}}(x, y) := \sum_{y'=0}^{y-1} S_x(x, y')$, which satisfies $D_x M^{\mathrm{raw}} D_y^* = C_{V_0, H_2}$ everywhere. For every $d \in \{0, \dots, L - 1\}$ and $x \in [x_0, x_0 + 3 L]$, summing $S_x(x, y')$ over $y' < y_0 + d$ cancels $s = 0, \dots, d - 1$ and leaves
+$$
+M^{\mathrm{raw}}(x,\; y_0 + d) \ =\ -\sum_{s=d}^{L-1} \mathbf 1_{[x_0 + s + 1,\; x_0 + s + L]}(x) \;-\; \sum_{j=0}^{d-1} \mathbf 1_{[x_0 + j + L + 1,\; x_0 + j + 2 L]}(x) \ \le\ 0,
+$$
+whose sum over $x \in [x_0, x_0 + 3 L]$ equals $-(L - d) L - d L = -L^2$; summing over $d = 0, \dots, L - 1$ gives $\sum_{(x, y) \in Q_{00}} |M^{\mathrm{raw}}(x, y)| = L^3$ on $Q_{00} := [x_0, x_0 + 3 L] \times [y_0, y_0 + L - 1]$. Setting $T := 4 L + 8$, the four blocks $Q_{00}$, $Q_{01} := Q_{00} + (0, T)$, $Q_{10} := Q_{00} + (T, 0)$, and $Q_{11} := Q_{00} + (T, T)$ are pairwise disjoint in $\mathbb Z_N^2$, and $M^{\mathrm{raw}} \equiv 0$ identically on $Q_{01} \cup Q_{10} \cup Q_{11}$ (on $Q_{10} \cup Q_{11}$, $x \in [5 L + 12, 8 L + 12]$ lies strictly between $x_0 + 3 L = 4 L + 4$ and $x_0 + W = 9 L + 20$ so $S_x \equiv 0$; on $Q_{01}$, $y \in [5 L + 12, 6 L + 11] \subset [y_0 + 2 L, y_0 + 5 L + 12]$ where all $S_x(x, y')$ terms have telescoped to $0$). Since any solution of $D_x M_{V_0, H_2} D_y^* = C_{V_0, H_2}$ has the form $M^{\mathrm{raw}}(x, y) - f(x) - g(y)$, the four-corner triangle inequality
+$$
+|M^{\mathrm{raw}}(x, y) - f(x) - g(y)| + |f(x) + g(y + T)| + |f(x + T) + g(y)| + |f(x + T) + g(y + T)| \ \ge\ |M^{\mathrm{raw}}(x, y)|
+$$
+summed over $(x, y) \in Q_{00}$ yields $\|M^{\mathrm{raw}} - f - g\|_1 \ge \sum_{Q_{00}}|M^{\mathrm{raw}}| = L^3 > \frac{L}{36}(4 K_V K_H)$, proving (19.2).
+
+**Part 3.** *(a)* follows directly from $(\langle x, \mathbf 1|) V_{I_a} = \langle x, \mathbf 1|$, $H_{J_b}(|\mathbf 1, y\rangle) = |\mathbf 1, y\rangle$, and direct evaluation on `ShearRot` (verified in `scratch/test_glimm_decomps.c`). For *(b)*, appending $R = 2 L^2$ copies of $H_2 = H_{\{3\}}^+$ to $P_L^{\mathrm{Neon}}$ fixes the pre-image $P_{< s_b}^{-1}(u, v)$ on row $v = 2$ for every copy $b$ of $H_2$ (since $2 \notin \{3\}$), while the subsequent copies of $H_2$ shift row $v = 3$ rigidly; hence each copy $b$ of $H_2$ has $\|M_{\bullet, b} D_y^*\|_1 \ge 4 L^2$ (coming from the $L$ pairs of alternating columns in each of the $L$ unstacked rows $y_0 = 2 m + 2$), giving $\frac12\sum_b\|M_{\bullet, b} D_y^*\|_1 \ge 4 L^4 > \frac{L}{12}(4 K_V K_H)$. For *(c)*, in `refs/carbon-notes.md` Theorem 24.3, flowing $+h_{\mathrm{last}}$ raises $\mathcal J_{\mathrm{rec}}^{\mathrm{row}}$ by at least $0.37\,L^2/N^2$ while flowing $-h_{\mathrm{last}}$ immediately inverts it back to the pre-$h_{\mathrm{last}}$ map, dropping $\mathcal J_{\mathrm{rec}}^{\mathrm{row}}$ by the same amount; repeating $R = L^2$ times costs $A_H(I_{\mathrm{osc}}) = 2 L^2 \cdot \frac{4}{N} = \frac{8 L^2}{N} = A_{H, \mathrm{core}, 1}$ (merely doubling $A_H$), while Theorem 24.1(2b) eq. (24.5) yields (19.4). For *(d)*, placing $m = W R$ pairs $p_{\mathrm{blk}, j} = (-(\mathrm{blk} - 1) B - 2 j - 3,\; 2)$, $q_{\mathrm{blk}, j} = (-(\mathrm{blk} - 1) B - 2 j - 2,\; 3)$ ($1 \le \mathrm{blk} \le R$, $0 \le j < W$, $B = 2 W$) and applying $2(R - 1)$ `V^-` cuts (lowering block $\mathrm{blk}$ by $-2(R - \mathrm{blk})$), $B(R - 1)$ `H^+` cuts (shifting block $\mathrm{blk}$ right by $+(\mathrm{blk} - 1) B$ onto columns $[-2 W - 1, -2]$), and $W$ pairs of `(V^-, V^+)` cuts at columns $-2 j - 2$ resolves all $W R$ pairs without collisions using $L_V^- = W + 2(R - 1)$ `V^-` cuts. $\square$
+
+---
+
+### 19.2 Nonlinear Causal Glimm Decomposition on $\mathbb Z^2$: Exact Conservation Law, 2-Sign & All Four 3-Sign Theorems, 4-Sign 2-Block Jump-Front Theorem, and Active-Band Bound ($m_{\mathrm{sw}} = \infty$) [PROVED — 2026-11-27 08:47 EST]
+
+Theorem 19.1 proves that linear integrations of (18.12) and unsigned time integrals fail because they ignore nonnegativity ($M \ge 0$) and back-and-forth cancellation. Switching to **half-plane unit shifts** on $\mathbb Z^2$:
+$$
+V_a^\pm(x, y) := \big(x,\; y \pm \mathbf 1_{x \ge a}\big),
+\qquad
+H_b^\pm(x, y) := \big(x \pm \mathbf 1_{y \ge b},\; y\big)
+\qquad (a, b \in \mathbb Z),
+$$
+every interval shift $V_{[l, r)}^\pm$ on $\mathbb Z^2$ factors into $V_l^\pm \circ V_r^\mp$ ($L_V^+ = L_V^- = K_V$, $L_V = 2 K_V$) and every $H_{[b_1, b_2)}^\pm$ factors into $H_{b_1}^\pm \circ H_{b_2}^\mp$ ($L_H^+ = L_H^- = K_H$, $L_H = 2 K_H$). For any finite composition $P = S_m \cdots S_1$ on $\mathbb Z^2$ with counts $(L_V^+, L_V^-, L_H^+, L_H^-)$ ($L_V := L_V^+ + L_V^-$, $L_H := L_H^+ + L_H^-$), define the row/column empty and excess counts
+$$
+\#\mathrm{empty}_{\mathrm{row}}(P) := \sum_{x, y_0 \in \mathbb Z}(1 - M^{\mathrm{row}}_{x, y_0})_+,
+\qquad
+\#\mathrm{excess}_{\mathrm{row}}(P) := \sum_{x, y_0 \in \mathbb Z}(M^{\mathrm{row}}_{x, y_0} - 1)_+,
+$$
+(and symmetrically $\#\mathrm{empty}_{\mathrm{col}}, \#\mathrm{excess}_{\mathrm{col}}$ for $M^{\mathrm{col}}_{y, x_0} := \#\{y_0 : Y_1(x_0, y_0) = y\}$), the balanced discrete record functional $\mathcal J_{\mathrm{rec}}^{\mathrm{row}}(P) := \frac12\sum_{y_0, x_0}|M_{y_0}(x_0) - M_{y_0}(x_0 - 1) - 1|$ ($M_{y_0}(x_0) := \max_{\xi \le x_0} X_1(\xi, y_0)$), and the **causal pair counts**:
+$$
+C_{\mathrm{row}}(P) := \#\big\{(a, b) : V_a^+ \text{ before } H_b^+\big\} + \#\big\{(a, b) : V_a^- \text{ before } H_b^-\big\},
+$$
+$$
+X_{\mathrm{row}}(P) := \#\big\{(a, b) : V_a^- \text{ before } H_b^+\big\} + \#\big\{(a, b) : V_a^+ \text{ before } H_b^-\big\},
+$$
+with symmetric $C_{\mathrm{col}}(P)$ ($H^\pm$ before $V^\pm$) and $X_{\mathrm{col}}(P)$ ($H^\pm$ before $V^\mp$). Partition the four shift types into **BLUE** ($\{V^-, H^+\}$) and **RED** ($\{V^+, H^-\}$).
+
+**Theorem 19.2 (Exact Causal Conservation Law, Exact 2-Sign & All Four 3-Sign Causal Glimm Theorems, 4-Sign 2-Block Jump-Front Theorem, and Active-Band Bound for ALL $m_{\mathrm{sw}} = \infty$).** *Let $P = S_m \cdots S_1$ be any finite composition of half-plane shifts on $\mathbb Z^2$ with arbitrarily many switches ($m_{\mathrm{sw}} = \infty$).*
+1. *(Exact 3-line causal conservation identity — all 4 signs)* *Unconditionally,*
+   $$
+   \#\mathrm{empty}_{\mathrm{row}}(P) - \#\mathrm{excess}_{\mathrm{row}}(P) \ =\ C_{\mathrm{row}}(P) - X_{\mathrm{row}}(P),
+   \qquad
+   \#\mathrm{empty}_{\mathrm{col}}(P) - \#\mathrm{excess}_{\mathrm{col}}(P) \ =\ C_{\mathrm{col}}(P) - X_{\mathrm{col}}(P).
+   \tag{19.5}
+   $$
+   *Consequently, $\#\mathrm{empty}_{\mathrm{row}}(P) \le C_{\mathrm{row}}(P) \iff \#\mathrm{excess}_{\mathrm{row}}(P) \le X_{\mathrm{row}}(P) \iff \|M^{\mathrm{row}}(P) - 1\|_1 \le \#\{(a, b) : V_a \text{ before } H_b\}$ (and symmetrically for columns).*
+2. *(Exact 6-line 2-sign Pure-BLUE $\{V^-, H^+\}$ and Pure-RED $\{V^+, H^-\}$ Theorem)* *If $P$ is pure BLUE ($L_V^+ = L_H^- = 0$), then for every $y_0, x_1 \in \mathbb Z$:*
+   - *(a)* $\pi_x(P(\mathbb Z \times \{y_0\})) = \mathbb Z$, $x \mapsto y_{\min}(P(\mathbb Z \times \{y_0\}); x)$ is non-increasing with $y_{\min}(P(\mathbb Z \times \{y_0 + 1\}); x) \ge y_{\min}(P(\mathbb Z \times \{y_0\}); x) + 1$, and every prefix ray $P((-\infty, x_0] \times \{y_0\})$ has gap-free $x$-projection $(-\infty, M_{y_0}(x_0)]$;
+   - *(b)* $\pi_y(P^{-1}(\{x_1\} \times \mathbb Z)) = \mathbb Z$, $y \mapsto x_{\max}(P^{-1}(\{x_1\} \times \mathbb Z); y)$ is non-increasing with $x_{\max}(P^{-1}(\{x_1 + 1\} \times \mathbb Z); y) \ge x_{\max}(P^{-1}(\{x_1\} \times \mathbb Z); y) + 1$;
+   - *(c)* *Exactly:*
+     $$
+     \#\mathrm{empty}_{\mathrm{row}}(P) = \#\mathrm{empty}_{\mathrm{col}}(P) = 0,
+     \qquad
+     \#\mathrm{excess}_{\mathrm{row}}(P) = 2\mathcal J_{\mathrm{rec}}^{\mathrm{row}}(P) = X_{\mathrm{row}}(P),
+     \qquad
+     \#\mathrm{excess}_{\mathrm{col}}(P) = 2\mathcal J_{\mathrm{rec}}^{\mathrm{col}}(P) = X_{\mathrm{col}}(P),
+     \tag{19.6}
+     $$
+     *and $\|M^{\mathrm{row}}(P) - 1\|_1 + \|M^{\mathrm{col}}(P) - 1\|_1 = L_V^- L_H^+$. By $(x, y) \mapsto (-x, -y)$, the exact dual holds for every pure-RED composition ($L_V^- = L_H^+ = 0$, with $y_{\max}$ non-decreasing and $x_{\min}$ non-decreasing).*
+3. *(Exact 15-line Nonlinear Glimm Theorem for ALL FOUR 3-Sign Classes — including Neon's cascade and every $2 k$-epoch 3-sign Unstacking Cascade)* *Whenever at least one of $\{L_V^+, L_V^-, L_H^+, L_H^-\}$ vanishes, $P$ obeys the exact sharp causal Glimm bounds:*
+   $$
+   \#\mathrm{empty}_{\mathrm{row}}(P) \ \le\ C_{\mathrm{row}}(P),
+   \qquad
+   \#\mathrm{empty}_{\mathrm{col}}(P) \ \le\ C_{\mathrm{col}}(P),
+   \tag{19.7}
+   $$
+   *and hence $\#\mathrm{empty}_{\mathrm{row}}(P) + \#\mathrm{empty}_{\mathrm{col}}(P) \le L_V^+ L_H^+ + L_V^- L_H^-$ and $\|M^{\mathrm{row}}(P) - 1\|_1 + \|M^{\mathrm{col}}(P) - 1\|_1 \le L_V L_H$ (for all $m_{\mathrm{sw}} = \infty$). Moreover, for **any** 4-sign word $P$, $C_{\mathrm{row}}(P) = 0 \implies \#\mathrm{empty}_{\mathrm{row}}(P) = 0$.*
+4. *(Exact 10-line 4-Sign 2-Block Jump-Front Theorem: `BLUE` $\circ$ `RED` and `RED` $\circ$ `BLUE`)* *For **any** pure-RED composition $R$ ($L_V^-(R) = L_H^+(R) = 0$) and **any** pure-BLUE composition $B$ ($L_V^+(B) = L_H^-(B) = 0$) with arbitrarily many switches inside each block ($m_{\mathrm{sw}} = \infty$):*
+   $$
+   \#\mathrm{empty}_{\mathrm{row}}(B \circ R) \ \le\ L_V^+(R)\,L_H^+(B) \ =\ C_{\mathrm{row}}(B \circ R),
+   \qquad
+   \#\mathrm{empty}_{\mathrm{row}}(R \circ B) \ \le\ L_V^-(B)\,L_H^-(R) \ =\ C_{\mathrm{row}}(R \circ B),
+   \tag{19.8}
+   $$
+   *and symmetrically $\#\mathrm{empty}_{\mathrm{col}}(B \circ R) \le C_{\mathrm{col}}(B \circ R)$ and $\#\mathrm{empty}_{\mathrm{col}}(R \circ B) \le C_{\mathrm{col}}(R \circ B)$, giving $\|M^{\mathrm{row}} - 1\|_1 + \|M^{\mathrm{col}} - 1\|_1 \le L_V L_H$ unconditionally for all 4-sign 2-block compositions.*
+5. *(4-line Unconditional Active-Band Global Bound on $\mathbb Z_N^2$ — all 4 signs, all $m_{\mathrm{sw}} = \infty$, independent of $N$)* *For every composition $P$ of $K_V \ge 1$ vertical and $K_H \ge 1$ horizontal unit interval shifts on $\mathbb Z_N^2$ ($N \ge 1$, arbitrary $m_{\mathrm{sw}} = \infty$),*
+   $$
+   \#\mathrm{empty}_{\mathrm{row}}(P) \ \le\ 16\,K_V^2 K_H^2.
+   \tag{19.9}
+   $$
+
+*Proof.*
+**Part 1.** Fix $y_0 \in \mathbb Z$ and $R \gg m + \max_t|a_t|$. For $x_0 \le -R$ no vertical cut triggers, so $y_t(x_0, y_0) \equiv y_0$; for $x_0 \ge +R$ every vertical cut triggers, so $y_t(x_0, y_0) = y_0 + L_V^+(\le t) - L_V^-(\le t)$. Since $X_1(\cdot, y_0)$ maps $[-R, R]$ into $[X_1(-R, y_0), X_1(R, y_0)]$ (for $R$ large enough that all interior points stay between the asymptotic rays), the signed column-occupancy defect of row $y_0$ equals
+$$
+\sum_{x \in \mathbb Z} (1 - M^{\mathrm{row}}_{x, y_0})
+\ =\ \big(X_1(R, y_0) - R\big) - \big(X_1(-R, y_0) - (-R)\big)
+\ =\ \sum_{s_b \in T_H} \varepsilon_b \Big(\mathbf 1_{\{y_0 + L_V^+(< s_b) - L_V^-(< s_b) \ge b\}} - \mathbf 1_{\{y_0 \ge b\}}\Big),
+$$
+where $\varepsilon_b \in \{+1, -1\}$ is the sign of horizontal step $s_b$. Summing over $y_0 \in \mathbb Z$ using $\sum_{y_0 \in \mathbb Z}(\mathbf 1_{\{y_0 + \Delta \ge b\}} - \mathbf 1_{\{y_0 \ge b\}}) = \Delta$ yields
+$$
+\#\mathrm{empty}_{\mathrm{row}}(P) - \#\mathrm{excess}_{\mathrm{row}}(P)
+\ =\ \sum_{s_b \in T_H} \varepsilon_b\big(L_V^+(< s_b) - L_V^-(< s_b)\big)
+\ =\ C_{\mathrm{row}}(P) - X_{\mathrm{row}}(P).
+$$
+Swapping $x \leftrightarrow y$ gives the column identity, proving (19.5).
+
+**Part 2.** Let $P = S_m \cdots S_1$ be pure BLUE ($\{V^-, H^+\}$) and put $A_t(y_0) := P_{\le t}(\mathbb Z \times \{y_0\})$ and $f_{t, y_0}(x) := y_{\min}(A_t(y_0); x)$. At $t = 0$, $\pi_x(A_0(y_0)) = \mathbb Z$, $f_{0, y_0}(x) \equiv y_0$ is non-increasing, and $f_{0, y_0 + 1}(x) = f_{0, y_0}(x) + 1$. We verify inductively across each step $S_t$:
+- If $S_t = V_a^-$ ($x \ge a \implies y \mapsto y - 1$): $\pi_x(A_t) = \mathbb Z$ and $f_{t, y_0}(x) = f_{t-1, y_0}(x) - \mathbf 1_{x \ge a}$, which preserves both non-increasingness in $x$ (since $f_{t-1, y_0}(a) - 1 < f_{t-1, y_0}(a) \le f_{t-1, y_0}(a - 1)$) and $f_{t, y_0 + 1}(x) \ge f_{t, y_0}(x) + 1$.
+- If $S_t = H_b^+$ ($y \ge b \implies x \mapsto x + 1$): column $x$ of $A_t(y_0)$ is $(A_{t-1}(y_0)_x \cap (-\infty, b)) \cup (A_{t-1}(y_0)_{x-1} \cap [b, \infty))$. Since $f_{t-1, y_0}$ is non-increasing, there is a cut $x_{\mathrm{cut}} \in \mathbb Z \cup \{\pm\infty\}$ with $f_{t-1, y_0}(x) \ge b$ for $x < x_{\mathrm{cut}}$ and $f_{t-1, y_0}(x) < b$ for $x \ge x_{\mathrm{cut}}$. Then:
+  - For $x < x_{\mathrm{cut}}$: $A_{t-1}(y_0)_x \cap (-\infty, b) = \emptyset$ and $A_{t-1}(y_0)_{x-1} \subset [b, \infty)$ is nonempty, so $A_t(y_0)_x \ne \emptyset$ with $f_{t, y_0}(x) = f_{t-1, y_0}(x - 1) \ge b$.
+  - For $x \ge x_{\mathrm{cut}}$: $A_{t-1}(y_0)_x \cap (-\infty, b) \ne \emptyset$ has minimum $f_{t-1, y_0}(x) < b$, beating every element of $[b, \infty)$, so $A_t(y_0)_x \ne \emptyset$ with $f_{t, y_0}(x) = f_{t-1, y_0}(x) < b$.
+  Hence $\pi_x(A_t(y_0)) = \mathbb Z$ and $f_{t, y_0}$ is non-increasing! Moreover, writing $f_0 := f_{t-1, y_0}$ and $f_1 := f_{t-1, y_0 + 1}$ (so $f_1(z) \ge f_0(z) + 1$ for all $z$), we check $f'_1(x) \ge f'_0(x) + 1$ in all three cases: (i) if $f_0(x) \ge b$, then $f_1(x) > b$, so $f'_1(x) = f_1(x - 1) \ge f_0(x - 1) + 1 = f'_0(x) + 1$; (ii) if $f_1(x) < b$, then $f_0(x) < b$, so $f'_1(x) = f_1(x) \ge f_0(x) + 1 = f'_0(x) + 1$; (iii) if $f_0(x) < b \le f_1(x)$, then $f'_0(x) = f_0(x) \le b - 1$ while $f'_1(x) = f_1(x - 1) \ge f_1(x) \ge b \ge f'_0(x) + 1$.
+
+Applying the exact same induction to the prefix ray $A_t^{(x_0)}(y_0) := P_{\le t}((-\infty, x_0] \times \{y_0\})$ shows that $\pi_x(A_t^{(x_0)}(y_0)) = (-\infty, M_t(x_0)]$ remains a gap-free left ray with $y_{\min}$ non-increasing on $(-\infty, M_t(x_0)]$ (under $H_b^+$, every $x \le M_{t-1}(x_0)$ stays nonempty as above, and $M_{t-1}(x_0) + 1$ enters iff column $M_{t-1}(x_0)$ contains a point $\ge b$, shifting the right endpoint by $0$ or $+1$). Consequently $M_{y_0}(x_0) - M_{y_0}(x_0 - 1) \in \{0, 1\}$ for all $x_0, y_0$ (otherwise $M_{y_0}(x_0) - 1$ would be a hole in $\pi_x(A_m^{(x_0)}(y_0))$), so $\sum(\Delta M - 1)_+ = 0$ and $2\mathcal J_{\mathrm{rec}}^{\mathrm{row}}(P) = |E_{\mathrm{sun}}^{\mathrm{row}}(P)| = \#\mathrm{excess}_{\mathrm{row}}(P) - \#\mathrm{empty}_{\mathrm{row}}(P) = X_{\mathrm{row}}(P)$ by (19.5) since $\#\mathrm{empty}_{\mathrm{row}}(P) = 0$. The backward statement *(b)* follows by the identical induction on $B_t(x_1) := P_{> t}^{-1}(\{x_1\} \times \mathbb Z)$ (under backward $V_c^+$ and $H_d^-$, swapping $(x, y) \mapsto (y, x)$ and reflecting $x \mapsto -x$); column identity $\#\mathrm{empty}_{\mathrm{col}}(P) = 0$ follows from $M^{\mathrm{col}}(P) = (M^{\mathrm{row}}(P^{-1}))^T$ and reflection $(x, y) \mapsto (-x, -y)$ (mapping $P^{-1}$, which is pure RED, back to pure BLUE). This proves (19.6).
+
+**Part 3.** By reflection $(x, y) \mapsto (-x, -y)$, coordinate swap $(x, y) \mapsto (y, x)$, and time reversal $P \mapsto P^{-1}$ (which swaps rows and columns via $M^{\mathrm{col}}(P) = (M^{\mathrm{row}}(P^{-1}))^T$), it suffices to prove $\#\mathrm{empty}_{\mathrm{row}}(P) \le C_{\mathrm{row}}(P)$ when **$L_H^- = 0$** (signs $\{V^+, V^-, H^+\}$, where $C_{\mathrm{row}}(P) = \sum_{t_a \in V^+} L_H^+(> t_a)$) — and the column bound $\#\mathrm{empty}_{\mathrm{col}}(P) \le C_{\mathrm{col}}(P)$ for $L_H^- = 0$ is equivalent by time reversal + swap to the row bound for $L_V^- = 0$, which follows from the exact same proof running forward on $A_t(y_0)$!
+
+Assume $L_H^- = 0$. Running backward from $t = m$ down to $t = 0$, we inductively construct for each column $x_1 \in \mathbb Z$ a superset $\widetilde B_t(x_1) = B_t(x_1) \cup G_t(x_1)$ of $B_t(x_1) := P_{> t}^{-1}(\{x_1\} \times \mathbb Z)$ satisfying the invariant $(\mathcal I_B)$:
+- $\pi_y(\widetilde B_t(x_1)) = \mathbb Z$,
+- $y \mapsto g_t^{(x_1)}(y) := x_{\max}(\widetilde B_t(x_1); y)$ is **non-increasing** on $\mathbb Z$,
+- $g_t^{(x_1)}(y) = x_1$ for all $y \ll 0$ and $g_t^{(x_1)}(y) = x_1 - L_H^+(> t)$ for all $y \gg 0$.
+
+At $t = m$, $\widetilde B_m(x_1) = \{x_1\} \times \mathbb Z$ satisfies $(\mathcal I_B)$ with $G_m(x_1) = \emptyset$. For $t = m, m - 1, \dots, 1$:
+- If $S_t = V_c^-$ (backward $V_c^+$: $x \ge c \implies y \mapsto y + 1$) or $S_t = H_d^+$ (backward $H_d^-$: $y \ge d \implies x \mapsto x - 1$): by Part 2(b), simply advecting $\widetilde B_{t-1}(x_1) := S_t^{-1}(\widetilde B_t(x_1))$ (and $G_{t-1}(x_1) := S_t^{-1}(G_t(x_1))$) preserves $(\mathcal I_B)$ with **zero** new ghost points added, keeping $g^{(x_1)}(-\infty) = x_1$ and updating $g^{(x_1)}(+\infty)$ to $x_1 - L_H^+(> t - 1)$.
+- If $S_t = V_a^+$ (backward $V_a^-$: $x \ge a \implies y \mapsto y - 1$): row $y$ of $B' := V_a^-(\widetilde B_t(x_1))$ is $(\widetilde B_t(x_1)_y \cap (-\infty, a)) \cup (\widetilde B_t(x_1)_{y+1} \cap [a, \infty))$. Let $y^* := \max\{y \in \mathbb Z : g_t^{(x_1)}(y) \ge a\} \in \mathbb Z \cup \{-\infty, +\infty\}$ (well-defined because $g_t^{(x_1)}$ is non-increasing).
+  - If $y^* = -\infty$ (i.e. $x_1 < a$): $\widetilde B_t(x_1) \subset (-\infty, a) \times \mathbb Z$, so $B' = \widetilde B_t(x_1)$ satisfies $(\mathcal I_B)$ with zero new ghost points.
+  - If $y^* = +\infty$ (i.e. $x_1 - L_H^+(> t) \ge a$): every row $y + 1$ meets $[a, \infty)$, so $B'_y \ne \emptyset$ with $x_{\max}(B'_y) = g_t^{(x_1)}(y + 1) \ge a$, satisfying $(\mathcal I_B)$ with zero new ghost points.
+  - If $y^* \in \mathbb Z$ (which occurs **if and only if** $x_1 - L_H^+(> t) < a \le x_1$, i.e. $x_1 \in \{a, a + 1, \dots, a + L_H^+(> t) - 1\}$): put $\widetilde B_{t-1}(x_1) := B' \cup \{(a, y^*)\}$ (adding **one** ghost point to $G_{t-1}(x_1) := V_a^-(G_t(x_1)) \cup \{(a, y^*)\}$). Then for $y < y^*$, $x_{\max}(\widetilde B_{t-1}(x_1)_y) = g_t^{(x_1)}(y + 1) \ge a$; for $y = y^*$, $B'_{y^*} \subset (-\infty, a)$, so $x_{\max}(\widetilde B_{t-1}(x_1)_{y^*}) = a$; and for $y > y^*$, $B'_y = \widetilde B_t(x_1)_y \ne \emptyset$ has $x_{\max} = g_t^{(x_1)}(y) < a$. Hence $(\mathcal I_B)$ is preserved with unchanged asymptotics!
+
+Since every $S_t^{-1}$ is a bijection, at $t = 0$ we have $\widetilde B_0(x_1) = B_0(x_1) \cup G_0(x_1)$ with $\pi_y(\widetilde B_0(x_1)) = \mathbb Z$ and total ghost count
+$$
+\sum_{x_1 \in \mathbb Z} |G_0(x_1)|
+\ =\ \sum_{t_a \in V^+} \#\big\{x_1 \in \mathbb Z : a \le x_1 < a + L_H^+(> t_a)\big\}
+\ =\ \sum_{t_a \in V^+} L_H^+(> t_a)
+\ =\ C_{\mathrm{row}}(P).
+$$
+Every empty cell $(x_1, y_0)$ of $P$ satisfies $B_0(x_1) \cap (\mathbb Z \times \{y_0\}) = \emptyset$, forcing $G_0(x_1) \cap (\mathbb Z \times \{y_0\}) \ne \emptyset$, so $\#\mathrm{empty}_{\mathrm{row}}(P) \le \sum_{x_1} |G_0(x_1)| = C_{\mathrm{row}}(P)$, proving (19.7).
+
+Finally, for any 4-sign word $P$ with $C_{\mathrm{row}}(P) = 0$, strip all trailing vertical steps (which preserve $X_1$ and $C_{\mathrm{row}}$). If no horizontal steps remain, $\#\mathrm{empty}_{\mathrm{row}}(P) = 0$. Otherwise the last step $S_{s_*}$ is either $H^+$ (forcing no $V^+$ before $s_*$, so $L_V^+ = 0$ on $P_{\le s_*}$) or $H^-$ (forcing $L_V^- = 0$ on $P_{\le s_*}$); in either case $P_{\le s_*}$ is a 3-sign word with $C_{\mathrm{row}} = 0$, so (19.7) gives $\#\mathrm{empty}_{\mathrm{row}}(P) = \#\mathrm{empty}_{\mathrm{row}}(P_{\le s_*}) = 0$.
+
+**Part 4.** By reflection $(x, y) \mapsto (-x, -y)$ (swapping RED $\leftrightarrow$ BLUE), it suffices to prove $\#\mathrm{empty}_{\mathrm{row}}(B \circ R) \le K_1 K_2$, where $K_1 := L_V^+(R)$ and $K_2 := L_H^+(B)$. Put $A(y_0) := R(\mathbb Z \times \{y_0\})$ and $B^*(x_1) := B^{-1}(\{x_1\} \times \mathbb Z)$, and set $f_{y_0}(x) := y_{\max}(A(y_0); x)$ and $g_{x_1}(y) := x_{\max}(B^*(x_1); y)$. By Part 2 applied to the pure-RED word $R$ and the pure-BLUE word $B$:
+- For every $y_0 \in \mathbb Z$, $x \mapsto f_{y_0}(x)$ is **non-decreasing** from $f_{y_0}(-\infty) = y_0$ to $f_{y_0}(+\infty) = y_0 + K_1$, with $(x, f_{y_0}(x)) \in A(y_0)$ and $f_{y_0 + 1}(x) \ge f_{y_0}(x) + 1$ for all $x \in \mathbb Z$.
+- For every $x_1 \in \mathbb Z$, $y \mapsto g_{x_1}(y)$ is **non-increasing** from $g_{x_1}(-\infty) = x_1$ to $g_{x_1}(+\infty) = x_1 - K_2$, with $(g_{x_1}(y), y) \in B^*(x_1)$ and $g_{x_1 + 1}(y) \ge g_{x_1}(y) + 1$ for all $y \in \mathbb Z$.
+
+Suppose $(x_1, y_0) \in \mathbb Z^2$ is an empty cell of $B \circ R$, i.e. $A(y_0) \cap B^*(x_1) = \emptyset$. Then $g_{x_1}(f_{y_0}(x)) \ne x$ for all $x \in \mathbb Z$ (otherwise $(x, f_{y_0}(x)) = (g_{x_1}(f_{y_0}(x)), f_{y_0}(x)) \in A(y_0) \cap B^*(x_1)$). Since $x \mapsto g_{x_1}(f_{y_0}(x))$ is bounded, $x_* := \max\{x \in \mathbb Z : g_{x_1}(f_{y_0}(x)) \ge x\} \in \mathbb Z$ is finite and satisfies
+$$
+g_{x_1}\big(f_{y_0}(x_* + 1)\big) \ \le\ x_* \ <\ g_{x_1}\big(f_{y_0}(x_*)\big).
+$$
+Since $g_{x_1}$ is non-increasing, $f_{y_0}(x_*) < f_{y_0}(x_* + 1)$ strictly; putting $y_* := \max\{y \in \mathbb Z : g_{x_1}(y) > x_*\} \in \mathbb Z$, we obtain simultaneously
+$$
+f_{y_0}(x_*) \ \le\ y_* \ <\ f_{y_0}(x_* + 1)
+\qquad\text{and}\qquad
+g_{x_1}(y_* + 1) \ \le\ x_* \ <\ g_{x_1}(y_*).
+$$
+From the asymptotic ranges $y_0 \le f_{y_0}(x_*) \le y_* < f_{y_0}(x_* + 1) \le y_0 + K_1$ and $x_1 - K_2 \le g_{x_1}(y_* + 1) \le x_* < g_{x_1}(y_*) \le x_1$, the integers $k := y_* - y_0$ and $l := x_1 - x_* - 1$ satisfy $(k, l) \in \{0, \dots, K_1 - 1\} \times \{0, \dots, K_2 - 1\}$. Define the $K_1$ vertical jump-fronts $X_k(y) := \max\{x \in \mathbb Z : f_{y - k}(x) \le y\}$ and the $K_2$ horizontal jump-fronts $Y_l(x) := \max\{y \in \mathbb Z : g_{x + 1 + l}(y) > x\}$. Then $(x_*, y_*)$ satisfies $x_* = X_k(y_*)$ and $y_* = Y_l(x_*)$. Moreover:
+- $y \mapsto X_k(y)$ is **non-increasing**: if $x \le X_k(y + 1)$, then $f_{y + 1 - k}(x) \le y + 1$, so $f_{y - k}(x) \le f_{y + 1 - k}(x) - 1 \le y$, whence $x \le X_k(y)$;
+- $x \mapsto Y_l(x)$ is **non-decreasing**: if $y \le Y_l(x)$, then $g_{x + 1 + l}(y) > x$, so $g_{x + 2 + l}(y) \ge g_{x + 1 + l}(y) + 1 > x + 1$, whence $y \le Y_l(x + 1)$.
+
+Consequently, for any fixed $(k, l)$, the simultaneous system $x_* = X_k(y_*),\; y_* = Y_l(x_*)$ has **at most one** solution: if $(x_*, y_*)$ and $(x'_*, y'_*)$ both solve it with $x_* \le x'_*$, then $y_* = Y_l(x_*) \le Y_l(x'_*) = y'_*$ implies $x'_* = X_k(y'_*) \le X_k(y_*) = x_*$, forcing $(x_*, y_*) = (x'_*, y'_*)$. Since $(x_1, y_0) = (x_* + 1 + l,\; y_* - k)$ is uniquely recovered from $(k, l)$ and $(x_*, y_*)$, the map $(x_1, y_0) \mapsto (k, l) \in \{0, \dots, K_1 - 1\} \times \{0, \dots, K_2 - 1\}$ is injective, proving $\#\mathrm{empty}_{\mathrm{row}}(B \circ R) \le K_1 K_2 = C_{\mathrm{row}}(B \circ R)$. The column bound follows by applying the same proof to $(B \circ R)^{-1} = R^{-1} \circ B^{-1}$ (which is `BLUE` $\circ$ `RED`, since $B^{-1}$ is pure RED and $R^{-1}$ is pure BLUE!). This proves (19.8).
+
+**Part 5.** On $\mathbb Z_N^2$, every trajectory obeys $|y_t(x_0, y_0) - y_0| \le K_V$ for all $t$. If $y_0 \in \mathbb Z_N$ lies outside the set $S_H$ of rows whose $K_V$-neighborhood $[y_0 - K_V, y_0 + K_V]$ meets both $J_b$ and $J_b^c$ for some $b \in \{1, \dots, K_H\}$, then all particles starting on row $y_0$ stay on the same side of every $J_b$ throughout the flow, so row $y_0$ translates rigidly ($\#\mathrm{empty}(y_0) = 0$). For each interval $J_b$ and $K_V \ge 1$, at most $4 K_V$ rows $y_0$ have $[y_0 - K_V, y_0 + K_V]$ meeting both $J_b$ and $J_b^c$ (at most $2 K_V$ near each endpoint, or $2 K_V + 1 \le 4 K_V$ when $|J_b| = 1$), so $|S_H| \le 4 K_V K_H$. Symmetrically, running $P^{-1}$ backward on $\{x_1\} \times \mathbb Z_N$ moves every point horizontally by at most $K_H$: if $x_1$ lies outside the analogous set $S_V$ of columns whose $K_H$-neighborhood meets both $I_a$ and $I_a^c$ for some $a \in \{1, \dots, K_V\}$ ($|S_V| \le 4 K_V K_H$), then $P^{-1}(\{x_1\} \times \mathbb Z_N)$ never splits vertically across any $V_{I_a}^{-1}$, hence intersects every row $\mathbb Z_N \times \{y_0\}$ exactly once ($M_{x_1, y_0} \equiv 1$ for all $y_0$). Therefore every empty cell $(x_1, y_0)$ belongs to $S_V \times S_H$, giving $\#\mathrm{empty}_{\mathrm{row}}(P) \le |S_V|\cdot|S_H| \le 16 K_V^2 K_H^2$, proving (19.9). $\square$
+
+---
+
+### 19.3 Verification Suite & Exact 4-Sign Causal Master Conjecture (`scripts/verify_sec19.c`) [NUMERICAL / HEURISTIC — 2026-11-27 08:47 EST]
+
+#### 1. Reproducible Verification (`scripts/verify_sec19.c`) `[NUMERICAL]`
+Compiled with `clang -O2 -Wall -Wextra -Werror -lm` (`0` warnings, `TOTAL VIOLATIONS: 0`):
+- **Test 1 (Theorem 19.1(1)):** At $K = 1$, $M_{11}^{\mathrm{canon}}$ recovers $M - J_N$ with `err = 0.0e+00`, $\|M_{11}^{\mathrm{canon}}\|_1 = 4.00$ (`H V`) and $0.00$ (`V H`). On Neon's Theorem 23.3 discrete cascade ($L = 2, 3, 4$), appending $H_2$ jumps $\#\mathrm{empty}$ by $8, 15, 24 \ge L^2$, the (18.12) sum matches $M - J_N$ to $\le 4.4\times 10^{-16}$, and $\|C_{V_1[0], H_2}\|_1 = 24, 32, 40 = 8(L + 1)$ (`maxC = 32, 48, 64 = 16 L`), forcing $\|M_{ab}\|_1 \ge 2(L + 1) \to \infty$.
+- **Test 2 (Theorem 19.1(2)):**
+  - *Unit-step `Rot90`* ($R = 2 L$, $L = 2, 3, 4, 5$, $N = 12 L + 16$): $\min_{(a, b) \in V_0 \times H_2}\|C_{ab}\|_1 = 20, 24, 28, 32 \ge 4(L - 1)$, and the universal lower bound $\frac14\sum_{V_0 \times H_2}\|C_{ab}\|_1 / (4 K_V K_H) = 0.8000, 0.8438, 0.9256, 1.0204 > 1$ (already surpassing $1$ at $L = 5$ and growing linearly as $\Omega(L)$).
+  - *Epoch-level `Rot90`* ($R = L$, $L = 2, 4, 6, 8$, $N = 16 L + 32$): the zero-background antiderivative $M^{\mathrm{raw}}$ has exact $L^1$ norm $8, 64, 216, 512 = L^3$ on $Q_{00}$ and background `0.0e+00` on $Q_{01} \cup Q_{10} \cup Q_{11}$, confirming $\min_{f, g}\|M_{V_0, H_2} - f - g\|_1 \ge L^3$ (`LB/(4 K_V K_H) = 0.0800, 0.1322, 0.1869, 0.2420`, growing linearly in $L$).
+- **Test 3 (Theorem 19.1(3)):**
+  - *1D-integrated `H-sum`* on `Neon + 2 L^2 H_2` ($L = 2, 3, 4, 5$): universal lower bound $\frac12\sum_b\|M_{\bullet, b} D_y^*\|_1/(4 K_V K_H) = 0.5208, 0.6806, 0.8438, 1.0083 > 1$.
+  - *Oscillating Neon* `Neon + (H_2^+, H_2^-)^{L^2}` ($L = 2, 3, 4$): final $\#\mathrm{empty} = 4, 9, 16$, while $\sum_t|\Delta_t\#\mathrm{empty}| = 64, 270, 768$ (`ratio/(2 K_V K_H) = 0.4444, 0.5000, 0.5714`, growing as $\Theta(L)$).
+  - *`PURE-PAIRS-REV` refutation*: exact collision-free counterexamples at $(W, R) = (3, 2)$ ($14$ steps, $m = 6 > 5 = L_V^-$) and Neon $L = 3, 4, 5$ ($22, 38, 58$ steps; $m = 9 > 7$, $16 > 10$, $25 > 13$; `coll = 0`, `met = m/m`, `x < q` everywhere).
+- **Test 4 (Theorem 19.2):** Zero violations across `300` random 4-sign words ($m = 16$) for exact conservation (19.5), `400` pure-BLUE/RED words ($m = 20$) for (19.6), `800` 3-sign words ($m = 20$, all four omitted signs) for (19.7), `400` 4-sign 2-block `BLUE` $\circ$ `RED` & `RED` $\circ$ `BLUE` words ($m = 22$) for (19.8) plus direct verification of the injective jump-front map $(x_1, y_0) \mapsto (k, l)$ across `40` words (`0` collisions), and `200` $\mathbb Z_{32}^2$ interval-shift words for the active-band bound (19.9).
+- **Test 5 (4-Sign Causal Master Conjecture Audit):** Across simulated annealing on $\mathbb Z^2$ ($m = 18$, plus earlier $m = 22$ runs in `scratch/test_causal_deep.c`) and $\mathbb Z_{16}^2$ ($m = 14$, plus $\mathbb Z_{15}^2$ $m = 18$): `max(er - C_row) = +0`, `max(J_rec^row - 0.5*VH) = +0.00`, `max(er - 2*VH) = +0` (`0` violations).
+
+#### 2. Sharpened Master Open Target `[HEURISTIC]`
+Theorem 19.2 isolates the **exact** remaining core of `(COMB-TV)` and `(COMB-FOLD-ALL)` (and, in the continuum, Carbon's Theorem 24.2 with $\Lambda = 1$):
+- **4-Sign Causal Master Conjecture (proved in Theorem 19.2 for all 2-sign, all four 3-sign, $C_{\mathrm{row}} = 0$, and all 4-sign 2-block `BLUE` $\circ$ `RED` / `RED` $\circ$ `BLUE` words, with zero SA violations up to $m = 22$):**
+  For **every** 4-sign half-plane composition $P$ on $\mathbb Z^2$ ($m_{\mathrm{sw}} = \infty$),
+  $$
+  \#\mathrm{empty}_{\mathrm{row}}(P) \ \le\ C_{\mathrm{row}}(P)
+  \quad\Longleftrightarrow\quad
+  \|M^{\mathrm{row}}(P) - 1\|_1 \ \le\ \#\big\{(a, b) : V_a \text{ before } H_b\big\}
+  $$
+  (and on $\mathbb Z_N^2$ with interval shifts, $\#\mathrm{empty}_{\mathrm{row}}(P) \le 2\,\#\{(a, b) : V_{I_a} \text{ before } H_{J_b}\}$). Summing rows and columns immediately yields $\#\mathrm{empty}_{\mathrm{row}} + \#\mathrm{empty}_{\mathrm{col}} \le 2 K_V K_H$ and $|\mathcal M_{\mathrm{fold}}^{\mathrm{ep}}| \le 4 K_V K_H$ with exact constant $1$.
+- **Exact open step:** Extend Theorem 19.2(4) from $2$ color blocks (`BLUE` $\circ$ `RED`, where the $K_1$ non-increasing $R$-fronts $X_k$ and $K_2$ non-decreasing $B$-fronts $Y_l$ intersect at most once) to $3$ color blocks (`BLUE`$_2$ $\circ$ `RED`$_1$ $\circ$ `BLUE`$_1$, which already contains all $2$-epoch interval maps $H \circ V$ with arbitrary $m_{\mathrm{sw}} = \infty$ inside each block) and general $r$ color blocks. Note that `DEL-MIN` for the causal law — $\exists k \in \{1, \dots, m\}:\; \#\mathrm{empty}_{\mathrm{row}}(P) - \#\mathrm{empty}_{\mathrm{row}}(P \setminus \{S_k\}) \le C_{\mathrm{row}}(P) - C_{\mathrm{row}}(P \setminus \{S_k\})$ — also survived $19{,}200$ SA evaluations at $m = 10, 14$ with `max excess = 0` (`scratch/test_3block_and_delmin_causal.c`) and offers a second independent inductive entry point.

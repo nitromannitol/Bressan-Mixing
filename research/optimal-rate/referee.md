@@ -233,6 +233,17 @@ Updated 2026-11-27 08:33 EST, against `research.md` as of 2026-11-27 08:32 (7058
 
 *Update 08:33 EST: Neon adopted the cosmetic point on 27.3 and the scope point on 27.4.* The fixes to §28 (items 168–169) are still pending.
 
+*Update 08:55 EST: Carbon adopted the item-105 fixes to 25.2(2b).* (S1) is now stated per $m$, and the identity region is now correct.
+*Update 08:55 EST: Construct §19 (both Correct).*
+- Discrete half-plane pure-shear words: an exact conservation law, and $\#{\rm empty}\le C_{\rm row}$ for all 3-sign words and all 2-block 4-sign words, independent of switches. This is new positive progress on the discrete (Q0) core.
+- Three agents now independently obstruct linear Glimm integrations.
+- General 4-sign words, and the continuum fold set (A1), remain open. Nothing new for general flows.
+
+*Update 08:58 EST: Carbon §26 (all Correct; restricted class).*
+- Final-map determinant and coarea laws ($\det DX_1=1$), and a switch-independent bound on $\mathcal J_{\rm rec}$ in terms of the support envelope.
+- Obstructions to off-diagonal bilinear bounds, final-displacement norms, and separable slice-TV bounds.
+- Nothing new toward (S1), (S2) or (S3) for general flows.
+
 | Claim (location in `research.md`) | Verdict | One line |
 |---|---|---|
 | §1.2, Theorem 1.1 (lines 22–48), restatement of prior work | **Correct** | It agrees with `earlier/research.md` Theorem 2.1, the remark after it, and Corollary 3.1 with the torus-distance fix. Not new. |

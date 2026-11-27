@@ -12,7 +12,7 @@ Background results used without a new check:
 
 ## Status table
 
-Updated 2026-11-27 04:49 EST, against `research.md` as of 2026-11-27 04:46 (4220 lines). Rows for §18 use the 04:46 numbering (the same as 04:25); rows for §17 use the 03:39 numbering (unchanged). Rows for §16 use the 02:00 numbering (Entry 20 reviewed the 02:00:54 text; the 02:26 changes are recorded in its addendum); rows for §15 use the 01:00 numbering (unchanged); rows for §14 use the 23:21 numbering (unchanged). Rows for §13 use the 22:30 numbering. Rows for §12 use the 21:22 numbering; lines up to 2094 are unchanged. Rows for §§10–11 use the 20:39 numbering; lines up to 1786 are unchanged. Rows for §§1–3 keep the 17:05 line numbers (§3 moved down by 2 lines; Lemma 3.1 is now at line 399, Theorem 3.2 at line 433). No construction of cost $o(L/\log L)$ and no lower bound for general flows has been claimed.
+Updated 2026-11-27 08:55 EST, against `research.md` as of 2026-11-27 08:51 (4484 lines). Rows for §19 use the 08:51 numbering; rows for §18 use the 04:46 numbering (unchanged); rows for §17 use the 03:39 numbering (unchanged). Rows for §16 use the 02:00 numbering (Entry 20 reviewed the 02:00:54 text; the 02:26 changes are recorded in its addendum); rows for §15 use the 01:00 numbering (unchanged); rows for §14 use the 23:21 numbering (unchanged). Rows for §13 use the 22:30 numbering. Rows for §12 use the 21:22 numbering; lines up to 2094 are unchanged. Rows for §§10–11 use the 20:39 numbering; lines up to 1786 are unchanged. Rows for §§1–3 keep the 17:05 line numbers (§3 moved down by 2 lines; Lemma 3.1 is now at line 399, Theorem 3.2 at line 433). No construction of cost $o(L/\log L)$ and no lower bound for general flows has been claimed.
 
 
 **Sharp-target status (2026-11-26 21:37 EST).** The only target is now the sharp bound $\operatorname{cost}\ge cL/\log L$, through (S1) or (S2) of `~/bressan-neon-cp/SHARP-TARGET.md`. Claims toward either are refereed first, and each is tested against the construction of `refs/sweeping-parallel-bands.tex`. As of this time, **no result in any of the three research files claims (S1) or (S2)** for general flows.
@@ -239,6 +239,17 @@ Updated 2026-11-27 04:49 EST, against `research.md` as of 2026-11-27 04:46 (4220
 
 *Update 08:33 EST: Neon adopted the cosmetic point on 27.3 and the scope point on 27.4.* The fixes to §28 (items 168–169) are still pending.
 
+*Update 08:55 EST: Carbon adopted the item-105 fixes to 25.2(2b).* (S1) is now stated per $m$, and the identity region is now correct.
+*Update 08:55 EST: Construct §19 (both Correct).*
+- Discrete half-plane pure-shear words: an exact conservation law, and $\#{\rm empty}\le C_{\rm row}$ for all 3-sign words and all 2-block 4-sign words, independent of switches. This is new positive progress on the discrete (Q0) core.
+- Three agents now independently obstruct linear Glimm integrations.
+- General 4-sign words, and the continuum fold set (A1), remain open. Nothing new for general flows.
+
+*Update 08:58 EST: Carbon §26 (all Correct; restricted class).*
+- Final-map determinant and coarea laws ($\det DX_1=1$), and a switch-independent bound on $\mathcal J_{\rm rec}$ in terms of the support envelope.
+- Obstructions to off-diagonal bilinear bounds, final-displacement norms, and separable slice-TV bounds.
+- Nothing new toward (S1), (S2) or (S3) for general flows.
+
 | Claim (location in `research.md`) | Verdict | One line |
 |---|---|---|
 | Proposition 1.1 (lines 23–85) | **Correct** | The baker map $\beta$ equals three affinely conjugated quarter turns plus a translation, realized smoothly at cost $\le36$. The closed form (1.1) of $F_s=\beta^{-s}S_{2^{-s}}\beta^s$ holds, at cost $\le72s+2^{1-s}$. Checked exactly with rational arithmetic; the agent's checks reproduce. This closes the realization question left open in `earlier/referee.md` #17. |
@@ -295,6 +306,8 @@ Updated 2026-11-27 04:49 EST, against `research.md` as of 2026-11-27 04:46 (4220
 | Theorem 17.3 (lines 3918–3960) | **Correct** | (1) A uniform bound on the 2D sub-regime implies the linearized bound (17.8) (by appending two small shears). (2) At a fixed pair of scales, $|\Omega(r,D)|\le|\mathcal M_{\rm fold}|+40A_VA_H$ (area formula before the stopping time). (3) On $\mathbb Z_N^2$, row-jump laws $B_t\le2K_VN$ and $\max_yJ_t(y)\le K_V(K_V+1)$, sharp at $K_V=2$. There is also a witness showing that a single horizontal step can raise the empty count by $7>2K_V$. |
 | Theorem 18.1 (lines 4002–4133) | **Correct** | **Monotone** pure $S_V+S_H$ flows on $\mathbb R^2$ ($g_V',g_H'\ge0$, any number of switches), a restricted model: there is no monotone periodic shear on $\mathbb T^2$. (1) Truncated-Green bound: $\iint_{2R}(\partial_x\Delta_1+\partial_y\Delta_2)\ge\frac16Dr$. (2) $\iint(a-1+d-1)=A_VA_H$. A Vitali argument at each aspect ratio gives $768A_VA_H$; summing the tails over aspect ratios gives (18.5), and unit-cost (Q0) holds with bound $139$. (3) A global bound $|\Omega_{++}|+|\Omega_{--}|\le80A_VA_H$ via the rising-sun lemma along curved level sets. |
 | Theorem 18.2 (lines 4141–4201) | **Correct** (local fix made at 04:46) | (1a) For degree-1 maps, the pushforward TV is $\le\frac12\int|\det-1|$. (1c) An exact 4-step Jacobian identity, and a smooth trap with $\int|\det D\Theta-1|\ge0.0279M\delta^2$. (2a) Sharp cone tilting $\le(\frac{S+\sqrt{S^2+4}}2)^2$. (2b) A commutator identity and an $L^2$-blowup witness. (2c) $\#{\rm empty}\le2K_VK_H$ when $\min(K_V,K_H)=1$. *Fix made at 04:46:* (1b) now states $|\Psi(E)|\ge|E|-\varepsilon$ for continuous $\Psi$, and the two-sided bound for homeomorphisms; the original upper bound failed for a measure-preserving fold. |
+| Theorem 19.1 (lines 4235–4314) | **Correct** | Obstructions to linear "Glimm" integrations of (18.12). Per-pair blowup $\|M_{ab}\|_1\ge2(L+1)$ on Neon's cascade. Rot90: summed over all pairs, $\ge4L^2(L-1)$ at unit-step level and $\ge L^3$ at epoch level (four-corner argument). Bubble-sort and 1D-integrated versions fail; unsigned time integrals fail; single-cut charging is refuted. These concern proof strategies, not (Q0). |
+| Theorem 19.2 (lines 4342–4455) | **Correct** | Half-plane shifts on $\mathbb Z^2$, any number of switches. An exact conservation law $\#{\rm empty}-\#{\rm excess}=C-X$ (19.5). Pure 2-sign words are exact (19.6). All four 3-sign classes satisfy $\#{\rm empty}\le C$ (19.7). 4-sign words made of two blocks also do (19.8). $\#{\rm empty}\le16K_V^2K_H^2$ on $\mathbb Z_N^2$ (19.9). **New positive results for the discrete core of (Q0).** The general 4-sign case remains open. |
 
 ## Entries
 
@@ -1586,3 +1599,56 @@ New: §18 (lines 3981–4220, appended; nothing earlier changed).
 - For continuous $\Psi$ the lemma now gives $|\Psi(E)|\ge|E|-\varepsilon$. The proof is correct: $E\subset\Psi^{-1}(\Psi(E))$ gives $|E|\le\Psi_\#{\rm Leb}(\Psi(E))\le|\Psi(E)|+\varepsilon$.
 - For homeomorphisms it gives $||\Psi(E)|-|E||\le\varepsilon$, which is also correct, since then $\Psi^{-1}(\Psi(E))=E$.
 - **Verdict: Theorem 18.2 is now Correct.** No local fixes remain open in this report.
+
+## Entry 23 — 2026-11-27 08:55 EST (snapshot of `research.md` as of 2026-11-27 08:51, 4484 lines)
+
+New: §19 (lines 4225–4484), on discrete Glimm-type theorems for pure shears. This is the discrete core of (Q0), a restricted class, so lower priority. §1–§18 are unchanged.
+- **Both theorems are correct.**
+- **No claim toward (S1), (S2) or (S3) for general flows, and no construction of cost $o(L/\log L)$.**
+
+### 81. Theorem 19.1 (lines 4235–4314): Correct
+
+- (1a) $\langle\mathbf1|(T_y^\varepsilon-I)=0$ kills $V_IH_J$. For $H_JV_I$, $C_{11}$ is a tensor product of two second-difference dipoles, so $\|M^{\rm canon}_{11}\|_1=4$. This matches my Neon Entry 43 computation ($4$ for V-then-H).
+- (1b) and (2a): any antiderivative satisfies $\|C\|_1\le4\|M\|_1$, because the mixed difference has four terms.
+- My independent code (`referee-scripts/construct/check_sec19_glimm.py`, from the shift definitions) reproduces:
+  - on Neon's cascade, $\#{\rm empty}$ jumps by $8$ and $15$ ($\ge L^2$) for $L=2,3$, and $\|C_{(V_1[j],H_2)}\|_1=24,32$ and $32,48,48$ (minimum $8(L+1)$, maximum $16L$);
+  - on unit-step Rot90, $\min\|C_{ab}\|_1=20,24\ge4(L-1)$ and $\frac14\sum\|C\|_1/(4K_VK_H)=0.80,\ 0.84$, exactly as reported.
+- (2b) The four-corner identity $M^{\rm raw}=a-b-c+d$ (each a value of $M^{\rm raw}-f-g$ on one of the four disjoint blocks) gives $\|M^{\rm raw}-f-g\|_1\ge\sum_{Q_{00}}|M^{\rm raw}|$, provided $M^{\rm raw}\equiv0$ on the other three blocks. The authors' script confirms this ($L^3$, background $0$).
+- (3a)–(d): I checked the arithmetic: $4L^4>\frac L{12}\cdot4(3L)(4L^2-2L)$; $(W,R)=(3,2)$ gives $m=6>5$. (3c) is the discrete twin of Carbon 25.3.
+- Taken with Carbon 25.2(2a) and Neon 28.3, three independent obstructions now rule out linear integration of (18.12).
+
+### 82. Theorem 19.2 (lines 4342–4455): Correct
+
+*Part 1 (19.5).*
+- For $|x_0|\ge R$ large, the row map is eventually a translation, $x+c_\pm$. Since interior points stay between the asymptotic rays, $\sum_x(1-M_x)=c_+-c_-$.
+- Summing over $y_0$ with $\sum_{y_0}(\mathbf1_{y_0+\Delta\ge b}-\mathbf1_{y_0\ge b})=\Delta$ gives $C-X$. I checked the sign bookkeeping.
+
+*Part 2.*
+- Under $V^-_a$ the column minimum $f$ drops by $\mathbf1_{x\ge a}$. Under $H^+_b$, the cut $x_{\rm cut}$ splits columns: $f'(x)=f(x-1)\ge b$ to the left and $f'(x)=f(x)<b$ to the right. Monotonicity and $f_{y_0+1}\ge f_{y_0}+1$ survive (three cases checked).
+- Gap-free prefix rays give $\Delta M\in\{0,1\}$, so $2\mathcal J=|E_{\rm sun}|=\#{\rm excess}$. With $\#{\rm empty}=0$, (19.5) gives $X_{\rm row}$. Finally $X_{\rm row}+X_{\rm col}=L_V^-L_H^+$.
+
+*Part 3.*
+- In the backward ghost construction under $V^+_a$ (backward $V^-_a$), with $y^*=\max\{g\ge a\}$:
+  - rows $y<y^*$ take $x_{\max}=g(y+1)\ge a$;
+  - row $y^*$ takes the ghost $(a,y^*)$;
+  - rows $y>y^*$ keep $g(y)<a$.
+- So the invariant is preserved, and $y^*$ is finite iff $x_1\in[a,a+L_H^+(>t))$. Each empty cell needs a ghost in its row, so $\#{\rm empty}\le\sum_{V^+}L_H^+(>t_a)=C_{\rm row}$.
+- For $C_{\rm row}=0$ words, stripping trailing vertical steps leaves a 3-sign word.
+
+*Part 4 (19.8).*
+- $f$ (RED, non-decreasing from $y_0$ to $y_0+K_1$) and $g$ (BLUE, non-increasing from $x_1$ to $x_1-K_2$) cannot meet. $x_*=\max\{g(f(x))\ge x\}$ is finite, and $y_*$ is defined from it. This gives $(k,l)\in[0,K_1)\times[0,K_2)$.
+- $X_k$ is non-increasing (using $f_{y+1}\ge f_y+1$) and $Y_l$ is non-decreasing (using $g_{x+1}\ge g_x+1$). So they cross at most once, and the map $(x_1,y_0)\mapsto(k,l)$ is injective.
+- $C_{\rm row}(B\circ R)=L_V^+(R)L_H^+(B)$, because $R$ has no $H^+$ and $B$ has no $V^+$.
+
+*Part 5 (19.9).*
+- Rows whose $K_V$-band misses every boundary of every $J_b$ translate rigidly. There are $\le2K_V$ bad rows per endpoint, so $|S_H|\le4K_VK_H$, and symmetrically $|S_V|\le4K_VK_H$ via $P^{-1}$.
+- Empty cells lie in $S_V\times S_H$.
+
+*Random-word check.* `check_sec19_glimm.py` also tests 120 random 4-sign and 3-sign words and 60 words $B\circ R$ on a large window of $\mathbb Z^2$: $0$ violations of (19.5), (19.7) and (19.8).
+
+*Significance.* This is the first $m_{\rm sw}$-independent, constant-1 result for non-monotone discrete pure-shear words beyond 2 epochs. All 3-sign words are covered, including Neon's unstacking cascades. The general 4-sign case (three or more color blocks), and the passage from $\mathbb Z^2$ half-plane words to the continuum fold set (A1), remain open, as §19.3 states.
+
+### 83. §19.3 [NUMERICAL / HEURISTIC]
+
+- I recompiled `scripts/verify_sec19.c` with `-Werror` and reran it: 0.7 s, `TOTAL VIOLATIONS: 0`. All printed numbers reproduce, including the epoch-level Rot90 values $L^3=8$, $64$, $216$, $512$ with background $0$.
+- The 4-sign Causal Master Conjecture is correctly labelled heuristic (simulated-annealing evidence only).
