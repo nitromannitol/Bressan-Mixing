@@ -10,7 +10,7 @@ identical in the two files, that the proofs in `Solution.lean` use no axioms bey
 `Classical.choice` and `Quot.sound`, and that the Lean kernel accepts them. A reader who trusts
 Mathlib therefore needs to read only this file to know what is proved.
 
-The definitions below are copied verbatim from the statement modules. This also fixes the names
+The definitions below are copied verbatim from `Bressan/Statement.lean`. This also fixes the names
 of the auxiliary lemmas that Lean generates for their definitions.
 
 ## The setting
@@ -78,6 +78,15 @@ total variation of `g` over a period. A composition is a list of moves, applied 
   vertical shears of cost at most `2B + 15J + 3`.
 * `Bressan.Turns.stripes_lower_bound`: Corollary 3 of the same paper, `StripesLowerBound`.
 * `Bressan.Turns.pairs_bound`: Lemma 4 of the same paper, `PairsBound`.
+
+* In `Bressan.TwoDirections`, `increments_bound` and `shear_area_bound` are Lemmas 1 and 2 of
+  *Mixing by turns and shears in two directions*. They estimate the areas of an increment set
+  in the plane and a set of trajectories of periodic step shears.
+* `pairs_bound` and `pairs_bound_coarse` give Proposition 3 and its consequence for the
+  integrated positive logarithmic stretch of truncated distance.
+* `lower_bound` gives the lower bound (1) for turns and periodic BV shears in either direction.
+  The declarations `construction_cost` and `sharpness` give the explicit construction cost
+  and the matching order for every fixed mixing fraction.
 -/
 
 /-! Bressan's unit torus is represented by periodic lifts to the Euclidean plane.
@@ -568,6 +577,15 @@ def ConstructionCost : Prop :=
     cost ms ≤ 2 * B + 15 * J + 3 ∧
     volume ((compose ms '' Turns.stripes 1) ∆ Turns.stripes (1 / (B ^ J : ℕ))) = 0
 
+/-- The coarser inequality following (12), with the mass of the coupling bounded by one. -/
+def PairsBoundCoarse : Prop :=
+  ∀ {ε : ℝ} (hε : 0 < ε) (hε₁ : ε < 1) (ms : List Move)
+    (hms : ∀ m ∈ ms, m.Valid) {μ : Measure (Turns.TwoTorus × Turns.TwoTorus)}
+    (hμ : Turns.MarginalsLe μ),
+    (∫ p, max 0 (Real.log (Turns.truncDist ε (compose ms p.1) (compose ms p.2) /
+      Turns.truncDist ε p.1 p.2)) ∂μ) ≤
+      400 * (1 + cost ms) * (1 + Real.log (1 + Real.log (1/ε)))
+
 /-- For each fixed mixing fraction the upper bound has order $L / \log L$ at every
 sufficiently small radius. -/
 def Sharpness : Prop :=
@@ -782,12 +800,7 @@ theorem shear_area_bound : ShearAreaBound := sorry
 
 theorem pairs_bound : PairsBound := sorry
 
-theorem pairs_bound_coarse {ε : ℝ} (hε : 0 < ε) (hε₁ : ε < 1) (ms : List Move)
-    (hms : ∀ m ∈ ms, m.Valid) {μ : Measure (Turns.TwoTorus × Turns.TwoTorus)}
-    (hμ : Turns.MarginalsLe μ) :
-    (∫ p, max 0 (Real.log (Turns.truncDist ε (compose ms p.1) (compose ms p.2) /
-      Turns.truncDist ε p.1 p.2)) ∂μ) ≤
-      400 * (1 + cost ms) * (1 + Real.log (1 + Real.log (1/ε))) := sorry
+theorem pairs_bound_coarse : PairsBoundCoarse := sorry
 
 theorem lower_bound : LowerBound := sorry
 

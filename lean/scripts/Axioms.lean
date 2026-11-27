@@ -1,5 +1,7 @@
 import Bressan
 
+set_option format.width 200
+
 #print axioms Bressan.counterexample
 #print axioms Bressan.no_logarithmic_lower_bound
 #print axioms Bressan.all_small_radii
