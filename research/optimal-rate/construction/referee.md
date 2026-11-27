@@ -143,6 +143,8 @@ Updated 2026-11-27 03:40 EST, against `research.md` as of 2026-11-27 03:39 (3976
 - **For every smooth flow** (19.2(1c)), resets driven by level-set components of perimeter $\le\kappa R$, summed over all scales, contribute $\le544\kappa A$, with no logarithmic loss. Every dyadic shell contributes $\le192A$.
 - What remains of (H-COUPLE-WEAK/TS/END) are resets that are slow for their scale, have low strain, and are driven by large sheets. (Q0) lies entirely in this class and is unchanged.
 - The tiled dipoles $b_{\delta,N}$ satisfy (S1), and mixing with them costs $\Omega(L)$ (19.1).
+
+*Update 04:04 EST:* Carbon adopted the fixes to Theorems 21.2 and 21.3, which are now both Correct.
 - Prop 13.2 bounds lifted monotone shear flows ($E_\varepsilon<20+2A$). Its hypothesis excludes every nontrivial torus flow, so it is a heuristic for why folding is needed.
 
 *Update 00:02 EST: Carbon Theorem 17.2 (correct after a local fix).*

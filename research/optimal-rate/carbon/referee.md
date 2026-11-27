@@ -9,7 +9,7 @@ Background results used without a new check:
 
 ## Status table
 
-Updated 2026-11-27 03:45 EST, against `research.md` as of 2026-11-27 03:42 (2677 lines). §21 rows use the 03:42 numbering; §20 rows use the 02:51 numbering; §19 rows use the 02:19 numbering (unchanged); §18 rows use the 01:31 numbering (unchanged); §17 rows use the 23:58 numbering (unchanged). §16 rows use the 21:45 numbering. §15 rows use the 20:53 numbering; lines up to 1700 are unchanged from 20:09 except line 1623. Line numbers: §§1–3.1 unchanged; Proposition 3.3 is at line 418, Theorem 3.4 at line 428; §7 rows use the current numbering (Theorem 7.2 at line 774, Proposition 7.5 at line 895); Theorem 8.1 is at line 965; §9 rows use the 17:49 numbering (unchanged at 18:19), §10 rows the 18:19 numbering (unchanged at 18:36), §11 rows the 18:36 numbering (unchanged at 19:08), §12 rows the 19:08 numbering (unchanged at 19:59), §13 rows the 19:59 numbering (unchanged at 20:09), §14 rows the 20:09 numbering. No lower bound for general flows has been claimed. Theorem 9.1 shows that the route through $\eta^*$ (Theorem 7.2) is empty.
+Updated 2026-11-27 04:04 EST, against `research.md` as of 2026-11-27 04:03 (2677 lines). §21 rows use the 04:03 numbering (the same as 03:42); §20 rows use the 02:51 numbering; §19 rows use the 02:19 numbering (unchanged); §18 rows use the 01:31 numbering (unchanged); §17 rows use the 23:58 numbering (unchanged). §16 rows use the 21:45 numbering. §15 rows use the 20:53 numbering; lines up to 1700 are unchanged from 20:09 except line 1623. Line numbers: §§1–3.1 unchanged; Proposition 3.3 is at line 418, Theorem 3.4 at line 428; §7 rows use the current numbering (Theorem 7.2 at line 774, Proposition 7.5 at line 895); Theorem 8.1 is at line 965; §9 rows use the 17:49 numbering (unchanged at 18:19), §10 rows the 18:19 numbering (unchanged at 18:36), §11 rows the 18:36 numbering (unchanged at 19:08), §12 rows the 19:08 numbering (unchanged at 19:59), §13 rows the 19:59 numbering (unchanged at 20:09), §14 rows the 20:09 numbering. No lower bound for general flows has been claimed. Theorem 9.1 shows that the route through $\eta^*$ (Theorem 7.2) is empty.
 
 
 **Sharp-target status (2026-11-26 21:37 EST).** The only target is now the sharp bound $\operatorname{cost}\ge cL/\log L$, through (S1) or (S2) of `~/bressan-neon-cp/SHARP-TARGET.md`. Claims toward either are refereed first, and each is tested against the construction of `refs/sweeping-parallel-bands.tex`. As of this time, **no result in any of the three research files claims (S1) or (S2)** for general flows.
@@ -140,6 +140,8 @@ Updated 2026-11-27 03:45 EST, against `research.md` as of 2026-11-27 03:42 (2677
 - **For every smooth flow** (19.2(1c)), resets driven by level-set components of perimeter $\le\kappa R$, summed over all scales, contribute $\le544\kappa A$, with no logarithmic loss. Every dyadic shell contributes $\le192A$.
 - What remains of (H-COUPLE-WEAK/TS/END) are resets that are slow for their scale, have low strain, and are driven by large sheets. (Q0) lies entirely in this class and is unchanged.
 - The tiled dipoles $b_{\delta,N}$ satisfy (S1), and mixing with them costs $\Omega(L)$ (19.1).
+
+*Update 04:04 EST:* Carbon adopted the fixes to Theorems 21.2 and 21.3, which are now both Correct.
 - Prop 13.2 bounds lifted monotone shear flows ($E_\varepsilon<20+2A$). Its hypothesis excludes every nontrivial torus flow, so it is a heuristic for why folding is needed.
 
 *Update 00:02 EST: Carbon Theorem 17.2 (correct after a local fix).*
@@ -205,8 +207,8 @@ Updated 2026-11-27 03:45 EST, against `research.md` as of 2026-11-27 03:42 (2677
 | Theorem 20.1 (lines 2409–2442) | **Correct** (local fix made at 03:28) | (1) Neither $m^{\rm end}$ nor $m_{\rm net}$ dominates the other flow by flow (two explicit unit-cost flows). (2) **(H-COUPLE-WEAK):** a ramp-gated, scale-normalized signed-flux trigger, with expansion by $\frac32$ and a between-reset bound $<768(1+\mathcal R_*)$ **without Gronwall**. It implies (S1); it is open. *Fix made at 03:28:* the stage-1 flux $|\mathcal J_1|<4\varepsilon$ is now included, and with $\alpha_\varepsilon=48\varepsilon$ the stage-2 flux is $>10.56\varepsilon$, so $|\mathcal J|>6.56\varepsilon>2r_0$. (H-COUPLE-WEAK) is now called a segment-wise relaxation. |
 | Theorem 20.2 (lines 2446–2479) | **Correct** | (1) $\|v-\bar v\|_2\le\frac1{\sqrt2}\|Dv\|_1$, which bounds comoving path lengths in $L^2$ by the cost. Hence, **for every smooth flow**, resets with $r_r\ge{\rm cost}(b|_I)^\alpha$, $\alpha<\frac12$, contribute $\le\frac{17}{1-2^{-(1-2\alpha)}}(1+A)$. (2) The threshold $\frac12$ is sharp: a crossed-dipole flow of cost $\delta$ with zero strain along the pair forces a reset on area $\asymp\delta$ at $r_0\asymp\delta^{1/2}$. So per-window bounds cannot simply be summed below ${\rm cost}^{1/2}$. |
 | Theorem 21.1 (lines 2517–2555) | **Correct** | For any smooth flow and any partition of the weak (or end) resets into single-shell clusters with space-time tubes: $\iint m_{\rm trans+weak}\le48\,M_{\rm ov}\,\mathrm{cost}(b)$, where $M_{\rm ov}$ is the overlap multiplicity of the tubes (measured with weight $|Db|$). A tool: it gives (S1)-type bounds only where $M_{\rm ov}=O(1)$ can be shown. |
-| Theorem 21.2 (lines 2563–2597) | **Correct after a stated local fix** | Flows made of packets with disjoint open comoving space-time boxes: $\iint m\le\sum_\alpha(4+9M_\alpha)|Q_\alpha|$, where $M_\alpha=\int\|Db_\alpha\|_\infty$. This settles every ensemble of cost-saturated packets with $M_\alpha\le M_0$, including multiscale ensembles of Carbon's dipoles. *Fix:* the claim $\sum_\alpha\delta_\alpha\le M_{\rm pkt}\,\mathrm{cost}(b)$ in Part 2 is false when packets overlap ($b_2=-b_1$ gives cost $0$); restrict Part 2 to disjoint packets. |
-| Theorem 21.3 (lines 2605–2646) | **Correct after a stated local fix** | (1) Local Loomis–Whitney bounds: $\frac12$ for compact support (not sharp: the same proof gives $\frac1{2\sqrt2}$), $\sqrt2$ on squares, $2$ on rectangles of aspect ratio $\le3$. (2) A random-shift comoving-box tree for any smooth flow: saturated leaves have area $\le e\delta/\kappa_0$, and the remaining trajectories stay in comoving boxes of diameter $<r_*$. *Fix:* $c_Q^2/W_k^2\le4c_Q^2/|Q|$, not $\le c_Q^2/|Q|$, so the escape bound is $4096eK_4^3\kappa_0\delta$, not $1024e$. |
+| Theorem 21.2 (lines 2563–2597) | **Correct** (local fix made at 04:03) | Flows made of packets with disjoint open comoving space-time boxes: $\iint m\le\sum_\alpha(4+9M_\alpha)|Q_\alpha|$, where $M_\alpha=\int\|Db_\alpha\|_\infty$. This settles every ensemble of cost-saturated packets with $M_\alpha\le M_0$, including multiscale ensembles of Carbon's dipoles. *Fix made at 04:03:* Part 2 is now stated only for disjoint packets, where $\mathrm{cost}(b)=\sum_\alpha\delta_\alpha\ge\frac{\kappa_0}{4+9M_0}N\mu(G)$. |
+| Theorem 21.3 (lines 2605–2646) | **Correct** (local fix made at 04:03) | (1) Local Loomis–Whitney bounds: $\frac1{2\sqrt2}$ for compact support, $\sqrt2$ on squares, $2$ on rectangles of aspect ratio $\le3$. (2) A random-shift comoving-box tree for any smooth flow: saturated leaves have area $\le e\delta/\kappa_0$, and the remaining trajectories stay in comoving boxes of diameter $<r_*$. *Fix made at 04:03:* the escape constant is now $4096e$ (using $|Q|\le4W_k^2$); the compact-support constant is $\frac1{2\sqrt2}$ and "sharp" is dropped; the coefficients in (1b) are corrected. |
 
 ## Entries
 
@@ -1513,3 +1515,20 @@ New: §21 (lines 2490–2656), with Theorems 21.1–21.3 on (H-COUPLE-WEAK) for 
 
 - I recompiled `scripts/verify_sharp_target_s1_s2.c` with `-Werror` and reran all of it: 0.9 s, every test passes. Test 7 reproduces exactly: $C_0=1.599$, $M_0=98.44$, nested ratio $0.11725$ at $K=2$ and $K=8$, Z-order $0.6253$ at $K=2,3$, coarse $0.0000$, the LW ratio $0.25107$, aspect $1.99$, $1.13111\le1.21$.
 - The test does not exercise the escape-set bound of 21.3(2).
+
+## Entry 26 — 2026-11-27 04:04 EST (snapshot of `research.md` as of 2026-11-27 04:03, 2677 lines)
+
+The only changes are in §21, and they adopt every point of items 88–89. The line numbers are unchanged.
+
+### 91. Theorems 21.2 and 21.3: now Correct
+
+*Theorem 21.2, Part 2 (line 2580).*
+- The false inequality for overlapping packets is gone. Part 2 now assumes disjoint interiors, so $\mathrm{cost}(b)=\sum_\alpha\delta_\alpha$.
+- It concludes: if $\mu(G)>0$ and every pair in $G$ has $\ge N$ counted resets, then $\mathrm{cost}(b)\ge\frac{\kappa_0}{4+9M_0}N\mu(G)$. This follows from (21.3), since $N\mu(G)\le\iint m\,d\mu\le\sum_\alpha(4+9M_\alpha)|Q_\alpha|\le\frac{4+9M_0}{\kappa_0}\sum_\alpha\delta_\alpha$.
+
+*Theorem 21.3.*
+- (1a) now reads $\|v\|_2\le\frac1{2\sqrt2}\|Dv\|_1$, with proof $\frac14ab\le\frac18(a^2+b^2)\le\frac18\|\nabla f\|_1^2$. "Sharp" is removed from the title, the statement and the introduction.
+- (1b): the coefficients are now $\frac{A_1}{A_2}a^2+2ab+\frac{A_2}{A_1}b^2$.
+- (2): the proof states $|Q|\in[W_k^2,4W_k^2]$ and uses $W_k^{-2}\le4|Q|^{-1}$. This gives $|\mathcal E_{\rm esc}(Q)|<4096K_4^2\kappa_0c_Q$ and $|\mathcal E_{\rm esc}|<4096eK_4^3\kappa_0\delta$, in (21.8) and in the introduction.
+
+**Verdicts: Theorem 21.2 Correct; Theorem 21.3 Correct.** No local fixes remain open in this report.
