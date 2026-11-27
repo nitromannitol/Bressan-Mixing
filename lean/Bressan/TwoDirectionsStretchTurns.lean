@@ -108,6 +108,11 @@ private theorem integrable_hitLog {ε : ℝ} (hε : 0 < ε) (hε₁ : ε < 1)
     Integrable (hitLog ε w i) μ :=
   (integrable_pref_stretch hε hε₁ w hw i).indicator (measurableSet_hit w hw i)
 
+theorem integrable_turnStretch {ε : ℝ} (hε : 0 < ε) (hε₁ : ε < 1) (w : List StepMove)
+    (hw : ∀ m ∈ w, m.Valid) {μ : Measure Pair} [IsFiniteMeasure μ] :
+    Integrable (turnStretch ε w) μ :=
+  integrable_finsetSum _ fun i _ => integrable_hitLog hε hε₁ w hw i
+
 theorem integral_turnStretch_le {ε : ℝ} (hε : 0 < ε) (hε₁ : ε < 1)
     (w : List StepMove) (hw : ∀ m ∈ w, m.Valid) {μ : Measure Pair} (hμ : Turns.MarginalsLe μ) :
     (∫ p, turnStretch ε w p ∂μ) ≤ 10*totalTurnCost w := by
