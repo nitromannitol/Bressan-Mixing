@@ -51,6 +51,10 @@ For a shear that translates each of a family of parallel strips by one of two am
 - Heat-kernel and resolvent energies of the two colors at many scales give partial bounds. Examples with stripes and with many narrow shear layers show that these energies do not control the cost. [Resolvent energy](astra/conformal-log-energy.md) · [the shear layers](astra/capacity-and-displacement.md)
 - A smooth flow of arbitrarily small cost can make the boundary between the colors dense in the torus while moving very little area. [The example](astra/thin-fingers.md)
 
+## Superseded papers
+
+- After the disproof, the paper [An explicit lower bound for the cost of mixing](proofs/explicit-lower-bound.pdf) made the proof that the cost tends to infinity quantitative: every smooth divergence-free flow for which every disk of radius $\varepsilon<1/4$ meets both $X_1(A)$ and its complement in at least a quarter of its area costs at least $10^{-7}(\log^*(1/\varepsilon))^{1/48}-1$, where $\log^*$ is the iterated logarithm. The paper [A double logarithmic lower bound for the cost of mixing](../proofs/double-logarithmic-lower-bound.pdf) supersedes it with a lower bound of order $\log\log(1/\varepsilon)$.
+
 ## Folders
 
 - [proofs/](proofs/) contains the manuscripts above, with their LaTeX sources.
