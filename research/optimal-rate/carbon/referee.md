@@ -9,7 +9,7 @@ Background results used without a new check:
 
 ## Status table
 
-Updated 2026-11-27 05:57 EST, against `research.md` as of 2026-11-27 05:54 (3135 lines). §23 rows use the 05:54 numbering; §22 rows use the 04:45 numbering (unchanged); §21 rows use the 04:03 numbering (unchanged); §20 rows use the 02:51 numbering; §19 rows use the 02:19 numbering (unchanged); §18 rows use the 01:31 numbering (unchanged); §17 rows use the 23:58 numbering (unchanged). §16 rows use the 21:45 numbering. §15 rows use the 20:53 numbering; lines up to 1700 are unchanged from 20:09 except line 1623. Line numbers: §§1–3.1 unchanged; Proposition 3.3 is at line 418, Theorem 3.4 at line 428; §7 rows use the current numbering (Theorem 7.2 at line 774, Proposition 7.5 at line 895); Theorem 8.1 is at line 965; §9 rows use the 17:49 numbering (unchanged at 18:19), §10 rows the 18:19 numbering (unchanged at 18:36), §11 rows the 18:36 numbering (unchanged at 19:08), §12 rows the 19:08 numbering (unchanged at 19:59), §13 rows the 19:59 numbering (unchanged at 20:09), §14 rows the 20:09 numbering. No lower bound for general flows has been claimed. Theorem 9.1 shows that the route through $\eta^*$ (Theorem 7.2) is empty.
+Updated 2026-11-27 07:08 EST, against `research.md` as of 2026-11-27 07:00 (3324 lines). §24 rows use the 07:00 numbering; §23 rows use the 05:54 numbering (unchanged); §22 rows use the 04:45 numbering (unchanged); §21 rows use the 04:03 numbering (unchanged); §20 rows use the 02:51 numbering; §19 rows use the 02:19 numbering (unchanged); §18 rows use the 01:31 numbering (unchanged); §17 rows use the 23:58 numbering (unchanged). §16 rows use the 21:45 numbering. §15 rows use the 20:53 numbering; lines up to 1700 are unchanged from 20:09 except line 1623. Line numbers: §§1–3.1 unchanged; Proposition 3.3 is at line 418, Theorem 3.4 at line 428; §7 rows use the current numbering (Theorem 7.2 at line 774, Proposition 7.5 at line 895); Theorem 8.1 is at line 965; §9 rows use the 17:49 numbering (unchanged at 18:19), §10 rows the 18:19 numbering (unchanged at 18:36), §11 rows the 18:36 numbering (unchanged at 19:08), §12 rows the 19:08 numbering (unchanged at 19:59), §13 rows the 19:59 numbering (unchanged at 20:09), §14 rows the 20:09 numbering. No lower bound for general flows has been claimed. Theorem 9.1 shows that the route through $\eta^*$ (Theorem 7.2) is empty.
 
 
 **Sharp-target status (2026-11-26 21:37 EST).** The only target is now the sharp bound $\operatorname{cost}\ge cL/\log L$, through (S1) or (S2) of `~/bressan-neon-cp/SHARP-TARGET.md`. Claims toward either are refereed first, and each is tested against the construction of `refs/sweeping-parallel-bands.tex`. As of this time, **no result in any of the three research files claims (S1) or (S2)** for general flows.
@@ -201,6 +201,12 @@ Updated 2026-11-27 05:57 EST, against `research.md` as of 2026-11-27 05:54 (3135
 - 25.3 reduces alternating two-family shears on $\mathbb T^2$ to an open fold-set bound.
 - **(CORE-FLAT) and (S1) remain open.**
 
+*Update 07:08 EST: Carbon §24 (24.1 and 24.2 Correct; 24.3 Correct after a stated local fix).*
+- Record-set calculus and half-space coupling for pure $S_V+S_H$ flows.
+- A bound independent of switch count, conditional on an open concentration hypothesis $\Lambda$.
+- An unstacking-cascade obstruction with $n_{\rm ep}\ge5$ epochs to stepwise potentials for (Q0). The flow satisfies (S1), so it is not a counterexample.
+- Restricted class only. Nothing new toward (S1), (S2) or (S3) for general flows.
+
 | Claim (location in `research.md`) | Verdict | One line |
 |---|---|---|
 | Proposition 1.1 (lines 28–45) | **Correct** | A divergence-free trigonometric polynomial is a finite sum of shears, and Fejér means do not increase the cost. Elementary; it is the same observation as Proposition 3.2 of the Neon notes in another form. |
@@ -268,6 +274,9 @@ Updated 2026-11-27 05:57 EST, against `research.md` as of 2026-11-27 05:54 (3135
 | Theorem 23.1 (lines 2874–2965) | **Correct** | **Toward (Q0).** (1) A pocket identity on $\mathbb T$ with a monotone envelope: the fold set of $y+g(y)$ has measure $\le{\rm TV}(g)$. (2) A log-free torus cross rising-sun bound, $|\Omega_{\rm cross}(w_V,w_H)|\le64A_VA_H$. (3) Three-epoch non-monotone pure shear flows on $\mathbb T^2$: $\iint\mathcal I_V\mathcal I_H=A_VA_H$ exactly, the all-times fold set has measure $\le66A_VA_H$, and $|\Omega_{\rm Lag}|\le512A_VA_H$. |
 | Theorem 23.2 (lines 2973–3034) | **Correct** | (1) A smooth 2-step sawtooth with folds $>\frac14\delta^2$ but pushforward TV $\to0$: unstopped folds are not controlled by TV in the continuum. (2) Stopped folds are: $|\mathcal M^{(t,s)}_{\rm fold}|\le\frac{225}{89}\,{\rm TV}$ for any number of switches. (3) Four-epoch non-monotone flows: $|\mathcal M^{\rm all}_{\rm fold}|\le256A_VA_H$, $|\{\mathcal I_V\mathcal I_H\ge\frac1{16}\}|\le276A_VA_H$, $|\Omega(r,D)|\le296A_VA_H$. |
 | Theorem 23.3 (lines 3040–3102) | **Correct** | (1) Advected half-space areas are conserved across each epoch in the other direction, with a $\frac18A$ rate. (2) The stopped energy $\mathcal E_{1/16}$ is monotone, bounded per epoch, and sandwiched by $\frac54A_VA_H+\frac1{16}|\mathcal M_{\rm fold}|$. A 4-epoch focusing flow makes the unstopped $\iint\mathcal I_V\mathcal I_H/(A_VA_H)\gtrsim1/\delta$ while $\mathcal E_{1/16}\le17.25A_VA_H$. |
+| Theorem 24.1 (lines 3141–3210) | **Correct** | Calculus of the record set for circle lifts. A sharp Lipschitz constant $\frac12$ (24.1); oscillation strictly inside a pocket has no effect (24.2); a lower bound under nonnegative perturbation (24.3). Pure $S_V+S_H$ flows: the Eulerian record-hull foliation (24.4) and an evolution inequality (24.5). Restricted class. |
+| Theorem 24.2 (lines 3218–3259) | **Correct** | (1a) The record hull and the advected half-space differ by $\le\frac12A_V\mathcal J^{\rm row}_{\rm rec}$ (24.6). (1b) Fold sets are $\le\frac{225}{89}\mathcal J_{\rm rec}$ (from 23.10 and Neon 23.1(1)). (2) A bound independent of switches, $\le\frac12\Lambda A_VA_H$, **conditional** on the crossing-concentration hypothesis $\Lambda$, which is open. |
+| Theorem 24.3 (lines 3269–3291) | **Correct after a stated local fix** | An unstacking cascade with $n_{\rm ep}\ge5$ epochs: one epoch makes $\Delta\mathcal J^{\rm row}_{\rm rec}\ge0.37L^2/N^2>\frac{L}{210}A_VA_H(I_{\rm last})$ while the column and half-space terms stay fixed. So no stepwise potential built from these quantities works. It is an obstruction, not a counterexample (the flow satisfies (S1)). Two slips in the case enumeration of the other rows have one-line fixes (item 102). |
 
 ## Entries
 
@@ -1741,3 +1750,76 @@ New: §23 (lines 2838–3113, non-monotone folding cascades in the continuum on 
   - half-space differences $7\cdot10^{-7}$;
   - coarea $0.2486$;
   - unstopped $(18.79,37.40,74.37)$ against stopped $(0.329,0.329,0.332)$.
+
+## Entry 29 — 2026-11-27 07:08 EST (snapshot of `research.md` as of 2026-11-27 07:00, 3324 lines)
+
+New: §24 (lines 3115–3302), on record sets and half-space coupling for pure $S_V+S_H$ flows. This is (Q0)-related and restricted-class, so it was lower priority, after Neon §25.
+- **No claim toward (S1), (S2) or (S3) for general flows, and no construction of cost $o(L/\log L)$.**
+- 24.1 and 24.2 are correct. 24.3 is correct after a stated local fix.
+
+### 100. Theorem 24.1 (lines 3141–3210): Correct
+
+*Part 1.*
+- (a) The example gives $2\epsilon=\frac12\mathrm{TV}$.
+  - For piecewise-linear lifts with generic slopes, on each interval between combinatorial changes: the left pocket endpoints are fixed vertices, and $\dot b_i=-\frac1{m_i}\int_{a_i}^{b_i}\psi'$. So $\frac{d}{ds}\mathcal J=\int w_s\psi'$ with $w_s\in[0,1]$.
+  - Then $\int\psi'=0$ gives $|\int(w_s-\frac12)\psi'|\le\frac12\mathrm{TV}$.
+  - The passage to $C^1$ is sound: a point of $R(f)$ with $f'>0$ that lies in $E_{\rm sun}$ of infinitely many interpolants has $f(x)\in f(\{f'=0\})$, by Rolle at a grid local maximum. That set is null by 1D Sard.
+- (b) Replacing $\psi$ by its affine interpolation inside finitely many pockets leaves $M$ unchanged once $2\epsilon\|\psi\|<\mu_\delta$. The "in particular" holds because a compact subset of $E_{\rm sun}$ meets finitely many pockets.
+- (c) Checked case by case with $\Phi_f=\mathbf 1_{E_{\rm sun}}+\mathbf 1_R(1-f')_+$.
+
+*Part 2.*
+- (a) The half-plane Jordan argument: $\Gamma_0$ is a proper arc ending on $\{q\}\times\mathbb R$, and orientation preservation puts $\Gamma_1$ on its left. This gives strict monotonicity.
+  - Off the critical values, $\partial_{y_0}\widetilde Y=\frac1a$, using $ad-bc=1$.
+  - $\Psi^{\rm row}$ is a bijection from $R_+\cap\{a>0\}$ onto the complement of the critical values, with Jacobian $a$. This gives (24.4).
+  - The difference between $R$ and $R_+$ lies in $\{a=0\}$, where $(a-1)_+=0$; it can have positive measure, and the third form of (24.4) accounts for it correctly.
+- (b) $\mathcal J^{\rm row}$ is constant on $T_V$, because $\widehat X_1$ is frozen there.
+  - (24.5) follows from (24.2) with $\psi=g_H(\widehat X_2)$, reverse Fatou with the dominator from (24.1), and the Banach indicatrix applied to the capped record curve.
+
+### 101. Theorem 24.2 (lines 3218–3259): Correct (Part 2 conditional)
+
+- (1a) From $\|g\|_\infty\le\frac12\|g'\|_1$ we get $|y-\eta|$, $|y-\widetilde\eta|\le\frac12A_V$. Monotonicity in 24.1(2a) gives $\widetilde\eta=\eta$ on $\mathcal R^+_{\rm Eul}$.
+  - The layer-cake identity $\int|\mathbf 1_{\eta\le y_0}-\mathbf 1_{\widetilde\eta\le y_0}|dy_0=|\eta-\widetilde\eta|$, together with the periodic tiling, gives (24.6).
+  - $|[0,1)\setminus R_{+,y_0}|\le|E_{\rm sun}|+\int_R(1-a)_+=\mathcal J^{\rm row}(y_0)$.
+- (1b) Is (23.10), verified in Entry 28, composed with Neon 23.1(1) (TV $\le\mathcal J_{\rm rec}$).
+- (2) Integrate (24.5) under the $\Lambda$ hypothesis, then integrate by parts: $\int A_V([0,t])\,dA_H+\int A_H([0,t])\,dA_V=A_VA_H$.
+  - **The $\Lambda$ hypothesis is open.** By 24.3 it cannot hold pointwise in $t$ uniformly, as the scope remark says.
+  - The 160-cascade numerics are evidence only.
+
+### 102. Theorem 24.3 (lines 3269–3291): Correct after a stated local fix
+
+*Construction (the $I_m$ rows). I rederived every step.*
+- After $V_{\rm core,1}$: $y_1\in[\frac{4m+4.05}N-\eta,\frac{4m+5.70}N+\eta]$. This is inside the plateaus $s\le m-1$ of $\tilde h_1$ and below the plateaus $s\ge m$. So $h_{\rm core,1}(y_1)\equiv\frac{(m-1)B}N$, and the row is translated rigidly.
+- At $x=x_0+\frac{(m-1)B}N$ with $x_0\in J_j\cup J_j^+$: $x\in[\frac{(m-1)B+2}N,\frac{mB+2}N]$, so $\tilde v_2=-\frac{4m}N$. The heights are then $[\frac{5.30}N,\frac{5.70}N]$ on $J_j$, where $h_{\rm last}=\frac1N$, and $[\frac{4.30}N,\frac{4.70}N]$ on $J_j^+$, where $h_{\rm last}=0$.
+- Hence $J_j^+\subset E_{\rm sun}(y_0,1)$, giving $\Delta|E_{\rm sun}|\ge L(\frac1N-4\eta)$ on each $I_m$ row, and $0.38L^2/N^2$ in total.
+- Costs: $A_{V,\rm core,1}<2.6L/N$, $A_{V,\rm core,2}=16L/N$, $A_{H,\rm core,1}=8L^2/N=\frac14$, $A_H(I_{\rm last})=4/N$.
+- $\frac{0.37}{76/210}>1$.
+- The $\mathcal A_H$ bound: on $\operatorname{supp}h_{\rm last}$ (measure $<\frac1N$), both indicators agree with $\mathbf 1_{x\le x_0}$ outside a window of width $\frac12$.
+- The consequence for potentials follows with $t_1=t_*$, $t_2=1$, since $A_V([t_*,1])=0$ and $|\Delta\mathcal F|\le C_0\frac{19L}N\cdot\frac{17}{4N}=O(L/N^2)$.
+
+*Local fix (the "all other rows" paragraph).*
+- (i) The core-split range should start at $y_0=\frac{10}N-2\eta$, not $\frac{10.74}N$. Rows in $[\frac{10}N,\frac{10.74}N)$ have $y_1=y_0+\frac1N$ on the bumps, crossing the ramp at $\frac{11}N$, so they are split but not listed.
+  - The same argument covers them: $y_1\bmod\frac4N\in[\frac{1.75}N,\frac{3.74}N]$. I also checked the heights directly: $\frac{3}{N}$–$\frac{3.74}N$ on the bumps, and $\frac{6}{N}$–$\frac{6.74}N$ off them.
+- (ii) For rows near the top ramp ($y_0\in[\frac{4L+9}N,\frac{4L+10.26}N]$), the stated range of $y_1\bmod\frac4N$ is false. For example, $y_0=\frac{4L+9.5}N$ off the bumps gives $\frac{1.5}N$.
+  - The conclusion still holds: $\tilde v_2\ge-\frac{4L}N$, so $\widehat X_{t_*,2}\ge y_0-c-\frac{4L}N>\frac{5.75}N$ for every $y_0\ge\frac{4L+6}N$.
+- With (i) and (ii), each core-split row has $\psi\ne0$ only on ramps, and (24.3) gives $\ge-15L\eta$ as claimed.
+
+*Independent check.*
+- `referee-scripts/carbon_sec24_unstack.py` uses exact step profiles ($\eta\to0$), so $\mathcal J^{\rm row}=|E_{\rm sun}|$ row by row.
+- It gives $\Delta\mathcal J^{\rm row}\cdot N^2/L^2=2.83,\ 2.05,\ 1.72,\ 1.41$ for $L=2,3,4,6$, all $\ge0.37$. No row decreases.
+- $\Delta\mathcal J/(A_VA_H(I_{\rm last}))=0.079,\ 0.085,\ 0.096,\ 0.118$, increasing in $L$. Rows other than the $I_m$ add a lower-order excess, which is consistent with the lower bound.
+
+*Part 2.*
+- (Q0) and (S1) for fixed $n_{\rm ep}$ follow from Neon 23.1(2). The constant grows like $5^{n_{\rm ep}/2}$, so this is fine for fixed $n_{\rm ep}$.
+- The last sentence, on concatenated stages and $\Delta_r/(A_{V,r}A_{H,r})\lesssim1/L_r$, is heuristic and not proved.
+- **Significance.** This continuum analogue of Neon 23.3 is a genuine obstruction to proving (Q0) through stepwise potentials. It is consistent with the sharp construction and gives no evidence against (S1).
+
+### 103. §24.4 [NUMERICAL]
+
+- I recompiled `scripts/verify_sharp_target_s1_s2.c` with `-Werror` and reran it: 4.0 s, all tests passing. Test 10 reproduces every printed number:
+  - Lipschitz $0.50000$ and $0.22423$;
+  - pocket difference $0$;
+  - $\mathcal J_{\rm rec}=0.12744$ against the hull value $0.12742$;
+  - the defect chain $0.00015\le0.01803\le0.08167$;
+  - the switch-independent ratios $0.499$;
+  - the unstacking ratios $0.0505,\ 0.0858,\ 0.1345$ (these include $\eta$ and differ in normalization from my $\eta\to0$ values);
+  - (S1) ratios $0.0138$ and $0.0334$.

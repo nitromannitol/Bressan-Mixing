@@ -198,6 +198,12 @@ Updated 2026-11-27 07:00 EST, against `research.md` as of 2026-11-27 06:50 (6361
 - 25.3 reduces alternating two-family shears on $\mathbb T^2$ to an open fold-set bound.
 - **(CORE-FLAT) and (S1) remain open.**
 
+*Update 07:08 EST: Carbon §24 (24.1 and 24.2 Correct; 24.3 Correct after a stated local fix).*
+- Record-set calculus and half-space coupling for pure $S_V+S_H$ flows.
+- A bound independent of switch count, conditional on an open concentration hypothesis $\Lambda$.
+- An unstacking-cascade obstruction with $n_{\rm ep}\ge5$ epochs to stepwise potentials for (Q0). The flow satisfies (S1), so it is not a counterexample.
+- Restricted class only. Nothing new toward (S1), (S2) or (S3) for general flows.
+
 | Claim (location in `research.md`) | Verdict | One line |
 |---|---|---|
 | §1.2, Theorem 1.1 (lines 22–48), restatement of prior work | **Correct** | It agrees with `earlier/research.md` Theorem 2.1, the remark after it, and Corollary 3.1 with the torus-distance fix. Not new. |

@@ -204,6 +204,12 @@ Updated 2026-11-27 04:49 EST, against `research.md` as of 2026-11-27 04:46 (4220
 - 25.3 reduces alternating two-family shears on $\mathbb T^2$ to an open fold-set bound.
 - **(CORE-FLAT) and (S1) remain open.**
 
+*Update 07:08 EST: Carbon §24 (24.1 and 24.2 Correct; 24.3 Correct after a stated local fix).*
+- Record-set calculus and half-space coupling for pure $S_V+S_H$ flows.
+- A bound independent of switch count, conditional on an open concentration hypothesis $\Lambda$.
+- An unstacking-cascade obstruction with $n_{\rm ep}\ge5$ epochs to stepwise potentials for (Q0). The flow satisfies (S1), so it is not a counterexample.
+- Restricted class only. Nothing new toward (S1), (S2) or (S3) for general flows.
+
 | Claim (location in `research.md`) | Verdict | One line |
 |---|---|---|
 | Proposition 1.1 (lines 23–85) | **Correct** | The baker map $\beta$ equals three affinely conjugated quarter turns plus a translation, realized smoothly at cost $\le36$. The closed form (1.1) of $F_s=\beta^{-s}S_{2^{-s}}\beta^s$ holds, at cost $\le72s+2^{1-s}$. Checked exactly with rational arithmetic; the agent's checks reproduce. This closes the realization question left open in `earlier/referee.md` #17. |
