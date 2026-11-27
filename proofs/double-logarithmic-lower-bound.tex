@@ -85,7 +85,7 @@ For a general flow, the gradient of $b$ may concentrate near the boundaries of t
 
 The proof of \citet{explicit} used the commutator method of \citet{dpl}, and two of its error terms were not invariant under changes of scale. The first came from the points where the gradient is close to a multiple of a traceless matrix with determinant bounded below by a constant~$\gamma$: there a bounded function, of size $\gamma^{-\nf52}\sigma^{-2}$ times a bound on the $L^1$ norm of the gradient at each time, replaced the gradient on disks of radius comparable to the space scale~$\sigma$, and it had to be paid for by the change of a smoothing of the indicator function of $X_t(A_1)$ under small translations. The second came from switching between mollifiers through a partition of unity in space and time, whose gradient is of order $\nf1\sigma$ in space. Both forced each range of scales to replace $\sigma$ by a scale smaller than $\sigma^{\sigma^{-4}}$, which produced a tower of exponentials and the iterated logarithm. Neither term appears here. Proposition~\ref{prop:decomp} applies the rank-two estimate of \citet[Proposition~2]{explicit}, which concerns a gradient close to a nonnegative function times a fixed matrix of rank two, only to the nonnegative function multiplied by the smaller singular value of $U$, and puts the rest into a shear, so no lower bound on the determinant is needed; the bounded part is exactly divergence-free, and its contribution $\nf m{\rho^2}$ times $\rho^2$ is the same at every scale. The partition of unity lives at the scale $\rho$ of the squares, and the remainders that its gradient multiplies are bounded in $L^\infty$ through the scale-invariant bound $\|Tg\|_{L^\infty}\leq5\|\nabla g\|_{L^\infty}^{\nf23}\|g\|_{L^1}^{\nf13}$ for the conjugate $T$ of the Beurling--Ahlfors transform (Lemma~\ref{lem:interp}), at the price of a factor $(\nf\rho{\sigma_{j+1}})^2$ of order~$\Lambda^2$. All errors are therefore bounded by powers of $\Lambda$ times powers of $\nf1J$, and $J$ of order $\Lambda^{12}$ ranges of scales suffice (Proposition~\ref{prop:band}). We take $\Lambda=e^{2.1\cdot10^9M}$, so that $\frac1{260}\log\Lambda$ exceeds the bound of order $M$ on the average. Each range shrinks the scale by a factor of about $16000\Lambda=e^{O(M)}$, instead of a tower, so $\log(1/\varepsilon)\lesssim J\log\Lambda\leq e^{O(M)}$, which is $\log\log(1/\varepsilon)\lesssim M$.
 
-In Section~\ref{sec:prelim} we collect notation and elementary lemmas. In Section~\ref{sec:reduction} we define the energy of moving disks, state Proposition~\ref{prop:band}, which bounds it on one of $J$ ranges of scales, show in Lemma~\ref{lem:mixing} that mixing makes it large, and deduce Theorem~\ref{thm:main}. Section~\ref{sec:beurling} proves the bounds for the conjugate Beurling--Ahlfors transform, Section~\ref{sec:decomp} proves the rank-two estimate and Proposition~\ref{prop:decomp}, and Section~\ref{sec:band} proves Proposition~\ref{prop:band}.
+In Section~\ref{sec:prelim} we collect notation and a Poincar\'e inequality. In Section~\ref{sec:reduction} we define the energy of moving disks, state Proposition~\ref{prop:band}, which bounds it on one of $J$ ranges of scales, show in Lemma~\ref{lem:mixing} that mixing makes it large, and deduce Theorem~\ref{thm:main}. Section~\ref{sec:beurling} collects the bounds for the conjugate Beurling--Ahlfors transform, Section~\ref{sec:decomp} proves the rank-two estimate and Proposition~\ref{prop:decomp}, and Section~\ref{sec:band} proves Proposition~\ref{prop:band}.
 
 \subsection{How far the bound is from optimal}\label{sec:sharpness}
 The upper bound $O(L/\log L)$ of \citet{bands} and the lower bound of order $\log L$ of Theorem~\ref{thm:main} remain far apart, and the constants are large: the first inequality of Theorem~\ref{thm:main} is positive only when $\log\log(1/\varepsilon)>2.6\cdot10^{10}$. Among compositions of turns and vertical shears the upper bound is optimal~\citep{turns}, so a cheaper flow would have to use other motions. We explain why the method of this paper stops at $\log L$; this explanation is heuristic. The average of the logarithms is at most $\log\Lambda$ on a range of ratio $\Lambda$, and the growth of the average is bounded only by a constant times the cost~$M$, so each range must have ratio at least $e^{c_2M}$ for a constant $c_2>0$. This alone would allow a power of $L$ if the number $J$ of ranges were polynomial in~$M$. The loss is that the errors are polynomial in $\Lambda=e^{c_2M}$. The largest one is $\frac1\delta\|b-w\|_{L^1}$, of order $\Lambda$ times the error of the alignment, since the approximation $w$ is built from the gradient at scales comparable to $\rho$, while particles are compared with the boundaries of the disks at the scale $\delta=\nf\rho\Lambda$. This factor is genuine for approximations of this kind. The steady cellular flow $\nabla^\perp\bigl(\frac{\rho^2}{16\pi^2J}\sin\frac{2\pi x_1}\rho\sin\frac{2\pi x_2}\rho\bigr)$, with $\nabla^\perp=(-\partial_2,\partial_1)$ and $\nf1\rho$ an integer, has cost at most $\nf1J$, so adding it to a flow changes the $L^1$ norms of the smoothed gradients by at most $\nf1J$, and it does not affect the choice of a range of scales. But it moves the points of a set of area at least $\nf14$ by distances of order $\nf\rho J$, which exceed $\delta$ unless $J\gtrsim\Lambda$. So the method needs $J\gtrsim\Lambda=e^{c_2M}$ ranges, each of ratio at least $\Lambda$, and it can only show that $\log(1/\varepsilon)\lesssim J\log\Lambda$, which is at least $e^{c_2M}$: it gives at most $M\gtrsim\log L$. A lower bound by a power of $L$ would follow from the same argument if the errors on one range of scales were bounded independently of~$\Lambda$.
@@ -93,42 +93,17 @@ The upper bound $O(L/\log L)$ of \citet{bands} and the lower bound of order $\lo
 \subsection*{Use of artificial intelligence}
 AI agents found, checked and wrote the mathematics of this paper, without human mathematical input. The authors set the goal and ran the agents in a loop. Research agents, each in its own session, recorded every claim and its argument in a shared repository. A coordinating agent checked each claimed step, returned every error and gap to the agent that made the claim, and wrote out the results that survived. Separate sessions, without contact with the other agents, refereed the arguments, and their objections went back through the same loop. The agents were Codex agents running GPT-6.2 Astra and GPT-6.2 Sol, Gemini agents running Gemini~4 Carbon and Gemini~4 Neon, and Claude Code agents running Claude Opus~5.5. A Gemini~4 Neon agent found the lower bound and its proof, a Gemini~4 Carbon agent independently found a proof of a bound of the same order, two separate Claude Opus~5.5 sessions refereed the proof independently, and a Claude Opus~5.5 agent wrote it up. The authors take responsibility for the mathematical content and presentation of the paper.
 
-\section{Notation and elementary lemmas}\label{sec:prelim}
+\section{Notation}\label{sec:prelim}
 
 For real $2\times2$ matrices $U$ and $V$, let $\langle U,V\rangle=\tr(U^{\mathsf T}V)$, let $|U|=\langle U,U\rangle^{\nf12}$ be the Frobenius norm and $\|U\|\leq|U|$ the operator norm. For vectors $a,n\in\R^2$, $a\otimes n$ is the matrix with $(a\otimes n)y=(n\cdot y)\,a$. The gradient $Dv$ of a vector field $v$ is the matrix with entries $\partial_jv_i$, so that $\tr Dv=\operatorname{div}v$; for a field $b$ that depends on time we write $D_xb$. For a function $g$ with values in $\C$, in $\R^2$ or in the real $2\times2$ matrices, let $|\nabla g|=(|\partial_1g|^2+|\partial_2g|^2)^{\nf12}$; if $g$ is defined on a convex set, then $|g(x)-g(y)|\leq|x-y|\sup|\nabla g|$. For a real function $\psi$, let $\nabla^\perp\psi=(-\partial_2\psi,\partial_1\psi)$, and let $D^2\psi$ be its Hessian matrix. We identify $\R^2$ with $\C$ by $z=x_1+ix_2$, write $\dz=\frac12(\partial_1-i\partial_2)$ and $\dzb=\frac12(\partial_1+i\partial_2)$, let $B_r=B_r(0)$, and let $\log^+s=\max(\log s,0)$ for $s>0$.
 
 For $0<r\leq\nf14$ and $z\in\T^2$, the quotient map $\R^2\to\T^2$ maps every disk $B_r(y)$ over $z$ onto $B_r(z)$ and preserves distances, and we identify the two; every disk in $\T^2$ that we use has radius at most~$\nf14$. For $z\in\T^2$ and $K\subset\T^2$, let $d(z,K)=\inf_{y\in K}d(z,y)$. Convolution on $\T^2$ is $(g_1*g_2)(x)=\int_{\T^2}g_1(x-y)g_2(y)\,dy$, and a function on $\R^2$ that vanishes outside $B_{\nf14}$ is identified with a function on~$\T^2$. For a field $b$ on $[0,1]\times\T^2$, we write $b*_xg$ for the convolution in space at each time. For matrix-valued $U$ and $g\geq0$, $|U*g|\leq|U|*g$. We use Young's inequality $\|g_1*g_2\|_{L^1}\leq\|g_1\|_{L^1}\|g_2\|_{L^1}$ and Minkowski's integral inequality without further mention. If $v$ is a smooth vector field on $\T^2$ and $y\in\R^2$, then $\|v(\cdot-y)-v\|_{L^1(\T^2)}\leq|y|\,\|Dv\|_{L^1(\T^2)}$; hence, if $g\geq0$ has integral $1$ and vanishes outside $B_s$, then $\|v-v*g\|_{L^1(\T^2)}\leq s\|Dv\|_{L^1(\T^2)}$.
 
-The following inequality bounds the $L^2$ norm of a velocity of mean zero by its cost at a single time. It is \citet[Lemma~3]{explicit}.
-
-\begin{lemma}\label{lem:poincare}
-Let $v$ be a smooth vector field on $\T^2$ with $\int_{\T^2}v=0$. Then $\|v\|_{L^2(\T^2)}\leq\sqrt2\,\|Dv\|_{L^1(\T^2)}$.
-\end{lemma}
-
-\begin{proof}
-Let $f$ be a smooth real-valued function on $\T^2$ with $\int f=0$, and let
-\begin{equation*}
-f_1(x_2)=\int_{\R/\Z}|\partial_1f(x_1,x_2)|\,dx_1\quad\text{and}\quad f_2(x_1)=\int_{\R/\Z}|\partial_2f(x_1,x_2)|\,dx_2\,,
-\end{equation*}
-so that $\int f_1=\|\partial_1f\|_{L^1}$ and $\int f_2=\|\partial_2f\|_{L^1}$. Integrating along a horizontal and then a vertical circle gives $|f(x)-f(y)|\leq f_1(x_2)+f_2(y_1)$ for all $x,y\in\T^2$, and averaging over $y$ gives $|f(x)|\leq f_1(x_2)+\|\partial_2f\|_{L^1}$. In the same way, $|f(x)|\leq f_2(x_1)+\|\partial_1f\|_{L^1}$. Multiplying the two bounds and integrating over $x$ gives $\|f\|_{L^2}^2\leq(\|\partial_1f\|_{L^1}+\|\partial_2f\|_{L^1})^2\leq2\|\nabla f\|_{L^1}^2$. We apply this to $f=v_1$ and $f=v_2$, and conclude by Minkowski's inequality $\|\nabla v_1\|_{L^1}^2+\|\nabla v_2\|_{L^1}^2\leq\|Dv\|_{L^1}^2$.
-\end{proof}
-
-The following Poincar\'e inequality on convex sets is used with explicit constants in Sections~\ref{sec:decomp} and~\ref{sec:band}.
-
-\begin{lemma}\label{lem:convex}
-Let $\Omega\subset\R^2$ be a bounded open convex set of diameter $d_\Omega$, and let $q$ be a smooth real function on an open set containing the closure of $\Omega$, with $\int_\Omega q=0$. Then
-\begin{equation*}
-\int_\Omega|q|\leq2d_\Omega\int_\Omega|\nabla q|\quad\text{and}\quad\sup_\Omega|q|\leq d_\Omega\sup_\Omega|\nabla q|\,.
-\end{equation*}
-\end{lemma}
-
-\begin{proof}
-For $x\in\Omega$, since $q$ has mean zero,
-\begin{equation*}
-|q(x)|\leq\frac1{|\Omega|}\int_\Omega|q(x)-q(y)|\,dy\leq\frac{d_\Omega}{|\Omega|}\int_\Omega\int_0^1|\nabla q((1-s)x+sy)|\,ds\,dy\,.
-\end{equation*}
-We integrate over $x\in\Omega$. For $s\leq\nf12$, the change of variables $x\mapsto(1-s)x+sy$ maps $\Omega$ into $\Omega$ with Jacobian $(1-s)^2$, and $\int_0^{\nf12}(1-s)^{-2}\,ds=1$; for $s\geq\nf12$ we change $y$ instead, and $\int_{\nf12}^1s^{-2}\,ds=1$. This gives the first inequality. For the second, $q$ vanishes at some point of the connected set $\Omega$, and every point of $\Omega$ is joined to it by a segment in $\Omega$ of length at most~$d_\Omega$.
-\end{proof}
+Let $B\subset\R^2$ be a disk of diameter $d_B$, and let $q$ be a smooth real function on an open set containing the closure of $B$, with $\int_Bq=0$. Then
+\begin{equation}\label{e:poincare}
+\int_B|q|\leq2d_B\int_B|\nabla q|\quad\text{and}\quad\sup_B|q|\leq d_B\sup_B|\nabla q|\,.
+\end{equation}
+The first inequality is the Poincar\'e inequality \citep[(7.45)]{gt} with $p=1$, applied on $B$ with the averaging set also equal to $B$; its constant $(\pi/|B|)^{\nf12}d_B^2$ equals $2d_B$. The second holds because $q$ vanishes at some point of $B$, which is joined to every point of $B$ by a segment of length at most~$d_B$.
 
 \section{The energy of moving disks}\label{sec:reduction}
 
@@ -184,44 +159,49 @@ and define $N_j$, $\rho_j$ and $\delta_j$ by~\eqref{e:scales}. Suppose for a con
 \log\log\frac1\varepsilon<\log2+\log J+\log(10+\log\Lambda)<227+2.52\cdot10^{10}M+\log(2.2\cdot10^9M)<2.6\cdot10^{10}M\,.
 \end{equation*}
 
-\emph{Step 3.} We show that $\cost(b)>5\cdot10^{-5}$. Since $d(\hat X_1(z),z)\leq\int_0^1|\hat b(t,\hat X_t(z))|\,dt$ and $\hat X_t$ preserves area, and since $\hat b$ has spatial mean zero, Lemma~\ref{lem:poincare} gives
+\emph{Step 3.} We show that $\cost(b)>7\cdot10^{-5}$. For each $t$, the components $\hat b_1(t,\cdot)$ and $\hat b_2(t,\cdot)$ have mean zero on the unit square $(0,1)^2$, which is convex with diameter $\sqrt2$, so the Poincar\'e inequality of \citet[Theorem~3.2]{ad} gives $\|\hat b_i(t,\cdot)\|_{L^1}\leq\frac{\sqrt2}2\|\nabla\hat b_i(t,\cdot)\|_{L^1}$ for $i=1,2$. Since $|\nabla\hat b_1|+|\nabla\hat b_2|\leq\sqrt2|D_x\hat b|$, we get $\|\hat b(t,\cdot)\|_{L^1}\leq\|D_x\hat b(t,\cdot)\|_{L^1}$. Since $d(\hat X_1(z),z)\leq\int_0^1|\hat b(t,\hat X_t(z))|\,dt$ and $\hat X_t$ preserves area, this gives
 \begin{equation*}
-\int_{\T^2}d(\hat X_1(z),z)\,dz\leq\int_0^1\|\hat b(t,\cdot)\|_{L^1}\,dt\leq\int_0^1\|\hat b(t,\cdot)\|_{L^2}\,dt\leq\sqrt2\cost(b)\,.
+\int_{\T^2}d(\hat X_1(z),z)\,dz\leq\int_0^1\|\hat b(t,\cdot)\|_{L^1}\,dt\leq\cost(b)\,.
 \end{equation*}
-Let $m_1=\lfloor\nf1{(2\varepsilon)}\rfloor\geq\nf1{(4\varepsilon)}$ and $m_2=\lfloor\nf1{(4\varepsilon)}\rfloor\geq\nf1{(8\varepsilon)}$. The disks of radius $\varepsilon$ about the points $((2i+1)\varepsilon,(2k+1)\varepsilon)$, for integers $0\leq i<m_1$ and $0\leq k<m_2$, are pairwise disjoint subsets of $A_1$, and their total area is at least $\nf\pi{32}$. Since $\hat X_1(A_1)$ is $\nf14$-mixed at scale $\varepsilon$, each of them meets $\T^2\setminus\hat X_1(A_1)$ in at least a quarter of its area, so $|A_1\setminus\hat X_1(A_1)|\geq\nf\pi{128}$. Since $\hat X_1$ preserves area, $|A_1\setminus\hat X_1(A_1)|=|\hat X_1(A_1)\setminus A_1|$ is the area of the set of $z\in A_1$ with $\hat X_1(z)\notin A_1$. For such $z$, either $z$ lies within distance $\nf\pi{512}$ of $\T^2\setminus A_1$, which happens on a set of area at most $\nf\pi{256}$, or $d(\hat X_1(z),z)\geq\nf\pi{512}$. Hence $\nf\pi{128}\leq\nf\pi{256}+\nf{512\sqrt2\cost(b)}\pi$, that is, $\cost(b)\geq\nf{\pi^2}{(2^{17}\sqrt2)}>5\cdot10^{-5}$.
+Let $m_1=\lfloor\nf1{(2\varepsilon)}\rfloor\geq\nf1{(4\varepsilon)}$ and $m_2=\lfloor\nf1{(4\varepsilon)}\rfloor\geq\nf1{(8\varepsilon)}$. The disks of radius $\varepsilon$ about the points $((2i+1)\varepsilon,(2k+1)\varepsilon)$, for integers $0\leq i<m_1$ and $0\leq k<m_2$, are pairwise disjoint subsets of $A_1$, and their total area is at least $\nf\pi{32}$. Since $\hat X_1(A_1)$ is $\nf14$-mixed at scale $\varepsilon$, each of them meets $\T^2\setminus\hat X_1(A_1)$ in at least a quarter of its area, so $|A_1\setminus\hat X_1(A_1)|\geq\nf\pi{128}$. Since $\hat X_1$ preserves area, $|A_1\setminus\hat X_1(A_1)|=|\hat X_1(A_1)\setminus A_1|$ is the area of the set of $z\in A_1$ with $\hat X_1(z)\notin A_1$. For such $z$, either $z$ lies within distance $\nf\pi{512}$ of $\T^2\setminus A_1$, which happens on a set of area at most $\nf\pi{256}$, or $d(\hat X_1(z),z)\geq\nf\pi{512}$. Hence $\nf\pi{128}\leq\nf\pi{256}+\nf{512\cost(b)}\pi$, that is, $\cost(b)\geq\nf{\pi^2}{2^{17}}>7\cdot10^{-5}$.
 
 \emph{Step 4.} We show the second inequality. If $\cost(b)\geq1$, then $M=\cost(b)$, and Step~2 gives $\cost(b)>\log\log(1/\varepsilon)/(2.6\cdot10^{10})\geq10^{-15}\log\log(1/\varepsilon)$. If $\cost(b)<1$, then $M=1$, and Step~2 gives $10^{-15}\log\log(1/\varepsilon)<3\cdot10^{-5}$, which is less than $\cost(b)$ by Step~3.
 \end{proof}
 
 \section{A singular integral in the plane}\label{sec:beurling}
 
-In this section we prove the bounds on a singular integral operator in the plane that Section~\ref{sec:decomp} uses. Let $\mathcal K(z)=\frac1{\pi\bar z}$ and $\bar{\mathcal K}(z)=\frac1{\pi z}$, locally integrable functions on $\C$, and for $g\in C_c^\infty(\C)$ let $Tg=\mathcal K*\dzb g$. With the Fourier transform $\hat g(\xi)=\int_{\R^2}g(x)e^{-2\pi ix\cdot\xi}\,dx$, the operator $T$ is the Fourier multiplier with symbol $(\xi_1+i\xi_2)/(\xi_1-i\xi_2)$, so $Tg$ is the complex conjugate of the Beurling--Ahlfors transform of~$\bar g$; the Beurling--Ahlfors transform is the Fourier multiplier with symbol $(\xi_1-i\xi_2)/(\xi_1+i\xi_2)$. The bounds of Lemma~\ref{lem:beurling} are classical, and we prove them to record explicit constants, as in \citet[Lemma~6]{explicit}; the proof of the weak-type bound is the decomposition argument of \citet{cz}. Lemma~\ref{lem:interp} bounds $Tg$ in $L^\infty$ by a quantity that does not change when $g$ is dilated.
+In this section we collect the bounds on a singular integral operator in the plane that Section~\ref{sec:decomp} uses. Let $\mathcal K(z)=\frac1{\pi\bar z}$ and $\bar{\mathcal K}(z)=\frac1{\pi z}$, locally integrable functions on $\C$. With the Fourier transform $\hat g(\xi)=\int_{\R^2}g(x)e^{-2\pi ix\cdot\xi}\,dx$, the operators $\dz$ and $\dzb$ are the Fourier multipliers with symbols $\pi i(\xi_1-i\xi_2)$ and $\pi i(\xi_1+i\xi_2)$. The identity~(32) of \citet[Chapter~III, \S3.3]{stein}, with $n=2$, $k=1$, $\alpha=1$ and $P_1(x)=x_1-ix_2$, shows that the Fourier transform of $\bar{\mathcal K}$ is $(\pi i(\xi_1+i\xi_2))^{-1}$; there the Fourier transform has $e^{2\pi ix\cdot\xi}$ in place of $e^{-2\pi ix\cdot\xi}$. Hence, for every $g\in C_c^\infty(\C)$,
+\begin{equation}\label{e:cauchy}
+\bar{\mathcal K}*\dzb g=g\quad\text{and}\quad\mathcal K*\dz g=g\,,
+\end{equation}
+where the second identity is the complex conjugate of the first applied to~$\bar g$. For $g\in C_c^\infty(\C)$ let $Tg=\mathcal K*\dzb g$, a smooth function. Since $\mathcal K$ is the complex conjugate of $\bar{\mathcal K}$, the Fourier transform of $\mathcal K$ is $(\pi i(\xi_1-i\xi_2))^{-1}$, so $T$ is the Fourier multiplier with symbol $(\xi_1+i\xi_2)/(\xi_1-i\xi_2)$. Hence $T$ extends to an isometry of $L^2(\C)$, and $Tg$ is the complex conjugate of the Beurling--Ahlfors transform of~$\bar g$, the Fourier multiplier with symbol $(\xi_1-i\xi_2)/(\xi_1+i\xi_2)$. By Theorem~5 of \citet[Chapter~III, \S3.3]{stein} with $n=k=2$ and $P_2(x)=(x_1+ix_2)^2$, which gives the symbol $-\pi(\xi_1+i\xi_2)/(\xi_1-i\xi_2)$ for the kernel $\bar z^{-2}$ (an even symbol, so the sign convention does not matter), and by the identity~(35) in its proof, for every $g\in C_c^\infty(\C)$ and every $z\in\C$ we have
+\begin{equation}\label{e:pv}
+Tg(z)=-\frac1\pi\lim_{s\to0}\int_{\{|\zeta-z|>s\}}\frac{g(\zeta)}{(\bar z-\bar\zeta)^2}\,d\zeta\,.
+\end{equation}
+In particular, $Tg(z)=-\frac1\pi\int_\C g(\zeta)(\bar z-\bar\zeta)^{-2}\,d\zeta$ for $z\notin\operatorname{supp}g$.
+
+The following lemma gives a duality identity, a bound on $T\chi$ for functions $\chi$ supported in a disk, and a weak-type estimate with an explicit constant. Lemma~\ref{lem:interp} then bounds $Tg$ in $L^\infty$ by a quantity that does not change when $g$ is dilated.
 
 \begin{lemma}\label{lem:beurling}
 The following statements hold.
 \begin{enumerate}
-\item[(i)] For every $g\in C_c^\infty(\C)$, we have $\mathcal K*\dz g=g$ and $\bar{\mathcal K}*\dzb g=g$; the function $Tg$ is smooth and lies in $L^2(\C)$, with $\|Tg\|_{L^2}=\|g\|_{L^2}$; and $Tg(z)=-\frac1\pi\int_\C g(\zeta)(\bar z-\bar\zeta)^{-2}\,d\zeta$ for $z\notin\operatorname{supp}g$. In particular, $T$ extends to an isometry of $L^2(\C)$.
-\item[(ii)] For all $g,\chi\in C_c^\infty(\C)$, we have $\int_\C\chi\,Tg=\int_\C(T\chi)\,g$. If $\chi$ vanishes outside $B_1$, then $\|T\chi\|_{L^\infty}\leq6\|\dzb\chi\|_{L^\infty}$.
-\item[(iii)] For every $g\in C_c^\infty(\C)$ and every $t>0$, we have $|\{z\in\C:|Tg(z)|>t\}|\leq\frac{63}t\|g\|_{L^1}$.
+\item[(i)] For all $g,\chi\in C_c^\infty(\C)$, we have $\int_\C\chi\,Tg=\int_\C(T\chi)\,g$. If $\chi$ vanishes outside $B_1$, then $\|T\chi\|_{L^\infty}\leq6\|\dzb\chi\|_{L^\infty}$.
+\item[(ii)] For every $g\in C_c^\infty(\C)$ and every $t>0$, we have $|\{z\in\C:|Tg(z)|>t\}|\leq\frac{63}t\|g\|_{L^1}$.
 \end{enumerate}
 \end{lemma}
 
-\begin{proof}
-\emph{Step 1.} We prove~(i). Let $\chi\in C_c^\infty(\C)$. On $\{|w|>r\}$, the function $\mathcal K$ is smooth with $\partial_w\mathcal K=0$, so $\mathcal K\,\partial_w\chi=\partial_w(\mathcal K\chi)$, and the divergence theorem gives
-\begin{equation*}
-\int_{\{|w|>r\}}\mathcal K\,\partial_w\chi\,dw=-\frac12\int_{\{|w|=r\}}\mathcal K\chi\,\frac{\bar w}{r}\,dS(w)=-\frac1{2\pi r}\int_{\{|w|=r\}}\chi\,dS\,,
-\end{equation*}
-which tends to $-\chi(0)$ as $r\to0$. With $\chi(w)=g(z-w)$ this gives $(\mathcal K*\dz g)(z)=g(z)$. Applying this to $\bar g$ and taking complex conjugates gives $\bar{\mathcal K}*\dzb g=g$. The function $Tg$ is smooth, as the convolution of a locally integrable function with a function in $C_c^\infty$. For $z\notin\operatorname{supp}g$, integrating by parts and using $\partial_{\bar\zeta}(\bar z-\bar\zeta)^{-1}=(\bar z-\bar\zeta)^{-2}$ gives the stated formula for $Tg(z)$, which is $O(|z|^{-2})$ as $|z|\to\infty$, so $Tg\in L^2$. Moreover $\dz Tg=\mathcal K*\dz(\dzb g)=\dzb g$. Since $\dz$ and $\dzb$ are the Fourier multipliers $\pi i(\xi_1-i\xi_2)$ and $\pi i(\xi_1+i\xi_2)$, and $\widehat{Tg}$ and $\hat g$ lie in $L^2$, we get $\widehat{Tg}(\xi)=\frac{\xi_1+i\xi_2}{\xi_1-i\xi_2}\hat g(\xi)$ for almost every $\xi$, and Plancherel's theorem gives $\|Tg\|_{L^2}=\|g\|_{L^2}$.
+The estimate~(ii) is due to \citet{cz}, with an unspecified constant; the proof below computes the constant.
 
-\emph{Step 2.} We prove~(ii). By Plancherel's theorem, $\int\chi\,Tg=\int\hat\chi(-\xi)\widehat{Tg}(\xi)\,d\xi$, and the symbol of $T$ is even, so this equals $\int(T\chi)g$. Let $\chi$ vanish outside $B_1$ and $z\in\C$. If $|z|<2$, then $B_1\subset B_3(z)$ and
+\begin{proof}
+\emph{Step 1.} We prove~(i). By Plancherel's theorem, $\int\chi\,Tg=\int\hat\chi(-\xi)\widehat{Tg}(\xi)\,d\xi$, and the symbol of $T$ is even, so this equals $\int(T\chi)g$. Let $\chi$ vanish outside $B_1$ and $z\in\C$. If $|z|<2$, then $B_1\subset B_3(z)$ and
 \begin{equation*}
 |T\chi(z)|\leq\frac{\|\dzb\chi\|_{L^\infty}}\pi\int_{B_3}\frac{dy}{|y|}=6\|\dzb\chi\|_{L^\infty}\,.
 \end{equation*}
 If $|z|\geq2$, then $|z-\zeta|\geq1$ for $\zeta\in B_1$, so $|T\chi(z)|\leq\|\dzb\chi\|_{L^\infty}$.
 
-\emph{Step 3.} We decompose $g$. Fix $g\in C_c^\infty(\C)$ and $t>0$, and assume $g\neq0$. Choose $n\in\Z$ with $4^nt\geq\|g\|_{L^1}$, so that $\int_S|g|\leq t|S|$ for every square $S$ of the grid $2^n\Z^2$. Divide each such square into four squares of half the side, keep those with $\int_S|g|>t|S|$, divide the others again, and so on. The kept squares form a countable family $\{S_j\}$ of pairwise disjoint dyadic squares. The parent of each $S_j$ was divided, so $t|S_j|<\int_{S_j}|g|\leq4t|S_j|$. Hence the union $\Omega$ of the $S_j$ satisfies $|\Omega|<\nf{\|g\|_{L^1}}t$, and $|g|\leq t$ outside $\Omega$, by the continuity of~$g$. Let $g_{S_j}$ be the mean of $g$ on $S_j$, let $g_1=g\one_{\C\setminus\Omega}+\sum_jg_{S_j}\one_{S_j}$, and let $b_j=(g-g_{S_j})\one_{S_j}$, so that $g=g_1+\sum_jb_j$. Then $|g_1|\leq4t$ and $\|g_1\|_{L^1}\leq\|g\|_{L^1}$, each $b_j$ has mean zero and $\|b_j\|_{L^1}\leq2\int_{S_j}|g|$, and the $b_j$ have disjoint supports, so $\sum_jb_j$ converges in $L^2$.
+\emph{Step 2.} We decompose $g$. Fix $g\in C_c^\infty(\C)$ and $t>0$, and assume $g\neq0$. The decomposition of \citet[Chapter~I, \S3.2, Theorem~4]{stein}, applied to $|g|$ at height~$t$, gives closed squares $S_j$ with pairwise disjoint interiors such that $t|S_j|<\int_{S_j}|g|\leq4t|S_j|$ for every $j$, and such that $|g|\leq t$ almost everywhere outside their union~$\Omega$. In particular, $|\Omega|<\nf{\|g\|_{L^1}}t$. Let $g_{S_j}$ be the mean of $g$ on $S_j$, let $g_1=g\one_{\C\setminus\Omega}+\sum_jg_{S_j}\one_{S_j}$, and let $b_j=(g-g_{S_j})\one_{S_j}$, so that $g=g_1+\sum_jb_j$ almost everywhere. Then $|g_1|\leq4t$ almost everywhere and $\|g_1\|_{L^1}\leq\|g\|_{L^1}$, each $b_j$ has mean zero and $\|b_j\|_{L^1}\leq2\int_{S_j}|g|$, and the interiors of the squares $S_j$ are disjoint, so $\sum_jb_j$ converges in $L^2$.
 
-\emph{Step 4.} We prove~(iii). By~(i), $\|Tg_1\|_{L^2}^2=\|g_1\|_{L^2}^2\leq4t\|g\|_{L^1}$, so $|\{|Tg_1|>\nf t2\}|\leq\nf{16\|g\|_{L^1}}t$. Let $p_j$ be the center of $S_j$, let $r_j$ be its circumradius, and let $S_j^*=B_{2r_j}(p_j)$, so that $|S_j^*|=2\pi|S_j|$ and the union $\Omega^*$ of the $S_j^*$ satisfies $|\Omega^*|\leq\nf{2\pi\|g\|_{L^1}}t$. Approximating $b_j$ in $L^2$ by smooth functions supported in $B_{3r_j/2}(p_j)$ and using~(i), we get, for almost every $z\notin S_j^*$, since $b_j$ has mean zero,
+\emph{Step 3.} We prove~(ii). Since $T$ is an isometry of $L^2$, $\|Tg_1\|_{L^2}^2=\|g_1\|_{L^2}^2\leq4t\|g\|_{L^1}$, so $|\{|Tg_1|>\nf t2\}|\leq\nf{16\|g\|_{L^1}}t$. Let $p_j$ be the center of $S_j$, let $r_j$ be its circumradius, and let $S_j^*=B_{2r_j}(p_j)$, so that $|S_j^*|=2\pi|S_j|$ and the union $\Omega^*$ of the $S_j^*$ satisfies $|\Omega^*|\leq\nf{2\pi\|g\|_{L^1}}t$. Approximating $b_j$ in $L^2$ by smooth functions supported in $B_{3r_j/2}(p_j)$, and applying to them the formula for $T$ outside the support stated after~\eqref{e:pv}, we get, for almost every $z\notin S_j^*$, since $b_j$ has mean zero,
 \begin{equation*}
 Tb_j(z)=-\frac1\pi\int_{S_j}\Bigl(\frac1{(\bar z-\bar\zeta)^2}-\frac1{(\bar z-\bar p_j)^2}\Bigr)b_j(\zeta)\,d\zeta\,.
 \end{equation*}
@@ -229,10 +209,10 @@ For $z\notin S_j^*$ and $\zeta\in S_j$, write $z_0=z-p_j$ and $\zeta_0=\zeta-p_j
 \begin{equation*}
 \int_{\C\setminus S_j^*}|Tb_j|\leq\frac{10r_j}\pi\|b_j\|_{L^1}\int_{2r_j}^\infty\frac{2\pi s}{s^3}\,ds=10\|b_j\|_{L^1}\leq20\int_{S_j}|g|\,.
 \end{equation*}
-The partial sums of $\sum_jTb_j$ converge to $T(g-g_1)$ in $L^2$, so a subsequence converges almost everywhere, and Fatou's lemma gives $\int_{\C\setminus\Omega^*}|T(g-g_1)|\leq20\|g\|_{L^1}$. Hence $|\{z\notin\Omega^*:|T(g-g_1)(z)|>\nf t2\}|\leq\nf{40\|g\|_{L^1}}t$. Adding the three bounds gives~(iii), since $16+2\pi+40<63$.
+The partial sums of $\sum_jTb_j$ converge to $T(g-g_1)$ in $L^2$, so a subsequence converges almost everywhere, and Fatou's lemma gives $\int_{\C\setminus\Omega^*}|T(g-g_1)|\leq20\|g\|_{L^1}$. Hence $|\{z\notin\Omega^*:|T(g-g_1)(z)|>\nf t2\}|\leq\nf{40\|g\|_{L^1}}t$. Adding the three bounds gives~(ii), since $16+2\pi+40<63$.
 \end{proof}
 
-The following lemma bounds a function, and its image under $T$, in $L^\infty$ by its $L^1$ norm and the size of its gradient. Both sides of each inequality change by the same factor when $g$ is replaced by $g(\lambda\,\cdot)$ for $\lambda>0$.
+The following lemma bounds a function, and its image under $T$, in $L^\infty$ by its $L^1$ norm and the size of its gradient. Both sides of each inequality change by the same factor when $g$ is replaced by $g(\lambda\,\cdot)$ for $\lambda>0$. For real-valued $g$, part~(i) is a case of the Gagliardo--Nirenberg inequality \citep[p.~125, (2.2)]{nirenberg}, which bounds $\|g\|_{L^\infty}$ by an unspecified constant times $\|\nabla g\|_{L^\infty}^{\nf23}\|g\|_{L^1}^{\nf13}$ in the plane; the first paragraph of the proof gives the constant.
 
 \begin{lemma}\label{lem:interp}
 The following statements hold.
@@ -245,11 +225,7 @@ The following statements hold.
 \begin{proof}
 We may assume that $g\neq0$. Let $a=\|g\|_{L^\infty}$, $I=\|g\|_{L^1}$, and let $\gamma$ be the Lipschitz constant of~$g$ in~(i) and $\gamma=\|\nabla g\|_{L^\infty}$ in~(ii), which is at least the Lipschitz constant of~$g$; let $\Gamma=\gamma^{\nf23}I^{\nf13}$. Choose $z_0$ with $|g(z_0)|=a$. Then $|g|\geq\nf a2$ on $B_{a/(2\gamma)}(z_0)$, so $I\geq\frac a2\cdot\pi\frac{a^2}{4\gamma^2}$, that is, $a\leq(\nf8\pi)^{\nf13}\Gamma<1.37\Gamma$. This proves~(i).
 
-For~(ii), fix $z\in\C$ and let $\mathcal O_s=\{\zeta:|\zeta-z|>s\}$ for $s>0$. Integrating by parts on $\mathcal O_s$, the boundary term is $\frac1{2\pi}\int_0^{2\pi}e^{2i\theta}g(z+se^{i\theta})\,d\theta$, which tends to $0$ as $s\to0$. Hence
-\begin{equation*}
-Tg(z)=\lim_{s\to0}\int_{\mathcal O_s}\mathcal K(z-\zeta)\,\dzb g(\zeta)\,d\zeta=-\frac1\pi\lim_{s\to0}\int_{\mathcal O_s}\frac{g(\zeta)}{(\bar z-\bar\zeta)^2}\,d\zeta\,.
-\end{equation*}
-Let $r_0=\nf a\gamma$ and $r_1=\max(r_0,(\nf Ia)^{\nf12})$, so that $\nf{r_1}{r_0}=\max(1,(\nf\Gamma a)^{\nf32})$. We split the last integral into three regions. The kernel $(\bar z-\bar\zeta)^{-2}$ has mean zero on every circle about $z$, so on $\{s<|\zeta-z|<r_0\}$ we may replace $g(\zeta)$ by $g(\zeta)-g(z)$, whose absolute value is at most $\gamma|\zeta-z|$; this region contributes at most $\frac1\pi\int_0^{r_0}\frac{\gamma}{\varrho}2\pi\varrho\,d\varrho=2a$. On $\{r_0\leq|\zeta-z|<r_1\}$ we use $|g|\leq a$, which gives at most $2a\log\frac{r_1}{r_0}=3a\log^+\frac\Gamma a$. On $\{|\zeta-z|\geq r_1\}$ we use $|\bar z-\bar\zeta|^{-2}\leq r_1^{-2}\leq\nf aI$, which gives at most $\nf a\pi$. Since $\log^+y\leq\nf ye$ for $y>0$, we get
+For~(ii), fix $z\in\C$, let $r_0=\nf a\gamma$ and $r_1=\max(r_0,(\nf Ia)^{\nf12})$, so that $\nf{r_1}{r_0}=\max(1,(\nf\Gamma a)^{\nf32})$, and split the integral in~\eqref{e:pv} into three regions. The kernel $(\bar z-\bar\zeta)^{-2}$ has mean zero on every circle about $z$, so on $\{s<|\zeta-z|<r_0\}$ we may replace $g(\zeta)$ by $g(\zeta)-g(z)$, whose absolute value is at most $\gamma|\zeta-z|$; this region contributes at most $\frac1\pi\int_0^{r_0}\frac{\gamma}{\varrho}2\pi\varrho\,d\varrho=2a$. On $\{r_0\leq|\zeta-z|<r_1\}$ we use $|g|\leq a$, which gives at most $2a\log\frac{r_1}{r_0}=3a\log^+\frac\Gamma a$. On $\{|\zeta-z|\geq r_1\}$ we use $|\bar z-\bar\zeta|^{-2}\leq r_1^{-2}\leq\nf aI$, which gives at most $\nf a\pi$. Since $\log^+y\leq\nf ye$ for $y>0$, we get
 \begin{equation*}
 |Tg(z)|\leq\Bigl(2+\frac1\pi\Bigr)a+3a\log^+\frac\Gamma a\leq\Bigl(2+\frac1\pi\Bigr)1.37\Gamma+\frac3e\Gamma<5\Gamma\,.\qedhere
 \end{equation*}
@@ -281,13 +257,13 @@ Fix a radial function $\tilde\chi\in C_c^\infty(B_1)$ with values in $[0,1]$, eq
 \begin{equation*}
 \dz\bigl(\chi(f+E_1)\bigr)=\dzb(\chi E_2)+(\dz\chi)(f+E_1)-(\dzb\chi)E_2\,,
 \end{equation*}
-where each term lies in $C_c^\infty(\C)$, because $f+E_1=\dzb\psi$ and $E_2$ are smooth. Applying $\mathcal K*{}$ and Lemma~\ref{lem:beurling}(i) gives $\chi(f+E_1)=T(\chi E_2)+\Psi$ on $\C$, with $\Psi=\mathcal K*G_0$ and $G_0=(\dz\chi)(f+E_1)-(\dzb\chi)E_2$. The function $G_0$ vanishes outside $B_2\setminus B_{\nf32}$, and $\|G_0\|_{L^1}\leq\frac32(m+\nu)$. For $z\in B_1$ and $\zeta\in B_2\setminus B_{\nf32}$, we have $|z-\zeta|\geq\nf12$, and there $|\mathcal K(z-\zeta)|\leq\nf2\pi$, $|\partial_j\mathcal K(z-\zeta)|\leq\nf4\pi$ and $|\partial_j\partial_k\mathcal K(z-\zeta)|\leq\nf{16}\pi$. Hence $\Psi$ is smooth on $B_1$, and $|\Psi|\leq\frac3\pi(m+\nu)$, $|\partial_j\Psi|\leq\frac6\pi(m+\nu)$ and $|\partial_j\partial_k\Psi|\leq\frac{24}\pi(m+\nu)$ there. Let $\phi=\operatorname{Re}\Psi$ on $B_1$, which gives~(i). Since $\chi=1$ on $B_1$ and $f$ is real, taking real parts gives~(ii). If $\nu=0$, then $T(\chi E_2)=0$ and $E_1=0$ almost everywhere, so $f=\phi$ almost everywhere on $B_1$. Assume now that $\nu>0$, and let $g=f-\phi$ on $B_1$.
+where each term lies in $C_c^\infty(\C)$, because $f+E_1=\dzb\psi$ and $E_2$ are smooth. Applying $\mathcal K*{}$ and~\eqref{e:cauchy} gives $\chi(f+E_1)=T(\chi E_2)+\Psi$ on $\C$, with $\Psi=\mathcal K*G_0$ and $G_0=(\dz\chi)(f+E_1)-(\dzb\chi)E_2$. The function $G_0$ vanishes outside $B_2\setminus B_{\nf32}$, and $\|G_0\|_{L^1}\leq\frac32(m+\nu)$. For $z\in B_1$ and $\zeta\in B_2\setminus B_{\nf32}$, we have $|z-\zeta|\geq\nf12$, and there $|\mathcal K(z-\zeta)|\leq\nf2\pi$, $|\partial_j\mathcal K(z-\zeta)|\leq\nf4\pi$ and $|\partial_j\partial_k\mathcal K(z-\zeta)|\leq\nf{16}\pi$. Hence $\Psi$ is smooth on $B_1$, and $|\Psi|\leq\frac3\pi(m+\nu)$, $|\partial_j\Psi|\leq\frac6\pi(m+\nu)$ and $|\partial_j\partial_k\Psi|\leq\frac{24}\pi(m+\nu)$ there. Let $\phi=\operatorname{Re}\Psi$ on $B_1$, which gives~(i). Since $\chi=1$ on $B_1$ and $f$ is real, taking real parts gives~(ii). If $\nu=0$, then $T(\chi E_2)=0$ and $E_1=0$ almost everywhere, so $f=\phi$ almost everywhere on $B_1$. Assume now that $\nu>0$, and let $g=f-\phi$ on $B_1$.
 
-By Lemma~\ref{lem:beurling}(ii), $\|T\tilde\chi\|_{L^\infty}\leq9$, so
+By Lemma~\ref{lem:beurling}(i), $\|T\tilde\chi\|_{L^\infty}\leq9$, so
 \begin{equation*}
 \Bigl|\int_{B_1}\tilde\chi\,g\Bigr|\leq\Bigl|\int_\C(T\tilde\chi)\,\chi E_2\Bigr|+\int_{B_1}|E_1|\leq9\nu\,.
 \end{equation*}
-Let $g_\pm=\max(\pm g,0)$. Since $f\geq0$, we have $g\geq-(m+\nu)$, so $g_-\leq\min(m+\nu,|T(\chi E_2)|+|E_1|)\leq|E_1|+\min(|T(\chi E_2)|,m+\nu)$ on $B_1$. By Lemma~\ref{lem:beurling}(iii) applied to $\chi E_2$, whose $L^1$ norm is at most $\nu$,
+Let $g_\pm=\max(\pm g,0)$. Since $f\geq0$, we have $g\geq-(m+\nu)$, so $g_-\leq\min(m+\nu,|T(\chi E_2)|+|E_1|)\leq|E_1|+\min(|T(\chi E_2)|,m+\nu)$ on $B_1$. By Lemma~\ref{lem:beurling}(ii) applied to $\chi E_2$, whose $L^1$ norm is at most $\nu$,
 \begin{align*}
 \int_{B_1}\min(|T(\chi E_2)|,m+\nu)&=\int_0^{m+\nu}|\{z\in B_1:|T(\chi E_2)(z)|>t\}|\,dt\leq\pi\nu+\int_\nu^{m+\nu}\frac{63\nu}t\,dt\\
 &\leq\pi\nu+63\nu\Bigl(\log2+\log^+\frac m\nu\Bigr)\,,
@@ -342,11 +318,11 @@ Hence $|\tilde E_1|^2+|\tilde E_2|^2=\frac12(E_{21}^2+E_{22}^2+\theta^2(E_{11}^2
 \begin{equation*}
 h=\vartheta\Bigl(\dzb V_2-\frac{\iota_2}2\phi_2\Bigr)=\frac\vartheta2\bigl(\iota_2(\lambda_2f-\phi_2)+E_{21}+iE_{22}\bigr)\,,
 \end{equation*}
-which lies in $C_c^\infty(B_{r/2})$ and satisfies $|h|\leq\frac12(|\lambda_2f-\phi_2|+|E|)$. By Lemma~\ref{lem:beurling}(i) applied to the real function $\vartheta(V_2-\bar V_2)$, and since $\vartheta=1$ on $B_{3r/8}$,
+which lies in $C_c^\infty(B_{r/2})$ and satisfies $|h|\leq\frac12(|\lambda_2f-\phi_2|+|E|)$. By~\eqref{e:cauchy} applied to the real function $\vartheta(V_2-\bar V_2)$, and since $\vartheta=1$ on $B_{3r/8}$,
 \begin{equation*}
 V_2=\bar V_2+\operatorname{Re}W_1+\operatorname{Re}W_2+\operatorname{Re}W_3\quad\text{on }B_{3r/8}\,,
 \end{equation*}
-where $W_1=\bar{\mathcal K}*((\dzb\vartheta)(V_2-\bar V_2))$, $W_2=\bar{\mathcal K}*(\frac{\iota_2}2\vartheta\phi_2)$ and $W_3=\bar{\mathcal K}*h$. Let $V_2^{\rm bd}=\bar V_2+\operatorname{Re}W_1+\operatorname{Re}W_2$ and $V_2^{\rm err}=\operatorname{Re}W_3$. We bound the derivatives of $V_2^{\rm bd}$ on $B_{r/4}$. Lemma~\ref{lem:convex} gives $\int_{B_{r/2}}|V_2-\bar V_2|\leq2r\int_{B_{r/2}}|\nabla V_2|\leq2rm$. The function $(\dzb\vartheta)(V_2-\bar V_2)$ vanishes outside $B_{r/2}\setminus B_{3r/8}$, at distance at least $\nf r8$ from $B_{r/4}$, where $|\partial_j\bar{\mathcal K}|\leq\nf{64}{(\pi r^2)}$ and $|\partial_j\partial_k\bar{\mathcal K}|\leq\nf{1024}{(\pi r^3)}$; since $|\dzb\vartheta|=\frac12|\nabla\vartheta|\leq\nf{20}r$, we get $|\partial_jW_1|<\nf{815\,m}{r^2}$ and $|\partial_j\partial_kW_1|<\nf{13040\,m}{r^3}$ on $B_{r/4}$. By~\eqref{e:phi2}, the function $\frac{\iota_2}2\vartheta\phi_2\in C_c^\infty(B_{r/2})$ has first derivatives at most $\frac12(40\cdot2+4)\frac m{r^3}=\frac{42m}{r^3}$ and second derivatives at most $\frac12(1600\cdot2+2\cdot40\cdot4+16)\frac m{r^4}=\frac{1768m}{r^4}$. The derivatives of $W_2$ are $\bar{\mathcal K}$ convolved with these, and $\int_{B_{3r/4}}|\bar{\mathcal K}|=\frac32r$, so $|\partial_jW_2|\leq\nf{63m}{r^2}$ and $|\partial_j\partial_kW_2|\leq\nf{2652m}{r^3}$ on $B_{r/4}$. Hence
+where $W_1=\bar{\mathcal K}*((\dzb\vartheta)(V_2-\bar V_2))$, $W_2=\bar{\mathcal K}*(\frac{\iota_2}2\vartheta\phi_2)$ and $W_3=\bar{\mathcal K}*h$. Let $V_2^{\rm bd}=\bar V_2+\operatorname{Re}W_1+\operatorname{Re}W_2$ and $V_2^{\rm err}=\operatorname{Re}W_3$. We bound the derivatives of $V_2^{\rm bd}$ on $B_{r/4}$. The first inequality of~\eqref{e:poincare}, for the disk $B_{r/2}$ of diameter~$r$, gives $\int_{B_{r/2}}|V_2-\bar V_2|\leq2r\int_{B_{r/2}}|\nabla V_2|\leq2rm$. The function $(\dzb\vartheta)(V_2-\bar V_2)$ vanishes outside $B_{r/2}\setminus B_{3r/8}$, at distance at least $\nf r8$ from $B_{r/4}$, where $|\partial_j\bar{\mathcal K}|\leq\nf{64}{(\pi r^2)}$ and $|\partial_j\partial_k\bar{\mathcal K}|\leq\nf{1024}{(\pi r^3)}$; since $|\dzb\vartheta|=\frac12|\nabla\vartheta|\leq\nf{20}r$, we get $|\partial_jW_1|<\nf{815\,m}{r^2}$ and $|\partial_j\partial_kW_1|<\nf{13040\,m}{r^3}$ on $B_{r/4}$. By~\eqref{e:phi2}, the function $\frac{\iota_2}2\vartheta\phi_2\in C_c^\infty(B_{r/2})$ has first derivatives at most $\frac12(40\cdot2+4)\frac m{r^3}=\frac{42m}{r^3}$ and second derivatives at most $\frac12(1600\cdot2+2\cdot40\cdot4+16)\frac m{r^4}=\frac{1768m}{r^4}$. The derivatives of $W_2$ are $\bar{\mathcal K}$ convolved with these, and $\int_{B_{3r/4}}|\bar{\mathcal K}|=\frac32r$, so $|\partial_jW_2|\leq\nf{63m}{r^2}$ and $|\partial_j\partial_kW_2|\leq\nf{2652m}{r^3}$ on $B_{r/4}$. Hence
 \begin{equation}\label{e:V2bd}
 |\partial_jV_2^{\rm bd}|<\frac{900\,m}{r^2}\quad\text{and}\quad|\partial_j\partial_kV_2^{\rm bd}|<\frac{15800\,m}{r^3}\quad\text{on }B_{r/4}\,.
 \end{equation}
@@ -357,7 +333,7 @@ V_1^{\rm bd}(x)=-\int_0^{x_1}\partial_2V_2^{\rm bd}(s,x_2)\,ds\,,\qquad g(x_2)=\
 \end{equation*}
 and $V_1^{\rm err}=V_1-g-V_1^{\rm bd}$. For $z=y_0+x_1e+x_2n\in Q$, let $v_{\rm sh}(z)=g(x_2)\,e$, $v_{\rm bd}(z)=V_1^{\rm bd}(x)\,e+V_2^{\rm bd}(x)\,n$ and $v_{\rm err}(z)=V_1^{\rm err}(x)\,e+V_2^{\rm err}(x)\,n$, so that $v=v_{\rm sh}+v_{\rm bd}+v_{\rm err}$ on~$Q$. By construction, $\operatorname{div}v_{\rm bd}=\partial_1V_1^{\rm bd}+\partial_2V_2^{\rm bd}=0$. By~\eqref{e:V2bd}, $|\partial_1V_1^{\rm bd}|=|\partial_2V_2^{\rm bd}|<\nf{900m}{r^2}$ and $|\partial_2V_1^{\rm bd}|\leq a\cdot\nf{15800m}{r^3}<\nf{2000m}{r^2}$, so $|Dv_{\rm bd}|\leq(3\cdot900^2+2000^2)^{\nf12}\nf m{r^2}<\nf{2600m}{r^2}$, which is~(ii). Since $|Dv_{\rm sh}|=|g'|$ and $g'(x_2)$ is the average of $\partial_2V_1-\partial_2V_1^{\rm bd}$ over $s\in(-a,a)$, we get $\int_Q|Dv_{\rm sh}|\leq\int_Q|\partial_2V_1|+(2a)^2\nf{2000m}{r^2}\leq126m$, which is~(i).
 
-For~(iii), we first express $V_1^{\rm err}$ through $W_3$ and $h$. Since $\operatorname{div}v=\operatorname{div}v_{\rm bd}=0$, we have $\partial_1(V_1-V_1^{\rm bd})=-\partial_2(V_2-V_2^{\rm bd})=-\operatorname{Re}\partial_2W_3$ on $(-a,a)^2$. By Lemma~\ref{lem:beurling}(i), $\dzb W_3=\bar{\mathcal K}*\dzb h=h$, that is, $\partial_2W_3=i\partial_1W_3-2ih$, so $-\operatorname{Re}\partial_2W_3=\partial_1\operatorname{Im}W_3-2\operatorname{Im}h$. Integrating in $x_1$ from $s$ to $x_1$ and averaging over $s\in(-a,a)$ gives
+For~(iii), we first express $V_1^{\rm err}$ through $W_3$ and $h$. Since $\operatorname{div}v=\operatorname{div}v_{\rm bd}=0$, we have $\partial_1(V_1-V_1^{\rm bd})=-\partial_2(V_2-V_2^{\rm bd})=-\operatorname{Re}\partial_2W_3$ on $(-a,a)^2$. By~\eqref{e:cauchy}, $\dzb W_3=\bar{\mathcal K}*\dzb h=h$, that is, $\partial_2W_3=i\partial_1W_3-2ih$, so $-\operatorname{Re}\partial_2W_3=\partial_1\operatorname{Im}W_3-2\operatorname{Im}h$. Integrating in $x_1$ from $s$ to $x_1$ and averaging over $s\in(-a,a)$ gives
 \begin{equation*}
 V_1^{\rm err}(x)=\operatorname{Im}W_3(x)-\frac1{2a}\int_{-a}^a\operatorname{Im}W_3(s,x_2)\,ds-\frac1a\int_{-a}^a\int_s^{x_1}\operatorname{Im}h(t,x_2)\,dt\,ds\,.
 \end{equation*}
@@ -451,7 +427,7 @@ Fix $k$. For each $\ell$, we apply Proposition~\ref{prop:decomp} to the field $b
 \begin{equation}\label{e:dec2}
 \int_{Q_\ell}|v_\ell^{\rm err}|\leq14600\,\rho\,\nu_\ell\Bigl(1+\log^+\frac{m_\ell}{\nu_\ell}\Bigr)\,,\qquad\sup_{Q_\ell}|v_\ell^{\rm err}|\leq1400\,\rho\,\frac{\tilde m_\ell^{\nf23}\nu_\ell^{\nf13}}{\sigma_{j+1}^2}\,.
 \end{equation}
-Since $b_1(s_k,\cdot)$ is divergence-free with mean zero, it equals $\nabla^\perp\psi_0$ for a smooth function $\psi_0$ on $\T^2$. Since $v_\ell$ is divergence-free on the convex set $Q_\ell$, it equals $\nabla^\perp\psi_\ell$ for a smooth function $\psi_\ell$ on $Q_\ell$, which we choose so that $q_\ell=\psi_\ell-\psi_0$ has mean zero on $B_{3\rho}(y_\ell)$. Since $|\nabla q_\ell|=|v_\ell^{\rm err}|$, Lemma~\ref{lem:convex} gives
+Since $b_1(s_k,\cdot)$ is divergence-free with mean zero, it equals $\nabla^\perp\psi_0$ for a smooth function $\psi_0$ on $\T^2$. Since $v_\ell$ is divergence-free on the convex set $Q_\ell$, it equals $\nabla^\perp\psi_\ell$ for a smooth function $\psi_\ell$ on $Q_\ell$, which we choose so that $q_\ell=\psi_\ell-\psi_0$ has mean zero on $B_{3\rho}(y_\ell)$. Since $|\nabla q_\ell|=|v_\ell^{\rm err}|$ and $B_{3\rho}(y_\ell)$ has diameter $6\rho$, \eqref{e:poincare} gives
 \begin{equation}\label{e:q}
 \int_{B_{3\rho}(y_\ell)}|q_\ell|\leq12\rho\int_{Q_\ell}|v_\ell^{\rm err}|\quad\text{and}\quad\sup_{B_{3\rho}(y_\ell)}|q_\ell|\leq6\rho\sup_{Q_\ell}|v_\ell^{\rm err}|\,.
 \end{equation}
@@ -484,7 +460,7 @@ If $r<\delta$, then $\varphi_{u,c}$ is constant near $t$; if $r=\delta$, then $\
 \end{equation*}
 Writing $b(t,z)-w_k(p)=(b(t,z)-w_k(z))+(w_k(z)-w_k(p))$ and using $r>\delta$ gives~\eqref{e:gprime}.
 
-For fixed $t$ and $c$, let $Z_t(c)$ be the set of points of $\Omega_t(c)$ at which the $1$-Lipschitz function $d(\cdot,\T^2\setminus\Omega_t(c))$ is differentiable; it contains almost every point of $\Omega_t(c)$. At $z\in Z_t(c)$, the gradient of this function is the unit vector from $p$ to $z$, for every closest point $p$, so the closest point is unique; we denote it by $p_t(z,c)$, which is a Borel function of $(z,c)$. For every $(u,c)$, we have $\varphi_{u,c}(1)-\varphi_{u,c}(0)=\int_0^1\varphi_{u,c}'(t)\,dt$. We integrate~\eqref{e:gprime} over $t\in[0,1]$, $u\in B_\rho(c)$ and $c\in\T^2$, drop the restriction $u\in B_\rho(c)$, since the right side of~\eqref{e:gprime} is nonnegative, and change variables $z=X_t(u)$, since $X_t$ preserves area. For each $t$ and $z$, the set of $c$ with $z\in\Omega_t(c)$ is the disk $B_\rho(Y_t^{-1}(z))$, of area $\pi\rho^2$. Hence $\mathcal E(1)-\mathcal E(0)$ is at most the sum over $k$ of
+For fixed $t$ and $c$, let $Z_t(c)$ be the set of points of $\Omega_t(c)$ at which the $1$-Lipschitz function $d(\cdot,\T^2\setminus\Omega_t(c))$ is differentiable; by Rademacher's theorem, it contains almost every point of $\Omega_t(c)$. At $z\in Z_t(c)$, the gradient of this function is the unit vector from $p$ to $z$, for every closest point $p$, so the closest point is unique; we denote it by $p_t(z,c)$, which is a Borel function of $(z,c)$. For every $(u,c)$, we have $\varphi_{u,c}(1)-\varphi_{u,c}(0)=\int_0^1\varphi_{u,c}'(t)\,dt$. We integrate~\eqref{e:gprime} over $t\in[0,1]$, $u\in B_\rho(c)$ and $c\in\T^2$, drop the restriction $u\in B_\rho(c)$, since the right side of~\eqref{e:gprime} is nonnegative, and change variables $z=X_t(u)$, since $X_t$ preserves area. For each $t$ and $z$, the set of $c$ with $z\in\Omega_t(c)$ is the disk $B_\rho(Y_t^{-1}(z))$, of area $\pi\rho^2$. Hence $\mathcal E(1)-\mathcal E(0)$ is at most the sum over $k$ of
 \begin{equation}\label{e:Ediff}
 \int_{I_k}\Bigl(\frac1\delta\|b(t,\cdot)-w_k\|_{L^1}+\frac1{\pi\rho^2}\int_{\T^2}\int_{Z_t(c)}\frac{|(w_k(z)-w_k(p_t(z,c)))\cdot(p_t(z,c)-z)|}{d(z,p_t(z,c))^2}\,dz\,dc\Bigr)\,dt\,.
 \end{equation}
@@ -519,6 +495,11 @@ since $x\mapsto x(1+\log(1+\nf Ax))$ is nondecreasing in $x>0$ and in $A>0$, and
 Inserting these bounds in~\eqref{e:step3} gives~\eqref{e:band} for $\mathcal E(1)=\mathcal E_{\rho,\delta}(X_1,\Phi)$, which proves Proposition~\ref{prop:band}.
 
 \begin{thebibliography}{99}
+
+\bibitem[Acosta and Dur{\'a}n(2004)]{ad}
+G.~Acosta and R.~G. Dur{\'a}n.
+\newblock An optimal {P}oincar{\'e} inequality in {$L^1$} for convex domains.
+\newblock \emph{Proc. Amer. Math. Soc.}, 132(1):195--202, 2004.
 
 \bibitem[Bou-Rabee and Cooperman(2026a)]{bands}
 A.~Bou-Rabee and W.~Cooperman.
@@ -574,6 +555,12 @@ R.~J. DiPerna and P.-L. Lions.
 \newblock Ordinary differential equations, transport theory and {S}obolev spaces.
 \newblock \emph{Invent. Math.}, 98(3):511--547, 1989.
 
+\bibitem[Gilbarg and Trudinger(2001)]{gt}
+D.~Gilbarg and N.~S. Trudinger.
+\newblock \emph{Elliptic Partial Differential Equations of Second Order}.
+\newblock Classics in Mathematics. Springer, Berlin, 2001.
+\newblock Reprint of the 1998 edition.
+
 \bibitem[Had{\v{z}}i{\'c} et~al.(2018)Had{\v{z}}i{\'c}, Seeger, Smart, and Street]{hsss}
 M.~Had{\v{z}}i{\'c}, A.~Seeger, C.~K. Smart, and B.~Street.
 \newblock Singular integrals and a problem on mixing flows.
@@ -583,6 +570,16 @@ M.~Had{\v{z}}i{\'c}, A.~Seeger, C.~K. Smart, and B.~Street.
 F.~L{\'e}ger.
 \newblock A new approach to bounds on mixing.
 \newblock \emph{Math. Models Methods Appl. Sci.}, 28(5):829--849, 2018.
+
+\bibitem[Nirenberg(1959)]{nirenberg}
+L.~Nirenberg.
+\newblock On elliptic partial differential equations.
+\newblock \emph{Ann. Scuola Norm. Sup. Pisa (3)}, 13:115--162, 1959.
+
+\bibitem[Stein(1970)]{stein}
+E.~M. Stein.
+\newblock \emph{Singular Integrals and Differentiability Properties of Functions}.
+\newblock Princeton Mathematical Series, No.~30. Princeton University Press, Princeton, NJ, 1970.
 
 \end{thebibliography}
 \end{document}
