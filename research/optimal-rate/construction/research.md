@@ -2942,3 +2942,385 @@ Every counterexample attempt failed for structural reasons that directly pinpoin
 1. **Why rank-2 and fixed-time spatial detectors fail — and what replaces them:** By Theorem 14.2, even `refs/sweeping-parallel-bands.tex` has arbitrarily small total $\int\sqrt{|\det D_x b|} \le \delta$, executing every turn via $45^\circ$ diagonal miter-joint shear sheets. Resets cannot be charged to spatial rank-2; they must detect **transverse shear-direction turning** (in time, as in `(Q0)`, or in space across miter joints).
 2. **Why `(Q0)` fails under step-by-step linearization yet holds empirically ($\le 0.281 A$):** Writing $f_q(t, z_2)$ for the $y$-marginal density of pairs active in their scale-$2^{-q}$ horizontal doubling phase $[\tau_r, \tilde\sigma_r]$ ($\sum_q f_q \le 1$ pointwise), the instantaneous multi-scale weight $W_H(t, y) := \sum_q 2^q \int_{y - 2\cdot 2^{-q}}^{y + 2\cdot 2^{-q}} f_q(t, z_2)\,dz_2$ has spatial average $\int_{\mathbb T} W_H(t, y)\,dy \le 4$ (so flat gradients give $\le 8 A$), **yet** can spike to $W_H(0, 0) = K_\varepsilon$ at a single jump $y = 0$ (dyadic shells), and fractional progress per tiny step of cost $c$ blows up as $\frac{c}{4\sqrt2}\log\frac{1}{4 c}$ (Theorem 14.1(3a)). Every attempt to sustain $W_H(t, y_*(t)) \gg 1$ long enough to produce **completed** resets $m_{\mathrm{sh}} \gg A$ failed because: (i) on a stationary jump of height $h$, shell $q$ completes in time $2^{-q}/h$ and exits, summing $\sum_q 2^{-q} = O(1)$; (ii) on a sweeping jump $y = t$, keeping pairs straddling $y = t$ across $K$ dyadic scales requires a transverse vertical shear $b_V(t, x)$ of jump $\ge 1$ inside the $2^{-K}$-neighborhood of $u_1$ at entry time $t = u_2(0)$, restricting the surfing set to a 1D diagonal tube of area $O(2^{-K})$ per scale; and (iii) completed factor-$2$ doublings per step obey the $\log(1/c)$-free weak-$(1, 1)$ bound $\le 8 c$ (Theorem 14.1(3b)). Thus Neon's proof of `(Q0)` must couple **completed-doubling stopping times** (not fractional increments) with the **2D transversality** of $b_V(t, x)$ and $b_H(t, y)$ (or upgrade Theorem 14.3(2b)'s single-final-scale Cooperman bound across scales).
 3. **Why no tested construction beats $L/\log L$:** Steady multi-scale turns are killed by Theorem 12.1(2); sweeping-front exchanges by Theorem 12.3; low-overlap interleaved schemes by Theorem 12.5 / Corollary 12.6; comoving nested square turns by §12.1 Jacobian blowup; comoving nested rigid-disk turns by Theorem 14.3(1)'s symmetric-strain bound; tiny-angle rotations + steady/sweeping shears by Theorem 14.3(3a) & Theorem 12.3; and arbitrary rotating/multi-angle pure shears by Cooperman's Theorem 1 / Theorem 14.3(2b).
+
+
+---
+
+## 15. Attack on `(Q0)` by Dwell Times, Small-Window Reduction, Stopping-Time Non-Folding, and Multi-Step Obstructions [2026-11-27 00:57 EST]
+
+**Objective.** Following the supervisor's directive after §14, we attack `(Q0)` (`refs/neon-notes.md`, Theorem 11.1 Part 2) directly in the zero-turn pure-shear setting:
+$$
+b(t, z) \ =\ \mathbf 1_{T_V}(t)\,\big(0,\, g_V(t, z_1)\big) + \mathbf 1_{T_H}(t)\,\big(g_H(t, z_2),\, 0\big),
+\qquad T_V \sqcup T_H = [0, 1],
+\tag{15.1}
+$$
+where $T_V, T_H$ are finite unions of intervals (arbitrary number $m_{\mathrm{sw}} < \infty$ of switches, with every bound below **independent of $m_{\mathrm{sw}}$**) and $g_V, g_H$ are piecewise smooth in $t$ and $C^\infty(\mathbb T)$ in space. Put
+$$
+A_V([a, b]) \ :=\ \int_{[a, b]\cap T_V}\|g'_V(t)\|_{L^1(\mathbb T)}\,dt,
+\qquad
+A_H([a, b]) \ :=\ \int_{[a, b]\cap T_H}\|g'_H(t)\|_{L^1(\mathbb T)}\,dt,
+\qquad
+A([a, b]) \ :=\ A_V([a, b]) + A_H([a, b]),
+$$
+and $A := A([0, 1]) = \operatorname{cost}(b)$. For $\varepsilon \in (0, \frac{1}{16})$ and any positive Borel measure $\mu$ on $\mathbb T^2\times\mathbb T^2$ with $\mu_1, \mu_2 \le \mathrm{Leb}$, recall Neon's 2D-doubling reset sequence: $\Delta_i(t) := d_{\mathbb T}(X_{t, i} u, X_{t, i} v)$, $r(t) := d_{\infty, \varepsilon}(X_t u, X_t v) := \max(\varepsilon, \Delta_1(t), \Delta_2(t))$, $\tau_0 := 0$,
+$$
+r_r := r(\tau_r), \qquad
+A_{r, i} := \inf\{t \in [\tau_r, 1] : \Delta_i(t) \ge 2 r_r\} \quad (i = 1, 2), \qquad
+\tau_{r+1} := \max(A_{r, 1}, A_{r, 2}),
+$$
+and $m_{\mathrm{sh}}(u, v) := \sup\{r \ge 0 : \tau_r \le 1\}$. Target `(Q0)` asks for $\iint m_{\mathrm{sh}}\,d\mu \le C(1 + A)$ (in fact $\le C A$).
+
+**Summary of what is proved in §15 (and what remains open).**
+- **Theorem 15.1 `[PROVED]`** turns the dwell-time mechanism into an **unconditional dyadic cost-time reduction** of full `(Q0)` to a single small-window event $\mathcal D([a, b])$ of cost $\delta \le \frac{1}{32}$: any bound $\mu(\mathcal D([a, b])) \le C\delta(\log(e/\delta))^{-2}$ (a fortiori $C\delta^{1+\theta}$) proves full `(Q0)` unconditionally for all $m_{\mathrm{sw}} = \infty$. It then proves the **log-free superlinear bound** $\le \delta^{2 - 2\alpha} + 128\,\delta^{1 + \alpha - \beta}$ ($= 129\,\delta^{6/5}$ at $(\alpha, \beta) = (\frac25, \frac15)$) for **Regimes 1 and 2A** unconditionally for all $m_{\mathrm{sw}} = \infty$, settling `(Q0)` for **all macroscopic and dwell-matched resets** (every reset with $r_r > (4\ell_r)^{7/5}$ or peak leg separation $> (4\ell_r)^{6/5}$, where $\ell_r := A([\tau_r, \tau_{r+1}]) \ge 4 r_r$). Only **Regime 2B** (ultra-delayed tiny-scale resets with $r(t_0) \le \delta^{7/5}$ and $\max_{[t_0, \max(t_1^*, t_2^*)]} d_{\infty, \varepsilon} \le \delta^{6/5}$) remains open.
+- **Theorem 15.2 `[PROVED]`** establishes four structural reductions aimed at Regime 2B and its linearized core `(TOY-2B)`: (1) a universal single-point maximal envelope $\mathcal D([0, 1]) \subset \{\mathcal M_V^{\mathrm{sup}}(u)\,\mathcal M_H^{\mathrm{sup}}(u) \ge \frac{1}{16}\}$ eliminating $\mu, v, \varepsilon, t_0, t_1, t_2$, plus full `(Q0-Quad)` for $m_{\mathrm{sw}} \le 3$; (2) an exact pointwise divergence identity proving the sharp constant-$1$ product-measure bound $\|(\Phi_1, \mathrm{pr}_2)_\#\mathrm{Leb} - \mathrm{Leb}\|_{\mathrm{TV}} \le \sum_{t_V < t_H} A_{V_i} A_{H_j} \le A_V A_H$ for $m_{\mathrm{sw}} \le 3$ (with exact equality when $\|g'_V\|_\infty\|g'_H\|_\infty < 1$); (3) a **stopping-time no-folding Jacobian theorem** for arbitrary sign-changing $m_{\mathrm{sw}} = \infty$ flows showing $\det D\Psi_{t, s}(u) \in [\frac{4}{5}, \frac{272}{225}]$ before stopping time $\tau(u) := \inf\{t : U(t, u) W(t, u) \ge \frac{1}{16}\}$ and reducing `(TOY-2B)` exactly to the Borel $90^\circ$-crossing fold set $\mathcal M_{\mathrm{fold}}$ via $|\{\mathcal I_V\mathcal I_H \ge \frac{1}{16}\}| \le |\mathcal M_{\mathrm{fold}}| + 20 A_V A_H$ (verified against the monotone benchmark on $\mathbb R^2$, where $\mathcal M_{\mathrm{fold}} = \emptyset$ and $\iint \mathcal I_V\mathcal I_H \le A_V A_H$); and (4) an exact dyadic cost-time binary-tree reduction of `(TOY-2B)` to the $L^\infty$-constrained cone estimate `(CONE-L2)`, together with the sharp constant-$1$ 1D oscillatory-phase cone theorem $\mathcal Q(v\circ H^{-1}) \le c_H\|v\|_{L^2}^2$.
+- **Theorem 15.3 `[PROVED]`** establishes four genuinely $C^\infty$ multi-step obstructions that kill naive routes to Regime 2B and `(Q0)`: (1) $2$-step primal-comb $L^2$ cone saturation ($\|P_{\mathcal K_H}(v\circ\Phi^{-1})\|_{L^2}^2 \ge \frac{1}{49}\|v\|_{L^2}^2$ at arbitrarily small cost $\le \frac{2}{N}$); (2) $2$-step diagonal-filament vertical-projection blowup ($\int_{\mathbb T}\sup_{z_2}\min(\mathcal I_V\circ X_1^{-1}, 1)\,dz_1 \ge \frac{15}{16}$ at cost $\le \frac{4}{M}$); (3) $2 K$-step $C^\infty$ 4-branch horseshoe Jacobian blowup ($\int_{[0, \alpha]^2}|a(1, u) - 1|\,du \ge \frac{4^K - 1}{400 K^2}\delta^2 \to \infty$ at fixed cost $\le \delta$); and (4) $C^\infty$ smoothed-sawtooth cat-map factor-$R$ reset barrier ($\mu(E_q^{(R)}) \ge \frac34$ across all scales $2^{-q} \le \frac{c}{R\log R}$ at cost $A = O(\log R)$).
+- **Status:** Neither full `(Q0)` nor `(S1)` nor an $o(L/\log L)$ counterexample is claimed here. Every empirical test (§15.4) supports full `(Q0)` and Regime 2B with sharp $O(A_V A_H)$ scaling.
+
+---
+
+### 15.1 Unconditional Dyadic Cost-Time Reduction of `(Q0)` and Complete Proof for Regimes 1 & 2A [PROVED — 2026-11-27 00:57 EST]
+
+For any subinterval $[a, b] \subset [0, 1]$, define the **window-doubling event**
+$$
+\mathcal D([a, b]) \ :=\ \big\{(u, v) \in \mathbb T^2\times\mathbb T^2 : \exists\, a \le t_0 \le t_1, t_2 \le b \text{ with } \Delta_1(t_1) \ge 2 r(t_0) \text{ and } \Delta_2(t_2) \ge 2 r(t_0)\big\}.
+\tag{15.2}
+$$
+(Since $r(t_0) \ge \varepsilon > 0$, $\Delta_i(t_i) \ge 2 r(t_0) > r(t_0) \ge \Delta_i(t_0)$ automatically forces $t_1, t_2 > t_0$; moreover $\mathcal D([a, b])$ is the continuous projection of a compact subset of $\mathbb T^2\times\mathbb T^2\times [a, b]^3$, hence compact and Borel.) Given any $(u, v) \in \mathcal D([a, b])$ and witness $t_0$, its **first-hitting triple** $(t_0, t_1^*, t_2^*)$ is defined by $t_i^* := \inf\{t \in [t_0, b] : \Delta_i(t) \ge 2 r(t_0)\} \in (t_0, b]$, which satisfies $\Delta_i(t_i^*) = 2 r(t_0)$ and $\Delta_i(t) < 2 r(t_0)$ on $[t_0, t_i^*)$.
+
+**Theorem 15.1 (Dwell-Time Reduction of `(Q0)` and Complete Proof of Regimes 1 & 2A).** *Let $b$ be any smooth pure $S_V + S_H$ flow (15.1) of cost $A = A_V + A_H$, $\varepsilon \in (0, \frac{1}{16})$, and $\mu$ a positive Borel measure on $\mathbb T^2\times\mathbb T^2$ with $\mu_1, \mu_2 \le \mathrm{Leb}$.*
+
+1. *(Zero-mean comoving frame and exact dwell-time bound)* *Passing to the comoving frame $\widetilde X_t(u) := X_t(u) - c(t) \pmod{\mathbb Z^2}$, where $c(t) := (\int_{[0, t]\cap T_H}\bar g_H,\, \int_{[0, t]\cap T_V}\bar g_V)$ and $\bar g_V(t) := \int_{\mathbb T} g_V(t, x)\,dx$, $\bar g_H(t) := \int_{\mathbb T} g_H(t, y)\,dy$, yields a smooth pure $S_V + S_H$ flow with zero spatial mean, identical $T_V, T_H, A_V([a, b]), A_H([a, b]), \Delta_1, \Delta_2, m_{\mathrm{sh}}$, and single-trajectory displacement bounds*
+   $$
+   d_{\mathbb T}(\widetilde X_{b, 1} u, \widetilde X_{a, 1} u) \ \le\ \frac12 A_H([a, b]),
+   \qquad
+   d_{\mathbb T}(\widetilde X_{b, 2} u, \widetilde X_{a, 2} u) \ \le\ \frac12 A_V([a, b])
+   \qquad \forall\, 0 \le a \le b \le 1,\; u \in \mathbb T^2.
+   \tag{15.3}
+   $$
+   *Moreover, every completed reset $r < m_{\mathrm{sh}}(u, v)$ has $r_r \in [\varepsilon, \frac14]$ and exact cost-length lower bounds*
+   $$
+   A_H([\tau_r, \tau_{r+1}]) \ \ge\ 2 r_r,
+   \qquad
+   A_V([\tau_r, \tau_{r+1}]) \ \ge\ 2 r_r,
+   \qquad
+   \ell_r \ :=\ A([\tau_r, \tau_{r+1}]) \ \ge\ 4 r_r.
+   \tag{15.4}
+   $$
+2. *(Unconditional dyadic cost-time summation)* *Suppose $\phi : (0, \frac{1}{32}] \to [0, \infty)$ is nondecreasing and satisfies $\mu(\mathcal D([a, b])) \le \phi(A([a, b]))$ for every subinterval $[a, b] \subset [0, 1]$ with $0 < A([a, b]) \le \frac{1}{32}$. Then*
+   $$
+   \iint_{\mathbb T^2\times\mathbb T^2} m_{\mathrm{sh}}(u, v)\,d\mu(u, v)
+   \ \le\ 64\,A\cdot\mathbf 1_{\{A \ge 1/64\}}
+   + 4\,\phi(A)\cdot\mathbf 1_{\{0 < A \le 1/32\}}
+   + 4\,A \sum_{\substack{j \ge 6 \\ 2^{-j} < A/2}} \frac{\phi(2\cdot 2^{-j})}{2^{-j}}.
+   \tag{15.5}
+   $$
+   *In particular, if $\phi(\delta) \le C\,\delta\,(\log(e/\delta))^{-2}$ for all $\delta \in (0, \frac{1}{32}]$ (a fortiori $\phi(\delta) \le C\,\delta^{1+\theta}$ for any $\theta > 0$), then $\iint m_{\mathrm{sh}}\,d\mu \le (64 + 9 C)\,A$, proving full `(Q0)` unconditionally for all $A \ge 0$, $\varepsilon \in (0, \frac{1}{16})$, and $m_{\mathrm{sw}} = \infty$.*
+3. *(Complete log-free proof of Regimes 1 & 2A and unconditional `(Q0)` for all macroscopic/dwell-matched resets)* *Fix any exponents $0 < \beta < \alpha < \frac12$, and let $[a, b] \subset [0, 1]$ have cost $\delta := A([a, b]) \in (0, 2^{-1/(\alpha - \beta)}]$ (for $(\alpha, \beta) = (\frac25, \frac15)$, $\delta \in (0, \frac{1}{32}]$). Define the macroscopic/dwell-matched window event $\mathcal D_{\mathrm{mac}}^{(\alpha, \beta)}([a, b])$ to be the set of all $(u, v) \in \mathcal D([a, b])$ admitting a first-hitting triple $(t_0, t_1^*, t_2^*)$ in $[a, b]$ with either $r(t_0) > \delta^{1+\alpha}$ (Regime 1) or $\max_{t \in [t_0, \max(t_1^*, t_2^*)]} d_{\infty, \varepsilon}(X_t u, X_t v) > \delta^{1+\beta}$ (Regime 2A). Then there is an explicit Borel set $\mathcal B([a, b]) \subset \mathbb T^2$ (depending only on $u$ and $b$, independent of $v, \mu, \varepsilon$) such that $\mathcal D_{\mathrm{mac}}^{(\alpha, \beta)}([a, b]) \subset \mathcal B([a, b])\times\mathbb T^2$ and*
+   $$
+   \mu\big(\mathcal D_{\mathrm{mac}}^{(\alpha, \beta)}([a, b])\big)
+   \ \le\ \mathrm{Leb}\big(\mathcal B([a, b])\big)
+   \ \le\ 4\,\delta^{-2\alpha} A_V([a, b])\,A_H([a, b]) + 128\,\delta^{1 + \alpha - \beta}
+   \ \le\ \delta^{2 - 2\alpha} + 128\,\delta^{1 + \alpha - \beta}.
+   \tag{15.6}
+   $$
+   *For $(\alpha, \beta) = (\frac25, \frac15)$ and $\delta \le \frac{1}{32}$, (15.6) yields $\mathrm{Leb}(\mathcal B([a, b])) \le 129\,\delta^{6/5}$, leaving only **Regime 2B** (ultra-delayed tiny-scale resets with $r(t_0) \le \delta^{7/5}$ and $\max_{[t_0, \max(t_1^*, t_2^*)]} d_{\infty, \varepsilon} \le \delta^{6/5}$). Consequently, letting $m_{\mathrm{sh}}^{\mathrm{macro}}(u, v)$ count all completed resets $r < m_{\mathrm{sh}}(u, v)$ with either $\ell_r \ge \frac{1}{64}$, $r_r > (4\ell_r)^{7/5}$, or $\max_{[\tau_r, \tau_{r+1}]} d_{\infty, \varepsilon}(X_t u, X_t v) > (4\ell_r)^{6/5}$, every smooth pure $S_V + S_H$ flow (arbitrary $m_{\mathrm{sw}} = \infty$) satisfies unconditionally*
+   $$
+   \iint_{\mathbb T^2\times\mathbb T^2} m_{\mathrm{sh}}^{\mathrm{macro}}(u, v)\,d\mu(u, v) \ \le\ 4100\,A.
+   \tag{15.7}
+   $$
+
+*Proof.*
+**Part 1.** Differentiating $\widetilde X_t(u) = X_t(u) - c(t)$ gives $\partial_t\widetilde X_t(u) = (0, \hat g_V(t, \widetilde X_{t, 1} u))$ on $T_V$ and $(\hat g_H(t, \widetilde X_{t, 2} u), 0)$ on $T_H$, where $\hat g_V(t, x) := g_V(t, x + c_1(t)) - \bar g_V(t)$ and $\hat g_H(t, y) := g_H(t, y + c_2(t)) - \bar g_H(t)$. Thus $T_V, T_H, A_V, A_H$ and all pair differences $\widetilde X_t(u) - \widetilde X_t(v) = X_t(u) - X_t(v)$ are unchanged. For any $f \in C^1(\mathbb T)$ and any two points $p, q \in \mathbb T$, the two complementary arcs $\gamma_+, \gamma_-$ joining $p$ to $q$ partition $\mathbb T$, so $2|f(p) - f(q)| \le \int_{\gamma_+}|f'| + \int_{\gamma_-}|f'| = \|f'\|_{L^1(\mathbb T)}$, giving $|f(p) - f(q)| \le \frac12\|f'\|_{L^1(\mathbb T)}$. Since $\int_{\mathbb T}\hat g_V(t) = 0$, $\hat g_V(t, \cdot)$ attains $0$ at some $x_0 \in \mathbb T$, whence $\|\hat g_V(t)\|_\infty \le \frac12\|g'_V(t)\|_{L^1}$ and symmetrically $\|\hat g_H(t)\|_\infty \le \frac12\|g'_H(t)\|_{L^1}$. Integrating over $[a, b]$ yields (15.3). For any completed reset $r < m_{\mathrm{sh}}(u, v)$, $2 r_r = \Delta_1(A_{r, 1}) \le \frac12$ gives $r_r \in [\varepsilon, \frac14]$, and the two-arc inequality yields
+$$
+r_r \ \le\ \Delta_1(A_{r, 1}) - \Delta_1(\tau_r)
+\ \le\ \int_{[\tau_r, A_{r, 1}]\cap T_H} |g_H(t, X_{t, 2} v) - g_H(t, X_{t, 2} u)|\,dt
+\ \le\ \frac12 A_H([\tau_r, A_{r, 1}])
+\ \le\ \frac12 A_H([\tau_r, \tau_{r+1}]),
+$$
+and symmetrically $r_r \le \frac12 A_V([\tau_r, \tau_{r+1}])$, proving (15.4).
+
+**Part 2.** If $A = 0$, $X_t \equiv \mathrm{id}$ and $m_{\mathrm{sh}} \equiv 0$, so (15.5) holds. Assume $A > 0$, and let $C(t) := A([0, t])$, which is continuous and nondecreasing from $C(0) = 0$ to $C(1) = A$. For each $(u, v)$, the cost-intervals $[C(\tau_r), C(\tau_{r+1})) \subset [0, A]$ ($0 \le r < m_{\mathrm{sh}}(u, v)$) are pairwise disjoint of lengths $\ell_r \ge 4 r_r \ge 4\varepsilon > 0$. Partition the completed resets into three disjoint classes:
+- *Class I ($\ell_r \ge \frac{1}{64}$):* empty if $A < \frac{1}{64}$, and of cardinality $\le \lfloor 64 A \rfloor \le 64 A$ for every $(u, v)$ when $A \ge \frac{1}{64}$. Since $\mu(\mathbb T^2\times\mathbb T^2) \le \mathrm{Leb}(\mathbb T^2) = 1$, integrating gives $\le 64 A\cdot\mathbf 1_{\{A \ge 1/64\}}$.
+- *Class II ($0 < A \le \frac{1}{32}$ and $\ell_r \ge \frac{A}{4}$):* disjointness in $[0, A]$ limits each $(u, v)$ to at most $4$ such resets, and having $\ge 1$ puts $(u, v) \in \mathcal D([0, 1])$, contributing $\le 4\,\mu(\mathcal D([0, 1])) \le 4\,\phi(A)\cdot\mathbf 1_{\{0 < A \le 1/32\}}$.
+- *Class III (all remaining resets):* every reset not in Classes I–II satisfies $\ell_r < \frac{1}{64}$ and (if $A \le \frac{1}{32}$) $\ell_r < \frac{A}{4}$. Letting $j \in \mathbb Z$ be the unique integer with $2^{-j-1} \le \ell_r < 2^{-j}$ and $h_j := 2^{-j}$, we have $j \ge 6$ and $2 h_j < A$ (if $A > \frac{1}{32}$ then $2 h_j \le \frac{1}{32} < A$; if $A \le \frac{1}{32}$ then $2^{-j-1} \le \ell_r < \frac{A}{4} \implies 2 h_j < A$).
+
+Fix any $j \ge 6$ with $2 h_j < A$. Put $N_j := \lceil A / h_j \rceil - 1$; since $A / h_j > 2$, $N_j \ge 2$ and $N_j < A / h_j$. For $k = 0, \dots, N_j - 1$, define the time-window $I_{j, k} := [a_{j, k}, b_{j, k}] \subset [0, 1]$ by
+$$
+a_{j, k} := \inf\{t \in [0, 1] : C(t) = k h_j\}, \qquad
+b_{j, k} := \sup\{t \in [0, 1] : C(t) = \min((k + 2) h_j, A)\}.
+$$
+By continuity of $C$, $A(I_{j, k}) = C(b_{j, k}) - C(a_{j, k}) = \min((k+2) h_j, A) - k h_j \le 2 h_j \le \frac{1}{32}$. For any reset $[\tau_r, \tau_{r+1}]$ with $2^{-j-1} \le \ell_r < h_j$, choose $k := \min(\lfloor C(\tau_r)/h_j\rfloor, N_j - 1) \in \{0, \dots, N_j - 1\}$. Then $C(\tau_r) \ge k h_j = C(a_{j, k})$ forces $\tau_r \ge a_{j, k}$ (by the $\inf$ definition), and $C(\tau_{r+1}) \le \min((k+2) h_j, A) = C(b_{j, k})$ (for $k = \lfloor C(\tau_r)/h_j\rfloor$, $C(\tau_{r+1}) < (k+1)h_j + h_j$; for $k = N_j - 1$, $(k+2)h_j = (\lceil A/h_j\rceil + 1)h_j > A \ge C(\tau_{r+1})$) forces $\tau_{r+1} \le b_{j, k}$ (by the $\sup$ definition). Hence $[\tau_r, \tau_{r+1}] \subset I_{j, k}$, putting $(u, v) \in \mathcal D(I_{j, k})$. Inside each $I_{j, k}$, at most $\lfloor \frac{A(I_{j, k})}{h_j / 2} \rfloor \le 4$ pairwise disjoint resets of cost-length $\ge \frac12 h_j$ can fit. Integrating over $\mu$ and summing over $k = 0, \dots, N_j - 1$ and $j$ yields $\le \sum_{j \ge 6,\, h_j < A/2} 4 N_j\,\phi(2 h_j) \le 4 A \sum_{j \ge 6,\, 2^{-j} < A/2} \frac{\phi(2\cdot 2^{-j})}{2^{-j}}$, proving (15.5). When $\phi(\delta) \le C\delta(\log(e/\delta))^{-2}$, the Class II term is $\le 4 C A$ and the Class III sum is $\le 4 A \cdot 2 C \sum_{m=5}^\infty (1 + m\ln 2)^{-2} < 8.4 C A$, giving $\le (64 + 9 C) A$ (in fact Class II only triggers for $A \le \frac{1}{32}$, where Class I $= 0$, while for $A > \frac{1}{32}$ Class II $= 0$, so the constant is strictly $\le (64 + 8.4 C) A$).
+
+**Part 3.** Rescaling time $[a, b] \to [0, 1]$ and passing to the zero-mean frame (Part 1), assume $[a, b] = [0, 1]$, $A = A_V + A_H = \delta \in (0, 2^{-1/(\alpha - \beta)}]$ (note $\delta \le 2^{-1/(\alpha - \beta)} < 2^{-2} = \frac14$ since $\alpha - \beta < \frac12$), and $X_t = \widetilde X_t$. Let $(u, v) \in \mathcal D_{\mathrm{mac}}^{(\alpha, \beta)}([0, 1])$ with first-hitting triple $(t_0, t_1^*, t_2^*)$ and $r := r(t_0)$. By (15.4), $r \le \frac14\delta$.
+
+*Regime 1 ($r > \delta^{1+\alpha}$).* For every $t \in [t_0, 1]$, (15.3) on the disjoint intervals $[0, t_0]$ and $[t_0, t]$ yields
+$$
+d_{\mathbb T}(X_{t, 1} u, u_1) \ \le\ \frac12 A_H \ \le\ \frac{\delta}{2},
+\qquad
+d_{\mathbb T}(X_{t, 1} v, u_1) \ \le\ d_{\mathbb T}(X_{t, 1} v, X_{t_0, 1} v) + \Delta_1(t_0) + d_{\mathbb T}(X_{t_0, 1} u, u_1) \ \le\ \frac12 A_H([t_0, t]) + r + \frac12 A_H([0, t_0]) \ \le\ \frac34\delta.
+$$
+Since $\delta < \frac14$, the open arc $I(u_1, \delta)$ of length $2\delta < \frac12$ contains both $X_{t, 1} u$ and $X_{t, 1} v$ as well as the entire shorter arc between them. Hence
+$$
+\delta^{1+\alpha} \ <\ r \ \le\ \Delta_2(t_2^*) - \Delta_2(t_0) \ \le\ \int_{[t_0, t_2^*]\cap T_V} \int_{I(u_1, \delta)} |g'_V(t, x)|\,dx\,dt \ \le\ 2\delta\,\widetilde F_V(u_1),
+$$
+where $\widetilde F_V(x) := \frac{1}{2\delta}\int_{I(x, \delta)}\int_{T_V}|g'_V(t, s)|\,dt\,ds$ has $\|\widetilde F_V\|_{L^1(\mathbb T)} = A_V$ by Tonelli. Symmetrically $\widetilde F_H(u_2) > \frac12\delta^\alpha$, where $\|\widetilde F_H\|_{L^1(\mathbb T)} = A_H$. Thus $u \in E_V \times E_H$, where $E_V := \{\widetilde F_V > \frac12\delta^\alpha\}$ and $E_H := \{\widetilde F_H > \frac12\delta^\alpha\}$ are Borel subsets of $\mathbb T$. By Markov's inequality,
+$$
+\mathrm{Leb}(E_V \times E_H) \ =\ |E_V|\cdot|E_H| \ \le\ (2\delta^{-\alpha} A_V)(2\delta^{-\alpha} A_H) \ =\ 4\,\delta^{-2\alpha} A_V A_H \ \le\ \delta^{2 - 2\alpha}.
+$$
+
+*Regime 2A ($r \le \delta^{1+\alpha}$ and $\max_{t \in [t_0, \max(t_1^*, t_2^*)]} d_{\infty, \varepsilon}(X_t u, X_t v) > \delta^{1+\beta}$).* Suppose first that $t_1^* \le t_2^*$. Then $\varepsilon \le r \le \delta^{1+\alpha} < \delta^{1+\beta}$, and by definition of $t_2^*$, $\max_{t \in [t_0, t_2^*]} \Delta_2(t) \le 2 r \le 2\delta^{1+\alpha} \le \delta^{1+\beta}$ (using $2\delta^{\alpha - \beta} \le 1$). Therefore $\Delta_1^* := \max_{t \in [t_0, t_2^*]} \Delta_1(t) > \delta^{1+\beta}$; pick $s_* \in [t_0, t_2^*]$ attaining $\Delta_1(s_*) = \Delta_1^*$. Let $q, p \in \mathbb Z$ be the unique integers with $2^{-q-1} \le r < 2^{-q}$ and $2^{-p-1} < \Delta_1^* \le 2^{-p}$. Then:
+- $2^{-q} \le 2 r \le 2\delta^{1+\alpha}$ and $2^p < \delta^{-(1+\beta)}$;
+- $r \le \delta^{1+\alpha} \le \frac12\delta^{1+\beta} < \frac12\Delta_1^*$, so $\Delta_1(s_*) - \Delta_1(t_0) \ge \Delta_1^* - r > \frac12\Delta_1^* > 2^{-p-2}$;
+- for all $t \in [t_0, s_*] \subset [t_0, t_2^*]$, $\Delta_2(t) \le 2 r < 2\cdot 2^{-q} \le 4\delta^{1+\alpha} < \frac12$.
+
+Hence $u$ belongs to the open Borel set $B_{p, q}^{(1)} := \{u \in \mathbb T^2 : F_{H, q}(u) > 2^{-p-2}\}$, where
+$$
+F_{H, q}(u) \ :=\ \int_{T_H}\int_{I(X_{t, 2} u,\, 2\cdot 2^{-q})} |g'_H(t, y)|\,dy\,dt.
+$$
+By area preservation of $X_t$, Tonelli, and Markov's inequality, $\int_{\mathbb T^2} F_{H, q}(u)\,du = 4\cdot 2^{-q} A_H$, so $\mathrm{Leb}(B_{p, q}^{(1)}) \le 16\cdot 2^p \cdot 2^{-q} A_H$. Symmetrically, when $t_2^* < t_1^*$, $u$ belongs to $B_{p, q}^{(2)} := \{u \in \mathbb T^2 : F_{V, q}(u) > 2^{-p-2}\}$ with $\mathrm{Leb}(B_{p, q}^{(2)}) \le 16\cdot 2^p \cdot 2^{-q} A_V$. Summing the two independent geometric series over all $p \in \mathbb Z$ with $2^p < \delta^{-(1+\beta)}$ ($\sum 2^p < 2\delta^{-(1+\beta)}$) and all $q \in \mathbb Z$ with $2^{-q} \le 2\delta^{1+\alpha}$ ($\sum 2^{-q} \le 4\delta^{1+\alpha}$) yields
+$$
+\mathrm{Leb}\!\left(\bigcup_{2^p < \delta^{-(1+\beta)}} \bigcup_{2^{-q} \le 2\delta^{1+\alpha}} \big(B_{p, q}^{(1)} \cup B_{p, q}^{(2)}\big)\right)
+\ \le\ 16\,(A_H + A_V)\cdot\big(2\delta^{-(1+\beta)}\big)\cdot\big(4\delta^{1+\alpha}\big)
+\ =\ 128\,\delta^{1 + \alpha - \beta}.
+$$
+Setting $\mathcal B([a, b]) := (E_V \times E_H) \cup \bigcup_{p, q} (B_{p, q}^{(1)} \cup B_{p, q}^{(2)})$ and using $\mu_1 \le \mathrm{Leb}$ proves (15.6).
+
+Finally, for $(\alpha, \beta) = (\frac25, \frac15)$ ($\delta_0 = \frac{1}{32}$), any Class II reset ($\ell_r \ge \frac{A}{4}$, $A \le \frac{1}{32}$) counted by $m_{\mathrm{sh}}^{\mathrm{macro}}$ satisfies $4\ell_r \ge A$, so $(u, v) \in \mathcal D_{\mathrm{mac}}^{(2/5, 1/5)}([0, 1])$; and any Class III reset ($\ell_r \in [2^{-j-1}, 2^{-j})$, $j \ge 6$, $2^{-j} < A/2$) counted by $m_{\mathrm{sh}}^{\mathrm{macro}}$ is covered by a window $I_{j, k}$ of cost $\delta_{j, k} \le 2\cdot 2^{-j} \le 4\ell_r$, so $(u, v) \in \mathcal D_{\mathrm{mac}}^{(2/5, 1/5)}(I_{j, k})$ (with $(\tau_r, A_{r, 1}, A_{r, 2})$ as its first-hitting triple). Applying the Class I–III summation of Part 2 with $\phi(\delta) = 129\,\delta^{6/5}$ yields
+$$
+\iint m_{\mathrm{sh}}^{\mathrm{macro}}\,d\mu
+\ \le\ 64\,A + 4\cdot 129\,A\cdot\mathbf 1_{\{A \le 1/32\}} \cdot 2^{-1} + 4 A \sum_{j=6}^\infty 129\cdot 2^{6/5}\cdot 2^{-j/5}
+\ \le\ \left(64 + \frac{516}{1 - 2^{-1/5}}\right) A
+\ <\ 4051\,A \ <\ 4100\,A. \qquad \square
+$$
+
+---
+
+### 15.2 Four Structural Reductions for Regime 2B and Linearized `(TOY-2B)` [PROVED — 2026-11-27 00:57 EST]
+
+To attack Regime 2B, define for every smooth pure $S_V + S_H$ flow (15.1) and $u \in \mathbb T^2$ the cumulative Lagrangian shear integrals and single-point maximal envelopes:
+$$
+U(t, u) \ :=\ \int_{[0, t]\cap T_V} |g'_V(\tau, X_{\tau, 1} u)|\,d\tau,
+\qquad
+W(t, u) \ :=\ \int_{[0, t]\cap T_H} |g'_H(\tau, X_{\tau, 2} u)|\,d\tau,
+\qquad
+\mathcal I_V(u) := U(1, u),\quad \mathcal I_H(u) := W(1, u),
+\tag{15.8}
+$$
+$$
+\mathcal M_V^{\mathrm{sup}}(u) \ :=\ \sup_{0 < \rho \le 1/2}\int_{T_V}\frac{1}{2\rho}\int_{I(X_{t, 1} u,\, \rho)} |g'_V(t, x)|\,dx\,dt,
+\qquad
+\mathcal M_H^{\mathrm{sup}}(u) \ :=\ \sup_{0 < \rho \le 1/2}\int_{T_H}\frac{1}{2\rho}\int_{I(X_{t, 2} u,\, \rho)} |g'_H(t, y)|\,dy\,dt.
+\tag{15.9}
+$$
+(For $\rho = \frac12$, $I(z, \frac12) := \mathbb T$ has length $1 = 2\rho$; taking $\sup$ over $\rho \in \mathbb Q \cap (0, \frac12]$ shows $\mathcal M_V^{\mathrm{sup}}, \mathcal M_H^{\mathrm{sup}}$ are lower semicontinuous, hence Borel.) Notice that $\mathcal M_V^{\mathrm{sup}}(u) \ge \mathcal I_V(u)$ and $\mathcal M_H^{\mathrm{sup}}(u) \ge \mathcal I_H(u)$ pointwise (by letting $\rho \to 0^+$), so the linearized subproblem `(TOY-2B)` — proving $|\{u \in \mathbb T^2 : \mathcal I_V(u)\,\mathcal I_H(u) \ge \frac{1}{16}\}| \le C\delta(\log(e/\delta))^{-2}$ — is the exact $\rho \to 0^+$ limit of the single-point envelope `(SINGLE-POINT-Q0)` below.
+
+**Theorem 15.2 (Four Exact Reductions for Regime 2B and `(TOY-2B)`).** *Let $b$ be a smooth pure $S_V + S_H$ flow (15.1) of cost $A = A_V + A_H$.*
+
+1. *(Universal single-point envelope and full `(Q0-Quad)` for $m_{\mathrm{sw}} \le 3$)* *For arbitrary $m_{\mathrm{sw}} = \infty$ and every $\varepsilon \in (0, \frac{1}{16})$,*
+   $$
+   \mathcal D([0, 1]) \ \subset\ \Big\{(u, v) \in \mathbb T^2\times\mathbb T^2 : \mathcal M_V^{\mathrm{sup}}(u)\,\mathcal M_H^{\mathrm{sup}}(u) \ge \frac{1}{16}\Big\}.
+   \tag{15.10}
+   $$
+   *Consequently, any bound $\mathrm{Leb}(\{\mathcal M_V^{\mathrm{sup}}\,\mathcal M_H^{\mathrm{sup}} \ge \frac{1}{16}\}) \le C\delta(\log(e/\delta))^{-2}$ (independent of $m_{\mathrm{sw}}$) implies full `(Q0)` via Theorem 15.1(2). Whenever $b$ has at most $3$ alternating directional blocks ($V_1, H_1, V_2$ or $H_1, V_1, H_2$, each block arbitrary time-dependent pure shear),*
+   $$
+   \mu(\mathcal D([0, 1])) \ \le\ \mathrm{Leb}\Big(\Big\{\mathcal M_V^{\mathrm{sup}}\,\mathcal M_H^{\mathrm{sup}} \ge \frac{1}{16}\Big\}\Big) \ \le\ 128\,A_V A_H\Big(2 + \log^+\frac{1}{128 A_V A_H}\Big).
+   \tag{15.11}
+   $$
+2. *(Exact divergence identity and sharp constant-$1$ product-measure bound for $m_{\mathrm{sw}} \le 3$)* *Let $\Phi = H\circ V$, $V_2\circ H_1\circ V_1$, or $H_2\circ V_1\circ H_1$ be a smooth $2$- or $3$-step pure $S_V + S_H$ diffeomorphism of $\mathbb T^2$, and let $\nu_\Phi := (\Phi_1, \mathrm{pr}_2)_\#\mathrm{Leb}$. Then*
+   $$
+   \|\nu_\Phi - \mathrm{Leb}\|_{\mathrm{TV}(\mathbb T^2)} \ \le\ \sum_{t_V < t_H} A_{V_i} A_{H_j} \ \le\ A_V A_H,
+   \tag{15.12}
+   $$
+   *where the sum runs over directional pairs with $V_i$ preceding $H_j$. For $\Phi = H\circ V$ with $\|g'_V\|_\infty\|g'_H\|_\infty < 1$, (15.12) is an **exact equality**: $\|\nu_{H\circ V} - \mathrm{Leb}\|_{L^1(\mathbb T^2)} = A_V A_H$.*
+3. *(Stopping-time no-folding Jacobian theorem and exact fold-set reduction for ALL $m_{\mathrm{sw}} = \infty$)* *Define the stopping time $\tau(u) := \inf\{t \in [0, 1] : U(t, u)\,W(t, u) \ge \frac{1}{16}\}$ ($\inf\emptyset := +\infty$), the open unstopped sets $\Omega_{t, s} := \{u \in \mathbb T^2 : \tau(u) > \max(t, s)\}$, the two-time cross maps $\Psi_{t, s}(u) := (X_{t, 1}(u), X_{s, 2}(u))$, and the **$90^\circ$-crossing fold set***
+   $$
+   \mathcal M_{\mathrm{fold}} \ :=\ \big\{u \in \mathbb T^2 : \exists\, t, s \in [0, \tau(u)\wedge 1),\; \exists\, v \in \Omega_{t, s}\setminus\{u\} \text{ with } \Psi_{t, s}(u) = \Psi_{t, s}(v)\big\}.
+   \tag{15.13}
+   $$
+   *Then for **every** smooth sign-changing pure $S_V + S_H$ flow (15.1) ($m_{\mathrm{sw}} = \infty$):*
+   - *(a) Writing $D X_r(u) = \begin{pmatrix} a(r, u) & b(r, u) \\ c(r, u) & d(r, u) \end{pmatrix}$, for every $u \in \mathbb T^2$ and all $t, s \in [0, \tau(u)\wedge 1]$,*
+     $$
+     |a(t, u) - 1| \le \frac{1}{15}, \quad |d(s, u) - 1| \le \frac{1}{15}, \quad |b(t, u)| \le \frac{16}{15} W(t, u), \quad |c(s, u)| \le \frac{16}{15} U(s, u),
+     \tag{15.14}
+     $$
+     *and therefore $\det D\Psi_{t, s}(u) = a(t, u) d(s, u) - b(t, u) c(s, u) \in [\frac{4}{5},\; \frac{272}{225}]$.*
+   - *(b) $\mathcal M_{\mathrm{fold}}$ is an $F_\sigma$ (hence Borel) subset of $\mathbb T^2$, and*
+     $$
+     \Big|\Big\{u \in \mathbb T^2 : \mathcal I_V(u)\,\mathcal I_H(u) \ge \frac{1}{16}\Big\}\Big|
+     \ \le\ |\mathcal M_{\mathrm{fold}}| + 20\,A_V A_H.
+     \tag{15.15}
+     $$
+   - *(c) Every $u \in \mathcal M_{\mathrm{fold}}$ (with witness $t, s, v$) satisfies $d_{\mathbb T}(u_1, v_1) \le A_H$, $d_{\mathbb T}(u_2, v_2) \le A_V$, and $\mathcal M_V^{\mathrm{sup}}(u)\,\mathcal M_H^{\mathrm{sup}}(u) \ge \frac14$. If $A_V, A_H < \frac14$ and the shortest segment $\gamma$ joining lifts $\tilde u, \tilde v$ stays inside $\Omega_{t, s}$, then there exist $u_1^*, u_2^* \in \gamma$ with $W(t, u_1^*)\,U(s, u_2^*) \ge \frac{49}{64}$.*
+   - *(d) (Monotone diagnostic benchmark on $\mathbb R^2$) For any smooth bounded monotone pure $S_V + S_H$ flow on $\mathbb R^2$ ($g'_V \ge 0, g'_H \ge 0$, arbitrary $m_{\mathrm{sw}} = \infty$, $A_V, A_H < \infty$), $\mathcal M_{\mathrm{fold}} = \emptyset$ and*
+     $$
+     \iint_{\mathbb R^2} \mathcal I_V(u)\,\mathcal I_H(u)\,du \ \le\ \iint_{\mathbb R^2}\big[(a(1, u) - 1) + (d(1, u) - 1)\big]\,du \ \le\ A_V A_H.
+     \tag{15.16}
+     $$
+     *(This isolates non-monotone folding $\mathcal M_{\mathrm{fold}}$ as the sole obstruction to `(TOY-2B)` in (15.15); it does not prove `(TOY-2B)` on sign-changing flows on $\mathbb T^2$.)*
+4. *(Exact dyadic cost-time binary-tree reduction to `(CONE-L2)` and sharp constant-$1$ 1D cone theorem)* *Let $\{I_{d, k}\}_{d \ge 0,\, 0 \le k < 2^d}$ be the recursive bisection of $[0, 1]$ by cost-time $C(t) = A([0, t])$ ($A(I_{d, k}) = 2^{-d} A$), and put $\mathcal C(I_L, I_R) := \int_{\mathbb T^2} \min(U_{I_L}, 1)\min(W_{I_R}, 1)\,du$ where $U_I(u) := \int_{I\cap T_V}|g'_V(t, X_{t, 1} u)|\,dt$ and $W_I(u) := \int_{I\cap T_H}|g'_H(t, X_{t, 2} u)|\,dt$. Define the disjoint frequency cones $\mathcal K_H := \{k \in \mathbb Z^2\setminus\{0\} : |k_2| > |k_1|\}$ and $\mathcal K_V := \{k \in \mathbb Z^2\setminus\{0\} : |k_1| \ge |k_2|\}$. Then:*
+   - *(a) For every smooth pure $S_V + S_H$ flow (15.1),*
+     $$
+     \int_{\mathbb T^2} \min(\mathcal I_V, 1)\,\min(\mathcal I_H, 1)\,du
+     \ \le\ \sum_{d=0}^\infty \sum_{k=0}^{2^d - 1} \Big(\mathcal C(I_{d+1, 2k}, I_{d+1, 2k+1}) + \mathcal C(I_{d+1, 2k+1}, I_{d+1, 2k})\Big),
+     \tag{15.17}
+     $$
+     *and at each midpoint $t_m$ separating $I_L$ and $I_R$ of cost $\ell = 2^{-d-1} A$, setting $f := \min(U_{I_L}\circ X_{t_m}^{-1}, 1)$ and $h := \min(W_{I_R}\circ X_{t_m}^{-1}, 1)$,*
+     $$
+     \mathcal C(I_L, I_R) \ \le\ \ell^2 + \sqrt{\ell}\,\big(\|P_{\mathcal K_H} f\|_{L^2(\mathbb T^2)} + \|P_{\mathcal K_V} h\|_{L^2(\mathbb T^2)}\big).
+     \tag{15.18}
+     $$
+     *In particular, if every smooth pure $S_V + S_H$ flow of cost $\ell \in (0, 1]$ satisfies **`(CONE-L2)`**: $\|P_{\mathcal K_H}(\min(\mathcal I_V\circ X_1^{-1}, 1))\|_{L^2} \le C_*\,\ell^{1/2+\theta}$ for some $C_*, \theta > 0$ (independent of $m_{\mathrm{sw}}$), then $\int_{\mathbb T^2}\min(\mathcal I_V, 1)\min(\mathcal I_H, 1)\,du \le A^2 + \frac{2 C_*}{2^\theta - 1}\,A^{1+\theta}$ for all $A \le 1$, proving `(TOY-2B)`.*
+   - *(b) (Sharp constant-$1$ 1D oscillatory-phase cone theorem) For any $v \in L^2(\mathbb T)$ and any single smooth horizontal shear $H(x, y) = (x + g_H(y), y)$ with $c_H := \|g'_H\|_{L^1(\mathbb T)}$,*
+     $$
+     \mathcal Q(v\circ H^{-1}) \ :=\ \sum_{k \in \mathbb Z^2\setminus\{0\}} \frac{k_2^2}{k_1^2 + k_2^2}\,|\widehat{v\circ H^{-1}}(k)|^2 \ \le\ c_H\,\|v\|_{L^2(\mathbb T)}^2,
+     \qquad
+     \|P_{\mathcal K_H}(v\circ H^{-1})\|_{L^2(\mathbb T^2)}^2 \ \le\ 2\,c_H\,\|v\|_{L^2(\mathbb T)}^2.
+     \tag{15.19}
+     $$
+
+*Proof.*
+**Part 1.** Let $(u, v) \in \mathcal D([0, 1])$ with first-hitting triple $(t_0, t_1^*, t_2^*)$ and $r := r(t_0) \in [\varepsilon, \frac14]$. Assume WLOG $t_1^* \le t_2^*$, put $\rho_2 := 2 r \in (0, \frac12]$, and put $\rho_1 := \max_{t \in [t_0, t_2^*]} \Delta_1(t) \in [2 r, \frac12]$, attained at $s_* \in [t_0, t_2^*]$. On $[t_0, s_*] \subset [t_0, t_2^*]$, $\Delta_2(t) \le 2 r = \rho_2$ while $\Delta_1(s_*) - \Delta_1(t_0) \ge \rho_1 - r \ge \frac12\rho_1$, so $\frac12\rho_1 \le \int_{[t_0, s_*]\cap T_H}\int_{I(X_{t, 2} u, \rho_2)}|g'_H(t, y)|\,dy\,dt \le 2\rho_2\,\mathcal M_H^{\mathrm{sup}}(u)$. On $[t_0, t_2^*]$, $\Delta_1(t) \le \rho_1$ while $\Delta_2(t_2^*) - \Delta_2(t_0) \ge 2 r - r = \frac12\rho_2$, so $\frac12\rho_2 \le \int_{[t_0, t_2^*]\cap T_V}\int_{I(X_{t, 1} u, \rho_1)}|g'_V(t, x)|\,dx\,dt \le 2\rho_1\,\mathcal M_V^{\mathrm{sup}}(u)$. Multiplying cancels $\rho_1, \rho_2$ and gives $\mathcal M_V^{\mathrm{sup}}(u)\,\mathcal M_H^{\mathrm{sup}}(u) \ge \frac{1}{16}$, proving (15.10).
+
+For $m_{\mathrm{sw}} \le 3$, assume WLOG the blocks are $V_1$ on $[0, t_a]$, $H_1$ on $[t_a, t_b]$, $V_2$ on $[t_b, 1]$, and put $F_{V_1}(x) := \int_0^{t_a}|g'_V(t, x)|\,dt$, $F_{H_1}(y) := \int_{t_a}^{t_b}|g'_H(t, y)|\,dt$, $F_{V_2}(x) := \int_{t_b}^1|g'_V(t, x)|\,dt$. Since $X_{t, 1}(u) \equiv u_1$ on $[0, t_a]$, $X_{t, 2}(u) \equiv w_2 := X_{t_a, 2}(u)$ on $[t_a, t_b]$, and $X_{t, 1}(u) \equiv z_1 := X_{t_b, 1}(u)$ on $[t_b, 1]$, we have $\mathcal M_H^{\mathrm{sup}}(u) = (M_{\mathbb T} F_{H_1})(w_2)$ and $\mathcal M_V^{\mathrm{sup}}(u) \le (M_{\mathbb T} F_{V_1})(u_1) + (M_{\mathbb T} F_{V_2})(z_1)$, where $M_{\mathbb T} f(x) := \sup_{0 < \rho \le 1/2}\frac{1}{2\rho}\int_{I(x, \rho)}|f|$. Both $u \mapsto (u_1, w_2) = X_{t_a}(u)$ and $u \mapsto (z_1, w_2) = X_{t_b}(u)$ preserve Lebesgue measure on $\mathbb T^2$. On $\mathbb T$, any minimal finite cover of a compact subset by proper open arcs has pointwise multiplicity $\le 2$ (among three arcs containing $p$, the ones extending furthest clockwise and counterclockwise from $p$ cover the third), giving $|\{M_{\mathbb T} f > \lambda\}| \le \frac{2}{\lambda}\|f\|_{L^1(\mathbb T)}$ for all $\lambda > 0$ (trivially true when $\lambda \le \|f\|_1$). For any two nonnegative functions $f(x), h(y)$ on $\mathbb T$ with $|\{f > \lambda\}| \le C_1/\lambda$ and $|\{h > \lambda\}| \le C_2/\lambda$, Fubini gives (with $B := C_1 C_2/\gamma$)
+$$
+|\{(x, y) : f(x) h(y) \ge \gamma\}| \ \le\ \int_{\mathbb T} \min\!\Big(1, \frac{C_2}{\gamma} f(x)\Big)\,dx \ =\ \int_0^1 \Big|\Big\{\frac{C_2}{\gamma} f > t\Big\}\Big|\,dt \ \le\ \int_0^1 \min\!\Big(1, \frac{B}{t}\Big)\,dt \ \le\ B\Big(1 + \log^+\frac{1}{B}\Big).
+$$
+Splitting $\{\mathcal M_V^{\mathrm{sup}}\,\mathcal M_H^{\mathrm{sup}} \ge \frac{1}{16}\}$ into $\{(M_{\mathbb T} F_{V_1})(u_1)(M_{\mathbb T} F_{H_1})(w_2) \ge \frac{1}{32}\} \cup \{(M_{\mathbb T} F_{V_2})(z_1)(M_{\mathbb T} F_{H_1})(w_2) \ge \frac{1}{32}\}$ gives $B_i = 128 A_{V_i} A_{H_1}$ ($i = 1, 2$) with $B := B_1 + B_2 = 128 A_V A_H$. If $B \ge 1$, the union has measure $\le 1 < B(2 + \log^+(1/B))$; if $B < 1$, concavity of $t\mapsto t\log(1/t)$ on $[0, 1]$ gives $B_1(1 + \log\frac{1}{B_1}) + B_2(1 + \log\frac{1}{B_2}) \le B(1 + \log\frac{2}{B}) \le B(2 + \log\frac{1}{B})$, proving (15.11).
+
+**Part 2.** For $\Phi = H\circ V$, changing variables $(x, w) := (x, y + g_V(x))$ (area-preserving) gives $\int_{\mathbb T^2} F\,d\nu_\Phi = \iint_{\mathbb T^2} F(x + g_H(w), w - g_V(x))\,dx\,dw$ for every $F \in C^\infty(\mathbb T^2)$. For $s \in [0, 1]$, put $u(s) := x + s g_H(w)$, $v(s) := w - s g_V(x)$, $\Psi_s(x, w) := (u(s), v(s))$, and $J(s) := \det D\Psi_s = 1 + s^2 g'_V(x) g'_H(w)$. Direct differentiation verifies the exact pointwise divergence identity
+$$
+\frac{\partial}{\partial s}\big[F(u(s), v(s))\,J(s)\big]
+\ =\ \partial_x\Big[F(u(s), v(s))\big(g_H(w) + s g_V(x) g'_H(w)\big)\Big]
+- \partial_w\Big[F(u(s), v(s))\big(g_V(x) - s g_H(w) g'_V(x)\big)\Big].
+\tag{15.20}
+$$
+Integrating over $(x, w) \in \mathbb T^2$ kills both spatial derivatives by periodicity, so $\iint_{\mathbb T^2} F(u(1), v(1))(1 + g'_V g'_H)\,dx\,dw = \iint_{\mathbb T^2} F(x, w)\,dx\,dw$. Rearranging yields
+$$
+\left|\int_{\mathbb T^2} F\,d\nu_\Phi - \int_{\mathbb T^2} F\,d\mathrm{Leb}\right|
+\ =\ \left|\iint_{\mathbb T^2} F(u(1), v(1))\,g'_V(x) g'_H(w)\,dx\,dw\right|
+\ \le\ \|F\|_\infty\,A_V A_H,
+$$
+proving $\|\nu_{H\circ V} - \mathrm{Leb}\|_{\mathrm{TV}} \le A_V A_H$. For $\Phi = V_2\circ H_1\circ V_1$, $\Phi_1 = (H_1\circ V_1)_1$, so $\nu_\Phi = \nu_{H_1\circ V_1}$ ($\le A_{V_1} A_{H_1}$); for $\Phi = H_2\circ V_1\circ H_1$, substituting $(x', y) = H_1(x, y)$ (preserving $\mathrm{Leb}$ and $y$) gives $\nu_\Phi = \nu_{H_2\circ V_1}$ ($\le A_{V_1} A_{H_2}$). Finally, if $\|g'_V\|_\infty\|g'_H\|_\infty < 1$, then $J(s) > 0$ everywhere on $[0, 1]\times\mathbb T^2$, so $\Psi_s$ is a covering map of degree $\deg(\Psi_0) = 1$, hence a global diffeomorphism; changing variables $z = \Psi_1(x, w)$ gives $\frac{d\nu_\Phi}{d\mathrm{Leb}}(z) - 1 = \frac{-g'_V g'_H}{J(1)}\big|_{\Psi_1^{-1}(z)}$, whose $L^1(\mathbb T^2)$ norm equals $\iint |g'_V g'_H|\,dx\,dw = A_V A_H$.
+
+**Part 3.**
+*(a)* Fix $u \in \mathbb T^2$ and $r \le \tau(u)\wedge 1$, so $U(r, u)\,W(r, u) \le \frac{1}{16}$. Put $A^* := \sup_{\theta \in [0, r]}|a(\theta, u) - 1|$ and $D^* := \sup_{\theta \in [0, r]}|d(\theta, u) - 1|$. From the variational ODE ($\dot a = \mathbf 1_{T_H} g'_H c$, $\dot c = \mathbf 1_{T_V} g'_V a$, $(a, c)(0) = (1, 0)$), we have $|c(\theta, u)| \le (1 + A^*) U(\theta, u)$ for every $\theta \in [0, r]$, whence
+$$
+|a(\theta, u) - 1| \ \le\ (1 + A^*)\int_{[0, \theta]\cap T_H}|g'_H(\sigma, X_{\sigma, 2} u)|\,U(\sigma, u)\,d\sigma \ \le\ (1 + A^*)\,U(r, u)\,W(r, u) \ \le\ \frac{1}{16}(1 + A^*).
+$$
+Taking $\sup_{\theta \in [0, r]}$ gives $A^* \le \frac{1}{15}$, hence $|c(\theta, u)| \le \frac{16}{15} U(\theta, u)$. Symmetrically $D^* \le \frac{1}{15}$ and $|b(\theta, u)| \le \frac{16}{15} W(\theta, u)$. Thus for all $t, s \in [0, r]$, $a(t, u) d(s, u) \in [\frac{196}{225}, \frac{256}{225}]$ and $|b(t, u) c(s, u)| \le \frac{256}{225} W(t, u) U(s, u) \le \frac{16}{225}$, so $\det D\Psi_{t, s}(u) \in [\frac{180}{225}, \frac{272}{225}] = [\frac{4}{5}, \frac{272}{225}]$.
+
+*(b)* Since $(u, t, s) \mapsto U(\max(t, s), u)\,W(\max(t, s), u)$ is continuous, the set $S := \{(u, v, t, s) \in \mathbb T^2\times\mathbb T^2\times [0, 1]^2 : u, v \in \Omega_{t, s},\; u \ne v,\; \Psi_{t, s}(u) = \Psi_{t, s}(v)\}$ is the intersection of an open set and a closed set in a compact metric space, hence $F_\sigma$ (a countable union of compact sets). Its continuous projection $\mathcal M_{\mathrm{fold}} = \operatorname{pr}_u(S)$ is therefore $F_\sigma$, hence Borel. Set $G := \mathbb T^2 \setminus \mathcal M_{\mathrm{fold}}$ and $E := \{u : \mathcal I_V(u)\,\mathcal I_H(u) \ge \frac{1}{16}\}$. For every $u \in E$, $\tau(u) \in (0, 1]$ and $U(\tau(u), u)\,W(\tau(u), u) = \frac{1}{16}$ by continuity. Removing the single point $\tau(u)$ from the $t, s$ integrals does not change their value, and for $(t, s) \in [0, \tau(u)\wedge 1)^2$ we have $u \in \Omega_{t, s}$. By Tonelli,
+$$
+\frac{1}{16}|E \cap G|
+\ \le\ \int_G U(\tau(u)\wedge 1, u)\,W(\tau(u)\wedge 1, u)\,du
+\ =\ \int_{T_V}\int_{T_H}\left(\int_{G \cap \Omega_{t, s}} |g'_V(t, \Psi_{t, s, 1}(u))|\,|g'_H(s, \Psi_{t, s, 2}(u))|\,du\right) ds\,dt.
+$$
+For every fixed $(t, s)$, $\Psi_{t, s}$ is injective on $G \cap \Omega_{t, s}$ (by definition of $\mathcal M_{\mathrm{fold}}$) with $\det D\Psi_{t, s} \ge \frac45$ everywhere on $\Omega_{t, s}$ by (a). By the smooth area formula, the inner integral is $\le \frac54\int_{\mathbb T^2}|g'_V(t, x)|\,|g'_H(s, y)|\,dx\,dy = \frac54\|g'_V(t)\|_{L^1}\|g'_H(s)\|_{L^1}$. Integrating over $(t, s) \in T_V \times T_H$ yields $\frac{1}{16}|E \cap G| \le \frac54 A_V A_H$, i.e. $|E \cap G| \le 20 A_V A_H$, proving (15.15).
+
+*(c)* Let $u \in \mathcal M_{\mathrm{fold}}$ with witness $t, s < \tau(u)\wedge 1$ and $v \in \Omega_{t, s}\setminus\{u\}$. In the zero-mean frame (15.3), $d_{\mathbb T}(u_1, v_1) \le d_{\mathbb T}(u_1, \widetilde X_{t, 1} u) + d_{\mathbb T}(\widetilde X_{t, 1} v, v_1) \le A_H$, and symmetrically $d_{\mathbb T}(u_2, v_2) \le A_V$. Put $T := \max(t, s)$, $\rho_1 := \max_{r \in [0, T]} \Delta_1(r) \le \frac12$, and $\rho_2 := \max_{r \in [0, T]} \Delta_2(r) \le \frac12$. Note $\rho_1 > 0$ (if $\rho_1 = 0$, then $X_{r, 1}(u) = X_{r, 1}(v)$ on $[0, T]$, so vertical shears shift $u_2, v_2$ identically on $[0, s]$, forcing $u_2 = v_2$ from $X_{s, 2}(u) = X_{s, 2}(v)$, contradicting $u \ne v$) and symmetrically $\rho_2 > 0$. Since $\Delta_1(t) = 0$ and $\Delta_1$ reaches $\rho_1$ on $[0, T]$ while $\Delta_2 \le \rho_2$, $\rho_1 \le 2\rho_2\,\mathcal M_H^{\mathrm{sup}}(u)$; symmetrically $\rho_2 \le 2\rho_1\,\mathcal M_V^{\mathrm{sup}}(u)$; multiplying gives $\mathcal M_V^{\mathrm{sup}}(u)\,\mathcal M_H^{\mathrm{sup}}(u) \ge \frac14$. If $A_V, A_H < \frac14$, lifts $\tilde u, \tilde v \in \mathbb R^2$ with $|\tilde u_1 - \tilde v_1| \le A_H < \frac14$ and $|\tilde u_2 - \tilde v_2| \le A_V < \frac14$ satisfy $|\widetilde X_{t, 1}(\tilde u) - \widetilde X_{t, 1}(\tilde v)| \le 2 A_H < \frac12$, forcing exact equality $\widetilde X_{t, 1}(\tilde u) = \widetilde X_{t, 1}(\tilde v)$ and $\widetilde X_{s, 2}(\tilde u) = \widetilde X_{s, 2}(\tilde v)$ in $\mathbb R$. If the connecting segment $\gamma$ stays in $\Omega_{t, s}$, Rolle's theorem gives $u_1^*, u_2^* \in \gamma$ with $a(t, u_1^*)(\tilde v_1 - \tilde u_1) + b(t, u_1^*)(\tilde v_2 - \tilde u_2) = 0$ and $c(s, u_2^*)(\tilde v_1 - \tilde u_1) + d(s, u_2^*)(\tilde v_2 - \tilde u_2) = 0$. Since $a(t, u_1^*), d(s, u_2^*) \ge \frac{14}{15} > 0$, both $\tilde v_1 - \tilde u_1$ and $\tilde v_2 - \tilde u_2$ are nonzero; multiplying and applying (15.14) yields $\frac{196}{225} \le a(t, u_1^*) d(s, u_2^*) = |b(t, u_1^*) c(s, u_2^*)| \le \frac{256}{225} W(t, u_1^*) U(s, u_2^*)$, i.e. $W(t, u_1^*) U(s, u_2^*) \ge \frac{49}{64}$.
+
+*(d)* On $\mathbb R^2$ with $g'_V \ge 0, g'_H \ge 0$, if $X_{t, 1}(u) = X_{t, 1}(v)$ with $u \ne v$ and (WLOG) $t \le s$, then $X_{t, 2}(u) \ne X_{t, 2}(v)$, say $X_{t, 2}(u) > X_{t, 2}(v)$; since every monotone shear preserves $\{x \ge x' \text{ and } y > y'\}$, $X_{s, 2}(u) > X_{s, 2}(v)$, so $\mathcal M_{\mathrm{fold}} = \emptyset$. Shifting by constants, assume $g_V(t, -\infty) = g_H(s, -\infty) = 0$, so $0 \le g_V(t, x) \le \|g'_V(t)\|_{L^1}$ and $0 \le g_H(s, y) \le \|g'_H(s)\|_{L^1}$. By the variational ODE, $a(t, u) \ge 1$ and $d(t, u) \ge 1$ everywhere, hence $c(s, u) = \int_{[0, s]\cap T_V} g'_V\,a \ge U(s, u)$ and $b(t, u) \ge W(t, u)$, giving pointwise
+$$
+\mathcal I_V(u)\,\mathcal I_H(u)
+\ =\ \int_{T_H} g'_H(s, X_{s, 2} u)\,U(s, u)\,ds + \int_{T_V} g'_V(t, X_{t, 1} u)\,W(t, u)\,dt
+\ \le\ (a(1, u) - 1) + (d(1, u) - 1).
+$$
+For fixed $u_2 \in \mathbb R$ and all $u_1 \in \mathbb R$, $u_2 \le X_{s, 2}(u_1, u_2) \le u_2 + A_V([0, s])$. Integrating $a(1, u) - 1 = \partial_{u_1}(X_{1, 1}(u) - u_1) \ge 0$ over $u_1 \in \mathbb R$ by FTC and using monotonicity of $g_H(s, \cdot)$ gives
+$$
+\int_{\mathbb R} (a(1, u) - 1)\,du_1 \ \le\ \int_{T_H}\big[g_H(s, u_2 + A_V([0, s])) - g_H(s, u_2)\big]\,ds \ =\ \int_{T_H}\int_{u_2}^{u_2 + A_V([0, s])} g'_H(s, y)\,dy\,ds.
+$$
+Integrating over $u_2 \in \mathbb R$ yields $\iint_{\mathbb R^2}(a(1, u) - 1)\,du \le \int_{T_H} A_V([0, s])\|g'_H(s)\|_{L^1}\,ds$. Symmetrically $\iint_{\mathbb R^2}(d(1, u) - 1)\,du \le \int_{T_V} A_H([0, t])\|g'_V(t)\|_{L^1}\,dt$. Summing gives $\int_{T_H} A_V([0, s])\,dA_H(s) + \int_{T_V} A_H([0, t])\,dA_V(t) = A_V A_H$, proving (15.16).
+
+**Part 4.**
+*(a)* For any partition $I = I_L \sqcup I_R$, $\min(a + b, 1) \le \min(a, 1) + \min(b, 1)$ gives $\min(U_I, 1)\min(W_I, 1) \le \min(U_{I_L}, 1)\min(W_{I_L}, 1) + \min(U_{I_R}, 1)\min(W_{I_R}, 1) + \min(U_{I_L}, 1)\min(W_{I_R}, 1) + \min(U_{I_R}, 1)\min(W_{I_L}, 1)$. Iterating to depth $D$, the leaf sum is bounded by $\int_{\mathbb T^2} U_{[0, 1]}(u)\,\max_{k < 2^D} W_{I_{D, k}}(u)\,du$. Because $b$ is piecewise smooth, $M_b := \sup_{t, y}|g'_H(t, y)| < \infty$; for any $\eta > 0$, putting $S_\eta := \{t : 0 < \|D_x b(t)\|_{L^1} < \eta\}$ (so $|S_\eta| \to 0$ as $\eta \to 0^+$), every leaf has $W_{I_{D, k}}(u) \le M_b(|S_\eta| + 2^{-D} A/\eta) \to 0$ uniformly as $D \to \infty$ then $\eta \to 0^+$, yielding (15.17). At midpoint $t_m$, area preservation of $X_{t_m}$ gives $\mathcal C(I_L, I_R) = \int_{\mathbb T^2} f h$, with $0 \le f, h \le 1$, $\int f \le \ell$, $\int h \le \ell$, hence $\|f\|_{L^2}, \|h\|_{L^2} \le \sqrt{\ell}$. Splitting $\mathbb Z^2 = \{0\} \sqcup \mathcal K_H \sqcup \mathcal K_V$ in Plancherel's identity yields (15.18). Under `(CONE-L2)` (noting time-reversal $Y_\tau := X_{b - \tau(b - t_m)}\circ X_b^{-1}$ on $I_R$ puts $h = \min(\mathcal I_H^{(Y)}\circ Y_1^{-1}, 1)$ in the identical form with $V \leftrightarrow H$), each level-$d$ interval contributes $2(\ell_d^2 + 2 C_*\ell_d^{1+\theta})$ with $\ell_d = 2^{-d-1} A$, summing to $A^2\sum_{d=0}^\infty 2^{-d-1} + 2 C_* A^{1+\theta}\sum_{d=0}^\infty 2^{-(d+1)\theta} = A^2 + \frac{2 C_*}{2^\theta - 1} A^{1+\theta}$.
+
+*(b)* Writing $w(x, y) := v(x - g_H(y))$ gives $\hat w(k_1, k_2) = \hat v(k_1)\widehat{\Phi_{k_1}}(k_2)$ where $\Phi_{k_1}(y) := e^{-2\pi i k_1 g_H(y)}$ ($\widehat{\Phi_0}(k_2) = 0$ for $k_2 \ne 0$). For fixed $k_1 \ne 0$ and $a := |k_1| \ge 1$, the Poisson/exponential kernel $K_a(h) := \pi a\,e^{-2\pi a |h|}$ on $\mathbb R$ has $\int_{\mathbb R} K_a(h)\,e^{-2\pi i\xi h}\,dh = \frac{a^2}{a^2 + \xi^2}$ and $\int_{\mathbb R} K_a(h)\,dh = 1$. Using $|\Phi_{k_1}| \equiv 1$ and $1 - \operatorname{Re}(z\bar w) = \frac12|z - w|^2$, Parseval yields
+$$
+S(k_1) \ :=\ \sum_{k_2 \in \mathbb Z} \frac{k_2^2}{a^2 + k_2^2}\,|\widehat{\Phi_{k_1}}(k_2)|^2
+\ =\ \frac12\int_{-\infty}^\infty K_a(h)\int_{\mathbb T} |\Phi_{k_1}(y + h) - \Phi_{k_1}(y)|^2\,dy\,dh.
+$$
+Since $|e^{i\theta} - 1|^2 = 4\sin^2(\theta/2) \le 2|\theta|$ for all $\theta \in \mathbb R$ and $\int_{\mathbb T}|g_H(y + h) - g_H(y)|\,dy \le |h|\,\|g'_H\|_{L^1} = c_H|h|$, we obtain
+$$
+S(k_1) \ \le\ \frac12\int_{-\infty}^\infty (\pi a\,e^{-2\pi a|h|})\,(4\pi a\,c_H|h|)\,dh
+\ =\ 4\pi^2 a^2 c_H\int_0^\infty h\,e^{-2\pi a h}\,dh \ =\ c_H.
+$$
+Summing $|\hat v(k_1)|^2 S(k_1)$ over $k_1 \ne 0$ gives $\mathcal Q(w) \le c_H\|v\|_{L^2}^2$, and $\frac{k_2^2}{k_1^2 + k_2^2} > \frac12$ on $\mathcal K_H$ gives $\|P_{\mathcal K_H} w\|_{L^2}^2 \le 2\mathcal Q(w) \le 2 c_H\|v\|_{L^2}^2$. $\square$
+
+---
+
+### 15.3 Four Smooth Multi-Step Obstructions to Naive Routes for Regime 2B and `(Q0)` [PROVED — 2026-11-27 00:57 EST]
+
+Every proof attempt for multi-step Regime 2B must avoid four exact $C^\infty$ traps that separate $m_{\mathrm{sw}} = 1$ from $m_{\mathrm{sw}} \ge 2$ and single-shell bounds from all-scales `(Q0)`.
+
+**Theorem 15.3 (Four $C^\infty$ Multi-Step Obstructions).**
+
+1. *(Primal-comb $L^2$ cone saturation — kills $L^2$-only proofs of `(CONE-L2)` ignoring $\|f\|_\infty \le 1$)* *For every integer $N \ge 4$, there exists a $2$-step $C^\infty$ pure $S_V + S_H$ flow $\Phi = V\circ H$ of total cost $A \le \frac{2}{N}$ and a function $v \in L^2(\mathbb T)$ with $\|v\|_{L^2(\mathbb T)} = 1$ such that*
+   $$
+   \|P_{\mathcal K_H}(v\circ\Phi^{-1})\|_{L^2(\mathbb T^2)}^2 \ \ge\ \frac{1}{49},
+   \qquad
+   \mathcal Q(v\circ\Phi^{-1}) \ \ge\ \frac{1}{98}.
+   \tag{15.21}
+   $$
+   *(Contrast with the single-step bound $\mathcal Q(v\circ H^{-1}) \le c_H\|v\|_2^2$ of Theorem 15.2(4b).)*
+2. *(Diagonal-filament vertical-projection blowup — kills $L^\infty$-projection bounds on binary-tree cross terms)* *For every integer $M \ge 8$, there exists a $2$-step $C^\infty$ pure $S_V + S_H$ flow $X_1 = H\circ V$ of total cost $A \le \frac{4}{M}$ such that*
+   $$
+   \int_{\mathbb T} \sup_{z_2 \in \mathbb T} \min\!\big(\mathcal I_V(X_1^{-1}(z_1, z_2)),\, 1\big)\,dz_1 \ \ge\ \frac{15}{16}.
+   \tag{15.22}
+   $$
+3. *(4-branch $C^\infty$ horseshoe Jacobian blowup — proves why stopping time $\tau(u)$ in Theorem 15.2(3) is indispensable)* *For every $\delta \in (0, \frac12)$ and every integer $K \ge 1$, there exists a $2 K$-step $C^\infty$ pure $S_V + S_H$ flow $(H\circ V)^K$ of total cost $A \le \delta$, supported in $[-\frac13\alpha, \frac43\alpha]^2$ with $\alpha := \frac{\delta}{20 K}$, such that for every $y_0 \in [0, \alpha]$, $x_0 \mapsto X_{1, 1}(x_0, y_0)$ has $4^K$ disjoint affine full-crossing subintervals on $[0, \alpha]$ and*
+   $$
+   \int_{[0, \alpha]^2} |a(1, u) - 1|\,du \ \ge\ \frac{4^K - 1}{400\,K^2}\,\delta^2 \ \xrightarrow{K\to\infty}\ \infty.
+   \tag{15.23}
+   $$
+4. *(Smooth cat-map factor-$R$ reset barrier — kills single-shell summation even for factor-$R$ resets)* *For every $R \ge 4$, let $K := \lceil \frac{\log(2 R)}{2\log\phi} \rceil$ ($\phi := \frac{1 + \sqrt{5}}{2}$). There exists a $2 K$-step $C^\infty$ pure $S_V + S_H$ flow $\Phi = (H\circ V)^K$ of total cost $A < 4 K \le \frac{2\log(2 R)}{\log\phi} + 4$ and a Borel set $\widetilde{\mathcal G}_K \subset \mathbb T^2$ with $|\widetilde{\mathcal G}_K| \ge \frac34$ such that for **every** scale $r_0 \in [2\varepsilon,\; \frac{1}{64 K\phi^{2 K}}]$ and every $u \in \widetilde{\mathcal G}_K$, the pair $(u, u + r_0 e_+)$ (with $e_+ := \frac{(\phi, 1)}{\sqrt{1 + \phi^2}}$) completes a full 2D factor-$R$ reset ($\Delta_1(1) \ge R\,r(0)$ and $\Delta_2(1) \ge R\,r(0)$). Consequently, any single-shell bound $\mu(E_q^{(R)}) \le C_{\mathrm{shell}}(R)\,A$ must satisfy $C_{\mathrm{shell}}(R) \ge \frac{3}{16 K} \gtrsim \frac{1}{\log R}$, whose sum over $\sim \frac{L}{\log R}$ shells is $\gtrsim \frac{L}{(\log R)^2} \gg 1$.*
+
+*Proof.* Throughout, let $\phi_\eta \in C_c^\infty(-\eta, \eta)$ be a fixed symmetric nonnegative $C^\infty$ bump with $\int \phi_\eta = 1$. Recall two elementary facts: convolution $g = g_{\mathrm{PL}} * \phi_\eta$ of a piecewise-linear periodic function satisfies $\operatorname{TV}(g) \le \operatorname{TV}(g_{\mathrm{PL}})$ and agrees **identically** with $g_{\mathrm{PL}}$ at every point of distance $\ge \eta$ from the corners of $g_{\mathrm{PL}}$.
+
+**Part 1.** Put $S := N$, $w := N^{-2}$, $h := N^{-1}$, $M := 64 N^3$ (so $M w = 64 N \in \mathbb Z$), and $k_2 := M / S = 64 N^2 = \frac{64}{w}$. Let $g_V \in C^\infty(\mathbb T)$ agree identically with $+S x$ on $[0, \frac14 w]$ and return smoothly to $0$ outside $[-\frac14 w, \frac12 w]$ with $\operatorname{TV}(g_V) \le \frac{1}{N}$ (possible since $S\cdot\frac14 w = \frac{1}{4 N}$). Let $g_{H, \mathrm{PL}}$ be the $h$-periodic triangle wave on $\mathbb T$ equal to $-\frac{r}{S}$ on $r \in [0, \frac12 h]$ and $-\frac{h - r}{S}$ on $r \in [\frac12 h, h]$ ($\operatorname{TV}(g_{H, \mathrm{PL}}) = N\cdot w = \frac{1}{N}$), and set $g_H := g_{H, \mathrm{PL}} * \phi_{\eta'}$ with $\eta' := \frac{h}{1024}$. Then $\Phi = V\circ H$ has total cost $A \le \frac{2}{N}$, and $(\Phi^{-1})_1(x, y) = x - g_H(y - g_V(x))$. Set $v(x_1) := \sqrt{\frac{8}{w}}\,\mathbf 1_{[w/4, w/2]}(x_1)\,\cos(2\pi M x_1)$ ($\|v\|_{L^2(\mathbb T)}^2 = 1$ since $\frac14 M w = 16 N \in \mathbb Z$), and define the test function $\phi(x, y) := \chi(x)\,\cos(2\pi k_2 y)$ with $\chi(x) := \sin^2(\frac{4\pi x}{w})\,\mathbf 1_{[0, w/4]}(x)$. Direct integration gives $\int_0^{w/4}\chi = \frac{w}{8}$, $\|\chi\|_{L^2}^2 = \frac{3 w}{32}$, $\|\chi'\|_{L^2}^2 = \frac{2\pi^2}{w}$, and $\|\phi\|_{L^2} = \frac{\sqrt{3 w}}{8}$. Since every mode of $P_{\mathcal K_V}\phi$ has $|k_1| \ge k_2 = \frac{64}{w}$, Plancherel yields
+$$
+\frac{\|P_{\mathcal K_V}\phi\|_{L^2}^2}{\|\phi\|_{L^2}^2}
+\ \le\ \frac{\|\chi'\|_{L^2}^2}{(2\pi k_2)^2\|\chi\|_{L^2}^2}
+\ =\ \frac{2\pi^2/w}{(128\pi/w)^2 (3 w/32)} \ =\ \frac{1}{768} \ <\ (0.0361)^2.
+$$
+Fix $x \in [0, \frac14 w]$ and put $r := (y - S x) \bmod h \in [0, h)$. Away from the $4\eta'$-wide corner strips per period (total $y$-measure $4 N\eta' = \frac{1}{256}$, contributing $\le \frac{1}{256}\sqrt{\frac{8}{w}}\cdot\frac{w}{8} = \frac{1}{256}\sqrt{\frac{w}{8}}$ to $|\langle v\circ\Phi^{-1}, \phi\rangle|$):
+- *Rising half $r \in [\eta', \frac12 h - \eta']$:* $(\Phi^{-1})_1(x, y) = x + \frac{r}{S} = \frac{y}{S} \pmod w$, so $\cos(2\pi M(\Phi^{-1})_1) = \cos(2\pi k_2 y)$, and $(\Phi^{-1})_1 \in [\frac14 w, \frac12 w]$ on one $y$-interval per period of length $\ge \frac14 h - 2\eta'$. Using $\int_a^b\cos^2(2\pi k_2 y)\,dy \ge \frac{b - a}{2} - \frac{1}{4\pi k_2}$, the $N$ periods contribute $\ge (\frac18 - \frac{1}{1024} - \frac{1}{256\pi N})\sqrt{\frac{w}{8}} > 0.1235\sqrt{\frac{w}{8}}$.
+- *Falling half $r \in [\frac12 h + \eta', h - \eta']$:* $(\Phi^{-1})_1(x, y) = 2 x - \frac{y}{S} \pmod w$, so $\cos(2\pi M(\Phi^{-1})_1)\cos(2\pi k_2 y) = \frac12\cos(4\pi M x) + \frac12\cos(4\pi M x - 4\pi k_2 y)$, active on one $y$-interval per period of length $L_-(x)$ with $|L_-(x) - \frac14 h| \le 2\eta'$. The $\frac18\cos(4\pi M x)$ main term integrates against $\chi(x) = \frac12 - \frac12\cos(\frac{8\pi x}{w})$ on $[0, \frac14 w]$ to **$0$** identically (since $2 M \cdot \frac{w}{4} = 32 N \ge 128 > 1$), leaving error $\le (\frac{1}{1024} + \frac{1}{256\pi N})\sqrt{\frac{w}{8}} < 0.0014\sqrt{\frac{w}{8}}$.
+
+Combining all three regions gives $\langle v\circ\Phi^{-1}, \phi\rangle > 0.118\sqrt{\frac{w}{8}}$, so $\frac{\langle v\circ\Phi^{-1}, \phi\rangle}{\|\phi\|_{L^2}} > 0.118\sqrt{\frac{8}{3}} > 0.1926$. Testing against $\psi := P_{\mathcal K_H}\phi$ ($\|\psi\|_{L^2} \le \|\phi\|_{L^2}$) gives
+$$
+\|P_{\mathcal K_H}(v\circ\Phi^{-1})\|_{L^2} \ \ge\ \frac{\langle v\circ\Phi^{-1}, \phi\rangle - \|v\|_{L^2}\|P_{\mathcal K_V}\phi\|_{L^2}}{\|\phi\|_{L^2}} \ >\ 0.1926 - 0.0361 \ =\ 0.1565 \ >\ \frac{1}{7},
+$$
+squaring to (15.21) (and $\mathcal Q \ge \frac12\|P_{\mathcal K_H}\|_2^2 \ge \frac{1}{98}$).
+
+**Part 2.** Put $w := M^{-2}$. Let $g_{V, \mathrm{PL}}$ be the $\frac{1}{M}$-periodic function equal to $x$ on $[0, w]$, $2 w - x$ on $[w, 2 w]$, and $0$ on $[2 w, \frac{1}{M}]$ ($\operatorname{TV}(g_{V, \mathrm{PL}}) = M\cdot 2 w = \frac{2}{M}$), and set $g_V := g_{V, \mathrm{PL}} * \phi_{w/8} \in C^\infty(\mathbb T)$; then $A_V \le \frac{2}{M}$ and $g'_V(x) = +1$ identically whenever $x \bmod \frac{1}{M} \in [\frac18 w, \frac78 w]$. Let $g_{H, \mathrm{PL}}(y) := \frac{2}{M} y$ on $[0, \frac12]$ and $\frac{2}{M}(1 - y)$ on $[\frac12, 1]$ ($\operatorname{TV}(g_{H, \mathrm{PL}}) = \frac{2}{M}$), and set $g_H := g_{H, \mathrm{PL}} * \phi_{1/64} \in C^\infty(\mathbb T)$; then $A_H \le \frac{2}{M}$ (total cost $\le \frac{4}{M}$) and $g_H([\frac{1}{64}, \frac{31}{64}]) = [\frac{1}{32 M}, \frac{31}{32 M}]$. For $X_1 = H\circ V$, $\mathcal I_V(X_1^{-1}(z_1, z_2)) = |g'_V(z_1 - g_H(z_2))|$. Whenever $\alpha := z_1 \bmod \frac{1}{M}$ lies in $[\frac{1}{32 M} + \frac12 w,\; \frac{31}{32 M} + \frac12 w]$ (length $\frac{15}{16 M}$ in each of the $M$ periods, total measure $\frac{15}{16}$), there exists $z_2 \in [\frac{1}{64}, \frac{31}{64}]$ with $g_H(z_2) = \alpha - \frac12 w$, hence $(z_1 - g_H(z_2)) \bmod \frac{1}{M} = \frac12 w \in [\frac18 w, \frac78 w]$ and $\min(\mathcal I_V(X_1^{-1}(z)), 1) = 1$, proving (15.22).
+
+**Part 3.** Let $\alpha := \frac{\delta}{20 K} < \frac{1}{40}$ and $\eta := \frac{\alpha}{64}$. Define the piecewise-linear function $g_{\mathrm{PL}}$ supported on $[-\frac14\alpha, \alpha]$ linearly interpolating $(-\frac14\alpha, 0) \to (0, -\frac54\alpha) \to (\frac14\alpha, +\frac54\alpha) \to (\frac12\alpha, -\frac54\alpha) \to (\frac34\alpha, +\frac54\alpha) \to (\alpha, 0)$ ($\operatorname{TV}(g_{\mathrm{PL}}) = 10\alpha$), and set $g := g_{\mathrm{PL}} * \phi_\eta \in C^\infty(\mathbb T)$. Then $\operatorname{supp}(g) \subset [-\frac13\alpha, \frac43\alpha]$, $\operatorname{TV}(g) \le 10\alpha$, so $K$ rounds of $H\circ V$ ($g_V = g_H = g$) have total cost $A \le 20 K\alpha = \delta$. On both rising intervals $I_1 := [\eta, \frac14\alpha - \eta]$ and $I_2 := [\frac12\alpha + \eta, \frac34\alpha - \eta]$, $g$ agrees identically with $g_{\mathrm{PL}}$: $g'(z) = +10$ identically, and $g$ increases affinely from $-\frac{35}{32}\alpha$ to $+\frac{35}{32}\alpha$. Fix any $y_0 \in [0, \alpha]$. By induction on $r = 0, \dots, K$, we claim there are $4^r$ pairwise disjoint subintervals $J \subset [0, \alpha]$ on each of which $(X_{r, 1}(\cdot, y_0), X_{r, 2}(\cdot, y_0))$ is affine with $a_r > 0$, $c_r \ge 0$, $X_{r, 1}(J, y_0) = [0, \alpha]$, and $X_{r, 2}(J, y_0) \subset [0, \alpha]$. The base $r = 0$ is $J = [0, \alpha]$. Given a level-$r$ interval $J$, the preimages of $I_1, I_2$ under $X_{r, 1}(\cdot, y_0)$ are $2$ disjoint subintervals $J^{(i)} \subset J$; on each $J^{(i)}$, after $V$, $Y(x) := X_{r, 2}(x, y_0) + g(X_{r, 1}(x, y_0))$ is affine with slope $c_r + 10 a_r > 0$, starting at $\le \alpha - \frac{35}{32}\alpha < 0$ and ending at $\ge \frac{35}{32}\alpha > \alpha$, so $Y$ crosses both $I_1, I_2$ on disjoint subintervals $J^{(i, j)} \subset J^{(i)}$. On each of the $4$ intervals $J^{(i, j)}$, after $H$, $X_{r+1, 1}(x, y_0) = X_{r, 1}(x, y_0) + g(Y(x))$ is affine with slope $a_{r+1} = 101 a_r + 10 c_r > 0$, starting at $\le \alpha - \frac{35}{32}\alpha < 0$ and ending at $\ge \frac{35}{32}\alpha > \alpha$. Restricting $J^{(i, j)}$ to $\{X_{r+1, 1} \in [0, \alpha]\}$ keeps $X_{r+1, 2} = Y \in I_j \subset [0, \alpha]$, closing the induction. At $r = K$, integrating $a(1, (x_0, y_0)) - 1$ over the $4^K$ disjoint subintervals (where $a > 1$ and $\int_J a\,dx_0 = \alpha$) gives $\int_0^\alpha |a(1, (x_0, y_0)) - 1|\,dx_0 \ge 4^K\alpha - \alpha$, and integrating over $y_0 \in [0, \alpha]$ yields $(4^K - 1)\alpha^2 = \frac{4^K - 1}{400 K^2}\delta^2$.
+
+**Part 4.** Put $\eta := \frac{1}{32 K}$ and let $g \in C^\infty(\mathbb T)$ equal $z - \frac12$ identically on $[\eta, 1 - \eta]$ and return smoothly and monotonically from $+\frac12 - \eta$ to $-\frac12 + \eta$ across $[-\eta, \eta]$. Then $\operatorname{TV}(g) = 2(1 - 2\eta) < 2$, so $\Phi := (H\circ V)^K$ (with $g_V = g_H = g$) has cost $A = 4 K(1 - 2\eta) < 4 K$. Let $\widetilde{\mathcal G}_K \subset \mathbb T^2$ be the set of points $u$ whose coordinate $x_k$ before each of the $K$ vertical steps and $y_k$ before each of the $K$ horizontal steps avoids the strip $[-2\eta, 2\eta] \pmod 1$ of measure $4\eta$. By area preservation of $V$ and $H$ and a union bound over the $2 K$ steps, $|\widetilde{\mathcal G}_K| \ge 1 - 2 K\cdot 4\eta = \frac34$. For any $u \in \widetilde{\mathcal G}_K$ and $v := u + r_0 e_+$ with $r_0 \in [2\varepsilon, \frac{\eta}{2\phi^{2 K}}]$ (noting $\frac{\eta}{2\phi^{2 K}} = \frac{1}{64 K\phi^{2 K}}$), by induction on $k = 0, \dots, K$, the separation stays $\le \phi^{2 K} r_0 \le \frac{\eta}{2} < \eta$ throughout, so both trajectories remain inside $[\eta, 1 - \eta]$ at every step and experience the exact linear cat map $M = \begin{pmatrix} 2 & 1 \\ 1 & 1 \end{pmatrix}$ with $M e_+ = \phi^2 e_+$. Hence $X_1(v) - X_1(u) = \phi^{2 K} r_0 e_+$; since $\phi^{2 K} \ge 2 R$ and $r(0) = \frac{\phi}{\sqrt{1+\phi^2}} r_0$ (as $r_0 \ge 2\varepsilon$), we get $\Delta_1(1) \ge 2 R\,r(0) > R\,r(0)$ and $\Delta_2(1) = \phi^{-1}\Delta_1(1) \ge \frac{2}{\phi} R\,r(0) > R\,r(0)$. Taking $\mu_q$ supported on $\{(u, u + 2^{-q} e_+) : u \in \mathbb T^2\}$ gives $\mu_q(E_q^{(R)}) \ge \frac34$ while $A < 4 K$, forcing $C_{\mathrm{shell}}(R) \ge \frac{3}{16 K} \gtrsim \frac{1}{\log R}$. $\square$
+
+---
+
+### 15.4 Verification Suite & Multi-Step Empirical Diagnostics [NUMERICAL / HEURISTIC — 2026-11-27 00:57 EST]
+
+#### 1. Reproducible Verification (`scripts/verify_sec15.c`) `[NUMERICAL]`
+Compiled with `clang -O2 -Wall -Wextra -Werror -lm` (`0` warnings, `TOTAL VIOLATIONS: 0`):
+- **Test 1 (Theorem 15.1):** Across $5{,}000$ random cost partitions ($A \in [10^{-3.5}, 10^{1.5}]$), the 3-class partition covered every reset with zero gaps, $\max\text{multiplicity} = 2 \le 4$ per window $I_{j, k}$, $\max\text{Class II} = 2 \le 4$; exact double geometric sums in Regime 2A satisfied $\max\text{ratio} = 0.905679 \le 1$ across $\delta \in [10^{-6}, \frac{1}{32}]$; macro-reset constant $= 4050.1 < 4100$.
+- **Test 2 (Theorem 15.2):** Divergence identity (15.20) max error $= 9.02\times 10^{-16}$ across $1{,}000$ random points; stopping-time No-Folding check across $60{,}949$ $(t, s)$ pairs on $20$-step sign-changing flows gave $\max|a - 1| = 0.06233$, $\max|d - 1| = 0.06107$ ($\le \frac{1}{15} = 0.06667$), $\det D\Psi_{t, s} \in [0.93772, 1.06233] \subset [\frac{4}{5}, \frac{272}{225}]$; $16$-step monotone flows gave $\max\frac{\int[(a-1)+(d-1)]}{A_V A_H} = 0.9932$, $\max\frac{\int\mathcal I_V\mathcal I_H}{A_V A_H} = 0.9896$, $\max\frac{|\{\mathcal I_V\mathcal I_H \ge 1/4\}|}{4 A_V A_H} = 0.2146$; 1D Cone Theorem across $120$ multi-frequency shears gave $\max \mathcal Q/(c_H\|v\|_2^2) = 0.2447 \le 1$, $\max \|P_{\mathcal K_H}\|_2^2/(2 c_H\|v\|_2^2) = 0.0333 \le 1$.
+- **Test 3 (Theorem 15.3):**
+  - *3a (Primal comb, $M = 64 N^3$):* For $N \in \{4, 6, 8\}$ (cost $\le 0.50, 0.33, 0.25$), $\langle v\circ\Phi^{-1}, \phi\rangle/\|\phi\|_2 = 0.20412$ ($\approx \frac{1}{\sqrt{24}}$), $\|P_{\mathcal K_V}\phi\|_2/\|\phi\|_2 \le 0.03608$, yielding $\|P_{\mathcal K_H}(v\circ\Phi^{-1})\|_2^2 \ge 0.02824 > \frac{1}{49} = 0.02041$.
+  - *3b (Diagonal filaments):* For $M \in \{8, 16, 32\}$ (cost $\le 0.50, 0.25, 0.125$), $\int\sup_{z_2}\min(\mathcal I_V\circ X_1^{-1}, 1)\,dz_1 \in \{1.00000, 0.98438, 0.95312\} \ge \frac{15}{16} = 0.93750$.
+  - *3c ($C^\infty$ 4-branch horseshoe, $\delta = 0.2$):* For $K = 1, 2, 3, 4, 5$, exact tracking matched all $4^K \in \{4, 16, 64, 256, 1024\}$ affine full-crossing branches on the genuinely $C^\infty$ mollified flow (`bad = 0`), with $\sum a\,\Delta x/\alpha = 4^K$ to $5+$ digits and $\mathrm{LB}/\delta^2 = \frac{4^K - 1}{400 K^2} \in \{0.0075, 0.0094, 0.0175, 0.0398, 0.1023\}$ (reaching $26.21$ at $K = 10$).
+  - *3d ($C^\infty$ smoothed-sawtooth cat map):* For $R \in \{8, 16, 32, 64\}$ ($K \in \{3, 4, 5, 6\}$, cost $\in \{11.75, 15.75, 19.75, 23.75\}$), Monte Carlo ($4{,}000$ samples) confirmed $|\widetilde{\mathcal G}_K| \in [0.7648, 0.7725]$ ($\ge 0.75$ theory), $100\%$ exact factor-$\ge R$ 2D resets on $\widetilde{\mathcal G}_K$, and $(|\widetilde{\mathcal G}_K|/\mathrm{cost})\log R \in [0.1342, 0.1367]$.
+- **Test 4 (Multi-step empirical diagnostics, $N = 64$, $190$ random flows, $m_{\mathrm{sw}} \le 12$, $A \le 0.5$):**
+  - $\max \|\nu_\Phi - \mathrm{Leb}\|_{L^1} / (\sum_{t_V < t_H} A_{V_i} A_{H_j}) = 1.0000$ (exact sharp constant $1$ even for $m_{\mathrm{sw}} \le 12$!);
+  - $\max \|T_\Phi\|_{L^2_0 \to L^2_0} / \sqrt{A_V A_H} = 1.0000$;
+  - $\max \int \min(\mathcal I_V, 1)\min(\mathcal I_H, 1)\,du / (A_V A_H) = 1.0000$;
+  - $\max \|P_{\mathcal K_H}(\min(\mathcal I_V\circ X_1^{-1}, 1))\|_{L^2} / A = 0.2656$ (stronger than the $\ell^{1/2+\theta}$ required by `(CONE-L2)`!).
+
+#### 2. Extended Exploratory Evidence & Exact Remaining Frontier for `(Q0)` `[NUMERICAL / HEURISTIC]`
+Extended simulated-annealing experiments in `scratch/` (not in `scripts/`) across up to $m_{\mathrm{sw}} = 64$ steps and $\delta \in [0.01, 0.2]$ found zero counterexamples to `(Q0)`, Regime 2B, or any of the four stronger conjectures:
+- **Single-point envelope `(SINGLE-POINT-Q0)`:** on $64$-step sweeping/spiking/random flows ($\delta \in \{0.1, 0.05, 0.02, 0.01\}$), $|\{\mathcal M_V^{\mathrm{sup}}\,\mathcal M_H^{\mathrm{sup}} \ge \frac{1}{16}\}| / (\delta^2(1 + \log(1/\delta))) \le 3.57$ (flat across a decade of $\delta$).
+- **Causal TV conjecture `(CAUSAL-TV)`:** across $60{,}000+$ SA mutations up to $m_{\mathrm{sw}} = 32$, $\|\nu_\Phi - \mathrm{Leb}\|_{L^1} / \sum_{t_V < t_H} A_{V_i} A_{H_j} \le 1.0000$ — **yet** the $1$-step instantaneous increment $(\|\nu_{H\circ X} - \mathrm{Leb}\|_{L^1} - \|\nu_X - \mathrm{Leb}\|_{L^1}) / (A_V(X)\,c_H)$ reached $1.125$ on $6$-step SA, ruling out naive step-by-step induction.
+- **Sharp remaining bottleneck for full `(Q0)`:** Theorem 15.1 reduces full `(Q0)` unconditionally to **Regime 2B** ($\mu(\mathcal D_{2B}) \le C\delta(\log(e/\delta))^{-2}$). For the linearized core `(TOY-2B)`, Theorem 15.2 gives two sharp, cleanly isolated targets:
+  1. **Fold-set route:** prove $|\mathcal M_{\mathrm{fold}}| \le C\delta^{1+\theta}$ (note: on a $4$-step square-wave flow with $K$ jumps, fixed-time multiplicity of $\Psi_{t, s}$ inside $\Omega_{t, s}$ can reach $K \to \infty$ while $|\mathcal M_{\mathrm{fold}}| = \frac{\delta^2}{4 K} \ll \delta^2$, so the bound must estimate $|\mathcal M_{\mathrm{fold}}|$ directly rather than pointwise multiplicity);
+  2. **Cone route:** prove `(CONE-L2)` ($\|P_{\mathcal K_H}(\min(\mathcal I_V\circ X_1^{-1}, 1))\|_{L^2} \le C\ell^{1/2+\theta}$), exploiting the $L^\infty \le 1$ truncation required to bypass Theorem 15.3(1).

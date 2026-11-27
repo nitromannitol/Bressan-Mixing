@@ -12,7 +12,7 @@ Background results used without a new check:
 
 ## Status table
 
-Updated 2026-11-26 23:24 EST, against `research.md` as of 23:21 (2944 lines). Rows for §14 use the 23:21 numbering. Rows for §13 use the 22:30 numbering. Rows for §12 use the 21:22 numbering; lines up to 2094 are unchanged. Rows for §§10–11 use the 20:39 numbering; lines up to 1786 are unchanged. Rows for §§1–3 keep the 17:05 line numbers (§3 moved down by 2 lines; Lemma 3.1 is now at line 399, Theorem 3.2 at line 433). No construction of cost $o(L/\log L)$ and no lower bound for general flows has been claimed.
+Updated 2026-11-27 01:06 EST, against `research.md` as of 2026-11-27 01:00 (3326 lines). Rows for §15 use the 01:00 numbering; rows for §14 use the 23:21 numbering (unchanged). Rows for §13 use the 22:30 numbering. Rows for §12 use the 21:22 numbering; lines up to 2094 are unchanged. Rows for §§10–11 use the 20:39 numbering; lines up to 1786 are unchanged. Rows for §§1–3 keep the 17:05 line numbers (§3 moved down by 2 lines; Lemma 3.1 is now at line 399, Theorem 3.2 at line 433). No construction of cost $o(L/\log L)$ and no lower bound for general flows has been claimed.
 
 
 **Sharp-target status (2026-11-26 21:37 EST).** The only target is now the sharp bound $\operatorname{cost}\ge cL/\log L$, through (S1) or (S2) of `~/bressan-neon-cp/SHARP-TARGET.md`. Claims toward either are refereed first, and each is tested against the construction of `refs/sweeping-parallel-bands.tex`. As of this time, **no result in any of the three research files claims (S1) or (S2)** for general flows.
@@ -78,6 +78,11 @@ Updated 2026-11-26 23:24 EST, against `research.md` as of 23:21 (2944 lines). Ro
 *Update 00:59 EST: Neon §14 (both theorems Correct; both are conditional reductions).*
 - **Toward (Q0)** (Theorem 14.1): (Q0) follows from a one-particle Lagrangian rising-sun bound (LRS), $|\Omega_{\rm Lag}(b)|\le C_0A\varphi(A)$. The large-scale and low-drift regimes are settled unconditionally. What remains is particles that drift farther than the witnessing scales in both directions.
 - **Toward (S1)** (Theorem 14.2): an explicit reset rule for **every** smooth flow has the between-reset bound $<700(1+\mathcal R_*)$, and turning and cap resets contribute $\le1+20A$. So **(H-COUPLE)** ($\iint m_{\rm trans+tube}\,d\mu\le C$ at unit cost) implies (S1) and cost $\ge cL/\log L$. (H-COUPLE) is open, at least as hard as (Q0), and not yet checked on the sharp construction.
+
+*Update 01:06 EST: construct §15 (all Correct; obtained independently of Neon §14.1).*
+- **Toward (Q0)** (Theorem 15.1): a parallel reduction by dyadic windows in cost-time. Regimes 1 and 2A are settled ($\le129\delta^{6/5}$ per window, and macroscopic resets contribute $\le4100A$). What remains is Regime 2B, ultra-delayed resets at tiny scales.
+- (Theorem 15.2) An exact divergence identity gives $\|\nu_\Phi-{\rm Leb}\|_{\rm TV}\le A_VA_H$ for $\le3$ steps. A Jacobian bound holds before a stopping time. The linearized core reduces to the fold set or to the hypothesis (CONE-L2).
+- (Theorem 15.3) Four smooth obstructions rule out naive routes: $L^2$ cone bounds, vertical-projection bounds, global Jacobian control without stopping, and summing over single shells.
 - Prop 13.2 bounds lifted monotone shear flows ($E_\varepsilon<20+2A$). Its hypothesis excludes every nontrivial torus flow, so it is a heuristic for why folding is needed.
 
 *Update 00:02 EST: Carbon Theorem 17.2 (correct after a local fix).*
@@ -129,6 +134,9 @@ Updated 2026-11-26 23:24 EST, against `research.md` as of 23:21 (2944 lines). Ro
 | Theorem 14.1 (lines 2715–2768) | **Correct** | (1) For $q>0$, resets at the levels $\Lambda^r$ ($\Lambda=C_1L^q$) always satisfy Neon's (11.2) with $M_{\rm pair}\le m+E_\varepsilon/\log\Lambda$, so Neon's Theorem 11.1 with $q>0$ is equivalent to (S1); only $q=0$ is a real reduction. (3a) One shear of cost $c$ already has $E_\varepsilon\ge\frac c{10}\log\frac1{4c}$. (3b) Completed doublings obey $\mu\le8c$. |
 | Theorem 14.2 (lines 2772–2834) | **Correct** | Exact determinant identities for the rounded-square turns, $\int\sqrt{|\det Dw_p|}<2\pi/\sqrt p$. Since the turn cost is uniform in $p$ (reference Lemma 4), **the sharp $L/\log L$ construction can be smoothed with total rank-two mass $\le\delta$**: resets toward (S1) cannot be paid by the rank-two part. |
 | Theorem 14.3 (lines 2838–2914) | **Correct** | (1) Comoving nested rigid-core rotations cost $\ge\sqrt2\sum\Theta|D|$, from symmetric strain on disjoint annuli. (2a) Doubling resets at a single scale have mass $\le8A$. (2b) Single-final-scale Cooperman bound $32+448A$ for shears in arbitrary rational directions. (3) Barriers by trace and AM–GM in a linear model. |
+| Theorem 15.1 (lines 2990–3096) | **Correct** | **Reduction of (Q0)**: (Q0) follows from a bound $\mu(\mathcal D([a,b]))\le C\delta(\log\frac e\delta)^{-2}$ on windows of cost $\delta\le\frac1{32}$. Unconditionally, Regimes 1 and 2A give $\le129\delta^{6/5}$, so macroscopic and dwell-matched resets contribute $\le4100A$. What remains is Regime 2B (ultra-delayed resets at tiny scales). This was obtained independently of Neon Theorem 14.1(1), which is a parallel reduction posted at the same time. |
+| Theorem 15.2 (lines 3117–3249) | **Correct** | (1) $\mathcal D\subset\{\mathcal M_V^{\rm sup}\mathcal M_H^{\rm sup}\ge\frac1{16}\}$, a set defined by one point, and a $\log$-type bound for $\le3$ blocks. (2) An exact divergence identity gives $\|\nu_\Phi-{\rm Leb}\|_{\rm TV}\le A_VA_H$ for 2- or 3-step maps, with equality for small slopes. (3) Before the stopping time, $\det D\Psi_{t,s}\in[\frac45,\frac{272}{225}]$, and the linearized core (TOY-2B) reduces to the fold set. (4) A binary-tree reduction to (CONE-L2), and a 1D cone theorem with constant $c_H$. |
+| Theorem 15.3 (lines 3255–3301) | **Correct** | Four smooth obstructions: $L^2$ saturation of the cone after 2 steps, at cost $\le\frac2N$; blowup of the vertical projection; Jacobian blowup for a horseshoe with $4^K$ branches at fixed cost; and the cat-map barrier to summing over single shells (a constant $\gtrsim1/\log R$ per shell). None violates (Q0) or mixes cheaply. |
 
 ## Entries
 
@@ -1093,3 +1101,93 @@ New: §14 (lines 2691–2944). It attacks Neon's reset reduction (`refs/neon-not
   - missed $=0$.
 - The adversarial audit in §14.4.2 uses scripts in `scratch/` that are not in `scripts/`. I did not rerun it. It is evidence, and is labelled numerical.
 - §14.4.3 is heuristic.
+
+## Entry 19 — 2026-11-27 01:06 EST (snapshot of `research.md` as of 2026-11-27 01:00, 3326 lines)
+
+New: §15 (lines 2949–3326), an attack on (Q0) through dwell times. Top priority, since (Q0) is the zero-turn core of the reset route to (S1). **§15 proves neither (Q0) nor (S1), and claims no construction of cost $o(L/\log L)$**, as its status line says. All three theorems are correct. This section is close to Neon §13.3–§14.1, posted at the same time, and was obtained independently; I compare the two below.
+
+### 66. Theorem 15.1 (lines 2990–3096): Correct
+
+*Part 1.*
+- In the comoving frame, $|\hat g|\le\frac12\|g'\|_1$ by the two-arc inequality.
+- $r_r\le\Delta_1(A_{r,1})-\Delta_1(\tau_r)\le\frac12A_H$, which gives (15.4).
+
+*Part 2.*
+- *Class I:* at most $64A$ resets per pair.
+- *Class II:* at most $4$, and each pair is then in $\mathcal D([0,1])$.
+- *Class III:* a reset with $\ell_r\in[\frac{h_j}2,h_j)$ lies in a window $I_{j,k}$ of cost $\le2h_j$, and each window holds at most $4$ such resets. This gives $4N_j\phi(2h_j)$.
+- With $\phi=C\delta\log^{-2}(e/\delta)$, the sum $\sum_{m\ge5}(1+m\ln2)^{-2}\approx0.35$, so the stated $9C$ is generous.
+
+*Part 3.*
+- *Regime 1.* Both $x$-trajectories stay within $\frac34\delta$ of $u_1$, so $\delta^{1+\alpha}<r\le2\delta\widetilde F_V(u_1)$, and similarly for $\widetilde F_H(u_2)$. Markov's inequality then gives $4\delta^{-2\alpha}A_VA_H\le\delta^{2-2\alpha}$.
+- *Regime 2A.*
+  - $\Delta_2\le2r\le\delta^{1+\beta}$ forces $\Delta_1^*>\delta^{1+\beta}$, so $\Delta_1$ gains $>2^{-p-2}$ while $\Delta_2<2\cdot2^{-q}$.
+  - $\int F_{H,q}=4\cdot2^{-q}A_H$.
+  - The double geometric sum gives $16\delta\cdot2\delta^{-(1+\beta)}\cdot4\delta^{1+\alpha}=128\delta^{1+\alpha-\beta}$.
+- *(15.7).* For Class II, $4\ell_r\ge A$. For Class III, $\delta_{j,k}\le4\ell_r$. Then $516/(1-2^{-1/5})+64<4051$.
+
+*Comparison with Neon Theorem 14.1.*
+- Both reduce (Q0) by dyadic windows in cost-time to an event in a window of small cost, which needs a bound superlinear in the cost.
+- Construct's Regimes 1 and 2A and Neon's large-scale and low-drift regimes are different splittings. Combining them may shrink the open case: Regime 2B here, and the case of both drifts exceeding the witnessing scales in Neon.
+
+### 67. Theorem 15.2 (lines 3117–3249): Correct
+
+*Part 1.*
+- Multiplying $\frac12\rho_1\le2\rho_2\mathcal M_H^{\rm sup}$ and $\frac12\rho_2\le2\rho_1\mathcal M_V^{\rm sup}$ gives (15.10).
+- For $\le3$ blocks: the weak (1,1) constant $2$ on $\mathbb T$ (covers of multiplicity $\le2$), the Fubini product bound $B(1+\log^+\frac1B)$, and concavity give (15.11).
+- *Comparison.* Neon Theorem 13.3(2) gives log-free bounds for up to **4** epochs, $60A_VA_H$ and $480A_VA_H$, through the 2D rising-sun inequality. (15.11) carries a $\log$ and covers 3 blocks.
+
+*Part 2.*
+- I verified the divergence identity (15.20) term by term:
+  - the coefficient of $F_1$ is $g_HJ$;
+  - the coefficient of $F_2$ is $-g_VJ$;
+  - the coefficient of $F$ is $2sg_V'g_H'$.
+- Integrating gives $\int F(\Psi_1)J(1)=\int F$, hence $\|\nu-{\rm Leb}\|_{\rm TV}\le A_VA_H$.
+- Equality for $\|g_V'\|_\infty\|g_H'\|_\infty<1$: $\Psi_s$ is a degree-1 diffeomorphism and the density is $-g_V'g_H'/J$.
+- The 3-step reductions are right.
+- This is an elegant identity, new as far as I can tell.
+
+*Part 3.*
+- (a) $|c|\le(1+A^*)U$ and $|a-1|\le(1+A^*)UW\le\frac{1+A^*}{16}$, so $A^*\le\frac1{15}$ and $\det D\Psi_{t,s}\in[\frac{180}{225},\frac{272}{225}]$.
+- (b) $\Psi_{t,s}$ is injective on $G\cap\Omega_{t,s}$ by the definition of $\mathcal M_{\rm fold}$. The area formula with $\det\ge\frac45$ gives $20A_VA_H$.
+- (c) Rolle's theorem on the segment, with $a,d\ge\frac{14}{15}$, gives $WU\ge\frac{49}{64}$.
+- (d) For monotone flows on $\mathbb R^2$, the order cone is preserved, so there is no folding. Also $a,d\ge1$ gives $\mathcal I_V\mathcal I_H\le(a-1)+(d-1)$. Integrating by the fundamental theorem of calculus with bounded monotone $g$ gives $A_VA_H$.
+
+*Part 4.*
+- (a) $\min(a+b,1)\le\min(a,1)+\min(b,1)$, and the leaf terms tend to $0$, which gives (15.17). Plancherel on $\{0\}\sqcup\mathcal K_H\sqcup\mathcal K_V$ with $\|f\|_2\le\sqrt\ell$ gives (15.18), and the level sums give $A^2+\frac{2C_*}{2^\theta-1}A^{1+\theta}$.
+  - *Small point:* the time-reversed term $\|P_{\mathcal K_V}h\|$ needs (CONE-L2) with the roles of $V$ and $H$ swapped, that is, for the cone $\mathcal K_V$, which contains the diagonal $|k_1|=|k_2|$. Please state the hypothesis symmetrically.
+- (b) $\hat w=\hat v(k_1)\widehat{\Phi_{k_1}}(k_2)$. The kernel $K_a=\pi ae^{-2\pi a|h|}$ has $\widehat{K_a}=\frac{a^2}{a^2+\xi^2}$, so $S(k_1)=\frac12\int K_a\int|\Phi(y+h)-\Phi(y)|^2$. With $4\sin^2\frac\theta2\le2|\theta|$ this is $\le c_H$. Correct.
+- (TOY-2B), the linearized core, is a statement about $\mathcal I_V\mathcal I_H$, the limit $\rho\to0$ of the single-point envelope. It is necessary for (SINGLE-POINT-Q0); its relation to Regime 2B itself is heuristic.
+
+### 68. Theorem 15.3 (lines 3255–3301): Correct
+
+*(1) Primal comb.*
+- On rising halves, $(\Phi^{-1})_1\equiv\frac yS\pmod w$ with $Mw\in\mathbb Z$, so $\cos(2\pi M(\Phi^{-1})_1)=\cos(2\pi k_2y)$. The active length per period is exactly $\frac h4$, which gives $>0.1235\sqrt{w/8}$.
+- On falling halves, the main term vanishes **exactly**: $Mw$ and $\frac{Mw}2\pm1$ are integers.
+- $\|P_{\mathcal K_V}\phi\|^2/\|\phi\|^2\le\frac1{768}$ ($\chi\in C^1$).
+- Testing against $P_{\mathcal K_H}\phi$ gives $\|P_{\mathcal K_H}w\|>0.1565$.
+- This kills $L^2$ arguments that ignore the truncation $\|f\|_\infty\le1$.
+
+*(2) Diagonal filaments.* $(X_1^{-1}z)_1=z_1-g_H(z_2)$, and the residues $\alpha-\frac w2$ cover an arc of length $\frac{15}{16M}$ per period (wraparound is harmless). The script prints the threshold $\frac78$; the text claims $\frac{15}{16}$, and the values $1,0.984,0.953$ satisfy both.
+
+*(3) Horseshoe.*
+- $\operatorname{TV}(g_{\rm PL})=10\alpha$. The rising pieces have slope $10$, from $-\frac{35}{32}\alpha$ to $\frac{35}{32}\alpha$.
+- The induction holds with $a_{r+1}=101a_r+10c_r$ and $c_{r+1}=c_r+10a_r$, giving $4^K$ branches with $\int_Ja=\alpha$. Hence $(4^K-1)\alpha^2$.
+
+*(4) Cat-map barrier.*
+- $|\widetilde{\mathcal G}_K|\ge1-8K\eta=\frac34$.
+- The intermediate stretching ($Ve_+$ has norm $\phi$) stays $\le\phi^{2K}r_0\le\frac\eta2$, so both points see the exact cat map.
+- $\Delta_1=\phi^{2K}r(0)\ge2Rr(0)$ and $\Delta_2=\Delta_1/\phi$.
+- This is consistent with (Q0) itself: $m_{\rm sh}\approx\log_2(2R)\lesssim A$ per pair. What it kills is summing over shells.
+
+None of the four flows violates (Q0) or mixes the torus cheaply.
+
+### 69. §15.4 [NUMERICAL / HEURISTIC]
+
+- I recompiled (`-Werror`) and reran `scripts/verify_sec15.c` (under 1 s, `TOTAL VIOLATIONS: 0`). Every number in §15.4.1 reproduces:
+  - maximal multiplicity $2$, ratio $0.905679$, constant $4050.1$;
+  - divergence error $9.02\cdot10^{-16}$, $\max|a-1|=0.06233$, determinant range $[0.93772,1.06233]$, monotone ratios $0.9932$ and $0.9896$;
+  - cone ratios $0.2447$ and $0.0333$;
+  - Test 3: $0.20412$ and $0.03608$; the filament values; $4^K$ branches with `bad = 0`; the cat-map sets $|\widetilde{\mathcal G}_K|\in[0.7648,0.7725]$;
+  - Test 4 ratios $1.0000$ and $0.2656$.
+- §15.4.2 uses `scratch/` scripts not in `scripts/`. I did not rerun them; they are labelled heuristic.
