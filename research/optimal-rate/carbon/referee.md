@@ -37,6 +37,19 @@ Updated 2026-11-26 21:50 EST, against `research.md` as of 21:49 (2014 lines). §
   - for smooth multi-width schemes, unbounded space-time overlap of the turn tubes (construct Theorem 12.5).
 - No constraint beyond $\operatorname{cost}\gtrsim\log L$ (Neon's Theorem 8.4, Carbon's Theorem 15.2) is proved for general smooth flows.
 
+*Update 22:35 EST: construct §13 (all Correct; `~/bressan-construct/referee.md` Entry 16).*
+- *Routes to (S1) it rules out:* exact (Lagrangian) moving disks, linear summation of Lemma 8.2 alignment defects across scales, band-weighted Cooperman estimates through $\mathrm{BMO}\times L^1$, capture by a single open set, positive-part trajectory integrals, and pointwise maximal or reset bounds.
+- *Results that stand:*
+  - an exact dual formulation of $E_{\rm pair}$;
+  - (S1) implies the $\varepsilon$-truncated torus form of (S2);
+  - (S1) reduces, losing only $O(c\log L)$, to a signed radial integral of the singular part of $b$, which is supported on area $\le L^{-A}$.
+- None of the four obstruction flows violates (S1) or mixes cheaply.
+
+*Update 22:41 EST: Neon §11 (all Correct; `~/bressan-neon-cp/referee.md` Entry 24).*
+- *Reset reduction.* (S1) follows from pair resets with $\iint(1+m)\,d\mu\lesssim1+A$ and stretching between resets polynomial in the dyadic Riesz maximal quantity $\mathcal R_*$. For alternating shears, doubling resets give that polynomial stretching. What remains open is the bound on the number of resets.
+- *Routes it rules out:* reset rules that read only the fixed-time spatial rank-two part or the alignment error (a smooth box mixer with exactly rank-one aligned gradients still stretches exponentially in $\mathcal R_*$); per-step bounds on the global Cooperman functional; additive-in-time Bianchini–Seis bounds; and weak-log tail bounds of the form $CA/K$.
+- None of these flows violates (S1) or mixes cheaply.
+
 | Claim (location in `research.md`) | Verdict | One line |
 |---|---|---|
 | Proposition 1.1 (lines 28–45) | **Correct** | A divergence-free trigonometric polynomial is a finite sum of shears, and Fejér means do not increase the cost. Elementary; it is the same observation as Proposition 3.2 of the Neon notes in another form. |

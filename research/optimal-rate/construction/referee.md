@@ -12,7 +12,7 @@ Background results used without a new check:
 
 ## Status table
 
-Updated 2026-11-26 21:37 EST, against `research.md` as of 21:36 (2436 lines). Rows for §12 use the 21:22 numbering; lines up to 2094 are unchanged. Rows for §§10–11 use the 20:39 numbering; lines up to 1786 are unchanged. Rows for §§1–3 keep the 17:05 line numbers (§3 moved down by 2 lines; Lemma 3.1 is now at line 399, Theorem 3.2 at line 433). No construction of cost $o(L/\log L)$ and no lower bound for general flows has been claimed.
+Updated 2026-11-26 22:41 EST, against `research.md` as of 22:37 (2686 lines). Rows for §13 use the 22:30 numbering. Rows for §12 use the 21:22 numbering; lines up to 2094 are unchanged. Rows for §§10–11 use the 20:39 numbering; lines up to 1786 are unchanged. Rows for §§1–3 keep the 17:05 line numbers (§3 moved down by 2 lines; Lemma 3.1 is now at line 399, Theorem 3.2 at line 433). No construction of cost $o(L/\log L)$ and no lower bound for general flows has been claimed.
 
 
 **Sharp-target status (2026-11-26 21:37 EST).** The only target is now the sharp bound $\operatorname{cost}\ge cL/\log L$, through (S1) or (S2) of `~/bressan-neon-cp/SHARP-TARGET.md`. Claims toward either are refereed first, and each is tested against the construction of `refs/sweeping-parallel-bands.tex`. As of this time, **no result in any of the three research files claims (S1) or (S2)** for general flows.
@@ -39,6 +39,19 @@ Updated 2026-11-26 21:37 EST, against `research.md` as of 21:36 (2436 lines). Ro
   - more than $L/128$ shear steps, $L^{\omega(1)}$ direction switches, and a turn footprint $>\kappa/32$ (construct §11.3 and Corollary 10.3);
   - for smooth multi-width schemes, unbounded space-time overlap of the turn tubes (construct Theorem 12.5).
 - No constraint beyond $\operatorname{cost}\gtrsim\log L$ (Neon's Theorem 8.4, Carbon's Theorem 15.2) is proved for general smooth flows.
+
+*Update 22:35 EST: construct §13 (all Correct; `~/bressan-construct/referee.md` Entry 16).*
+- *Routes to (S1) it rules out:* exact (Lagrangian) moving disks, linear summation of Lemma 8.2 alignment defects across scales, band-weighted Cooperman estimates through $\mathrm{BMO}\times L^1$, capture by a single open set, positive-part trajectory integrals, and pointwise maximal or reset bounds.
+- *Results that stand:*
+  - an exact dual formulation of $E_{\rm pair}$;
+  - (S1) implies the $\varepsilon$-truncated torus form of (S2);
+  - (S1) reduces, losing only $O(c\log L)$, to a signed radial integral of the singular part of $b$, which is supported on area $\le L^{-A}$.
+- None of the four obstruction flows violates (S1) or mixes cheaply.
+
+*Update 22:41 EST: Neon §11 (all Correct; `~/bressan-neon-cp/referee.md` Entry 24).*
+- *Reset reduction.* (S1) follows from pair resets with $\iint(1+m)\,d\mu\lesssim1+A$ and stretching between resets polynomial in the dyadic Riesz maximal quantity $\mathcal R_*$. For alternating shears, doubling resets give that polynomial stretching. What remains open is the bound on the number of resets.
+- *Routes it rules out:* reset rules that read only the fixed-time spatial rank-two part or the alignment error (a smooth box mixer with exactly rank-one aligned gradients still stretches exponentially in $\mathcal R_*$); per-step bounds on the global Cooperman functional; additive-in-time Bianchini–Seis bounds; and weak-log tail bounds of the form $CA/K$.
+- None of these flows violates (S1) or mixes cheaply.
 
 | Claim (location in `research.md`) | Verdict | One line |
 |---|---|---|
@@ -78,6 +91,10 @@ Updated 2026-11-26 21:37 EST, against `research.md` as of 21:36 (2436 lines). Ro
 | Theorem 12.3 (lines 2296–2329) | **Correct** | Drift-invariant exchange-flux bound and weighted multi-front crossing bound; any realization of the sweeping-bands exchanges across $x=t$ costs $\ge\frac4{\sqrt3}(2J-1-\frac4{B-1}-\eta)$. |
 | Lemma 12.4, Theorem 12.5 (lines 2335–2389) | **Correct** | Anisotropic space-time version of `refs/neon-notes.md` Proposition 4.1; cost $\gtrsim J/M_{\rm ov}$ for interleaved multi-width schemes with tube overlap $M_{\rm ov}$. |
 | Corollary 12.6 (lines 2391–2420) | **Correct** | Every smooth realization of `refs/sweeping-parallel-bands.tex` pays $\ge\frac7{928}J$ on its turns and $\ge\frac3{664}J-\frac3{1162}$ on its refinements ($M_{\rm ov}=1$). Fixed (Entry 15). |
+| Theorem 13.1 (lines 2474–2512) | **Correct** | A flow of cost $<\delta$ that moves area $<2625m^{-5/4}\le2625\varepsilon^{5/12}$ ejects an $\frac\varepsilon2$-dense grid of pinholes from every exact moving disk, so Cooperman's exact energy is $\approx\log\frac\rho\varepsilon$ at every radius. Its pair stretching is $\lesssim\varepsilon^{5/12}L$, so it satisfies (S1). Kills exact moving disks as a route to (S1). |
+| Theorem 13.2 (lines 2520–2576) | **Correct** (convention now stated) | (1) A lacunary unit-cost flow with $E_{\rm pair}=O(1)$ has dyadic alignment defects summing to $\gtrsim\sqrt K$, so the Cauchy–Schwarz loss is sharp. (2a) Band-weighted Cooperman via $\mathrm{BMO}\times L^1$ loses a factor $Q$ on a step shear. (2b) One open set captures $O(1/M)$ of an $M$-scale interleaving map. |
+| Theorem 13.3 (lines 2580–2616) | **Correct** | (1) A unit-cost oscillating shear with $X_1=\mathrm{id}$ has $\iint\int(\frac d{dt}\log d_\varepsilon)_+\gtrsim L$. (2) A Pell-number cascade of cost $<1$ stretches one pair by $0.88J$ with zero gradient along both trajectories and bounded maximal averages. Kills positive-part and pointwise maximal routes. |
+| Theorem 13.4 (lines 2631–2673) | **Correct** | (1) Kantorovich duality for $E_{\rm pair}$. (2) $\int\log^+\mathcal M^{\mathbb T^2}_{{\rm conc},\varepsilon}\le\log2+288E_{\rm pair}$, so (S1) implies the truncated torus form of (S2). (3) Lipschitz truncation reduces (S1), up to $O(c\log\Lambda)$, to a signed radial integral of a singular velocity supported on area $\le225/\Lambda$. A sound reformulation; it proves neither (S1) nor (S2). |
 
 ## Entries
 
@@ -887,3 +904,86 @@ The revised `scripts/opt_l2jac.c` gives pair integral $0.4495$ at $r=32$, which 
 - Line 2405 (Corollary 12.6, Part 1) now states $|S_I^{\rm turn}|\ge\frac12(1-\frac5{2B})\ell_j$.
 
 This closes the two small points in items 49 and 53. No other change.
+
+## Entry 16 — 2026-11-26 22:35 EST (snapshot of `research.md` as of 22:30, 2686 lines)
+
+New: §13 (lines 2441–2686), aimed at (S1) of `SHARP-TARGET.md`. **It claims neither (S1) nor (S2), and no construction of cost $o(L/\log L)$.** It proves three obstructions to particular routes and one reformulation of (S1). I checked all of it at top priority. The four obstruction flows were tested against (S1) and against the counterexample direction; none violates (S1), and none mixes cheaply.
+
+### 56. Theorem 13.1 (lines 2474–2512): Correct
+
+- The gather costs $(6+30+150)C_\phi m^{-1/4}$ follow from Carbon's Lemmas 9.1a and 9.1b with the stated sides $L_i$ (I checked those lemmas as Correct in `~/bressan-carbon-rate/referee.md` Entry 9). The swap costs $\le5C_\phi R_3$.
+- Since $G$ acts identically on the four quadrants and $S$ translates each cluster by $(\frac12,\frac12)$ modulo $\mathbb Z^2$, $X_1^{-1}(p_{I,J})=p_{I,J}+(\frac12,\frac12)$.
+- With grid spacing $\le\frac\varepsilon2$, every $u$ outside the moved set has a pinhole within $\frac\varepsilon2$ that lies outside $D_1(c)$.
+- $(1-\frac\varepsilon\rho)^2\ge1-\frac{2\varepsilon}\rho$ gives (13.2).
+- *Against (S1).* The stated bound $E_{\rm pair}<2\delta L$ is loose, and as stated it would not exclude a violation of (S1) at fixed $\delta$. But the moved set has area $<2625m^{-5/4}$ with $m\ge\varepsilon^{-1/3}$, so $E_{\rm pair}\le5250\varepsilon^{5/12}L\to0$. Please state this; it shows the flow satisfies (S1).
+- The remark on why scaling up the gather tree costs $\Omega(L)$ is heuristic but plausible.
+
+### 57. Theorem 13.2 (lines 2520–2576): Correct
+
+*Part 1.*
+- $F=\begin{pmatrix}0&A(x_2)\\A(x_1)&0\end{pmatrix}$, $\|F\|_2=1$, and $E_{\rm pair}\le32\|M_2|F|\|_1\le C_0\|F\|_2$ by ray averaging and $L^2$-boundedness of $M_2$.
+- The fourth-moment computation is right: lacunarity leaves only paired frequencies, so $\mathbb E S^4<3(\mathbb ES^2)^2$.
+- *Convention.* With the heat kernel $p_s$ of `refs/explicit-lower-bound.tex` (Fourier coefficients $e^{-4\pi^2|\xi|^2s}$), $F_j=F*p_{\sigma_j^2}$ has multiplier $\mu_{j,k}=e^{-(\pi^2/16)65536^{k-j}}$. So $\mu_{j,j}\approx0.540$, not $e^{-\pi^2/32}\approx0.734$.
+- Redoing the chain with $c_0>0.539$, $\sigma^2\ge0.38$ and $\|\Delta_j\|_2<0.71/\sqrt K$ gives $\nu_j\ge0.028/\sqrt K$ and $\sum_j\nu_j\ge0.009\sqrt K$. So the conclusion stands with a smaller constant. Please state your heat-kernel convention.
+- *Meaning.* $\nu_j\le\sqrt{2\mathcal M_{j+1}(\mathcal M_{j+1}-\mathcal M_j)}$ always gives $\sum\nu_j\lesssim\sqrt K$. This example shows that the bound is sharp for a flow satisfying (S1). So no route to (S1) can charge the alignment defects linearly across scales.
+
+*Part 2(a).*
+- $|B_\rho\cap A_q|=4\rho_q^2(\frac\pi6-\frac{\sqrt3}8)$.
+- On the true increment: the half of the disk containing $u$ moves rigidly, so $r_1\ge\min(r_0,|u_1|)$. Then $\int_0^{1/2}2t\log(2-2t)\,dt=\log2-\frac58$.
+
+*Part 2(b).* $T_{\rm diag}$ preserves each $E_k$. $E_k$ has density $\frac1M$ on blocks much shorter than $c_02^{-k}$. Each point lies in at most $\lfloor\log_2(4/c_0)\rfloor+1$ of the bands $\widetilde A_k$.
+
+### 58. Theorem 13.3 (lines 2580–2616): Correct
+
+*Part 1.*
+- $X_t=(x_1,x_2+\frac{\sin(2\pi Mt)}{8M}G(x_1))$, $X_1=\mathrm{id}$ and the cost is $1$.
+- The pairing $T(u)=(-u_1,u_2-2u_1)$ preserves area, and $w_2(t)\in(\frac{15}8\delta,\frac{17}8\delta)$.
+- These give $\frac{5}{96\delta}$ per pair and $\frac5{96}\log\frac1{8\varepsilon}$ in total.
+
+*Part 2.*
+- The cost is $4r_0\sum P_k<1$.
+- $u$ stays where $h_k=0$, while $v$'s active coordinate stays where $h_k=1$, so the offsets follow $d_k=2d_{k-1}+d_{k-2}$ and the gradient vanishes along both trajectories.
+- $\log\frac{d_J}{\sqrt2r_0}\ge(J+1)\log(1+\sqrt2)-\log(2\sqrt2)$.
+- The Riesz sum is geometric because $d_k\ge2d_{k-1}$.
+
+*Against (S1).* Both flows stretch only sets of small measure (Part 2: area $\approx r_0^2$), or none at all (Part 1). So they kill positive-part and pointwise maximal estimates, not (S1).
+
+### 59. Theorem 13.4 (lines 2631–2673): Correct
+
+*Part 1.*
+- Reduction to equal marginals (using $c\ge0$).
+- Hahn–Banach applied to the sublinear $p$, with positivity and the marginals identified through $p(\phi\oplus\psi)=\int(\phi+\psi)$.
+- Symmetrization $\bar\phi=\min(L,\frac12(\phi+\psi))$.
+- This is standard Kantorovich duality for marginals bounded by Lebesgue measure.
+
+*Part 2.*
+- The dual inequality gives $d_\varepsilon(\Phi\zeta,\Phi z_0)\le2\rho e^{2t_\rho(u)}$ on a set of relative measure $\frac78$.
+- $\{T>s\}\subset\{M_{1/8}\mathbf 1_{\{\phi>s\}}>\frac18\}$, with weak type $9\cdot8\cdot4=288$.
+- So (S1) implies the $\varepsilon$-truncated torus form of (S2) (with $\mathcal M^{\mathbb T^2}_{\rm conc}$ of the map, not of the displacement). This is useful: a counterexample to that form would refute (S1).
+
+*Part 3.*
+- The McShane extension coordinate by coordinate is $32\lambda$-Lipschitz and equals $b$ on $F(t)$.
+- $\|b^{\rm sing}\|_1<6\cdot10^5\Lambda^{-1/2}c(t)$, by Poincaré, $|F(t)|\ge\frac12$ and Cauchy–Schwarz on $U_\Lambda$.
+- $\|M_2|Db^{\rm reg}|\|_1\lesssim c(1+\log\Lambda)$.
+- The pointwise identity $f'(t)=\frac{(b(X_tv)-b(X_tu))\cdot w_*}{|w_*|^2}$ holds where $d>\varepsilon$. Note that $b^{\rm reg}$ need not be divergence-free: only the true flow $X_t$ is used.
+- With $\Lambda=L^A$, the regular part costs $O(Ac\log L)$, within the allowance of (S1). So this reduction loses nothing beyond what (S1) permits.
+- *Scope.* The whole difficulty moves into the singular term. In the construction of `refs/sweeping-parallel-bands.tex`, the stretching comes from the smoothed shear jumps, whose neighbourhoods are exactly $U_\Lambda$. So (13.11) reformulates (S1) without making progress on it. Lipschitz truncation is standard; the combination with the dual potential is new as far as I can tell.
+
+### 60. §13.5 [NUMERICAL]
+
+I recompiled and reran `scripts/verify_sec13.c` (in my scratchpad, under 1 s). Every number reproduces:
+- $\sum\nu_j/\sqrt K\to0.4732$;
+- $0.391002Q$ against $0.015167$;
+- the capture ratios $0.0714,0.0480,0.0256$;
+- the oscillating-shear and Pell values;
+- the duality gaps $\le2.2\cdot10^{-16}$;
+- zero violations.
+
+## Entry 17 — 2026-11-26 22:41 EST (snapshot of `research.md` as of 22:37, 2686 lines)
+
+### 61. Theorems 13.1 and 13.2: fixed
+
+- Theorem 13.1 (lines 2454, 2475, 2504) now states $|\{X_1\ne\mathrm{id}\}|<\min(\delta,2625\varepsilon^{5/12})$ and $E_{\rm pair}\le\min(2\delta,5250\varepsilon^{5/12})L\to0$. So the flow satisfies (S1) even at fixed $\delta$ (item 56).
+- Theorem 13.2 (lines 2526, 2550) now uses the explicit Gaussian $g_\sigma$ with multipliers $e^{-2\pi^2|\xi|^2\sigma^2}$. It notes that the reference's $p_{\sigma^2}$ gives the same conclusion with constant $0.009\sqrt K$ (item 57).
+
+Both points are closed.

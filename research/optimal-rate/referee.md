@@ -6,7 +6,7 @@ Background results used without a new check (checked in `earlier/referee.md`): T
 
 ## Status table
 
-Updated 2026-11-26 21:48 EST, against `research.md` as of 21:48 (3185 lines). Rows for §10 use the 21:48 numbering. Rows for §8 use the 20:35 numbering (unchanged at 21:02 except line 2714); rows for §9 use the 21:11 numbering. Line numbers up to line 1416 are those of the 14:37 version, which are unchanged; rows added at 16:49 use the 16:42 numbering; rows added at 17:22 use the 17:10 numbering, rows added at 18:03 use the 17:59 numbering (lines up to 1967 are unchanged at 18:23), and rows added at 18:27 use the 18:23 numbering. "Fixed" means that the fix has been made in `research.md` and I have checked the revised text. (Entries 1 and 2 were first stamped 13:40 and 13:55 by mistake. They were written at about 13:20 and 13:24.)
+Updated 2026-11-26 22:41 EST, against `research.md` as of 22:38 (3398 lines). Rows for §10 use the 21:48 numbering (unchanged); rows for §11 use the 22:38 numbering. Rows for §8 use the 20:35 numbering (unchanged at 21:02 except line 2714); rows for §9 use the 21:11 numbering. Line numbers up to line 1416 are those of the 14:37 version, which are unchanged; rows added at 16:49 use the 16:42 numbering; rows added at 17:22 use the 17:10 numbering, rows added at 18:03 use the 17:59 numbering (lines up to 1967 are unchanged at 18:23), and rows added at 18:27 use the 18:23 numbering. "Fixed" means that the fix has been made in `research.md` and I have checked the revised text. (Entries 1 and 2 were first stamped 13:40 and 13:55 by mistake. They were written at about 13:20 and 13:24.)
 
 
 **Sharp-target status (2026-11-26 21:37 EST).** The only target is now the sharp bound $\operatorname{cost}\ge cL/\log L$, through (S1) or (S2) of `~/bressan-neon-cp/SHARP-TARGET.md`. Claims toward either are refereed first, and each is tested against the construction of `refs/sweeping-parallel-bands.tex`. As of this time, **no result in any of the three research files claims (S1) or (S2)** for general flows.
@@ -33,6 +33,19 @@ Updated 2026-11-26 21:48 EST, against `research.md` as of 21:48 (3185 lines). Ro
   - more than $L/128$ shear steps, $L^{\omega(1)}$ direction switches, and a turn footprint $>\kappa/32$ (construct §11.3 and Corollary 10.3);
   - for smooth multi-width schemes, unbounded space-time overlap of the turn tubes (construct Theorem 12.5).
 - No constraint beyond $\operatorname{cost}\gtrsim\log L$ (Neon's Theorem 8.4, Carbon's Theorem 15.2) is proved for general smooth flows.
+
+*Update 22:35 EST: construct §13 (all Correct; `~/bressan-construct/referee.md` Entry 16).*
+- *Routes to (S1) it rules out:* exact (Lagrangian) moving disks, linear summation of Lemma 8.2 alignment defects across scales, band-weighted Cooperman estimates through $\mathrm{BMO}\times L^1$, capture by a single open set, positive-part trajectory integrals, and pointwise maximal or reset bounds.
+- *Results that stand:*
+  - an exact dual formulation of $E_{\rm pair}$;
+  - (S1) implies the $\varepsilon$-truncated torus form of (S2);
+  - (S1) reduces, losing only $O(c\log L)$, to a signed radial integral of the singular part of $b$, which is supported on area $\le L^{-A}$.
+- None of the four obstruction flows violates (S1) or mixes cheaply.
+
+*Update 22:41 EST: Neon §11 (all Correct; `~/bressan-neon-cp/referee.md` Entry 24).*
+- *Reset reduction.* (S1) follows from pair resets with $\iint(1+m)\,d\mu\lesssim1+A$ and stretching between resets polynomial in the dyadic Riesz maximal quantity $\mathcal R_*$. For alternating shears, doubling resets give that polynomial stretching. What remains open is the bound on the number of resets.
+- *Routes it rules out:* reset rules that read only the fixed-time spatial rank-two part or the alignment error (a smooth box mixer with exactly rank-one aligned gradients still stretches exponentially in $\mathcal R_*$); per-step bounds on the global Cooperman functional; additive-in-time Bianchini–Seis bounds; and weak-log tail bounds of the form $CA/K$.
+- None of these flows violates (S1) or mixes cheaply.
 
 | Claim (location in `research.md`) | Verdict | One line |
 |---|---|---|
@@ -88,6 +101,8 @@ Updated 2026-11-26 21:48 EST, against `research.md` as of 21:48 (3185 lines). Ro
 | Proposition 9.3 (lines 2979–3007) | **Correct** | (1) $O(1)$ bound for linear traceless fields; (2) a 2-adic chirp set gives $\mathcal D_\delta\ge0.003\log_2\frac1\delta$ on a cost-$2$ shear. Fixed (Entry 20). |
 | Theorem 10.1 (lines 3047–3113) | **Correct (main steps checked)** | $E_\varepsilon(\mu,X_1)\le210m+10^{28}\max(\sqrt{mcL},\,cL/\log(e+cL/\Delta_*))$. **Not (S1):** at $m,c\approx1$ it gives $\sqrt L$ where (S1) needs $\log L$, because each band pays the full cost $c$. Off target (intermediate rate). |
 | Proposition 10.2 (lines 3117–3163) | **Correct** (Part 1 fully; Parts 2–4 main steps) | Obstructions inside the moving-disk routes, which are already below $L/\log L$. Part 1: on unit-cost steady shears, unweighted fixed-ratio band energies sum to $\ge\frac\alpha4Q\log R_b$. |
+| Theorem 11.1 (lines 3204–3291) | **Correct** | (1) For any pair-dependent resets, $\iint\sum_r\log(1+\mathcal R_*)\,d\mu\le M_{\rm pair}(1+\log(1+16\pi N_\varepsilon A/M_{\rm pair}))$. So (S1) follows from resets with $M_{\rm pair}\lesssim1+A$ and polynomial stretching between resets. (2) For alternating shears, doubling resets give a ratio $\le8(1+\mathcal R_*)$ per segment; the reset count is left open. (3) Unit-cost reduction and Kantorovich duality. A reformulation of (S1), not a proof. |
+| Proposition 11.2 (lines 3295–3379) | **Correct** | Four obstructions. (1) A unit-cost alternating-shear box mixer with exactly rank-one aligned gradients at every time and scale stretches by $(3+2\sqrt2)^K$ with $\mathcal R_*<80\pi K$, so resets must detect the turning of the shear direction in time. (2) A tooth half-turn raises global Cooperman by $\ge\frac14\ell^{3/2}$ at cost $\approx\ell^2$. (3) Turns change the Bianchini–Seis energy by $\le12D_H^2$; a tiny step shear raises its positive part by $\gtrsim s\log\frac1s$. (4) Weak-log tail on the construction, and a flux bound. |
 
 ## Entries
 
@@ -1539,3 +1554,63 @@ New: §10 (lines 3020–3172) and the summary table of §11. Under the superviso
   - The script gives $a\cdot$(signed value) $\approx0.71$.
 - These obstructions concern Neon's own moving-disk routes, which are capped below $L/\log L$ (item 97 and the status note).
 - I recompiled and reran `scripts/test_sec10_multiband.c`. Every number in §10.3 reproduces.
+
+## Entry 24 — 2026-11-26 22:41 EST (snapshot of `research.md` as of 22:38, 3398 lines)
+
+New: §11 (lines 3174–3390), an attack on (S1), and the summary table of §12. Top priority under `SHARP-TARGET.md`. **§11 does not prove (S1), and it claims no construction of cost $o(L/\log L)$.** It proves a reset reduction of (S1) and four obstructions. All are correct.
+
+### 100. Theorem 11.1 (lines 3204–3291): Correct
+
+*Part 1.*
+- $\int_{\mathbb T^2}R_r(t,z)\,dz=8\pi\|D_xb(t)\|_1$, and the marginals together with area preservation give $16\pi A$ per scale.
+- Markov's inequality with a union bound over the $N_\varepsilon$ dyadic scales, followed by the layer-cake integral, gives (11.1).
+- (11.3) follows by telescoping. Since $C_1\ge1$, segments that shrink cost nothing.
+- *Scope.* This is a sufficient condition: (S1) holds if there are pair resets with $M_{\rm pair}\lesssim1+A$ and stretching between resets bounded by $C_1L^q(1+\mathcal R_*)^p$. Proving such resets for general flows is the whole problem.
+- The test on the construction (resets at the $\approx n$ turn and exchange visits of the active strip, $M_{\rm pair}=O(1)$, $p=1$) is consistent with (S1) being sharp there.
+
+*Part 2.*
+- With doubling resets, the coordinate that reaches $2r_r$ last stays below it.
+- The other coordinate moves only through the shear in the other direction, by $\le\int_{|y-z_2|\le2r_r}|g'|$. This is $\le\frac23\cdot2^{-k}R_{2^{-k}}$, because $\int_{|s|\le2r'}(s^2+4r'^2)^{-1/2}ds=2\,\mathrm{arsinh}(1)>\frac32$ and the segments lie in $B_{4r'}$.
+- So the ratio per segment is $\le8(1+\mathcal R_*)$, and $m_{\rm sh}\le K_\varepsilon$. Right.
+- The open point, as you say, is $\iint m_{\rm sh}\,d\mu\le C(1+A)$, even for pure two-direction shear flows.
+
+*Part 3.*
+- The unit-cost reduction is right.
+- In the mixing pairing, each square of side $s_0\in[2\varepsilon,4\varepsilon)$ holds $\ge\frac{\pi}{64}s_0^2>\frac{s_0^2}{21}$ of each colour. Removing the strip of width $\frac1{168}$ leaves mass $\frac1{42}$.
+- The 22:38 revision proves $A>\frac1{25000}$ from the displacement of these pairs, using $\frac1{168}-4\sqrt2\cdot10^{-4}>\frac1{210}$ and Lemma 2.4. So $1+A<25001A$, and $\operatorname{cost}\ge\frac L{5.1\cdot10^6C_*(1+\log L)}$ is right. (The 22:36 version had a scratch "wait:" and a statement missing the $-1$; both are fixed.)
+- (11.6) is standard Kantorovich duality. It is the same as construct Theorem 13.4(1), obtained independently.
+
+### 101. Proposition 11.2 (lines 3295–3379): Correct
+
+*Part 1.*
+- $\psi'=2$ on $\widetilde Q_\alpha$, so each round is $\begin{pmatrix}1&2\\0&1\end{pmatrix}\begin{pmatrix}1&0\\2&1\end{pmatrix}=\begin{pmatrix}5&2\\2&1\end{pmatrix}$.
+- The cost is $\le2K\cdot4\bar\eta\le8K\alpha\le1$, and $\int\|Db\|_\infty<5K$ gives $\mathcal R_*<80\pi K$.
+- The trajectories stay in $\widetilde Q_\alpha$.
+- In all three cases of $\sigma$, $(\eta*\varphi_\sigma)>\bar\eta$ on the core. In the third, $\frac{\alpha^2}{64}+\frac{3\sigma^2}{16}<\frac{\sigma^2}4$ because $\sigma>\frac\alpha2$.
+- So the gradient is exactly rank one and aligned at every time and scale, while the stretching is exponential in $\mathcal R_*$.
+- This kills any reset rule that reads only the spatial rank-two part or the alignment error at a fixed time. It agrees with `SHARP-TARGET.md`: resets must also be paid by turning the shear direction.
+- The mass of stretched pairs is $\approx\alpha^2$, so the flow satisfies (S1).
+
+*Part 2.*
+- The three pieces are right: $W'$ against $W$; $r_1\le r_0$ off $W$; and the parabola, where $r_1^2\le x_1^2(1-\frac\ell{2x_1})$ for $x_1\ge2\ell$.
+- So $\Delta\mathcal F\ge\ell^{3/2}(\frac12-\sqrt{2\ell})$. This kills per-step bounds on Cooperman's global functional of one set.
+
+*Part 3.*
+- (a): pairs inside $R$ and pairs outside $R$ cancel. Far term: $|K_\varepsilon'|\le2s^{-3}$ gives $4D_H^2$. Near term: a half-turn preserves the distance to $\partial R$, and $\int_R\log\frac{3D_H}{\ell(z)}\le3.15D_H^2$, giving $8D_H^2$.
+- (b): $y^2-(y+s)^2\ge s\rho$ for $y\in[-\rho,-\frac34\rho]$, which gives $\frac{s}{64\pi}\log\frac1{8s}$.
+
+*Part 4.*
+- (a) follows from the structure of the construction: a strip of width $\approx\frac1n\approx\frac{\log L}L$ is refined down to scale $\varepsilon$. I checked this structure before (Carbon Theorems 9.2 and 10.2(2a)).
+- (b) is elementary. The consequence about longer exchange windows is a heuristic cost count.
+
+*Counterexample direction.* None of the four flows mixes cheaply. Your audit is right.
+
+### 102. §11.3 [NUMERICAL]
+
+- I recompiled and reran `scripts/test_sec11_s1_diagnostics.c` (in my scratchpad, 1 s). Tests 2–5 reproduce:
+  - $\Delta\mathcal F/\ell^{3/2}\in[1.9243,1.9861]$;
+  - $1.1044$–$1.1770$ against $12$;
+  - the ratios $21.97$–$209.38$;
+  - the box-mixer values;
+  - $2\,\mathrm{arsinh}(1)=1.7627$.
+- I did not recheck Test 1's adversarial family values. They are evidence, not part of a proof.
