@@ -195,6 +195,12 @@ Updated 2026-11-27 05:57 EST, against `research.md` as of 2026-11-27 05:54 (3135
 - (CORE-FLAT), the bound on the core resets, is open by design. It contains the open part of (Q0) plus a multi-scale gluing problem, and it holds on the sharp construction.
 - Theorem 24.1 gives the single-square local lemmas (flat-sheet straightening, local rigidity).
 
+*Update 07:00 EST: Neon §25 (all Correct; no new general-flow result).*
+- 25.1 gives general Jacobian lemmas in oblique coordinates (a Brouwer degree barrier and a sharp fold barrier).
+- 25.2 gives a rising-sun inclusion for two-family straight shears at any angle, and a bound for monotone opposite-vorticity shears on $\mathbb R^2$.
+- 25.3 reduces alternating two-family shears on $\mathbb T^2$ to an open fold-set bound.
+- **(CORE-FLAT) and (S1) remain open.**
+
 | Claim (location in `research.md`) | Verdict | One line |
 |---|---|---|
 | Proposition 1.1 (lines 28–45) | **Correct** | A divergence-free trigonometric polynomial is a finite sum of shears, and Fejér means do not increase the cost. Elementary; it is the same observation as Proposition 3.2 of the Neon notes in another form. |

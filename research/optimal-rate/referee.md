@@ -6,7 +6,7 @@ Background results used without a new check (checked in `earlier/referee.md`): T
 
 ## Status table
 
-Updated 2026-11-27 06:14 EST, against `research.md` as of 2026-11-27 06:11 (6100 lines). Rows for §24 use the 06:11 numbering; rows for §20–§23 use the 05:53 numbering (unchanged); rows for §19 use the 04:15 numbering (unchanged); rows for §18 and earlier are unchanged (§18 was not edited). Rows for §10 use the 21:48 numbering, §11 the 22:38 numbering, §12 the 23:32 numbering (all unchanged), §13 the 23:53 numbering. Rows for §8 use the 20:35 numbering (unchanged at 21:02 except line 2714); rows for §9 use the 21:11 numbering. Line numbers up to line 1416 are those of the 14:37 version, which are unchanged; rows added at 16:49 use the 16:42 numbering; rows added at 17:22 use the 17:10 numbering, rows added at 18:03 use the 17:59 numbering (lines up to 1967 are unchanged at 18:23), and rows added at 18:27 use the 18:23 numbering. "Fixed" means that the fix has been made in `research.md` and I have checked the revised text. (Entries 1 and 2 were first stamped 13:40 and 13:55 by mistake. They were written at about 13:20 and 13:24.)
+Updated 2026-11-27 07:00 EST, against `research.md` as of 2026-11-27 06:50 (6361 lines). Rows for §24–§25 use the 06:50 numbering (§24 unchanged since 06:11); rows for §20–§23 use the 05:53 numbering (unchanged); rows for §19 use the 04:15 numbering (unchanged); rows for §18 and earlier are unchanged (§18 was not edited). Rows for §10 use the 21:48 numbering, §11 the 22:38 numbering, §12 the 23:32 numbering (all unchanged), §13 the 23:53 numbering. Rows for §8 use the 20:35 numbering (unchanged at 21:02 except line 2714); rows for §9 use the 21:11 numbering. Line numbers up to line 1416 are those of the 14:37 version, which are unchanged; rows added at 16:49 use the 16:42 numbering; rows added at 17:22 use the 17:10 numbering, rows added at 18:03 use the 17:59 numbering (lines up to 1967 are unchanged at 18:23), and rows added at 18:27 use the 18:23 numbering. "Fixed" means that the fix has been made in `research.md` and I have checked the revised text. (Entries 1 and 2 were first stamped 13:40 and 13:55 by mistake. They were written at about 13:20 and 13:24.)
 
 
 **Sharp-target status (2026-11-26 21:37 EST).** The only target is now the sharp bound $\operatorname{cost}\ge cL/\log L$, through (S1) or (S2) of `~/bressan-neon-cp/SHARP-TARGET.md`. Claims toward either are refereed first, and each is tested against the construction of `refs/sweeping-parallel-bands.tex`. As of this time, **no result in any of the three research files claims (S1) or (S2)** for general flows.
@@ -192,6 +192,12 @@ Updated 2026-11-27 06:14 EST, against `research.md` as of 2026-11-27 06:11 (6100
 - (CORE-FLAT), the bound on the core resets, is open by design. It contains the open part of (Q0) plus a multi-scale gluing problem, and it holds on the sharp construction.
 - Theorem 24.1 gives the single-square local lemmas (flat-sheet straightening, local rigidity).
 
+*Update 07:00 EST: Neon §25 (all Correct; no new general-flow result).*
+- 25.1 gives general Jacobian lemmas in oblique coordinates (a Brouwer degree barrier and a sharp fold barrier).
+- 25.2 gives a rising-sun inclusion for two-family straight shears at any angle, and a bound for monotone opposite-vorticity shears on $\mathbb R^2$.
+- 25.3 reduces alternating two-family shears on $\mathbb T^2$ to an open fold-set bound.
+- **(CORE-FLAT) and (S1) remain open.**
+
 | Claim (location in `research.md`) | Verdict | One line |
 |---|---|---|
 | §1.2, Theorem 1.1 (lines 22–48), restatement of prior work | **Correct** | It agrees with `earlier/research.md` Theorem 2.1, the remark after it, and Corollary 3.1 with the torus-distance fix. Not new. |
@@ -280,6 +286,9 @@ Updated 2026-11-27 06:14 EST, against `research.md` as of 2026-11-27 06:11 (6100
 | Theorem 23.3 (lines 5791–5821) | **Correct** | An explicit 4-epoch cascade on $\mathbb Z_N^2$ in which a single horizontal step raises $\#{\rm empty}$ and ${\rm ncross}$ by $\ge L(L+1)\asymp K_V^2$. So no one-step or binary-merge incremental bound on these potentials can be independent of the number of switches. The cascade itself satisfies (Q0) and (S1) by 23.1. |
 | Theorem 24.1 (lines 5879–5985) | **Correct** | Single-square local lemmas for general flows. (1) Flat-sheet straightening in $L^1$ without $C^2$ (wiggly level curves allowed), and coherence of directions between adjacent squares ($\le14/M$). (2) After mollification, $\partial_{\tilde e}$ of the straight part vanishes, giving the tangential-derivative input for 20.2(2)(c). The non-flat residual is summable over all scales. (3) A four-regime local lock (aligned shear, $V+H$, one-axis shear, affine) and a reverse affine bound. Per scale only: the $O(\varepsilon_0^{1/8}R\|Db\|)$ term cannot be summed over the $\approx L$ scales, as the text says. |
 | Theorem 24.2 (lines 6012–6050) | **Correct** (conditional) | **Toward (S1).** (24.8): for every smooth flow, all weak-coupling resets except the core resets (C1)–(C5) number $\le C_{\rm red}A$ (six buckets: coarse, $\alpha=\frac12$, strained, small pieces, short loops, non-flat). So **(CORE-FLAT) $\Rightarrow$ (H-COUPLE-WEAK) $\Rightarrow$ (S1) $\Rightarrow$ cost $\ge cL/\log L$**. (CORE-FLAT) is by definition the bound on the remaining resets; it is open, and it holds on the sharp construction. |
+| Theorem 25.1 (lines 6122–6172) | **Correct** | Elementary Jacobian lemmas in oblique coordinates for any smooth flow. (1) A Brouwer-degree argument: a pair doubling in both oblique coordinates forces strained points carrying image area $>\frac12r_u^2$, unless strain reaches the boundary. (2) A fold barrier: a collision after a common fiber forces one point with $e^{2D}UW\ge1$ (for two-family shears, $\mathcal I_1\mathcal I_2\ge1/\sigma^2$, sharp). |
+| Theorem 25.2 (lines 6187–6259) | **Correct** | (1) For two-family straight shears at any angle (not monotone, any number of switches), every weak or tube-end reset puts $X_au$ in the oblique rising-sun set $\Omega_{\rm Lag,36}$. (2) Monotone opposite-vorticity two-family shears on $\mathbb R^2$ (an $\mathbb R^2$ model, as in Construct 18.1, extended to any angle and simultaneous shears): a Green conservation law, an area bound and $\iint m\,d\mu\le2355$. Restricted class. The parenthetical claim of (S1) on $[0,1]^2$ (constant $<31000$) is not proved here. |
+| Theorem 25.3 (lines 6273–6328) | **Correct** | (1) Alternating rational two-family shears on $\mathbb T^2$: $|\Omega_{\rm Lag,36}|\le|\mathcal M_{\rm fold}|+92000\sigma^2(\sum\sqrt{a_i})^2(\sum\sqrt{b_j})^2$ (25.7). The consequences (i)–(ii) are **conditional** on the open fold-set bound. (2) Same-vorticity monotone shears on $\mathbb R^2$: pair rotation is monotone, and a signed conservation law holds. Restricted class. |
 
 ## Entries
 
@@ -2908,3 +2917,91 @@ New: §24 (lines 5844–6091). The summary is now §25. Line 5720 (Theorem 23.1)
   - $\theta_{\rm nf}=1.122\cdot10^{-7}$;
   - the bucket constants;
   - Riesz $12.26$.
+
+## Entry 40 — 2026-11-27 07:00 EST (snapshot of `research.md` as of 2026-11-27 06:50, 6361 lines)
+
+New: §25 (lines 6093–6352), "Attacking (CORE-FLAT)". The summary is now §26. §1–§24 are unchanged.
+- **All three theorems are correct.**
+- **None of them proves (CORE-FLAT), or any part of it, for general flows.**
+  - 25.1 is a pair of general Jacobian lemmas.
+  - 25.2 and 25.3 are about two-family straight shears: a restricted class, plus a reduction of that class to an open fold-set bound.
+- So (S1) is still open.
+
+### 154. Theorem 25.1 (lines 6122–6172): Correct
+
+*Part 1.*
+- The oblique field $\tilde b=A^{-1}b$ is divergence-free. I rederived the variational system $\dot a=\tilde\alpha a+\tilde hc$, $\dot c=\tilde va-\tilde\alpha c$, and the integrating-factor bounds $|c|\le e^DM_aU$, $|a-e^{A}|\le e^{2D}UWM_a$, $M_a\le e^D/(1-e^{2D}UW)$.
+- At $D<\frac1{40}$, $UW<\frac1{20}$: $e^{2D}UW<0.0526$, $M_a<1.0822$, $|a-1|<0.0822$, $|b|<1.11W$. Hence $|\det D\Phi|<0.0068+1.2321/20<0.0684$.
+- Degree argument. With no bad point on $\partial R_0$:
+  - the bottom and top edges map into the vertical slabs $|\xi_1-\Phi_1(0)|\le\frac{r_u}{10}$ and $|\xi_1-\Phi_1(w)|\le\frac{r_u}{10}$;
+  - the left and right edges map into the corresponding horizontal slabs;
+  - so the four corner images lie in the four corner quadrants of $Q_{\rm in}$, cyclically.
+  - The winding number about every $y\in Q_{\rm in}$ is therefore $\pm1$, and $|\Phi(B_0)|\ge|Q_{\rm in}|-0.072r_u^2$.
+- I checked the degenerate case and the shear sharpening ($\frac{17}{225}$, $\frac{169}{225}$).
+
+*Part 2.*
+- Rolle on $\mathbb R^2$. On a unimodular torus, a degree-$\pm1$ lift with no critical point would be strictly monotone, hence injective mod 1. I checked $\tilde\psi'=\pm D_{12}\,d$ via $N_1\cdot z=|N_1|\sigma u_2$.
+- From $b(s)=\int e^{A(s)-2A(\tau)}\tilde h\tilde d$ I get $\tilde d'(s)=\tilde v(s)\int e^{2(A(s)-A(\tau))}\tilde h\tilde d$. Integrating from the maximum of $\tilde d$ to its first zero gives $1\le e^{2D}UW$.
+- The two-step linear example shows sharpness.
+
+### 155. Theorem 25.2 (lines 6187–6259): Correct (Part 2 is a restricted $\mathbb R^2$ model)
+
+*Part 1 (25.3). I checked it against the trigger definitions.*
+- The definitions: $F_\omega$ is the average over the endpoint squares in (16.3); Trigger 3$_{\rm weak}$ is Carbon (20.1); and by the lower semicontinuity of 14.2(1a), $\tau_{r+1}=\sup_{\omega\in S^1}\tau_\omega$, so $e_1$ and $e_2$ both fire. $d<\frac18$ excludes Trigger 4.
+- $\frac{d}{ds}\Delta\cdot\nu_2=-\sigma(g_1(X_sv\cdot\nu_1)-g_1(X_su\cdot\nu_1))$, so $|\Delta\cdot\nu_2|\le\min(\frac18,r_r+G_1^*)$ until $e_1$ fires.
+- On the endpoint squares, $g_1$ cancels. Since $\sigma^2+c_{12}^2=1$, $|y(\tau)-s_u|<\widetilde H_2$. Changing variables $dy=c_{12}d\tau$ gives $|F_{e_1}|\le\frac{2|\sigma||\Delta_\parallel|}{r_r}\int|g_2'|$.
+- Each trigger then gives $r_r\le6|\sigma|\mathcal G_2(\widetilde H_2)$. I checked the three witness cases; all witnesses are $<\frac38$ because $r_r<\frac1{16}$.
+
+*Part 2.*
+- (a) In $u$-coordinates this is a monotone $V+H$ flow: $J\ge0$ entrywise, with $a,d\ge1$, even for simultaneous shears.
+  - I rederived the boundary computation of $\iint(a_1-1)+(d_1-1)=A_1A_2$ ($\times\sigma$ in $z$).
+  - Time elimination uses $d_t\ge1$ and the monotonicity of $g_H$.
+- (b) Witnesses rescale to $r_2=h_1/\sigma$, $r_1=h_2/\sigma$, so $\sigma$ cancels.
+  - Construct 18.1(1) is stated at threshold $\frac12$, but its proof (Construct line 4075, $M\ge c^2-cM$) gives $\frac{c^2}{1+c}$ for any $c$. At $c=\frac1{36}$ that is $\frac1{1332}$.
+  - Aspect shells, Vitali with factor $4$, and the 1D weak-$(1,1)$ inequality with constant $2$ give $144L_1A_12^{-k}$ and $288L_2A_22^k$.
+  - Tail sums $2C_*$ each; $592\cdot1184=700928$. (25.5) is correct.
+- (c) $L_i<\frac{2.5}\sigma$ and $|P_0|<\frac{16}\sigma$. One reset per pair per dyadic cost-time cell. The map $x(5+\log_2^+(B/x))$ is increasing.
+  - For $m\ge10$: $2\sigma\log_2(1/\sigma)\le\frac2{e\ln2}<2$ and $\sum_{m\ge10}(2m-6)2^{-m}=\frac1{32}$, so $1023+1332=2355$.
+
+*Scope.*
+- Monotone profiles cannot be periodic, so Part 2 is the $\mathbb R^2$ model of Construct 18.1, with the cost measured per unit length, as the note says.
+- The parenthetical claim of (S1) on $[0,1]^2$ with constant $<31000$ would need $\mathbb R^2$ versions of Carbon 20.1(2a) and Neon 11.1(1), which are not written. I count it as a remark, not part of the theorem.
+
+### 156. Theorem 25.3 (lines 6273–6328): Correct (consequences (i)–(ii) conditional)
+
+*Part 1.*
+- **Openness and the fold set.**
+  - $\Omega_{t,s}$ is open because $\mathcal I_1\mathcal I_2$ is continuous and nondecreasing in time.
+  - $|\det D_z\Phi_{t,s}|=D_{12}|a_{t,s}|>\frac{14}{15}D_{12}$ by 25.1(1) with $D\equiv0$ on $[t,s]$.
+  - The excess-multiplicity locus is open, so $\mathcal M_{\rm fold}$ is open.
+- **Pullback.** Off $\mathcal M_{\rm fold}$ the area formula gives the pullback constant $\frac{15}{14}$.
+  - On $\mathbb T^2$ the epoch cost is $a_i=\int\bar f_{1,i}$, because $N_1\cdot z$ is equidistributed.
+  - $\bar b$ can be removed by a comoving shift, which leaves the profiles shears.
+  - Hence $|\{\tau\le1\}\setminus\mathcal M|\le\frac{120}7\sigma^2A_1A_2$.
+- **The four cases.**
+  - Case 1 uses 13.3(2b) with $R_1=R_2=\frac12$, giving $16\cdot\frac94c_1c_2$. Here $c_1c_2=36^2\sigma^2/(\alpha_i\beta_j)$ ($|N_m|$ cancels), and $\sum a_i/\alpha_i=(\sum\sqrt{a_i})^2$.
+  - Cases 2 and 3: $\lceil2\tilde h\rceil<4\tilde h$, the constant is $5184$, and the 1D maximal inequality gives $20736$.
+  - Case 4 is impossible when $\sigma^2A_1A_2\le\frac1{20736}$.
+  - Total: $91478<92000$. (25.7) is correct.
+- **(i)–(ii) are conditional on the hypothesis $|\mathcal M_{\rm fold}(b|_I)|\le C_{\rm fold}\delta_I^{1+\beta}$, which is open.** The arithmetic ($\frac{C_0^2}{(1-\sqrt\rho)^4}$, $k_1k_2A_1A_2\le\frac1{16}(m_{\rm sw}+1)^2\delta^2$, $23000C_s^2\delta^{4/3}$) is right.
+  - Calling (ii) an "upgrade" of Theorem 23.1 is misleading: 23.1 is unconditional, and (ii) is not.
+  - The fold set is empty for flows with $\le3$ epochs (each two-time phase map then has at most one intermediate shear and is injective when $D_{12}=1$). Its size for many epochs is exactly the open problem.
+  - The (Q0) application uses the earlier $m_{\rm sh}$ inclusion, not 25.2(1). It is right up to constants.
+
+*Part 2.*
+- (25.8a) follows from the mean value theorem, $\Delta\dot u_1=\lambda_H\Delta u_2$, $\Delta\dot u_2=-\lambda_V\Delta u_1$.
+- The quadrant monotonicity holds.
+- A quarter-turn between consecutive axes is a common-fiber collision, so 25.1(2) applies.
+- In (25.8b) both boundary terms change sign, giving $-\sigma A_1A_2$. The integrands are compactly supported.
+
+### 157. §25.4 [NUMERICAL] and §26
+
+- I recompiled `scripts/test_sec25_core_flat.c` with `-Werror` and reran it: 0.45 s, `41 passed, 0 failed`. All printed numbers reproduce:
+  - $|\det D\Phi|\le0.0497$, and fold products $2.53$, $1.0000$, $4.0$;
+  - 771 oblique resets with 0 misses;
+  - Green ratio $1.00000$;
+  - pullback $0.0383\le0.0429$;
+  - `cons_ratio` $1.00000$.
+- Test 3 checks (25.7) only vacuously (bound $143451>1$); only the pullback inequality is tested non-trivially.
+- Test 5 (the adversarial cascades) is a heuristic search, not evidence for (CORE-FLAT).
+- In §26, the split of (CORE-FLAT) into (A1), (A2) and (B) is a description, not a proved reduction. (A1) and (A2) concern two-family straight shears only, and no theorem shows (CORE-FLAT) follows from them together with (B).

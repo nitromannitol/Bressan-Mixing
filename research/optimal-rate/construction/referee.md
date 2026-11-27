@@ -198,6 +198,12 @@ Updated 2026-11-27 04:49 EST, against `research.md` as of 2026-11-27 04:46 (4220
 - (CORE-FLAT), the bound on the core resets, is open by design. It contains the open part of (Q0) plus a multi-scale gluing problem, and it holds on the sharp construction.
 - Theorem 24.1 gives the single-square local lemmas (flat-sheet straightening, local rigidity).
 
+*Update 07:00 EST: Neon §25 (all Correct; no new general-flow result).*
+- 25.1 gives general Jacobian lemmas in oblique coordinates (a Brouwer degree barrier and a sharp fold barrier).
+- 25.2 gives a rising-sun inclusion for two-family straight shears at any angle, and a bound for monotone opposite-vorticity shears on $\mathbb R^2$.
+- 25.3 reduces alternating two-family shears on $\mathbb T^2$ to an open fold-set bound.
+- **(CORE-FLAT) and (S1) remain open.**
+
 | Claim (location in `research.md`) | Verdict | One line |
 |---|---|---|
 | Proposition 1.1 (lines 23–85) | **Correct** | The baker map $\beta$ equals three affinely conjugated quarter turns plus a translation, realized smoothly at cost $\le36$. The closed form (1.1) of $F_s=\beta^{-s}S_{2^{-s}}\beta^s$ holds, at cost $\le72s+2^{1-s}$. Checked exactly with rational arithmetic; the agent's checks reproduce. This closes the realization question left open in `earlier/referee.md` #17. |
