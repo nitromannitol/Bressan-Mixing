@@ -8,7 +8,7 @@ It also contains a Lean 4 proof of Theorems 1 and 2 of the paper on Conjecture 2
 
 It also contains a Lean 4 proof of Theorem 1, Proposition 2, Corollary 3 and Lemma 4 of the paper *Mixing by turns and shears* by the same authors, which shows that the construction of the paper on Conjecture 1 is optimal among compositions of turns of rectangles and vertical shears. [Paper](../proofs/turns-and-shears.pdf) · [LaTeX source](../proofs/turns-and-shears.tex)
 
-For *Mixing by turns and shears in two directions*, Lean proves the sharp order of the mixing cost for words of turns and periodic BV shears in both directions. The lower bound includes the area error $\kappa/8$ and the factor $\kappa/6400$. [Two-direction results](#mixing-by-turns-and-shears-in-two-directions)
+It also contains a Lean 4 proof of Theorem 1, Proposition 2 and Lemmas 3 and 4 of the paper *Mixing by turns and shears in two directions* by the same authors, which shows that the rate $L/\log L$ remains optimal when horizontal shears are allowed as well. [Paper](../proofs/turns-and-shears-two-directions.pdf) · [LaTeX source](../proofs/turns-and-shears-two-directions.tex) · [Statements](#mixing-by-turns-and-shears-in-two-directions)
 
 ## The conjectures
 
@@ -43,7 +43,7 @@ The file [Statement.lean](Bressan/Statement.lean) uses only Mathlib. The torus i
 
 ## Compared theorems
 
-The first seventeen statements in the comparator configuration are the theorems in the table, as described in [Checking the statements with comparator](#checking-the-statements-with-comparator). In the table, the blue fraction of a disk $K$ at time one is $|K\cap X_1(H)|/|K|$.
+The first seventeen statements in the comparator configuration are the theorems in the table, as described in [Checking the statements with comparator](#checking-the-statements-with-comparator). The other seven are listed in [Mixing by turns and shears in two directions](#mixing-by-turns-and-shears-in-two-directions). In the table, the blue fraction of a disk $K$ at time one is $|K\cap X_1(H)|/|K|$.
 
 | Declaration | Statement |
 | --- | --- |
@@ -109,7 +109,7 @@ For each compared theorem, this section gives the statement in the paper it come
 
 ## Mixing by turns and shears in two directions
 
-Let $L=\log(1/\varepsilon)$, let $\rho$ be the total turn cost, and let $\sigma$ be the sum of the shear variations in both directions. Write $A=\rho+\sigma$ and $m=\mu(\mathbb T^2\times\mathbb T^2)$. The theorem, proposition, lemma and equation numbers here follow the authors’ November 27, 2026 manuscript of *Mixing by turns and shears in two directions*. The earlier proof notes place the increment lemma first and use different equation numbers. All seven compared declarations are in `Bressan.TwoDirections`. [Earlier proof notes](../research/optimal-rate/turns-and-shears-two-directions/PROOF.md) · [Compared definitions](Bressan/Statement.lean)
+Let $L=\log(1/\varepsilon)$, let $\rho$ be the total turn cost, and let $\sigma$ be the sum of the shear variations in both directions. Write $A=\rho+\sigma$ and $m=\mu(\mathbb T^2\times\mathbb T^2)$. Theorem, section and equation numbers refer to the paper [*Mixing by turns and shears in two directions*](../proofs/turns-and-shears-two-directions.pdf). All seven compared declarations are in `Bressan.TwoDirections`. [Compared definitions](Bressan/Statement.lean)
 
 | Paper locator | Compared declaration | Paper statement and formal version |
 | --- | --- | --- |
@@ -129,42 +129,42 @@ For (9), the ramp rises on $[0,\eta]$. The finite construction chooses the lowes
 
 In §3, Step 1, Lean bounds the sum of the positive parts of the hit-turn increments by $10\rho$ in the integral. This bounds the signed sum in (3). Proposition 2 uses a finite dyadic time grid in Steps 2–5. Each complete portion has a unique smallest containing cell. In the intermediate sum over a level, Lean rounds $2917$ up to $3000$. Both estimates give the same $220\sigma$ bound on the integrated number of completions. Lean’s `portionCount` includes one terminal portion even if empty, giving the paper’s upper bound $m+2\rho+220\sigma$. The tangent estimate at $K=5+\lfloor\log_2(1/\varepsilon)\rfloor$ applies also when the coupling has mass zero. Step 6 samples BV profiles on meshes of size $1/(n+1)$, with $n$ starting at zero. [Cell count](Bressan/TwoDirectionsStretchCount.lean) · [Logarithmic estimate](Bressan/TwoDirectionsStretchTangent.lean) · [BV approximation](Bressan/TwoDirectionsStretchApproximation.lean)
 
-### Frozen inputs
+### The steps of the proof
 
-The locators refer to the November 27 manuscript. Declarations in the table use the namespace `Bressan.TwoDirections` unless another namespace is indicated. The table records the proof inputs fixed in the skeleton.
+The table lists the main steps of the formal proof and the parts of the paper that they formalize. Declarations use the namespace `Bressan.TwoDirections` unless another namespace is indicated.
 
-| Source | Declaration and statement | Proof |
-| --- | --- | --- |
-| §1, definition of a move | `Move.inv_valid`, `Move.inv_map` and `Move.map_inv` give a valid two-sided inverse for a move. | Proved |
-| §1, area preservation | `Move.measurePreserving` and `measurePreserving_compose` give area preservation for a move and a word. | Proved |
-| §1, inverse moves | `valid_inverse`, `compose_inverse_compose` and `compose_compose_inverse` give a valid two-sided inverse word. | Proved |
-| §1, inverse costs | `turnCost_inverse` and `cost_inverse` preserve the costs on reversal. `turnCost_nonneg` and `shearCost_nonneg` give their signs. | Proved |
-| §4.1, one-sided maximal inequality | `Bressan.volume_oneSidedMaximalLevel_le` bounds each non-strict level set on the line by the integral divided by the level. | Proved |
-| §4.1, (6), and §4.2, (10) and the image estimate | `Bressan.addHaar_image_le_lintegral_abs_det_of_lipschitz` and `Bressan.lintegral_image_eq_lintegral_abs_det_mul_of_lipschitz` give the area bound and injective change of variables. | Proved |
-| §4.1, (5) | `measurableSet_incrementSet` gives Borel witness sets. `monotone_horizontal_of_ae_partialU_nonneg` passes from a derivative sign to monotonicity on every horizontal line. | Proved |
-| §4.1, (6) | `exists_increment_homeomorph` constructs the coordinate change and bounds preimage area. `integral_partialV_comp_symm` integrates the transformed derivative. | Proved |
-| §4.1, the two cases after (6) | `volume_increment_reaching_le` and `volume_increment_not_reaching_le` bound the two alternatives by their one-sided maximal estimates. | Proved |
-| Lemma 4, §4.1 | `increments_bound` gives the bound on the union in each of the four orientations. | Proved |
-| §3, band measures and Step 5 | `StepProfile.abs_value_sub_le_bandMass` bounds the change of a profile. `StepProfile.measurable_bandMass` and `StepProfile.integral_bandMass` give measurability and the mean band mass. | Proved |
-| §4.2, (9) | `PlaneWord.exists_crossings` constructs centers satisfying the crossing equations for the one-sided ramp. | Proved |
-| §4.2, (10) | `PlaneWord.crossing_integrals` proves the derivative signs and the values of the three integrals. | Proved |
-| §4.2, surjectivity and the image estimate after (12) | `PlaneWord.parameterMap_area` gives surjectivity of the parametrization and its image-area bound. | Proved |
-| §4.2, (11)–(12) | `PlaneWord.exists_exceptional_set` bounds the discarded area and detects cuts along the actual word by increments of the ramps. | Proved |
-| §4.2, (7) | `PlaneWord.measure_witnesses_le` bounds the area for a finite chronological list of half-plane shifts. | Proved |
-| §4.3, periodic profiles | `measurableSet_boundedShearWitnessSet` gives Borel tests. `exists_truncated_plane_word` preserves bounded-radius witnesses on growing squares with the stated boundary costs. | Proved |
-| Lemma 3, §3, and §4.3 | `shear_area_bound` gives the periodic bound, including the explicit value at two. | Proved |
-| §3, Step 2 | `Stretch.exists_dyadic_refinement` splits shears into slots of bounded displacement without changing the word map or costs. | Proved |
-| §3, Step 1, (3) | `Stretch.turn_contributions` bounds the expected hit count by $2ρ$ and the integrated positive turn stretch by $10ρ$. | Proved |
-| §3, Step 4, midpoint reference point | `Stretch.charged_subset` places a completion in the cell's shear witness set. `Stretch.measurePreserving_referenceLabel` gives the distribution of its reference point. | Proved |
-| §3, Step 4, dyadic assignment | `Stretch.count_completions_eq_sum` counts completions once. `Stretch.level_charge_le` bounds their mass at each dyadic level. | Proved |
-| §3, Steps 4–5, count of portions | `Stretch.sum_level_min_le` sums the level bounds to $220σ$. `Stretch.integral_portionCount_le` bounds the integrated portion count. | Proved |
-| §3, Steps 3 and 5, (4) | `Stretch.portion_ratio_le` bounds the ratio on one portion by $4+8Q$. `Stretch.integral_portionSum_le` bounds the integrated sum of spatial averages by $Dσ$. | Proved |
-| §3, Step 5, (1) for step profiles | `Stretch.stretch_le_tangent` bounds the telescoping sum. `Stretch.step_pairs_bound` integrates the estimate for each step word. | Proved |
-| §3, Step 6 | `Stretch.exists_sampled_profile` samples profiles without increasing variation. `Stretch.exists_step_approximation` gives almost-everywhere convergence of the resulting words. | Proved |
-| Proposition 2, (1), and its positive-logarithm strengthening | `pairs_bound_of_shear_area` passes to the BV limit using Lemma 3. `pairs_bound` and `pairs_bound_coarse` give the positive-logarithm form of (1) and an additional coarser bound. | Proved |
-| §2, proof of Theorem 1, disk coupling | `exists_separated_pairs` gives mass at least $κ/8$ on pairs whose initial truncated distance equals $ε$ and whose images under the inverse are at distance at least $1/8$. | Proved |
-| §2, proof of Theorem 1, numerical bound | `lower_bound_of_mass` gives the numerical estimate at $L≥16$. `lower_bound_of_pairs` applies the positive-logarithm estimate to the inverse. `lower_bound` gives Theorem 1. | Proved |
-| §1, sharpness after Theorem 1 | `construction_cost` embeds Proposition 2 of the earlier one-direction paper. `stripes_disk_discrepancy` bounds the discrepancy fraction by $h/(2πε)$. `sharpness` gives the matching upper bound. | Proved |
+| Source | Declaration and statement |
+| --- | --- |
+| §1, definition of a move | `Move.inv_valid`, `Move.inv_map` and `Move.map_inv` give a valid two-sided inverse for a move. |
+| §1, area preservation | `Move.measurePreserving` and `measurePreserving_compose` give area preservation for a move and a word. |
+| §1, inverse moves | `valid_inverse`, `compose_inverse_compose` and `compose_compose_inverse` give a valid two-sided inverse word. |
+| §1, inverse costs | `turnCost_inverse` and `cost_inverse` preserve the costs on reversal. `turnCost_nonneg` and `shearCost_nonneg` give their signs. |
+| §4.1, one-sided maximal inequality | `Bressan.volume_oneSidedMaximalLevel_le` bounds each non-strict level set on the line by the integral divided by the level. |
+| §4.1, (6), and §4.2, (10) and the image estimate | `Bressan.addHaar_image_le_lintegral_abs_det_of_lipschitz` and `Bressan.lintegral_image_eq_lintegral_abs_det_mul_of_lipschitz` give the area bound and injective change of variables. |
+| §4.1, (5) | `measurableSet_incrementSet` gives Borel witness sets. `monotone_horizontal_of_ae_partialU_nonneg` passes from a derivative sign to monotonicity on every horizontal line. |
+| §4.1, (6) | `exists_increment_homeomorph` constructs the coordinate change and bounds preimage area. `integral_partialV_comp_symm` integrates the transformed derivative. |
+| §4.1, the two cases after (6) | `volume_increment_reaching_le` and `volume_increment_not_reaching_le` bound the two alternatives by their one-sided maximal estimates. |
+| Lemma 4, §4.1 | `increments_bound` gives the bound on the union in each of the four orientations. |
+| §3, band measures and Step 5 | `StepProfile.abs_value_sub_le_bandMass` bounds the change of a profile. `StepProfile.measurable_bandMass` and `StepProfile.integral_bandMass` give measurability and the mean band mass. |
+| §4.2, (9) | `PlaneWord.exists_crossings` constructs centers satisfying the crossing equations for the one-sided ramp. |
+| §4.2, (10) | `PlaneWord.crossing_integrals` proves the derivative signs and the values of the three integrals. |
+| §4.2, surjectivity and the image estimate after (12) | `PlaneWord.parameterMap_area` gives surjectivity of the parametrization and its image-area bound. |
+| §4.2, (11)–(12) | `PlaneWord.exists_exceptional_set` bounds the discarded area and detects cuts along the actual word by increments of the ramps. |
+| §4.2, (7) | `PlaneWord.measure_witnesses_le` bounds the area for a finite chronological list of half-plane shifts. |
+| §4.3, periodic profiles | `measurableSet_boundedShearWitnessSet` gives Borel tests. `exists_truncated_plane_word` preserves bounded-radius witnesses on growing squares with the stated boundary costs. |
+| Lemma 3, §3, and §4.3 | `shear_area_bound` gives the periodic bound, including the explicit value at two. |
+| §3, Step 2 | `Stretch.exists_dyadic_refinement` splits shears into slots of bounded displacement without changing the word map or costs. |
+| §3, Step 1, (3) | `Stretch.turn_contributions` bounds the expected hit count by $2ρ$ and the integrated positive turn stretch by $10ρ$. |
+| §3, Step 4, midpoint reference point | `Stretch.charged_subset` places a completion in the cell's shear witness set. `Stretch.measurePreserving_referenceLabel` gives the distribution of its reference point. |
+| §3, Step 4, dyadic assignment | `Stretch.count_completions_eq_sum` counts completions once. `Stretch.level_charge_le` bounds their mass at each dyadic level. |
+| §3, Steps 4–5, count of portions | `Stretch.sum_level_min_le` sums the level bounds to $220σ$. `Stretch.integral_portionCount_le` bounds the integrated portion count. |
+| §3, Steps 3 and 5, (4) | `Stretch.portion_ratio_le` bounds the ratio on one portion by $4+8Q$. `Stretch.integral_portionSum_le` bounds the integrated sum of spatial averages by $Dσ$. |
+| §3, Step 5, (1) for step profiles | `Stretch.stretch_le_tangent` bounds the telescoping sum. `Stretch.step_pairs_bound` integrates the estimate for each step word. |
+| §3, Step 6 | `Stretch.exists_sampled_profile` samples profiles without increasing variation. `Stretch.exists_step_approximation` gives almost-everywhere convergence of the resulting words. |
+| Proposition 2, (1), and its positive-logarithm strengthening | `pairs_bound_of_shear_area` passes to the BV limit using Lemma 3. `pairs_bound` and `pairs_bound_coarse` give the positive-logarithm form of (1) and an additional coarser bound. |
+| §2, proof of Theorem 1, disk coupling | `exists_separated_pairs` gives mass at least $κ/8$ on pairs whose initial truncated distance equals $ε$ and whose images under the inverse are at distance at least $1/8$. |
+| §2, proof of Theorem 1, numerical bound | `lower_bound_of_mass` gives the numerical estimate at $L≥16$. `lower_bound_of_pairs` applies the positive-logarithm estimate to the inverse. `lower_bound` gives Theorem 1. |
+| §1, sharpness after Theorem 1 | `construction_cost` embeds Proposition 2 of the earlier one-direction paper. `stripes_disk_discrepancy` bounds the discrepancy fraction by $h/(2πε)$. `sharpness` gives the matching upper bound. |
 
 ## How the formal proof of the paper on Conjecture 2 follows the paper
 
