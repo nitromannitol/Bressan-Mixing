@@ -1,9 +1,9 @@
-"""Figure of "Mixing by turns and shears in two directions": the crossing graphs.
+"""Figure 1 of "Mixing by turns and shears in two directions": the graphs F_i and G_j.
 
 Run from this folder with python3 crossings.py. The script builds, with exact
 rational arithmetic, the graphs F_i and G_j of Section 4 for the composition of
-four half-plane shifts below by the greedy construction of the paper, checks the
-crossing equations (7), and writes crossings.tex (TikZ).
+four translations of half-planes below by the greedy construction of the paper,
+checks the equations (9), and writes crossings.tex (TikZ).
 """
 
 from fractions import Fraction as Fr
@@ -14,7 +14,7 @@ ETA = Fr(1, 5)
 WORD = {1: ('v', Fr(0), Fr(-1, 2)), 2: ('h', Fr(0), Fr(1, 2)),
         3: ('v', Fr(3, 2), Fr(-1, 2)), 4: ('h', Fr(3, 2), Fr(1, 2))}
 U_RANGE = (Fr(-3, 2), Fr(5, 2))
-V_RANGE = (Fr(-3, 4), Fr(4))
+V_RANGE = (Fr(-1, 2), Fr(15, 4))
 
 
 def ramp(t):
@@ -73,11 +73,11 @@ def build():
 def tikz(F, G, rec):
     def num(x):
         return f'{float(x):.4f}'.rstrip('0').rstrip('.')
-    out = ['% Written by crossings.py: the crossing graphs u=F_i(v) (blue) and',
-           '% v=G_j(u) (orange) of Section 4 for two vertical shifts (times 1, 3)',
-           '% and two horizontal shifts (times 2, 4), with the one-sided ramp of',
+    out = ['% Written by crossings.py: the graphs u=F_i(v) (blue) and',
+           '% v=G_j(u) (orange) of Section 4 for vertical translations of half-planes',
+           '% at the times 1, 3 and horizontal ones at the times 2, 4, with the ramp of',
            f'% width eta={ETA}. Each F_i meets each G_j at the start of a ramp of both.',
-           r'\begin{tikzpicture}[x=1.05cm,y=1.05cm]',
+           r'\begin{tikzpicture}[x=0.88cm,y=0.88cm]',
            r'  \definecolor{fblue}{HTML}{2F5F98}',
            r'  \definecolor{gorange}{HTML}{C0622B}']
     for i, f in F.items():
@@ -99,7 +99,7 @@ def tikz(F, G, rec):
 if __name__ == '__main__':
     F, G, rec = build()
     for (i, j), (u, v) in sorted(rec.items()):
-        print(f'crossing of F_{i} and G_{j}: ({u}, {v})')
+        print(f'common point of F_{i} and G_{j}: ({u}, {v})')
     with open('crossings.tex', 'w') as fh:
         fh.write(tikz(F, G, rec))
-    print('crossing equations (7) hold exactly; wrote crossings.tex')
+    print('equations (9) hold exactly; wrote crossings.tex')

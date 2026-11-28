@@ -11,7 +11,7 @@ The figures of *A counterexample to Bressan's mixing conjecture* ([LaTeX](../swe
 | `flow.png`, `refine.png`, `exchange.png` | Figures 1-3 for the README of the repository |
 | `construction.py` | Checks the statements behind the figures, then writes all the files above |
 
-The files `crossings.py` and `crossings.tex` give Figure 1 of *Mixing by turns and shears in two directions* ([LaTeX](../turns-and-shears-two-directions.tex)): the graphs of the functions $F_i$ and $G_j$ of Section 4 and their crossings for a composition of four half-plane shifts. From this folder, `python3 crossings.py` builds the graphs by the greedy construction of the paper with exact rational arithmetic, checks the crossing equations (9), and writes `crossings.tex`.
+The files `crossings.py` and `crossings.tex` give Figure 1 of *Mixing by turns and shears in two directions* ([LaTeX](../turns-and-shears-two-directions.tex)): the graphs of the functions $F_i$ and $G_j$ of Section 4 and their common points $(u_{ij},v_{ij})$ for a composition of four translations of half-planes. From this folder, `python3 crossings.py` builds the graphs by the greedy construction of the paper with exact rational arithmetic, checks the equations (9), and writes `crossings.tex`.
 
 The file `pairs.tex` is Figure 1 of *Mixing by turns and shears* ([LaTeX](../turns-and-shears.tex)), in TikZ: a turn moves one point of a pair, and vertical shears then move both points vertically. It is written by hand, not by `construction.py`.
 
