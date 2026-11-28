@@ -1,5 +1,7 @@
 import Bressan
 
+set_option format.width 200
+
 #print axioms Bressan.counterexample
 #print axioms Bressan.no_logarithmic_lower_bound
 #print axioms Bressan.all_small_radii
@@ -17,3 +19,10 @@ import Bressan
 #print axioms Bressan.Turns.construction_cost
 #print axioms Bressan.Turns.stripes_lower_bound
 #print axioms Bressan.Turns.pairs_bound
+#print axioms Bressan.TwoDirections.increments_bound
+#print axioms Bressan.TwoDirections.shear_area_bound
+#print axioms Bressan.TwoDirections.pairs_bound
+#print axioms Bressan.TwoDirections.pairs_bound_coarse
+#print axioms Bressan.TwoDirections.lower_bound
+#print axioms Bressan.TwoDirections.construction_cost
+#print axioms Bressan.TwoDirections.sharpness

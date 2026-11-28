@@ -49,12 +49,12 @@ jobs:
       - name: Check that the library has no sorry and declares no axioms
         run: |
           if grep -n "declaration uses 'sorry'" build.log; then exit 1; fi
-          if grep -rnwE 'sorry|admit' Bressan Bressan.lean; then exit 1; fi
+          if grep -rnwE 'sorry|admit' Bressan Bressan.lean Solution.lean; then exit 1; fi
           if grep -rnE '^\s*(private\s+|protected\s+)?axiom\b' Bressan Bressan.lean Solution.lean; then exit 1; fi
 
       - name: Print the axioms of the main theorems
         run: |
           set -o pipefail
           lake env lean scripts/Axioms.lean | tee axioms.txt
-          test "$(wc -l < axioms.txt)" -eq 17
-          test "$(grep -c "depends on axioms: \[propext, Classical.choice, Quot.sound\]$" axioms.txt)" -eq 17
+          test "$(wc -l < axioms.txt)" -eq 24
+          test "$(grep -c "depends on axioms: \[propext, Classical.choice, Quot.sound\]$" axioms.txt)" -eq 24
