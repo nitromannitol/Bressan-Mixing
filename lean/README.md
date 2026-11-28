@@ -1,4 +1,4 @@
-# Lean proofs of the counterexamples to Bressan's conjectures
+# Lean proofs for Bressan's mixing conjectures
 
 [![Lean build](https://github.com/nitromannitol/Bressan-Mixing/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/nitromannitol/Bressan-Mixing/actions/workflows/lean.yml) [![Comparator](https://github.com/nitromannitol/Bressan-Mixing/actions/workflows/comparator.yml/badge.svg?branch=main)](https://github.com/nitromannitol/Bressan-Mixing/actions/workflows/comparator.yml)
 
@@ -266,6 +266,7 @@ The files whose names begin with `Schedule`, `Pairs` or `Repair`, together with 
 
 ## Results that are not formalized
 
+- The double logarithmic lower bound for all smooth divergence-free flows. [Paper](../proofs/double-logarithmic-lower-bound.pdf)
 - The extension to Orlicz norms of the gradient slightly stronger than $L^1$. [Note](../proofs/stronger-gradient-norms.md)
 
 ## Building and checking
