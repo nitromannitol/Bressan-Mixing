@@ -106,7 +106,7 @@ be the horizontal stripes of period $h$, so that $A_1=A$; Figure~\ref{f.flow} sh
 \caption{The two moves: a shift of a vertical strip (left) and a quarter turn of a square (right), with their costs.}\label{f.moves}
 \end{figure}
 
-Figure~\ref{f.refine} shows how these moves divide the period of the stripes by a factor $n$, which we take even. Cut the torus into columns of width $\ell$, with $\nf1{(n\ell)}$ an integer, and each column into squares of side $\ell$. Starting from stripes of period $n\ell$, shift the right half of every column by half a period. Then each square is covered on its left half or on its right half, and a quarter turn of each square moves the covered half to the bottom. This gives stripes of period $\ell$. The turns cost one in total, since there are $\nf1{\ell^2}$ squares, but the shifts cost $n$, since there are $\nf1\ell$ columns. Repeating this at the widths $\ell=\nf1n,\nf1{n^2},\dots,n^{-J}$ carries $A$ to $A_h$ with $h=n^{-J}$, at cost about $nJ=n\log(1/h)/\log n$. This is at least a constant times $\log(1/h)$ whatever $n$ is, which is the rate of Bressan's conjecture.
+Figure~\ref{f.refine} shows how these moves divide the period of the stripes by a factor $n$: in each column of width $\ell$, shift the right half by half the period, $\nf{n\ell}2$, and then turn the squares of side $\ell$. The turns cost one in total and the shifts cost $n$, so $J$ such steps cost about $nJ=n\log(1/h)/\log n$, at least a constant times $\log(1/h)$ whatever $n$ is: the rate of Bressan's conjecture.
 
 \begin{figure}[ht]
 \centering
@@ -119,15 +119,7 @@ Figure~\ref{f.refine} shows how these moves divide the period of the stripes by 
 \end{minipage}
 \end{figure}
 
-The shifts can be shared between the widths. In a column of width $\ell$, the right half is shifted by $\nf{n\ell}2$, which is $n$ times half the width of the column. So one motion makes all these shifts at once: a vertical line moves across the torus from right to left, and whenever it moves by a small distance $s$, everything to its right is shifted down by $ns$. A strip that stays to the right of the line while the line moves by $\nf\ell2$ is shifted by exactly $\nf{n\ell}2$, whatever $\ell$ is. The line crosses the torus once, so this motion costs $2n$ in total. If everything else costs a constant at each width, the total cost is of order $n+J$, and taking $n=J$ gives stripes of period $J^{-J}=e^{-J\log J}$ at cost of order $J$.
-
-We therefore refine the torus column by column, as the line passes. To the right of the line the refinement is finished (Figure~\ref{f.flow}, middle), so the set there is $A_h$, and the motion moves it only by multiples of $h$, which does not change it. A column has to be turned before the line reaches it, because the narrower columns inside it are refined as the line passes over them. Until then, its right half $R$ is to the left of the line, where nothing moves. So we swap $R$ with a strip $P$ of the same width to the right of the line, and swap them back later:
-\begin{enumerate}
-\item when the line is at distance $\nf{3\ell}4$ to the right of the column, swap $R$ with the strip $P$ at distance $\ell$ to its right;
-\item while the line moves by $\nf\ell2$, the content of $R$, now in $P$, is shifted by $\nf{n\ell}2$;
-\item swap $R$ and $P$ back, and turn the squares of the column.
-\end{enumerate}
-A swap can be made by turns at a cost of order $\ell$, so the swaps, like the turns, cost a constant at each width. Figure~\ref{f.scales} shows how the widths combine. Ahead of the line, a wide column has already been turned; at the line, the narrower columns inside it are refined; behind the line, the stripes are thin. The narrower columns that act between the two swaps of a column stay in the gap between $R$ and $P$, as we check in Section~\ref{s.stripes}.
+The main observation is that the shifts can be shared between the steps. Every right half is shifted by $n$ times half the width of its column, so a single vertical line, moving across the torus from right to left and shifting everything to its right down by $n$ times the distance it travels, makes all these shifts for a total cost of $2n$. We refine the torus column by column as the line passes, and we swap each right half with a strip to the right of the line for as long as it needs to be shifted (Figure~\ref{f.scales}). The turns and the swaps cost a constant at each step, so the total cost is of order $n+J$, and $n=J$ gives stripes of period $J^{-J}=e^{-J\log J}$ at cost of order $J$.
 
 \begin{figure}[ht]
 \centering
@@ -203,7 +195,7 @@ Each move below is attached to a position $t$ of the vertical line $\{x_1=t\}$, 
 \item At $e+\nf\ell4$, if $e\leq1-2\ell$, swap $R$ and $P$ back; otherwise shift $R$ down by $\nf{n\ell}2$. Then turn the column.
 \end{enumerate}
 \end{enumerate}
-So between the two swaps of a column, its right half is in $P$, to the right of the line, while the line moves by $\nf\ell2$ (Figure~\ref{f.schedule}). The last two columns of each width have no room on their right, so they shift their right half directly.
+So a column turns before the line reaches it, and thus before the narrower columns inside it act. Between its two swaps, its right half is in $P$, to the right of the line, while the line moves by $\nf\ell2$, and the shifts of the first item move it down by exactly $\nf{n\ell}2$ (Figures~\ref{f.scales} and~\ref{f.schedule}). The last two columns of each width have no room on their right, so they shift their right half directly.
 
 \begin{figure}[t]
 \centering

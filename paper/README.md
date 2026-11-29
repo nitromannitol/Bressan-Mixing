@@ -4,7 +4,7 @@
 
 | File | Contents |
 | --- | --- |
-| [`bressan.pdf`](bressan.pdf) | the paper (9 pages) |
+| [`bressan.pdf`](bressan.pdf) | the paper (8 pages) |
 | [`bressan.tex`](bressan.tex) | its LaTeX source |
 | [`figures/`](figures/) | Figures 1–6 (`flow.pdf`, `moves.pdf`, `refine.pdf`, `scales.pdf`, `rows.pdf`, `sweep.pdf`) and the script `make_figures.py` that draws them. Figures 1 and 4 are computed exactly by [`../proofs/figures/construction.py`](../proofs/figures/construction.py). |
 
