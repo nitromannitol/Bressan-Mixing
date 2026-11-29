@@ -135,10 +135,6 @@ There are constants $c>0$ and $h_0>0$ with the following property. If $h\leq h_0
 
 We prove Theorem~\ref{t.lower} in Section~\ref{s.lower}. The same bound holds for mixing up to scale $\varepsilon$ (Proposition~\ref{p.scale}), and the Lean repository of this project, linked in Section~\ref{s.formal}, proves it more generally, for sequences of turns, half turns of rectangles, and horizontal and vertical shears, which include the shifts.
 
-\subsection{Notation and conventions}
-
-Identities between sets and between maps hold up to sets of zero area, and $c$ and $C$ denote positive absolute constants.
-
 \subsection{Formalization}\label{s.formal}
 
 A Lean~4 formalization of this paper is maintained in the folder \texttt{lean} of
@@ -158,7 +154,7 @@ The proofs in this paper were found by AI agents, in a loop between GPT-6.2 Astr
 
 \section{Proof of Proposition~\ref{p.discrete}}\label{s.stripes}
 
-We now make the construction of Section~\ref{s.super} precise. Replacing $n$ by the least multiple of four that is at least $\max(n,8)$ decreases $n^{-J}$ and changes $n+J$ by at most a constant factor. So we may assume that $n\geq8$ is a multiple of four, and we let $h\coloneqq n^{-J}$. A set has \textbf{period} $p$ and \textbf{phase} $a$ in a vertical strip if it agrees there with $\{0\leq(x_2-a)\bmod p<\nf p2\}$, so a shift up by $s$ adds $s$ to the phase. Throughout, $\ell$ ranges over the widths $h,nh,\dots,\nf1n$, and the \textbf{columns} of width $\ell$ are the vertical strips between consecutive multiples of $\ell$.
+We now make the construction of Section~\ref{s.super} precise. Identities between sets hold up to sets of zero area. Replacing $n$ by the least multiple of four that is at least $\max(n,8)$ decreases $n^{-J}$ and changes $n+J$ by at most a constant factor. So we may assume that $n\geq8$ is a multiple of four, and we let $h\coloneqq n^{-J}$. A set has \textbf{period} $p$ and \textbf{phase} $a$ in a vertical strip if it agrees there with $\{0\leq(x_2-a)\bmod p<\nf p2\}$, so a shift up by $s$ adds $s$ to the phase. Throughout, $\ell$ ranges over the widths $h,nh,\dots,\nf1n$, and the \textbf{columns} of width $\ell$ are the vertical strips between consecutive multiples of $\ell$.
 \begin{itemize}
 \item To \textbf{turn a column} of width $\ell$, we turn each of its squares of side $\ell$ with corners on $\ell\Z^2$ by a quarter turn. If the column has period $n\ell$, with phase zero on its left half and $\nf{n\ell}2$ on its right half, then, with the right directions, this gives period $\ell$ and phase zero, as Figure~\ref{f.refine} shows. It costs $\ell$.
 \item As in Section~\ref{s.super}, a right half is carried across the moving line by a \textbf{swap}. A swap of two vertical strips of width $\nf\ell2$ at distance $\ell$ turns by a half turn, that is, by two quarter turns, each square of side $2\ell$ that contains the two strips and the gap between them, and then each square of side $\nf\ell2$ in the two strips and each square of side $\ell$ in the gap. All these squares have their corners on the grid of their side. Within each square of side $2\ell$, each strip moves to the place of the other with the order of its squares of side $\nf\ell2$ reversed, and the two halves of the gap are exchanged. A swap costs $4\ell+2\ell+2\ell=8\ell$.
