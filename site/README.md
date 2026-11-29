@@ -5,7 +5,7 @@ Open [index.html](index.html) in a browser; it needs no build step and loads not
 | File | Contents |
 | --- | --- |
 | `index.html`, `style.css` | The page |
-| `construction.html` | A page on the construction alone, explained step by step in the example of Figures 5 to 11 with every length given as a number, for the paper [*Mixing with shears and rotations*](../paper/bressan.pdf) |
+| `construction.html` | The construction of the paper [*Mixing with shears and rotations*](../paper/bressan.pdf), step by step in one example |
 | `construction.js` | The maps of Sections 2 and 3 of the paper as exact permutations of the cells of the grid of mesh $1/512$, for $B=8$ and $J=2$, and the flow of Lemma 4 |
 | `scenes.js` | The sequences of maps shown in Figures 5 to 10 |
 | `explainer.js` | The figures: drawing, the interpolated motion between exact states, and the controls; also the flow of Figure 1, the disk of Figure 2 and the baker's map of Figure 4 |
