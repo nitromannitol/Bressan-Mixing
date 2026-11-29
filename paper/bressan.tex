@@ -46,9 +46,9 @@ We stir the torus $\T^2=\R^2/\Z^2$ with a smooth vector field and ask how much s
 \begin{equation*}
 A\coloneqq\{x=(x_1,x_2)\in\T^2:0\leq x_2<\nf12\}
 \end{equation*}
-with the upper half. The flow $X_t$ of a vector field $b\colon[0,1]\times\T^2\to\R^2$ maps each point $y$ to $x(t)$, where $\dot x(t)=b(t,x(t))$ and $x(0)=y$. We write $|\Omega|$ for the area of a set $\Omega\subseteq \T^2$. Following \citet{bressan}, for $0<\kappa<\nf12$, the map $X_1$ \textbf{mixes the set $A$ up to scale $\varepsilon$} if every ball $B$ of radius $\varepsilon$ in $\T^2$ satisfies
+with the upper half. The flow of a vector field $b\colon[0,1]\times\T^2\to\R^2$ is the map $\Phi\colon[0,1]\times\T^2\to\T^2$ that solves $D_t\Phi(t,x)=b(t,\Phi(t,x))$ with $\Phi(0,x)=x$. We write $|\Omega|$ for the area of a set $\Omega\subseteq \T^2$. Following \citet{bressan}, for $0<\kappa<\nf12$, the map $\Phi(1,\cdot)$ \textbf{mixes the set $A$ up to scale $\varepsilon$} if every ball $B$ of radius $\varepsilon$ in $\T^2$ satisfies
 \begin{equation*}
-\kappa|B|\leq|B\cap X_1(A)|\leq(1-\kappa)|B|\,.
+\kappa|B|\leq|B\cap \Phi(1,A)|\leq(1-\kappa)|B|\,.
 \end{equation*}
 The cost of stirring is
 \begin{equation*}
@@ -57,11 +57,11 @@ The cost of stirring is
 where $|D_xb|$ is the Frobenius norm of the spatial derivative of $b$.
 
 \begin{conjecture}[{\citet[Conjecture~1]{bressan}}]
-Let $b$ be a smooth vector field on $\T^2$, and assume that its flow $X_t$ is nearly incompressible, so that, for some $\kappa'>0$,
+Let $b$ be a smooth vector field on $\T^2$, and assume that its flow $\Phi$ is nearly incompressible, so that, for some $\kappa'>0$,
 \begin{equation*}
-\kappa'|\Omega|\leq|X_t(\Omega)|\leq\frac1{\kappa'}|\Omega|
+\kappa'|\Omega|\leq|\Phi(t,\Omega)|\leq\frac1{\kappa'}|\Omega|
 \end{equation*}
-for all $\Omega\subseteq \T^2$ and $t\in[0,1]$. Then there is a constant $C$ depending only on $\kappa$ and $\kappa'$ such that, if $X_1$ mixes the set $A$ up to scale $\varepsilon$, then
+for all $\Omega\subseteq \T^2$ and $t\in[0,1]$. Then there is a constant $C$ depending only on $\kappa$ and $\kappa'$ such that, if $\Phi(1,\cdot)$ mixes the set $A$ up to scale $\varepsilon$, then
 \begin{equation*}
 \|D_xb\|_{L^1}\geq C|\log\varepsilon|\,.
 \end{equation*}
@@ -79,7 +79,7 @@ The conjecture says that the mixing scale can shrink at most exponentially in th
 \begin{theorem}\label{t.main}
 There are constants $C$ and $\varepsilon_0>0$ with the following property. For every $0<\varepsilon<\varepsilon_0$, there is a smooth divergence-free vector field $b$ on $[0,1]\times \T^2$ of cost at most $C\log(1/\varepsilon)/\log\log(1/\varepsilon)$ whose flow satisfies
 \begin{equation}\label{e.mixed}
-\biggl|\frac{|B\cap X_1(A)|}{|B|}-\frac12\biggr|\leq\varepsilon\quad\text{for every ball $B$ of radius $\varepsilon$}\qquad\text{and}\qquad\Bigl\|\one_{X_1(A)}-\frac12\Bigr\|_{H^{-1}}\leq\varepsilon\,.
+\biggl|\frac{|B\cap \Phi(1,A)|}{|B|}-\frac12\biggr|\leq\varepsilon\quad\text{for every ball $B$ of radius $\varepsilon$}\qquad\text{and}\qquad\Bigl\|\one_{\Phi(1,A)}-\frac12\Bigr\|_{H^{-1}}\leq\varepsilon\,.
 \end{equation}
 \end{theorem}
 
@@ -125,7 +125,7 @@ The flow of Theorem~\ref{t.main} is a smooth version of a composition of turns a
 \citet*[Theorem~7.1]{hsss} showed that compositions of quarter turns of squares need cost of order $\log(1/\varepsilon)$ to mix up to scale $\varepsilon$, and the theorem of \citet{shears} gives the same for compositions of vertical shears with smooth functions $g$. Combining the two lowers the cost to $\log(1/\varepsilon)/\log\log(1/\varepsilon)$, and no further.
 
 \begin{theorem}\label{t.lower}
-There are constants $c>0$ and $\varepsilon_0>0$ with the following property. Let $0<\kappa<\nf12$ and $0<\varepsilon<\varepsilon_0$, and let $\Phi$ be a composition of turns and vertical shears, whose turns cost $\rho$ and whose vertical shears cost $\sigma$ in total. If $\Phi(A)$ differs on a set of area at most $\nf\kappa8$ from a set $E$ such that every ball $B$ of radius $\varepsilon$ satisfies $\kappa|B|\leq|B\cap E|\leq(1-\kappa)|B|$, then
+There are constants $c>0$ and $\varepsilon_0>0$ with the following property. Let $0<\kappa<\nf12$ and $0<\varepsilon<\varepsilon_0$, and let $\Psi$ be a composition of turns and vertical shears, whose turns cost $\rho$ and whose vertical shears cost $\sigma$ in total. If $\Psi(A)$ differs on a set of area at most $\nf\kappa8$ from a set $E$ such that every ball $B$ of radius $\varepsilon$ satisfies $\kappa|B|\leq|B\cap E|\leq(1-\kappa)|B|$, then
 \begin{equation*}
 \sigma+\Bigl(1+\log\log\frac1\varepsilon\Bigr)\rho\geq c\kappa\log\frac1\varepsilon\,.
 \end{equation*}
@@ -163,10 +163,10 @@ The proofs in this paper were found by AI agents, in a loop between GPT-6.2 Astr
 In this section we prove Proposition~\ref{p.discrete}, which makes the construction of Section~\ref{s.idea} precise. It is convenient to keep track of the picture column by column. At every stage of the construction, the torus is cut into vertical strips, and in each strip the set is a family of horizontal stripes: for some \textbf{period} $p$ and \textbf{phase} $a$, it is $\{0\leq(x_2-a)\bmod p<\nf p2\}$. For example, $A_p$ has phase zero in every strip. The construction only changes periods and phases, and it does so in three simple ways.
 
 \begin{proposition}\label{p.discrete}
-Let $n\geq8$ be a multiple of four, let $J\geq1$ be an integer, and let $h\coloneqq n^{-J}$. Then there is a composition $\Phi$ of turns and vertical shears of cost at most $2n+15J+3$ such that $\Phi(A)=A_h$.
+Let $n\geq8$ be a multiple of four, let $J\geq1$ be an integer, and let $h\coloneqq n^{-J}$. Then there is a composition $\Psi$ of turns and vertical shears of cost at most $2n+15J+3$ such that $\Psi(A)=A_h$.
 \end{proposition}
 
-It is easier to build the map in reverse. We construct a composition $W$ of turns and vertical shears that carries $A_h$ to $A$, and take $\Phi=W^{-1}$; inverting a turn or a shear does not change its cost.
+It is easier to build the map in reverse. We construct a composition $W$ of turns and vertical shears that carries $A_h$ to $A$, and take $\Psi=W^{-1}$; inverting a turn or a shear does not change its cost.
 
 \subsection{Three moves}
 
@@ -265,18 +265,18 @@ The fields $\pm T\chi(H)v$ and $2T\chi(H)v$, run for unit time, give the rotatio
 \begin{equation*}
 n\coloneqq4\Bigl\lceil\sqrt{\log(1/\varepsilon)}\,\Bigr\rceil\qquad\text{and}\qquad J\coloneqq\biggl\lceil\frac{2\log(1/\varepsilon)}{\log n}\biggr\rceil\,,
 \end{equation*}
-so that $h\coloneqq n^{-J}\leq\varepsilon^2$ and $n+J\leq C\log(1/\varepsilon)/\log\log(1/\varepsilon)$. Now take the composition of Proposition~\ref{p.discrete} and replace each of its maps by a smooth flow. Each vertical shear translates finitely many vertical strips; smoothing its jumps gives a field $(0,g(x_1))$ of the same cost whose flow at time one agrees with the shear outside thin vertical strips. Each turn we replace by the flow of Lemma~\ref{l.turn}. We run these flows one after the other, after smooth changes of time that are flat at the ends of their time intervals, and choose the small exceptional sets of total area less than $\nf{h^2}2$. This gives a smooth divergence-free field $b$ of cost at most $C(2n+15J+3)\leq C\log(1/\varepsilon)/\log\log(1/\varepsilon)$. Since all the maps preserve area, $X_1$ agrees with the composition outside a set of area less than $\nf{h^2}2$, so $X_1(A)$ differs from $A_h$ on a set of area less than $h^2$.
+so that $h\coloneqq n^{-J}\leq\varepsilon^2$ and $n+J\leq C\log(1/\varepsilon)/\log\log(1/\varepsilon)$. Now take the composition of Proposition~\ref{p.discrete} and replace each of its maps by a smooth flow. Each vertical shear translates finitely many vertical strips; smoothing its jumps gives a field $(0,g(x_1))$ of the same cost whose flow at time one agrees with the shear outside thin vertical strips. Each turn we replace by the flow of Lemma~\ref{l.turn}. We run these flows one after the other, after smooth changes of time that are flat at the ends of their time intervals, and choose the small exceptional sets of total area less than $\nf{h^2}2$. This gives a smooth divergence-free field $b$ of cost at most $C(2n+15J+3)\leq C\log(1/\varepsilon)/\log\log(1/\varepsilon)$. Since all the maps preserve area, $\Phi(1,\cdot)$ agrees with the composition outside a set of area less than $\nf{h^2}2$, so $\Phi(1,A)$ differs from $A_h$ on a set of area less than $h^2$.
 
-\emph{Step 2.} We prove both bounds in~\eqref{e.mixed} at once. The function $x_2\mapsto\one_{A_h}(x)-\nf12$ is the derivative of a periodic function of $x_2$ with absolute value at most $\nf h8$. Integrating by parts on each vertical line therefore bounds $|\int_{\T^2}(\one_{A_h}-\nf12)u|$ by $\nf h8$ times the integral over $x_1$ of the total variation of $u$ on the vertical line through $x_1$. If $u$ is smooth, this is at most $\nf h8(\int_{\T^2}|\nabla u|^2)^{\nf12}$. If $u$ is the indicator of a ball of radius $\varepsilon<\nf14$, then the vertical lines that meet the ball fill an interval of width $2\varepsilon$, and $u$ has variation $2$ on each of them, so the bound is $\nf{\varepsilon h}2$. Since $X_1(A)$ differs from $A_h$ on a set of area less than $h^2$, and $h\leq\varepsilon^2$, we get
+\emph{Step 2.} We prove both bounds in~\eqref{e.mixed} at once. The function $x_2\mapsto\one_{A_h}(x)-\nf12$ is the derivative of a periodic function of $x_2$ with absolute value at most $\nf h8$. Integrating by parts on each vertical line therefore bounds $|\int_{\T^2}(\one_{A_h}-\nf12)u|$ by $\nf h8$ times the integral over $x_1$ of the total variation of $u$ on the vertical line through $x_1$. If $u$ is smooth, this is at most $\nf h8(\int_{\T^2}|\nabla u|^2)^{\nf12}$. If $u$ is the indicator of a ball of radius $\varepsilon<\nf14$, then the vertical lines that meet the ball fill an interval of width $2\varepsilon$, and $u$ has variation $2$ on each of them, so the bound is $\nf{\varepsilon h}2$. Since $\Phi(1,A)$ differs from $A_h$ on a set of area less than $h^2$, and $h\leq\varepsilon^2$, we get
 \begin{equation*}
-\biggl|\frac{|B\cap X_1(A)|}{|B|}-\frac12\biggr|\leq\frac{\nf{\varepsilon h}2+h^2}{\pi\varepsilon^2}\leq\varepsilon\qquad\text{and}\qquad\biggl|\int_{\T^2}\Bigl(\one_{X_1(A)}-\frac12\Bigr)u\biggr|\leq\frac{9h}8\Bigl(\int_{\T^2}(u^2+|\nabla u|^2)\Bigr)^{\nf12}\,,
+\biggl|\frac{|B\cap \Phi(1,A)|}{|B|}-\frac12\biggr|\leq\frac{\nf{\varepsilon h}2+h^2}{\pi\varepsilon^2}\leq\varepsilon\qquad\text{and}\qquad\biggl|\int_{\T^2}\Bigl(\one_{\Phi(1,A)}-\frac12\Bigr)u\biggr|\leq\frac{9h}8\Bigl(\int_{\T^2}(u^2+|\nabla u|^2)\Bigr)^{\nf12}\,,
 \end{equation*}
 and $\nf{9h}8\leq\varepsilon$.
 \end{proof}
 
 \section{Optimality for turns and vertical shears}\label{s.lower}
 
-In this section we prove Theorem~\ref{t.lower}. As \citet{cdl} did for flows, we follow the distance between two nearby points, here under the maps of $\Phi^{-1}$ in turn. Mixing forces many pairs far apart. We show that, on average, a vertical shear or a turn stretches distances only a little, if we measure vertical distances with less weight. For $y,z\in \T^2$, let $d_1(y,z)$ and $d_2(y,z)$ be the distances in $\R/\Z$ between their first coordinates and between their second coordinates, and let
+In this section we prove Theorem~\ref{t.lower}. As \citet{cdl} did for flows, we follow the distance between two nearby points, here under the maps of $\Psi^{-1}$ in turn. Mixing forces many pairs far apart. We show that, on average, a vertical shear or a turn stretches distances only a little, if we measure vertical distances with less weight. For $y,z\in \T^2$, let $d_1(y,z)$ and $d_2(y,z)$ be the distances in $\R/\Z$ between their first coordinates and between their second coordinates, and let
 \begin{equation*}
 d(y,z)\coloneqq\max\Bigl\{\varepsilon,\,d_1(y,z),\,\frac{d_2(y,z)}{1+\log(1/\varepsilon)}\Bigr\}\,.
 \end{equation*}
@@ -285,9 +285,9 @@ Let $y$ be a uniformly random point of $\T^2$ and, given $y$, let $z$ be a unifo
 \begin{proof}[Proof of Theorem~\ref{t.lower}]
 \emph{Step 1.} We show that
 \begin{equation}\label{e.gain}
-\mathbb E\log\frac{d(\Phi^{-1}y,\Phi^{-1}z)}{d(y,z)}\geq\frac\kappa8\log\frac1{8(1+\log(1/\varepsilon))\varepsilon}\,.
+\mathbb E\log\frac{d(\Psi^{-1}y,\Psi^{-1}z)}{d(y,z)}\geq\frac\kappa8\log\frac1{8(1+\log(1/\varepsilon))\varepsilon}\,.
 \end{equation}
-At the start $d(y,z)=\varepsilon$, and $d\geq\varepsilon$ always, so the logarithm is nonnegative. The point $\Phi^{-1}y$ is uniform, so its second coordinate lies in $[\nf18,\nf38]$ with probability $\nf14$. Given $y$, the point $z$ lies outside $E$ with probability at least $\kappa$, and $z$ lies where $\Phi(A)$ and $E$ differ with probability at most $\nf\kappa8$. So with probability at least $\nf\kappa8$, the second coordinate of $\Phi^{-1}y$ lies in $[\nf18,\nf38]$ while $\Phi^{-1}z$ lies outside $A$. Then $d_2(\Phi^{-1}y,\Phi^{-1}z)\geq\nf18$, which gives~\eqref{e.gain}.
+At the start $d(y,z)=\varepsilon$, and $d\geq\varepsilon$ always, so the logarithm is nonnegative. The point $\Psi^{-1}y$ is uniform, so its second coordinate lies in $[\nf18,\nf38]$ with probability $\nf14$. Given $y$, the point $z$ lies outside $E$ with probability at least $\kappa$, and $z$ lies where $\Psi(A)$ and $E$ differ with probability at most $\nf\kappa8$. So with probability at least $\nf\kappa8$, the second coordinate of $\Psi^{-1}y$ lies in $[\nf18,\nf38]$ while $\Psi^{-1}z$ lies outside $A$. Then $d_2(\Psi^{-1}y,\Psi^{-1}z)\geq\nf18$, which gives~\eqref{e.gain}.
 
 \emph{Step 2.} We show that a vertical shear $\phi$ of cost $V$, applied to two uniform points $y$ and $z$, satisfies
 \begin{equation}\label{e.shear}
@@ -309,7 +309,7 @@ Let $M\coloneqq\max(\varepsilon,d_1,d_2)$, so that $M/(1+\log(1/\varepsilon))\le
 \end{equation*}
 where the integral is over the rectangle and $\delta(x)$ is the distance from $x$ to its boundary. Bounding $\log(1+\nf{2s}{\delta(x)})$ by the sum of the four corresponding terms for the distances to the four sides, each of which integrates to at most $s\int_0^s\log(1+\nf{2s}t)\,dt\leq Cs^2$, gives~\eqref{e.turn}.
 
-\emph{Step 4.} We conclude. The maps of $\Phi^{-1}$ are the inverses of the maps of $\Phi$, which have the same costs, and at each step the two points are uniform. The logarithm in~\eqref{e.gain} is at most the sum of the positive parts of its increments, so~\eqref{e.gain}, \eqref{e.shear} and~\eqref{e.turn} give
+\emph{Step 4.} We conclude. The maps of $\Psi^{-1}$ are the inverses of the maps of $\Psi$, which have the same costs, and at each step the two points are uniform. The logarithm in~\eqref{e.gain} is at most the sum of the positive parts of its increments, so~\eqref{e.gain}, \eqref{e.shear} and~\eqref{e.turn} give
 \begin{equation*}
 \frac\kappa8\log\frac1{8(1+\log(1/\varepsilon))\varepsilon}\leq2\sigma+C\rho\Bigl(1+\log\log\frac1\varepsilon\Bigr)\,.
 \end{equation*}
