@@ -13,10 +13,10 @@ Figures: `python3 figures/make_figures.py` (needs numpy and matplotlib).
 
 ## Contents
 
-1. **Introduction.** Bressan's Conjecture 1, in his definitions. Theorem 1.1: a smooth incompressible flow of cost of order log(1/ε)/log log(1/ε) mixes the lower half of the torus up to scale ε, both in every ball of radius ε and in the H⁻¹ norm. Section 1.2 explains the idea with two moves, shifts and turns, acting on columns of stripes: first the trivial construction, then why it is too expensive, then the sweep. It states the discrete construction (Proposition 1.2) and deduces Theorem 1.1 from it. Theorem 1.3: among compositions of turns and vertical shears, this order is optimal.
+1. **Introduction.** Bressan's Conjecture 1, in his definitions. Theorem 1.1: a smooth incompressible flow of cost of order log(1/ε)/log log(1/ε) mixes the lower half of the torus up to scale ε, both in every ball of radius ε and in the H⁻¹ norm. Section 1.2 explains the idea with two moves, shifts and turns, acting on columns of stripes: first the trivial construction, then why it is too expensive, then the sweep. It states the discrete construction (Proposition 1.2). Theorem 1.3: among compositions of turns and vertical shears, this order is optimal.
 2. **The sweep.** The algorithm, as a list of moves, and the proof of Proposition 1.2.
 3. **Optimality for turns and vertical shears.** The proof of Theorem 1.3.
-4. **Appendix A. Smooth moves.** Lemma A.1: each shift and each turn is made by a smooth flow of comparable cost, after the rotating fields of Yao and Zlatoš.
+4. **Appendix A. Smooth flows.** Lemma A.1: each shift and each turn is made by a smooth flow of comparable cost, after the rotating fields of Yao and Zlatoš. Then the proof of Theorem 1.1 from Proposition 1.2.
 
 ## Before submission
 
