@@ -192,6 +192,48 @@ def turn():
     plt.close(fig)
 
 
+def schedule():
+    """The whole sweep in the plane of the position x_1 and the label t, for
+    B = 4 and J = 2 (widths 1/16 and 1/4).  For each column with an exchange,
+    the strips R (pale) and P (solid) are drawn between its two labels, while
+    the right half of the column waits in P."""
+    from fractions import Fraction as F
+    Bs, widths = 4, [F(1, 16), F(1, 4)]
+    colors = {F(1, 4): BLUE, F(1, 16): '#7C9FCB'}
+    fig = plt.figure(figsize=(2.7, 2.7))
+    ax = fig.add_axes([0.1, 0.1, 0.88, 0.88])
+    ax.set_xlim(-0.03, 1.06)
+    ax.set_ylim(-0.03, 1.06)
+    ax.set_aspect('equal')
+    ax.axis('off')
+    ax.add_patch(Polygon([(0, 0), (1, 0), (1, 1)], closed=True,
+                         facecolor=SHADE, edgecolor='none'))
+    ax.plot([0, 1], [0, 1], color='black', linewidth=0.8)
+    for l in widths:
+        k = 1
+        while k * l <= 1 - 2 * l:
+            e = k * l
+            t1, t2 = float(e + l / 4), float(e + 3 * l / 4)
+            for (a, b), solid in (((e - l / 2, e), False), ((e + l, e + 3 * l / 2), True)):
+                ax.add_patch(Rectangle((float(a), t1), float(b - a), t2 - t1,
+                                       facecolor=colors[l] if solid else 'white',
+                                       edgecolor=colors[l], linewidth=0.6))
+            if l == widths[-1]:
+                for t in (t1, t2):
+                    ax.add_patch(FancyArrowPatch((float(e), t), (float(e + l), t),
+                                                 arrowstyle='<|-|>', mutation_scale=5,
+                                                 linewidth=0.5, color='black'))
+            k += 1
+    ax.add_patch(FancyArrowPatch((0, 0), (1.05, 0), arrowstyle='-|>',
+                                 mutation_scale=7, linewidth=0.6, color='black'))
+    ax.add_patch(FancyArrowPatch((0, 0), (0, 1.05), arrowstyle='-|>',
+                                 mutation_scale=7, linewidth=0.6, color='black'))
+    ax.text(1.05, -0.03, '$x_1$', ha='right', va='top')
+    ax.text(-0.03, 1.05, '$t$', ha='right', va='top')
+    fig.savefig(os.path.join(HERE, 'schedule.pdf'), metadata=META)
+    plt.close(fig)
+
+
 if __name__ == '__main__':
     maps = c.construction()
     flow(maps)
@@ -199,4 +241,5 @@ if __name__ == '__main__':
     exchange()
     exchange_rows()
     turn()
+    schedule()
     print('wrote flow.pdf, refine.pdf, exchange.pdf, rows.pdf, turn.pdf')

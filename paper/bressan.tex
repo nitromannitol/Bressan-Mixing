@@ -192,7 +192,18 @@ The composition $W$ makes the following moves. Each move has a \textbf{label}, t
 \item If $e\leq1-2\ell$, with label $e+\nf{3\ell}4$: exchange $R$ and $P$ again.
 \end{enumerate}
 \end{enumerate}
-In words, just after the line passes a column, the column makes its quarter turns and parks its right half in $P$, ahead of the line; it takes the right half back when the line has moved by a further $\nf\ell2$ (Figure~\ref{f.exchange}). The last two columns of each width, whose strip $P$ would leave $[0,1)^2$, translate their right half directly.
+In words, just after the line passes a column, the column makes its quarter turns and parks its right half in $P$, ahead of the line; it takes the right half back when the line has moved by a further $\nf\ell2$ (Figure~\ref{f.exchange}). The last two columns of each width, whose strip $P$ would leave $[0,1)^2$, translate their right half directly. Figure~\ref{f.schedule} shows the whole sweep.
+
+\begin{figure}[t]
+\centering
+\begin{minipage}[c]{0.42\textwidth}
+\centering
+\includegraphics[width=\textwidth]{figures/schedule}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.54\textwidth}
+\caption{The whole sweep, with the position $x_1$ horizontal and the position $t$ of the line vertical. Everything to the right of the line (shaded) moves up. While a column waits, its right half $R$ (outlined) and the strip $P$ (solid) are exchanged, between the two arrows. Dark: the wider columns. Light: the narrower columns, which act between the strips of the wider ones.}\label{f.schedule}
+\end{minipage}
+\end{figure}
 
 \begin{proof}[Proof of Proposition~\ref{p.discrete}]
 \emph{Step 1.} We show that, while a column of width $\ell$ waits, every other column acts between $R$ and $P$. Its labels $e+\nf\ell4$ and $e+\nf{3\ell}4$ lie strictly between the consecutive multiples $e$ and $e+\ell$ of $\ell$. Every label of a wider column is a multiple of $\ell$, since four divides $B$, and the labels of the other columns of width $\ell$ lie between other consecutive multiples of $\ell$. So a column that acts while this one waits has width at most $\nf\ell B$, and it acts within twice its width of the line, hence within $\nf\ell4$ of the line. This lies in the gap of width $\ell$ between $R$ and $P$. The same argument shows that different columns act at different labels.
