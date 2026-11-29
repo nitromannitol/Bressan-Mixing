@@ -278,51 +278,23 @@ Let $\varepsilon_0$ be small, and write $L\coloneqq\log(1/\varepsilon)$. If $\va
 
 \section{Smooth flows}\label{s.smooth}
 
-In this appendix we make the moves by smooth flows and deduce Theorem~\ref{t.main} from Proposition~\ref{p.discrete}. For the turns, \citet*[Section~7]{hsss} observed that a quarter turn of a square is the time-one map of a divergence-free vector field, the square vortex, whose derivative is a measure of total mass comparable to the cost of the turn. The square vortex is not smooth, so we follow \citet[Proposition~2.1 and Section~6]{yz} and \citet[Section~3.1]{ez}, who turn a square with a stream function whose streamlines all have the same period.
+We follow \citet[Proposition~2.1 and Section~6]{yz} and \citet[Section~3.1]{ez}, who rotate a square by the flow of a stream function whose streamlines all have the same period; see also the square vortex of \citet*[Section~7]{hsss}.
 
 \begin{lemma}\label{l.turn}
 For every move and every $\eta>0$, there is a smooth divergence-free vector field on $[0,1]\times \T^2$ whose time-one map agrees with the move outside a set of area less than $\eta$, and whose cost is at most a constant times the cost of the move.
 \end{lemma}
 
-\begin{figure}[t]
-\centering
-\begin{minipage}[c]{0.3\textwidth}
-\centering
-\includegraphics[width=\textwidth]{figures/turn}
-\end{minipage}\hfill
-\begin{minipage}[c]{0.64\textwidth}
-\caption{Level curves of $H$ in the square. Every point moves along its level curve and turns by a quarter in the same time. After the cutoff, the flow is this rotation in the shaded region.}\label{f.turn}
-\end{minipage}
-\end{figure}
-
 \begin{proof}
-\emph{Step 1.} We make the shifts. A shift is the vertical shear whose function $g$ is $s$ on the strip and zero elsewhere (Section~\ref{s.optimal}). Smoothing the jumps of $g$ gives a field $(0,\tilde g(x_1))$ of the same cost whose time-one map agrees with the shift outside thin vertical strips.
-
-\emph{Step 2.} We find a vector field that rotates the square $(-1,1)^2$ by $\nf\pi2$. For an integer $p\geq1$, let $H(x)\coloneqq\frac12(x_1^{2p}+x_2^{2p})^{\nf1p}$ (Figure~\ref{f.turn}). In polar coordinates, $H=\frac12r^2q(\theta)$, where $q(\theta)\coloneqq(\cos^{2p}\theta+\sin^{2p}\theta)^{\nf1p}$ lies in $[\nf12,1]$ and has period $\nf\pi2$. The field $v\coloneqq(-\partial_2H,\partial_1H)$ is divergence-free and tangent to the level curves of $H$, and since $x\cdot\nabla H(x)=2H(x)$, the angle of a moving point satisfies
+For a shift, we smooth the jumps of the velocity, which does not change the cost. An affine map carries the square $Q\coloneqq(-1,1)^2$ onto a rectangle with longer side $s$ and multiplies costs by at most $\nf{s^2}4$, and a half turn is two quarter turns, so it suffices to make the quarter turn of $Q$. Let $H(x)\coloneqq\frac12(x_1^{2p}+x_2^{2p})^{\nf1p}=\frac12r^2q(\theta)$, where $q\in[\nf12,1]$ has period $\nf\pi2$, and let $v\coloneqq(-\partial_2H,\partial_1H)$. Since $x\cdot\nabla H=2H$, the angle of a point moving with $v$ satisfies $\dot\theta=q(\theta)$, so the flow of $v$ at time $T\coloneqq\int_0^{\nf\pi2}d\theta/q\leq\pi$ is the rotation by $\nf\pi2$. Let $\chi\colon\R\to[0,1]$ be smooth, supported in $(0,\nf12)$, equal to one on $[\alpha,\beta]$, with $\int|\chi'|=2$. Then $T\chi(H)v$ is smooth, divergence-free and supported in $Q$, and its time-one map is the rotation on $\{\alpha\leq H\leq\beta\}$. Since $dx=dH\,d\theta/q$, the rest of $Q$ has small area if $\alpha$ is small, $\beta$ is close to $\nf12$ and $p$ is large. Since $H$ is convex, $|D^2H|\leq\Delta H$, and $|\nabla H|\leq1$ on $\{H<\nf12\}$, so integrating by parts gives
 \begin{equation*}
-\frac{d\theta}{dt}=\frac{x\cdot\nabla H(x)}{|x|^2}=q(\theta)\,.
+\int|D(\chi(H)v)|\,dx\leq\int\chi(H)\Delta H\,dx+\int|\chi'(H)||\nabla H|^2\,dx\leq2\int|\chi'(H)|\,dx\leq16\pi\,.\qedhere
 \end{equation*}
-So every point turns by $\nf\pi2$ in the same time $T\coloneqq\int_0^{\nf\pi2}d\theta/q(\theta)\leq\pi$, and since $q$ has period $\nf\pi2$, the flow of $v$ at time $T$ is the rotation by $\nf\pi2$.
-
-\emph{Step 3.} We cut this field off near the center and near the boundary of the square, at cost at most $16\pi$. Let $0<\alpha<\beta<\nf12$, and let $\chi\colon\R\to[0,1]$ be smooth, zero outside $(0,\nf12)$, equal to one on $[\alpha,\beta]$, and with $\int|\chi'|=2$. The field $\chi(H)v$ is the rotated gradient of a function of $H$, so it is smooth and divergence-free, it vanishes near the origin and outside $\{H<\nf12\}$, and it moves points along the same curves as $v$. So its flow at time $T$ is the rotation on $\{\alpha\leq H\leq\beta\}$. In polar coordinates $dx=r\,dr\,d\theta=dH\,d\theta/q(\theta)$, so the rest of the square has area at most $4\pi(\alpha+\nf12-\beta)$ plus the area of $\{H\geq\nf12\}$, which tends to zero as $p\to\infty$. Since $H$ is convex, its matrix of second derivatives has Frobenius norm at most $\Delta H$. Moreover $|\nabla H|\leq1$ on $\{H<\nf12\}$, since $\nabla H=\sqrt{2H}\,\nabla\sqrt{2H}$ and $\sqrt{2H}$ is a norm that is at most the Euclidean norm. By the product rule and an integration by parts,
-\begin{equation*}
-\int|D(\chi(H)v)|\,dx\leq\int\chi(H)\Delta H\,dx+\int|\chi'(H)||\nabla H|^2\,dx\leq2\int|\chi'(H)|\,dx\leq16\pi\,.
-\end{equation*}
-Running $T\chi(H)v$, $-T\chi(H)v$ or $2T\chi(H)v$ for unit time gives the quarter turns and the half turn of the square, at cost at most $32\pi^2$.
-
-\emph{Step 4.} We make the turns. The affine map that carries $(-1,1)^2$ onto a rectangle with sides $a\leq s$ carries these fields to divergence-free fields that vanish outside the rectangle and whose time-one maps are its half turn and, if it is a square, its quarter turns. It multiplies the derivative by at most $\nf sa$ and areas by $\nf{as}4$, so it multiplies the cost by at most $\nf{s^2}4$. This gives the lemma for turns, with cost at most $Cs^2$ for a rectangle with longer side $s$.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{t.main}]
-\emph{Step 1.} We construct the flow. Let $n\geq8$ be a multiple of four, and take the sequence of moves of Proposition~\ref{p.discrete} with $J=n$, which carries $A$ to $A_h$ with $h\coloneqq n^{-n}$. By Lemma~\ref{l.turn}, each move agrees, outside a set of area as small as we like, with the time-one map of a smooth divergence-free field of cost at most a constant times the cost of the move. We run these flows one after the other, after smooth changes of time that are flat at the ends of their time intervals, and choose the small exceptional sets of total area less than $\nf{h^2}2$. This gives a smooth divergence-free field $b$ of cost at most $C(2n+15n+3)\leq C_1n$, for a constant $C_1$. Since all the maps are incompressible, $\Phi(1,\cdot)$ agrees with the composition of the moves outside a set of area less than $\nf{h^2}2$, so $\Phi(1,A)$ differs from $A_h$ on a set of area less than $h^2$.
+We take the moves of Proposition~\ref{p.discrete} with $J=n$ and run the flows of Lemma~\ref{l.turn} one after the other, after smooth changes of time that are flat at the ends, with exceptional sets of total area less than $h^2$. This gives a smooth divergence-free field of cost at most $C_1n$ whose flow carries $A$ to $A_h$ outside a set of area less than $h^2$. We let $n$ be the largest multiple of four with $C_1n\leq M$, so that $h=e^{-n\log n}\leq\varepsilon^2$ if $M\geq M_0$ and $c$ is small.
 
-Now let $n$ be the largest multiple of four with $C_1n\leq M$. For $M\geq M_0$, we have $n\geq\max(8,\nf M{2C_1})$, so $h=e^{-n\log n}\leq e^{-2cM\log M}=\varepsilon^2$ for a small constant $c$.
-
-\emph{Step 2.} We prove both bounds of Theorem~\ref{t.main} at once. The function $x_2\mapsto\one_{A_h}(x)-\nf12$ is the derivative of a periodic function of $x_2$ with absolute value at most $\nf h8$. Integrating by parts on each vertical line therefore bounds $|\int_{\T^2}(\one_{A_h}-\nf12)u|$ by $\nf h8$ times the integral over $x_1$ of the total variation of $u$ on the vertical line through $x_1$. If $u$ is smooth, this is at most $\nf h8(\int_{\T^2}|\nabla u|^2)^{\nf12}$. If $u$ is the indicator of a ball of radius $\varepsilon<\nf14$, then the vertical lines that meet the ball fill an interval of width $2\varepsilon$, and $u$ has variation $2$ on each of them, so the bound is $\nf{\varepsilon h}2$. Since $\Phi(1,A)$ differs from $A_h$ on a set of area less than $h^2$, and $h\leq\varepsilon^2$, we get
-\begin{equation*}
-\biggl|\frac{|B\cap \Phi(1,A)|}{|B|}-\frac12\biggr|\leq\frac{\nf{\varepsilon h}2+h^2}{\pi\varepsilon^2}\leq\varepsilon\qquad\text{and}\qquad\biggl|\int_{\T^2}\Bigl(\one_{\Phi(1,A)}-\frac12\Bigr)u\biggr|\leq\frac{9h}8\Bigl(\int_{\T^2}(u^2+|\nabla u|^2)\Bigr)^{\nf12}\,,
-\end{equation*}
-and $\nf{9h}8\leq\varepsilon$.
+On each vertical line, $\one_{A_h}-\nf12$ is the derivative of a periodic function bounded by $\nf h8$. Integrating by parts on vertical lines therefore bounds $|\int(\one_{A_h}-\nf12)u|$ by $\nf h8$ times the integral over $x_1$ of the total variation of $u$ on the line through $x_1$. This is at most $\nf h8\|\nabla u\|_{L^2}$ if $u$ is smooth, and at most $\nf{\varepsilon h}2$ if $u$ is the indicator of a ball of radius $\varepsilon<\nf14$. Since $\Phi(1,A)$ differs from $A_h$ on a set of area less than $h^2\leq\varepsilon^4$, both bounds of Theorem~\ref{t.main} follow.
 \end{proof}
 
 \begin{thebibliography}{10}

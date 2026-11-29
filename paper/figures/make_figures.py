@@ -218,37 +218,6 @@ def exchange_rows():
     plt.close(fig)
 
 
-def turn():
-    """Level curves of H = (x_1^{2p} + x_2^{2p})^{1/p} / 2 in the square
-    (-1,1)^2, for p = 4, with the region where the cut-off field rotates
-    exactly shaded."""
-    import numpy as np
-    p, alpha, beta = 4, 0.04, 0.44
-    fig = plt.figure(figsize=(2.0, 2.0))
-    ax = fig.add_axes([0.02, 0.02, 0.96, 0.96])
-    ax.set_xlim(-1.03, 1.03)
-    ax.set_ylim(-1.03, 1.03)
-    ax.set_aspect('equal')
-    ax.axis('off')
-    th = np.linspace(0, 2 * np.pi, 721)
-    q = (np.cos(th) ** (2 * p) + np.sin(th) ** (2 * p)) ** (1 / p)
-
-    def curve(level):
-        r = np.sqrt(2 * level / q)
-        return r * np.cos(th), r * np.sin(th)
-    xo, yo = curve(beta)
-    xi, yi = curve(alpha)
-    ax.fill(np.concatenate([xo, xi[::-1]]), np.concatenate([yo, yi[::-1]]),
-            color='#DCE6F2', linewidth=0)
-    for level in np.linspace(0.06, 0.48, 8):
-        x, y = curve(level)
-        ax.plot(x, y, color=BLUE, linewidth=0.7)
-    ax.add_patch(Rectangle((-1, -1), 2, 2, fill=False, edgecolor='black',
-                           linewidth=0.8))
-    fig.savefig(os.path.join(HERE, 'turn.pdf'), metadata=META)
-    plt.close(fig)
-
-
 if __name__ == '__main__':
     maps = c.construction()
     flow(maps)
@@ -256,5 +225,4 @@ if __name__ == '__main__':
     column()
     sweep()
     exchange_rows()
-    turn()
-    print('wrote flow.pdf, refine.pdf, column.pdf, sweep.pdf, rows.pdf, turn.pdf')
+    print('wrote flow.pdf, refine.pdf, column.pdf, sweep.pdf, rows.pdf')

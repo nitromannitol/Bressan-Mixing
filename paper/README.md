@@ -6,7 +6,7 @@
 | --- | --- |
 | [`bressan.pdf`](bressan.pdf) | the paper (9 pages) |
 | [`bressan.tex`](bressan.tex) | its LaTeX source |
-| [`figures/`](figures/) | Figures 1–6 (`flow.pdf`, `refine.pdf`, `rows.pdf`, `column.pdf`, `sweep.pdf`, `turn.pdf`) and the script `make_figures.py` that draws them. Figure 1 is computed exactly by [`../proofs/figures/construction.py`](../proofs/figures/construction.py). |
+| [`figures/`](figures/) | Figures 1–5 (`flow.pdf`, `refine.pdf`, `rows.pdf`, `column.pdf`, `sweep.pdf`) and the script `make_figures.py` that draws them. Figure 1 is computed exactly by [`../proofs/figures/construction.py`](../proofs/figures/construction.py). |
 
 Build: `latexmk -pdf -outdir=/tmp/bressan-build bressan.tex && cp /tmp/bressan-build/bressan.pdf .`
 Figures: `python3 figures/make_figures.py` (needs numpy and matplotlib).
@@ -16,7 +16,7 @@ Figures: `python3 figures/make_figures.py` (needs numpy and matplotlib).
 1. **Introduction.** Bressan's Conjecture 1, in his definitions. Theorem 1.1: a smooth incompressible flow of cost of order log(1/ε)/log log(1/ε) mixes the lower half of the torus up to scale ε, both in every ball of radius ε and in the H⁻¹ norm. Section 1.2 gives the construction as short lists with pictures: the two moves (shifts and turns) and their three effects on stripes, the trivial way and why it is too expensive, then the sweep. It states the discrete construction (Proposition 1.2). Theorem 1.3: among compositions of turns and vertical shears, this order is optimal.
 2. **Proof of Proposition 1.2.** The construction as a list of moves at given positions of the line, and its proof.
 3. **Optimality for turns and vertical shears.** The proof of Theorem 1.3.
-4. **Appendix A. Smooth flows.** Lemma A.1: each shift and each turn is made by a smooth flow of comparable cost, after the rotating fields of Yao and Zlatoš. Then the proof of Theorem 1.1 from Proposition 1.2.
+4. **Appendix A. Smooth flows.** Lemma A.1, each move by a smooth flow of comparable cost (after Yao and Zlatoš), and the proof of Theorem 1.1.
 
 ## Before submission
 
