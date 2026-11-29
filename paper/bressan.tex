@@ -125,7 +125,7 @@ The velocity of the sweep jumps across the moving line, and after smoothing its 
 
 The flow of Theorem~\ref{t.main} is a smooth version of a composition of turns and shears, and among such compositions its rate is optimal. A \textbf{turn} rotates an open rectangle in $\T^2$, with sides parallel to the axes and of length at most one, about its center by $\pi$, or, if the rectangle is a square, by $\pm\nf\pi2$. It fixes every point outside the rectangle, and its cost is the square of the longer side. A \textbf{vertical shear} is a map $(x_1,x_2)\mapsto(x_1,x_2+g(x_1))$ of $\T^2$, where $g\colon\R/\Z\to\R$ has bounded variation, and its cost is the total variation of $g$.
 
-Turns alone and shears alone mix at most exponentially fast in their cost, by the results of \citet{hsss} and \citet{shears} above. Combining them gives the rate of Theorem~\ref{t.main}, and no more.
+Turns alone and shears alone mix at most exponentially fast in their cost, by the results of \citet{hsss} and \citet{shears} above. Combined, they reach the rate of Theorem~\ref{t.main}, and the following theorem shows that they cannot do better.
 
 \begin{theorem}\label{t.lower}
 There is a constant $C$ with the following property. Let $0<\kappa<\nf12$ and $\varepsilon>0$, and let $\Psi$ be a composition of turns and vertical shears of total cost $M$. If $\Psi(A)$ differs on a set of area at most $\nf\kappa8$ from a set $E$ such that every ball $B$ of radius $\varepsilon$ satisfies $\kappa|B|\leq|B\cap E|\leq(1-\kappa)|B|$, then
