@@ -52,10 +52,11 @@ with the upper half, compared with the cost of stirring
 \end{equation*}
 where $|D_xb|$ is the Frobenius norm of the spatial derivative of $b$. The flow of $b$ is the map $\Phi\colon[0,1]\times\T^2\to\T^2$ that solves $D_t\Phi(t,x)=b(t,\Phi(t,x))$ with $\Phi(0,x)=x$, and we write $|\Omega|$ for the area of a set $\Omega\subseteq\T^2$.
 
-There are two natural ways to measure mixing. The functional mixing scale is the $H^{-1}$ norm of $\one_{\Phi(1,A)}-\nf12$ \citep[see, for example,][]{ltd}, where, for an integrable function $\theta\colon \T^2\to\R$,
+There are two natural ways to measure mixing. The functional mixing scale measures the $H^{-1}$ norm of $\one_{\Phi(1,A)}-\nf12$, where, for an integrable function $\theta\colon \T^2\to\R$,
 \begin{equation*}
 \|\theta\|_{H^{-1}}\coloneqq\sup\biggl\{\int_{\T^2}\theta u:u\colon \T^2\to\R\text{ smooth},\ \int_{\T^2}(u^2+|\nabla u|^2)\leq1\biggr\}\,.
 \end{equation*}
+There are several works studying how bounds on the functional mixing scale depend on various norms of the vector field \citep{mmp,lunasin,thiffeault,ikx,zillinger17,cls,zillinger19,deij}.
 The geometric mixing scale is due to \citet{bressan}: for $0<\kappa<\nf12$, the map $\Phi(1,\cdot)$ \textbf{mixes the set $A$ up to scale $\varepsilon$} if every ball $B$ of radius $\varepsilon$ in $\T^2$ satisfies
 \begin{equation*}
 \kappa|B|\leq|B\cap \Phi(1,A)|\leq(1-\kappa)|B|\,.
@@ -319,7 +320,7 @@ Let $\varepsilon_0$ be small, and write $L\coloneqq\log(1/\varepsilon)$. If $\va
 
 \citet*[Theorem~7.1]{hsss} proved the bound for quarter turns of squares alone in another way.
 
-\begin{thebibliography}{10}
+\begin{thebibliography}{20}
 
 \bibitem[Bou-Rabee and Cooperman(2026)]{loglog}
 A.~Bou-Rabee and W.~Cooperman.
@@ -346,10 +347,45 @@ M.~Had{\v{z}}i{\'c}, A.~Seeger, C.~K. Smart, and B.~Street.
 \newblock Singular integrals and a problem on mixing flows.
 \newblock \emph{Ann. Inst. H. Poincar\'e C Anal. Non Lin\'eaire}, 35(4):921--943, 2018.
 
-\bibitem[Lin et~al.(2011)Lin, Thiffeault, and Doering]{ltd}
-Z.~Lin, J.-L. Thiffeault, and C.~R. Doering.
-\newblock Optimal stirring strategies for passive scalar mixing.
-\newblock \emph{J. Fluid Mech.}, 675:465--476, 2011.
+\bibitem[Crippa et~al.(2019)Crippa, Luc\`a, and Schulze]{cls}
+G.~Crippa, R.~Luc\`a, and C.~Schulze.
+\newblock Polynomial mixing under a certain stationary {E}uler flow.
+\newblock \emph{Phys. D}, 394:44--55, 2019.
+
+\bibitem[Drivas et~al.(2022)Drivas, Elgindi, Iyer, and Jeong]{deij}
+T.~D. Drivas, T.~M. Elgindi, G.~Iyer, and I.-J. Jeong.
+\newblock Anomalous dissipation in passive scalar transport.
+\newblock \emph{Arch. Ration. Mech. Anal.}, 243(3):1151--1180, 2022.
+
+\bibitem[Iyer et~al.(2014)Iyer, Kiselev, and Xu]{ikx}
+G.~Iyer, A.~Kiselev, and X.~Xu.
+\newblock Lower bounds on the mix norm of passive scalars advected by incompressible enstrophy-constrained flows.
+\newblock \emph{Nonlinearity}, 27(5):973--985, 2014.
+
+\bibitem[Lunasin et~al.(2012)Lunasin, Lin, Novikov, Mazzucato, and Doering]{lunasin}
+E.~Lunasin, Z.~Lin, A.~Novikov, A.~Mazzucato, and C.~R. Doering.
+\newblock Optimal mixing and optimal stirring for fixed energy, fixed power, or fixed palenstrophy flows.
+\newblock \emph{J. Math. Phys.}, 53(11):115611, 2012.
+
+\bibitem[Mathew et~al.(2005)Mathew, Mezi\'c, and Petzold]{mmp}
+G.~Mathew, I.~Mezi\'c, and L.~Petzold.
+\newblock A multiscale measure for mixing.
+\newblock \emph{Phys. D}, 211(1):23--46, 2005.
+
+\bibitem[Thiffeault(2012)]{thiffeault}
+J.-L. Thiffeault.
+\newblock Using multiscale norms to quantify mixing and transport.
+\newblock \emph{Nonlinearity}, 25(2):R1--R44, 2012.
+
+\bibitem[Zillinger(2017)]{zillinger17}
+C.~Zillinger.
+\newblock Linear inviscid damping for monotone shear flows.
+\newblock \emph{Trans. Amer. Math. Soc.}, 369(12):8799--8855, 2017.
+
+\bibitem[Zillinger(2019)]{zillinger19}
+C.~Zillinger.
+\newblock On geometric and analytic mixing scales: comparability and convergence rates for transport problems.
+\newblock \emph{Pure Appl. Anal.}, 1(4):543--570, 2019.
 
 \end{thebibliography}
 
