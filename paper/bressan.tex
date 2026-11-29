@@ -94,9 +94,11 @@ For $h>0$ with $\nf1h$ an integer, let
 \begin{equation*}
 A_h\coloneqq\{x\in \T^2:0\leq x_2\bmod h<\nf h2\}
 \end{equation*}
-be the horizontal stripes of period $h$, so that $A_1=A$. Every ball of radius much larger than $h$ is about half covered by $A_h$, so to prove Theorem~\ref{t.main} we carry $A$ to $A_h$ with $h$ much smaller than $\varepsilon$.
+be the horizontal stripes of period $h$, so that $A_1=A$. Every ball of radius much larger than $h$ is about half covered by $A_h$, so to prove Theorem~\ref{t.main} we carry $A$ to $A_h$ with $h$ much smaller than $\varepsilon$. We first do this with two kinds of simple maps, and then replace each map by a smooth flow.
 
-A natural way to do this is to refine the stripes step by step. A smooth flow that turns a square of side $\ell$ by a quarter turn costs about $\ell^2$ (Lemma~\ref{l.turn}), so turning all the squares of a grid of side $\ell$ costs about one, however small $\ell$ is. Figure~\ref{f.refine} shows how such turns divide the period of the stripes by a factor $n$. Cut the torus into columns of width $\ell$, and translate the right half of each column vertically by $\nf{n\ell}2$, half a period of $A_{n\ell}$. Then each square of side $\ell$ in a column is covered on its left half or on its right half, and a quarter turn moves the covered half to the bottom. This carries $A_{n\ell}$ to $A_\ell$. Doing this at the widths $\ell=\nf1n,\nf1{n^2},\dots,n^{-J}$ carries $A$ to $A_h$ with $h=n^{-J}$.
+A \textbf{turn} rotates an open rectangle in $\T^2$, with sides parallel to the axes and of length at most one, about its center by $\pi$, or, if the rectangle is a square, by $\pm\nf\pi2$. It fixes every point outside the rectangle, and its cost is the square of the longer side. A \textbf{vertical shear} is a map $(x_1,x_2)\mapsto(x_1,x_2+g(x_1))$ of $\T^2$, where $g\colon\R/\Z\to\R$ has bounded variation, and its cost is the total variation of $g$. For example, translating a vertical strip up by $s$ is a vertical shear of cost $2|s|$, since $g$ jumps by $s$ at each edge of the strip.
+
+A natural way to carry $A$ to $A_h$ is to refine the stripes step by step. A quarter turn of a square of side $\ell$ costs $\ell^2$, so turning all the squares of a grid of side $\ell$ costs one, however small $\ell$ is. Figure~\ref{f.refine} shows how such turns divide the period of the stripes by a factor $n$. Cut the torus into columns of width $\ell$, and translate the right half of each column up by $\nf{n\ell}2$, half a period of $A_{n\ell}$. Then each square of side $\ell$ in a column is covered on its left half or on its right half, and a quarter turn moves the covered half to the bottom. This carries $A_{n\ell}$ to $A_\ell$. Doing this at the widths $\ell=\nf1n,\nf1{n^2},\dots,n^{-J}$ carries $A$ to $A_h$ with $h=n^{-J}$.
 
 \begin{figure}[t]
 \centering
@@ -109,9 +111,9 @@ A natural way to do this is to refine the stripes step by step. A smooth flow th
 \end{minipage}
 \end{figure}
 
-The turns cost about one at each width, so about $J$ in total. The translations are the expensive part. Translating a vertical strip by $s$ costs $2|s|$, since the vertical velocity jumps by $s$ at each of the two edges of the strip. Each of the $\nf1\ell$ right halves is translated by $\nf{n\ell}2$, at cost $n\ell$, so the translations cost $n$ at each width and $BJ$ in total. Since $J=\log(1/h)/\log n$, this is at least a constant times $\log(1/h)$, whatever the choice of $n$, so this construction costs as much as Bressan's conjecture predicts.
+The turns cost one at each width, so $J$ in total. The translations are the expensive part. Each of the $\nf1\ell$ right halves is translated by $\nf{n\ell}2$, at cost $n\ell$, so the translations cost $n$ at each width and $nJ$ in total. Since $J=\log(1/h)/\log n$, this is at least a constant times $\log(1/h)$, whatever the choice of $n$, so this construction costs as much as Bressan's conjecture predicts.
 
-The main observation is that one family of shears can make the translations at all widths, at total cost $2n$ instead of $n$ at each width. This is easiest to see backward, as we assemble $A$ from the fine stripes $A_h$. Sweep a vertical line across the torus from left to right, and each time the line moves by a small distance $s$, move everything ahead of it, that is, to its right, up by $ns$. Ahead of the line the picture is still $A_h$, and we move it only by multiples of $h$, which does not change it. A strip that stays ahead of the line while the line moves by $\nf\ell2$ moves up by exactly $\nf{n\ell}2$, which is what the right half of a column of width $\ell$ needs. So, just after the line has passed a column, we exchange the right half of the column with a strip of the same width ahead of the line, and we exchange the two strips back once the line has moved by $\nf\ell2$ (Figure~\ref{f.exchange}). In between, the right half rides ahead of the line and moves up by $\nf{n\ell}2$, while the strip that took its place stays behind the line and does not move. The exchanges are made of half turns of rectangles of side at most $2\ell$, so, like the quarter turns, they cost about one at each width. Since the sweep serves every width at once, the total cost is of order $n+J$. Taking $n=J$ gives stripes of period $h=J^{-J}=e^{-J\log J}$ at cost of order $J$: faster than exponential.
+The main observation is that one family of shears can make the translations at all widths, at total cost $2n$ instead of $n$ at each width. This is easiest to see backward, as we assemble $A$ from the fine stripes $A_h$. Sweep a vertical line across the torus from left to right, and each time the line moves by a small distance $s$, move everything ahead of it, that is, to its right, up by $ns$. Ahead of the line the picture is still $A_h$, and we move it only by multiples of $h$, which does not change it. A strip that stays ahead of the line while the line moves by $\nf\ell2$ moves up by exactly $\nf{n\ell}2$, which is what the right half of a column of width $\ell$ needs. So, just after the line has passed a column, we exchange the right half of the column with a strip of the same width ahead of the line, and we exchange the two strips back once the line has moved by $\nf\ell2$ (Figure~\ref{f.exchange}). In between, the right half rides ahead of the line and moves up by $\nf{n\ell}2$, while the strip that took its place stays behind the line and does not move. The exchanges are made of half turns of rectangles of side at most $2\ell$, so, like the quarter turns, they cost about one at each width. Since the sweep serves every width at once, the total cost is of order $n+J$. Taking $n=J$ gives stripes of period $h=J^{-J}=e^{-J\log J}$ at cost of order $J$: faster than exponential. The following proposition makes this precise, and we prove it in Section~\ref{s.stripes}.
 
 \begin{figure}[t]
 \centering
@@ -119,13 +121,29 @@ The main observation is that one family of shears can make the translations at a
 \caption{One exchange, with the position $x_1$ horizontal and the position $t$ of the sweeping line vertical. Everything to the right of the line (shaded) moves up. When the line has just passed the column, its right half $R$ (blue) is exchanged with a strip $P$ of fine stripes ahead of the line (lower arrow); it rides up with the shaded region and is exchanged back half a column width later (upper arrow).}\label{f.exchange}
 \end{figure}
 
+\begin{proposition}\label{p.discrete}
+Let $n\geq8$ be a multiple of four, let $J\geq1$ be an integer, and let $h\coloneqq n^{-J}$. Then there is a composition $\Psi$ of turns and vertical shears of cost at most $2n+15J+3$ such that $\Psi(A)=A_h$.
+\end{proposition}
+
+To deduce Theorem~\ref{t.main}, we replace each map of Proposition~\ref{p.discrete} by a smooth flow of comparable cost. For the turns, \citet*[Section~7]{hsss} observed that a quarter turn of a square is the time-one map of a divergence-free vector field, the square vortex, whose derivative is a measure of total mass comparable to the cost of the turn. The square vortex is not smooth, but \citet[Proposition~2.1 and Section~6]{yz} and \citet[Section~3.1]{ez} turn a square with a stream function whose streamlines all have the same period, and a smooth version of their construction gives Lemma~\ref{l.turn} in the appendix.
+
+\begin{proof}[Proof of Theorem~\ref{t.main} from Proposition~\ref{p.discrete}]
+\emph{Step 1.} We construct the flow. Let $n\geq8$ be a multiple of four, and take the composition of Proposition~\ref{p.discrete} with $J=n$, which carries $A$ to $A_h$ with $h\coloneqq n^{-n}$. We replace each of its maps by a smooth flow. Each turn of a rectangle with longer side $s$ agrees, outside a set of area as small as we like, with the time-one map of a smooth divergence-free field that vanishes outside the rectangle and costs at most $Cs^2$ (Lemma~\ref{l.turn}). Each vertical shear of the composition translates finitely many vertical strips (Section~\ref{s.stripes}), and smoothing the jumps of $g$ gives a field $(0,g(x_1))$ of the same cost whose flow at time one agrees with the shear outside thin vertical strips. We run these flows one after the other, after smooth changes of time that are flat at the ends of their time intervals, and choose the small exceptional sets of total area less than $\nf{h^2}2$. This gives a smooth divergence-free field $b$ of cost at most $C(2n+15n+3)\leq C_1n$, for a constant $C_1$. Since all the maps are incompressible, $\Phi(1,\cdot)$ agrees with the composition outside a set of area less than $\nf{h^2}2$, so $\Phi(1,A)$ differs from $A_h$ on a set of area less than $h^2$.
+
+Now let $n$ be the largest multiple of four with $C_1n\leq M$. For $M\geq M_0$, we have $n\geq\max(8,\nf M{2C_1})$, so $h=e^{-n\log n}\leq e^{-2cM\log M}=\varepsilon^2$ for a small constant $c$.
+
+\emph{Step 2.} We prove both bounds of Theorem~\ref{t.main} at once. The function $x_2\mapsto\one_{A_h}(x)-\nf12$ is the derivative of a periodic function of $x_2$ with absolute value at most $\nf h8$. Integrating by parts on each vertical line therefore bounds $|\int_{\T^2}(\one_{A_h}-\nf12)u|$ by $\nf h8$ times the integral over $x_1$ of the total variation of $u$ on the vertical line through $x_1$. If $u$ is smooth, this is at most $\nf h8(\int_{\T^2}|\nabla u|^2)^{\nf12}$. If $u$ is the indicator of a ball of radius $\varepsilon<\nf14$, then the vertical lines that meet the ball fill an interval of width $2\varepsilon$, and $u$ has variation $2$ on each of them, so the bound is $\nf{\varepsilon h}2$. Since $\Phi(1,A)$ differs from $A_h$ on a set of area less than $h^2$, and $h\leq\varepsilon^2$, we get
+\begin{equation*}
+\biggl|\frac{|B\cap \Phi(1,A)|}{|B|}-\frac12\biggr|\leq\frac{\nf{\varepsilon h}2+h^2}{\pi\varepsilon^2}\leq\varepsilon\qquad\text{and}\qquad\biggl|\int_{\T^2}\Bigl(\one_{\Phi(1,A)}-\frac12\Bigr)u\biggr|\leq\frac{9h}8\Bigl(\int_{\T^2}(u^2+|\nabla u|^2)\Bigr)^{\nf12}\,,
+\end{equation*}
+and $\nf{9h}8\leq\varepsilon$.
+\end{proof}
+
 The velocity of the sweep jumps across the moving line, and after smoothing its gradient is concentrated near the line. In the $L^1$ norm a jump costs only its size, but in the $L^p$ norm for $p>1$ a smoothed jump is expensive. This is why the construction does not contradict the theorem of \citet{cdl}. \citet*[Section~6]{hsss} showed that the estimate behind their bound fails for the $L^1$ norm because of a vertical shear whose velocity jumps across a vertical line.
 
 \subsection{Optimality among turns and shears}
 
-The flow of Theorem~\ref{t.main} is a smooth version of a composition of turns and shears, and among such compositions its rate is optimal. A \textbf{turn} rotates an open rectangle in $\T^2$, with sides parallel to the axes and of length at most one, about its center by $\pi$, or, if the rectangle is a square, by $\pm\nf\pi2$. It fixes every point outside the rectangle, and its cost is the square of the longer side. A \textbf{vertical shear} is a map $(x_1,x_2)\mapsto(x_1,x_2+g(x_1))$ of $\T^2$, where $g\colon\R/\Z\to\R$ has bounded variation, and its cost is the total variation of $g$.
-
-Turns alone and shears alone mix at most exponentially fast in their cost, by the results of \citet{hsss} and \citet{shears} above. Combined, they reach the rate of Theorem~\ref{t.main}, and the following theorem shows that they cannot do better.
+Turns alone and shears alone mix at most exponentially fast in their cost, by the results of \citet{hsss} and \citet{shears} above. Combined, they reach the rate of Theorem~\ref{t.main}, by Proposition~\ref{p.discrete}, and the following theorem shows that they cannot do better.
 
 \begin{theorem}\label{t.lower}
 There is a constant $C$ with the following property. Let $0<\kappa<\nf12$ and $\varepsilon>0$, and let $\Psi$ be a composition of turns and vertical shears of total cost $M$. If $\Psi(A)$ differs on a set of area at most $\nf\kappa8$ from a set $E$ such that every ball $B$ of radius $\varepsilon$ satisfies $\kappa|B|\leq|B\cap E|\leq(1-\kappa)|B|$, then
@@ -134,11 +152,11 @@ There is a constant $C$ with the following property. Let $0<\kappa<\nf12$ and $\
 \end{equation*}
 \end{theorem}
 
-The proof shows more: if the turns of $\Psi$ cost $\rho$ and its shears cost $\sigma$, then $\sigma+(1+\log\log(1/\varepsilon))\rho\geq c\kappa\log(1/\varepsilon)$ for small $\varepsilon$, so only the turns benefit from the factor $\log\log(1/\varepsilon)$. The flow of Theorem~\ref{t.main} comes from a composition of turns and vertical shears (Proposition~\ref{p.discrete}), so Theorem~\ref{t.lower} is sharp up to constants depending only on $\kappa$. For general smooth incompressible flows, the optimal rate is unknown: the mixing scale is at least $\exp(-e^{CM})$ \citep{loglog}, and it can be as small as $e^{-cM\log M}$.
+The proof shows more: if the turns of $\Psi$ cost $\rho$ and its shears cost $\sigma$, then $\sigma+(1+\log\log(1/\varepsilon))\rho\geq c\kappa\log(1/\varepsilon)$ for small $\varepsilon$, so only the turns benefit from the factor $\log\log(1/\varepsilon)$. By Proposition~\ref{p.discrete}, Theorem~\ref{t.lower} is sharp up to constants depending only on $\kappa$. For general smooth incompressible flows, the optimal rate is unknown: the mixing scale is at least $\exp(-e^{CM})$ \citep{loglog}, and it can be as small as $e^{-cM\log M}$.
 
 \subsection{Outline}
 
-In Section~\ref{s.stripes} we write the construction as an explicit list of moves and track what it does, column by column. The main point is that columns of different widths do not interfere: the columns that act while a right half waits are much narrower and lie between the two exchanged strips. In Section~\ref{s.smooth} we replace each turn by a smooth flow, using a vector field whose streamlines all have the same period, and we prove Theorem~\ref{t.main}.
+In Section~\ref{s.stripes} we prove Proposition~\ref{p.discrete}. We write the construction as an explicit list of moves and track what it does, column by column. The main point is that columns of different widths do not interfere: the columns that act while a right half waits are much narrower and lie between the two exchanged strips.
 
 In Section~\ref{s.lower} we prove Theorem~\ref{t.lower}. As \citet*{cdl} did for flows, we follow the logarithm of the distance between two points that start at distance at most $\varepsilon$. Mixing forces it to grow by about $\log(1/\varepsilon)$ for a fraction $\kappa$ of the pairs. We give the vertical distance less weight, dividing it by $1+\log(1/\varepsilon)$. Then, on average, a vertical shear increases the logarithm by at most twice its cost, while a turn increases it by at most a constant times $1+\log\log(1/\varepsilon)$ times its cost.
 
@@ -150,7 +168,7 @@ A Lean~4 formalization of this paper is maintained in the folder \texttt{lean} o
 \begin{center}
 \url{https://github.com/nitromannitol/Bressan-Mixing}
 \end{center}
-It verifies every theorem, proposition and lemma of this paper. It also proves the following extensions, among others listed in its documentation:
+It verifies every theorem and proposition of this paper. It also proves the following extensions, among others listed in its documentation:
 \begin{itemize}
 \item Bressan's second conjecture, on separating two nearby sets, also fails, in every dimension.
 \item Theorem~\ref{t.lower} also holds when horizontal shears are allowed.
@@ -164,10 +182,6 @@ The proofs in this paper were found by AI agents, in a loop between GPT-6.2 Astr
 \section{Stripes from turns and one family of shears}\label{s.stripes}
 
 In this section we prove Proposition~\ref{p.discrete}, which makes the construction of Section~\ref{s.idea} precise. It is convenient to keep track of the picture column by column. At every stage of the construction, the torus is cut into vertical strips, and in each strip the set is a family of horizontal stripes: for some \textbf{period} $p$ and \textbf{phase} $a$, it is $\{0\leq(x_2-a)\bmod p<\nf p2\}$. For example, $A_p$ has phase zero in every strip. The construction only changes periods and phases, and it does so in three simple ways.
-
-\begin{proposition}\label{p.discrete}
-Let $n\geq8$ be a multiple of four, let $J\geq1$ be an integer, and let $h\coloneqq n^{-J}$. Then there is a composition $\Psi$ of turns and vertical shears of cost at most $2n+15J+3$ such that $\Psi(A)=A_h$.
-\end{proposition}
 
 It is easier to build the map in reverse. We construct a composition $W$ of turns and vertical shears that carries $A_h$ to $A$, and take $\Psi=W^{-1}$; inverting a turn or a shear does not change its cost.
 
@@ -225,56 +239,6 @@ We claim that $W$ produces the same periods and phases as $W_0$, except in the s
 \emph{Step 3.} We show that $W$ costs at most $2n+15J+3$. The $\nf4h$ shears of the sweep each cost $\nf{nh}2$, so together they cost $2n$. At each width, the quarter turns cost $1$ and the swaps cost at most $14$. The direct translations of the last two columns of each width cost $2n\ell$, and $2n(h+nh+\dots+\nf1n)\leq\nf{2n}{(n-1)}<3$. Summing over the $J$ widths gives the bound.
 \end{proof}
 
-\section{Smooth flows}\label{s.smooth}
-
-In this section we replace each map of Proposition~\ref{p.discrete} by a smooth divergence-free flow and prove Theorem~\ref{t.main}. For the turns, we use a vector field whose streamlines all have the same period.
-
-\begin{lemma}\label{l.turn}
-Let $0<s\leq1$, and let $\phi$ be a turn of a rectangle with longer side $s$. Then for every $\eta>0$ there is a smooth divergence-free vector field on $[0,1]\times \T^2$, vanishing outside the rectangle, whose time-one map agrees with $\phi$ outside a set of area less than $\eta$, and whose cost is at most $Cs^2$.
-\end{lemma}
-
-\begin{proof}
-\emph{Step 1.} We find a vector field that rotates the square $(-1,1)^2$ by $\nf\pi2$. For an integer $p\geq1$, let $H(x)\coloneqq\frac12(x_1^{2p}+x_2^{2p})^{\nf1p}$. In polar coordinates, $H(r\cos\theta,r\sin\theta)=\frac12r^2q(\theta)$, where $q(\theta)\coloneqq(\cos^{2p}\theta+\sin^{2p}\theta)^{\nf1p}$ lies in $[\nf12,1]$ and has period $\nf\pi2$. The vector field $v\coloneqq(-\partial_2H,\partial_1H)$ is divergence-free and tangent to the level curves of $H$. Since $H$ is homogeneous of degree two, $x\cdot\nabla H(x)=2H(x)$, so the angle $\theta$ of a moving point satisfies
-\begin{equation*}
-\frac{d\theta}{dt}=\frac{x\cdot\nabla H(x)}{|x|^2}=\frac{2H(x)}{|x|^2}=q(\theta)\,.
-\end{equation*}
-So every point turns by $\nf\pi2$ in the same time $T\coloneqq\int_0^{\nf\pi2}d\theta/q(\theta)\leq\pi$, and since $q$ has period $\nf\pi2$, the flow of $v$ at time $T$ is the rotation by $\nf\pi2$.
-
-\emph{Step 2.} We cut this field off near the center and near the boundary of the square. Let $0<\alpha<\beta<\nf12$, and let $\chi\colon\R\to[0,1]$ be smooth, zero outside $(0,\nf12)$, equal to one on $[\alpha,\beta]$, nondecreasing on $(0,\alpha)$ and nonincreasing on $(\beta,\nf12)$. The field $\chi(H)v$ is smooth and divergence-free, since it is the rotated gradient of a function of $H$, and it vanishes near the origin and outside $\{H<\nf12\}$, which lies inside the square. It moves points along the same curves as $v$, so its flow at time $T$ is the rotation by $\nf\pi2$ on $\{\alpha\leq H\leq\beta\}$. In polar coordinates $r\,dr=dH/q(\theta)$, so the set $\{H<\alpha\}\cup\{\beta<H<\nf12\}$ has area at most $4\pi(\alpha+\nf12-\beta)$. The area of the four corners of the square outside $\{H<\nf12\}$ tends to zero as $p\to\infty$. Choosing $p$ large, $\alpha$ small and $\beta$ close to $\nf12$ makes the set where the flow is not the rotation as small as we like (Figure~\ref{f.turn}).
-
-\begin{figure}[t]
-\centering
-\begin{minipage}[c]{0.3\textwidth}
-\centering
-\includegraphics[width=\textwidth]{figures/turn}
-\end{minipage}\hfill
-\begin{minipage}[c]{0.64\textwidth}
-\caption{Level curves of $H$ in the square. Every point moves along its level curve and turns by a quarter in the same time. After the cutoff, the flow is this rotation in the shaded region.}\label{f.turn}
-\end{minipage}
-\end{figure}
-
-\emph{Step 3.} We show that the cut-off field costs at most $16\pi$. The function $H$ is convex, so its matrix of second derivatives is positive semidefinite, and its Frobenius norm is at most its trace $\Delta H$. Moreover $|\nabla H|\leq1$ on $\{H<\nf12\}$, since there $|\nabla H|=\sqrt{2H}\,|\nabla\sqrt{2H}|$, and $\sqrt{2H}=(x_1^{2p}+x_2^{2p})^{\nf1{2p}}$ is $1$-Lipschitz. By the product rule and an integration by parts, we get
-\begin{align*}
-\int|D(\chi(H)v)|\,dx&\leq\int\chi(H)\Delta H\,dx+\int|\chi'(H)||\nabla H|^2\,dx\\
-&\leq2\int|\chi'(H)|\,dx\leq2\cdot4\pi\int_0^{\nf12}|\chi'(s)|\,ds=16\pi\,.
-\end{align*}
-The fields $\pm T\chi(H)v$ and $2T\chi(H)v$, run for unit time, give the rotations by $\pm\nf\pi2$ and by $\pi$, at cost at most $32\pi^2$.
-
-\emph{Step 4.} We conclude for a general rectangle. The affine map that carries $(-1,1)^2$ onto the rectangle, scaling each axis by half the corresponding side, carries the fields of Step~3 to divergence-free fields that vanish outside the rectangle and whose time-one maps are its half turn and, if it is a square, its quarter turns. It multiplies each entry of the matrix of spatial derivatives by at most the ratio of the longer side to the shorter one, and areas by a quarter of the product of the sides, so it multiplies the cost by at most $\nf{s^2}4$.
-\end{proof}
-
-\begin{proof}[Proof of Theorem~\ref{t.main}]
-\emph{Step 1.} We construct the flow. Let $n\geq8$ be a multiple of four, and take the composition of Proposition~\ref{p.discrete} with $J=n$, which carries $A$ to $A_h$ with $h\coloneqq n^{-n}$. We replace each of its maps by a smooth flow. Each vertical shear translates finitely many vertical strips; smoothing its jumps gives a field $(0,g(x_1))$ of the same cost whose flow at time one agrees with the shear outside thin vertical strips. Each turn we replace by the flow of Lemma~\ref{l.turn}. We run these flows one after the other, after smooth changes of time that are flat at the ends of their time intervals, and choose the small exceptional sets of total area less than $\nf{h^2}2$. This gives a smooth divergence-free field $b$ of cost at most $C(2n+15n+3)\leq C_1n$, for a constant $C_1$. Since all the maps are incompressible, $\Phi(1,\cdot)$ agrees with the composition outside a set of area less than $\nf{h^2}2$, so $\Phi(1,A)$ differs from $A_h$ on a set of area less than $h^2$.
-
-Now let $n$ be the largest multiple of four with $C_1n\leq M$. For $M\geq M_0$, we have $n\geq\max(8,\nf M{2C_1})$, so $h=e^{-n\log n}\leq e^{-2cM\log M}=\varepsilon^2$ for a small constant $c$.
-
-\emph{Step 2.} We prove both bounds of Theorem~\ref{t.main} at once. The function $x_2\mapsto\one_{A_h}(x)-\nf12$ is the derivative of a periodic function of $x_2$ with absolute value at most $\nf h8$. Integrating by parts on each vertical line therefore bounds $|\int_{\T^2}(\one_{A_h}-\nf12)u|$ by $\nf h8$ times the integral over $x_1$ of the total variation of $u$ on the vertical line through $x_1$. If $u$ is smooth, this is at most $\nf h8(\int_{\T^2}|\nabla u|^2)^{\nf12}$. If $u$ is the indicator of a ball of radius $\varepsilon<\nf14$, then the vertical lines that meet the ball fill an interval of width $2\varepsilon$, and $u$ has variation $2$ on each of them, so the bound is $\nf{\varepsilon h}2$. Since $\Phi(1,A)$ differs from $A_h$ on a set of area less than $h^2$, and $h\leq\varepsilon^2$, we get
-\begin{equation*}
-\biggl|\frac{|B\cap \Phi(1,A)|}{|B|}-\frac12\biggr|\leq\frac{\nf{\varepsilon h}2+h^2}{\pi\varepsilon^2}\leq\varepsilon\qquad\text{and}\qquad\biggl|\int_{\T^2}\Bigl(\one_{\Phi(1,A)}-\frac12\Bigr)u\biggr|\leq\frac{9h}8\Bigl(\int_{\T^2}(u^2+|\nabla u|^2)\Bigr)^{\nf12}\,,
-\end{equation*}
-and $\nf{9h}8\leq\varepsilon$.
-\end{proof}
-
 \section{Optimality for turns and vertical shears}\label{s.lower}
 
 In this section we prove Theorem~\ref{t.lower}. As \citet{cdl} did for flows, we follow the distance between two nearby points, here under the maps of $\Psi^{-1}$ in turn. Mixing forces many pairs far apart. We show that, on average, a vertical shear or a turn stretches distances only a little, if we measure vertical distances with less weight. For $y,z\in \T^2$, let $d_1(y,z)$ and $d_2(y,z)$ be the distances in $\R/\Z$ between their first coordinates and between their second coordinates, and let
@@ -319,6 +283,45 @@ Let $\varepsilon_0$ be small, and write $L\coloneqq\log(1/\varepsilon)$. If $\va
 
 \citet*[Theorem~7.1]{hsss} proved the bound for quarter turns of squares alone in another way.
 
+\appendix
+
+\section{Smooth turns}
+
+The following lemma is a smooth version of the rotating fields of \citet{yz} and \citet{ez}.
+
+\begin{lemma}\label{l.turn}
+Let $0<s\leq1$, and let $\phi$ be a turn of a rectangle with longer side $s$. Then for every $\eta>0$ there is a smooth divergence-free vector field on $[0,1]\times \T^2$, vanishing outside the rectangle, whose time-one map agrees with $\phi$ outside a set of area less than $\eta$, and whose cost is at most $Cs^2$.
+\end{lemma}
+
+\begin{figure}[t]
+\centering
+\begin{minipage}[c]{0.3\textwidth}
+\centering
+\includegraphics[width=\textwidth]{figures/turn}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.64\textwidth}
+\caption{Level curves of $H$ in the square. Every point moves along its level curve and turns by a quarter in the same time. After the cutoff, the flow is this rotation in the shaded region.}\label{f.turn}
+\end{minipage}
+\end{figure}
+
+\begin{proof}
+\emph{Step 1.} We find a vector field that rotates the square $(-1,1)^2$ by $\nf\pi2$. For an integer $p\geq1$, let $H(x)\coloneqq\frac12(x_1^{2p}+x_2^{2p})^{\nf1p}$ (Figure~\ref{f.turn}). In polar coordinates, $H=\frac12r^2q(\theta)$, where $q(\theta)\coloneqq(\cos^{2p}\theta+\sin^{2p}\theta)^{\nf1p}$ lies in $[\nf12,1]$ and has period $\nf\pi2$. The field $v\coloneqq(-\partial_2H,\partial_1H)$ is divergence-free and tangent to the level curves of $H$, and since $x\cdot\nabla H(x)=2H(x)$, the angle of a moving point satisfies
+\begin{equation*}
+\frac{d\theta}{dt}=\frac{x\cdot\nabla H(x)}{|x|^2}=q(\theta)\,.
+\end{equation*}
+So every point turns by $\nf\pi2$ in the same time $T\coloneqq\int_0^{\nf\pi2}d\theta/q(\theta)\leq\pi$, and since $q$ has period $\nf\pi2$, the flow of $v$ at time $T$ is the rotation by $\nf\pi2$.
+
+\emph{Step 2.} We cut this field off near the center and near the boundary of the square. Let $0<\alpha<\beta<\nf12$, and let $\chi\colon\R\to[0,1]$ be smooth, zero outside $(0,\nf12)$, equal to one on $[\alpha,\beta]$, and with $\int|\chi'|=2$. The field $\chi(H)v$ is the rotated gradient of a function of $H$, so it is smooth and divergence-free, it vanishes near the origin and outside $\{H<\nf12\}$, and it moves points along the same curves as $v$. So its flow at time $T$ is the rotation on $\{\alpha\leq H\leq\beta\}$. In polar coordinates $dx=r\,dr\,d\theta=dH\,d\theta/q(\theta)$, so the rest of the square has area at most $4\pi(\alpha+\nf12-\beta)$ plus the area of $\{H\geq\nf12\}$, which tends to zero as $p\to\infty$.
+
+\emph{Step 3.} We show that the cut-off field costs at most $16\pi$. Since $H$ is convex, its matrix of second derivatives has Frobenius norm at most $\Delta H$. Moreover $|\nabla H|\leq1$ on $\{H<\nf12\}$, since $\nabla H=\sqrt{2H}\,\nabla\sqrt{2H}$ and $\sqrt{2H}$ is a norm that is at most the Euclidean norm. By the product rule and an integration by parts,
+\begin{equation*}
+\int|D(\chi(H)v)|\,dx\leq\int\chi(H)\Delta H\,dx+\int|\chi'(H)||\nabla H|^2\,dx\leq2\int|\chi'(H)|\,dx\leq16\pi\,.
+\end{equation*}
+Running $T\chi(H)v$, $-T\chi(H)v$ or $2T\chi(H)v$ for unit time gives the quarter turns and the half turn of the square, at cost at most $32\pi^2$.
+
+\emph{Step 4.} We conclude for a general rectangle. The affine map that carries $(-1,1)^2$ onto a rectangle with sides $a\leq s$ carries these fields to divergence-free fields that vanish outside the rectangle and whose time-one maps are its half turn and, if it is a square, its quarter turns. It multiplies the derivative by at most $\nf sa$ and areas by $\nf{as}4$, so it multiplies the cost by at most $\nf{s^2}4$.
+\end{proof}
+
 \begin{thebibliography}{10}
 
 \bibitem[Bou-Rabee and Cooperman(2026)]{loglog}
@@ -341,10 +344,20 @@ G.~Crippa and C.~De~Lellis.
 \newblock Estimates and regularity results for the {D}i{P}erna--{L}ions flow.
 \newblock \emph{J. Reine Angew. Math.}, 616:15--46, 2008.
 
+\bibitem[Elgindi and Zlato{\v{s}}(2019)]{ez}
+T.~M. Elgindi and A.~Zlato{\v{s}}.
+\newblock Universal mixers in all dimensions.
+\newblock \emph{Adv. Math.}, 356:106807, 2019.
+
 \bibitem[Had{\v{z}}i{\'c} et~al.(2018)Had{\v{z}}i{\'c}, Seeger, Smart, and Street]{hsss}
 M.~Had{\v{z}}i{\'c}, A.~Seeger, C.~K. Smart, and B.~Street.
 \newblock Singular integrals and a problem on mixing flows.
 \newblock \emph{Ann. Inst. H. Poincar\'e C Anal. Non Lin\'eaire}, 35(4):921--943, 2018.
+
+\bibitem[Yao and Zlato{\v{s}}(2017)]{yz}
+Y.~Yao and A.~Zlato{\v{s}}.
+\newblock Mixing and un-mixing by incompressible flows.
+\newblock \emph{J. Eur. Math. Soc.}, 19(7):1911--1948, 2017.
 
 \end{thebibliography}
 
