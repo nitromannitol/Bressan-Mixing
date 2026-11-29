@@ -183,12 +183,19 @@ The construction uses three moves.
 
 \subsection{The sweep}
 
-We give each move a number, its \textbf{label}, which is the position of the sweeping line $\{x_1=t\}$ when the move is made, and we let $W$ be the composition of the moves in increasing order of their labels.
-
-At each odd multiple $t$ of $\nf h8$ in $(0,1)$, we translate the strip $(t,1)\times(\R/\Z)$ up by $\nf{Bh}4$. For each width $\ell\in\{h,Bh,\dots,\nf1B\}$, we use the columns between consecutive multiples of $\ell$ in the first coordinate. When the line is a quarter of the width $\ell$ past the right edge of a column, we make the quarter turns of the column and exchange its right half $R$ with the strip $P$ of the same width at distance $\ell$ to the right of the column. When the line has moved by a further $\nf\ell2$, we exchange $R$ and $P$ back (Figure~\ref{f.exchange}). For the last two columns of each width, $P$ would leave $[0,1)^2$; for them we instead translate $R$ up by $\nf{B\ell}2$ right after the quarter turns.
+The composition $W$ makes the following moves. Each move has a \textbf{label}, the position of the sweeping line $\{x_1=t\}$ when it is made, and $W$ makes the moves in increasing order of their labels, and moves with the same label in the order listed.
+\begin{enumerate}
+\item For each odd multiple $t$ of $\nf h8$ in $(0,1)$, with label $t$: translate the strip $(t,1)\times(\R/\Z)$ up by $\nf{Bh}4$.
+\item For each width $\ell\in\{h,Bh,\dots,\nf1B\}$ and each column $[e-\ell,e)\times(\R/\Z)$, where $e\leq1$ is a positive multiple of $\ell$, let $R\coloneqq[e-\nf\ell2,e)\times(\R/\Z)$ be its right half and $P\coloneqq[e+\ell,e+\nf{3\ell}2)\times(\R/\Z)$.
+\begin{enumerate}
+\item With label $e+\nf\ell4$: make the quarter turns of the column. Then, if $e\leq1-2\ell$, exchange $R$ and $P$; otherwise translate $R$ up by $\nf{B\ell}2$.
+\item If $e\leq1-2\ell$, with label $e+\nf{3\ell}4$: exchange $R$ and $P$ again.
+\end{enumerate}
+\end{enumerate}
+In words, just after the line passes a column, the column makes its quarter turns and parks its right half in $P$, ahead of the line; it takes the right half back when the line has moved by a further $\nf\ell2$ (Figure~\ref{f.exchange}). The last two columns of each width, whose strip $P$ would leave $[0,1)^2$, translate their right half directly.
 
 \begin{proof}[Proof of Proposition~\ref{p.discrete}]
-\emph{Step 1.} We show that, while a column of width $\ell$ waits, every other column acts between $R$ and $P$. Both labels of the column lie strictly between its right edge and the next multiple of $\ell$. Every label of a wider column is a multiple of $\ell$, since four divides $B$, and the labels of the other columns of width $\ell$ lie between other consecutive multiples of $\ell$. So a column that acts while this one waits has width at most $\nf\ell B$, and it acts within twice its width of the line, hence within $\nf\ell4$ of the line. This lies in the gap of width $\ell$ between $R$ and $P$. The same argument shows that different columns act at different labels.
+\emph{Step 1.} We show that, while a column of width $\ell$ waits, every other column acts between $R$ and $P$. Its labels $e+\nf\ell4$ and $e+\nf{3\ell}4$ lie strictly between the consecutive multiples $e$ and $e+\ell$ of $\ell$. Every label of a wider column is a multiple of $\ell$, since four divides $B$, and the labels of the other columns of width $\ell$ lie between other consecutive multiples of $\ell$. So a column that acts while this one waits has width at most $\nf\ell B$, and it acts within twice its width of the line, hence within $\nf\ell4$ of the line. This lies in the gap of width $\ell$ between $R$ and $P$. The same argument shows that different columns act at different labels.
 
 \emph{Step 2.} We show that $W(A_h)=A$ by following periods and phases. Let $W_0$ be the composition in which each column makes its quarter turns and then translates $R$ up by $\nf{B\ell}2$, at its first label, with no shears and no exchanges. In $W_0$, a column acts after the narrower columns inside it, since they end no later and act earlier. So when a column of width $\ell$ acts, it has period $\ell$ and phase zero, and afterwards it has period $B\ell$ and phase zero. Hence $W_0(A_h)=A$.
 
