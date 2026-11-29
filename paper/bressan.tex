@@ -29,7 +29,7 @@
 \begin{document}
 
 \begin{abstract}
-We show that the two halves of the torus can be mixed to scale $\varepsilon$ by a smooth area-preserving flow whose velocity gradient has space-time $L^1$ norm of order $\log(1/\varepsilon)/\log\log(1/\varepsilon)$. This answers a question of Bressan (2003), who conjectured that order $\log(1/\varepsilon)$ is necessary. Among compositions of turns and vertical shears, this cost is optimal.
+We show that the two halves of the torus can be mixed to scale $\varepsilon$ by a smooth incompressible flow whose velocity gradient has space-time $L^1$ norm of order $\log(1/\varepsilon)/\log\log(1/\varepsilon)$. This answers a question of Bressan (2003), who conjectured that order $\log(1/\varepsilon)$ is necessary. Among compositions of turns and vertical shears, this cost is optimal.
 \end{abstract}
 
 \maketitle
@@ -77,7 +77,7 @@ for all $\Omega\subseteq \T^2$ and $t\in[0,1]$. Then there is a constant $C$ dep
 
 \subsection{Faster than exponential mixing}
 
-We show that mixing can be faster than exponential, for both mixing scales, even with area-preserving flows.
+We show that mixing can be faster than exponential, for both mixing scales, even with incompressible flows.
 
 \begin{theorem}\label{t.main}
 There are constants $c>0$ and $M_0$ with the following property. For every $M\geq M_0$, there is a smooth divergence-free vector field $b$ on $[0,1]\times \T^2$ with $\|D_xb\|_{L^1}\leq M$ whose flow satisfies, with $\varepsilon\coloneqq e^{-cM\log M}$,
@@ -134,7 +134,7 @@ There is a constant $C$ with the following property. Let $0<\kappa<\nf12$ and $\
 \end{equation*}
 \end{theorem}
 
-The proof shows more: if the turns of $\Psi$ cost $\rho$ and its shears cost $\sigma$, then $\sigma+(1+\log\log(1/\varepsilon))\rho\geq c\kappa\log(1/\varepsilon)$ for small $\varepsilon$, so only the turns benefit from the factor $\log\log(1/\varepsilon)$. The flow of Theorem~\ref{t.main} comes from a composition of turns and vertical shears (Proposition~\ref{p.discrete}), so Theorem~\ref{t.lower} is sharp up to constants depending only on $\kappa$. For general smooth area-preserving flows, the optimal rate is unknown: the mixing scale is at least $\exp(-e^{CM})$ \citep{loglog}, and it can be as small as $e^{-cM\log M}$.
+The proof shows more: if the turns of $\Psi$ cost $\rho$ and its shears cost $\sigma$, then $\sigma+(1+\log\log(1/\varepsilon))\rho\geq c\kappa\log(1/\varepsilon)$ for small $\varepsilon$, so only the turns benefit from the factor $\log\log(1/\varepsilon)$. The flow of Theorem~\ref{t.main} comes from a composition of turns and vertical shears (Proposition~\ref{p.discrete}), so Theorem~\ref{t.lower} is sharp up to constants depending only on $\kappa$. For general smooth incompressible flows, the optimal rate is unknown: the mixing scale is at least $\exp(-e^{CM})$ \citep{loglog}, and it can be as small as $e^{-cM\log M}$.
 
 \subsection{Outline}
 
@@ -264,7 +264,7 @@ The fields $\pm T\chi(H)v$ and $2T\chi(H)v$, run for unit time, give the rotatio
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{t.main}]
-\emph{Step 1.} We construct the flow. Let $n\geq8$ be a multiple of four, and take the composition of Proposition~\ref{p.discrete} with $J=n$, which carries $A$ to $A_h$ with $h\coloneqq n^{-n}$. We replace each of its maps by a smooth flow. Each vertical shear translates finitely many vertical strips; smoothing its jumps gives a field $(0,g(x_1))$ of the same cost whose flow at time one agrees with the shear outside thin vertical strips. Each turn we replace by the flow of Lemma~\ref{l.turn}. We run these flows one after the other, after smooth changes of time that are flat at the ends of their time intervals, and choose the small exceptional sets of total area less than $\nf{h^2}2$. This gives a smooth divergence-free field $b$ of cost at most $C(2n+15n+3)\leq C_1n$, for a constant $C_1$. Since all the maps preserve area, $\Phi(1,\cdot)$ agrees with the composition outside a set of area less than $\nf{h^2}2$, so $\Phi(1,A)$ differs from $A_h$ on a set of area less than $h^2$.
+\emph{Step 1.} We construct the flow. Let $n\geq8$ be a multiple of four, and take the composition of Proposition~\ref{p.discrete} with $J=n$, which carries $A$ to $A_h$ with $h\coloneqq n^{-n}$. We replace each of its maps by a smooth flow. Each vertical shear translates finitely many vertical strips; smoothing its jumps gives a field $(0,g(x_1))$ of the same cost whose flow at time one agrees with the shear outside thin vertical strips. Each turn we replace by the flow of Lemma~\ref{l.turn}. We run these flows one after the other, after smooth changes of time that are flat at the ends of their time intervals, and choose the small exceptional sets of total area less than $\nf{h^2}2$. This gives a smooth divergence-free field $b$ of cost at most $C(2n+15n+3)\leq C_1n$, for a constant $C_1$. Since all the maps are incompressible, $\Phi(1,\cdot)$ agrees with the composition outside a set of area less than $\nf{h^2}2$, so $\Phi(1,A)$ differs from $A_h$ on a set of area less than $h^2$.
 
 Now let $n$ be the largest multiple of four with $C_1n\leq M$. For $M\geq M_0$, we have $n\geq\max(8,\nf M{2C_1})$, so $h=e^{-n\log n}\leq e^{-2cM\log M}=\varepsilon^2$ for a small constant $c$.
 
@@ -281,7 +281,7 @@ In this section we prove Theorem~\ref{t.lower}. As \citet{cdl} did for flows, we
 \begin{equation*}
 d(y,z)\coloneqq\max\Bigl\{\varepsilon,\,d_1(y,z),\,\frac{d_2(y,z)}{1+\log(1/\varepsilon)}\Bigr\}\,.
 \end{equation*}
-Let $y$ be a uniformly random point of $\T^2$ and, given $y$, let $z$ be a uniformly random point of the ball of radius $\varepsilon$ about $y$. Since turns and vertical shears preserve area, the images of $y$ and of $z$ under every composition of these maps are uniform on $\T^2$.
+Let $y$ be a uniformly random point of $\T^2$ and, given $y$, let $z$ be a uniformly random point of the ball of radius $\varepsilon$ about $y$. Since turns and vertical shears are incompressible, the images of $y$ and of $z$ under every composition of these maps are uniform on $\T^2$.
 
 \begin{proof}[Proof of Theorem~\ref{t.lower}]
 \emph{Step 1.} We show that
