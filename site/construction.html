@@ -14,7 +14,7 @@
   table.wikitable th { background: rgba(128,128,128,0.12); }
   figure img { background: #fff; }
 </style>
-<script>window.QUIET_LABELS = true;</script>
+<script>window.QUIET_LABELS = true; window.FORWARD_TIME = true;</script>
 <script defer src="vendor/katex/katex.min.js"></script>
 <script defer src="vendor/katex/contrib/auto-render.min.js"></script>
 <script defer src="construction.js"></script>
@@ -63,7 +63,7 @@
     <li><a href="#goal"><span class="n">1</span>The goal: thin stripes</a></li>
     <li><a href="#step"><span class="n">2</span>One refinement step</a></li>
     <li><a href="#naive"><span class="n">3</span>Doing the steps one after the other</a></li>
-    <li><a href="#sweep"><span class="n">4</span>The key idea: one sweep for every step</a>
+    <li><a href="#sweep"><span class="n">4</span>Making all the shifts at once</a>
       <ol>
         <li><a href="#needs"><span class="n">4.1</span>What one column needs</a></li>
         <li><a href="#sweepline"><span class="n">4.2</span>The sweep</a></li>
@@ -130,29 +130,30 @@
 </ul>
 <p>So every step costs about the same, and most of it is the translations. The total grows in proportion to the number of steps, and the number of steps is the number of times you must divide by the factor to get from the height of the torus down to the period you want. That is a multiple of the logarithm of one over the period: exactly the rate of Bressan's conjecture. To do better, we must avoid paying for the translations at every step.</p>
 
-<h2 id="sweep"><span class="num">4</span>The key idea: one sweep for every step</h2>
-<p>From here on, $n$ is the factor by which each step divides the period, and $\ell$ is the width of the columns at a given step. It is easiest to describe the construction backward: we build the lower half <em>from</em> the thin stripes, and the flow we want runs everything in reverse. Running a move backward costs the same as running it forward.</p>
+<h2 id="sweep"><span class="num">4</span>Making all the shifts at once</h2>
+<p>From here on, $n$ is the factor by which each step divides the period, and $\ell$ is the width of the columns at a given step.</p>
 
 <h3 id="needs"><span class="num">4.1</span>What one column needs</h3>
-<p>Going backward, a column of width $\ell$ starts with stripes of period $\ell$ and must end with stripes of period $n\ell$ (Figure 2, read from right to left). It does this in two moves. First it turns its squares, which is cheap. Then its right half, which we call $R$, must rise by half the new period, $\frac{n\ell}2$. That rise is the expensive part: done by its own shear it costs $n\ell$, so $n$ for all the columns of one width, and $n$ again at every step.</p>
+<p>A column of width $\ell$ starts with stripes of period $n\ell$ and must end with stripes of period $\ell$ (Figure 2). It does this in two moves. First its right half, which we call $R$, moves by half the old period, $\frac{n\ell}2$. Then the column turns its squares, which is cheap. Moving $R$ is the expensive part: done by its own shear it costs $n\ell$, so $n$ for all the columns of one width, and $n$ again at every step.</p>
 
 <h3 id="sweepline"><span class="num">4.2</span>The sweep</h3>
-<p>Instead, one motion makes all these rises. A vertical line moves across the torus from left to right, and everything to its right rises as it goes: <em>whenever the line moves by a distance $d$, everything to its right rises by $nd$</em>.</p>
-<p>Something that stays to the right of the line while the line moves by $d$ rises by exactly $nd$. The right half $R$ of a column of width $\ell$ needs to rise by $\frac{n\ell}2$, so it should stay to the right of the line while the line moves by $\frac\ell2$, half a column width. This works for every width at once: a wide column needs a big rise and stays there for a long time, a narrow column needs a small rise and stays there for a short time. Over the whole crossing the sweep lifts by $n$ in total and costs about $2n$, paid once, not once per step.</p>
+<p>Instead, one motion makes all these moves. A vertical line moves across the torus from right to left, and everything to its right moves down as it goes: <em>whenever the line moves by a distance $d$, everything to its right moves down by $nd$</em>.</p>
+<p>To the right of the line the work is already done: the torus there holds the final thin stripes, of some tiny period $h$. The sweep moves in small jumps, each a whole multiple of $h$, so after each jump the thin stripes look exactly as before.</p>
+<p>Something that stays to the right of the line while the line moves by $d$ moves down by exactly $nd$. The right half $R$ of a column of width $\ell$ needs to move by $\frac{n\ell}2$, so it should stay to the right of the line while the line moves by $\frac\ell2$, half a column width. This works for every width at once: a wide column needs a big move and stays there for a long time, a narrow column needs a small move and stays there for a short time. Over the whole crossing the sweep moves things down by $n$ in total and costs about $2n$, paid once, not once per step.</p>
 
 <h3 id="ahead"><span class="num">4.3</span>Moving the right half ahead of the line</h3>
 <figure class="thumb wide" id="fig-4">
   <img src="img/exchange.svg" alt="Space-time picture of the two swaps of one column" style="width:100%;max-width:620px;display:block;margin:0 auto">
-  <figcaption><p class="cap"><b>Figure 4.</b> The two swaps of one column. Horizontal: position across the torus. Vertical: position of the line, which is the diagonal. Everything to the right of the line (shaded) rises. Blue: what $R$ held at the start. Pale: the thin stripes that $P$ held. The two arrows are the swaps.</p></figcaption>
+  <figcaption><p class="cap"><b>Figure 4.</b> The two swaps of one column, read from top to bottom. Horizontal: position across the torus. Vertical: position of the line, which is the diagonal. Everything to the right of the line (shaded) moves down. Blue: the content of $R$. Pale: the thin stripes that $P$ held. The upper arrow is the first swap, the lower arrow the second.</p></figcaption>
 </figure>
-<p>There is one catch. A column can only turn its squares after the line has passed it, and by then $R$ is behind the line, where nothing rises. So we swap the content of $R$ with a strip $P$ ahead of the line, of the same width, one column width to the right of the column (Figure 4). For a column whose right edge is at position $e$:</p>
+<p>There is one catch. A column must move $R$ and turn its squares before the line reaches it, because the narrower columns inside it act as the line passes over them. But before the line reaches the column, $R$ is to the left of the line, where nothing moves. So we swap the content of $R$ with a strip $P$ of the same width to the right of the line, one column width to the right of the column (Figure 4). For a column whose right edge is at position $e$:</p>
 <table class="wikitable">
   <tr><th>Line at</th><th>What happens</th></tr>
-  <tr><td>$e+\frac\ell4$</td><td>The column turns its squares. Then $R$ and $P$ swap (lower arrow).</td></tr>
-  <tr><td>from $e+\frac\ell4$ to $e+\frac{3\ell}4$</td><td>The content of $R$ sits in $P$, to the right of the line, and rises by $n\cdot\frac\ell2$. The content of $P$ sits in $R$, to the left of the line, and stays still.</td></tr>
-  <tr><td>$e+\frac{3\ell}4$</td><td>$R$ and $P$ swap back (upper arrow). Now $R$ holds its own content, risen by exactly $\frac{n\ell}2$.</td></tr>
+  <tr><td>$e+\frac{3\ell}4$</td><td>$R$ and $P$ swap (upper arrow).</td></tr>
+  <tr><td>from $e+\frac{3\ell}4$ to $e+\frac\ell4$</td><td>The content of $R$ is in $P$, to the right of the line, and moves down by $n\cdot\frac\ell2$. The thin stripes from $P$ are in $R$, to the left of the line, and stay still.</td></tr>
+  <tr><td>$e+\frac\ell4$</td><td>$R$ and $P$ swap back (lower arrow), so $R$ holds its own content, moved by exactly $\frac{n\ell}2$. Then the column turns its squares, and it holds stripes of period $\ell$.</td></tr>
 </table>
-<p>Why doesn't the sweep spoil everything else to the right of the line? Going backward, nothing has happened there yet, so it still holds the final thin stripes, of some tiny period $h$. The sweep moves in small jumps, each a whole multiple of $h$, so after each jump the thin stripes look exactly as before. In particular $P$ held thin stripes before the first swap and gets them back after the second.</p>
+<p>The thin stripes that $P$ held come back to $P$ unchanged: between the two swaps they are to the left of the line, where nothing moves.</p>
 
 <h3 id="swaps"><span class="num">4.4</span>The swaps</h3>
 <figure class="thumb wide" id="fig-5">
@@ -164,7 +165,7 @@
 <figure class="thumb wide" id="fig-6" data-scene="sweep" data-tour="yes">
   <div class="stage"></div>
   <figcaption>
-    <p class="cap"><b>Figure 6.</b> Animation of one wide column during the sweep. The orange line moves to the right and everything to its right rises. While the line moves half a column width, the content of $R$ (circles) is in $P$, while the thin stripes it swapped with (squares) are in $R$.</p>
+    <p class="cap"><b>Figure 6.</b> Animation of one wide column during the sweep. The orange line moves to the left and everything to its right moves down. Between the two swaps, the content of $R$ (circles) is in $P$, and the thin stripes it swapped with (squares) are in $R$.</p>
     <p class="now" aria-live="polite"></p>
     <div class="readout"></div>
     <div class="controls"></div>
@@ -174,15 +175,15 @@
 <h2 id="nested"><span class="num">5</span>Why the steps do not get in each other's way</h2>
 <figure class="thumb wide" id="fig-7">
   <img src="img/schedule.svg" alt="The whole sweep" style="width:100%;max-width:420px;display:block;margin:0 auto">
-  <figcaption><p class="cap"><b>Figure 7.</b> The whole sweep. Horizontal: position across the torus. Vertical: position of the line, the diagonal; the shaded region rises. Each pair of boxes is one column between its two swaps: $R$ (outlined) and $P$ (solid), between the two swaps. Dark: wide columns. Light: narrow columns.</p></figcaption>
+  <figcaption><p class="cap"><b>Figure 7.</b> The whole sweep, read from top to bottom. Horizontal: position across the torus. Vertical: position of the line, the diagonal; the shaded region moves down. Each pair of boxes is one column between its two swaps: $R$ (outlined) and $P$ (solid). Dark: wide columns. Light: narrow columns.</p></figcaption>
 </figure>
-<p>All the widths share one sweep, so we must check that they do not interfere (Figure 7). Between the two swaps of a column of width $\ell$, the line moves from $e+\frac\ell4$ to $e+\frac{3\ell}4$. During that time:</p>
+<p>All the widths share one sweep, so we must check that they do not interfere (Figure 7). Between the two swaps of a column of width $\ell$, the line moves from $e+\frac{3\ell}4$ to $e+\frac\ell4$. During that time:</p>
 <ul>
-  <li>no other column of the same width acts, since each column acts only when the line is just past its own right edge;</li>
-  <li>no wider column acts, since a wider column acts only when the line is a quarter of <em>its</em> width past its edge, which is a whole multiple of $\ell$ and so outside this window;</li>
+  <li>no other column of the same width acts, since each column acts only when the line is just to the right of its own right edge;</li>
+  <li>no wider column acts, since a wider column acts only when the line is a quarter or three quarters of <em>its</em> width past its edge, which is a whole multiple of $\ell$ and so outside this window;</li>
   <li>narrower columns do act, but each one only moves points within twice its own width of the line. With $n\geq8$ that is at most $\frac\ell4$, and meanwhile the line stays at least $\frac\ell4$ away from both $R$ and $P$. So the narrow columns work in the gap between $R$ and $P$: in Figure 7, the light boxes sit between the dark ones.</li>
 </ul>
-<p>Read Figure 7 from bottom to top. As the line advances, the narrow columns just behind it act one after another, and each wide column acts after all the narrow columns inside it are done.</p>
+<p>Read Figure 7 from top to bottom. As the line moves left, each wide column turns its squares before the line reaches it, and then the narrow columns inside it act one after another as the line passes over them. So the stripes are refined from coarse to fine, column by column.</p>
 <figure class="thumb wide" id="fig-8" data-scene="nested" data-tour="yes">
   <div class="stage"></div>
   <figcaption>
@@ -194,16 +195,16 @@
 </figure>
 
 <h2 id="whole"><span class="num">6</span>The whole construction</h2>
-<p>The construction is a single list of moves, ordered by the position of the line:</p>
+<p>The construction is a single list of moves, ordered by the position of the line, from right to left:</p>
 <ol>
-  <li>the sweep, as a long sequence of small jumps, each lifting everything to the right of the line by a whole multiple of $h$;</li>
-  <li>for each column, of each width, with right edge at $e$: when the line is at $e+\frac\ell4$, the quarter turns of its squares and the swap of $R$ and $P$; when the line is at $e+\frac{3\ell}4$, the swap back. (The last two columns of each width have no room to their right, so they lift $R$ directly instead.)</li>
+  <li>the sweep, as a long sequence of small jumps, each moving everything to the right of the line down by a whole multiple of $h$;</li>
+  <li>for each column, of each width, with right edge at $e$: when the line is at $e+\frac{3\ell}4$, the swap of $R$ and $P$; when the line is at $e+\frac\ell4$, the swap back and then the quarter turns of its squares. (The last two columns of each width have no room to their right, so they move $R$ directly instead.)</li>
 </ol>
-<p>Compare this with the expensive construction of Section 3, in which each column turns its squares and lifts $R$ by its own shear. At every moment the two pictures are the same, except inside the strips $R$ and $P$ of the columns between their two swaps; and at the end every swap has been undone. So the two constructions end in the same place, through the same refinements made in a different order. The flow we want is the list run in reverse (Figure 9).</p>
+<p>Compare this with the same moves in the same order, but with each $R$ moved by its own shear instead of by the sweep. At every moment the two pictures are the same, except inside the strips $R$ and $P$ of the columns between their two swaps, and at the end every swap has been undone. So the sweep gives exactly the result of the expensive construction of Section 3, through the same refinements made in a different order (Figure 9).</p>
 <figure class="thumb wide" style="--pic: 330px" id="fig-9" data-scene="whole" data-tour="yes">
   <div class="stage"></div>
   <figcaption>
-    <p class="cap"><b>Figure 9.</b> Animation of all the moves in order, building the lower half from the thin stripes, and then all of them undone in reverse order, which is the flow we want. The orange line is the sweeping line.</p>
+    <p class="cap"><b>Figure 9.</b> Animation of all the moves in order, from the lower half to thin stripes. The orange line moves from right to left.</p>
     <p class="now" aria-live="polite"></p>
     <div class="readout"></div>
     <div class="controls"></div>
@@ -234,7 +235,7 @@ for a large integer $p$. Its level curves are rounded squares (Figure 10), and t
 <p>With $J$ steps, each dividing the period by $n$, the stripes end with period $h=n^{-J}$. Here is the bill:</p>
 <table class="wikitable">
   <tr><th></th><th>Steps one by one (Section 3)</th><th>One sweep</th></tr>
-  <tr><td>Lifting the right halves</td><td>about $n$ per step: $nJ$</td><td>about $2n$, once</td></tr>
+  <tr><td>Moving the right halves</td><td>about $n$ per step: $nJ$</td><td>about $2n$, once</td></tr>
   <tr><td>Quarter turns and swaps</td><td>a constant per step</td><td>a constant per step</td></tr>
   <tr><td>Total</td><td>about $nJ$</td><td>about $n+J$</td></tr>
 </table>
@@ -242,13 +243,13 @@ for a large integer $p$. Its level curves are rounded squares (Figure 10), and t
 <figure class="thumb" id="fig-12" data-scene="bill" data-tour="yes">
   <div class="stage"></div>
   <figcaption>
-    <p class="cap"><b>Figure 12.</b> The cost of lifting the right halves, relative to Bressan's rate, as $n=J$ grows: step by step it grows, with one sweep it shrinks.</p>
+    <p class="cap"><b>Figure 12.</b> The cost of moving the right halves, relative to Bressan's rate, as $n=J$ grows: step by step it grows, with one sweep it shrinks.</p>
     <p class="now" aria-live="polite"></p>
     <div class="readout"></div>
     <div class="controls"></div>
   </figcaption>
 </figure>
-<p><strong>Why the cost is measured in $L^1$.</strong> The sweep's velocity jumps across the moving line, and it must jump sharply, within the finest width, because the finest strips $P$ sit just ahead of the line and their strips $R$ just behind it. If a jump of size $a$ is smoothed over a band of width $w$, its gradient is about $\frac aw$ on an area about $w$. In $L^1$ that costs $a$, however small $w$ is, so the sweep costs about $2n$. In $L^p$ for $p>1$ it costs $a\,w^{-(1-1/p)}$, which blows up as $w$ shrinks, so the sweep becomes far too expensive. The quarter turns and swaps cost a constant per step in every $L^p$; only the sweep fails, which is why the construction does not contradict the bound of Crippa and De Lellis for $p>1$.</p>
+<p><strong>Why the cost is measured in $L^1$.</strong> The sweep's velocity jumps across the moving line, and it must jump sharply, within the finest width, because the finest strips $P$ sit just to the right of the line and their strips $R$ just to its left. If a jump of size $a$ is smoothed over a band of width $w$, its gradient is about $\frac aw$ on an area about $w$. In $L^1$ that costs $a$, however small $w$ is, so the sweep costs about $2n$. In $L^p$ for $p>1$ it costs $a\,w^{-(1-1/p)}$, which blows up as $w$ shrinks, so the sweep becomes far too expensive. The quarter turns and swaps cost a constant per step in every $L^p$; only the sweep fails, which is why the construction does not contradict the bound of Crippa and De Lellis for $p>1$.</p>
 <p>The paper also shows that, among flows built from turns and shears, nothing does better.</p>
 
 <h2 id="about">About this page</h2>

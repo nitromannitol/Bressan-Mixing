@@ -159,6 +159,13 @@
   }
   // A page can set window.QUIET_LABELS = true to draw the figures without text labels.
   const QUIET = typeof window !== 'undefined' && !!window.QUIET_LABELS;
+  // On a page that sets FORWARD_TIME, the sweep scenes run forward in time:
+  // the same exact states in the reverse order, each map undone.
+  const FWD = typeof window !== 'undefined' && !!window.FORWARD_TIME;
+  const reverseSteps = (steps) => steps.slice().reverse()
+    .map((st) => Object.assign({}, st, { dir: -st.dir, tex: SC.describe(st.m, -st.dir) }));
+  const endState = (init, steps) => { let s = init(); for (const st of steps) s = C.apply(s, st.m, st.dir); return s; };
+  const endPoint = (p, steps) => { for (const st of steps) p = C.mapPoint(p, st.m, st.dir); return p; };
   function label(ctx, text, x, y, opt) {
     // Text with optional subscript: label(ctx, ['R', 'I'], ...).
     if (QUIET) return;
@@ -687,9 +694,9 @@
   };
 
   // Figures 8 and 9: one column, enlarged, with the diagram of positions against labels.
-  function sweepScene(sc, nested) {
+  function sweepScene(sc, nested, fwd) {
     const e = sc.e, l = sc.l, t1 = sc.t1, t2 = sc.t2, x1 = sc.window[1];
-    const steps = stepsOf(sc);
+    let steps = stepsOf(sc);
     const qIndex = steps.findIndex((st) => st.m.kind === 'Q' && st.m.e === e && st.m.l === l);
     // Markers: material that is in R_I (circles) and in P_I (squares) just after Q_I.
     const marks = [];
@@ -710,13 +717,21 @@
       const back = steps.find((s2) => s2.m.kind === 'E' && s2.m.e === st.m.e && s2.m.l === H && s2.m.role === 'back');
       if (back) fineEx.push({ m: st.m, s1: st.m.label, s2: back.m.label });
     }
+    let init = sc.init;
+    if (fwd) {
+      const back = steps;
+      for (const mk of marks) mk.p0 = endPoint(mk.p0, back);
+      let fin = null;
+      init = () => fin || (fin = endState(sc.init, back));
+      steps = reverseSteps(back);
+    }
     const labelOf = (P, k, a) => {           // the label of the map being applied
       if (k >= P.n) return steps[P.n - 1].m.label;
       if (a > 0) return steps[k].m.label;
-      return k > 0 ? steps[k - 1].m.label : e;
+      return k > 0 ? steps[k - 1].m.label : (fwd ? steps[0].m.label : e);
     };
     return {
-      steps: steps, init: sc.init, markers: marks,
+      steps: steps, init: init, markers: marks,
       alt: nested ? 'One column of width 1/8 with every map whose label lies between its right edge and its second label, and the diagram of positions against labels.'
         : 'One column of width 1/8: the line x = t, the exchange of the right half of the column with a strip to the right of the line, the translation by the shears, and the second exchange.',
       layout(w) {
@@ -764,9 +779,10 @@
           block(fx.m.r0, fx.m.r0 + fx.m.w, fx.s1, fx.s2, theme.muted);
         }
         line(ctx, v.sx(e), ty(e), v.sx(e + l), ty(e + l), theme.ink, 1);
-        // Labels from t up to e + l are not reached yet.
+        // Positions of the line not reached yet: above t, or below t forward in time.
         ctx.globalAlpha = 0.62; ctx.fillStyle = theme.bg;
-        ctx.fillRect(v.left - 1, ty(e + l) - 1, v.width + 2, Math.max(0, ty(Math.min(e + l, t)) - ty(e + l)) + 1);
+        if (!fwd) ctx.fillRect(v.left - 1, ty(e + l) - 1, v.width + 2, Math.max(0, ty(Math.min(e + l, t)) - ty(e + l)) + 1);
+        else { const tt = Math.max(e, Math.min(e + l, t)); ctx.fillRect(v.left - 1, ty(tt), v.width + 2, Math.max(0, ty(e) - ty(tt)) + 1); }
         ctx.globalAlpha = 1;
         line(ctx, v.left - 6, ty(Math.min(t, e + l)), v.left + v.width, ty(Math.min(t, e + l)), theme.accent, 2);
         ctx.strokeStyle = theme.rule; ctx.strokeRect(v.left - 0.5, top - 0.5, v.width + 1, dh + 1);
@@ -797,27 +813,37 @@
       },
     };
   }
-  scenes.sweep = sweepScene(SC.scenes.sweep, false);
-  scenes.nested = sweepScene(SC.scenes.nested, true);
+  scenes.sweep = sweepScene(SC.scenes.sweep, false, FWD);
+  scenes.nested = sweepScene(SC.scenes.nested, true, FWD);
 
   // Figure 10: the whole torus.
   {
-    const sc = SC.scenes.whole, fw = sc.forward;
+    const sc = SC.scenes.whole;
+    let fw = sc.forward;
     const marks = [];
     // Material of R_I and P_I of the column [1/8, 1/4) at its label t_1.
-    const steps = stepsOf(sc);
+    let steps = stepsOf(sc);
     const q = steps.findIndex((st) => st.m.kind === 'Q' && st.m.e === 128 && st.m.l === 64);
     for (const [x, y, shape, color] of [[112.5, 100.5, 'circle'], [112.5, 356.5, 'circle'], [208.5, 140.5, 'square', 'ink'], [208.5, 396.5, 'square', 'ink']]) {
       let p = [x, y];
       for (let i = q; i >= 0; i--) p = C.mapPoint(p, steps[i].m, -steps[i].dir);
       marks.push({ p0: p, shape: shape, color: color });
     }
+    let init = sc.init;
+    if (FWD) {
+      const back = steps.slice(0, fw);
+      for (const mk of marks) mk.p0 = endPoint(mk.p0, back);
+      let fin = null;
+      init = () => fin || (fin = endState(sc.init, back));
+      steps = steps.slice(fw);
+      fw = 0;
+    }
     scenes.whole = {
-      steps: steps, init: sc.init, markers: marks,
+      steps: steps, init: init, markers: marks,
       alt: 'The maps of W on the torus in increasing order of their labels, followed by their inverses in the reverse order.',
       layout: (w) => torusLayout(w, 16, 22, 560),
       dur(st, k) {
-        const back = k >= fw ? 0.45 : 1;
+        const back = FWD ? 0.6 : (k >= fw ? 0.45 : 1);
         if (st.m.kind === 'S') return 0.07 * back;
         if (st.m.kind === 'T') return 0.8 * back;
         return (st.m.l >= 64 ? 1.0 : 0.11) * back;
