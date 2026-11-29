@@ -18,7 +18,7 @@
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{lemma}[theorem]{Lemma}
-\newtheorem*{conjecture}{Conjecture}
+\newtheorem{conjecture}{Conjecture}
 \numberwithin{equation}{section}
 
 \title[Mixing with shears and rotations]{Mixing with shears and rotations}
@@ -62,7 +62,7 @@ On the other hand, the related but not equivalent geometric mixing scale measure
 \end{equation*}
 \citet{bressan} conjectured that this scale is at least $\exp(-C\|D_xb\|_{L^1})$, so that mixing is at most exponentially fast in the cost.
 
-\begin{conjecture}[{\citet[Conjecture~1]{bressan}}]
+\begin{conjecture}[{\citet[Conjecture~1]{bressan}}]\label{c.bressan}
 Let $b$ be a smooth vector field on $\T^2$, and assume that its flow $\Phi$ is nearly incompressible, so that, for some $\kappa'>0$,
 \begin{equation*}
 \kappa'|\Omega|\leq|\Phi(t,\Omega)|\leq\frac1{\kappa'}|\Omega|
@@ -77,7 +77,7 @@ for all $\Omega\subseteq \T^2$ and $t\in[0,1]$. Then there is a constant $C$ dep
 
 \subsection{Superexponential mixing}
 
-We show that, for both mixing scales, an incompressible flow can mix faster than exponentially in its cost.
+We show that, for both mixing scales, an incompressible flow can mix faster than exponentially in its cost. This is a counterexample to Bressan's mixing conjecture, Conjecture~\ref{c.bressan}.
 
 \begin{theorem}\label{t.main}
 There are constants $c>0$ and $M_0$ with the following property. For every $M\geq M_0$, there is a smooth divergence-free vector field $b$ on $[0,1]\times \T^2$ with $\|D_xb\|_{L^1}\leq M$ whose flow satisfies, with $\varepsilon\coloneqq e^{-cM\log M}$,
@@ -85,8 +85,6 @@ There are constants $c>0$ and $M_0$ with the following property. For every $M\ge
 \biggl|\frac{|B\cap \Phi(1,A)|}{|B|}-\frac12\biggr|\leq\varepsilon\quad\text{for every ball $B$ of radius $\varepsilon$}\qquad\text{and}\qquad\Bigl\|\one_{\Phi(1,A)}-\frac12\Bigr\|_{H^{-1}}\leq\varepsilon\,.
 \end{equation*}
 \end{theorem}
-
-Equivalently, mixing up to scale $\varepsilon$ can cost as little as a constant times $\log(1/\varepsilon)/\log\log(1/\varepsilon)$, while the conjecture asserts that it costs at least a constant times $\log(1/\varepsilon)$.
 
 For $h>0$ with $\nf1h$ an integer, let
 \begin{equation*}
