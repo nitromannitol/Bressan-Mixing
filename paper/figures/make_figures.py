@@ -71,9 +71,26 @@ def _arrow(ax, a, b, **kw):
                                  linewidth=0.8, **kw))
 
 
+def _turn_arrow(ax, cx, cy, r, ccw, color='black'):
+    """A circular arrow of radius r about (cx, cy), counterclockwise or not."""
+    import numpy as np
+    from matplotlib.patches import Arc
+    a0, a1 = (-40, 220) if ccw else (-40, 220)
+    ax.add_patch(Arc((cx, cy), 2 * r, 2 * r, theta1=a0, theta2=a1, color=color,
+                     linewidth=0.8))
+    th = np.radians(a1 if ccw else a0)
+    tip = (cx + r * np.cos(th), cy + r * np.sin(th))
+    d = (-np.sin(th), np.cos(th)) if ccw else (np.sin(th), -np.cos(th))
+    ax.add_patch(FancyArrowPatch((tip[0] - 0.02 * d[0], tip[1] - 0.02 * d[1]),
+                                 (tip[0] + 0.12 * d[0], tip[1] + 0.12 * d[1]),
+                                 arrowstyle='-|>', mutation_scale=6, linewidth=0.8,
+                                 color=color, shrinkA=0, shrinkB=0))
+
+
 def refine():
-    """Schematic, n = 4: a column of width 1 and height 4 with A_4 (bottom half
-    blue), after the shift of its right half by 2, after the turn: A_1."""
+    """Schematic, n = 4: a column of width 1 and height 4 with stripes of
+    period 4 (bottom half blue); after the shift of its right half by 2, with
+    the direction of the quarter turn of each square; after the turns."""
     gap, H = 1.1, 4
     fig = plt.figure(figsize=(2.5, 2.5 * (H + 0.2) / (3 + 2 * gap)))
     ax = fig.add_axes([0, 0, 1, 1])
@@ -93,58 +110,65 @@ def refine():
                 _rect(ax, x0, j, 1, 0.5, BLUE)
         for j in range(1, H):
             ax.plot([x0, x0 + 1], [j, j], color='white', linewidth=0.9)
+        if k == 1:
+            for j in range(H):
+                _turn_arrow(ax, x0 + 0.5, j + 0.5, 0.27, ccw=(j < 2), color='#E8892B')
         if k < 2:
             _arrow(ax, (x0 + 1 + 0.2 * gap, H / 2), (x0 + 1 + 0.8 * gap, H / 2))
     fig.savefig(os.path.join(HERE, 'refine.pdf'), metadata=META)
     plt.close(fig)
 
-
 def column():
-    """Schematic of one column during the sweep, forward in time, n = 4: the
-    column [-1, 0) of width 1 and height n = 4, R = [-1/2, 0), P = [1, 3/2).
-    Fine stripes are drawn in one tone.  Panels: before the column acts; after
-    the swap of R and P; the line has moved 1/2; after the swap back; after
-    the turn.  Narrower columns are not drawn."""
-    H, x0w, x1w = 4, -1.0, 2.0
-    W, gap = x1w - x0w, 0.75
+    """One column of the finest width during the construction, n = 4: the
+    column [-1, 0) of width 1 and height n = 4, R = [-1/2, 0), P = [1, 3/2),
+    and the right half of the previous column, [-3/2, -1).  To the right of
+    the column the stripes have their final period 1.  Panels: before the
+    column acts; after the swap of R and P; the line has moved 1/2; after the
+    swap back; after the turn.  These pictures are exact for this width."""
+    H, x0w, x1w = 4, -1.5, 2.0
+    W, gap = x1w - x0w, 0.7
     fig = plt.figure(figsize=(6.5, 6.5 * (H + 0.55) / (5 * W + 4 * gap)))
     ax = fig.add_axes([0, 0, 1, 1])
     ax.set_xlim(0, 5 * W + 4 * gap)
     ax.set_ylim(-0.05, H + 0.5)
     ax.axis('off')
 
-    def coarse(ox, a, b, lo, hi):          # blue on [lo, hi) for x in [a, b)
+    def coarse(ox, a, b, lo):              # period 4: blue on [lo, lo + 2)
         _rect(ax, ox + a - x0w, 0, b - a, H, PALE)
-        _rect(ax, ox + a - x0w, lo, b - a, hi - lo, BLUE)
+        _rect(ax, ox + a - x0w, lo, b - a, 2, BLUE)
+
+    def fine(ox, a, b):                    # period 1
+        _rect(ax, ox + a - x0w, 0, b - a, H, PALE)
+        for j in range(H):
+            _rect(ax, ox + a - x0w, j, b - a, 0.5, BLUE)
 
     for k in range(5):
         ox = k * (W + gap)
-        _rect(ax, ox, 0, W, H, MIX)
         line = 0.75 if k < 2 else 0.25
+        coarse(ox, -1.5, -1, 0)                       # the previous column
+        fine(ox, 0, 2)                                # finished stripes
         if k == 0:
-            coarse(ox, -1, 0, 0, 2)
+            coarse(ox, -1, 0, 0)
         elif k in (1, 2):
-            coarse(ox, -1, -0.5, 0, 2)
-            coarse(ox, 1, 1.5, 0, 2) if k == 1 else coarse(ox, 1, 1.5, 2, 4)
+            coarse(ox, -1, -0.5, 0)
+            fine(ox, -0.5, 0)
+            coarse(ox, 1, 1.5, 0 if k == 1 else 2)
         elif k == 3:
-            coarse(ox, -1, -0.5, 0, 2)
-            coarse(ox, -0.5, 0, 2, 4)
+            coarse(ox, -1, -0.5, 0)
+            coarse(ox, -0.5, 0, 2)
         else:
-            _rect(ax, ox, 0, 1, H, PALE)
-            for j in range(H):
-                _rect(ax, ox, j, 1, 0.5, BLUE)
+            fine(ox, -1, 0)
         for a, b in ((-0.5, 0), (1, 1.5)):
             ax.add_patch(Rectangle((ox + a - x0w, 0), b - a, H, fill=False,
                                    edgecolor='#333333', linewidth=0.6))
-        ax.text(ox + 0.75, H + 0.12, '$R$', ha='center', va='bottom')
-        ax.text(ox + 2.25, H + 0.12, '$P$', ha='center', va='bottom')
-        ax.plot([ox + line - x0w] * 2, [0, H], color='black', linewidth=1.3,
+        ax.text(ox - 0.25 - x0w, H + 0.12, '$R$', ha='center', va='bottom')
+        ax.text(ox + 1.25 - x0w, H + 0.12, '$P$', ha='center', va='bottom')
+        ax.plot([ox + line - x0w] * 2, [0, H], color='#E8892B', linewidth=1.6,
                 solid_capstyle='butt')
         if k < 4:
             _arrow(ax, (ox + W + 0.15 * gap, H / 2), (ox + W + 0.85 * gap, H / 2))
     fig.savefig(os.path.join(HERE, 'column.pdf'), metadata=META)
     plt.close(fig)
-
 
 def sweep():
     """The moves near one column of width 1 (n = 4), with the position x_1
@@ -160,7 +184,7 @@ def sweep():
     ax.axis('off')
     ax.add_patch(Polygon([(1, 0), (1.9, 0), (1.9, 1), (0, 1)], closed=True,
                          facecolor=SHADE, edgecolor='none'))
-    ax.plot([1, 0], [0, 1], color='black', linewidth=0.9)
+    ax.plot([1, 0], [0, 1], color='#E8892B', linewidth=1.4)
 
     def boxes(e, l, color, lw):
         s1, s2 = 1 - (e + 3 * l / 4), 1 - (e + l / 4)    # times of the swaps
