@@ -89,13 +89,16 @@ def _turn_arrow(ax, cx, cy, r, ccw, color='black'):
 
 def refine():
     """Schematic, n = 4: a column of width 1 and height 4 with stripes of
-    period 4 (bottom half blue); after the shift of its right half by 2, with
-    the direction of the quarter turn of each square; after the turns."""
-    gap, H = 1.1, 4
-    fig = plt.figure(figsize=(2.5, 2.5 * (H + 0.2) / (3 + 2 * gap)))
+    period 4; the right half (outlined) moves down by half a period, 2, as the
+    arrow shows; then each square turns by a quarter turn in the direction of
+    its arrow, which gives stripes of period 1."""
+    ORANGE = '#E8892B'
+    gap, H = 1.45, 4
+    W = 3 + 2 * gap + 0.45
+    fig = plt.figure(figsize=(2.9, 2.9 * (H + 0.25) / W))
     ax = fig.add_axes([0, 0, 1, 1])
-    ax.set_xlim(-0.05, 3 + 2 * gap + 0.05)
-    ax.set_ylim(-0.1, H + 0.1)
+    ax.set_xlim(-0.05, W - 0.05)
+    ax.set_ylim(-0.12, H + 0.13)
     ax.axis('off')
     for k in range(3):
         x0 = k * (1 + gap)
@@ -110,12 +113,19 @@ def refine():
                 _rect(ax, x0, j, 1, 0.5, BLUE)
         for j in range(1, H):
             ax.plot([x0, x0 + 1], [j, j], color='white', linewidth=0.9)
+        if k == 0:
+            ax.add_patch(Rectangle((x0 + 0.5, 0), 0.5, H, fill=False, edgecolor=ORANGE,
+                                   linewidth=1.2, linestyle=(0, (3, 2))))
+            ax.add_patch(FancyArrowPatch((x0 + 1.2, 3.2), (x0 + 1.2, 1.2), arrowstyle='-|>',
+                                         mutation_scale=9, linewidth=1.3, color=ORANGE,
+                                         shrinkA=0, shrinkB=0))
         if k == 1:
             for j in range(H):
-                _turn_arrow(ax, x0 + 0.5, j + 0.5, 0.27, ccw=(j < 2), color='#E8892B')
+                _turn_arrow(ax, x0 + 0.5, j + 0.5, 0.27, ccw=(j < 2), color=ORANGE)
         if k < 2:
-            _arrow(ax, (x0 + 1 + 0.2 * gap, H / 2), (x0 + 1 + 0.8 * gap, H / 2))
-            ax.text(x0 + 1 + gap / 2, H / 2 + 0.18, 'shift' if k == 0 else 'turn',
+            a = x0 + 1 + (0.45 if k == 0 else 0.2) * gap
+            _arrow(ax, (a, H / 2), (x0 + 1 + 0.85 * gap, H / 2))
+            ax.text((a + x0 + 1 + 0.85 * gap) / 2, H / 2 + 0.15, 'shift' if k == 0 else 'turn',
                     ha='center', va='bottom', fontsize=8)
     fig.savefig(os.path.join(HERE, 'refine.pdf'), metadata=META)
     plt.close(fig)
