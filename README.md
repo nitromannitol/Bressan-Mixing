@@ -2,6 +2,8 @@
 
 Ahmed Bou-Rabee and William Cooperman
 
+> **The paper we are writing now, for arXiv:** *Mixing with shears and rotations* — [PDF](paper/bressan.pdf) · [LaTeX](paper/bressan.tex) · [notes on the draft](paper/README.md)
+
 [![Lean build](https://github.com/nitromannitol/Bressan-Mixing/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/nitromannitol/Bressan-Mixing/actions/workflows/lean.yml) [![Comparator](https://github.com/nitromannitol/Bressan-Mixing/actions/workflows/comparator.yml/badge.svg?branch=main)](https://github.com/nitromannitol/Bressan-Mixing/actions/workflows/comparator.yml)
 
 Bressan (2003) stated two conjectures on the cost of rearranging a fluid by a smooth, nearly incompressible flow, where the cost is the integral over space and time of the spatial gradient of the velocity. The first asserts that mixing the lower and upper halves of the torus to scale $\varepsilon$ in unit time costs at least a constant times $\log(1/\varepsilon)$. The second asserts the same lower bound for separating, to distance one, two sets of unit area that are $\varepsilon$-close, that is, matched by a measure-preserving map that moves each point by at most $\varepsilon$. We show that both conjectures are false: for every sufficiently small $\varepsilon$, each rearrangement can be done by a smooth area-preserving flow of cost $O(\log(1/\varepsilon)/\log\log(1/\varepsilon))$.
