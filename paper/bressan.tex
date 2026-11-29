@@ -71,7 +71,7 @@ for all $\Omega\subseteq \T^2$ and $t\in[0,1]$. Then there is a constant $C$ dep
 
 \subsection{The counterexample}
 
-We show that the conjecture is false, even for area-preserving flows. Our flows also mix in the $H^{-1}$ norm, another common measure of mixing \citep[see, for example,][]{ltd}. For an integrable function $\theta\colon \T^2\to\R$, this norm is
+The conjecture says that the mixing scale can shrink at most exponentially in the cost. We show that it can shrink faster than exponentially, even for area-preserving flows. Our flows also mix in the $H^{-1}$ norm, another common measure of mixing \citep[see, for example,][]{ltd}. For an integrable function $\theta\colon \T^2\to\R$, this norm is
 \begin{equation*}
 \|\theta\|_{H^{-1}}\coloneqq\sup\biggl\{\int_{\T^2}\theta u:u\colon \T^2\to\R\text{ smooth},\ \int_{\T^2}(u^2+|\nabla u|^2)\leq1\biggr\}\,.
 \end{equation*}
@@ -82,6 +82,8 @@ There are constants $C$ and $\varepsilon_0>0$ with the following property. For e
 \biggl|\frac{|B_x\cap X_1(A)|}{|B_x|}-\frac12\biggr|\leq\varepsilon\quad\text{for every ball $B_x$ of radius $\varepsilon$}\qquad\text{and}\qquad\Bigl\|\one_{X_1(A)}-\frac12\Bigr\|_{H^{-1}}\leq\varepsilon\,.
 \end{equation}
 \end{theorem}
+
+In terms of the cost $M$, the flows of Theorem~\ref{t.main} mix $A$ up to scale $e^{-cM\log M}$, while the conjecture asserts that the scale cannot be smaller than $e^{-CM}$.
 
 \subsection{The idea}\label{s.idea}
 
