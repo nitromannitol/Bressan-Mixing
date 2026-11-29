@@ -94,17 +94,13 @@ For $h>0$ with $\nf1h$ an integer, let
 \begin{equation*}
 A_h\coloneqq\{x\in \T^2:0\leq x_2\bmod h<\nf h2\}
 \end{equation*}
-be the horizontal stripes of period $h$, so that $A_1=A$. Every ball of radius much larger than $h$ is about half covered by $A_h$, so to prove Theorem~\ref{t.main} we carry $A$ to $A_h$ with $h$ much smaller than $\varepsilon$. We do this with three simple moves, and then make each move by a smooth flow.
+be the horizontal stripes of period $h$, so that $A_1=A$. Every ball of radius much larger than $h$ is about half covered by $A_h$, so to prove Theorem~\ref{t.main} we carry $A$ to $A_h$ with $h$ much smaller than $\varepsilon$. We do this with two simple moves, and then make each move by a smooth flow.
 
-All the sets we meet are made of horizontal stripes in vertical strips. A set has \textbf{period} $p$ and \textbf{phase} $a$ in a vertical strip if it agrees there with $\{0\leq(x_2-a)\bmod p<\nf p2\}$; for example, $A_p$ has period $p$ and phase zero everywhere. Fix a multiple of four $n\geq8$, the factor by which we divide the period at each step. For a width $\ell$ with $\nf1{(n\ell)}$ an integer, the \textbf{columns} of width $\ell$ are the vertical strips between consecutive multiples of $\ell$. The three moves are as follows.
-\begin{itemize}
-\item A \textbf{shift} moves a vertical strip up by $s$. It adds $s$ to the phase in the strip and costs $2|s|$.
-\item A \textbf{swap} exchanges two vertical strips of width $\nf\ell2$ at distance $\ell$ from each other. Each strip takes its period and phase along, and the swap costs $7\ell$.
-\item A \textbf{turn} of a column of width $\ell$ turns each square of side $\ell$ in the column, with corners on $\ell\Z^2$, by a quarter turn. With the right directions, it carries period $n\ell$, with phase zero on the left half of the column and $\nf{n\ell}2$ on the right half, to period $\ell$ and phase zero, or back. It costs $\ell$.
-\end{itemize}
-The inverse of a move is a move of the same cost. In Appendix~\ref{s.smooth} we make each move by a smooth incompressible flow, at a constant times its cost.
+A \textbf{shift} moves a vertical strip up by a distance $s$, and costs $2|s|$. A \textbf{turn} rotates an open rectangle in $\T^2$, with sides parallel to the axes and of length at most one, about its center by $\pi$, or, if the rectangle is a square, by $\pm\nf\pi2$. It fixes every point outside the rectangle, and costs the square of its longer side. The inverse of a move is a move of the same cost, and in Appendix~\ref{s.smooth} we make each move by a smooth incompressible flow, at a constant times its cost.
 
-A natural way to carry $A$ to $A_h$ is to refine the stripes one step at a time (Figure~\ref{f.refine}). Suppose that a column of width $\ell$ has period $n\ell$ and phase zero. Shifting its right half up by $\nf{n\ell}2$, half a period, leaves one vertical half of each square of side $\ell$ covered, since $\nf{n\ell}2$ is a multiple of $\ell$, and turning the column moves the covered halves to the bottom. This gives period $\ell$ and phase zero. Doing this in every column of width $\ell$ carries $A_{n\ell}$ to $A_\ell$, and doing it at the widths $\ell=\nf1n,\nf1{n^2},\dots,n^{-J}$ carries $A$ to $A_h$ with $h=n^{-J}$.
+All the sets we meet are made of horizontal stripes in vertical strips. A set has \textbf{period} $p$ and \textbf{phase} $a$ in a vertical strip if it agrees there with $\{0\leq(x_2-a)\bmod p<\nf p2\}$; for example, $A_p$ has period $p$ and phase zero everywhere. A shift by $s$ adds $s$ to the phase in the strip. Turns change the period. Let $n\geq2$ be even, the factor by which we divide the period at each step, and for a width $\ell$ with $\nf1{(n\ell)}$ an integer, call the vertical strips between consecutive multiples of $\ell$ the \textbf{columns} of width $\ell$. To \textbf{turn a column} is to turn each of its squares of side $\ell$ with corners on $\ell\Z^2$ by a quarter turn. With the right directions, this carries period $n\ell$, with phase zero on the left half of the column and $\nf{n\ell}2$ on its right half, to period $\ell$ and phase zero (Figure~\ref{f.refine}). Indeed, since $\nf{n\ell}2$ is a multiple of $\ell$, the stripes cover exactly one vertical half of each square, and the quarter turn moves this half to the bottom. Turning a column costs $\ell$, since it has $\nf1\ell$ squares.
+
+The trivial way to carry $A$ to $A_h$ is to refine the stripes one width at a time. If every column of width $\ell$ has period $n\ell$ and phase zero, we shift the right half of each column up by $\nf{n\ell}2$ and then turn each column. This carries $A_{n\ell}$ to $A_\ell$, and doing it at the widths $\ell=\nf1n,\nf1{n^2},\dots,n^{-J}$ carries $A$ to $A_h$ with $h=n^{-J}$.
 
 \begin{figure}[t]
 \centering
@@ -117,18 +113,28 @@ A natural way to carry $A$ to $A_h$ is to refine the stripes one step at a time 
 \end{minipage}
 \end{figure}
 
-The turns cost one at each width, so $J$ in total. The shifts are the expensive part. Each of the $\nf1\ell$ right halves is shifted by $\nf{n\ell}2$, at cost $n\ell$, so the shifts cost $n$ at each width and $nJ$ in total. Since $J=\log(1/h)/\log n$, this is at least a constant times $\log(1/h)$, whatever the choice of $n$, so this construction costs as much as Bressan's conjecture predicts.
+This is too expensive. The turns cost one at each width, so $J$ in total, but each of the $\nf1\ell$ right halves is shifted by $\nf{n\ell}2$, at cost $n\ell$, so the shifts cost $n$ at each width and $nJ$ in total. Since $J=\log(1/h)/\log n$, this is at least a constant times $\log(1/h)$, whatever the choice of $n$, so this construction costs as much as Bressan's conjecture predicts.
 
-The main observation is that one family of shifts can do the work of the shifts at all widths, at total cost $2n$ instead of $n$ at each width. This is easiest to see backward, as we assemble $A$ from the fine stripes $A_h$. A vertical line sweeps across the torus from left to right, and each time it moves by a small distance $s$, we shift everything to its right up by $ns$. To the right of the line the picture is still $A_h$, and it moves only by multiples of $h$, which does not change it. Figure~\ref{f.parking} shows what happens to one column of width $\ell$. Just after the line has passed the column, we turn the column and swap its right half $R$ with a strip $P$ to the right of the line. While the line moves by $\nf\ell2$, the right half sits in $P$ and rises by exactly $\nf{n\ell}2$, which is what it needs, while the fine stripes that took its place stay still and narrower columns act between $R$ and $P$. Then we swap the two strips back. The swaps, like the turns, cost a constant at each width. Since the sweep serves every width at once, the total cost is of order $n+J$. Taking $n=J$ gives stripes of period $h=J^{-J}=e^{-J\log J}$ at cost of order $J$: faster than exponential. The following proposition makes this precise, and we prove it in Section~\ref{s.stripes}.
+The trick is that one family of shifts can do the work of the shifts at all widths, at total cost $2n$ instead of $n$ at each width. This is easiest to see backward, as we assemble $A$ from the fine stripes $A_h$ with the inverse moves. A vertical line sweeps across the torus from left to right, and each time it moves by a small distance $s$, we shift everything to its right up by $ns$. To the right of the line the picture is still $A_h$, and it moves only by multiples of $h$, which does not change it. A strip that stays to the right of the line while the line moves by $\nf\ell2$ rises by exactly $\nf{n\ell}2$, which is what the right half of a column of width $\ell$ needs. But a column turns only after the line has passed it, once the narrower columns inside it are done, and then its right half is behind the line.
+
+So we park the right half ahead of the line. A \textbf{swap} exchanges two vertical strips of width $\nf\ell2$ at distance $\ell$ from each other, and each strip takes its period and phase along. It is made of half turns (Figure~\ref{f.rows}): cut the two strips and the gap between them into $\nf1\ell$ rectangles of width $2\ell$ and height $\ell$, turn each rectangle by a half turn, and then turn each of its three pieces by a half turn. This costs $(4+1+1+1)\ell^2$ per rectangle, so $7\ell$ in total.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.75\textwidth]{figures/rows}
+\caption{A swap by half turns: a rectangle of width $2\ell$ and height $\ell$ containing the two strips and the gap between them (left), after the half turn of the whole rectangle (middle), and after the half turns of its three pieces (right). The dots mark the lower left corner of each piece.}\label{f.rows}
+\end{figure}
+
+Figure~\ref{f.parking} shows the sweep at one column of width $\ell$. Just after the line has passed the column, we turn the column and swap its right half $R$ with a strip $P$ to the right of the line. While the line moves by $\nf\ell2$, the right half sits in $P$ and rises by $\nf{n\ell}2$, while the fine stripes that took its place stay still and narrower columns act between $R$ and $P$. Then we swap the two strips back. The swaps, like the turns, cost a constant at each width. Since the sweep serves every width at once, the total cost is of order $n+J$. Taking $n=J$ gives stripes of period $h=J^{-J}=e^{-J\log J}$ at cost of order $J$: faster than exponential. The following proposition makes this precise, and we prove it in Section~\ref{s.stripes}.
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/parking}
-\caption{One column during the sweep, as we assemble $A$ from $A_h$, with the sweeping line in black. From left to right: before the column acts, after its turn, after the swap of its right half $R$ with $P$, when the line has moved half a column width, and after the swap back.}\label{f.parking}
+\caption{One column of width $\ell$ during the sweep, as we assemble $A$ from $A_h$, with the sweeping line in black. From left to right: before the column acts, after its turn, after the swap of its right half $R$ with $P$, when the line has moved half a column width, and after the swap back.}\label{f.parking}
 \end{figure}
 
 \begin{proposition}\label{p.discrete}
-Let $n\geq8$ be a multiple of four, let $J\geq1$ be an integer, and let $h\coloneqq n^{-J}$. Then there is a sequence of moves of total cost at most $2n+15J+3$ that carries $A$ to $A_h$.
+Let $n\geq8$ be a multiple of four, let $J\geq1$ be an integer, and let $h\coloneqq n^{-J}$. Then there is a sequence of shifts and turns of total cost at most $2n+15J+3$ that carries $A$ to $A_h$.
 \end{proposition}
 
 To deduce Theorem~\ref{t.main}, we make each move by a smooth incompressible flow of comparable cost, up to a set of tiny area.
@@ -147,9 +153,9 @@ and $\nf{9h}8\leq\varepsilon$.
 
 The velocity of the sweep jumps across the moving line, and after smoothing its gradient is concentrated near the line. In the $L^1$ norm a jump costs only its size, but in the $L^p$ norm for $p>1$ a smoothed jump is expensive. This is why the construction does not contradict the theorem of \citet{cdl}. \citet*[Section~6]{hsss} showed that the estimate behind their bound fails for the $L^1$ norm because of a vertical shear whose velocity jumps across a vertical line.
 
-\subsection{Optimality among turns and shears}
+\subsection{Optimality among turns and shears}\label{s.optimal}
 
-The moves are made of two kinds of maps. A \textbf{turn} rotates an open rectangle in $\T^2$, with sides parallel to the axes and of length at most one, about its center by $\pi$, or, if the rectangle is a square, by $\pm\nf\pi2$. It fixes every point outside the rectangle, and its cost is the square of the longer side. A \textbf{vertical shear} is a map $(x_1,x_2)\mapsto(x_1,x_2+g(x_1))$ of $\T^2$, where $g\colon\R/\Z\to\R$ has bounded variation, and its cost is the total variation of $g$. A shift is a vertical shear, and the turn of a column and a swap are compositions of turns, in each case at the cost of the move (Appendix~\ref{s.smooth}).
+A \textbf{vertical shear} is a map $(x_1,x_2)\mapsto(x_1,x_2+g(x_1))$ of $\T^2$, where $g\colon\R/\Z\to\R$ has bounded variation, and its cost is the total variation of $g$. A shift of a strip by $s$ is the vertical shear with $g$ equal to $s$ on the strip and zero elsewhere, and its cost $2|s|$ is the total variation of $g$.
 
 Turns alone and shears alone mix at most exponentially fast in their cost, by the results of \citet{hsss} and \citet{shears} above. Combined, they reach the rate of Theorem~\ref{t.main}, by Proposition~\ref{p.discrete}, and the following theorem shows that they cannot do better.
 
@@ -287,12 +293,6 @@ For every move and every $\eta>0$, there is a smooth divergence-free vector fiel
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.75\textwidth]{figures/rows}
-\caption{Exchanging the ends of a rectangle of width $2\ell$ and height $\ell$ by half turns: the rectangle (left), after the half turn of the whole rectangle (middle), and after the half turns of its three pieces (right). The dots mark the lower left corner of each piece.}\label{f.rows}
-\end{figure}
-
-\begin{figure}[t]
-\centering
 \begin{minipage}[c]{0.3\textwidth}
 \centering
 \includegraphics[width=\textwidth]{figures/turn}
@@ -303,23 +303,21 @@ For every move and every $\eta>0$, there is a smooth divergence-free vector fiel
 \end{figure}
 
 \begin{proof}
-\emph{Step 1.} We write each move as a composition of turns and vertical shears of the same total cost. A shift of a vertical strip by $s$ is the vertical shear whose function $g$ is $s$ on the strip and zero elsewhere, and $g$ jumps by $s$ at each edge of the strip, so it costs $2|s|$. The turn of a column of width $\ell$ consists of the quarter turns of its $\nf1\ell$ squares, each of cost $\ell^2$. A swap is made of half turns (Figure~\ref{f.rows}): cut the two strips and the gap between them into $\nf1\ell$ rectangles of width $2\ell$ and height $\ell$, turn each rectangle by a half turn, and then turn each of its three pieces by a half turn. This costs $(4+1+1+1)\ell^2$ per rectangle, so $7\ell$ in total.
+\emph{Step 1.} We make the shifts. A shift is the vertical shear whose function $g$ is $s$ on the strip and zero elsewhere (Section~\ref{s.optimal}). Smoothing the jumps of $g$ gives a field $(0,\tilde g(x_1))$ of the same cost whose time-one map agrees with the shift outside thin vertical strips.
 
-\emph{Step 2.} We make each of these vertical shears by a smooth flow. Smoothing the jumps of $g$ gives a field $(0,\tilde g(x_1))$ of the same cost whose time-one map agrees with the shear outside thin vertical strips.
-
-\emph{Step 3.} We find a vector field that rotates the square $(-1,1)^2$ by $\nf\pi2$. For an integer $p\geq1$, let $H(x)\coloneqq\frac12(x_1^{2p}+x_2^{2p})^{\nf1p}$ (Figure~\ref{f.turn}). In polar coordinates, $H=\frac12r^2q(\theta)$, where $q(\theta)\coloneqq(\cos^{2p}\theta+\sin^{2p}\theta)^{\nf1p}$ lies in $[\nf12,1]$ and has period $\nf\pi2$. The field $v\coloneqq(-\partial_2H,\partial_1H)$ is divergence-free and tangent to the level curves of $H$, and since $x\cdot\nabla H(x)=2H(x)$, the angle of a moving point satisfies
+\emph{Step 2.} We find a vector field that rotates the square $(-1,1)^2$ by $\nf\pi2$. For an integer $p\geq1$, let $H(x)\coloneqq\frac12(x_1^{2p}+x_2^{2p})^{\nf1p}$ (Figure~\ref{f.turn}). In polar coordinates, $H=\frac12r^2q(\theta)$, where $q(\theta)\coloneqq(\cos^{2p}\theta+\sin^{2p}\theta)^{\nf1p}$ lies in $[\nf12,1]$ and has period $\nf\pi2$. The field $v\coloneqq(-\partial_2H,\partial_1H)$ is divergence-free and tangent to the level curves of $H$, and since $x\cdot\nabla H(x)=2H(x)$, the angle of a moving point satisfies
 \begin{equation*}
 \frac{d\theta}{dt}=\frac{x\cdot\nabla H(x)}{|x|^2}=q(\theta)\,.
 \end{equation*}
 So every point turns by $\nf\pi2$ in the same time $T\coloneqq\int_0^{\nf\pi2}d\theta/q(\theta)\leq\pi$, and since $q$ has period $\nf\pi2$, the flow of $v$ at time $T$ is the rotation by $\nf\pi2$.
 
-\emph{Step 4.} We cut this field off near the center and near the boundary of the square, at cost at most $16\pi$. Let $0<\alpha<\beta<\nf12$, and let $\chi\colon\R\to[0,1]$ be smooth, zero outside $(0,\nf12)$, equal to one on $[\alpha,\beta]$, and with $\int|\chi'|=2$. The field $\chi(H)v$ is the rotated gradient of a function of $H$, so it is smooth and divergence-free, it vanishes near the origin and outside $\{H<\nf12\}$, and it moves points along the same curves as $v$. So its flow at time $T$ is the rotation on $\{\alpha\leq H\leq\beta\}$. In polar coordinates $dx=r\,dr\,d\theta=dH\,d\theta/q(\theta)$, so the rest of the square has area at most $4\pi(\alpha+\nf12-\beta)$ plus the area of $\{H\geq\nf12\}$, which tends to zero as $p\to\infty$. Since $H$ is convex, its matrix of second derivatives has Frobenius norm at most $\Delta H$. Moreover $|\nabla H|\leq1$ on $\{H<\nf12\}$, since $\nabla H=\sqrt{2H}\,\nabla\sqrt{2H}$ and $\sqrt{2H}$ is a norm that is at most the Euclidean norm. By the product rule and an integration by parts,
+\emph{Step 3.} We cut this field off near the center and near the boundary of the square, at cost at most $16\pi$. Let $0<\alpha<\beta<\nf12$, and let $\chi\colon\R\to[0,1]$ be smooth, zero outside $(0,\nf12)$, equal to one on $[\alpha,\beta]$, and with $\int|\chi'|=2$. The field $\chi(H)v$ is the rotated gradient of a function of $H$, so it is smooth and divergence-free, it vanishes near the origin and outside $\{H<\nf12\}$, and it moves points along the same curves as $v$. So its flow at time $T$ is the rotation on $\{\alpha\leq H\leq\beta\}$. In polar coordinates $dx=r\,dr\,d\theta=dH\,d\theta/q(\theta)$, so the rest of the square has area at most $4\pi(\alpha+\nf12-\beta)$ plus the area of $\{H\geq\nf12\}$, which tends to zero as $p\to\infty$. Since $H$ is convex, its matrix of second derivatives has Frobenius norm at most $\Delta H$. Moreover $|\nabla H|\leq1$ on $\{H<\nf12\}$, since $\nabla H=\sqrt{2H}\,\nabla\sqrt{2H}$ and $\sqrt{2H}$ is a norm that is at most the Euclidean norm. By the product rule and an integration by parts,
 \begin{equation*}
 \int|D(\chi(H)v)|\,dx\leq\int\chi(H)\Delta H\,dx+\int|\chi'(H)||\nabla H|^2\,dx\leq2\int|\chi'(H)|\,dx\leq16\pi\,.
 \end{equation*}
 Running $T\chi(H)v$, $-T\chi(H)v$ or $2T\chi(H)v$ for unit time gives the quarter turns and the half turn of the square, at cost at most $32\pi^2$.
 
-\emph{Step 5.} We conclude. The affine map that carries $(-1,1)^2$ onto a rectangle with sides $a\leq s$ carries these fields to divergence-free fields that vanish outside the rectangle and whose time-one maps are its half turn and, if it is a square, its quarter turns. It multiplies the derivative by at most $\nf sa$ and areas by $\nf{as}4$, so it multiplies the cost by at most $\nf{s^2}4$. So each turn and each vertical shear of Step~1 is made, outside a set of area as small as we like, by a smooth flow of at most a constant times its cost. Running these flows one after the other, after smooth changes of time that are flat at the ends of their time intervals, gives the lemma.
+\emph{Step 4.} We make the turns. The affine map that carries $(-1,1)^2$ onto a rectangle with sides $a\leq s$ carries these fields to divergence-free fields that vanish outside the rectangle and whose time-one maps are its half turn and, if it is a square, its quarter turns. It multiplies the derivative by at most $\nf sa$ and areas by $\nf{as}4$, so it multiplies the cost by at most $\nf{s^2}4$. This gives the lemma for turns, with cost at most $Cs^2$ for a rectangle with longer side $s$.
 \end{proof}
 
 \begin{thebibliography}{10}
