@@ -154,13 +154,13 @@ There is a constant $C$ with the following property. Let $0<\kappa<\nf12$ and $\
 \end{equation*}
 \end{theorem}
 
-The proof applies with vertical shears $(x_1,x_2)\mapsto(x_1,x_2+g(x_1))$ in place of shifts, where $g$ has bounded variation and the cost is the total variation of $g$; a shift up by $s$ is the vertical shear with $g$ equal to $s$ on the strip and zero elsewhere. The formalization of Section~\ref{s.formal} extends the theorem to horizontal shears as well. The proof also shows more: if the turns of $\Psi$ cost $\rho$ and its shifts cost $\sigma$, then $\sigma+(1+\log\log(1/\varepsilon))\rho\geq c\kappa\log(1/\varepsilon)$ for small $\varepsilon$, so only the turns benefit from the factor $\log\log(1/\varepsilon)$. By Proposition~\ref{p.discrete}, Theorem~\ref{t.lower} is sharp up to constants depending only on $\kappa$. For general smooth incompressible flows, the optimal rate is unknown.
+The formalization of Section~\ref{s.formal} proves Theorem~\ref{t.lower} more generally, for turns and shears in both directions, where the shear $(x_1,x_2)\mapsto(x_1,x_2+g(x_1))$ costs the total variation of $g$. The proof also shows more: if the turns of $\Psi$ cost $\rho$ and its shifts cost $\sigma$, then $\sigma+(1+\log\log(1/\varepsilon))\rho\geq c\kappa\log(1/\varepsilon)$ for small $\varepsilon$, so only the turns benefit from the factor $\log\log(1/\varepsilon)$. By Proposition~\ref{p.discrete}, Theorem~\ref{t.lower} is sharp up to constants depending only on $\kappa$. For general smooth incompressible flows, the optimal rate is unknown.
 
 \subsection{Outline}
 
 In Section~\ref{s.stripes} we prove Proposition~\ref{p.discrete}. We write the construction as an explicit list of moves and track what it does, column by column. The main point is that columns of different widths do not interfere: the columns that act between the two swaps of a column are much narrower and lie between the two swapped strips. In Appendix~\ref{s.smooth} we make the moves by smooth flows and deduce Theorem~\ref{t.main}.
 
-In Section~\ref{s.lower} we prove Theorem~\ref{t.lower}. As \citet*{cdl} did for flows, we follow the logarithm of the distance between two points that start at distance at most $\varepsilon$. Mixing forces it to grow by about $\log(1/\varepsilon)$ for a fraction $\kappa$ of the pairs. We give the vertical distance less weight, dividing it by $1+\log(1/\varepsilon)$. Then, on average, a vertical shear increases the logarithm by at most twice its cost, while a turn increases it by at most a constant times $1+\log\log(1/\varepsilon)$ times its cost.
+In Section~\ref{s.lower} we prove Theorem~\ref{t.lower}. As \citet*{cdl} did for flows, we follow the logarithm of the distance between two points that start at distance at most $\varepsilon$. Mixing forces it to grow by about $\log(1/\varepsilon)$ for a fraction $\kappa$ of the pairs. We give the vertical distance less weight, dividing it by $1+\log(1/\varepsilon)$. Then, on average, a shift increases the logarithm by at most twice its cost, while a turn increases it by at most a constant times $1+\log\log(1/\varepsilon)$ times its cost.
 
 \subsection{Notation and conventions}
 
@@ -175,7 +175,7 @@ A Lean~4 formalization of this paper is maintained in the folder \texttt{lean} o
 It verifies every theorem and proposition of this paper. It also proves the following extensions, among others listed in its documentation:
 \begin{itemize}
 \item Bressan's second conjecture, on separating two nearby sets, also fails, in every dimension.
-\item Theorem~\ref{t.lower} also holds when horizontal shears are allowed.
+\item Theorem~\ref{t.lower} also holds for turns and shears in both directions.
 \item One vector field of cost of order $\log(1/\varepsilon)/\log\log(1/\varepsilon)$ can mix $A$ up to every scale between $\varepsilon$ and $\nf12$ at once.
 \end{itemize}
 
@@ -231,11 +231,11 @@ We claim that $\Psi$ produces the same periods and phases as $\Psi_0$, except in
 
 \section{Proof of Theorem~\ref{t.lower}}\label{s.lower}
 
-We prove Theorem~\ref{t.lower} with vertical shears in place of shifts. As \citet{cdl} did for flows, we follow the distance between two nearby points, here under the maps of $\Psi^{-1}$ in turn. Mixing forces many pairs far apart. We show that, on average, a vertical shear or a turn stretches distances only a little, if we measure vertical distances with less weight. For $y,z\in \T^2$, let $d_1(y,z)$ and $d_2(y,z)$ be the distances in $\R/\Z$ between their first coordinates and between their second coordinates, and let
+As \citet{cdl} did for flows, we follow the distance between two nearby points, here under the maps of $\Psi^{-1}$ in turn. Mixing forces many pairs far apart. We show that, on average, a shift or a turn stretches distances only a little, if we measure vertical distances with less weight. For $y,z\in \T^2$, let $d_1(y,z)$ and $d_2(y,z)$ be the distances in $\R/\Z$ between their first coordinates and between their second coordinates, and let
 \begin{equation*}
 d(y,z)\coloneqq\max\Bigl\{\varepsilon,\,d_1(y,z),\,\frac{d_2(y,z)}{1+\log(1/\varepsilon)}\Bigr\}\,.
 \end{equation*}
-Let $y$ be a uniformly random point of $\T^2$ and, given $y$, let $z$ be a uniformly random point of the ball of radius $\varepsilon$ about $y$. Since turns and vertical shears are incompressible, the images of $y$ and of $z$ under every composition of these maps are uniform on $\T^2$.
+Let $y$ be a uniformly random point of $\T^2$ and, given $y$, let $z$ be a uniformly random point of the ball of radius $\varepsilon$ about $y$. Since shifts and turns preserve area, the images of $y$ and of $z$ under every sequence of these moves are uniform on $\T^2$.
 
 \begin{proof}[Proof of Theorem~\ref{t.lower}]
 \emph{Step 1.} We show that
@@ -244,15 +244,15 @@ Let $y$ be a uniformly random point of $\T^2$ and, given $y$, let $z$ be a unifo
 \end{equation}
 At the start $d(y,z)=\varepsilon$, and $d\geq\varepsilon$ always, so the logarithm is nonnegative. The point $\Psi^{-1}y$ is uniform, so its second coordinate lies in $[\nf18,\nf38]$ with probability $\nf14$. Given $y$, the point $z$ lies outside $E$ with probability at least $\kappa$, and $z$ lies where $\Psi(A)$ and $E$ differ with probability at most $\nf\kappa8$. So with probability at least $\nf\kappa8$, the second coordinate of $\Psi^{-1}y$ lies in $[\nf18,\nf38]$ while $\Psi^{-1}z$ lies outside $A$. Then $d_2(\Psi^{-1}y,\Psi^{-1}z)\geq\nf18$, which gives~\eqref{e.gain}.
 
-\emph{Step 2.} We show that a vertical shear $\phi$ of cost $V$, applied to two uniform points $y$ and $z$, satisfies
+\emph{Step 2.} We show that a shift $\phi$ by $s$, applied to two uniform points $y$ and $z$, satisfies
 \begin{equation}\label{e.shear}
-\mathbb E\log^+\frac{d(\phi(y),\phi(z))}{d(y,z)}\leq2V\,.
+\mathbb E\log^+\frac{d(\phi(y),\phi(z))}{d(y,z)}\leq4s\,.
 \end{equation}
-The shear fixes the first coordinates $y_1$ and $z_1$ and changes $d_2$ by at most $|g(y_1)-g(z_1)|$. Let $m\coloneqq\max(\varepsilon,d_1(y,z))\leq\nf12$. Since $d\geq m$ and $\log(1+s)\leq s$, the left side of~\eqref{e.shear} is at most $\mathbb E|g(y_1)-g(z_1)|/((1+\log(1/\varepsilon))m)$. For $t>0$, let $V(y_1,t)$ be the total variation of $g$ on the arc $[y_1-t,y_1+t]$, so that $|g(y_1)-g(z_1)|\leq V(y_1,t)$ whenever $t\geq d_1(y,z)$. Writing $\nf1m=2+\int_m^{\nf12}t^{-2}\,dt$ and using $|g(y_1)-g(z_1)|\leq V$, we get
+The shift fixes the first coordinates $y_1$ and $z_1$, and it changes $d_2$ by at most $s$, and only if an edge of the strip lies between $y_1$ and $z_1$. Let $m\coloneqq\max(\varepsilon,d_1(y,z))\leq\nf12$, and for $t>0$ let $N(y_1,t)$ be the number of edges of the strip within distance $t$ of $y_1$. Since $d\geq m$ and $\log(1+x)\leq x$, the left side of~\eqref{e.shear} is at most $s\,\mathbb E N(y_1,d_1)/((1+\log(1/\varepsilon))m)$. Writing $\nf1m=2+\int_m^{\nf12}t^{-2}\,dt$ and using $N\leq2$, we get
 \begin{equation*}
-\frac{|g(y_1)-g(z_1)|}m\leq2V+\int_\varepsilon^{\nf12}\frac{V(y_1,t)}{t^2}\,dt\,.
+\frac{N(y_1,d_1)}m\leq4+\int_\varepsilon^{\nf12}\frac{N(y_1,t)}{t^2}\,dt\,.
 \end{equation*}
-Since $y_1$ is uniform on $\R/\Z$, the average of $V(y_1,t)$ is $2tV$ for $t\leq\nf12$. Taking expectations gives $\mathbb E|g(y_1)-g(z_1)|/m\leq2V(1+\log(1/(2\varepsilon)))\leq2V(1+\log(1/\varepsilon))$, which proves~\eqref{e.shear}.
+Since $y_1$ is uniform on $\R/\Z$, the average of $N(y_1,t)$ is at most $4t$. Taking expectations gives $\mathbb E N(y_1,d_1)/m\leq4(1+\log(1/(2\varepsilon)))\leq4(1+\log(1/\varepsilon))$, which proves~\eqref{e.shear}.
 
 \emph{Step 3.} We show that a turn $\phi$ of a rectangle with longer side $s$, applied to two uniform points $y$ and $z$, satisfies
 \begin{equation}\label{e.turn}
@@ -264,7 +264,7 @@ Let $M\coloneqq\max(\varepsilon,d_1,d_2)$, so that $M/(1+\log(1/\varepsilon))\le
 \end{equation*}
 where the integral is over the rectangle and $\delta(x)$ is the distance from $x$ to its boundary. Bounding $\log(1+\nf{2s}{\delta(x)})$ by the sum of the four corresponding terms for the distances to the four sides, each of which integrates to at most $s\int_0^s\log(1+\nf{2s}t)\,dt\leq Cs^2$, gives~\eqref{e.turn}.
 
-\emph{Step 4.} We conclude. Let $\rho$ and $\sigma$ be the total costs of the turns and of the vertical shears of $\Psi$, so that $\rho+\sigma=M$. The maps of $\Psi^{-1}$ are the inverses of the maps of $\Psi$, which have the same costs, and at each step the two points are uniform. The logarithm in~\eqref{e.gain} is at most the sum of the positive parts of its increments, so~\eqref{e.gain}, \eqref{e.shear} and~\eqref{e.turn} give
+\emph{Step 4.} We conclude. Let $\rho$ and $\sigma$ be the total costs of the turns and of the shifts of $\Psi$, so that $\rho+\sigma=M$. The maps of $\Psi^{-1}$ are the inverses of the maps of $\Psi$, which have the same costs, and at each step the two points are uniform. The logarithm in~\eqref{e.gain} is at most the sum of the positive parts of its increments, so~\eqref{e.gain}, \eqref{e.shear} and~\eqref{e.turn} give
 \begin{equation*}
 \frac\kappa8\log\frac1{8(1+\log(1/\varepsilon))\varepsilon}\leq2\sigma+C\rho\Bigl(1+\log\log\frac1\varepsilon\Bigr)\,.
 \end{equation*}
