@@ -13,8 +13,8 @@ Figures: `python3 figures/make_figures.py` (needs numpy and matplotlib).
 
 ## Contents
 
-1. **Introduction.** Bressan's Conjecture 1, in his definitions. Theorem 1.1: a smooth incompressible flow of cost of order log(1/ε)/log log(1/ε) mixes the lower half of the torus up to scale ε, both in every ball of radius ε and in the H⁻¹ norm. Section 1.2 gives the construction as short lists with pictures: the two moves (shifts and turns) and their three effects on stripes, the trivial way and why it is too expensive, then the sweep. It states the discrete construction (Proposition 1.2). Theorem 1.3: carrying A to stripes of period h by shifts and turns costs at least c log(1/h)/log log(1/h), so Proposition 1.2 is sharp.
-2. **Proof of Proposition 1.2.** The construction, forward in time, as a list of moves at given positions of the line, and its proof.
+1. **Introduction.** Bressan's Conjecture 1, in his definitions. Theorem 1.1: a smooth incompressible flow of cost of order log(1/ε)/log log(1/ε) mixes the lower half of the torus up to scale ε, both in every ball of radius ε and in the H⁻¹ norm. Section 1.2 names the two moves (shifts and turns) and the trick: one moving line makes the shifts of all the steps. It states the discrete construction (Proposition 1.2). Theorem 1.3: carrying A to stripes of period h by shifts and turns costs at least c log(1/h)/log log(1/h), so Proposition 1.2 is sharp.
+2. **Proof of Proposition 1.2.** The moves, the construction as a list of moves at given positions of the line, the figures, and the proof.
 3. **Proof of Theorem 1.3.** Two points half a period apart, followed through the moves.
 4. **Appendix A. Smooth flows and the mixing scale.** Lemma A.1, each move by a smooth flow of comparable cost (standard, sketched); the proof of Theorem 1.1; Proposition A.2, the lower bound for mixing up to scale ε.
 
