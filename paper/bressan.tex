@@ -86,13 +86,15 @@ There are constants $c>0$ and $M_0$ with the following property. For every $M\ge
 \end{equation*}
 \end{theorem}
 
+We now briefly describe the main idea of the construction, which uses two moves. A \textbf{shift} moves a vertical strip up or down by a distance $s$ and costs $2s$. A \textbf{turn} rotates a square by a quarter turn, fixing the rest of the torus, and costs the square of its side.
+
 For $h>0$ with $\nf1h$ an integer, let
 \begin{equation*}
 A_h\coloneqq\{x\in \T^2:0\leq x_2\bmod h<\nf h2\}
 \end{equation*}
-be the horizontal stripes of period $h$, so that $A_1=A$. Figure~\ref{f.flow} shows $A$ on the left and $A_h$, for a small $h$, on the right. Every ball of radius much larger than $h$ is about half covered by $A_h$, so it is enough to carry $A$ to $A_h$ for some $h$ much smaller than $\varepsilon$. We do this with two moves. A \textbf{shift} moves a vertical strip up or down by a distance $s$ and costs $2s$. A \textbf{turn} rotates a square by a quarter turn, fixing the rest of the torus, and costs the square of its side.
+be the horizontal stripes of period $h$, so that $A_1=A$. Figure~\ref{f.flow} shows $A$ on the left and $A_h$, for a small $h$, on the right. Every ball of radius much larger than $h$ is about half covered by $A_h$, so it is enough to carry $A$ to $A_h$ for some $h$ much smaller than $\varepsilon$.
 
-These moves divide the period of the stripes by any even factor $n$ (Figure~\ref{f.refine}). Suppose that the stripes have period $n\ell$, and cut the torus into columns of width $\ell$ and the columns into squares of side $\ell$. Shifting the right half of each column by half a period leaves every square covered on its left half or on its right half, and a quarter turn of each square then moves the covered half to the bottom. This gives stripes of period $\ell$. The turns cost one in total, since each of the $\nf1{\ell^2}$ squares costs $\ell^2$, but the shifts cost $n$, since each of the $\nf1\ell$ columns costs $n\ell$. Repeating this step $J$ times, starting from $A$, gives stripes of period $h=n^{-J}$ at a cost of about $nJ=n\log(1/h)/\log n$. This is at least a constant times $\log(1/h)$, whatever $n$ is, which is the rate of Bressan's conjecture.
+Shifts and turns divide the period of the stripes by any even factor $n$ (Figure~\ref{f.refine}). Suppose that the stripes have period $n\ell$, and cut the torus into columns of width $\ell$ and the columns into squares of side $\ell$. Shifting the right half of each column by half a period leaves every square covered on its left half or on its right half, and a quarter turn of each square then moves the covered half to the bottom. This gives stripes of period $\ell$. The turns cost one in total, since each of the $\nf1{\ell^2}$ squares costs $\ell^2$, but the shifts cost $n$, since each of the $\nf1\ell$ columns costs $n\ell$. Repeating this step $J$ times, starting from $A$, gives stripes of period $h=n^{-J}$ at a cost of about $nJ=n\log(1/h)/\log n$. This is at least a constant times $\log(1/h)$, whatever $n$ is, which is the rate of Bressan's conjecture.
 
 \begin{figure}[ht]
 \centering
@@ -101,7 +103,7 @@ These moves divide the period of the stripes by any even factor $n$ (Figure~\ref
 \includegraphics[width=\textwidth]{figures/refine}
 \end{minipage}\hfill
 \begin{minipage}[c]{0.52\textwidth}
-\caption{One step in one column, with $n=4$. Left: stripes of period $n\ell$; the right half of the column (dashed) is shifted down by half a period, as the arrow shows. Middle: each square is now blue on its left or its right half. Right: after a quarter turn of each square, in the direction of its arrow, the stripes have period $\ell$.}\label{f.refine}
+\caption{One step in one column. Left: the right half of the column (dashed) is shifted down by half a period, as the arrow shows. Middle: each square is now blue on its left or its right half. Right: after a quarter turn of each square, in the direction of its arrow, the stripes are four times thinner.}\label{f.refine}
 \end{minipage}
 \end{figure}
 
