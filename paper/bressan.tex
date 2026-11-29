@@ -75,7 +75,7 @@ for all $\Omega\subseteq \T^2$ and $t\in[0,1]$. Then there is a constant $C$ dep
 
 \citet{bressan} proved the analogous bound for a discrete model. He showed that sorting a row of black and white books that is mixed at scale $\varepsilon$ costs at least a constant times $\log(1/\varepsilon)$, when exchanging two adjacent blocks of black and white books costs their combined length. \citet*[Theorem~6.2]{cdl} proved the conjecture with the $L^1$ norm of $D_xb$ in space replaced by the $L^p$ norm, for every $p>1$, and \citet*[Corollary~1.2]{hsss} proved it with the $L^1$ norm replaced by the norm of the local Hardy space $h^1$. The conjecture also holds for flows that only rotate or only shear: \citet*[Theorem~7.1]{hsss} proved the analogous bound for compositions of quarter turns of squares, and \citet[Theorem~1]{shears} proved it for shear flows, in which the direction of the shear may change in time. It was unclear whether the conjecture holds for general flows.
 
-\subsection{Faster than exponential mixing}
+\subsection{Mixing faster than exponentially}
 
 We show that mixing can be faster than exponential, for both mixing scales, even with incompressible flows.
 
@@ -88,7 +88,7 @@ There are constants $c>0$ and $M_0$ with the following property. For every $M\ge
 
 Equivalently, mixing up to scale $\varepsilon$ costs only of order $\log(1/\varepsilon)/\log\log(1/\varepsilon)$, while the conjecture asserts that it costs at least a constant times $\log(1/\varepsilon)$.
 
-\subsection{The idea}\label{s.idea}
+\subsection{Two moves and one sweep}\label{s.idea}
 
 For $h>0$ with $\nf1h$ an integer, let
 \begin{equation*}
@@ -96,7 +96,17 @@ A_h\coloneqq\{x\in \T^2:0\leq x_2\bmod h<\nf h2\}
 \end{equation*}
 be the horizontal stripes of period $h$, so that $A_1=A$. Every ball of radius much larger than $h$ is about half covered by $A_h$, so it suffices to carry $A$ to $A_h$ with $h$ much smaller than $\varepsilon$.
 
-We use two moves. A \textbf{shift} moves a vertical strip up by $s$, at cost $2|s|$. A \textbf{turn} rotates an open rectangle, with sides parallel to the axes and of length at most one, about its center by $\pi$, or by $\pm\nf\pi2$ if it is a square, and fixes the rest of the torus; it costs the square of the longer side. A set has \textbf{period} $p$ and \textbf{phase} $a$ in a vertical strip if it agrees there with $\{0\leq(x_2-a)\bmod p<\nf p2\}$. A shift by $s$ adds $s$ to the phase, and turns change the period. Fix an even integer $n$ and a width $\ell$ with $\nf1{(n\ell)}$ an integer. To \textbf{turn a column} of width $\ell$, a vertical strip between consecutive multiples of $\ell$, we turn each of its squares of side $\ell$ with corners on $\ell\Z^2$ by a quarter turn. With the right directions, this carries period $n\ell$, with phase zero on the left half of the column and $\nf{n\ell}2$ on the right half, to period $\ell$ and phase zero (Figure~\ref{f.refine}), at cost $\ell$.
+\emph{The moves.} We use two moves.
+\begin{itemize}
+\item A \textbf{shift} moves a vertical strip up by $s$, at cost $2|s|$.
+\item A \textbf{turn} rotates an open rectangle, with sides parallel to the axes and of length at most one, about its center by $\pi$, or by $\pm\nf\pi2$ if it is a square, and fixes the rest of the torus. It costs the square of the longer side.
+\end{itemize}
+All our sets are horizontal stripes in vertical strips: a set has \textbf{period} $p$ and \textbf{phase} $a$ in a vertical strip if it agrees there with $\{0\leq(x_2-a)\bmod p<\nf p2\}$. Fix an even integer $n$ and a width $\ell$ with $\nf1{(n\ell)}$ an integer, and call the vertical strips between consecutive multiples of $\ell$ the \textbf{columns} of width $\ell$. The moves act on stripes in three ways.
+\begin{enumerate}
+\item A shift by $s$ adds $s$ to the phase in the strip.
+\item To \textbf{turn a column} of width $\ell$, we turn each of its squares of side $\ell$ with corners on $\ell\Z^2$ by a quarter turn. With the right directions, this carries period $n\ell$, with phase zero on the left half of the column and $\nf{n\ell}2$ on the right half, to period $\ell$ and phase zero, or back (Figure~\ref{f.refine}). It costs $\ell$.
+\item A \textbf{swap} exchanges two vertical strips of width $\nf\ell2$ at distance $\ell$, together with their periods and phases. It is made of half turns (Figure~\ref{f.rows}) and costs $7\ell$.
+\end{enumerate}
 
 \begin{figure}[t]
 \centering
@@ -109,20 +119,42 @@ We use two moves. A \textbf{shift} moves a vertical strip up by $s$, at cost $2|
 \end{minipage}
 \end{figure}
 
-The trivial way to mix refines one width at a time. Shifting the right half of every column of width $\ell$ up by $\nf{n\ell}2$ and then turning every column carries $A_{n\ell}$ to $A_\ell$, and doing this at the widths $\ell=\nf1n,\dots,n^{-J}$ carries $A$ to $A_h$ with $h=n^{-J}$. This is too expensive. The turns cost one at each width, but the shifts cost $n$, so the total is about $nJ=n\log(1/h)/\log n$, at least a constant times $\log(1/h)$ whatever $n$ is, as Bressan's conjecture predicts.
-
-The trick is to make the shifts of all widths with one sweep, at total cost $2n$. We run the construction backward, from $A_h$ to $A$. A vertical line sweeps across the torus from left to right, and whenever it moves by $s$, everything to its right moves up by $ns$; there the picture is still $A_h$, which these shifts do not change. A strip that stays to the right of the line while the line moves by $\nf\ell2$ rises by $\nf{n\ell}2$, as the right half $R$ of a column of width $\ell$ needs. But a column turns only after the line has passed it, when the narrower columns inside it are done. So we park $R$ ahead of the line: we swap it with a strip $P$ to the right of the line, and swap back when the line has moved by $\nf\ell2$ (Figure~\ref{f.parking}). A \textbf{swap} of two vertical strips of width $\nf\ell2$ at distance $\ell$ is made of half turns (Figure~\ref{f.rows}) and costs $7\ell$, so the swaps, like the turns, cost a constant at each width. The total cost is of order $n+J$, and $n=J$ gives period $J^{-J}=e^{-J\log J}$ at cost of order $J$.
-
 \begin{figure}[t]
 \centering
 \includegraphics[width=0.75\textwidth]{figures/rows}
 \caption{A swap by half turns: a rectangle of width $2\ell$ and height $\ell$ containing the two strips and the gap between them (left), after the half turn of the whole rectangle (middle), and after the half turns of its three pieces (right). The dots mark the lower left corner of each piece.}\label{f.rows}
 \end{figure}
 
+\emph{The trivial way.} For $\ell=\nf1n,\nf1{n^2},\dots,n^{-J}$ in turn:
+\begin{enumerate}
+\item shift the right half of every column of width $\ell$ up by $\nf{n\ell}2$;
+\item turn every column of width $\ell$.
+\end{enumerate}
+Each round carries $A_{n\ell}$ to $A_\ell$, so together they carry $A$ to $A_h$ with $h=n^{-J}$. This is too expensive. The turns cost one at each width, but the shifts cost $n$, so the total is about $nJ=n\log(1/h)/\log n$, at least a constant times $\log(1/h)$ whatever $n$ is, as Bressan's conjecture predicts.
+
+\emph{The sweep.} The trick is to make the shifts of all widths at once, at total cost $2n$. We run the construction backward, from $A_h$ to $A$, while a vertical line moves across the torus from left to right:
+\begin{enumerate}
+\item whenever the line moves by $s$, shift everything to its right up by $ns$;
+\item just after the line passes a column of width $\ell$, turn the column and swap its right half $R$ with a strip $P$ to the right of the line;
+\item when the line has moved another $\nf\ell2$, swap $R$ and $P$ back.
+\end{enumerate}
+To the right of the line the picture is still $A_h$, which the shifts do not change. While the line moves by $\nf\ell2$, the right half sits in $P$ and rises by $\nf{n\ell}2$, which is exactly what it needs (Figure~\ref{f.parking}). Each column acts after the narrower columns inside it, and the narrower columns that act while $R$ waits stay between $R$ and $P$ (Figure~\ref{f.schedule}). The swaps, like the turns, cost a constant at each width, so the total cost is of order $n+J$, and $n=J$ gives period $J^{-J}=e^{-J\log J}$ at cost of order $J$.
+
 \begin{figure}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/parking}
 \caption{One column of width $\ell$ during the sweep, as we assemble $A$ from $A_h$, with the sweeping line in black. From left to right: before the column acts, after its turn, after the swap of its right half $R$ with $P$, when the line has moved half a column width, and after the swap back.}\label{f.parking}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\begin{minipage}[c]{0.42\textwidth}
+\centering
+\includegraphics[width=\textwidth]{figures/schedule}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.54\textwidth}
+\caption{The whole sweep, with the position $x_1$ horizontal and the position $t$ of the line vertical. Everything to the right of the line (shaded) moves up. While a column waits, its right half $R$ (outlined) and the strip $P$ (solid) are swapped, between the two arrows. Dark: the wider columns. Light: the narrower columns, which act between the strips of the wider ones.}\label{f.schedule}
+\end{minipage}
 \end{figure}
 
 \begin{proposition}\label{p.discrete}
@@ -133,7 +165,7 @@ We prove Proposition~\ref{p.discrete} in Section~\ref{s.stripes}. Theorem~\ref{t
 
 The sweep makes the velocity jump across the moving line. In the $L^1$ norm a jump costs only its size, but in the $L^p$ norm for $p>1$ a sharp jump is expensive, which is why the construction does not contradict the theorem of \citet{cdl}. \citet*[Section~6]{hsss} showed that the estimate behind that theorem fails for the $L^1$ norm because of such a jump.
 
-\subsection{Optimality among turns and shears}\label{s.optimal}
+\subsection{Turns and shears cannot do better}\label{s.optimal}
 
 A \textbf{vertical shear} is a map $(x_1,x_2)\mapsto(x_1,x_2+g(x_1))$ of $\T^2$, where $g\colon\R/\Z\to\R$ has bounded variation, and its cost is the total variation of $g$. A shift of a strip by $s$ is the vertical shear with $g$ equal to $s$ on the strip and zero elsewhere, and its cost $2|s|$ is the total variation of $g$.
 
@@ -192,17 +224,6 @@ So just after the line passes a column, the column turns and parks its right hal
 \centering
 \includegraphics[width=0.8\textwidth]{figures/exchange}
 \caption{The swaps of Figure~\ref{f.parking}, with the position $x_1$ horizontal and the position $t$ of the sweeping line vertical. Everything to the right of the line (shaded) moves up. When the line has just passed the column, its right half $R$ (blue) is swapped with a strip $P$ of fine stripes ahead of the line (lower arrow); it rides up with the shaded region and is swapped back half a column width later (upper arrow).}\label{f.exchange}
-\end{figure}
-
-\begin{figure}[t]
-\centering
-\begin{minipage}[c]{0.42\textwidth}
-\centering
-\includegraphics[width=\textwidth]{figures/schedule}
-\end{minipage}\hfill
-\begin{minipage}[c]{0.54\textwidth}
-\caption{The whole sweep, with the position $x_1$ horizontal and the position $t$ of the line vertical. Everything to the right of the line (shaded) moves up. While a column waits, its right half $R$ (outlined) and the strip $P$ (solid) are swapped, between the two arrows. Dark: the wider columns. Light: the narrower columns, which act between the strips of the wider ones.}\label{f.schedule}
-\end{minipage}
 \end{figure}
 
 We now turn to the proof.
