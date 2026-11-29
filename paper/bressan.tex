@@ -46,9 +46,9 @@ We stir the torus $\T^2=\R^2/\Z^2$ with a smooth vector field and ask how much s
 \begin{equation*}
 A\coloneqq\{x=(x_1,x_2)\in\T^2:0\leq x_2<\nf12\}
 \end{equation*}
-with the upper half. The flow $X_t$ of a vector field $b\colon[0,1]\times\T^2\to\R^2$ maps each point $y$ to $x(t)$, where $\dot x(t)=b(t,x(t))$ and $x(0)=y$. We write $|\Omega|$ for the area of a set $\Omega\subseteq \T^2$. Following \citet{bressan}, for $0<\kappa<\nf12$, the map $X_1$ \textbf{mixes the set $A$ up to scale $\varepsilon$} if every ball $B_x$ of radius $\varepsilon$ centered at a point $x\in \T^2$ satisfies
+with the upper half. The flow $X_t$ of a vector field $b\colon[0,1]\times\T^2\to\R^2$ maps each point $y$ to $x(t)$, where $\dot x(t)=b(t,x(t))$ and $x(0)=y$. We write $|\Omega|$ for the area of a set $\Omega\subseteq \T^2$. Following \citet{bressan}, for $0<\kappa<\nf12$, the map $X_1$ \textbf{mixes the set $A$ up to scale $\varepsilon$} if every ball $B$ of radius $\varepsilon$ in $\T^2$ satisfies
 \begin{equation*}
-\kappa|B_x|\leq|B_x\cap X_1(A)|\leq(1-\kappa)|B_x|\,.
+\kappa|B|\leq|B\cap X_1(A)|\leq(1-\kappa)|B|\,.
 \end{equation*}
 The cost of stirring is
 \begin{equation*}
@@ -79,7 +79,7 @@ The conjecture says that the mixing scale can shrink at most exponentially in th
 \begin{theorem}\label{t.main}
 There are constants $C$ and $\varepsilon_0>0$ with the following property. For every $0<\varepsilon<\varepsilon_0$, there is a smooth divergence-free vector field $b$ on $[0,1]\times \T^2$ of cost at most $C\log(1/\varepsilon)/\log\log(1/\varepsilon)$ whose flow satisfies
 \begin{equation}\label{e.mixed}
-\biggl|\frac{|B_x\cap X_1(A)|}{|B_x|}-\frac12\biggr|\leq\varepsilon\quad\text{for every ball $B_x$ of radius $\varepsilon$}\qquad\text{and}\qquad\Bigl\|\one_{X_1(A)}-\frac12\Bigr\|_{H^{-1}}\leq\varepsilon\,.
+\biggl|\frac{|B\cap X_1(A)|}{|B|}-\frac12\biggr|\leq\varepsilon\quad\text{for every ball $B$ of radius $\varepsilon$}\qquad\text{and}\qquad\Bigl\|\one_{X_1(A)}-\frac12\Bigr\|_{H^{-1}}\leq\varepsilon\,.
 \end{equation}
 \end{theorem}
 
@@ -93,7 +93,7 @@ A_h\coloneqq\{x\in \T^2:0\leq x_2\bmod h<\nf h2\}
 \end{equation*}
 be the horizontal stripes of period $h$, so that $A_1=A$. Every ball of radius much larger than $h$ is about half covered by $A_h$, so to prove Theorem~\ref{t.main} we carry $A$ to $A_h$ with $h$ much smaller than $\varepsilon$.
 
-A natural way to do this is to refine the stripes step by step. A smooth flow that turns a square of side $\ell$ by a quarter turn costs about $\ell^2$ (Lemma~\ref{l.turn}), so turning all the squares of a grid of side $\ell$ costs about one, however small $\ell$ is. Figure~\ref{f.refine} shows how such turns divide the period of the stripes by a factor $B$. Cut the torus into columns of width $\ell$, and translate the right half of each column vertically by $\nf{B\ell}2$, half a period of $A_{B\ell}$. Then each square of side $\ell$ in a column is covered on its left half or on its right half, and a quarter turn moves the covered half to the bottom. This carries $A_{B\ell}$ to $A_\ell$. Doing this at the widths $\ell=\nf1B,\nf1{B^2},\dots,B^{-J}$ carries $A$ to $A_h$ with $h=B^{-J}$.
+A natural way to do this is to refine the stripes step by step. A smooth flow that turns a square of side $\ell$ by a quarter turn costs about $\ell^2$ (Lemma~\ref{l.turn}), so turning all the squares of a grid of side $\ell$ costs about one, however small $\ell$ is. Figure~\ref{f.refine} shows how such turns divide the period of the stripes by a factor $n$. Cut the torus into columns of width $\ell$, and translate the right half of each column vertically by $\nf{n\ell}2$, half a period of $A_{n\ell}$. Then each square of side $\ell$ in a column is covered on its left half or on its right half, and a quarter turn moves the covered half to the bottom. This carries $A_{n\ell}$ to $A_\ell$. Doing this at the widths $\ell=\nf1n,\nf1{n^2},\dots,n^{-J}$ carries $A$ to $A_h$ with $h=n^{-J}$.
 
 \begin{figure}[t]
 \centering
@@ -102,13 +102,13 @@ A natural way to do this is to refine the stripes step by step. A smooth flow th
 \includegraphics[height=2.4in]{figures/refine}
 \end{minipage}\hfill
 \begin{minipage}[c]{0.6\textwidth}
-\caption{One period of a column cut into squares, with $A_{B\ell}$ blue (left). Translating the right half of the column by half a period leaves one vertical half of each square blue (middle), and quarter turns of the squares move the blue halves to the bottom, which gives $A_\ell$ (right).}\label{f.refine}
+\caption{One period of a column cut into squares, with $A_{n\ell}$ blue (left). Translating the right half of the column by half a period leaves one vertical half of each square blue (middle), and quarter turns of the squares move the blue halves to the bottom, which gives $A_\ell$ (right).}\label{f.refine}
 \end{minipage}
 \end{figure}
 
-The turns cost about one at each width, so about $J$ in total. The translations are the expensive part. Translating a vertical strip by $s$ costs $2|s|$, since the vertical velocity jumps by $s$ at each of the two edges of the strip. Each of the $\nf1\ell$ right halves is translated by $\nf{B\ell}2$, at cost $B\ell$, so the translations cost $B$ at each width and $BJ$ in total. Since $J=\log(1/h)/\log B$, this is at least a constant times $\log(1/h)$, whatever the choice of $B$, so this construction costs as much as Bressan's conjecture predicts.
+The turns cost about one at each width, so about $J$ in total. The translations are the expensive part. Translating a vertical strip by $s$ costs $2|s|$, since the vertical velocity jumps by $s$ at each of the two edges of the strip. Each of the $\nf1\ell$ right halves is translated by $\nf{n\ell}2$, at cost $n\ell$, so the translations cost $n$ at each width and $BJ$ in total. Since $J=\log(1/h)/\log n$, this is at least a constant times $\log(1/h)$, whatever the choice of $n$, so this construction costs as much as Bressan's conjecture predicts.
 
-The main observation is that one family of shears can make the translations at all widths, at total cost $2B$ instead of $B$ at each width. This is easiest to see backward, as we assemble $A$ from the fine stripes $A_h$. Sweep a vertical line across the torus from left to right, and each time the line moves by a small distance $s$, move everything ahead of it, that is, to its right, up by $Bs$. Ahead of the line the picture is still $A_h$, and we move it only by multiples of $h$, which does not change it. A strip that stays ahead of the line while the line moves by $\nf\ell2$ moves up by exactly $\nf{B\ell}2$, which is what the right half of a column of width $\ell$ needs. So, just after the line has passed a column, we exchange the right half of the column with a strip of the same width ahead of the line, and we exchange the two strips back once the line has moved by $\nf\ell2$ (Figure~\ref{f.exchange}). In between, the right half rides ahead of the line and moves up by $\nf{B\ell}2$, while the strip that took its place stays behind the line and does not move. The exchanges are made of half turns of rectangles of side at most $2\ell$, so, like the quarter turns, they cost about one at each width. Since the sweep serves every width at once, the total cost is of order $B+J$. Taking $B=J$ gives stripes of period $h=J^{-J}$ at cost of order $J$, that is, of order $\log(1/h)/\log\log(1/h)$.
+The main observation is that one family of shears can make the translations at all widths, at total cost $2n$ instead of $n$ at each width. This is easiest to see backward, as we assemble $A$ from the fine stripes $A_h$. Sweep a vertical line across the torus from left to right, and each time the line moves by a small distance $s$, move everything ahead of it, that is, to its right, up by $ns$. Ahead of the line the picture is still $A_h$, and we move it only by multiples of $h$, which does not change it. A strip that stays ahead of the line while the line moves by $\nf\ell2$ moves up by exactly $\nf{n\ell}2$, which is what the right half of a column of width $\ell$ needs. So, just after the line has passed a column, we exchange the right half of the column with a strip of the same width ahead of the line, and we exchange the two strips back once the line has moved by $\nf\ell2$ (Figure~\ref{f.exchange}). In between, the right half rides ahead of the line and moves up by $\nf{n\ell}2$, while the strip that took its place stays behind the line and does not move. The exchanges are made of half turns of rectangles of side at most $2\ell$, so, like the quarter turns, they cost about one at each width. Since the sweep serves every width at once, the total cost is of order $n+J$. Taking $n=J$ gives stripes of period $h=J^{-J}$ at cost of order $J$, that is, of order $\log(1/h)/\log\log(1/h)$.
 
 \begin{figure}[t]
 \centering
@@ -125,7 +125,7 @@ The flow of Theorem~\ref{t.main} is a smooth version of a composition of turns a
 \citet*[Theorem~7.1]{hsss} showed that compositions of quarter turns of squares need cost of order $\log(1/\varepsilon)$ to mix up to scale $\varepsilon$, and the theorem of \citet{shears} gives the same for compositions of vertical shears with smooth functions $g$. Combining the two lowers the cost to $\log(1/\varepsilon)/\log\log(1/\varepsilon)$, and no further.
 
 \begin{theorem}\label{t.lower}
-There are constants $c>0$ and $\varepsilon_0>0$ with the following property. Let $0<\kappa<\nf12$ and $0<\varepsilon<\varepsilon_0$, and let $\Phi$ be a composition of turns and vertical shears, whose turns cost $\rho$ and whose vertical shears cost $\sigma$ in total. If $\Phi(A)$ differs on a set of area at most $\nf\kappa8$ from a set $E$ such that every ball $B_x$ of radius $\varepsilon$ satisfies $\kappa|B_x|\leq|B_x\cap E|\leq(1-\kappa)|B_x|$, then
+There are constants $c>0$ and $\varepsilon_0>0$ with the following property. Let $0<\kappa<\nf12$ and $0<\varepsilon<\varepsilon_0$, and let $\Phi$ be a composition of turns and vertical shears, whose turns cost $\rho$ and whose vertical shears cost $\sigma$ in total. If $\Phi(A)$ differs on a set of area at most $\nf\kappa8$ from a set $E$ such that every ball $B$ of radius $\varepsilon$ satisfies $\kappa|B|\leq|B\cap E|\leq(1-\kappa)|B|$, then
 \begin{equation*}
 \sigma+\Bigl(1+\log\log\frac1\varepsilon\Bigr)\rho\geq c\kappa\log\frac1\varepsilon\,.
 \end{equation*}
@@ -163,14 +163,14 @@ The proofs in this paper were found by AI agents, in a loop between GPT-6.2 Astr
 In this section we prove Proposition~\ref{p.discrete}, which makes the construction of Section~\ref{s.idea} precise. It is convenient to keep track of the picture column by column. At every stage of the construction, the torus is cut into vertical strips, and in each strip the set is a family of horizontal stripes: for some \textbf{period} $p$ and \textbf{phase} $a$, it is $\{0\leq(x_2-a)\bmod p<\nf p2\}$. For example, $A_p$ has phase zero in every strip. The construction only changes periods and phases, and it does so in three simple ways.
 
 \begin{proposition}\label{p.discrete}
-Let $B\geq8$ be a multiple of four, let $J\geq1$ be an integer, and let $h\coloneqq B^{-J}$. Then there is a composition $\Phi$ of turns and vertical shears of cost at most $2B+15J+3$ such that $\Phi(A)=A_h$.
+Let $n\geq8$ be a multiple of four, let $J\geq1$ be an integer, and let $h\coloneqq n^{-J}$. Then there is a composition $\Phi$ of turns and vertical shears of cost at most $2n+15J+3$ such that $\Phi(A)=A_h$.
 \end{proposition}
 
 It is easier to build the map in reverse. We construct a composition $W$ of turns and vertical shears that carries $A_h$ to $A$, and take $\Phi=W^{-1}$; inverting a turn or a shear does not change its cost.
 
 \subsection{Three moves}
 
-Throughout, $\ell>0$ is a width with $\nf1{(B\ell)}$ an integer, and the \textbf{columns} of width $\ell$ are the strips between consecutive multiples of $\ell$ in the first coordinate.
+Throughout, $\ell>0$ is a width with $\nf1{(n\ell)}$ an integer, and the \textbf{columns} of width $\ell$ are the strips between consecutive multiples of $\ell$ in the first coordinate.
 
 First, translating a vertical strip up by $s$ adds $s$ to the phase in the strip. This is a vertical shear of cost $2|s|$, since its function $g$ jumps by $s$ at each edge of the strip.
 
@@ -182,18 +182,18 @@ Second, we need to swap two strips of width $\nf\ell2$ that are a distance $\ell
 \caption{Exchanging the ends of a rectangle of width $2\ell$ and height $\ell$ by half turns: the rectangle (left), after the half turn of the whole rectangle (middle), and after the half turns of its three pieces (right). The dots mark the lower left corner of each piece.}\label{f.rows}
 \end{figure}
 
-Third, cut a column of width $\ell$ into squares with corners on the grid $\ell\Z^2$. If the column has period $\ell$ and phase zero, then quarter turns of the squares give period $B\ell$ in both halves of the column, with phase zero on the left half and phase $\nf{B\ell}2$ on the right half (Figure~\ref{f.refine}, read from right to left). To see this, start from the other end: since $\nf{B\ell}2$ is a multiple of $\ell$, stripes of period $B\ell$ with these phases cover exactly one vertical half of each square, and a quarter turn takes this half to the bottom. These quarter turns cost $\ell$ per column.
+Third, cut a column of width $\ell$ into squares with corners on the grid $\ell\Z^2$. If the column has period $\ell$ and phase zero, then quarter turns of the squares give period $n\ell$ in both halves of the column, with phase zero on the left half and phase $\nf{n\ell}2$ on the right half (Figure~\ref{f.refine}, read from right to left). To see this, start from the other end: since $\nf{n\ell}2$ is a multiple of $\ell$, stripes of period $n\ell$ with these phases cover exactly one vertical half of each square, and a quarter turn takes this half to the bottom. These quarter turns cost $\ell$ per column.
 
-After the quarter turns, translating the right half up by $\nf{B\ell}2$ brings its phase to $B\ell$, which is the same as zero, so the whole column now has period $B\ell$ and phase zero. Doing this in every column of width $\ell$, for $\ell=h,Bh,\dots,\nf1B$ in turn, carries $A_h$ to $A$. But these translations cost $B$ at each width. The sweep makes all of them at once.
+After the quarter turns, translating the right half up by $\nf{n\ell}2$ brings its phase to $n\ell$, which is the same as zero, so the whole column now has period $n\ell$ and phase zero. Doing this in every column of width $\ell$, for $\ell=h,nh,\dots,\nf1n$ in turn, carries $A_h$ to $A$. But these translations cost $n$ at each width. The sweep makes all of them at once.
 
 \subsection{The sweep}
 
 We now describe $W$. Think of a vertical line $\{x_1=t\}$ sweeping across the torus from left to right. Each move happens at some position of the line, which we call its \textbf{label}, and $W$ makes the moves in increasing order of their labels, with moves of the same label in the order listed below.
 \begin{enumerate}
-\item When the line reaches an odd multiple $t$ of $\nf h8$ in $(0,1)$, translate the strip $(t,1)\times(\R/\Z)$ to its right up by $\nf{Bh}4$.
-\item For each width $\ell\in\{h,Bh,\dots,\nf1B\}$ and each column $[e-\ell,e)\times(\R/\Z)$ of width $\ell$, let $R\coloneqq[e-\nf\ell2,e)\times(\R/\Z)$ be its right half and $P\coloneqq[e+\ell,e+\nf{3\ell}2)\times(\R/\Z)$.
+\item When the line reaches an odd multiple $t$ of $\nf h8$ in $(0,1)$, translate the strip $(t,1)\times(\R/\Z)$ to its right up by $\nf{nh}4$.
+\item For each width $\ell\in\{h,nh,\dots,\nf1n\}$ and each column $[e-\ell,e)\times(\R/\Z)$ of width $\ell$, let $R\coloneqq[e-\nf\ell2,e)\times(\R/\Z)$ be its right half and $P\coloneqq[e+\ell,e+\nf{3\ell}2)\times(\R/\Z)$.
 \begin{enumerate}
-\item When the line reaches $e+\nf\ell4$, make the quarter turns of the column. Then, if $e\leq1-2\ell$, swap $R$ and $P$; otherwise translate $R$ up by $\nf{B\ell}2$.
+\item When the line reaches $e+\nf\ell4$, make the quarter turns of the column. Then, if $e\leq1-2\ell$, swap $R$ and $P$; otherwise translate $R$ up by $\nf{n\ell}2$.
 \item If $e\leq1-2\ell$, swap $R$ and $P$ back when the line reaches $e+\nf{3\ell}4$.
 \end{enumerate}
 \end{enumerate}
@@ -213,13 +213,13 @@ So just after the line passes a column, the column turns its squares and parks i
 We now turn to the proof.
 
 \begin{proof}[Proof of Proposition~\ref{p.discrete}]
-\emph{Step 1.} We show that while a column waits, every other column acts in the gap between its strips $R$ and $P$. A column of width $\ell$ waits while the line is between $e+\nf\ell4$ and $e+\nf{3\ell}4$, strictly between the consecutive multiples $e$ and $e+\ell$ of $\ell$. Wider columns act only at multiples of $\ell$, since four divides $B$, and the other columns of width $\ell$ act between other multiples of $\ell$. So every column that acts during the wait has width at most $\nf\ell B$, and its moves change only points within twice its width of the line, hence within $\nf\ell4$ of the line. These points lie in the gap between $R$ and $P$. The same reasoning shows that no two columns act at the same label.
+\emph{Step 1.} We show that while a column waits, every other column acts in the gap between its strips $R$ and $P$. A column of width $\ell$ waits while the line is between $e+\nf\ell4$ and $e+\nf{3\ell}4$, strictly between the consecutive multiples $e$ and $e+\ell$ of $\ell$. Wider columns act only at multiples of $\ell$, since four divides $n$, and the other columns of width $\ell$ act between other multiples of $\ell$. So every column that acts during the wait has width at most $\nf\ell n$, and its moves change only points within twice its width of the line, hence within $\nf\ell4$ of the line. These points lie in the gap between $R$ and $P$. The same reasoning shows that no two columns act at the same label.
 
-\emph{Step 2.} We show that $W$ carries $A_h$ to $A$, by tracking periods and phases. First consider a slow version $W_0$ of the construction, with no shears and no swaps, in which each column, at its first label, makes its quarter turns and then translates $R$ up by $\nf{B\ell}2$. A column acts only after every narrower column inside it, since those end no later and act earlier. So each column of width $\ell$ has period $\ell$ and phase zero when it acts, and period $B\ell$ and phase zero afterwards. In particular, $W_0$ carries $A_h$ to $A$.
+\emph{Step 2.} We show that $W$ carries $A_h$ to $A$, by tracking periods and phases. First consider a slow version $W_0$ of the construction, with no shears and no swaps, in which each column, at its first label, makes its quarter turns and then translates $R$ up by $\nf{n\ell}2$. A column acts only after every narrower column inside it, since those end no later and act earlier. So each column of width $\ell$ has period $\ell$ and phase zero when it acts, and period $n\ell$ and phase zero afterwards. In particular, $W_0$ carries $A_h$ to $A$.
 
-We claim that $W$ produces the same periods and phases as $W_0$, except in the strips $R$ and $P$ of a waiting column: there, $R$ holds the fine stripes $A_h$, and $P$ holds the turned right half, with period $B\ell$ and phase $\nf{B\ell}2$ plus whatever the shears have added. Indeed, to the right of the line $W_0$ has not done anything yet, so its picture there is $A_h$. The shears move $A_h$ by multiples of $h$, which does not change it, so the only phases they really change are those in the strips $P$. By Step~1, nothing else touches $R$ or $P$ during the wait. During the wait the line moves by $\nf\ell2$, so the shears add exactly $\nf{B\ell}2$ to the phase in $P$, bringing it to $B\ell$, a full period. So when the right half is swapped back into $R$, it has period $B\ell$ and phase zero, just as in $W_0$, and $P$ gets its fine stripes back. Every second label is less than one, so at the end nothing is waiting, and $W$ carries $A_h$ to $A$.
+We claim that $W$ produces the same periods and phases as $W_0$, except in the strips $R$ and $P$ of a waiting column: there, $R$ holds the fine stripes $A_h$, and $P$ holds the turned right half, with period $n\ell$ and phase $\nf{n\ell}2$ plus whatever the shears have added. Indeed, to the right of the line $W_0$ has not done anything yet, so its picture there is $A_h$. The shears move $A_h$ by multiples of $h$, which does not change it, so the only phases they really change are those in the strips $P$. By Step~1, nothing else touches $R$ or $P$ during the wait. During the wait the line moves by $\nf\ell2$, so the shears add exactly $\nf{n\ell}2$ to the phase in $P$, bringing it to $n\ell$, a full period. So when the right half is swapped back into $R$, it has period $n\ell$ and phase zero, just as in $W_0$, and $P$ gets its fine stripes back. Every second label is less than one, so at the end nothing is waiting, and $W$ carries $A_h$ to $A$.
 
-\emph{Step 3.} We show that $W$ costs at most $2B+15J+3$. The $\nf4h$ shears of the sweep each cost $\nf{Bh}2$, so together they cost $2B$. At each width, the quarter turns cost $1$ and the swaps cost at most $14$. The direct translations of the last two columns of each width cost $2B\ell$, and $2B(h+Bh+\dots+\nf1B)\leq\nf{2B}{(B-1)}<3$. Summing over the $J$ widths gives the bound.
+\emph{Step 3.} We show that $W$ costs at most $2n+15J+3$. The $\nf4h$ shears of the sweep each cost $\nf{nh}2$, so together they cost $2n$. At each width, the quarter turns cost $1$ and the swaps cost at most $14$. The direct translations of the last two columns of each width cost $2n\ell$, and $2n(h+nh+\dots+\nf1n)\leq\nf{2n}{(n-1)}<3$. Summing over the $J$ widths gives the bound.
 \end{proof}
 
 \section{Smooth flows}\label{s.smooth}
@@ -263,13 +263,13 @@ The fields $\pm T\chi(H)v$ and $2T\chi(H)v$, run for unit time, give the rotatio
 \begin{proof}[Proof of Theorem~\ref{t.main}]
 \emph{Step 1.} We construct the flow. Let
 \begin{equation*}
-B\coloneqq4\Bigl\lceil\sqrt{\log(1/\varepsilon)}\,\Bigr\rceil\qquad\text{and}\qquad J\coloneqq\biggl\lceil\frac{2\log(1/\varepsilon)}{\log B}\biggr\rceil\,,
+n\coloneqq4\Bigl\lceil\sqrt{\log(1/\varepsilon)}\,\Bigr\rceil\qquad\text{and}\qquad J\coloneqq\biggl\lceil\frac{2\log(1/\varepsilon)}{\log n}\biggr\rceil\,,
 \end{equation*}
-so that $h\coloneqq B^{-J}\leq\varepsilon^2$ and $B+J\leq C\log(1/\varepsilon)/\log\log(1/\varepsilon)$. Now take the composition of Proposition~\ref{p.discrete} and replace each of its maps by a smooth flow. Each vertical shear translates finitely many vertical strips; smoothing its jumps gives a field $(0,g(x_1))$ of the same cost whose flow at time one agrees with the shear outside thin vertical strips. Each turn we replace by the flow of Lemma~\ref{l.turn}. We run these flows one after the other, after smooth changes of time that are flat at the ends of their time intervals, and choose the small exceptional sets of total area less than $\nf{h^2}2$. This gives a smooth divergence-free field $b$ of cost at most $C(2B+15J+3)\leq C\log(1/\varepsilon)/\log\log(1/\varepsilon)$. Since all the maps preserve area, $X_1$ agrees with the composition outside a set of area less than $\nf{h^2}2$, so $X_1(A)$ differs from $A_h$ on a set of area less than $h^2$.
+so that $h\coloneqq n^{-J}\leq\varepsilon^2$ and $n+J\leq C\log(1/\varepsilon)/\log\log(1/\varepsilon)$. Now take the composition of Proposition~\ref{p.discrete} and replace each of its maps by a smooth flow. Each vertical shear translates finitely many vertical strips; smoothing its jumps gives a field $(0,g(x_1))$ of the same cost whose flow at time one agrees with the shear outside thin vertical strips. Each turn we replace by the flow of Lemma~\ref{l.turn}. We run these flows one after the other, after smooth changes of time that are flat at the ends of their time intervals, and choose the small exceptional sets of total area less than $\nf{h^2}2$. This gives a smooth divergence-free field $b$ of cost at most $C(2n+15J+3)\leq C\log(1/\varepsilon)/\log\log(1/\varepsilon)$. Since all the maps preserve area, $X_1$ agrees with the composition outside a set of area less than $\nf{h^2}2$, so $X_1(A)$ differs from $A_h$ on a set of area less than $h^2$.
 
 \emph{Step 2.} We prove both bounds in~\eqref{e.mixed} at once. The function $x_2\mapsto\one_{A_h}(x)-\nf12$ is the derivative of a periodic function of $x_2$ with absolute value at most $\nf h8$. Integrating by parts on each vertical line therefore bounds $|\int_{\T^2}(\one_{A_h}-\nf12)u|$ by $\nf h8$ times the integral over $x_1$ of the total variation of $u$ on the vertical line through $x_1$. If $u$ is smooth, this is at most $\nf h8(\int_{\T^2}|\nabla u|^2)^{\nf12}$. If $u$ is the indicator of a ball of radius $\varepsilon<\nf14$, then the vertical lines that meet the ball fill an interval of width $2\varepsilon$, and $u$ has variation $2$ on each of them, so the bound is $\nf{\varepsilon h}2$. Since $X_1(A)$ differs from $A_h$ on a set of area less than $h^2$, and $h\leq\varepsilon^2$, we get
 \begin{equation*}
-\biggl|\frac{|B_x\cap X_1(A)|}{|B_x|}-\frac12\biggr|\leq\frac{\nf{\varepsilon h}2+h^2}{\pi\varepsilon^2}\leq\varepsilon\qquad\text{and}\qquad\biggl|\int_{\T^2}\Bigl(\one_{X_1(A)}-\frac12\Bigr)u\biggr|\leq\frac{9h}8\Bigl(\int_{\T^2}(u^2+|\nabla u|^2)\Bigr)^{\nf12}\,,
+\biggl|\frac{|B\cap X_1(A)|}{|B|}-\frac12\biggr|\leq\frac{\nf{\varepsilon h}2+h^2}{\pi\varepsilon^2}\leq\varepsilon\qquad\text{and}\qquad\biggl|\int_{\T^2}\Bigl(\one_{X_1(A)}-\frac12\Bigr)u\biggr|\leq\frac{9h}8\Bigl(\int_{\T^2}(u^2+|\nabla u|^2)\Bigr)^{\nf12}\,,
 \end{equation*}
 and $\nf{9h}8\leq\varepsilon$.
 \end{proof}
