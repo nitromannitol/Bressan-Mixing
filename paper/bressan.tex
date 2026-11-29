@@ -158,7 +158,7 @@ The proofs in this paper were found by AI agents, in a loop between GPT-6.2 Astr
 
 \section{Stripes from turns and one family of shears}\label{s.stripes}
 
-In this section we make the construction of Section~\ref{s.idea} precise.
+In this section we make the construction of Section~\ref{s.idea} precise. We describe it on columns. Between moves, the torus is cut into vertical strips, and each strip holds horizontal stripes with a \textbf{period} $p$ and a \textbf{phase} $a$, that is, the set $\{0\leq(x_2-a)\bmod p<\nf p2\}$ in the strip. Phase zero gives $A_p$.
 
 \begin{proposition}\label{p.discrete}
 Let $B\geq8$ be a multiple of four, let $J\geq1$ be an integer, and let $h\coloneqq B^{-J}$. Then there is a composition $\Phi$ of turns and vertical shears of cost at most $2B+15J+3$ such that $\Phi(A)=A_h$.
@@ -166,32 +166,14 @@ Let $B\geq8$ be a multiple of four, let $J\geq1$ be an integer, and let $h\colon
 
 As in Section~\ref{s.idea}, we build a composition $W$ that assembles $A$ from $A_h$, and take $\Phi=W^{-1}$.
 
-\subsection{One width}
+\subsection{Three moves}
 
-Let $\ell>0$ with $\nf1{(B\ell)}$ an integer. Cut the torus into \textbf{columns} of width $\ell$, the strips between consecutive multiples of $\ell$ in the first coordinate, and cut each column into squares of side $\ell$ with corners on the grid $\ell\Z^2$. Since $\nf{B\ell}2$ is a multiple of $\ell$, each square lies in $A_{B\ell}$ or in its complement. So translating the right half of a column by $\nf{B\ell}2$, half a period of $A_{B\ell}$, leaves exactly one vertical half of each square in $A_{B\ell}$, and a quarter turn of each square, in the right direction, moves this half to the bottom (Figure~\ref{f.refine}). In the reverse order, quarter turns of the squares followed by the translation of the right half carry $A_\ell$ to $A_{B\ell}$ in the column. Doing this in every column of width $\ell$, for $\ell=h,Bh,\dots,\nf1B$ in turn, carries $A_h$ to $A$.
-
-\subsection{One family of shears for all widths}
-
-We give each map below a number, its \textbf{label}, which is the position of the sweeping line $\{x_1=t\}$ when the map acts, and we let $W$ be the composition of these maps in increasing order of their labels.
-
-For each odd multiple $t$ of $\nf h8$ in $(0,1)$, the translation of the strip $(t,1)\times(\R/\Z)$ up by $\nf{Bh}4$ has the label $t$. We call these maps the \textbf{shears}. They translate by multiples of $h$, since four divides $B$, so they do not change $A_h$.
-
-Each column of width $\ell\in\{h,Bh,\dots,\nf1B\}$ acts twice (Figure~\ref{f.exchange}). When the line is a quarter of the width $\ell$ past the right edge of the column, we make the quarter turns of its squares and exchange its right half $R$ with the strip $P$ of the same width at distance $\ell$ to the right of the column, by horizontal translations. When the line has moved by a further $\nf\ell2$, we exchange $R$ and $P$ back. For the last two columns of each width, $P$ would leave $[0,1)^2$; for them we instead translate $R$ up by $\nf{B\ell}2$ right after the quarter turns.
-
-\begin{proof}[Proof of Proposition~\ref{p.discrete}]
-\emph{Step 1.} We show that, while a column of width $\ell$ waits, every other column acts between $R$ and $P$. Both labels of the column lie strictly between its right edge and the next multiple of $\ell$. Every label of a wider column is a multiple of $\ell$, since four divides $B$, and the labels of the other columns of width $\ell$ lie between other consecutive multiples of $\ell$. So a column that acts while this one waits has width at most $\nf\ell B$, and it acts within twice its width of the line, hence within $\nf\ell4$ of the line. This lies in the gap of width $\ell$ between $R$ and $P$. The same argument shows that different columns act at different labels.
-
-\emph{Step 2.} We show that $W(A_h)=W_0(A_h)$, where $W_0$ makes, at the first label of each column, its quarter turns and the translation of $R$ up by $\nf{B\ell}2$, with no shears and no exchanges. We follow both pictures as the line moves from left to right. They differ in two ways: $W$ has the shears, and while a column waits, $W$ keeps the content of $R$ in $P$.
+The construction uses three moves.
 \begin{itemize}
-\item The shears act only ahead of the line. There, $W_0$ has done nothing yet, so its picture is $A_h$. The picture of $W$ is also $A_h$ there, except in the strips $P$ where a right half waits. A shear does not change $A_h$, and it moves each waiting right half up by $\nf{Bh}4$.
-\item At its first label, a column makes its quarter turns in both pictures, which agree on the column by Step~1. In $W$, the strip $P$ still holds $A_h$, so the exchange puts $A_h$ into $R$ and the turned right half into $P$. In $W_0$, the turned right half is translated up by $\nf{B\ell}2$ and stays in $R$.
-\item By Step~1, no other column touches $R$ or $P$ until the second label. By then the line has moved by $\nf\ell2$, so the shears have moved the waiting right half up by $\nf{B\ell}2$, and the exchange puts into $R$ exactly what $W_0$ put there, and puts $A_h$ back into $P$.
+\item \emph{Shears.} Translating a vertical strip up by $s$ adds $s$ to the phase in the strip, and costs $2|s|$.
+\item \emph{Exchanges.} Exchanging two vertical strips of width $\nf\ell2$ at distance $\ell$ by horizontal translations moves their periods and phases with them. Cutting their span into $\nf1\ell$ rectangles of width $2\ell$ and height $\ell$, the exchange is a composition of half turns in each rectangle (Figure~\ref{f.rows}), of cost $(4+1+1+1)\ell^2$ per rectangle, so $7\ell$ in total.
+\item \emph{Quarter turns.} Let $\ell>0$ with $\nf1{(B\ell)}$ an integer, and cut a column of width $\ell$ into squares with corners on the grid $\ell\Z^2$. Quarter turns of these squares carry period $\ell$ and phase zero to period $B\ell$ in both halves of the column, with phase zero on the left half and phase $\nf{B\ell}2$ on the right half. Indeed, these two halves meet each square in exactly one of its vertical halves, since $\nf{B\ell}2$ is a multiple of $\ell$, and a quarter turn moves this half to the bottom (Figure~\ref{f.refine}, read from right to left). These turns cost $\ell$.
 \end{itemize}
-Every second label is less than one, so at the end no right half is waiting, and the two pictures agree.
-
-\emph{Step 3.} We show that $W_0(A_h)=A$. A column inside a wider column ends no later and is narrower, so it acts earlier. So in $W_0$, every column acts before the wider columns that contain it, and columns that do not overlap act independently. Hence $W_0$ carries $A_h$ to $A$, as in Section~2.1.
-
-\emph{Step 4.} We show that $W$ costs at most $2B+15J+3$. The $\nf4h$ shears each cost $\nf{Bh}2$, so they cost $2B$. At each width $\ell$, the quarter turns of $\ell^{-2}$ squares of side $\ell$ cost $1$. To exchange $R$ and $P$, cut the strip between the left edge of $R$ and the right edge of $P$ into $\nf1\ell$ rectangles of width $2\ell$ and height $\ell$. The half turn of such a rectangle, followed by the half turns of its two ends of width $\nf\ell2$ and of the square between them, exchanges its ends by a horizontal translation and puts the square back in place (Figure~\ref{f.rows}), at cost $(4+1+1+1)\ell^2$.
 
 \begin{figure}[t]
 \centering
@@ -199,7 +181,20 @@ Every second label is less than one, so at the end no right half is waiting, and
 \caption{Exchanging the ends of a rectangle of width $2\ell$ and height $\ell$ by half turns: the rectangle (left), after the half turn of the whole rectangle (middle), and after the half turns of its three pieces (right). The dots mark the lower left corner of each piece.}\label{f.rows}
 \end{figure}
 
- So each exchange costs $7\ell$, and the two exchanges of the at most $\nf1\ell$ columns of width $\ell$ cost at most $14$. Finally, the direct translations of the last two columns of each width cost $2B\ell$, and $2B(h+Bh+\dots+\nf1B)\leq\nf{2B}{(B-1)}<3$. Summing over the $J$ widths gives the bound.
+\subsection{The sweep}
+
+We give each move a number, its \textbf{label}, which is the position of the sweeping line $\{x_1=t\}$ when the move is made, and we let $W$ be the composition of the moves in increasing order of their labels.
+
+At each odd multiple $t$ of $\nf h8$ in $(0,1)$, we translate the strip $(t,1)\times(\R/\Z)$ up by $\nf{Bh}4$. For each width $\ell\in\{h,Bh,\dots,\nf1B\}$, we use the columns between consecutive multiples of $\ell$ in the first coordinate. When the line is a quarter of the width $\ell$ past the right edge of a column, we make the quarter turns of the column and exchange its right half $R$ with the strip $P$ of the same width at distance $\ell$ to the right of the column. When the line has moved by a further $\nf\ell2$, we exchange $R$ and $P$ back (Figure~\ref{f.exchange}). For the last two columns of each width, $P$ would leave $[0,1)^2$; for them we instead translate $R$ up by $\nf{B\ell}2$ right after the quarter turns.
+
+\begin{proof}[Proof of Proposition~\ref{p.discrete}]
+\emph{Step 1.} We show that, while a column of width $\ell$ waits, every other column acts between $R$ and $P$. Both labels of the column lie strictly between its right edge and the next multiple of $\ell$. Every label of a wider column is a multiple of $\ell$, since four divides $B$, and the labels of the other columns of width $\ell$ lie between other consecutive multiples of $\ell$. So a column that acts while this one waits has width at most $\nf\ell B$, and it acts within twice its width of the line, hence within $\nf\ell4$ of the line. This lies in the gap of width $\ell$ between $R$ and $P$. The same argument shows that different columns act at different labels.
+
+\emph{Step 2.} We show that $W(A_h)=A$ by following periods and phases. Let $W_0$ be the composition in which each column makes its quarter turns and then translates $R$ up by $\nf{B\ell}2$, at its first label, with no shears and no exchanges. In $W_0$, a column acts after the narrower columns inside it, since they end no later and act earlier. So when a column of width $\ell$ acts, it has period $\ell$ and phase zero, and afterwards it has period $B\ell$ and phase zero. Hence $W_0(A_h)=A$.
+
+The composition $W$ gives the same periods and phases as $W_0$, except in the strips $R$ and $P$ of a waiting column. There, $R$ holds the fine stripes of $P$, with period $h$ and phase zero, and $P$ holds the turned right half of the column, with period $B\ell$ and phase $\nf{B\ell}2$ plus the shears it has received. Indeed, ahead of the line $W_0$ still has $A_h$, and the shears add multiples of $h$ to its phase, which does not change it, so the shears change only the phases in the strips $P$. By Step~1, no other column touches $R$ or $P$ while a column waits. While it waits the line moves by $\nf\ell2$, so the shears add $\nf{B\ell}2$ to the phase in $P$, which brings it to $B\ell$, a full period. The second exchange therefore returns the right half to $R$ with period $B\ell$ and phase zero, as in $W_0$, and returns $A_h$ to $P$. Every second label is less than one, so at the end no column waits, and $W(A_h)=W_0(A_h)=A$.
+
+\emph{Step 3.} We show that $W$ costs at most $2B+15J+3$. The $\nf4h$ shears of the sweep each cost $\nf{Bh}2$, so they cost $2B$. At each width $\ell$, the quarter turns of the $\nf1\ell$ columns cost $1$, and their exchanges cost at most $14$. The direct translations of the last two columns of each width cost $2B\ell$, and $2B(h+Bh+\dots+\nf1B)\leq\nf{2B}{(B-1)}<3$. Summing over the $J$ widths gives the bound.
 \end{proof}
 
 \section{Smooth flows}\label{s.smooth}
