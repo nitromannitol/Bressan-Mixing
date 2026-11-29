@@ -20,5 +20,6 @@ Figures: `python3 figures/make_figures.py` (needs numpy and matplotlib).
 
 ## Before submission
 
-- The Formalization paragraph (in red) will be updated once the Lean formalization proves the statements in this paper's form.
 - Every statement and proof will be checked by an independent referee session against this text.
+
+The Lean formalization in [`../lean/`](../lean/README.md) proves Theorems 1.1 and 1.2, Proposition 2.1 and Lemma 3.1 in the form stated in this paper (`Bressan.ShortPaper` in `Challenge.lean`).
