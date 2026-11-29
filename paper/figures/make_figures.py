@@ -1,7 +1,7 @@
-"""Figures 1-3 of the short paper.
+"""The figures of the paper.
 
-Figures 1 and 2 are computed exactly by ../../proofs/figures/construction.py
-(B = 8, J = 2); Figure 3 is a schematic in units of the column width.
+Figure 1 is computed exactly by ../../proofs/figures/construction.py
+(B = 8, J = 2); the other figures are schematics.
 Run from any directory: python3 make_figures.py
 """
 import os
@@ -57,118 +57,131 @@ def flow(maps):
     plt.close(fig)
 
 
-def parking(maps):
-    """Five exact snapshots of the construction run backward, from A_h toward
-    A, around the column [1/8, 1/4) of width 1/8: before it acts, after its
-    quarter turns, after the swap of R and P, when the line has moved half a
-    column width, and after the swap back.  The line is drawn in black."""
-    import numpy as np
-    l, e = Fr(1, 8), Fr(1, 4)
-    idx = [k for k, m in enumerate(maps) if m[3] == (l, e)]
-    q, e1, e2 = idx                        # quarter turns, swap, swap back
-    t1, t2 = maps[q][0], maps[e2][0]
-    cuts = [(q, t1), (q + 1, t1), (e1 + 1, t1), (e2, t2), (e2 + 1, t2)]
-    X0, Y0 = c.grid()
-    S = c.stripes(c.h, X0, Y0)
-    a, b = c.cells(e - l), c.cells(Fr(1, 2))
-    N, gap = c.N, 36
-    w = b - a
-    width = 5 * w + 4 * gap
-    fig = plt.figure(figsize=(6.5, 6.5 * (N + 40) / width))
-    ax = fig.add_axes([0, 0, 1, 1])
-    ax.set_xlim(0, width)
-    ax.set_ylim(0, N + 40)
-    ax.axis('off')
-    for k, (upto, t) in enumerate(cuts):
-        X, Y = X0, Y0
-        for m in maps[:upto]:
-            X, Y = m[2](X, Y)
-        M = c.image(S, X, Y)[a:b, :]
-        x0 = k * (w + gap)
-        ax.add_patch(Rectangle((x0, 0), w, N, facecolor=PALE, linewidth=0))
-        blue_patch(ax, M, x0)
-        ax.plot([x0 + c.cells(t) - a] * 2, [0, N], color='black',
-                linewidth=1.0, solid_capstyle='butt')
-        for name, (u0, u1) in zip('RP', c.strips(e, l)):
-            ax.text(x0 + (c.cells(u0) + c.cells(u1)) / 2 - a, N + 12, '$%s$' % name,
-                    ha='center', va='bottom', fontsize=9)
-        if k < 4:
-            ax.add_patch(FancyArrowPatch((x0 + w + 0.15 * gap, N / 2),
-                                         (x0 + w + 0.85 * gap, N / 2),
-                                         arrowstyle='-|>', mutation_scale=8,
-                                         linewidth=0.8, color='black'))
-    fig.savefig(os.path.join(HERE, 'parking.pdf'), metadata=META)
-    plt.close(fig)
+MIX = '#93A9C6'   # fine stripes, drawn as a single tone
+
+
+def _rect(ax, x0, y0, w, h, color, **kw):
+    ax.add_patch(Rectangle((x0, y0), w, h, facecolor=color, edgecolor='none',
+                           linewidth=0, **kw))
+
+
+def _arrow(ax, a, b, **kw):
+    kw.setdefault('color', 'black')
+    ax.add_patch(FancyArrowPatch(a, b, arrowstyle='-|>', mutation_scale=8,
+                                 linewidth=0.8, **kw))
 
 
 def refine():
-    """One period of a column: A_{Bl}, after the translation, after the turns."""
-    panels, _ = c.refine_sets()
-    n, N = panels[0].shape[0], c.N           # column width and height in cells
-    gap = 2.2 * n
-    width = 3 * n + 2 * gap
-    fig = plt.figure(figsize=(2.3, 2.3 * N / width))
+    """Schematic, n = 4: a column of width 1 and height 4 with A_4 (bottom half
+    blue), after the shift of its right half by 2, after the turn: A_1."""
+    gap, H = 1.1, 4
+    fig = plt.figure(figsize=(2.5, 2.5 * (H + 0.2) / (3 + 2 * gap)))
     ax = fig.add_axes([0, 0, 1, 1])
-    ax.set_xlim(0, width)
-    ax.set_ylim(-4, N + 4)
+    ax.set_xlim(-0.05, 3 + 2 * gap + 0.05)
+    ax.set_ylim(-0.1, H + 0.1)
     ax.axis('off')
-    for k, M in enumerate(panels):
-        x0 = k * (n + gap)
-        ax.add_patch(Rectangle((x0, 0), n, N, facecolor=PALE, linewidth=0))
-        blue_patch(ax, M, x0)
-        for j in range(1, N // n):           # the squares of side l
-            ax.plot([x0, x0 + n], [j * n] * 2, color='white', linewidth=0.5)
+    for k in range(3):
+        x0 = k * (1 + gap)
+        _rect(ax, x0, 0, 1, H, PALE)
+        if k == 0:
+            _rect(ax, x0, 0, 1, 2, BLUE)
+        elif k == 1:
+            _rect(ax, x0, 0, 0.5, 2, BLUE)
+            _rect(ax, x0 + 0.5, 2, 0.5, 2, BLUE)
+        else:
+            for j in range(H):
+                _rect(ax, x0, j, 1, 0.5, BLUE)
+        for j in range(1, H):
+            ax.plot([x0, x0 + 1], [j, j], color='white', linewidth=0.9)
         if k < 2:
-            ax.add_patch(FancyArrowPatch((x0 + n + 0.2 * gap, N / 2),
-                                         (x0 + n + 0.8 * gap, N / 2),
-                                         arrowstyle='-|>', mutation_scale=8,
-                                         linewidth=0.8, color='black'))
+            _arrow(ax, (x0 + 1 + 0.2 * gap, H / 2), (x0 + 1 + 0.8 * gap, H / 2))
     fig.savefig(os.path.join(HERE, 'refine.pdf'), metadata=META)
     plt.close(fig)
 
 
-def exchange():
-    """Space-time picture of one exchange, in units of the column width:
-    the column is [-1, 0), R = [-1/2, 0), P = [1, 3/2), t_1 = 1/4, t_2 = 3/4."""
-    t1, t2 = 0.25, 0.75
-    fig = plt.figure(figsize=(4.6, 2.3))
-    ax = fig.add_axes([0.08, 0.1, 0.9, 0.86])
-    ax.set_xlim(-1.25, 1.95)
-    ax.set_ylim(-0.02, 1.12)
+def parking():
+    """Schematic of one parking, n = 4, column [-1, 0) of width 1 and height
+    n = 4, R = [-1/2, 0), P = [1, 3/2).  Fine stripes are drawn in one tone.
+    Panels: before; after the turn; after the swap; the line has moved 1/2;
+    after the swap back.  Narrower columns are not drawn."""
+    H, x0w, x1w = 4, -1.0, 2.0
+    W, gap = x1w - x0w, 0.75
+    fig = plt.figure(figsize=(6.5, 6.5 * (H + 0.55) / (5 * W + 4 * gap)))
+    ax = fig.add_axes([0, 0, 1, 1])
+    ax.set_xlim(0, 5 * W + 4 * gap)
+    ax.set_ylim(-0.05, H + 0.5)
     ax.axis('off')
-    # Everything to the right of the line x_1 = t moves up.
-    ax.add_patch(Polygon([(0, 0), (1.95, 0), (1.95, 1), (1, 1)], closed=True,
-                         facecolor=SHADE, edgecolor='none'))
-    ax.plot([0, 1], [0, 1], color='black', linewidth=0.8)
 
-    def bar(x0, x1, y0, y1, color):
-        ax.add_patch(Rectangle((x0, y0), x1 - x0, y1 - y0, facecolor=color,
-                               edgecolor='none'))
-    # R: its own content (blue) except while it waits in P.
-    bar(-0.5, 0, 0, t1, BLUE)
-    bar(-0.5, 0, t1, t2, PALE)
-    bar(-0.5, 0, t2, 1, BLUE)
-    # P: fine stripes, except while it holds the content of R.
-    bar(1, 1.5, 0, t1, PALE)
-    bar(1, 1.5, t1, t2, BLUE)
-    bar(1, 1.5, t2, 1, PALE)
-    ax.add_patch(FancyArrowPatch((1.25, t1 + 0.07), (1.25, t2 - 0.07),
-                                 arrowstyle='-|>', mutation_scale=9,
-                                 linewidth=1.0, color='white'))
-    for t in (t1, t2):
-        ax.add_patch(FancyArrowPatch((0.02, t), (0.98, t), arrowstyle='<|-|>',
-                                     mutation_scale=7, linewidth=0.7,
-                                     color='black'))
-    # Axes and the few labels the text uses.
-    ax.add_patch(FancyArrowPatch((-1.2, 0), (1.93, 0), arrowstyle='-|>',
+    def coarse(ox, a, b, lo, hi):          # blue on [lo, hi) in x in [a, b)
+        _rect(ax, ox + a - x0w, 0, b - a, H, PALE)
+        _rect(ax, ox + a - x0w, lo, b - a, hi - lo, BLUE)
+
+    for k in range(5):
+        ox = k * (W + gap)
+        _rect(ax, ox, 0, W, H, MIX)
+        line = 0.25 if k < 3 else 0.75
+        if k == 0:
+            _rect(ax, ox, 0, 1, H, PALE)
+            for j in range(H):
+                _rect(ax, ox, j, 1, 0.5, BLUE)
+        elif k in (1, 2, 3):
+            coarse(ox, -1, -0.5, 0, 2)
+            if k == 1:
+                coarse(ox, -0.5, 0, 2, 4)
+            else:
+                coarse(ox, 1, 1.5, 2, 4) if k == 2 else coarse(ox, 1, 1.5, 0, 2)
+        else:
+            coarse(ox, -1, 0, 0, 2)
+        for a, b in ((-0.5, 0), (1, 1.5)):
+            ax.add_patch(Rectangle((ox + a - x0w, 0), b - a, H, fill=False,
+                                   edgecolor='#333333', linewidth=0.6))
+        ax.text(ox + 0.25 - x0w - 0.5, H + 0.12, '$R$', ha='center', va='bottom')
+        ax.text(ox + 1.25 - x0w, H + 0.12, '$P$', ha='center', va='bottom')
+        ax.plot([ox + line - x0w] * 2, [0, H], color='black', linewidth=1.3,
+                solid_capstyle='butt')
+        if k < 4:
+            _arrow(ax, (ox + W + 0.15 * gap, H / 2), (ox + W + 0.85 * gap, H / 2))
+    fig.savefig(os.path.join(HERE, 'parking.pdf'), metadata=META)
+    plt.close(fig)
+
+
+def sweep():
+    """The sweep near one column of width 1 (n = 4), with the position x_1
+    horizontal and the position t of the line vertical.  The column waits for
+    t in [1/4, 3/4], with R = [-1/2, 0) (outlined) and P = [1, 3/2) (solid);
+    the columns of width 1/4 wait in smaller boxes near the line."""
+    LIGHT = '#8FB0D8'
+    fig = plt.figure(figsize=(3.0, 2.0))
+    ax = fig.add_axes([0.06, 0.06, 0.92, 0.9])
+    ax.set_xlim(-1.15, 1.95)
+    ax.set_ylim(-0.04, 1.12)
+    ax.axis('off')
+    ax.add_patch(Polygon([(0, 0), (1.9, 0), (1.9, 1), (1, 1)], closed=True,
+                         facecolor=SHADE, edgecolor='none'))
+    ax.plot([0, 1], [0, 1], color='black', linewidth=0.9)
+
+    def boxes(e, l, color, lw):
+        t1, t2 = e + l / 4, e + 3 * l / 4
+        ax.add_patch(Rectangle((e - l / 2, t1), l / 2, t2 - t1, facecolor='white',
+                               edgecolor=color, linewidth=lw))
+        ax.add_patch(Rectangle((e + l, t1), l / 2, t2 - t1, facecolor=color,
+                               edgecolor=color, linewidth=lw))
+    for e in (0.0, 0.25, 0.5, 0.75):
+        boxes(e, 0.25, LIGHT, 0.6)
+    boxes(0.0, 1.0, BLUE, 0.9)
+    for t in (0.25, 0.75):
+        ax.add_patch(FancyArrowPatch((0.0, t), (1.0, t), arrowstyle='<|-|>',
+                                     mutation_scale=6, linewidth=0.6, color='black',
+                                     shrinkA=0, shrinkB=0))
+    ax.add_patch(FancyArrowPatch((-1.1, 0), (1.93, 0), arrowstyle='-|>',
                                  mutation_scale=7, linewidth=0.6, color='black'))
-    ax.add_patch(FancyArrowPatch((-1.2, 0), (-1.2, 1.1), arrowstyle='-|>',
+    ax.add_patch(FancyArrowPatch((-1.1, 0), (-1.1, 1.08), arrowstyle='-|>',
                                  mutation_scale=7, linewidth=0.6, color='black'))
-    ax.text(1.93, -0.06, '$x_1$', ha='right', va='top')
-    ax.text(-1.23, 1.1, '$t$', ha='right', va='top')
-    ax.text(-0.25, 1.02, '$R$', ha='center', va='bottom')
-    ax.text(1.25, 1.02, '$P$', ha='center', va='bottom')
-    fig.savefig(os.path.join(HERE, 'exchange.pdf'), metadata=META)
+    ax.text(1.93, -0.05, '$x_1$', ha='right', va='top')
+    ax.text(-1.13, 1.08, '$t$', ha='right', va='top')
+    ax.text(-0.25, 0.78, '$R$', ha='center', va='bottom')
+    ax.text(1.25, 0.78, '$P$', ha='center', va='bottom')
+    fig.savefig(os.path.join(HERE, 'sweep.pdf'), metadata=META)
     plt.close(fig)
 
 
@@ -176,7 +189,7 @@ def exchange_rows():
     """How half turns exchange the two ends of a row: the row, after the half
     turn of the whole row, and after the half turns of its three pieces.
     A dot marks the lower-left corner of each piece to show its orientation."""
-    pieces = [('R', 0.0, 0.5, BLUE), ('gap', 0.5, 1.5, SHADE), ('P', 1.5, 2.0, PALE)]
+    pieces = [('R', 0.0, 0.5, BLUE), ('gap', 0.5, 1.5, SHADE), ('P', 1.5, 2.0, MIX)]
     fig = plt.figure(figsize=(5.6, 0.95))
     ax = fig.add_axes([0, 0, 1, 1])
     gapx = 0.9
@@ -236,55 +249,12 @@ def turn():
     plt.close(fig)
 
 
-def schedule():
-    """The whole sweep in the plane of the position x_1 and the label t, for
-    B = 4 and J = 2 (widths 1/16 and 1/4).  For each column with an exchange,
-    the strips R (pale) and P (solid) are drawn between its two labels, while
-    the right half of the column waits in P."""
-    from fractions import Fraction as F
-    Bs, widths = 4, [F(1, 16), F(1, 4)]
-    colors = {F(1, 4): BLUE, F(1, 16): '#7C9FCB'}
-    fig = plt.figure(figsize=(2.7, 2.7))
-    ax = fig.add_axes([0.1, 0.1, 0.88, 0.88])
-    ax.set_xlim(-0.03, 1.06)
-    ax.set_ylim(-0.03, 1.06)
-    ax.set_aspect('equal')
-    ax.axis('off')
-    ax.add_patch(Polygon([(0, 0), (1, 0), (1, 1)], closed=True,
-                         facecolor=SHADE, edgecolor='none'))
-    ax.plot([0, 1], [0, 1], color='black', linewidth=0.8)
-    for l in widths:
-        k = 1
-        while k * l <= 1 - 2 * l:
-            e = k * l
-            t1, t2 = float(e + l / 4), float(e + 3 * l / 4)
-            for (a, b), solid in (((e - l / 2, e), False), ((e + l, e + 3 * l / 2), True)):
-                ax.add_patch(Rectangle((float(a), t1), float(b - a), t2 - t1,
-                                       facecolor=colors[l] if solid else 'white',
-                                       edgecolor=colors[l], linewidth=0.6))
-            if l == widths[-1]:
-                for t in (t1, t2):
-                    ax.add_patch(FancyArrowPatch((float(e), t), (float(e + l), t),
-                                                 arrowstyle='<|-|>', mutation_scale=5,
-                                                 linewidth=0.5, color='black'))
-            k += 1
-    ax.add_patch(FancyArrowPatch((0, 0), (1.05, 0), arrowstyle='-|>',
-                                 mutation_scale=7, linewidth=0.6, color='black'))
-    ax.add_patch(FancyArrowPatch((0, 0), (0, 1.05), arrowstyle='-|>',
-                                 mutation_scale=7, linewidth=0.6, color='black'))
-    ax.text(1.05, -0.03, '$x_1$', ha='right', va='top')
-    ax.text(-0.03, 1.05, '$t$', ha='right', va='top')
-    fig.savefig(os.path.join(HERE, 'schedule.pdf'), metadata=META)
-    plt.close(fig)
-
-
 if __name__ == '__main__':
     maps = c.construction()
     flow(maps)
-    parking(maps)
     refine()
-    exchange()
+    parking()
+    sweep()
     exchange_rows()
     turn()
-    schedule()
-    print('wrote flow.pdf, parking.pdf, refine.pdf, exchange.pdf, rows.pdf, turn.pdf, schedule.pdf')
+    print('wrote flow.pdf, refine.pdf, parking.pdf, sweep.pdf, rows.pdf, turn.pdf')
