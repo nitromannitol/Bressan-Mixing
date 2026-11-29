@@ -161,34 +161,44 @@ def sweep():
 
 
 def exchange_rows():
-    """How half turns exchange the two ends of a row: the row, after the half
-    turn of the whole row, and after the half turns of its three pieces.
-    A dot marks the lower-left corner of each piece to show its orientation."""
-    pieces = [('R', 0.0, 0.5, BLUE), ('gap', 0.5, 1.5, SHADE), ('P', 1.5, 2.0, MIX)]
-    fig = plt.figure(figsize=(5.6, 0.95))
+    """A swap by half turns of squares, l = 2: the square [0, 4)^2 with the
+    strip R = [0, 1), the gap [1, 3) and the strip P = [3, 4); after the half
+    turn of the square; after the half turns of the squares of side 1 in the
+    strips and of side 2 in the gap.  Shades show the order of the small
+    squares, and dots mark their lower left corners."""
+    blues = ['#1F4A7C', '#3A6BA5', '#6E96C6', '#A9C2E0']
+    oranges = ['#B5651D', '#D9823B', '#EBA86F', '#F5CFA9']
+    greys = ['#BDBDBD', '#E3E3E3']
+    pieces = []                            # (x, y, w, colour) at the start
+    for j in range(4):
+        pieces.append((0, j, 1, blues[j]))
+        pieces.append((3, j, 1, oranges[j]))
+    for j in range(2):
+        pieces.append((1, 2 * j, 2, greys[j]))
+    gap = 1.6
+    fig = plt.figure(figsize=(4.4, 4.4 * 4.1 / (12 + 2 * gap)))
     ax = fig.add_axes([0, 0, 1, 1])
-    gapx = 0.9
-    ax.set_xlim(-0.05, 3 * 2.0 + 2 * gapx + 0.05)
-    ax.set_ylim(-0.08, 1.08)
+    ax.set_xlim(-0.05, 12 + 2 * gap + 0.05)
+    ax.set_ylim(-0.05, 4.05)
     ax.axis('off')
 
-    def draw(x0, layout):
-        for (name, a, b, col), (pos_a, flipped) in zip(pieces, layout):
-            w = b - a
-            ax.add_patch(Rectangle((x0 + pos_a, 0), w, 1, facecolor=col,
+    def draw(ox, stage):
+        for x, y, w, col in pieces:
+            if stage == 0:
+                X, Y, flipped = x, y, False
+            else:                          # half turn of the big square
+                X, Y = 4 - x - w, 4 - y - w
+                flipped = stage == 1
+            ax.add_patch(Rectangle((ox + X, Y), w, w, facecolor=col,
                                    edgecolor='white', linewidth=0.8))
-            cx = x0 + pos_a + (w - 0.12 if flipped else 0.12)
-            cy = 0.88 if flipped else 0.12
-            ax.plot([cx], [cy], 'o', color='black', markersize=2.6)
-    # stage 1: as is; stage 2: whole row turned by pi; stage 3: pieces turned back
-    draw(0, [(0.0, False), (0.5, False), (1.5, False)])
-    draw(2.0 + gapx, [(1.5, True), (0.5, True), (0.0, True)])
-    draw(2 * (2.0 + gapx), [(1.5, False), (0.5, False), (0.0, False)])
-    for k in range(2):
-        x = (k + 1) * 2.0 + k * gapx
-        ax.add_patch(FancyArrowPatch((x + 0.15 * gapx, 0.5), (x + 0.85 * gapx, 0.5),
-                                     arrowstyle='-|>', mutation_scale=8,
-                                     linewidth=0.8, color='black'))
+            d = 0.13 * min(w, 1)
+            cx, cy = (X + w - d, Y + w - d) if flipped else (X + d, Y + d)
+            ax.plot([ox + cx], [cy], 'o', color='black', markersize=2.2)
+    for k in range(3):
+        draw(k * (4 + gap), k)
+        if k < 2:
+            x = k * (4 + gap) + 4
+            _arrow(ax, (x + 0.15 * gap, 2), (x + 0.85 * gap, 2))
     fig.savefig(os.path.join(HERE, 'rows.pdf'), metadata=META)
     plt.close(fig)
 

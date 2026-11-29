@@ -97,7 +97,7 @@ A_h\coloneqq\{x\in \T^2:0\leq x_2\bmod h<\nf h2\}
 be the horizontal stripes of period $h$, so that $A_1=A$; Figure~\ref{f.flow} shows $A$ on the left and $A_h$ for a small $h$ on the right. Every ball of radius much larger than $h$ is about half covered by $A_h$, so it suffices to carry $A$ to $A_h$ with $h$ much smaller than $\varepsilon$. We use two moves (Figure~\ref{f.moves}).
 \begin{itemize}
 \item A \textbf{shift} moves a vertical strip up or down by a distance $s$. It costs $2s$.
-\item A \textbf{turn} rotates a square by a quarter turn, or a rectangle by a half turn, and fixes the rest of the torus. It costs the square of the longer side.
+\item A \textbf{turn} rotates a square by a quarter turn and fixes the rest of the torus. It costs the square of its side.
 \end{itemize}
 
 \begin{figure}[ht]
@@ -127,7 +127,7 @@ We therefore refine the torus column by column, as the line passes. To the right
 \item while the line moves by $\nf\ell2$, the content of $R$, now in $P$, is shifted by $\nf{n\ell}2$;
 \item swap $R$ and $P$ back, and turn the squares of the column.
 \end{enumerate}
-A swap can be made by half turns at a cost of order $\ell$, so the swaps, like the turns, cost a constant at each width. Figure~\ref{f.scales} shows how the widths combine. Ahead of the line, a wide column has already been turned; at the line, the narrower columns inside it are refined; behind the line, the stripes are thin. The narrower columns that act between the two swaps of a column stay in the gap between $R$ and $P$, as we check in Section~\ref{s.stripes}.
+A swap can be made by turns at a cost of order $\ell$, so the swaps, like the turns, cost a constant at each width. Figure~\ref{f.scales} shows how the widths combine. Ahead of the line, a wide column has already been turned; at the line, the narrower columns inside it are refined; behind the line, the stripes are thin. The narrower columns that act between the two swaps of a column stay in the gap between $R$ and $P$, as we check in Section~\ref{s.stripes}.
 
 \begin{figure}[ht]
 \centering
@@ -151,7 +151,7 @@ Turns alone and shear flows alone mix at most exponentially fast in their cost, 
 There are constants $c>0$ and $h_0>0$ with the following property. If $h\leq h_0$ and $\nf1h$ is an integer, then every sequence of shifts and turns that carries $A$ to $A_h$ costs at least $c\log(1/h)/\log\log(1/h)$.
 \end{theorem}
 
-The same bound holds for mixing up to scale $\varepsilon$ (Proposition~\ref{p.scale}), and the Lean repository of this project, linked in Section~\ref{s.formal}, proves it for turns and shears in both directions.
+The same bound holds for mixing up to scale $\varepsilon$ (Proposition~\ref{p.scale}), and the Lean repository of this project, linked in Section~\ref{s.formal}, proves it for half turns of rectangles and shears in both directions.
 
 \subsection{Outline}
 
@@ -172,7 +172,7 @@ A Lean~4 formalization of this paper is maintained in the folder \texttt{lean} o
 It verifies every theorem and proposition of this paper. It also proves the following extensions, among others listed in its documentation:
 \begin{itemize}
 \item Bressan's second conjecture, on separating two nearby sets, also fails, in every dimension.
-\item Proposition~\ref{p.scale} also holds for turns and shears in both directions.
+\item Proposition~\ref{p.scale} also holds for half turns of rectangles and shears in both directions.
 \item One vector field of cost of order $\log(1/\varepsilon)/\log\log(1/\varepsilon)$ can mix $A$ up to every scale between $\varepsilon$ and $\nf12$ at once.
 \end{itemize}
 
@@ -185,13 +185,13 @@ The proofs in this paper were found by AI agents, in a loop between GPT-6.2 Astr
 Replacing $n$ by the least multiple of four that is at least $\max(n,8)$ decreases $n^{-J}$ and changes $n+J$ by at most a constant factor. So we may assume that $n\geq8$ is a multiple of four, and we let $h\coloneqq n^{-J}$. We first make the construction of Section~\ref{s.idea} precise. A set has \textbf{period} $p$ and \textbf{phase} $a$ in a vertical strip if it agrees there with $\{0\leq(x_2-a)\bmod p<\nf p2\}$, so a shift up by $s$ adds $s$ to the phase. Throughout, $\ell$ ranges over the widths $h,nh,\dots,\nf1n$, and the \textbf{columns} of width $\ell$ are the vertical strips between consecutive multiples of $\ell$.
 \begin{itemize}
 \item To \textbf{turn a column} of width $\ell$, we turn each of its squares of side $\ell$ with corners on $\ell\Z^2$ by a quarter turn. If the column has period $n\ell$, with phase zero on its left half and $\nf{n\ell}2$ on its right half, then, with the right directions, this gives period $\ell$ and phase zero (Figure~\ref{f.refine}). It costs $\ell$.
-\item A \textbf{swap} exchanges two vertical strips of width $\nf\ell2$ at distance $\ell$, together with their periods and phases. We cut the two strips and the gap between them into $\nf1\ell$ rectangles of width $2\ell$ and height $\ell$, turn each rectangle by a half turn, and then turn each of its three pieces by a half turn (Figure~\ref{f.rows}). This costs $(4+1+1+1)\ell^2$ per rectangle, so $7\ell$ in total.
+\item A \textbf{swap} of two vertical strips of width $\nf\ell2$ at distance $\ell$ turns by a half turn, that is, by two quarter turns, each square of side $2\ell$ that contains the two strips and the gap between them, and then each square of side $\nf\ell2$ in the two strips and each square of side $\ell$ in the gap (Figure~\ref{f.rows}). All these squares have their corners on the grid of their side. Within each square of side $2\ell$, each strip moves to the place of the other with the order of its squares of side $\nf\ell2$ reversed, and the two halves of the gap are exchanged. A swap costs $4\ell+2\ell+2\ell=8\ell$.
 \end{itemize}
 
 \begin{figure}[ht]
 \centering
 \includegraphics[width=0.7\textwidth]{figures/rows}
-\caption{A swap by half turns: a rectangle containing the two strips and the gap between them (left), after a half turn of the whole rectangle (middle), and after half turns of its three pieces (right). The dots mark the lower left corner of each piece.}\label{f.rows}
+\caption{A swap: a square containing the two strips and the gap (left), after its half turn (middle), and after the half turns of the smaller squares (right). Shades show the order of the smaller squares, and dots mark their lower left corners.}\label{f.rows}
 \end{figure}
 
 Each move below is attached to a position $t$ of the vertical line $\{x_1=t\}$, where $t$ may exceed one, and $\Psi$ makes the moves in decreasing order of $t$, as the line moves from right to left.
@@ -205,7 +205,7 @@ Each move below is attached to a position $t$ of the vertical line $\{x_1=t\}$, 
 \end{enumerate}
 So between the two swaps of a column, its right half is in $P$, to the right of the line, while the line moves by $\nf\ell2$ (Figure~\ref{f.schedule}). The last two columns of each width have no room on their right, so they shift their right half directly.
 
-\begin{figure}[ht]
+\begin{figure}[t]
 \centering
 \begin{minipage}[c]{0.46\textwidth}
 \centering
@@ -221,9 +221,11 @@ So between the two swaps of a column, its right half is in $P$, to the right of 
 
 \emph{Step 2.} We show that $\Psi$ carries $A$ to $A_h$, by tracking periods and phases. First consider a slow version $\Psi_0$ of the construction, without the shifts of the first item and without swaps, in which each column, when the line reaches $e+\nf\ell4$, shifts $R$ down by $\nf{n\ell}2$ and then turns. A column acts only after every wider column containing it, since those act at larger positions of the line. So each column of width $\ell$ has period $n\ell$ and phase zero when it acts, and period $\ell$ and phase zero afterwards. In particular, $\Psi_0$ carries $A$ to $A_h$.
 
+The swaps act on our sets as exchanges of $R$ and $P$. Indeed, at each swap the right half of the column has period $n\ell$ and phase a multiple of $\nf{n\ell}2$, hence of $2\ell$ since four divides $n$, so it is constant on each square of side $2\ell$ and reversing the order of its squares does not change it. The fine stripes taken from $P$ are reversed at both swaps, so they come back unchanged. And the gap lies in the next column of width $\ell$, which has already turned, so the periods of all its strips divide $\ell$, and exchanging the two halves of each square of side $2\ell$ does not change them.
+
 We claim that $\Psi$ produces the same periods and phases as $\Psi_0$, except in the strips $R$ and $P$ of a column between its two swaps: there, $R$ holds the fine stripes $A_h$, and $P$ holds the right half of the column, with period $n\ell$ and phase zero minus whatever the shifts of the first item have subtracted. Indeed, every column that meets the region to the right of the line has already acted in $\Psi_0$, so its picture there is $A_h$. The shifts of the first item move $A_h$ by multiples of $h$, which does not change it, so the only phases they really change are those in the strips $P$. By Step~1, nothing else touches $R$ or $P$ between the two swaps. Meanwhile the line moves by $\nf\ell2$, so the shifts of the first item subtract exactly $\nf{n\ell}2$ from the phase in $P$. So when the right half is swapped back into $R$, it has period $n\ell$ and phase $-\nf{n\ell}2$, just as after the shift in $\Psi_0$, and $P$ gets its fine stripes back. At the end every swap has been undone, so $\Psi$ carries $A$ to $A_h$.
 
-\emph{Step 3.} We show that $\Psi$ costs at most $2n+15J+3$. The $\nf4h$ shifts of the first item each cost $\nf{nh}2$, so together they cost $2n$. At each width, the turns cost $1$ and the swaps cost at most $14$. The direct shifts of the last two columns of each width cost $2n\ell$, and $2n(h+nh+\dots+\nf1n)\leq\nf{2n}{(n-1)}<3$. Summing over the $J$ widths gives the bound.
+\emph{Step 3.} We show that $\Psi$ costs at most $2n+17J+3$. The $\nf4h$ shifts of the first item each cost $\nf{nh}2$, so together they cost $2n$. At each width, the turns cost $1$ and the swaps cost at most $16$. The direct shifts of the last two columns of each width cost $2n\ell$, and $2n(h+nh+\dots+\nf1n)\leq\nf{2n}{(n-1)}<3$. Summing over the $J$ widths gives the bound.
 \end{proof}
 
 \section{Proof of Theorem~\ref{t.lower}}\label{s.lower}
@@ -251,15 +253,15 @@ The shift fixes the first coordinates $y_1$ and $z_1$, and it changes $d_2$ by a
 \end{equation*}
 Since $y_1$ is uniform on $\R/\Z$, the average of $N(y_1,t)$ is at most $4t$. Taking expectations gives $\mathbb E N(y_1,d_1)/m\leq4(1+L)$, which proves~\eqref{e.shear}.
 
-\emph{Step 3.} We show that a turn $\phi$ of a rectangle with longer side $s$, applied to two uniform points $y$ and $z$, satisfies
+\emph{Step 3.} We show that a turn $\phi$ of a square of side $s$, applied to two uniform points $y$ and $z$, satisfies
 \begin{equation}\label{e.turn}
 \mathbb E\log^+\frac{d(\phi(y),\phi(z))}{d(y,z)}\leq Cs^2(1+\log L)\,.
 \end{equation}
-Let $D\coloneqq\max(h,d_1,d_2)$, so that $D/(1+L)\leq d\leq D$. If both points lie in the rectangle, the turn does not change $D$, so $d$ grows by a factor at most $1+L$. If only $y$ lies in the rectangle, let $\delta$ be its distance to the boundary of the rectangle. Then $D\geq\delta$, and the turn moves $y$ by at most $2s$, so $d$ grows by a factor at most $(1+L)(1+\nf{2s}\delta)$. The same holds with the two points exchanged. Since each point is uniform and the rectangle has area at most $s^2$, the left side of~\eqref{e.turn} is at most
+Let $D\coloneqq\max(h,d_1,d_2)$, so that $D/(1+L)\leq d\leq D$. If both points lie in the square, the turn does not change $D$, so $d$ grows by a factor at most $1+L$. If only $y$ lies in the square, let $\delta$ be its distance to the boundary of the square. Then $D\geq\delta$, and the turn moves $y$ by at most $2s$, so $d$ grows by a factor at most $(1+L)(1+\nf{2s}\delta)$. The same holds with the two points exchanged. Since each point is uniform and the square has area $s^2$, the left side of~\eqref{e.turn} is at most
 \begin{equation*}
 2s^2\log(1+L)+2\int\log\Bigl(1+\frac{2s}{\delta(x)}\Bigr)\,dx\,,
 \end{equation*}
-where the integral is over the rectangle and $\delta(x)$ is the distance from $x$ to its boundary. Bounding $\log(1+\nf{2s}{\delta(x)})$ by the sum of the four corresponding terms for the distances to the four sides, each of which integrates to at most $s\int_0^s\log(1+\nf{2s}t)\,dt\leq Cs^2$, gives~\eqref{e.turn}.
+where the integral is over the square and $\delta(x)$ is the distance from $x$ to its boundary. Bounding $\log(1+\nf{2s}{\delta(x)})$ by the sum of the four corresponding terms for the distances to the four sides, each of which integrates to at most $s\int_0^s\log(1+\nf{2s}t)\,dt\leq Cs^2$, gives~\eqref{e.turn}.
 
 \emph{Step 4.} We conclude. Let $\rho$ and $\sigma$ be the total costs of the turns and of the shifts of $\Psi$. The inverse of a move is a move of the same cost, and at each step the two points are uniform. The logarithm in~\eqref{e.gain} is at most the sum of the positive parts of its increments, so~\eqref{e.gain}, \eqref{e.shear} and~\eqref{e.turn} give
 \begin{equation}\label{e.budget}
@@ -274,25 +276,19 @@ If $h$ is small, the left side is at least $\nf L8$, which gives the theorem.
 
 \section{Smooth flows and the mixing scale}\label{s.smooth}
 
-For the smooth flows, we follow \citet[Proposition~2.1 and Section~6]{yz} and \citet[Section~3.1]{ez}, who rotate a square by the flow of a stream function whose streamlines all have the same period; see also the square vortex of \citet*[Section~7]{hsss}.
-
 \begin{lemma}\label{l.turn}
 For every move and every $\eta>0$, there is a smooth divergence-free vector field on $[0,1]\times \T^2$ whose time-one map agrees with the move outside a set of area less than $\eta$, and whose cost is at most a constant times the cost of the move.
 \end{lemma}
 
 \begin{proof}
-For a shift, we smooth the jumps of the velocity, which does not change the cost. An affine map carries the square $Q\coloneqq(-1,1)^2$ onto a rectangle with longer side $s$ and multiplies costs by at most $\nf{s^2}4$, and a half turn is two quarter turns, so it suffices to make the quarter turn of $Q$. Let $H(x)\coloneqq\frac12(x_1^{2p}+x_2^{2p})^{\nf1p}=\frac12r^2q(\theta)$, where $q\in[\nf12,1]$ has period $\nf\pi2$, and let $v\coloneqq(-\partial_2H,\partial_1H)$. Since $x\cdot\nabla H=2H$, the angle of a point moving with $v$ satisfies $\dot\theta=q(\theta)$, so the flow of $v$ at time $T\coloneqq\int_0^{\nf\pi2}d\theta/q\leq\pi$ is the rotation by $\nf\pi2$. Let $\chi\colon\R\to[0,1]$ be smooth, supported in $(0,\nf12)$, equal to one on $[\alpha,\beta]$, with $\int|\chi'|=2$. Then $T\chi(H)v$ is smooth, divergence-free and supported in $Q$, and its time-one map is the rotation on $\{\alpha\leq H\leq\beta\}$. Since $dx=dH\,d\theta/q$, the rest of $Q$ has small area if $\alpha$ is small, $\beta$ is close to $\nf12$ and $p$ is large. Since $H$ is convex, $|D^2H|\leq\Delta H$, and $|\nabla H|\leq1$ on $\{H<\nf12\}$, so integrating by parts gives
-\begin{equation*}
-\int|D(\chi(H)v)|\,dx\leq\int\chi(H)\Delta H\,dx+\int|\chi'(H)||\nabla H|^2\,dx\leq2\int|\chi'(H)|\,dx\leq16\pi\,.\qedhere
-\end{equation*}
+This is standard; see, for example, \citet[Proposition~2.1 and Section~6]{yz}, \citet[Section~3.1]{ez} and \citet*[Section~7]{hsss}. We sketch the proof. For a shift, we smooth the jumps of the velocity. For a turn, by scaling we may take the square $(-1,1)^2$. Since $H(x)\coloneqq\frac12(x_1^{2p}+x_2^{2p})^{\nf1p}$ is homogeneous of degree two, all points turn by $\nf\pi2$ in the same time $T\leq\pi$ under the flow of $v\coloneqq(-\partial_2H,\partial_1H)$. Let $\chi$ be smooth, supported in $(0,\nf12)$ and equal to one on $[\alpha,\beta]$, with $\int|\chi'|=2$. Then $T\chi(H)v$ vanishes outside the square, and its time-one map is the quarter turn on $\{\alpha\leq H\leq\beta\}$, which is all of the square up to a small area if $p$ is large, $\alpha$ is small and $\beta$ is close to $\nf12$. Since $H$ is convex and $|\nabla H|\leq1$ where $\chi(H)\neq0$, integrating by parts bounds its cost by $2T\int|\chi'(H)|\leq16\pi^2$.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{t.main}]
-We take the moves of Proposition~\ref{p.discrete} with $J=n$ and run the flows of Lemma~\ref{l.turn} one after the other, after smooth changes of time that are flat at the ends, with exceptional sets of total area less than $h^2$. This gives a smooth divergence-free field of cost at most $C_1n$ whose flow carries $A$ to $A_h$ outside a set of area less than $h^2$. We let $n$ be the largest integer with $C_1n\leq M$, so that $h\leq e^{-n\log n}\leq\varepsilon^2$ if $M\geq M_0$ and $c$ is small.
+We run the flows of Lemma~\ref{l.turn} for the moves of Proposition~\ref{p.discrete} with $J=n$ one after the other, with exceptional sets of total area less than $h^2$. This gives a smooth divergence-free field of cost at most $C_1n$ whose flow carries $A$ to $A_h$, with $h\leq e^{-n\log n}$, outside a set of area less than $h^2$. We take $n$ as large as possible with $C_1n\leq M$, so that $h\leq\varepsilon^2$ if $M\geq M_0$ and $c$ is small.
 
-On each vertical line, $\one_{A_h}-\nf12$ is the derivative of a periodic function bounded by $\nf h8$. Integrating by parts on vertical lines therefore bounds $|\int(\one_{A_h}-\nf12)u|$ by $\nf h8$ times the integral over $x_1$ of the total variation of $u$ on the line through $x_1$. This is at most $\nf h8\|\nabla u\|_{L^2}$ if $u$ is smooth, and at most $\nf{\varepsilon h}2$ if $u$ is the indicator of a ball of radius $\varepsilon<\nf14$. Since $\Phi(1,A)$ differs from $A_h$ on a set of area less than $h^2\leq\varepsilon^4$, both bounds of Theorem~\ref{t.main} follow.
+On each vertical line, $\one_{A_h}-\nf12$ is the derivative of a periodic function bounded by $\nf h8$. Integrating by parts on vertical lines bounds $|\int(\one_{A_h}-\nf12)u|$ by $\nf h8\|\nabla u\|_{L^2}$ if $u$ is smooth, and by $\nf{\varepsilon h}2$ if $u$ is the indicator of a ball of radius $\varepsilon<\nf14$. Since $\Phi(1,A)$ differs from $A_h$ on a set of area less than $h^2\leq\varepsilon^4$, both bounds of Theorem~\ref{t.main} follow.
 \end{proof}
-
 
 \begin{proposition}\label{p.scale}
 There is a constant $C$ with the following property. Let $0<\kappa<\nf12$ and $\varepsilon>0$, and let $\Psi$ be a sequence of shifts and turns of total cost $M$. If $\Psi(A)$ differs on a set of area at most $\nf\kappa8$ from a set $E$ such that every ball $B$ of radius $\varepsilon$ satisfies $\kappa|B|\leq|B\cap E|\leq(1-\kappa)|B|$, then
