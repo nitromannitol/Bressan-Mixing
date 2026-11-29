@@ -73,17 +73,18 @@ for all $\Omega\subseteq \T^2$ and $t\in[0,1]$. Then there is a constant $C$ dep
 \end{equation*}
 \end{conjecture}
 
-\citet{bressan} proved the analogous bound for a discrete model. He showed that sorting a row of black and white books that is mixed at scale $\varepsilon$ costs at least a constant times $\log(1/\varepsilon)$, when exchanging two adjacent blocks of black and white books costs their combined length. \citet*[Theorem~6.2]{cdl} proved the conjecture with the $L^1$ norm of $D_xb$ in space replaced by the $L^p$ norm, for every $p>1$, and \citet*[Corollary~1.2]{hsss} proved it with the $L^1$ norm replaced by the norm of the local Hardy space $h^1$. The conjecture also holds for flows that only rotate or only shear: \citet*[Theorem~7.1]{hsss} proved the analogous bound for compositions of quarter turns of squares, and \citet[Theorem~1]{shears} proved it for shear flows, in which at each time all the vectors $b(t,x)$ are parallel. It was unclear whether the conjecture holds for general flows.
+\citet{bressan} proved the analogous bound for a discrete model. He showed that sorting a row of black and white books that is mixed at scale $\varepsilon$ costs at least a constant times $\log(1/\varepsilon)$, when exchanging two adjacent blocks of black and white books costs their combined length. \citet*[Theorem~6.2]{cdl} proved the conjecture with the $L^1$ norm of $D_xb$ in space replaced by the $L^p$ norm, for every $p>1$, and \citet*[Corollary~1.2]{hsss} proved it with the $L^1$ norm replaced by the norm of the local Hardy space $h^1$. The conjecture also holds for flows that only rotate or only shear: \citet*[Theorem~7.1]{hsss} proved the analogous bound for compositions of quarter turns of squares, and \citet[Theorem~1]{shears} proved it for vertical shear flows. It was unclear whether the conjecture holds for general flows.
 
 \subsection{Faster than exponential mixing}
 
 We show that mixing can be faster than exponential, for both mixing scales, even with incompressible flows.
 
 \begin{theorem}\label{t.main}
-There are constants $c>0$ and $M_0$ with the following property. For every $M\geq M_0$, there is a smooth divergence-free vector field $b$ on $[0,1]\times \T^2$ with $\|D_xb\|_{L^1}\leq M$ whose flow satisfies, with $\varepsilon\coloneqq e^{-cM\log M}$,
-\begin{equation}\label{e.mixed}
-\biggl|\frac{|B\cap \Phi(1,A)|}{|B|}-\frac12\biggr|\leq\varepsilon\quad\text{for every ball $B$ of radius $\varepsilon$}\qquad\text{and}\qquad\Bigl\|\one_{\Phi(1,A)}-\frac12\Bigr\|_{H^{-1}}\leq\varepsilon\,.
-\end{equation}
+There are constants $c>0$ and $M_0$ with the following property. For every $M\geq M_0$, there is a smooth divergence-free vector field $b$ on $[0,1]\times \T^2$ with $\|D_xb\|_{L^1}\leq M$ whose flow satisfies
+\begin{equation*}
+\biggl|\frac{|B\cap \Phi(1,A)|}{|B|}-\frac12\biggr|\leq e^{-cM\log M}\quad\text{for every ball $B$ of radius $e^{-cM\log M}$}
+\end{equation*}
+and $\|\one_{\Phi(1,A)}-\nf12\|_{H^{-1}}\leq e^{-cM\log M}$.
 \end{theorem}
 
 Equivalently, mixing up to scale $\varepsilon$ costs only of order $\log(1/\varepsilon)/\log\log(1/\varepsilon)$, while the conjecture asserts that it costs at least a constant times $\log(1/\varepsilon)$.
@@ -264,11 +265,13 @@ The fields $\pm T\chi(H)v$ and $2T\chi(H)v$, run for unit time, give the rotatio
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{t.main}]
+Let $\varepsilon\coloneqq e^{-cM\log M}$, for a small constant $c$ chosen below.
+
 \emph{Step 1.} We construct the flow. Let $n\geq8$ be a multiple of four, and take the composition of Proposition~\ref{p.discrete} with $J=n$, which carries $A$ to $A_h$ with $h\coloneqq n^{-n}$. We replace each of its maps by a smooth flow. Each vertical shear translates finitely many vertical strips; smoothing its jumps gives a field $(0,g(x_1))$ of the same cost whose flow at time one agrees with the shear outside thin vertical strips. Each turn we replace by the flow of Lemma~\ref{l.turn}. We run these flows one after the other, after smooth changes of time that are flat at the ends of their time intervals, and choose the small exceptional sets of total area less than $\nf{h^2}2$. This gives a smooth divergence-free field $b$ of cost at most $C(2n+15n+3)\leq C_1n$, for a constant $C_1$. Since all the maps are incompressible, $\Phi(1,\cdot)$ agrees with the composition outside a set of area less than $\nf{h^2}2$, so $\Phi(1,A)$ differs from $A_h$ on a set of area less than $h^2$.
 
-Now let $n$ be the largest multiple of four with $C_1n\leq M$. For $M\geq M_0$, we have $n\geq\max(8,\nf M{2C_1})$, so $h=e^{-n\log n}\leq e^{-2cM\log M}=\varepsilon^2$ for a small constant $c$.
+Now let $n$ be the largest multiple of four with $C_1n\leq M$. For $M\geq M_0$, we have $n\geq\max(8,\nf M{2C_1})$, so $h=e^{-n\log n}\leq e^{-2cM\log M}=\varepsilon^2$ if $c$ is small.
 
-\emph{Step 2.} We prove both bounds in~\eqref{e.mixed} at once. The function $x_2\mapsto\one_{A_h}(x)-\nf12$ is the derivative of a periodic function of $x_2$ with absolute value at most $\nf h8$. Integrating by parts on each vertical line therefore bounds $|\int_{\T^2}(\one_{A_h}-\nf12)u|$ by $\nf h8$ times the integral over $x_1$ of the total variation of $u$ on the vertical line through $x_1$. If $u$ is smooth, this is at most $\nf h8(\int_{\T^2}|\nabla u|^2)^{\nf12}$. If $u$ is the indicator of a ball of radius $\varepsilon<\nf14$, then the vertical lines that meet the ball fill an interval of width $2\varepsilon$, and $u$ has variation $2$ on each of them, so the bound is $\nf{\varepsilon h}2$. Since $\Phi(1,A)$ differs from $A_h$ on a set of area less than $h^2$, and $h\leq\varepsilon^2$, we get
+\emph{Step 2.} We prove both bounds of Theorem~\ref{t.main} at once. The function $x_2\mapsto\one_{A_h}(x)-\nf12$ is the derivative of a periodic function of $x_2$ with absolute value at most $\nf h8$. Integrating by parts on each vertical line therefore bounds $|\int_{\T^2}(\one_{A_h}-\nf12)u|$ by $\nf h8$ times the integral over $x_1$ of the total variation of $u$ on the vertical line through $x_1$. If $u$ is smooth, this is at most $\nf h8(\int_{\T^2}|\nabla u|^2)^{\nf12}$. If $u$ is the indicator of a ball of radius $\varepsilon<\nf14$, then the vertical lines that meet the ball fill an interval of width $2\varepsilon$, and $u$ has variation $2$ on each of them, so the bound is $\nf{\varepsilon h}2$. Since $\Phi(1,A)$ differs from $A_h$ on a set of area less than $h^2$, and $h\leq\varepsilon^2$, we get
 \begin{equation*}
 \biggl|\frac{|B\cap \Phi(1,A)|}{|B|}-\frac12\biggr|\leq\frac{\nf{\varepsilon h}2+h^2}{\pi\varepsilon^2}\leq\varepsilon\qquad\text{and}\qquad\biggl|\int_{\T^2}\Bigl(\one_{\Phi(1,A)}-\frac12\Bigr)u\biggr|\leq\frac{9h}8\Bigl(\int_{\T^2}(u^2+|\nabla u|^2)\Bigr)^{\nf12}\,,
 \end{equation*}
