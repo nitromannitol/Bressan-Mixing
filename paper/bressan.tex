@@ -125,7 +125,7 @@ Turns alone and shear flows alone mix at most exponentially fast in their cost, 
 There are constants $c>0$ and $h_0>0$ with the following property. If $h\leq h_0$ and $\nf1h$ is an integer, then every sequence of shifts and turns that carries $A$ to $A_h$ costs at least $c\log(1/h)/\log\log(1/h)$.
 \end{theorem}
 
-We prove Theorem~\ref{t.lower} in Section~\ref{s.lower}. The same bound holds for mixing up to scale $\varepsilon$ (Proposition~\ref{p.scale}), and the Lean repository of this project, linked in Section~\ref{s.formal}, proves it more generally: half turns of rectangles are also allowed, and shifts are replaced by shears in both directions.
+We prove Theorem~\ref{t.lower} in Section~\ref{s.lower}. The same bound holds for mixing up to scale $\varepsilon$ (Proposition~\ref{p.scale}), and the Lean repository of this project, linked in Section~\ref{s.formal}, proves it more generally, for sequences of turns, half turns of rectangles, and horizontal and vertical shears, which include the shifts.
 
 \subsection{Notation and conventions}
 
@@ -140,7 +140,7 @@ A Lean~4 formalization of this paper is maintained in the folder \texttt{lean} o
 It verifies every theorem and proposition of this paper. It also proves the following extensions, among others listed in its documentation:
 \begin{itemize}
 \item Bressan's second conjecture, on separating two nearby sets, also fails, in every dimension.
-\item Proposition~\ref{p.scale} also holds when half turns of rectangles are allowed and shifts are replaced by shears in both directions.
+\item Proposition~\ref{p.scale} also holds for sequences of turns, half turns of rectangles, and horizontal and vertical shears, which include the shifts.
 \item One vector field of cost of order $\log(1/\varepsilon)/\log\log(1/\varepsilon)$ can mix $A$ up to every scale between $\varepsilon$ and $\nf12$ at once.
 \end{itemize}
 
