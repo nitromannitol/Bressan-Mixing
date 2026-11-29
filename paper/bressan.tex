@@ -94,7 +94,7 @@ A_h\coloneqq\{x\in \T^2:0\leq x_2\bmod h<\nf h2\}
 \end{equation*}
 be the horizontal stripes of period $h$, so that $A_1=A$. Figure~\ref{f.flow} shows $A$ on the left and $A_h$, for a small $h$, on the right. Every ball of radius much larger than $h$ is about half covered by $A_h$, so it is enough to carry $A$ to $A_h$ for some $h$ much smaller than $\varepsilon$.
 
-Shifts and turns divide the period of the stripes by any even factor $n$ (Figure~\ref{f.refine}). Suppose that the stripes have period $n\ell$, and cut the torus into columns of width $\ell$ and the columns into squares of side $\ell$. Shifting the right half of each column by half a period leaves every square covered on its left half or on its right half, and a quarter turn of each square then moves the covered half to the bottom. This gives stripes of period $\ell$. The turns cost one in total, since each of the $\nf1{\ell^2}$ squares costs $\ell^2$, but the shifts cost $n$, since each of the $\nf1\ell$ columns costs $n\ell$. Repeating this step $J$ times, starting from $A$, gives stripes of period $h=n^{-J}$ at a cost of about $nJ=n\log(1/h)/\log n$. This is at least a constant times $\log(1/h)$, whatever $n$ is, which is the rate of Bressan's conjecture.
+Figure~\ref{f.refine} shows how to divide the period of the stripes by a factor $n$: in every column of width $\ell$, shift the right half by half a period, and then turn each square of side $\ell$. The shifts cost $n$ and the turns cost one. Repeating this $J$ times gives $A_h$ with $h=n^{-J}$ at a cost of about $nJ$, which is at least a constant times $\log(1/h)$ for every $n$: the rate of Bressan's conjecture.
 
 \begin{figure}[ht]
 \centering
