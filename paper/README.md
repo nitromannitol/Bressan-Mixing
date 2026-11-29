@@ -1,6 +1,6 @@
 # The arXiv paper: *Mixing with shears and rotations*
 
-**This folder holds the paper we are writing for submission to arXiv.** It is a short paper by Ahmed Bou-Rabee and William Cooperman, aimed at an advanced undergraduate reader. The papers in [`../proofs/`](../proofs/) are the longer record of all the results.
+**This folder holds the paper we are writing for submission to arXiv.** It is a short paper by Ahmed Bou-Rabee and William Cooperman. The papers in [`../proofs/`](../proofs/) are the longer record of all the results.
 
 | File | Contents |
 | --- | --- |
