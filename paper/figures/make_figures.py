@@ -36,10 +36,10 @@ def blue_patch(ax, M, x0, y0=0, scale=1):
 
 
 def flow(maps):
-    """Five snapshots of the flow, from A (left) to A_{1/64} (right)."""
-    times = [None, Fr(15, 16), Fr(13, 16), Fr(5, 16), Fr(0)]
+    """Three snapshots of the flow: A, the middle of the sweep, A_{1/64}."""
+    times = [None, Fr(33, 64), Fr(0)]
     sets = [c.stage(maps, s) for s in times]
-    N, gap = c.N, 28
+    N, gap = c.N, 40
     width = len(sets) * N + (len(sets) - 1) * gap
     fig = plt.figure(figsize=(6.5, 6.5 * N / width))
     ax = fig.add_axes([0, 0, 1, 1])
