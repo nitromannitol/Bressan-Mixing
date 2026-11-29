@@ -148,19 +148,16 @@ Only the $L^1$ norm allows this. The velocity jumps across the moving line, whic
 Turns alone and shear flows alone mix at most exponentially fast in their cost, by the results of \citet{hsss} and \citet{shears} above. Shifts and turns together reach the rate of Theorem~\ref{t.main}, by Proposition~\ref{p.discrete}, and the following theorem shows that they cannot do better.
 
 \begin{theorem}\label{t.lower}
-There is a constant $C$ with the following property. Let $0<\kappa<\nf12$ and $\varepsilon>0$, and let $\Psi$ be a sequence of shifts and turns of total cost $M$. If $\Psi(A)$ differs on a set of area at most $\nf\kappa8$ from a set $E$ such that every ball $B$ of radius $\varepsilon$ satisfies $\kappa|B|\leq|B\cap E|\leq(1-\kappa)|B|$, then
-\begin{equation*}
-\varepsilon\geq\exp\Bigl(-C\Bigl(2+\frac M\kappa\Bigr)\log\Bigl(2+\frac M\kappa\Bigr)\Bigr)\,.
-\end{equation*}
+There are constants $c>0$ and $h_0>0$ with the following property. If $h\leq h_0$ and $\nf1h$ is an integer, then every sequence of shifts and turns that carries $A$ to $A_h$ costs at least $c\log(1/h)/\log\log(1/h)$.
 \end{theorem}
 
-The formalization of Section~\ref{s.formal} proves Theorem~\ref{t.lower} more generally, for turns and shears in both directions, where the shear $(x_1,x_2)\mapsto(x_1,x_2+g(x_1))$ costs the total variation of $g$. The proof also shows more: if the turns of $\Psi$ cost $\rho$ and its shifts cost $\sigma$, then $\sigma+(1+\log\log(1/\varepsilon))\rho\geq c\kappa\log(1/\varepsilon)$ for small $\varepsilon$, so only the turns benefit from the factor $\log\log(1/\varepsilon)$. By Proposition~\ref{p.discrete}, Theorem~\ref{t.lower} is sharp up to constants depending only on $\kappa$. For general smooth incompressible flows, the optimal rate is unknown.
+The same bound holds for mixing up to scale $\varepsilon$ (Proposition~\ref{p.scale}), and the Lean repository of this project, linked in Section~\ref{s.formal}, proves it for turns and shears in both directions.
 
 \subsection{Outline}
 
-In Section~\ref{s.stripes} we prove Proposition~\ref{p.discrete}. We write the construction as an explicit list of moves and track what it does, column by column. The main point is that columns of different widths do not interfere: the columns that act between the two swaps of a column are much narrower and lie between the two swapped strips. In Appendix~\ref{s.smooth} we make the moves by smooth flows and deduce Theorem~\ref{t.main}.
+In Section~\ref{s.stripes} we prove Proposition~\ref{p.discrete}. We write the construction as an explicit list of moves and track what it does, column by column. The main point is that columns of different widths do not interfere: the columns that act between the two swaps of a column are much narrower and lie between the two swapped strips. In Appendix~\ref{s.smooth} we make the moves by smooth flows, deduce Theorem~\ref{t.main}, and prove the lower bound for mixing up to scale $\varepsilon$.
 
-In Section~\ref{s.lower} we prove Theorem~\ref{t.lower}. As \citet*{cdl} did for flows, we follow the logarithm of the distance between two points that start at distance at most $\varepsilon$. Mixing forces it to grow by about $\log(1/\varepsilon)$ for a fraction $\kappa$ of the pairs. We give the vertical distance less weight, dividing it by $1+\log(1/\varepsilon)$. Then, on average, a shift increases the logarithm by at most twice its cost, while a turn increases it by at most a constant times $1+\log\log(1/\varepsilon)$ times its cost.
+In Section~\ref{s.lower} we prove Theorem~\ref{t.lower}. As \citet*{cdl} did for flows, we follow the logarithm of the distance between two points, here half a period of $A_h$ apart. One of them ends in $A$ and the other does not, so for many pairs the logarithm grows by about $\log(1/h)$. We give the vertical distance less weight, dividing it by $1+\log(1/h)$. Then, on average, a shift increases the logarithm by at most twice its cost, while a turn increases it by at most a constant times $1+\log\log(1/h)$ times its cost.
 
 \subsection{Notation and conventions}
 
@@ -175,7 +172,7 @@ A Lean~4 formalization of this paper is maintained in the folder \texttt{lean} o
 It verifies every theorem and proposition of this paper. It also proves the following extensions, among others listed in its documentation:
 \begin{itemize}
 \item Bressan's second conjecture, on separating two nearby sets, also fails, in every dimension.
-\item Theorem~\ref{t.lower} also holds for turns and shears in both directions.
+\item Proposition~\ref{p.scale} also holds for turns and shears in both directions.
 \item One vector field of cost of order $\log(1/\varepsilon)/\log\log(1/\varepsilon)$ can mix $A$ up to every scale between $\varepsilon$ and $\nf12$ at once.
 \end{itemize}
 
@@ -231,53 +228,53 @@ We claim that $\Psi$ produces the same periods and phases as $\Psi_0$, except in
 
 \section{Proof of Theorem~\ref{t.lower}}\label{s.lower}
 
-As \citet{cdl} did for flows, we follow the distance between two nearby points, here under the maps of $\Psi^{-1}$ in turn. Mixing forces many pairs far apart. We show that, on average, a shift or a turn stretches distances only a little, if we measure vertical distances with less weight. For $y,z\in \T^2$, let $d_1(y,z)$ and $d_2(y,z)$ be the distances in $\R/\Z$ between their first coordinates and between their second coordinates, and let
+As \citet{cdl} did for flows, we follow the distance between two points, here under the inverse moves of $\Psi$ in turn. We show that, on average, a shift or a turn stretches distances only a little, if we measure vertical distances with less weight. Let $L\coloneqq\log(1/h)$. For $y,z\in \T^2$, let $d_1(y,z)$ and $d_2(y,z)$ be the distances in $\R/\Z$ between their first coordinates and between their second coordinates, and let
 \begin{equation*}
-d(y,z)\coloneqq\max\Bigl\{\varepsilon,\,d_1(y,z),\,\frac{d_2(y,z)}{1+\log(1/\varepsilon)}\Bigr\}\,.
+d(y,z)\coloneqq\max\Bigl\{h,\,d_1(y,z),\,\frac{d_2(y,z)}{1+L}\Bigr\}\,.
 \end{equation*}
-Let $y$ be a uniformly random point of $\T^2$ and, given $y$, let $z$ be a uniformly random point of the ball of radius $\varepsilon$ about $y$. Since shifts and turns preserve area, the images of $y$ and of $z$ under every sequence of these moves are uniform on $\T^2$.
+Let $y$ be a uniformly random point of $\T^2$, and let $z\coloneqq y+(0,\nf h2)$. Since shifts and turns preserve area, the images of $y$ and of $z$ under every sequence of moves are uniform on $\T^2$.
 
 \begin{proof}[Proof of Theorem~\ref{t.lower}]
 \emph{Step 1.} We show that
 \begin{equation}\label{e.gain}
-\mathbb E\log\frac{d(\Psi^{-1}y,\Psi^{-1}z)}{d(y,z)}\geq\frac\kappa8\log\frac1{8(1+\log(1/\varepsilon))\varepsilon}\,.
+\mathbb E\log\frac{d(\Psi^{-1}y,\Psi^{-1}z)}{d(y,z)}\geq\frac14\log\frac1{8(1+L)h}\,.
 \end{equation}
-At the start $d(y,z)=\varepsilon$, and $d\geq\varepsilon$ always, so the logarithm is nonnegative. The point $\Psi^{-1}y$ is uniform, so its second coordinate lies in $[\nf18,\nf38]$ with probability $\nf14$. Given $y$, the point $z$ lies outside $E$ with probability at least $\kappa$, and $z$ lies where $\Psi(A)$ and $E$ differ with probability at most $\nf\kappa8$. So with probability at least $\nf\kappa8$, the second coordinate of $\Psi^{-1}y$ lies in $[\nf18,\nf38]$ while $\Psi^{-1}z$ lies outside $A$. Then $d_2(\Psi^{-1}y,\Psi^{-1}z)\geq\nf18$, which gives~\eqref{e.gain}.
+At the start $d(y,z)=h$, and $d\geq h$ always, so the logarithm is nonnegative. Exactly one of $y$ and $z$ lies in $A_h$, so exactly one of $\Psi^{-1}y$ and $\Psi^{-1}z$ lies in $A$. The point $\Psi^{-1}y$ is uniform, so with probability $\nf14$ its second coordinate lies in $[\nf18,\nf38]$. Then $\Psi^{-1}y$ lies in $A$, so $\Psi^{-1}z$ does not, and $d_2(\Psi^{-1}y,\Psi^{-1}z)\geq\nf18$, which gives~\eqref{e.gain}.
 
 \emph{Step 2.} We show that a shift $\phi$ by $s$, applied to two uniform points $y$ and $z$, satisfies
 \begin{equation}\label{e.shear}
 \mathbb E\log^+\frac{d(\phi(y),\phi(z))}{d(y,z)}\leq4s\,.
 \end{equation}
-The shift fixes the first coordinates $y_1$ and $z_1$, and it changes $d_2$ by at most $s$, and only if an edge of the strip lies between $y_1$ and $z_1$. Let $m\coloneqq\max(\varepsilon,d_1(y,z))\leq\nf12$, and for $t>0$ let $N(y_1,t)$ be the number of edges of the strip within distance $t$ of $y_1$. Since $d\geq m$ and $\log(1+x)\leq x$, the left side of~\eqref{e.shear} is at most $s\,\mathbb E N(y_1,d_1)/((1+\log(1/\varepsilon))m)$. Writing $\nf1m=2+\int_m^{\nf12}t^{-2}\,dt$ and using $N\leq2$, we get
+The shift fixes the first coordinates $y_1$ and $z_1$, and it changes $d_2$ by at most $s$, and only if an edge of the strip lies between $y_1$ and $z_1$. Let $m\coloneqq\max(h,d_1(y,z))\leq\nf12$, and for $t>0$ let $N(y_1,t)$ be the number of edges of the strip within distance $t$ of $y_1$. Since $d\geq m$ and $\log(1+x)\leq x$, the left side of~\eqref{e.shear} is at most $s\,\mathbb E N(y_1,d_1)/((1+L)m)$. Writing $\nf1m=2+\int_m^{\nf12}t^{-2}\,dt$ and using $N\leq2$, we get
 \begin{equation*}
-\frac{N(y_1,d_1)}m\leq4+\int_\varepsilon^{\nf12}\frac{N(y_1,t)}{t^2}\,dt\,.
+\frac{N(y_1,d_1)}m\leq4+\int_h^{\nf12}\frac{N(y_1,t)}{t^2}\,dt\,.
 \end{equation*}
-Since $y_1$ is uniform on $\R/\Z$, the average of $N(y_1,t)$ is at most $4t$. Taking expectations gives $\mathbb E N(y_1,d_1)/m\leq4(1+\log(1/(2\varepsilon)))\leq4(1+\log(1/\varepsilon))$, which proves~\eqref{e.shear}.
+Since $y_1$ is uniform on $\R/\Z$, the average of $N(y_1,t)$ is at most $4t$. Taking expectations gives $\mathbb E N(y_1,d_1)/m\leq4(1+L)$, which proves~\eqref{e.shear}.
 
 \emph{Step 3.} We show that a turn $\phi$ of a rectangle with longer side $s$, applied to two uniform points $y$ and $z$, satisfies
 \begin{equation}\label{e.turn}
-\mathbb E\log^+\frac{d(\phi(y),\phi(z))}{d(y,z)}\leq Cs^2\Bigl(1+\log\log\frac1\varepsilon\Bigr)\,.
+\mathbb E\log^+\frac{d(\phi(y),\phi(z))}{d(y,z)}\leq Cs^2(1+\log L)\,.
 \end{equation}
-Let $M\coloneqq\max(\varepsilon,d_1,d_2)$, so that $M/(1+\log(1/\varepsilon))\leq d\leq M$. If both points lie in the rectangle, the turn does not change $M$, so $d$ grows by a factor at most $1+\log(1/\varepsilon)$. If only $y$ lies in the rectangle, let $\delta$ be its distance to the boundary of the rectangle. Then $M\geq\delta$, and the turn moves $y$ by at most $2s$, so $d$ grows by a factor at most $(1+\log(1/\varepsilon))(1+\nf{2s}\delta)$. The same holds with the two points exchanged. Since each point is uniform and the rectangle has area at most $s^2$, the left side of~\eqref{e.turn} is at most
+Let $D\coloneqq\max(h,d_1,d_2)$, so that $D/(1+L)\leq d\leq D$. If both points lie in the rectangle, the turn does not change $D$, so $d$ grows by a factor at most $1+L$. If only $y$ lies in the rectangle, let $\delta$ be its distance to the boundary of the rectangle. Then $D\geq\delta$, and the turn moves $y$ by at most $2s$, so $d$ grows by a factor at most $(1+L)(1+\nf{2s}\delta)$. The same holds with the two points exchanged. Since each point is uniform and the rectangle has area at most $s^2$, the left side of~\eqref{e.turn} is at most
 \begin{equation*}
-2s^2\log\Bigl(1+\log\frac1\varepsilon\Bigr)+2\int\log\Bigl(1+\frac{2s}{\delta(x)}\Bigr)\,dx\,,
+2s^2\log(1+L)+2\int\log\Bigl(1+\frac{2s}{\delta(x)}\Bigr)\,dx\,,
 \end{equation*}
 where the integral is over the rectangle and $\delta(x)$ is the distance from $x$ to its boundary. Bounding $\log(1+\nf{2s}{\delta(x)})$ by the sum of the four corresponding terms for the distances to the four sides, each of which integrates to at most $s\int_0^s\log(1+\nf{2s}t)\,dt\leq Cs^2$, gives~\eqref{e.turn}.
 
-\emph{Step 4.} We conclude. Let $\rho$ and $\sigma$ be the total costs of the turns and of the shifts of $\Psi$, so that $\rho+\sigma=M$. The maps of $\Psi^{-1}$ are the inverses of the maps of $\Psi$, which have the same costs, and at each step the two points are uniform. The logarithm in~\eqref{e.gain} is at most the sum of the positive parts of its increments, so~\eqref{e.gain}, \eqref{e.shear} and~\eqref{e.turn} give
-\begin{equation*}
-\frac\kappa8\log\frac1{8(1+\log(1/\varepsilon))\varepsilon}\leq2\sigma+C\rho\Bigl(1+\log\log\frac1\varepsilon\Bigr)\,.
-\end{equation*}
-Let $\varepsilon_0$ be small, and write $L\coloneqq\log(1/\varepsilon)$. If $\varepsilon<\varepsilon_0$, the left side is at least $\frac\kappa{16}L$, which gives the finer bound $\sigma+(1+\log L)\rho\geq c\kappa L$ stated after Theorem~\ref{t.lower}, and in particular $\nf L{(1+\log L)}\leq\nf{CM}\kappa$. The function $t\mapsto\nf t{(1+\log t)}$ is increasing for $t\geq1$ and exceeds $\nf{CM}\kappa$ at $t=C'(2+\nf M\kappa)\log(2+\nf M\kappa)$ if $C'$ is large, so $L\leq C'(2+\nf M\kappa)\log(2+\nf M\kappa)$, which is the theorem. If $\varepsilon\geq\varepsilon_0$, the theorem holds once $C\geq\log(1/\varepsilon_0)/(2\log2)$.
+\emph{Step 4.} We conclude. Let $\rho$ and $\sigma$ be the total costs of the turns and of the shifts of $\Psi$. The inverse of a move is a move of the same cost, and at each step the two points are uniform. The logarithm in~\eqref{e.gain} is at most the sum of the positive parts of its increments, so~\eqref{e.gain}, \eqref{e.shear} and~\eqref{e.turn} give
+\begin{equation}\label{e.budget}
+\frac14\log\frac1{8(1+L)h}\leq2\sigma+C\rho(1+\log L)\,.
+\end{equation}
+If $h$ is small, the left side is at least $\nf L8$, which gives the theorem.
 \end{proof}
 
-\citet*[Theorem~7.1]{hsss} proved the bound for quarter turns of squares alone in another way.
+\citet*[Theorem~7.1]{hsss} proved the analogous bound for quarter turns of squares alone in another way. We do not know whether the rate of Theorem~\ref{t.main} is optimal among all smooth incompressible flows.
 
 \appendix
 
-\section{Smooth flows}\label{s.smooth}
+\section{Smooth flows and the mixing scale}\label{s.smooth}
 
-We follow \citet[Proposition~2.1 and Section~6]{yz} and \citet[Section~3.1]{ez}, who rotate a square by the flow of a stream function whose streamlines all have the same period; see also the square vortex of \citet*[Section~7]{hsss}.
+For the smooth flows, we follow \citet[Proposition~2.1 and Section~6]{yz} and \citet[Section~3.1]{ez}, who rotate a square by the flow of a stream function whose streamlines all have the same period; see also the square vortex of \citet*[Section~7]{hsss}.
 
 \begin{lemma}\label{l.turn}
 For every move and every $\eta>0$, there is a smooth divergence-free vector field on $[0,1]\times \T^2$ whose time-one map agrees with the move outside a set of area less than $\eta$, and whose cost is at most a constant times the cost of the move.
@@ -294,6 +291,22 @@ For a shift, we smooth the jumps of the velocity, which does not change the cost
 We take the moves of Proposition~\ref{p.discrete} with $J=n$ and run the flows of Lemma~\ref{l.turn} one after the other, after smooth changes of time that are flat at the ends, with exceptional sets of total area less than $h^2$. This gives a smooth divergence-free field of cost at most $C_1n$ whose flow carries $A$ to $A_h$ outside a set of area less than $h^2$. We let $n$ be the largest integer with $C_1n\leq M$, so that $h\leq e^{-n\log n}\leq\varepsilon^2$ if $M\geq M_0$ and $c$ is small.
 
 On each vertical line, $\one_{A_h}-\nf12$ is the derivative of a periodic function bounded by $\nf h8$. Integrating by parts on vertical lines therefore bounds $|\int(\one_{A_h}-\nf12)u|$ by $\nf h8$ times the integral over $x_1$ of the total variation of $u$ on the line through $x_1$. This is at most $\nf h8\|\nabla u\|_{L^2}$ if $u$ is smooth, and at most $\nf{\varepsilon h}2$ if $u$ is the indicator of a ball of radius $\varepsilon<\nf14$. Since $\Phi(1,A)$ differs from $A_h$ on a set of area less than $h^2\leq\varepsilon^4$, both bounds of Theorem~\ref{t.main} follow.
+\end{proof}
+
+
+\begin{proposition}\label{p.scale}
+There is a constant $C$ with the following property. Let $0<\kappa<\nf12$ and $\varepsilon>0$, and let $\Psi$ be a sequence of shifts and turns of total cost $M$. If $\Psi(A)$ differs on a set of area at most $\nf\kappa8$ from a set $E$ such that every ball $B$ of radius $\varepsilon$ satisfies $\kappa|B|\leq|B\cap E|\leq(1-\kappa)|B|$, then
+\begin{equation*}
+\varepsilon\geq\exp\Bigl(-C\Bigl(2+\frac M\kappa\Bigr)\log\Bigl(2+\frac M\kappa\Bigr)\Bigr)\,.
+\end{equation*}
+\end{proposition}
+
+\begin{proof}
+We repeat the proof of Theorem~\ref{t.lower} with $\varepsilon$ in place of $h$ and with $z$ a uniformly random point of the ball of radius $\varepsilon$ about $y$. Only Step~1 changes. Given $y$, the point $z$ lies outside $E$ with probability at least $\kappa$, and where $\Psi(A)$ and $E$ differ with probability at most $\nf\kappa8$. So with probability at least $\nf\kappa8$, the second coordinate of $\Psi^{-1}y$ lies in $[\nf18,\nf38]$ while $\Psi^{-1}z$ lies outside $A$, and~\eqref{e.budget} becomes
+\begin{equation*}
+\frac\kappa8\log\frac1{8(1+L)\varepsilon}\leq2\sigma+C\rho(1+\log L)\,,\qquad L\coloneqq\log(1/\varepsilon)\,.
+\end{equation*}
+If $\varepsilon$ is small, the left side is at least $\frac\kappa{16}L$, so $\nf L{(1+\log L)}\leq\nf{CM}\kappa$. Since $t\mapsto\nf t{(1+\log t)}$ is increasing for $t\geq1$ and exceeds $\nf{CM}\kappa$ at $t=C'(2+\nf M\kappa)\log(2+\nf M\kappa)$ if $C'$ is large, this gives the proposition. If $\varepsilon$ is not small, the proposition holds once $C$ is large.
 \end{proof}
 
 \begin{thebibliography}{10}
