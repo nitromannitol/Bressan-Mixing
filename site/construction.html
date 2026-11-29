@@ -4,9 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The construction, step by step</title>
-<meta name="description" content="How a smooth incompressible flow mixes the two halves of the torus faster than exponentially in its cost, explained step by step in one concrete example, with interactive figures.">
+<meta name="description" content="How a smooth incompressible flow mixes the two halves of the torus faster than exponentially in its cost, explained step by step, with interactive figures.">
 <link rel="stylesheet" href="vendor/katex/katex.min.css">
 <link rel="stylesheet" href="style.css">
+<style>
+  figure .now, figure .readout { display: none; }
+</style>
 <script defer src="vendor/katex/katex.min.js"></script>
 <script defer src="vendor/katex/contrib/auto-render.min.js"></script>
 <script defer src="construction.js"></script>
@@ -27,25 +30,24 @@
 
 <div class="lead">
 <aside class="infobox" aria-label="Summary">
-  <p class="title">The example on this page</p>
-  <canvas data-still="flow" data-label="160" role="img" aria-label="The lower half of the torus halfway through the construction."></canvas>
+  <p class="title">The construction</p>
+  <canvas data-still="flow" data-label="160" role="img" aria-label="The lower half of the torus partway through the construction."></canvas>
   <p class="imgcap">Partway through the construction. Left of the vertical line, the blue set is still mostly the lower half. Right of it, it is already made of thin horizontal stripes, except in one strip.</p>
   <table>
-    <tr><th scope="row">Torus</th><td>a square of side $1$ whose opposite edges are glued</td></tr>
-    <tr><th scope="row">Start</th><td>the lower half is blue</td></tr>
-    <tr><th scope="row">End</th><td>blue stripes of period $\frac1{64}$</td></tr>
-    <tr><th scope="row">Steps</th><td>two: period $1\to\frac18\to\frac1{64}$</td></tr>
-    <tr><th scope="row">Column widths</th><td>$\frac18$, then $\frac1{64}$</td></tr>
-    <tr><th scope="row">Moves</th><td>468: shears, quarter turns of squares, half turns of rectangles</td></tr>
+    <tr><th scope="row">Start</th><td>the lower half of the torus is blue</td></tr>
+    <tr><th scope="row">End</th><td>thin horizontal blue stripes</td></tr>
+    <tr><th scope="row">Steps</th><td>each divides the period of the stripes by the same large factor</td></tr>
+    <tr><th scope="row">Moves</th><td>translations of vertical strips, quarter turns of squares, half turns of rectangles</td></tr>
+    <tr><th scope="row">Key idea</th><td>one sweep makes the translations of every step</td></tr>
   </table>
 </aside>
 
-<p>This page explains, step by step, the construction in the paper <a href="../paper/bressan.pdf"><i>Mixing with shears and rotations</i></a> by Ahmed Bou-Rabee and William Cooperman. It follows one example from beginning to end. The general construction is the same with other numbers; the last section says how.</p>
-<p>We start with the <strong>torus</strong>, a square of side $1$ whose left and right edges are glued together, and whose top and bottom edges are glued together. Its lower half is blue. We want to stir the torus so that, at the end, the blue set is a family of thin horizontal stripes. In the example the stripes have period $\frac1{64}$: a blue band of height $\frac1{128}$, then a white band of height $\frac1{128}$, and so on. Then every disk that is large compared with $\frac1{64}$ is about half blue, so the two colors are mixed.</p>
+<p>This page explains, step by step, the construction in the paper <a href="../paper/bressan.pdf"><i>Mixing with shears and rotations</i></a> by Ahmed Bou-Rabee and William Cooperman.</p>
+<p>We start with the <strong>torus</strong>, a square whose left and right edges are glued together, and whose top and bottom edges are glued together. Its lower half is blue. We want to stir the torus so that, at the end, the blue set is a family of thin horizontal stripes, alternately blue and white. Then every disk that is large compared with the stripes is about half blue, so the two colors are mixed.</p>
 <p>Stirring has a cost. We use only two kinds of moves, and we need to know what each one costs.</p>
 <ul>
-  <li><strong>Translating a vertical strip</strong> up or down by a distance $d$, while everything else stays put, costs $2d$. The cost of a flow is the total amount by which its velocity changes from point to point, and here the velocity jumps by $d$ at each of the two edges of the strip.</li>
-  <li><strong>Turning a square</strong> of side $s$ by a quarter turn about its center costs about $s^2$. Small squares are cheap: turning all $64$ squares of side $\frac18$ costs about $64\times\frac1{64}=1$, and turning all $4096$ squares of side $\frac1{64}$ also costs about $1$.</li>
+  <li><strong>Translating a vertical strip</strong> up or down by some distance, while everything else stays put, costs twice that distance. The cost of a flow is the total amount by which its velocity changes from point to point, and here the velocity jumps by the distance at each of the two edges of the strip.</li>
+  <li><strong>Turning a square</strong> by a quarter turn about its center costs about the square of its side. Small squares are cheap: turning all the squares of a grid costs about the same, however fine the grid, because the number of squares grows exactly as the cost of each one shrinks.</li>
 </ul>
 <p>The whole point of the construction is to keep the translations cheap.</p>
 </div>
@@ -60,7 +62,7 @@
     <li><a href="#nested"><span class="n">5</span>Why the steps do not get in each other's way</a></li>
     <li><a href="#whole"><span class="n">6</span>The whole construction</a></li>
     <li><a href="#smooth"><span class="n">7</span>Making it a smooth flow</a></li>
-    <li><a href="#general"><span class="n">8</span>The general construction</a></li>
+    <li><a href="#general"><span class="n">8</span>What it costs</a></li>
   </ol>
 </nav>
 
@@ -73,39 +75,37 @@
 <figure class="thumb" id="fig-1" data-scene="goal" data-tour="yes">
   <div class="stage"></div>
   <figcaption>
-    <p class="cap"><b>Figure 1.</b> Two steps, each of which divides the period of the stripes by $8$: from the lower half (period $1$) to stripes of period $\frac18$, and then to stripes of period $\frac1{64}$.</p>
+    <p class="cap"><b>Figure 1.</b> Two steps, each dividing the period of the stripes by the same factor: from the lower half to stripes, and then to much thinner stripes.</p>
     <p class="now" aria-live="polite"></p>
     <div class="readout"></div>
     <div class="controls"></div>
   </figcaption>
 </figure>
-<p>We go from the lower half to the thin stripes in two steps (Figure 1). Each step divides the period of the stripes by $8$. The first step turns the lower half, which you can think of as stripes of period $1$, into stripes of period $\frac18$. The second turns those into stripes of period $\frac1{64}$.</p>
-<p>With more steps the stripes get thinner very fast: after three steps the period is $\frac1{512}$, after ten it is $8^{-10}$, about one in a billion. The question is how much this costs.</p>
+<p>We go from the lower half to thin stripes in steps (Figure 1). Think of the lower half as a single stripe pattern whose period is the height of the torus. Each step divides the period of the stripes by the same large factor. Since the period shrinks by this factor at every step, the stripes get thin very quickly. The question is how much each step costs.</p>
 
 <h2 id="step"><span class="num">2</span>One refinement step</h2>
 <figure class="thumb wide" style="--pic: 200px" id="fig-2" data-scene="column" data-tour="yes">
   <div class="stage"></div>
   <figcaption>
-    <p class="cap"><b>Figure 2.</b> The first step in one column of width $\frac18$. Its right half moves up by $\frac12$, half the height of the torus. Then each of its $8$ squares turns a quarter turn, in the direction of its arrow. The column now holds stripes of period $\frac18$.</p>
+    <p class="cap"><b>Figure 2.</b> One step in one column. Its right half moves up by half the old period. Then each square turns a quarter turn, in the direction of its arrow. The column now holds stripes as thin as the column is wide.</p>
     <p class="now" aria-live="polite"></p>
     <div class="readout"></div>
     <div class="controls"></div>
   </figcaption>
 </figure>
-<p>Here is the first step (Figure 2).</p>
+<p>Here is one step (Figure 2). Suppose the torus holds stripes of some period, and we want stripes whose period is smaller by the factor.</p>
 <ol>
-  <li>Cut the torus into $8$ <strong>columns</strong>, vertical strips of width $\frac18$. Cut each column into $8$ squares of side $\frac18$. Each square is either all blue or all white, since the line between the blue and white halves runs along the edges of the squares.</li>
-  <li>In every column, move the right half, a strip of width $\frac1{16}$, up by $\frac12$. Now the right half of the column is white where the left half is blue, and blue where the left half is white. So every square is half blue: on its left half if the square started blue, on its right half if it started white.</li>
-  <li>Turn every square by a quarter turn, in the direction that moves its blue half to the bottom. Now every square is blue on its bottom half, and the column holds stripes of period $\frac18$.</li>
+  <li>Cut the torus into <strong>columns</strong>, vertical strips whose width is the new period. Cut each column into squares as wide as the column. Each square is either all blue or all white, since the edges of the stripes run along the edges of the squares.</li>
+  <li>In every column, move the right half up by half the old period. Now the right half of the column is white where the left half is blue, and blue where the left half is white. So every square is half blue: on its left half if the square started blue, on its right half if it started white.</li>
+  <li>Turn every square by a quarter turn, in the direction that moves its blue half to the bottom. Now every square is blue on its bottom half, and the column holds stripes of the new period.</li>
 </ol>
-<p>The second step is the same thing, $8$ times smaller. The torus is cut into $64$ columns of width $\frac1{64}$, each column into squares of side $\frac1{64}$. The right half of each column, a strip of width $\frac1{128}$, moves up by $\frac1{16}$, half the period of the stripes we start from. Then the squares turn, and we get stripes of period $\frac1{64}$.</p>
-<p>Notice the pattern: <em>in every step, the right half of each column moves up by $4$ column widths</em> ($\frac12$ is $4$ times $\frac18$, and $\frac1{16}$ is $4$ times $\frac1{64}$). This is what makes the key idea work.</p>
+<p>Notice the pattern: the old period is the factor times the column width, so <em>in every step, the right half of each column moves up by half the factor times the column width</em>. What matters is that the distance is always the same multiple of the column width.</p>
 
 <h2 id="naive"><span class="num">3</span>Doing the steps one after the other</h2>
 <figure class="thumb wide" style="--pic: 330px" id="fig-3" data-scene="direct" data-tour="yes">
   <div class="stage"></div>
   <figcaption>
-    <p class="cap"><b>Figure 3.</b> The two steps done one after the other, with the vertical displacement of each translation drawn below the torus. Each step has $16$ jumps of size $\frac12$, or $128$ jumps of size $\frac1{16}$; either way the jumps add up to $8$.</p>
+    <p class="cap"><b>Figure 3.</b> The two steps done one after the other, with the vertical displacement of each translation drawn below the torus. At each step the jumps of the displacement add up to the same total, the factor.</p>
     <p class="now" aria-live="polite"></p>
     <div class="readout"></div>
     <div class="controls"></div>
@@ -113,70 +113,63 @@
 </figure>
 <p>Let's add up the costs (Figure 3).</p>
 <ul>
-  <li><strong>The turns are cheap.</strong> The first step turns $64$ squares of side $\frac18$, at cost about $64\times\frac1{64}=1$. The second turns $4096$ squares of side $\frac1{64}$, at cost about $4096\times\frac1{4096}=1$. Every step costs about $1$ in turns, however small its squares.</li>
-  <li><strong>The translations are expensive.</strong> The first step moves $8$ strips up by $\frac12$, at cost $8\times2\times\frac12=8$. The second moves $64$ strips up by $\frac1{16}$, at cost $64\times2\times\frac1{16}=8$. Every step costs $8$ in translations.</li>
+  <li><strong>The turns are cheap.</strong> At every step we turn all the squares of a grid, and that costs about the same at every step, however small the squares.</li>
+  <li><strong>The translations are expensive.</strong> Each column moves its right half by half the factor times its width, at a cost of twice that, which is the factor times the width. There are as many columns as fit across the torus, so the translations cost about the factor at every step.</li>
 </ul>
-<p>So each step costs about $9$, and the cost grows in proportion to the number of steps. The number of steps is the number of times you divide by $8$ to get from $1$ down to the period you want, which is proportional to $\log(1/\text{period})$. That is exactly the rate of Bressan's conjecture. To do better, we must avoid paying $8$ for the translations at every step.</p>
+<p>So every step costs about the same, and most of it is the translations. The total grows in proportion to the number of steps, and the number of steps is the number of times you must divide by the factor to get from the height of the torus down to the period you want. That is a multiple of the logarithm of one over the period: exactly the rate of Bressan's conjecture. To do better, we must avoid paying for the translations at every step.</p>
 
 <h2 id="sweep"><span class="num">4</span>The key idea: one sweep for every step</h2>
 <figure class="thumb wide" id="fig-4" data-scene="sweep" data-tour="yes">
   <div class="stage"></div>
   <figcaption>
-    <p class="cap"><b>Figure 4.</b> One column of width $\frac18$ during the sweep (the moves of the narrower columns are left out). The orange line moves to the right, and everything to its right moves up. While the line moves $\frac1{16}$, the right half of the column (circles) waits in a strip ahead of the line and moves up by $\frac12$; the fine stripes that took its place (squares) stay put. Below: position against the position of the line.</p>
+    <p class="cap"><b>Figure 4.</b> One wide column during the sweep (the moves of the narrower columns are left out). The orange line moves to the right, and everything to its right moves up. While the line moves half a column width, the right half of the column (circles) waits in a strip ahead of the line and moves up by half the old period; the thin stripes that took its place (squares) stay put. Below: position against the position of the line.</p>
     <p class="now" aria-live="polite"></p>
     <div class="readout"></div>
     <div class="controls"></div>
   </figcaption>
 </figure>
 <p>It is easiest to explain the key idea backward: we build the lower half <em>from</em> the thin stripes, and the flow we want runs everything in reverse. Running a move backward costs the same as running it forward.</p>
-<p><strong>The sweep.</strong> A vertical line crosses the torus once, from left to right. Every time it moves a little, everything to its right moves up $8$ times as far: each time the line moves $\frac1{256}$, the part of the torus to its right jumps up by $\frac1{32}$. Over the whole crossing the right side moves up a total of $8$, so the sweep costs $16$, once.</p>
-<p><strong>Why one sweep makes every translation.</strong> Anything that stays to the right of the line while the line moves a distance $d$ moves up by $8d$. A right half that stays there while the line moves <em>half a column width</em> moves up by $8\times\frac12=4$ column widths, which is exactly what it needs:</p>
-<ul>
-  <li>a right half of a column of width $\frac18$ waits while the line moves $\frac1{16}$, and moves up $\frac12$;</li>
-  <li>a right half of a column of width $\frac1{64}$ waits while the line moves $\frac1{128}$, and moves up $\frac1{16}$.</li>
-</ul>
-<p>The same sweep serves both steps, and it would serve any number of steps: the needed translation is always $4$ widths, and the wait is always half a width.</p>
+<p><strong>The sweep.</strong> A vertical line crosses the torus once, from left to right, in many small moves. Each time the line moves, everything to its right moves up by the factor times the distance the line moved. Over the whole crossing, the right side moves up by the factor times the width of the torus, so the sweep costs about twice the factor, once.</p>
+<p><strong>Why one sweep makes every translation.</strong> Anything that stays to the right of the line while the line moves half a column width moves up by the factor times half a column width. That is exactly the translation the right half of that column needs, at every step, because both the needed translation and the waiting time are proportional to the column width. So the same sweep serves the wide columns and the narrow ones, and it would serve any number of steps.</p>
 <p><strong>Parking.</strong> There is one catch. A column can only do its turns after the line has passed it, and then its right half is behind the line, where nothing moves. So we <em>park</em> the right half ahead of the line (Figure 4).</p>
 <ol>
-  <li>Just after the line passes the column (a quarter of a column width later), the column turns its squares, and then its right half swaps places with a strip of the same width, one column width further to the right, ahead of the line.</li>
+  <li>Just after the line passes the column, the column turns its squares, and then its right half swaps places with a strip of the same width, one column width further to the right, ahead of the line.</li>
   <li>The right half rides up with everything else ahead of the line while the line moves half a column width. The strip that took its place is behind the line and does not move.</li>
   <li>Then the two swap back. The right half has moved up exactly the right amount.</li>
 </ol>
-<p>What about the rest of the picture ahead of the line, which also keeps moving up? There, nothing has been done yet, so the picture is still the thin stripes of period $\frac1{64}$. The sweep moves them up by $\frac1{32}$ at a time, a multiple of $\frac1{64}$, which leaves them exactly as they were. The strip that holds a parked half also held thin stripes before, and gets them back afterward.</p>
-<p>A swap of two strips is itself cheap: it is made of half turns of rectangles at most twice as wide as the column, so, like the quarter turns, the swaps cost a fixed amount at each step. The last two columns at each width have no room to their right, so they simply translate their right half directly; that costs very little.</p>
+<p>What about the rest of the picture ahead of the line, which also keeps moving up? There, nothing has been done yet, so the picture is still the final thin stripes. Each small move of the sweep shifts them by a whole number of periods, which leaves them exactly as they were. The strip that holds a parked half also held thin stripes before, and gets them back afterward.</p>
+<p>A swap of two strips is itself cheap: it is made of half turns of rectangles at most twice as wide as the column, so, like the quarter turns, the swaps cost about the same at every step. The last two columns of each width have no room to their right, so they simply translate their right half directly, which costs very little.</p>
 
 <h2 id="nested"><span class="num">5</span>Why the steps do not get in each other's way</h2>
 <figure class="thumb wide" id="fig-5" data-scene="nested" data-tour="yes">
   <div class="stage"></div>
   <figcaption>
-    <p class="cap"><b>Figure 5.</b> The column of Figure 4 with everything that happens while its right half is parked. The narrow columns of width $\frac1{64}$ that act during this time all act in the gap between the parked half and its home; the small rectangles in the diagram are their swaps.</p>
+    <p class="cap"><b>Figure 5.</b> The column of Figure 4 with everything that happens while its right half is parked. The narrow columns that act during this time all act in the gap between the parked half and its home; the small rectangles in the diagram are their swaps.</p>
     <p class="now" aria-live="polite"></p>
     <div class="readout"></div>
     <div class="controls"></div>
   </figcaption>
 </figure>
-<p>Both steps happen during the same sweep, so we have to check that they do not disturb each other (Figure 5).</p>
-<p>A column of width $\frac18$ waits while the line moves from a quarter to three quarters of a column width past its right edge. During that time, the only columns that act are narrow ones, of width $\frac1{64}$: the wide columns all act at other times. A narrow column acts close to the line, within $\frac1{32}$ of it. The line itself stays at least $\frac1{32}$ away from both the parked half (which is to its right, at distance $\frac18$ past the column) and its home (to its left). So the narrow columns only touch the gap between the parked half and its home, and they never disturb either.</p>
-<p>The same check works in general, as long as each step divides the period by at least $8$.</p>
+<p>All the steps happen during the same sweep, so we have to check that they do not disturb each other (Figure 5).</p>
+<p>While a wide column waits, the line stays a quarter of the column width away from both its home and the strip where its right half is parked. The only columns that act during the wait are much narrower ones, and a narrow column only moves points close to the line, within twice its own width. When the factor is at least $8$, twice the narrow width is at most a quarter of the wide width. So the narrow columns only touch the gap between the parked half and its home, and they never disturb either.</p>
 
 <h2 id="whole"><span class="num">6</span>The whole construction</h2>
 <figure class="thumb wide" style="--pic: 330px" id="fig-6" data-scene="whole" data-tour="yes">
   <div class="stage"></div>
   <figcaption>
-    <p class="cap"><b>Figure 6.</b> All $468$ moves in order, building the lower half from the thin stripes, and then all of them undone in reverse order, which is the flow we want: from the lower half to the thin stripes. The orange line is the sweeping line.</p>
+    <p class="cap"><b>Figure 6.</b> All the moves in order, building the lower half from the thin stripes, and then all of them undone in reverse order, which is the flow we want: from the lower half to the thin stripes. The orange line is the sweeping line.</p>
     <p class="now" aria-live="polite"></p>
     <div class="readout"></div>
     <div class="controls"></div>
   </figcaption>
 </figure>
-<p>Putting it together, the example uses $468$ moves (Figure 6):</p>
+<p>Putting it together (Figure 6), the construction is a list of moves made as the line sweeps across:</p>
 <ul>
-  <li>$256$ small shears, one each time the line moves $\frac1{256}$, each moving everything to the right of the line up by $\frac1{32}$;</li>
-  <li>$72$ rounds of quarter turns, one for each of the $8$ wide and $64$ narrow columns;</li>
-  <li>$136$ swaps, two for each column except the last two of each width;</li>
-  <li>$4$ direct translations, for those last two columns of each width.</li>
+  <li>the small moves of the sweep, each moving everything to the right of the line up by a whole number of thin periods;</li>
+  <li>for each column, of every width, its quarter turns and the first swap, just after the line passes it;</li>
+  <li>for each column, the second swap, half a column width later.</li>
 </ul>
-<p>In the order of the sweep they build the lower half from the thin stripes. Undone in the reverse order, they carry the lower half to the thin stripes. The total cost is about $16$ for the sweep, about $1$ per step for the turns, and a fixed amount per step for the swaps. Doing the translations step by step would have cost $8$ per step instead.</p>
+<p>In this order the moves build the lower half from the thin stripes. Undone in the reverse order, they carry the lower half to the thin stripes. The sweep is paid for once; the turns and the swaps cost about the same at every step.</p>
 
 <h2 id="smooth"><span class="num">7</span>Making it a smooth flow</h2>
 <figure class="thumb wide" style="--pic: 300px" id="fig-7" data-scene="lemma4" data-tour="yes">
@@ -190,27 +183,27 @@
 </figure>
 <p>Bressan's conjecture is about smooth flows, so each move must be done by a smooth flow, up to a tiny error.</p>
 <ul>
-  <li>A translation of a strip is easy: let the velocity rise smoothly from $0$ to its value across a very thin band at each edge of the strip. This costs the same.</li>
-  <li>A turn is the interesting one. A rigid rotation of a square does not keep the square in place (its corners would leave), so instead each point moves around a <em>rounded square</em>, a curve that looks like a square with slightly rounded corners. The rounded squares are chosen so that every point takes exactly the same time to go a quarter of the way round, whatever its distance from the center. After that time, the square has been turned a quarter turn, except in a tiny region near the center and the corners (Figure 7). The cost of turning a square of side $s$ this way is about $s^2$.</li>
+  <li>A translation of a strip is easy: let the velocity rise smoothly from zero to its value across a very thin band at each edge of the strip. This costs the same.</li>
+  <li>A turn is the interesting one. A rigid rotation of a square does not keep the square in place, since its corners would leave. Instead, each point moves around a <em>rounded square</em>, a curve that looks like a square with slightly rounded corners. The rounded squares are chosen so that every point takes exactly the same time to go a quarter of the way round, whatever its distance from the center. After that time the square has been turned a quarter turn, except in a tiny region near the center and the corners (Figure 7). Turning a square this way still costs about the square of its side.</li>
 </ul>
 <p>Running all these smooth flows one after another gives one smooth flow that does the whole construction, except on a set of tiny area. That tiny error does not change the mixing.</p>
 
-<h2 id="general"><span class="num">8</span>The general construction</h2>
+<h2 id="general"><span class="num">8</span>What it costs</h2>
 <figure class="thumb" id="fig-8" data-scene="bill" data-tour="yes">
   <div class="stage"></div>
   <figcaption>
-    <p class="cap"><b>Figure 8.</b> The cost of the translations, divided by the logarithm of $1/\text{period}$, when each step divides the period by $n$ and there are $n$ steps: done step by step (it grows), and done by one sweep (it shrinks).</p>
+    <p class="cap"><b>Figure 8.</b> The cost of the translations relative to Bressan's rate, as the factor and the number of steps grow together: done step by step, it grows; done by one sweep, it shrinks.</p>
     <p class="now" aria-live="polite"></p>
     <div class="readout"></div>
     <div class="controls"></div>
   </figcaption>
 </figure>
-<p>In general each step divides the period by a number $n$ (a multiple of $4$, at least $8$) instead of $8$, and there are as many steps as we like. Everything above works the same way: the right halves move up by $\frac n2$ column widths, the line moves everything to its right up $n$ times as fast as it moves, the sweep costs $2n$, and the turns and swaps cost a fixed amount per step.</p>
-<p>So with $n$ steps the stripes have period $n^{-n}$, and the cost is a fixed multiple of $n$. Done step by step, it would cost about $n\times n$. In other words: with cost about $M$, the flow mixes down to scale about $e^{-M\log M}$, faster than any exponential $e^{-CM}$, which is what Bressan's conjecture predicted (Figure 8).</p>
-<p>The paper also shows that, among flows built from turns and shears, nothing does better: mixing down to scale $e^{-M\log M}$ with cost about $M$ is the best these moves can do.</p>
+<p>The sweep costs about twice the factor, once, and each step adds a fixed amount for its turns and swaps. So the total cost is about the factor plus the number of steps. Done step by step, it would have been about the factor <em>times</em> the number of steps.</p>
+<p>Now take the factor and the number of steps equal and large. The cost grows only in proportion to the number of steps, while the period of the stripes shrinks like the factor raised to the power of the number of steps, which is much faster than exponentially in the number of steps. In other words: with cost about $M$, the flow mixes down to scale about $e^{-M\log M}$, faster than any exponential $e^{-CM}$, which is what Bressan's conjecture predicted (Figure 8).</p>
+<p>The paper also shows that, among flows built from turns and shears, nothing does better.</p>
 
 <h2 id="about">About this page</h2>
-<p class="about">This page explains the construction in the paper <a href="../paper/bressan.pdf"><i>Mixing with shears and rotations</i></a> by Ahmed Bou-Rabee and William Cooperman. The figures are computed exactly, cell by cell on a grid of mesh $\frac1{512}$, by the same code as the <a href="index.html">encyclopedia article</a> on Bressan's mixing conjecture, which also gives the history and the precise statements.</p>
+<p class="about">This page explains the construction in the paper <a href="../paper/bressan.pdf"><i>Mixing with shears and rotations</i></a> by Ahmed Bou-Rabee and William Cooperman. The figures are computed exactly, cell by cell on a fine grid, by the same code as the <a href="index.html">encyclopedia article</a> on Bressan's mixing conjecture, which also gives the history and the precise statements.</p>
 </div>
 </body>
 </html>
