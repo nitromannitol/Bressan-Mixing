@@ -57,6 +57,50 @@ def flow(maps):
     plt.close(fig)
 
 
+def parking(maps):
+    """Five exact snapshots of the construction run backward, from A_h toward
+    A, around the column [1/8, 1/4) of width 1/8: before it acts, after its
+    quarter turns, after the swap of R and P, when the line has moved half a
+    column width, and after the swap back.  The line is drawn in black."""
+    import numpy as np
+    l, e = Fr(1, 8), Fr(1, 4)
+    idx = [k for k, m in enumerate(maps) if m[3] == (l, e)]
+    q, e1, e2 = idx                        # quarter turns, swap, swap back
+    t1, t2 = maps[q][0], maps[e2][0]
+    cuts = [(q, t1), (q + 1, t1), (e1 + 1, t1), (e2, t2), (e2 + 1, t2)]
+    X0, Y0 = c.grid()
+    S = c.stripes(c.h, X0, Y0)
+    a, b = c.cells(e - l), c.cells(Fr(1, 2))
+    N, gap = c.N, 36
+    w = b - a
+    width = 5 * w + 4 * gap
+    fig = plt.figure(figsize=(6.5, 6.5 * (N + 40) / width))
+    ax = fig.add_axes([0, 0, 1, 1])
+    ax.set_xlim(0, width)
+    ax.set_ylim(0, N + 40)
+    ax.axis('off')
+    for k, (upto, t) in enumerate(cuts):
+        X, Y = X0, Y0
+        for m in maps[:upto]:
+            X, Y = m[2](X, Y)
+        M = c.image(S, X, Y)[a:b, :]
+        x0 = k * (w + gap)
+        ax.add_patch(Rectangle((x0, 0), w, N, facecolor=PALE, linewidth=0))
+        blue_patch(ax, M, x0)
+        ax.plot([x0 + c.cells(t) - a] * 2, [0, N], color='black',
+                linewidth=1.0, solid_capstyle='butt')
+        for name, (u0, u1) in zip('RP', c.strips(e, l)):
+            ax.text(x0 + (c.cells(u0) + c.cells(u1)) / 2 - a, N + 12, '$%s$' % name,
+                    ha='center', va='bottom', fontsize=9)
+        if k < 4:
+            ax.add_patch(FancyArrowPatch((x0 + w + 0.15 * gap, N / 2),
+                                         (x0 + w + 0.85 * gap, N / 2),
+                                         arrowstyle='-|>', mutation_scale=8,
+                                         linewidth=0.8, color='black'))
+    fig.savefig(os.path.join(HERE, 'parking.pdf'), metadata=META)
+    plt.close(fig)
+
+
 def refine():
     """One period of a column: A_{Bl}, after the translation, after the turns."""
     panels, _ = c.refine_sets()
@@ -237,9 +281,10 @@ def schedule():
 if __name__ == '__main__':
     maps = c.construction()
     flow(maps)
+    parking(maps)
     refine()
     exchange()
     exchange_rows()
     turn()
     schedule()
-    print('wrote flow.pdf, refine.pdf, exchange.pdf, rows.pdf, turn.pdf')
+    print('wrote flow.pdf, parking.pdf, refine.pdf, exchange.pdf, rows.pdf, turn.pdf, schedule.pdf')
