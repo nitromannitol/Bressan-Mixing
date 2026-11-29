@@ -100,10 +100,11 @@ def refine():
 
 
 def column():
-    """Schematic of one column during the sweep, n = 4, column [-1, 0) of width 1 and height
-    n = 4, R = [-1/2, 0), P = [1, 3/2).  Fine stripes are drawn in one tone.
-    Panels: before; after the turn; after the swap; the line has moved 1/2;
-    after the swap back.  Narrower columns are not drawn."""
+    """Schematic of one column during the sweep, forward in time, n = 4: the
+    column [-1, 0) of width 1 and height n = 4, R = [-1/2, 0), P = [1, 3/2).
+    Fine stripes are drawn in one tone.  Panels: before the column acts; after
+    the swap of R and P; the line has moved 1/2; after the swap back; after
+    the turn.  Narrower columns are not drawn."""
     H, x0w, x1w = 4, -1.0, 2.0
     W, gap = x1w - x0w, 0.75
     fig = plt.figure(figsize=(6.5, 6.5 * (H + 0.55) / (5 * W + 4 * gap)))
@@ -112,31 +113,31 @@ def column():
     ax.set_ylim(-0.05, H + 0.5)
     ax.axis('off')
 
-    def coarse(ox, a, b, lo, hi):          # blue on [lo, hi) in x in [a, b)
+    def coarse(ox, a, b, lo, hi):          # blue on [lo, hi) for x in [a, b)
         _rect(ax, ox + a - x0w, 0, b - a, H, PALE)
         _rect(ax, ox + a - x0w, lo, b - a, hi - lo, BLUE)
 
     for k in range(5):
         ox = k * (W + gap)
         _rect(ax, ox, 0, W, H, MIX)
-        line = 0.25 if k < 3 else 0.75
+        line = 0.75 if k < 2 else 0.25
         if k == 0:
+            coarse(ox, -1, 0, 0, 2)
+        elif k in (1, 2):
+            coarse(ox, -1, -0.5, 0, 2)
+            coarse(ox, 1, 1.5, 0, 2) if k == 1 else coarse(ox, 1, 1.5, 2, 4)
+        elif k == 3:
+            coarse(ox, -1, -0.5, 0, 2)
+            coarse(ox, -0.5, 0, 2, 4)
+        else:
             _rect(ax, ox, 0, 1, H, PALE)
             for j in range(H):
                 _rect(ax, ox, j, 1, 0.5, BLUE)
-        elif k in (1, 2, 3):
-            coarse(ox, -1, -0.5, 0, 2)
-            if k == 1:
-                coarse(ox, -0.5, 0, 2, 4)
-            else:
-                coarse(ox, 1, 1.5, 2, 4) if k == 2 else coarse(ox, 1, 1.5, 0, 2)
-        else:
-            coarse(ox, -1, 0, 0, 2)
         for a, b in ((-0.5, 0), (1, 1.5)):
             ax.add_patch(Rectangle((ox + a - x0w, 0), b - a, H, fill=False,
                                    edgecolor='#333333', linewidth=0.6))
-        ax.text(ox + 0.25 - x0w - 0.5, H + 0.12, '$R$', ha='center', va='bottom')
-        ax.text(ox + 1.25 - x0w, H + 0.12, '$P$', ha='center', va='bottom')
+        ax.text(ox + 0.75, H + 0.12, '$R$', ha='center', va='bottom')
+        ax.text(ox + 2.25, H + 0.12, '$P$', ha='center', va='bottom')
         ax.plot([ox + line - x0w] * 2, [0, H], color='black', linewidth=1.3,
                 solid_capstyle='butt')
         if k < 4:
@@ -146,31 +147,32 @@ def column():
 
 
 def sweep():
-    """The sweep near one column of width 1 (n = 4), with the position x_1
-    horizontal and the position t of the line vertical.  Its two swaps are at
-    t = 1/4 and t = 3/4, with R = [-1/2, 0) (outlined) and P = [1, 3/2) (solid);
-    the columns of width 1/4 have smaller boxes near the line."""
+    """The moves near one column of width 1 (n = 4), with the position x_1
+    horizontal and time vertical: the line moves from x_1 = 1 to x_1 = 0.
+    The two swaps of the column are when the line is at 3/4 and 1/4, with
+    R = [-1/2, 0) (outlined) and P = [1, 3/2) (solid); the columns of width
+    1/4 have smaller boxes near the line."""
     LIGHT = '#8FB0D8'
     fig = plt.figure(figsize=(3.0, 2.0))
     ax = fig.add_axes([0.06, 0.06, 0.92, 0.9])
     ax.set_xlim(-1.15, 1.95)
     ax.set_ylim(-0.04, 1.12)
     ax.axis('off')
-    ax.add_patch(Polygon([(0, 0), (1.9, 0), (1.9, 1), (1, 1)], closed=True,
+    ax.add_patch(Polygon([(1, 0), (1.9, 0), (1.9, 1), (0, 1)], closed=True,
                          facecolor=SHADE, edgecolor='none'))
-    ax.plot([0, 1], [0, 1], color='black', linewidth=0.9)
+    ax.plot([1, 0], [0, 1], color='black', linewidth=0.9)
 
     def boxes(e, l, color, lw):
-        t1, t2 = e + l / 4, e + 3 * l / 4
-        ax.add_patch(Rectangle((e - l / 2, t1), l / 2, t2 - t1, facecolor='white',
+        s1, s2 = 1 - (e + 3 * l / 4), 1 - (e + l / 4)    # times of the swaps
+        ax.add_patch(Rectangle((e - l / 2, s1), l / 2, s2 - s1, facecolor='white',
                                edgecolor=color, linewidth=lw))
-        ax.add_patch(Rectangle((e + l, t1), l / 2, t2 - t1, facecolor=color,
+        ax.add_patch(Rectangle((e + l, s1), l / 2, s2 - s1, facecolor=color,
                                edgecolor=color, linewidth=lw))
     for e in (0.0, 0.25, 0.5, 0.75):
         boxes(e, 0.25, LIGHT, 0.6)
     boxes(0.0, 1.0, BLUE, 0.9)
-    for t in (0.25, 0.75):
-        ax.add_patch(FancyArrowPatch((0.0, t), (1.0, t), arrowstyle='<|-|>',
+    for sw in (0.25, 0.75):
+        ax.add_patch(FancyArrowPatch((0.0, sw), (1.0, sw), arrowstyle='<|-|>',
                                      mutation_scale=6, linewidth=0.6, color='black',
                                      shrinkA=0, shrinkB=0))
     ax.add_patch(FancyArrowPatch((-1.1, 0), (1.93, 0), arrowstyle='-|>',
@@ -178,7 +180,6 @@ def sweep():
     ax.add_patch(FancyArrowPatch((-1.1, 0), (-1.1, 1.08), arrowstyle='-|>',
                                  mutation_scale=7, linewidth=0.6, color='black'))
     ax.text(1.93, -0.05, '$x_1$', ha='right', va='top')
-    ax.text(-1.13, 1.08, '$t$', ha='right', va='top')
     ax.text(-0.25, 0.78, '$R$', ha='center', va='bottom')
     ax.text(1.25, 0.78, '$P$', ha='center', va='bottom')
     fig.savefig(os.path.join(HERE, 'sweep.pdf'), metadata=META)
