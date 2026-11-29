@@ -25,7 +25,11 @@
     "Bressan.TwoDirections.pairs_bound_coarse",
     "Bressan.TwoDirections.lower_bound",
     "Bressan.TwoDirections.construction_cost",
-    "Bressan.TwoDirections.sharpness"
+    "Bressan.TwoDirections.sharpness",
+    "Bressan.ShortPaper.theorem_1_1",
+    "Bressan.ShortPaper.theorem_1_2",
+    "Bressan.ShortPaper.proposition_2_1",
+    "Bressan.ShortPaper.lemma_3_1"
   ],
   "definition_names": [],
   "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],

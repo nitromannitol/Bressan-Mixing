@@ -26,3 +26,8 @@ set_option format.width 200
 #print axioms Bressan.TwoDirections.lower_bound
 #print axioms Bressan.TwoDirections.construction_cost
 #print axioms Bressan.TwoDirections.sharpness
+
+#print axioms Bressan.ShortPaper.theorem_1_1
+#print axioms Bressan.ShortPaper.theorem_1_2
+#print axioms Bressan.ShortPaper.proposition_2_1
+#print axioms Bressan.ShortPaper.lemma_3_1

@@ -1,0 +1,325 @@
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype,nicefrac,graphicx,tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[square]{natbib}
+\usepackage[citecolor=PineGreen,colorlinks=true,linkcolor=RoyalBlue,urlcolor=BrickRed]{hyperref}
+\hypersetup{pdftitle={A counterexample to Bressan's mixing conjecture},pdfauthor={Ahmed Bou-Rabee and William Cooperman}}
+
+\newcommand{\nf}{\nicefrac}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\cost}{\mathcal A}
+\newcommand{\red}[1]{\textcolor{red}{#1}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem*{conjecture}{Conjecture}
+\numberwithin{equation}{section}
+
+\title[Bressan's mixing conjecture]{A counterexample to Bressan's mixing conjecture}
+\author{Ahmed Bou-Rabee}
+\author{William Cooperman}
+\date{}
+
+\begin{document}
+
+\begin{abstract}
+We show that the two halves of the torus can be mixed to scale $\varepsilon$ by a smooth area-preserving flow whose velocity gradient has space-time $L^1$ norm of order $\log(1/\varepsilon)/\log\log(1/\varepsilon)$. This disproves a conjecture of Bressan (2003), who predicted order $\log(1/\varepsilon)$. The flow refines horizontal stripes by turning squares, and a single sweeping shear supplies the vertical translations needed at every scale. Among compositions of turns and vertical shears, this cost is optimal.
+\end{abstract}
+
+\maketitle
+
+\begin{figure}[b]
+\centering
+\includegraphics[width=\textwidth]{proofs/figures/flow}
+\caption{The flow of Theorem~\ref{t.main} for $B=8$ and $J=2$, from the lower half $A_1$ (left) to the stripes $A_{1/64}$ (right).}\label{f.flow}
+\end{figure}
+
+\section{Introduction}
+
+On the torus $\T^2=(\R/\Z)^2$, let $A_1\coloneqq\{(x,y)\in\T^2:0\leq y<\nf12\}$ be the lower half, colored blue. We stir the torus with a smooth velocity field $b$ on $[0,1]\times\T^2$: a point starting at $z$ moves to $X_t(z)$ at time $t$, where $\partial_tX_t(z)=b(t,X_t(z))$ and $X_0(z)=z$. If $b$ is divergence-free at each time, then $X_t$ preserves area. Following \citet{bressan}, we measure the cost of stirring by
+\begin{equation*}
+\cost(b)\coloneqq\int_0^1\int_{\T^2}|D_xb(t,z)|\,dz\,dt\,,
+\end{equation*}
+where $D_xb$ is the $2\times2$ matrix of spatial derivatives of $b$ and $|D_xb|$ is the square root of the sum of the squares of its entries. We write $|E|$ for the area of a set $E\subseteq\T^2$. For $0<\kappa<\nf12$ and $\varepsilon>0$, a set $E\subseteq\T^2$ is \textbf{$\kappa$-mixed at scale $\varepsilon$} if every disk $K$ of radius $\varepsilon$ satisfies $\kappa|K|\leq|K\cap E|\leq(1-\kappa)|K|$.
+
+\begin{conjecture}[{\citet[Conjecture~1]{bressan}}]
+Let $0<\kappa<\nf12$ and $0<\kappa'\leq1$. There is $c(\kappa,\kappa')>0$ with the following property. Let $b$ be a smooth velocity field on $[0,1]\times\T^2$ whose flow satisfies $\kappa'|\Omega|\leq|X_t(\Omega)|\leq|\Omega|/\kappa'$ for every measurable set $\Omega\subseteq\T^2$ and every $t\in[0,1]$. If $0<\varepsilon<\nf14$ and $X_1(A_1)$ is $\kappa$-mixed at scale $\varepsilon$, then $\cost(b)\geq c(\kappa,\kappa')\log(1/\varepsilon)$.
+\end{conjecture}
+
+\citet{bressan} proved the analogous bound for sorting a row of black and white books, when a block of black books may be exchanged with an adjacent block of white books at a cost equal to their combined length. \citet*[Theorem~6.2]{cdl} proved the conjecture with the $L^1$ norm of $D_xb$ in space replaced by the $L^p$ norm, for every $p>1$. \citet*[Corollary~1.2]{hsss} proved it with the $L^1$ norm replaced by the norm of the local Hardy space $h^1$, and \citet[Theorem~1]{shears} proved it for velocities that are a shear at each time. It was unclear whether the conjecture holds for general flows.
+
+\subsection{The counterexample}
+
+We show that the conjecture is false, even for area-preserving flows. Write $L\coloneqq\log(1/\varepsilon)$. Besides the mixing of disks, we also bound the $H^{-1}$ norm, a common measure of mixing \citep[see, for example,][]{ltd}. For a smooth function $g\colon\T^2\to\R$, let $\|g\|_{H^1}^2\coloneqq\int_{\T^2}(g^2+|\nabla g|^2)$, and for an integrable function $u\colon\T^2\to\R$, let
+\begin{equation*}
+\|u\|_{H^{-1}}\coloneqq\sup\biggl\{\int_{\T^2}ug:g\colon\T^2\to\R\text{ smooth},\ \|g\|_{H^1}\leq1\biggr\}\,.
+\end{equation*}
+This norm is small when $u$ oscillates at a small scale.
+
+\begin{theorem}\label{t.main}
+There are absolute constants $C$ and $\varepsilon_0>0$ with the following property. For every $0<\varepsilon<\varepsilon_0$, there is a smooth divergence-free velocity field $b$ on $[0,1]\times\T^2$ with $\cost(b)\leq CL/\log L$ such that the set $E\coloneqq X_1(A_1)$ satisfies
+\begin{equation}\label{e.mixed}
+\biggl|\frac{|K\cap E|}{|K|}-\frac12\biggr|\leq\varepsilon\quad\text{for every disk $K$ of radius $\varepsilon$}\,,\qquad\text{and}\qquad\Bigl\|\one_E-\frac12\Bigr\|_{H^{-1}}\leq\varepsilon\,.
+\end{equation}
+\end{theorem}
+
+Theorem~\ref{t.main} disproves the conjecture. The flow preserves area, so Bressan's hypothesis holds with $\kappa'=1$, and~\eqref{e.mixed} shows that $X_1(A_1)$ is $\kappa$-mixed at scale $\varepsilon$ whenever $\kappa\leq\nf12-\varepsilon$. Since the cost divided by $L$ tends to zero, no constant $c(\kappa,1)$ exists.
+
+\subsection{The idea}\label{s.idea}
+
+For $h>0$ with $\nf1h$ an integer, let
+\begin{equation*}
+A_h\coloneqq\{(x,y)\in\T^2:0\leq y\bmod h<\nf h2\}
+\end{equation*}
+be the horizontal stripes of period $h$. Every disk of radius much larger than $h$ is about half blue, so to prove Theorem~\ref{t.main} it suffices to carry $A_1$ to $A_h$ with $h$ much smaller than $\varepsilon$.
+
+A natural way to do this is to refine the stripes step by step. A smooth flow that turns a square of side $\ell$ by a quarter turn costs about $\ell^2$ (Lemma~\ref{l.turn}), so turning all the squares of a grid of side $\ell$ costs about one, however small $\ell$ is. Figure~\ref{f.refine} shows how such turns divide the period of the stripes by a factor $B$. Cut the torus into columns of width $\ell$, translate the right half of each column vertically by $\nf{B\ell}2$, half a period of $A_{B\ell}$, and then turn each square of the columns so that its blue half goes to the bottom. This carries $A_{B\ell}$ to $A_\ell$. Doing this at the widths $\ell=\nf1B,\nf1{B^2},\dots,B^{-J}$ carries $A_1$ to $A_h$ with $h=B^{-J}$.
+
+\begin{figure}[t]
+\centering
+\begin{minipage}[c]{0.4\textwidth}
+\centering
+\input{proofs/figures/refine}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.56\textwidth}
+\caption{Refining the stripes in one column of width~$\ell$, for $B=8$: a translation of the right half $R$, then quarter turns of the squares.}\label{f.refine}
+\end{minipage}
+\end{figure}
+
+The turns cost about one at each width, so about $J$ in total. The translations are the expensive part. Translating a vertical strip by $s$ costs $2|s|$, since the vertical velocity jumps by $s$ at each of the two edges of the strip. There are $\nf1\ell$ columns, so the translations cost $B$ at each width and $BJ$ in total. Since $J=\log(1/h)/\log B$, this is at least a constant times $\log(1/h)$, whatever the choice of $B$, so this construction costs as much as Bressan's conjecture predicts.
+
+The main observation is that one family of shears can supply the translations at all widths, at total cost $2B$ instead of $B$ at each width. This is easiest to see backward, as we assemble $A_1$ from the fine stripes $A_h$. Sweep a vertical line across the torus from left to right, and each time the line moves by a small distance $s$, move everything ahead of it, that is, to its right, up by $Bs$. Ahead of the line the picture is still $A_h$, and we move it only by multiples of $h$, which does not change it. A strip that stays ahead of the line while the line moves by $\nf\ell2$ moves up by exactly $\nf{B\ell}2$, which is what the right half of a column of width $\ell$ needs. So, just after the line has passed a column, we exchange the right half of the column with a strip of the same width ahead of the line, and we exchange the two strips back once the line has moved by $\nf\ell2$ (Figure~\ref{f.exchange}). In between, the right half rides ahead of the line and moves up by $\nf{B\ell}2$, while the strip that took its place stays behind the line and does not move. The exchanges are made of half turns of rectangles of side at most $2\ell$, so, like the quarter turns, they cost about one at each width. Since the sweep serves every width at once, the total cost is of order $B+J$. Taking $B=J$ gives stripes of period $h=J^{-J}$ at cost of order $J$, that is, of order $\log(1/h)/\log\log(1/h)$.
+
+\begin{figure}[t]
+\centering
+\resizebox{\textwidth}{!}{\input{proofs/figures/exchange}}
+\caption{The exchange of the right half $R$ of a column $I$ with a strip $P$, with the position $x$ horizontal and the position $t$ of the sweeping line vertical.}\label{f.exchange}
+\end{figure}
+
+The velocity of the sweep jumps across the moving line, and after smoothing its gradient is concentrated near the line. In the $L^1$ norm a jump costs only its size, but in the $L^p$ norm for $p>1$ a smoothed jump is expensive. This is why the construction does not contradict the theorem of \citet{cdl}. \citet*[Section~6]{hsss} showed that the estimate behind their bound fails for the $L^1$ norm because of a vertical shear whose velocity jumps across a vertical line.
+
+\subsection{Optimality among turns and shears}
+
+The flow of Theorem~\ref{t.main} is a smooth version of a composition of turns and shears, and among such compositions its cost is optimal. Let $Z\subseteq\T^2$ be the image of an open rectangle in $\R^2$ with sides parallel to the axes, of lengths $s_1$ and $s_2$ in $(0,1]$; the quotient map $\R^2\to\T^2$ is one-to-one on this rectangle. A \textbf{turn} is the half turn of such a set $Z$ about its center or, if $s_1=s_2$, the rotation of $Z$ about its center by $\nf\pi2$ or $-\nf\pi2$; it fixes every point outside $Z$, and its cost is $\max(s_1,s_2)^2$. A \textbf{vertical shear} is a map $(x,y)\mapsto(x,y+g(x))$ of $\T^2$, given with a function $g\colon\R/\Z\to\R$ of bounded variation, and its cost is the total variation of $g$, that is, the supremum of $\sum_{i=1}^m|g(x_i)-g(x_{i-1})|$ over all $m\geq1$ and all points $x_0,x_1,\dots,x_m=x_0$ that go once around $\R/\Z$ in order. For example, translating the vertical strip $[x_1,x_2)\times(\R/\Z)$ up by $s$ is a vertical shear of cost $2|s|$. Turns and vertical shears preserve area, and the inverse of each is a turn or a vertical shear of the same cost. We consider compositions $\Phi=\phi_N\circ\dots\circ\phi_1$, given with the list $\phi_1,\dots,\phi_N$, in which each $\phi_k$ is a turn or a vertical shear. The turns of $\Phi$ \textbf{cost $\rho$ and its shears cost $\sigma$} if these are the sums of the costs of the turns and of the vertical shears in the list.
+
+\citet*[Theorem~7.1]{hsss} showed that compositions of quarter turns of squares need cost of order $L$ to mix at scale $\varepsilon$, and the theorem of \citet{shears} gives the same for compositions of vertical shears with smooth functions $g$. Combining the two lowers the cost to $L/\log L$, and no further.
+
+\begin{theorem}\label{t.lower}
+There are absolute constants $c>0$ and $\varepsilon_0>0$ with the following property. Let $0<\kappa<\nf12$, $0<\varepsilon<\varepsilon_0$ and $0\leq\eta\leq\nf\kappa8$. Let $\Phi$ be a composition of turns and vertical shears whose turns cost $\rho$ and whose shears cost $\sigma$, and assume that $|\Phi(A_1)\mathbin{\triangle}E|\leq\eta$ for a set $E\subseteq\T^2$ that is $\kappa$-mixed at scale $\varepsilon$, where $\triangle$ denotes the symmetric difference. Then
+\begin{equation*}
+\sigma+(1+\log L)\rho\geq c\kappa L\,.
+\end{equation*}
+\end{theorem}
+
+In particular, $\Phi$ costs at least $c\kappa L/(1+\log L)$. Proposition~\ref{p.discrete} gives a composition of turns and vertical shears of cost $O(L/\log L)$ that carries $A_1$ to stripes satisfying~\eqref{e.mixed}, so Theorem~\ref{t.lower} is sharp up to a factor depending only on $\kappa$. For general smooth area-preserving flows, the optimal cost of mixing $A_1$ is unknown: it lies between a constant times $\log L$ \citep{loglog} and a constant times $L/\log L$.
+
+\subsection{Outline}
+
+In Section~\ref{s.stripes} we make the construction precise. The main point to check is that the columns of different widths do not interfere: the columns that act while a right half waits are much narrower and lie between the two exchanged strips. In Section~\ref{s.smooth} we replace each turn by a smooth flow, using a velocity field whose streamlines all have the same period, and we prove Theorem~\ref{t.main}.
+
+In Section~\ref{s.lower} we prove Theorem~\ref{t.lower}. As \citet*{cdl} did for flows, we follow the logarithm of the distance between two points that start at distance at most $\varepsilon$. Mixing forces it to grow by about $L$ for a fraction $\kappa$ of the pairs. We give the vertical distance less weight, dividing it by $1+L$. Then, on average, a vertical shear increases the logarithm by at most twice its cost, while a turn increases it by at most a constant times $1+\log L$ times its cost.
+
+\subsection{Notation and conventions}
+
+\begin{itemize}
+\item Identities between sets and between maps hold up to sets of zero area.
+\item For $z,w\in\T^2$, we write $d_x(z,w)$ and $d_y(z,w)$ for the distances in $\R/\Z$ between their first coordinates and between their second coordinates.
+\item The constants $c$ and $C$ are positive and absolute, and they may change from line to line.
+\end{itemize}
+
+\subsection{Formalization}
+
+A Lean~4 formalization is in the folder \texttt{lean} of the repository
+\begin{center}
+\url{https://github.com/nitromannitol/Bressan-Mixing}
+\end{center}
+It verifies every theorem, proposition and lemma of this paper. It also proves the following results:
+\begin{itemize}
+\item Bressan's second conjecture, on separating two nearby sets, fails in every dimension.
+\item The order $L/\log L$ is optimal also for compositions of turns, vertical shears and horizontal shears.
+\item A single velocity field of cost $O(M/\log M)$, with $M=\log(1/(\varepsilon\delta))$, makes the fraction of $X_1(A_1)$ in every disk of every radius between $\varepsilon$ and $\nf12$ lie within $\delta$ of one half.
+\end{itemize}
+
+\subsection*{Use of artificial intelligence}
+
+AI agents found, checked and wrote the mathematics of this paper, without human mathematical input. The authors set the goal, to prove Bressan's Conjecture~1 as stated, and ran the agents in a loop. Research agents, each in its own session, recorded every claim and its argument in a shared repository. A coordinating agent checked each claimed step, returned every error and gap to the agent that made the claim, and wrote out the results that survived. Separate sessions, without contact with the other agents, refereed the arguments, and their objections went back through the same loop. The agents were Codex agents running GPT-6.2 Astra and GPT-6.2 Sol, Gemini agents running Gemini~4 Carbon and Gemini~4 Neon, and Claude Code agents running Claude Opus~5.5. A GPT-6.2 Astra agent found the construction of Theorem~\ref{t.main}, and a Gemini~4 Neon agent found a first proof of a lower bound for turns and vertical shears. The authors then asked for the shortest proofs and for mixing in the $H^{-1}$ norm. A GPT-6.2 Astra agent and a GPT-6.2 Sol agent, working independently and then checking each other, found the proofs of this paper, and a separate GPT-6.2 Sol session refereed them. A Claude Opus~5.5 agent wrote the exposition. The authors take responsibility for the mathematical content and presentation of the paper.
+
+\section{Stripes from turns and one family of shears}\label{s.stripes}
+
+In this section we make the construction of Section~\ref{s.idea} precise. In Section~\ref{s.smooth} we replace each map by a smooth flow.
+
+\begin{proposition}\label{p.discrete}
+Let $B\geq8$ be a multiple of four, let $J\geq1$ be an integer, and let $h\coloneqq B^{-J}$. Then there is a composition $\Phi$ of turns and vertical shears of cost at most $2B+15J+3$ such that $\Phi(A_1)=A_h$.
+\end{proposition}
+
+As in Section~\ref{s.idea}, we build a composition $W$ that assembles $A_1$ from $A_h$, and we take $\Phi=W^{-1}$, which has the same cost.
+
+\subsection{One width}
+
+Let $\ell>0$ with $\nf1{(B\ell)}$ an integer. The \textbf{columns} of width $\ell$ are the strips $I=[e-\ell,e)\times(\R/\Z)$ with $e$ a positive integer multiple of $\ell$ and $e\leq1$. Let $R=[e-\nf\ell2,e)\times(\R/\Z)$ be the right half of $I$, let $\Delta\coloneqq\nf{B\ell}2$, and cut $I$ into the squares $[e-\ell,e)\times[k\ell,(k+1)\ell)$. Then there is a map $Q_I$, turning each of these squares about its center by $\nf\pi2$ or $-\nf\pi2$, such that the map $F_I$ that first applies $Q_I$ and then translates $R$ up by $\Delta$ satisfies
+\begin{equation}\label{e.refine}
+F_I(A_\ell\cap I)=A_{B\ell}\cap I\,.
+\end{equation}
+Indeed, $\Delta$ is a multiple of $\ell$, since $B$ is even, so each square lies in $A_{B\ell}$ or in its complement. Translating $R$ down by $\Delta$, half a period of $A_{B\ell}$, carries $A_{B\ell}\cap I$ to the set that is blue in the left half of each square of $A_{B\ell}$ and in the right half of each other square. We turn each square of $A_{B\ell}$ clockwise, which carries its lower half to its left half, and each other square counterclockwise, which carries its lower half to its right half. This gives~\eqref{e.refine}. Figure~\ref{f.refine} shows the inverse of $F_I$.
+
+Let $F_\ell$ be the composition of the maps $F_I$ over the columns $I$ of width $\ell$, which act on disjoint sets. By~\eqref{e.refine}, the composition $F_{\nf1B}\circ\dots\circ F_{Bh}\circ F_h$ carries $A_h$ to $A_1$. Each translation of a right half costs $2\Delta=B\ell$, so the translations cost $B$ at each width. We now obtain them at all widths from one family of shears.
+
+\subsection{One family of shears for all widths}
+
+We give each map below a number, its \textbf{label}, which is the position of the sweeping line $\{x=t\}$ when the map acts, and we let $W$ be the composition of these maps in increasing order of their labels.
+
+\emph{The shears.} Let $\tau\coloneqq\nf h4$. For each integer $0\leq k<\nf1\tau$, the map that translates the strip $(t,1)\times(\R/\Z)$ up by $B\tau$, with $t=(k+\nf12)\tau$, has the label $t$. So each time the line moves by $\tau$, everything to its right moves up by $B\tau$. Each of these translations is by a multiple of $h$, since four divides $B$, so it does not change $A_h$.
+
+\emph{The columns.} For each width $\ell\in\{h,Bh,\dots,\nf1B\}$ and each column $I=[e-\ell,e)\times(\R/\Z)$ of width $\ell$, let
+\begin{equation*}
+a\coloneqq e+\frac\ell4\qquad\text{and}\qquad b\coloneqq e+\frac{3\ell}4\,.
+\end{equation*}
+At the label $a$, just after the line has passed the column, we turn its squares by $Q_I$ and then exchange its right half $R$ with the strip $P\coloneqq[e+\ell,e+\nf{3\ell}2)\times(\R/\Z)$, which lies ahead of the line, by horizontal translations. At the label $b$ we exchange $R$ and $P$ again. For the last two columns of each width, those with $e>1-2\ell$, the strip $P$ would leave the square $[0,1)^2$; for them we instead translate $R$ up by $\Delta$ directly at the label $a$, after $Q_I$.
+
+Between the labels $a$ and $b$, the content of $R$ waits in $P$, to the right of the line, so the shears translate it up by $B(b-a)=\Delta$, while the content of $P$ waits in $R$ and does not move (Figure~\ref{f.exchange}).
+
+\begin{proof}[Proof of Proposition~\ref{p.discrete}]
+\emph{Step 1.} We show that, while a column waits, every other column acts between its two exchanged strips. Let $I$ be a column with $e\leq1-2\ell$. The labels $a$ and $b$ lie strictly between the consecutive multiples $e$ and $e+\ell$ of $\ell$. Every label of a wider column is a multiple of $\ell$, since four divides $B$, and the labels of the other columns of width $\ell$ lie between other consecutive multiples of $\ell$. So every column whose label lies between $a$ and $b$ has some width $r\leq\nf\ell B$. Its maps act inside $[s-2r,s+2r]\times(\R/\Z)$, where $s$ is the label, and since $2r\leq\nf\ell4$, this strip lies in the gap $[e,e+\ell]\times(\R/\Z)$ between $R$ and $P$. The same argument shows that the labels of different columns are all different.
+
+\emph{Step 2.} We show that the sweep gives the same result as separate translations. Let $W_0$ be the composition of the maps $F_I$, over all columns of all widths, each at its label $a$, with no shears and no exchanges. We show that $W(A_h)=W_0(A_h)$ by following both pictures as the line moves from left to right. They differ in two ways: $W$ has the shears, and while a column waits, $W$ keeps the content of $R$ in $P$.
+\begin{itemize}
+\item The shears act only to the right of the line. There, $W_0$ has done nothing yet, so its picture is $A_h$. The picture of $W$ is also $A_h$ there, except in the strips $P$ where a right half waits. A shear does not change $A_h$, and it moves each waiting right half up by $B\tau$.
+\item At its label $a$, a column turns its squares by $Q_I$ in both pictures, which agree on $I$ by Step~1. In $W$, the strip $P$ still holds $A_h$, so the exchange puts $A_h$ into $R$ and the turned right half into $P$. In $W_0$, the turned right half is translated up by $\Delta$ and stays in $R$.
+\item By Step~1, no other map touches $R$ or $P$ until the label $b$. By then the shears have moved the waiting right half up by $B(b-a)=\Delta$, so the exchange at $b$ puts into $R$ exactly what $W_0$ put there, and puts $A_h$ back into $P$.
+\end{itemize}
+Every label $b$ is less than one, so at the end no right half is waiting, and the two pictures agree.
+
+\emph{Step 3.} We show that $W_0(A_h)=A_1$, so that $W(A_h)=A_1$. If a column of width $r$ lies in a wider column $I$, then it ends at some $e_1\leq e$, so its label $e_1+\nf r4$ is less than the label $e+\nf\ell4$ of $I$. So in $W_0$, every column acts before the wider columns that contain it. Maps of columns that do not overlap commute, so $W_0=F_{\nf1B}\circ\dots\circ F_{Bh}\circ F_h$, and $W_0(A_h)=A_1$ by~\eqref{e.refine}.
+
+\emph{Step 4.} We show that $W$ costs at most $2B+15J+3$. There are $\nf4h$ shears, each of cost $2B\tau=\nf{Bh}2$, so they cost $2B$. At each width $\ell$, the maps $Q_I$ turn $\ell^{-2}$ squares of side $\ell$, which costs $1$. To exchange $R$ and $P$, cut the strip $[e-\nf\ell2,e+\nf{3\ell}2)\times(\R/\Z)$ into $\nf1\ell$ rectangles of width $2\ell$ and height $\ell$. The half turn of such a rectangle, followed by the half turns of its two ends of width $\nf\ell2$ and of the square between them, exchanges its ends by a horizontal translation and puts the square back in place, at cost $(4+1+1+1)\ell^2$. So each exchange costs $7\ell$, and the two exchanges of the at most $\nf1\ell$ columns of width $\ell$ cost at most $14$. Finally, the direct translations of the last two columns of each width cost $2B\ell$, and $2B\sum_\ell\ell\leq\nf{2B}{(B-1)}<3$. Summing over the $J$ widths gives the bound.
+\end{proof}
+
+\section{Smooth flows}\label{s.smooth}
+
+In this section we replace each map of Proposition~\ref{p.discrete} by a smooth divergence-free flow and prove Theorem~\ref{t.main}. The shears are easy to smooth. For the turns, we use a velocity field whose streamlines all have the same period.
+
+\begin{lemma}\label{l.turn}
+Let $Z\subseteq\T^2$ be the image of an open rectangle with sides parallel to the axes, of lengths $s_1$ and $s_2$ in $(0,1]$, and let $\phi$ be a turn of $Z$. Then for every $\eta>0$ there is a smooth divergence-free velocity field $w$ on $[0,1]\times\T^2$, vanishing outside $[0,1]\times Z$, whose time-one map agrees with $\phi$ outside a set of area less than $\eta$, and $\cost(w)\leq C\max(s_1,s_2)^2$.
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1.} We find a velocity field that rotates the square $(-1,1)^2$ by $\nf\pi2$. For an integer $p\geq1$, let $H(z)\coloneqq\frac12(z_1^{2p}+z_2^{2p})^{\nf1p}$. In polar coordinates, $H(r\cos\theta,r\sin\theta)=\frac12r^2q(\theta)$, where $q(\theta)\coloneqq(\cos^{2p}\theta+\sin^{2p}\theta)^{\nf1p}$ lies in $[\nf12,1]$ and has period $\nf\pi2$. The velocity field $v\coloneqq(-\partial_2H,\partial_1H)$ is divergence-free and tangent to the level curves of $H$. Since $H$ is homogeneous of degree two, $z\cdot\nabla H(z)=2H(z)$, so the angle $\theta$ of a moving point satisfies
+\begin{equation*}
+\frac{d\theta}{dt}=\frac{z\cdot\nabla H(z)}{|z|^2}=\frac{2H(z)}{|z|^2}=q(\theta)\,.
+\end{equation*}
+So every point turns by $\nf\pi2$ in the same time $T\coloneqq\int_0^{\nf\pi2}d\theta/q(\theta)\leq\pi$, and since $q$ has period $\nf\pi2$, the flow of $v$ at time $T$ is the rotation by $\nf\pi2$.
+
+\emph{Step 2.} We cut this field off near the center and near the boundary of the square. Let $0<\alpha<\beta<\nf12$, and let $\chi\colon\R\to[0,1]$ be smooth, zero outside $(0,\nf12)$, equal to one on $[\alpha,\beta]$, nondecreasing on $(0,\alpha)$ and nonincreasing on $(\beta,\nf12)$. The field $\chi(H)v$ is smooth and divergence-free, since it is $(-\partial_2G,\partial_1G)$ for a function $G$ of $H$ with $G'=\chi$, and it vanishes near the origin and outside $\{H<\nf12\}$, which lies inside the square. It moves points along the same curves as $v$, so its flow at time $T$ is the rotation by $\nf\pi2$ on $\{\alpha\leq H\leq\beta\}$. In polar coordinates $r\,dr=dH/q(\theta)$, so the set $\{H<\alpha\}\cup\{\beta<H<\nf12\}$ has area at most $4\pi(\alpha+\nf12-\beta)$. The area of the four corners of the square outside $\{H<\nf12\}$ tends to zero as $p\to\infty$. Choosing $p$ large, $\alpha$ small and $\beta$ close to $\nf12$ makes the set where the flow is not the rotation as small as we like.
+
+\emph{Step 3.} We show that the cut-off field costs at most $16\pi$. The function $H$ is convex, so its matrix of second derivatives is nonnegative, and the square root of the sum of the squares of its entries is at most its trace $\Delta H$. Moreover $|\nabla H|\leq1$ on $\{H<\nf12\}$, since there $|\nabla H|=\sqrt{2H}\,|\nabla\sqrt{2H}|$, and $\sqrt{2H}=(z_1^{2p}+z_2^{2p})^{\nf1{2p}}$ is $1$-Lipschitz. By the product rule and an integration by parts, we get
+\begin{align*}
+\int|D(\chi(H)v)|&\leq\int\chi(H)\Delta H+\int|\chi'(H)||\nabla H|^2\\
+&\leq2\int|\chi'(H)|\,dz\leq2\cdot4\pi\int_0^{\nf12}|\chi'(s)|\,ds=16\pi\,.
+\end{align*}
+The fields $\pm T\chi(H)v$ and $2T\chi(H)v$, run for unit time, give the rotations by $\pm\nf\pi2$ and by $\pi$, at cost at most $32\pi^2$.
+
+\emph{Step 4.} We conclude for a general rectangle. Let $M(z)\coloneqq(\nf{s_1z_1}2,\nf{s_2z_2}2)+z_0$ carry $(-1,1)^2$ onto the rectangle. For one of the three fields $u$ of Step~3, let $w(t,M(z))\coloneqq DM\,u(t,z)$ for $z\in(-1,1)^2$, and $w\coloneqq0$ outside $[0,1]\times Z$. Then $w$ is divergence-free, and its time-one map is $M\circ\psi\circ M^{-1}$ on $Z$, where $\psi$ is the time-one map of $u$. This is the half turn of $Z$ when $\psi$ is the rotation by $\pi$, and a quarter turn of $Z$ when $Z$ is a square. Each entry of $D_xw$ is the corresponding entry of $D_zu$ multiplied by $1$, $\nf{s_1}{s_2}$ or $\nf{s_2}{s_1}$, and areas are multiplied by $\nf{s_1s_2}4$. So $\cost(w)\leq\frac14\max(s_1,s_2)^2\cost(u)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t.main}]
+\emph{Step 1.} We construct a smooth divergence-free field $b$ with $\cost(b)\leq CL/\log L$ and $|X_1(A_1)\mathbin{\triangle}A_h|<h^2$, where $h\leq\varepsilon^2$. Let $B\coloneqq4\lceil\sqrt L\,\rceil$ and $J\coloneqq\lceil2L/\log B\rceil$, so that $h\coloneqq B^{-J}\leq e^{-2L}=\varepsilon^2$ and $B+J\leq CL/\log L$. Let $\Phi=\phi_N\circ\dots\circ\phi_1$ be given by Proposition~\ref{p.discrete}. Each vertical shear $\phi_k$ in the construction translates finitely many vertical strips, so its function $g_k$ is piecewise constant. Let $\tilde g_k$ be a smooth function that agrees with $g_k$ outside small intervals around its jumps and is monotone on each of these intervals. The field $(0,\tilde g_k(x))$ is divergence-free, its time-one map agrees with $\phi_k$ outside thin vertical strips, and its cost is the total variation of $\tilde g_k$, which equals that of $g_k$. For each turn $\phi_k$ we use Lemma~\ref{l.turn}. This gives fields $w_k$ of total cost at most $C(2B+15J+3)$ whose time-one maps $\psi_k$ agree with $\phi_k$ outside sets $G_k$ with $\sum_k|G_k|<\nf{h^2}2$.
+
+We run these fields one after the other. Divide $[0,1]$ into $N$ consecutive intervals, and on the $k$-th interval let $b(t,z)\coloneqq\theta_k'(t)\,w_k(\theta_k(t),z)$, where $\theta_k$ is a smooth nondecreasing map from the interval onto $[0,1]$ all of whose derivatives vanish at the endpoints. Then $b$ is smooth and divergence-free, $\cost(b)=\sum_k\cost(w_k)\leq CL/\log L$, and its time-one map is $\psi_N\circ\dots\circ\psi_1$. A point $z$ can only end up somewhere other than $\Phi(z)$ if $\psi_{k-1}\circ\dots\circ\psi_1(z)$ lies in $G_k$ for some $k$. Since every $\psi_k$ preserves area, this happens on a set $G$ of area less than $\nf{h^2}2$, and $X_1(A_1)\mathbin{\triangle}\Phi(A_1)$ lies in the union of the images of $G$ under $X_1$ and under $\Phi$. Since $\Phi(A_1)=A_h$, the set $E\coloneqq X_1(A_1)$ satisfies $|E\mathbin{\triangle}A_h|<h^2$.
+
+\emph{Step 2.} We prove the bound for disks in~\eqref{e.mixed}. The function $y\mapsto\one_{A_h}(x,y)-\nf12$ is the derivative of a periodic function $\psi$ of $y$ with $|\psi|\leq\nf h8$, so its integral over every vertical segment is at most $\nf h4$ in absolute value. Lifting a disk $K$ of radius $\varepsilon<\nf14$ to the plane and integrating along its vertical chords, which fill an interval of width $2\varepsilon$, gives $\bigl||K\cap A_h|-\nf{|K|}2\bigr|\leq\nf{\varepsilon h}2$. Since $|E\mathbin{\triangle}A_h|<h^2$ and $h\leq\varepsilon^2$, we get
+\begin{equation*}
+\biggl|\frac{|K\cap E|}{|K|}-\frac12\biggr|\leq\frac h{2\pi\varepsilon}+\frac{h^2}{\pi\varepsilon^2}\leq\varepsilon\,.
+\end{equation*}
+
+\emph{Step 3.} We prove the bound for the $H^{-1}$ norm in~\eqref{e.mixed}. Let $g$ be smooth. Integrating by parts in $y$, and using the Cauchy--Schwarz inequality on $E\mathbin{\triangle}A_h$, we get
+\begin{equation*}
+\biggl|\int_{\T^2}\Bigl(\one_E-\frac12\Bigr)g\biggr|\leq\biggl|\int_{\T^2}\psi\,\partial_yg\biggr|+|E\mathbin{\triangle}A_h|^{\nf12}\Bigl(\int_{\T^2}g^2\Bigr)^{\nf12}\leq\frac{9h}8\|g\|_{H^1}\leq\varepsilon\|g\|_{H^1}\,.\qedhere
+\end{equation*}
+\end{proof}
+
+\section{Optimality for turns and vertical shears}\label{s.lower}
+
+In this section we prove Theorem~\ref{t.lower}. We follow a pair of nearby points under the maps of $\Phi^{-1}$ and measure their distance with less weight on the vertical direction. Let $\lambda\coloneqq1+L$, and for $z,w\in\T^2$ let
+\begin{equation*}
+d_\lambda(z,w)\coloneqq\max\Bigl\{\varepsilon,\,d_x(z,w),\,\frac{d_y(z,w)}\lambda\Bigr\}\,.
+\end{equation*}
+Let $z$ be a uniformly random point of $\T^2$ and, given $z$, let $w$ be a uniformly random point of the disk of radius $\varepsilon$ about $z$. Then $w$ is also uniform on $\T^2$. Turns and vertical shears preserve area, so the images of $z$ and of $w$ under every composition of these maps are uniform on $\T^2$.
+
+\begin{proof}[Proof of Theorem~\ref{t.lower}]
+\emph{Step 1.} We show that
+\begin{equation}\label{e.gain}
+\mathbb E\log\frac{d_\lambda(\Phi^{-1}z,\Phi^{-1}w)}{d_\lambda(z,w)}\geq\frac\kappa8\log\frac1{8\lambda\varepsilon}\,.
+\end{equation}
+At the start $d_\lambda(z,w)=\varepsilon$, and $d_\lambda\geq\varepsilon$ always, so the logarithm is nonnegative. The point $\Phi^{-1}z$ is uniform, so its second coordinate lies in $[\nf18,\nf38]$ with probability $\nf14$. Given $z$, the point $w$ lies outside $E$ with probability at least $\kappa$, and $w$ lies in $\Phi(A_1)\mathbin{\triangle}E$ with probability at most $\eta\leq\nf\kappa8$. So with probability at least $\nf\kappa4-\eta\geq\nf\kappa8$, the second coordinate of $\Phi^{-1}z$ lies in $[\nf18,\nf38]$ while $\Phi^{-1}w$ lies outside $A_1$. Then $d_y(\Phi^{-1}z,\Phi^{-1}w)\geq\nf18$, so $d_\lambda\geq\nf1{(8\lambda)}$, which gives~\eqref{e.gain}.
+
+\emph{Step 2.} We show that a vertical shear $\phi$ of cost $V$, applied to two uniform points $z_1$ and $w_1$ with first coordinates $x$ and $x'$, satisfies
+\begin{equation}\label{e.shear}
+\mathbb E\log^+\frac{d_\lambda(\phi(z_1),\phi(w_1))}{d_\lambda(z_1,w_1)}\leq2V\,.
+\end{equation}
+The shear fixes $x$ and $x'$ and changes $d_y$ by at most $|g(x)-g(x')|$. Let $m\coloneqq\max(\varepsilon,d_x(z_1,w_1))\leq\nf12$. Since $d_\lambda\geq m$ and $\log(1+s)\leq s$, the left side of~\eqref{e.shear} is at most $\mathbb E|g(x)-g(x')|/(\lambda m)$. For $t>0$, let $V_x(t)$ be the total variation of $g$ on the arc $[x-t,x+t]$, so that $|g(x)-g(x')|\leq V_x(t)$ whenever $t\geq d_x(z_1,w_1)$. Writing $\nf1m=2+\int_m^{\nf12}t^{-2}\,dt$ and using $|g(x)-g(x')|\leq V$, we get
+\begin{equation*}
+\frac{|g(x)-g(x')|}m\leq2V+\int_\varepsilon^{\nf12}\frac{V_x(t)}{t^2}\,dt\,.
+\end{equation*}
+Since $x$ is uniform on $\R/\Z$, the average of $V_x(t)$ is $2tV$ for $t\leq\nf12$. Taking expectations gives $\mathbb E|g(x)-g(x')|/m\leq2V(1+\log\nf1{(2\varepsilon)})\leq2V\lambda$, which proves~\eqref{e.shear}.
+
+\emph{Step 3.} We show that a turn $\phi$ of a rectangle $Z$ with longer side $s$, applied to two uniform points $z_1$ and $w_1$, satisfies
+\begin{equation}\label{e.turn}
+\mathbb E\log^+\frac{d_\lambda(\phi(z_1),\phi(w_1))}{d_\lambda(z_1,w_1)}\leq Cs^2(1+\log\lambda)\,.
+\end{equation}
+Let $M_0\coloneqq\max(\varepsilon,d_x,d_y)$, so that $\nf{M_0}\lambda\leq d_\lambda\leq M_0$. If both points lie in $Z$, the turn does not change $M_0$, so $d_\lambda$ grows by a factor at most $\lambda$. If both points lie outside $Z$, nothing changes. If only $z_1$ lies in $Z$, let $\delta$ be its distance to the boundary of $Z$. Then $M_0\geq\delta$, and the turn moves $z_1$ by at most $2s$, so $d_\lambda$ grows by a factor at most $\lambda(1+\nf{2s}\delta)$. The same holds with the two points exchanged. Since each point is uniform, the left side of~\eqref{e.turn} is at most
+\begin{equation*}
+2|Z|\log\lambda+2\int_Z\log\Bigl(1+\frac{2s}{\delta(u)}\Bigr)\,du\,,
+\end{equation*}
+where $\delta(u)$ is the distance from $u$ to the boundary of $Z$. Bounding $\log(1+\nf{2s}{\delta(u)})$ by the sum of the four corresponding terms for the distances to the four sides of $Z$, each of which integrates to at most $s\int_0^s\log(1+\nf{2s}t)\,dt\leq Cs^2$, gives~\eqref{e.turn}.
+
+\emph{Step 4.} We conclude. The list of $\Phi^{-1}$ consists of the inverses of the maps of $\Phi$, which have the same costs, and at each step the two points are uniform. The logarithm in~\eqref{e.gain} is at most the sum of the positive parts of its increments, so~\eqref{e.gain}, \eqref{e.shear} and~\eqref{e.turn} give
+\begin{equation*}
+\frac\kappa8\log\frac1{8\lambda\varepsilon}\leq2\sigma+C\rho(1+\log\lambda)\,.
+\end{equation*}
+For $\varepsilon<\varepsilon_0$, we have $\log(1/(8\lambda\varepsilon))\geq\nf L2$ and $\log\lambda\leq C\log L$, which gives the theorem.
+\end{proof}
+
+Following the logarithm of the distance between the two points of a pair is the method of \citet*[Theorem~2.1]{cdl}. \citet*[Theorem~7.1]{hsss} proved the bound for quarter turns of squares in another way.
+
+\begin{thebibliography}{10}
+
+\bibitem[Bou-Rabee and Cooperman(2026)]{loglog}
+A.~Bou-Rabee and W.~Cooperman.
+\newblock A double logarithmic lower bound for the cost of mixing.
+\newblock Preprint, 2026.
+
+\bibitem[Bressan(2003)]{bressan}
+A.~Bressan.
+\newblock A lemma and a conjecture on the cost of rearrangements.
+\newblock \emph{Rend. Sem. Mat. Univ. Padova}, 110:97--102, 2003.
+
+\bibitem[Cooperman(2023)]{shears}
+W.~Cooperman.
+\newblock Exponential mixing by shear flows.
+\newblock \emph{SIAM J. Math. Anal.}, 55(6):7513--7528, 2023.
+
+\bibitem[Crippa and De~Lellis(2008)]{cdl}
+G.~Crippa and C.~De~Lellis.
+\newblock Estimates and regularity results for the {D}i{P}erna--{L}ions flow.
+\newblock \emph{J. Reine Angew. Math.}, 616:15--46, 2008.
+
+\bibitem[Had{\v{z}}i{\'c} et~al.(2018)Had{\v{z}}i{\'c}, Seeger, Smart, and Street]{hsss}
+M.~Had{\v{z}}i{\'c}, A.~Seeger, C.~K. Smart, and B.~Street.
+\newblock Singular integrals and a problem on mixing flows.
+\newblock \emph{Ann. Inst. H. Poincar\'e C Anal. Non Lin\'eaire}, 35(4):921--943, 2018.
+
+\bibitem[Lin et~al.(2011)Lin, Thiffeault, and Doering]{ltd}
+Z.~Lin, J.-L. Thiffeault, and C.~R. Doering.
+\newblock Optimal stirring strategies for passive scalar mixing.
+\newblock \emph{J. Fluid Mech.}, 675:465--476, 2011.
+
+\end{thebibliography}
+
+\end{document}

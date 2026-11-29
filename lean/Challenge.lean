@@ -728,6 +728,26 @@ def ShearAreaBound : Prop :=
 
 end Bressan.TwoDirections
 
+namespace Bressan.ShortPaper
+
+/-- The projection of the Euclidean plane onto the unit torus. -/
+def project (p : Plane) : Turns.TwoTorus :=
+  ((p 0 : UnitAddCircle), (p 1 : UnitAddCircle))
+
+/-- The derivative of a test function in coordinate direction `i`. -/
+def coordinateDerivative (g : Plane → ℝ) (i : Fin 2) (p : Plane) : ℝ :=
+  fderiv ℝ g p (EuclideanSpace.single i 1)
+
+/-- The inhomogeneous Sobolev norm of a smooth periodic test function. -/
+def testNorm (g : Plane → ℝ) : ℝ :=
+  Real.sqrt (∫ p in unitCell, g p ^ 2 + ∑ i : Fin 2, coordinateDerivative g i p ^ 2)
+
+/-- Pairing of the centered indicator of a periodic set with a test function. -/
+def pairing (E : Set Plane) (g : Plane → ℝ) : ℝ :=
+  ∫ p in unitCell, (E.indicator (fun _ => (1 : ℝ)) p - 1 / 2) * g p
+
+end Bressan.ShortPaper
+
 /-! ## The statements -/
 
 namespace Bressan
@@ -812,3 +832,45 @@ theorem construction_cost : ConstructionCost := sorry
 theorem sharpness : Sharpness := sorry
 
 end Bressan.TwoDirections
+
+namespace Bressan.ShortPaper
+
+open scoped ContDiff symmDiff
+
+/-- Theorem 1.1, with the disk estimate and the dual Sobolev estimate for the same flow. -/
+theorem theorem_1_1 :
+    ∃ C > (0 : ℝ), ∃ ε₀ > (0 : ℝ), ∀ ε ∈ Ioo 0 ε₀,
+      ∃ X : IncompressibleFlow,
+        (∀ t ∈ Icc (0 : ℝ) 1, ∀ p, divergence (X.velocity t) p = 0) ∧
+        cost X ≤ C * Chord.logScale ε / Real.log (Chord.logScale ε) ∧
+        (∀ p : Plane, Chord.deviation X ε p ≤ ε) ∧
+        ∀ g : Plane → ℝ, ContDiff ℝ ∞ g → (∀ p k, g (p + lattice k) = g p) →
+          |pairing (finalColor X) g| ≤ ε * testNorm g := sorry
+
+/-- Theorem 1.2, with a scale cutoff independent of the mixing fraction. -/
+theorem theorem_1_2 :
+    ∃ c > (0 : ℝ), ∃ ε₀ > (0 : ℝ),
+      ∀ κ ∈ Ioo 0 (1 / 2 : ℝ), ∀ ε ∈ Ioo 0 ε₀, ∀ η ∈ Icc 0 (κ / 8),
+        ∀ ms : List Turns.Move, (∀ m ∈ ms, m.Valid) →
+        ∀ E : Set Turns.TwoTorus, NullMeasurableSet E volume → Turns.Mixed E κ ε →
+          volume.real ((Turns.compose ms '' Turns.stripes 1) ∆ E) ≤ η →
+          c * κ * Chord.logScale ε ≤
+            Turns.shearCost ms + (1 + Real.log (Chord.logScale ε)) * Turns.turnCost ms := sorry
+
+/-- Proposition 2.1, the cost of the discrete construction. -/
+theorem proposition_2_1 : Turns.ConstructionCost := sorry
+
+/-- Lemma 3.1, smooth realization of a turn on any open torus rectangle. -/
+theorem lemma_3_1 :
+    ∃ C > (0 : ℝ), ∀ (a₁ a₂ s₁ s₂ : ℝ) (k : Turns.TurnKind),
+      (Turns.Move.turn a₁ a₂ s₁ s₂ k).Valid → ∀ η > (0 : ℝ),
+        ∃ (X : IncompressibleFlow) (G : Set Turns.TwoTorus),
+          MeasurableSet G ∧ volume.real G < η ∧
+          (∀ t ∈ Icc (0 : ℝ) 1, ∀ p, divergence (X.velocity t) p = 0) ∧
+          (∀ t p, t ∉ Icc (0 : ℝ) 1 ∨ project p ∉ Turns.rect a₁ a₂ s₁ s₂ →
+            X.velocity t p = 0) ∧
+          (∀ p, project p ∉ G →
+            project (X.trajectory 1 p) = (Turns.Move.turn a₁ a₂ s₁ s₂ k).map (project p)) ∧
+          cost X ≤ C * max s₁ s₂ ^ 2 := sorry
+
+end Bressan.ShortPaper
