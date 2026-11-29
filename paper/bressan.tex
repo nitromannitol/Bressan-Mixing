@@ -77,7 +77,7 @@ for all $\Omega\subseteq \T^2$ and $t\in[0,1]$. Then there is a constant $C$ dep
 
 \subsection{Superexponential mixing}
 
-We show that mixing can be faster than exponential, for both mixing scales, even with incompressible flows.
+We show that, for both mixing scales, an incompressible flow can mix faster than exponentially in its cost.
 
 \begin{theorem}\label{t.main}
 There are constants $c>0$ and $M_0$ with the following property. For every $M\geq M_0$, there is a smooth divergence-free vector field $b$ on $[0,1]\times \T^2$ with $\|D_xb\|_{L^1}\leq M$ whose flow satisfies, with $\varepsilon\coloneqq e^{-cM\log M}$,
@@ -86,15 +86,15 @@ There are constants $c>0$ and $M_0$ with the following property. For every $M\ge
 \end{equation*}
 \end{theorem}
 
-Equivalently, mixing up to scale $\varepsilon$ costs only of order $\log(1/\varepsilon)/\log\log(1/\varepsilon)$, while the conjecture asserts that it costs at least a constant times $\log(1/\varepsilon)$.
+Equivalently, mixing up to scale $\varepsilon$ can cost as little as a constant times $\log(1/\varepsilon)/\log\log(1/\varepsilon)$, while the conjecture asserts that it costs at least a constant times $\log(1/\varepsilon)$.
 
 For $h>0$ with $\nf1h$ an integer, let
 \begin{equation*}
 A_h\coloneqq\{x\in \T^2:0\leq x_2\bmod h<\nf h2\}
 \end{equation*}
-be the horizontal stripes of period $h$, so that $A_1=A$; Figure~\ref{f.flow} shows $A$ on the left and $A_h$ for a small $h$ on the right. Every ball of radius much larger than $h$ is about half covered by $A_h$, so it suffices to carry $A$ to $A_h$ with $h$ much smaller than $\varepsilon$. We use two moves: a \textbf{shift} moves a vertical strip up or down by a distance $s$, at cost $2s$, and a \textbf{turn} rotates a square by a quarter turn and fixes the rest of the torus, at cost the square of its side.
+be the horizontal stripes of period $h$, so that $A_1=A$. Figure~\ref{f.flow} shows $A$ on the left and $A_h$, for a small $h$, on the right. Every ball of radius much larger than $h$ is about half covered by $A_h$, so it is enough to carry $A$ to $A_h$ for some $h$ much smaller than $\varepsilon$. We do this with two moves. A \textbf{shift} moves a vertical strip up or down by a distance $s$ and costs $2s$. A \textbf{turn} rotates a square by a quarter turn, fixing the rest of the torus, and costs the square of its side.
 
-Figure~\ref{f.refine} shows how these moves divide the period of the stripes by a factor $n$. We cut the torus into columns of width $\ell$ and the columns into squares of side $\ell$. We shift the right half of each column by half a period, and then turn each square. The turns cost one in total, but the shifts cost $n$. Repeating this step $J$ times gives stripes of period $h=n^{-J}$ at cost about $nJ$, which is at least a constant times $\log(1/h)$ for every $n$. This is the rate of Bressan's conjecture.
+These moves divide the period of the stripes by any even factor $n$ (Figure~\ref{f.refine}). Suppose that the stripes have period $n\ell$, and cut the torus into columns of width $\ell$ and the columns into squares of side $\ell$. Shifting the right half of each column by half a period leaves every square covered on its left half or on its right half, and a quarter turn of each square then moves the covered half to the bottom. This gives stripes of period $\ell$. The turns cost one in total, since each of the $\nf1{\ell^2}$ squares costs $\ell^2$, but the shifts cost $n$, since each of the $\nf1\ell$ columns costs $n\ell$. Repeating this step $J$ times, starting from $A$, gives stripes of period $h=n^{-J}$ at a cost of about $nJ=n\log(1/h)/\log n$. This is at least a constant times $\log(1/h)$, whatever $n$ is, which is the rate of Bressan's conjecture.
 
 \begin{figure}[ht]
 \centering
@@ -107,15 +107,15 @@ Figure~\ref{f.refine} shows how these moves divide the period of the stripes by 
 \end{minipage}
 \end{figure}
 
-The main observation is that one motion makes the shifts of all $J$ steps. In a column of width $\ell$, the right half is shifted by $\nf{n\ell}2$, which is $n$ times half the width of the column. So we move a vertical line across the torus from right to left and, whenever it moves by a distance $s$, shift everything to its right down by $ns$. A strip that stays to the right of the line while the line moves by $\nf\ell2$ is then shifted by $\nf{n\ell}2$, whatever $\ell$ is. These shifts cost $2n$ in total. The turns, including those that carry each right half across the line while it is shifted, cost a constant at each step. So the total cost is of order $n+J$, and $n=J$ gives stripes of period $J^{-J}=e^{-J\log J}$ at cost of order $J$. We give the details in Section~\ref{s.stripes}.
+The main observation is that the shifts, which dominate this cost, can be shared between the steps. In every column, the right half moves by $n$ times half the width of the column. So a single motion makes all of these shifts: a vertical line moves across the torus from right to left, and whenever it moves by a small distance $s$, everything to its right moves down by $ns$. The right half of a column of width $\ell$, if it stays to the right of the line while the line moves by $\nf\ell2$, then moves down by $\nf{n\ell}2$, as required, whatever $\ell$ is. The line crosses the torus once, so this motion costs $2n$ in total. We refine the torus column by column as the line passes. Each right half must move before the line reaches its column, so we carry it across the line with turns and bring it back once it has moved. These turns cost a constant at each step, like the others, so the total cost is of order $n+J$. Taking $n=J$ gives stripes of period $J^{-J}=e^{-J\log J}$ at a cost of order $J$.
 
 \begin{proposition}\label{p.discrete}
 There is a constant $C$ with the following property. For all integers $n,J\geq1$, a sequence of shifts and turns of total cost at most $C(n+J)$ carries $A$ to $A_h$ for some $h\leq n^{-J}$.
 \end{proposition}
 
-We prove Proposition~\ref{p.discrete} in Section~\ref{s.stripes}. Theorem~\ref{t.main} follows by taking $n=J$ and making each move by a smooth incompressible flow of comparable cost, up to a set of tiny area (Appendix~\ref{s.smooth}).
+We prove Proposition~\ref{p.discrete} in Section~\ref{s.stripes}. Theorem~\ref{t.main} follows from it with $n=J$, because each move can be made, up to a set of tiny area, by a smooth incompressible flow of comparable cost (Appendix~\ref{s.smooth}).
 
-Only the $L^1$ norm allows this. The velocity jumps across the moving line, which is cheap in $L^1$ but not in $L^p$ for $p>1$, where the conjecture holds \citep{cdl}. \citet*[Section~6]{hsss} used such a jump to show that the estimate of \citet{cdl} fails in $L^1$.
+The construction relies on the $L^1$ norm. The velocity jumps across the moving line, and such a jump is cheap in $L^1$ but expensive in $L^p$ for $p>1$, where the conjecture holds \citep{cdl}. \citet*[Section~6]{hsss} used a jump of this kind to show that the estimate of \citet{cdl} fails in $L^1$.
 
 \subsection{Optimality for shifts and turns}\label{s.optimal}
 
