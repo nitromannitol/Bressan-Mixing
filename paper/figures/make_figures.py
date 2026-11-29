@@ -115,59 +115,9 @@ def refine():
                 _turn_arrow(ax, x0 + 0.5, j + 0.5, 0.27, ccw=(j < 2), color='#E8892B')
         if k < 2:
             _arrow(ax, (x0 + 1 + 0.2 * gap, H / 2), (x0 + 1 + 0.8 * gap, H / 2))
+            ax.text(x0 + 1 + gap / 2, H / 2 + 0.18, 'shift' if k == 0 else 'turn',
+                    ha='center', va='bottom', fontsize=8)
     fig.savefig(os.path.join(HERE, 'refine.pdf'), metadata=META)
-    plt.close(fig)
-
-def column():
-    """One column of the finest width during the construction, n = 4: the
-    column [-1, 0) of width 1 and height n = 4, R = [-1/2, 0), P = [1, 3/2),
-    and the right half of the previous column, [-3/2, -1).  To the right of
-    the column the stripes have their final period 1.  Panels: before the
-    column acts; after the swap of R and P; the line has moved 1/2; after the
-    swap back; after the turn.  These pictures are exact for this width."""
-    H, x0w, x1w = 4, -1.5, 2.0
-    W, gap = x1w - x0w, 0.7
-    fig = plt.figure(figsize=(6.5, 6.5 * (H + 0.55) / (5 * W + 4 * gap)))
-    ax = fig.add_axes([0, 0, 1, 1])
-    ax.set_xlim(0, 5 * W + 4 * gap)
-    ax.set_ylim(-0.05, H + 0.5)
-    ax.axis('off')
-
-    def coarse(ox, a, b, lo):              # period 4: blue on [lo, lo + 2)
-        _rect(ax, ox + a - x0w, 0, b - a, H, PALE)
-        _rect(ax, ox + a - x0w, lo, b - a, 2, BLUE)
-
-    def fine(ox, a, b):                    # period 1
-        _rect(ax, ox + a - x0w, 0, b - a, H, PALE)
-        for j in range(H):
-            _rect(ax, ox + a - x0w, j, b - a, 0.5, BLUE)
-
-    for k in range(5):
-        ox = k * (W + gap)
-        line = 0.75 if k < 2 else 0.25
-        coarse(ox, -1.5, -1, 0)                       # the previous column
-        fine(ox, 0, 2)                                # finished stripes
-        if k == 0:
-            coarse(ox, -1, 0, 0)
-        elif k in (1, 2):
-            coarse(ox, -1, -0.5, 0)
-            fine(ox, -0.5, 0)
-            coarse(ox, 1, 1.5, 0 if k == 1 else 2)
-        elif k == 3:
-            coarse(ox, -1, -0.5, 0)
-            coarse(ox, -0.5, 0, 2)
-        else:
-            fine(ox, -1, 0)
-        for a, b in ((-0.5, 0), (1, 1.5)):
-            ax.add_patch(Rectangle((ox + a - x0w, 0), b - a, H, fill=False,
-                                   edgecolor='#333333', linewidth=0.6))
-        ax.text(ox - 0.25 - x0w, H + 0.12, '$R$', ha='center', va='bottom')
-        ax.text(ox + 1.25 - x0w, H + 0.12, '$P$', ha='center', va='bottom')
-        ax.plot([ox + line - x0w] * 2, [0, H], color='#E8892B', linewidth=1.6,
-                solid_capstyle='butt')
-        if k < 4:
-            _arrow(ax, (ox + W + 0.15 * gap, H / 2), (ox + W + 0.85 * gap, H / 2))
-    fig.savefig(os.path.join(HERE, 'column.pdf'), metadata=META)
     plt.close(fig)
 
 def sweep():
@@ -243,11 +193,159 @@ def exchange_rows():
     plt.close(fig)
 
 
+
+# ---------------------------------------------------------------- the moves
+def moves():
+    """The two moves: a shift of a vertical strip by s, which offsets the
+    stripes in the strip, and a quarter turn of a square."""
+    fig = plt.figure(figsize=(4.2, 1.45))
+    ax = fig.add_axes([0, 0, 1, 1])
+    ax.set_xlim(-0.05, 4.25)
+    ax.set_ylim(-0.32, 1.08)
+    ax.axis('off')
+    # Shift: stripes of period 1/2 in [0, 1.3) x [0, 1); the strip [0.5, 0.8)
+    # moved up by s = 1/8.
+    s0, a, b = 0.125, 0.5, 0.8
+    _rect(ax, 0, 0, 1.3, 1, PALE)
+    for y in (0, 0.5):
+        _rect(ax, 0, y, a, 0.25, BLUE)
+        _rect(ax, b, y, 1.3 - b, 0.25, BLUE)
+    for y in (-0.5 + s0, s0, 0.5 + s0):
+        lo, hi = max(0, y), min(1, y + 0.25)
+        if hi > lo:
+            _rect(ax, a, lo, b - a, hi - lo, BLUE)
+    ax.add_patch(Rectangle((a, 0), b - a, 1, fill=False, edgecolor='#333333', linewidth=0.6))
+    ax.add_patch(FancyArrowPatch((b + 0.12, 0.25), (b + 0.12, 0.25 + s0), arrowstyle='<|-|>',
+                                 mutation_scale=5, linewidth=0.6, color='black', shrinkA=0, shrinkB=0))
+    ax.text(b + 0.17, 0.25 + s0 / 2, '$s$', ha='left', va='center', fontsize=9)
+    ax.text(0.65, -0.14, 'shift, cost $2s$', ha='center', va='center', fontsize=9)
+    # Turn: a square with its left half blue, a quarter turn, its bottom half blue.
+    x0, x1 = 1.95, 3.25
+    _rect(ax, x0, 0, 1, 1, PALE)
+    _rect(ax, x0, 0, 0.5, 1, BLUE)
+    _rect(ax, x1, 0, 1, 1, PALE)
+    _rect(ax, x1, 0, 1, 0.5, BLUE)
+    _arrow(ax, (x0 + 1.06, 0.5), (x1 - 0.06, 0.5))
+    _turn_arrow(ax, x0 + 0.5, 0.5, 0.27, ccw=True, color='#E8892B')
+    ax.add_patch(FancyArrowPatch((x0, -0.03), (x0 + 1, -0.03), arrowstyle='<|-|>',
+                                 mutation_scale=5, linewidth=0.6, color='black', shrinkA=0, shrinkB=0))
+    ax.text(x0 + 0.5, -0.1, r'$\ell$', ha='center', va='top', fontsize=9)
+    ax.text((x0 + x1 + 1) / 2, -0.22, r'turn, cost $\ell^2$', ha='center', va='center', fontsize=9)
+    fig.savefig(os.path.join(HERE, 'moves.pdf'), metadata=META)
+    plt.close(fig)
+
+
+# ------------------------------------------------ two widths, computed exactly
+def _construction(n, J, N):
+    """The moves of Section 2 for the factor n and J widths, on cells of side
+    1/N, as (position, order, function) in the order in which they are made:
+    decreasing position, and at a given position in the order listed."""
+    import numpy as np
+    h = Fr(1, n ** J)
+    cell = lambda v: int(Fr(v) * N) if (Fr(v) * N).denominator == 1 else None
+    out = []
+
+    def shift(a, b, d):
+        def f(M):
+            M = M.copy(); M[a:b, :] = np.roll(M[a:b, :], d, axis=1); return M
+        return f
+
+    def swap(r0, p0, w):
+        def f(M):
+            M = M.copy(); R = M[r0:r0 + w, :].copy()
+            M[r0:r0 + w, :] = M[p0:p0 + w, :]; M[p0:p0 + w, :] = R; return M
+        return f
+
+    def turn(x0, L):
+        X, Y = np.meshgrid(np.arange(L), np.arange(L), indexing='ij')
+        def f(M):
+            M = M.copy()
+            for y0 in range(0, N, L):
+                sq = M[x0:x0 + L, y0:y0 + L]
+                left = sq[:L // 2].all() and not sq[L // 2:].any()
+                right = sq[L // 2:].all() and not sq[:L // 2].any()
+                assert left or right, 'a square is not covered on one half'
+                new = np.zeros_like(sq)
+                if left:
+                    new[L - 1 - Y, X] = sq[X, Y]     # counterclockwise
+                else:
+                    new[Y, L - 1 - X] = sq[X, Y]     # clockwise
+                assert new[:, :L // 2].all() and not new[:, L // 2:].any()
+                M[x0:x0 + L, y0:y0 + L] = new
+            return M
+        return f
+
+    k = 1
+    while k * h / 8 < 1:
+        t = k * h / 8
+        out.append((t, 0, shift(cell(t), N, -cell(n * h / 4))))
+        k += 2
+    l = h
+    while l < 1:
+        L = cell(l)
+        for i in range(1, int(1 / l) + 1):
+            e = i * l
+            r0, p0, w = cell(e - l / 2), cell(e + l), cell(l / 2)
+            if e <= 1 - 2 * l:
+                out.append((e + 3 * l / 4, 0, swap(r0, p0, w)))
+                out.append((e + l / 4, 0, swap(r0, p0, w)))
+            else:
+                out.append((e + l / 4, 0, shift(r0, cell(e), -cell(n * l / 2))))
+            out.append((e + l / 4, 1, turn(cell(e - l), L)))
+        l *= n
+    out.sort(key=lambda m: (-m[0], m[1]))
+    return out
+
+
+def scales():
+    """The wide column [1/4, 1/2) for n = 4 and two widths, 1/16 and 1/4,
+    computed exactly on cells of side 1/128, as the line passes."""
+    import numpy as np
+    n, N = 4, 128
+    mv = _construction(n, 2, N)
+    X, Y = np.meshgrid(np.arange(N), np.arange(N), indexing='ij')
+    A, Ah = Y < N // 2, (Y % 8) < 4
+    M = A
+    for m in mv:
+        M = m[2](M)
+    assert np.array_equal(M, Ah), 'the construction does not end at A_h'
+    # Snapshots: after the moves at positions greater than p (or at least p).
+    shots = [(Fr(11, 16), False), (Fr(11, 16), True), (Fr(19, 32), False),
+             (Fr(9, 16), True), (Fr(25, 128), False)]
+    a, b = 24, 120                              # the window, in cells
+    R, P = (48, 64), (96, 112)
+    gap = 14
+    W = b - a
+    fig = plt.figure(figsize=(6.5, 6.5 * (N + 2) / (5 * W + 4 * gap)))
+    ax = fig.add_axes([0, 0, 1, 1])
+    ax.set_xlim(0, 5 * W + 4 * gap)
+    ax.set_ylim(-1, N + 1)
+    ax.axis('off')
+    for k, (p, incl) in enumerate(shots):
+        M = A
+        for m in mv:
+            if m[0] > p or (incl and m[0] == p):
+                M = m[2](M)
+        ox = k * (W + gap)
+        ax.add_patch(Rectangle((ox, 0), W, N, facecolor=PALE, linewidth=0))
+        blue_patch(ax, M[a:b, :], ox)
+        for (u, v), name in ((R, 'R'), (P, 'P')):
+            ax.add_patch(Rectangle((ox + u - a, 0), v - u, N, fill=False,
+                                   edgecolor='#333333', linewidth=0.6))
+        x = float(p * N) - a
+        ax.plot([ox + x] * 2, [0, N], color='#E8892B', linewidth=1.6, solid_capstyle='butt')
+        if k < 4:
+            _arrow(ax, (ox + W + 0.15 * gap, N / 2), (ox + W + 0.85 * gap, N / 2))
+    fig.savefig(os.path.join(HERE, 'scales.pdf'), metadata=META)
+    plt.close(fig)
+
+
 if __name__ == '__main__':
     maps = c.construction()
     flow(maps)
+    moves()
     refine()
-    column()
+    scales()
     sweep()
     exchange_rows()
-    print('wrote flow.pdf, refine.pdf, column.pdf, sweep.pdf, rows.pdf')
+    print('wrote flow.pdf, moves.pdf, refine.pdf, scales.pdf, sweep.pdf, rows.pdf')

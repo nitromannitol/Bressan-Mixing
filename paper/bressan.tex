@@ -94,11 +94,17 @@ For $h>0$ with $\nf1h$ an integer, let
 \begin{equation*}
 A_h\coloneqq\{x\in \T^2:0\leq x_2\bmod h<\nf h2\}
 \end{equation*}
-be the horizontal stripes of period $h$, so that $A_1=A$; Figure~\ref{f.flow} shows $A$ on the left and $A_h$ for a small $h$ on the right. Every ball of radius much larger than $h$ is about half covered by $A_h$, so it suffices to carry $A$ to $A_h$ with $h$ much smaller than $\varepsilon$. We use two moves.
+be the horizontal stripes of period $h$, so that $A_1=A$; Figure~\ref{f.flow} shows $A$ on the left and $A_h$ for a small $h$ on the right. Every ball of radius much larger than $h$ is about half covered by $A_h$, so it suffices to carry $A$ to $A_h$ with $h$ much smaller than $\varepsilon$. We use two moves (Figure~\ref{f.moves}).
 \begin{itemize}
-\item A \textbf{shift} moves a vertical strip up by $s$, where $s$ may be negative. It costs $2|s|$.
-\item A \textbf{turn} rotates an open rectangle, with sides parallel to the axes and of length at most one, about its center by $\pi$, or by $\pm\nf\pi2$ if it is a square, and fixes the rest of the torus. It costs the square of the longer side.
+\item A \textbf{shift} moves a vertical strip up or down by a distance $s$. It costs $2s$.
+\item A \textbf{turn} rotates a square by a quarter turn, or a rectangle by a half turn, and fixes the rest of the torus. It costs the square of the longer side.
 \end{itemize}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.62\textwidth]{figures/moves}
+\caption{The two moves: a shift of a vertical strip (left) and a quarter turn of a square (right), with their costs.}\label{f.moves}
+\end{figure}
 
 Figure~\ref{f.refine} shows how these moves divide the period of the stripes by a factor $n$, which we take even. Cut the torus into columns of width $\ell$, with $\nf1{(n\ell)}$ an integer, and each column into squares of side $\ell$. Starting from stripes of period $n\ell$, shift the right half of every column by half a period. Then each square is covered on its left half or on its right half, and a quarter turn of each square moves the covered half to the bottom. This gives stripes of period $\ell$. The turns cost one in total, since there are $\nf1{\ell^2}$ squares, but the shifts cost $n$, since there are $\nf1\ell$ columns. Repeating this at the widths $\ell=\nf1n,\nf1{n^2},\dots,n^{-J}$ carries $A$ to $A_h$ with $h=n^{-J}$, at cost about $nJ=n\log(1/h)/\log n$. This is at least a constant times $\log(1/h)$ whatever $n$ is, which is the rate of Bressan's conjecture.
 
@@ -109,33 +115,33 @@ Figure~\ref{f.refine} shows how these moves divide the period of the stripes by 
 \includegraphics[width=\textwidth]{figures/refine}
 \end{minipage}\hfill
 \begin{minipage}[c]{0.58\textwidth}
-\caption{One column with stripes of period $n\ell$ (left), after the shift of its right half by half a period (middle), and after the quarter turns of its squares, in the directions of the arrows (right).}\label{f.refine}
+\caption{One step in one column: stripes of period $n\ell$ (left), after a shift of the right half by half a period, which costs $n\ell$ (middle), and after quarter turns of the squares in the directions of the arrows, which cost $\ell$ together (right).}\label{f.refine}
 \end{minipage}
 \end{figure}
 
 The shifts can be shared between the widths. In a column of width $\ell$, the right half is shifted by $\nf{n\ell}2$, which is $n$ times half the width of the column. So one motion makes all these shifts at once: a vertical line moves across the torus from right to left, and whenever it moves by a small distance $s$, everything to its right is shifted down by $ns$. A strip that stays to the right of the line while the line moves by $\nf\ell2$ is shifted by exactly $\nf{n\ell}2$, whatever $\ell$ is. The line crosses the torus once, so this motion costs $2n$ in total. If everything else costs a constant at each width, the total cost is of order $n+J$, and taking $n=J$ gives stripes of period $J^{-J}=e^{-J\log J}$ at cost of order $J$.
 
-We therefore refine the torus column by column, as the line passes. To the right of the line the refinement is finished (Figure~\ref{f.flow}, middle), so the set there is $A_h$, and the motion moves it only by multiples of $h$, which does not change it. A column has to be turned before the line reaches it, because the narrower columns inside it are refined as the line passes over them. Until then, its right half $R$ is to the left of the line, where nothing moves. So we swap $R$ with a strip $P$ of the same width to the right of the line, and swap them back later (Figure~\ref{f.column}):
+We therefore refine the torus column by column, as the line passes. To the right of the line the refinement is finished (Figure~\ref{f.flow}, middle), so the set there is $A_h$, and the motion moves it only by multiples of $h$, which does not change it. A column has to be turned before the line reaches it, because the narrower columns inside it are refined as the line passes over them. Until then, its right half $R$ is to the left of the line, where nothing moves. So we swap $R$ with a strip $P$ of the same width to the right of the line, and swap them back later:
 \begin{enumerate}
 \item when the line is at distance $\nf{3\ell}4$ to the right of the column, swap $R$ with the strip $P$ at distance $\ell$ to its right;
 \item while the line moves by $\nf\ell2$, the content of $R$, now in $P$, is shifted by $\nf{n\ell}2$;
 \item swap $R$ and $P$ back, and turn the squares of the column.
 \end{enumerate}
-A swap can be made by half turns at a cost of order $\ell$, so the swaps, like the turns, cost a constant at each width. In Section~\ref{s.stripes} we check that the narrower columns that act between the two swaps stay in the gap between $R$ and $P$.
+A swap can be made by half turns at a cost of order $\ell$, so the swaps, like the turns, cost a constant at each width. Figure~\ref{f.scales} shows how the widths combine. Ahead of the line, a wide column has already been turned; at the line, the narrower columns inside it are refined; behind the line, the stripes are thin. The narrower columns that act between the two swaps of a column stay in the gap between $R$ and $P$, as we check in Section~\ref{s.stripes}.
 
 \begin{figure}[ht]
 \centering
-\includegraphics[width=\textwidth]{figures/column}
-\caption{One column of the finest width as the line (orange) moves from right to left; to the right of the column the stripes are already thin. From left to right: before the column acts, after the swap of its right half $R$ with $P$, when the line has moved half a column width, after the swap back, and after the quarter turns.}\label{f.column}
+\includegraphics[width=\textwidth]{figures/scales}
+\caption{Two widths combined, computed exactly, as the line (orange) moves from right to left; the right half of a wide column and the strip it is swapped with are outlined. From left to right: before the column acts; after the swap; while the swapped half moves down and narrow columns act between the two outlined strips; after the swap back and the turn of the column; after the line has passed the column.}\label{f.scales}
 \end{figure}
 
 \begin{proposition}\label{p.discrete}
-Let $n\geq8$ be a multiple of four, let $J\geq1$ be an integer, and let $h\coloneqq n^{-J}$. Then there is a sequence of shifts and turns of total cost at most $2n+15J+3$ that carries $A$ to $A_h$.
+For all integers $n,J\geq1$, a sequence of shifts and turns of total cost at most $C(n+J)$ carries $A$ to $A_h$ for some $h\leq n^{-J}$.
 \end{proposition}
 
 We prove Proposition~\ref{p.discrete} in Section~\ref{s.stripes}. Theorem~\ref{t.main} follows by taking $n=J$ and making each move by a smooth incompressible flow of comparable cost, up to a set of tiny area (Appendix~\ref{s.smooth}).
 
-The shifts of the moving line make the velocity jump across the line. In the $L^1$ norm a jump costs only its size, but in the $L^p$ norm for $p>1$ a sharp jump is expensive, which is why the construction does not contradict the theorem of \citet{cdl}. \citet*[Section~6]{hsss} showed that the estimate behind that theorem fails for the $L^1$ norm because of such a jump.
+Only the $L^1$ norm allows this. The velocity jumps across the moving line, which is cheap in $L^1$ but not in $L^p$ for $p>1$, where the conjecture holds \citep{cdl}. \citet*[Section~6]{hsss} used such a jump to show that the estimate of \citet{cdl} fails in $L^1$.
 
 \subsection{Optimality for shifts and turns}\label{s.optimal}
 
@@ -148,7 +154,7 @@ There is a constant $C$ with the following property. Let $0<\kappa<\nf12$ and $\
 \end{equation*}
 \end{theorem}
 
-The proof applies with vertical shears $(x_1,x_2)\mapsto(x_1,x_2+g(x_1))$ in place of shifts, where $g$ has bounded variation and the cost is the total variation of $g$; a shift by $s$ is the vertical shear with $g$ equal to $s$ on the strip and zero elsewhere. The formalization of Section~\ref{s.formal} extends the theorem to horizontal shears as well. The proof also shows more: if the turns of $\Psi$ cost $\rho$ and its shifts cost $\sigma$, then $\sigma+(1+\log\log(1/\varepsilon))\rho\geq c\kappa\log(1/\varepsilon)$ for small $\varepsilon$, so only the turns benefit from the factor $\log\log(1/\varepsilon)$. By Proposition~\ref{p.discrete}, Theorem~\ref{t.lower} is sharp up to constants depending only on $\kappa$. For general smooth incompressible flows, the optimal rate is unknown.
+The proof applies with vertical shears $(x_1,x_2)\mapsto(x_1,x_2+g(x_1))$ in place of shifts, where $g$ has bounded variation and the cost is the total variation of $g$; a shift up by $s$ is the vertical shear with $g$ equal to $s$ on the strip and zero elsewhere. The formalization of Section~\ref{s.formal} extends the theorem to horizontal shears as well. The proof also shows more: if the turns of $\Psi$ cost $\rho$ and its shifts cost $\sigma$, then $\sigma+(1+\log\log(1/\varepsilon))\rho\geq c\kappa\log(1/\varepsilon)$ for small $\varepsilon$, so only the turns benefit from the factor $\log\log(1/\varepsilon)$. By Proposition~\ref{p.discrete}, Theorem~\ref{t.lower} is sharp up to constants depending only on $\kappa$. For general smooth incompressible flows, the optimal rate is unknown.
 
 \subsection{Outline}
 
@@ -179,7 +185,7 @@ The proofs in this paper were found by AI agents, in a loop between GPT-6.2 Astr
 
 \section{Proof of Proposition~\ref{p.discrete}}\label{s.stripes}
 
-We first make the construction of Section~\ref{s.idea} precise. A set has \textbf{period} $p$ and \textbf{phase} $a$ in a vertical strip if it agrees there with $\{0\leq(x_2-a)\bmod p<\nf p2\}$, so a shift by $s$ adds $s$ to the phase. Throughout, $\ell$ ranges over the widths $h,nh,\dots,\nf1n$, and the \textbf{columns} of width $\ell$ are the vertical strips between consecutive multiples of $\ell$.
+Replacing $n$ by the least multiple of four that is at least $\max(n,8)$ decreases $n^{-J}$ and changes $n+J$ by at most a constant factor. So we may assume that $n\geq8$ is a multiple of four, and we let $h\coloneqq n^{-J}$. We first make the construction of Section~\ref{s.idea} precise. A set has \textbf{period} $p$ and \textbf{phase} $a$ in a vertical strip if it agrees there with $\{0\leq(x_2-a)\bmod p<\nf p2\}$, so a shift up by $s$ adds $s$ to the phase. Throughout, $\ell$ ranges over the widths $h,nh,\dots,\nf1n$, and the \textbf{columns} of width $\ell$ are the vertical strips between consecutive multiples of $\ell$.
 \begin{itemize}
 \item To \textbf{turn a column} of width $\ell$, we turn each of its squares of side $\ell$ with corners on $\ell\Z^2$ by a quarter turn. If the column has period $n\ell$, with phase zero on its left half and $\nf{n\ell}2$ on its right half, then, with the right directions, this gives period $\ell$ and phase zero (Figure~\ref{f.refine}). It costs $\ell$.
 \item A \textbf{swap} exchanges two vertical strips of width $\nf\ell2$ at distance $\ell$, together with their periods and phases. We cut the two strips and the gap between them into $\nf1\ell$ rectangles of width $2\ell$ and height $\ell$, turn each rectangle by a half turn, and then turn each of its three pieces by a half turn (Figure~\ref{f.rows}). This costs $(4+1+1+1)\ell^2$ per rectangle, so $7\ell$ in total.
@@ -191,7 +197,7 @@ We first make the construction of Section~\ref{s.idea} precise. A set has \textb
 \caption{A swap by half turns: a rectangle containing the two strips and the gap between them (left), after a half turn of the whole rectangle (middle), and after half turns of its three pieces (right). The dots mark the lower left corner of each piece.}\label{f.rows}
 \end{figure}
 
-A vertical line $\{x_1=t\}$ moves across the torus from $t=1$ to $t=0$, and $\Psi$ makes the following moves when the line reaches the given positions.
+Each move below is attached to a position $t$ of the vertical line $\{x_1=t\}$, where $t$ may exceed one, and $\Psi$ makes the moves in decreasing order of $t$, as the line moves from right to left.
 \begin{enumerate}
 \item At each odd multiple $t$ of $\nf h8$ in $(0,1)$, shift the strip $(t,1)\times(\R/\Z)$ to the right of the line down by $\nf{nh}4$.
 \item For each width $\ell$ and each column $[e-\ell,e)\times(\R/\Z)$ of width $\ell$, let $R\coloneqq[e-\nf\ell2,e)\times(\R/\Z)$ be its right half and $P\coloneqq[e+\ell,e+\nf{3\ell}2)\times(\R/\Z)$.
@@ -285,7 +291,7 @@ For a shift, we smooth the jumps of the velocity, which does not change the cost
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{t.main}]
-We take the moves of Proposition~\ref{p.discrete} with $J=n$ and run the flows of Lemma~\ref{l.turn} one after the other, after smooth changes of time that are flat at the ends, with exceptional sets of total area less than $h^2$. This gives a smooth divergence-free field of cost at most $C_1n$ whose flow carries $A$ to $A_h$ outside a set of area less than $h^2$. We let $n$ be the largest multiple of four with $C_1n\leq M$, so that $h=e^{-n\log n}\leq\varepsilon^2$ if $M\geq M_0$ and $c$ is small.
+We take the moves of Proposition~\ref{p.discrete} with $J=n$ and run the flows of Lemma~\ref{l.turn} one after the other, after smooth changes of time that are flat at the ends, with exceptional sets of total area less than $h^2$. This gives a smooth divergence-free field of cost at most $C_1n$ whose flow carries $A$ to $A_h$ outside a set of area less than $h^2$. We let $n$ be the largest integer with $C_1n\leq M$, so that $h\leq e^{-n\log n}\leq\varepsilon^2$ if $M\geq M_0$ and $c$ is small.
 
 On each vertical line, $\one_{A_h}-\nf12$ is the derivative of a periodic function bounded by $\nf h8$. Integrating by parts on vertical lines therefore bounds $|\int(\one_{A_h}-\nf12)u|$ by $\nf h8$ times the integral over $x_1$ of the total variation of $u$ on the line through $x_1$. This is at most $\nf h8\|\nabla u\|_{L^2}$ if $u$ is smooth, and at most $\nf{\varepsilon h}2$ if $u$ is the indicator of a ball of radius $\varepsilon<\nf14$. Since $\Phi(1,A)$ differs from $A_h$ on a set of area less than $h^2\leq\varepsilon^4$, both bounds of Theorem~\ref{t.main} follow.
 \end{proof}
