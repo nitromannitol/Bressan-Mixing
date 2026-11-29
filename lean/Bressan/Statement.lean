@@ -639,3 +639,23 @@ def ShearAreaBound : Prop :=
       volume.real (shearWitnessSet ms 2) ≤ 2917 * V * H
 
 end Bressan.TwoDirections
+
+namespace Bressan.ShortPaper
+
+/-- The projection of the Euclidean plane onto the unit torus. -/
+def project (p : Plane) : Turns.TwoTorus :=
+  ((p 0 : UnitAddCircle), (p 1 : UnitAddCircle))
+
+/-- The derivative of a test function in coordinate direction `i`. -/
+def coordinateDerivative (g : Plane → ℝ) (i : Fin 2) (p : Plane) : ℝ :=
+  fderiv ℝ g p (EuclideanSpace.single i 1)
+
+/-- The inhomogeneous Sobolev norm of a smooth periodic test function. -/
+def testNorm (g : Plane → ℝ) : ℝ :=
+  Real.sqrt (∫ p in unitCell, g p ^ 2 + ∑ i : Fin 2, coordinateDerivative g i p ^ 2)
+
+/-- Pairing of the centered indicator of a periodic set with a test function. -/
+def pairing (E : Set Plane) (g : Plane → ℝ) : ℝ :=
+  ∫ p in unitCell, (E.indicator (fun _ => (1 : ℝ)) p - 1 / 2) * g p
+
+end Bressan.ShortPaper

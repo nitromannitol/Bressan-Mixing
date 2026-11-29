@@ -2,6 +2,8 @@
 
 Ahmed Bou-Rabee and William Cooperman
 
+> **The paper we are writing now, for arXiv:** *Mixing with shears and rotations* — [PDF](paper/bressan.pdf) · [LaTeX](paper/bressan.tex) · [notes on the draft](paper/README.md)
+
 [![Lean build](https://github.com/nitromannitol/Bressan-Mixing/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/nitromannitol/Bressan-Mixing/actions/workflows/lean.yml) [![Comparator](https://github.com/nitromannitol/Bressan-Mixing/actions/workflows/comparator.yml/badge.svg?branch=main)](https://github.com/nitromannitol/Bressan-Mixing/actions/workflows/comparator.yml)
 
 Bressan (2003) stated two conjectures on the cost of rearranging a fluid by a smooth, nearly incompressible flow, where the cost is the integral over space and time of the spatial gradient of the velocity. The first asserts that mixing the lower and upper halves of the torus to scale $\varepsilon$ in unit time costs at least a constant times $\log(1/\varepsilon)$. The second asserts the same lower bound for separating, to distance one, two sets of unit area that are $\varepsilon$-close, that is, matched by a measure-preserving map that moves each point by at most $\varepsilon$. We show that both conjectures are false: for every sufficiently small $\varepsilon$, each rearrangement can be done by a smooth area-preserving flow of cost $O(\log(1/\varepsilon)/\log\log(1/\varepsilon))$.
@@ -85,6 +87,7 @@ The Lean 4 proof in [lean/](lean/README.md) proves Theorem 1 and Corollaries 2 a
 
 | File | Contents |
 | --- | --- |
+| [paper/bressan.pdf](paper/bressan.pdf) | **The paper we are writing for submission to arXiv**: *Mixing with shears and rotations*, a short paper on the counterexample to Conjecture 1 and its optimality among turns and vertical shears ([folder](paper/README.md)) |
 | [proofs/sweeping-parallel-bands.pdf](proofs/sweeping-parallel-bands.pdf) | The paper *A counterexample to Bressan's mixing conjecture*, on Conjecture 1 |
 | [proofs/separating-close-sets-in-the-plane.pdf](proofs/separating-close-sets-in-the-plane.pdf) | The paper *Mixing at bounded speed and separating nearby sets in the plane*, on Conjecture 2 and on the speed of the mixing flow |
 | [proofs/turns-and-shears.pdf](proofs/turns-and-shears.pdf) | The paper *Mixing by turns and shears*, on the optimal cost of mixing by compositions of half turns of rectangles, quarter turns of squares and vertical shears |

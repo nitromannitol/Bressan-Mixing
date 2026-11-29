@@ -149,7 +149,7 @@ private theorem eVariationOn_Icc_int {g : ℝ → ℝ} (hg : Function.Periodic g
 
 /-- A `1`-periodic function of bounded variation on `[0, 1]` has finite variation on every
 interval of length at most `1`. -/
-private theorem eVariationOn_Ico_ne_top {g : ℝ → ℝ} (hg : Function.Periodic g 1)
+theorem eVariationOn_Ico_ne_top {g : ℝ → ℝ} (hg : Function.Periodic g 1)
     (hbv : BoundedVariationOn g (Icc 0 1)) {α ℓ : ℝ} (hℓ : ℓ ≤ 1) :
     eVariationOn g (Ico α (α + ℓ)) ≠ ∞ := by
   have h1 : Ico α (α + ℓ) ⊆ Icc (⌊α⌋ : ℝ) (⌊α⌋ + 2) := by
@@ -171,13 +171,13 @@ private theorem eVariationOn_Ico_ne_top {g : ℝ → ℝ} (hg : Function.Periodi
 
 /-- The difference of the values of a function at two points of a set is at most its variation on
 the set, when this variation is finite. -/
-private theorem abs_sub_le_eVariationOn {g : ℝ → ℝ} {s : Set ℝ} (hs : eVariationOn g s ≠ ∞)
+theorem abs_sub_le_eVariationOn {g : ℝ → ℝ} {s : Set ℝ} (hs : eVariationOn g s ≠ ∞)
     {x y : ℝ} (hx : x ∈ s) (hy : y ∈ s) : |g x - g y| ≤ (eVariationOn g s).toReal := by
   rw [← Real.dist_eq, dist_edist]
   exact ENNReal.toReal_mono hs (eVariationOn.edist_le g hx hy)
 
 /-- A `1`-periodic function takes the same value at two lifts of a point of the circle. -/
-private theorem periodic_eq_of_coe_eq {g : ℝ → ℝ} (hg : Function.Periodic g 1) {x y : ℝ}
+theorem periodic_eq_of_coe_eq {g : ℝ → ℝ} (hg : Function.Periodic g 1) {x y : ℝ}
     (h : (x : UnitAddCircle) = (y : UnitAddCircle)) : g x = g y := by
   have := congrArg hg.lift h
   simpa only [Function.Periodic.lift_coe] using this
@@ -254,7 +254,7 @@ private theorem exists_dyadic_arc {ε : ℝ} (hε : 0 < ε) {x₀ δ : ℝ} (h0 
 
 /-- For two points `x₁, x₂` of the circle there is an arc `Γ` of `𝒟` with
 `|Γ| ≤ 4 max ε (dist x₁ x₂)` that contains lifts of `x₁` and `x₂`. -/
-private theorem exists_arc {ε : ℝ} (hε : 0 < ε) (x₁ x₂ : UnitAddCircle) :
+theorem exists_arc {ε : ℝ} (hε : 0 < ε) (x₁ x₂ : UnitAddCircle) :
     ∃ Γ ∈ arcs ε, 0 < Γ.2 ∧ Γ.2 ≤ 1 ∧ Γ.2 ≤ 4 * max ε (dist x₁ x₂) ∧
       ∃ y₁ ∈ Ico Γ.1 (Γ.1 + Γ.2), ∃ y₂ ∈ Ico Γ.1 (Γ.1 + Γ.2),
         (y₁ : UnitAddCircle) = x₁ ∧ (y₂ : UnitAddCircle) = x₂ := by

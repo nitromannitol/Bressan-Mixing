@@ -79,3 +79,7 @@ import Bressan.TwoDirectionsTheorem
 import Bressan.TwoDirectionsSharpness
 import Bressan.TwoDirectionsArea
 import Bressan.TwoDirectionsIncrements
+import Bressan.ShortPaperConstruction
+import Bressan.ShortPaperLower
+import Bressan.ShortPaperUpper
+import Bressan.ShortPaperTurn
