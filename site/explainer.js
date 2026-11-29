@@ -157,8 +157,11 @@
     ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
     ctx.restore();
   }
+  // A page can set window.QUIET_LABELS = true to draw the figures without text labels.
+  const QUIET = typeof window !== 'undefined' && !!window.QUIET_LABELS;
   function label(ctx, text, x, y, opt) {
     // Text with optional subscript: label(ctx, ['R', 'I'], ...).
+    if (QUIET) return;
     opt = opt || {};
     ctx.save();
     ctx.fillStyle = opt.color || theme.ink;
@@ -665,10 +668,10 @@
         ctx.lineTo(v.sx(N), prev); ctx.stroke();
         ctx.fillStyle = theme.muted; ctx.font = '12px system-ui, sans-serif';
         const jumps = 2 * st.m.strips.length, delta = F(d);
-        ctx.fillText(jumps + ' jumps of size ' + delta.replace(/\\tfrac\{(\d+)\}\{(\d+)\}/, '$1/$2') + ', total variation ' + fmt(jumps * d / N, 0), v.left, base + h + 18);
+        if (!QUIET) ctx.fillText(jumps + ' jumps of size ' + delta.replace(/\\tfrac\{(\d+)\}\{(\d+)\}/, '$1/$2') + ', total variation ' + fmt(jumps * d / N, 0), v.left, base + h + 18);
       } else {
         ctx.fillStyle = theme.muted; ctx.font = '12px system-ui, sans-serif';
-        ctx.fillText('Profile of the shear (this map is not a shear)', v.left, base + h + 18);
+        if (!QUIET) ctx.fillText('Profile of the shear (this map is not a shear)', v.left, base + h + 18);
       }
       ctx.restore();
     },
@@ -837,7 +840,7 @@
         frame(ctx, v);
         ctx.save(); ctx.fillStyle = theme.muted; ctx.font = '12px system-ui, sans-serif';
         const lab = st && st.m.label !== undefined ? 't = ' + (st.m.label / N).toFixed(4) : '';
-        ctx.fillText((k < fw || (k === fw && a === 0) ? 'W' : 'W⁻¹') + (k > 0 || a > 0 ? '   ' + lab : ''), v.left, v.top + v.height + 17);
+        if (!QUIET) ctx.fillText((k < fw || (k === fw && a === 0) ? 'W' : 'W⁻¹') + (k > 0 || a > 0 ? '   ' + lab : ''), v.left, v.top + v.height + 17);
         ctx.restore();
       },
       onClick(P, x, y) {
@@ -975,8 +978,8 @@
         }
         ctx.textAlign = 'center';
         for (let n = 8; n <= 64; n += 8) ctx.fillText(String(n), X(n), Ht - padB + 16);
-        ctx.fillText('n = B = J', (padL + W - padR) / 2, Ht - 4);
-        ctx.textAlign = 'left'; ctx.fillText('Cost of the shears divided by log(1/h)', padL - 30, 12);
+        if (!QUIET) ctx.fillText('n = B = J', (padL + W - padR) / 2, Ht - 4);
+        ctx.textAlign = 'left'; if (!QUIET) ctx.fillText('Cost of the shears divided by log(1/h)', padL - 30, 12);
         const series = [
           { key: 'direct', color: theme.ink, name: 'separate shears' },
           { key: 'sweep', color: theme.accent, name: 'one family' },

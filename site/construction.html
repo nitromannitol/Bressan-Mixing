@@ -10,6 +10,7 @@
 <style>
   figure .now, figure .readout { display: none; }
 </style>
+<script>window.QUIET_LABELS = true;</script>
 <script defer src="vendor/katex/katex.min.js"></script>
 <script defer src="vendor/katex/contrib/auto-render.min.js"></script>
 <script defer src="construction.js"></script>
@@ -43,10 +44,10 @@
 </aside>
 
 <p>This page explains, step by step, the construction in the paper <a href="../paper/bressan.pdf"><i>Mixing with shears and rotations</i></a> by Ahmed Bou-Rabee and William Cooperman.</p>
-<p>We start with the <strong>torus</strong>, a square whose left and right edges are glued together, and whose top and bottom edges are glued together. Its lower half is blue. We want to stir the torus so that, at the end, the blue set is a family of thin horizontal stripes, alternately blue and white. Then every disk that is large compared with the stripes is about half blue, so the two colors are mixed.</p>
+<p>The lower half of the torus is blue. We want to stir the torus so that, at the end, the blue set is a family of thin horizontal stripes, alternately blue and white. Then every disk that is large compared with the stripes is about half blue, so the two colors are mixed.</p>
 <p>Stirring has a cost. We use only two kinds of moves, and we need to know what each one costs.</p>
 <ul>
-  <li><strong>Translating a vertical strip</strong> up or down by some distance, while everything else stays put, costs twice that distance. The cost of a flow is the total amount by which its velocity changes from point to point, and here the velocity jumps by the distance at each of the two edges of the strip.</li>
+  <li><strong>Translating a vertical strip</strong> up or down by some distance, while everything else stays put, costs twice that distance, since the velocity jumps by the distance at each of the two edges of the strip.</li>
   <li><strong>Turning a square</strong> by a quarter turn about its center costs about the square of its side. Small squares are cheap: turning all the squares of a grid costs about the same, however fine the grid, because the number of squares grows exactly as the cost of each one shrinks.</li>
 </ul>
 <p>The whole point of the construction is to keep the translations cheap.</p>
