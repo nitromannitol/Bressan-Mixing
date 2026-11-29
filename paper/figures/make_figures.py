@@ -99,8 +99,8 @@ def refine():
     plt.close(fig)
 
 
-def parking():
-    """Schematic of one parking, n = 4, column [-1, 0) of width 1 and height
+def column():
+    """Schematic of one column during the sweep, n = 4, column [-1, 0) of width 1 and height
     n = 4, R = [-1/2, 0), P = [1, 3/2).  Fine stripes are drawn in one tone.
     Panels: before; after the turn; after the swap; the line has moved 1/2;
     after the swap back.  Narrower columns are not drawn."""
@@ -141,15 +141,15 @@ def parking():
                 solid_capstyle='butt')
         if k < 4:
             _arrow(ax, (ox + W + 0.15 * gap, H / 2), (ox + W + 0.85 * gap, H / 2))
-    fig.savefig(os.path.join(HERE, 'parking.pdf'), metadata=META)
+    fig.savefig(os.path.join(HERE, 'column.pdf'), metadata=META)
     plt.close(fig)
 
 
 def sweep():
     """The sweep near one column of width 1 (n = 4), with the position x_1
-    horizontal and the position t of the line vertical.  The column waits for
-    t in [1/4, 3/4], with R = [-1/2, 0) (outlined) and P = [1, 3/2) (solid);
-    the columns of width 1/4 wait in smaller boxes near the line."""
+    horizontal and the position t of the line vertical.  Its two swaps are at
+    t = 1/4 and t = 3/4, with R = [-1/2, 0) (outlined) and P = [1, 3/2) (solid);
+    the columns of width 1/4 have smaller boxes near the line."""
     LIGHT = '#8FB0D8'
     fig = plt.figure(figsize=(3.0, 2.0))
     ax = fig.add_axes([0.06, 0.06, 0.92, 0.9])
@@ -253,8 +253,8 @@ if __name__ == '__main__':
     maps = c.construction()
     flow(maps)
     refine()
-    parking()
+    column()
     sweep()
     exchange_rows()
     turn()
-    print('wrote flow.pdf, refine.pdf, parking.pdf, sweep.pdf, rows.pdf, turn.pdf')
+    print('wrote flow.pdf, refine.pdf, column.pdf, sweep.pdf, rows.pdf, turn.pdf')

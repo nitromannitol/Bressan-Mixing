@@ -138,12 +138,12 @@ The main idea is to make the shifts of all widths at once, at total cost $2n$. W
 \item just after the line passes a column of width $\ell$, turn the column and swap its right half $R$ with a strip $P$ to the right of the line;
 \item when the line has moved another $\nf\ell2$, swap $R$ and $P$ back.
 \end{enumerate}
-To the right of the line the picture is still $A_h$, which the shifts do not change. While the line moves by $\nf\ell2$, the right half is in $P$ and rises by $\nf{n\ell}2$, which is exactly what it needs (Figure~\ref{f.parking}). Each column acts after the narrower columns inside it, and the narrower columns that act between its two swaps stay between $R$ and $P$ (Figure~\ref{f.schedule}). The swaps, like the turns, cost a constant at each width, so the total cost is of order $n+J$, and $n=J$ gives period $J^{-J}=e^{-J\log J}$ at cost of order $J$.
+To the right of the line the picture is still $A_h$, which the shifts do not change. While the line moves by $\nf\ell2$, the right half is in $P$ and rises by $\nf{n\ell}2$, which is exactly what it needs (Figure~\ref{f.column}). Each column acts after the narrower columns inside it, and the narrower columns that act between its two swaps stay between $R$ and $P$ (Figure~\ref{f.schedule}). The swaps, like the turns, cost a constant at each width, so the total cost is of order $n+J$, and $n=J$ gives period $J^{-J}=e^{-J\log J}$ at cost of order $J$.
 
 \begin{figure}[ht]
 \centering
-\includegraphics[width=\textwidth]{figures/parking}
-\caption{One column during the sweep, as we build $A$ from $A_h$, with the line in black. From left to right: before the column acts, after its turn, after the swap of its right half $R$ with $P$, when the line has moved half a column width, and after the swap back. Fine stripes are drawn in a uniform tone, and narrower columns are not drawn.}\label{f.parking}
+\includegraphics[width=\textwidth]{figures/column}
+\caption{One column during the sweep, as we build $A$ from $A_h$, with the line in black. From left to right: before the column acts, after its turn, after the swap of its right half $R$ with $P$, when the line has moved half a column width, and after the swap back. Fine stripes are drawn in a uniform tone, and narrower columns are not drawn.}\label{f.column}
 \end{figure}
 
 \begin{figure}[ht]
@@ -218,7 +218,7 @@ A vertical line $\{x_1=t\}$ moves across the torus from $t=0$ to $t=1$, and $W$ 
 \item At $e+\nf{3\ell}4$, if $e\leq1-2\ell$, swap $R$ and $P$ back.
 \end{enumerate}
 \end{enumerate}
-So, between the two swaps of a column, its right half is in $P$, to the right of the line, while the line moves by $\nf\ell2$ (Figures~\ref{f.parking} and~\ref{f.schedule}). The last two columns of each width have no room on their right, so they shift their right half directly.
+So, between the two swaps of a column, its right half is in $P$, to the right of the line, while the line moves by $\nf\ell2$ (Figures~\ref{f.column} and~\ref{f.schedule}). The last two columns of each width have no room on their right, so they shift their right half directly.
 
 \begin{proof}[Proof of Proposition~\ref{p.discrete}]
 \emph{Step 1.} We show that between the two swaps of a column, every other column acts in the gap between its strips $R$ and $P$. Between the two swaps of a column of width $\ell$, the line is between $e+\nf\ell4$ and $e+\nf{3\ell}4$, strictly between the consecutive multiples $e$ and $e+\ell$ of $\ell$. Wider columns act only at multiples of $\ell$, since four divides $n$, and the other columns of width $\ell$ act between other multiples of $\ell$. So every column that acts in between has width at most $\nf\ell n$, and its moves change only points within twice its width of the line, hence within $\nf\ell4$ of the line. These points lie in the gap between $R$ and $P$. The same reasoning shows that no two columns act at the same position of the line.
