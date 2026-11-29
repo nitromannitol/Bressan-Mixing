@@ -88,14 +88,6 @@ There are constants $c>0$ and $M_0$ with the following property. For every $M\ge
 
 We now briefly describe the main idea of the construction, which uses the two moves displayed in Figure~\ref{f.refine}. A \textbf{shift} moves a vertical strip up or down by a distance $s$ and costs $2s$. A \textbf{turn} rotates a square of side length $\ell$ by a quarter turn and costs $\ell^2$.
 
-For $h>0$ with $\nf1h$ an integer, let
-\begin{equation*}
-A_h\coloneqq\{x\in \T^2:0\leq x_2\bmod h<\nf h2\}
-\end{equation*}
-be the horizontal stripes of period $h$, so that $A_1=A$. Figure~\ref{f.flow} shows $A$ on the left and $A_h$, for a small $h$, on the right. It is enough to carry $A$ to $A_h$ for some $h$ smaller than $\varepsilon$.
-
-Figure~\ref{f.refine} shows how to divide the period of the stripes by a factor $n$: in every column of width $\ell$, shift the right half by half a period, and then turn each square of side $\ell$. The shifts cost $n$ and the turns cost one. Repeating this $J$ times gives $A_h$ with $h=n^{-J}$ at a cost of about $nJ$, which is at least a constant times $\log(1/h)$ for every $n$: the rate of Bressan's conjecture.
-
 \begin{figure}[ht]
 \centering
 \begin{minipage}[c]{0.44\textwidth}
@@ -107,7 +99,23 @@ Figure~\ref{f.refine} shows how to divide the period of the stripes by a factor 
 \end{minipage}
 \end{figure}
 
-The main observation is that the shifts, which dominate this cost, can be shared between the steps. In every column, the right half moves by $n$ times half the width of the column. So a single motion makes all of these shifts: a vertical line moves across the torus from right to left, and whenever it moves by a small distance $s$, everything to its right moves down by $ns$. The right half of a column of width $\ell$, if it stays to the right of the line while the line moves by $\nf\ell2$, then moves down by $\nf{n\ell}2$, as required, whatever $\ell$ is. The line crosses the torus once, so this motion costs $2n$ in total. We refine the torus column by column as the line passes. Each right half must move before the line reaches its column, so we carry it across the line with turns and bring it back once it has moved. These turns cost a constant at each step, like the others, so the total cost is of order $n+J$. Taking $n=J$ gives stripes of period $J^{-J}=e^{-J\log J}$ at a cost of order $J$.
+For $h>0$ with $\nf1h$ an integer, let
+\begin{equation*}
+A_h\coloneqq\{x\in \T^2:0\leq x_2\bmod h<\nf h2\}
+\end{equation*}
+be the horizontal stripes of period $h$, so that $A_1=A$. Figure~\ref{f.flow} shows $A$ on the left and $A_h$, for a small $h$, on the right. It is enough to carry $A$ to $A_h$ for some $h$ smaller than $\varepsilon$.
+
+Figure~\ref{f.naive} shows the simplest way to carry $A$ to $A_h$. At each step, we cut the torus into columns $n$ times narrower than the period of the stripes, shift the right half of every column by half a period, and turn every square. Each step divides the period by $n$, so $J$ steps give $A_h$ with $h=n^{-J}$. At each step the turns cost one in total, but the shifts cost $n$, so the total cost is about $nJ$. This is at least a constant times $\log(1/h)$ for every $n$, which is the rate of Bressan's conjecture.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{figures/naive}
+\caption{The simplest construction: two steps, each made of shifts of the right halves of the columns followed by quarter turns of the squares.}\label{f.naive}
+\end{figure}
+
+The main observation is that the shifts, which make this construction expensive, can be shared between the steps. In a column of width $\ell$, the right half is shifted by $\nf{n\ell}2$, that is, by $n$ times half the width of the column. So one motion makes all these shifts at once: a vertical line crosses the torus from right to left, and everything to its right moves down $n$ times as fast as the line moves. A right half that stays to the right of the line while the line moves by half the width of its column is then shifted by exactly the right amount, whatever the width. This motion costs $2n$, once for all the steps.
+
+To use it, we refine the torus column by column as the line passes. A column must be turned before the line reaches it, because the narrower columns inside it are refined as the line passes over them. So its right half has to be shifted while it is still to the left of the line, where nothing moves. We therefore carry the right half across the line with turns, and bring it back once it has moved. These turns cost a constant at each step, so the total cost is of order $n+J$, and $n=J$ gives stripes of period $J^{-J}=e^{-J\log J}$ at a cost of order $J$.
 
 \begin{proposition}\label{p.discrete}
 There is a constant $C$ with the following property. For all integers $n,J\geq1$, a sequence of shifts and turns of total cost at most $C(n+J)$ carries $A$ to $A_h$ for some $h\leq n^{-J}$.

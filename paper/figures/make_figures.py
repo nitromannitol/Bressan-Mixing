@@ -240,9 +240,64 @@ def scales():
     plt.close(fig)
 
 
+
+def naive():
+    """The simplest construction, n = 4, computed exactly on 64 x 64 cells:
+    A; the right halves of the columns of width 1/4 shifted by half a period;
+    the squares turned, which gives A_{1/4}; the same with width 1/16, which
+    gives A_{1/16}."""
+    import numpy as np
+    N = 64
+    X, Y = np.meshgrid(np.arange(N), np.arange(N), indexing='ij')
+    M = Y < N // 2
+    shots = [M.copy()]
+
+    def turn_all(M, L):
+        Xl, Yl = np.meshgrid(np.arange(L), np.arange(L), indexing='ij')
+        M = M.copy()
+        for x0 in range(0, N, L):
+            for y0 in range(0, N, L):
+                sq = M[x0:x0 + L, y0:y0 + L]
+                left = sq[:L // 2].all() and not sq[L // 2:].any()
+                right = sq[L // 2:].all() and not sq[:L // 2].any()
+                assert left or right
+                new = np.zeros_like(sq)
+                if left:
+                    new[L - 1 - Yl, Xl] = sq[Xl, Yl]
+                else:
+                    new[Yl, L - 1 - Xl] = sq[Xl, Yl]
+                M[x0:x0 + L, y0:y0 + L] = new
+        return M
+    for L in (16, 4):                       # column widths, in cells
+        M = M.copy()
+        for x0 in range(0, N, L):
+            M[x0 + L // 2:x0 + L, :] = np.roll(M[x0 + L // 2:x0 + L, :], -2 * L, axis=1)
+        shots.append(M.copy())
+        M = turn_all(M, L)
+        shots.append(M.copy())
+    assert np.array_equal(M, (Y % 4) < 2)
+    gap = 20
+    W = 5 * N + 4 * gap
+    fig = plt.figure(figsize=(6.5, 6.5 * (N + 2) / W))
+    ax = fig.add_axes([0, 0, 1, 1])
+    ax.set_xlim(0, W)
+    ax.set_ylim(-1, N + 1)
+    ax.axis('off')
+    for k, M in enumerate(shots):
+        ox = k * (N + gap)
+        ax.add_patch(Rectangle((ox, 0), N, N, facecolor=PALE, linewidth=0))
+        blue_patch(ax, M, ox)
+        if k < 4:
+            _arrow(ax, (ox + N + 0.15 * gap, N / 2), (ox + N + 0.85 * gap, N / 2))
+            ax.text(ox + N + gap / 2, N / 2 + 3, 'shift' if k % 2 == 0 else 'turn',
+                    ha='center', va='bottom', fontsize=7)
+    fig.savefig(os.path.join(HERE, 'naive.pdf'), metadata=META)
+    plt.close(fig)
+
 if __name__ == '__main__':
     maps = c.construction()
     flow(maps)
     refine()
+    naive()
     scales()
-    print('wrote flow.pdf, refine.pdf, scales.pdf')
+    print('wrote flow.pdf, refine.pdf, naive.pdf, scales.pdf')
