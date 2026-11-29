@@ -88,8 +88,6 @@ There are constants $c>0$ and $M_0$ with the following property. For every $M\ge
 
 Equivalently, mixing up to scale $\varepsilon$ costs only of order $\log(1/\varepsilon)/\log\log(1/\varepsilon)$, while the conjecture asserts that it costs at least a constant times $\log(1/\varepsilon)$.
 
-\subsection{The construction}\label{s.idea}
-
 For $h>0$ with $\nf1h$ an integer, let
 \begin{equation*}
 A_h\coloneqq\{x\in \T^2:0\leq x_2\bmod h<\nf h2\}
@@ -114,13 +112,7 @@ Turns alone and shear flows alone mix at most exponentially fast in their cost, 
 There are constants $c>0$ and $h_0>0$ with the following property. If $h\leq h_0$ and $\nf1h$ is an integer, then every sequence of shifts and turns that carries $A$ to $A_h$ costs at least $c\log(1/h)/\log\log(1/h)$.
 \end{theorem}
 
-The same bound holds for mixing up to scale $\varepsilon$ (Proposition~\ref{p.scale}), and the Lean repository of this project, linked in Section~\ref{s.formal}, proves it for half turns of rectangles and shears in both directions.
-
-\subsection{Outline}
-
-In Section~\ref{s.stripes} we prove Proposition~\ref{p.discrete}. We write the construction as an explicit list of moves and track what it does, column by column. The main point is that columns of different widths do not interfere: the columns that act between the two swaps of a column are much narrower and lie between the two swapped strips. In Appendix~\ref{s.smooth} we make the moves by smooth flows, deduce Theorem~\ref{t.main}, and prove the lower bound for mixing up to scale $\varepsilon$.
-
-In Section~\ref{s.lower} we prove Theorem~\ref{t.lower}. As \citet*{cdl} did for flows, we follow the logarithm of the distance between two points, here half a period of $A_h$ apart. One of them ends in $A$ and the other does not, so for many pairs the logarithm grows by about $\log(1/h)$. We give the vertical distance less weight, dividing it by $1+\log(1/h)$. Then, on average, a shift increases the logarithm by at most twice its cost, while a turn increases it by at most a constant times $1+\log\log(1/h)$ times its cost.
+We prove Theorem~\ref{t.lower} in Section~\ref{s.lower}. The same bound holds for mixing up to scale $\varepsilon$ (Proposition~\ref{p.scale}), and the Lean repository of this project, linked in Section~\ref{s.formal}, proves it for half turns of rectangles and shears in both directions.
 
 \subsection{Notation and conventions}
 
@@ -145,17 +137,11 @@ The proofs in this paper were found by AI agents, in a loop between GPT-6.2 Astr
 
 \section{Proof of Proposition~\ref{p.discrete}}\label{s.stripes}
 
-Replacing $n$ by the least multiple of four that is at least $\max(n,8)$ decreases $n^{-J}$ and changes $n+J$ by at most a constant factor. So we may assume that $n\geq8$ is a multiple of four, and we let $h\coloneqq n^{-J}$. Figure~\ref{f.moves} shows the two moves. A set has \textbf{period} $p$ and \textbf{phase} $a$ in a vertical strip if it agrees there with $\{0\leq(x_2-a)\bmod p<\nf p2\}$, so a shift up by $s$ adds $s$ to the phase. Throughout, $\ell$ ranges over the widths $h,nh,\dots,\nf1n$, and the \textbf{columns} of width $\ell$ are the vertical strips between consecutive multiples of $\ell$.
+Replacing $n$ by the least multiple of four that is at least $\max(n,8)$ decreases $n^{-J}$ and changes $n+J$ by at most a constant factor. So we may assume that $n\geq8$ is a multiple of four, and we let $h\coloneqq n^{-J}$. A set has \textbf{period} $p$ and \textbf{phase} $a$ in a vertical strip if it agrees there with $\{0\leq(x_2-a)\bmod p<\nf p2\}$, so a shift up by $s$ adds $s$ to the phase. Throughout, $\ell$ ranges over the widths $h,nh,\dots,\nf1n$, and the \textbf{columns} of width $\ell$ are the vertical strips between consecutive multiples of $\ell$.
 \begin{itemize}
 \item To \textbf{turn a column} of width $\ell$, we turn each of its squares of side $\ell$ with corners on $\ell\Z^2$ by a quarter turn. If the column has period $n\ell$, with phase zero on its left half and $\nf{n\ell}2$ on its right half, then, with the right directions, this gives period $\ell$ and phase zero (Figure~\ref{f.refine}). It costs $\ell$.
-\item A \textbf{swap} of two vertical strips of width $\nf\ell2$ at distance $\ell$ turns by a half turn, that is, by two quarter turns, each square of side $2\ell$ that contains the two strips and the gap between them, and then each square of side $\nf\ell2$ in the two strips and each square of side $\ell$ in the gap (Figure~\ref{f.rows}). All these squares have their corners on the grid of their side. Within each square of side $2\ell$, each strip moves to the place of the other with the order of its squares of side $\nf\ell2$ reversed, and the two halves of the gap are exchanged. A swap costs $4\ell+2\ell+2\ell=8\ell$.
+\item A \textbf{swap} of two vertical strips of width $\nf\ell2$ at distance $\ell$ turns by a half turn, that is, by two quarter turns, each square of side $2\ell$ that contains the two strips and the gap between them, and then each square of side $\nf\ell2$ in the two strips and each square of side $\ell$ in the gap. All these squares have their corners on the grid of their side. Within each square of side $2\ell$, each strip moves to the place of the other with the order of its squares of side $\nf\ell2$ reversed, and the two halves of the gap are exchanged. A swap costs $4\ell+2\ell+2\ell=8\ell$.
 \end{itemize}
-
-\begin{figure}[ht]
-\centering
-\includegraphics[width=0.62\textwidth]{figures/moves}
-\caption{The two moves: a shift of a vertical strip (left) and a quarter turn of a square (right), with their costs.}\label{f.moves}
-\end{figure}
 
 \begin{figure}[ht]
 \centering
@@ -168,12 +154,6 @@ Replacing $n$ by the least multiple of four that is at least $\max(n,8)$ decreas
 \end{minipage}
 \end{figure}
 
-\begin{figure}[ht]
-\centering
-\includegraphics[width=0.7\textwidth]{figures/rows}
-\caption{A swap: a square containing the two strips and the gap (left), after its half turn (middle), and after the half turns of the smaller squares (right). Shades show the order of the smaller squares, and dots mark their lower left corners.}\label{f.rows}
-\end{figure}
-
 Each move below is attached to a position $t$ of the vertical line $\{x_1=t\}$, where $t$ may exceed one, and $\Psi$ makes the moves in decreasing order of $t$, as the line moves from right to left.
 \begin{enumerate}
 \item At each odd multiple $t$ of $\nf h8$ in $(0,1)$, shift the strip $(t,1)\times(\R/\Z)$ to the right of the line down by $\nf{nh}4$.
@@ -183,23 +163,12 @@ Each move below is attached to a position $t$ of the vertical line $\{x_1=t\}$, 
 \item At $e+\nf\ell4$, if $e\leq1-2\ell$, swap $R$ and $P$ back; otherwise shift $R$ down by $\nf{n\ell}2$. Then turn the column.
 \end{enumerate}
 \end{enumerate}
-So a column turns before the line reaches it, and thus before the narrower columns inside it act. Between its two swaps, its right half is in $P$, to the right of the line, while the line moves by $\nf\ell2$, and the shifts of the first item move it down by exactly $\nf{n\ell}2$ (Figures~\ref{f.scales} and~\ref{f.schedule}). The last two columns of each width have no room on their right, so they shift their right half directly.
+So a column turns before the line reaches it, and thus before the narrower columns inside it act. Between its two swaps, its right half is in $P$, to the right of the line, while the line moves by $\nf\ell2$, and the shifts of the first item move it down by exactly $\nf{n\ell}2$ (Figure~\ref{f.scales}). The last two columns of each width have no room on their right, so they shift their right half directly.
 
 \begin{figure}[ht]
 \centering
 \includegraphics[width=\textwidth]{figures/scales}
 \caption{Two widths combined, computed exactly, as the line (orange) moves from right to left; the right half of a wide column and the strip it is swapped with are outlined. From left to right: before the column acts; after the swap; while the swapped half moves down and narrow columns act between the two outlined strips; after the swap back and the turn of the column; after the line has passed the column.}\label{f.scales}
-\end{figure}
-
-\begin{figure}[t]
-\centering
-\begin{minipage}[c]{0.46\textwidth}
-\centering
-\includegraphics[width=\textwidth]{figures/sweep}
-\end{minipage}\hfill
-\begin{minipage}[c]{0.5\textwidth}
-\caption{The moves near one column, with the position $x_1$ horizontal and time vertical. The line (orange) moves to the left, and everything to its right (shaded) moves down. Between the two swaps (arrows), $R$ (outlined) and $P$ (solid) are exchanged, and narrower columns (light) act between them.}\label{f.schedule}
-\end{minipage}
 \end{figure}
 
 \begin{proof}[Proof of Proposition~\ref{p.discrete}]

@@ -120,129 +120,9 @@ def refine():
     fig.savefig(os.path.join(HERE, 'refine.pdf'), metadata=META)
     plt.close(fig)
 
-def sweep():
-    """The moves near one column of width 1 (n = 4), with the position x_1
-    horizontal and time vertical: the line moves from x_1 = 1 to x_1 = 0.
-    The two swaps of the column are when the line is at 3/4 and 1/4, with
-    R = [-1/2, 0) (outlined) and P = [1, 3/2) (solid); the columns of width
-    1/4 have smaller boxes near the line."""
-    LIGHT = '#8FB0D8'
-    fig = plt.figure(figsize=(3.0, 2.0))
-    ax = fig.add_axes([0.06, 0.06, 0.92, 0.9])
-    ax.set_xlim(-1.15, 1.95)
-    ax.set_ylim(-0.04, 1.12)
-    ax.axis('off')
-    ax.add_patch(Polygon([(1, 0), (1.9, 0), (1.9, 1), (0, 1)], closed=True,
-                         facecolor=SHADE, edgecolor='none'))
-    ax.plot([1, 0], [0, 1], color='#E8892B', linewidth=1.4)
-
-    def boxes(e, l, color, lw):
-        s1, s2 = 1 - (e + 3 * l / 4), 1 - (e + l / 4)    # times of the swaps
-        ax.add_patch(Rectangle((e - l / 2, s1), l / 2, s2 - s1, facecolor='white',
-                               edgecolor=color, linewidth=lw))
-        ax.add_patch(Rectangle((e + l, s1), l / 2, s2 - s1, facecolor=color,
-                               edgecolor=color, linewidth=lw))
-    for e in (0.0, 0.25, 0.5, 0.75):
-        boxes(e, 0.25, LIGHT, 0.6)
-    boxes(0.0, 1.0, BLUE, 0.9)
-    for sw in (0.25, 0.75):
-        ax.add_patch(FancyArrowPatch((0.0, sw), (1.0, sw), arrowstyle='<|-|>',
-                                     mutation_scale=6, linewidth=0.6, color='black',
-                                     shrinkA=0, shrinkB=0))
-    ax.add_patch(FancyArrowPatch((-1.1, 0), (1.93, 0), arrowstyle='-|>',
-                                 mutation_scale=7, linewidth=0.6, color='black'))
-    ax.add_patch(FancyArrowPatch((-1.1, 0), (-1.1, 1.08), arrowstyle='-|>',
-                                 mutation_scale=7, linewidth=0.6, color='black'))
-    ax.text(1.93, -0.05, '$x_1$', ha='right', va='top')
-    ax.text(-0.25, 0.78, '$R$', ha='center', va='bottom')
-    ax.text(1.25, 0.78, '$P$', ha='center', va='bottom')
-    fig.savefig(os.path.join(HERE, 'sweep.pdf'), metadata=META)
-    plt.close(fig)
-
-
-def exchange_rows():
-    """A swap by half turns of squares, l = 2: the square [0, 4)^2 with the
-    strip R = [0, 1), the gap [1, 3) and the strip P = [3, 4); after the half
-    turn of the square; after the half turns of the squares of side 1 in the
-    strips and of side 2 in the gap.  Shades show the order of the small
-    squares, and dots mark their lower left corners."""
-    blues = ['#1F4A7C', '#3A6BA5', '#6E96C6', '#A9C2E0']
-    oranges = ['#B5651D', '#D9823B', '#EBA86F', '#F5CFA9']
-    greys = ['#BDBDBD', '#E3E3E3']
-    pieces = []                            # (x, y, w, colour) at the start
-    for j in range(4):
-        pieces.append((0, j, 1, blues[j]))
-        pieces.append((3, j, 1, oranges[j]))
-    for j in range(2):
-        pieces.append((1, 2 * j, 2, greys[j]))
-    gap = 1.6
-    fig = plt.figure(figsize=(4.4, 4.4 * 4.1 / (12 + 2 * gap)))
-    ax = fig.add_axes([0, 0, 1, 1])
-    ax.set_xlim(-0.05, 12 + 2 * gap + 0.05)
-    ax.set_ylim(-0.05, 4.05)
-    ax.axis('off')
-
-    def draw(ox, stage):
-        for x, y, w, col in pieces:
-            if stage == 0:
-                X, Y, flipped = x, y, False
-            else:                          # half turn of the big square
-                X, Y = 4 - x - w, 4 - y - w
-                flipped = stage == 1
-            ax.add_patch(Rectangle((ox + X, Y), w, w, facecolor=col,
-                                   edgecolor='white', linewidth=0.8))
-            d = 0.13 * min(w, 1)
-            cx, cy = (X + w - d, Y + w - d) if flipped else (X + d, Y + d)
-            ax.plot([ox + cx], [cy], 'o', color='black', markersize=2.2)
-    for k in range(3):
-        draw(k * (4 + gap), k)
-        if k < 2:
-            x = k * (4 + gap) + 4
-            _arrow(ax, (x + 0.15 * gap, 2), (x + 0.85 * gap, 2))
-    fig.savefig(os.path.join(HERE, 'rows.pdf'), metadata=META)
-    plt.close(fig)
 
 
 
-# ---------------------------------------------------------------- the moves
-def moves():
-    """The two moves: a shift of a vertical strip by s, which offsets the
-    stripes in the strip, and a quarter turn of a square."""
-    fig = plt.figure(figsize=(4.2, 1.45))
-    ax = fig.add_axes([0, 0, 1, 1])
-    ax.set_xlim(-0.05, 4.25)
-    ax.set_ylim(-0.32, 1.08)
-    ax.axis('off')
-    # Shift: stripes of period 1/2 in [0, 1.3) x [0, 1); the strip [0.5, 0.8)
-    # moved up by s = 1/8.
-    s0, a, b = 0.125, 0.5, 0.8
-    _rect(ax, 0, 0, 1.3, 1, PALE)
-    for y in (0, 0.5):
-        _rect(ax, 0, y, a, 0.25, BLUE)
-        _rect(ax, b, y, 1.3 - b, 0.25, BLUE)
-    for y in (-0.5 + s0, s0, 0.5 + s0):
-        lo, hi = max(0, y), min(1, y + 0.25)
-        if hi > lo:
-            _rect(ax, a, lo, b - a, hi - lo, BLUE)
-    ax.add_patch(Rectangle((a, 0), b - a, 1, fill=False, edgecolor='#333333', linewidth=0.6))
-    ax.add_patch(FancyArrowPatch((b + 0.12, 0.25), (b + 0.12, 0.25 + s0), arrowstyle='<|-|>',
-                                 mutation_scale=5, linewidth=0.6, color='black', shrinkA=0, shrinkB=0))
-    ax.text(b + 0.17, 0.25 + s0 / 2, '$s$', ha='left', va='center', fontsize=9)
-    ax.text(0.65, -0.14, 'shift, cost $2s$', ha='center', va='center', fontsize=9)
-    # Turn: a square with its left half blue, a quarter turn, its bottom half blue.
-    x0, x1 = 1.95, 3.25
-    _rect(ax, x0, 0, 1, 1, PALE)
-    _rect(ax, x0, 0, 0.5, 1, BLUE)
-    _rect(ax, x1, 0, 1, 1, PALE)
-    _rect(ax, x1, 0, 1, 0.5, BLUE)
-    _arrow(ax, (x0 + 1.06, 0.5), (x1 - 0.06, 0.5))
-    _turn_arrow(ax, x0 + 0.5, 0.5, 0.27, ccw=True, color='#E8892B')
-    ax.add_patch(FancyArrowPatch((x0, -0.03), (x0 + 1, -0.03), arrowstyle='<|-|>',
-                                 mutation_scale=5, linewidth=0.6, color='black', shrinkA=0, shrinkB=0))
-    ax.text(x0 + 0.5, -0.1, r'$\ell$', ha='center', va='top', fontsize=9)
-    ax.text((x0 + x1 + 1) / 2, -0.22, r'turn, cost $\ell^2$', ha='center', va='center', fontsize=9)
-    fig.savefig(os.path.join(HERE, 'moves.pdf'), metadata=META)
-    plt.close(fig)
 
 
 # ------------------------------------------------ two widths, computed exactly
@@ -353,9 +233,6 @@ def scales():
 if __name__ == '__main__':
     maps = c.construction()
     flow(maps)
-    moves()
     refine()
     scales()
-    sweep()
-    exchange_rows()
-    print('wrote flow.pdf, moves.pdf, refine.pdf, scales.pdf, sweep.pdf, rows.pdf')
+    print('wrote flow.pdf, refine.pdf, scales.pdf')

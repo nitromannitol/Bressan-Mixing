@@ -4,16 +4,16 @@
 
 | File | Contents |
 | --- | --- |
-| [`bressan.pdf`](bressan.pdf) | the paper (8 pages) |
+| [`bressan.pdf`](bressan.pdf) | the paper (7 pages) |
 | [`bressan.tex`](bressan.tex) | its LaTeX source |
-| [`figures/`](figures/) | Figures 1–6 (`flow.pdf`, `moves.pdf`, `refine.pdf`, `scales.pdf`, `rows.pdf`, `sweep.pdf`) and the script `make_figures.py` that draws them. Figures 1 and 4 are computed exactly by [`../proofs/figures/construction.py`](../proofs/figures/construction.py). |
+| [`figures/`](figures/) | Figures 1–3 (`flow.pdf`, `refine.pdf`, `scales.pdf`) and the script `make_figures.py` that draws them. Figures 1 and 3 are computed exactly by [`../proofs/figures/construction.py`](../proofs/figures/construction.py). |
 
 Build: `latexmk -pdf -outdir=/tmp/bressan-build bressan.tex && cp /tmp/bressan-build/bressan.pdf .`
 Figures: `python3 figures/make_figures.py` (needs numpy and matplotlib).
 
 ## Contents
 
-1. **Introduction.** Bressan's Conjecture 1, in his definitions. Theorem 1.1: a smooth incompressible flow of cost of order log(1/ε)/log log(1/ε) mixes the lower half of the torus up to scale ε, both in every ball of radius ε and in the H⁻¹ norm. Section 1.2 names the two moves (shifts and turns) and the trick: one moving line makes the shifts of all the steps. It states the discrete construction (Proposition 1.2). Theorem 1.3: carrying A to stripes of period h by shifts and turns costs at least c log(1/h)/log log(1/h), so Proposition 1.2 is sharp.
+1. **Introduction.** Bressan's Conjecture 1, in his definitions. Theorem 1.1: a smooth incompressible flow of cost of order log(1/ε)/log log(1/ε) mixes the lower half of the torus up to scale ε, both in every ball of radius ε and in the H⁻¹ norm. Right after it: the two moves (shifts and turns), the trick (one moving line makes the shifts of all the steps), and Proposition 1.2, the discrete construction. Theorem 1.3: carrying A to stripes of period h by shifts and turns costs at least c log(1/h)/log log(1/h), so Proposition 1.2 is sharp.
 2. **Proof of Proposition 1.2.** The moves, the construction as a list of moves at given positions of the line, the figures, and the proof.
 3. **Proof of Theorem 1.3.** Two points half a period apart, followed through the moves.
 4. **Appendix A. Smooth flows and the mixing scale.** Lemma A.1, each move by a smooth flow of comparable cost (standard, sketched); the proof of Theorem 1.1; Proposition A.2, the lower bound for mixing up to scale ε.
