@@ -29,7 +29,7 @@
 \begin{document}
 
 \begin{abstract}
-We show that the two halves of the torus can be mixed to scale $\varepsilon$ by a smooth area-preserving flow whose velocity gradient has space-time $L^1$ norm of order $\log(1/\varepsilon)/\log\log(1/\varepsilon)$. This answers a question of Bressan (2003), who conjectured that order $\log(1/\varepsilon)$ is necessary. Among compositions of turns and vertical shears, this cost is optimal.
+We show that mixing can be faster than exponential in the cost: a smooth area-preserving flow whose velocity gradient has space-time $L^1$ norm $M$ can mix the two halves of the torus to scale $e^{-cM\log M}$. This answers a question of Bressan (2003), who conjectured that the scale cannot be smaller than $e^{-CM}$. Among compositions of turns and vertical shears, this rate is optimal.
 \end{abstract}
 
 \maketitle
@@ -42,19 +42,25 @@ We show that the two halves of the torus can be mixed to scale $\varepsilon$ by 
 
 \section{Introduction}
 
-We stir the torus $\T^2=\R^2/\Z^2$ with a smooth vector field and ask how much stirring it takes to mix its lower half
+Given a divergence-free vector field $b\colon[0,1]\times\T^2\to\R^2$ on the torus $\T^2=\R^2/\Z^2$, we ask how well its flow mixes the lower half
 \begin{equation*}
 A\coloneqq\{x=(x_1,x_2)\in\T^2:0\leq x_2<\nf12\}
 \end{equation*}
-with the upper half. The flow of a vector field $b\colon[0,1]\times\T^2\to\R^2$ is the map $\Phi\colon[0,1]\times\T^2\to\T^2$ that solves $D_t\Phi(t,x)=b(t,\Phi(t,x))$ with $\Phi(0,x)=x$. We write $|\Omega|$ for the area of a set $\Omega\subseteq \T^2$. Following \citet{bressan}, for $0<\kappa<\nf12$, the map $\Phi(1,\cdot)$ \textbf{mixes the set $A$ up to scale $\varepsilon$} if every ball $B$ of radius $\varepsilon$ in $\T^2$ satisfies
-\begin{equation*}
-\kappa|B|\leq|B\cap \Phi(1,A)|\leq(1-\kappa)|B|\,.
-\end{equation*}
-The cost of stirring is
+with the upper half, compared with the cost of stirring
 \begin{equation*}
 \|D_xb\|_{L^1}=\int_0^1\int_{\T^2}|D_xb(t,x)|\,dx\,dt\,,
 \end{equation*}
-where $|D_xb|$ is the Frobenius norm of the spatial derivative of $b$.
+where $|D_xb|$ is the Frobenius norm of the spatial derivative of $b$. The flow of $b$ is the map $\Phi\colon[0,1]\times\T^2\to\T^2$ that solves $D_t\Phi(t,x)=b(t,\Phi(t,x))$ with $\Phi(0,x)=x$, and we write $|\Omega|$ for the area of a set $\Omega\subseteq\T^2$.
+
+There are two natural ways to measure mixing. The functional mixing scale is the $H^{-1}$ norm of $\one_{\Phi(1,A)}-\nf12$ \citep[see, for example,][]{ltd}, where, for an integrable function $\theta\colon \T^2\to\R$,
+\begin{equation*}
+\|\theta\|_{H^{-1}}\coloneqq\sup\biggl\{\int_{\T^2}\theta u:u\colon \T^2\to\R\text{ smooth},\ \int_{\T^2}(u^2+|\nabla u|^2)\leq1\biggr\}\,.
+\end{equation*}
+The geometric mixing scale is due to \citet{bressan}: for $0<\kappa<\nf12$, the map $\Phi(1,\cdot)$ \textbf{mixes the set $A$ up to scale $\varepsilon$} if every ball $B$ of radius $\varepsilon$ in $\T^2$ satisfies
+\begin{equation*}
+\kappa|B|\leq|B\cap \Phi(1,A)|\leq(1-\kappa)|B|\,.
+\end{equation*}
+\citet{bressan} conjectured that this scale is at least $\exp(-C\|D_xb\|_{L^1})$, so that mixing is at most exponentially fast in the cost.
 
 \begin{conjecture}[{\citet[Conjecture~1]{bressan}}]
 Let $b$ be a smooth vector field on $\T^2$, and assume that its flow $\Phi$ is nearly incompressible, so that, for some $\kappa'>0$,
@@ -69,21 +75,18 @@ for all $\Omega\subseteq \T^2$ and $t\in[0,1]$. Then there is a constant $C$ dep
 
 \citet{bressan} proved the analogous bound for a discrete problem: sorting a row of black and white books, when a block of black books may be exchanged with an adjacent block of white books at a cost equal to their combined length. \citet*[Theorem~6.2]{cdl} proved the conjecture with the $L^1$ norm of $D_xb$ in space replaced by the $L^p$ norm, for every $p>1$. \citet*[Corollary~1.2]{hsss} proved it with the $L^1$ norm replaced by the norm of the local Hardy space $h^1$, and \citet[Theorem~1]{shears} proved it for vector fields $b$ such that, at each time, all the vectors $b(t,x)$ are parallel. It was unclear whether the conjecture holds for general flows.
 
-\subsection{The counterexample}
+\subsection{Faster than exponential mixing}
 
-The conjecture says that the mixing scale can shrink at most exponentially in the cost. We show that it can shrink faster than exponentially, even for area-preserving flows. Our flows also mix in the $H^{-1}$ norm, another common measure of mixing \citep[see, for example,][]{ltd}. For an integrable function $\theta\colon \T^2\to\R$, this norm is
-\begin{equation*}
-\|\theta\|_{H^{-1}}\coloneqq\sup\biggl\{\int_{\T^2}\theta u:u\colon \T^2\to\R\text{ smooth},\ \int_{\T^2}(u^2+|\nabla u|^2)\leq1\biggr\}\,.
-\end{equation*}
+We show that mixing can be faster than exponential, for both mixing scales, even with area-preserving flows.
 
 \begin{theorem}\label{t.main}
-There are constants $C$ and $\varepsilon_0>0$ with the following property. For every $0<\varepsilon<\varepsilon_0$, there is a smooth divergence-free vector field $b$ on $[0,1]\times \T^2$ of cost at most $C\log(1/\varepsilon)/\log\log(1/\varepsilon)$ whose flow satisfies
+There are constants $c>0$ and $M_0$ with the following property. For every $M\geq M_0$, there is a smooth divergence-free vector field $b$ on $[0,1]\times \T^2$ with $\|D_xb\|_{L^1}\leq M$ whose flow satisfies, with $\varepsilon\coloneqq e^{-cM\log M}$,
 \begin{equation}\label{e.mixed}
 \biggl|\frac{|B\cap \Phi(1,A)|}{|B|}-\frac12\biggr|\leq\varepsilon\quad\text{for every ball $B$ of radius $\varepsilon$}\qquad\text{and}\qquad\Bigl\|\one_{\Phi(1,A)}-\frac12\Bigr\|_{H^{-1}}\leq\varepsilon\,.
 \end{equation}
 \end{theorem}
 
-In terms of the cost $M$, the flows of Theorem~\ref{t.main} mix $A$ up to scale $e^{-cM\log M}$, while the conjecture asserts that the scale cannot be smaller than $e^{-CM}$.
+Equivalently, mixing up to scale $\varepsilon$ costs only of order $\log(1/\varepsilon)/\log\log(1/\varepsilon)$, while the conjecture asserts that it costs at least a constant times $\log(1/\varepsilon)$.
 
 \subsection{The idea}\label{s.idea}
 
@@ -108,7 +111,7 @@ A natural way to do this is to refine the stripes step by step. A smooth flow th
 
 The turns cost about one at each width, so about $J$ in total. The translations are the expensive part. Translating a vertical strip by $s$ costs $2|s|$, since the vertical velocity jumps by $s$ at each of the two edges of the strip. Each of the $\nf1\ell$ right halves is translated by $\nf{n\ell}2$, at cost $n\ell$, so the translations cost $n$ at each width and $BJ$ in total. Since $J=\log(1/h)/\log n$, this is at least a constant times $\log(1/h)$, whatever the choice of $n$, so this construction costs as much as Bressan's conjecture predicts.
 
-The main observation is that one family of shears can make the translations at all widths, at total cost $2n$ instead of $n$ at each width. This is easiest to see backward, as we assemble $A$ from the fine stripes $A_h$. Sweep a vertical line across the torus from left to right, and each time the line moves by a small distance $s$, move everything ahead of it, that is, to its right, up by $ns$. Ahead of the line the picture is still $A_h$, and we move it only by multiples of $h$, which does not change it. A strip that stays ahead of the line while the line moves by $\nf\ell2$ moves up by exactly $\nf{n\ell}2$, which is what the right half of a column of width $\ell$ needs. So, just after the line has passed a column, we exchange the right half of the column with a strip of the same width ahead of the line, and we exchange the two strips back once the line has moved by $\nf\ell2$ (Figure~\ref{f.exchange}). In between, the right half rides ahead of the line and moves up by $\nf{n\ell}2$, while the strip that took its place stays behind the line and does not move. The exchanges are made of half turns of rectangles of side at most $2\ell$, so, like the quarter turns, they cost about one at each width. Since the sweep serves every width at once, the total cost is of order $n+J$. Taking $n=J$ gives stripes of period $h=J^{-J}$ at cost of order $J$, that is, of order $\log(1/h)/\log\log(1/h)$.
+The main observation is that one family of shears can make the translations at all widths, at total cost $2n$ instead of $n$ at each width. This is easiest to see backward, as we assemble $A$ from the fine stripes $A_h$. Sweep a vertical line across the torus from left to right, and each time the line moves by a small distance $s$, move everything ahead of it, that is, to its right, up by $ns$. Ahead of the line the picture is still $A_h$, and we move it only by multiples of $h$, which does not change it. A strip that stays ahead of the line while the line moves by $\nf\ell2$ moves up by exactly $\nf{n\ell}2$, which is what the right half of a column of width $\ell$ needs. So, just after the line has passed a column, we exchange the right half of the column with a strip of the same width ahead of the line, and we exchange the two strips back once the line has moved by $\nf\ell2$ (Figure~\ref{f.exchange}). In between, the right half rides ahead of the line and moves up by $\nf{n\ell}2$, while the strip that took its place stays behind the line and does not move. The exchanges are made of half turns of rectangles of side at most $2\ell$, so, like the quarter turns, they cost about one at each width. Since the sweep serves every width at once, the total cost is of order $n+J$. Taking $n=J$ gives stripes of period $h=J^{-J}=e^{-J\log J}$ at cost of order $J$: faster than exponential.
 
 \begin{figure}[t]
 \centering
@@ -120,18 +123,18 @@ The velocity of the sweep jumps across the moving line, and after smoothing its 
 
 \subsection{Optimality among turns and shears}
 
-The flow of Theorem~\ref{t.main} is a smooth version of a composition of turns and shears, and among such compositions its cost is optimal. A \textbf{turn} rotates an open rectangle in $\T^2$, with sides parallel to the axes and of length at most one, about its center by $\pi$, or, if the rectangle is a square, by $\pm\nf\pi2$. It fixes every point outside the rectangle, and its cost is the square of the longer side. A \textbf{vertical shear} is a map $(x_1,x_2)\mapsto(x_1,x_2+g(x_1))$ of $\T^2$, where $g\colon\R/\Z\to\R$ has bounded variation, and its cost is the total variation of $g$.
+The flow of Theorem~\ref{t.main} is a smooth version of a composition of turns and shears, and among such compositions its rate is optimal. A \textbf{turn} rotates an open rectangle in $\T^2$, with sides parallel to the axes and of length at most one, about its center by $\pi$, or, if the rectangle is a square, by $\pm\nf\pi2$. It fixes every point outside the rectangle, and its cost is the square of the longer side. A \textbf{vertical shear} is a map $(x_1,x_2)\mapsto(x_1,x_2+g(x_1))$ of $\T^2$, where $g\colon\R/\Z\to\R$ has bounded variation, and its cost is the total variation of $g$.
 
-\citet*[Theorem~7.1]{hsss} showed that compositions of quarter turns of squares need cost of order $\log(1/\varepsilon)$ to mix up to scale $\varepsilon$, and the theorem of \citet{shears} gives the same for compositions of vertical shears with smooth functions $g$. Combining the two lowers the cost to $\log(1/\varepsilon)/\log\log(1/\varepsilon)$, and no further.
+\citet*[Theorem~7.1]{hsss} showed that compositions of quarter turns of squares mix at most exponentially fast in their cost, and the theorem of \citet{shears} gives the same for compositions of vertical shears with smooth functions $g$. Combining the two gives the rate of Theorem~\ref{t.main}, and no more.
 
 \begin{theorem}\label{t.lower}
-There are constants $c>0$ and $\varepsilon_0>0$ with the following property. Let $0<\kappa<\nf12$ and $0<\varepsilon<\varepsilon_0$, and let $\Psi$ be a composition of turns and vertical shears, whose turns cost $\rho$ and whose vertical shears cost $\sigma$ in total. If $\Psi(A)$ differs on a set of area at most $\nf\kappa8$ from a set $E$ such that every ball $B$ of radius $\varepsilon$ satisfies $\kappa|B|\leq|B\cap E|\leq(1-\kappa)|B|$, then
+There is a constant $C$ with the following property. Let $0<\kappa<\nf12$ and $\varepsilon>0$, and let $\Psi$ be a composition of turns and vertical shears of total cost $M$. If $\Psi(A)$ differs on a set of area at most $\nf\kappa8$ from a set $E$ such that every ball $B$ of radius $\varepsilon$ satisfies $\kappa|B|\leq|B\cap E|\leq(1-\kappa)|B|$, then
 \begin{equation*}
-\sigma+\Bigl(1+\log\log\frac1\varepsilon\Bigr)\rho\geq c\kappa\log\frac1\varepsilon\,.
+\varepsilon\geq\exp\Bigl(-C\Bigl(2+\frac M\kappa\Bigr)\log\Bigl(2+\frac M\kappa\Bigr)\Bigr)\,.
 \end{equation*}
 \end{theorem}
 
-With the parameters chosen in Section~\ref{s.smooth}, the composition of Proposition~\ref{p.discrete} carries $A$ to stripes that satisfy~\eqref{e.mixed}, at cost of order $\log(1/\varepsilon)/\log\log(1/\varepsilon)$. So Theorem~\ref{t.lower} is sharp up to a factor depending only on $\kappa$. For general smooth area-preserving flows, the optimal cost of mixing $A$ is unknown: it lies between a constant times $\log\log(1/\varepsilon)$ \citep{loglog} and a constant times $\log(1/\varepsilon)/\log\log(1/\varepsilon)$.
+The proof shows more: if the turns of $\Psi$ cost $\rho$ and its shears cost $\sigma$, then $\sigma+(1+\log\log(1/\varepsilon))\rho\geq c\kappa\log(1/\varepsilon)$ for small $\varepsilon$, so only the turns benefit from the factor $\log\log(1/\varepsilon)$. The flow of Theorem~\ref{t.main} comes from a composition of turns and vertical shears (Proposition~\ref{p.discrete}), so Theorem~\ref{t.lower} is sharp up to constants depending only on $\kappa$. For general smooth area-preserving flows, the optimal rate is unknown: the mixing scale is at least $\exp(-e^{CM})$ \citep{loglog}, and it can be as small as $e^{-cM\log M}$.
 
 \subsection{Outline}
 
@@ -150,7 +153,7 @@ A Lean~4 formalization of this paper is maintained in the folder \texttt{lean} o
 It verifies every theorem, proposition and lemma of this paper. It also proves the following extensions, among others listed in its documentation:
 \begin{itemize}
 \item Bressan's second conjecture, on separating two nearby sets, also fails, in every dimension.
-\item The order $\log(1/\varepsilon)/\log\log(1/\varepsilon)$ of Theorem~\ref{t.lower} is also optimal for compositions of turns, vertical shears and horizontal shears.
+\item Theorem~\ref{t.lower} also holds when horizontal shears are allowed.
 \item One vector field of cost of order $\log(1/\varepsilon)/\log\log(1/\varepsilon)$ can mix $A$ up to every scale between $\varepsilon$ and $\nf12$ at once.
 \end{itemize}
 
@@ -261,11 +264,9 @@ The fields $\pm T\chi(H)v$ and $2T\chi(H)v$, run for unit time, give the rotatio
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{t.main}]
-\emph{Step 1.} We construct the flow. Let
-\begin{equation*}
-n\coloneqq4\Bigl\lceil\sqrt{\log(1/\varepsilon)}\,\Bigr\rceil\qquad\text{and}\qquad J\coloneqq\biggl\lceil\frac{2\log(1/\varepsilon)}{\log n}\biggr\rceil\,,
-\end{equation*}
-so that $h\coloneqq n^{-J}\leq\varepsilon^2$ and $n+J\leq C\log(1/\varepsilon)/\log\log(1/\varepsilon)$. Now take the composition of Proposition~\ref{p.discrete} and replace each of its maps by a smooth flow. Each vertical shear translates finitely many vertical strips; smoothing its jumps gives a field $(0,g(x_1))$ of the same cost whose flow at time one agrees with the shear outside thin vertical strips. Each turn we replace by the flow of Lemma~\ref{l.turn}. We run these flows one after the other, after smooth changes of time that are flat at the ends of their time intervals, and choose the small exceptional sets of total area less than $\nf{h^2}2$. This gives a smooth divergence-free field $b$ of cost at most $C(2n+15J+3)\leq C\log(1/\varepsilon)/\log\log(1/\varepsilon)$. Since all the maps preserve area, $\Phi(1,\cdot)$ agrees with the composition outside a set of area less than $\nf{h^2}2$, so $\Phi(1,A)$ differs from $A_h$ on a set of area less than $h^2$.
+\emph{Step 1.} We construct the flow. Let $n\geq8$ be a multiple of four, and take the composition of Proposition~\ref{p.discrete} with $J=n$, which carries $A$ to $A_h$ with $h\coloneqq n^{-n}$. We replace each of its maps by a smooth flow. Each vertical shear translates finitely many vertical strips; smoothing its jumps gives a field $(0,g(x_1))$ of the same cost whose flow at time one agrees with the shear outside thin vertical strips. Each turn we replace by the flow of Lemma~\ref{l.turn}. We run these flows one after the other, after smooth changes of time that are flat at the ends of their time intervals, and choose the small exceptional sets of total area less than $\nf{h^2}2$. This gives a smooth divergence-free field $b$ of cost at most $C(2n+15n+3)\leq C_1n$, for a constant $C_1$. Since all the maps preserve area, $\Phi(1,\cdot)$ agrees with the composition outside a set of area less than $\nf{h^2}2$, so $\Phi(1,A)$ differs from $A_h$ on a set of area less than $h^2$.
+
+Now let $n$ be the largest multiple of four with $C_1n\leq M$. For $M\geq M_0$, we have $n\geq\max(8,\nf M{2C_1})$, so $h=e^{-n\log n}\leq e^{-2cM\log M}=\varepsilon^2$ for a small constant $c$.
 
 \emph{Step 2.} We prove both bounds in~\eqref{e.mixed} at once. The function $x_2\mapsto\one_{A_h}(x)-\nf12$ is the derivative of a periodic function of $x_2$ with absolute value at most $\nf h8$. Integrating by parts on each vertical line therefore bounds $|\int_{\T^2}(\one_{A_h}-\nf12)u|$ by $\nf h8$ times the integral over $x_1$ of the total variation of $u$ on the vertical line through $x_1$. If $u$ is smooth, this is at most $\nf h8(\int_{\T^2}|\nabla u|^2)^{\nf12}$. If $u$ is the indicator of a ball of radius $\varepsilon<\nf14$, then the vertical lines that meet the ball fill an interval of width $2\varepsilon$, and $u$ has variation $2$ on each of them, so the bound is $\nf{\varepsilon h}2$. Since $\Phi(1,A)$ differs from $A_h$ on a set of area less than $h^2$, and $h\leq\varepsilon^2$, we get
 \begin{equation*}
@@ -309,11 +310,11 @@ Let $M\coloneqq\max(\varepsilon,d_1,d_2)$, so that $M/(1+\log(1/\varepsilon))\le
 \end{equation*}
 where the integral is over the rectangle and $\delta(x)$ is the distance from $x$ to its boundary. Bounding $\log(1+\nf{2s}{\delta(x)})$ by the sum of the four corresponding terms for the distances to the four sides, each of which integrates to at most $s\int_0^s\log(1+\nf{2s}t)\,dt\leq Cs^2$, gives~\eqref{e.turn}.
 
-\emph{Step 4.} We conclude. The maps of $\Psi^{-1}$ are the inverses of the maps of $\Psi$, which have the same costs, and at each step the two points are uniform. The logarithm in~\eqref{e.gain} is at most the sum of the positive parts of its increments, so~\eqref{e.gain}, \eqref{e.shear} and~\eqref{e.turn} give
+\emph{Step 4.} We conclude. Let $\rho$ and $\sigma$ be the total costs of the turns and of the vertical shears of $\Psi$, so that $\rho+\sigma=M$. The maps of $\Psi^{-1}$ are the inverses of the maps of $\Psi$, which have the same costs, and at each step the two points are uniform. The logarithm in~\eqref{e.gain} is at most the sum of the positive parts of its increments, so~\eqref{e.gain}, \eqref{e.shear} and~\eqref{e.turn} give
 \begin{equation*}
 \frac\kappa8\log\frac1{8(1+\log(1/\varepsilon))\varepsilon}\leq2\sigma+C\rho\Bigl(1+\log\log\frac1\varepsilon\Bigr)\,.
 \end{equation*}
-For $\varepsilon<\varepsilon_0$, the left side is at least $\frac\kappa{16}\log(1/\varepsilon)$, which gives the theorem.
+Let $\varepsilon_0$ be small, and write $L\coloneqq\log(1/\varepsilon)$. If $\varepsilon<\varepsilon_0$, the left side is at least $\frac\kappa{16}L$, which gives the finer bound $\sigma+(1+\log L)\rho\geq c\kappa L$ stated after Theorem~\ref{t.lower}, and in particular $\nf L{(1+\log L)}\leq\nf{CM}\kappa$. The function $t\mapsto\nf t{(1+\log t)}$ is increasing for $t\geq1$ and exceeds $\nf{CM}\kappa$ at $t=C'(2+\nf M\kappa)\log(2+\nf M\kappa)$ if $C'$ is large, so $L\leq C'(2+\nf M\kappa)\log(2+\nf M\kappa)$, which is the theorem. If $\varepsilon\geq\varepsilon_0$, the theorem holds once $C\geq\log(1/\varepsilon_0)/(2\log2)$.
 \end{proof}
 
 \citet*[Theorem~7.1]{hsss} proved the bound for quarter turns of squares alone in another way.
