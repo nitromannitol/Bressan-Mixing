@@ -110,7 +110,7 @@ Figure~\ref{f.refine} shows how these moves divide the period of the stripes by 
 The main observation is that one motion makes the shifts of all $J$ steps. In a column of width $\ell$, the right half is shifted by $\nf{n\ell}2$, which is $n$ times half the width of the column. So we move a vertical line across the torus from right to left and, whenever it moves by a distance $s$, shift everything to its right down by $ns$. A strip that stays to the right of the line while the line moves by $\nf\ell2$ is then shifted by $\nf{n\ell}2$, whatever $\ell$ is. These shifts cost $2n$ in total. The turns, including those that carry each right half across the line while it is shifted, cost a constant at each step. So the total cost is of order $n+J$, and $n=J$ gives stripes of period $J^{-J}=e^{-J\log J}$ at cost of order $J$. We give the details in Section~\ref{s.stripes}.
 
 \begin{proposition}\label{p.discrete}
-For all integers $n,J\geq1$, a sequence of shifts and turns of total cost at most $C(n+J)$ carries $A$ to $A_h$ for some $h\leq n^{-J}$.
+There is a constant $C$ with the following property. For all integers $n,J\geq1$, a sequence of shifts and turns of total cost at most $C(n+J)$ carries $A$ to $A_h$ for some $h\leq n^{-J}$.
 \end{proposition}
 
 We prove Proposition~\ref{p.discrete} in Section~\ref{s.stripes}. Theorem~\ref{t.main} follows by taking $n=J$ and making each move by a smooth incompressible flow of comparable cost, up to a set of tiny area (Appendix~\ref{s.smooth}).
