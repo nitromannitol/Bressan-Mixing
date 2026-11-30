@@ -105,7 +105,7 @@ A_h\coloneqq\{x\in \T^2:0\leq x_2\bmod h<\nf h2\}
 \end{equation*}
 be the horizontal stripes of period $h$, so $A_1=A$. Figure~\ref{f.flow} shows $A$ on the left and $A_h$, for a small $h$, on the right. It is enough to carry $A$ to $A_h$ for some $h$ smaller than $\varepsilon$.
 
-Figure~\ref{f.naive} shows the simplest way to carry $A$ to $A_h$. At each step, we cut the torus into columns $n$ times narrower than the period of the stripes, shift the right half of every column by half a period, and turn every square. Each step divides the period by $n$, so $J$ steps give $A_h$ with $h=n^{-J}$. At each step the turns cost $1$ in total, but the shifts cost $n$, so the total cost is about $nJ$. Whatever $n$ is, this is at least a constant times $\log(1/h)$, which is exactly the rate in Bressan's conjecture.
+Figure~\ref{f.naive} shows the simplest way to carry $A$ to $A_h$. It divides the period of the stripes by the same factor at each step: by $4$ in the figure, and in general by an even integer $n$. In one step, we cut the torus into columns as wide as the new period, and the columns into squares. We shift the right half of every column by half the old period, and then turn every square, as in Figure~\ref{f.refine}. After $J$ steps, starting from $A$, the stripes have period $h=n^{-J}$. In each step the turns cost $1$ in total, but the shifts cost $n$. So the total cost is about $nJ$, which is at least a constant times $\log(1/h)$ whatever $n$ is: exactly the rate in Bressan's conjecture.
 
 \begin{figure}[ht]
 \centering
