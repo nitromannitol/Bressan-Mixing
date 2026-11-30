@@ -239,7 +239,7 @@ def scales():
     ax.set_xlim(0, 5 * W + 4 * gap)
     ax.set_ylim(-20, N + 14)
     ax.axis('off')
-    labels = ('exchange', 'sequence\nof $D_k$', 'exchange,\nturn $D_{k-1}$')
+    labels = ('exchange', 'sequence\nof $D_k$', 'exchange,\nturn $D_{k-1}$', 'moves for\n$D_{k-1}$')
     for k, mark in enumerate(shots):
         M = _until(mv, A, mark)
         if mark == (3, 'after'):
@@ -259,7 +259,7 @@ def scales():
                 ax.text(ox + 16 + 32 * j, -5, name, ha='center', va='top', fontsize=8)
         if k < 4:
             _arrow(ax, (ox + W + 0.12 * gap, N / 2), (ox + W + 0.88 * gap, N / 2))
-        if k < 3:
+        if k < 4:
             ax.text(ox + W + gap / 2, N / 2 + 3, labels[k], ha='center', va='bottom',
                     fontsize=6.3, linespacing=0.95)
     fig.savefig(os.path.join(HERE, 'scales.pdf'), metadata=META)

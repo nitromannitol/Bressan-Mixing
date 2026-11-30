@@ -147,56 +147,56 @@ The proofs in this paper were found by AI agents, in a loop between GPT-6.2 Astr
 
 \section{Proof of Proposition~\ref{p.discrete}}\label{s.stripes}
 
-We present the multiscale construction described in the introduction by a bottom-up recursion on the width of the columns. For each column of width $w$, we construct a sequence of moves that turns stripes of period $w$ in the column into stripes of the final period. The sequence of a column runs the sequences of its subcolumns from right to left, as Figure~\ref{f.recursion} shows. While the sequence of a subcolumn runs, the right half of the subcolumn to its left has been exchanged into the subcolumn to its right. The shifts of the sequence reach the right edge of the torus, so they move this half down by exactly as much as the direct attempt would. In this way, one set of shifts serves all $J$ steps.
+We present the multiscale construction described in the introduction by a bottom-up recursion on the width of the columns. We may assume that $n$ is even, since replacing an odd $n$ by $n+1$ decreases $n^{-J}$ and at most doubles $n+J$. Let $\varepsilon\coloneqq n^{-J}$. Every square that we turn has its lower edge at a height that is a multiple of its side. Our set is the image of $A$ under the moves made so far.
+
+For $w=\varepsilon,n\varepsilon,\dots,1$, the \textbf{columns} of width $w$ are the vertical strips of width $w$ whose left edges are multiples of $w$. A column of width $w>\varepsilon$ is the union of $n$ columns of width $\nf wn$, its \textbf{subcolumns}. For each column of width $w$, we construct a sequence of moves that turns the stripes of period $w$ on the column into stripes of period $\varepsilon$. The sequence of a column contains the sequences of its subcolumns, from right to left. So the construction with two steps contains scaled copies of the construction with one step, as Figure~\ref{f.recursion} shows.
 
 \begin{figure}[ht]
 \centering
 \includegraphics[width=0.78\textwidth]{figures/recursion}
-\caption{The construction with two steps, when the sequence of its third column has made the moves for its own two right columns, and the construction with one step, after the moves for its two right columns. The outlined square, magnified four times, is the second picture.}\label{f.recursion}
+\caption{The construction for $n=4$ with two steps, after the moves for the two right subcolumns of the column $D_3$, and with one step, after the moves for $D_4$ and $D_3$. The outlined square, magnified four times, is the picture with one step.}\label{f.recursion}
 \end{figure}
 
-It suffices to treat multiples $n$ of four, since increasing $n$ to the least such integer decreases $n^{-J}$ and changes $n+J$ by at most a constant factor. Let $\varepsilon\coloneqq n^{-J}$. For $w=\varepsilon,n\varepsilon,\dots,1$, the columns of width $w$ are the vertical strips of width $w$ whose left edges are multiples of $w$, and the torus is the column of width $1$. Every square of side $s$ has its lower edge at a height that is a multiple of $s$, and our set is the image of $A$ under the moves made so far.
-
-Let $R$ be the right half of a column, and let $P$ be the left half of the column two places to its right. To \textbf{exchange} $R$ and $P$, we make in each row, as high as the columns are wide, the five half turns that Figure~\ref{f.exchange} shows: of the two squares formed by $R$ and the left half of the middle column and by its right half and $P$, then of the middle column, and then of the first two squares again. The exchange moves $R$ to the place of $P$ and $P$ to the place of $R$, each turned by a half turn, and it leaves every point of the middle column in place.
+Let $R$ be the right half of a column of width $\ell$, and let $P$ be the left half of the column of width $\ell$ two places to its right. To \textbf{exchange} $R$ and $P$, we make five half turns in each row of height $\ell$, as Figure~\ref{f.exchange} shows. We turn the square formed by $R$ and the left half of the middle column and the square formed by the right half of the middle column and $P$, then the middle square, and then the first two squares again. The exchange moves $R$ to the place of $P$ and $P$ to the place of $R$, each turned by a half turn, and returns every point of the middle column to its place.
 
 \begin{figure}[ht]
 \centering
 \includegraphics[width=0.85\textwidth]{figures/exchange}
-\caption{The exchange in one row: half turns of the two outlined squares, then of the middle square, then of the two outer squares again. The strips $R$ and $P$ change places, each turned by a half turn, and the middle column returns to its place.}\label{f.exchange}
+\caption{The exchange in one row of height $\ell$, by half turns of the outlined squares. The strips $R$ and $P$ change places, each turned by a half turn, and the middle column returns to its place.}\label{f.exchange}
 \end{figure}
 
-We define the sequence of each column $D$ by recursion on its width.
+We define the \textbf{sequence} of each column $D$ by recursion on its width.
 \begin{enumerate}
-\item[(a)] If $D$ has width $\varepsilon$, its sequence is one shift: everything between the midpoint of $D$ and the right edge of the torus moves down by $\nf{n\varepsilon}2$, as Figure~\ref{f.finest} shows.
-\item[(b)] If $D$ is wider, let $D_1,\dots,D_n$ be its subcolumns, of width $\ell$, from left to right. The sequence of $D$ takes $k=n,n-1,\dots,1$ in turn and makes the following moves for $D_k$, which Figure~\ref{f.scales} shows.
+\item[(a)] If $D$ has width $\varepsilon$, its sequence is one shift: we shift the vertical strip from the midpoint of $D$ to the right edge of the torus down by $\nf{n\varepsilon}2$, as in Figure~\ref{f.finest}.
+\item[(b)] If $D$ is wider, let $D_1,\dots,D_n$ be its subcolumns, from left to right, and let $\ell$ be their width. For $k=n,n-1,\dots,1$ in turn, we make the following moves, as in Figure~\ref{f.scales}.
 \begin{enumerate}
-\item[(i)] If $k\geq n-1$, we refine $D_k$ as in the direct attempt: we shift its right half down by half the width of $D$, and we turn each square of side $\ell$ in $D_k$ by the quarter turn that moves the half of the square in our set to the bottom.
+\item[(i)] If $k\geq n-1$, we shift the right half of $D_k$ down by half the width of $D$. Then we turn each square of side $\ell$ in $D_k$ by a quarter turn, so that the half of the square in our set moves to the bottom, as in Figure~\ref{f.refine}.
 \item[(ii)] If $2\leq k\leq n-1$, we exchange the right half of $D_{k-1}$ and the left half of $D_{k+1}$.
 \item[(iii)] We make the sequence of $D_k$.
-\item[(iv)] If $2\leq k\leq n-1$, we exchange these two halves again, and we turn the squares of $D_{k-1}$ as in (i).
+\item[(iv)] If $2\leq k\leq n-1$, we exchange the right half of $D_{k-1}$ and the left half of $D_{k+1}$ again. Then we turn the squares of $D_{k-1}$ as in (i).
 \end{enumerate}
 \end{enumerate}
-Between (ii) and (iv), the right half of $D_{k-1}$ lies in $D_{k+1}$, to the right of $D_k$, and the shifts in the sequence of $D_k$ move it down by half the width of $D$.
+The exchange (ii) moves the points of the right half of $D_{k-1}$ into $D_{k+1}$, to the right of $D_k$. There, the shifts in the sequence of $D_k$ move them down by half the width of $D$, as in (i), and the exchange (iv) moves them back.
 
 \begin{figure}[ht]
 \centering
 \includegraphics[width=0.36\textwidth]{figures/finest}
-\caption{The sequence of a column $D$ of width $\varepsilon$: everything between its midpoint and the right edge of the torus moves down by $\nf{n\varepsilon}2$.}\label{f.finest}
+\caption{The sequence of a column $D$ of width $\varepsilon$: the strip from the midpoint of $D$ to the right edge of the torus moves down by $\nf{n\varepsilon}2$.}\label{f.finest}
 \end{figure}
 
 \begin{figure}[ht]
 \centering
 \includegraphics[width=\textwidth]{figures/scales}
-\caption{The moves (ii) to (iv) for $D_k$, computed exactly on the columns $D_{k-1}$, $D_k$ and $D_{k+1}$, followed by the moves for $D_{k-1}$; the strips $R$ and $P$ of the exchange are outlined.}\label{f.scales}
+\caption{The moves (ii), (iii) and (iv) for $D_k$, followed by the moves for $D_{k-1}$, computed exactly for $n=4$ with two steps and $k=3$. The strips $R$ and $P$ of the exchange are outlined.}\label{f.scales}
 \end{figure}
 
-\emph{Step 1.} We show by induction on the width that the sequence of each column $D$ has three properties. It turns stripes whose period is the width of $D$ into stripes of period $\varepsilon$ on $D$. It moves no point to the left of $D$. It moves the points to the right of $D$ only by its shifts of everything to the right of a point of $D$, each by $\nf{n\varepsilon}2$, and in total by $n$ times half the width of $D$. For columns of width $\varepsilon$, these properties follow from (a), since $\nf{n\varepsilon}2$ is a multiple of $\varepsilon$. Let $D$ be wider, of width $w$, and suppose that its subcolumns have these properties. The moves (i), (ii) and (iv) act inside $D$, since $D_{k-1}$, $D_k$ and $D_{k+1}$ lie in $D$. So the sequence of $D$ moves no point to the left of $D$, and it moves the points to its right only by the shifts in the sequences of its subcolumns. There is one such shift for each column of width $\varepsilon$ in $D$, so together they move down by $\nf{nw}2$.
+\emph{Step 1.} We show, by induction on the width $w$ of a column $D$, that the sequence of $D$ turns $A_w$ into $A_\varepsilon$ on $D$, moves no point to the left of $D$, and moves the points to the right of $D$ only by its shifts (a), which move them down by $\nf{nw}2$ in all. If $w=\varepsilon$, this follows from (a), since $\nf{n\varepsilon}2$ is a multiple of $\varepsilon$. Let $w>\varepsilon$, and suppose that the subcolumns $D_1,\dots,D_n$ of $D$, of width $\ell$, have these three properties. The moves (i), (ii) and (iv) act inside $D$. Hence the sequence of $D$ moves no point to the left of $D$, and moves the points to the right of $D$ only by the shifts (a) in the sequences of $D_1,\dots,D_n$, which move them down by $n\cdot\nf{n\ell}2=\nf{nw}2$ in all.
 
-It remains to show that the sequence of $D$ turns $A_w$ into $A_\varepsilon$ on $D$. We show that, when the moves for $D_k$ start, our set agrees with $A_w$ on $D_1,\dots,D_{k-1}$, with $A_\varepsilon$ on $D_{k+1},\dots,D_n$, and with $A_\ell$ on $D_k$ if $k\leq n-2$ and $A_w$ otherwise. This holds for $k=n$. Suppose that it holds for some $k$. If $k\geq n-1$, the moves (i) give $A_\ell$ on $D_k$, as Figure~\ref{f.refine} shows. Since $\nf w2$ is a multiple of $\ell$, the stripes $A_w$ and their shift by $\nf w2$ are unions of rows of height $\ell$, so a half turn of a rectangle of width $\nf\ell2$ and height $\ell$ in a row does not change them. Hence the exchange (ii) moves $A_w$ from the right half of $D_{k-1}$ to the left half of $D_{k+1}$, moves $A_\varepsilon$ the other way with each such rectangle turned by a half turn, and leaves $D_k$ in place. By the induction hypothesis, the sequence of $D_k$ then gives $A_\varepsilon$ on $D_k$. It does not move $D_1,\dots,D_{k-1}$. It moves $D_{k+1},\dots,D_n$ by multiples of $\varepsilon$, which does not change $A_\varepsilon$, and it moves the left half of $D_{k+1}$ down by $\nf{n\ell}2=\nf w2$. So the exchange (iv) moves $A_w$, shifted down by $\nf w2$, back to the right half of $D_{k-1}$, and $A_\varepsilon$, turned twice, back to the left half of $D_{k+1}$. The turn of $D_{k-1}$ then gives $A_\ell$ on $D_{k-1}$, as Figure~\ref{f.refine} shows. So the claim holds when the moves for $D_{k-1}$ start, and after the moves for $D_1$, our set agrees with $A_\varepsilon$ on $D$.
+It remains to show that the sequence of $D$ turns $A_w$ into $A_\varepsilon$ on $D$. We show that, when the moves for $D_k$ start, our set agrees with $A_w$ on $D_1,\dots,D_{k-1}$, with $A_\varepsilon$ on $D_{k+1},\dots,D_n$, and with $A_\ell$ on $D_k$ if $k\leq n-2$ and $A_w$ otherwise. This holds for $k=n$. Suppose that this holds for some $k$. If $k\geq n-1$, the moves (i) give $A_\ell$ on $D_k$, as in Figure~\ref{f.refine}. Since $\nf w2$ is a multiple of $\ell$, the stripes $A_w$ and their shift down by $\nf w2$ are unions of rows of height $\ell$, so a half turn of a rectangle of width $\nf\ell2$ in such a row does not change them. Hence, if $2\leq k\leq n-1$, the exchange (ii) moves $A_w$ from the right half of $D_{k-1}$ to the left half of $D_{k+1}$, moves $A_\varepsilon$ the other way, with each such rectangle turned by a half turn, and leaves $D_k$ in place. By the induction hypothesis, the sequence of $D_k$ then gives $A_\varepsilon$ on $D_k$, moves no point of $D_1,\dots,D_{k-1}$, and moves $D_{k+1},\dots,D_n$ down by $\nf{n\ell}2=\nf w2$, a multiple of $\varepsilon$, which does not change $A_\varepsilon$. The exchange (iv) then moves $A_w$, shifted down by $\nf w2$, back to the right half of $D_{k-1}$, and $A_\varepsilon$, turned twice, back to the left half of $D_{k+1}$. The turns of $D_{k-1}$ give $A_\ell$ on $D_{k-1}$, as in Figure~\ref{f.refine}. So the statement holds when the moves for $D_{k-1}$ start, and after the moves for $D_1$, our set agrees with $A_\varepsilon$ on $D$.
 
-\emph{Step 2.} We show that the sequence of the torus costs at most $n+23J$. Its shifts (a), one for each of the $\nf1\varepsilon$ columns of width $\varepsilon$, cost $n\varepsilon$ each, so $n$ in all. For each of the $J$ widths $w>\varepsilon$, the other moves of the columns of width $w$ cost at most $23$ in all. Indeed, in a column of width $w$, the two shifts (i) cost $w$ each, and turning its subcolumns costs $w$. An exchange makes five half turns of squares of side $\ell$ in each of the $\nf1\ell$ rows, so it costs $10\ell$, and the at most $2n$ exchanges cost at most $20w$. The columns of width $w$ have total width $1$.
+\emph{Step 2.} We show that the sequence of the torus costs at most $n+23J$. Its shifts (a) cost $n\varepsilon$ each, one for each of the $\nf1\varepsilon$ columns of width $\varepsilon$, so $n$ in all. In the sequence of a column of width $w>\varepsilon$, the moves (i), (ii) and (iv) cost at most $23w$. Indeed, the two shifts (i) cost $w$ each, and the turns of the subcolumns cost $w$ in all. An exchange makes five half turns of squares of side $\ell$ in each of the $\nf1\ell$ rows, and a half turn costs $2\ell^2$, so an exchange costs $10\ell$ and the at most $2n$ exchanges cost at most $20w$. The columns of each of the $J$ widths $w>\varepsilon$ have total width $1$, so these moves cost at most $23J$ in all.
 
-Since the torus is the column of width $1$ and $A=A_1$, the sequence of the torus proves Proposition~\ref{p.discrete}.
+Since $A=A_1$ and the torus is the column of width $1$, Steps~1 and~2 prove Proposition~\ref{p.discrete}.
 
 \section{Proof of Theorem~\ref{t.lower}}\label{s.lower}
 
