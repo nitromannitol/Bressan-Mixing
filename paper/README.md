@@ -6,6 +6,7 @@
 | --- | --- |
 | [`bressan.pdf`](bressan.pdf) | the paper (7 pages) |
 | [`bressan.tex`](bressan.tex) | its LaTeX source |
+| [`AGENT-GUIDE.md`](AGENT-GUIDE.md) | how to edit the paper: its structure, notation, the authors' writing rules, and open items |
 | [`figures/`](figures/) | Figures 1–4 (`refine.pdf`, `naive.pdf`, `shared.pdf`, `scales.pdf`) and the script `make_figures.py` that draws them. Figures 2–4 are computed exactly by [`../proofs/figures/construction.py`](../proofs/figures/construction.py). |
 
 Build: `latexmk -pdf -outdir=/tmp/bressan-build bressan.tex && cp /tmp/bressan-build/bressan.pdf .`
