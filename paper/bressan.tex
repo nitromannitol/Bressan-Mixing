@@ -101,7 +101,7 @@ Figure~\ref{f.naive} shows a direct, but suboptimal attempt at a construction. W
 \caption{Two steps of the direct attempt: in each, the right halves of the columns are shifted down, and then the squares are turned by a quarter turn.}\label{f.naive}
 \end{figure}
 
-The key observation which lets us improve this is that the shifts, the expensive part of the direct attempt, can be shared between the steps. Figure~\ref{f.shared} shows the multiscale construction, which carries out the same steps column by column as the line $\{x_1=t\}$ moves from $t=1$ to $t=0$ and everything to its right moves down $n$ times as fast. Since each right half is shifted down by $n$ times half the width of its column, this one motion, of cost $2n$, makes the shifts of every step. The total cost is then of order $n+J$, and $n=J$ gives stripes of period $J^{-J}=e^{-J\log J}$ at a cost of order $J$.
+The key observation which lets us improve this is that the shifts, the expensive part of the direct attempt, can be shared between the steps. In a column of width $\ell$, the right half is shifted down by $\nf{n\ell}2$, which is proportional to $\ell$. So a single motion makes all the shifts: the line $\{x_1=t\}$ moves from $t=1$ to $t=0$, and everything to its right moves down $n$ times as fast. A right half that stays to the right of the line while the line crosses half its column moves down by exactly $\nf{n\ell}2$. This motion costs $2n$ in total. Figure~\ref{f.shared} shows the multiscale construction, which uses it to carry out the steps of Figure~\ref{f.naive} column by column. Its total cost is of order $n+J$, and $n=J$ gives stripes of period $J^{-J}=e^{-J\log J}$ at a cost of order $J$.
 
 \begin{figure}[ht]
 \centering
