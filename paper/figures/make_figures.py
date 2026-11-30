@@ -354,7 +354,7 @@ def exchange():
 
 
 def moves_turn():
-    """The moves sigma_k and rho_k of Section 2 on a subcolumn D_k (drawn with
+    """The moves shift_k and turn_k of Section 2 on a subcolumn D_k (drawn with
     n = 4: width l = 1 and height w = 4, one period of A_w): sigma_k moves the
     right half down by w/2; rho_k turns each square counterclockwise in the
     rows with y mod w < w/2 and clockwise in the others, which gives A_l."""
@@ -393,7 +393,7 @@ def moves_turn():
             a = x0 + 1 + (0.45 if k == 0 else 0.2) * gap
             _arrow(ax, (a, H / 2), (x0 + 1 + 0.85 * gap, H / 2))
             ax.text((a + x0 + 1 + 0.85 * gap) / 2, H / 2 + 0.15,
-                    r'$\sigma_k$' if k == 0 else r'$\rho_k$', ha='center', va='bottom', fontsize=10)
+                    r'$\mathsf{shift}_k$' if k == 0 else r'$\mathsf{turn}_k$', ha='center', va='bottom', fontsize=9)
     fig.savefig(os.path.join(HERE, 'moves-turn.pdf'), metadata=META)
     plt.close(fig)
 
@@ -465,8 +465,9 @@ def formula():
     assert np.array_equal(_until(mv, A), Ah), 'S_1 does not end at A_{1/4}'
     marks = [None, (4, 'exchange'), (4, 'after'), (3, 'exchange'), (3, 'sequence'), (3, 'after'),
              (3, 'end'), (2, 'sequence'), (2, 'after'), (2, 'end'), 'all']
-    arrows = [r'$\sigma_4\rho_4$', r'$S_0(D_4)$', r'$\sigma_3\rho_3$', r'$\xi_3$', r'$S_0(D_3)$',
-              r'$\xi_3\rho_2$', r'$\xi_2$', r'$S_0(D_2)$', r'$\xi_2\rho_1$', r'$S_0(D_1)$']
+    sh, tu, sw = (lambda k, w=w: r'$\mathsf{%s}_%d$' % (w, k) for w in ('shift', 'turn', 'swap'))
+    arrows = [sh(4) + '\n' + tu(4), r'$S_0(D_4)$', sh(3) + '\n' + tu(3), sw(3), r'$S_0(D_3)$',
+              sw(3) + '\n' + tu(2), sw(2), r'$S_0(D_2)$', sw(2) + '\n' + tu(1), r'$S_0(D_1)$']
     outline_before = {1: 4, 4: 3, 7: 2, 9: 1}      # state index -> k of the next S_0(D_k)
     states = []
     for m in marks:
@@ -500,7 +501,8 @@ def formula():
         else:
             s, e = (0.05 * g, yb + 0.5), (xb - 0.1 * g, yb + 0.5)
         _arrow(ax, s, e)
-        ax.text((s[0] + e[0]) / 2, s[1] + 0.06, lab, ha='center', va='bottom', fontsize=7)
+        ax.text((s[0] + e[0]) / 2, s[1] + 0.06, lab, ha='center', va='bottom', fontsize=7,
+                linespacing=1.0)
     fig.savefig(os.path.join(HERE, 'formula.pdf'), metadata=META)
     plt.close(fig)
 
