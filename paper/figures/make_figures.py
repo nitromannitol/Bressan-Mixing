@@ -403,13 +403,13 @@ def moves_turn():
 
 def moves_exchange():
     """The move swap_k of Section 2, drawn with l = 1 on three rows of the columns
-    D_{k-1}, D_k, D_{k+1}: the right half of D_{k-1} (blue), the two halves of
+    D_{k-1}, D_k, D_{k+1}: the right half of D_{k-1} (green), the two halves of
     D_k (two greys) and the left half of D_{k+1} (orange). Half turns of the
     outlined squares, whose left edges lie at -l/2 and l/2 from the left edge
     of D_k, then at 0, then at -l/2 and l/2 again: blue and orange change
     places, and the halves of D_k return. We track the half-columns and check
     this. Drawn at its printed width, 6.5 inches."""
-    cols = {'L': '#F7F8FA', 'R': '#7E9CC4', 'a': '#DADFE6', 'b': '#B9C1CC', 'P': '#F0B87C',
+    cols = {'L': '#F7F8FA', 'R': '#93C5A0', 'a': '#DADFE6', 'b': '#B9C1CC', 'P': '#F0B87C',
             'Q': '#F7F8FA'}
     row = list('LRabPQ')
 
