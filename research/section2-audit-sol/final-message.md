@@ -1,0 +1,3 @@
+**Verdict: errors found.** The [audit](/home/nitro/Dropbox/Curr_Projects/Bressan-Mixing/research/section2-audit-sol/AUDIT.md) gives exact replacement text for each issue, including the domain of `refine(D)`, the order of move application, the scope of the comparison with (2.3), Figure 5’s caption, and Appendix A’s time normalization.
+
+[check.py](/home/nitro/Dropbox/Curr_Projects/Bressan-Mixing/research/section2-audit-sol/check.py) passed all ten exact-grid cases. It applies moves left to right on nonwrapping columns, tracks cell centers, and implements each half turn as two quarter turns. Every case produced the target stripes within the \(n+23J\) budget. All nine panels of Figure 5 matched the computed states.
