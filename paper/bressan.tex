@@ -101,15 +101,9 @@ Figure~\ref{f.naive} shows a direct, but suboptimal attempt at a construction. W
 \caption{Two steps of the direct attempt: in each, the right halves of the columns are shifted down, and then the squares are turned by a quarter turn.}\label{f.naive}
 \end{figure}
 
-The key observation that lets us improve on the direct attempt is that one sequence of shifts, of total cost $2n$, can replace the shifts of all $J$ steps. We move a vertical line $\{x_1=t\}$ from $t=1$ to $t=0$ in small increments. Each time the line moves left, we shift the strip $\{t<x_1<1\}$ to its right down by $n$ times the length of the increment. A set that stays to the right of the line while the line moves a distance $\nf\ell2$ therefore moves down by $\nf{n\ell}2$. This is exactly the shift of the direct attempt in a column of width $\ell$, so the same shifts serve all widths at once.
+The key observation that lets us improve on the direct attempt is that one sequence of shifts, of total cost $2n$, can replace the shifts of all $J$ steps. We move a vertical line $\{x_1=t\}$ from $t=1$ to $t=0$ in small increments. Each time the line moves left, we shift the strip $\{t<x_1<1\}$ to its right down by $n$ times the length of the increment. A set that stays to the right of the line while the line moves a distance $\nf\ell2$ therefore moves down by $\nf{n\ell}2$. This is precisely how far the direct attempt shifts the right half of a column of width $\ell$.
 
-To use these shifts, we must keep the right half of each column of width $\ell$ to the right of the line while the line moves a distance $\nf\ell2$. We refine each column just before the line reaches it, when its right half is still to the left of the line. We therefore move the right half across the line and back, in three stages.
-\begin{enumerate}
-\item We turn squares to exchange the right half with a strip of the same width to the right of the line.
-\item While the line moves a distance $\nf\ell2$, the shifts move the right half, now in that strip, down by $\nf{n\ell}2$.
-\item We exchange the two strips back in the same way, and then turn the squares of the column.
-\end{enumerate}
-As the line passes over the column, we refine the narrower columns inside it by the same three stages. One pass of the line thus refines the columns of every width, and we call this the multiscale construction. Figure~\ref{f.shared} shows it, and Figure~\ref{f.scales} shows it for one column. The turns and exchanges cost a constant at each step, so the total cost is of order $n+J$. Taking $n=J$ gives stripes of period $J^{-J}=e^{-J\log J}$ at a cost of order $J$.
+To exploit this, we use turns to move the right half of each column of width $\ell$ to the right of the line, and we return it once the line has moved a distance $\nf\ell2$. Figure~\ref{f.shared} shows the resulting multiscale construction, which we describe in detail in Section~\ref{s.stripes}. The turns cost only a constant at each step, so the total cost is of order $n+J$. Taking $n=J$ gives stripes of period $J^{-J}=e^{-J\log J}$ at a cost of order $J$.
 
 \begin{figure}[ht]
 \centering
@@ -154,10 +148,24 @@ The proofs in this paper were found by AI agents, in a loop between GPT-6.2 Astr
 
 \section{Proof of Proposition~\ref{p.discrete}}\label{s.stripes}
 
-We now make the construction of Section~\ref{s.super} precise. Identities between sets hold up to sets of zero area. Replacing $n$ by the least multiple of four that is at least $\max(n,8)$ decreases $n^{-J}$ and changes $n+J$ by at most a constant factor. So we may assume that $n\geq8$ is a multiple of four, and we let $\varepsilon\coloneqq n^{-J}$. A set has \textbf{period} $p$ and \textbf{phase} $a$ in a vertical strip if it agrees there with $\{0\leq(x_2-a)\bmod p<\nf p2\}$, so a shift up by $s$ adds $s$ to the phase. Throughout, $\ell$ ranges over the widths $\varepsilon,n\varepsilon,\dots,\nf1n$, and the \textbf{columns} of width $\ell$ are the vertical strips between consecutive multiples of $\ell$.
+Just before the line reaches a column of width $\ell$, we refine the column in three stages.
+\begin{enumerate}
+\item Using turns, we exchange the right half of the column with a strip of the same width to the right of the line.
+\item We move the line a distance $\nf\ell2$, and the right half, now to the right of the line, moves down by $\nf{n\ell}2$.
+\item Using turns, we exchange the two strips back, and then turn the squares of the column.
+\end{enumerate}
+As the line then passes over the column, we refine the narrower columns inside it in the same way. Figure~\ref{f.scales} shows these stages for one column.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{figures/scales}
+\caption{The three stages for one column, with its right half and the strip it is exchanged with outlined.}\label{f.scales}
+\end{figure}
+
+We now make the construction precise. Identities between sets hold up to sets of zero area. Replacing $n$ by the least multiple of four that is at least $\max(n,8)$ decreases $n^{-J}$ and changes $n+J$ by at most a constant factor. So we may assume that $n\geq8$ is a multiple of four, and we let $\varepsilon\coloneqq n^{-J}$. A set has \textbf{period} $p$ and \textbf{phase} $a$ in a vertical strip if it agrees there with $\{0\leq(x_2-a)\bmod p<\nf p2\}$, so a shift up by $s$ adds $s$ to the phase. Throughout, $\ell$ ranges over the widths $\varepsilon,n\varepsilon,\dots,\nf1n$, and the \textbf{columns} of width $\ell$ are the vertical strips between consecutive multiples of $\ell$.
 \begin{itemize}
 \item To \textbf{turn a column} of width $\ell$, we turn each of its squares of side $\ell$ with corners on $\ell\Z^2$ by a quarter turn. If the column has period $n\ell$, with phase zero on its left half and $\nf{n\ell}2$ on its right half, then, with the right directions, this gives period $\ell$ and phase zero, as Figure~\ref{f.refine} shows. It costs $\ell$.
-\item As in Section~\ref{s.super}, a right half is carried across the moving line by a \textbf{swap}. A swap of two vertical strips of width $\nf\ell2$ at distance $\ell$ turns by a half turn, that is, by two quarter turns, each square of side $2\ell$ that contains the two strips and the gap between them, and then each square of side $\nf\ell2$ in the two strips and each square of side $\ell$ in the gap. All these squares have their corners on the grid of their side. Within each square of side $2\ell$, each strip moves to the place of the other with the order of its squares of side $\nf\ell2$ reversed, and the two halves of the gap are exchanged. A swap costs $4\ell+2\ell+2\ell=8\ell$.
+\item The exchanges in stages (1) and (3) are \textbf{swaps}. A swap of two vertical strips of width $\nf\ell2$ at distance $\ell$ turns by a half turn, that is, by two quarter turns, each square of side $2\ell$ that contains the two strips and the gap between them, and then each square of side $\nf\ell2$ in the two strips and each square of side $\ell$ in the gap. All these squares have their corners on the grid of their side. Within each square of side $2\ell$, each strip moves to the place of the other with the order of its squares of side $\nf\ell2$ reversed, and the two halves of the gap are exchanged. A swap costs $4\ell+2\ell+2\ell=8\ell$.
 \end{itemize}
 
 Each move below is attached to a position $t$ of the vertical line $\{x_1=t\}$, where $t$ may exceed one, and $\Psi$ makes the moves in decreasing order of $t$, as the line moves from right to left.
@@ -170,12 +178,6 @@ Each move below is attached to a position $t$ of the vertical line $\{x_1=t\}$, 
 \end{enumerate}
 \end{enumerate}
 So a column turns before the line reaches it, and thus before the narrower columns inside it act. Between its two swaps, its right half is in $P$, to the right of the line, while the line moves by $\nf\ell2$, and the motion of the line moves it down by exactly $\nf{n\ell}2$; see Figure~\ref{f.scales}. The last two columns of each width have no room on their right, so they shift their right half directly.
-
-\begin{figure}[ht]
-\centering
-\includegraphics[width=\textwidth]{figures/scales}
-\caption{Two widths combined, computed exactly, as the line (orange) moves from right to left; the right half of a wide column and the strip it is swapped with are outlined. From left to right: before the column acts; after the swap; while the swapped half moves down and narrow columns act between the two outlined strips; after the swap back and the turn of the column; after the line has passed the column.}\label{f.scales}
-\end{figure}
 
 \begin{proof}[Proof of Proposition~\ref{p.discrete}]
 \emph{Step 1.} We show that between the two swaps of a column, every other column acts in the gap between its strips $R$ and $P$. Between the two swaps of a column of width $\ell$, the line is between $e+\nf\ell4$ and $e+\nf{3\ell}4$, strictly between the consecutive multiples $e$ and $e+\ell$ of $\ell$. Wider columns act only at multiples of $\ell$, since four divides $n$, and the other columns of width $\ell$ act between other multiples of $\ell$. So every column that acts in between has width at most $\nf\ell n$, and its moves change only points within twice its width of the line, hence within $\nf\ell4$ of the line. These points lie in the gap between $R$ and $P$. The same reasoning shows that no two columns act at the same position of the line.

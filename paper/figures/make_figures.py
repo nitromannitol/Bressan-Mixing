@@ -180,7 +180,10 @@ def _construction(n, J, N):
 
 def scales():
     """The wide column [1/4, 1/2) for n = 4 and two widths, 1/16 and 1/4,
-    computed exactly on cells of side 1/128, as the line passes."""
+    computed exactly on cells of side 1/128, as the line passes: before the
+    column acts; after stage (1), the swap at 11/16; after stage (2), when the
+    line reaches 9/16 and the swapped half has moved down by 1/2; after stage
+    (3), the swap back and the turn at 9/16; after the line has passed."""
     import numpy as np
     n, N = 4, 128
     mv = _construction(n, 2, N)
@@ -191,11 +194,11 @@ def scales():
         M = m[2](M)
     assert np.array_equal(M, Ah), 'the construction does not end at A_h'
     # Snapshots: after the moves at positions greater than p (or at least p).
-    shots = [(Fr(11, 16), False), (Fr(11, 16), True), (Fr(19, 32), False),
+    shots = [(Fr(11, 16), False), (Fr(11, 16), True), (Fr(9, 16), False),
              (Fr(9, 16), True), (Fr(25, 128), False)]
     a, b = 24, 120                              # the window, in cells
     R, P = (48, 64), (96, 112)
-    gap = 14
+    gap = 26
     W = b - a
     fig = plt.figure(figsize=(6.5, 6.5 * (N + 2) / (5 * W + 4 * gap)))
     ax = fig.add_axes([0, 0, 1, 1])
@@ -207,6 +210,8 @@ def scales():
         for m in mv:
             if m[0] > p or (incl and m[0] == p):
                 M = m[2](M)
+        if k == 2:   # after stage (2): P holds the right half, moved down by 1/2
+            assert np.array_equal(M[P[0]:P[1], :], (Y >= N // 2)[P[0]:P[1], :])
         ox = k * (W + gap)
         ax.add_patch(Rectangle((ox, 0), W, N, facecolor=PALE, linewidth=0))
         blue_patch(ax, M[a:b, :], ox)
@@ -217,6 +222,9 @@ def scales():
         ax.plot([ox + x] * 2, [0, N], color='#E8892B', linewidth=1.6, solid_capstyle='butt')
         if k < 4:
             _arrow(ax, (ox + W + 0.15 * gap, N / 2), (ox + W + 0.85 * gap, N / 2))
+        if k < 3:
+            ax.text(ox + W + gap / 2, N / 2 + 3, '(%d)' % (k + 1),
+                    ha='center', va='bottom', fontsize=7)
     fig.savefig(os.path.join(HERE, 'scales.pdf'), metadata=META)
     plt.close(fig)
 
