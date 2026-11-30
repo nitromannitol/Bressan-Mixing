@@ -1,7 +1,7 @@
 """The figures of the paper.
 
-Figures 2, 3, 4 and 6 are computed exactly, on grids of cells, and checked;
-Figures 1 and 5 are schematics.  The colours and the outline helper come from
+Figures 2, 3, 4 and 7 are computed exactly, on grids of cells, and checked;
+Figures 1, 5 and 6 are schematics.  The colours and the outline helper come from
 ../../proofs/figures/construction.py.
 Run from any directory: python3 make_figures.py
 """
@@ -217,12 +217,12 @@ def _until(mv, M, mark=None):
 
 
 def scales():
-    """The columns [1/4, 1/2), [1/2, 3/4), [3/4, 1) for n = 4 and J = 2, computed
-    exactly on cells of side 1/128, during the moves for the middle column:
-    before the first exchange, after it, after the sequence of the middle
-    column (the left half of the right column then holds the right half of
-    the left column moved down by 1/2, which we check), after the second
-    exchange and the turn, and after the moves for the left column."""
+    """The columns D_{k-1} = [1/4, 1/2), D_k = [1/2, 3/4), D_{k+1} = [3/4, 1) for
+    n = 4 and J = 2, computed exactly on cells of side 1/128, during the moves
+    for D_k: before the first exchange, after it, after the sequence of D_k
+    (the left half P of D_{k+1} then holds the right half of D_{k-1} moved down
+    by 1/2, which we check), after the second exchange and the turn of
+    D_{k-1}, and after the moves for D_{k-1}."""
     n, N = 4, 128
     mv = _construction(n, 2, N)
     X, Y = np.meshgrid(np.arange(N), np.arange(N), indexing='ij')
@@ -230,15 +230,16 @@ def scales():
     assert np.array_equal(_until(mv, A), Ah), 'the construction does not end at A_h'
     assert sum(m[2] for m in mv) <= n + 23 * 2, 'cost above n + 23J'
     shots = [(3, 'exchange'), (3, 'sequence'), (3, 'after'), (3, 'end'), (2, 'end')]
-    a, b = 32, 128                              # the window, in cells
+    a, b = 32, 128                              # the window, in cells: three columns
     R, P = (48, 64), (96, 112)
-    gap = 48
+    gap = 52
     W = b - a
-    fig = plt.figure(figsize=(6.5, 6.5 * (N + 2) / (5 * W + 4 * gap)))
+    fig = plt.figure(figsize=(6.5, 6.5 * (N + 34) / (5 * W + 4 * gap)))
     ax = fig.add_axes([0, 0, 1, 1])
     ax.set_xlim(0, 5 * W + 4 * gap)
-    ax.set_ylim(-1, N + 1)
+    ax.set_ylim(-20, N + 14)
     ax.axis('off')
+    labels = ('exchange', 'sequence\nof $D_k$', 'exchange,\nturn $D_{k-1}$')
     for k, mark in enumerate(shots):
         M = _until(mv, A, mark)
         if mark == (3, 'after'):
@@ -248,15 +249,49 @@ def scales():
         blue_patch(ax, M[a:b, :], ox)
         for (u, v) in (R, P):
             ax.add_patch(Rectangle((ox + u - a, 0), v - u, N, fill=False,
-                                   edgecolor='#333333', linewidth=0.6))
+                                   edgecolor='#222222', linewidth=0.7))
+        for x in (32, 64):
+            ax.plot([ox + x] * 2, [-3, 0], color='#888888', linewidth=0.6)
+        if k == 0:
+            for (u, v), name in ((R, '$R$'), (P, '$P$')):
+                ax.text(ox + (u + v) / 2 - a, N + 2, name, ha='center', va='bottom', fontsize=8)
+            for j, name in enumerate(('$D_{k-1}$', '$D_k$', '$D_{k+1}$')):
+                ax.text(ox + 16 + 32 * j, -5, name, ha='center', va='top', fontsize=8)
         if k < 4:
-            _arrow(ax, (ox + W + 0.15 * gap, N / 2), (ox + W + 0.85 * gap, N / 2))
+            _arrow(ax, (ox + W + 0.12 * gap, N / 2), (ox + W + 0.88 * gap, N / 2))
         if k < 3:
-            ax.text(ox + W + gap / 2, N / 2 + 3, ('exchange', 'sequence', 'exchange,\nturn')[k],
-                    ha='center', va='bottom', fontsize=6.5, linespacing=0.95)
+            ax.text(ox + W + gap / 2, N / 2 + 3, labels[k], ha='center', va='bottom',
+                    fontsize=6.3, linespacing=0.95)
     fig.savefig(os.path.join(HERE, 'scales.pdf'), metadata=META)
     plt.close(fig)
 
+
+def finest():
+    """Schematic of the sequence of a column D of width eps (drawn wide): the
+    strip between the midpoint of D and the right edge of the torus moves down
+    by n eps / 2, and nothing to the left of the midpoint moves."""
+    ORANGE = '#E8892B'
+    fig = plt.figure(figsize=(2.6, 2.6 * 1.32 / 1.42))
+    ax = fig.add_axes([0, 0, 1, 1])
+    ax.set_xlim(-0.08, 1.34)
+    ax.set_ylim(-0.17, 1.15)
+    ax.axis('off')
+    ax.add_patch(Rectangle((0, 0), 1, 1, facecolor='#F4F6F9', edgecolor='#555555', linewidth=0.8))
+    a, w = 0.38, 0.14
+    m = a + w / 2
+    ax.add_patch(Rectangle((m, 0), 1 - m, 1, facecolor='#F3C79A', edgecolor='none', alpha=0.85))
+    ax.add_patch(Rectangle((a, 0), w, 1, fill=False, edgecolor='black', linewidth=1.0))
+    ax.plot([m, m], [0, 1], color='black', linewidth=0.6, linestyle=(0, (2, 2)))
+    ax.text(a + w / 2, -0.03, '$D$', ha='center', va='top', fontsize=12)
+    ax.add_patch(FancyArrowPatch((0.74, 0.78), (0.74, 0.38), arrowstyle='-|>', mutation_scale=10,
+                                 linewidth=1.3, color=ORANGE, shrinkA=0, shrinkB=0))
+    ax.text(0.79, 0.58, r'$n\varepsilon/2$', ha='left', va='center', fontsize=12)
+    ax.text(1.03, 0.97, 'right\nedge', ha='left', va='top', fontsize=9, linespacing=0.95)
+    ax.annotate('', xy=(a, 1.025), xytext=(a + w, 1.025),
+                arrowprops=dict(arrowstyle='<->', linewidth=0.6, shrinkA=0, shrinkB=0))
+    ax.text(a + w / 2, 1.04, r'$\varepsilon$', ha='center', va='bottom', fontsize=11)
+    fig.savefig(os.path.join(HERE, 'finest.pdf'), metadata=META)
+    plt.close(fig)
 
 
 def exchange():
@@ -283,10 +318,10 @@ def exchange():
     outlined = [(0, 2), (1,), (0, 2)]
     gap = 2.1
     W = 4 * 4 + 3 * gap
-    fig = plt.figure(figsize=(5.6, 5.6 * 2.75 / W))
+    fig = plt.figure(figsize=(5.8, 5.8 * 3.85 / (W + 0.9)))
     ax = fig.add_axes([0, 0, 1, 1])
-    ax.set_xlim(-0.05, W + 0.05)
-    ax.set_ylim(-0.08, 2.67)
+    ax.set_xlim(-0.9, W + 0.05)
+    ax.set_ylim(-1.22, 2.63)
     ax.axis('off')
     for k, rw in enumerate(rows):
         x0 = k * (4 + gap)
@@ -298,6 +333,14 @@ def exchange():
         if k == 0:
             for i, lab in ((0, '$R$'), (3, '$P$')):
                 ax.text(x0 + i + 0.5, 2.08, lab, ha='center', va='bottom', fontsize=9)
+            ax.annotate('', xy=(-0.35, 0), xytext=(-0.35, 2),
+                        arrowprops=dict(arrowstyle='<->', linewidth=0.6, shrinkA=0, shrinkB=0))
+            ax.text(-0.45, 1, r'$\ell$', ha='right', va='center', fontsize=9)
+            ax.annotate('', xy=(0, -0.16), xytext=(1, -0.16),
+                        arrowprops=dict(arrowstyle='<->', linewidth=0.6, shrinkA=0, shrinkB=0))
+            ax.text(0.5, -0.25, r'$\ell/2$', ha='center', va='top', fontsize=8.5)
+            ax.plot([1.05, 1.05, 2.95, 2.95], [-0.5, -0.58, -0.58, -0.5], color='black', linewidth=0.6)
+            ax.text(2, -0.63, 'middle column', ha='center', va='top', fontsize=8.5)
         if k < 3:
             for i in outlined[k]:
                 ax.add_patch(Rectangle((x0 + i, 0), 2, 2, fill=False, edgecolor='black',
@@ -310,32 +353,39 @@ def exchange():
 
 
 def recursion():
-    """The recursion for n = 4, computed exactly: the construction with J = 1
-    after the moves for its two right columns, and the construction with
-    J = 2 when the sequence of its third column has made the moves for the
-    same two columns. The square [1/2, 3/4) x [0, 1/4) of the second picture,
-    magnified four times, is the first picture, which we check."""
+    """The recursion for n = 4, computed exactly. Left: the construction with
+    J = 2 when the sequence of its third column D_3 has made the moves for its
+    own two right subcolumns, with the columns D_1, ..., D_4 labelled. Right:
+    the construction with J = 1 after the moves for its two right columns. The
+    outlined square [1/2, 3/4) x [0, 1/4) on the left, magnified four times, is
+    the picture on the right, which we check."""
     n = 4
     pics = []
-    for J, N, mark in ((1, 32, (3, 'end')), (2, 128, (3, 3, 'end'))):
+    for J, N, mark in ((2, 128, (3, 3, 'end')), (1, 32, (3, 'end'))):
         X, Y = np.meshgrid(np.arange(N), np.arange(N), indexing='ij')
         pics.append((N, _until(_construction(n, J, N), Y < N // 2, mark)))
-    (N1, M1), (N2, M2) = pics
+    (N2, M2), (N1, M1) = pics
     assert np.array_equal(M2[64:96, 0:32], M1), 'the square is not the shrunken copy'
-    gap = 0.18
+    gap = 0.34
     W = 2 + gap
-    fig = plt.figure(figsize=(4.6, 4.6 / W))
+    fig = plt.figure(figsize=(4.8, 4.8 * 1.24 / W))
     ax = fig.add_axes([0, 0, 1, 1])
     ax.set_xlim(-0.01, W + 0.01)
-    ax.set_ylim(-0.01, 1.01)
+    ax.set_ylim(-0.12, 1.12)
     ax.set_aspect('equal')
     ax.axis('off')
     for k, (N, M) in enumerate(pics):
         ox = k * (1 + gap)
         ax.add_patch(Rectangle((ox, 0), 1, 1, facecolor=PALE, linewidth=0))
         blue_patch(ax, M, ox, 0, 1 / N)
-    ox = 1 + gap
-    ax.add_patch(Rectangle((ox + 0.5, 0), 0.25, 0.25, fill=False, edgecolor='black', linewidth=1.0))
+    ax.add_patch(Rectangle((0.5, 0), 0.25, 0.25, fill=False, edgecolor='black', linewidth=1.0))
+    for y0, y1 in ((0.25, 1), (0, 0)):
+        ax.plot([0.75, 1 + gap], [y0, y1], color='#777777', linewidth=0.6, linestyle=(0, (3, 2)))
+    for j in range(4):
+        ax.plot([0.25 * j] * 2, [-0.03, 0], color='#888888', linewidth=0.6)
+        ax.text(0.125 + 0.25 * j, -0.035, '$D_%d$' % (j + 1), ha='center', va='top', fontsize=8)
+    ax.text(0.5, 1.02, 'two steps', ha='center', va='bottom', fontsize=8)
+    ax.text(1.5 + gap, 1.02, 'one step', ha='center', va='bottom', fontsize=8)
     fig.savefig(os.path.join(HERE, 'recursion.pdf'), metadata=META)
     plt.close(fig)
 
@@ -433,4 +483,5 @@ if __name__ == '__main__':
     exchange()
     scales()
     recursion()
-    print('wrote refine.pdf, naive.pdf, shared.pdf, exchange.pdf, scales.pdf, recursion.pdf')
+    finest()
+    print('wrote refine.pdf, naive.pdf, shared.pdf, exchange.pdf, scales.pdf, recursion.pdf, finest.pdf')

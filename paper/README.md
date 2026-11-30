@@ -7,7 +7,7 @@
 | [`bressan.pdf`](bressan.pdf) | the paper (8 pages) |
 | [`bressan.tex`](bressan.tex) | its LaTeX source |
 | [`AGENT-GUIDE.md`](AGENT-GUIDE.md) | how to edit the paper: its structure, notation, the authors' writing rules, and open items |
-| [`figures/`](figures/) | Figures 1–6 (`refine.pdf`, `naive.pdf`, `shared.pdf`, `recursion.pdf`, `exchange.pdf`, `scales.pdf`) and the script `make_figures.py` that draws them. Figures 2, 3, 4 and 6 are computed exactly, and the script checks them; Figures 1 and 5 are schematics. |
+| [`figures/`](figures/) | Figures 1–7 (`refine.pdf`, `naive.pdf`, `shared.pdf`, `recursion.pdf`, `exchange.pdf`, `finest.pdf`, `scales.pdf`) and the script `make_figures.py` that draws them. Figures 2, 3, 4 and 7 are computed exactly, and the script checks them; Figures 1, 5 and 6 are schematics. |
 
 Build: `latexmk -pdf -outdir=/tmp/bressan-build bressan.tex && cp /tmp/bressan-build/bressan.pdf .`
 Figures: `python3 figures/make_figures.py` (needs numpy and matplotlib).
