@@ -1,0 +1,41 @@
+\section{Proof of Proposition~\ref{p.discrete}}\label{s.stripes}
+
+We construct a sequence on each column that refines its stripes and supplies a shift to its right. We may assume that~$n$ is even, since replacing an odd~$n$ by~$n+1$ gives a scale at most~$n^{-J}$ and at most doubles~$n+J$. We use coordinates in~$[0,1)^2$ and work up to sets of area zero. Products of moves run from left to right.
+
+\emph{Step 1.} We show that the sequence~$S_j(D)$ can be defined recursively for each~$n$-adic column~$D=[a,a+w)\times[0,1)$ and integer~$j\geq0$. Here~$w$ is a nonpositive integer power of~$n$ and~$a$ is a multiple of~$w$. Let~$V(a,b,s)$ shift~$[a,b)\times[0,1)$ down by~$s$ modulo~$1$. We start with
+\begin{equation*}
+S_0(D)\coloneq V\left(a+\frac{w}{2},1,\frac{nw}{2}\right)\,.
+\end{equation*}
+
+Let~$D_k$ be the $k$th subcolumn of~$D$ from the left, of width~$\ell=w/n$ and left edge~$a_k=a+(k-1)\ell$. In each column of width~$\ell$, we tile from height zero by squares of side~$\ell$. Let~$H(b)$ turn each square of the column with left edge~$b$ and width~$\ell$ twice counterclockwise by a quarter turn. For~$2\leq k\leq n-1$, let
+\begin{equation*}
+E_k\coloneq H(a_k-\ell/2)H(a_k+\ell/2)H(a_k)H(a_k-\ell/2)H(a_k+\ell/2)\,.
+\end{equation*}
+The first two stacks of half turns move the right half of~$D_{k-1}$ and the left half of~$D_{k+1}$ into~$D_k$. The middle stack swaps them and the last two stacks move them back out, as in Figure~\ref{f.exchange}. Thus~$E_k$ exchanges the two halves by a half turn within each row and fixes the rest. In particular, it commutes with vertical translations by multiples of~$\ell$.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.85\textwidth]{figures/exchange}
+\caption{The five half turns of $E_k$ in one row. The strips $R$ and $P$ are the right half of $D_{k-1}$ and the left half of $D_{k+1}$ in that row.}\label{f.exchange}
+\end{figure}
+
+Let~$Q_k$ turn every square of~$D_k$ by a quarter turn, counterclockwise in rows with lower edge~$y$ satisfying~$y\bmod w<\nf{w}{2}$ and clockwise in the other rows. Let~$M_k\coloneq V(a_k+\ell/2,a_k+\ell,w/2)Q_k$. If~$D_k$ starts with~$A_w$, then after the shift the filled halves are on the left in the counterclockwise rows and on the right in the clockwise rows. The quarter turns move these halves to the bottom, giving~$A_\ell$ on~$D_k$ as in Figure~\ref{f.refine}.
+
+We define the recursion by
+\begin{equation}\label{e.sequence}
+S_{j+1}(D)\coloneq M_n S_j(D_n) M_{n-1}
+\left(\prod_{k=n-1,\ldots,2} E_k S_j(D_k) E_k Q_{k-1}\right) S_j(D_1)\,.
+\end{equation}
+The product runs in decreasing order of~$k$ and is empty for~$n=2$.
+
+\emph{Step 2.} We show that if the set agrees with~$A_w$ on~$D$, then~$S_j(D)$ gives~$A_{w/n^j}$ there. The sequence fixes the region to the left of~$D$ and shifts the region to its right down by~$nw/2$. For~$j=0$ this follows from the definition and the fact that~$nw/2$ is a multiple of~$w$. In~\eqref{e.sequence}, only the $n$ subcolumn sequences act outside~$D$. By induction they fix the region to the left of~$D$ and shift the region to its right down by~$n\cdot n\ell/2=nw/2$ in all.
+
+Let~$h=w/n^{j+1}$. After~$M_n S_j(D_n) M_{n-1}$, the current set within~$D$ agrees with~$A_w$ to the left of~$D_k$, with~$A_\ell$ on~$D_k$, and with~$A_h$ to its right, for~$k=n-1$.
+
+Suppose this holds before the factor at~$k\geq2$. By induction,~$E_k S_j(D_k) E_k$ gives~$A_h$ on~$D_k$ and shifts the right half of~$D_{k-1}$ down by~$n\ell/2=w/2$, since~$E_k$ commutes with that translation. The exchanged half of~$D_{k+1}$ returns to its place pointwise, since~$S_j(D_k)$ fixes it while it is to the left of~$D_k$. The other points to the right of~$D_k$ shift down by~$w/2$, a multiple of~$h$. Thus~$Q_{k-1}$ gives~$A_\ell$ on~$D_{k-1}$ and the same description holds at~$k-1$. The final~$S_j(D_1)$ gives~$A_h$ throughout~$D$.
+
+\emph{Step 3.} We show that~$S_J(\T^2)$ costs~$n+(23-40/n)J$. The shifts in~$S_0$ cost~$n$ in all, since they cost~$n$ times the width of each of the finest columns. At a column of width~$w$, the moves in~\eqref{e.sequence} outside the subcolumn sequences cost
+\begin{equation*}
+2w+w+2(n-2)\cdot10\ell=(23-40/n)w\,.
+\end{equation*}
+The two shifts in~$M_n$ and~$M_{n-1}$ cost~$w$ each, the~$Q_k$ cost~$\ell$ each, and every~$E_k$ costs~$10\ell$ for its five stacks of half turns. The columns at each of the~$J$ levels have total width~$1$. Applying Step~2 to the torus gives~$A_{n^{-J}}$ at the stated cost.
