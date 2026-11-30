@@ -1,0 +1,248 @@
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype,nicefrac,tikz}
+\usetikzlibrary{patterns}
+\usepackage[square]{natbib}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[citecolor=PineGreen,colorlinks=true,linkcolor=RoyalBlue,urlcolor=BrickRed]{hyperref}
+\hypersetup{pdftitle={Mixing by shifts and turns in two directions},pdfauthor={Ahmed Bou-Rabee and William Cooperman}}
+
+\newcommand{\nf}{\nicefrac}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\numberwithin{equation}{section}
+
+\title[Shifts and turns in two directions]{Mixing by shifts and turns in two directions}
+\author{Ahmed Bou-Rabee}
+\author{William Cooperman}
+\date{Draft, November 30, 2026}
+
+\begin{document}
+
+\begin{abstract}
+A shift moves a vertical or horizontal strip of the torus along itself, and a turn rotates a square by a quarter turn. With vertical shifts and turns, the least cost of carrying the lower half of the torus to horizontal stripes of period $\varepsilon$ is of order $\log(1/\varepsilon)/\log\log(1/\varepsilon)$. We give a short proof that horizontal shifts do not lower this order, also for mixing up to scale $\varepsilon$. Alternating shifts in the two directions can separate nearby points exponentially fast. We therefore follow a pair of points only until shifts have moved its points apart in both directions, and we bound how often this happens by the area of the set of points whose trajectory under a sequence of shifts of half-planes passes close to edges in both directions.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+On the torus $\T^2=\R^2/\Z^2$, let
+\begin{equation*}
+A\coloneqq\{x=(x_1,x_2)\in\T^2:0\leq x_2<\nf12\}
+\end{equation*}
+be the lower half and, for $h>0$ with $\nf1h$ an integer, let $A_h\coloneqq\{x\in\T^2:0\leq x_2\bmod h<\nf h2\}$ be the horizontal stripes of period $h$, so $A_1=A$. We write $|\Omega|$ for the area of a set $\Omega$, $e_1=(1,0)$ and $e_2=(0,1)$, and $L\coloneqq\log(1/\varepsilon)$.
+
+We use two kinds of moves. A \textbf{vertical strip} is a set $\{x\in\T^2:x_1\in[\alpha,\beta)\}$, where $[\alpha,\beta)$ is an arc of $\R/\Z$ with endpoints $\alpha\neq\beta$, its \textbf{edges}; a \textbf{horizontal strip} is defined in the same way with $x_2$ in place of $x_1$. A \textbf{shift} moves a vertical strip up or down, or a horizontal strip to the left or right, by a distance $s\geq0$, fixes all other points, and costs $2s$. A \textbf{turn} rotates a square of side $s\in(0,1]$ by a quarter turn about its center, fixes all other points, and costs $s^2$; here a square is the image in $\T^2$ of an open square in $\R^2$ with sides parallel to the axes. The inverse of a move is a move of the same cost, and every move preserves area. The cost of a sequence of moves is the sum of their costs.
+
+Each move can be approximated by the flow of a smooth divergence-free vector field whose cost, the $L^1$ norm of the gradient of the velocity, is at most a constant times the cost of the move \citep[Lemma~A.1]{bc}. \citet{bressan} conjectured that mixing $A$ at scale $\varepsilon$ by such flows costs at least a constant times $L$. In \citet[Proposition~1.2]{bc}, we showed that a sequence of turns and vertical shifts of cost at most $C(n+J)$ carries $A$ to $A_\varepsilon$ for some $\varepsilon\leq n^{-J}$; with $n=J$, this gives stripes of period at most $J^{-J}$ at cost $O(J)$, that is, $A_\varepsilon$ at cost $O(L/\log L)$. We also showed that this order is optimal for vertical shifts and turns \citep[Theorem~1.3]{bc}. Here we show that it remains optimal when horizontal shifts are added.
+
+\begin{theorem}\label{t.main}
+There are constants $c>0$ and $\varepsilon_0>0$ with the following property. Let $0<\varepsilon\leq\varepsilon_0$.
+\begin{enumerate}
+\item[(i)] If $\nf1\varepsilon$ is an integer, then every sequence of shifts and turns that carries $A$ to $A_\varepsilon$ costs at least $cL/\log L$.
+\item[(ii)] Let $0<\kappa<\nf12$, and let $E\subset\T^2$ be a Borel set such that every ball $B$ of radius $\varepsilon$ satisfies $\kappa|B|\leq|B\cap E|\leq(1-\kappa)|B|$. Then every sequence of shifts and turns that carries $A$ to a set that differs from $E$ on a set of area at most $\nf\kappa8$ costs at least $c\kappa L/\log L$.
+\end{enumerate}
+\end{theorem}
+
+Bressan's lower bound $cL$ holds for compositions of quarter turns of squares \citep*[Theorem~7.1]{hsss} and for shear flows, even when the direction of the shear changes in time \citep[Theorem~1]{shears}. \citet{two} prove the bound of Theorem~\ref{t.main}(ii) for a larger class of moves, half turns of rectangles and shears whose profiles have bounded variation, by a longer argument. The proof given here is shorter and uses only the geometry of strips.
+
+\subsection*{Idea of the proof}
+As \citet{cdl} did for flows, and as in \citet[Section~3]{bc}, we apply the inverse moves to two nearby points and follow the logarithm of the distance between them, averaged over pairs. If the moves mix $A$, this logarithm grows by about $L$ on a set of pairs of mass bounded below. A turn of a square of side $s$ increases it by $O(s^2)$ on average. A vertical shift changes the distance between the points only if an edge of its strip passes between them. With vertical shifts only, the horizontal distance between the points changes only at turns, and averaging over the positions of the edges shows that each unit of cost increases the logarithm by $O(\log L)$ on average.
+
+With shifts in both directions, nearby points can separate exponentially fast: a vertical shift with an edge between the points separates them vertically, which lets a horizontal shift with an edge between them separate them horizontally, and so on. We therefore divide time into intervals, each of which ends when shifts have moved one point relative to the other by at least their initial distance in both directions. During such an interval one coordinate difference stays at most twice its initial value, and the argument for vertical shifts bounds the growth of the other. The main step shows that the average number of intervals is $O(M)$, where $M$ is the cost. On an interval that ends, the vertical shifts whose edges pass close to the first point have total size comparable to the vertical distance between the points, and the same holds horizontally. In Section~\ref{s.plane} we show that, for a sequence of shifts of half-planes with vertical sizes summing to $V$ and horizontal sizes summing to $H$, the points whose trajectory passes close to edges in both directions in this sense form a set of area $O(VH)$. We apply this bound at the midpoint of the smallest dyadic interval of times that contains a given interval, a time that does not depend on the pair.
+
+To prove the area bound, we parametrize trajectories by points $p$ of the plane. Starting from the constant path at $p$, we add, one at a time, the half-plane shifts whose half-plane contains the path at their time. Each added shift also moves the whole path by six times its size, up for a vertical shift and to the right for a horizontal one, so that adding a shift can only make more shifts apply. A trajectory that passes close to edges in both directions is never reached, and appending a vertical shift of size $s$ to the sequence leaves out parameters of area at most $42sH$, as Figure~\ref{f.band} shows.
+
+\subsection*{Use of artificial intelligence}
+A Codex agent running GPT-6.2 Astra found the proof, and a second Codex agent running GPT-6.2 Sol refereed it in a separate session. Claude Opus~5.5 checked the argument and wrote this draft. The authors take responsibility for the mathematical content and presentation.
+
+\section{Pairs of points}\label{s.pairs}
+
+In this section we deduce Theorem~\ref{t.main} from a bound on the growth of distances between pairs of points, Proposition~\ref{p.pairs}. For $t\in\R/\Z$, let $|t|$ be its distance to $0$. For $y,z\in\T^2$, let
+\begin{equation*}
+D(y,z)\coloneqq\max\bigl\{\varepsilon,|y_1-z_1|,|y_2-z_2|\bigr\}\,.
+\end{equation*}
+A Borel measure $\mu$ on $\T^2\times\T^2$ has \textbf{marginals at most Lebesgue measure} if $\mu(\Omega\times\T^2)\leq|\Omega|$ and $\mu(\T^2\times\Omega)\leq|\Omega|$ for every Borel set $\Omega\subset\T^2$. If $\Phi$ is a sequence of moves, we also write $\Phi$ for its composition.
+
+\begin{proposition}\label{p.pairs}
+There is a constant $C$ with the following property. Let $0<\varepsilon\leq\nf12$, let $\Phi$ be a sequence of shifts and turns of total cost $M$, and let $\mu$ be a Borel measure on $\T^2\times\T^2$ of mass $m$ with marginals at most Lebesgue measure. Then
+\begin{equation}\label{e.pairs}
+\int\log\frac{D(\Phi(y),\Phi(z))}{D(y,z)}\,d\mu(y,z)\leq(m+CM)\log(2+2L)+CM\,.
+\end{equation}
+\end{proposition}
+
+\begin{proof}[Proof of Theorem~\ref{t.main}, assuming Proposition~\ref{p.pairs}]
+Let $\Psi$ be a sequence of shifts and turns of cost $M$, and let $\Phi$ be the sequence of the inverses of its moves, in reverse order, so that $\Phi$ has cost $M$ and $\Phi(\Psi(x))=x$. Let $y$ be a uniformly random point of $\T^2$. For~(i), let $z\coloneqq y+(0,\nf\varepsilon2)$; for~(ii), let $z$ be a uniformly random point of the ball of radius $\varepsilon$ about $y$. In both cases $z$ is uniform on $\T^2$, and $D(y,z)=\varepsilon$. Let $\mu$ be the law of $(y,z)$ restricted to the event that $\Phi(y)\in\T\times[\nf18,\nf38]$ and $\Phi(z)\notin A$. Then $\mu$ has marginals at most Lebesgue measure, and $|\Phi(y)_2-\Phi(z)_2|\geq\nf18$ on this event, so the left side of~\eqref{e.pairs} is at least $m(L-\log8)$.
+
+We bound the mass $m$ of $\mu$ from below. Since $\Phi$ preserves area, $\Phi(y)$ is uniform, so $\Phi(y)\in\T\times[\nf18,\nf38]$ with probability $\nf14$, and then $y\in\Psi(A)$. In~(i), $\Psi(A)=A_\varepsilon$, so $z\notin A_\varepsilon$, that is, $\Phi(z)\notin A$; thus $m=\nf14$. In~(ii), given $y$, the point $z$ lies outside $E$ with probability at least $\kappa$, so $\Phi(y)\in\T\times[\nf18,\nf38]$ and $z\notin E$ with probability at least $\nf\kappa4$. Since $z$ is uniform, it lies in $\Psi(A)\setminus E$ with probability at most $\nf\kappa8$. Since $\Phi(z)\in A$ exactly when $z\in\Psi(A)$, we get $m\geq\nf\kappa4-\nf\kappa8=\nf\kappa8$.
+
+Proposition~\ref{p.pairs} now gives $m(L-\log8-\log(2+2L))\leq CM(1+\log(2+2L))$. If $\varepsilon_0$ is small, the left side is at least $\nf{mL}2$ and the right side is at most $2CM\log L$, so $M\geq mL/(4C\log L)$. Since $m=\nf14$ in~(i) and $m\geq\nf\kappa8$ in~(ii), this proves the theorem.
+\end{proof}
+
+\section{Shifts of half-planes}\label{s.plane}
+
+In this section we prove the area bound in the plane. A \textbf{vertical half-plane shift} is a map $\psi\colon\R^2\to\R^2$ of the form $\psi(x)=x+d\,\one_\Pi(x)\,e_2$, where $d\in\R$ and $\Pi$ is $\{x_1\geq a\}$ or $\{x_1>a\}$ for some $a\in\R$. We call $|d|$ its \textbf{size}, the line $\{x_1=a\}$ its \textbf{edge}, and we say that $\psi$ \textbf{moves} $x$ if $x\in\Pi$. A \textbf{horizontal half-plane shift} is defined in the same way with the coordinates exchanged, $\psi(x)=x+d\,\one_\Pi(x)\,e_1$ and $\Pi=\{x_2\geq a\}$ or $\{x_2>a\}$.
+
+Let $\psi_1,\dots,\psi_N$ be half-plane shifts, where $\psi_k(x)=x+d_k\one_{\Pi_k}(x)f_k$ with $f_k\in\{e_1,e_2\}$, and let $V$ and $H$ be the sums of the sizes of the vertical and of the horizontal ones. The \textbf{trajectory} of $z\in\R^2$ is $z(0)\coloneqq z$ and $z(k)\coloneqq\psi_k(z(k-1))$ for $1\leq k\leq N$. For $r>0$, let $V_z(r)$ be the sum of the sizes of the vertical $\psi_k$ that move $z(k-1)$ and whose edge has distance at most $r$ from $z(k-1)$, and define $H_z(r)$ in the same way with the horizontal $\psi_k$.
+
+\begin{lemma}\label{l.plane}
+Let $\psi_1,\dots,\psi_N$ be half-plane shifts whose vertical and horizontal sizes sum to $V$ and $H$. Then the set of $z\in\R^2$ for which there are $r_1,r_2>0$ with
+\begin{equation}\label{e.both}
+V_z(r_1)\geq\frac{r_2}4\qquad\text{and}\qquad H_z(r_2)\geq\frac{r_1}4
+\end{equation}
+has area at most $42VH$.
+\end{lemma}
+
+\begin{proof}
+We write $x\leq y$ if $x_1\leq y_1$ and $x_2\leq y_2$. If $x\in\Pi_k$ and $x\leq y$, then $y\in\Pi_k$.
+
+\emph{Step 1. We parametrize trajectories.} For $p\in\R^2$, a set $S\subset\{1,\dots,N\}$ and $0\leq k\leq N$, let
+\begin{equation*}
+\gamma(k;p,S)\coloneqq p+\sum_{j\in S}\bigl(6|d_j|+d_j\one_{j\leq k}\bigr)f_j\,.
+\end{equation*}
+Each term is a nonnegative multiple of $f_j$ of length between $5|d_j|$ and $7|d_j|$, so $\gamma(k;p,S)$ grows with $p$ and with $S$. Starting from $S=\emptyset$, we repeatedly add to $S$ an index $j\notin S$ with $\gamma(j-1;p,S)\in\Pi_j$, until there is none.
+
+We show that the final set $S$ does not depend on the choices, and that it grows with $p$. Let $p\leq q$, and let $S$ and $S'$ be final sets obtained from $p$ and from $q$. Suppose that $S\not\subset S'$, let $j$ be the first index added to $S$ that is not in $S'$, and let $S_0\subset S'$ be the set of indices added before it. Then $\gamma(j-1;q,S')\geq\gamma(j-1;p,S_0)\in\Pi_j$, so $j$ could still be added to $S'$, a contradiction. Thus $S\subset S'$. Taking $p=q$, we obtain a well-defined final set $S(p)$, and $S(p)\subset S(q)$ if $p\leq q$.
+
+Each $j\in S(p)$ satisfies $\gamma(j-1;p,S(p))\in\Pi_j$, since this held when $j$ was added and $\gamma$ only grows, and no $j\notin S(p)$ does. Hence $\gamma(k;p,S(p))-\gamma(k-1;p,S(p))=d_k\one_{\Pi_k}(\gamma(k-1;p,S(p)))f_k$ for every $k$, so $\gamma(\cdot\,;p,S(p))$ is the trajectory of
+\begin{equation*}
+F(p)\coloneqq p+6\sum_{j\in S(p)}|d_j|f_j\,.
+\end{equation*}
+The map $F$ is injective: if $F(p)=z$, then $S(p)$ is the set of $k$ such that $\psi_k$ moves $z(k-1)$, and $p=z-6\sum_{j\in S(p)}|d_j|f_j$. It is a translation on each of the finitely many sets $\{p:S(p)=S\}$, so it preserves area.
+
+\emph{Step 2. We show that $\R^2\setminus F(\R^2)$ has area at most $42VH$.} We use induction on $N$. If $N=0$, then $F$ is the identity. Let $N\geq1$, and assume that $\psi_N$ is vertical, with size $s$ and $\Pi_N=\{x_1\geq a\}$ or $\{x_1>a\}$; the horizontal case is the same with the coordinates exchanged. Let $S_{N-1}(p)$ and $F_{N-1}$ be the final set and the map for $\psi_1,\dots,\psi_{N-1}$, and let $\gamma_{N-1}(p)\coloneqq\gamma(N-1;p,S_{N-1}(p))$.
+
+Since the final set does not depend on the order, we may first add the indices of $S_{N-1}(p)$. If $\gamma_{N-1}(p)\notin\Pi_N$, then no index can be added after them, so $F(p)=F_{N-1}(p)$. Otherwise we add $N$ next. For $k\leq N-1$, we have $\gamma(k;p,S\cup\{N\})=\gamma(k;p+6se_2,S)$, so we continue as for $\psi_1,\dots,\psi_{N-1}$ with the parameter $p+6se_2$, starting from $S_{N-1}(p)$, whose indices could also have been added in turn at $p+6se_2$. Hence $S(p)=S_{N-1}(p+6se_2)\cup\{N\}$ and $F(p)=F_{N-1}(p+6se_2)$. Thus
+\begin{equation*}
+F=F_{N-1}\circ T\,,\qquad T(p)\coloneqq p+6s\,\one_{\Pi_N}(\gamma_{N-1}(p))\,e_2\,.
+\end{equation*}
+The point $\gamma_{N-1}(p)$ grows with $p$, and its first coordinate lies in $[p_1,p_1+7H]$. So, for fixed $p_1$, the set of $p_2$ with $\gamma_{N-1}(p)\in\Pi_N$ is empty, all of $\R$, or a ray $[t,\infty)$ or $(t,\infty)$, and the last case occurs only if $a-7H\leq p_1\leq a$. On the line $\{p_1\}\times\R$, the map $T$ is the identity or a translation in the first two cases, and in the last case it moves the ray up by $6s$, leaving out an interval of length $6s$. Hence $\R^2\setminus T(\R^2)$ has area at most $42sH$; Figure~\ref{f.band} shows an example. Since $F_{N-1}$ preserves area,
+\begin{equation*}
+\R^2\setminus F(\R^2)\subset\bigl(\R^2\setminus F_{N-1}(\R^2)\bigr)\cup F_{N-1}\bigl(\R^2\setminus T(\R^2)\bigr)
+\end{equation*}
+has area at most $42(V-s)H+42sH=42VH$, by induction.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=0.62cm,y=0.62cm]
+  \fill[RoyalBlue!12] (3,3.2) -- (3,0) -- (7,0) -- (7,-1.8) -- (10.6,-1.8) -- (10.6,3.2) -- cycle;
+  \fill[orange!25] (3,0) rectangle (7,1.3);
+  \fill[pattern=north east lines,pattern color=orange!75!black] (3,0) rectangle (7,1.3);
+  \draw[orange!75!black] (3,0) rectangle (7,1.3);
+  \draw[line width=1.1pt] (3,3.2) -- (3,0) -- (7,0) -- (7,-1.8);
+  \draw[->] (0,-1.8) -- (10.9,-1.8) node[right] {$p_1$};
+  \draw[->] (0,-1.8) -- (0,3.5) node[above] {$p_2$};
+  \draw[densely dotted] (0,0) node[left] {$0$} -- (3,0);
+  \draw[densely dotted] (0,1.3) node[left] {$6s$} -- (3,1.3);
+  \draw (3,-1.8) -- ++(0,0.15) (3,-1.8) node[below] {$a-7h$};
+  \draw (7,-1.8) -- ++(0,0.15) (7,-1.8) node[below] {$a$};
+  \node at (1.5,2.3) {not moved};
+  \node at (8.8,2.3) {moved};
+  \node[fill=orange!25,inner sep=1.5pt] at (5,0.65) {\small left out};
+\end{tikzpicture}
+\caption{For a shift of the upper half-plane to the right by $h$ followed by a shift of the half-plane $\{x_1\geq a\}$ up by $s$, the second shift moves the paths of the shaded parameters, and the hatched parameters are left out.}\label{f.band}
+\end{figure}
+
+\emph{Step 3. We show that no point $z$ satisfying~\eqref{e.both} lies in $F(\R^2)$.} Suppose that $z=F(p)$. Then $S(p)$ is the set of $k$ such that $\psi_k$ moves $z(k-1)$, so it contains the set $U$ of indices counted in $V_z(r_1)$ and in $H_z(r_2)$. Let $j$ be the first index of $U$ added to $S(p)$, and let $S_0$ be the set of indices added before it. Suppose that $\psi_j$ is vertical, with $\Pi_j=\{x_1\geq a\}$ or $\{x_1>a\}$; the horizontal case is the same. The set $S(p)\setminus S_0$ contains the horizontal indices of $U$, so the first coordinate of $\gamma(j-1;p,S_0)$ is at most that of $z(j-1)=\gamma(j-1;p,S(p))$ minus $5H_z(r_2)$, and $5H_z(r_2)\geq\nf{5r_1}4>r_1$. Since the edge of $\psi_j$ has distance at most $r_1$ from $z(j-1)$, the first coordinate of $\gamma(j-1;p,S_0)$ is less than $a$, so $j$ could not have been added. This contradiction, with Step~2, proves the lemma.
+\end{proof}
+
+\section{Proof of the bound on pairs}\label{s.proof}
+
+We first transfer Lemma~\ref{l.plane} to shifts on the torus. Let $\phi_1,\dots,\phi_N$ be shifts by distances $s_1,\dots,s_N$, and let $0\leq k\leq N$. For $x\in\T^2$, let $x(k)\coloneqq x$, let $x(j)\coloneqq\phi_j(x(j-1))$ for $k<j\leq N$, and let $x(j-1)\coloneqq\phi_j^{-1}(x(j))$ for $1\leq j\leq k$. For $r>0$, let $V_x(r)$ be the sum, over the shifts $\phi_j$ of vertical strips, of $s_j$ times the number of edges of the strip that have distance at most $r$ from the first coordinate of $x(j-1)$ in $\R/\Z$. Define $H_x(r)$ in the same way with the horizontal strips and second coordinates.
+
+\begin{lemma}\label{l.torus}
+Let $\phi_1,\dots,\phi_N$ be shifts of total cost $\ell\leq1$, and let $0\leq k\leq N$. Then the set of $x\in\T^2$ for which there are $r_1,r_2\in(0,1]$ with $V_x(r_1)\geq\nf{r_2}2$ and $H_x(r_2)\geq\nf{r_1}2$ has area at most $1050\ell^2$.
+\end{lemma}
+
+\begin{proof}
+Let $x\in\T^2$. Lift $x$ to a point $\xi(k)\in[0,1)^2$, and lift $x(j)$ to points $\xi(j)\in\R^2$ such that $\xi(j)-\xi(j-1)$ is the displacement of $x(j-1)$ by $\phi_j$. The total displacement is at most $\sum_js_j=\nf\ell2\leq\nf12$, so $\xi(j)\in[-\nf12,\nf32]^2$ for every $j$.
+
+Let $\phi_j$ shift a vertical strip with edges $\alpha$ and $\beta$ by the signed distance $d=\pm s_j$. On the set $\{-2<\xi_1<3\}$, its lift to $\R^2$ is the translation by $c\,d\,e_2$, with $c\in\{0,1\}$, followed by the half-plane shifts of $\{\xi_1\geq a\}$ by $d$ for the points $a\in(-2,3)$ over $\alpha$, and by $-d$ for those over $\beta$. There are at most ten such points, and each gives a shift of size $s_j$. We lift the horizontal shifts in the same way. A translation by $t$ followed by the shift of a half-plane $\Pi$ equals the shift of $\Pi-t$ followed by the translation by $t$. Moving all translations to the end in this way, we obtain a sequence of half-plane shifts that does not depend on $x$, whose sizes sum to at most $10\sum_js_j\leq5\ell$, and under which the trajectory of $\xi(0)$ is $\xi(j)$ minus the sum of the translations up to step $j$. These translations do not change the distances from the points of the trajectory to the edges.
+
+For $\sigma_1,\sigma_2\in\{-1,1\}$, we also lift the shifts conjugated by the reflection $(\xi_1,\xi_2)\mapsto(\sigma_1\xi_1,\sigma_2\xi_2)$. If $\sigma_1=-1$, the shift of $\{\xi_1\geq a\}$ by $d$ becomes the shift of $\{\xi_1\leq-a\}$ by $\sigma_2d$, which is the translation by $\sigma_2d\,e_2$ followed by the shift of $\{\xi_1>-a\}$ by $-\sigma_2d$; we move the translation to the end as before. Since $\xi_1\geq a$ fails exactly when $-\xi_1>-a$, each vertical half-plane shift above moves the trajectory for exactly one of the two values of $\sigma_1$, and does not depend on $\sigma_2$. The same holds for the horizontal ones with $\sigma_2$.
+
+Suppose that $V_x(r_1)\geq\nf{r_2}2$ and $H_x(r_2)\geq\nf{r_1}2$ with $r_1,r_2\in(0,1]$. Every edge counted in $V_x(r_1)$ lies over a point $a$ within distance $r_1\leq1$ of the first coordinate of $\xi(j-1)$, so $a\in[-\nf32,\nf52]$, and it gives a half-plane shift above. So we can choose $\sigma_1$ and $\sigma_2$ such that the reflected trajectory, in the notation of Lemma~\ref{l.plane}, starts at a point $z$ with $V_z(r_1)\geq\nf{r_2}4$ and $H_z(r_2)\geq\nf{r_1}4$. By Lemma~\ref{l.plane}, these points $z$ form a set of area at most $42(\nf{5\ell}2)^2$. The map from $z$ to the reflected position at step $k$ preserves area, and $\xi(k)$ is obtained from that position by a reflection and a translation that depend only on $\sigma_1$ and $\sigma_2$. Summing over the four choices gives the bound $4\cdot42\cdot(\nf52)^2\ell^2=1050\ell^2$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{p.pairs}]
+We give the moves of $\Phi$ consecutive time intervals in $[0,M]$ whose lengths are their costs. During the interval of a shift by $s$, of length $2s$, we move the strip continuously at speed $\nf12$; a turn acts at the end of its interval. For $y\in\T^2$, let $y(t)$ be its position at time $t\in[0,M]$. Every map $y\mapsto y(t)$ is a composition of moves, so the law of $(y(t),z(t))$ under $\mu$ has marginals at most Lebesgue measure.
+
+Fix a pair $(y,z)$. The times of the turns that move $y(t)$ or $z(t)$ divide $[0,M]$ into finitely many \textbf{gaps}, during which only shifts move the two points. We divide each gap into consecutive intervals $[t_0,t_1]$ as follows. Let $r\coloneqq D(y(t_0),z(t_0))$, using the positions after the turn at $t_0$. For $t\geq t_0$, let $P(t)$ be the total distance by which horizontal shifts during $[t_0,t]$ move one of the two points but not the other, and define $Q(t)$ in the same way with vertical shifts. The interval ends at the first time $t_1$ with $P(t_1)\geq r$ and $Q(t_1)\geq r$, in which case we call it \textbf{complete}, or at the end of the gap. The functions $P$ and $Q$ are continuous and grow at speed at most $\nf12$, so a complete interval has length at least $2r>0$. After an interval ends during a shift, only one of $P$ and $Q$ can grow during the rest of that shift, so there are finitely many intervals.
+
+\emph{Step 1. We show that the number of intervals has integral at most $m+2104M$ with respect to $\mu$.} Each gap contains at most one interval that is not complete. A turn of a square of side $s$ moves $y(t)$ or $z(t)$ on a set of pairs of mass at most $2s^2$, so the number of gaps has integral at most $m+2M$.
+
+For $j\geq0$ and $0\leq i<2^j$, the \textbf{dyadic interval} $I_{j,i}\coloneqq[iM2^{-j},(i+1)M2^{-j}]$ has length $\lambda_j\coloneqq M2^{-j}$. We charge each complete interval to the smallest dyadic interval that contains it. The midpoint $\tau$ of that dyadic interval lies in the interior of the complete interval, since otherwise one of its two halves would contain it. Since the intervals of a pair have disjoint interiors, each pair charges each dyadic interval at most once.
+
+Fix $I_{j,i}$ with $\lambda_j\leq1$, and a pair with a complete interval $[t_0,t_1]$ charged to it. Let $r_1\coloneqq r+P(t_1)$ and $r_2\coloneqq r+Q(t_1)$. Since $r\leq\nf12$ and $P(t_1),Q(t_1)\leq\nf{\lambda_j}2\leq\nf12$, we have $r_1,r_2\leq1$, and since the interval is complete, $P(t_1)\geq\nf{r_1}2$ and $Q(t_1)\geq\nf{r_2}2$. Lift $y(t_0)$ and $z(t_0)$ to points of $\R^2$ whose coordinates differ by at most $r$, and move the lifts continuously with the points. During $[t_0,t_1]$ their first coordinates differ by at most $r+P(t)\leq r_1$. A vertical shift that moves exactly one of the two points has an edge between their first coordinates, which it does not change, so this edge has distance at most $r_1$ from the first coordinate of $y(t)$. Let $\phi_1,\dots,\phi_N$ be the shifts of $\Phi$ during $I_{j,i}$, with the shifts that overlap the ends of $I_{j,i}$ cut to it and the shift at time $\tau$ cut at $\tau$, and let $k$ be the number of them before $\tau$. Their total cost is at most $\lambda_j$. The turns during $[t_0,t_1]$ fix both points, so, in the notation of Lemma~\ref{l.torus} with $x=y(\tau)$, the points $x(\cdot)$ follow $y(t)$ during $[t_0,t_1]$. Hence $V_x(r_1)\geq Q(t_1)\geq\nf{r_2}2$ and, in the same way, $H_x(r_2)\geq P(t_1)\geq\nf{r_1}2$. By Lemma~\ref{l.torus}, the point $y(\tau)$ lies in a set of area at most $1050\lambda_j^2$, so the pairs charging $I_{j,i}$ have mass at most $1050\lambda_j^2$. If $\lambda_j>1$, they have mass at most $m\leq1$. Summing over the $2^j$ dyadic intervals of each length, the number of complete intervals has integral at most
+\begin{equation*}
+\sum_{j:\,2^j<M}2^j+\sum_{j:\,2^j\geq M}2^j\cdot1050\,\frac{M^2}{4^j}\leq2M+2100M\,.
+\end{equation*}
+With the bound $m+2M$ for the intervals that are not complete, this proves Step~1.
+
+\emph{Step 2. We show that on each interval $[t_0,t_1]$, with $r=D(y(t_0),z(t_0))$,}
+\begin{equation}\label{e.interval}
+\log\frac{D(y(t_1),z(t_1))}{r}\leq\log(2+2w)\,,\qquad w\coloneqq\int_{t_0}^{t_1}\frac{dt}{2\max(\varepsilon,\eta(t))}\,,
+\end{equation}
+where the integral is over the times of shifts, and $\eta(t)$ is the distance from the coordinate of $y(t)$ transverse to the strip being shifted at time $t$ to the nearest edge of that strip. One of $P(t_1)$ and $Q(t_1)$ is at most $r$: if the interval is complete, the one that reached $r$ last equals $r$ by continuity, and otherwise one of them is less than $r$. Suppose that $P(t_1)\leq r$; the other case is the same. Then the first coordinates of the lifts differ by at most $2r$ throughout. A vertical shift that moves exactly one of the two points has an edge between their first coordinates, so then $\eta(t)\leq2r$ and $1\leq\nf{2r}{\max(\varepsilon,\eta(t))}$, as $\varepsilon\leq r$. Hence $Q(t_1)\leq2rw$, and at time $t_1$ the coordinates of the lifts differ by at most $2r$ and $r+2rw$, so $D(y(t_1),z(t_1))\leq2r(1+w)$. This gives~\eqref{e.interval}.
+
+\emph{Step 3. We show that the turns increase $\log D$ by at most $16M$ in integral.} A turn that moves both points preserves $D$. Let a turn of a square of side $s$ move $y(t)$ but not $z(t)$, and let $\delta$ be the distance from $y(t)$ to the boundary of the square. Every lift of $z(t)$ lies outside the square, so $D\geq\nf\delta{\sqrt2}$ before the turn, and the turn moves $y(t)$ by at most $s$. Hence $D$ grows by a factor at most $1+\nf{2s}\delta$. The same holds with the two points exchanged. Bounding $\log(1+\nf{2s}\delta)$ by the sum of the four corresponding terms for the distances to the four sides, the increase has integral at most
+\begin{equation*}
+2\cdot4\cdot s\int_0^s\log\Bigl(1+\frac{2s}t\Bigr)\,dt=8s^2(3\log3-2\log2)\leq16s^2\,.
+\end{equation*}
+
+\emph{Step 4. We conclude.} The logarithm in~\eqref{e.pairs} is the sum of the increments of $\log D$ over the intervals and over the turns. Since $u\mapsto\log(2+2u)$ is concave, $\log(2+2w)\leq\log(2+2L)+\nf w{(1+L)}$. For each time $t$ during a shift, the integral of $\nf1{\max(\varepsilon,\eta(t))}$ over the position of $y(t)$ is at most
+\begin{equation*}
+2+\int_\varepsilon^{\nf12}\frac{|\{\eta(t)\leq u\}|}{u^2}\,du\leq2+\int_\varepsilon^{\nf12}\frac{4u}{u^2}\,du\leq2+4L\,,
+\end{equation*}
+since $\nf1v=2+\int_v^{\nf12}u^{-2}\,du$ for $v\leq\nf12$, and the points within distance $u$ of the two edges of a strip form a set of area at most $4u$. Since the marginal of $y(t)$ is at most Lebesgue measure, the sum of $w$ over the intervals of a pair has integral at most $\nf M2\cdot(2+4L)$. By Steps~1, 2 and~3, the left side of~\eqref{e.pairs} is at most
+\begin{equation*}
+(m+2104M)\log(2+2L)+\frac{(1+2L)M}{1+L}+16M\,,
+\end{equation*}
+which proves the proposition with $C=2104$.
+\end{proof}
+
+\begin{thebibliography}{9}
+
+\bibitem[Bou-Rabee and Cooperman(2026{\natexlab{a}})]{bc}
+A.~Bou-Rabee and W.~Cooperman.
+\newblock Superexponential mixing with shears and rotations.
+\newblock Manuscript, 2026{\natexlab{a}}.
+\newblock \url{https://github.com/nitromannitol/Bressan-Mixing/blob/main/paper/bressan.pdf}.
+
+\bibitem[Bou-Rabee and Cooperman(2026{\natexlab{b}})]{two}
+A.~Bou-Rabee and W.~Cooperman.
+\newblock Mixing by turns and shears in two directions.
+\newblock Manuscript, 2026{\natexlab{b}}.
+\newblock \url{https://github.com/nitromannitol/Bressan-Mixing/blob/main/proofs/turns-and-shears-two-directions.pdf}.
+
+\bibitem[Bressan(2003)]{bressan}
+A.~Bressan.
+\newblock A lemma and a conjecture on the cost of rearrangements.
+\newblock \emph{Rend. Sem. Mat. Univ. Padova}, 110:97--102, 2003.
+
+\bibitem[Cooperman(2023)]{shears}
+W.~Cooperman.
+\newblock Exponential mixing by shear flows.
+\newblock \emph{SIAM J. Math. Anal.}, 55(6):7513--7528, 2023.
+
+\bibitem[Crippa and De~Lellis(2008)]{cdl}
+G.~Crippa and C.~De~Lellis.
+\newblock Estimates and regularity results for the {D}i{P}erna--{L}ions flow.
+\newblock \emph{J. Reine Angew. Math.}, 616:15--46, 2008.
+
+\bibitem[Had{\v{z}}i{\'c} et~al.(2018)Had{\v{z}}i{\'c}, Seeger, Smart, and Street]{hsss}
+M.~Had{\v{z}}i{\'c}, A.~Seeger, C.~K. Smart, and B.~Street.
+\newblock Singular integrals and a problem on mixing flows.
+\newblock \emph{Ann. Inst. H. Poincar\'e C Anal. Non Lin\'eaire}, 35(4):921--943, 2018.
+
+\end{thebibliography}
+
+\end{document}
