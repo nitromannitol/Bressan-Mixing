@@ -449,7 +449,7 @@ def moves_exchange():
             _arrow(ax, (a, H / 2), (b, H / 2))
             ax.text((a + b) / 2, H / 2 + 0.12, labels[k], ha='center', va='bottom', fontsize=9)
         if k == 0:
-            for j, lab in enumerate(('$D_{k-1}$', '$D_k$', '$D_{k+1}$')):
+            for j, lab in enumerate(('', '$C$', '')):
                 ax.text(x0 + j + 0.5, -0.16, lab, ha='center', va='top', fontsize=10)
     fig.savefig(os.path.join(HERE, 'moves-exchange.pdf'), metadata=META)
     plt.close(fig)
@@ -469,7 +469,7 @@ def formula():
     assert np.array_equal(_until(mv, A), Ah), 'S_1 does not end at A_{1/4}'
     marks = [None, (4, 'after'), (3, 'exchange'), (3, 'sequence'), (3, 'after'),
              (3, 'end'), (2, 'sequence'), (2, 'after'), 'all']
-    sh, tu, sw = (lambda k, w=w: r'$\mathsf{%s}_%d$' % (w, k) for w in ('shift', 'turn', 'swap'))
+    sh, tu, sw = (lambda k, w=w: r'$\mathsf{%s}(D_%d)$' % (w, k) for w in ('shift', 'turn', 'swap'))
     rf = lambda k: r'$\mathsf{refine}_0(D_%d)$' % k
     arrows = [sh(4) + '\n' + tu(4) + '\n' + rf(4), sh(3) + '\n' + tu(3), sw(3), rf(3),
               sw(3) + '\n' + tu(2), sw(2), rf(2), sw(2) + '\n' + tu(1) + '\n' + rf(1)]

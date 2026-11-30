@@ -160,23 +160,23 @@ The construction in this paper was found entirely by AI agents, in a loop betwee
 
 \section{Proof of Proposition~\ref{p.discrete}}\label{s.stripes}
 
-We may assume that $n$ is even. Let $D$ be a column with width $w=\ell n$ for some $\ell>0$, and let $D_1,\dots,D_n$ be the columns of width $\nf wn$ which decompose it from left to right. We will use the following sequence of moves:
+We may assume that $n$ is even. For a column $C$ of width $\ell$, we will use the following sequences of moves:
 \begin{itemize}
-\item $\shift_k$ moves the right half of $D_k$ down by $\nf w2$;
-\item $\turn_k$ turns each square of side $\ell$ in $D_k$ with lower edge $y\in\ell\Z$ by a quarter turn, counterclockwise if $y\bmod w<\nf w2$ and clockwise otherwise;
-\item $\swap_k$, for $2\leq k\leq n-1$, turns each square of side $\ell$ with lower edge in $\ell\Z$ by a half turn in the columns of width $\ell$ whose left edges lie at $-\nf\ell2$, $\nf\ell2$, $0$, $-\nf\ell2$, $\nf\ell2$ from the left edge of $D_k$, in this order.
+\item $\shift(C)$ moves the right half of $C$ down by $\nf{n\ell}2$;
+\item $\turn(C)$ turns each square of side $\ell$ in $C$ with lower edge $y\in\ell\Z$ by a quarter turn, counterclockwise if $y\bmod n\ell<\nf{n\ell}2$ and clockwise otherwise;
+\item $\swap(C)$ turns each square of side $\ell$ with lower edge in $\ell\Z$ by a half turn in the columns of width $\ell$ whose left edges lie at $-\nf\ell2$, $\nf\ell2$, $0$, $-\nf\ell2$, $\nf\ell2$ from the left edge of $C$, in this order.
 \end{itemize}
-Figure~\ref{f.refine} shows $\shift_k$ and $\turn_k$, and Figure~\ref{f.swap} shows $\swap_k$. We define $\refine_0(D)$ as the shift of the column between the midpoint of $D$ and the right edge of the torus down by $\nf{nw}2$, and
+Figure~\ref{f.refine} shows $\shift(C)$ and $\turn(C)$, and Figure~\ref{f.swap} shows $\swap(C)$. Let $D$ be a column of width $w=\ell n$, and let $D_1,\dots,D_n$ be the columns of width $\ell$ which decompose it from left to right. We define $\refine_0(D)$ as the shift of the column between the midpoint of $D$ and the right edge of the torus down by $\nf{nw}2$, and
 \begin{multline}\label{e.recursion}
-\refine_{j+1}(D)\coloneqq\shift_n\,\turn_n\,\refine_j(D_n)\,\shift_{n-1}\,\turn_{n-1}\\
-\prod_{k=n-1}^{2}\bigl(\swap_k\,\refine_j(D_k)\,\swap_k\,\turn_{k-1}\bigr)\,\refine_j(D_1)\,,
+\refine_{j+1}(D)\coloneqq\shift(D_n)\,\turn(D_n)\,\refine_j(D_n)\,\shift(D_{n-1})\,\turn(D_{n-1})\\
+\prod_{k=n-1}^{2}\bigl(\swap(D_k)\,\refine_j(D_k)\,\swap(D_k)\,\turn(D_{k-1})\bigr)\,\refine_j(D_1)\,,
 \end{multline}
 with the product in decreasing order of $k$, and empty if $n=2$. Figure~\ref{f.formula} shows $\refine_1(\T^2)$ for $n=4$.
 
 \begin{figure}[ht]
 \centering
 \includegraphics[width=\textwidth]{figures/moves-exchange}
-\caption{The move $\swap_k$, by half turns of the outlined squares, whose left edges lie at the distances from the left edge of $D_k$ given on the arrows. The right half of $D_{k-1}$ (blue) and the left half of $D_{k+1}$ (orange) change places, and the two halves of $D_k$ (grey) return to their places.}\label{f.swap}
+\caption{The sequence $\swap(C)$, by half turns of the outlined squares, whose left edges lie at the distances from the left edge of $C$ given on the arrows. The right half of the column to the left of $C$ (blue) and the left half of the column to its right (orange) change places, and the two halves of $C$ (grey) return to their places.}\label{f.swap}
 \end{figure}
 
 \begin{figure}[ht]
@@ -193,19 +193,20 @@ We show by induction on $j$ that the following properties hold for every column 
 \end{enumerate}
 Since $A=A_1$ and $n+23J\leq23(n+J)$, properties (a)$_J$ and (c)$_J$ for $D=\T^2$ prove Proposition~\ref{p.discrete}. Properties (a)$_0$--(c)$_0$ hold since $\nf{nw}2$ is a multiple of $w$. Assume (a)$_j$--(c)$_j$, and let $D$ be a column, with subcolumns $D_1,\dots,D_n$ of width $\ell$.
 
-\emph{Step 1.} We show (b)$_{j+1}$ and (c)$_{j+1}$. Only the sequences $\refine_j(D_k)$ act outside $D$, and by~(b)$_j$ they move the points to the right of $D$ down by $n\cdot\nf{n\ell}2=\nf{nw}2$ in all. By~(c)$_j$ they cost at most $(n+23j)w$ in all. The shifts $\shift_n$ and $\shift_{n-1}$ cost $w$ each, the $n$ moves $\turn_k$ cost $\ell$ each, the area of $D_k$, and the $2(n-2)$ swaps cost $10\ell$ each, less than $23w$ together.
+\emph{Step 1.} We show (b)$_{j+1}$ and (c)$_{j+1}$. Only the sequences $\refine_j(D_k)$ act outside $D$, and by~(b)$_j$ they move the points to the right of $D$ down by $n\cdot\nf{n\ell}2=\nf{nw}2$ in all. By~(c)$_j$ they cost at most $(n+23j)w$ in all. The shifts $\shift(D_n)$ and $\shift(D_{n-1})$ cost $w$ each, the $n$ sequences $\turn(D_k)$ cost $\ell$ each, the area of $D_k$, and the $2(n-2)$ sequences $\swap(D_k)$ cost $10\ell$ each, less than $23w$ together.
 
 \emph{Step 2.} Let $2\leq k\leq n-1$. We show that
 \begin{equation}\label{e.exchange}
-\swap_k\,\refine_j(D_k)\,\swap_k=\begin{cases}\shift_{k-1}\,\refine_j(D_k)&\text{outside the left half of }D_{k+1},\\ \text{the identity}&\text{on the left half of }D_{k+1}.\end{cases}
+\swap(D_k)\,\refine_j(D_k)\,\swap(D_k)=\begin{cases}\shift(D_{k-1})\,\refine_j(D_k)&\text{outside the left half of }D_{k+1},\\ \text{the identity}&\text{on the left half of }D_{k+1}.\end{cases}
 \end{equation}
-By~(b)$_j$, $\refine_j(D_k)$ fixes the right half of $D_{k-1}$, moves the left half of $D_{k+1}$ down by $\nf w2$, and keeps all other points off these two halves. The move $\swap_k$ exchanges these two halves by half turns in rows of height $\ell$, which commute with the shift by $\nf w2$, and fixes all other points.
+By~(b)$_j$, $\refine_j(D_k)$ fixes the right half of $D_{k-1}$, moves the left half of $D_{k+1}$ down by $\nf w2$, and keeps all other points off these two halves. The sequence $\swap(D_k)$ exchanges these two halves by half turns in rows of height $\ell$, which commute with the shift by $\nf w2$, and fixes all other points.
 
 \emph{Step 3.} We show (a)$_{j+1}$. Consider
-\begin{equation}\label{e.direct}
-\shift_n\,\turn_n\,\refine_j(D_n)\,\shift_{n-1}\,\turn_{n-1}\,\refine_j(D_{n-1})\cdots\shift_1\,\turn_1\,\refine_j(D_1)\,.
-\end{equation}
-For $k=n,\dots,1$, the moves $\shift_k\,\turn_k$ turn $A_w$ on $D_k$ into $A_\ell$, as in Figure~\ref{f.refine}. By~(a)$_j$ and~(b)$_j$, $\refine_j(D_k)$ then gives $A_{n^{-j}\ell}$ on $D_k$, fixes $D_1,\dots,D_{k-1}$, and moves $D_{k+1},\dots,D_n$ down by $\nf w2$, a multiple of $n^{-j}\ell$, which does not change $A_{n^{-j}\ell}$ there. So~\eqref{e.direct} carries $A_w$ to $A_{n^{-j}\ell}$ on $D$. For $k=n-1,\dots,2$, replace $\refine_j(D_k)\,\shift_{k-1}=\shift_{k-1}\,\refine_j(D_k)$ in~\eqref{e.direct} by $\swap_k\,\refine_j(D_k)\,\swap_k$. By~\eqref{e.exchange}, this changes only the left half of $D_{k+1}$, where the set is then $A_{n^{-j}\ell}$ and the shift by $\nf w2$ has no effect. These replacements turn~\eqref{e.direct} into~\eqref{e.recursion}.
+\begin{multline}\label{e.direct}
+\shift(D_n)\,\turn(D_n)\,\refine_j(D_n)\,\shift(D_{n-1})\,\turn(D_{n-1})\,\refine_j(D_{n-1})\\
+\cdots\shift(D_1)\,\turn(D_1)\,\refine_j(D_1)\,.
+\end{multline}
+For $k=n,\dots,1$, the sequence $\shift(D_k)\,\turn(D_k)$ turns $A_w$ on $D_k$ into $A_\ell$, as in Figure~\ref{f.refine}. By~(a)$_j$ and~(b)$_j$, $\refine_j(D_k)$ then gives $A_{n^{-j}\ell}$ on $D_k$, fixes $D_1,\dots,D_{k-1}$, and moves $D_{k+1},\dots,D_n$ down by $\nf w2$, a multiple of $n^{-j}\ell$, which does not change $A_{n^{-j}\ell}$ there. So~\eqref{e.direct} carries $A_w$ to $A_{n^{-j}\ell}$ on $D$. For $k=n-1,\dots,2$, replace $\refine_j(D_k)\,\shift(D_{k-1})=\shift(D_{k-1})\,\refine_j(D_k)$ in~\eqref{e.direct} by $\swap(D_k)\,\refine_j(D_k)\,\swap(D_k)$. By~\eqref{e.exchange}, this changes only the left half of $D_{k+1}$, where the set is then $A_{n^{-j}\ell}$ and the shift by $\nf w2$ has no effect. These replacements turn~\eqref{e.direct} into~\eqref{e.recursion}.
 
 \appendix
 
