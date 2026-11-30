@@ -1,0 +1,48 @@
+\section{Proof of Proposition~\ref{p.discrete}}\label{s.stripes}
+
+Suppose we have a construction carrying $A$ to $A_{n\varepsilon}$. Scaled by~$\nf1n$, it carries $A_{1/n}$ to $A_\varepsilon$ in a column of width~$\nf1n$. Between two swaps, the shifts of the line that run this copy can also move the right half of the column to its left down by~$\nf12$.
+
+\begin{proof}
+We may take $n$ to be a multiple of four, since rounding up adds at most three to $n+J$ and can only decrease $n^{-J}$. Let $\ell\coloneqq\nf1n$, and let $C_k\coloneqq[(k-1)\ell,k\ell)\times(\R/\Z)$ for $1\leq k\leq n$. The lower edge of each square of side~$s$ is at a height in~$s\Z$. We disregard the boundaries of the pieces.
+
+For each integer $J\geq0$, let $\varepsilon\coloneqq n^{-J}$. At each odd multiple~$t$ of~$\nf\varepsilon8$ in $(0,1)$, we shift $(t,1)\times(\R/\Z)$ down by~$\nf{n\varepsilon}4$. These are the \textbf{shifts of the line}. To form $\Psi_J\colon\T^2\to\T^2$, we make these shifts and the moves of a list~$T_J$ in decreasing order of the real number~$t$.
+
+Let $T_0$ be empty. To form $T_J$ from $T_{J-1}$, make the following moves for each~$C_k$, with $e=k\ell$.
+\begin{enumerate}
+\item[(a)] Scale $T_{J-1}$ by~$\ell$ in both directions and place its origin at~$(e-\ell,0)$. A move at position~$u$ in $T_{J-1}$ has position~$e-\ell+\ell u$ in the copy. We repeat the turns vertically every~$\ell$ and make each scaled shift once on the corresponding full-height strip.
+\item[(b)] Let $R\coloneqq[e-\nf\ell2,e)\times(\R/\Z)$ be the right half of~$C_k$. If $k\leq n-2$, then at $t=e+\nf{3\ell}4$ we \textbf{swap} $R$ with the left half $P\coloneqq[e+\ell,e+\nf{3\ell}2)\times(\R/\Z)$ of~$C_{k+2}$. We make a half turn of each square of side~$2\ell$ spanning the two strips, as in Figure~\ref{f.swap}. We then make a half turn of each square of side~$\nf\ell2$ in the strips and of each square of side~$\ell$ in the gap~$C_{k+1}$.
+\item[(c)] At $t=e+\nf\ell4$ we swap $R$ and $P$ back if $k\leq n-2$. In the last two columns we shift $R$ down by~$\nf12$ at this position. We then turn each square of side~$\ell$ in~$C_k$ by a quarter turn, counterclockwise in the lower half of the torus and clockwise in the upper half.
+\end{enumerate}
+The condition $k\leq n-2$ keeps each swap inside its copy. The rightmost column~$C_n$ turns at $1+\nf\ell4$, before the first shift of the line. At width~$s$ each position is an odd multiple of~$\nf s4$, hence an even multiple of~$\nf\varepsilon8$. Since four divides~$n$, positions at larger widths are multiples of~$s$. Thus the only moves at the same position are those prescribed together above.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.62\textwidth]{figures/swap}
+\caption{A swap reverses the order of the squares from each strip and exchanges the two squares in the gap.}\label{f.swap}
+\end{figure}
+
+\emph{Step 1.} For $J\geq1$ we locate the moves of a copy and the shifts of the line that it uses. All positions in $T_J$ lie in $(0,1+\nf\ell4]$. Indeed, if this holds for $T_{J-1}$, then (a) puts the positions of the copy in $C_k$ in $(e-\ell,e+\nf{\ell^2}4]$, and (b) and (c) give the bound for $T_J$. Since $e+\nf{\ell^2}4<e+\nf\ell4$, the column turns before its copy starts. The copy finishes by the time the line reaches the left edge of the column. In particular, the copy in $C_{k+2}$ has finished before the first swap of~$C_k$.
+
+For $t=e-\ell+\ell u$ with $0<u<1$, the shifted strip meets $C_k$ in $(t,e)\times(\R/\Z)$. Since $\ell=n^{J-1}\varepsilon$, both $\ell$ and $e-\ell$ are even multiples of~$\nf\varepsilon8$. Thus $t$ is an odd multiple of~$\nf\varepsilon8$ exactly when $u$ is an odd multiple of~$\nf{n\varepsilon}8$. The displacement~$\nf{n\varepsilon}4$ is also $\ell$ times that in~$\Psi_{J-1}$. With the vertical coordinate taken modulo~$\ell$, these are precisely its scaled shifts.
+
+\emph{Step 2.} We show by induction on $J$ that $\Psi_J(A)=A_\varepsilon$. For $J=0$ the shifts are by the integer~$\nf n4$, so $\Psi_0(A)=A$. Suppose the result holds for $J-1$. For comparison, keep the copies in (a) and replace the two swaps of each column of width~$\ell$ by the direct shift in (c). At its direct shift each column still agrees with $A$, since its copy has yet to start and the line is still to its right. After this shift, exactly the left halves of the lower squares and the right halves of the upper squares are occupied. The turns place each occupied half at the bottom of its square, giving $A_\ell$ on the column.
+
+On each square of side~$\ell$ in the column, these stripes are a scaled copy of~$A$. By Step~1 and the induction hypothesis, the copy in $C_k$ together with the shifts of the line in that column gives $A_\varepsilon$ there by the time the line reaches~$e-\ell$. Each subsequent shift of the line moves the whole column down by $(\nf n4)\varepsilon$ and preserves its stripes.
+
+We now check the effect of the two swaps in Figure~\ref{f.scales}. The intervals between the swaps of different columns of width~$\ell$ are disjoint, so we take them in the order in which the line meets them. Suppose the two images of $A$ agree just before the first swap of~$C_k$. Between its swaps the line is in~$C_{k+1}$. By Step~1 the only moves in this interval besides the shifts of the line belong to the copy in~$C_{k+1}$. This column has already turned. The turns of its copy repeat every~$\ell$, and shifts of vertical strips preserve the vertical period~$\ell$ of its set. In the gap the swap moves each square of side~$\ell$ up or down by~$\ell$. The first swap therefore fixes the set in the gap, and the set still has period~$\ell$ there at the second swap.
+
+Between the swaps, $R$ stays to the left of the line and $P$ to its right. The swap positions are multiples of~$\nf\varepsilon4$ a distance~$\nf\ell2$ apart, so the $\nf{2\ell}\varepsilon$ shifts between them move the set in $P$ down by~$\nf12$. Within each block of height~$2\ell$ the swap translates the four squares of side~$\nf\ell2$ in each strip to the other strip in reverse vertical order. Since $\nf12$ is a multiple of~$2\ell$, the second swap undoes the reversal in both strips. The set from $R$ returns shifted down by~$\nf12$, and the set from $P$ returns unchanged. In the construction using direct shifts, $P$ already has the stripes $A_\varepsilon$, which the shifts of the line preserve. Thus the two constructions agree again when $C_k$ turns. This proves the induction step.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{figures/scales}
+\caption{The right half of one column moves across the line, shifts down and returns before the column turns.}\label{f.scales}
+\end{figure}
+
+\emph{Step 3.} We compute the cost of $T_J$ by induction. Each turn in $T_{J-1}$ occurs $n^2$ times in the copies at $\nf1{n^2}$ of its cost. Each direct shift occurs once in each of the $n$ columns at $\nf1n$ of its cost. Thus the copies together cost as much as $T_{J-1}$.
+
+In a swap the large squares have total area~$2\ell$, and the smaller squares partition them. A half turn costs twice the area of its square, so a swap costs~$8\ell$. Each of $n-2$ columns makes two swaps. The two direct shifts cost~$1$ each, and turning all $n$ columns costs~$1$. Starting from the empty list $T_0$, we therefore add $16(n-2)\ell+3=19-\nf{32}n$ to the cost at each step. There are $\nf4\varepsilon$ shifts of the line, each of cost~$\nf{n\varepsilon}2$. The total cost is
+\begin{equation*}
+2n+\left(19-\frac{32}{n}\right)J\leq 2n+19J\,.\qedhere
+\end{equation*}
+\end{proof}

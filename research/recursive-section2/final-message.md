@@ -1,0 +1,5 @@
+The recursive draft proves \(\Psi_J(A)=A_{n^{-J}}\), up to grid boundaries, with exact cost \(2n+(19-32/n)J\) for every multiple of four \(n\ge4\). It keeps the rightmost turn at \(1+1/(4n)\). The induction works because both swaps fix the evolving \(1/n\)-periodic set in the gap, even though the maps can fail to commute pointwise. [section2.tex](/home/nitro/Dropbox/Curr_Projects/Bressan-Mixing/research/recursive-section2/section2.tex)
+
+For \(n=4\) and \(J=1,2,3\), the exact grid produced stripes of periods \(1/4,1/16,1/64\) with costs **19, 30, and 41**. [check.py](/home/nitro/Dropbox/Curr_Projects/Bressan-Mixing/research/recursive-section2/check.py)
+
+The draft keeps Figures 4 and 5. All five snapshots in Figure 5 match the recursive computation cell for cell. The proof typeset on two pages using a local preview that passed `dvipsnames` to `xcolor` before TikZ loaded it. [RESULT.md](/home/nitro/Dropbox/Curr_Projects/Bressan-Mixing/research/recursive-section2/RESULT.md)
