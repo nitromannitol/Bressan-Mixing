@@ -1,0 +1,3 @@
+**Verdict — correct with fixable gaps.** [REFEREE.md](/home/nitro/Dropbox/Curr_Projects/Bressan-Mixing/research/two-direction-referee/REFEREE.md) audits every step and gives local repairs for measurability and for dyadic blocks that cut through shifts. Both lower bounds follow with those repairs.
+
+I reproduced the author’s grid results and independently checked exact strip endpoints and a restart on a dyadic boundary. A complete write-up should take about four to five typeset pages. The new area argument is conceptually simpler for strip shifts.
