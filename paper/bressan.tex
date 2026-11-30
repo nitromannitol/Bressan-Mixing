@@ -101,7 +101,7 @@ Figure~\ref{f.naive} shows a direct, but suboptimal attempt at a construction. W
 \caption{Two steps of the direct attempt: in each, the right halves of the columns are shifted down, and then the squares are turned by a quarter turn.}\label{f.naive}
 \end{figure}
 
-The key observation that lets us improve on the direct attempt is that the shifts of all $J$ steps can be replaced by one sequence of shifts of total cost $2n$. A vertical line $\{x_1=t\}$ moves in small increments from $t=1$ to $t=0$. Each time it moves left, the strip $\{t<x_1<1\}$ to its right is shifted down by $n$ times the length of the increment. A set that stays to the right of the line while the line moves a distance $\nf\ell2$ is therefore shifted down by $\nf{n\ell}2$. This is exactly the shift that the direct attempt applies to the right half of each column of width $\ell$.
+The key observation that lets us improve on the direct attempt is that one sequence of shifts, of total cost $2n$, can replace the shifts of all $J$ steps. We move a vertical line $\{x_1=t\}$ from $t=1$ to $t=0$ in small increments. Each time the line moves left, we shift the strip $\{t<x_1<1\}$ to its right down by $n$ times the length of the increment. A set that stays to the right of the line while the line moves a distance $\nf\ell2$ therefore moves down by $\nf{n\ell}2$. This is exactly the shift of the direct attempt in a column of width $\ell$, so the same shifts serve all widths at once.
 
 Figure~\ref{f.shared} shows the multiscale construction, which is built around these shifts. The stripes to the right of the line are already thin, and each column of width $\ell$ is refined just before the line reaches it, in three stages.
 \begin{enumerate}
