@@ -223,11 +223,52 @@ def scales():
         if k < 4:
             _arrow(ax, (ox + W + 0.15 * gap, N / 2), (ox + W + 0.85 * gap, N / 2))
         if k < 3:
-            ax.text(ox + W + gap / 2, N / 2 + 3, '(%d)' % (k + 1),
-                    ha='center', va='bottom', fontsize=7)
+            ax.text(ox + W + gap / 2, N / 2 + 3, ('swap', 'shifts', 'swap,\nturn')[k],
+                    ha='center', va='bottom', fontsize=6.5, linespacing=0.95)
     fig.savefig(os.path.join(HERE, 'scales.pdf'), metadata=META)
     plt.close(fig)
 
+
+
+def swap():
+    """Schematic of a swap within one square of side 2l, drawn with l = 2: the
+    strip of width l/2 on each side, cut into squares of side l/2 numbered 1-4
+    and 5-8 from the bottom, and the gap between them, cut into two squares of
+    side l marked a and b.  A half turn of the square sends the cell
+    (x, y, w, h) to (4 - x - w, 4 - y - h), turned upside down; the half turns
+    of the small squares then turn each cell upright again.  So the two strips
+    are exchanged with the order of their squares reversed, and the two
+    halves of the gap are exchanged."""
+    S, gap = 4, 1.9
+    CR, CP, CG = MIX, '#F3C79A', PALE
+    start = [(0, j, 1, 1, str(j + 1), CR) for j in range(4)]
+    start += [(1, 0, 2, 2, 'a', CG), (1, 2, 2, 2, 'b', CG)]
+    start += [(3, j, 1, 1, str(j + 5), CP) for j in range(4)]
+    turned = [(S - x - w, S - y - h, w, h, lab, col) for x, y, w, h, lab, col in start]
+    final = {(x, y): lab for x, y, w, h, lab, col in turned}
+    assert [final[(3, j)] for j in range(4)] == ['4', '3', '2', '1']
+    assert [final[(0, j)] for j in range(4)] == ['8', '7', '6', '5']
+    assert final[(1, 0)] == 'b' and final[(1, 2)] == 'a'
+    W = 3 * S + 2 * gap
+    fig = plt.figure(figsize=(4.2, 4.2 * (S + 0.2) / W))
+    ax = fig.add_axes([0, 0, 1, 1])
+    ax.set_xlim(-0.05, W + 0.05)
+    ax.set_ylim(-0.1, S + 0.1)
+    ax.axis('off')
+    for k, (cells, rot) in enumerate(((start, 0), (turned, 180), (turned, 0))):
+        x0 = k * (S + gap)
+        for x, y, w, h, lab, col in cells:
+            ax.add_patch(Rectangle((x0 + x, y), w, h, facecolor=col, edgecolor='white',
+                                   linewidth=1.2))
+            ax.text(x0 + x + w / 2, y + h / 2, lab, rotation=rot, ha='center',
+                    va='center', fontsize=7)
+        if k < 2:
+            a, b = x0 + S + 0.2 * gap, x0 + S + 0.8 * gap
+            _arrow(ax, (a, S / 2), (b, S / 2))
+            ax.text((a + b) / 2, S / 2 + 0.15, ('half turn', 'half turns')[k],
+                    ha='center', va='bottom', fontsize=6.5)
+    fig.savefig(os.path.join(HERE, 'swap.pdf'), metadata=META)
+    plt.close(fig)
 
 
 def naive():
@@ -326,5 +367,6 @@ if __name__ == '__main__':
     refine()
     naive()
     shared()
+    swap()
     scales()
-    print('wrote refine.pdf, naive.pdf, shared.pdf, scales.pdf')
+    print('wrote refine.pdf, naive.pdf, shared.pdf, swap.pdf, scales.pdf')
