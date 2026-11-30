@@ -1,0 +1,20 @@
+Branches deleted on 2026-11-30, all merged into main. Restore one with: git push origin <sha>:refs/heads/<name>
+7dfd2d1ef6f001e77c1e7d4e33c2d741f5b40558 lean/compact-sets
+af6f5713449e005d13a8b178b600415603accd9d lean/conjecture-2
+a3a3ba38ea9640c38283cb9e1dd3c2eaf83a118a lean/paper-names
+eff54afcb40019c34cc66215370aa59cc764829a lean/turns-and-shears
+e9366b2a7d775bc7f3e0e234c4ae5f6c7422b90f lean/turns-and-shears-two-directions
+71b6635149b8bce2e2a41606dc84a54a92084336 paper/arxiv-short-paper
+fbd45ee21e1e3064527418bb0b58aeeee51e5633 paper/double-logarithmic-bound
+3f55ab6dd0dea9143f6f9a1a1b16a9716d6df831 paper/explicit-lower-bound
+52c1ca5efcbe847ffdcd6dea0d99f41c13c62497 paper/figures
+de64092745293c43c8ee765f569833229174a711 paper/figures-2
+b9abaf5bd127b368cc365e49ec3408ea44da78b9 paper/turns-and-shears
+c4fabeb410f594448f9f761bd5094a85a0b1323c paper/turns-and-shears-simple
+3f02e88794dddd544883454b63e8aa1737a545b7 paper/turns-and-shears-two-directions
+2b97fca03b0dd0a1f07be2f58640db7a42032727 papers/cite-standard-facts
+b8acd89f504de3418e8c8c3f0c3fca42a635fd13 readme/current-results
+ca08e066765f5504e726454f1e8ad681d91fb6d2 research/astra-simplification
+0e0997c5ffc2ce70f7085afeb70a2d72a99df3d6 research/astra-strengthening
+c0460571cd5a0889b63eec893b7ddedecf22fb48 site/explainer
+da0feb97a28da7c484e732a02d362bf58ec2bd13 site/polish
