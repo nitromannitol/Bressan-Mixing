@@ -18,3 +18,4 @@ ca08e066765f5504e726454f1e8ad681d91fb6d2 research/astra-simplification
 0e0997c5ffc2ce70f7085afeb70a2d72a99df3d6 research/astra-strengthening
 c0460571cd5a0889b63eec893b7ddedecf22fb48 site/explainer
 da0feb97a28da7c484e732a02d362bf58ec2bd13 site/polish
+da07e0321a791345d364f9073c8ccd1f5573e5a9 research/neon-xhigh (kept as the tag archive/neon-xhigh)
