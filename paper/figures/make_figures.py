@@ -120,91 +120,113 @@ def refine():
 
 # ------------------------------------------------ two widths, computed exactly
 def _construction(n, J, N):
-    """The bottom-up recursion of Section 2 for the factor n and J levels, on
-    cells of side 1/N: Psi_0 shifts the strip to the right of the line down by
-    n/4 at t = 7/8, 5/8, 3/8, 1/8; Psi_J runs a copy of Psi_{J-1}, scaled by
-    1/n, in each column of width 1/n from right to left, with the moves (i)-(iii)
-    of the text made before the moves of the copy at the same position.  Swaps
-    are made of real half turns, and every turn checks the height rule.
-    Returns (t, depth, seq, kind, f, cost) in the order the moves are made."""
-    out = []; seq = [0]
-    cell = lambda v: (lambda q: int(q) if q.denominator == 1 else None)(Fr(v) * N)
-    def add(t, depth, kind, f, cost):
-        out.append((Fr(t), depth, seq[0], kind, f, Fr(cost))); seq[0] += 1
-    def shift(a, b, d):                 # shift cells [a,b) down by d cells
+    """The construction of Section 2, by recursion on J, on cells of side 1/N.
+    Psi_0 shifts the strip [1/2, 1) x T down by n/2. For J >= 1, Psi_J consists
+    of the blocks of the columns C_n, ..., C_1 of width l = 1/n; the block of C_k
+    (a) refines C_k directly if k >= n - 1, (b) exchanges R_{k-1} and P_{k-1} if
+    2 <= k <= n - 1, (c) runs a copy of Psi_{J-1} shrunk into C_k, whose copies
+    of the shift of Psi_0 still reach the right edge, and (d) exchanges again
+    and turns C_{k-1} if 2 <= k <= n - 1. The exchanges are made of real half
+    turns, and every turn checks the height rule. Returns the moves in order,
+    as (kind, f, cost, tag), with marks (f = None) at the stages of each block."""
+    import numpy as np
+    out = []
+
+    def cell(v):
+        q = Fr(v) * N
+        assert q.denominator == 1, 'the grid does not resolve ' + str(v)
+        return int(q)
+
+    def shift(a, b, d):
         def f(M):
             M = M.copy(); M[a:b, :] = np.roll(M[a:b, :], -d, axis=1); return M
         return f
-    def rot180(M, x0, x1, y0, y1):
+
+    def rot(M, x0, x1, y0, y1):
         M[x0:x1, y0:y1] = M[x0:x1, y0:y1][::-1, ::-1]
-    def swap(r0, w):                    # R=[r0,r0+w), gap [r0+w, r0+3w), P=[r0+3w, r0+4w); squares 2l=4w
+
+    def exchange(r0, w):              # R = [r0, r0+w), gap of width 2w, P = [r0+3w, r0+4w)
         def f(M):
-            M = M.copy(); S = 4 * w
-            for y in range(0, N, S): rot180(M, r0, r0 + S, y, y + S)
+            M = M.copy()
+            for y in range(0, N, 4 * w):
+                rot(M, r0, r0 + 4 * w, y, y + 4 * w)
             for y in range(0, N, w):
-                rot180(M, r0, r0 + w, y, y + w); rot180(M, r0 + 3 * w, r0 + 4 * w, y, y + w)
-            for y in range(0, N, 2 * w): rot180(M, r0 + w, r0 + 3 * w, y, y + 2 * w)
+                rot(M, r0, r0 + w, y, y + w); rot(M, r0 + 3 * w, r0 + 4 * w, y, y + w)
+            for y in range(0, N, 2 * w):
+                rot(M, r0 + w, r0 + 3 * w, y, y + 2 * w)
             return M
         return f
-    def turn(x0, L, per):               # turn squares of side L in column [x0,x0+L); per = vertical period
+
+    def turn(x0, L, per):             # quarter turns of the squares of side L in [x0, x0+L)
         X, Y = np.meshgrid(np.arange(L), np.arange(L), indexing='ij')
         def f(M):
             M = M.copy()
             for y0 in range(0, N, L):
                 sq = M[x0:x0 + L, y0:y0 + L]
+                lower = (y0 % per) < per // 2
                 left = sq[:L // 2].all() and not sq[L // 2:].any()
                 right = sq[L // 2:].all() and not sq[:L // 2].any()
-                assert left or right, 'square not covered on one half'
-                lower = (y0 % per) < per // 2
-                assert left == lower, 'turn direction differs from the height rule'
+                assert (left and lower) or (right and not lower), 'turn against the height rule'
                 new = np.zeros_like(sq)
-                if left: new[L - 1 - Y, X] = sq[X, Y]
-                else: new[Y, L - 1 - X] = sq[X, Y]
+                if lower:
+                    new[L - 1 - Y, X] = sq[X, Y]      # counterclockwise
+                else:
+                    new[Y, L - 1 - X] = sq[X, Y]      # clockwise
                 M[x0:x0 + L, y0:y0 + L] = new
             return M
         return f
-    def psi(Jl, x0, w, depth):          # copy of Psi_Jl in [x0, x0+w), vertical period w
+
+    def psi(Jl, x0, w, tag):          # Psi_Jl shrunk into [x0, x0 + w)
         if Jl == 0:
-            for j in (7, 5, 3, 1):
-                t = x0 + w * Fr(j, 8)
-                add(t, depth, 'line', shift(cell(t), N, cell(n * w / 4)), 2 * n * w / 4)
+            out.append(('shift', shift(cell(x0 + w / 2), N, cell(n * w / 2)), n * w, tag))
             return
-        l = w / n; L = cell(l)
+        l = w / n
+        L = cell(l)
         for k in range(n, 0, -1):
             a = x0 + (k - 1) * l
-            if k >= n - 1:              # enter C_k: direct shift and turn
-                add(a + l, depth, 'direct', shift(cell(a + l / 2), cell(a + l), cell(w / 2)), w)
-                add(a + l, depth, 'turn', turn(cell(a), L, cell(w)), l * l * (1 / l))
-            if 2 <= k <= n - 1:         # swaps of C_{k-1} while crossing C_k
-                r0 = cell(a - l / 2)
-                add(a + 3 * l / 4, depth, 'swap', swap(r0, cell(l / 2)), 8 * l * l / l)
-                add(a + l / 4, depth, 'swap', swap(r0, cell(l / 2)), 8 * l * l / l)
-                add(a + l / 4, depth, 'turn', turn(cell(a - l), L, cell(w)), l)
-            psi(Jl - 1, a, l, depth + 1)
-    psi(J, Fr(0), Fr(1), 0)
-    out.sort(key=lambda m: (-m[0], m[1], m[2]))
+            out.append(('mark', None, 0, tag + (k, 'start')))
+            if k >= n - 1:
+                out.append(('direct', shift(cell(a + l / 2), cell(a + l), cell(w / 2)), w, tag))
+                out.append(('turn', turn(cell(a), L, cell(w)), l, tag))
+            out.append(('mark', None, 0, tag + (k, 'exchange')))
+            if 2 <= k <= n - 1:
+                out.append(('exchange', exchange(cell(a - l / 2), cell(l / 2)), 8 * l, tag))
+            out.append(('mark', None, 0, tag + (k, 'copy')))
+            psi(Jl - 1, a, l, tag + (k,))
+            out.append(('mark', None, 0, tag + (k, 'after copy')))
+            if 2 <= k <= n - 1:
+                out.append(('exchange', exchange(cell(a - l / 2), cell(l / 2)), 8 * l, tag))
+                out.append(('turn', turn(cell(a - l), L, cell(w)), l, tag))
+            out.append(('mark', None, 0, tag + (k, 'end')))
+    psi(J, Fr(0), Fr(1), ())
     return out
 
 
+def _until(mv, M, mark=None):
+    """Apply the moves of mv to M up to the given mark (all of them if None)."""
+    for m in mv:
+        if m[1] is None:
+            if m[3] == mark:
+                break
+            continue
+        M = m[1](M)
+    return M
+
+
 def scales():
-    """The wide column [1/4, 1/2) for n = 4 and two widths, 1/16 and 1/4,
-    computed exactly on cells of side 1/128, as the line passes: before the
-    column acts; after stage (1), the swap at 11/16; after stage (2), when the
-    line reaches 9/16 and the swapped half has moved down by 1/2; after stage
-    (3), the swap back and the turn at 9/16; after the line has passed."""
+    """The column C_2 = [1/4, 1/2) for n = 4 and J = 2, computed exactly on cells
+    of side 1/128, during the block of C_3: before the first exchange, after
+    it, after the copy in C_3 (P_2 then holds the right half of C_2 moved down
+    by 1/2, which we check), after the second exchange and the turn, and after
+    the block of C_2."""
     import numpy as np
     n, N = 4, 128
     mv = _construction(n, 2, N)
     X, Y = np.meshgrid(np.arange(N), np.arange(N), indexing='ij')
     A, Ah = Y < N // 2, (Y % 8) < 4
-    M = A
-    for m in mv:
-        M = m[4](M)
-    assert np.array_equal(M, Ah), 'the construction does not end at A_h'
-    assert sum(m[5] for m in mv) <= 2 * n + 19 * 2, 'cost above 2n + 19J'
-    # Snapshots: after the moves at positions greater than p (or at least p).
-    shots = [(Fr(11, 16), False), (Fr(11, 16), True), (Fr(9, 16), False),
-             (Fr(9, 16), True), (Fr(25, 128), False)]
+    assert np.array_equal(_until(mv, A), Ah), 'the construction does not end at A_h'
+    assert sum(m[2] for m in mv) <= n + 19 * 2, 'cost above n + 19J'
+    shots = [(3, 'exchange'), (3, 'copy'), (3, 'after copy'), (3, 'end'), (2, 'end')]
     a, b = 24, 120                              # the window, in cells
     R, P = (48, 64), (96, 112)
     gap = 48
@@ -214,23 +236,20 @@ def scales():
     ax.set_xlim(0, 5 * W + 4 * gap)
     ax.set_ylim(-1, N + 1)
     ax.axis('off')
-    for k, (p, incl) in enumerate(shots):
-        M = A
-        for m in mv:
-            if m[0] > p or (incl and m[0] == p):
-                M = m[4](M)
-        if k == 2:   # after stage (2): P holds the right half, moved down by 1/2
+    for k, mark in enumerate(shots):
+        M = _until(mv, A, mark)
+        if mark == (3, 'after copy'):
             assert np.array_equal(M[P[0]:P[1], :], (Y >= N // 2)[P[0]:P[1], :])
         ox = k * (W + gap)
         ax.add_patch(Rectangle((ox, 0), W, N, facecolor=PALE, linewidth=0))
         blue_patch(ax, M[a:b, :], ox)
-        for (u, v), name in ((R, 'R'), (P, 'P')):
+        for (u, v) in (R, P):
             ax.add_patch(Rectangle((ox + u - a, 0), v - u, N, fill=False,
                                    edgecolor='#333333', linewidth=0.6))
         if k < 4:
             _arrow(ax, (ox + W + 0.15 * gap, N / 2), (ox + W + 0.85 * gap, N / 2))
         if k < 3:
-            ax.text(ox + W + gap / 2, N / 2 + 3, ('exchange', 'shifts', 'exchange,\nturn')[k],
+            ax.text(ox + W + gap / 2, N / 2 + 3, ('exchange', 'copy', 'exchange,\nturn')[k],
                     ha='center', va='bottom', fontsize=6.5, linespacing=0.95)
     fig.savefig(os.path.join(HERE, 'scales.pdf'), metadata=META)
     plt.close(fig)
@@ -280,20 +299,16 @@ def swap():
 
 def recursion():
     """The recursion for n = 4, computed exactly: the construction with J = 1
-    when the line is halfway across the torus (position 1/2), and the
-    construction with J = 2 when the line is halfway across the third column
-    (position 5/8). The square [1/2, 3/4) x [0, 1/4) of the second picture,
-    magnified four times, is the first picture, which we check."""
+    after the blocks of C_4 and C_3, and the construction with J = 2 when the
+    copy in C_3 has made the blocks of its two right columns. The square
+    [1/2, 3/4) x [0, 1/4) of the second picture, magnified four times, is the
+    first picture, which we check."""
     n = 4
     pics = []
-    for J, N, p in ((1, 32, Fr(1, 2)), (2, 128, Fr(5, 8))):
+    for J, N, mark in ((1, 32, (3, 'end')), (2, 128, (3, 3, 'end'))):
         X, Y = np.meshgrid(np.arange(N), np.arange(N), indexing='ij')
-        M = Y < N // 2
-        for m in _construction(n, J, N):
-            if m[0] > p:
-                M = m[4](M)
-        pics.append((N, p, M))
-    (N1, p1, M1), (N2, p2, M2) = pics
+        pics.append((N, _until(_construction(n, J, N), Y < N // 2, mark)))
+    (N1, M1), (N2, M2) = pics
     assert np.array_equal(M2[64:96, 0:32], M1), 'the square is not the shrunken copy'
     gap = 0.18
     W = 2 + gap
@@ -303,8 +318,7 @@ def recursion():
     ax.set_ylim(-0.01, 1.01)
     ax.set_aspect('equal')
     ax.axis('off')
-    ORANGE = '#E8892B'
-    for k, (N, p, M) in enumerate(pics):
+    for k, (N, M) in enumerate(pics):
         ox = k * (1 + gap)
         ax.add_patch(Rectangle((ox, 0), 1, 1, facecolor=PALE, linewidth=0))
         blue_patch(ax, M, ox, 0, 1 / N)
@@ -369,23 +383,17 @@ def naive():
 
 
 def shared():
-    """The construction of Section 2 for n = 4 and two widths, 1/16 and 1/4,
-    computed exactly on cells of side 1/128, at the line positions 1, 3/4,
-    1/2, 1/4 and 0: the same steps as in naive(), carried out column by
-    column as the line moves from right to left."""
+    """The construction of Section 2 for n = 4 and J = 2, computed exactly on
+    cells of side 1/128: at the start, and after the blocks of C_4, C_3, C_2 and
+    C_1. The orange line marks the left edge of the last block made."""
     import numpy as np
     N = 128
     mv = _construction(4, 2, N)
     X, Y = np.meshgrid(np.arange(N), np.arange(N), indexing='ij')
     A = Y < N // 2
-    shots = []
-    for p in (None, Fr(3, 4), Fr(1, 2), Fr(1, 4), Fr(0)):
-        M = A
-        if p is not None:
-            for m in mv:
-                if m[0] >= p:
-                    M = m[4](M)
-        shots.append((p, M))
+    shots = [(None, A)]
+    for k in (4, 3, 2, 1):
+        shots.append((Fr(k - 1, 4), _until(mv, A, (k, 'end'))))
     assert np.array_equal(shots[-1][1], (Y % 8) < 4)
     gap = 40
     W = 5 * N + 4 * gap
