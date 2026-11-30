@@ -1,0 +1,36 @@
+\section{Proof of Proposition~\ref{p.discrete}}\label{s.stripes}
+
+We refine the columns from right to left. In each column we run a smaller copy of the construction while the shifts of the line also act on the right half of the next column, which we move across the line and back by two swaps.
+
+We may assume that $n$ is a multiple of four, since rounding $n$ up to a multiple of four only decreases $n^{-J}$ and changes $n+J$ by at most a constant factor. Let $\varepsilon\coloneqq n^{-J}$ and $\ell\coloneqq\nf1n$. The columns are the strips $C\coloneqq[e-\ell,e)\times(\R/\Z)$ for $e\in\{\ell,2\ell,\dots,1\}$. Each square of side $s$ has its lower edge at a height in $s\Z$.
+
+For a column with $e\leq1-2\ell$, a \textbf{swap} exchanges its right half $R$ with the left half $P$ of the column two places to its right. We make a half turn of each square of side $2\ell$ from the left edge of $R$ to the right edge of $P$. We then make half turns of the squares of side $\nf\ell2$ in $R$ and $P$ and of side $\ell$ in the gap. As Figure~\ref{f.swap} shows, within each square of side $2\ell$ the swap exchanges $R$ and $P$, reversing the order of their small squares, and exchanges the top and bottom of the gap by translation. Applying the swap twice gives the identity. To \textbf{turn} a column, we make a counterclockwise quarter turn of each square below height $\nf12$ and a clockwise quarter turn of each square above it.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.62\textwidth]{figures/swap}
+\caption{A swap consists of a half turn of a square followed by half turns of its smaller squares.}\label{f.swap}
+\end{figure}
+
+The line $\{x_1=t\}$ moves from $t=1$ to $t=0$. The sequence $\Psi_0$ consists of four shifts of the strip to the right of the line, at $t=\nf78,\nf58,\nf38,\nf18$, each down by $\nf n4$. For $J\geq1$, we define $\Psi_J$ by the following rules as the line crosses each column $C$.
+\begin{enumerate}
+\item In each of the two rightmost columns, at entry shift its right half down by $\nf12$ and turn the column.
+\item Run $\Psi_{J-1}$ scaled by $\ell$, with the line going from the right edge of $C$ to its left edge. Repeat the square turns every $\ell$ vertically and make the scaled shifts on the full vertical strips. Extend each shift of the line to the strip $(t,1)\times(\R/\Z)$.
+\item If $C$ has a column on each side, then interrupt the copy a quarter of the way across $C$ to swap the right half of the column on the left with the left half of the column on the right. Three quarters of the way across $C$, swap them back and turn the column on the left. At either interruption, make the new moves before the copy's moves at that position.
+\end{enumerate}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{figures/scales}
+\caption{Two swaps and the shifts between them move the right half of a column down before the column turns.}\label{f.scales}
+\end{figure}
+
+We prove by induction that $\Psi_J$ carries $A$ to $A_\varepsilon$. Since $\nf n4$ is an integer, the shifts of $\Psi_0$ act as the identity. At depth $J$, the recursion scales the four shifts of $\Psi_0$ to each interval of width $\varepsilon$. Thus at each odd multiple of $\nf\varepsilon8$ in $(0,1)$ the strip to the right of the line moves down by $\nf{n\varepsilon}4$. This is a multiple of $\varepsilon$, so the shifts preserve $A_\varepsilon$ wherever it has already formed.
+
+In a column with $A$, shifting its right half down by $\nf12$ fills the left half of each square below height $\nf12$ and the right half above. The turns then give $A_\ell$, as in Figure~\ref{f.refine}.
+
+At entry into $C$, the columns to its right have $A_\varepsilon$ and those to its left have $A$. The copy starts with $A_\ell$ on $C$, from the direct shift and turn in either of the two rightmost columns or from the swaps and turn during the preceding crossing. The moves of the copy preserve vertical periodicity with period $\ell$ on $C$. Each swap exchanges the halves of the $2\ell$-high blocks of $C$ by translation and thus preserves the periodic set on $C$. With the vertical coordinate read modulo $\ell$, the moves on $C$ are those of the scaled $\Psi_{J-1}$. By induction, the copy gives $A_\varepsilon$ on $C$.
+
+If $C$ has a column on each side, then between swaps the line shifts reach $P$ while the contents of $P$ stay in $R$. The second swap returns those contents to $P$. Between the two quarter points there are $2\ell/\varepsilon$ shifts of the line, so the contents of $R$ move down by $n\ell/2=\nf12$ while in $P$. Both $A$ and its translate by $\nf12$ are constant on the blocks of height $2\ell$, so reversing the order of the small squares has no effect on those stripes. The swap back and the turn give $A_\ell$ in the column on the left, as Figure~\ref{f.scales} illustrates. This gives the required sets for the next crossing.
+
+There are $\nf4\varepsilon$ shifts of the line, of total cost $2n$. The remaining cost starts at zero for $\Psi_0$. When we scale a copy by $\ell$, the other shifts travel $\ell$ times as far, and each square turn costs $\ell^2$ times as much and is repeated $1/\ell$ times. These moves in the $n$ copies thus cost as much as those in $\Psi_{J-1}$. A swap costs $8\ell$, since each round of half turns covers area $2\ell$. The new swaps cost at most $16$, the new column turns cost $1$, and the two new direct shifts cost $2$. By induction the total cost is at most $2n+19J$.

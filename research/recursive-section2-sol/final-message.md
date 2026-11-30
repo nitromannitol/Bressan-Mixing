@@ -1,0 +1,5 @@
+[section2.tex](/home/nitro/Dropbox/Curr_Projects/Bressan-Mixing/research/recursive-section2-sol/section2.tex) gives the bottom-up recursion and proves the cost bound \(2n+19J\). Each column runs a scaled copy of the preceding level, interrupted at the quarter points for the swaps. The line shifts come from the base case.
+
+[check.py](/home/nitro/Dropbox/Curr_Projects/Bressan-Mixing/research/recursive-section2-sol/check.py) verified \(A_{4^{-J}}\) exactly on the grid for \(J=1,2,3\), with costs **19, 30, and 41**.
+
+Both figures are retained. Figure 5’s highlighted strips match the revised recursion at all five snapshots, with a difference in the gap in the first panel. [RESULT.md](/home/nitro/Dropbox/Curr_Projects/Bressan-Mixing/research/recursive-section2-sol/RESULT.md) records that comparison, the additional grid checks, and the temporary TeX build adjustment.
