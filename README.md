@@ -2,7 +2,7 @@
 
 Ahmed Bou-Rabee and William Cooperman
 
-> **The paper we are writing now, for arXiv:** *Mixing with shears and rotations* — [PDF](paper/bressan.pdf) · [LaTeX](paper/bressan.tex) · [notes on the draft](paper/README.md)
+> **The paper we are writing now, for arXiv:** *Superexponential mixing with shears and rotations* — [PDF](paper/bressan.pdf) · [LaTeX](paper/bressan.tex) · [notes on the draft](paper/README.md)
 
 [![Lean build](https://github.com/nitromannitol/Bressan-Mixing/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/nitromannitol/Bressan-Mixing/actions/workflows/lean.yml) [![Comparator](https://github.com/nitromannitol/Bressan-Mixing/actions/workflows/comparator.yml/badge.svg?branch=main)](https://github.com/nitromannitol/Bressan-Mixing/actions/workflows/comparator.yml)
 
@@ -87,7 +87,7 @@ The Lean 4 proof in [lean/](lean/README.md) proves Theorem 1 and Corollaries 2 a
 
 | File | Contents |
 | --- | --- |
-| [paper/bressan.pdf](paper/bressan.pdf) | **The paper we are writing for submission to arXiv**: *Mixing with shears and rotations*, a short paper on the counterexample to Conjecture 1 and its optimality among turns and vertical shears ([folder](paper/README.md)) |
+| [paper/bressan.pdf](paper/bressan.pdf) | **The paper we are writing for submission to arXiv**: *Superexponential mixing with shears and rotations*, a short paper on the counterexample to Conjecture 1 and its optimality among turns and vertical shears ([folder](paper/README.md)) |
 | [proofs/sweeping-parallel-bands.pdf](proofs/sweeping-parallel-bands.pdf) | The paper *A counterexample to Bressan's mixing conjecture*, on Conjecture 1 |
 | [proofs/separating-close-sets-in-the-plane.pdf](proofs/separating-close-sets-in-the-plane.pdf) | The paper *Mixing at bounded speed and separating nearby sets in the plane*, on Conjecture 2 and on the speed of the mixing flow |
 | [proofs/turns-and-shears.pdf](proofs/turns-and-shears.pdf) | The paper *Mixing by turns and shears*, on the optimal cost of mixing by compositions of half turns of rectangles, quarter turns of squares and vertical shears |

@@ -1,4 +1,4 @@
-# The arXiv paper: *Mixing with shears and rotations*
+# The arXiv paper: *Superexponential mixing with shears and rotations*
 
 **This folder holds the paper we are writing for submission to arXiv.** It is a short paper by Ahmed Bou-Rabee and William Cooperman. The papers in [`../proofs/`](../proofs/) are the longer record of all the results.
 
