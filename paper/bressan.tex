@@ -159,15 +159,13 @@ The construction in this paper was found entirely by AI agents, in a loop betwee
 
 \section{Proof of Proposition~\ref{p.discrete}}\label{s.stripes}
 
-We may assume that $n$ is even. We use coordinates in $[0,1)^2$, write sequences of moves from left to right in the order in which they are made, and call the image of $A$ under the moves made so far our set.
-
-Let $D=([a,a+w]\times\R)\bmod\Z^2$ be a column whose width $w$ is a power of $\nf1n$ and whose left edge $a$ is a multiple of $w$, such as the torus, of width $1$. Let $D_1,\dots,D_n$ be the columns of width $\ell\coloneqq\nf wn$ that make up $D$, from left to right, and let
+We may assume that $n$ is even. Let $D=([a,a+w]\times\R)\bmod\Z^2$ be a column whose width $w$ is a power of $\nf1n$ and whose left edge $a$ is a multiple of $w$, such as the torus, of width $1$. Let $D_1,\dots,D_n$ be the columns of width $\ell\coloneqq\nf wn$ that make up $D$, from left to right, and let
 \begin{itemize}
 \item $\shift_k$ move the right half of $D_k$ down by $\nf w2$;
 \item $\turn_k$ turn each square of side $\ell$ in $D_k$ with lower edge $y\in\ell\Z$ by a quarter turn, counterclockwise if $y\bmod w<\nf w2$ and clockwise otherwise;
 \item $\swap_k$, for $2\leq k\leq n-1$, turn each square of side $\ell$ with lower edge in $\ell\Z$ by a half turn in the columns of width $\ell$ whose left edges lie at $-\nf\ell2$, $\nf\ell2$, $0$, $-\nf\ell2$, $\nf\ell2$ from the left edge of $D_k$, in this order.
 \end{itemize}
-Figure~\ref{f.moves} shows these moves. We define $S_0(D)$ as the shift of $([a+\nf w2,1]\times\R)\bmod\Z^2$ down by $\nf{nw}2$, and
+Figures~\ref{f.moves} and~\ref{f.swap} show these moves. We define $S_0(D)$ as the shift of $([a+\nf w2,1]\times\R)\bmod\Z^2$ down by $\nf{nw}2$, and
 \begin{equation}\label{e.recursion}
 S_{j+1}(D)\coloneqq\shift_n\,\turn_n\,S_j(D_n)\,\shift_{n-1}\,\turn_{n-1}\prod_{k=n-1}^{2}\bigl(\swap_k\,S_j(D_k)\,\swap_k\,\turn_{k-1}\bigr)\,S_j(D_1)\,,
 \end{equation}
@@ -175,9 +173,14 @@ with the product in decreasing order of $k$, and empty if $n=2$. Figure~\ref{f.f
 
 \begin{figure}[ht]
 \centering
-\includegraphics[width=0.36\textwidth]{figures/moves-turn}\\[6pt]
+\includegraphics[width=3.3in]{figures/moves-turn}
+\caption{The moves $\shift_k$ and $\turn_k$ on $D_k$, starting from $A_w$ there.}\label{f.moves}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
 \includegraphics[width=\textwidth]{figures/moves-exchange}
-\caption{The moves $\shift_k$ and $\turn_k$ on $D_k$, starting from $A_w$ there, and the half turns of $\swap_k$ in one row of height $\ell$, at the marked distances from the left edge of $D_k$.}\label{f.moves}
+\caption{The move $\swap_k$ in one row of height $\ell$, by half turns of the outlined squares, whose left edges lie at the marked distances from the left edge of $D_k$.}\label{f.swap}
 \end{figure}
 
 \begin{figure}[ht]
@@ -188,25 +191,25 @@ with the product in decreasing order of $k$, and empty if $n=2$. Figure~\ref{f.f
 
 We show by induction on $j$ that every column $D$ of width $w$ satisfies the following.
 \begin{enumerate}
-\item[(a)] If our set agrees with $A_w$ on $D$, then after $S_j(D)$ it agrees with $A_{n^{-j}w}$ on $D$.
-\item[(b)] $S_j(D)$ fixes every point to the left of $D$ and moves every point to the right of $D$ down by $\nf{nw}2$.
-\item[(c)] $S_j(D)$ costs at most $(n+23j)w$.
+\item[(a)$_j$] If a set agrees with $A_w$ on $D$, then its image under $S_j(D)$ agrees with $A_{n^{-j}w}$ on $D$.
+\item[(b)$_j$] $S_j(D)$ fixes every point to the left of $D$ and moves every point to the right of $D$ down by $\nf{nw}2$.
+\item[(c)$_j$] $S_j(D)$ costs at most $(n+23j)w$.
 \end{enumerate}
-Since $A=A_1$ and $n+23J\leq23(n+J)$, properties (a) and (c) for $S_J(\T^2)$ prove Proposition~\ref{p.discrete}. For $j=0$, they hold since $\nf{nw}2$ is a multiple of $w$. Assume them for $j$ and every column of width $\ell$.
+Since $A=A_1$ and $n+23J\leq23(n+J)$, properties (a)$_J$ and (c)$_J$ for $D=\T^2$ prove Proposition~\ref{p.discrete}. Properties (a)$_0$--(c)$_0$ hold since $\nf{nw}2$ is a multiple of $w$. Assume (a)$_j$--(c)$_j$ for every column of width $\ell$.
 
-\emph{Step 1.} We show (b) and (c) for $S_{j+1}(D)$. Only the sequences $S_j(D_k)$ act outside $D$, and by~(b) they move the points to the right of $D$ down by $n\cdot\nf{n\ell}2=\nf{nw}2$ in all. By~(c) they cost at most $(n+23j)w$ in all. The shifts $\shift_n$ and $\shift_{n-1}$ cost $w$ each, the $n$ moves $\turn_k$ cost $\ell$ each, the area of $D_k$, and the $2(n-2)$ swaps cost $10\ell$ each, less than $23w$ together.
+\emph{Step 1.} We show (b)$_{j+1}$ and (c)$_{j+1}$ for $D$. Only the sequences $S_j(D_k)$ act outside $D$, and by~(b)$_j$ they move the points to the right of $D$ down by $n\cdot\nf{n\ell}2=\nf{nw}2$ in all. By~(c)$_j$ they cost at most $(n+23j)w$ in all. The shifts $\shift_n$ and $\shift_{n-1}$ cost $w$ each, the $n$ moves $\turn_k$ cost $\ell$ each, the area of $D_k$, and the $2(n-2)$ swaps cost $10\ell$ each, less than $23w$ together.
 
 \emph{Step 2.} Let $2\leq k\leq n-1$, and let $R$ and $P$ be the right half of $D_{k-1}$ and the left half of $D_{k+1}$. We show that
 \begin{equation}\label{e.exchange}
 \swap_k\,S_j(D_k)\,\swap_k=\begin{cases}\shift_{k-1}\,S_j(D_k)&\text{outside }P,\\ \text{the identity}&\text{on }P.\end{cases}
 \end{equation}
-By~(b), $S_j(D_k)$ fixes $R$, moves $P$ down by $\nf w2$, and keeps all other points off $R\cup P$. The move $\swap_k$ exchanges $R$ and $P$ by half turns in rows of height $\ell$, which commute with the shift by $\nf w2$, and fixes all other points.
+By~(b)$_j$, $S_j(D_k)$ fixes $R$, moves $P$ down by $\nf w2$, and keeps all other points off $R\cup P$. The move $\swap_k$ exchanges $R$ and $P$ by half turns in rows of height $\ell$, which commute with the shift by $\nf w2$, and fixes all other points.
 
-\emph{Step 3.} We show (a) for $S_{j+1}(D)$. Consider
+\emph{Step 3.} We show (a)$_{j+1}$ for $D$. Consider
 \begin{equation}\label{e.direct}
 \shift_n\,\turn_n\,S_j(D_n)\,\shift_{n-1}\,\turn_{n-1}\,S_j(D_{n-1})\cdots\shift_1\,\turn_1\,S_j(D_1)\,.
 \end{equation}
-For $k=n,\dots,1$, the moves $\shift_k\,\turn_k$ turn $A_w$ on $D_k$ into $A_\ell$, as in Figure~\ref{f.refine}. By~(a) and~(b), $S_j(D_k)$ then gives $A_{n^{-j}\ell}$ on $D_k$, fixes $D_1,\dots,D_{k-1}$, and moves $D_{k+1},\dots,D_n$ down by $\nf w2$, a multiple of $n^{-j}\ell$, which does not change $A_{n^{-j}\ell}$ there. So~\eqref{e.direct} carries $A_w$ to $A_{n^{-j}\ell}$ on $D$. For $k=n-1,\dots,2$, replace $S_j(D_k)\,\shift_{k-1}=\shift_{k-1}\,S_j(D_k)$ in~\eqref{e.direct} by $\swap_k\,S_j(D_k)\,\swap_k$. By~\eqref{e.exchange}, this changes only the left half of $D_{k+1}$, where our set is then $A_{n^{-j}\ell}$ and the shift by $\nf w2$ has no effect. These replacements turn~\eqref{e.direct} into~\eqref{e.recursion}.
+For $k=n,\dots,1$, the moves $\shift_k\,\turn_k$ turn $A_w$ on $D_k$ into $A_\ell$, as in Figure~\ref{f.refine}. By~(a)$_j$ and~(b)$_j$, $S_j(D_k)$ then gives $A_{n^{-j}\ell}$ on $D_k$, fixes $D_1,\dots,D_{k-1}$, and moves $D_{k+1},\dots,D_n$ down by $\nf w2$, a multiple of $n^{-j}\ell$, which does not change $A_{n^{-j}\ell}$ there. So~\eqref{e.direct} carries $A_w$ to $A_{n^{-j}\ell}$ on $D$. For $k=n-1,\dots,2$, replace $S_j(D_k)\,\shift_{k-1}=\shift_{k-1}\,S_j(D_k)$ in~\eqref{e.direct} by $\swap_k\,S_j(D_k)\,\swap_k$. By~\eqref{e.exchange}, this changes only the left half of $D_{k+1}$, where the set is then $A_{n^{-j}\ell}$ and the shift by $\nf w2$ has no effect. These replacements turn~\eqref{e.direct} into~\eqref{e.recursion}.
 
 \appendix
 

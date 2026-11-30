@@ -355,16 +355,17 @@ def exchange():
 
 def moves_turn():
     """The moves shift_k and turn_k of Section 2 on a subcolumn D_k (drawn with
-    n = 4: width l = 1 and height w = 4, one period of A_w): sigma_k moves the
-    right half down by w/2; rho_k turns each square counterclockwise in the
-    rows with y mod w < w/2 and clockwise in the others, which gives A_l."""
+    n = 4: width l = 1 and height w = 4, one period of A_w): shift_k moves the
+    right half down by w/2; turn_k turns each square counterclockwise in the
+    rows with y mod w < w/2 and clockwise in the others, which gives A_l.
+    Drawn at its printed width, 3 inches."""
     ORANGE = '#E8892B'
-    gap, H = 1.45, 4
-    W = 3 + 2 * gap + 0.45
-    fig = plt.figure(figsize=(2.9, 2.9 * (H + 0.62) / W))
+    gap, H = 1.9, 4
+    W = 3 + 2 * gap + 0.2
+    fig = plt.figure(figsize=(3.3, 3.3 * (H + 0.75) / W))
     ax = fig.add_axes([0, 0, 1, 1])
     ax.set_xlim(-0.05, W - 0.05)
-    ax.set_ylim(-0.5, H + 0.12)
+    ax.set_ylim(-0.6, H + 0.15)
     ax.axis('off')
     for k in range(3):
         x0 = k * (1 + gap)
@@ -382,29 +383,32 @@ def moves_turn():
         if k == 0:
             ax.add_patch(Rectangle((x0 + 0.5, 0), 0.5, H, fill=False, edgecolor=ORANGE,
                                    linewidth=1.2, linestyle=(0, (3, 2))))
-            ax.add_patch(FancyArrowPatch((x0 + 1.2, 3.2), (x0 + 1.2, 1.2), arrowstyle='-|>',
-                                         mutation_scale=9, linewidth=1.3, color=ORANGE,
+            ax.add_patch(FancyArrowPatch((x0 + 1.22, 3.2), (x0 + 1.22, 1.2), arrowstyle='-|>',
+                                         mutation_scale=10, linewidth=1.4, color=ORANGE,
                                          shrinkA=0, shrinkB=0))
-            ax.text(x0 + 0.5, -0.12, '$D_k$', ha='center', va='top', fontsize=9)
+            ax.text(x0 + 1.32, 2.2, r'$w/2$', ha='left', va='center', fontsize=9, color=ORANGE)
+            ax.text(x0 + 0.5, -0.12, '$D_k$', ha='center', va='top', fontsize=11)
         if k == 1:
             for j in range(H):
                 _turn_arrow(ax, x0 + 0.5, j + 0.5, 0.27, ccw=(j < 2), color=ORANGE)
         if k < 2:
-            a = x0 + 1 + (0.45 if k == 0 else 0.2) * gap
-            _arrow(ax, (a, H / 2), (x0 + 1 + 0.85 * gap, H / 2))
-            ax.text((a + x0 + 1 + 0.85 * gap) / 2, H / 2 + 0.15,
-                    r'$\mathsf{shift}_k$' if k == 0 else r'$\mathsf{turn}_k$', ha='center', va='bottom', fontsize=9)
+            a = x0 + 1 + (0.5 if k == 0 else 0.15) * gap
+            b = x0 + 1 + (0.95 if k == 0 else 0.85) * gap
+            _arrow(ax, (a, H / 2), (b, H / 2))
+            ax.text((a + b) / 2, H / 2 + 0.15, r'$\mathsf{shift}_k$' if k == 0 else r'$\mathsf{turn}_k$',
+                    ha='center', va='bottom', fontsize=11)
     fig.savefig(os.path.join(HERE, 'moves-turn.pdf'), metadata=META)
     plt.close(fig)
 
 
 def moves_exchange():
-    """The exchange xi_k of Section 2 in one row of height l, drawn with l = 2:
+    """The move swap_k of Section 2 in one row of height l, drawn with l = 2:
     the two halves of D_{k-1}, of D_k and of D_{k+1}, each of width l/2 with a
     dot at its upper left corner. Half turns of the squares of side l whose
     left edges lie at -l/2 and l/2 from the left edge of D_k, then at 0, then
     at -l/2 and l/2 again: R and P change places, each turned by a half turn,
-    and D_k returns to its place. We track the six rectangles and check this."""
+    and D_k returns to its place. We track the six rectangles and check this.
+    Drawn at its printed width, 6.5 inches, in two rows."""
     cols = {'L': SHADE, 'R': MIX, 'a': '#E3E9F1', 'b': '#CFD8E4', 'P': '#F3C79A', 'Q': SHADE}
     row = [(x, 0) for x in 'LRabPQ']
 
@@ -420,43 +424,55 @@ def moves_exchange():
     assert rows[-1] == [('L', 0), ('P', 1), ('a', 0), ('b', 0), ('R', 1), ('Q', 0)]
     outlined = [(1, 3), (2,), (1, 3)]
     labels = (r'$-\ell/2,\ \ell/2$', r'$0$', r'$-\ell/2,\ \ell/2$')
-    gap = 2.3
-    W = 4 * 6 + 3 * gap
-    fig = plt.figure(figsize=(6.0, 6.0 * 3.75 / (W + 0.2)))
+    lead, gap, vgap = 3.0, 3.0, 1.9
+    W = lead + 12 + gap
+    pos = [(lead, 2 + vgap), (lead + 6 + gap, 2 + vgap), (lead, 0), (lead + 6 + gap, 0)]
+    Ht = 4 + vgap + 1.0
+    fig = plt.figure(figsize=(6.5, 6.5 * (Ht + 0.9) / W))
     ax = fig.add_axes([0, 0, 1, 1])
-    ax.set_xlim(-0.1, W + 0.1)
-    ax.set_ylim(-1.0, 2.75)
+    ax.set_xlim(0, W)
+    ax.set_ylim(-0.9, Ht)
     ax.axis('off')
     for k, rw in enumerate(rows):
-        x0 = k * (6 + gap)
+        x0, y0 = pos[k]
         for i, (name, t) in enumerate(rw):
-            ax.add_patch(Rectangle((x0 + i, 0), 1, 2, facecolor=cols[name], edgecolor='white',
+            ax.add_patch(Rectangle((x0 + i, y0), 1, 2, facecolor=cols[name], edgecolor='white',
                                    linewidth=1.2))
             if name not in 'LQ':
                 dx, dy = (0.2, 1.8) if t == 0 else (0.8, 0.2)
-                ax.plot([x0 + i + dx], [dy], marker='o', markersize=2.2, color='black')
+                ax.plot([x0 + i + dx], [y0 + dy], marker='o', markersize=2.6, color='black')
+            if name in 'RP':
+                ax.text(x0 + i + 0.5, y0 + 1, '$%s$' % name, ha='center', va='center', fontsize=11)
         if k == 0:
-            for i, lab in ((1, '$R$'), (4, '$P$')):
-                ax.text(x0 + i + 0.5, 2.08, lab, ha='center', va='bottom', fontsize=9)
+            for i, lab in ((1, r'$-\ell/2$'), (2, '$0$'), (3, r'$\ell/2$')):
+                ax.plot([x0 + i] * 2, [y0 + 2, y0 + 2.18], color='black', linewidth=0.7)
+                ax.text(x0 + i, y0 + 2.22, lab, ha='center', va='bottom', fontsize=9)
             for i, lab in ((0, '$D_{k-1}$'), (2, '$D_k$'), (4, '$D_{k+1}$')):
                 ax.plot([x0 + i + 0.05, x0 + i + 0.05, x0 + i + 1.95, x0 + i + 1.95],
-                        [-0.12, -0.2, -0.2, -0.12], color='black', linewidth=0.6)
-                ax.text(x0 + i + 1, -0.28, lab, ha='center', va='top', fontsize=8.5)
+                        [y0 - 0.12, y0 - 0.22, y0 - 0.22, y0 - 0.12], color='black', linewidth=0.7)
+                ax.text(x0 + i + 1, y0 - 0.3, lab, ha='center', va='top', fontsize=10)
         if k < 3:
             for i in outlined[k]:
-                ax.add_patch(Rectangle((x0 + i, 0), 2, 2, fill=False, edgecolor='black',
-                                       linewidth=0.9))
-            _arrow(ax, (x0 + 6 + 0.15 * gap, 1), (x0 + 6 + 0.85 * gap, 1))
-            ax.text(x0 + 6 + gap / 2, 1.12, labels[k], ha='center', va='bottom', fontsize=7)
+                ax.add_patch(Rectangle((x0 + i, y0), 2, 2, fill=False, edgecolor='black',
+                                       linewidth=1.1))
+    for k in range(3):
+        (xa, ya), (xb, yb) = pos[k], pos[k + 1]
+        if ya == yb:
+            s_, e_ = (xa + 6 + 0.15 * gap, ya + 1), (xb - 0.15 * gap, yb + 1)
+        else:
+            s_, e_ = (0.15 * lead, yb + 1), (xb - 0.15 * lead, yb + 1)
+        _arrow(ax, s_, e_)
+        ax.text((s_[0] + e_[0]) / 2, s_[1] + 0.15, labels[k], ha='center', va='bottom', fontsize=10)
     fig.savefig(os.path.join(HERE, 'moves-exchange.pdf'), metadata=META)
     plt.close(fig)
 
 
 def formula():
     """The sequence S_1(T^2) of Section 2 for n = 4, computed exactly on cells of
-    side 1/32: the state after each factor of the recursion, from A to A_{1/4}.
-    Before each S_0(D_k), the column from the midpoint of D_k to the right edge
-    of the torus, which S_0(D_k) moves down by 1/2, is outlined."""
+    side 1/32: the state after each factor of the recursion, from A to A_{1/4},
+    in three rows. Before each S_0(D_k), the column from the midpoint of D_k to
+    the right edge of the torus, which S_0(D_k) moves down by 1/2, is outlined.
+    Drawn at its printed width, 6.5 inches."""
     ORANGE = '#E8892B'
     n, N = 4, 32
     mv = _construction(n, 1, N)
@@ -469,16 +485,16 @@ def formula():
     arrows = [sh(4) + '\n' + tu(4), r'$S_0(D_4)$', sh(3) + '\n' + tu(3), sw(3), r'$S_0(D_3)$',
               sw(3) + '\n' + tu(2), sw(2), r'$S_0(D_2)$', sw(2) + '\n' + tu(1), r'$S_0(D_1)$']
     outline_before = {1: 4, 4: 3, 7: 2, 9: 1}      # state index -> k of the next S_0(D_k)
-    states = []
-    for m in marks:
-        states.append(A if m is None else _until(mv, A, None if m == 'all' else m))
-    g = 0.75
-    pos = [(i * (1 + g), 1.6) for i in range(6)] + [(g + i * (1 + g), 0) for i in range(5)]
-    W = 6 + 5 * g
-    fig = plt.figure(figsize=(6.2, 6.2 * 2.85 / (W + 0.1)))
+    states = [A if m is None else _until(mv, A, None if m == 'all' else m) for m in marks]
+    lead, g, vg = 0.62, 0.62, 0.5
+    rows_y = [2 * (1 + vg), 1 + vg, 0]
+    pos = [(lead + (i % 4) * (1 + g), rows_y[i // 4]) for i in range(11)]
+    W = lead + 4 + 3 * g
+    Ht = 3 + 2 * vg
+    fig = plt.figure(figsize=(6.5, 6.5 * (Ht + 0.35) / (W + 0.05)))
     ax = fig.add_axes([0, 0, 1, 1])
-    ax.set_xlim(-0.05, W + 0.05)
-    ax.set_ylim(-0.2, 2.65)
+    ax.set_xlim(0, W + 0.05)
+    ax.set_ylim(-0.12, Ht + 0.23)
     ax.axis('off')
     for i, M in enumerate(states):
         x0, y0 = pos[i]
@@ -489,20 +505,20 @@ def formula():
         if i in outline_before:
             a = (outline_before[i] - 1) / 4 + 1 / 8
             ax.add_patch(Rectangle((x0 + a, y0), 1 - a, 1, fill=False, edgecolor=ORANGE,
-                                   linewidth=1.0, linestyle=(0, (3, 2))))
+                                   linewidth=1.3, linestyle=(0, (3, 2))))
         if i == 0:
             for j in range(4):
                 ax.text(x0 + 0.125 + 0.25 * j, y0 - 0.05, '$D_%d$' % (j + 1), ha='center',
-                        va='top', fontsize=5.2)
+                        va='top', fontsize=8)
     for i, lab in enumerate(arrows):
         (xa, ya), (xb, yb) = pos[i], pos[i + 1]
         if ya == yb:
-            s, e = (xa + 1 + 0.1 * g, ya + 0.5), (xb - 0.1 * g, yb + 0.5)
+            s_, e_ = (xa + 1 + 0.1 * g, ya + 0.5), (xb - 0.1 * g, yb + 0.5)
         else:
-            s, e = (0.05 * g, yb + 0.5), (xb - 0.1 * g, yb + 0.5)
-        _arrow(ax, s, e)
-        ax.text((s[0] + e[0]) / 2, s[1] + 0.06, lab, ha='center', va='bottom', fontsize=7,
-                linespacing=1.0)
+            s_, e_ = (0.1 * lead, yb + 0.5), (xb - 0.1 * lead, yb + 0.5)
+        _arrow(ax, s_, e_)
+        ax.text((s_[0] + e_[0]) / 2, s_[1] + 0.05, lab, ha='center', va='bottom', fontsize=9.5,
+                linespacing=1.05)
     fig.savefig(os.path.join(HERE, 'formula.pdf'), metadata=META)
     plt.close(fig)
 
