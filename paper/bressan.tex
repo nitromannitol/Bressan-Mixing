@@ -99,30 +99,30 @@ We now briefly describe the main idea of the construction, which uses the two mo
 \end{minipage}
 \end{figure}
 
-For $h>0$ with $\nf1h$ an integer, let
+For $\varepsilon>0$ with $\nf1\varepsilon$ an integer, let
 \begin{equation*}
-A_h\coloneqq\{x\in \T^2:0\leq x_2\bmod h<\nf h2\}
+A_\varepsilon\coloneqq\{x\in \T^2:0\leq x_2\bmod \varepsilon<\nf\varepsilon2\}
 \end{equation*}
-be the horizontal stripes of period $h$, so $A_1=A$. Figure~\ref{f.flow} shows $A$ on the left and $A_h$, for a small $h$, on the right. It is enough to carry $A$ to $A_h$ for some $h$ smaller than $\varepsilon$.
+be the horizontal stripes of period $\varepsilon$, so $A_1=A$. Figure~\ref{f.flow} shows $A$ on the left and $A_\varepsilon$, for a small $\varepsilon$, on the right. It is enough to carry $A$ to stripes of period at most $\varepsilon^2$.
 
-Figure~\ref{f.naive} shows a direct way to carry $A$ to thin stripes. In each step, we go from $A_h$ to $A_{h/n}$ for an even integer $n$; Figure~\ref{f.refine} displays one step for $n=4$. We cut the torus into columns of width $\nf hn$, shift the right half of every column by $\nf h2$, and turn every square of side $\nf hn$. The turns cost $1$ and the shifts cost $n$, so $J$ steps carry $A$ to $A_{n^{-J}}$ at a cost of about $nJ$. Whatever $n$ is, this is at least a constant times $\log(n^J)$, which is exactly the rate in Bressan's conjecture.
+Figure~\ref{f.naive} shows the scale-by-scale construction, which carries $A$ to thin stripes one scale at a time. In each step, we go from $A_\varepsilon$ to $A_{\varepsilon/n}$ for an even integer $n$; Figure~\ref{f.refine} displays one step for $n=4$. We cut the torus into columns of width $\nf\varepsilon n$, shift the right half of every column by $\nf\varepsilon2$, and turn every square of side $\nf\varepsilon n$. The turns cost $1$ and the shifts cost $n$, so $J$ steps carry $A$ to $A_{n^{-J}}$ at a cost of about $nJ$. For every choice of $n$, this is at least a constant times $\log(n^J)$, which is exactly the rate in Bressan's conjecture.
 
 \begin{figure}[ht]
 \centering
 \includegraphics[width=\textwidth]{figures/naive}
-\caption{Two steps of the direct construction, each made of shifts of the right halves of the columns followed by quarter turns of the squares.}\label{f.naive}
+\caption{Two steps of the scale-by-scale construction, each made of shifts of the right halves of the columns followed by quarter turns of the squares.}\label{f.naive}
 \end{figure}
 
-The key observation is that the shifts, which make this construction expensive, can be shared between the steps. Figure~\ref{f.shared} shows the same steps carried out column by column, as the line $\{x_1=t\}$ moves from $t=1$ to $t=0$ and everything to its right moves down $n$ times as fast. Since each right half is shifted by $n$ times half the width of its column, this one motion, of cost $2n$, makes the shifts of every step. The total cost is then of order $n+J$, and $n=J$ gives stripes of period $J^{-J}=e^{-J\log J}$ at a cost of order $J$.
+The key observation is that the shifts, which make this construction expensive, can be shared between the steps. Figure~\ref{f.shared} shows the multiscale construction, which carries out the same steps column by column as the line $\{x_1=t\}$ moves from $t=1$ to $t=0$ and everything to its right moves down $n$ times as fast. Since each right half is shifted by $n$ times half the width of its column, this one motion, of cost $2n$, makes the shifts of every step. The total cost is then of order $n+J$, and $n=J$ gives stripes of period $J^{-J}=e^{-J\log J}$ at a cost of order $J$.
 
 \begin{figure}[ht]
 \centering
 \includegraphics[width=\textwidth]{figures/shared}
-\caption{The steps of Figure~\ref{f.naive}, carried out column by column as the line (orange) moves from right to left.}\label{f.shared}
+\caption{The multiscale construction: the steps of Figure~\ref{f.naive}, carried out column by column as the line (orange) moves from right to left.}\label{f.shared}
 \end{figure}
 
 \begin{proposition}\label{p.discrete}
-There is a constant $C$ with the following property. For all integers $n,J\geq1$, a sequence of shifts and turns of total cost at most $C(n+J)$ carries $A$ to $A_h$ for some $h\leq n^{-J}$.
+There is a constant $C$ with the following property. For all integers $n,J\geq1$, a sequence of shifts and turns of total cost at most $C(n+J)$ carries $A$ to $A_\varepsilon$ for some $\varepsilon\leq n^{-J}$.
 \end{proposition}
 
 We prove Proposition~\ref{p.discrete} in Section~\ref{s.stripes}. By a routine approximation argument, which we give in Appendix~\ref{s.smooth}, this implies Theorem~\ref{t.main}.
@@ -134,7 +134,7 @@ The construction uses the $L^1$ norm in an essential way. The velocity jumps acr
 Turns alone and shear flows alone mix at most exponentially fast in their cost \citep{hsss,shears}, but by Proposition~\ref{p.discrete} shifts and turns together mix faster. Our second main result is that no sequence of shifts and turns does better.
 
 \begin{theorem}\label{t.lower}
-There are constants $c>0$ and $h_0>0$ with the following property. If $h\leq h_0$ and $\nf1h$ is an integer, then every sequence of shifts and turns that carries $A$ to $A_h$ costs at least $c\log(1/h)/\log\log(1/h)$.
+There are constants $c>0$ and $\varepsilon_0>0$ with the following property. If $\varepsilon\leq\varepsilon_0$ and $\nf1\varepsilon$ is an integer, then every sequence of shifts and turns that carries $A$ to $A_\varepsilon$ costs at least $c\log(1/\varepsilon)/\log\log(1/\varepsilon)$.
 \end{theorem}
 
 We prove Theorem~\ref{t.lower} in Section~\ref{s.lower}. The same bound holds for mixing up to scale $\varepsilon$, by Proposition~\ref{p.scale}. The Lean repository of this project, linked in Section~\ref{s.formal}, proves it more generally, for sequences of turns, half turns of rectangles, and horizontal and vertical shears, which include the shifts.
@@ -158,7 +158,7 @@ The proofs in this paper were found by AI agents, in a loop between GPT-6.2 Astr
 
 \section{Proof of Proposition~\ref{p.discrete}}\label{s.stripes}
 
-We now make the construction of Section~\ref{s.super} precise. Identities between sets hold up to sets of zero area. Replacing $n$ by the least multiple of four that is at least $\max(n,8)$ decreases $n^{-J}$ and changes $n+J$ by at most a constant factor. So we may assume that $n\geq8$ is a multiple of four, and we let $h\coloneqq n^{-J}$. A set has \textbf{period} $p$ and \textbf{phase} $a$ in a vertical strip if it agrees there with $\{0\leq(x_2-a)\bmod p<\nf p2\}$, so a shift up by $s$ adds $s$ to the phase. Throughout, $\ell$ ranges over the widths $h,nh,\dots,\nf1n$, and the \textbf{columns} of width $\ell$ are the vertical strips between consecutive multiples of $\ell$.
+We now make the construction of Section~\ref{s.super} precise. Identities between sets hold up to sets of zero area. Replacing $n$ by the least multiple of four that is at least $\max(n,8)$ decreases $n^{-J}$ and changes $n+J$ by at most a constant factor. So we may assume that $n\geq8$ is a multiple of four, and we let $\varepsilon\coloneqq n^{-J}$. A set has \textbf{period} $p$ and \textbf{phase} $a$ in a vertical strip if it agrees there with $\{0\leq(x_2-a)\bmod p<\nf p2\}$, so a shift up by $s$ adds $s$ to the phase. Throughout, $\ell$ ranges over the widths $\varepsilon,n\varepsilon,\dots,\nf1n$, and the \textbf{columns} of width $\ell$ are the vertical strips between consecutive multiples of $\ell$.
 \begin{itemize}
 \item To \textbf{turn a column} of width $\ell$, we turn each of its squares of side $\ell$ with corners on $\ell\Z^2$ by a quarter turn. If the column has period $n\ell$, with phase zero on its left half and $\nf{n\ell}2$ on its right half, then, with the right directions, this gives period $\ell$ and phase zero, as Figure~\ref{f.refine} shows. It costs $\ell$.
 \item As in Section~\ref{s.super}, a right half is carried across the moving line by a \textbf{swap}. A swap of two vertical strips of width $\nf\ell2$ at distance $\ell$ turns by a half turn, that is, by two quarter turns, each square of side $2\ell$ that contains the two strips and the gap between them, and then each square of side $\nf\ell2$ in the two strips and each square of side $\ell$ in the gap. All these squares have their corners on the grid of their side. Within each square of side $2\ell$, each strip moves to the place of the other with the order of its squares of side $\nf\ell2$ reversed, and the two halves of the gap are exchanged. A swap costs $4\ell+2\ell+2\ell=8\ell$.
@@ -166,7 +166,7 @@ We now make the construction of Section~\ref{s.super} precise. Identities betwee
 
 Each move below is attached to a position $t$ of the vertical line $\{x_1=t\}$, where $t$ may exceed one, and $\Psi$ makes the moves in decreasing order of $t$, as the line moves from right to left.
 \begin{enumerate}
-\item At each odd multiple $t$ of $\nf h8$ in $(0,1)$, shift the strip $(t,1)\times(\R/\Z)$ to the right of the line down by $\nf{nh}4$. These shifts make the motion of the line: everything to its right moves down $n$ times as fast as the line moves, in jumps that are multiples of $h$.
+\item At each odd multiple $t$ of $\nf\varepsilon8$ in $(0,1)$, shift the strip $(t,1)\times(\R/\Z)$ to the right of the line down by $\nf{n\varepsilon}4$. These shifts make the motion of the line: everything to its right moves down $n$ times as fast as the line moves, in jumps that are multiples of $\varepsilon$.
 \item For each width $\ell$ and each column $[e-\ell,e)\times(\R/\Z)$ of width $\ell$, let $R\coloneqq[e-\nf\ell2,e)\times(\R/\Z)$ be its right half and $P\coloneqq[e+\ell,e+\nf{3\ell}2)\times(\R/\Z)$.
 \begin{enumerate}
 \item At $e+\nf{3\ell}4$, if $e\leq1-2\ell$, swap $R$ and $P$.
@@ -184,37 +184,37 @@ So a column turns before the line reaches it, and thus before the narrower colum
 \begin{proof}[Proof of Proposition~\ref{p.discrete}]
 \emph{Step 1.} We show that between the two swaps of a column, every other column acts in the gap between its strips $R$ and $P$. Between the two swaps of a column of width $\ell$, the line is between $e+\nf\ell4$ and $e+\nf{3\ell}4$, strictly between the consecutive multiples $e$ and $e+\ell$ of $\ell$. Wider columns act only at multiples of $\ell$, since four divides $n$, and the other columns of width $\ell$ act between other multiples of $\ell$. So every column that acts in between has width at most $\nf\ell n$, and its moves change only points within twice its width of the line, hence within $\nf\ell4$ of the line. These points lie in the gap between $R$ and $P$. The same reasoning shows that no two columns act at the same position of the line.
 
-\emph{Step 2.} We show that $\Psi$ carries $A$ to $A_h$, by tracking periods and phases. First consider the direct construction of Figure~\ref{f.naive}, made column by column in the order of $\Psi$: in this construction $\Psi_0$, there is no motion of the line and there are no swaps, and each column, when the line reaches $e+\nf\ell4$, shifts $R$ down by $\nf{n\ell}2$ and then turns. A column acts only after every wider column containing it, since those act at larger positions of the line. So each column of width $\ell$ has period $n\ell$ and phase zero when it acts, and period $\ell$ and phase zero afterwards. In particular, $\Psi_0$ carries $A$ to $A_h$.
+\emph{Step 2.} We show that $\Psi$ carries $A$ to $A_\varepsilon$, by tracking periods and phases. First consider the direct construction of Figure~\ref{f.naive}, made column by column in the order of $\Psi$: in this construction $\Psi_0$, there is no motion of the line and there are no swaps, and each column, when the line reaches $e+\nf\ell4$, shifts $R$ down by $\nf{n\ell}2$ and then turns. A column acts only after every wider column containing it, since those act at larger positions of the line. So each column of width $\ell$ has period $n\ell$ and phase zero when it acts, and period $\ell$ and phase zero afterwards. In particular, $\Psi_0$ carries $A$ to $A_\varepsilon$.
 
 The swaps act on our sets as exchanges of $R$ and $P$. Indeed, at each swap the right half of the column has period $n\ell$ and phase a multiple of $\nf{n\ell}2$, hence of $2\ell$ since four divides $n$, so it is constant on each square of side $2\ell$ and reversing the order of its squares does not change it. The fine stripes taken from $P$ are reversed at both swaps, so they come back unchanged. And the gap lies in the next column of width $\ell$, which has already turned, so the periods of all its strips divide $\ell$, and exchanging the two halves of each square of side $2\ell$ does not change them.
 
-We claim that $\Psi$ produces the same periods and phases as $\Psi_0$, except in the strips $R$ and $P$ of a column between its two swaps: there, $R$ holds the fine stripes $A_h$, and $P$ holds the right half of the column, with period $n\ell$ and phase zero minus whatever the motion of the line has subtracted. Indeed, every column that meets the region to the right of the line has already acted in $\Psi_0$, so its picture there is $A_h$. The motion of the line moves $A_h$ by multiples of $h$, which does not change it, so the only phases they really change are those in the strips $P$. By Step~1, nothing else touches $R$ or $P$ between the two swaps. Meanwhile the line moves by $\nf\ell2$, so its motion subtracts exactly $\nf{n\ell}2$ from the phase in $P$. So when the right half is swapped back into $R$, it has period $n\ell$ and phase $-\nf{n\ell}2$, just as after the shift in $\Psi_0$, and $P$ gets its fine stripes back. At the end every swap has been undone, so $\Psi$ carries $A$ to $A_h$.
+We claim that $\Psi$ produces the same periods and phases as $\Psi_0$, except in the strips $R$ and $P$ of a column between its two swaps: there, $R$ holds the fine stripes $A_\varepsilon$, and $P$ holds the right half of the column, with period $n\ell$ and phase zero minus whatever the motion of the line has subtracted. Indeed, every column that meets the region to the right of the line has already acted in $\Psi_0$, so its picture there is $A_\varepsilon$. The motion of the line moves $A_\varepsilon$ by multiples of $\varepsilon$, which does not change it, so the only phases they really change are those in the strips $P$. By Step~1, nothing else touches $R$ or $P$ between the two swaps. Meanwhile the line moves by $\nf\ell2$, so its motion subtracts exactly $\nf{n\ell}2$ from the phase in $P$. So when the right half is swapped back into $R$, it has period $n\ell$ and phase $-\nf{n\ell}2$, just as after the shift in $\Psi_0$, and $P$ gets its fine stripes back. At the end every swap has been undone, so $\Psi$ carries $A$ to $A_\varepsilon$.
 
-\emph{Step 3.} We show that $\Psi$ costs at most $2n+17J+3$. The motion of the line consists of $\nf4h$ shifts, each of cost $\nf{nh}2$, so it costs $2n$. At each width, the turns cost $1$ and the swaps cost at most $16$. The direct shifts of the last two columns of each width cost $2n\ell$, and $2n(h+nh+\dots+\nf1n)\leq\nf{2n}{(n-1)}<3$. Summing over the $J$ widths gives the bound.
+\emph{Step 3.} We show that $\Psi$ costs at most $2n+17J+3$. The motion of the line consists of $\nf4\varepsilon$ shifts, each of cost $\nf{n\varepsilon}2$, so it costs $2n$. At each width, the turns cost $1$ and the swaps cost at most $16$. The direct shifts of the last two columns of each width cost $2n\ell$, and $2n(\varepsilon+n\varepsilon+\dots+\nf1n)\leq\nf{2n}{(n-1)}<3$. Summing over the $J$ widths gives the bound.
 \end{proof}
 
 \section{Proof of Theorem~\ref{t.lower}}\label{s.lower}
 
-We adapt the argument of \citet{cdl} for flows. We apply the inverses of the moves of $\Psi$, one at a time, to two nearby points and follow the distance between them. If vertical distances are given less weight, then on average each shift or turn increases this distance only a little. Let $L\coloneqq\log(1/h)$. For $y,z\in \T^2$, let $d_1(y,z)$ and $d_2(y,z)$ be the distances in $\R/\Z$ between their first coordinates and between their second coordinates, and let
+We adapt the argument of \citet{cdl} for flows. We apply the inverses of the moves of $\Psi$, one at a time, to two nearby points and follow the distance between them. If vertical distances are given less weight, then on average each shift or turn increases this distance only a little. Let $L\coloneqq\log(1/\varepsilon)$. For $y,z\in \T^2$, let $d_1(y,z)$ and $d_2(y,z)$ be the distances in $\R/\Z$ between their first coordinates and between their second coordinates, and let
 \begin{equation*}
-d(y,z)\coloneqq\max\Bigl\{h,\,d_1(y,z),\,\frac{d_2(y,z)}{1+L}\Bigr\}\,.
+d(y,z)\coloneqq\max\Bigl\{\varepsilon,\,d_1(y,z),\,\frac{d_2(y,z)}{1+L}\Bigr\}\,.
 \end{equation*}
-Let $y$ be a uniformly random point of $\T^2$, and let $z\coloneqq y+(0,\nf h2)$. Since shifts and turns preserve area, the images of $y$ and of $z$ under every sequence of moves are uniform on $\T^2$.
+Let $y$ be a uniformly random point of $\T^2$, and let $z\coloneqq y+(0,\nf\varepsilon2)$. Since shifts and turns preserve area, the images of $y$ and of $z$ under every sequence of moves are uniform on $\T^2$.
 
 \begin{proof}[Proof of Theorem~\ref{t.lower}]
 \emph{Step 1.} We show that
 \begin{equation}\label{e.gain}
-\mathbb E\log\frac{d(\Psi^{-1}y,\Psi^{-1}z)}{d(y,z)}\geq\frac14\log\frac1{8(1+L)h}\,.
+\mathbb E\log\frac{d(\Psi^{-1}y,\Psi^{-1}z)}{d(y,z)}\geq\frac14\log\frac1{8(1+L)\varepsilon}\,.
 \end{equation}
-At the start $d(y,z)=h$, and $d\geq h$ always, so the logarithm is nonnegative. Exactly one of $y$ and $z$ lies in $A_h$, so exactly one of $\Psi^{-1}y$ and $\Psi^{-1}z$ lies in $A$. The point $\Psi^{-1}y$ is uniform, so with probability $\nf14$ its second coordinate lies in $[\nf18,\nf38]$. Then $\Psi^{-1}y$ lies in $A$, so $\Psi^{-1}z$ does not, and $d_2(\Psi^{-1}y,\Psi^{-1}z)\geq\nf18$, which gives~\eqref{e.gain}.
+At the start $d(y,z)=\varepsilon$, and $d\geq\varepsilon$ always, so the logarithm is nonnegative. Exactly one of $y$ and $z$ lies in $A_\varepsilon$, so exactly one of $\Psi^{-1}y$ and $\Psi^{-1}z$ lies in $A$. The point $\Psi^{-1}y$ is uniform, so with probability $\nf14$ its second coordinate lies in $[\nf18,\nf38]$. Then $\Psi^{-1}y$ lies in $A$, so $\Psi^{-1}z$ does not, and $d_2(\Psi^{-1}y,\Psi^{-1}z)\geq\nf18$, which gives~\eqref{e.gain}.
 
 \emph{Step 2.} We show that a shift $\phi$ by $s$, applied to two uniform points $y$ and $z$, satisfies
 \begin{equation}\label{e.shear}
 \mathbb E\log^+\frac{d(\phi(y),\phi(z))}{d(y,z)}\leq4s\,.
 \end{equation}
-The shift fixes the first coordinates $y_1$ and $z_1$, and it changes $d_2$ by at most $s$, and only if an edge of the strip lies between $y_1$ and $z_1$. Let $m\coloneqq\max(h,d_1(y,z))\leq\nf12$, and for $t>0$ let $N(y_1,t)$ be the number of edges of the strip within distance $t$ of $y_1$. Since $d\geq m$ and $\log(1+x)\leq x$, the left side of~\eqref{e.shear} is at most $s\,\mathbb E N(y_1,d_1)/((1+L)m)$. Writing $\nf1m=2+\int_m^{\nf12}t^{-2}\,dt$ and using $N\leq2$, we get
+The shift fixes the first coordinates $y_1$ and $z_1$, and it changes $d_2$ by at most $s$, and only if an edge of the strip lies between $y_1$ and $z_1$. Let $m\coloneqq\max(\varepsilon,d_1(y,z))\leq\nf12$, and for $t>0$ let $N(y_1,t)$ be the number of edges of the strip within distance $t$ of $y_1$. Since $d\geq m$ and $\log(1+x)\leq x$, the left side of~\eqref{e.shear} is at most $s\,\mathbb E N(y_1,d_1)/((1+L)m)$. Writing $\nf1m=2+\int_m^{\nf12}t^{-2}\,dt$ and using $N\leq2$, we get
 \begin{equation*}
-\frac{N(y_1,d_1)}m\leq4+\int_h^{\nf12}\frac{N(y_1,t)}{t^2}\,dt\,.
+\frac{N(y_1,d_1)}m\leq4+\int_\varepsilon^{\nf12}\frac{N(y_1,t)}{t^2}\,dt\,.
 \end{equation*}
 Since $y_1$ is uniform on $\R/\Z$, the average of $N(y_1,t)$ is at most $4t$. Taking expectations gives $\mathbb E N(y_1,d_1)/m\leq4(1+L)$, which proves~\eqref{e.shear}.
 
@@ -222,7 +222,7 @@ Since $y_1$ is uniform on $\R/\Z$, the average of $N(y_1,t)$ is at most $4t$. Ta
 \begin{equation}\label{e.turn}
 \mathbb E\log^+\frac{d(\phi(y),\phi(z))}{d(y,z)}\leq Cs^2(1+\log L)\,.
 \end{equation}
-Let $D\coloneqq\max(h,d_1,d_2)$, so that $D/(1+L)\leq d\leq D$. If both points lie in the square, the turn does not change $D$, so $d$ grows by a factor at most $1+L$. If only $y$ lies in the square, let $\delta$ be its distance to the boundary of the square. Then $D\geq\delta$, and the turn moves $y$ by at most $2s$, so $d$ grows by a factor at most $(1+L)(1+\nf{2s}\delta)$. The same holds with the two points exchanged. Since each point is uniform and the square has area $s^2$, the left side of~\eqref{e.turn} is at most
+Let $D\coloneqq\max(\varepsilon,d_1,d_2)$, so that $D/(1+L)\leq d\leq D$. If both points lie in the square, the turn does not change $D$, so $d$ grows by a factor at most $1+L$. If only $y$ lies in the square, let $\delta$ be its distance to the boundary of the square. Then $D\geq\delta$, and the turn moves $y$ by at most $2s$, so $d$ grows by a factor at most $(1+L)(1+\nf{2s}\delta)$. The same holds with the two points exchanged. Since each point is uniform and the square has area $s^2$, the left side of~\eqref{e.turn} is at most
 \begin{equation*}
 2s^2\log(1+L)+2\int\log\Bigl(1+\frac{2s}{\delta(x)}\Bigr)\,dx\,,
 \end{equation*}
@@ -230,9 +230,9 @@ where the integral is over the square and $\delta(x)$ is the distance from $x$ t
 
 \emph{Step 4.} We conclude. Let $\rho$ and $\sigma$ be the total costs of the turns and of the shifts of $\Psi$. The inverse of a move is a move of the same cost, and at each step the two points are uniform. The logarithm in~\eqref{e.gain} is at most the sum of the positive parts of its increments, so~\eqref{e.gain}, \eqref{e.shear} and~\eqref{e.turn} give
 \begin{equation}\label{e.budget}
-\frac14\log\frac1{8(1+L)h}\leq2\sigma+C\rho(1+\log L)\,.
+\frac14\log\frac1{8(1+L)\varepsilon}\leq2\sigma+C\rho(1+\log L)\,.
 \end{equation}
-If $h$ is small, the left side is at least $\nf L8$, which gives the theorem.
+If $\varepsilon$ is small, the left side is at least $\nf L8$, which gives the theorem.
 \end{proof}
 
 For quarter turns of squares alone, \citet[Theorem~7.1]{hsss} proved the stronger lower bound $c\log(1/\varepsilon)$ for mixing up to scale $\varepsilon$. We do not know whether the rate of Theorem~\ref{t.main} is optimal among all smooth incompressible flows.
@@ -250,9 +250,9 @@ This is standard; see, for example, \citet[Proposition~2.1 and Section~6]{yz}, \
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{t.main}]
-We run the flows of Lemma~\ref{l.turn} for the moves of Proposition~\ref{p.discrete} with $J=n$ one after the other, with exceptional sets of total area less than $h^2$. This gives a smooth divergence-free field of cost at most $C_1n$ whose flow carries $A$ to $A_h$, with $h\leq e^{-n\log n}$, outside a set of area less than $h^2$. We take $n$ as large as possible with $C_1n\leq M$, so that $h\leq\varepsilon^2$ if $M\geq M_0$ and $c$ is small.
+We run the flows of Lemma~\ref{l.turn} for the moves of Proposition~\ref{p.discrete} with $J=n$ one after the other, with exceptional sets of total area less than $\varepsilon^4$. This gives a smooth divergence-free field of cost at most $C_1n$ whose flow carries $A$, outside a set of area less than $\varepsilon^4$, to stripes of period at most $e^{-n\log n}$. We take $n$ as large as possible with $C_1n\leq M$, so that this period is at most $\varepsilon^2$ if $M\geq M_0$ and $c$ is small.
 
-On each vertical line, $\one_{A_h}-\nf12$ is the derivative of a periodic function bounded by $\nf h8$. Integrating by parts on vertical lines bounds $|\int(\one_{A_h}-\nf12)u|$ by $\nf h8\|\nabla u\|_{L^2}$ if $u$ is smooth, and by $\nf{\varepsilon h}2$ if $u$ is the indicator of a ball of radius $\varepsilon<\nf14$. Since $\Phi(1,A)$ differs from $A_h$ on a set of area less than $h^2\leq\varepsilon^4$, both bounds of Theorem~\ref{t.main} follow.
+Let $S$ be these stripes. On each vertical line, $\one_S-\nf12$ is the derivative of a periodic function bounded by $\nf{\varepsilon^2}8$. Integrating by parts on vertical lines bounds $|\int(\one_S-\nf12)u|$ by $\nf{\varepsilon^2}8\|\nabla u\|_{L^2}$ if $u$ is smooth, and by $\nf{\varepsilon^3}2$ if $u$ is the indicator of a ball of radius $\varepsilon<\nf14$. Since $\Phi(1,A)$ differs from $S$ on a set of area less than $\varepsilon^4$, both bounds of Theorem~\ref{t.main} follow.
 \end{proof}
 
 \begin{proposition}\label{p.scale}
@@ -263,7 +263,7 @@ There is a constant $C$ with the following property. Let $0<\kappa<\nf12$ and $\
 \end{proposition}
 
 \begin{proof}
-We repeat the proof of Theorem~\ref{t.lower} with $\varepsilon$ in place of $h$ and with $z$ a uniformly random point of the ball of radius $\varepsilon$ about $y$. Only Step~1 changes. Given $y$, the point $z$ lies outside $E$ with probability at least $\kappa$, and where $\Psi(A)$ and $E$ differ with probability at most $\nf\kappa8$. So with probability at least $\nf\kappa8$, the second coordinate of $\Psi^{-1}y$ lies in $[\nf18,\nf38]$ while $\Psi^{-1}z$ lies outside $A$, and~\eqref{e.budget} becomes
+We repeat the proof of Theorem~\ref{t.lower} with $z$ a uniformly random point of the ball of radius $\varepsilon$ about $y$. Only Step~1 changes. Given $y$, the point $z$ lies outside $E$ with probability at least $\kappa$, and where $\Psi(A)$ and $E$ differ with probability at most $\nf\kappa8$. So with probability at least $\nf\kappa8$, the second coordinate of $\Psi^{-1}y$ lies in $[\nf18,\nf38]$ while $\Psi^{-1}z$ lies outside $A$, and~\eqref{e.budget} becomes
 \begin{equation*}
 \frac\kappa8\log\frac1{8(1+L)\varepsilon}\leq2\sigma+C\rho(1+\log L)\,,\qquad L\coloneqq\log(1/\varepsilon)\,.
 \end{equation*}
