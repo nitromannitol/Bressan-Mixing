@@ -202,36 +202,20 @@ In~\eqref{e.direct}, the shifts $\sigma_k$ cost $w$ each, $nw$ in all, as in the
 
 \section{Smooth flows and the mixing scale}\label{s.smooth}
 
-We deduce Theorem~\ref{t.main} from Proposition~\ref{p.discrete} by realizing each move as the flow of a divergence-free velocity field of bounded variation, and mollifying it. For a vector field $v\colon\T^2\to\R^2$ of bounded variation, $|Dv|(\T^2)$ is the total variation of its distributional derivative, measured with the Frobenius norm.
+We deduce Theorem~\ref{t.main} from Proposition~\ref{p.discrete} by the argument sketched in the introduction: each move is the flow of a divergence-free velocity field of bounded variation, and mollifying these fields in space gives a smooth field whose cost is no larger. For a vector field $v\colon\T^2\to\R^2$ of bounded variation, $|Dv|(\T^2)$ denotes the total variation of its distributional derivative.
 
 \begin{lemma}\label{l.turn}
 Every move is the time-one map of the flow of a divergence-free vector field $v\colon\T^2\to\R^2$ of bounded variation with $|Dv|(\T^2)$ at most $8$ times the cost of the move.
 \end{lemma}
 
 \begin{proof}
-A shift of the strip $\{x:x_1\in[\alpha,\beta)\}$ by $s$ is the time-one map of $v(x)\coloneqq(0,\pm s\one_{[\alpha,\beta)}(x_1))$. This field depends only on $x_1$, so it is divergence-free, and $|Dv|(\T^2)=2s$ is the cost of the shift.
-
-For a turn of a square of side $\ell$, we may assume that the square is centered at the origin. Let $G(x)\coloneqq\min\{\max(|x_1|,|x_2|),\nf\ell2\}^2$ and $v\coloneqq(-\partial_2G,\partial_1G)$. Since $G$ is Lipschitz, $v$ is bounded and divergence-free, and it vanishes outside the square, where $G$ is constant. On the triangle $\{x_1>|x_2|\}$ inside the square, $v(x)=(0,2x_1)$. By symmetry, each point $x$ with $\max(|x_1|,|x_2|)=r$ moves counterclockwise around the boundary of the square $\{\max(|y_1|,|y_2|)\leq r\}$ at speed $2r$. This boundary has length $8r$, so the time-one map moves each point a quarter of the way around, which is the quarter turn; the field $-v$ gives the turn in the other direction. Inside the square the derivative of $v$ has norm $2$. Across the four half-diagonals, $v$ jumps by $2\sqrt2\,r$ at the points with $\max(|x_1|,|x_2|)=r$, and across the boundary of the square it jumps by $\ell$. Hence $|Dv|(\T^2)=2\ell^2+2\ell^2+4\ell^2=8\ell^2$.
+For a shift of the column $([\alpha,\beta]\times\R)\bmod\Z^2$ by $s$, take $v(x)\coloneqq(0,\pm s\one_{[\alpha,\beta]}(x_1))$, so that $|Dv|(\T^2)=2s$. For a turn of a square of side $\ell$, centered at the origin, take $v\coloneqq(-\partial_2G,\partial_1G)$ with $G(x)\coloneqq\min\{\max(|x_1|,|x_2|),\nf\ell2\}^2$. Each point $x$ with $\max(|x_1|,|x_2|)=r$ moves counterclockwise around the square of side $2r$ centered at the origin, at speed $2r$, so the time-one map is the quarter turn, and $|Dv|(\T^2)=8\ell^2$. The field $-v$ gives the opposite turn.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{t.main}]
-If $\varepsilon\geq\nf12$, the field $b=0$ satisfies the theorem, since every fraction $|B\cap A|/|B|$ lies in $[0,1]$. Let $\varepsilon<\nf12$, and let $n$ be the least integer with $n\geq2M$. Then $n^{-n}\leq(2M)^{-2M}\leq\varepsilon^2$, so Proposition~\ref{p.discrete} with $J=n$ gives moves $\psi_1,\dots,\psi_N$ of total cost at most $2C_1n\leq6C_1M$ whose composition $\Psi\coloneqq\psi_N\circ\dots\circ\psi_1$ carries $A$ to $A_h$ for some $h\leq\varepsilon^2$, where $C_1$ is the constant of Proposition~\ref{p.discrete}.
+We may assume that $\varepsilon<\nf12$, since otherwise $b=0$ works. Let $n\coloneqq\lceil2M\rceil$, so that $n^{-n}\leq\varepsilon^2$. By Proposition~\ref{p.discrete} with $J=n$, a sequence of moves $\psi_1,\dots,\psi_N$ of total cost at most $6C_1M$ carries $A$ to $A_h$ for some $h\leq\varepsilon^2$, where $C_1$ is the constant of Proposition~\ref{p.discrete}. Let $b$ run the fields of Lemma~\ref{l.turn} for $\psi_1,\dots,\psi_N$ one after another, each during a time interval of length $\nf1N$ and multiplied by $N$ times a smooth function of integral one supported inside that interval. Its flow at time one is $\Psi\coloneqq\psi_N\circ\dots\circ\psi_1$, and $\int_0^1|D_xb(t,\cdot)|(\T^2)\,dt\leq48C_1M$. Convolving $b$ in space with a mollifier at scale $\delta$ gives a smooth divergence-free field $b_\delta$ with $\|D_xb_\delta\|_{L^1}\leq48C_1M$. By the theory of regular Lagrangian flows of bounded divergence-free fields of bounded variation, due to \citet{ambrosio} (see \citet[Theorems~4.8 and~4.10 and Section~5]{ac}), the time-one map $\Phi_\delta$ of $b_\delta$ converges to $\Psi$ in measure as $\delta\to0$. Since $\Psi(A)=A_h$ and the boundary of $A_h$ has area zero, $|\Phi_\delta(A)\mathbin{\triangle}A_h|<\varepsilon^4$ if $\delta$ is small.
 
-Let $v_k$ be the field of Lemma~\ref{l.turn} for $\psi_k$. Fix a smooth function $\theta\colon\R\to[0,\infty)$ supported in $(0,1)$ with $\int\theta=1$, and let
-\begin{equation*}
-b(t,x)\coloneqq N\theta(Nt-k+1)\,v_k(x)\qquad\text{for }\frac{k-1}N\leq t\leq\frac kN\,.
-\end{equation*}
-On the $k$-th time interval, $b$ runs the flow of $v_k$ for a total time of one. So applying $\psi_1,\dots,\psi_{k-1}$ and then the flow of $v_k$ for the time elapsed defines an area-preserving map $X(t,\cdot)$ whose trajectories solve $D_tX(t,x)=b(t,X(t,x))$ at almost every time, with $X(1,\cdot)=\Psi$. Moreover, $\int_0^1|D_xb(t,\cdot)|(\T^2)\,dt=\sum_k|Dv_k|(\T^2)\leq48C_1M$.
-
-Let $b_\delta(t,\cdot)\coloneqq b(t,\cdot)*\eta_\delta$, where $\eta_\delta$ is a standard mollifier in space at radius $\delta$. Since $\theta$ vanishes to infinite order at $0$ and $1$, the field $b_\delta$ is smooth on $[0,1]\times\T^2$. It is divergence-free, it is bounded by the bound of $b$, and $\|D_xb_\delta\|_{L^1}\leq48C_1M$, since convolution does not increase total variation. As $\delta\to0$, $b_\delta\to b$ in $L^1([0,1]\times\T^2)$. Let $X_\delta$ be the flow of $b_\delta$. We apply the theory of regular Lagrangian flows of bounded divergence-free fields of bounded variation, due to \citet{ambrosio}, in the form of \citet[Theorems~4.8 and~4.10, extended to such fields at the end of Section~5]{ac}, to the periodic extensions of these fields to $\R^2$. By uniqueness, $X$ is the regular Lagrangian flow of $b$, and by stability, $X_\delta(1,\cdot)\to\Psi$ in measure: for every $u>0$, the set of $x$ with $|X_\delta(1,x)-\Psi(x)|>u$ has area tending to zero.
-
-Fix $u>0$. If $x\in A$ and $X_\delta(1,x)\notin A_h$, then either $|X_\delta(1,x)-\Psi(x)|>u$, or $\Psi(x)$ lies within distance $u$ of the boundary of $A_h$, which consists of $\nf2h$ horizontal circles. Since $\Psi$ preserves area, the second case occurs on a set of area at most $\nf{4u}h$. Taking $u$ small and then $\delta$ small, we obtain $|X_\delta(1,A)\setminus A_h|<\nf{\varepsilon^4}2$. Since $X_\delta(1,A)$ and $A_h$ both have area $\nf12$, it follows that $|X_\delta(1,A)\mathbin{\triangle}A_h|<\varepsilon^4$.
-
-Let $B$ be a ball of radius $\varepsilon$. On each vertical line, $\one_{A_h}-\nf12$ is the derivative of a periodic function with values in $[0,\nf h4]$, so its integral over each vertical chord of $B$ is at most $\nf h4$ in absolute value. Integrating over the chords gives $|\int_B(\one_{A_h}-\nf12)|\leq\nf{\varepsilon h}2\leq\nf{\varepsilon^3}2$. Since $|B|=\pi\varepsilon^2$, we conclude that
-\begin{equation*}
-\biggl|\frac{|B\cap X_\delta(1,A)|}{|B|}-\frac12\biggr|\leq\frac{\nf{\varepsilon^3}2+\varepsilon^4}{\pi\varepsilon^2}\leq\varepsilon\,,
-\end{equation*}
-so the field $b_\delta$ satisfies Theorem~\ref{t.main} with $C=48C_1$.
+On each vertical line, $\one_{A_h}-\nf12$ is the derivative of a periodic function with values in $[0,\nf h4]$. Integrating over the vertical chords of a ball $B$ of radius $\varepsilon$ gives $|\int_B(\one_{A_h}-\nf12)|\leq\nf{\varepsilon h}2\leq\nf{\varepsilon^3}2$. Dividing by $|B|=\pi\varepsilon^2$ and accounting for the error $\varepsilon^4$, we obtain Theorem~\ref{t.main} with $C=48C_1$.
 \end{proof}
 
 \begin{thebibliography}{10}
