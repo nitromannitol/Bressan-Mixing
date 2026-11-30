@@ -36,25 +36,25 @@ We show that the two halves of the torus can be mixed to scale $\varepsilon$ by 
 
 \section{Introduction}
 
-Let $b\colon[0,1]\times\T^2\to\R^2$ be a divergence-free vector field on the torus $\T^2=\R^2/\Z^2$, and let $\Phi\colon[0,1]\times\T^2\to\T^2$ be its flow, which solves $D_t\Phi(t,x)=b(t,\Phi(t,x))$ with $\Phi(0,x)=x$. The cost of $b$ is
-\begin{equation*}
-\|D_xb\|_{L^1}=\int_0^1\int_{\T^2}|D_xb(t,x)|\,dx\,dt\,,
-\end{equation*}
-where $|D_xb|$ is the Frobenius norm of the spatial derivative of $b$. We ask how cheaply $b$ can mix the lower half
+Given a divergence-free vector field $b\colon[0,1]\times\T^2\to\R^2$ on the torus $\T^2=\R^2/\Z^2$, we are interested in how well its flow can mix the lower half
 \begin{equation*}
 A\coloneqq\{x=(x_1,x_2)\in\T^2:0\leq x_2<\nf12\}
 \end{equation*}
-with the upper half. We write $|\Omega|$ for the area of a set $\Omega\subseteq\T^2$.
+with the upper half at a given cost. The cost of stirring is
+\begin{equation*}
+\|D_xb\|_{L^1}=\int_0^1\int_{\T^2}|D_xb(t,x)|\,dx\,dt\,,
+\end{equation*}
+where $|D_xb|$ is the Frobenius norm of the spatial derivative of $b$. The flow of $b$ is the map $\Phi\colon[0,1]\times\T^2\to\T^2$ that solves $D_t\Phi(t,x)=b(t,\Phi(t,x))$ with $\Phi(0,x)=x$. We write $|\Omega|$ for the area of a set $\Omega\subseteq\T^2$.
 
-We measure mixing in two ways. The first is the $H^{-1}$ norm of $\one_{\Phi(1,A)}-\nf12$, where, for an integrable function $\theta\colon \T^2\to\R$,
+There are two natural ways to measure mixing. The functional mixing scale measures the $H^{-1}$ norm of $\one_{\Phi(1,A)}-\nf12$, where the $H^{-1}$ norm of an integrable function $\theta\colon \T^2\to\R$ is
 \begin{equation*}
 \|\theta\|_{H^{-1}}\coloneqq\sup\biggl\{\int_{\T^2}\theta u:u\colon \T^2\to\R\text{ smooth},\ \int_{\T^2}(u^2+|\nabla u|^2)\leq1\biggr\}\,.
 \end{equation*}
-The second is geometric. For $0<\kappa<\nf12$, the map $\Phi(1,\cdot)$ \textbf{mixes the set $A$ up to scale $\varepsilon$} if every ball $B$ of radius $\varepsilon$ in $\T^2$ satisfies
+On the other hand, the (related, but not equivalent) geometric mixing scale measures the size of the balls in which $\Phi(1,A)$ is mixed. Fix $0<\kappa<\nf12$. We say that $\Phi(1,\cdot)$ \textbf{mixes the set $A$ up to scale $\varepsilon$} if every ball $B$ of radius $\varepsilon$ in $\T^2$ satisfies
 \begin{equation*}
 \kappa|B|\leq|B\cap \Phi(1,A)|\leq(1-\kappa)|B|\,.
 \end{equation*}
-\citet{bressan} conjectured that mixing up to scale $\varepsilon$ costs at least a constant times $\log(1/\varepsilon)$; in other words, mixing is at most exponentially fast in the cost.
+\citet{bressan} conjectured that this scale is at least $\exp(-C\|D_xb\|_{L^1})$. In other words, mixing is at most exponentially fast in the cost.
 
 \begin{conjecture}[{\citet[Conjecture~1]{bressan}}]\label{c.bressan}
 Let $b$ be a smooth vector field on $\T^2$, and assume that its flow $\Phi$ is nearly incompressible; that is, for some $\kappa'>0$,
