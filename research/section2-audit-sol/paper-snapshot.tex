@@ -1,0 +1,283 @@
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype,nicefrac,graphicx,tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[square]{natbib}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[citecolor=PineGreen,colorlinks=true,linkcolor=RoyalBlue,urlcolor=BrickRed]{hyperref}
+\hypersetup{pdftitle={Superexponential mixing with shears and rotations},pdfauthor={Ahmed Bou-Rabee and William Cooperman}}
+
+\newcommand{\nf}{\nicefrac}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\BV}{\mathrm{BV}}
+\newcommand{\shift}{\mathsf{shift}}
+\newcommand{\turn}{\mathsf{turn}}
+\newcommand{\swap}{\mathsf{swap}}
+\newcommand{\refine}{\mathsf{refine}}
+\newcommand{\red}[1]{\textcolor{red}{#1}}
+
+\DeclareMathOperator{\mix}{mix}
+\DeclarePairedDelimiter\floor{\lfloor}{\rfloor}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\numberwithin{equation}{section}
+
+\title[Superexponential mixing with shears and rotations]{Superexponential mixing with shears and rotations}
+\author{Ahmed Bou-Rabee}
+\author{William Cooperman}
+\date{}
+
+\begin{document}
+
+\begin{abstract}
+We construct an incompressible flow on the torus that mixes superexponentially fast in the $L^1$ norm of the velocity gradient. This answers a question of \citet{bressan}, who conjectured an exponential bound.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+We study how well the flow of a divergence-free vector field $b\colon[0,1]\times\T^2\to\R^2$ on the torus $\T^2=\R^2/\Z^2$ can mix the lower half
+\begin{equation*}
+A\coloneqq\{x=(x_1,x_2)\in\T^2:0\leq x_2<\nf12\}
+\end{equation*}
+with the upper half for a given cost. The cost of stirring is given by
+\begin{equation*}
+\|D_xb\|_{L^1}=\int_0^1\int_{\T^2}|D_xb(t,x)|\,dx\,dt\,.
+\end{equation*}
+The flow associated to $b$ is the map $\Phi\colon[0,1]\times\T^2\to\T^2$ that solves $D_t\Phi(t,x)=b(t,\Phi(t,x))$ with $\Phi(0,x)=x$.
+
+Following~\citet{bressan}, we define the geometric mixing scale. Fix $0<\kappa<\nf12$. We say that $\Phi(1,\cdot)$ \textbf{mixes the set $A$ down to scale $\varepsilon$} if every ball $B$ of radius $\varepsilon$ in $\T^2$ satisfies
+\begin{equation*}
+\kappa|B|\leq|B\cap \Phi(1,A)|\leq(1-\kappa)|B|\,,
+\end{equation*}
+where $|B|$ denotes the Lebesgue measure of $B$.
+We write $\mix(b)$ to denote the smallest scale $\varepsilon$ that $\Phi(1, \cdot)$ mixes $A$ down to.
+
+\citet{bressan} conjectured that the mixing scale decays no faster than exponentially in the cost.
+
+\begin{conjecture}[{\citet[Conjecture~1]{bressan}}]\label{conj:bressan}
+Let $b$ be a smooth vector field on $\T^2$, and assume that its flow $\Phi$ is nearly incompressible; that is, for some $\kappa'>0$,
+\begin{equation*}
+\kappa'|\Omega|\leq|\Phi(t,\Omega)|\leq\frac1{\kappa'}|\Omega|
+\end{equation*}
+for all $\Omega\subseteq \T^2$ and $t\in[0,1]$. Then there is a constant $C$, depending only on $\kappa$ and $\kappa'$, such that
+\begin{equation*}
+\mix(b) \geq \exp\left(-C\|D_xb\|_{L^1}\right)\,.
+\end{equation*}
+\end{conjecture}
+
+
+\subsection{Superexponential mixing}\label{s.super}
+
+Our main result is the construction of a superexponential mixer, disproving Conjecture~\ref{conj:bressan}.
+
+\begin{theorem}\label{t.main}
+There is a constant $C>0$ such that, for every $M \geq 1$, there is a smooth divergence-free vector field $b$ on $[0,1]\times \T^2$ with $\|D_xb\|_{L^1}\leq CM$ whose flow satisfies
+\begin{equation*}
+\biggl|\frac{|B\cap \Phi(1,A)|}{|B|}-\frac12\biggr|\leq\varepsilon\quad\text{for every ball $B$ of radius $\varepsilon$}\,,
+\end{equation*}
+where $\varepsilon\coloneqq e^{-M\log M}$.
+\end{theorem}
+
+We now briefly describe the main idea of the construction, which uses the two moves displayed in Figure~\ref{f.refine}. A \textbf{shift} moves a column $([\alpha,\beta]\times\R)\bmod\Z^2$ up or down by a distance $s$ and costs $2s$. A \textbf{turn} rotates a square of side length $\ell$ by a quarter turn and costs $\ell^2$.
+The costs are proportional to the $\BV$ norm of a divergence-free velocity field which realizes each corresponding move as its flow map. The velocity can then be mollified at an arbitrarily small radius to obtain a smooth vector field without increasing the cost of stirring by more than a constant factor, so any construction with these moves corresponds to a smooth divergence-free velocity field which mixes at the same rate; see Appendix~\ref{s.smooth} for details of the approximation.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.4\textwidth]{figures/refine}
+\caption{A shift of the right half of a column down by half a period, followed by quarter turns of its squares.}\label{f.refine}
+\end{figure}
+
+For $h>0$ with $\nf1h$ an integer, let
+\begin{equation*}
+A_h\coloneqq\{x\in \T^2:0\leq x_2\bmod h<\nf h2\}
+\end{equation*}
+be the rows of period $h$, so $A_1=A$. To prove Theorem~\ref{t.main}, it suffices to carry $A$ to $A_{\varepsilon^2}$.
+
+Figure~\ref{f.naive} shows a direct attempt at a construction. We start with $A_1=A$, and in each step, given $A_h$, we convert it to $A_{h/n}$ for an even integer $n$; Figure~\ref{f.refine} displays one step for $n=4$. We cut the torus into columns of width $\nf hn$, shift the right half of every column down by $\nf h2$, and turn every grid square of side length $\nf hn$. The turns cost $1$ and the shifts cost $n$, so each step costs about $n$. To reach $A_{\varepsilon^2}$, we need $J=2\log(1/\varepsilon)/\log n$ steps, and optimizing over $n$ gives a cost of order $\log(1/\varepsilon)$, which is exactly the rate in Bressan's conjecture.
+Indeed, when $n=2$ this construction is nearly identical to the example in Figure 2 of~\citet{bressan-online}.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{figures/naive}
+\caption{Two steps of the direct attempt: in each, the right halves of the columns are shifted down, and then the squares are turned by a quarter turn.}\label{f.naive}
+\end{figure}
+
+In the construction above we think of the aspect ratio $n$ as a constant; indeed, the total cost is $(1+n) \log_n (1/\varepsilon)$, which grows as $n$ is taken larger, so to minimize cost we should choose $n$ to be small.
+When $n$ is instead taken large, most of the cost corresponds to shift moves. If we could somehow ignore the cost of the shifts, we are left with $\log_n(1/\varepsilon)$ cost, which looks promising if we can choose $n$ to grow with $1/\varepsilon$.
+
+The key observation is that shifts at the smallest scale can carry over to replace shifts at all larger scales. To mix down to scale $\varepsilon^2$, choose an aspect ratio $n \in \N$. We mix down to the slightly smaller scale
+\begin{equation*}
+h_\mathrm{min} \coloneq \exp\left(\floor{\frac{\log \varepsilon^2}{\log n}}\log n\right)\,.
+\end{equation*}
+We move a vertical line $\{x_1=t\}$ from $t=1$ to $t=0$ in increments of $h_\mathrm{min}$. Each time the line moves left, we shift the column $\{t<x_1<1\}$ down by $\nf{n h_\mathrm{min}}{2}$. A set that stays to the right of the line while the line moves a distance $\ell$ therefore moves down by $\nf{n\ell}2$. This is precisely how far the direct attempt shifts the right half of a column of width $\ell$.
+
+To exploit this, we use turns to move the right half of each $n$-adic column of width $\ell$ to the right of the line, and we return it once the line has moved a distance $\ell$. Figure~\ref{f.shared} shows the resulting multiscale construction, which we describe in detail in Section~\ref{s.stripes}. As in the direct attempt, turns incur constant cost at each step and the shifts cost a total of order $n$, so the total cost is of order
+\begin{equation*}
+  \frac{\log(1/\varepsilon)}{\log n} + n \approx \frac{\log(1/\varepsilon)}{\log \log(1/\varepsilon)}
+\end{equation*}
+when $n \approx \log(1/\varepsilon)/\log \log(1/\varepsilon)$ is taken to balance the terms.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{figures/shared}
+\caption{The multiscale construction at five positions of the orange line, which moves from right to left.}\label{f.shared}
+\end{figure}
+
+Writing $J$ for the number of steps, we have sketched the proof of the following.
+\begin{proposition}\label{p.discrete}
+There is a constant $C > 0$ such that, for all $n,J \in \N$, there exists a sequence of shifts and turns of total cost at most $C(n+J)$ that carries $A$ to $A_h$ for some $h\leq n^{-J}$.
+\end{proposition}
+
+We prove Proposition~\ref{p.discrete} in Section~\ref{s.stripes}. By the routine approximation argument in Appendix~\ref{s.smooth}, this implies Theorem~\ref{t.main}.
+
+\subsection{Known lower bounds}\label{s.optimal}
+
+Theorem~\ref{t.main} would fail if the cost were measured in a slightly stronger norm. \citet*[Theorem~6.2]{cdl} proved Bressan's conjecture with the spatial $L^1$ norm of $D_xb$ replaced by the $L^p$ norm, for any $p>1$, and \citet*[Corollary~1.2]{hsss} proved it with the local Hardy space $h^1$ in place of $L^1$. The $L^1$ norm matters because the velocity of the multiscale construction jumps across the moving line, and such a jump is cheap in $L^1$ but expensive in $L^p$ for every $p>1$. \citet[Section~6]{hsss} used a jump of this kind to show that the estimate of \citet{cdl} fails in $L^1$.
+
+The multiscale construction requires a combination of both turns and shifts. Indeed, \citet[Theorem~7.1]{hsss} proved Bressan's conjecture for compositions of quarter turns of squares, and \citet[Theorem~1]{shears} proved it for shear flows, even when the direction of the shear changes in time. The Lean development of this paper, linked just below, contains a proof that the rate of Theorem~\ref{t.main} is optimal among compositions of turns, half turns of rectangles, and horizontal and vertical shears, which include the shifts. We do not know whether this rate is optimal among all smooth incompressible flows.
+
+\subsection{Formalization}\label{s.formal}
+
+The folder \texttt{lean} of
+\begin{center}
+\url{https://github.com/nitromannitol/Bressan-Mixing}
+\end{center}
+contains a Lean~4 formalization that verifies every theorem and proposition of this paper. It also proves several extensions, listed in its documentation.
+
+\subsection*{Use of artificial intelligence}
+
+The construction in this paper was found entirely by AI agents, in a loop between GPT-6.2 Astra and Gemini~4 Carbon. The exposition was written by the authors; Claude assisted with typesetting and with wording. The authors take responsibility for the mathematical content and presentation.
+
+\section{Proof of Proposition~\ref{p.discrete}}\label{s.stripes}
+
+We may assume that $n$ is even, and we let $h_\mathrm{min}\coloneqq n^{-J}$. For every column $D=([a,a+w]\times\R)\bmod\Z^2$ whose width $w$ is one of $h_\mathrm{min},nh_\mathrm{min},\dots,1$, we define a sequence of moves $\refine(D)$, by recursion on $w$.
+
+If $w=h_\mathrm{min}$, then $\refine(D)$ moves the part of the torus to the right of the midpoint of $D$ down by $\nf{nw}2$:
+\begin{equation*}
+\refine(D)\coloneqq\text{the shift of }([a+\nf w2,1]\times\R)\bmod\Z^2\text{ down by }\nf{nw}2\,.
+\end{equation*}
+
+If $w>h_\mathrm{min}$, we cut $D$ into the $n$ columns
+\begin{equation*}
+D_i\coloneqq([a+(i-1)\ell,a+i\ell]\times\R)\bmod\Z^2\,,\qquad i=1,\dots,n\,,\qquad\text{where }\ell\coloneqq\nf wn\,,
+\end{equation*}
+numbered from left to right, and we use the following moves on each of them:
+\begin{itemize}
+\item $\shift(D_i)$ moves the right half of $D_i$ down by $\nf w2$;
+\item $\turn(D_i)$ turns each square of side $\ell$ in $D_i$ with lower edge $y\in\ell\Z$ by a quarter turn, counterclockwise if $y\bmod w<\nf w2$ and clockwise otherwise;
+\item $\swap(D_i)$ turns each square of side $\ell$ with lower edge in $\ell\Z$ by a half turn in the columns of width $\ell$ whose left edges lie at $-\nf\ell2$, $\nf\ell2$, $0$, $-\nf\ell2$, $\nf\ell2$ from the left edge of $D_i$, in this order.
+\end{itemize}
+Figure~\ref{f.refine} shows $\shift(D_i)$ and $\turn(D_i)$, and Figure~\ref{f.swap} shows the effect of $\swap(D_i)$. We then let
+\begin{equation}\label{e.recursion}
+\begin{split}
+\refine(D)\coloneqq{}&\shift(D_n)\,\turn(D_n)\,\refine(D_n)\,\shift(D_{n-1})\,\turn(D_{n-1})\\
+&\prod_{k=n-1}^{2}\bigl(\swap(D_k)\,\refine(D_k)\,\swap(D_k)\,\turn(D_{k-1})\bigr)\,\refine(D_1)\,,
+\end{split}
+\end{equation}
+with the product in decreasing order of $k$, and empty if $n=2$. Figure~\ref{f.formula} shows $\refine(\T^2)$ for $n=4$ and $J=1$.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=4.8in]{figures/moves-exchange}
+\caption{The effect of $\swap(D_i)$: the right half of $D_{i-1}$ (green) and the left half of $D_{i+1}$ (orange) change places, each turned by a half turn in each row of height $\ell$, and $D_i$ is unchanged.}\label{f.swap}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{figures/formula}
+\caption{The sequence $\refine(\T^2)$ for $n=4$ and $J=1$. Black frames mark the column $D_k$ on which the next moves act, and dashed frames mark the part of the torus that the next $\refine(D_k)$ moves down.}\label{f.formula}
+\end{figure}
+
+We show by induction on $w$ that every column $D$ of width $w=n^mh_\mathrm{min}\in\{h_\mathrm{min},nh_\mathrm{min},\dots,1\}$ has the following properties.
+\begin{enumerate}
+\item[(a)$_w$] If a set agrees with $A_w$ on $D$, then its image under $\refine(D)$ agrees with $A_{h_\mathrm{min}}$ on $D$.
+\item[(b)$_w$] $\refine(D)$ fixes every point to the left of $D$ and moves every point to the right of $D$ down by $\nf{nw}2$.
+\item[(c)$_w$] $\refine(D)$ costs at most $(n+23m)w$.
+\end{enumerate}
+Since $A=A_1$ and $n+23J\leq23(n+J)$, properties (a)$_1$ and (c)$_1$ for $D=\T^2$ prove Proposition~\ref{p.discrete}. Properties (a)$_w$--(c)$_w$ hold for $w=h_\mathrm{min}$ since $\nf{nh_\mathrm{min}}2$ is a multiple of $h_\mathrm{min}$. Let $w>h_\mathrm{min}$, assume (a)$_\ell$--(c)$_\ell$ for $\ell=\nf wn$, and let $D$ be a column of width $w$, with subcolumns $D_1,\dots,D_n$.
+
+\emph{Step 1.} We show (b)$_w$ and (c)$_w$. Only the sequences $\refine(D_k)$ act outside $D$, and by~(b)$_\ell$ they move the points to the right of $D$ down by $n\cdot\nf{n\ell}2=\nf{nw}2$ in all. By~(c)$_\ell$ they cost at most $n(n+23(m-1))\ell=(n+23(m-1))w$ in all. The shifts $\shift(D_n)$ and $\shift(D_{n-1})$ cost $w$ each, the $n$ sequences $\turn(D_k)$ cost $\ell$ each, the area of $D_k$, and the $2(n-2)$ sequences $\swap(D_k)$ cost $10\ell$ each, less than $23w$ together.
+
+\emph{Step 2.} Let $2\leq k\leq n-1$. We show that
+\begin{equation}\label{e.exchange}
+\swap(D_k)\,\refine(D_k)\,\swap(D_k)=\begin{cases}\shift(D_{k-1})\,\refine(D_k)&\text{outside the left half of }D_{k+1},\\ \text{the identity}&\text{on the left half of }D_{k+1}.\end{cases}
+\end{equation}
+By~(b)$_\ell$, $\refine(D_k)$ fixes the right half of $D_{k-1}$, moves the left half of $D_{k+1}$ down by $\nf w2$, and keeps all other points off these two halves. The sequence $\swap(D_k)$ exchanges these two halves by half turns in rows of height $\ell$, which commute with the shift by $\nf w2$, and fixes all other points.
+
+\emph{Step 3.} We show (a)$_w$. Consider
+\begin{equation}\label{e.direct}
+\begin{split}
+&\shift(D_n)\,\turn(D_n)\,\refine(D_n)\,\shift(D_{n-1})\,\turn(D_{n-1})\,\refine(D_{n-1})\\
+&\qquad\cdots\shift(D_1)\,\turn(D_1)\,\refine(D_1)\,.
+\end{split}
+\end{equation}
+For $k=n,\dots,1$, the sequence $\shift(D_k)\,\turn(D_k)$ turns $A_w$ on $D_k$ into $A_\ell$, as in Figure~\ref{f.refine}. By~(a)$_\ell$ and~(b)$_\ell$, $\refine(D_k)$ then gives $A_{h_\mathrm{min}}$ on $D_k$, fixes $D_1,\dots,D_{k-1}$, and moves $D_{k+1},\dots,D_n$ down by $\nf w2$, a multiple of $h_\mathrm{min}$ since $n$ is even, which does not change $A_{h_\mathrm{min}}$ there. So~\eqref{e.direct} carries $A_w$ to $A_{h_\mathrm{min}}$ on $D$.
+
+It remains to show that~\eqref{e.recursion} has the same effect as~\eqref{e.direct}. For $k=n-1,\dots,2$, replace $\refine(D_k)\,\shift(D_{k-1})=\shift(D_{k-1})\,\refine(D_k)$ in~\eqref{e.direct} by $\swap(D_k)\,\refine(D_k)\,\swap(D_k)$. By~\eqref{e.exchange}, this changes only the left half of $D_{k+1}$, where the set is then $A_{h_\mathrm{min}}$ and the shift by $\nf w2$ has no effect. These replacements turn~\eqref{e.direct} into~\eqref{e.recursion}.
+
+\appendix
+
+\section{Mollification}\label{s.smooth}
+
+We deduce Theorem~\ref{t.main} from Proposition~\ref{p.discrete} by the argument sketched in the introduction: each move is the flow of a divergence-free velocity field of bounded variation, and mollifying these fields in space gives a smooth field whose cost is no larger. For a vector field $v\colon\T^2\to\R^2$ of bounded variation, $|Dv|(\T^2)$ denotes the total variation of its distributional derivative.
+
+\begin{lemma}\label{l.turn}
+Every shift and every turn, as defined in Section~\ref{s.super}, is the time-one map of the regular Lagrangian flow, in the sense of \citet[Definition~6.1]{ambrosio}, of a divergence-free vector field $v\colon\T^2\to\R^2$ of bounded variation with $|Dv|(\T^2)$ at most $8$ times its cost.
+\end{lemma}
+
+\begin{proof}
+For a shift of the column $([\alpha,\beta]\times\R)\bmod\Z^2$ by $s$, take $v(x)\coloneqq(0,\pm s\one_{[\alpha,\beta]}(x_1))$, whose flow is $x+tv(x)$, so that $|Dv|(\T^2)=2s$. For a turn of a square of side $\ell$, centered at the origin, take $v\coloneqq(-\partial_2G,\partial_1G)$ with $G(x)\coloneqq\min\{\max(|x_1|,|x_2|),\nf\ell2\}^2$, so that $|Dv|(\T^2)=8\ell^2$. Its flow moves each point $x$ with $r\coloneqq\max(|x_1|,|x_2|)<\nf\ell2$ counterclockwise along the boundary of the square $\{\max(|y_1|,|y_2|)\leq r\}$ at speed $2r$, which preserves area. Since this boundary has length $8r$, the time-one map is the quarter turn. The field $-v$ gives the opposite turn.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t.main}]
+Let $n\coloneqq\lceil2M\rceil$, so that $n^{-n}\leq\varepsilon^2$. By Proposition~\ref{p.discrete} with $J=n$, a sequence of moves $\psi_1,\dots,\psi_N$ of total cost at most $6C_1M$ carries $A$ to $A_h$ for some $h\leq\varepsilon^2$, where $C_1$ is the constant of Proposition~\ref{p.discrete}. Let $b$ run the fields of Lemma~\ref{l.turn} for $\psi_1,\dots,\psi_N$ one after another, each during a time interval of length $\nf1N$ and multiplied by $N$ times a smooth function of integral one supported inside that interval. Its regular Lagrangian flow at time one is $\Psi\coloneqq\psi_N\circ\dots\circ\psi_1$, and $\int_0^1|D_xb(t,\cdot)|(\T^2)\,dt\leq48C_1M$. Convolving $b$ in space with a mollifier at scale $\delta$ gives a smooth divergence-free field $b_\delta$ with $\|D_xb_\delta\|_{L^1}\leq48C_1M$. By the existence, uniqueness and stability of regular Lagrangian flows \citep[Theorems~6.2, 6.4 and~6.6]{ambrosio}, the time-one map $\Phi_\delta$ of $b_\delta$ converges to $\Psi$ in measure as $\delta\to0$. Since $\Psi(A)=A_h$ and the boundary of $A_h$ has area zero, $|\Phi_\delta(A)\mathbin{\triangle}A_h|<\varepsilon^4$ if $\delta$ is small.
+
+On each vertical line, $\one_{A_h}-\nf12$ is the derivative of a periodic function with values in $[0,\nf h4]$. Integrating over the vertical chords of a ball $B$ of radius $\varepsilon$ gives $|\int_B(\one_{A_h}-\nf12)|\leq\nf{\varepsilon h}2\leq\nf{\varepsilon^3}2$. Dividing by $|B|=\pi\varepsilon^2$ and accounting for the error $\varepsilon^4$, we obtain Theorem~\ref{t.main} with $C=48C_1$.
+\end{proof}
+
+\begin{thebibliography}{10}
+
+\bibitem[Ambrosio(2004)]{ambrosio}
+L.~Ambrosio.
+\newblock Transport equation and {C}auchy problem for {$BV$} vector fields.
+\newblock \emph{Invent. Math.}, 158(2):227--260, 2004.
+
+\bibitem[Bressan(2003)]{bressan}
+A.~Bressan.
+\newblock A lemma and a conjecture on the cost of rearrangements.
+\newblock \emph{Rend. Sem. Mat. Univ. Padova}, 110:97--102, 2003.
+
+\bibitem[Bressan(2006)]{bressan-online}
+A.~Bressan.
+\newblock Prize offered for the solution of a problem on mixing flows.
+\newblock Manuscript, 2006.
+\newblock \url{https://bpb-us-e1.wpmucdn.com/sites.psu.edu/dist/c/168431/files/2023/07/prize1.pdf}.
+
+\bibitem[Cooperman(2023)]{shears}
+W.~Cooperman.
+\newblock Exponential mixing by shear flows.
+\newblock \emph{SIAM J. Math. Anal.}, 55(6):7513--7528, 2023.
+
+\bibitem[Crippa and De~Lellis(2008)]{cdl}
+G.~Crippa and C.~De~Lellis.
+\newblock Estimates and regularity results for the {D}i{P}erna--{L}ions flow.
+\newblock \emph{J. Reine Angew. Math.}, 616:15--46, 2008.
+
+\bibitem[Had{\v{z}}i{\'c} et~al.(2018)Had{\v{z}}i{\'c}, Seeger, Smart, and Street]{hsss}
+M.~Had{\v{z}}i{\'c}, A.~Seeger, C.~K. Smart, and B.~Street.
+\newblock Singular integrals and a problem on mixing flows.
+\newblock \emph{Ann. Inst. H. Poincar\'e C Anal. Non Lin\'eaire}, 35(4):921--943, 2018.
+
+\end{thebibliography}
+
+\end{document}
