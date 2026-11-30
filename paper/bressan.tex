@@ -42,28 +42,28 @@ We show that the two halves of the torus can be mixed to scale $\varepsilon$ by 
 
 \section{Introduction}
 
-Given a divergence-free vector field $b\colon[0,1]\times\T^2\to\R^2$ on the torus $\T^2=\R^2/\Z^2$, we ask how well its flow mixes the lower half
+Given a divergence-free vector field $b\colon[0,1]\times\T^2\to\R^2$ on the torus $\T^2=\R^2/\Z^2$, we are interested in how well its flow can mix the lower half
 \begin{equation*}
 A\coloneqq\{x=(x_1,x_2)\in\T^2:0\leq x_2<\nf12\}
 \end{equation*}
-with the upper half, compared with the cost of stirring
+with the upper half at a given cost. The cost of stirring is
 \begin{equation*}
 \|D_xb\|_{L^1}=\int_0^1\int_{\T^2}|D_xb(t,x)|\,dx\,dt\,,
 \end{equation*}
-where $|D_xb|$ is the Frobenius norm of the spatial derivative of $b$. The flow of $b$ is the map $\Phi\colon[0,1]\times\T^2\to\T^2$ that solves $D_t\Phi(t,x)=b(t,\Phi(t,x))$ with $\Phi(0,x)=x$, and we write $|\Omega|$ for the area of a set $\Omega\subseteq\T^2$.
+where $|D_xb|$ is the Frobenius norm of the spatial derivative of $b$. The flow of $b$ is the map $\Phi\colon[0,1]\times\T^2\to\T^2$ that solves $D_t\Phi(t,x)=b(t,\Phi(t,x))$ with $\Phi(0,x)=x$. We write $|\Omega|$ for the area of a set $\Omega\subseteq\T^2$.
 
-There are two natural ways to measure mixing. The functional mixing scale measures the $H^{-1}$ norm of $\one_{\Phi(1,A)}-\nf12$, where, for an integrable function $\theta\colon \T^2\to\R$,
+There are two natural ways to measure mixing. The functional mixing scale measures the $H^{-1}$ norm of $\one_{\Phi(1,A)}-\nf12$, where the $H^{-1}$ norm of an integrable function $\theta\colon \T^2\to\R$ is
 \begin{equation*}
 \|\theta\|_{H^{-1}}\coloneqq\sup\biggl\{\int_{\T^2}\theta u:u\colon \T^2\to\R\text{ smooth},\ \int_{\T^2}(u^2+|\nabla u|^2)\leq1\biggr\}\,.
 \end{equation*}
-On the other hand, the related but not equivalent geometric mixing scale measures the size of the balls in which $\Phi(1,A)$ is mixed: for $0<\kappa<\nf12$, the map $\Phi(1,\cdot)$ \textbf{mixes the set $A$ up to scale $\varepsilon$} if every ball $B$ of radius $\varepsilon$ in $\T^2$ satisfies
+On the other hand, the (related, but not equivalent) geometric mixing scale measures the size of the balls in which $\Phi(1,A)$ is mixed. Fix $0<\kappa<\nf12$. We say that $\Phi(1,\cdot)$ \textbf{mixes the set $A$ up to scale $\varepsilon$} if every ball $B$ of radius $\varepsilon$ in $\T^2$ satisfies
 \begin{equation*}
 \kappa|B|\leq|B\cap \Phi(1,A)|\leq(1-\kappa)|B|\,.
 \end{equation*}
-\citet{bressan} conjectured that this scale is at least $\exp(-C\|D_xb\|_{L^1})$, so that mixing is at most exponentially fast in the cost.
+\citet{bressan} conjectured that this scale is at least $\exp(-C\|D_xb\|_{L^1})$. In other words, mixing is at most exponentially fast in the cost.
 
 \begin{conjecture}[{\citet[Conjecture~1]{bressan}}]\label{c.bressan}
-Let $b$ be a smooth vector field on $\T^2$, and assume that its flow $\Phi$ is nearly incompressible, so that, for some $\kappa'>0$,
+Let $b$ be a smooth vector field on $\T^2$, and assume that its flow $\Phi$ is nearly incompressible; that is, for some $\kappa'>0$,
 \begin{equation*}
 \kappa'|\Omega|\leq|\Phi(t,\Omega)|\leq\frac1{\kappa'}|\Omega|
 \end{equation*}
@@ -73,11 +73,11 @@ for all $\Omega\subseteq \T^2$ and $t\in[0,1]$. Then there is a constant $C$ dep
 \end{equation*}
 \end{conjecture}
 
-\citet{bressan} proved the analogous bound for a discrete model. He showed that sorting a row of black and white books that is mixed at scale $\varepsilon$ costs at least a constant times $\log(1/\varepsilon)$, when exchanging two adjacent blocks of black and white books costs their combined length. \citet*[Theorem~6.2]{cdl} proved the conjecture with the $L^1$ norm of $D_xb$ in space replaced by the $L^p$ norm, for every $p>1$, and \citet*[Corollary~1.2]{hsss} proved it with the $L^1$ norm replaced by the norm of the local Hardy space $h^1$. The conjecture also holds for flows that only rotate or only shear: \citet*[Theorem~7.1]{hsss} proved the analogous bound for compositions of quarter turns of squares, and \citet[Theorem~1]{shears} proved it for shear flows, in which the direction of the shear may change in time. It was unclear whether the conjecture holds for general flows.
+\citet{bressan} proved the analogous bound for a discrete model. Black and white books stand in a row, and exchanging two adjacent blocks of black and white books costs their combined length. He showed that sorting a row that is mixed at scale $\varepsilon$ costs at least a constant times $\log(1/\varepsilon)$. \citet*[Theorem~6.2]{cdl} proved the conjecture with the spatial $L^1$ norm of $D_xb$ replaced by the $L^p$ norm, for any $p>1$, and \citet*[Corollary~1.2]{hsss} obtained it with the local Hardy space $h^1$ in place of $L^1$. The conjecture also holds for flows that only rotate or only shear: \citet*[Theorem~7.1]{hsss} proved the analogous bound for compositions of quarter turns of squares, and \citet[Theorem~1]{shears} proved it for shear flows, in which the direction of the shear may change in time. It was unclear whether the conjecture holds for general flows.
 
 \subsection{Superexponential mixing}\label{s.super}
 
-We show that, for both mixing scales, an incompressible flow can mix faster than exponentially in its cost. This is a counterexample to Bressan's mixing conjecture, Conjecture~\ref{c.bressan}.
+Our main result is that, for both mixing scales, an incompressible flow can mix faster than exponentially in its cost. In particular, Bressan's mixing conjecture, Conjecture~\ref{c.bressan}, is false.
 
 \begin{theorem}\label{t.main}
 There are constants $c>0$ and $M_0$ with the following property. For every $M\geq M_0$, there is a smooth divergence-free vector field $b$ on $[0,1]\times \T^2$ with $\|D_xb\|_{L^1}\leq M$ whose flow satisfies, with $\varepsilon\coloneqq e^{-cM\log M}$,
@@ -103,9 +103,9 @@ For $h>0$ with $\nf1h$ an integer, let
 \begin{equation*}
 A_h\coloneqq\{x\in \T^2:0\leq x_2\bmod h<\nf h2\}
 \end{equation*}
-be the horizontal stripes of period $h$, so that $A_1=A$. Figure~\ref{f.flow} shows $A$ on the left and $A_h$, for a small $h$, on the right. It is enough to carry $A$ to $A_h$ for some $h$ smaller than $\varepsilon$.
+be the horizontal stripes of period $h$, so $A_1=A$. Figure~\ref{f.flow} shows $A$ on the left and $A_h$, for a small $h$, on the right. It is enough to carry $A$ to $A_h$ for some $h$ smaller than $\varepsilon$.
 
-Figure~\ref{f.naive} shows the simplest way to carry $A$ to $A_h$. At each step, we cut the torus into columns $n$ times narrower than the period of the stripes, shift the right half of every column by half a period, and turn every square. Each step divides the period by $n$, so $J$ steps give $A_h$ with $h=n^{-J}$. At each step the turns cost one in total, but the shifts cost $n$, so the total cost is about $nJ$. This is at least a constant times $\log(1/h)$ for every $n$, which is the rate of Bressan's conjecture.
+Figure~\ref{f.naive} shows the simplest way to carry $A$ to $A_h$. At each step, we cut the torus into columns $n$ times narrower than the period of the stripes, shift the right half of every column by half a period, and turn every square. Each step divides the period by $n$, so $J$ steps give $A_h$ with $h=n^{-J}$. At each step the turns cost $1$ in total, but the shifts cost $n$, so the total cost is about $nJ$. Whatever $n$ is, this is at least a constant times $\log(1/h)$, which is exactly the rate in Bressan's conjecture.
 
 \begin{figure}[ht]
 \centering
@@ -113,39 +113,39 @@ Figure~\ref{f.naive} shows the simplest way to carry $A$ to $A_h$. At each step,
 \caption{The simplest construction: two steps, each made of shifts of the right halves of the columns followed by quarter turns of the squares.}\label{f.naive}
 \end{figure}
 
-The key observation is that the shifts, which make this construction expensive, can be shared between the steps. At every step, the right half of each column moves by $n$ times half the width of the column. So a single motion can make all the shifts at once: a vertical line crosses the torus from right to left, and everything to its right moves down $n$ times as fast as the line moves. The right half of a column then moves by the right amount if it stays to the right of the line while the line crosses half the width of the column, whatever that width is. This motion costs $2n$, like a single shift by $n$, and it serves all the steps.
+The key observation is that the shifts, which make this construction expensive, can be shared between the steps. At every step, the right half of each column moves by $n$ times half the width of the column. So a single motion can make all the shifts at once: a vertical line crosses the torus from right to left, and everything to its right moves down $n$ times as fast as the line moves. If the right half of a column stays to the right of the line while the line crosses half the width of the column, then it moves by the correct amount, whatever the width of the column. This motion costs $2n$, as much as a single shift by $n$, but it does the shifts for every step.
 
-To use this motion, we carry out the steps column by column as the line moves, rather than one after the other. To the right of the line, the stripes are already as thin as they will get. A column must be turned before the line reaches it, since the narrower columns inside it are refined as the line passes over them. So its right half must be shifted while it is still to the left of the line, where nothing moves. We therefore carry the right half across the line with turns, and bring it back once it has moved; Figure~\ref{f.scales} shows two steps carried out in this way. These turns cost a constant at each step, so the total cost is of order $n+J$. Taking $n=J$ gives stripes of period $J^{-J}=e^{-J\log J}$ at a cost of order $J$.
+Rather than carrying out the steps one after the other, we carry them out column by column as the line moves. To the right of the line, the stripes already have period $h$. A column must be turned before the line reaches it, since the narrower columns inside it are refined as the line passes over them. Its right half must therefore be shifted while it is still to the left of the line, where nothing moves. To deal with this, we carry the right half across the line with turns, and bring it back once it has moved. Figure~\ref{f.scales} shows two steps carried out in this way. These turns cost a constant at each step, so the total cost is of order $n+J$. Taking $n=J$ gives stripes of period $J^{-J}=e^{-J\log J}$ at a cost of order $J$.
 
 \begin{proposition}\label{p.discrete}
 There is a constant $C$ with the following property. For all integers $n,J\geq1$, a sequence of shifts and turns of total cost at most $C(n+J)$ carries $A$ to $A_h$ for some $h\leq n^{-J}$.
 \end{proposition}
 
-We prove Proposition~\ref{p.discrete} in Section~\ref{s.stripes}. Theorem~\ref{t.main} follows from it with $n=J$, because each move can be made, up to a set of tiny area, by a smooth incompressible flow of comparable cost (Appendix~\ref{s.smooth}).
+We prove Proposition~\ref{p.discrete} in Section~\ref{s.stripes}. Theorem~\ref{t.main} follows from it with $n=J$, because a smooth incompressible flow of comparable cost can carry out each move up to a set of small area, as we show in Appendix~\ref{s.smooth}.
 
-The construction relies on the $L^1$ norm. The velocity jumps across the moving line, and such a jump is cheap in $L^1$ but expensive in $L^p$ for $p>1$, where the conjecture holds \citep{cdl}. \citet*[Section~6]{hsss} used a jump of this kind to show that the estimate of \citet{cdl} fails in $L^1$.
+The construction uses the $L^1$ norm in an essential way. The velocity jumps across the moving line, and such a jump is cheap in $L^1$ but expensive in $L^p$ for every $p>1$, and for $p>1$ the conjecture holds \citep{cdl}. \citet*[Section~6]{hsss} used a jump of this kind to show that the estimate of \citet{cdl} fails in $L^1$.
 
 \subsection{Optimality for shifts and turns}\label{s.optimal}
 
-By the results of \citet{hsss} and \citet{shears} above, turns alone and shear flows alone mix at most exponentially fast in their cost. Proposition~\ref{p.discrete} shows that shifts and turns together mix faster, and the following theorem shows that no sequence of shifts and turns does better.
+Turns alone and shear flows alone mix at most exponentially fast in their cost \citep{hsss,shears}, but by Proposition~\ref{p.discrete} shifts and turns together mix faster. Our second main result is that no sequence of shifts and turns does better.
 
 \begin{theorem}\label{t.lower}
 There are constants $c>0$ and $h_0>0$ with the following property. If $h\leq h_0$ and $\nf1h$ is an integer, then every sequence of shifts and turns that carries $A$ to $A_h$ costs at least $c\log(1/h)/\log\log(1/h)$.
 \end{theorem}
 
-We prove Theorem~\ref{t.lower} in Section~\ref{s.lower}. The same bound holds for mixing up to scale $\varepsilon$ (Proposition~\ref{p.scale}), and the Lean repository of this project, linked in Section~\ref{s.formal}, proves it more generally, for sequences of turns, half turns of rectangles, and horizontal and vertical shears, which include the shifts.
+We prove Theorem~\ref{t.lower} in Section~\ref{s.lower}. The same bound holds for mixing up to scale $\varepsilon$, by Proposition~\ref{p.scale}. The Lean repository of this project, linked in Section~\ref{s.formal}, proves it more generally, for sequences of turns, half turns of rectangles, and horizontal and vertical shears, which include the shifts.
 
 \subsection{Formalization}\label{s.formal}
 
-A Lean~4 formalization of this paper is maintained in the folder \texttt{lean} of
+A Lean~4 formalization of this paper is in the folder \texttt{lean} of
 \begin{center}
 \url{https://github.com/nitromannitol/Bressan-Mixing}
 \end{center}
-It verifies every theorem and proposition of this paper. It also proves the following extensions, among others listed in its documentation:
+It verifies every theorem and proposition of this paper. It also proves several extensions, listed in its documentation, including the following.
 \begin{itemize}
-\item Bressan's second conjecture, on separating two nearby sets, also fails, in every dimension.
+\item Bressan's second conjecture, on separating two nearby sets, also fails in every dimension.
 \item Proposition~\ref{p.scale} also holds for sequences of turns, half turns of rectangles, and horizontal and vertical shears, which include the shifts.
-\item One vector field of cost of order $\log(1/\varepsilon)/\log\log(1/\varepsilon)$ can mix $A$ up to every scale between $\varepsilon$ and $\nf12$ at once.
+\item A single vector field with cost of order $\log(1/\varepsilon)/\log\log(1/\varepsilon)$ can mix $A$ up to every scale between $\varepsilon$ and $\nf12$ at once.
 \end{itemize}
 
 \subsection*{Use of artificial intelligence}
