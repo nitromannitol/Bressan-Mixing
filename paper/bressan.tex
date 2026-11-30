@@ -93,7 +93,7 @@ A_h\coloneqq\{x\in \T^2:0\leq x_2\bmod h<\nf h2\}
 \end{equation*}
 be the horizontal stripes of period $h$, so $A_1=A$. To prove Theorem~\ref{t.main}, it is enough to carry $A$ to $A_{\varepsilon^2}$.
 
-Figure~\ref{f.naive} shows a first attempt. We start with $A_1=A$, and in each step, given $A_h$, we convert it to $A_{h/n}$ for an even integer $n$; Figure~\ref{f.refine} displays one step for $n=4$. We cut the torus into columns of width $\nf hn$, shift the right half of every column down by $\nf h2$, and turn every square of side $\nf hn$. The turns cost $1$ in total, since there are $(\nf nh)^2$ squares, each of cost $(\nf hn)^2$, and the shifts cost $n$, since there are $\nf nh$ right halves, each of cost $h$. With $n$ fixed, each step costs a constant and divides the period by $n$, so the cost grows like the logarithm of one over the period: this is exponential mixing, the rate of Bressan's conjecture. A larger $n$ means fewer steps, but each step then costs about $n$, and the total cost only grows.
+Figure~\ref{f.naive} shows a first attempt. We start with $A_1=A$, and in each step, given $A_h$, we convert it to $A_{h/n}$ for an even integer $n$; Figure~\ref{f.refine} displays one step for $n=4$. We cut the torus into columns of width $\nf hn$, shift the right half of every column down by $\nf h2$, and turn every square of side $\nf hn$. The turns cost $1$ and the shifts cost $n$, so $J$ steps of this carry $A$ to $A_{n^{-J}}$ at a cost of about $nJ$. Optimizing over $n$ gives a cost of order $\log(n^J)$, which is exactly the rate in Bressan's conjecture.
 
 \begin{figure}[ht]
 \centering
@@ -101,7 +101,7 @@ Figure~\ref{f.naive} shows a first attempt. We start with $A_1=A$, and in each s
 \caption{Two steps of the first attempt: in each, the right halves of the columns are shifted down, and then the squares are turned by a quarter turn.}\label{f.naive}
 \end{figure}
 
-The key observation is that the shifts, which make large steps expensive, can be shared between the steps. Figure~\ref{f.shared} shows the multiscale construction, which carries out the same steps column by column as the line $\{x_1=t\}$ moves from $t=1$ to $t=0$ and everything to its right moves down $n$ times as fast. Since each right half is shifted down by $n$ times half the width of its column, this one motion, of cost $2n$, makes the shifts of every step. The total cost is then of order $n+J$, and $n=J$ gives stripes of period $J^{-J}=e^{-J\log J}$ at a cost of order $J$.
+The key observation is that the shifts, which make the first attempt expensive, can be shared between the steps. Figure~\ref{f.shared} shows the multiscale construction, which carries out the same steps column by column as the line $\{x_1=t\}$ moves from $t=1$ to $t=0$ and everything to its right moves down $n$ times as fast. Since each right half is shifted down by $n$ times half the width of its column, this one motion, of cost $2n$, makes the shifts of every step. The total cost is then of order $n+J$, and $n=J$ gives stripes of period $J^{-J}=e^{-J\log J}$ at a cost of order $J$.
 
 \begin{figure}[ht]
 \centering
