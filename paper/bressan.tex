@@ -167,10 +167,12 @@ We may assume that $n$ is even. For a column $C$ of width $\ell$, we will use th
 \item $\swap(C)$ turns each square of side $\ell$ with lower edge in $\ell\Z$ by a half turn in the columns of width $\ell$ whose left edges lie at $-\nf\ell2$, $\nf\ell2$, $0$, $-\nf\ell2$, $\nf\ell2$ from the left edge of $C$, in this order.
 \end{itemize}
 Figure~\ref{f.refine} shows $\shift(C)$ and $\turn(C)$, and Figure~\ref{f.swap} shows $\swap(C)$. Let $\varepsilon\coloneqq n^{-J}$, and let $D$ be a column of width $w\in\{\varepsilon,n\varepsilon,\dots,1\}$. If $w=\varepsilon$, we define $\refine(D)$ as the shift of the column between the midpoint of $D$ and the right edge of the torus down by $\nf{nw}2$. If $w>\varepsilon$, let $D_1,\dots,D_n$ be the columns of width $\ell\coloneqq\nf wn$ which decompose $D$ from left to right, and let
-\begin{multline}\label{e.recursion}
-\refine(D)\coloneqq\shift(D_n)\,\turn(D_n)\,\refine(D_n)\,\shift(D_{n-1})\,\turn(D_{n-1})\\
-\prod_{k=n-1}^{2}\bigl(\swap(D_k)\,\refine(D_k)\,\swap(D_k)\,\turn(D_{k-1})\bigr)\,\refine(D_1)\,,
-\end{multline}
+\begin{equation}\label{e.recursion}
+\begin{split}
+\refine(D)\coloneqq{}&\shift(D_n)\,\turn(D_n)\,\refine(D_n)\,\shift(D_{n-1})\,\turn(D_{n-1})\\
+&\prod_{k=n-1}^{2}\bigl(\swap(D_k)\,\refine(D_k)\,\swap(D_k)\,\turn(D_{k-1})\bigr)\,\refine(D_1)\,,
+\end{split}
+\end{equation}
 with the product in decreasing order of $k$, and empty if $n=2$. Figure~\ref{f.formula} shows $\refine(\T^2)$ for $n=4$ and $J=1$.
 
 \begin{figure}[ht]
@@ -202,10 +204,12 @@ Since $A=A_1$ and $n+23J\leq23(n+J)$, properties (a)$_1$ and (c)$_1$ for $D=\T^2
 By~(b)$_\ell$, $\refine(D_k)$ fixes the right half of $D_{k-1}$, moves the left half of $D_{k+1}$ down by $\nf w2$, and keeps all other points off these two halves. The sequence $\swap(D_k)$ exchanges these two halves by half turns in rows of height $\ell$, which commute with the shift by $\nf w2$, and fixes all other points.
 
 \emph{Step 3.} We show (a)$_w$. Consider
-\begin{multline}\label{e.direct}
-\shift(D_n)\,\turn(D_n)\,\refine(D_n)\,\shift(D_{n-1})\,\turn(D_{n-1})\,\refine(D_{n-1})\\
-\cdots\shift(D_1)\,\turn(D_1)\,\refine(D_1)\,.
-\end{multline}
+\begin{equation}\label{e.direct}
+\begin{split}
+&\shift(D_n)\,\turn(D_n)\,\refine(D_n)\,\shift(D_{n-1})\,\turn(D_{n-1})\,\refine(D_{n-1})\\
+&\qquad\cdots\shift(D_1)\,\turn(D_1)\,\refine(D_1)\,.
+\end{split}
+\end{equation}
 For $k=n,\dots,1$, the sequence $\shift(D_k)\,\turn(D_k)$ turns $A_w$ on $D_k$ into $A_\ell$, as in Figure~\ref{f.refine}. By~(a)$_\ell$ and~(b)$_\ell$, $\refine(D_k)$ then gives $A_\varepsilon$ on $D_k$, fixes $D_1,\dots,D_{k-1}$, and moves $D_{k+1},\dots,D_n$ down by $\nf w2$, a multiple of $\varepsilon$ since $n$ is even, which does not change $A_\varepsilon$ there. So~\eqref{e.direct} carries $A_w$ to $A_\varepsilon$ on $D$. For $k=n-1,\dots,2$, replace $\refine(D_k)\,\shift(D_{k-1})=\shift(D_{k-1})\,\refine(D_k)$ in~\eqref{e.direct} by $\swap(D_k)\,\refine(D_k)\,\swap(D_k)$. By~\eqref{e.exchange}, this changes only the left half of $D_{k+1}$, where the set is then $A_\varepsilon$ and the shift by $\nf w2$ has no effect. These replacements turn~\eqref{e.direct} into~\eqref{e.recursion}.
 
 \appendix
