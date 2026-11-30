@@ -124,17 +124,13 @@ The construction uses the $L^1$ norm in an essential way. The velocity jumps acr
 
 \subsection{Optimality for shifts and turns}\label{s.optimal}
 
-Turns alone and shear flows alone mix at most exponentially fast in their cost \citep{hsss,shears}, but by Proposition~\ref{p.discrete} shifts and turns together mix faster. Our second main result is that no sequence of shifts and turns does better.
+\citet*[Theorem~6.2]{cdl} proved the conjecture with the spatial $L^1$ norm of $D_xb$ replaced by the $L^p$ norm, for any $p>1$, and \citet[Corollary~1.2]{hsss} obtained it with the local Hardy space $h^1$ in place of $L^1$. The conjecture also holds for flows that only rotate or only shear: \citet[Theorem~7.1]{hsss} proved this bound for compositions of quarter turns of squares, and \citet[Theorem~1]{shears} proved it for shear flows, in which the direction of the shear may change in time. But by Proposition~\ref{p.discrete}, shifts and turns together mix faster. Our second main result is that no sequence of shifts and turns does better.
 
 \begin{theorem}\label{t.lower}
 There are constants $c>0$ and $\varepsilon_0>0$ with the following property. If $\varepsilon\leq\varepsilon_0$ and $\nf1\varepsilon$ is an integer, then every sequence of shifts and turns that carries $A$ to $A_\varepsilon$ costs at least $c\log(1/\varepsilon)/\log\log(1/\varepsilon)$.
 \end{theorem}
 
 We prove Theorem~\ref{t.lower} in Section~\ref{s.lower}. The same bound holds for mixing up to scale $\varepsilon$, by Proposition~\ref{p.scale}. The Lean repository of this project, linked in Section~\ref{s.formal}, proves it more generally, for sequences of turns, half turns of rectangles, and horizontal and vertical shears, which include the shifts.
-
-\subsection{Related work}
-
-\citet*[Theorem~6.2]{cdl} proved the conjecture with the spatial $L^1$ norm of $D_xb$ replaced by the $L^p$ norm, for any $p>1$, and \citet[Corollary~1.2]{hsss} obtained it with the local Hardy space $h^1$ in place of $L^1$. The conjecture also holds for flows that only rotate or only shear: \citet[Theorem~7.1]{hsss} proved this bound for compositions of quarter turns of squares, and \citet[Theorem~1]{shears} proved it for shear flows, in which the direction of the shear may change in time.
 
 \subsection{Formalization}\label{s.formal}
 
