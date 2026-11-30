@@ -207,7 +207,7 @@ def scales():
              (Fr(9, 16), True), (Fr(25, 128), False)]
     a, b = 24, 120                              # the window, in cells
     R, P = (48, 64), (96, 112)
-    gap = 26
+    gap = 48
     W = b - a
     fig = plt.figure(figsize=(6.5, 6.5 * (N + 2) / (5 * W + 4 * gap)))
     ax = fig.add_axes([0, 0, 1, 1])
@@ -227,12 +227,10 @@ def scales():
         for (u, v), name in ((R, 'R'), (P, 'P')):
             ax.add_patch(Rectangle((ox + u - a, 0), v - u, N, fill=False,
                                    edgecolor='#333333', linewidth=0.6))
-        x = float(p * N) - a
-        ax.plot([ox + x] * 2, [0, N], color='#E8892B', linewidth=1.6, solid_capstyle='butt')
         if k < 4:
             _arrow(ax, (ox + W + 0.15 * gap, N / 2), (ox + W + 0.85 * gap, N / 2))
         if k < 3:
-            ax.text(ox + W + gap / 2, N / 2 + 3, ('swap', 'shifts', 'swap,\nturn')[k],
+            ax.text(ox + W + gap / 2, N / 2 + 3, ('exchange', 'shifts', 'exchange,\nturn')[k],
                     ha='center', va='bottom', fontsize=6.5, linespacing=0.95)
     fig.savefig(os.path.join(HERE, 'scales.pdf'), metadata=META)
     plt.close(fig)
@@ -310,7 +308,6 @@ def recursion():
         ox = k * (1 + gap)
         ax.add_patch(Rectangle((ox, 0), 1, 1, facecolor=PALE, linewidth=0))
         blue_patch(ax, M, ox, 0, 1 / N)
-        ax.plot([ox + float(p)] * 2, [0, 1], color=ORANGE, linewidth=1.4, solid_capstyle='butt')
     ox = 1 + gap
     ax.add_patch(Rectangle((ox + 0.5, 0), 0.25, 0.25, fill=False, edgecolor='black', linewidth=1.0))
     fig.savefig(os.path.join(HERE, 'recursion.pdf'), metadata=META)
