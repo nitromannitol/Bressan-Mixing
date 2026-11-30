@@ -42,8 +42,8 @@
     <tr><th scope="row">Start</th><td>the lower half of the torus is blue</td></tr>
     <tr><th scope="row">End</th><td>thin horizontal blue stripes</td></tr>
     <tr><th scope="row">Steps</th><td>each divides the period of the stripes by the same large factor</td></tr>
-    <tr><th scope="row">Moves</th><td>translations of vertical strips, quarter turns of squares, half turns of rectangles</td></tr>
-    <tr><th scope="row">Key idea</th><td>one sweep makes the translations of every step</td></tr>
+    <tr><th scope="row">Moves</th><td>translations of vertical strips, quarter and half turns of squares</td></tr>
+    <tr><th scope="row">Key idea</th><td>a recursion: each level runs the previous level, shrunk, in every column, and one moving line makes the translations of every level</td></tr>
   </table>
 </aside>
 
@@ -71,8 +71,8 @@
         <li><a href="#swaps"><span class="n">4.4</span>The swaps</a></li>
       </ol>
     </li>
-    <li><a href="#nested"><span class="n">5</span>Why the steps do not get in each other's way</a></li>
-    <li><a href="#whole"><span class="n">6</span>The whole construction</a></li>
+    <li><a href="#nested"><span class="n">5</span>The construction as a recursion</a></li>
+    <li><a href="#whole"><span class="n">6</span>Why the recursion works</a></li>
     <li><a href="#smooth"><span class="n">7</span>Making it a smooth flow</a></li>
     <li><a href="#general"><span class="n">8</span>What it costs</a></li>
   </ol>
@@ -157,50 +157,56 @@
 
 <h3 id="swaps"><span class="num">4.4</span>The swaps</h3>
 <figure class="thumb wide" id="fig-5">
-  <img src="img/rows.svg" alt="A swap by half turns" style="width:100%;max-width:560px;display:block;margin:0 auto">
-  <figcaption><p class="cap"><b>Figure 5.</b> Swapping the two ends of a rectangle by half turns: the rectangle; after a half turn of the whole rectangle; after half turns of its three pieces. The dots mark one corner of each piece.</p></figcaption>
+  <img src="img/swap.svg" alt="A swap within one square, by half turns" style="width:100%;max-width:560px;display:block;margin:0 auto">
+  <figcaption><p class="cap"><b>Figure 5.</b> A swap within one square: a half turn of the square, and then half turns of the smaller squares. The numbers show where each small square goes.</p></figcaption>
 </figure>
-<p>The swap of $R$ and $P$ is made row by row. Each row is a rectangle of width $2\ell$ and height $\ell$ that contains $R$, the gap, and $P$ (Figure 5). A half turn of the whole rectangle exchanges the two ends but turns each piece upside down, and three more half turns, of the two ends and of the gap, turn them back. A half turn of a rectangle of side about $\ell$ costs about $\ell^2$, so, like the quarter turns, all the swaps at one width cost about a constant.</p>
+<p>A swap is made of half turns, square by square (Figure 5). Cut the torus into squares of side $2\ell$ that contain $R$, the gap and $P$. A half turn of each such square puts $R$ in the place of $P$ and $P$ in the place of $R$, but upside down. Half turns of the small squares in $R$ and $P$, of side $\frac\ell2$, and of the squares in the gap, of side $\ell$, turn every piece upright again. In the end, each of $R$ and $P$ has moved to the place of the other, with the order of its small squares reversed, and the two halves of the gap have changed places. A swap at width $\ell$ costs $8\ell$, so all the swaps at one width cost a constant, like the quarter turns.</p>
 
 <figure class="thumb wide" id="fig-6" data-scene="sweep" data-tour="yes">
   <div class="stage"></div>
   <figcaption>
-    <p class="cap"><b>Figure 6.</b> Animation of one wide column during the sweep. The orange line moves to the left and everything to its right moves down. Between the two swaps, the content of $R$ (circles) is in $P$, and the thin stripes it swapped with (squares) are in $R$.</p>
+    <p class="cap"><b>Figure 6.</b> Animation of one wide column while the line crosses the next column. The orange line moves to the left and everything to its right moves down. Between the two swaps, the content of $R$ (circles) is in $P$, and the thin stripes it swapped with (squares) are in $R$.</p>
     <p class="now" aria-live="polite"></p>
     <div class="readout"></div>
     <div class="controls"></div>
   </figcaption>
 </figure>
 
-<h2 id="nested"><span class="num">5</span>Why the steps do not get in each other's way</h2>
+<h2 id="nested"><span class="num">5</span>The construction as a recursion</h2>
+<p>All the steps share one moving line, and the cleanest way to describe the whole construction is a recursion on the number of steps $J$. Suppose we have the construction for $J-1$ steps: it carries the lower half to stripes of period $n^{-(J-1)}$. Shrink it by the factor $n$ in both directions. The shrunken copy carries stripes of period $\frac1n$, in a column of width $\frac1n$, to stripes of period $n^{-J}$. The construction for $J$ steps runs one such copy in each column of width $\frac1n$, and in between it makes the swaps and turns that refine the columns of width $\frac1n$ themselves.</p>
+<ol>
+  <li><strong>Level $0$</strong> is the bare moving line. It crosses the torus from right to left, and everything to its right moves down $n$ times as fast. It moves things down by $n$ in total, a whole number, so the lower half looks the same at the end.</li>
+  <li><strong>Level $J$.</strong> The line crosses the columns of width $\frac1n$ one after another, from right to left. While it crosses a column, we run level $J-1$ in that column, shrunk by the factor $n$. Its line is our line, and its translations move everything to the right of the line. Two kinds of moves are added.
+    <ul>
+      <li>When the line is a quarter of the way across the column, we swap the right half of the column to its left with the left half of the column to its right. When the line is three quarters of the way across, we swap them back and turn the column to its left.</li>
+      <li>The two rightmost columns have no column two places to their right. When the line enters one of them, we move its right half down by $\frac12$ directly and turn it.</li>
+    </ul>
+  </li>
+</ol>
+<p>The shrinking is what makes the recursion work. The moving line has the same speed ratio at every scale: when the line moves by $d$, everything to its right moves down by $nd$. So the shrunken copy of level $J-1$ uses exactly the moving line of level $J$, inside its column. Unwinding the recursion, all the translations of all the levels are the jumps of one moving line, and it costs about $2n$ in total (Figure 7).</p>
 <figure class="thumb wide" id="fig-7">
-  <img src="img/schedule.svg" alt="The whole sweep" style="width:100%;max-width:420px;display:block;margin:0 auto">
-  <figcaption><p class="cap"><b>Figure 7.</b> The whole sweep, read from top to bottom. Horizontal: position across the torus. Vertical: position of the line, the diagonal; the shaded region moves down. Each pair of boxes is one column between its two swaps: $R$ (outlined) and $P$ (solid). Dark: wide columns. Light: narrow columns.</p></figcaption>
+  <img src="img/schedule.svg" alt="The whole construction" style="width:100%;max-width:420px;display:block;margin:0 auto">
+  <figcaption><p class="cap"><b>Figure 7.</b> The whole construction, read from top to bottom. Horizontal: position across the torus. Vertical: position of the line, the diagonal; the shaded region moves down. Each pair of boxes is one column between its two swaps: $R$ (outlined) and $P$ (solid). Dark: the columns of the top level. Light: the columns of the shrunken copies.</p></figcaption>
 </figure>
-<p>All the widths share one sweep, so we must check that they do not interfere (Figure 7). Between the two swaps of a column of width $\ell$, the line moves from $e+\frac{3\ell}4$ to $e+\frac\ell4$. During that time:</p>
+
+<h2 id="whole"><span class="num">6</span>Why the recursion works</h2>
+<p>We follow the line across the columns of width $\frac1n$. Just before the line reaches a column, the column already holds stripes of period $\frac1n$: either the swaps made while the line crossed the next column put them there, or, for the two rightmost columns, the direct move did. On each square of the column, these stripes are a shrunken copy of the lower half, which is exactly what the shrunken copy of level $J-1$ needs as its start. By the recursion, the copy leaves the finest stripes in the column.</p>
+<p>Three things could go wrong, and none does.</p>
 <ul>
-  <li>no other column of the same width acts, since each column acts only when the line is just to the right of its own right edge;</li>
-  <li>no wider column acts, since a wider column acts only when the line is a quarter or three quarters of <em>its</em> width past its edge, which is a whole multiple of $\ell$ and so outside this window;</li>
-  <li>narrower columns do act, but each one only moves points within twice its own width of the line. With $n\geq8$ that is at most $\frac\ell4$, and meanwhile the line stays at least $\frac\ell4$ away from both $R$ and $P$. So the narrow columns work in the gap between $R$ and $P$: in Figure 7, the light boxes sit between the dark ones.</li>
+  <li><strong>The copy stays in its column.</strong> Apart from the moving line, every move of level $J-1$ stays inside its torus. Shrunk, every move of the copy stays inside its column, so it does not touch the strips $R$ and $P$ of the neighboring columns.</li>
+  <li><strong>The swaps do not disturb the copy.</strong> While the line crosses a column, the swaps of the column to its left exchange the two halves of each square of side $\frac2n$ in it, which moves them up or down by $\frac1n$. Everything the copy does repeats with vertical period $\frac1n$, so this exchange changes nothing.</li>
+  <li><strong>The finished columns stay finished.</strong> To the right of the line, every column already holds the finest stripes. The line moves them down by whole periods, which leaves them as they were. The one exception is the strip $P$ between its two swaps, and there the moving line does exactly what we want: it moves the right half of the column on the left down by $\frac12$.</li>
 </ul>
-<p>Read Figure 7 from top to bottom. As the line moves left, each wide column turns its squares before the line reaches it, and then the narrow columns inside it act one after another as the line passes over them. So the stripes are refined from coarse to fine, column by column.</p>
+<p>So the construction gives exactly the stripes of the direct construction of Section 3, through the same refinements made in a different order (Figures 8 and 9).</p>
 <figure class="thumb wide" id="fig-8" data-scene="nested" data-tour="yes">
   <div class="stage"></div>
   <figcaption>
-    <p class="cap"><b>Figure 8.</b> Animation of the column of Figure 6 with everything that happens between its two swaps. The narrow columns that act meanwhile stay in the gap between $R$ and $P$; the small rectangles in the diagram are their swaps.</p>
+    <p class="cap"><b>Figure 8.</b> Animation of the column of Figure 6 with everything that happens between its two swaps. The shrunken copy that runs meanwhile stays in the column between $R$ and $P$; the small rectangles in the diagram are its swaps.</p>
     <p class="now" aria-live="polite"></p>
     <div class="readout"></div>
     <div class="controls"></div>
   </figcaption>
 </figure>
-
-<h2 id="whole"><span class="num">6</span>The whole construction</h2>
-<p>The construction is a single list of moves, ordered by the position of the line, from right to left:</p>
-<ol>
-  <li>the sweep, as a long sequence of small jumps, each moving everything to the right of the line down by a whole multiple of $h$;</li>
-  <li>for each column, of each width, with right edge at $e$: when the line is at $e+\frac{3\ell}4$, the swap of $R$ and $P$; when the line is at $e+\frac\ell4$, the swap back and then the quarter turns of its squares. (The last two columns of each width have no room to their right, so they move $R$ directly instead.)</li>
-</ol>
-<p>Compare this with the same moves in the same order, but with each $R$ moved by its own shear instead of by the sweep. At every moment the two pictures are the same, except inside the strips $R$ and $P$ of the columns between their two swaps, and at the end every swap has been undone. So the sweep gives exactly the result of the expensive construction of Section 3, through the same refinements made in a different order (Figure 9).</p>
 <figure class="thumb wide" style="--pic: 330px" id="fig-9" data-scene="whole" data-tour="yes">
   <div class="stage"></div>
   <figcaption>
@@ -232,7 +238,7 @@ for a large integer $p$. Its level curves are rounded squares (Figure 10), and t
 <p>Running all these smooth flows one after another gives one smooth flow that makes the whole construction, except on a set of tiny area, which does not change the mixing.</p>
 
 <h2 id="general"><span class="num">8</span>What it costs</h2>
-<p>With $J$ steps, each dividing the period by $n$, the stripes end with period $h=n^{-J}$. Here is the bill:</p>
+<p>With $J$ steps, each dividing the period by $n$, the stripes end with period $h=n^{-J}$. The recursion makes the bill easy to read: the $n$ shrunken copies of level $J-1$ together cost as much as level $J-1$ itself, and each new level adds a constant for its swaps and turns. Only the moving line costs about $2n$, once. Here is the bill:</p>
 <table class="wikitable">
   <tr><th></th><th>Steps one by one (Section 3)</th><th>One sweep</th></tr>
   <tr><td>Moving the right halves</td><td>about $n$ per step: $nJ$</td><td>about $2n$, once</td></tr>

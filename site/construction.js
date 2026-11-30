@@ -164,9 +164,11 @@
         for (const c of m.cols) turn += (N / c.l) * (c.l / N) * (c.l / N);
         return { shear: 0, turn: turn };
       }
-      // An exchange: in each of the N/l rows, a half turn of the 2l x l
-      // rectangle, then half turns of its two end pieces and of the gap.
-      if (m.kind === 'E') return { shear: 0, turn: (N / m.l) * 7 * (m.l / N) * (m.l / N) };
+      // A swap, as in the paper: half turns of the squares of side 2l that
+      // contain R, P and the gap, then of the squares of side l/2 in R and P
+      // and of side l in the gap. A half turn is two quarter turns, so the
+      // swap costs 4l + 2l + 2l = 8l in the units of the torus.
+      if (m.kind === 'E') return { shear: 0, turn: 8 * (m.l / N) };
       return { shear: 0, turn: 0 };
     }
 
@@ -176,14 +178,23 @@
     function eventsW() {
       const ev = [];
       for (let k = 0; k < N / TAU; k++) ev.push(S((k + 0.5) * TAU));
+      // The bottom-up recursion of Section 2: inside each column of width B l,
+      // the columns of width l are refined from right to left; the k-th of
+      // them, counted from the left inside its parent, swaps its right half
+      // with the left half of the column two places to its right if k <= B - 2,
+      // and otherwise shifts its right half directly when the line enters it.
       for (const l of WIDTHS) {
         for (let e = l; e <= N; e += l) {
           const t1 = e + l / 4, t2 = opt.broken === 'labels' ? e + l / 2 : e + 3 * l / 4;
-          ev.push(Q(e, l, t1));
-          if (e <= N - 2 * l) {
+          const k = ((e / l - 1) % B) + 1;
+          if (k <= B - 2) {
+            ev.push(Q(e, l, t1));
             ev.push(E(e, l, t1, 'out'));
             ev.push(E(e, l, t2, 'back'));
-          } else ev.push(T(e, l, t1));
+          } else {
+            ev.push(Q(e, l, e));
+            ev.push(T(e, l, e));
+          }
         }
       }
       ev.forEach((m, i) => { m.order = i; });

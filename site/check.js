@@ -9,7 +9,7 @@
 
    With --break the construction is wrong on purpose and the checks must fail.
    If python3 with numpy is available, the map W is also compared, cell by
-   cell, with the independent implementation in proofs/figures/construction.py. */
+   cell, with W^{-1}(A_1) = A_h for the recursion of Section 2 of the paper. */
 'use strict';
 const path = require('path');
 const fs = require('fs');
@@ -38,13 +38,19 @@ console.log('B = ' + B + ', J = ' + C.J + ', grid ' + N + ' x ' + N + (broken ? 
 
 // The list of maps.
 const count = (kind) => W.filter((m) => m.kind === kind).length;
+// In the recursion, the last two columns of width l inside each column of width
+// B l shift their right halves directly; the others make two swaps.
+const swaps = (e, l) => ((e / l - 1) % B) + 1 <= B - 2;
 check(count('S') === N / TAU && count('Q') === WIDTHS.reduce((s, l) => s + N / l, 0) &&
-  count('T') === 2 * C.J && count('E') === WIDTHS.reduce((s, l) => s + 2 * (N / l - 2), 0),
+  count('T') === WIDTHS.reduce((s, l) => s + 2 * N / (B * l), 0) &&
+  count('E') === WIDTHS.reduce((s, l) => s + 2 * (N / l - 2 * N / (B * l)), 0),
   'W has ' + W.length + ' maps: ' + count('S') + ' shears, ' + count('Q') + ' Q_I, ' + count('E') + ' E_I, ' + count('T') + ' T_{R_I}(Delta)');
-const columnLabels = W.filter((m) => m.kind === 'Q' || (m.kind === 'E' && m.role === 'back')).map((m) => m.label);
+const columnLabels = W.filter((m) => (m.kind === 'Q' && swaps(m.e, m.l)) || (m.kind === 'E' && m.role === 'back')).map((m) => m.label);
 const shearLabels = new Set(W.filter((m) => m.kind === 'S').map((m) => m.label));
 check(new Set(columnLabels).size === columnLabels.length && columnLabels.every((t) => t % TAU === 0 && !shearLabels.has(t)),
-  'the labels of the columns are distinct multiples of tau, different from the labels of the shears');
+  'the labels of the columns that swap are distinct multiples of tau, different from the labels of the shears');
+check(W.filter((m) => m.kind === 'T').every((m) => m.label === m.e && m.label % TAU === 0 && !shearLabels.has(m.label)),
+  'the columns that shift directly do so at the label of their right edge, a multiple of tau that is not a shear label');
 
 const ID = C.ids();
 check(W.every((m) => new Set(C.apply(ID, m, 1)).size === N * N), 'each map of W permutes the cells');
@@ -87,7 +93,8 @@ check(equal(runAll(A1, W.slice().reverse(), -1), Ah), 'W^{-1}(A_1) = A_h, cell b
 
 // Step 1 of the proof of Lemma 3, and the translation by Delta in every exchange.
 let ok4 = true, ok5 = true, between = 0;
-for (const l of WIDTHS) for (let e = l; e <= N - 2 * l; e += l) {
+for (const l of WIDTHS) for (let e = l; e <= N; e += l) {
+  if (!swaps(e, l)) continue;
   const t1 = e + l / 4, t2 = e + 3 * l / 4;
   const ex = W.find((m) => m.kind === 'E' && m.e === e && m.l === l && m.role === 'out');
   for (const m of W) {
@@ -189,28 +196,10 @@ for (const p of [1, 2, 4, 8]) {
   check(vals.every((v) => v < 40), 'Lemma 4: the quarter turn of (-1,1)^2 by w costs ' + vals.map((v) => v.toFixed(2)).join(', ') + ' for p = 1, 2, 4, 8, 16');
 }
 
-// An independent implementation: proofs/figures/construction.py.
-const figures = path.join(__dirname, '..', 'proofs', 'figures');
-try {
-  const out = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'w-')), 'w.bin');
-  execFileSync('python3', ['-B', '-c', [
-    'import sys; sys.path.insert(0, sys.argv[1])',
-    'import numpy as np, construction as c',
-    'X, Y = c.apply(c.construction(), *c.grid())',
-    'np.stack([X, Y]).astype(np.int32).tofile(sys.argv[2])',
-  ].join('\n'), figures, out], { stdio: ['ignore', 'ignore', 'pipe'] });
-  const buf = fs.readFileSync(out);
-  const py = new Int32Array(buf.buffer, buf.byteOffset, buf.length / 4);
-  let ok = py.length === 2 * N * N;
-  // construction.py stores X[i, j], Y[i, j] for the cell with corner (i, j).
-  for (let i = 0; i < N && ok; i++) for (let j = 0; j < N; j++) {
-    const k = j * N + i, target = posW[k];
-    if (py[i * N + j] !== column(target) || py[N * N + i * N + j] !== row(target)) { ok = false; break; }
-  }
-  check(ok, 'W agrees, cell by cell, with the implementation in proofs/figures/construction.py');
-} catch (err) {
-  console.log('skip  comparison with proofs/figures/construction.py (' + String(err.message).split('\n')[0] + ')');
-}
+// The construction now follows the bottom-up recursion of Section 2 of the
+// paper, which differs from proofs/figures/construction.py in the columns
+// that shift directly. It is checked independently, with real half turns, by
+// paper/figures/make_figures.py and research/recursive-section2/bottom-up-check.py.
 
 console.log(failures ? failures + ' check(s) FAILED' : 'all checks passed');
 process.exit(failures ? 1 : 0);
