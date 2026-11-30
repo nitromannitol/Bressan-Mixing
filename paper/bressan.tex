@@ -85,7 +85,7 @@ There is a constant $C>0$ such that, for every $M \geq 1$, there is a smooth div
 where $\varepsilon\coloneqq e^{-M\log M}$.
 \end{theorem}
 
-We now briefly describe the main idea of the construction, which uses the two moves displayed in Figure~\ref{f.refine}. A \textbf{shift} moves a vertical strip $([a, b] \times \R) \mod \Z^2$ up or down by a distance $s$ and costs $2s$. A \textbf{turn} rotates a square of side length $\ell$ by a quarter turn and costs $\ell^2$.
+We now briefly describe the main idea of the construction, which uses the two moves displayed in Figure~\ref{f.refine}. A \textbf{shift} moves a column $([a, b] \times \R) \mod \Z^2$ up or down by a distance $s$ and costs $2s$. A \textbf{turn} rotates a square of side length $\ell$ by a quarter turn and costs $\ell^2$.
 The costs are proportional to the $\BV$ norm of a divergence-free velocity field which realizes each corresponding move as its flow map. The velocity can then be mollified at an arbitrarily small radius to obtain a smooth vector field without increasing the cost of stirring by more than a constant factor, so any construction with these moves corresponds to a smooth divergence-free velocity field which mixes at the same rate; see Appendix~\ref{s.smooth} for details of the approximation.
 
 \begin{figure}[ht]
@@ -98,7 +98,7 @@ For $h>0$ with $\nf1h$ an integer, let
 \begin{equation*}
 A_h\coloneqq\{x\in \T^2:0\leq x_2\bmod h<\nf h2\}
 \end{equation*}
-be the horizontal stripes of period $h$, so $A_1=A$. To prove Theorem~\ref{t.main}, it suffices to carry $A$ to $A_{\varepsilon^2}$.
+be the rows of period $h$, so $A_1=A$. To prove Theorem~\ref{t.main}, it suffices to carry $A$ to $A_{\varepsilon^2}$.
 
 Figure~\ref{f.naive} shows a direct attempt at a construction. We start with $A_1=A$, and in each step, given $A_h$, we convert it to $A_{h/n}$ for an even integer $n$; Figure~\ref{f.refine} displays one step for $n=4$. We cut the torus into columns of width $\nf hn$, shift the right half of every column down by $\nf h2$, and turn every grid square of side length $\nf hn$. The turns cost $1$ and the shifts cost $n$, so each step costs about $n$. To reach $A_{\varepsilon^2}$, we need $J=2\log(1/\varepsilon)/\log n$ steps, and optimizing over $n$ gives a cost of order $\log(1/\varepsilon)$, which is exactly the rate in Bressan's conjecture.
 Indeed, when $n=2$ this construction is nearly identical to the example in Figure 2 of~\citet{bressan-online}.
@@ -116,9 +116,9 @@ The key observation is that shifts at the smallest scale can carry over to repla
 \begin{equation*}
 h_\mathrm{min} \coloneq \exp\left(\floor{\frac{\log \varepsilon^2}{\log n}}\log n\right)\,.
 \end{equation*}
-We move a vertical line $\{x_1=t\}$ from $t=1$ to $t=0$ in increments of $h_\mathrm{min}$. Each time the line moves left, we shift the strip $\{t<x_1<1\}$ down by $\nf{n h_\mathrm{min}}{2}$. A set that stays to the right of the line while the line moves a distance $\ell$ therefore moves down by $\nf{n\ell}2$. This is precisely how far the direct attempt shifts the right half of a column of width $\ell$.
+We move a vertical line $\{x_1=t\}$ from $t=1$ to $t=0$ in increments of $h_\mathrm{min}$. Each time the line moves left, we shift the column $\{t<x_1<1\}$ down by $\nf{n h_\mathrm{min}}{2}$. A set that stays to the right of the line while the line moves a distance $\ell$ therefore moves down by $\nf{n\ell}2$. This is precisely how far the direct attempt shifts the right half of a column of width $\ell$.
 
-To exploit this, we use turns to move the right half of each $n$-adic column of width $\ell$ to the right of the line, and we return it once the line has moved a distance $\ell$. Figure~\ref{f.shared} shows the resulting multiscale construction, which we describe in detail in Section~\ref{s.stripes}. As in the direct attempt, turns incur constant cost at each scale and the shifts cost a total of order $n$, so the total cost is of order
+To exploit this, we use turns to move the right half of each $n$-adic column of width $\ell$ to the right of the line, and we return it once the line has moved a distance $\ell$. Figure~\ref{f.shared} shows the resulting multiscale construction, which we describe in detail in Section~\ref{s.stripes}. As in the direct attempt, turns incur constant cost at each step and the shifts cost a total of order $n$, so the total cost is of order
 \begin{equation*}
   \frac{\log(1/\varepsilon)}{\log n} + n \approx \frac{\log(1/\varepsilon)}{\log \log(1/\varepsilon)}
 \end{equation*}
@@ -130,12 +130,12 @@ when $n \approx \log(1/\varepsilon)/\log \log(1/\varepsilon)$ is taken to balanc
 \caption{The multiscale construction at five positions of the orange line, which moves from right to left.}\label{f.shared}
 \end{figure}
 
-Writing $J$ for the number of scales, we have sketched the proof of the following.
+Writing $J$ for the number of steps, we have sketched the proof of the following.
 \begin{proposition}\label{p.discrete}
 There is a constant $C > 0$ such that, for all $n,J \in \N$, there exists a sequence of shifts and turns of total cost at most $C(n+J)$ that carries $A$ to $A_\varepsilon$ for some $\varepsilon\leq n^{-J}$.
 \end{proposition}
 
-We prove Proposition~\ref{p.discrete} in Section~\ref{s.stripes}. By a routine approximation argument, which we give in Appendix~\ref{s.smooth}, this implies Theorem~\ref{t.main}.
+We prove Proposition~\ref{p.discrete} in Section~\ref{s.stripes}. By the routine approximation argument in Appendix~\ref{s.smooth}, this implies Theorem~\ref{t.main}.
 
 \subsection{Optimality for shifts and turns}\label{s.optimal}
 
@@ -147,7 +147,7 @@ The multiscale construction requires a combination of both turns and shifts. Ind
 There are constants $c>0$ and $\varepsilon_0>0$ with the following property. If $\varepsilon\leq\varepsilon_0$ and $\nf1\varepsilon$ is an integer, then every sequence of shifts and turns that carries $A$ to $A_\varepsilon$ costs at least $c\log(1/\varepsilon)/\log\log(1/\varepsilon)$.
 \end{theorem}
 
-We prove Theorem~\ref{t.lower} in Section~\ref{s.lower}. Proposition~\ref{p.scale} gives the same bound for mixing down to scale $\varepsilon$.
+We prove Theorem~\ref{t.lower} in Section~\ref{s.lower}.
 
 \subsection{Formalization}\label{s.formal}
 
@@ -155,11 +155,7 @@ The folder \texttt{lean} of
 \begin{center}
 \url{https://github.com/nitromannitol/Bressan-Mixing}
 \end{center}
-contains a Lean~4 formalization that verifies every theorem and proposition of this paper. It also proves several extensions, listed in its documentation, among them the following.
-\begin{itemize}
-\item Bressan's second conjecture, on separating two nearby sets, is also false, in every dimension.
-\item Proposition~\ref{p.scale} also holds for sequences of turns, half turns of rectangles, and horizontal and vertical shears, which include the shifts.
-\end{itemize}
+contains a Lean~4 formalization that verifies every theorem and proposition of this paper. It also proves several extensions, listed in its documentation.
 
 \subsection*{Use of artificial intelligence}
 
@@ -169,7 +165,7 @@ The proofs in this paper were found by AI agents, in a loop between GPT-6.2 Astr
 
 We present the multiscale construction described in the introduction by a bottom-up recursion on the width of the columns. We may assume that $n$ is even, since replacing an odd $n$ by $n+1$ decreases $n^{-J}$ and at most doubles $n+J$. Let $\varepsilon\coloneqq n^{-J}$. Every square that we turn has its lower edge at a height that is a multiple of its side. Our set is the image of $A$ under the moves made so far.
 
-For $w=\varepsilon,n\varepsilon,\dots,1$, the \textbf{columns} of width $w$ are the vertical strips of width $w$ whose left edges are multiples of $w$. A column of width $w>\varepsilon$ is the union of $n$ columns of width $\nf wn$, its \textbf{subcolumns}. For each column of width $w$, we construct a sequence of moves that turns the stripes of period $w$ on the column into stripes of period $\varepsilon$. The sequence of a column contains the sequences of its subcolumns, from right to left. So the construction with two steps contains scaled copies of the construction with one step, as Figure~\ref{f.recursion} shows.
+For $w=\varepsilon,n\varepsilon,\dots,1$, the \textbf{columns} of width $w$ are the sets $([kw, (k+1)w] \times \R) \mod \Z^2$ for $k \in \Z$. A column of width $w>\varepsilon$ is the union of $n$ columns of width $\nf wn$, its \textbf{subcolumns}. For each column of width $w$, we construct a sequence of moves that turns the stripes of period $w$ on the column into stripes of period $\varepsilon$. The sequence of a column contains the sequences of its subcolumns, ordered from right to left. So the construction with two steps contains $n$ scaled copies of the construction with one step, as Figure~\ref{f.recursion} shows.
 
 \begin{figure}[ht]
 \centering
@@ -278,21 +274,6 @@ This is standard; see, for example, \citet[Proposition~2.1 and Section~6]{yz}, \
 Take $J=n$ in Proposition~\ref{p.discrete}, and run the flows of Lemma~\ref{l.turn} for its moves one after the other, with exceptional sets of total area less than $\varepsilon^4$. This gives a smooth divergence-free field of cost at most $C_1n$, for a constant $C_1$. Its flow carries $A$, outside a set of area less than $\varepsilon^4$, to stripes $S$ of period at most $n^{-n}=e^{-n\log n}$. We take $n$ as large as possible with $C_1n\leq M$. If $c$ is small and $M\geq M_0$, the period of $S$ is then at most $\varepsilon^2$.
 
 On each vertical line, $\one_S-\nf12$ is the derivative of a periodic function bounded by $\nf{\varepsilon^2}8$. Integrating by parts on vertical lines bounds $|\int(\one_S-\nf12)u|$ by $\nf{\varepsilon^2}8\|\nabla u\|_{L^2}$ if $u$ is smooth, and by $\nf{\varepsilon^3}2$ if $u$ is the indicator of a ball of radius $\varepsilon<\nf14$. Since $\Phi(1,A)$ differs from $S$ on a set of area less than $\varepsilon^4$, both bounds of Theorem~\ref{t.main} follow.
-\end{proof}
-
-\begin{proposition}\label{p.scale}
-There is a constant $C$ with the following property. Let $0<\kappa<\nf12$ and $\varepsilon>0$, and let $\Psi$ be a sequence of shifts and turns of total cost $M$. If $\Psi(A)$ differs on a set of area at most $\nf\kappa8$ from a set $E$ such that every ball $B$ of radius $\varepsilon$ satisfies $\kappa|B|\leq|B\cap E|\leq(1-\kappa)|B|$, then
-\begin{equation*}
-\varepsilon\geq\exp\Bigl(-C\Bigl(2+\frac M\kappa\Bigr)\log\Bigl(2+\frac M\kappa\Bigr)\Bigr)\,.
-\end{equation*}
-\end{proposition}
-
-\begin{proof}
-We repeat the proof of Theorem~\ref{t.lower} with $z$ a uniformly random point of the ball of radius $\varepsilon$ about $y$. Only Step~1 changes. Given $y$, the point $z$ lies outside $E$ with probability at least $\kappa$, and where $\Psi(A)$ and $E$ differ with probability at most $\nf\kappa8$. So with probability at least $\nf\kappa8$, the second coordinate of $\Psi^{-1}y$ lies in $[\nf18,\nf38]$ while $\Psi^{-1}z$ lies outside $A$, and~\eqref{e.budget} becomes
-\begin{equation*}
-\frac\kappa8\log\frac1{8(1+L)\varepsilon}\leq2\sigma+C\rho(1+\log L)\,,\qquad L\coloneqq\log(1/\varepsilon)\,.
-\end{equation*}
-If $\varepsilon$ is small, the left side is at least $\frac\kappa{16}L$, so $\nf L{(1+\log L)}\leq\nf{CM}\kappa$. Since $t\mapsto\nf t{(1+\log t)}$ is increasing for $t\geq1$ and exceeds $\nf{CM}\kappa$ at $t=C'(2+\nf M\kappa)\log(2+\nf M\kappa)$ if $C'$ is large, this gives the proposition. If $\varepsilon$ is not small, the proposition holds once $C$ is large.
 \end{proof}
 
 \begin{thebibliography}{10}
