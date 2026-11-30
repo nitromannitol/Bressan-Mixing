@@ -21,7 +21,7 @@ grep -E '^!|Overfull|undefined' /tmp/bressan-build/bressan.log   # must print no
 cp /tmp/bressan-build/bressan.pdf .
 ```
 
-After each accepted change: rebuild, check the log, copy the PDF, commit `paper/bressan.tex` and `paper/bressan.pdf` (and any figure files) with a short message, and push to `main`. End commit messages with the attribution lines the session asks for. Do not run CI or the comparator; add `[skip ci]` to any commit that touches `lean/`.
+After each change: rebuild, check the log, copy the PDF into `paper/` (the authors read that copy), commit `paper/bressan.tex` and `paper/bressan.pdf` (and any figure files) with a short message, and push to `main`. The authors want every change committed and pushed so they can track it; leave nothing uncommitted. End commit messages with the attribution lines the session asks for. Do not run CI or the comparator; add `[skip ci]` to any commit that touches `lean/`.
 
 Before replacing text, check that the exact old string occurs once. Python with `assert s.count(old) == 1` works well. After editing, render the changed pages (`pdftoppm -r 80 -png -f 2 -l 4 …`) and look at them.
 
@@ -38,7 +38,7 @@ Before replacing text, check that the exact old string occurs once. Python with 
      - **Proposition 1.2** (pretty form: constant C, cost C(n + J), carries A to A_ε for some ε ≤ n^{−J}); "By a routine approximation argument, which we give in Appendix A, this implies Theorem 1.1."
    - **§1.2 Optimality for shifts and turns.** Each paragraph opens from Theorem 1.1: "Theorem 1.1 would fail if the cost were measured in a slightly stronger norm" (Crippa–De Lellis for Lᵖ, Hadžić–Seeger–Smart–Street for h¹, and the jump across the moving line); "The multiscale construction also needs both kinds of move" (turns only, shears only); **Theorem 1.3** (stripes form); then one sentence pointing to Proposition A.2.
    - **§1.3 Formalization**, then **Use of artificial intelligence** (two sentences, do not expand).
-2. **Proof of Proposition 1.2.** Opens with the three stages (1)–(3) for one column and **Figure 4** (`scales.pdf`, two widths, exact, arrows labelled (1)–(3), one snapshot after each stage). Then: reduction to n ≥ 8 a multiple of four; period and phase; turning a column (counterclockwise if the set covers the left half); swaps made of half turns of squares whose lower edges are at heights in sℤ (cost 8ℓ); Ψ defined as the list of moves ordered by the position of the line, including "the shifts of the line"; Steps 1–3 (non-interference, comparison with Ψ₀, cost 2n + 17J + 3).
+2. **Proof of Proposition 1.2.** Modelled on the stationary-harmonic paper. One paragraph gives the mechanism. Inside the proof come the reduction to n ≥ 8 a multiple of four, columns, and "our set", and then "We construct Ψ as follows": moves (a) the shifts of the line, (b) the swap at e + 3ℓ/4 (defined in the item, with **Figure 4**, `swap.pdf`, a schematic of one swap) and (c) the swap back or direct shift at e + ℓ/4, then the turn (defined in the item). Three sentences on one column follow, with **Figure 5** (`scales.pdf`, exact, arrows labelled "swap", "shifts", "swap, turn"). Then Step 1 gives the cost 2n + 17J + 3, Step 2 shows that the other columns stay in the gap, and Step 3 compares Ψ with Ψ₀ by two observations. No periods or phases: use the stripes A_h and "shifted down by".
 3. **Proof of Theorem 1.3.** Ψ is any sequence carrying A to A_ε; weighted distance with vertical distances divided by 1 + L; two points y and y + (0, ε/2); Steps 1–4 (Steps 2 and 3 for any two random points, each uniform). Ends with the HSSS quarter-turn result and the open question for general flows.
 4. **Appendix A, Smooth flows and the mixing scale.** Lemma A.1 (each move by a smooth flow; "This is standard; see, for example, …", then a short sketch with H = ½(x₁^{2p}+x₂^{2p})^{1/p}); proof of Theorem 1.1 (stripes of period at most ε², integration along vertical lines); Proposition A.2 (the lower bound for mixing up to scale ε; only Step 1 changes).
 
@@ -68,6 +68,7 @@ Before replacing text, check that the exact old string occurs once. Python with 
 - The intro opening currently follows Bill's paper in structure but not in wording; keep that distance (do not copy phrases from *Exponential mixing by shear flows*).
 
 **Figures**
+- The author's master style guide is `~/Dropbox/writing-style.md`; read it before editing prose. Its rules override the generic ones here where they conflict.
 - Include a figure only if it is genuinely needed. Figures should show the moves and the idea, not notation.
 - Captions: one plain sentence, no symbols, no "Left: … Middle: … Right: …" narration. The picture explains itself.
 - References to figures are sparing and always active in the sentence ("the two moves displayed in Figure 1", "as Figure 1 shows", "see Figure 3"), never a bare "(Figure 2)".
