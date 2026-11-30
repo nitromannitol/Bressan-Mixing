@@ -136,17 +136,11 @@ There is a constant $C > 0$ such that, for all $n,J \in \N$, there exists a sequ
 
 We prove Proposition~\ref{p.discrete} in Section~\ref{s.stripes}. By the routine approximation argument in Appendix~\ref{s.smooth}, this implies Theorem~\ref{t.main}.
 
-\subsection{Optimality for shifts and turns}\label{s.optimal}
+\subsection{Known lower bounds}\label{s.optimal}
 
 Theorem~\ref{t.main} would fail if the cost were measured in a slightly stronger norm. \citet*[Theorem~6.2]{cdl} proved Bressan's conjecture with the spatial $L^1$ norm of $D_xb$ replaced by the $L^p$ norm, for any $p>1$, and \citet*[Corollary~1.2]{hsss} proved it with the local Hardy space $h^1$ in place of $L^1$. The $L^1$ norm matters because the velocity of the multiscale construction jumps across the moving line, and such a jump is cheap in $L^1$ but expensive in $L^p$ for every $p>1$. \citet[Section~6]{hsss} used a jump of this kind to show that the estimate of \citet{cdl} fails in $L^1$.
 
-The multiscale construction requires a combination of both turns and shifts. Indeed, \citet[Theorem~7.1]{hsss} proved Bressan's conjecture for compositions of quarter turns of squares, and \citet[Theorem~1]{shears} proved it for shear flows, even when the direction of the shear changes in time. Our second main result is that, for the class of flows which arise from turns and shifts, no construction mixes faster (up to constants) than Proposition~\ref{p.discrete}.
-
-\begin{theorem}\label{t.lower}
-There are constants $c>0$ and $\varepsilon_0>0$ with the following property. If $\varepsilon\leq\varepsilon_0$ and $\nf1\varepsilon$ is an integer, then every sequence of shifts and turns that carries $A$ to $A_\varepsilon$ costs at least $c\log(1/\varepsilon)/\log\log(1/\varepsilon)$.
-\end{theorem}
-
-We prove Theorem~\ref{t.lower} in Section~\ref{s.lower}.
+The multiscale construction requires a combination of both turns and shifts. Indeed, \citet[Theorem~7.1]{hsss} proved Bressan's conjecture for compositions of quarter turns of squares, and \citet[Theorem~1]{shears} proved it for shear flows, even when the direction of the shear changes in time. We do not know whether the rate of Theorem~\ref{t.main} is optimal among all smooth incompressible flows.
 
 \subsection{Formalization}\label{s.formal}
 
@@ -154,7 +148,10 @@ The folder \texttt{lean} of
 \begin{center}
 \url{https://github.com/nitromannitol/Bressan-Mixing}
 \end{center}
-contains a Lean~4 formalization that verifies every theorem and proposition of this paper. It also proves several extensions, listed in its documentation.
+contains a Lean~4 formalization that verifies every theorem and proposition of this paper. It also proves several extensions, listed in its documentation, among them the following.
+\begin{itemize}
+\item Among compositions of turns, half turns of rectangles, and horizontal and vertical shears, which include the shifts, the rate of Theorem~\ref{t.main} is optimal.
+\end{itemize}
 
 \subsection*{Use of artificial intelligence}
 
@@ -212,50 +209,6 @@ It remains to show that the sequence of $D$ turns $A_w$ into $A_\varepsilon$ on 
 \emph{Step 2.} We show that the sequence of the torus costs at most $n+23J$. Its shifts (a) cost $n\varepsilon$ each, one for each of the $\nf1\varepsilon$ columns of width $\varepsilon$, so $n$ in all. In the sequence of a column of width $w>\varepsilon$, the moves (i), (ii) and (iv) cost at most $23w$. Indeed, the two shifts (i) cost $w$ each, and the turns of the subcolumns cost $w$ in all. An exchange makes five half turns of squares of side $\ell$ in each of the $\nf1\ell$ rows, and a half turn costs $2\ell^2$, so an exchange costs $10\ell$ and the at most $2n$ exchanges cost at most $20w$. The columns of each of the $J$ widths $w>\varepsilon$ have total width $1$, so these moves cost at most $23J$ in all.
 
 Since $A=A_1$ and the torus is the column of width $1$, Steps~1 and~2 prove Proposition~\ref{p.discrete}.
-
-\section{Proof of Theorem~\ref{t.lower}}\label{s.lower}
-
-Let $\Psi$ be a sequence of shifts and turns that carries $A$ to $A_\varepsilon$. We adapt the argument of \citet{cdl} for flows. We apply the inverses of the moves of $\Psi$, one at a time, to two nearby points, and follow the distance between them. If vertical distances are given less weight, each shift or turn increases this distance, on average, only a little. Let $L\coloneqq\log(1/\varepsilon)$. For $y,z\in \T^2$, let $d_1(y,z)$ and $d_2(y,z)$ be the distances in $\R/\Z$ between their first coordinates and between their second coordinates, and let
-\begin{equation*}
-d(y,z)\coloneqq\max\Bigl\{\varepsilon,\,d_1(y,z),\,\frac{d_2(y,z)}{1+L}\Bigr\}\,.
-\end{equation*}
-Let $y$ be a uniformly random point of $\T^2$, and let $z\coloneqq y+(0,\nf\varepsilon2)$. Since shifts and turns preserve area, the images of $y$ and of $z$ under every sequence of moves are uniform on $\T^2$.
-
-\begin{proof}[Proof of Theorem~\ref{t.lower}]
-\emph{Step 1.} We show that
-\begin{equation}\label{e.gain}
-\mathbb E\log\frac{d(\Psi^{-1}y,\Psi^{-1}z)}{d(y,z)}\geq\frac14\log\frac1{8(1+L)\varepsilon}\,.
-\end{equation}
-At the start $d(y,z)=\varepsilon$, and $d\geq\varepsilon$ always, so the logarithm is nonnegative. Exactly one of $y$ and $z$ lies in $A_\varepsilon$, so exactly one of $\Psi^{-1}y$ and $\Psi^{-1}z$ lies in $A$. The point $\Psi^{-1}y$ is uniform, so with probability $\nf14$ its second coordinate lies in $[\nf18,\nf38]$. Then $\Psi^{-1}y$ lies in $A$, so $\Psi^{-1}z$ does not, and $d_2(\Psi^{-1}y,\Psi^{-1}z)\geq\nf18$. In that case $d\geq\nf1{8(1+L)}$, which gives~\eqref{e.gain}.
-
-\emph{Step 2.} We show that if $y$ and $z$ are random points, each uniform on $\T^2$, then a shift $\phi$ by $s$ satisfies
-\begin{equation}\label{e.shear}
-\mathbb E\log^+\frac{d(\phi(y),\phi(z))}{d(y,z)}\leq4s\,.
-\end{equation}
-The shift fixes the first coordinates $y_1$ and $z_1$. It changes $d_2$ only if an edge of the strip lies within distance $d_1(y,z)$ of $y_1$, and then by at most $s$. Let $m\coloneqq\max(\varepsilon,d_1(y,z))\leq\nf12$, and for $t>0$ let $N(y_1,t)$ be the number of edges of the strip within distance $t$ of $y_1$. Since $d\geq m$ and $\log(1+x)\leq x$, the left side of~\eqref{e.shear} is at most $s\,\mathbb E N(y_1,d_1)/((1+L)m)$. Writing $\nf1m=2+\int_m^{\nf12}t^{-2}\,dt$ and using $N\leq2$, we get
-\begin{equation*}
-\frac{N(y_1,d_1)}m\leq4+\int_\varepsilon^{\nf12}\frac{N(y_1,t)}{t^2}\,dt\,.
-\end{equation*}
-Since $y_1$ is uniform on $\R/\Z$, the average of $N(y_1,t)$ is at most $4t$. Taking expectations gives $\mathbb E N(y_1,d_1)/m\leq4(1+L)$, which proves~\eqref{e.shear}.
-
-\emph{Step 3.} We show that if $y$ and $z$ are random points, each uniform on $\T^2$, then a turn $\phi$ of a square of side $s$ satisfies
-\begin{equation}\label{e.turn}
-\mathbb E\log^+\frac{d(\phi(y),\phi(z))}{d(y,z)}\leq Cs^2(1+\log L)\,.
-\end{equation}
-Let $D\coloneqq\max(\varepsilon,d_1,d_2)$, so that $D/(1+L)\leq d\leq D$. If both points lie in the square, the turn exchanges $d_1$ and $d_2$, so it does not change $D$, and $d$ grows by a factor at most $1+L$. If only $y$ lies in the square, let $\delta$ be its distance to the boundary of the square. Then $D\geq\delta$, and the turn moves $y$ by at most $2s$, so $d$ grows by a factor at most $(1+L)(1+\nf{2s}\delta)$. The same holds with the two points exchanged. Since each point is uniform and the square has area $s^2$, the left side of~\eqref{e.turn} is at most
-\begin{equation*}
-2s^2\log(1+L)+2\int\log\Bigl(1+\frac{2s}{\delta(x)}\Bigr)\,dx\,,
-\end{equation*}
-where the integral is over the square and $\delta(x)$ is the distance from $x$ to its boundary. Bounding $\log(1+\nf{2s}{\delta(x)})$ by the sum of the four corresponding terms for the distances to the four sides, each of which integrates to at most $s\int_0^s\log(1+\nf{2s}t)\,dt\leq Cs^2$, gives~\eqref{e.turn}.
-
-\emph{Step 4.} We conclude. Let $\rho$ and $\sigma$ be the total costs of the turns and of the shifts of $\Psi$. The inverse of a move is a move of the same cost, and after each move the two points are still uniform. The logarithm in~\eqref{e.gain} is at most the sum of the positive parts of its increments over the moves, so~\eqref{e.gain}, \eqref{e.shear} and~\eqref{e.turn} give
-\begin{equation}\label{e.budget}
-\frac14\log\frac1{8(1+L)\varepsilon}\leq2\sigma+C\rho(1+\log L)\,.
-\end{equation}
-If $\varepsilon$ is small, the left side is at least $\nf L8$. Since $\rho+\sigma$ is the cost of $\Psi$, this gives the theorem.
-\end{proof}
-
-For quarter turns of squares alone, \citet[Theorem~7.1]{hsss} proved the stronger lower bound $c\log(1/\varepsilon)$ for mixing down to scale $\varepsilon$. We do not know whether the rate of Theorem~\ref{t.main} is optimal among all smooth incompressible flows.
 
 \appendix
 
