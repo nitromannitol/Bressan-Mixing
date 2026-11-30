@@ -160,21 +160,24 @@ The construction in this paper was found entirely by AI agents, in a loop betwee
 
 \section{Proof of Proposition~\ref{p.discrete}}\label{s.stripes}
 
-We may assume that $n$ is even. Let $h_\mathrm{min}\coloneqq n^{-J}$, and let $D=([a,a+w]\times\R)\bmod\Z^2$ be a column of width $w\in\{h_\mathrm{min},nh_\mathrm{min},\dots,1\}$. If $w>h_\mathrm{min}$, let
+We may assume that $n$ is even, and we let $h_\mathrm{min}\coloneqq n^{-J}$. For every column $D=([a,a+w]\times\R)\bmod\Z^2$ whose width $w$ is one of $h_\mathrm{min},nh_\mathrm{min},\dots,1$, we define a sequence of moves $\refine(D)$, by recursion on $w$.
+
+If $w=h_\mathrm{min}$, then $\refine(D)$ moves the part of the torus to the right of the midpoint of $D$ down by $\nf{nw}2$:
 \begin{equation*}
-D_i\coloneqq([a+(i-1)\ell,a+i\ell]\times\R)\bmod\Z^2\quad\text{for }i=1,\dots,n\,,\qquad\text{where }\ell\coloneqq\nf wn\,,
+\refine(D)\coloneqq\text{the shift of }([a+\nf w2,1]\times\R)\bmod\Z^2\text{ down by }\nf{nw}2\,.
 \end{equation*}
-and use the following moves:
+
+If $w>h_\mathrm{min}$, we cut $D$ into the $n$ columns
+\begin{equation*}
+D_i\coloneqq([a+(i-1)\ell,a+i\ell]\times\R)\bmod\Z^2\,,\qquad i=1,\dots,n\,,\qquad\text{where }\ell\coloneqq\nf wn\,,
+\end{equation*}
+numbered from left to right, and we use the following moves on each of them:
 \begin{itemize}
 \item $\shift(D_i)$ moves the right half of $D_i$ down by $\nf w2$;
 \item $\turn(D_i)$ turns each square of side $\ell$ in $D_i$ with lower edge $y\in\ell\Z$ by a quarter turn, counterclockwise if $y\bmod w<\nf w2$ and clockwise otherwise;
 \item $\swap(D_i)$ turns each square of side $\ell$ with lower edge in $\ell\Z$ by a half turn in the columns of width $\ell$ whose left edges lie at $-\nf\ell2$, $\nf\ell2$, $0$, $-\nf\ell2$, $\nf\ell2$ from the left edge of $D_i$, in this order.
 \end{itemize}
-Figure~\ref{f.refine} shows $\shift(D_i)$ and $\turn(D_i)$, and Figure~\ref{f.swap} shows $\swap(D_i)$. We define $\refine(D)$ by recursion on $w$. If $w=h_\mathrm{min}$,
-\begin{equation*}
-\refine(D)\coloneqq\text{the shift of }([a+\nf w2,1]\times\R)\bmod\Z^2\text{ down by }\nf{nw}2\,,
-\end{equation*}
-and if $w>h_\mathrm{min}$,
+Figure~\ref{f.refine} shows $\shift(D_i)$ and $\turn(D_i)$, and Figure~\ref{f.swap} shows the effect of $\swap(D_i)$. We then let
 \begin{equation}\label{e.recursion}
 \begin{split}
 \refine(D)\coloneqq{}&\shift(D_n)\,\turn(D_n)\,\refine(D_n)\,\shift(D_{n-1})\,\turn(D_{n-1})\\
