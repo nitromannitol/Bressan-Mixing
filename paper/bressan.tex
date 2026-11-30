@@ -147,7 +147,7 @@ The proofs in this paper were found by AI agents, in a loop between GPT-6.2 Astr
 
 \section{Proof of Proposition~\ref{p.discrete}}\label{s.stripes}
 
-We build the multiscale construction of the introduction bottom up. The construction for $J-1$, scaled down by the factor $n$, refines a column of width $\nf1n$ from stripes of period $\nf1n$ to stripes of period $n^{-J}$. The construction for $J$ runs one such copy in each column of width $\nf1n$, from right to left, and in between makes the swaps and turns that refine the columns of width $\nf1n$ themselves.
+We present the multiscale construction described in the introduction by a bottom-up recursion. The construction for $J-1$, scaled down by the factor $n$, refines a column of width $\nf1n$ from stripes of period $\nf1n$ to stripes of period $n^{-J}$. The construction for $J$ runs one such copy in each column of width $\nf1n$, from right to left, and in between makes the swaps and turns that refine the columns of width $\nf1n$ themselves.
 
 We may assume that $n$ is a multiple of four, since increasing $n$ to the least such integer decreases $n^{-J}$ and changes $n+J$ by at most a constant factor. Let $\ell\coloneqq\nf1n$. For $1\leq k\leq n$, let $C_k\coloneqq[(k-1)\ell,k\ell)\times(\R/\Z)$ be the columns of width $\ell$, and let $R_k\coloneqq[k\ell-\nf\ell2,k\ell)\times(\R/\Z)$ be the right half of $C_k$. For $k\leq n-2$, let $P_k\coloneqq[(k+1)\ell,(k+1)\ell+\nf\ell2)\times(\R/\Z)$ be the left half of $C_{k+2}$. A square of side $s$ always has its lower edge at a height in $s\Z$. Besides shifts, we use two combinations of turns.
 \begin{itemize}
