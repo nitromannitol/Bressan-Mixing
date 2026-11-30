@@ -11,14 +11,20 @@
 \newcommand{\nf}{\nicefrac}
 \newcommand{\T}{\mathbb T}
 \newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
 \newcommand{\R}{\mathbb R}
 \newcommand{\one}{\mathbf 1}
+\newcommand{\BV}{\mathrm{BV}}
 \newcommand{\red}[1]{\textcolor{red}{#1}}
+
+\DeclareMathOperator{\mix}{mix}
+\DeclarePairedDelimiter\ceil{\left\lceil}{\right\rceil}
+\DeclarePairedDelimiter\floor{\left\lfloor}{\right\rfloor}
 
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{lemma}[theorem]{Lemma}
-\newtheorem*{conjecture}{Conjecture}
+\newtheorem{conjecture}[theorem]{Conjecture}
 \numberwithin{equation}{section}
 
 \title[Superexponential mixing with shears and rotations]{Superexponential mixing with shears and rotations}
@@ -29,7 +35,7 @@
 \begin{document}
 
 \begin{abstract}
-We show that smooth incompressible flows on the torus can mix superexponentially fast in the $L^1$ norm of their velocity gradient. This answers a question of \citet{bressan}, who conjectured that mixing is at most exponentially fast. Among compositions of shears and rotations, our rate is optimal.
+We construct an incompressible flow on the torus that mixes superexponentially fast in the $L^1$ norm of the velocity gradient. This answers a question of \citet{bressan}, who conjectured an exponential bound.
 \end{abstract}
 
 \maketitle
@@ -40,46 +46,47 @@ We study how well the flow of a divergence-free vector field $b\colon[0,1]\times
 \begin{equation*}
 A\coloneqq\{x=(x_1,x_2)\in\T^2:0\leq x_2<\nf12\}
 \end{equation*}
-with the upper half at a given cost. The cost of stirring is
+with the upper half for a given cost. The cost of stirring is given by
 \begin{equation*}
-\|D_xb\|_{L^1}=\int_0^1\int_{\T^2}|D_xb(t,x)|\,dx\,dt\,,
+\|D_xb\|_{L^1}=\int_0^1\int_{\T^2}|D_xb(t,x)|\,dx\,dt\,.
 \end{equation*}
-where $|D_xb|$ is the Frobenius norm of the spatial derivative of $b$. The flow of $b$ is the map $\Phi\colon[0,1]\times\T^2\to\T^2$ that solves $D_t\Phi(t,x)=b(t,\Phi(t,x))$ with $\Phi(0,x)=x$. We write $|\Omega|$ for the area of a set $\Omega\subseteq\T^2$.
+The flow associated to $b$ is the map $\Phi\colon[0,1]\times\T^2\to\T^2$ that solves $D_t\Phi(t,x)=b(t,\Phi(t,x))$ with $\Phi(0,x)=x$.
 
-Mixing is commonly measured in two ways. The functional mixing scale is the $H^{-1}$ norm of $\one_{\Phi(1,A)}-\nf12$, where the $H^{-1}$ norm of an integrable function $\theta\colon \T^2\to\R$ is
+Following~\citet{bressan}, we define the geometric mixing scale. Fix $0<\kappa<\nf12$. We say that $\Phi(1,\cdot)$ \textbf{mixes the set $A$ down to scale $\varepsilon$} if every ball $B$ of radius $\varepsilon$ in $\T^2$ satisfies
 \begin{equation*}
-\|\theta\|_{H^{-1}}\coloneqq\sup\biggl\{\int_{\T^2}\theta u:u\colon \T^2\to\R\text{ smooth},\ \int_{\T^2}(u^2+|\nabla u|^2)\leq1\biggr\}\,.
+\kappa|B|\leq|B\cap \Phi(1,A)|\leq(1-\kappa)|B|\,,
 \end{equation*}
-The geometric mixing scale is related to it but not equivalent: it is the radius of the balls in which $\Phi(1,A)$ is mixed. Fix $0<\kappa<\nf12$. We say that $\Phi(1,\cdot)$ \textbf{mixes the set $A$ up to scale $\varepsilon$} if every ball $B$ of radius $\varepsilon$ in $\T^2$ satisfies
-\begin{equation*}
-\kappa|B|\leq|B\cap \Phi(1,A)|\leq(1-\kappa)|B|\,.
-\end{equation*}
-\citet{bressan} conjectured that this scale is at least $\exp(-C\|D_xb\|_{L^1})$. In other words, mixing is at most exponentially fast in the cost.
+where $|B|$ denotes the Lebesgue measure of $B$.
+We write $\mix(b)$ to denote the smallest scale $\varepsilon$ that $\Phi(1, \cdot)$ mixes $A$ down to.
 
-\begin{conjecture}[{\citet[Conjecture~1]{bressan}}]
+\citet{bressan} conjectured that the mixing scale decays no faster than exponentially in the cost.
+
+\begin{conjecture}[{\citet[Conjecture~1]{bressan}}]\label{conj:bressan}
 Let $b$ be a smooth vector field on $\T^2$, and assume that its flow $\Phi$ is nearly incompressible; that is, for some $\kappa'>0$,
 \begin{equation*}
 \kappa'|\Omega|\leq|\Phi(t,\Omega)|\leq\frac1{\kappa'}|\Omega|
 \end{equation*}
-for all $\Omega\subseteq \T^2$ and $t\in[0,1]$. Then there is a constant $C$ depending only on $\kappa$ and $\kappa'$ such that, if $\Phi(1,\cdot)$ mixes the set $A$ up to scale $\varepsilon$, then
+for all $\Omega\subseteq \T^2$ and $t\in[0,1]$. Then there is a constant $C$, depending only on $\kappa$ and $\kappa'$, such that
 \begin{equation*}
-\|D_xb\|_{L^1}\geq C|\log\varepsilon|\,.
+\mix(b) \geq \exp\left(-C\|D_xb\|_{L^1}\right)\,.
 \end{equation*}
 \end{conjecture}
 
 
 \subsection{Superexponential mixing}\label{s.super}
 
-Our main result is that Bressan's mixing conjecture is false.
+Our main result is the construction of a superexponential mixer, disproving Conjecture~\ref{conj:bressan}.
 
 \begin{theorem}\label{t.main}
-There are constants $c>0$ and $M_0$ with the following property. For every $M\geq M_0$, there is a smooth divergence-free vector field $b$ on $[0,1]\times \T^2$ with $\|D_xb\|_{L^1}\leq M$ whose flow satisfies, with $\varepsilon\coloneqq e^{-cM\log M}$,
+There is a constant $C>0$ such that, for every $M \geq 1$, there is a smooth divergence-free vector field $b$ on $[0,1]\times \T^2$ with $\|D_xb\|_{L^1}\leq CM$ whose flow satisfies
 \begin{equation*}
-\biggl|\frac{|B\cap \Phi(1,A)|}{|B|}-\frac12\biggr|\leq\varepsilon\quad\text{for every ball $B$ of radius $\varepsilon$}\qquad\text{and}\qquad\Bigl\|\one_{\Phi(1,A)}-\frac12\Bigr\|_{H^{-1}}\leq\varepsilon\,.
+\biggl|\frac{|B\cap \Phi(1,A)|}{|B|}-\frac12\biggr|\leq\varepsilon\quad\text{for every ball $B$ of radius $\varepsilon$}\,,
 \end{equation*}
+where $\varepsilon\coloneqq e^{-M\log M}$.
 \end{theorem}
 
-We now briefly describe the main idea of the construction, which uses the two moves displayed in Figure~\ref{f.refine}. A \textbf{shift} moves a vertical strip up or down by a distance $s$ and costs $2s$. A \textbf{turn} rotates a square of side length $\ell$ by a quarter turn and costs $\ell^2$.
+We now briefly describe the main idea of the construction, which uses the two moves displayed in Figure~\ref{f.refine}. A \textbf{shift} moves a vertical strip $([a, b] \times \R) \mod \Z^2$ up or down by a distance $s$ and costs $2s$. A \textbf{turn} rotates a square of side length $\ell$ by a quarter turn and costs $\ell^2$.
+The costs are proportional to the $\BV$ norm of a divergence-free velocity field which realizes each corresponding move as its flow map. The velocity can then be mollified at an arbitrarily small radius to obtain a smooth vector field without increasing the cost of stirring by more than a constant factor, so any construction with these moves corresponds to a smooth divergence-free velocity field which mixes at the same rate; see Appendix~\ref{s.smooth} for details of the approximation.
 
 \begin{figure}[ht]
 \centering
@@ -91,9 +98,10 @@ For $h>0$ with $\nf1h$ an integer, let
 \begin{equation*}
 A_h\coloneqq\{x\in \T^2:0\leq x_2\bmod h<\nf h2\}
 \end{equation*}
-be the horizontal stripes of period $h$, so $A_1=A$. To prove Theorem~\ref{t.main}, it is enough to carry $A$ to $A_{\varepsilon^2}$.
+be the horizontal stripes of period $h$, so $A_1=A$. To prove Theorem~\ref{t.main}, it suffices to carry $A$ to $A_{\varepsilon^2}$.
 
-Figure~\ref{f.naive} shows a direct, but suboptimal attempt at a construction. We start with $A_1=A$, and in each step, given $A_h$, we convert it to $A_{h/n}$ for an even integer $n$; Figure~\ref{f.refine} displays one step for $n=4$. We cut the torus into columns of width $\nf hn$, shift the right half of every column down by $\nf h2$, and turn every square of side $\nf hn$. The turns cost $1$ and the shifts cost $n$, so each step costs about $n$. To reach $A_{\varepsilon^2}$, we need $J=2\log(1/\varepsilon)/\log n$ steps, and optimizing over $n$ gives a cost of order $\log(1/\varepsilon)$, which is exactly the rate in Bressan's conjecture.
+Figure~\ref{f.naive} shows a direct attempt at a construction. We start with $A_1=A$, and in each step, given $A_h$, we convert it to $A_{h/n}$ for an even integer $n$; Figure~\ref{f.refine} displays one step for $n=4$. We cut the torus into columns of width $\nf hn$, shift the right half of every column down by $\nf h2$, and turn every grid square of side length $\nf hn$. The turns cost $1$ and the shifts cost $n$, so each step costs about $n$. To reach $A_{\varepsilon^2}$, we need $J=2\log(1/\varepsilon)/\log n$ steps, and optimizing over $n$ gives a cost of order $\log(1/\varepsilon)$, which is exactly the rate in Bressan's conjecture.
+Indeed, when $n=2$ this construction is nearly identical to the example in Figure 2 of~\citet{bressan-online}.
 
 \begin{figure}[ht]
 \centering
@@ -101,9 +109,20 @@ Figure~\ref{f.naive} shows a direct, but suboptimal attempt at a construction. W
 \caption{Two steps of the direct attempt: in each, the right halves of the columns are shifted down, and then the squares are turned by a quarter turn.}\label{f.naive}
 \end{figure}
 
-The key observation that lets us improve on the direct attempt is that one sequence of shifts, of total cost $n$, can replace the shifts of all $J$ steps. We move a vertical line $\{x_1=t\}$ from $t=1$ to $t=0$ in small increments. Each time the line moves left, we shift the strip $\{t<x_1<1\}$ to its right down by $\nf n2$ times the length of the increment. A set that stays to the right of the line while the line moves a distance $\ell$ therefore moves down by $\nf{n\ell}2$. This is precisely how far the direct attempt shifts the right half of a column of width $\ell$.
+In the construction above we think of the aspect ratio $n$ as a constant; indeed, the total cost is $(1+n) \log_n (1/\varepsilon)$, which grows as $n$ is taken larger, so to minimize cost we should choose $n$ to be small.
+When $n$ is instead taken large, most of the cost corresponds to shift moves. If we could somehow ignore the cost of the shifts, we are left with $\log_n(1/\varepsilon)$ cost, which looks promising if we can choose $n$ to grow with $1/\varepsilon$.
 
-To exploit this, we use turns to move the right half of each column of width $\ell$ to the right of the line, and we return it once the line has moved a distance $\ell$. Figure~\ref{f.shared} shows the resulting multiscale construction, which we describe in detail in Section~\ref{s.stripes}. The turns cost only a constant at each step, so the total cost is of order $n+J$. Taking $n=J$ gives stripes of period $J^{-J}=e^{-J\log J}$ at a cost of order $J$.
+The key observation is that shifts at the smallest scale can carry over to replace shifts at all larger scales. To mix down to scale $\varepsilon^2$, choose an aspect ratio $n \in \N$. We mix down to the slightly smaller scale
+\begin{equation*}
+h_\mathrm{min} \coloneq \exp\left(\floor{\frac{\log \varepsilon^2}{\log n}}\log n\right)\,.
+\end{equation*}
+We move a vertical line $\{x_1=t\}$ from $t=1$ to $t=0$ in increments of $h_\mathrm{min}$. Each time the line moves left, we shift the strip $\{t<x_1<1\}$ down by $\nf{n h_\mathrm{min}}{2}$. A set that stays to the right of the line while the line moves a distance $\ell$ therefore moves down by $\nf{n\ell}2$. This is precisely how far the direct attempt shifts the right half of a column of width $\ell$.
+
+To exploit this, we use turns to move the right half of each $n$-adic column of width $\ell$ to the right of the line, and we return it once the line has moved a distance $\ell$. Figure~\ref{f.shared} shows the resulting multiscale construction, which we describe in detail in Section~\ref{s.stripes}. As in the direct attempt, turns incur constant cost at each scale and the shifts cost a total of $\approx n$, so the total cost is of order
+\begin{equation*}
+  \frac{\log(1/\varepsilon)}{\log n} + n \approx \frac{\log(1/\varepsilon)}{\log \log(1/\varepsilon)}
+\end{equation*}
+when $n \approx \log(1/\varepsilon)/\log \log(1/\varepsilon)$ is taken to balance the terms.
 
 \begin{figure}[ht]
 \centering
@@ -281,6 +300,12 @@ If $\varepsilon$ is small, the left side is at least $\frac\kappa{16}L$, so $\nf
 A.~Bressan.
 \newblock A lemma and a conjecture on the cost of rearrangements.
 \newblock \emph{Rend. Sem. Mat. Univ. Padova}, 110:97--102, 2003.
+
+\bibitem[Bressan(2006)]{bressan-online}
+Alberto Bressan,
+\emph{Prize offered for the solution of a problem on mixing flows},
+2006.
+\url{https://bpb-us-e1.wpmucdn.com/sites.psu.edu/dist/c/168431/files/2023/07/prize1.pdf}.
 
 \bibitem[Cooperman(2023)]{shears}
 W.~Cooperman.
