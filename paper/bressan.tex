@@ -84,7 +84,7 @@ We now briefly describe the main idea of the construction, which uses the two mo
 \begin{figure}[ht]
 \centering
 \includegraphics[width=0.4\textwidth]{figures/refine}
-\caption{A shift of the right half of a column by half a period, followed by quarter turns of its squares.}\label{f.refine}
+\caption{A shift of the right half of a column down by half a period, followed by quarter turns of its squares.}\label{f.refine}
 \end{figure}
 
 For $h>0$ with $\nf1h$ an integer, let
@@ -93,15 +93,15 @@ A_h\coloneqq\{x\in \T^2:0\leq x_2\bmod h<\nf h2\}
 \end{equation*}
 be the horizontal stripes of period $h$, so $A_1=A$. It is enough to carry $A$ to $A_{\varepsilon^2}$.
 
-Figure~\ref{f.naive} shows a first attempt. We start with $A_1=A$, and in each step, given $A_h$, we convert it to $A_{h/n}$ for an even integer $n$; Figure~\ref{f.refine} displays one step for $n=4$. We cut the torus into columns of width $\nf hn$, shift the right half of every column by $\nf h2$, and turn every square of side $\nf hn$. The turns cost $1$ and the shifts cost $n$, so $J$ steps of this carry $A$ to $A_{n^{-J}}$ at a cost of about $nJ$. For every choice of $n$, this is at least a constant times $\log(n^J)$, which is exactly the rate in Bressan's conjecture.
+Figure~\ref{f.naive} shows a first attempt. We start with $A_1=A$, and in each step, given $A_h$, we convert it to $A_{h/n}$ for an even integer $n$; Figure~\ref{f.refine} displays one step for $n=4$. We cut the torus into columns of width $\nf hn$, shift the right half of every column down by $\nf h2$, and turn every square of side $\nf hn$. The turns cost $1$ and the shifts cost $n$, so $J$ steps of this carry $A$ to $A_{n^{-J}}$ at a cost of about $nJ$. For every choice of $n$, this is at least a constant times $\log(n^J)$, which is exactly the rate in Bressan's conjecture.
 
 \begin{figure}[ht]
 \centering
 \includegraphics[width=\textwidth]{figures/naive}
-\caption{Two steps of the first attempt, each made of shifts of the right halves of the columns followed by quarter turns of the squares.}\label{f.naive}
+\caption{Two steps of the first attempt: in each, the right halves of the columns are shifted down, and then the squares are turned by a quarter turn.}\label{f.naive}
 \end{figure}
 
-The key observation is that the shifts, which make the first attempt expensive, can be shared between the steps. Figure~\ref{f.shared} shows the multiscale construction, which carries out the same steps column by column as the line $\{x_1=t\}$ moves from $t=1$ to $t=0$ and everything to its right moves down $n$ times as fast. Since each right half is shifted by $n$ times half the width of its column, this one motion, of cost $2n$, makes the shifts of every step. The total cost is then of order $n+J$, and $n=J$ gives stripes of period $J^{-J}=e^{-J\log J}$ at a cost of order $J$.
+The key observation is that the shifts, which make the first attempt expensive, can be shared between the steps. Figure~\ref{f.shared} shows the multiscale construction, which carries out the same steps column by column as the line $\{x_1=t\}$ moves from $t=1$ to $t=0$ and everything to its right moves down $n$ times as fast. Since each right half is shifted down by $n$ times half the width of its column, this one motion, of cost $2n$, makes the shifts of every step. The total cost is then of order $n+J$, and $n=J$ gives stripes of period $J^{-J}=e^{-J\log J}$ at a cost of order $J$.
 
 \begin{figure}[ht]
 \centering
