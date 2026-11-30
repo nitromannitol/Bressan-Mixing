@@ -67,7 +67,6 @@ for all $\Omega\subseteq \T^2$ and $t\in[0,1]$. Then there is a constant $C$ dep
 \end{equation*}
 \end{conjecture}
 
-\citet*[Theorem~6.2]{cdl} proved the conjecture with the spatial $L^1$ norm of $D_xb$ replaced by the $L^p$ norm, for any $p>1$, and \citet*[Corollary~1.2]{hsss} obtained it with the local Hardy space $h^1$ in place of $L^1$. The conjecture also holds for flows that only rotate or only shear: \citet[Theorem~7.1]{hsss} proved this bound for compositions of quarter turns of squares, and \citet[Theorem~1]{shears} proved it for shear flows, in which the direction of the shear may change in time. It was unclear whether the conjecture holds for general flows.
 
 \subsection{Superexponential mixing}\label{s.super}
 
@@ -121,7 +120,7 @@ There is a constant $C$ with the following property. For all integers $n,J\geq1$
 
 We prove Proposition~\ref{p.discrete} in Section~\ref{s.stripes}. By a routine approximation argument, which we give in Appendix~\ref{s.smooth}, this implies Theorem~\ref{t.main}.
 
-The construction uses the $L^1$ norm in an essential way. The velocity jumps across the moving line, and such a jump is cheap in $L^1$ but expensive in $L^p$ for every $p>1$, and for $p>1$ the conjecture holds \citep{cdl}. \citet[Section~6]{hsss} used a jump of this kind to show that the estimate of \citet{cdl} fails in $L^1$.
+The construction uses the $L^1$ norm in an essential way. The velocity jumps across the moving line, and such a jump is cheap in $L^1$ but expensive in $L^p$ for every $p>1$, and for $p>1$ the conjecture holds \citep{cdl}. \citet*[Section~6]{hsss} used a jump of this kind to show that the estimate of \citet{cdl} fails in $L^1$.
 
 \subsection{Optimality for shifts and turns}\label{s.optimal}
 
@@ -132,6 +131,10 @@ There are constants $c>0$ and $\varepsilon_0>0$ with the following property. If 
 \end{theorem}
 
 We prove Theorem~\ref{t.lower} in Section~\ref{s.lower}. The same bound holds for mixing up to scale $\varepsilon$, by Proposition~\ref{p.scale}. The Lean repository of this project, linked in Section~\ref{s.formal}, proves it more generally, for sequences of turns, half turns of rectangles, and horizontal and vertical shears, which include the shifts.
+
+\subsection{Related work}
+
+\citet*[Theorem~6.2]{cdl} proved the conjecture with the spatial $L^1$ norm of $D_xb$ replaced by the $L^p$ norm, for any $p>1$, and \citet[Corollary~1.2]{hsss} obtained it with the local Hardy space $h^1$ in place of $L^1$. The conjecture also holds for flows that only rotate or only shear: \citet[Theorem~7.1]{hsss} proved this bound for compositions of quarter turns of squares, and \citet[Theorem~1]{shears} proved it for shear flows, in which the direction of the shear may change in time.
 
 \subsection{Formalization}\label{s.formal}
 
