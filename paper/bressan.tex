@@ -101,15 +101,15 @@ Figure~\ref{f.naive} shows a direct, but suboptimal attempt at a construction. W
 \caption{Two steps of the direct attempt: in each, the right halves of the columns are shifted down, and then the squares are turned by a quarter turn.}\label{f.naive}
 \end{figure}
 
-The key observation which lets us improve this is that the shifts, the expensive part of the direct attempt, can be shared between the steps. In a column of width $\ell$, the right half is shifted down by $\nf{n\ell}2$, which is proportional to $\ell$. So a single motion makes all the shifts: the line $\{x_1=t\}$ moves from $t=1$ to $t=0$, and everything to its right moves down $n$ times as fast, so a strip that stays to the right of the line while the line moves by $\nf\ell2$ moves down by exactly $\nf{n\ell}2$.
+The key observation which lets us improve this is that the shifts, the expensive part of the direct attempt, can be shared between the steps. A column of width $\ell$ needs its right half shifted down by $\nf{n\ell}2$, an amount proportional to $\ell$, and one motion supplies all of these shifts at once. The line $\{x_1=t\}$ moves from $t=1$ to $t=0$, and everything to its right moves down $n$ times as fast. Anything that stays to the right of the line while the line moves by $\nf\ell2$ therefore moves down by exactly $\nf{n\ell}2$.
 
-Figure~\ref{f.shared} shows the multiscale construction, which uses this motion. To the right of the line the stripes are already thin, and each column of width $\ell$ is refined just before the line reaches it.
+Figure~\ref{f.shared} shows the multiscale construction, which is built around this motion. The stripes to the right of the line are already thin, and each column of width $\ell$ is refined just before the line reaches it, in three stages.
 \begin{enumerate}
-\item Its right half is exchanged, by turns, with a strip of the same width to the right of the line.
-\item While the line moves by $\nf\ell2$, this strip moves down by $\nf{n\ell}2$.
-\item The two strips are exchanged back, and the squares of the column are turned.
+\item Turns exchange its right half with a strip of the same width to the right of the line.
+\item While the line moves by $\nf\ell2$, the right half, now in that strip, moves down by $\nf{n\ell}2$.
+\item Turns exchange the two strips back, and then the squares of the column are turned.
 \end{enumerate}
-The narrower columns inside it are then refined in the same way as the line passes over them; Figure~\ref{f.scales} shows these steps for one column. The motion of the line costs $2n$ in total and the exchanges cost a constant at each step, so the total cost is of order $n+J$, and $n=J$ gives stripes of period $J^{-J}=e^{-J\log J}$ at a cost of order $J$.
+As the line passes over the column, the narrower columns inside it are refined in the same way. Figure~\ref{f.scales} shows this for one column. The motion of the line costs $2n$ in total, and the exchanges cost a constant at each step. The total cost is therefore of order $n+J$, and taking $n=J$ gives stripes of period $J^{-J}=e^{-J\log J}$ at a cost of order $J$.
 
 \begin{figure}[ht]
 \centering
