@@ -280,6 +280,43 @@ def swap():
     plt.close(fig)
 
 
+def recursion():
+    """The recursion for n = 4, computed exactly: the construction with J = 1
+    when the line is halfway across the torus (position 1/2), and the
+    construction with J = 2 when the line is halfway across the third column
+    (position 5/8). The square [1/2, 3/4) x [0, 1/4) of the second picture,
+    magnified four times, is the first picture, which we check."""
+    n = 4
+    pics = []
+    for J, N, p in ((1, 32, Fr(1, 2)), (2, 128, Fr(5, 8))):
+        X, Y = np.meshgrid(np.arange(N), np.arange(N), indexing='ij')
+        M = Y < N // 2
+        for m in _construction(n, J, N):
+            if m[0] > p:
+                M = m[4](M)
+        pics.append((N, p, M))
+    (N1, p1, M1), (N2, p2, M2) = pics
+    assert np.array_equal(M2[64:96, 0:32], M1), 'the square is not the shrunken copy'
+    gap = 0.18
+    W = 2 + gap
+    fig = plt.figure(figsize=(4.6, 4.6 / W))
+    ax = fig.add_axes([0, 0, 1, 1])
+    ax.set_xlim(-0.01, W + 0.01)
+    ax.set_ylim(-0.01, 1.01)
+    ax.set_aspect('equal')
+    ax.axis('off')
+    ORANGE = '#E8892B'
+    for k, (N, p, M) in enumerate(pics):
+        ox = k * (1 + gap)
+        ax.add_patch(Rectangle((ox, 0), 1, 1, facecolor=PALE, linewidth=0))
+        blue_patch(ax, M, ox, 0, 1 / N)
+        ax.plot([ox + float(p)] * 2, [0, 1], color=ORANGE, linewidth=1.4, solid_capstyle='butt')
+    ox = 1 + gap
+    ax.add_patch(Rectangle((ox + 0.5, 0), 0.25, 0.25, fill=False, edgecolor='black', linewidth=1.0))
+    fig.savefig(os.path.join(HERE, 'recursion.pdf'), metadata=META)
+    plt.close(fig)
+
+
 def naive():
     """The simplest construction, n = 4, computed exactly on 64 x 64 cells:
     A; the right halves of the columns of width 1/4 shifted by half a period;
@@ -378,4 +415,5 @@ if __name__ == '__main__':
     shared()
     swap()
     scales()
-    print('wrote refine.pdf, naive.pdf, shared.pdf, swap.pdf, scales.pdf')
+    recursion()
+    print('wrote refine.pdf, naive.pdf, shared.pdf, swap.pdf, scales.pdf, recursion.pdf')
