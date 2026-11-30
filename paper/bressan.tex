@@ -214,21 +214,49 @@ Since $A=A_1$ and the torus is the column of width $1$, Steps~1 and~2 prove Prop
 
 \section{Smooth flows and the mixing scale}\label{s.smooth}
 
+We deduce Theorem~\ref{t.main} from Proposition~\ref{p.discrete} by realizing each move as the flow of a divergence-free velocity field of bounded variation, and mollifying it. For a vector field $v\colon\T^2\to\R^2$ of bounded variation, $|Dv|(\T^2)$ is the total variation of its distributional derivative, measured with the Frobenius norm.
+
 \begin{lemma}\label{l.turn}
-For every move and every $\eta>0$, there is a smooth divergence-free vector field on $[0,1]\times \T^2$ whose time-one map agrees with the move outside a set of area less than $\eta$, and whose cost is at most a constant times the cost of the move.
+Every move is the time-one map of the flow of a divergence-free vector field $v\colon\T^2\to\R^2$ of bounded variation with $|Dv|(\T^2)$ at most $8$ times the cost of the move.
 \end{lemma}
 
 \begin{proof}
-This is standard; see, for example, \citet[Proposition~2.1 and Section~6]{yz}, \citet[Section~3.1]{ez} and \citet[Section~7]{hsss}. We sketch the proof. For a shift, we smooth the jumps of the velocity. For a turn, by scaling we may take the square $(-1,1)^2$. Since $H(x)\coloneqq\frac12(x_1^{2p}+x_2^{2p})^{\nf1p}$ is homogeneous of degree two, all points turn by $\nf\pi2$ in the same time $T\leq\pi$ under the flow of $v\coloneqq(-\partial_2H,\partial_1H)$. Let $\chi$ be smooth, supported in $(0,\nf12)$ and equal to one on $[\alpha,\beta]$, with $\int|\chi'|=2$. The field $T\chi(H)v$ vanishes outside the square, and its time-one map is the quarter turn on $\{\alpha\leq H\leq\beta\}$. This set is all of the square up to a small area if $p$ is large, $\alpha$ is small and $\beta$ is close to $\nf12$. Since $H$ is convex and $|\nabla H|\leq1$ where $\chi(H)\neq0$, integrating by parts bounds its cost by $2T\int|\chi'(H)|\leq16\pi^2$.
+A shift of the strip $\{x:x_1\in[\alpha,\beta)\}$ by $s$ is the time-one map of $v(x)\coloneqq(0,\pm s\one_{[\alpha,\beta)}(x_1))$. This field depends only on $x_1$, so it is divergence-free, and $|Dv|(\T^2)=2s$ is the cost of the shift.
+
+For a turn of a square of side $\ell$, we may assume that the square is centered at the origin. Let $G(x)\coloneqq\min\{\max(|x_1|,|x_2|),\nf\ell2\}^2$ and $v\coloneqq(-\partial_2G,\partial_1G)$. Since $G$ is Lipschitz, $v$ is bounded and divergence-free, and it vanishes outside the square, where $G$ is constant. On the triangle $\{x_1>|x_2|\}$ inside the square, $v(x)=(0,2x_1)$. By symmetry, each point $x$ with $\max(|x_1|,|x_2|)=r$ moves counterclockwise around the boundary of the square $\{\max(|y_1|,|y_2|)\leq r\}$ at speed $2r$. This boundary has length $8r$, so the time-one map moves each point a quarter of the way around, which is the quarter turn; the field $-v$ gives the turn in the other direction. Inside the square the derivative of $v$ has norm $2$. Across the four half-diagonals, $v$ jumps by $2\sqrt2\,r$ at the points with $\max(|x_1|,|x_2|)=r$, and across the boundary of the square it jumps by $\ell$. Hence $|Dv|(\T^2)=2\ell^2+2\ell^2+4\ell^2=8\ell^2$.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{t.main}]
-Take $J=n$ in Proposition~\ref{p.discrete}, and run the flows of Lemma~\ref{l.turn} for its moves one after the other, with exceptional sets of total area less than $\varepsilon^4$. This gives a smooth divergence-free field of cost at most $C_1n$, for a constant $C_1$. Its flow carries $A$, outside a set of area less than $\varepsilon^4$, to stripes $S$ of period at most $n^{-n}=e^{-n\log n}$. We take $n$ as large as possible with $C_1n\leq M$. If $c$ is small and $M\geq M_0$, the period of $S$ is then at most $\varepsilon^2$.
+If $\varepsilon\geq\nf12$, the field $b=0$ satisfies the theorem, since every fraction $|B\cap A|/|B|$ lies in $[0,1]$. Let $\varepsilon<\nf12$, and let $n$ be the least integer with $n\geq2M$. Then $n^{-n}\leq(2M)^{-2M}\leq\varepsilon^2$, so Proposition~\ref{p.discrete} with $J=n$ gives moves $\psi_1,\dots,\psi_N$ of total cost at most $2C_1n\leq6C_1M$ whose composition $\Psi\coloneqq\psi_N\circ\dots\circ\psi_1$ carries $A$ to $A_h$ for some $h\leq\varepsilon^2$, where $C_1$ is the constant of Proposition~\ref{p.discrete}.
 
-On each vertical line, $\one_S-\nf12$ is the derivative of a periodic function bounded by $\nf{\varepsilon^2}8$. Integrating by parts on vertical lines bounds $|\int(\one_S-\nf12)u|$ by $\nf{\varepsilon^2}8\|\nabla u\|_{L^2}$ if $u$ is smooth, and by $\nf{\varepsilon^3}2$ if $u$ is the indicator of a ball of radius $\varepsilon<\nf14$. Since $\Phi(1,A)$ differs from $S$ on a set of area less than $\varepsilon^4$, both bounds of Theorem~\ref{t.main} follow.
+Let $v_k$ be the field of Lemma~\ref{l.turn} for $\psi_k$. Fix a smooth function $\theta\colon\R\to[0,\infty)$ supported in $(0,1)$ with $\int\theta=1$, and let
+\begin{equation*}
+b(t,x)\coloneqq N\theta(Nt-k+1)\,v_k(x)\qquad\text{for }\frac{k-1}N\leq t\leq\frac kN\,.
+\end{equation*}
+On the $k$-th time interval, $b$ runs the flow of $v_k$ for a total time of one. So applying $\psi_1,\dots,\psi_{k-1}$ and then the flow of $v_k$ for the time elapsed defines an area-preserving map $X(t,\cdot)$ whose trajectories solve $D_tX(t,x)=b(t,X(t,x))$ at almost every time, with $X(1,\cdot)=\Psi$. Moreover, $\int_0^1|D_xb(t,\cdot)|(\T^2)\,dt=\sum_k|Dv_k|(\T^2)\leq48C_1M$.
+
+Let $b_\delta(t,\cdot)\coloneqq b(t,\cdot)*\eta_\delta$, where $\eta_\delta$ is a standard mollifier in space at radius $\delta$. Since $\theta$ vanishes to infinite order at $0$ and $1$, the field $b_\delta$ is smooth on $[0,1]\times\T^2$. It is divergence-free, it is bounded by the bound of $b$, and $\|D_xb_\delta\|_{L^1}\leq48C_1M$, since convolution does not increase total variation. As $\delta\to0$, $b_\delta\to b$ in $L^1([0,1]\times\T^2)$. Let $X_\delta$ be the flow of $b_\delta$. We apply the theory of regular Lagrangian flows of bounded divergence-free fields of bounded variation, due to \citet{ambrosio}, in the form of \citet[Theorems~4.8 and~4.10, extended to such fields at the end of Section~5]{ac}, to the periodic extensions of these fields to $\R^2$. By uniqueness, $X$ is the regular Lagrangian flow of $b$, and by stability, $X_\delta(1,\cdot)\to\Psi$ in measure: for every $u>0$, the set of $x$ with $|X_\delta(1,x)-\Psi(x)|>u$ has area tending to zero.
+
+Fix $u>0$. If $x\in A$ and $X_\delta(1,x)\notin A_h$, then either $|X_\delta(1,x)-\Psi(x)|>u$, or $\Psi(x)$ lies within distance $u$ of the boundary of $A_h$, which consists of $\nf2h$ horizontal circles. Since $\Psi$ preserves area, the second case occurs on a set of area at most $\nf{4u}h$. Taking $u$ small and then $\delta$ small, we obtain $|X_\delta(1,A)\setminus A_h|<\nf{\varepsilon^4}2$. Since $X_\delta(1,A)$ and $A_h$ both have area $\nf12$, it follows that $|X_\delta(1,A)\mathbin{\triangle}A_h|<\varepsilon^4$.
+
+Let $B$ be a ball of radius $\varepsilon$. On each vertical line, $\one_{A_h}-\nf12$ is the derivative of a periodic function with values in $[0,\nf h4]$, so its integral over each vertical chord of $B$ is at most $\nf h4$ in absolute value. Integrating over the chords gives $|\int_B(\one_{A_h}-\nf12)|\leq\nf{\varepsilon h}2\leq\nf{\varepsilon^3}2$. Since $|B|=\pi\varepsilon^2$, we conclude that
+\begin{equation*}
+\biggl|\frac{|B\cap X_\delta(1,A)|}{|B|}-\frac12\biggr|\leq\frac{\nf{\varepsilon^3}2+\varepsilon^4}{\pi\varepsilon^2}\leq\varepsilon\,,
+\end{equation*}
+so the field $b_\delta$ satisfies Theorem~\ref{t.main} with $C=48C_1$.
 \end{proof}
 
 \begin{thebibliography}{10}
+
+\bibitem[Ambrosio(2004)]{ambrosio}
+L.~Ambrosio.
+\newblock Transport equation and {C}auchy problem for {$BV$} vector fields.
+\newblock \emph{Invent. Math.}, 158(2):227--260, 2004.
+
+\bibitem[Ambrosio and Crippa(2014)]{ac}
+L.~Ambrosio and G.~Crippa.
+\newblock Continuity equations and {ODE} flows with non-smooth velocity.
+\newblock \emph{Proc. Roy. Soc. Edinburgh Sect. A}, 144(6):1191--1244, 2014.
 
 \bibitem[Bressan(2003)]{bressan}
 A.~Bressan.
@@ -251,20 +279,10 @@ G.~Crippa and C.~De~Lellis.
 \newblock Estimates and regularity results for the {D}i{P}erna--{L}ions flow.
 \newblock \emph{J. Reine Angew. Math.}, 616:15--46, 2008.
 
-\bibitem[Elgindi and Zlato{\v{s}}(2019)]{ez}
-T.~M. Elgindi and A.~Zlato{\v{s}}.
-\newblock Universal mixers in all dimensions.
-\newblock \emph{Adv. Math.}, 356:106807, 2019.
-
 \bibitem[Had{\v{z}}i{\'c} et~al.(2018)Had{\v{z}}i{\'c}, Seeger, Smart, and Street]{hsss}
 M.~Had{\v{z}}i{\'c}, A.~Seeger, C.~K. Smart, and B.~Street.
 \newblock Singular integrals and a problem on mixing flows.
 \newblock \emph{Ann. Inst. H. Poincar\'e C Anal. Non Lin\'eaire}, 35(4):921--943, 2018.
-
-\bibitem[Yao and Zlato{\v{s}}(2017)]{yz}
-Y.~Yao and A.~Zlato{\v{s}}.
-\newblock Mixing and un-mixing by incompressible flows.
-\newblock \emph{J. Eur. Math. Soc.}, 19(7):1911--1948, 2017.
 
 \end{thebibliography}
 
