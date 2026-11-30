@@ -103,13 +103,13 @@ Figure~\ref{f.naive} shows a direct, but suboptimal attempt at a construction. W
 
 The key observation that lets us improve on the direct attempt is that one sequence of shifts, of total cost $2n$, can replace the shifts of all $J$ steps. We move a vertical line $\{x_1=t\}$ from $t=1$ to $t=0$ in small increments. Each time the line moves left, we shift the strip $\{t<x_1<1\}$ to its right down by $n$ times the length of the increment. A set that stays to the right of the line while the line moves a distance $\nf\ell2$ therefore moves down by $\nf{n\ell}2$. This is exactly the shift of the direct attempt in a column of width $\ell$, so the same shifts serve all widths at once.
 
-To use these shifts, we must keep the right half of each column of width $\ell$ to the right of the line while the line moves a distance $\nf\ell2$. In the multiscale construction, displayed in Figure~\ref{f.shared}, we refine each column just before the line reaches it, when its right half is still to the left of the line. We therefore move the right half across the line and back, in three stages.
+To use these shifts, we must keep the right half of each column of width $\ell$ to the right of the line while the line moves a distance $\nf\ell2$. We refine each column just before the line reaches it, when its right half is still to the left of the line. We therefore move the right half across the line and back, in three stages.
 \begin{enumerate}
 \item We turn squares to exchange the right half with a strip of the same width to the right of the line.
 \item While the line moves a distance $\nf\ell2$, the shifts move the right half, now in that strip, down by $\nf{n\ell}2$.
 \item We exchange the two strips back in the same way, and then turn the squares of the column.
 \end{enumerate}
-As the line passes over the column, we refine the narrower columns inside it by the same three stages. Figure~\ref{f.scales} shows this for one column. The turns and exchanges cost a constant at each step, so the total cost is of order $n+J$. Taking $n=J$ gives stripes of period $J^{-J}=e^{-J\log J}$ at a cost of order $J$.
+As the line passes over the column, we refine the narrower columns inside it by the same three stages. One pass of the line thus refines the columns of every width, and we call this the multiscale construction. Figure~\ref{f.shared} shows it, and Figure~\ref{f.scales} shows it for one column. The turns and exchanges cost a constant at each step, so the total cost is of order $n+J$. Taking $n=J$ gives stripes of period $J^{-J}=e^{-J\log J}$ at a cost of order $J$.
 
 \begin{figure}[ht]
 \centering
