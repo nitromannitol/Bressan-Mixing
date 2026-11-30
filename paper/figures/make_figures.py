@@ -1,7 +1,7 @@
 """The figures of the paper.
 
-Figures 2-4 are computed exactly, on grids of cells, and checked; Figure 1
-is a schematic.  The colours and the outline helper come from
+Figures 2, 3, 4 and 6 are computed exactly, on grids of cells, and checked;
+Figures 1 and 5 are schematics.  The colours and the outline helper come from
 ../../proofs/figures/construction.py.
 Run from any directory: python3 make_figures.py
 """
@@ -120,16 +120,19 @@ def refine():
 
 # ------------------------------------------------ two widths, computed exactly
 def _construction(n, J, N):
-    """The construction of Section 2, by recursion on J, on cells of side 1/N.
-    Psi_0 shifts the strip [1/2, 1) x T down by n/2. For J >= 1, Psi_J consists
-    of the blocks of the columns C_n, ..., C_1 of width l = 1/n; the block of C_k
-    (a) refines C_k directly if k >= n - 1, (b) exchanges R_{k-1} and P_{k-1} if
-    2 <= k <= n - 1, (c) runs a copy of Psi_{J-1} shrunk into C_k, whose copies
-    of the shift of Psi_0 still reach the right edge, and (d) exchanges again
-    and turns C_{k-1} if 2 <= k <= n - 1. The exchanges are made of real half
-    turns, and every turn checks the height rule. Returns the moves in order,
-    as (kind, f, cost, tag), with marks (f = None) at the stages of each block."""
-    import numpy as np
+    """The construction of Section 2 on cells of side 1/N, with eps = n^-J.
+    For a column D = [a, a + w) of width w, its sequence S(D) is: if w = eps,
+    the shift of [a + w/2, 1) x T down by n w / 2; otherwise, for the
+    subcolumns D_n, ..., D_1 of width l = w / n, from right to left: (i) if
+    k >= n - 1, shift the right half of D_k down by w/2 and turn D_k; (ii) if
+    2 <= k <= n - 1, exchange the right half of D_{k-1} with the left half of
+    D_{k+1}; (iii) S(D_k); (iv) if 2 <= k <= n - 1, exchange again and turn
+    D_{k-1}. An exchange is five half turns of squares of side l in each row
+    (the two outer squares, the middle square, the two outer squares again),
+    which fixes D_k pointwise; a turn moves the occupied half of each square to
+    the bottom, which we check. Returns the moves of S of the torus in order,
+    as (kind, f, cost, tag), with marks (f = None) between the stages."""
+    eps = Fr(1, n ** J)
     out = []
 
     def cell(v):
@@ -142,33 +145,33 @@ def _construction(n, J, N):
             M = M.copy(); M[a:b, :] = np.roll(M[a:b, :], -d, axis=1); return M
         return f
 
-    def rot(M, x0, x1, y0, y1):
-        M[x0:x1, y0:y1] = M[x0:x1, y0:y1][::-1, ::-1]
+    def half_turns(M, x0, L):         # a half turn of each square of side L in [x0, x0 + L)
+        for y in range(0, N, L):
+            M[x0:x0 + L, y:y + L] = M[x0:x0 + L, y:y + L][::-1, ::-1]
 
-    def exchange(r0, w):              # R = [r0, r0+w), gap of width 2w, P = [r0+3w, r0+4w)
+    def exchange(b, L):               # middle column [b, b + L); its neighbors' halves of width L/2
         def f(M):
             M = M.copy()
-            for y in range(0, N, 4 * w):
-                rot(M, r0, r0 + 4 * w, y, y + 4 * w)
-            for y in range(0, N, w):
-                rot(M, r0, r0 + w, y, y + w); rot(M, r0 + 3 * w, r0 + 4 * w, y, y + w)
-            for y in range(0, N, 2 * w):
-                rot(M, r0 + w, r0 + 3 * w, y, y + 2 * w)
+            r = b - L // 2
+            for x in (r, b + L // 2):
+                half_turns(M, x, L)
+            half_turns(M, b, L)
+            for x in (r, b + L // 2):
+                half_turns(M, x, L)
             return M
         return f
 
-    def turn(x0, L, per):             # quarter turns of the squares of side L in [x0, x0+L)
+    def turn(x0, L):                  # move the occupied half of each square to the bottom
         X, Y = np.meshgrid(np.arange(L), np.arange(L), indexing='ij')
         def f(M):
             M = M.copy()
             for y0 in range(0, N, L):
                 sq = M[x0:x0 + L, y0:y0 + L]
-                lower = (y0 % per) < per // 2
                 left = sq[:L // 2].all() and not sq[L // 2:].any()
                 right = sq[L // 2:].all() and not sq[:L // 2].any()
-                assert (left and lower) or (right and not lower), 'turn against the height rule'
+                assert left or right, 'a square is not half occupied'
                 new = np.zeros_like(sq)
-                if lower:
+                if left:
                     new[L - 1 - Y, X] = sq[X, Y]      # counterclockwise
                 else:
                     new[Y, L - 1 - X] = sq[X, Y]      # clockwise
@@ -176,29 +179,29 @@ def _construction(n, J, N):
             return M
         return f
 
-    def psi(Jl, x0, w, tag):          # Psi_Jl shrunk into [x0, x0 + w)
-        if Jl == 0:
-            out.append(('shift', shift(cell(x0 + w / 2), N, cell(n * w / 2)), n * w, tag))
+    def S(a, w, tag):
+        if w == eps:
+            out.append(('shift', shift(cell(a + w / 2), N, cell(n * w / 2)), n * w, tag))
             return
         l = w / n
         L = cell(l)
         for k in range(n, 0, -1):
-            a = x0 + (k - 1) * l
+            b = a + (k - 1) * l
             out.append(('mark', None, 0, tag + (k, 'start')))
             if k >= n - 1:
-                out.append(('direct', shift(cell(a + l / 2), cell(a + l), cell(w / 2)), w, tag))
-                out.append(('turn', turn(cell(a), L, cell(w)), l, tag))
+                out.append(('direct', shift(cell(b + l / 2), cell(b + l), cell(w / 2)), w, tag))
+                out.append(('turn', turn(cell(b), L), l, tag))
             out.append(('mark', None, 0, tag + (k, 'exchange')))
             if 2 <= k <= n - 1:
-                out.append(('exchange', exchange(cell(a - l / 2), cell(l / 2)), 8 * l, tag))
-            out.append(('mark', None, 0, tag + (k, 'copy')))
-            psi(Jl - 1, a, l, tag + (k,))
-            out.append(('mark', None, 0, tag + (k, 'after copy')))
+                out.append(('exchange', exchange(cell(b), L), 10 * l, tag))
+            out.append(('mark', None, 0, tag + (k, 'sequence')))
+            S(b, l, tag + (k,))
+            out.append(('mark', None, 0, tag + (k, 'after')))
             if 2 <= k <= n - 1:
-                out.append(('exchange', exchange(cell(a - l / 2), cell(l / 2)), 8 * l, tag))
-                out.append(('turn', turn(cell(a - l), L, cell(w)), l, tag))
+                out.append(('exchange', exchange(cell(b), L), 10 * l, tag))
+                out.append(('turn', turn(cell(b - l), L), l, tag))
             out.append(('mark', None, 0, tag + (k, 'end')))
-    psi(J, Fr(0), Fr(1), ())
+    S(Fr(0), Fr(1), ())
     return out
 
 
@@ -214,20 +217,20 @@ def _until(mv, M, mark=None):
 
 
 def scales():
-    """The column C_2 = [1/4, 1/2) for n = 4 and J = 2, computed exactly on cells
-    of side 1/128, during the block of C_3: before the first exchange, after
-    it, after the copy in C_3 (P_2 then holds the right half of C_2 moved down
-    by 1/2, which we check), after the second exchange and the turn, and after
-    the block of C_2."""
-    import numpy as np
+    """The columns [1/4, 1/2), [1/2, 3/4), [3/4, 1) for n = 4 and J = 2, computed
+    exactly on cells of side 1/128, during the moves for the middle column:
+    before the first exchange, after it, after the sequence of the middle
+    column (the left half of the right column then holds the right half of
+    the left column moved down by 1/2, which we check), after the second
+    exchange and the turn, and after the moves for the left column."""
     n, N = 4, 128
     mv = _construction(n, 2, N)
     X, Y = np.meshgrid(np.arange(N), np.arange(N), indexing='ij')
     A, Ah = Y < N // 2, (Y % 8) < 4
     assert np.array_equal(_until(mv, A), Ah), 'the construction does not end at A_h'
-    assert sum(m[2] for m in mv) <= n + 19 * 2, 'cost above n + 19J'
-    shots = [(3, 'exchange'), (3, 'copy'), (3, 'after copy'), (3, 'end'), (2, 'end')]
-    a, b = 24, 120                              # the window, in cells
+    assert sum(m[2] for m in mv) <= n + 23 * 2, 'cost above n + 23J'
+    shots = [(3, 'exchange'), (3, 'sequence'), (3, 'after'), (3, 'end'), (2, 'end')]
+    a, b = 32, 128                              # the window, in cells
     R, P = (48, 64), (96, 112)
     gap = 48
     W = b - a
@@ -238,7 +241,7 @@ def scales():
     ax.axis('off')
     for k, mark in enumerate(shots):
         M = _until(mv, A, mark)
-        if mark == (3, 'after copy'):
+        if mark == (3, 'after'):
             assert np.array_equal(M[P[0]:P[1], :], (Y >= N // 2)[P[0]:P[1], :])
         ox = k * (W + gap)
         ax.add_patch(Rectangle((ox, 0), W, N, facecolor=PALE, linewidth=0))
@@ -249,60 +252,69 @@ def scales():
         if k < 4:
             _arrow(ax, (ox + W + 0.15 * gap, N / 2), (ox + W + 0.85 * gap, N / 2))
         if k < 3:
-            ax.text(ox + W + gap / 2, N / 2 + 3, ('exchange', 'copy', 'exchange,\nturn')[k],
+            ax.text(ox + W + gap / 2, N / 2 + 3, ('exchange', 'sequence', 'exchange,\nturn')[k],
                     ha='center', va='bottom', fontsize=6.5, linespacing=0.95)
     fig.savefig(os.path.join(HERE, 'scales.pdf'), metadata=META)
     plt.close(fig)
 
 
 
-def swap():
-    """Schematic of a swap within one square of side 2l, drawn with l = 2: the
-    strip of width l/2 on each side, cut into squares of side l/2 numbered 1-4
-    and 5-8 from the bottom, and the gap between them, cut into two squares of
-    side l marked a and b.  A half turn of the square sends the cell
-    (x, y, w, h) to (4 - x - w, 4 - y - h), turned upside down; the half turns
-    of the small squares then turn each cell upright again.  So the two strips
-    are exchanged with the order of their squares reversed, and the two
-    halves of the gap are exchanged."""
-    S, gap = 4, 1.9
-    CR, CP, CG = MIX, '#F3C79A', PALE
-    start = [(0, j, 1, 1, str(j + 1), CR) for j in range(4)]
-    start += [(1, 0, 2, 2, 'a', CG), (1, 2, 2, 2, 'b', CG)]
-    start += [(3, j, 1, 1, str(j + 5), CP) for j in range(4)]
-    turned = [(S - x - w, S - y - h, w, h, lab, col) for x, y, w, h, lab, col in start]
-    final = {(x, y): lab for x, y, w, h, lab, col in turned}
-    assert [final[(3, j)] for j in range(4)] == ['4', '3', '2', '1']
-    assert [final[(0, j)] for j in range(4)] == ['8', '7', '6', '5']
-    assert final[(1, 0)] == 'b' and final[(1, 2)] == 'a'
-    W = 3 * S + 2 * gap
-    fig = plt.figure(figsize=(4.2, 4.2 * (S + 0.2) / W))
+def exchange():
+    """Schematic of an exchange in one row of height l, drawn with l = 2: the
+    right half R of the left column, the two halves of the middle column, and
+    the left half P of the right column, each of width l/2, with a dot at its
+    upper left corner. Half turns of the two outer squares of side l, then of
+    the middle square, then of the two outer squares again: R and P change
+    places, each turned upside down, and the two halves of the middle column
+    return to their places. We track the four rectangles and check this."""
+    cols = {'R': MIX, 'a': '#E3E9F1', 'b': '#CFD8E4', 'P': '#F3C79A'}
+    row = [('R', 0), ('a', 0), ('b', 0), ('P', 0)]      # (name, turned by a half turn?)
+
+    def half(row, i):                 # half turn of the square formed by positions i, i + 1
+        (p, s), (q, t) = row[i], row[i + 1]
+        row = list(row)
+        row[i], row[i + 1] = (q, 1 - t), (p, 1 - s)
+        return row
+    rows = [row]
+    rows.append(half(half(rows[-1], 0), 2))
+    rows.append(half(rows[-1], 1))
+    rows.append(half(half(rows[-1], 0), 2))
+    assert rows[-1] == [('P', 1), ('a', 0), ('b', 0), ('R', 1)]
+    outlined = [(0, 2), (1,), (0, 2)]
+    gap = 2.1
+    W = 4 * 4 + 3 * gap
+    fig = plt.figure(figsize=(5.6, 5.6 * 2.75 / W))
     ax = fig.add_axes([0, 0, 1, 1])
     ax.set_xlim(-0.05, W + 0.05)
-    ax.set_ylim(-0.1, S + 0.1)
+    ax.set_ylim(-0.08, 2.67)
     ax.axis('off')
-    for k, (cells, rot) in enumerate(((start, 0), (turned, 180), (turned, 0))):
-        x0 = k * (S + gap)
-        for x, y, w, h, lab, col in cells:
-            ax.add_patch(Rectangle((x0 + x, y), w, h, facecolor=col, edgecolor='white',
+    for k, rw in enumerate(rows):
+        x0 = k * (4 + gap)
+        for i, (name, t) in enumerate(rw):
+            ax.add_patch(Rectangle((x0 + i, 0), 1, 2, facecolor=cols[name], edgecolor='white',
                                    linewidth=1.2))
-            ax.text(x0 + x + w / 2, y + h / 2, lab, rotation=rot, ha='center',
-                    va='center', fontsize=7)
-        if k < 2:
-            a, b = x0 + S + 0.2 * gap, x0 + S + 0.8 * gap
-            _arrow(ax, (a, S / 2), (b, S / 2))
-            ax.text((a + b) / 2, S / 2 + 0.15, ('half turn', 'half turns')[k],
+            dx, dy = (0.2, 1.8) if t == 0 else (0.8, 0.2)
+            ax.plot([x0 + i + dx], [dy], marker='o', markersize=2.2, color='black')
+        if k == 0:
+            for i, lab in ((0, '$R$'), (3, '$P$')):
+                ax.text(x0 + i + 0.5, 2.08, lab, ha='center', va='bottom', fontsize=9)
+        if k < 3:
+            for i in outlined[k]:
+                ax.add_patch(Rectangle((x0 + i, 0), 2, 2, fill=False, edgecolor='black',
+                                       linewidth=0.9))
+            _arrow(ax, (x0 + 4 + 0.18 * gap, 1), (x0 + 4 + 0.82 * gap, 1))
+            ax.text(x0 + 4 + gap / 2, 1.12, ('half turns', 'half turn', 'half turns')[k],
                     ha='center', va='bottom', fontsize=6.5)
-    fig.savefig(os.path.join(HERE, 'swap.pdf'), metadata=META)
+    fig.savefig(os.path.join(HERE, 'exchange.pdf'), metadata=META)
     plt.close(fig)
 
 
 def recursion():
     """The recursion for n = 4, computed exactly: the construction with J = 1
-    after the blocks of C_4 and C_3, and the construction with J = 2 when the
-    copy in C_3 has made the blocks of its two right columns. The square
-    [1/2, 3/4) x [0, 1/4) of the second picture, magnified four times, is the
-    first picture, which we check."""
+    after the moves for its two right columns, and the construction with
+    J = 2 when the sequence of its third column has made the moves for the
+    same two columns. The square [1/2, 3/4) x [0, 1/4) of the second picture,
+    magnified four times, is the first picture, which we check."""
     n = 4
     pics = []
     for J, N, mark in ((1, 32, (3, 'end')), (2, 128, (3, 3, 'end'))):
@@ -418,7 +430,7 @@ if __name__ == '__main__':
     refine()
     naive()
     shared()
-    swap()
+    exchange()
     scales()
     recursion()
-    print('wrote refine.pdf, naive.pdf, shared.pdf, swap.pdf, scales.pdf, recursion.pdf')
+    print('wrote refine.pdf, naive.pdf, shared.pdf, exchange.pdf, scales.pdf, recursion.pdf')

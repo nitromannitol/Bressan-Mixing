@@ -101,9 +101,9 @@ Figure~\ref{f.naive} shows a direct, but suboptimal attempt at a construction. W
 \caption{Two steps of the direct attempt: in each, the right halves of the columns are shifted down, and then the squares are turned by a quarter turn.}\label{f.naive}
 \end{figure}
 
-The key observation that lets us improve on the direct attempt is that one sequence of shifts, of total cost $2n$, can replace the shifts of all $J$ steps. We move a vertical line $\{x_1=t\}$ from $t=1$ to $t=0$ in small increments. Each time the line moves left, we shift the strip $\{t<x_1<1\}$ to its right down by $n$ times the length of the increment. A set that stays to the right of the line while the line moves a distance $\nf\ell2$ therefore moves down by $\nf{n\ell}2$. This is precisely how far the direct attempt shifts the right half of a column of width $\ell$.
+The key observation that lets us improve on the direct attempt is that one sequence of shifts, of total cost $n$, can replace the shifts of all $J$ steps. We move a vertical line $\{x_1=t\}$ from $t=1$ to $t=0$ in small increments. Each time the line moves left, we shift the strip $\{t<x_1<1\}$ to its right down by $\nf n2$ times the length of the increment. A set that stays to the right of the line while the line moves a distance $\ell$ therefore moves down by $\nf{n\ell}2$. This is precisely how far the direct attempt shifts the right half of a column of width $\ell$.
 
-To exploit this, we use turns to move the right half of each column of width $\ell$ to the right of the line, and we return it once the line has moved a distance $\nf\ell2$. Figure~\ref{f.shared} shows the resulting multiscale construction, which we describe in detail in Section~\ref{s.stripes}. The turns cost only a constant at each step, so the total cost is of order $n+J$. Taking $n=J$ gives stripes of period $J^{-J}=e^{-J\log J}$ at a cost of order $J$.
+To exploit this, we use turns to move the right half of each column of width $\ell$ to the right of the line, and we return it once the line has moved a distance $\ell$. Figure~\ref{f.shared} shows the resulting multiscale construction, which we describe in detail in Section~\ref{s.stripes}. The turns cost only a constant at each step, so the total cost is of order $n+J$. Taking $n=J$ gives stripes of period $J^{-J}=e^{-J\log J}$ at a cost of order $J$.
 
 \begin{figure}[ht]
 \centering
@@ -147,48 +147,50 @@ The proofs in this paper were found by AI agents, in a loop between GPT-6.2 Astr
 
 \section{Proof of Proposition~\ref{p.discrete}}\label{s.stripes}
 
-We present the multiscale construction described in the introduction by a bottom-up recursion. The construction with $J$ steps runs the construction with $J-1$ steps, shrunk by the factor $n$, in each column of width $\nf1n$, from right to left, as Figure~\ref{f.recursion} shows. The shifts of these shrunken copies reach the right edge of the torus. While the copy in a column runs, they therefore also move the right half of the column to its left, which half turns carry across the column before the copy and back after it. In this way, one set of shifts serves all $J$ steps.
+We present the multiscale construction described in the introduction by a bottom-up recursion on the width of the columns. For each column of width $w$, we construct a sequence of moves that turns stripes of period $w$ in the column into stripes of the final period. The sequence of a column runs the sequences of its subcolumns from right to left, as Figure~\ref{f.recursion} shows. While the sequence of a subcolumn runs, the right half of the subcolumn to its left has been exchanged into the subcolumn to its right. The shifts of the sequence reach the right edge of the torus, so they move this half down by exactly as much as the direct attempt would. In this way, one set of shifts serves all $J$ steps.
 
 \begin{figure}[ht]
 \centering
 \includegraphics[width=0.7\textwidth]{figures/recursion}
-\caption{The construction with one step after the blocks of its two right columns, and the construction with two steps when the copy in the third column has made the same blocks; the outlined square is the first picture, shrunk by the factor four.}\label{f.recursion}
+\caption{The construction with one step, after the moves for its two right columns, and the construction with two steps, when the sequence of its third column has made the same moves; the outlined square is the first picture, shrunk by the factor four.}\label{f.recursion}
 \end{figure}
 
-It suffices to treat multiples $n$ of four, since increasing $n$ to the least such integer decreases $n^{-J}$ and changes $n+J$ by at most a constant factor. Let $\ell\coloneqq\nf1n$, and let $C_1,\dots,C_n$ be the columns of width $\ell$, from left to right. Let $R_k$ be the right half of $C_k$ and, for $k\leq n-2$, let $P_k$ be the left half of $C_{k+2}$. A square of side $s$ always has its lower edge at a height in $s\Z$.
+It suffices to treat multiples $n$ of four, since increasing $n$ to the least such integer decreases $n^{-J}$ and changes $n+J$ by at most a constant factor. Let $\varepsilon\coloneqq n^{-J}$. For $w\in\{\varepsilon,n\varepsilon,\dots,1\}$, a column of width $w$ is a strip $[a,a+w)\times(\R/\Z)$ with $a\in w\Z$, and the torus is the column of width $1$. A square of side $s$ always has its lower edge at a height in $s\Z$, and our set is the image of $A$ under the moves made so far.
 
-We define the sequence of moves $\Psi_J$ by recursion on $J$. The sequence $\Psi_0$ is a single shift: we shift the strip $[\nf12,1)\times(\R/\Z)$, which reaches the right edge of the torus, down by $\nf n2$. Since $\nf n2$ is an integer, $\Psi_0$ does not change $A$. For $J\geq1$, the sequence $\Psi_J$ consists of $n$ blocks, for $C_n,C_{n-1},\dots,C_1$ in this order. The block of $C_k$ is as follows.
-\begin{enumerate}
-\item[(a)] If $k\geq n-1$, we refine $C_k$ as in the direct attempt: we shift $R_k$ down by $\nf12$, and we turn each square of side $\ell$ in $C_k$ by a quarter turn, counterclockwise in the lower half of the torus and clockwise in the upper half.
-\item[(b)] If $2\leq k\leq n-1$, we exchange $R_{k-1}$ and $P_{k-1}$: we make a half turn of each square of side $2\ell$ that contains them, and then a half turn of each square of side $\nf\ell2$ in $R_{k-1}$ and $P_{k-1}$ and of side $\ell$ in $C_k$, as Figure~\ref{f.swap} shows.
-\item[(c)] We run a copy of $\Psi_{J-1}$ in $C_k$: we shrink each of its moves by the factor $n$ into $C_k$ and repeat it with vertical period $\ell$, except that the copies of the shift of $\Psi_0$ still reach the right edge of the torus.
-\item[(d)] If $2\leq k\leq n-1$, we exchange $R_{k-1}$ and $P_{k-1}$ again, and we turn the squares of side $\ell$ in $C_{k-1}$ as in (a).
-\end{enumerate}
-Between the two exchanges, the right half of $C_{k-1}$ lies in $P_{k-1}$, to the right of $C_k$, and the shifts of the copy move it down by $\nf12$. Figure~\ref{f.scales} shows the block of $C_k$ for one column.
+Let $R$ be the right half of a column of width $\ell<1$, and let $P$ be the left half of the column two places to its right. To \textbf{exchange} $R$ and $P$, we make, in each row of height $\ell$, half turns of the two squares of side $\ell$ formed by $R$ and the left half of the column between them and by its right half and $P$, then a half turn of the square formed by the column between them, and then half turns of the first two squares again. As Figure~\ref{f.exchange} shows, the exchange moves $R$ to the place of $P$ and $P$ to the place of $R$, each turned by a half turn, and it leaves every point of the column between them in place.
 
 \begin{figure}[ht]
 \centering
-\includegraphics[width=0.62\textwidth]{figures/swap}
-\caption{The exchange of two strips within one square: a half turn of the square, and then half turns of the smaller squares.}\label{f.swap}
+\includegraphics[width=0.85\textwidth]{figures/exchange}
+\caption{The exchange in one row: half turns of the two outlined squares, then of the middle square, then of the two outer squares again. The strips $R$ and $P$ change places, each turned by a half turn, and the column between them returns to its place.}\label{f.exchange}
 \end{figure}
+
+We define the sequence of a column $D$ of width $w$ by recursion on $w$.
+\begin{enumerate}
+\item[(a)] If $w=\varepsilon$ and $D=[a,a+\varepsilon)\times(\R/\Z)$, the sequence of $D$ is one shift: we shift the strip $[a+\nf\varepsilon2,1)\times(\R/\Z)$ down by $\nf{n\varepsilon}2$.
+\item[(b)] If $w>\varepsilon$, let $\ell\coloneqq\nf wn$, and let $D_1,\dots,D_n$ be the columns of width $\ell$ in $D$, from left to right. The sequence of $D$ consists of the following moves for $D_k$, for $k=n,n-1,\dots,1$ in this order.
+\begin{enumerate}
+\item[(i)] If $k\geq n-1$, we refine $D_k$ as in the direct attempt: we shift its right half down by $\nf w2$, and we turn each square of side $\ell$ in $D_k$ by the quarter turn that moves the half of the square in our set to the bottom.
+\item[(ii)] If $2\leq k\leq n-1$, we exchange the right half of $D_{k-1}$ and the left half of $D_{k+1}$.
+\item[(iii)] We make the sequence of $D_k$.
+\item[(iv)] If $2\leq k\leq n-1$, we exchange these two halves again, and we turn the squares of side $\ell$ in $D_{k-1}$ as in (i).
+\end{enumerate}
+\end{enumerate}
+Between (ii) and (iv), the right half of $D_{k-1}$ lies in $D_{k+1}$, to the right of $D_k$, and the shifts in the sequence of $D_k$ move it down by $\nf w2$, as Figure~\ref{f.scales} shows.
 
 \begin{figure}[ht]
 \centering
 \includegraphics[width=\textwidth]{figures/scales}
-\caption{One column during the block of the next column, computed exactly, with the right half of the column and the strip it is exchanged with outlined.}\label{f.scales}
+\caption{Three columns during the moves for the middle one, computed exactly, with the right half of the left column and the left half of the right column outlined.}\label{f.scales}
 \end{figure}
 
-\emph{Step 1.} We show that, with $\varepsilon\coloneqq n^{-J}$, the copies of the shift of $\Psi_0$ in the copy in $C_k$ move strips $[t,1)\times(\R/\Z)$ with $t$ in $C_k$, each down by a multiple of $\varepsilon$ and together down by $\nf12$, and that the other moves of the copy change only points of $C_k$. The sequence $\Psi_{J-1}$ contains $n^{J-1}$ copies of the shift of $\Psi_0$. In the copy in $C_k$, each of them has been shrunk $J$ times, so it moves down by $\nf{n\varepsilon}2$, a multiple of $\varepsilon$, and together they move down by $n^{J-1}\cdot\nf{n\varepsilon}2=\nf12$. The other moves of $\Psi_{J-1}$ act inside $[0,1)\times(\R/\Z)$, since $P_k$ ends at $(k+\nf32)\ell\leq1$ for $k\leq n-2$, so in the copy they act inside $C_k$.
+\emph{Step 1.} We show by induction on $w$ that, for every column $D$ of width $w$, the sequence of $D$ has three properties: it turns $A_w$ on $D$ into $A_\varepsilon$ on $D$; it moves no point to the left of $D$; and to the right of $D$, it moves points only by shifts of strips $[t,1)\times(\R/\Z)$ with $t$ in $D$, each down by $\nf{n\varepsilon}2$ and together down by $\nf{nw}2$. For $w=\varepsilon$, these properties hold since $\nf{n\varepsilon}2$ is a multiple of $\varepsilon$. Let $w>\varepsilon$, and suppose that they hold for the columns $D_k$ of width $\ell$. The moves (i), (ii) and (iv) act inside $D$, since $D_{k-1}$, $D_k$ and $D_{k+1}$ lie in $D$. So the sequence of $D$ moves no point to the left of $D$. To the right of $D$, it moves points only by the shifts in the sequences of $D_1,\dots,D_n$, which number $\nf w\varepsilon$ and move down together by $\nf w\varepsilon\cdot\nf{n\varepsilon}2=\nf{nw}2$.
 
-\emph{Step 2.} We show by induction on $J$ that $\Psi_J$ carries $A$ to $A_\varepsilon$. For $J=0$ this holds, since $\Psi_0$ does not change $A$. Let $J\geq1$, and suppose that, at the start of the block of $C_k$, our set agrees with $A$ on $C_1,\dots,C_{k-1}$, with $A_\varepsilon$ on $C_{k+1},\dots,C_n$, and with $A_\ell$ on $C_k$ if $k\leq n-2$ and $A$ otherwise. This holds for $k=n$. If $k\geq n-1$, the moves (a) give $A_\ell$ on $C_k$, as Figure~\ref{f.refine} shows.
+It remains to show that the sequence of $D$ turns $A_w$ on $D$ into $A_\varepsilon$ on $D$. We show that, when the moves for $D_k$ start, our set agrees with $A_w$ on $D_1,\dots,D_{k-1}$, with $A_\varepsilon$ on $D_{k+1},\dots,D_n$, and with $A_\ell$ on $D_k$ if $k\leq n-2$ and $A_w$ otherwise. This holds for $k=n$. Suppose that it holds for some $k$. If $k\geq n-1$, the moves (i) give $A_\ell$ on $D_k$, as Figure~\ref{f.refine} shows. Since $\nf w2$ is a multiple of $\ell$, the stripes $A_w$ and their shift by $\nf w2$ are unions of rows of height $\ell$, so a half turn of a rectangle of width $\nf\ell2$ and height $\ell$ does not change them. Hence the exchange (ii) moves $A_w$ from the right half of $D_{k-1}$ to the left half of $D_{k+1}$, moves $A_\varepsilon$ the other way with each of these rectangles turned by a half turn, and leaves $D_k$ in place. By the induction hypothesis, the sequence of $D_k$ then gives $A_\varepsilon$ on $D_k$. It does not move $D_1,\dots,D_{k-1}$. It moves $D_{k+1},\dots,D_n$ by multiples of $\varepsilon$, which does not change $A_\varepsilon$, and it moves the left half of $D_{k+1}$ down by $\nf{n\ell}2=\nf w2$. So the exchange (iv) moves $A_w$, shifted down by $\nf w2$, back to the right half of $D_{k-1}$, and $A_\varepsilon$, turned twice, back to the left half of $D_{k+1}$. The turn of $D_{k-1}$ then gives $A_\ell$ on $D_{k-1}$, as Figure~\ref{f.refine} shows. So the claim holds when the moves for $D_{k-1}$ start, and after the moves for $D_1$, our set agrees with $A_\varepsilon$ on $D$.
 
-Since $2\ell$ divides $\nf12$, the set $A$ and its shift by $\nf12$ are unions of squares of side $2\ell$, and $A_\ell$ and $A_\varepsilon$ do not change under the vertical translation by $\ell$. Hence the exchange (b) moves $A$ from $R_{k-1}$ to $P_{k-1}$, moves $A_\varepsilon$ from $P_{k-1}$ to $R_{k-1}$ with its squares of side $\nf\ell2$ in reverse order, and does not change $C_k$.
+\emph{Step 2.} We show that the sequence of the torus costs at most $n+23J$. It contains one shift for each of the $\nf1\varepsilon$ columns of width $\varepsilon$, of cost $n\varepsilon$, so these shifts cost $n$. Let $w>\varepsilon$. In a column of width $w$, the two shifts in (i) cost $w$ each, and turning its $n$ columns of width $\ell$ costs $n\ell=w$. An exchange makes five half turns of squares of side $\ell$ in each of the $\nf1\ell$ rows, so it costs $10\ell$, and the at most $2n$ exchanges cost at most $20w$. The columns of width $w$ have total width $1$, so the moves (i), (ii) and (iv) cost at most $23$ at each of the $J$ widths $w>\varepsilon$.
 
-On each square of side $\ell$ in $C_k$, the stripes $A_\ell$ are $A$ shrunk by $n$. The turns of the copy are repeated with vertical period $\ell$, and its shifts move whole vertical strips, so our set on $C_k$ keeps the vertical period $\ell$. By Step~1 and the induction hypothesis, the copy therefore gives $A_\varepsilon$ on $C_k$. Its shifts move $C_{k+1},\dots,C_n$ by multiples of $\varepsilon$, which does not change $A_\varepsilon$ there, and they move $P_{k-1}$ down by $\nf12$.
-
-The exchange (d) therefore moves $A$, shifted down by $\nf12$, back to $R_{k-1}$, and $A_\varepsilon$, reversed twice, back to $P_{k-1}$, without changing $C_k$. The turn of $C_{k-1}$ then gives $A_\ell$ on $C_{k-1}$, as Figure~\ref{f.refine} shows. So the claim holds at the start of the block of $C_{k-1}$, and after the block of $C_1$, our set is $A_\varepsilon$.
-
-\emph{Step 3.} We show that $\Psi_J$ costs at most $n+19J$. The shift of $\Psi_0$ costs $n$. The $n$ copies in $\Psi_J$ together cost as much as $\Psi_{J-1}$, since a copy makes each turn $n$ times at $\nf1{n^2}$ of its cost and each shift once at $\nf1n$ of its cost. A half turn is two quarter turns, so an exchange costs $4\ell+2\ell+2\ell=8\ell$, and the exchanges cost at most $16$ in total. The turns of the columns cost $1$, and the two shifts (a) cost $1$ each. So $\Psi_J$ costs at most $19$ more than $\Psi_{J-1}$.
+Since the torus is the column of width $1$ and $A=A_1$, the sequence of the torus proves Proposition~\ref{p.discrete}.
 
 \section{Proof of Theorem~\ref{t.lower}}\label{s.lower}
 
