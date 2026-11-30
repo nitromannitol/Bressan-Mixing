@@ -458,8 +458,8 @@ def moves_exchange():
 def formula():
     """The sequence refine_1(T^2) of Section 2 for n = 4, computed exactly on cells of
     side 1/32: the state after each factor of the recursion, from A to A_{1/4},
-    in three rows. Before each refine_0(D_k), the column from the midpoint of D_k to
-    the right edge of the torus, which refine_0(D_k) moves down by 1/2, is outlined.
+    in three rows. Before each refine(D_k), the column from the midpoint of D_k to
+    the right edge of the torus, which refine(D_k) moves down by 1/2, is outlined.
     Drawn at its printed width, 6.5 inches."""
     ORANGE = '#E8892B'
     n, N = 4, 32
@@ -470,7 +470,7 @@ def formula():
     marks = [None, (4, 'after'), (3, 'exchange'), (3, 'sequence'), (3, 'after'),
              (3, 'end'), (2, 'sequence'), (2, 'after'), 'all']
     sh, tu, sw = (lambda k, w=w: r'$\mathsf{%s}(D_%d)$' % (w, k) for w in ('shift', 'turn', 'swap'))
-    rf = lambda k: r'$\mathsf{refine}_0(D_%d)$' % k
+    rf = lambda k: r'$\mathsf{refine}(D_%d)$' % k
     arrows = [sh(4) + '\n' + tu(4) + '\n' + rf(4), sh(3) + '\n' + tu(3), sw(3), rf(3),
               sw(3) + '\n' + tu(2), sw(2), rf(2), sw(2) + '\n' + tu(1) + '\n' + rf(1)]
     outline_before = {3: 3, 6: 2}      # state index -> k of the next refine_0(D_k)
