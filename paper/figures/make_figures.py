@@ -468,10 +468,10 @@ def moves_exchange():
 
 
 def formula():
-    """The sequence S_1(T^2) of Section 2 for n = 4, computed exactly on cells of
+    """The sequence refine_1(T^2) of Section 2 for n = 4, computed exactly on cells of
     side 1/32: the state after each factor of the recursion, from A to A_{1/4},
-    in three rows. Before each S_0(D_k), the column from the midpoint of D_k to
-    the right edge of the torus, which S_0(D_k) moves down by 1/2, is outlined.
+    in three rows. Before each refine_0(D_k), the column from the midpoint of D_k to
+    the right edge of the torus, which refine_0(D_k) moves down by 1/2, is outlined.
     Drawn at its printed width, 6.5 inches."""
     ORANGE = '#E8892B'
     n, N = 4, 32
@@ -482,11 +482,12 @@ def formula():
     marks = [None, (4, 'exchange'), (4, 'after'), (3, 'exchange'), (3, 'sequence'), (3, 'after'),
              (3, 'end'), (2, 'sequence'), (2, 'after'), (2, 'end'), 'all']
     sh, tu, sw = (lambda k, w=w: r'$\mathsf{%s}_%d$' % (w, k) for w in ('shift', 'turn', 'swap'))
-    arrows = [sh(4) + '\n' + tu(4), r'$S_0(D_4)$', sh(3) + '\n' + tu(3), sw(3), r'$S_0(D_3)$',
-              sw(3) + '\n' + tu(2), sw(2), r'$S_0(D_2)$', sw(2) + '\n' + tu(1), r'$S_0(D_1)$']
+    rf = lambda k: r'$\mathsf{refine}_0(D_%d)$' % k
+    arrows = [sh(4) + '\n' + tu(4), rf(4), sh(3) + '\n' + tu(3), sw(3), rf(3),
+              sw(3) + '\n' + tu(2), sw(2), rf(2), sw(2) + '\n' + tu(1), rf(1)]
     outline_before = {1: 4, 4: 3, 7: 2, 9: 1}      # state index -> k of the next S_0(D_k)
     states = [A if m is None else _until(mv, A, None if m == 'all' else m) for m in marks]
-    lead, g, vg = 0.62, 0.62, 0.5
+    lead, g, vg = 0.85, 0.85, 0.5
     rows_y = [2 * (1 + vg), 1 + vg, 0]
     pos = [(lead + (i % 4) * (1 + g), rows_y[i // 4]) for i in range(11)]
     W = lead + 4 + 3 * g
@@ -517,7 +518,7 @@ def formula():
         else:
             s_, e_ = (0.1 * lead, yb + 0.5), (xb - 0.1 * lead, yb + 0.5)
         _arrow(ax, s_, e_)
-        ax.text((s_[0] + e_[0]) / 2, s_[1] + 0.05, lab, ha='center', va='bottom', fontsize=9.5,
+        ax.text((s_[0] + e_[0]) / 2, s_[1] + 0.05, lab, ha='center', va='bottom', fontsize=9,
                 linespacing=1.05)
     fig.savefig(os.path.join(HERE, 'formula.pdf'), metadata=META)
     plt.close(fig)
