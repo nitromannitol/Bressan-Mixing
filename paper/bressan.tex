@@ -105,7 +105,7 @@ A_\varepsilon\coloneqq\{x\in \T^2:0\leq x_2\bmod \varepsilon<\nf\varepsilon2\}
 \end{equation*}
 be the horizontal stripes of period $\varepsilon$, so $A_1=A$. Figure~\ref{f.flow} shows $A$ on the left and $A_\varepsilon$, for a small $\varepsilon$, on the right. It is enough to carry $A$ to $A_{\varepsilon^2}$.
 
-A first attempt is the scale-by-scale construction of Figure~\ref{f.naive}. In each step, we go from $A_\varepsilon$ to $A_{\varepsilon/n}$ for an even integer $n$; Figure~\ref{f.refine} displays one step for $n=4$. We cut the torus into columns of width $\nf\varepsilon n$, shift the right half of every column by $\nf\varepsilon2$, and turn every square of side $\nf\varepsilon n$. The turns cost $1$ and the shifts cost $n$, so $J$ steps carry $A$ to $A_{n^{-J}}$ at a cost of about $nJ$. For every choice of $n$, this is at least a constant times $\log(n^J)$, which is exactly the rate in Bressan's conjecture.
+A first attempt is the scale-by-scale construction of Figure~\ref{f.naive}. Each step divides the period of the stripes by an even integer $n$; Figure~\ref{f.refine} displays one step for $n=4$. We cut the torus into columns as wide as the new period, shift the right half of every column by half the old period, and turn every square. The turns cost $1$ and the shifts cost $n$, so $J$ steps carry $A$ to $A_{n^{-J}}$ at a cost of about $nJ$. For every choice of $n$, this is at least a constant times $\log(n^J)$, which is exactly the rate in Bressan's conjecture.
 
 \begin{figure}[ht]
 \centering
