@@ -9,6 +9,8 @@ import os
 import sys
 from fractions import Fraction as Fr
 
+import numpy as np
+
 import matplotlib
 matplotlib.use('pdf')
 import matplotlib.pyplot as plt
@@ -118,26 +120,33 @@ def refine():
 
 # ------------------------------------------------ two widths, computed exactly
 def _construction(n, J, N):
-    """The moves of Section 2 for the factor n and J widths, on cells of side
-    1/N, as (position, order, function) in the order in which they are made:
-    decreasing position, and at a given position in the order listed."""
-    import numpy as np
-    h = Fr(1, n ** J)
-    cell = lambda v: int(Fr(v) * N) if (Fr(v) * N).denominator == 1 else None
-    out = []
-
-    def shift(a, b, d):
+    """The bottom-up recursion of Section 2 for the factor n and J levels, on
+    cells of side 1/N: Psi_0 shifts the strip to the right of the line down by
+    n/4 at t = 7/8, 5/8, 3/8, 1/8; Psi_J runs a copy of Psi_{J-1}, scaled by
+    1/n, in each column of width 1/n from right to left, with the moves (i)-(iii)
+    of the text made before the moves of the copy at the same position.  Swaps
+    are made of real half turns, and every turn checks the height rule.
+    Returns (t, depth, seq, kind, f, cost) in the order the moves are made."""
+    out = []; seq = [0]
+    cell = lambda v: (lambda q: int(q) if q.denominator == 1 else None)(Fr(v) * N)
+    def add(t, depth, kind, f, cost):
+        out.append((Fr(t), depth, seq[0], kind, f, Fr(cost))); seq[0] += 1
+    def shift(a, b, d):                 # shift cells [a,b) down by d cells
         def f(M):
-            M = M.copy(); M[a:b, :] = np.roll(M[a:b, :], d, axis=1); return M
+            M = M.copy(); M[a:b, :] = np.roll(M[a:b, :], -d, axis=1); return M
         return f
-
-    def swap(r0, p0, w):
+    def rot180(M, x0, x1, y0, y1):
+        M[x0:x1, y0:y1] = M[x0:x1, y0:y1][::-1, ::-1]
+    def swap(r0, w):                    # R=[r0,r0+w), gap [r0+w, r0+3w), P=[r0+3w, r0+4w); squares 2l=4w
         def f(M):
-            M = M.copy(); R = M[r0:r0 + w, :].copy()
-            M[r0:r0 + w, :] = M[p0:p0 + w, :]; M[p0:p0 + w, :] = R; return M
+            M = M.copy(); S = 4 * w
+            for y in range(0, N, S): rot180(M, r0, r0 + S, y, y + S)
+            for y in range(0, N, w):
+                rot180(M, r0, r0 + w, y, y + w); rot180(M, r0 + 3 * w, r0 + 4 * w, y, y + w)
+            for y in range(0, N, 2 * w): rot180(M, r0 + w, r0 + 3 * w, y, y + 2 * w)
+            return M
         return f
-
-    def turn(x0, L):
+    def turn(x0, L, per):               # turn squares of side L in column [x0,x0+L); per = vertical period
         X, Y = np.meshgrid(np.arange(L), np.arange(L), indexing='ij')
         def f(M):
             M = M.copy()
@@ -145,36 +154,35 @@ def _construction(n, J, N):
                 sq = M[x0:x0 + L, y0:y0 + L]
                 left = sq[:L // 2].all() and not sq[L // 2:].any()
                 right = sq[L // 2:].all() and not sq[:L // 2].any()
-                assert left or right, 'a square is not covered on one half'
+                assert left or right, 'square not covered on one half'
+                lower = (y0 % per) < per // 2
+                assert left == lower, 'turn direction differs from the height rule'
                 new = np.zeros_like(sq)
-                if left:
-                    new[L - 1 - Y, X] = sq[X, Y]     # counterclockwise
-                else:
-                    new[Y, L - 1 - X] = sq[X, Y]     # clockwise
-                assert new[:, :L // 2].all() and not new[:, L // 2:].any()
+                if left: new[L - 1 - Y, X] = sq[X, Y]
+                else: new[Y, L - 1 - X] = sq[X, Y]
                 M[x0:x0 + L, y0:y0 + L] = new
             return M
         return f
-
-    k = 1
-    while k * h / 8 < 1:
-        t = k * h / 8
-        out.append((t, 0, shift(cell(t), N, -cell(n * h / 4))))
-        k += 2
-    l = h
-    while l < 1:
-        L = cell(l)
-        for i in range(1, int(1 / l) + 1):
-            e = i * l
-            r0, p0, w = cell(e - l / 2), cell(e + l), cell(l / 2)
-            if e <= 1 - 2 * l:
-                out.append((e + 3 * l / 4, 0, swap(r0, p0, w)))
-                out.append((e + l / 4, 0, swap(r0, p0, w)))
-            else:
-                out.append((e + l / 4, 0, shift(r0, cell(e), -cell(n * l / 2))))
-            out.append((e + l / 4, 1, turn(cell(e - l), L)))
-        l *= n
-    out.sort(key=lambda m: (-m[0], m[1]))
+    def psi(Jl, x0, w, depth):          # copy of Psi_Jl in [x0, x0+w), vertical period w
+        if Jl == 0:
+            for j in (7, 5, 3, 1):
+                t = x0 + w * Fr(j, 8)
+                add(t, depth, 'line', shift(cell(t), N, cell(n * w / 4)), 2 * n * w / 4)
+            return
+        l = w / n; L = cell(l)
+        for k in range(n, 0, -1):
+            a = x0 + (k - 1) * l
+            if k >= n - 1:              # enter C_k: direct shift and turn
+                add(a + l, depth, 'direct', shift(cell(a + l / 2), cell(a + l), cell(w / 2)), w)
+                add(a + l, depth, 'turn', turn(cell(a), L, cell(w)), l * l * (1 / l))
+            if 2 <= k <= n - 1:         # swaps of C_{k-1} while crossing C_k
+                r0 = cell(a - l / 2)
+                add(a + 3 * l / 4, depth, 'swap', swap(r0, cell(l / 2)), 8 * l * l / l)
+                add(a + l / 4, depth, 'swap', swap(r0, cell(l / 2)), 8 * l * l / l)
+                add(a + l / 4, depth, 'turn', turn(cell(a - l), L, cell(w)), l)
+            psi(Jl - 1, a, l, depth + 1)
+    psi(J, Fr(0), Fr(1), 0)
+    out.sort(key=lambda m: (-m[0], m[1], m[2]))
     return out
 
 
@@ -191,8 +199,9 @@ def scales():
     A, Ah = Y < N // 2, (Y % 8) < 4
     M = A
     for m in mv:
-        M = m[2](M)
+        M = m[4](M)
     assert np.array_equal(M, Ah), 'the construction does not end at A_h'
+    assert sum(m[5] for m in mv) <= 2 * n + 19 * 2, 'cost above 2n + 19J'
     # Snapshots: after the moves at positions greater than p (or at least p).
     shots = [(Fr(11, 16), False), (Fr(11, 16), True), (Fr(9, 16), False),
              (Fr(9, 16), True), (Fr(25, 128), False)]
@@ -209,7 +218,7 @@ def scales():
         M = A
         for m in mv:
             if m[0] > p or (incl and m[0] == p):
-                M = m[2](M)
+                M = m[4](M)
         if k == 2:   # after stage (2): P holds the right half, moved down by 1/2
             assert np.array_equal(M[P[0]:P[1], :], (Y >= N // 2)[P[0]:P[1], :])
         ox = k * (W + gap)
@@ -340,8 +349,8 @@ def shared():
         M = A
         if p is not None:
             for m in mv:
-                if m[0] > p:
-                    M = m[2](M)
+                if m[0] >= p:
+                    M = m[4](M)
         shots.append((p, M))
     assert np.array_equal(shots[-1][1], (Y % 8) < 4)
     gap = 40
