@@ -205,15 +205,15 @@ In~\eqref{e.direct}, the shifts $\sigma_k$ cost $w$ each, $nw$ in all, as in the
 We deduce Theorem~\ref{t.main} from Proposition~\ref{p.discrete} by the argument sketched in the introduction: each move is the flow of a divergence-free velocity field of bounded variation, and mollifying these fields in space gives a smooth field whose cost is no larger. For a vector field $v\colon\T^2\to\R^2$ of bounded variation, $|Dv|(\T^2)$ denotes the total variation of its distributional derivative.
 
 \begin{lemma}\label{l.turn}
-Every move is the time-one map of the flow of a divergence-free vector field $v\colon\T^2\to\R^2$ of bounded variation with $|Dv|(\T^2)$ at most $8$ times the cost of the move.
+Every shift and every turn, as defined in Section~\ref{s.super}, is the time-one map of the regular Lagrangian flow, in the sense of \citet[Definition~6.1]{ambrosio}, of a divergence-free vector field $v\colon\T^2\to\R^2$ of bounded variation with $|Dv|(\T^2)$ at most $8$ times its cost.
 \end{lemma}
 
 \begin{proof}
-For a shift of the column $([\alpha,\beta]\times\R)\bmod\Z^2$ by $s$, take $v(x)\coloneqq(0,\pm s\one_{[\alpha,\beta]}(x_1))$, so that $|Dv|(\T^2)=2s$. For a turn of a square of side $\ell$, centered at the origin, take $v\coloneqq(-\partial_2G,\partial_1G)$ with $G(x)\coloneqq\min\{\max(|x_1|,|x_2|),\nf\ell2\}^2$. Each point $x$ with $\max(|x_1|,|x_2|)=r$ moves counterclockwise around the square of side $2r$ centered at the origin, at speed $2r$, so the time-one map is the quarter turn, and $|Dv|(\T^2)=8\ell^2$. The field $-v$ gives the opposite turn.
+For a shift of the column $([\alpha,\beta]\times\R)\bmod\Z^2$ by $s$, take $v(x)\coloneqq(0,\pm s\one_{[\alpha,\beta]}(x_1))$, whose flow is $x+tv(x)$, so that $|Dv|(\T^2)=2s$. For a turn of a square of side $\ell$, centered at the origin, take $v\coloneqq(-\partial_2G,\partial_1G)$ with $G(x)\coloneqq\min\{\max(|x_1|,|x_2|),\nf\ell2\}^2$, so that $|Dv|(\T^2)=8\ell^2$. Its flow moves each point $x$ with $r\coloneqq\max(|x_1|,|x_2|)<\nf\ell2$ counterclockwise along the boundary of the square $\{\max(|y_1|,|y_2|)\leq r\}$ at speed $2r$, which preserves area. Since this boundary has length $8r$, the time-one map is the quarter turn. The field $-v$ gives the opposite turn.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{t.main}]
-We may assume that $\varepsilon<\nf12$, since otherwise $b=0$ works. Let $n\coloneqq\lceil2M\rceil$, so that $n^{-n}\leq\varepsilon^2$. By Proposition~\ref{p.discrete} with $J=n$, a sequence of moves $\psi_1,\dots,\psi_N$ of total cost at most $6C_1M$ carries $A$ to $A_h$ for some $h\leq\varepsilon^2$, where $C_1$ is the constant of Proposition~\ref{p.discrete}. Let $b$ run the fields of Lemma~\ref{l.turn} for $\psi_1,\dots,\psi_N$ one after another, each during a time interval of length $\nf1N$ and multiplied by $N$ times a smooth function of integral one supported inside that interval. Its flow at time one is $\Psi\coloneqq\psi_N\circ\dots\circ\psi_1$, and $\int_0^1|D_xb(t,\cdot)|(\T^2)\,dt\leq48C_1M$. Convolving $b$ in space with a mollifier at scale $\delta$ gives a smooth divergence-free field $b_\delta$ with $\|D_xb_\delta\|_{L^1}\leq48C_1M$. By the theory of regular Lagrangian flows of bounded divergence-free fields of bounded variation, due to \citet{ambrosio} (see \citet[Theorems~4.8 and~4.10 and Section~5]{ac}), the time-one map $\Phi_\delta$ of $b_\delta$ converges to $\Psi$ in measure as $\delta\to0$. Since $\Psi(A)=A_h$ and the boundary of $A_h$ has area zero, $|\Phi_\delta(A)\mathbin{\triangle}A_h|<\varepsilon^4$ if $\delta$ is small.
+Let $n\coloneqq\lceil2M\rceil$, so that $n^{-n}\leq\varepsilon^2$. By Proposition~\ref{p.discrete} with $J=n$, a sequence of moves $\psi_1,\dots,\psi_N$ of total cost at most $6C_1M$ carries $A$ to $A_h$ for some $h\leq\varepsilon^2$, where $C_1$ is the constant of Proposition~\ref{p.discrete}. Let $b$ run the fields of Lemma~\ref{l.turn} for $\psi_1,\dots,\psi_N$ one after another, each during a time interval of length $\nf1N$ and multiplied by $N$ times a smooth function of integral one supported inside that interval. Its regular Lagrangian flow at time one is $\Psi\coloneqq\psi_N\circ\dots\circ\psi_1$, and $\int_0^1|D_xb(t,\cdot)|(\T^2)\,dt\leq48C_1M$. Convolving $b$ in space with a mollifier at scale $\delta$ gives a smooth divergence-free field $b_\delta$ with $\|D_xb_\delta\|_{L^1}\leq48C_1M$. By the existence, uniqueness and stability of regular Lagrangian flows \citep[Theorems~6.2, 6.4 and~6.6]{ambrosio}, the time-one map $\Phi_\delta$ of $b_\delta$ converges to $\Psi$ in measure as $\delta\to0$. Since $\Psi(A)=A_h$ and the boundary of $A_h$ has area zero, $|\Phi_\delta(A)\mathbin{\triangle}A_h|<\varepsilon^4$ if $\delta$ is small.
 
 On each vertical line, $\one_{A_h}-\nf12$ is the derivative of a periodic function with values in $[0,\nf h4]$. Integrating over the vertical chords of a ball $B$ of radius $\varepsilon$ gives $|\int_B(\one_{A_h}-\nf12)|\leq\nf{\varepsilon h}2\leq\nf{\varepsilon^3}2$. Dividing by $|B|=\pi\varepsilon^2$ and accounting for the error $\varepsilon^4$, we obtain Theorem~\ref{t.main} with $C=48C_1$.
 \end{proof}
@@ -224,11 +224,6 @@ On each vertical line, $\one_{A_h}-\nf12$ is the derivative of a periodic functi
 L.~Ambrosio.
 \newblock Transport equation and {C}auchy problem for {$BV$} vector fields.
 \newblock \emph{Invent. Math.}, 158(2):227--260, 2004.
-
-\bibitem[Ambrosio and Crippa(2014)]{ac}
-L.~Ambrosio and G.~Crippa.
-\newblock Continuity equations and {ODE} flows with non-smooth velocity.
-\newblock \emph{Proc. Roy. Soc. Edinburgh Sect. A}, 144(6):1191--1244, 2014.
 
 \bibitem[Bressan(2003)]{bressan}
 A.~Bressan.
