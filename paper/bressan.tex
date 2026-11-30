@@ -149,7 +149,6 @@ The proofs in this paper were found by AI agents, in a loop between GPT-6.2 Astr
 
 We make the multiscale construction of Section~\ref{s.super} precise. Just before the line reaches a column, a swap made of half turns moves the right half of the column to the right of the line, where it is shifted down with everything else, and a second swap moves it back once the line has moved half the width of the column. We compare the result with the direct attempt, made column by column in the same order. The two differ only while a right half is to the right of the line.
 
-\begin{proof}[Proof of Proposition~\ref{p.discrete}]
 We may assume that $n\geq8$ is a multiple of four, since increasing $n$ to the least such integer decreases $n^{-J}$ and changes $n+J$ by at most a constant factor. Let $\varepsilon\coloneqq n^{-J}$. A \textbf{column} of width $\ell$ is a strip $C\coloneqq[e-\ell,e)\times(\R/\Z)$ with $\ell\in\{\varepsilon,n\varepsilon,\dots,\nf1n\}$ and $e\in\{\ell,2\ell,\dots,1\}$, and its right half is $R\coloneqq[e-\nf\ell2,e)\times(\R/\Z)$. A square of side $s$ always has its lower edge at a height in $s\Z$, and our set is the image of $A$ under the moves made so far.
 
 We construct $\Psi$ as follows. A vertical line $\{x_1=t\}$ moves from right to left, and when it reaches a position $t$, we make these moves.
@@ -182,7 +181,6 @@ For a column with $e\leq1-2\ell$, Figure~\ref{f.scales} shows these moves. The f
 We show that $\Psi$ and $\Psi_0$ give the same set at every position of the line, except in $R$ and $P$ while a column is between its two swaps. This rests on two observations. First, the shifts of the line change our set only in these strips $P$. Indeed, everywhere else to the right of the line, every column has already acted, so our set agrees with $A_\varepsilon$, and the shifts move it by multiples of $\varepsilon$. Second, a swap of a column $C$ of width $\ell$ moves our set in $R$ to $P$ and our set in $P$ to $R$, reversing only the order of the squares of side $\nf\ell2$ taken from $P$, and it does not change the gap. Indeed, at both swaps the right half of $C$ agrees with $A_{n\ell}$ shifted down by $0$ or by $\nf{n\ell}2$, a multiple of $2\ell$, so it is constant on each square of side $2\ell$. The gap lies in the next column of width $\ell$, which has already acted, and by Step~2 no narrower column in it is between its two swaps. Our set in the gap therefore consists of stripes whose periods divide $\ell$, and exchanging the two halves of each square of side $2\ell$ does not change it.
 
 By Step~2 and these observations, between the two swaps of $C$ the right half of $C$ stays in $P$, and only the shifts of the line act on it. The line moves $\nf\ell2$, so they move it down by $\nf{n\ell}2$, which is the shift of $R$ in $\Psi_0$. The second swap returns it to $R$, and returns to $P$ the stripes $A_\varepsilon$ taken from it, whose order has been reversed twice. So $\Psi$ and $\Psi_0$ agree again after the second swap, and $\Psi$ carries $A$ to $A_\varepsilon$.
-\end{proof}
 
 \section{Proof of Theorem~\ref{t.lower}}\label{s.lower}
 
