@@ -195,7 +195,7 @@ with the product in decreasing order of $k$, and empty if $n=2$. Figure~\ref{f.f
 \begin{figure}[ht]
 \centering
 \includegraphics[width=\textwidth]{figures/formula}
-\caption{The sequence $\refine(\T^2)$ for $n=4$ and $J=1$. Black frames mark the column $D_k$ on which the next moves act, and dashed frames mark the part of the torus that the next $\refine(D_k)$ moves down.}\label{f.formula}
+\caption{The sequence $\refine(\T^2)$ for $n=4$ and $J=1$. Black frames mark the column $D_k$ of the next $\refine(D_k)$. Just before $\refine(D_3)$ and $\refine(D_2)$, dashed frames mark the part of the torus to the right of the midpoint of $D_3$ and of $D_2$, which these sequences move down by $\nf12$.}\label{f.formula}
 \end{figure}
 
 We show by induction on $w$ that every column $D$ of width $w=n^mh_\mathrm{min}\in\{h_\mathrm{min},nh_\mathrm{min},\dots,1\}$ has the following properties.
@@ -206,7 +206,7 @@ We show by induction on $w$ that every column $D$ of width $w=n^mh_\mathrm{min}\
 \end{enumerate}
 Since $A=A_1$ and $n+23J\leq23(n+J)$, properties (a)$_1$ and (c)$_1$ for $D=\T^2$ prove Proposition~\ref{p.discrete}. Properties (a)$_w$--(c)$_w$ hold for $w=h_\mathrm{min}$ since $\nf{nh_\mathrm{min}}2$ is a multiple of $h_\mathrm{min}$. Let $w>h_\mathrm{min}$, assume (a)$_\ell$--(c)$_\ell$ for $\ell=\nf wn$, and let $D$ be a column of width $w$, with subcolumns $D_1,\dots,D_n$.
 
-\emph{Step 1.} We show (b)$_w$ and (c)$_w$. Only the sequences $\refine(D_k)$ act outside $D$, and by~(b)$_\ell$ they move the points to the right of $D$ down by $n\cdot\nf{n\ell}2=\nf{nw}2$ in all. By~(c)$_\ell$ they cost at most $n(n+23(m-1))\ell=(n+23(m-1))w$ in all. The shifts $\shift(D_n)$ and $\shift(D_{n-1})$ cost $w$ each, the $n$ sequences $\turn(D_k)$ cost $\ell$ each, the area of $D_k$, and the $2(n-2)$ sequences $\swap(D_k)$ cost $10\ell$ each, less than $23w$ together.
+\emph{Step 1.} We show (b)$_w$ and (c)$_w$. Except for the moves of the sequences $\refine(D_1)$, \dots, $\refine(D_n)$, every move of $\refine(D)$ fixes every point outside~$D$. By~(b)$_\ell$, the sequences $\refine(D_k)$ fix every point to the left of $D$ and move every point to the right of $D$ down by $n\cdot\nf{n\ell}2=\nf{nw}2$ in all. By~(c)$_\ell$ they cost at most $n(n+23(m-1))\ell=(n+23(m-1))w$ in all. The shifts $\shift(D_n)$ and $\shift(D_{n-1})$ cost $w$ each, the $n$ sequences $\turn(D_k)$ cost $\ell$ each, the area of $D_k$, and the $2(n-2)$ sequences $\swap(D_k)$ cost $10\ell$ each, less than $23w$ together.
 
 \emph{Step 2.} Let $2\leq k\leq n-1$. We show that
 \begin{equation}\label{e.exchange}
@@ -214,16 +214,20 @@ Since $A=A_1$ and $n+23J\leq23(n+J)$, properties (a)$_1$ and (c)$_1$ for $D=\T^2
 \end{equation}
 By~(b)$_\ell$, $\refine(D_k)$ fixes the right half of $D_{k-1}$, moves the left half of $D_{k+1}$ down by $\nf w2$, and keeps all other points off these two halves. The sequence $\swap(D_k)$ exchanges these two halves by half turns in rows of height $\ell$, which commute with the shift by $\nf w2$, and fixes all other points.
 
-\emph{Step 3.} We show (a)$_w$. Consider
+\emph{Step 3.} We show (a)$_w$. Let $X$ be a set that agrees with $A_w$ on $D$, and consider
 \begin{equation}\label{e.direct}
 \begin{split}
 &\shift(D_n)\,\turn(D_n)\,\refine(D_n)\,\shift(D_{n-1})\,\turn(D_{n-1})\,\refine(D_{n-1})\\
 &\qquad\cdots\shift(D_1)\,\turn(D_1)\,\refine(D_1)\,.
 \end{split}
 \end{equation}
-For $k=n,\dots,1$, the sequence $\shift(D_k)\,\turn(D_k)$ turns $A_w$ on $D_k$ into $A_\ell$, as in Figure~\ref{f.refine}. By~(a)$_\ell$ and~(b)$_\ell$, $\refine(D_k)$ then gives $A_{h_\mathrm{min}}$ on $D_k$, fixes $D_1,\dots,D_{k-1}$, and moves $D_{k+1},\dots,D_n$ down by $\nf w2$, a multiple of $h_\mathrm{min}$ since $n$ is even, which does not change $A_{h_\mathrm{min}}$ there. So~\eqref{e.direct} carries $A_w$ to $A_{h_\mathrm{min}}$ on $D$.
+For $k=n,\dots,1$, when the moves $\shift(D_k)\,\turn(D_k)\,\refine(D_k)$ of~\eqref{e.direct} start, the image of $X$ agrees with $A_w$ on $D_1,\dots,D_k$ and with $A_{h_\mathrm{min}}$ on $D_{k+1},\dots,D_n$. Indeed, $\shift(D_k)\,\turn(D_k)$ fixes every point outside $D_k$ and maps a set that agrees with $A_w$ on $D_k$ to a set that agrees with $A_\ell$ on $D_k$, as in Figure~\ref{f.refine}. By~(a)$_\ell$ and~(b)$_\ell$, $\refine(D_k)$ then maps it to a set that agrees with $A_{h_\mathrm{min}}$ on $D_k$, fixes every point of $D_1,\dots,D_{k-1}$, and moves every point of $D_{k+1},\dots,D_n$ down by $\nf w2$. This shift maps $A_{h_\mathrm{min}}$ to itself, since $\nf w2$ is a multiple of $h_\mathrm{min}$ as $n$ is even. So the image of $X$ under~\eqref{e.direct} agrees with $A_{h_\mathrm{min}}$ on $D$.
 
-It remains to show that~\eqref{e.recursion} has the same effect as~\eqref{e.direct}. For $k=n-1,\dots,2$, replace $\refine(D_k)\,\shift(D_{k-1})=\shift(D_{k-1})\,\refine(D_k)$ in~\eqref{e.direct} by $\swap(D_k)\,\refine(D_k)\,\swap(D_k)$. By~\eqref{e.exchange}, this changes only the left half of $D_{k+1}$, where the set is then $A_{h_\mathrm{min}}$ and the shift by $\nf w2$ has no effect. These replacements turn~\eqref{e.direct} into~\eqref{e.recursion}.
+It remains to show that the images of $X$ under~\eqref{e.recursion} and under~\eqref{e.direct} agree on $D$. For $k=n-1,\dots,2$, we replace
+\begin{equation*}
+\refine(D_k)\,\shift(D_{k-1})=\shift(D_{k-1})\,\refine(D_k)\qquad\text{by}\qquad\swap(D_k)\,\refine(D_k)\,\swap(D_k)
+\end{equation*}
+in~\eqref{e.direct}. By~\eqref{e.exchange}, these two sequences agree outside the left half of $D_{k+1}$; on that half, the first moves every point down by $\nf w2$ and the second fixes every point. When they are made, the image of $X$ agrees with $A_{h_\mathrm{min}}$ on $D_{k+1}$, which this shift maps to itself, so the replacement does not change the image of $X$. These replacements turn~\eqref{e.direct} into~\eqref{e.recursion}.
 
 \appendix
 
