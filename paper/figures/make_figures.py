@@ -404,11 +404,11 @@ def moves_turn():
 def moves_exchange():
     """The effect of swap(D_i) of Section 2, drawn with l = 1 on two rows of the
     columns D_{i-1}, D_i, D_{i+1}: the right half of D_{i-1} (green) and the left
-    half of D_{i+1} (orange) change places, and D_i (greys) is unchanged. We
+    half of D_{i+1} (orange) change places, and D_i (two greys) is unchanged. We
     compute the effect from the five half turns of the definition and check it.
-    Drawn at 4.6 inches."""
-    cols = {'L': '#F2F4F7', 'R': '#93C5A0', 'a': '#DADFE6', 'b': '#B9C1CC', 'P': '#F0B87C',
-            'Q': '#F2F4F7'}
+    Drawn at its printed width, 4.8 inches."""
+    cols = {'L': 'white', 'R': '#2E9E5B', 'a': '#D3D7DD', 'b': '#8C95A3', 'P': '#F28C28',
+            'Q': 'white'}
     row = list('LRabPQ')
 
     def half(row, i):                 # half turn of the square formed by half-columns i, i + 1
@@ -417,12 +417,12 @@ def moves_exchange():
         return row
     after = half(half(half(half(half(row, 1), 3), 2), 1), 3)
     assert after == list('LPabRQ')
-    H, gap = 2, 1.7
+    H, gap = 2, 1.9
     W = 2 * 3 + gap
-    fig = plt.figure(figsize=(4.6, 4.6 * (H + 0.55) / (W + 0.1)))
+    fig = plt.figure(figsize=(4.8, 4.8 * (H + 0.75) / (W + 0.1)))
     ax = fig.add_axes([0, 0, 1, 1])
     ax.set_xlim(-0.05, W + 0.05)
-    ax.set_ylim(-0.45, H + 0.1)
+    ax.set_ylim(-0.62, H + 0.13)
     ax.set_aspect('equal')
     ax.axis('off')
     for k, rw in enumerate((row, after)):
@@ -431,14 +431,18 @@ def moves_exchange():
             for i, name in enumerate(rw):
                 ax.add_patch(Rectangle((x0 + 0.5 * i, r), 0.5, 1, facecolor=cols[name],
                                        edgecolor='none', linewidth=0))
-            ax.plot([x0, x0 + 3], [r, r], color='white', linewidth=1.0)
-        for x in (0, 1, 2, 3):
-            ax.plot([x0 + x] * 2, [-0.08, 0], color='#555555', linewidth=0.8)
+        for r in range(1, H):
+            ax.plot([x0, x0 + 3], [r, r], color='black', linewidth=0.8)
+        for x in (1, 2):
+            ax.plot([x0 + x] * 2, [0, H], color='black', linewidth=1.8)
+        ax.add_patch(Rectangle((x0, 0), 3, H, fill=False, edgecolor='black', linewidth=1.8))
         for j, lab in enumerate(('$D_{i-1}$', '$D_i$', '$D_{i+1}$')):
-            ax.text(x0 + j + 0.5, -0.12, lab, ha='center', va='top', fontsize=10)
-    a, b = 3 + 0.15 * gap, 3 + 0.85 * gap
-    _arrow(ax, (a, H / 2), (b, H / 2))
-    ax.text((a + b) / 2, H / 2 + 0.1, r'$\mathsf{swap}(D_i)$', ha='center', va='bottom', fontsize=10)
+            ax.text(x0 + j + 0.5, -0.1, lab, ha='center', va='top', fontsize=13)
+    a, b = 3 + 0.12 * gap, 3 + 0.88 * gap
+    ax.add_patch(FancyArrowPatch((a, H / 2), (b, H / 2), arrowstyle='-|>', mutation_scale=16,
+                                 linewidth=1.8, color='black'))
+    ax.text((a + b) / 2, H / 2 + 0.12, r'$\mathsf{swap}(D_i)$', ha='center', va='bottom',
+            fontsize=13)
     fig.savefig(os.path.join(HERE, 'moves-exchange.pdf'), metadata=META)
     plt.close(fig)
 
@@ -464,7 +468,7 @@ def formula():
     outline_before = {3: 3, 6: 2}      # state index -> k of the next refine(D_k)
     frame = {0: 4, 1: 3, 5: 2, 7: 1}   # state index -> k of the column whose moves start next
     states = [A if m is None else _until(mv, A, None if m == 'all' else m) for m in marks]
-    lead, g, vg = 0.95, 0.95, 0.22
+    lead, g, vg = 1.2, 1.2, 0.3
     rows_y = [2 * (1 + vg), 1 + vg, 0]
     pos = [(lead + (i % 3) * (1 + g), rows_y[i // 3]) for i in range(9)]
     W = lead + 3 + 2 * g
@@ -483,23 +487,24 @@ def formula():
                 ax.plot([x0 + t] * 2, [y0 - 0.04, y0], color='#888888', linewidth=0.6)
         if i in frame:
             ax.add_patch(Rectangle((x0 + (frame[i] - 1) / 4, y0), 1 / 4, 1, fill=False,
-                                   edgecolor='black', linewidth=1.2))
+                                   edgecolor='black', linewidth=2.0))
         if i in outline_before:
             a = (outline_before[i] - 1) / 4 + 1 / 8
             ax.add_patch(Rectangle((x0 + a, y0), 1 - a, 1, fill=False, edgecolor=ORANGE,
-                                   linewidth=1.3, linestyle=(0, (3, 2))))
+                                   linewidth=2.0, linestyle=(0, (3, 2))))
         if i == 0:
             for j in range(4):
                 ax.text(x0 + 0.125 + 0.25 * j, y0 - 0.05, '$D_%d$' % (j + 1), ha='center',
-                        va='top', fontsize=8)
+                        va='top', fontsize=10.5)
     for i, lab in enumerate(arrows):
         (xa, ya), (xb, yb) = pos[i], pos[i + 1]
         if ya == yb:
             s_, e_ = (xa + 1 + 0.1 * g, ya + 0.5), (xb - 0.1 * g, yb + 0.5)
         else:
             s_, e_ = (0.1 * lead, yb + 0.5), (xb - 0.1 * lead, yb + 0.5)
-        _arrow(ax, s_, e_)
-        ax.text((s_[0] + e_[0]) / 2, s_[1] + 0.05, lab, ha='center', va='bottom', fontsize=9,
+        ax.add_patch(FancyArrowPatch(s_, e_, arrowstyle='-|>', mutation_scale=13, linewidth=1.4,
+                                     color='black'))
+        ax.text((s_[0] + e_[0]) / 2, s_[1] + 0.05, lab, ha='center', va='bottom', fontsize=11.5,
                 linespacing=1.05)
     fig.savefig(os.path.join(HERE, 'formula.pdf'), metadata=META)
     plt.close(fig)
