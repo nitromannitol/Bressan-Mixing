@@ -36,7 +36,7 @@ We show that the two halves of the torus can be mixed to scale $\varepsilon$ by 
 
 \section{Introduction}
 
-Given a divergence-free vector field $b\colon[0,1]\times\T^2\to\R^2$ on the torus $\T^2=\R^2/\Z^2$, we are interested in how well its flow can mix the lower half
+We study how well the flow of a divergence-free vector field $b\colon[0,1]\times\T^2\to\R^2$ on the torus $\T^2=\R^2/\Z^2$ can mix the lower half
 \begin{equation*}
 A\coloneqq\{x=(x_1,x_2)\in\T^2:0\leq x_2<\nf12\}
 \end{equation*}
@@ -46,11 +46,11 @@ with the upper half at a given cost. The cost of stirring is
 \end{equation*}
 where $|D_xb|$ is the Frobenius norm of the spatial derivative of $b$. The flow of $b$ is the map $\Phi\colon[0,1]\times\T^2\to\T^2$ that solves $D_t\Phi(t,x)=b(t,\Phi(t,x))$ with $\Phi(0,x)=x$. We write $|\Omega|$ for the area of a set $\Omega\subseteq\T^2$.
 
-There are two natural ways to measure mixing. The functional mixing scale measures the $H^{-1}$ norm of $\one_{\Phi(1,A)}-\nf12$, where the $H^{-1}$ norm of an integrable function $\theta\colon \T^2\to\R$ is
+Mixing is commonly measured in two ways. The functional mixing scale is the $H^{-1}$ norm of $\one_{\Phi(1,A)}-\nf12$, where the $H^{-1}$ norm of an integrable function $\theta\colon \T^2\to\R$ is
 \begin{equation*}
 \|\theta\|_{H^{-1}}\coloneqq\sup\biggl\{\int_{\T^2}\theta u:u\colon \T^2\to\R\text{ smooth},\ \int_{\T^2}(u^2+|\nabla u|^2)\leq1\biggr\}\,.
 \end{equation*}
-On the other hand, the (related, but not equivalent) geometric mixing scale measures the size of the balls in which $\Phi(1,A)$ is mixed. Fix $0<\kappa<\nf12$. We say that $\Phi(1,\cdot)$ \textbf{mixes the set $A$ up to scale $\varepsilon$} if every ball $B$ of radius $\varepsilon$ in $\T^2$ satisfies
+The geometric mixing scale is related to it but not equivalent: it is the radius of the balls in which $\Phi(1,A)$ is mixed. Fix $0<\kappa<\nf12$. We say that $\Phi(1,\cdot)$ \textbf{mixes the set $A$ up to scale $\varepsilon$} if every ball $B$ of radius $\varepsilon$ in $\T^2$ satisfies
 \begin{equation*}
 \kappa|B|\leq|B\cap \Phi(1,A)|\leq(1-\kappa)|B|\,.
 \end{equation*}
