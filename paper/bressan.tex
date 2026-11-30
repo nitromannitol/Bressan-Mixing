@@ -156,18 +156,9 @@ The construction in this paper was found entirely by AI agents, in a loop betwee
 
 \section{Proof of Proposition~\ref{p.discrete}}\label{s.stripes}
 
-We may assume that $n$ is even, since replacing an odd $n$ by $n+1$ decreases $n^{-J}$ and at most doubles $n+J$. We construct, by induction on $J$, a sequence $S(n,J)$ of moves with the following properties.
-\begin{enumerate}
-\item[(a)] $S(n,J)$ carries $A$ to $A_{n^{-J}}$.
-\item[(b)] $S(n,J)$ costs at most $n+23J$.
-\item[(c)] The line shifts of $S(n,J)$, defined below, move by $\nf n2$ in total.
-\end{enumerate}
-Since $n+23J\leq23(n+J)$, this proves Proposition~\ref{p.discrete}. We write a sequence of moves from left to right in the order in which the moves are made, and we call the image of $A$ under the moves made so far our set. We use three kinds of moves, made of shifts and turns.
-\begin{itemize}
-\item A \textbf{line shift} moves the column $([t,1]\times\R)\bmod\Z^2$, between a vertical line and the right edge of the torus, down by a distance $s$. It costs $2s$.
-\item To \textbf{turn} a column of width $\ell$, we turn each of its squares of side $\ell$ whose lower edge lies at a height in $\ell\Z$ by a quarter turn, in the direction that moves the half of the square in our set to the bottom, as in Figure~\ref{f.refine}. We do this only when one vertical half of each of these squares lies in our set. It costs $\ell$, the area of the column.
-\item To \textbf{exchange} around a column $C$ of width $\ell$, we turn each square of side $\ell$ whose lower edge lies at a height in $\ell\Z$ by a half turn, first in the two columns of width $\ell$ centered at the edges of $C$, then in $C$, and then in the first two columns again. It costs $10\ell$. As Figure~\ref{f.exchange} shows, it exchanges the right half $R$ of the column to the left of $C$ with the left half $P$ of the column to the right of $C$, turning both by a half turn in each row of height $\ell$, and it returns every point of $C$ to its place.
-\end{itemize}
+We may assume that $n$ is even, since replacing an odd $n$ by $n+1$ decreases $n^{-J}$ and at most doubles $n+J$. We use the coordinate $x_1\in[0,1)$, and we write a sequence of moves from left to right in the order in which the moves are made. For $m\geq0$, the columns of width $w\coloneqq n^{-m}$ are the sets $([a,a+w]\times\R)\bmod\Z^2$ with $a\in\{0,w,\dots,1-w\}$. Such a column $D$ is the union of $n$ columns $D_1,\dots,D_n$ of width $\nf wn$, from left to right, its \textbf{subcolumns}, and the torus is the column of width $1$. For each column $D$ and each $j\geq0$, we define a sequence $S_j(D)$ of moves, and we show that $S_J(\T^2)$ carries $A$ to $A_{n^{-J}}$ at cost at most $n+23J$. Since $n+23J\leq23(n+J)$, this proves Proposition~\ref{p.discrete}.
+
+To \textbf{turn} a column of width $\ell$, we turn each of its squares of side $\ell$ whose lower edge lies at a height in $\ell\Z$, by a quarter turn or by a half turn. This costs $\ell$ or $2\ell$, the area of the column or twice that. To \textbf{exchange} around a column $C$ of width $\ell$, we turn the two columns of width $\ell$ centered at the edges of $C$ by a half turn, then $C$, and then the first two columns again, at cost $10\ell$. As Figure~\ref{f.exchange} shows, this exchanges the right half $R$ of the column to the left of $C$ with the left half $P$ of the column to the right of $C$, turning both by a half turn in each row of height $\ell$, and it returns every point of $C$ to its place.
 
 \begin{figure}[ht]
 \centering
@@ -175,45 +166,37 @@ Since $n+23J\leq23(n+J)$, this proves Proposition~\ref{p.discrete}. We write a s
 \caption{The exchange around the middle column in one row of height $\ell$, by half turns of the outlined squares. The columns $R$ and $P$ change places, each turned by a half turn, and the middle column returns to its place.}\label{f.exchange}
 \end{figure}
 
-For $k=1,\dots,n$, let $D_k\coloneqq([\nf{k-1}n,\nf kn]\times\R)\bmod\Z^2$. Let $\sigma_k$ shift the right half of $D_k$ down by $\nf12$, let $\rho_k$ turn $D_k$, let $\nu_k\coloneqq\sigma_k\rho_k$, and, if $2\leq k\leq n-1$, let $\xi_k$ exchange around $D_k$. For a sequence $S$ of moves, its \textbf{copy} $S^{(k)}$ in $D_k$ applies the map $x\mapsto(\nf{k-1}n,0)+\nf xn$ to the columns and squares of the moves of $S$ and divides their distances by $n$, except that the line shift of $[t,1]$ down by $s$ becomes the line shift of $[\nf{(k-1+t)}n,1]$ down by $\nf sn$, which still reaches the right edge of the torus, as Figure~\ref{f.finest} shows. Let $S(n,0)$ be the line shift of $[\nf12,1]$ down by $\nf n2$, and, with $S\coloneqq S(n,J)$, let
+Let $D=([a,a+w]\times\R)\bmod\Z^2$ be a column of width $w$, with subcolumns $D_1,\dots,D_n$ of width $\ell\coloneqq\nf wn$. Let $\sigma_k$ shift the right half of $D_k$ down by $\nf w2$. Let $\rho_k$ turn $D_k$ by a quarter turn, counterclockwise in the rows whose lower edge $y$ satisfies $y\bmod w<\nf w2$ and clockwise in the other rows. Let $\nu_k\coloneqq\sigma_k\rho_k$, and, for $2\leq k\leq n-1$, let $\xi_k$ exchange around $D_k$. We define $S_0(D)$ as the shift of the column $([a+\nf w2,1]\times\R)\bmod\Z^2$ down by $\nf{nw}2$, and
 \begin{equation}\label{e.recursion}
-S(n,J+1)\coloneqq\nu_n\,S^{(n)}\,\nu_{n-1}\prod_{k=n-1}^{2}\bigl(\xi_k\,S^{(k)}\,\xi_k\,\rho_{k-1}\bigr)\,S^{(1)}\,,
+S_{j+1}(D)\coloneqq\nu_n\,S_j(D_n)\,\nu_{n-1}\prod_{k=n-1}^{2}\bigl(\xi_k\,S_j(D_k)\,\xi_k\,\rho_{k-1}\bigr)\,S_j(D_1)\,,
 \end{equation}
-where the factors of the product are made in the order $k=n-1,n-2,\dots,2$. Figures~\ref{f.recursion} and~\ref{f.scales} show $S(4,2)$.
-
-\begin{figure}[ht]
-\centering
-\includegraphics[width=0.36\textwidth]{figures/finest}
-\caption{The copy of $S(n,0)$ in a column $D$ of width $\varepsilon$: everything between the midpoint of $D$ and the right edge of the torus moves down by $\nf{n\varepsilon}2$.}\label{f.finest}
-\end{figure}
-
-\begin{figure}[ht]
-\centering
-\includegraphics[width=0.78\textwidth]{figures/recursion}
-\caption{The copy $S^{(3)}$ of $S(4,1)$ in $D_3$, part of the way through $S(4,2)$. The outlined square, magnified four times, is $S(4,1)$ at the same point.}\label{f.recursion}
-\end{figure}
+where the factors of the product are made in the order $k=n-1,n-2,\dots,2$. Figure~\ref{f.scales} shows four of these factors.
 
 \begin{figure}[ht]
 \centering
 \includegraphics[width=\textwidth]{figures/scales}
-\caption{The moves $\xi_k$, $S^{(k)}$ and $\xi_k\rho_{k-1}$, followed by the moves for $D_{k-1}$, in $S(4,2)$ with $k=3$, computed exactly. The columns $R$ and $P$ of the exchange $\xi_k$ are outlined.}\label{f.scales}
+\caption{The moves $\xi_k$, $S_j(D_k)$ and $\xi_k\rho_{k-1}$, followed by the moves for $D_{k-1}$, in $S_2(\T^2)$ for $n=4$ and $k=3$, computed exactly. The columns $R$ and $P$ of the exchange $\xi_k$ are outlined.}\label{f.scales}
 \end{figure}
 
-We prove (a)--(c) by induction on $J$. They hold for $J=0$, since $S(n,0)$ moves every point by $\nf n2$, an integer, and costs $n$. Suppose that $S\coloneqq S(n,J)$ has properties (a)--(c).
+We show, by induction on $j$, that every column $D$ of width $w$ has the following properties.
+\begin{enumerate}
+\item[(a)] $S_j(D)$ carries $A_w$ to $A_{n^{-j}w}$ on $D$.
+\item[(b)] $S_j(D)$ fixes every point to the left of $D$, and moves every point to the right of $D$, that is, with $a+w\leq x_1<1$, down by $\nf{nw}2$.
+\item[(c)] $S_j(D)$ costs at most $(n+23j)w$.
+\end{enumerate}
+For $j=0$, these hold since $\nf{nw}2$ is a multiple of $w$. Suppose that they hold for $j$ and every column of width $\ell$, and let $D$ have width $w=n\ell$.
 
-\emph{Step 1. We show that $S^{(k)}$ carries $A_{\nf1n}$ on $D_k$ to $A_{n^{-J-1}}$, fixes every point to the left of $D_k$, and moves every point to the right of $D_k$ down by $\nf12$.} Every move of $S^{(k)}$ commutes with the vertical translation by $\nf1n$. So, on each of the $n$ squares of side $\nf1n$ that make up $D_k$, the copy $S^{(k)}$ acts as $S$ acts on the torus, shrunk by a factor $n$. On each of these squares, $A_{\nf1n}$ is a shrunk copy of $A$, so by~(a), $S^{(k)}$ gives $A_{n^{-J-1}}$ on $D_k$. The moves of $S^{(k)}$ other than line shifts act inside $D_k$, and by~(c), its line shifts move every point to the right of $D_k$ down by $\nf1n\cdot\nf n2=\nf12$ in total.
+\emph{Step 1. We show that $S_{j+1}(D)$ has properties (b) and (c).} Its moves other than those of $S_j(D_1),\dots,S_j(D_n)$ act inside $D$. By~(b), these $n$ sequences fix every point to the left of $D$ and move every point to the right of $D$ down by $n\cdot\nf{n\ell}2=\nf{nw}2$ in all. By~(c), they cost at most $n(n+23j)\ell=(n+23j)w$. The other moves are the shifts in $\nu_n$ and $\nu_{n-1}$, which cost $w$ each, $n$ turns, which cost $\ell$ each, and $2(n-2)$ exchanges, which cost $10\ell$ each, so they cost less than $23w$.
 
-\emph{Step 2. Let $2\leq k\leq n-1$, and let $R$ and $P$ be the right half of $D_{k-1}$ and the left half of $D_{k+1}$. We show that $\xi_k\,S^{(k)}\,\xi_k$ fixes every point of $P$ and agrees with $\sigma_{k-1}S^{(k)}$ at every other point.} By Step~1, $S^{(k)}$ fixes $R$, moves $P$ down by $\nf12$, and maps every point outside $R\cup P$ to a point outside $R\cup P$. The exchange $\xi_k$ exchanges $R$ and $P$ by half turns in rows of height $\nf1n$, which commute with the shift by $\nf12$, a multiple of $\nf1n$, and it fixes every other point. So a point of $R$ moves to $P$, down by $\nf12$, and back to $R$, as under $\sigma_{k-1}$; a point of $P$ moves to $R$ and back; and every other point moves as under $S^{(k)}$.
+\emph{Step 2. Let $2\leq k\leq n-1$, and let $R$ and $P$ be the right half of $D_{k-1}$ and the left half of $D_{k+1}$. We show that $\xi_k\,S_j(D_k)\,\xi_k$ fixes every point of $P$ and agrees with $\sigma_{k-1}S_j(D_k)$ at every other point.} By~(b), $S_j(D_k)$ fixes $R$, moves $P$ down by $\nf{n\ell}2=\nf w2$, and maps every point outside $R\cup P$ to a point outside $R\cup P$. The exchange $\xi_k$ exchanges $R$ and $P$ by half turns in rows of height $\ell$, which commute with the shift by $\nf w2$, a multiple of $\ell$, and it fixes every other point. So a point of $R$ moves to $P$, down by $\nf w2$, and back to $R$, as under $\sigma_{k-1}$; a point of $P$ moves to $R$ and back; and every other point moves as under $S_j(D_k)$.
 
-\emph{Step 3. We show that $S(n,J+1)$ has properties (a) and (c).} Its line shifts are those of its $n$ copies, which move by $n\cdot\nf1n\cdot\nf n2=\nf n2$ in total. For~(a), consider the sequence
+\emph{Step 3. We show that $S_{j+1}(D)$ has property (a).} Let $h\coloneqq n^{-j}\ell$, and consider the sequence
 \begin{equation}\label{e.direct}
-\nu_n\,S^{(n)}\,\nu_{n-1}\,S^{(n-1)}\cdots\nu_1\,S^{(1)}\,.
+\nu_n\,S_j(D_n)\,\nu_{n-1}\,S_j(D_{n-1})\cdots\nu_1\,S_j(D_1)\,.
 \end{equation}
-By induction on $k$, from $n$ down to $1$, when $\nu_k$ is made in~\eqref{e.direct}, our set agrees with $A$ on $D_1,\dots,D_k$ and with $A_{n^{-J-1}}$ on $D_{k+1},\dots,D_n$. Indeed, $\nu_k$ acts inside $D_k$ and gives $A_{\nf1n}$ there, as in Figure~\ref{f.refine}. By Step~1, $S^{(k)}$ then gives $A_{n^{-J-1}}$ on $D_k$, fixes $D_1,\dots,D_{k-1}$, and moves $D_{k+1},\dots,D_n$ down by $\nf12$, a multiple of $n^{-J-1}$ since $n$ is even, which does not change $A_{n^{-J-1}}$ there. So~\eqref{e.direct} carries $A$ to $A_{n^{-J-1}}$. By Step~2, $\xi_k\,S^{(k)}\,\xi_k$ has the same effect on our set as $\sigma_{k-1}S^{(k)}=S^{(k)}\sigma_{k-1}$, since it differs only on the left half of $D_{k+1}$, where our set is $A_{n^{-J-1}}$ and the shift by $\nf12$ does not change it. Since $\sigma_{k-1}\rho_{k-1}=\nu_{k-1}$, the sequence $S(n,J+1)$ has the same effect on our set as~\eqref{e.direct}.
+By induction on $k$, from $n$ down to $1$, when $\nu_k$ is made in~\eqref{e.direct} starting from $A_w$ on $D$, our set agrees with $A_w$ on $D_1,\dots,D_k$ and with $A_h$ on $D_{k+1},\dots,D_n$. Indeed, after $\sigma_k$, the half of each square of side $\ell$ in $D_k$ that lies in our set is the left half in the rows where $\rho_k$ turns counterclockwise and the right half in the others, so $\nu_k$ gives $A_\ell$ on $D_k$, as in Figure~\ref{f.refine}. By~(a) and~(b), $S_j(D_k)$ then gives $A_h$ on $D_k$, fixes $D_1,\dots,D_{k-1}$, and moves $D_{k+1},\dots,D_n$ down by $\nf w2$, a multiple of $h$ since $n$ is even, which does not change $A_h$ there. So~\eqref{e.direct} carries $A_w$ to $A_h$ on $D$. By Step~2, $\xi_k\,S_j(D_k)\,\xi_k$ has the same effect on our set as $\sigma_{k-1}S_j(D_k)=S_j(D_k)\,\sigma_{k-1}$, since it differs only on the left half of $D_{k+1}$, where our set is $A_h$ and the shift by $\nf w2$ does not change it. Since $\sigma_{k-1}\rho_{k-1}=\nu_{k-1}$, the sequence $S_{j+1}(D)$ has the same effect on our set as~\eqref{e.direct}.
 
-\emph{Step 4. We show that $S(n,J+1)$ has property (b).} Each copy $S^{(k)}$ costs $\nf1n$ times the cost of $S$, so the $n$ copies cost at most $n+23J$. The shifts in $\nu_n$ and $\nu_{n-1}$ cost $1$ each, the $n$ turns $\rho_1,\dots,\rho_n$ cost $\nf1n$ each, and the $2(n-2)$ exchanges cost $\nf{10}n$ each. So $S(n,J+1)$ costs at most $n+23J+2+1+20=n+23(J+1)$.
-
-In~\eqref{e.direct}, the shifts $\sigma_k$ cost $1$ each, $n$ in all, as in the direct attempt. In~\eqref{e.recursion}, the exchanges replace all but two of them by moves of total cost less than $20$.
+In~\eqref{e.direct}, the shifts $\sigma_k$ cost $w$ each, $nw$ in all, as in the direct attempt. In~\eqref{e.recursion}, the exchanges replace all but two of them by moves of total cost less than $20w$. Since $A=A_1$, properties (a) and (c) of $S_J(\T^2)$ prove Proposition~\ref{p.discrete}.
 
 \appendix
 

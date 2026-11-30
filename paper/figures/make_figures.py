@@ -120,15 +120,13 @@ def refine():
 
 # ------------------------------------------------ two widths, computed exactly
 def _construction(n, J, N):
-    """The sequence S(n, J) of Section 2 on cells of side 1/N, eps = n^-J:
-        S(n, J+1) = nu_n S^(n) nu_{n-1} (xi_{n-1} S^(n-1) xi_{n-1} rho_{n-2}) ...
-                    (xi_2 S^(2) xi_2 rho_1) S^(1),
-    where S^(k) is S(n, J) shrunk into the column D_k (its line shifts still
-    reach the right edge of the torus), nu_k shifts the right half of D_k down
-    by half the width of the parent column and turns D_k, rho_k turns D_k, and
-    xi_k exchanges around D_k. S(n, 0) shrunk into a column [a, a + eps) is the
-    shift of [a + eps/2, 1) x T down by n eps / 2. Here S(D) is the copy in the
-    column D. An exchange is five half turns of squares of side l in each row
+    """The sequence S_J(T^2) of Section 2 on cells of side 1/N, eps = n^-J. For a
+    column D = [a, a + w) with subcolumns D_1, ..., D_n of width l = w/n:
+        S_0(D) = shift of [a + w/2, 1) x T down by n w / 2,
+        S_{j+1}(D) = nu_n S_j(D_n) nu_{n-1} (xi_{n-1} S_j(D_{n-1}) xi_{n-1} rho_{n-2})
+                     ... (xi_2 S_j(D_2) xi_2 rho_1) S_j(D_1),
+    where nu_k shifts the right half of D_k down by w/2 and turns D_k, rho_k
+    turns D_k, and xi_k exchanges around D_k. Here S(D) below is S_j(D). An exchange is five half turns of squares of side l in each row
     (the two outer squares, the middle square, the two outer squares again),
     which fixes D_k pointwise; a turn moves the occupied half of each square to
     the bottom, which we check. Returns the moves of S(n, J) in order, as
@@ -240,7 +238,7 @@ def scales():
     ax.set_xlim(0, 5 * W + 4 * gap)
     ax.set_ylim(-20, N + 14)
     ax.axis('off')
-    labels = ('$\\xi_k$', '$S^{(k)}$', '$\\xi_k\\,\\rho_{k-1}$', '$\\xi_{k-1}\\cdots\\rho_{k-2}$')
+    labels = ('$\\xi_k$', '$S_j(D_k)$', '$\\xi_k\\,\\rho_{k-1}$', '$\\xi_{k-1}\\cdots\\rho_{k-2}$')
     for k, mark in enumerate(shots):
         M = _until(mv, A, mark)
         if mark == (3, 'after'):
