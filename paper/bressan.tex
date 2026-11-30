@@ -160,13 +160,21 @@ The construction in this paper was found entirely by AI agents, in a loop betwee
 
 \section{Proof of Proposition~\ref{p.discrete}}\label{s.stripes}
 
-We may assume that $n$ is even. Let $h_\mathrm{min}\coloneqq n^{-J}$, as in the introduction. We construct the sequence of Proposition~\ref{p.discrete} recursively over the columns of width $h_\mathrm{min},nh_\mathrm{min},\dots,1$. Let $D$ be such a column, of width $w$. If $w=h_\mathrm{min}$, we define $\refine(D)$ as the shift of the column between the midpoint of $D$ and the right edge of the torus down by $\nf{nw}2$. If $w>h_\mathrm{min}$, let $D_1,\dots,D_n$ be the columns of width $\ell\coloneqq\nf wn$ which decompose $D$ from left to right. For a subcolumn $C$ of $D$, we use the following sequences of moves:
+We may assume that $n$ is even. Let $h_\mathrm{min}\coloneqq n^{-J}$, and let $D=([a,a+w]\times\R)\bmod\Z^2$ be a column of width $w\in\{h_\mathrm{min},nh_\mathrm{min},\dots,1\}$. If $w>h_\mathrm{min}$, let
+\begin{equation*}
+D_i\coloneqq([a+(i-1)\ell,a+i\ell]\times\R)\bmod\Z^2\quad\text{for }i=1,\dots,n\,,\qquad\text{where }\ell\coloneqq\nf wn\,,
+\end{equation*}
+and use the following moves:
 \begin{itemize}
-\item $\shift(C)$ moves the right half of $C$ down by $\nf w2$;
-\item $\turn(C)$ turns each square of side $\ell$ in $C$ with lower edge $y\in\ell\Z$ by a quarter turn, counterclockwise if $y\bmod w<\nf w2$ and clockwise otherwise;
-\item $\swap(C)$ turns each square of side $\ell$ with lower edge in $\ell\Z$ by a half turn in the columns of width $\ell$ whose left edges lie at $-\nf\ell2$, $\nf\ell2$, $0$, $-\nf\ell2$, $\nf\ell2$ from the left edge of $C$, in this order.
+\item $\shift(D_i)$ moves the right half of $D_i$ down by $\nf w2$;
+\item $\turn(D_i)$ turns each square of side $\ell$ in $D_i$ with lower edge $y\in\ell\Z$ by a quarter turn, counterclockwise if $y\bmod w<\nf w2$ and clockwise otherwise;
+\item $\swap(D_i)$ turns each square of side $\ell$ with lower edge in $\ell\Z$ by a half turn in the columns of width $\ell$ whose left edges lie at $-\nf\ell2$, $\nf\ell2$, $0$, $-\nf\ell2$, $\nf\ell2$ from the left edge of $D_i$, in this order.
 \end{itemize}
-Figure~\ref{f.refine} shows $\shift(C)$ and $\turn(C)$, and Figure~\ref{f.swap} shows $\swap(C)$. We define
+Figure~\ref{f.refine} shows $\shift(D_i)$ and $\turn(D_i)$, and Figure~\ref{f.swap} shows $\swap(D_i)$. We define $\refine(D)$ by recursion on $w$. If $w=h_\mathrm{min}$,
+\begin{equation*}
+\refine(D)\coloneqq\text{the shift of }([a+\nf w2,1]\times\R)\bmod\Z^2\text{ down by }\nf{nw}2\,,
+\end{equation*}
+and if $w>h_\mathrm{min}$,
 \begin{equation}\label{e.recursion}
 \begin{split}
 \refine(D)\coloneqq{}&\shift(D_n)\,\turn(D_n)\,\refine(D_n)\,\shift(D_{n-1})\,\turn(D_{n-1})\\
@@ -178,7 +186,7 @@ with the product in decreasing order of $k$, and empty if $n=2$. Figure~\ref{f.f
 \begin{figure}[ht]
 \centering
 \includegraphics[width=\textwidth]{figures/moves-exchange}
-\caption{The sequence $\swap(C)$ in one row: half turns of the two outer squares, then of the middle square, then of the two outer squares again. The green and orange halves change places, and the two grey halves of $C$ return to their places.}\label{f.swap}
+\caption{The sequence $\swap(D_i)$ in one row: half turns of the two outer squares, then of the middle square, then of the two outer squares again. The green and orange halves change places, and the two grey halves of $D_i$ return to their places.}\label{f.swap}
 \end{figure}
 
 \begin{figure}[ht]

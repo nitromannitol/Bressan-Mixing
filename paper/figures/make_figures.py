@@ -446,7 +446,7 @@ def moves_exchange():
         for x in (0.5, 1.5):
             ax.plot([x0 + x] * 2, [-0.07, 0], color='#555555', linewidth=0.8)
         if k == 0:
-            ax.text(x0 + 1, -0.1, '$C$', ha='center', va='top', fontsize=11)
+            ax.text(x0 + 1, -0.1, '$D_i$', ha='center', va='top', fontsize=11)
     fig.savefig(os.path.join(HERE, 'moves-exchange.pdf'), metadata=META)
     plt.close(fig)
 
