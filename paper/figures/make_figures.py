@@ -294,10 +294,50 @@ def naive():
     fig.savefig(os.path.join(HERE, 'naive.pdf'), metadata=META)
     plt.close(fig)
 
+
+def shared():
+    """The construction of Section 2 for n = 4 and two widths, 1/16 and 1/4,
+    computed exactly on cells of side 1/128, at the line positions 1, 3/4,
+    1/2, 1/4 and 0: the same steps as in naive(), carried out column by
+    column as the line moves from right to left."""
+    import numpy as np
+    N = 128
+    mv = _construction(4, 2, N)
+    X, Y = np.meshgrid(np.arange(N), np.arange(N), indexing='ij')
+    A = Y < N // 2
+    shots = []
+    for p in (None, Fr(3, 4), Fr(1, 2), Fr(1, 4), Fr(0)):
+        M = A
+        if p is not None:
+            for m in mv:
+                if m[0] > p:
+                    M = m[2](M)
+        shots.append((p, M))
+    assert np.array_equal(shots[-1][1], (Y % 8) < 4)
+    gap = 40
+    W = 5 * N + 4 * gap
+    fig = plt.figure(figsize=(6.5, 6.5 * (N + 4) / W))
+    ax = fig.add_axes([0, 0, 1, 1])
+    ax.set_xlim(0, W)
+    ax.set_ylim(-2, N + 2)
+    ax.axis('off')
+    for k, (p, M) in enumerate(shots):
+        ox = k * (N + gap)
+        ax.add_patch(Rectangle((ox, 0), N, N, facecolor=PALE, linewidth=0))
+        blue_patch(ax, M, ox)
+        if p is not None and 0 < p < 1:
+            ax.plot([ox + float(p) * N] * 2, [0, N], color='#E8892B', linewidth=1.6,
+                    solid_capstyle='butt')
+        if k < 4:
+            _arrow(ax, (ox + N + 0.2 * gap, N / 2), (ox + N + 0.8 * gap, N / 2))
+    fig.savefig(os.path.join(HERE, 'shared.pdf'), metadata=META)
+    plt.close(fig)
+
 if __name__ == '__main__':
     maps = c.construction()
     flow(maps)
     refine()
     naive()
+    shared()
     scales()
-    print('wrote flow.pdf, refine.pdf, naive.pdf, scales.pdf')
+    print('wrote flow.pdf, refine.pdf, naive.pdf, shared.pdf, scales.pdf')

@@ -73,7 +73,7 @@ for all $\Omega\subseteq \T^2$ and $t\in[0,1]$. Then there is a constant $C$ dep
 \end{equation*}
 \end{conjecture}
 
-\citet*[Theorem~6.2]{cdl} proved the conjecture with the spatial $L^1$ norm of $D_xb$ replaced by the $L^p$ norm, for any $p>1$, and \citet[Corollary~1.2]{hsss} obtained it with the local Hardy space $h^1$ in place of $L^1$. The conjecture also holds for flows that only rotate or only shear: \citet[Theorem~7.1]{hsss} proved this bound for compositions of quarter turns of squares, and \citet[Theorem~1]{shears} proved it for shear flows, in which the direction of the shear may change in time. It was unclear whether the conjecture holds for general flows.
+\citet*[Theorem~6.2]{cdl} proved the conjecture with the spatial $L^1$ norm of $D_xb$ replaced by the $L^p$ norm, for any $p>1$, and \citet*[Corollary~1.2]{hsss} obtained it with the local Hardy space $h^1$ in place of $L^1$. The conjecture also holds for flows that only rotate or only shear: \citet[Theorem~7.1]{hsss} proved this bound for compositions of quarter turns of squares, and \citet[Theorem~1]{shears} proved it for shear flows, in which the direction of the shear may change in time. It was unclear whether the conjecture holds for general flows.
 
 \subsection{Superexponential mixing}\label{s.super}
 
@@ -113,7 +113,13 @@ Figure~\ref{f.naive} shows the simplest way to carry $A$ to $A_h$. It divides th
 \caption{The simplest construction: two steps, each made of shifts of the right halves of the columns followed by quarter turns of the squares.}\label{f.naive}
 \end{figure}
 
-The key observation is that the shifts, which make this construction expensive, can be shared between the steps. Each right half is shifted by $n$ times half the width of its column, so one motion makes all the shifts at once, at a total cost of $2n$: as the line $\{x_1=t\}$ moves from $t=1$ to $t=0$, everything to its right moves down $n$ times as fast. We carry out the steps column by column as the line passes, using turns to carry each right half across the line while it is shifted. The total cost is then of order $n+J$, and $n=J$ gives stripes of period $J^{-J}=e^{-J\log J}$ at a cost of order $J$.
+The key observation is that the shifts, which make this construction expensive, can be shared between the steps. Figure~\ref{f.shared} shows the same steps carried out column by column, as the line $\{x_1=t\}$ moves from $t=1$ to $t=0$ and everything to its right moves down $n$ times as fast. Since each right half is shifted by $n$ times half the width of its column, this one motion, of cost $2n$, makes the shifts of every step. The total cost is then of order $n+J$, and $n=J$ gives stripes of period $J^{-J}=e^{-J\log J}$ at a cost of order $J$.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{figures/shared}
+\caption{The steps of Figure~\ref{f.naive}, carried out column by column as the line (orange) moves from right to left.}\label{f.shared}
+\end{figure}
 
 \begin{proposition}\label{p.discrete}
 There is a constant $C$ with the following property. For all integers $n,J\geq1$, a sequence of shifts and turns of total cost at most $C(n+J)$ carries $A$ to $A_h$ for some $h\leq n^{-J}$.
