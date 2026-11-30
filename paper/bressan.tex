@@ -165,17 +165,11 @@ We may assume that $n$ is even. Let $D=([a,a+w]\times\R)\bmod\Z^2$ be a column w
 \item $\turn_k$ turn each square of side $\ell$ in $D_k$ with lower edge $y\in\ell\Z$ by a quarter turn, counterclockwise if $y\bmod w<\nf w2$ and clockwise otherwise;
 \item $\swap_k$, for $2\leq k\leq n-1$, turn each square of side $\ell$ with lower edge in $\ell\Z$ by a half turn in the columns of width $\ell$ whose left edges lie at $-\nf\ell2$, $\nf\ell2$, $0$, $-\nf\ell2$, $\nf\ell2$ from the left edge of $D_k$, in this order.
 \end{itemize}
-Figures~\ref{f.moves} and~\ref{f.swap} show these moves. We define $S_0(D)$ as the shift of $([a+\nf w2,1]\times\R)\bmod\Z^2$ down by $\nf{nw}2$, and
+Figure~\ref{f.refine} shows $\shift_k$ and $\turn_k$, and Figure~\ref{f.swap} shows $\swap_k$. We define $S_0(D)$ as the shift of $([a+\nf w2,1]\times\R)\bmod\Z^2$ down by $\nf{nw}2$, and
 \begin{equation}\label{e.recursion}
 S_{j+1}(D)\coloneqq\shift_n\,\turn_n\,S_j(D_n)\,\shift_{n-1}\,\turn_{n-1}\prod_{k=n-1}^{2}\bigl(\swap_k\,S_j(D_k)\,\swap_k\,\turn_{k-1}\bigr)\,S_j(D_1)\,,
 \end{equation}
 with the product in decreasing order of $k$, and empty if $n=2$. Figure~\ref{f.formula} shows $S_1(\T^2)$ for $n=4$.
-
-\begin{figure}[ht]
-\centering
-\includegraphics[width=3.3in]{figures/moves-turn}
-\caption{The moves $\shift_k$ and $\turn_k$ on $D_k$, starting from $A_w$ there.}\label{f.moves}
-\end{figure}
 
 \begin{figure}[ht]
 \centering
