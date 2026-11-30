@@ -91,7 +91,7 @@ For $h>0$ with $\nf1h$ an integer, let
 \begin{equation*}
 A_h\coloneqq\{x\in \T^2:0\leq x_2\bmod h<\nf h2\}
 \end{equation*}
-be the horizontal stripes of period $h$, so $A_1=A$. It is enough to carry $A$ to $A_{\varepsilon^2}$.
+be the horizontal stripes of period $h$, so $A_1=A$. To prove Theorem~\ref{t.main}, it is enough to carry $A$ to $A_{\varepsilon^2}$.
 
 Figure~\ref{f.naive} shows a first attempt. We start with $A_1=A$, and in each step, given $A_h$, we convert it to $A_{h/n}$ for an even integer $n$; Figure~\ref{f.refine} displays one step for $n=4$. We cut the torus into columns of width $\nf hn$, shift the right half of every column down by $\nf h2$, and turn every square of side $\nf hn$. The turns cost $1$ and the shifts cost $n$, so $J$ steps of this carry $A$ to $A_{n^{-J}}$ at a cost of about $nJ$. For every choice of $n$, this is at least a constant times $\log(n^J)$, which is exactly the rate in Bressan's conjecture.
 
