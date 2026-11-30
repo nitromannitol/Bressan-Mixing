@@ -402,55 +402,51 @@ def moves_turn():
 
 
 def moves_exchange():
-    """The move swap_k of Section 2, drawn with l = 1 on three rows of the columns
-    D_{k-1}, D_k, D_{k+1}: the right half of D_{k-1} (green), the two halves of
-    D_k (two greys) and the left half of D_{k+1} (orange). Half turns of the
-    outlined squares, whose left edges lie at -l/2 and l/2 from the left edge
-    of D_k, then at 0, then at -l/2 and l/2 again: blue and orange change
-    places, and the halves of D_k return. We track the half-columns and check
-    this. Drawn at its printed width, 6.5 inches."""
-    cols = {'L': '#F7F8FA', 'R': '#93C5A0', 'a': '#DADFE6', 'b': '#B9C1CC', 'P': '#F0B87C',
-            'Q': '#F7F8FA'}
-    row = list('LRabPQ')
+    """The sequence swap(C) of Section 2 in one row of height l, drawn with l = 1:
+    the right half of the column to the left of C (green), the two halves of C
+    (greys) and the left half of the column to the right of C (orange). In each
+    panel the squares of side l that turn next by a half turn are outlined,
+    with a turning arrow: first the two outer squares, then C, then the two
+    outer squares again. Green and orange change places, and the halves of C
+    return. We track the four half-columns and check this. Drawn at its printed
+    width, 6.5 inches."""
+    ORANGE_ARROW = '#C0392B'
+    cols = {'R': '#93C5A0', 'a': '#DADFE6', 'b': '#B9C1CC', 'P': '#F0B87C'}
+    row = list('RabP')
 
     def half(row, i):                 # half turn of the square formed by half-columns i, i + 1
         row = list(row)
         row[i], row[i + 1] = row[i + 1], row[i]
         return row
     rows = [row]
-    rows.append(half(half(rows[-1], 1), 3))
-    rows.append(half(rows[-1], 2))
-    rows.append(half(half(rows[-1], 1), 3))
-    assert rows[-1] == list('LPabRQ')
-    outlined = [(1, 3), (2,), (1, 3)]
-    labels = (r'$-\ell/2,\ \ell/2$', r'$0$', r'$-\ell/2,\ \ell/2$')
-    H, gap = 2, 1.75
-    W = 4 * 3 + 3 * gap
-    fig = plt.figure(figsize=(6.5, 6.5 * (H + 0.8) / (W + 0.1)))
+    rows.append(half(half(rows[-1], 0), 2))
+    rows.append(half(rows[-1], 1))
+    rows.append(half(half(rows[-1], 0), 2))
+    assert rows[-1] == list('PabR')
+    outlined = [(0, 2), (1,), (0, 2)]
+    gap = 0.85
+    W = 4 * 2 + 3 * gap
+    fig = plt.figure(figsize=(6.5, 6.5 * 1.45 / (W + 0.1)))
     ax = fig.add_axes([0, 0, 1, 1])
     ax.set_xlim(-0.05, W + 0.05)
-    ax.set_ylim(-0.62, H + 0.18)
+    ax.set_ylim(-0.38, 1.07)
+    ax.set_aspect('equal')
     ax.axis('off')
     for k, rw in enumerate(rows):
-        x0 = k * (3 + gap)
-        for r in range(H):
-            for i, name in enumerate(rw):
-                ax.add_patch(Rectangle((x0 + 0.5 * i, r), 0.5, 1, facecolor=cols[name],
-                                       edgecolor='none', linewidth=0))
-            ax.plot([x0, x0 + 3], [r, r], color='white', linewidth=1.0)
-        for x in (0, 1, 2, 3):
-            ax.plot([x0 + x] * 2, [-0.12, 0], color='#555555', linewidth=0.7)
+        x0 = k * (2 + gap)
+        for i, name in enumerate(rw):
+            ax.add_patch(Rectangle((x0 + 0.5 * i, 0), 0.5, 1, facecolor=cols[name],
+                                   edgecolor='none', linewidth=0))
         if k < 3:
             for i in outlined[k]:
-                for r in range(H):
-                    ax.add_patch(Rectangle((x0 + 0.5 * i, r), 1, 1, fill=False, edgecolor='black',
-                                           linewidth=1.6))
-            a, b = x0 + 3 + 0.12 * gap, x0 + 3 + 0.88 * gap
-            _arrow(ax, (a, H / 2), (b, H / 2))
-            ax.text((a + b) / 2, H / 2 + 0.12, labels[k], ha='center', va='bottom', fontsize=9)
+                ax.add_patch(Rectangle((x0 + 0.5 * i, 0), 1, 1, fill=False, edgecolor='black',
+                                       linewidth=1.6))
+                _turn_arrow(ax, x0 + 0.5 * i + 0.5, 0.5, 0.22, ccw=True, color='black')
+            _arrow(ax, (x0 + 2 + 0.15 * gap, 0.5), (x0 + 2 + 0.85 * gap, 0.5))
+        for x in (0.5, 1.5):
+            ax.plot([x0 + x] * 2, [-0.07, 0], color='#555555', linewidth=0.8)
         if k == 0:
-            for j, lab in enumerate(('', '$C$', '')):
-                ax.text(x0 + j + 0.5, -0.16, lab, ha='center', va='top', fontsize=10)
+            ax.text(x0 + 1, -0.1, '$C$', ha='center', va='top', fontsize=11)
     fig.savefig(os.path.join(HERE, 'moves-exchange.pdf'), metadata=META)
     plt.close(fig)
 
