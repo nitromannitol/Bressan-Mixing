@@ -34,12 +34,6 @@ We show that the two halves of the torus can be mixed to scale $\varepsilon$ by 
 
 \maketitle
 
-\begin{figure}[b]
-\centering
-\includegraphics[width=\textwidth]{figures/flow}
-\caption{Three snapshots of the flow of Theorem~\ref{t.main}, from the lower half of the torus (blue, left) to thin horizontal stripes (right).}\label{f.flow}
-\end{figure}
-
 \section{Introduction}
 
 Let $b\colon[0,1]\times\T^2\to\R^2$ be a divergence-free vector field on the torus $\T^2=\R^2/\Z^2$, and let $\Phi\colon[0,1]\times\T^2\to\T^2$ be its flow, which solves $D_t\Phi(t,x)=b(t,\Phi(t,x))$ with $\Phi(0,x)=x$. The cost of $b$ is
@@ -103,7 +97,7 @@ For $h>0$ with $\nf1h$ an integer, let
 \begin{equation*}
 A_h\coloneqq\{x\in \T^2:0\leq x_2\bmod h<\nf h2\}
 \end{equation*}
-be the horizontal stripes of period $h$, so $A_1=A$. Figure~\ref{f.flow} shows $A$ on the left and $A_h$ for a small $h>0$ on the right. It is enough to carry $A$ to $A_{\varepsilon^2}$.
+be the horizontal stripes of period $h$, so $A_1=A$. It is enough to carry $A$ to $A_{\varepsilon^2}$.
 
 Figure~\ref{f.naive} shows a first attempt. We start with $A_1=A$, and in each step, given $A_h$, we convert it to $A_{h/n}$ for an even integer $n$; Figure~\ref{f.refine} displays one step for $n=4$. We cut the torus into columns of width $\nf hn$, shift the right half of every column by $\nf h2$, and turn every square of side $\nf hn$. The turns cost $1$ and the shifts cost $n$, so $J$ steps of this carry $A$ to $A_{n^{-J}}$ at a cost of about $nJ$. For every choice of $n$, this is at least a constant times $\log(n^J)$, which is exactly the rate in Bressan's conjecture.
 

@@ -1,7 +1,8 @@
 """The figures of the paper.
 
-Figure 1 is computed exactly by ../../proofs/figures/construction.py
-(B = 8, J = 2); the other figures are schematics.
+Figures 2-4 are computed exactly, on grids of cells, and checked; Figure 1
+is a schematic.  The colours and the outline helper come from
+../../proofs/figures/construction.py.
 Run from any directory: python3 make_figures.py
 """
 import os
@@ -35,26 +36,6 @@ def blue_patch(ax, M, x0, y0=0, scale=1):
                            edgecolor='none', linewidth=0))
 
 
-def flow(maps):
-    """Three snapshots of the flow: A, the middle of the sweep, A_{1/64}."""
-    times = [None, Fr(33, 64), Fr(0)]
-    sets = [c.stage(maps, s) for s in times]
-    N, gap = c.N, 40
-    width = len(sets) * N + (len(sets) - 1) * gap
-    fig = plt.figure(figsize=(6.5, 6.5 * N / width))
-    ax = fig.add_axes([0, 0, 1, 1])
-    ax.set_xlim(0, width)
-    ax.set_ylim(0, N)
-    ax.axis('off')
-    for k, (s, M) in enumerate(zip(times, sets)):
-        x0 = k * (N + gap)
-        ax.add_patch(Rectangle((x0, 0), N, N, facecolor=PALE, linewidth=0))
-        blue_patch(ax, M, x0)
-        if s is not None and 0 < s < 1:
-            ax.plot([x0 + c.cells(s)] * 2, [0, N], color='black',
-                    linewidth=1.1, solid_capstyle='butt')
-    fig.savefig(os.path.join(HERE, 'flow.pdf'), metadata=META)
-    plt.close(fig)
 
 
 MIX = '#93A9C6'   # fine stripes, drawn as a single tone
@@ -334,10 +315,8 @@ def shared():
     plt.close(fig)
 
 if __name__ == '__main__':
-    maps = c.construction()
-    flow(maps)
     refine()
     naive()
     shared()
     scales()
-    print('wrote flow.pdf, refine.pdf, naive.pdf, shared.pdf, scales.pdf')
+    print('wrote refine.pdf, naive.pdf, shared.pdf, scales.pdf')
