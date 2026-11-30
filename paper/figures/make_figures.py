@@ -1,7 +1,9 @@
 """The figures of the paper.
 
-Figures 2, 3, 4 and 7 are computed exactly, on grids of cells, and checked;
-Figures 1, 5 and 6 are schematics.  The colours and the outline helper come from
+naive, shared and formula are computed exactly, on grids of cells, and checked;
+refine, moves-turn and moves-exchange are schematics (moves-exchange tracks and
+checks its rectangles). exchange, scales, recursion and finest are no longer
+used in the paper.  The colours and the outline helper come from
 ../../proofs/figures/construction.py.
 Run from any directory: python3 make_figures.py
 """
@@ -351,6 +353,158 @@ def exchange():
     plt.close(fig)
 
 
+def moves_turn():
+    """The moves sigma_k and rho_k of Section 2 on a subcolumn D_k (drawn with
+    n = 4: width l = 1 and height w = 4, one period of A_w): sigma_k moves the
+    right half down by w/2; rho_k turns each square counterclockwise in the
+    rows with y mod w < w/2 and clockwise in the others, which gives A_l."""
+    ORANGE = '#E8892B'
+    gap, H = 1.45, 4
+    W = 3 + 2 * gap + 0.45
+    fig = plt.figure(figsize=(2.9, 2.9 * (H + 0.62) / W))
+    ax = fig.add_axes([0, 0, 1, 1])
+    ax.set_xlim(-0.05, W - 0.05)
+    ax.set_ylim(-0.5, H + 0.12)
+    ax.axis('off')
+    for k in range(3):
+        x0 = k * (1 + gap)
+        _rect(ax, x0, 0, 1, H, PALE)
+        if k == 0:
+            _rect(ax, x0, 0, 1, 2, BLUE)
+        elif k == 1:
+            _rect(ax, x0, 0, 0.5, 2, BLUE)
+            _rect(ax, x0 + 0.5, 2, 0.5, 2, BLUE)
+        else:
+            for j in range(H):
+                _rect(ax, x0, j, 1, 0.5, BLUE)
+        for j in range(1, H):
+            ax.plot([x0, x0 + 1], [j, j], color='white', linewidth=0.9)
+        if k == 0:
+            ax.add_patch(Rectangle((x0 + 0.5, 0), 0.5, H, fill=False, edgecolor=ORANGE,
+                                   linewidth=1.2, linestyle=(0, (3, 2))))
+            ax.add_patch(FancyArrowPatch((x0 + 1.2, 3.2), (x0 + 1.2, 1.2), arrowstyle='-|>',
+                                         mutation_scale=9, linewidth=1.3, color=ORANGE,
+                                         shrinkA=0, shrinkB=0))
+            ax.text(x0 + 0.5, -0.12, '$D_k$', ha='center', va='top', fontsize=9)
+        if k == 1:
+            for j in range(H):
+                _turn_arrow(ax, x0 + 0.5, j + 0.5, 0.27, ccw=(j < 2), color=ORANGE)
+        if k < 2:
+            a = x0 + 1 + (0.45 if k == 0 else 0.2) * gap
+            _arrow(ax, (a, H / 2), (x0 + 1 + 0.85 * gap, H / 2))
+            ax.text((a + x0 + 1 + 0.85 * gap) / 2, H / 2 + 0.15,
+                    r'$\sigma_k$' if k == 0 else r'$\rho_k$', ha='center', va='bottom', fontsize=10)
+    fig.savefig(os.path.join(HERE, 'moves-turn.pdf'), metadata=META)
+    plt.close(fig)
+
+
+def moves_exchange():
+    """The exchange xi_k of Section 2 in one row of height l, drawn with l = 2:
+    the two halves of D_{k-1}, of D_k and of D_{k+1}, each of width l/2 with a
+    dot at its upper left corner. Half turns of the squares of side l whose
+    left edges lie at -l/2 and l/2 from the left edge of D_k, then at 0, then
+    at -l/2 and l/2 again: R and P change places, each turned by a half turn,
+    and D_k returns to its place. We track the six rectangles and check this."""
+    cols = {'L': SHADE, 'R': MIX, 'a': '#E3E9F1', 'b': '#CFD8E4', 'P': '#F3C79A', 'Q': SHADE}
+    row = [(x, 0) for x in 'LRabPQ']
+
+    def half(row, i):                 # half turn of the square formed by positions i, i + 1
+        (p, s), (q, t) = row[i], row[i + 1]
+        row = list(row)
+        row[i], row[i + 1] = (q, 1 - t), (p, 1 - s)
+        return row
+    rows = [row]
+    rows.append(half(half(rows[-1], 1), 3))
+    rows.append(half(rows[-1], 2))
+    rows.append(half(half(rows[-1], 1), 3))
+    assert rows[-1] == [('L', 0), ('P', 1), ('a', 0), ('b', 0), ('R', 1), ('Q', 0)]
+    outlined = [(1, 3), (2,), (1, 3)]
+    labels = (r'$-\ell/2,\ \ell/2$', r'$0$', r'$-\ell/2,\ \ell/2$')
+    gap = 2.3
+    W = 4 * 6 + 3 * gap
+    fig = plt.figure(figsize=(6.0, 6.0 * 3.75 / (W + 0.2)))
+    ax = fig.add_axes([0, 0, 1, 1])
+    ax.set_xlim(-0.1, W + 0.1)
+    ax.set_ylim(-1.0, 2.75)
+    ax.axis('off')
+    for k, rw in enumerate(rows):
+        x0 = k * (6 + gap)
+        for i, (name, t) in enumerate(rw):
+            ax.add_patch(Rectangle((x0 + i, 0), 1, 2, facecolor=cols[name], edgecolor='white',
+                                   linewidth=1.2))
+            if name not in 'LQ':
+                dx, dy = (0.2, 1.8) if t == 0 else (0.8, 0.2)
+                ax.plot([x0 + i + dx], [dy], marker='o', markersize=2.2, color='black')
+        if k == 0:
+            for i, lab in ((1, '$R$'), (4, '$P$')):
+                ax.text(x0 + i + 0.5, 2.08, lab, ha='center', va='bottom', fontsize=9)
+            for i, lab in ((0, '$D_{k-1}$'), (2, '$D_k$'), (4, '$D_{k+1}$')):
+                ax.plot([x0 + i + 0.05, x0 + i + 0.05, x0 + i + 1.95, x0 + i + 1.95],
+                        [-0.12, -0.2, -0.2, -0.12], color='black', linewidth=0.6)
+                ax.text(x0 + i + 1, -0.28, lab, ha='center', va='top', fontsize=8.5)
+        if k < 3:
+            for i in outlined[k]:
+                ax.add_patch(Rectangle((x0 + i, 0), 2, 2, fill=False, edgecolor='black',
+                                       linewidth=0.9))
+            _arrow(ax, (x0 + 6 + 0.15 * gap, 1), (x0 + 6 + 0.85 * gap, 1))
+            ax.text(x0 + 6 + gap / 2, 1.12, labels[k], ha='center', va='bottom', fontsize=7)
+    fig.savefig(os.path.join(HERE, 'moves-exchange.pdf'), metadata=META)
+    plt.close(fig)
+
+
+def formula():
+    """The sequence S_1(T^2) of Section 2 for n = 4, computed exactly on cells of
+    side 1/32: the state after each factor of the recursion, from A to A_{1/4}.
+    Before each S_0(D_k), the column from the midpoint of D_k to the right edge
+    of the torus, which S_0(D_k) moves down by 1/2, is outlined."""
+    ORANGE = '#E8892B'
+    n, N = 4, 32
+    mv = _construction(n, 1, N)
+    X, Y = np.meshgrid(np.arange(N), np.arange(N), indexing='ij')
+    A, Ah = Y < N // 2, (Y % 8) < 4
+    assert np.array_equal(_until(mv, A), Ah), 'S_1 does not end at A_{1/4}'
+    marks = [None, (4, 'exchange'), (4, 'after'), (3, 'exchange'), (3, 'sequence'), (3, 'after'),
+             (3, 'end'), (2, 'sequence'), (2, 'after'), (2, 'end'), 'all']
+    arrows = [r'$\sigma_4\rho_4$', r'$S_0(D_4)$', r'$\sigma_3\rho_3$', r'$\xi_3$', r'$S_0(D_3)$',
+              r'$\xi_3\rho_2$', r'$\xi_2$', r'$S_0(D_2)$', r'$\xi_2\rho_1$', r'$S_0(D_1)$']
+    outline_before = {1: 4, 4: 3, 7: 2, 9: 1}      # state index -> k of the next S_0(D_k)
+    states = []
+    for m in marks:
+        states.append(A if m is None else _until(mv, A, None if m == 'all' else m))
+    g = 0.75
+    pos = [(i * (1 + g), 1.6) for i in range(6)] + [(g + i * (1 + g), 0) for i in range(5)]
+    W = 6 + 5 * g
+    fig = plt.figure(figsize=(6.2, 6.2 * 2.85 / (W + 0.1)))
+    ax = fig.add_axes([0, 0, 1, 1])
+    ax.set_xlim(-0.05, W + 0.05)
+    ax.set_ylim(-0.2, 2.65)
+    ax.axis('off')
+    for i, M in enumerate(states):
+        x0, y0 = pos[i]
+        ax.add_patch(Rectangle((x0, y0), 1, 1, facecolor=PALE, linewidth=0))
+        blue_patch(ax, M, x0, y0, 1 / N)
+        for t in (0.25, 0.5, 0.75):
+            ax.plot([x0 + t] * 2, [y0 - 0.04, y0], color='#888888', linewidth=0.6)
+        if i in outline_before:
+            a = (outline_before[i] - 1) / 4 + 1 / 8
+            ax.add_patch(Rectangle((x0 + a, y0), 1 - a, 1, fill=False, edgecolor=ORANGE,
+                                   linewidth=1.0, linestyle=(0, (3, 2))))
+        if i == 0:
+            for j in range(4):
+                ax.text(x0 + 0.125 + 0.25 * j, y0 - 0.05, '$D_%d$' % (j + 1), ha='center',
+                        va='top', fontsize=5.2)
+    for i, lab in enumerate(arrows):
+        (xa, ya), (xb, yb) = pos[i], pos[i + 1]
+        if ya == yb:
+            s, e = (xa + 1 + 0.1 * g, ya + 0.5), (xb - 0.1 * g, yb + 0.5)
+        else:
+            s, e = (0.05 * g, yb + 0.5), (xb - 0.1 * g, yb + 0.5)
+        _arrow(ax, s, e)
+        ax.text((s[0] + e[0]) / 2, s[1] + 0.06, lab, ha='center', va='bottom', fontsize=7)
+    fig.savefig(os.path.join(HERE, 'formula.pdf'), metadata=META)
+    plt.close(fig)
+
+
 def recursion():
     """The recursion for n = 4, computed exactly. Left: the construction with
     J = 2 when the sequence of its third column D_3 has made the moves for its
@@ -480,6 +634,9 @@ if __name__ == '__main__':
     naive()
     shared()
     exchange()
+    moves_turn()
+    moves_exchange()
+    formula()
     scales()
     recursion()
     finest()

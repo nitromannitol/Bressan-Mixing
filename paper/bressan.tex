@@ -158,28 +158,29 @@ The construction in this paper was found entirely by AI agents, in a loop betwee
 
 We may assume that $n$ is even. We use coordinates in $[0,1)^2$, write sequences of moves from left to right in the order in which they are made, and call the image of $A$ under the moves made so far our set.
 
-For $w$ a power of $\nf1n$, a column of width $w$ is a set $D=([a,a+w]\times\R)\bmod\Z^2$ with $a\in\{0,w,\dots,1-w\}$. Its subcolumns $D_1,\dots,D_n$ are the columns of width $\ell\coloneqq\nf wn$ in $D$, from left to right, and the torus is the column of width $1$. For such $D$, let
+Let $D=([a,a+w]\times\R)\bmod\Z^2$ be a column whose width $w$ is a power of $\nf1n$ and whose left edge $a$ is a multiple of $w$, such as the torus, of width $1$. Let $D_1,\dots,D_n$ be the columns of width $\ell\coloneqq\nf wn$ that make up $D$, from left to right, and let
 \begin{itemize}
 \item $\sigma_k$ shift the right half of $D_k$ down by $\nf w2$;
 \item $\rho_k$ turn each square of side $\ell$ in $D_k$ with lower edge $y\in\ell\Z$ by a quarter turn, counterclockwise if $y\bmod w<\nf w2$ and clockwise otherwise;
 \item $\xi_k$, for $2\leq k\leq n-1$, turn each square of side $\ell$ with lower edge in $\ell\Z$ by a half turn in the columns of width $\ell$ whose left edges lie at $-\nf\ell2$, $\nf\ell2$, $0$, $-\nf\ell2$, $\nf\ell2$ from the left edge of $D_k$, in this order.
 \end{itemize}
-As Figure~\ref{f.exchange} shows, $\xi_k$ exchanges the right half of $D_{k-1}$ with the left half of $D_{k+1}$, turning both by a half turn in each row of height $\ell$, and returns every point of $D_k$ to its place. We define $S_0(D)$ as the shift of $([a+\nf w2,1]\times\R)\bmod\Z^2$ down by $\nf{nw}2$, and
+Figure~\ref{f.moves} shows these moves. We define $S_0(D)$ as the shift of $([a+\nf w2,1]\times\R)\bmod\Z^2$ down by $\nf{nw}2$, and
 \begin{equation}\label{e.recursion}
 S_{j+1}(D)\coloneqq\sigma_n\rho_n\,S_j(D_n)\,\sigma_{n-1}\rho_{n-1}\prod_{k=n-1}^{2}\bigl(\xi_k\,S_j(D_k)\,\xi_k\,\rho_{k-1}\bigr)\,S_j(D_1)\,,
 \end{equation}
-with the product in decreasing order of $k$, and empty if $n=2$. Figure~\ref{f.scales} shows the two factors of the product for $n=4$.
+with the product in decreasing order of $k$, and empty if $n=2$. Figure~\ref{f.formula} shows $S_1(\T^2)$ for $n=4$.
 
 \begin{figure}[ht]
 \centering
-\includegraphics[width=0.85\textwidth]{figures/exchange}
-\caption{The exchange around the middle column in one row of height $\ell$, by half turns of the outlined squares. The columns $R$ and $P$ change places, each turned by a half turn, and the middle column returns to its place.}\label{f.exchange}
+\includegraphics[width=0.36\textwidth]{figures/moves-turn}\\[6pt]
+\includegraphics[width=\textwidth]{figures/moves-exchange}
+\caption{The moves $\sigma_k$ and $\rho_k$ on $D_k$, starting from $A_w$ there, and the half turns of $\xi_k$ in one row of height $\ell$, at the marked distances from the left edge of $D_k$.}\label{f.moves}
 \end{figure}
 
 \begin{figure}[ht]
 \centering
-\includegraphics[width=\textwidth]{figures/scales}
-\caption{The moves $\xi_k$, $S_j(D_k)$ and $\xi_k\rho_{k-1}$, followed by the moves for $D_{k-1}$, in $S_2(\T^2)$ for $n=4$ and $k=3$, computed exactly. The columns $R$ and $P$ of the exchange $\xi_k$ are outlined.}\label{f.scales}
+\includegraphics[width=\textwidth]{figures/formula}
+\caption{The sequence $S_1(\T^2)$ for $n=4$, computed exactly. Before each $S_0(D_k)$, the column that it moves is outlined.}\label{f.formula}
 \end{figure}
 
 We show by induction on $j$ that every column $D$ of width $w$ satisfies the following.
