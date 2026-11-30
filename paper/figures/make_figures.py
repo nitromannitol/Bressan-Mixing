@@ -402,51 +402,43 @@ def moves_turn():
 
 
 def moves_exchange():
-    """The sequence swap(C) of Section 2 in one row of height l, drawn with l = 1:
-    the right half of the column to the left of C (green), the two halves of C
-    (greys) and the left half of the column to the right of C (orange). In each
-    panel the squares of side l that turn next by a half turn are outlined,
-    with a turning arrow: first the two outer squares, then C, then the two
-    outer squares again. Green and orange change places, and the halves of C
-    return. We track the four half-columns and check this. Drawn at its printed
-    width, 6.5 inches."""
-    ORANGE_ARROW = '#C0392B'
-    cols = {'R': '#93C5A0', 'a': '#DADFE6', 'b': '#B9C1CC', 'P': '#F0B87C'}
-    row = list('RabP')
+    """The effect of swap(D_i) of Section 2, drawn with l = 1 on two rows of the
+    columns D_{i-1}, D_i, D_{i+1}: the right half of D_{i-1} (green) and the left
+    half of D_{i+1} (orange) change places, and D_i (greys) is unchanged. We
+    compute the effect from the five half turns of the definition and check it.
+    Drawn at 4.6 inches."""
+    cols = {'L': '#F2F4F7', 'R': '#93C5A0', 'a': '#DADFE6', 'b': '#B9C1CC', 'P': '#F0B87C',
+            'Q': '#F2F4F7'}
+    row = list('LRabPQ')
 
     def half(row, i):                 # half turn of the square formed by half-columns i, i + 1
         row = list(row)
         row[i], row[i + 1] = row[i + 1], row[i]
         return row
-    rows = [row]
-    rows.append(half(half(rows[-1], 0), 2))
-    rows.append(half(rows[-1], 1))
-    rows.append(half(half(rows[-1], 0), 2))
-    assert rows[-1] == list('PabR')
-    outlined = [(0, 2), (1,), (0, 2)]
-    gap = 0.85
-    W = 4 * 2 + 3 * gap
-    fig = plt.figure(figsize=(6.5, 6.5 * 1.45 / (W + 0.1)))
+    after = half(half(half(half(half(row, 1), 3), 2), 1), 3)
+    assert after == list('LPabRQ')
+    H, gap = 2, 1.7
+    W = 2 * 3 + gap
+    fig = plt.figure(figsize=(4.6, 4.6 * (H + 0.55) / (W + 0.1)))
     ax = fig.add_axes([0, 0, 1, 1])
     ax.set_xlim(-0.05, W + 0.05)
-    ax.set_ylim(-0.38, 1.07)
+    ax.set_ylim(-0.45, H + 0.1)
     ax.set_aspect('equal')
     ax.axis('off')
-    for k, rw in enumerate(rows):
-        x0 = k * (2 + gap)
-        for i, name in enumerate(rw):
-            ax.add_patch(Rectangle((x0 + 0.5 * i, 0), 0.5, 1, facecolor=cols[name],
-                                   edgecolor='none', linewidth=0))
-        if k < 3:
-            for i in outlined[k]:
-                ax.add_patch(Rectangle((x0 + 0.5 * i, 0), 1, 1, fill=False, edgecolor='black',
-                                       linewidth=1.6))
-                _turn_arrow(ax, x0 + 0.5 * i + 0.5, 0.5, 0.22, ccw=True, color='black')
-            _arrow(ax, (x0 + 2 + 0.15 * gap, 0.5), (x0 + 2 + 0.85 * gap, 0.5))
-        for x in (0.5, 1.5):
-            ax.plot([x0 + x] * 2, [-0.07, 0], color='#555555', linewidth=0.8)
-        if k == 0:
-            ax.text(x0 + 1, -0.1, '$D_i$', ha='center', va='top', fontsize=11)
+    for k, rw in enumerate((row, after)):
+        x0 = k * (3 + gap)
+        for r in range(H):
+            for i, name in enumerate(rw):
+                ax.add_patch(Rectangle((x0 + 0.5 * i, r), 0.5, 1, facecolor=cols[name],
+                                       edgecolor='none', linewidth=0))
+            ax.plot([x0, x0 + 3], [r, r], color='white', linewidth=1.0)
+        for x in (0, 1, 2, 3):
+            ax.plot([x0 + x] * 2, [-0.08, 0], color='#555555', linewidth=0.8)
+        for j, lab in enumerate(('$D_{i-1}$', '$D_i$', '$D_{i+1}$')):
+            ax.text(x0 + j + 0.5, -0.12, lab, ha='center', va='top', fontsize=10)
+    a, b = 3 + 0.15 * gap, 3 + 0.85 * gap
+    _arrow(ax, (a, H / 2), (b, H / 2))
+    ax.text((a + b) / 2, H / 2 + 0.1, r'$\mathsf{swap}(D_i)$', ha='center', va='bottom', fontsize=10)
     fig.savefig(os.path.join(HERE, 'moves-exchange.pdf'), metadata=META)
     plt.close(fig)
 
