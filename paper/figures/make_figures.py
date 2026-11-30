@@ -464,7 +464,7 @@ def formula():
     outline_before = {3: 3, 6: 2}      # state index -> k of the next refine(D_k)
     frame = {0: 4, 1: 3, 5: 2, 7: 1}   # state index -> k of the column whose moves start next
     states = [A if m is None else _until(mv, A, None if m == 'all' else m) for m in marks]
-    lead, g, vg = 0.95, 0.95, 0.45
+    lead, g, vg = 0.95, 0.95, 0.22
     rows_y = [2 * (1 + vg), 1 + vg, 0]
     pos = [(lead + (i % 3) * (1 + g), rows_y[i // 3]) for i in range(9)]
     W = lead + 3 + 2 * g
