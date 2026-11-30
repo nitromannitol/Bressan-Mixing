@@ -473,7 +473,8 @@ def formula():
     rf = lambda k: r'$\mathsf{refine}(D_%d)$' % k
     arrows = [sh(4) + '\n' + tu(4) + '\n' + rf(4), sh(3) + '\n' + tu(3), sw(3), rf(3),
               sw(3) + '\n' + tu(2), sw(2), rf(2), sw(2) + '\n' + tu(1) + '\n' + rf(1)]
-    outline_before = {3: 3, 6: 2}      # state index -> k of the next refine_0(D_k)
+    outline_before = {3: 3, 6: 2}      # state index -> k of the next refine(D_k)
+    frame = {0: 4, 1: 3, 5: 2, 7: 1}   # state index -> k of the column whose moves start next
     states = [A if m is None else _until(mv, A, None if m == 'all' else m) for m in marks]
     lead, g, vg = 0.95, 0.95, 0.45
     rows_y = [2 * (1 + vg), 1 + vg, 0]
@@ -492,6 +493,9 @@ def formula():
         if i == 0:
             for t in (0.25, 0.5, 0.75):
                 ax.plot([x0 + t] * 2, [y0 - 0.04, y0], color='#888888', linewidth=0.6)
+        if i in frame:
+            ax.add_patch(Rectangle((x0 + (frame[i] - 1) / 4, y0), 1 / 4, 1, fill=False,
+                                   edgecolor='black', linewidth=1.2))
         if i in outline_before:
             a = (outline_before[i] - 1) / 4 + 1 / 8
             ax.add_patch(Rectangle((x0 + a, y0), 1 - a, 1, fill=False, edgecolor=ORANGE,
