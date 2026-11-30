@@ -18,8 +18,7 @@
 \newcommand{\red}[1]{\textcolor{red}{#1}}
 
 \DeclareMathOperator{\mix}{mix}
-\DeclarePairedDelimiter\ceil{\left\lceil}{\right\rceil}
-\DeclarePairedDelimiter\floor{\left\lfloor}{\right\rfloor}
+\DeclarePairedDelimiter\floor{\lfloor}{\rfloor}
 
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{proposition}[theorem]{Proposition}
@@ -85,7 +84,7 @@ There is a constant $C>0$ such that, for every $M \geq 1$, there is a smooth div
 where $\varepsilon\coloneqq e^{-M\log M}$.
 \end{theorem}
 
-We now briefly describe the main idea of the construction, which uses the two moves displayed in Figure~\ref{f.refine}. A \textbf{shift} moves a column $([a, b] \times \R) \mod \Z^2$ up or down by a distance $s$ and costs $2s$. A \textbf{turn} rotates a square of side length $\ell$ by a quarter turn and costs $\ell^2$.
+We now briefly describe the main idea of the construction, which uses the two moves displayed in Figure~\ref{f.refine}. A \textbf{shift} moves a column $([\alpha,\beta]\times\R)\bmod\Z^2$ up or down by a distance $s$ and costs $2s$. A \textbf{turn} rotates a square of side length $\ell$ by a quarter turn and costs $\ell^2$.
 The costs are proportional to the $\BV$ norm of a divergence-free velocity field which realizes each corresponding move as its flow map. The velocity can then be mollified at an arbitrarily small radius to obtain a smooth vector field without increasing the cost of stirring by more than a constant factor, so any construction with these moves corresponds to a smooth divergence-free velocity field which mixes at the same rate; see Appendix~\ref{s.smooth} for details of the approximation.
 
 \begin{figure}[ht]
@@ -284,10 +283,10 @@ A.~Bressan.
 \newblock \emph{Rend. Sem. Mat. Univ. Padova}, 110:97--102, 2003.
 
 \bibitem[Bressan(2006)]{bressan-online}
-Alberto Bressan,
-\emph{Prize offered for the solution of a problem on mixing flows},
-2006.
-\url{https://bpb-us-e1.wpmucdn.com/sites.psu.edu/dist/c/168431/files/2023/07/prize1.pdf}.
+A.~Bressan.
+\newblock Prize offered for the solution of a problem on mixing flows.
+\newblock Manuscript, 2006.
+\newblock \url{https://bpb-us-e1.wpmucdn.com/sites.psu.edu/dist/c/168431/files/2023/07/prize1.pdf}.
 
 \bibitem[Cooperman(2023)]{shears}
 W.~Cooperman.
