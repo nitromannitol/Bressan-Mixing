@@ -120,18 +120,19 @@ def refine():
 
 # ------------------------------------------------ two widths, computed exactly
 def _construction(n, J, N):
-    """The construction of Section 2 on cells of side 1/N, with eps = n^-J.
-    For a column D = [a, a + w) of width w, its sequence S(D) is: if w = eps,
-    the shift of [a + w/2, 1) x T down by n w / 2; otherwise, for the
-    subcolumns D_n, ..., D_1 of width l = w / n, from right to left: (i) if
-    k >= n - 1, shift the right half of D_k down by w/2 and turn D_k; (ii) if
-    2 <= k <= n - 1, exchange the right half of D_{k-1} with the left half of
-    D_{k+1}; (iii) S(D_k); (iv) if 2 <= k <= n - 1, exchange again and turn
-    D_{k-1}. An exchange is five half turns of squares of side l in each row
+    """The sequence S(n, J) of Section 2 on cells of side 1/N, eps = n^-J:
+        S(n, J+1) = nu_n S^(n) nu_{n-1} (xi_{n-1} S^(n-1) xi_{n-1} rho_{n-2}) ...
+                    (xi_2 S^(2) xi_2 rho_1) S^(1),
+    where S^(k) is S(n, J) shrunk into the column D_k (its line shifts still
+    reach the right edge of the torus), nu_k shifts the right half of D_k down
+    by half the width of the parent column and turns D_k, rho_k turns D_k, and
+    xi_k exchanges around D_k. S(n, 0) shrunk into a column [a, a + eps) is the
+    shift of [a + eps/2, 1) x T down by n eps / 2. Here S(D) is the copy in the
+    column D. An exchange is five half turns of squares of side l in each row
     (the two outer squares, the middle square, the two outer squares again),
     which fixes D_k pointwise; a turn moves the occupied half of each square to
-    the bottom, which we check. Returns the moves of S of the torus in order,
-    as (kind, f, cost, tag), with marks (f = None) between the stages."""
+    the bottom, which we check. Returns the moves of S(n, J) in order, as
+    (kind, f, cost, tag), with marks (f = None) between the stages."""
     eps = Fr(1, n ** J)
     out = []
 
@@ -239,7 +240,7 @@ def scales():
     ax.set_xlim(0, 5 * W + 4 * gap)
     ax.set_ylim(-20, N + 14)
     ax.axis('off')
-    labels = ('exchange', 'sequence\nof $D_k$', 'exchange,\nturn $D_{k-1}$', 'moves for\n$D_{k-1}$')
+    labels = ('$\\xi_k$', '$S^{(k)}$', '$\\xi_k\\,\\rho_{k-1}$', '$\\xi_{k-1}\\cdots\\rho_{k-2}$')
     for k, mark in enumerate(shots):
         M = _until(mv, A, mark)
         if mark == (3, 'after'):
@@ -261,7 +262,7 @@ def scales():
             _arrow(ax, (ox + W + 0.12 * gap, N / 2), (ox + W + 0.88 * gap, N / 2))
         if k < 4:
             ax.text(ox + W + gap / 2, N / 2 + 3, labels[k], ha='center', va='bottom',
-                    fontsize=6.3, linespacing=0.95)
+                    fontsize=6.8, linespacing=1.1)
     fig.savefig(os.path.join(HERE, 'scales.pdf'), metadata=META)
     plt.close(fig)
 
@@ -384,8 +385,8 @@ def recursion():
     for j in range(4):
         ax.plot([0.25 * j] * 2, [-0.03, 0], color='#888888', linewidth=0.6)
         ax.text(0.125 + 0.25 * j, -0.035, '$D_%d$' % (j + 1), ha='center', va='top', fontsize=8)
-    ax.text(0.5, 1.02, 'two steps', ha='center', va='bottom', fontsize=8)
-    ax.text(1.5 + gap, 1.02, 'one step', ha='center', va='bottom', fontsize=8)
+    ax.text(0.5, 1.02, '$S(4,2)$', ha='center', va='bottom', fontsize=8)
+    ax.text(1.5 + gap, 1.02, '$S(4,1)$', ha='center', va='bottom', fontsize=8)
     fig.savefig(os.path.join(HERE, 'recursion.pdf'), metadata=META)
     plt.close(fig)
 
