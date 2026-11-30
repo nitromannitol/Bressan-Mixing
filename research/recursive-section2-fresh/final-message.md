@@ -1,0 +1,5 @@
+[Section 2](</home/nitro/Dropbox/Curr_Projects/Bressan-Mixing/research/recursive-section2-fresh/section2.tex>) proves Proposition 1.2 in one page. The recursion exchanges two strips while fixing the column between them pointwise. The smaller construction can then run in that column while its shifts prepare the next one. The [figure script](</home/nitro/Dropbox/Curr_Projects/Bressan-Mixing/research/recursive-section2-fresh/exchange.tikz>) illustrates the exchange.
+
+The [exact grid checker](</home/nitro/Dropbox/Curr_Projects/Bressan-Mixing/research/recursive-section2-fresh/check_grid.py>) passed all 13 cases tested. For \(n=8\) and \(J=3\), it verified stripes of period \(1/512\) at cost \(70\) on a \(4096\times4096\) grid. The construction also matched all five snapshots in Section 1. [Verification report](</home/nitro/Dropbox/Curr_Projects/Bressan-Mixing/research/recursive-section2-fresh/RESULT.md>)
+
+I included the section in `paper.tex` and moved `xcolor` before TikZ to resolve an existing package clash. The paper compiles cleanly.

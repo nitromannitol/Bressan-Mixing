@@ -1,0 +1,25 @@
+\section{Proof of Proposition~\ref{p.discrete}}\label{s.stripes}
+
+Let $m$ be the least multiple of four at least $n$, and let $\varepsilon\coloneqq m^{-J}$. For $h=\varepsilon,m\varepsilon,\dots,1$, partition the torus into columns of width~$h$ starting at $x_1=0$. In each column we construct a sequence that takes $A_h$ to $A_\varepsilon$ there. Its four parts correspond to the four quarters of the column from right to left. We disregard rectangle boundaries.
+
+For $h=\varepsilon$, each part consists of one shift. With $t$ the horizontal midpoint of the quarter, shift $[t,1)\times(\R/\Z)$ down by~$\nf{m\varepsilon}4$. This preserves~$A_\varepsilon$.
+
+For $h=m\ell$, take the sequences in the $m$ subcolumns of width~$\ell$ from right to left, $\nf m4$ subcolumns to a part. Each subcolumn needs $A_\ell$ when its sequence begins. Use rows of height~$\ell$ starting at height zero. In a subcolumn holding $A_h$, shifting its right half down by~$\nf h2$ leaves one vertical half of each square occupied. Turn that half to the bottom to get $A_\ell$ (Figure~\ref{f.refine}).
+
+In each of the two rightmost subcolumns, make this shift and these turns before running its sequence. For each interior subcolumn~$C$, let $R$ be the right half of its left neighbor and $P$ the left half of its right neighbor. Exchange $R$ and $P$ just before and just after the middle two parts in~$C$. After the second exchange, turn the squares of the left neighbor.
+
+Figure~\ref{f.strip-exchange} shows the exchange in one row of height~$\ell$. From $R$ to $P$ there are four rectangles of width~$\nf\ell2$. Turn the first and last pairs halfway around, then the middle pair, then the first and last pairs again. This interchanges the outside rectangles and fixes every point of~$C$.
+
+\begin{figure}[ht]
+\centering
+\input{exchange.tikz}
+\caption{Half turns of the outlined squares exchange $R$ and $P$ across $C$ in three steps.}\label{f.strip-exchange}
+\end{figure}
+
+\begin{proof}
+Of the moves in the smaller sequence in~$C$, only the shifts at width~$\varepsilon$ reach its neighbors. Between the exchanges they leave $R$ fixed and move $P$ down by~$\nf{m\ell}2=\nf h2$, since the middle two parts cover width~$\nf\ell2$ with one shift of size~$\nf{m\varepsilon}4$ per interval of length~$\nf\varepsilon4$. The exchange repeats every~$\ell$ in height, and $\nf h2$ is a multiple of~$\ell$. Thus exchanging back returns the contents of $R$ shifted down by~$\nf h2$ and restores the contents of~$P$. The turns in the left neighbor now give $A_\ell$ there.
+
+Thus each subcolumn holds $A_\ell$ when its sequence begins. The smaller sequence gives $A_\varepsilon$ there by induction on the width, since the inserted exchanges fix the subcolumn pointwise. The completed subcolumns retain $A_\varepsilon$ after each sequence because the original shifts preserve these stripes and the second exchange restores~$P$.
+
+The shifts at width~$\varepsilon$ cost $2m$ in all. In a column of width~$h=m\ell$, the two direct shifts cost $2h$ and the turns that give $A_\ell$ cost~$h$. Each exchange costs $10\ell$, since it uses five half turns per row of height~$\ell$. There are at most $2m$ exchanges, so the added cost is at most~$23h$. The column widths sum to one at each of the $J$ stages. On the whole torus we obtain $A_\varepsilon$ with $\varepsilon\leq n^{-J}$ at cost at most $2m+23J\leq 23(n+J)$.
+\end{proof}

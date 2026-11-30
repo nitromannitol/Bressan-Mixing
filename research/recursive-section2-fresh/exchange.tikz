@@ -1,0 +1,40 @@
+% In one row, half turns of the outlined squares exchange the outside strips
+% and restore the two rectangles of the column between them.
+\begin{tikzpicture}[x=0.52cm,y=0.52cm,line join=round,
+  square/.style={draw=black!85,line width=0.8pt},
+  arrow/.style={draw=black!65,-{Stealth[length=3.6pt]},line width=0.55pt}]
+  \definecolor{stripblue}{HTML}{91ADCE}
+  \definecolor{stripgold}{HTML}{EFC18C}
+  \definecolor{middle}{HTML}{E6EBF1}
+  % The short edge marks move with the rectangles and show their orientation.
+  \foreach \panel/\colors/\marks in {
+    0/{stripblue,middle,middle,stripgold}/{0,0,0,0},
+    1/{middle,stripblue,stripgold,middle}/{1,1,1,1},
+    2/{middle,stripgold,stripblue,middle}/{1,0,0,1},
+    3/{stripgold,middle,middle,stripblue}/{1,0,0,1}}{
+    \begin{scope}[shift={({5.3*\panel},0)}]
+      \foreach \shade [count=\i from 0] in \colors {
+        \fill[\shade] (\i,0) rectangle ++(1,2);
+      }
+      \foreach \flipped [count=\i from 0] in \marks {
+        \ifnum\flipped=0
+          \draw[black!55,line width=0.6pt] (\i+0.12,1.85) -- ++(0.27,0);
+        \else
+          \draw[black!55,line width=0.6pt] (\i+0.88,0.15) -- ++(-0.27,0);
+        \fi
+      }
+      \foreach \x in {1,2,3} \draw[white,line width=0.5pt] (\x,0) -- (\x,2);
+      \ifnum\panel<3
+        \ifnum\panel=1
+          \draw[square] (1,0) rectangle (3,2);
+        \else
+          \draw[square] (0,0) rectangle (2,2);
+          \draw[square] (2,0) rectangle (4,2);
+        \fi
+        \draw[arrow] (4.22,1) -- (5.08,1);
+      \fi
+    \end{scope}
+  }
+  \foreach \x/\name in {0.5/R,2/C,3.5/P}
+    \node[above,font=\small,inner sep=2pt] at (\x,2) {$\name$};
+\end{tikzpicture}
