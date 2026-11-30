@@ -118,7 +118,7 @@ h_\mathrm{min} \coloneq \exp\left(\floor{\frac{\log \varepsilon^2}{\log n}}\log 
 \end{equation*}
 We move a vertical line $\{x_1=t\}$ from $t=1$ to $t=0$ in increments of $h_\mathrm{min}$. Each time the line moves left, we shift the strip $\{t<x_1<1\}$ down by $\nf{n h_\mathrm{min}}{2}$. A set that stays to the right of the line while the line moves a distance $\ell$ therefore moves down by $\nf{n\ell}2$. This is precisely how far the direct attempt shifts the right half of a column of width $\ell$.
 
-To exploit this, we use turns to move the right half of each $n$-adic column of width $\ell$ to the right of the line, and we return it once the line has moved a distance $\ell$. Figure~\ref{f.shared} shows the resulting multiscale construction, which we describe in detail in Section~\ref{s.stripes}. As in the direct attempt, turns incur constant cost at each scale and the shifts cost a total of $\approx n$, so the total cost is of order
+To exploit this, we use turns to move the right half of each $n$-adic column of width $\ell$ to the right of the line, and we return it once the line has moved a distance $\ell$. Figure~\ref{f.shared} shows the resulting multiscale construction, which we describe in detail in Section~\ref{s.stripes}. As in the direct attempt, turns incur constant cost at each scale and the shifts cost a total of order $n$, so the total cost is of order
 \begin{equation*}
   \frac{\log(1/\varepsilon)}{\log n} + n \approx \frac{\log(1/\varepsilon)}{\log \log(1/\varepsilon)}
 \end{equation*}
@@ -130,8 +130,9 @@ when $n \approx \log(1/\varepsilon)/\log \log(1/\varepsilon)$ is taken to balanc
 \caption{The multiscale construction at five positions of the orange line, which moves from right to left.}\label{f.shared}
 \end{figure}
 
+Writing $J$ for the number of scales, we have sketched the proof of the following.
 \begin{proposition}\label{p.discrete}
-There is a constant $C$ with the following property. For all integers $n,J\geq1$, a sequence of shifts and turns of total cost at most $C(n+J)$ carries $A$ to $A_\varepsilon$ for some $\varepsilon\leq n^{-J}$.
+There is a constant $C > 0$ such that, for all $n,J \in \N$, there exists a sequence of shifts and turns of total cost at most $C(n+J)$ that carries $A$ to $A_\varepsilon$ for some $\varepsilon\leq n^{-J}$.
 \end{proposition}
 
 We prove Proposition~\ref{p.discrete} in Section~\ref{s.stripes}. By a routine approximation argument, which we give in Appendix~\ref{s.smooth}, this implies Theorem~\ref{t.main}.
@@ -146,7 +147,7 @@ The multiscale construction requires a combination of both turns and shifts. Ind
 There are constants $c>0$ and $\varepsilon_0>0$ with the following property. If $\varepsilon\leq\varepsilon_0$ and $\nf1\varepsilon$ is an integer, then every sequence of shifts and turns that carries $A$ to $A_\varepsilon$ costs at least $c\log(1/\varepsilon)/\log\log(1/\varepsilon)$.
 \end{theorem}
 
-We prove Theorem~\ref{t.lower} in Section~\ref{s.lower}. Proposition~\ref{p.scale} gives the same bound for mixing up to scale $\varepsilon$.
+We prove Theorem~\ref{t.lower} in Section~\ref{s.lower}. Proposition~\ref{p.scale} gives the same bound for mixing down to scale $\varepsilon$.
 
 \subsection{Formalization}\label{s.formal}
 
@@ -259,7 +260,7 @@ where the integral is over the square and $\delta(x)$ is the distance from $x$ t
 If $\varepsilon$ is small, the left side is at least $\nf L8$. Since $\rho+\sigma$ is the cost of $\Psi$, this gives the theorem.
 \end{proof}
 
-For quarter turns of squares alone, \citet[Theorem~7.1]{hsss} proved the stronger lower bound $c\log(1/\varepsilon)$ for mixing up to scale $\varepsilon$. We do not know whether the rate of Theorem~\ref{t.main} is optimal among all smooth incompressible flows.
+For quarter turns of squares alone, \citet[Theorem~7.1]{hsss} proved the stronger lower bound $c\log(1/\varepsilon)$ for mixing down to scale $\varepsilon$. We do not know whether the rate of Theorem~\ref{t.main} is optimal among all smooth incompressible flows.
 
 \appendix
 
