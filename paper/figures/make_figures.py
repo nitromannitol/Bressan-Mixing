@@ -424,10 +424,10 @@ def moves_exchange():
     assert rows[-1] == [('L', 0), ('P', 1), ('a', 0), ('b', 0), ('R', 1), ('Q', 0)]
     outlined = [(1, 3), (2,), (1, 3)]
     labels = (r'$-\ell/2,\ \ell/2$', r'$0$', r'$-\ell/2,\ \ell/2$')
-    lead, gap, vgap = 3.0, 3.0, 1.9
+    lead, gap, vgap = 3.0, 3.0, 1.5
     W = lead + 12 + gap
     pos = [(lead, 2 + vgap), (lead + 6 + gap, 2 + vgap), (lead, 0), (lead + 6 + gap, 0)]
-    Ht = 4 + vgap + 1.0
+    Ht = 4 + vgap + 0.3
     fig = plt.figure(figsize=(6.5, 6.5 * (Ht + 0.9) / W))
     ax = fig.add_axes([0, 0, 1, 1])
     ax.set_xlim(0, W)
@@ -438,15 +438,9 @@ def moves_exchange():
         for i, (name, t) in enumerate(rw):
             ax.add_patch(Rectangle((x0 + i, y0), 1, 2, facecolor=cols[name], edgecolor='white',
                                    linewidth=1.2))
-            if name not in 'LQ':
-                dx, dy = (0.2, 1.8) if t == 0 else (0.8, 0.2)
-                ax.plot([x0 + i + dx], [y0 + dy], marker='o', markersize=2.6, color='black')
             if name in 'RP':
                 ax.text(x0 + i + 0.5, y0 + 1, '$%s$' % name, ha='center', va='center', fontsize=11)
         if k == 0:
-            for i, lab in ((1, r'$-\ell/2$'), (2, '$0$'), (3, r'$\ell/2$')):
-                ax.plot([x0 + i] * 2, [y0 + 2, y0 + 2.18], color='black', linewidth=0.7)
-                ax.text(x0 + i, y0 + 2.22, lab, ha='center', va='bottom', fontsize=9)
             for i, lab in ((0, '$D_{k-1}$'), (2, '$D_k$'), (4, '$D_{k+1}$')):
                 ax.plot([x0 + i + 0.05, x0 + i + 0.05, x0 + i + 1.95, x0 + i + 1.95],
                         [y0 - 0.12, y0 - 0.22, y0 - 0.22, y0 - 0.12], color='black', linewidth=0.7)
@@ -479,18 +473,18 @@ def formula():
     X, Y = np.meshgrid(np.arange(N), np.arange(N), indexing='ij')
     A, Ah = Y < N // 2, (Y % 8) < 4
     assert np.array_equal(_until(mv, A), Ah), 'S_1 does not end at A_{1/4}'
-    marks = [None, (4, 'exchange'), (4, 'after'), (3, 'exchange'), (3, 'sequence'), (3, 'after'),
-             (3, 'end'), (2, 'sequence'), (2, 'after'), (2, 'end'), 'all']
+    marks = [None, (4, 'after'), (3, 'exchange'), (3, 'sequence'), (3, 'after'),
+             (3, 'end'), (2, 'sequence'), (2, 'after'), 'all']
     sh, tu, sw = (lambda k, w=w: r'$\mathsf{%s}_%d$' % (w, k) for w in ('shift', 'turn', 'swap'))
     rf = lambda k: r'$\mathsf{refine}_0(D_%d)$' % k
-    arrows = [sh(4) + '\n' + tu(4), rf(4), sh(3) + '\n' + tu(3), sw(3), rf(3),
-              sw(3) + '\n' + tu(2), sw(2), rf(2), sw(2) + '\n' + tu(1), rf(1)]
-    outline_before = {1: 4, 4: 3, 7: 2, 9: 1}      # state index -> k of the next S_0(D_k)
+    arrows = [sh(4) + '\n' + tu(4) + '\n' + rf(4), sh(3) + '\n' + tu(3), sw(3), rf(3),
+              sw(3) + '\n' + tu(2), sw(2), rf(2), sw(2) + '\n' + tu(1) + '\n' + rf(1)]
+    outline_before = {3: 3, 6: 2}      # state index -> k of the next refine_0(D_k)
     states = [A if m is None else _until(mv, A, None if m == 'all' else m) for m in marks]
-    lead, g, vg = 0.85, 0.85, 0.5
+    lead, g, vg = 0.95, 0.95, 0.45
     rows_y = [2 * (1 + vg), 1 + vg, 0]
-    pos = [(lead + (i % 4) * (1 + g), rows_y[i // 4]) for i in range(11)]
-    W = lead + 4 + 3 * g
+    pos = [(lead + (i % 3) * (1 + g), rows_y[i // 3]) for i in range(9)]
+    W = lead + 3 + 2 * g
     Ht = 3 + 2 * vg
     fig = plt.figure(figsize=(6.5, 6.5 * (Ht + 0.35) / (W + 0.05)))
     ax = fig.add_axes([0, 0, 1, 1])
@@ -501,8 +495,9 @@ def formula():
         x0, y0 = pos[i]
         ax.add_patch(Rectangle((x0, y0), 1, 1, facecolor=PALE, linewidth=0))
         blue_patch(ax, M, x0, y0, 1 / N)
-        for t in (0.25, 0.5, 0.75):
-            ax.plot([x0 + t] * 2, [y0 - 0.04, y0], color='#888888', linewidth=0.6)
+        if i == 0:
+            for t in (0.25, 0.5, 0.75):
+                ax.plot([x0 + t] * 2, [y0 - 0.04, y0], color='#888888', linewidth=0.6)
         if i in outline_before:
             a = (outline_before[i] - 1) / 4 + 1 / 8
             ax.add_patch(Rectangle((x0 + a, y0), 1 - a, 1, fill=False, edgecolor=ORANGE,
