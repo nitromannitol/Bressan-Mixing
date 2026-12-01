@@ -1,1 +1,9 @@
 import Superexponential.Statement
+import Superexponential.Section2.Defs
+import Superexponential.Section2.Moves
+import Superexponential.Section2.Columns
+import Superexponential.Section2.Outside
+import Superexponential.Section2.Inside
+import Superexponential.Section2.Image
+import Superexponential.Section2
+import Superexponential.Discrete
