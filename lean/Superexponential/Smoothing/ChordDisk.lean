@@ -1,6 +1,10 @@
 import Superexponential.Smoothing.ChordPrimitive
 
-/-! # Integrating the stripe imbalance along the vertical chords of a disk -/
+/-! # Integrating the stripe imbalance along the vertical chords of a disk
+
+Adapted from `lean/Bressan/ChordDisk.lean`,
+in the formalization of the earlier papers in this repository.
+-/
 noncomputable section
 open Set MeasureTheory Filter
 open scoped Interval Classical ENNReal

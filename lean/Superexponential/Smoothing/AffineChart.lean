@@ -1,7 +1,11 @@
 import Superexponential.Smoothing.Base
 import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 
-/-! Coordinate and area changes for the affine image of the reference square. -/
+/-! Coordinate and area changes for the affine image of the reference square.
+
+Adapted from `lean/Bressan/AffineChart.lean`,
+in the formalization of the earlier papers in this repository.
+-/
 noncomputable section
 namespace Superexponential.Smoothing.AffineRect
 open Set MeasureTheory

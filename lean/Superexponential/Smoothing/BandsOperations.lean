@@ -2,6 +2,9 @@ import Superexponential.Smoothing.BandsColor
 import Superexponential.Smoothing.BandsTiming
 import Superexponential.Smoothing.ScheduleEndpoint
 
+/-! Adapted from `lean/Bressan/BandsOperations.lean`,
+in the formalization of the earlier papers in this repository. -/
+
 noncomputable section
 open scoped Classical
 namespace Superexponential.Smoothing.Bands

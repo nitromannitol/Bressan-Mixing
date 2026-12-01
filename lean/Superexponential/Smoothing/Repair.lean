@@ -8,6 +8,9 @@ import Mathlib.Tactic
 We use a balanced tree with four children to represent area fractions on a
 finite dyadic square grid. All fractions, including the footprint of a
 repair, are relative to the area of the current square.
+
+Adapted from `lean/Bressan/Repair.lean`,
+in the formalization of the earlier papers in this repository.
 -/
 
 namespace Superexponential.Smoothing.Repair

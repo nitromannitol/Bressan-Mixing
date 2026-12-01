@@ -1,6 +1,10 @@
 import Superexponential.Smoothing.Periodization
 
-/-! Repeating an identity-off-support smooth motion in every unit cell. -/
+/-! Repeating an identity-off-support smooth motion in every unit cell.
+
+Adapted from `lean/Bressan/PeriodicMotion.lean`,
+in the formalization of the earlier papers in this repository.
+-/
 noncomputable section
 open Set Filter MeasureTheory
 open scoped Topology ContDiff

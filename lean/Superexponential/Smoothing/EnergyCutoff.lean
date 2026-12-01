@@ -2,7 +2,10 @@ import Superexponential.Smoothing.RoundedSquare
 import Superexponential.Smoothing.Cutoff
 
 /-! Choose the smooth cutoff on the energy levels and give a uniform numerical
-bound for the integrated gradient of the resulting compactly supported field. -/
+bound for the integrated gradient of the resulting compactly supported field.
+
+Adapted from `lean/Bressan/EnergyCutoff.lean`,
+in the formalization of the earlier papers in this repository. -/
 noncomputable section
 open Set Filter MeasureTheory
 open scoped Topology ContDiff ENNReal Interval

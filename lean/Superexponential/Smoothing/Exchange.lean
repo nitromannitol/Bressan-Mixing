@@ -1,5 +1,8 @@
 import Mathlib
 
+/-! Adapted from `lean/Bressan/Exchange.lean`,
+in the formalization of the earlier papers in this repository. -/
+
 namespace Superexponential.Smoothing.StripExchange
 
 variable {X : Type} (exchange correction : X → X)

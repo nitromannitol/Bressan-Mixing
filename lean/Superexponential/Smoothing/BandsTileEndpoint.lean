@@ -1,6 +1,9 @@
 import Superexponential.Smoothing.BandsProjectedTicket
 import Superexponential.Smoothing.BandsQuotient
 
+/-! Adapted from `lean/Bressan/BandsTileEndpoint.lean`,
+in the formalization of the earlier papers in this repository. -/
+
 noncomputable section
 open MeasureTheory
 namespace Superexponential.Smoothing.Bands

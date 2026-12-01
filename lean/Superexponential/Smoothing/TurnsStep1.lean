@@ -14,6 +14,9 @@ moves each point of `Z` by at most `c = 3s/2`, where `s` is the longer side. The
 corresponding logarithms for the distances to the boundaries of the two sides, and each of these is
 integrated with `∫₀^a log (1 + c/u) du ≤ a log (1 + c/a) + a`. Concavity of the logarithm gives
 `t log (1 + 3s/t) ≤ s log 4` for `0 < t ≤ s`, and `log 4 < 3/2`.
+
+Adapted from `lean/Bressan/TurnsStep1.lean`,
+in the formalization of the earlier papers in this repository.
 -/
 noncomputable section
 open Set MeasureTheory

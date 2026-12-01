@@ -5,7 +5,10 @@ import Superexponential.Smoothing.PeriodicQuotient
 import Superexponential.Smoothing.BandsRealization
 
 /-! Signed normalized rectangle and square rotation tiles, ready for the
-chronological smooth-flow concatenation. -/
+chronological smooth-flow concatenation.
+
+Adapted from `lean/Bressan/AffineTiles.lean`,
+in the formalization of the earlier papers in this repository. -/
 noncomputable section
 namespace Superexponential.Smoothing.AffineRect
 open Set MeasureTheory Superexponential.Smoothing.Smooth Superexponential.Smoothing.Repair Superexponential.Smoothing.Bands

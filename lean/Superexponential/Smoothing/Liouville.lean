@@ -1,6 +1,10 @@
 import Mathlib
 
-/-! # The planar Liouville formula for a smooth autonomous flow -/
+/-! # The planar Liouville formula for a smooth autonomous flow
+
+Adapted from `lean/Bressan/Liouville.lean`,
+in the formalization of the earlier papers in this repository.
+-/
 noncomputable section
 open Set
 open scoped ContDiff

@@ -1,6 +1,9 @@
 import Superexponential.Smoothing.FlowList
 import Superexponential.Smoothing.RepairProjection
 
+/-! Adapted from `lean/Bressan/BandsRealization.lean`,
+in the formalization of the earlier papers in this repository. -/
+
 noncomputable section
 open MeasureTheory Set
 open scoped ENNReal

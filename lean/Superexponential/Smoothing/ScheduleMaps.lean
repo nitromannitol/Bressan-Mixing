@@ -1,6 +1,9 @@
 import Mathlib.Tactic
 import Superexponential.Smoothing.Exchange
 
+/-! Adapted from `lean/Bressan/ScheduleMaps.lean`,
+in the formalization of the earlier papers in this repository. -/
+
 noncomputable section
 open scoped Classical
 namespace Superexponential.Smoothing.Schedule

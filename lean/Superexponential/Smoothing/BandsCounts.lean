@@ -1,5 +1,8 @@
 import Superexponential.Smoothing.BandsTiming
 
+/-! Adapted from `lean/Bressan/BandsCounts.lean`,
+in the formalization of the earlier papers in this repository. -/
+
 noncomputable section
 namespace Superexponential.Smoothing.Bands
 

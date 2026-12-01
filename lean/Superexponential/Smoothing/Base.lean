@@ -5,7 +5,10 @@ import Superexponential.Statement
 The files of `Superexponential/Smoothing/` are adapted from an earlier formalization of
 related results. This file collects the definitions they use beyond those of
 `Superexponential.Statement`: the plane stripes, the torus moves of turns and vertical shears
-with their costs, and the projection of the plane onto the torus. -/
+with their costs, and the projection of the plane onto the torus.
+
+Adapted from `lean/Bressan/Statement.lean`,
+in the formalization of the earlier papers in this repository. -/
 noncomputable section
 
 open Set Filter MeasureTheory

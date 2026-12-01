@@ -1,6 +1,9 @@
 import Superexponential.Smoothing.BandsLevels
 import Superexponential.Smoothing.BandsCounts
 
+/-! Adapted from `lean/Bressan/BandsExact.lean`,
+in the formalization of the earlier papers in this repository. -/
+
 noncomputable section
 open scoped Classical
 namespace Superexponential.Smoothing.Bands

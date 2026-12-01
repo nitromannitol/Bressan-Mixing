@@ -1,7 +1,11 @@
 import Superexponential.Smoothing.AffineSupport
 import Superexponential.Smoothing.RoundedFlow
 
-/-! Explicit support margin and time-rescaling estimates for the rounded-square field. -/
+/-! Explicit support margin and time-rescaling estimates for the rounded-square field.
+
+Adapted from `lean/Bressan/AffineRoundedBase.lean`,
+in the formalization of the earlier papers in this repository.
+-/
 noncomputable section
 namespace Superexponential.Smoothing.AffineRect
 open Set MeasureTheory Superexponential.Smoothing.Smooth
@@ -45,7 +49,7 @@ theorem scaledMotion_solves {p : ℕ} (hp : 0<p) (P : Profile) (T t : ℝ) (z : 
 theorem entrySum_smul (T : ℝ) (L : Pair →L[ℝ] Pair) :
     entrySum (T • L)=|T| * entrySum L := by
   unfold entrySum
-  simp only [ContinuousLinearMap.smul_apply,Prod.smul_fst,Prod.smul_snd,smul_eq_mul,abs_mul]
+  simp only [FunLike.coe_smul,Pi.smul_apply,Prod.smul_fst,Prod.smul_snd,smul_eq_mul,abs_mul]
   ring
 
 theorem scaledField_cost {p : ℕ} (hp : 0<p) (P : Profile) (T : ℝ) :

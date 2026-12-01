@@ -1,7 +1,11 @@
 import Superexponential.Smoothing.Concatenation
 import Superexponential.Smoothing.ShearFlow
 
-/-! Integrated gradient cost under concatenation. -/
+/-! Integrated gradient cost under concatenation.
+
+Adapted from `lean/Bressan/Action.lean`,
+in the formalization of the earlier papers in this repository.
+-/
 noncomputable section
 open Set Filter MeasureTheory
 open scoped ContDiff Topology Interval

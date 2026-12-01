@@ -1,0 +1,21 @@
+{
+  "challenge_module": "SuperexponentialChallenge",
+  "solution_module": "SuperexponentialSolution",
+  "theorem_names": [
+    "Superexponential.main",
+    "Superexponential.discrete",
+    "Superexponential.movesAreFlows",
+    "Superexponential.refine_valid",
+    "Superexponential.totalCost_refine_le",
+    "Superexponential.refine_fixes_left",
+    "Superexponential.refine_shifts_right",
+    "Superexponential.exchange",
+    "Superexponential.direct_stripes",
+    "Superexponential.refine_eq_direct_shift",
+    "Superexponential.refine_stripes",
+    "Superexponential.refine_image_stripes"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}

@@ -7,7 +7,10 @@ import Superexponential.Smoothing.BandsTileBounds
 The construction of the paper on Conjecture 1 is a list of tiles, with coordinates in integer
 units `1/D`. Each tile is a move of the torus: a half tile is the half turn of a rectangle,
 a quarter tile is the rotation by `π/2` of a square, and a shear tile is the vertical shear of a
-strip. Three equal rotations by `π/2` of a square make its rotation by `-π/2`. -/
+strip. Three equal rotations by `π/2` of a square make its rotation by `-π/2`.
+
+Adapted from `lean/Bressan/TurnsConstructionMoves.lean`,
+in the formalization of the earlier papers in this repository. -/
 noncomputable section
 open Set MeasureTheory
 open scoped ENNReal Classical

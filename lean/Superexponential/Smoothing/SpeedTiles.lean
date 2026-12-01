@@ -9,7 +9,10 @@ The smooth rotations of Lemma 4 of the paper on Conjecture 1 move along the leve
 the affine change of variables onto a rectangle with longest side `s`, the speed is at most a
 constant times `s`. The smoothed translation of a vertical strip by `k` moves at speed at most `|k|`.
 These are the bounds on the elementary flows used in Section 2 of the paper on Conjecture 2. The
-realizations are localized in the periodic copies of the rectangle they turn. -/
+realizations are localized in the periodic copies of the rectangle they turn.
+
+Adapted from `lean/Bressan/SpeedTiles.lean`,
+in the formalization of the earlier papers in this repository. -/
 noncomputable section
 open Set MeasureTheory
 open scoped ContDiff ENNReal

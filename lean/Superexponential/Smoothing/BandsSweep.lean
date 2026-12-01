@@ -1,5 +1,8 @@
 import Superexponential.Smoothing.BandsOperations
 
+/-! Adapted from `lean/Bressan/BandsSweep.lean`,
+in the formalization of the earlier papers in this repository. -/
+
 noncomputable section
 open scoped Classical
 namespace Superexponential.Smoothing.Bands
@@ -22,11 +25,11 @@ theorem eliminate_middle {B : ℤ} (hB : 8 ≤ B) (mult : 4 ∣ B) {top j : ℕ}
   have h (e : Event Pt) (he : e ∈ word) :
       LocalIdentity st.exchange C e ∧ Function.Commute C e.map := by
     obtain ⟨a,ha,mem⟩ := List.mem_flatMap.mp he
-    have ⟨lo,hi⟩ := bracket_inside bp mult ph s ha
+    have ⟨hlo,hhi⟩ := bracket_inside bp mult ph s ha
     have loc {i n} (sp : Spatial i n a) :
         LocalIdentity st.exchange C e ∧ Function.Commute C e.map := by
       obtain ⟨f,rfl,hf⟩ := spatial_render bp top A sp mem
-      have dx := Disjoint.preimage (Prod.fst (β:=ℝ)) (disjoint_middle hB mult lo hi (spatial_time sp))
+      have dx := Disjoint.preimage (Prod.fst (β:=ℝ)) (disjoint_middle hB mult hlo hhi (spatial_time sp))
       have comm := Superexponential.Smoothing.Schedule.commute_disjoint (st.exchange_confined (Y:=ℝ)) hf dx
       exact ⟨fun x => (comm (st.exchange x)).trans (congrArg f (st.exchange_involution x)),
         Superexponential.Smoothing.Schedule.commute_disjoint (st.adjustment_confined d) hf dx⟩
@@ -39,12 +42,12 @@ theorem eliminate_middle {B : ℤ} (hB : 8 ≤ B) (mult : 4 ∣ B) {top j : ℕ}
       refine ⟨?_,fun x => Strips.vertical_commute _ _ x⟩
       apply st.local_shear
       · change ((edge B j m-fine B j:ℤ):ℝ)+(fine B j:ℝ) ≤ (t:ℝ)
-        change u B j m < t at lo
-        have := rpos bp j; unfold u at lo
+        change u B j m < t at hlo
+        have := rpos bp j; unfold u at hlo
         exact_mod_cast (show edge B j m-fine B j+fine B j ≤ t by omega)
       · change (t:ℝ) < ((edge B j m+width B j:ℤ):ℝ)
-        change t < v B j m at hi
-        have := rpos bp j; unfold v at hi
+        change t < v B j m at hhi
+        have := rpos bp j; unfold v at hhi
         exact_mod_cast (show t < edge B j m+width B j by unfold width; omega)
       · change ((edge B j m+width B j:ℤ):ℝ)+(fine B j:ℝ) ≤ (P B top:ℝ)
         have hp := ((mem_park ..).mp ph).2

@@ -1,6 +1,9 @@
 import Superexponential.Smoothing.Cutoff
 import Mathlib.Algebra.Order.Floor.Ring
 
+/-! Adapted from `lean/Bressan/PeriodicShear.lean`,
+in the formalization of the earlier papers in this repository. -/
+
 noncomputable section
 open Set Filter
 open scoped ContDiff Topology

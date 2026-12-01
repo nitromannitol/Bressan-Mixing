@@ -1,7 +1,11 @@
 import Superexponential.Smoothing.ChordDisk
 import Superexponential.Smoothing.RepairFlowColor
 
-/-! # Uniform disk-density error under a torus area perturbation of stripes -/
+/-! # Uniform disk-density error under a torus area perturbation of stripes
+
+Adapted from `lean/Bressan/ChordMixing.lean`,
+in the formalization of the earlier papers in this repository.
+-/
 noncomputable section
 open MeasureTheory Set
 open scoped ENNReal symmDiff

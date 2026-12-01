@@ -2,7 +2,10 @@ import Superexponential.Smoothing.AffineMotion
 import Superexponential.Smoothing.SmoothRectangles
 
 /-! Pointwise identification of the conjugated ideal rotations, including
-points on the rectangle boundary, and exact scaling of the exceptional area. -/
+points on the rectangle boundary, and exact scaling of the exceptional area.
+
+Adapted from `lean/Bressan/AffineEndpoints.lean`,
+in the formalization of the earlier papers in this repository. -/
 noncomputable section
 namespace Superexponential.Smoothing.AffineRect.Chart
 open Set MeasureTheory
