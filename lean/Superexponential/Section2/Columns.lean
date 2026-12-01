@@ -784,7 +784,7 @@ the left half `(x_k + ℓ, x_k + 3ℓ/2)` of `D_{k+1}`, each turned by a half tu
 height `ℓ`. -/
 theorem swapSub_pt_of_mem (hn2 : 2 ≤ n) (ha : ∃ j : ℕ, a = j * hmin n J)
     (haw : a + width n J (m + 1) ≤ 1) {k : ℕ} (hk : 2 ≤ k) (hkn : k ≤ n - 1) {x y : ℝ}
-    (hx : ¬ OnGrid (hmin n J) x) (hy : ¬ OnGrid (hmin n J) y)
+    (_hx : ¬ OnGrid (hmin n J) x) (hy : ¬ OnGrid (hmin n J) y)
     (hxk : x ∈ Ioo (subLeft n J m a k - width n J m / 2) (subLeft n J m a k) ∪
       Ioo (subLeft n J m a k + width n J m) (subLeft n J m a k + 3 * width n J m / 2)) :
     compose (swapSub n J m a k) (pt x y) =

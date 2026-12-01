@@ -530,7 +530,7 @@ lemma subLeft_succ (i : ℕ) : subLeft n J m a (i + 1) = subLeft n J m a i + wid
   push_cast
   ring
 
-lemma subLeft_self_add_width (hn : n ≠ 0) :
+lemma subLeft_self_add_width (_hn : n ≠ 0) :
     subLeft n J m a n + width n J m = a + width n J (m + 1) := by
   unfold subLeft
   rw [width_succ]
