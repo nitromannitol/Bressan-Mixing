@@ -1,7 +1,10 @@
 import Superexponential.Smoothing.ScheduleSections
 
 /-! The sweep of row-dependent quarter-turns.  Coordinates are in units
-of h/8, so the shear midpoints are odd integers.  Scale zero is the finest. -/
+of h/8, so the shear midpoints are odd integers.  Scale zero is the finest.
+
+Adapted from `lean/Bressan/BandsCalendar.lean`,
+in the formalization of the earlier papers in this repository. -/
 noncomputable section
 open scoped Classical
 namespace Superexponential.Smoothing.Bands

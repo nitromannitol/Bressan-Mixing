@@ -1,7 +1,11 @@
 import Superexponential.Smoothing.Base
 import Superexponential.Smoothing.Repair
 
-/-! # Dyadic squares and terminal mixing in the periodic Euclidean lift -/
+/-! # Dyadic squares and terminal mixing in the periodic Euclidean lift
+
+Adapted from `lean/Bressan/RepairLift.lean`,
+in the formalization of the earlier papers in this repository.
+-/
 
 noncomputable section
 namespace Superexponential.Smoothing.Repair

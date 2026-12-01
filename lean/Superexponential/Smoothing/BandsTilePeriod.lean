@@ -2,6 +2,9 @@ import Superexponential.Smoothing.BandsTileProjection
 import Superexponential.Smoothing.BandsRefine
 import Superexponential.Smoothing.BandsCounts
 
+/-! Adapted from `lean/Bressan/BandsTilePeriod.lean`,
+in the formalization of the earlier papers in this repository. -/
+
 noncomputable section
 open scoped Classical
 namespace Superexponential.Smoothing.Bands

@@ -1,6 +1,10 @@
 import Superexponential.Smoothing.Repair
 
-/-! # Measurable balancing steps and the bad-cell budget -/
+/-! # Measurable balancing steps and the bad-cell budget
+
+Adapted from `lean/Bressan/RepairBalance.lean`,
+in the formalization of the earlier papers in this repository.
+-/
 noncomputable section
 namespace Superexponential.Smoothing.Repair
 open MeasureTheory Set

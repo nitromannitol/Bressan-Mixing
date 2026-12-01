@@ -5,7 +5,10 @@ import Superexponential.Smoothing.PairsEvents
 
 Facts about turns, vertical shears and their compositions used in the proofs of the results of the
 paper *Mixing by turns and shears*: every move has an inverse move of the same cost, and every move
-preserves area. -/
+preserves area.
+
+Adapted from `lean/Bressan/TurnsBasic.lean`,
+in the formalization of the earlier papers in this repository. -/
 noncomputable section
 open Set MeasureTheory
 open scoped ENNReal symmDiff

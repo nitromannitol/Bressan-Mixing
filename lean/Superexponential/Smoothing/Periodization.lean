@@ -1,7 +1,10 @@
 import Superexponential.Smoothing.Base
 
 /-! A local velocity and its displacement can be repeated on unit cells. Compact
-spatial support inside the open cell allows smoothness across every lattice seam. -/
+spatial support inside the open cell allows smoothness across every lattice seam.
+
+Adapted from `lean/Bressan/Periodization.lean`,
+in the formalization of the earlier papers in this repository. -/
 noncomputable section
 open Set Filter
 open scoped Topology ContDiff

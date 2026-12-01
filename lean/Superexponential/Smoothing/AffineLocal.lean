@@ -4,7 +4,10 @@ import Superexponential.Smoothing.PeriodicFlow
 import Superexponential.Smoothing.Action
 
 /-! Transport of the reference-square motion into the periodic flow
-interface, with its physical action and endpoint exceptions. -/
+interface, with its physical action and endpoint exceptions.
+
+Adapted from `lean/Bressan/AffineLocal.lean`,
+in the formalization of the earlier papers in this repository. -/
 noncomputable section
 namespace Superexponential.Smoothing.AffineRect
 open Set MeasureTheory

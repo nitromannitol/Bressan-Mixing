@@ -1,7 +1,10 @@
 import Superexponential.Smoothing.PeriodicMotion
 
 /-! Periodic extension of a smooth incompressible flow supported in an
-interior square. The action on one fundamental cell is its local action. -/
+interior square. The action on one fundamental cell is its local action.
+
+Adapted from `lean/Bressan/PeriodicFlow.lean`,
+in the formalization of the earlier papers in this repository. -/
 noncomputable section
 open Set Filter MeasureTheory
 open scoped Topology ContDiff

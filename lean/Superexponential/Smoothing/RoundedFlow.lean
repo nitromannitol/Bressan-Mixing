@@ -1,5 +1,8 @@
 import Superexponential.Smoothing.RotationAngle
 
+/-! Adapted from `lean/Bressan/RoundedFlow.lean`,
+in the formalization of the earlier papers in this repository. -/
+
 noncomputable section
 open Set MeasureTheory Real
 open scoped Classical ContDiff

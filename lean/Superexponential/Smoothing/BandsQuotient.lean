@@ -2,6 +2,9 @@ import Superexponential.Smoothing.Bands
 import Superexponential.Smoothing.ChordMixing
 import Superexponential.Smoothing.RepairDescent
 
+/-! Adapted from `lean/Bressan/BandsQuotient.lean`,
+in the formalization of the earlier papers in this repository. -/
+
 noncomputable section
 open MeasureTheory Set
 namespace Superexponential.Smoothing.Bands

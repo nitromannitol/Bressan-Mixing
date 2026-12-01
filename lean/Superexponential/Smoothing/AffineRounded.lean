@@ -4,7 +4,10 @@ import Superexponential.Smoothing.LiouvilleRotation
 import Superexponential.Smoothing.SquareRealization
 
 /-! The actual signed rounded-square motion in the reference-flow interface,
-with uniform physical cost and arbitrarily small normalized exception. -/
+with uniform physical cost and arbitrarily small normalized exception.
+
+Adapted from `lean/Bressan/AffineRounded.lean`,
+in the formalization of the earlier papers in this repository. -/
 noncomputable section
 namespace Superexponential.Smoothing.AffineRect
 open Set MeasureTheory Superexponential.Smoothing.Smooth

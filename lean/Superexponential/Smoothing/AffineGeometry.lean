@@ -1,6 +1,10 @@
 import Superexponential.Smoothing.AffineLocal
 
-/-! Converting corner coordinates of normalized physical tiles to a chart. -/
+/-! Converting corner coordinates of normalized physical tiles to a chart.
+
+Adapted from `lean/Bressan/AffineGeometry.lean`,
+in the formalization of the earlier papers in this repository.
+-/
 noncomputable section
 namespace Superexponential.Smoothing.AffineRect
 open Set MeasureTheory

@@ -1,6 +1,9 @@
 import Superexponential.Smoothing.BandsFactor
 import Superexponential.Smoothing.BandsRefine
 
+/-! Adapted from `lean/Bressan/BandsLevels.lean`,
+in the formalization of the earlier papers in this repository. -/
+
 noncomputable section
 open scoped Classical
 namespace Superexponential.Smoothing.Bands

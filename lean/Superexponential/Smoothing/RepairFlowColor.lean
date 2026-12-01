@@ -1,6 +1,10 @@
 import Superexponential.Smoothing.RepairProjection
 
-/-! # Identifying the final color of an incompressible lifted flow -/
+/-! # Identifying the final color of an incompressible lifted flow
+
+Adapted from `lean/Bressan/RepairFlowColor.lean`,
+in the formalization of the earlier papers in this repository.
+-/
 noncomputable section
 namespace Superexponential.Smoothing.Repair
 open MeasureTheory Set Filter

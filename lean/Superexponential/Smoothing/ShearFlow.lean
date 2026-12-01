@@ -1,7 +1,11 @@
 import Superexponential.Smoothing.Base
 import Superexponential.Smoothing.PeriodicShear
 
-/-! Explicit smooth periodic vertical shears as witnesses of the flow conditions. -/
+/-! Explicit smooth periodic vertical shears as witnesses of the flow conditions.
+
+Adapted from `lean/Bressan/ShearFlow.lean`,
+in the formalization of the earlier papers in this repository.
+-/
 noncomputable section
 open Set MeasureTheory
 open scoped ContDiff Topology

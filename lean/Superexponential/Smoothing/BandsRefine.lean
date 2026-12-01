@@ -1,5 +1,8 @@
 import Superexponential.Smoothing.BandsColor
 
+/-! Adapted from `lean/Bressan/BandsRefine.lean`,
+in the formalization of the earlier papers in this repository. -/
+
 noncomputable section
 open scoped Classical
 namespace Superexponential.Smoothing.Bands

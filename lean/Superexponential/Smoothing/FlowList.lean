@@ -1,6 +1,10 @@
 import Superexponential.Smoothing.Action
 
-/-! Realize a chronological finite list by one smooth velocity at the sum of the costs. -/
+/-! Realize a chronological finite list by one smooth velocity at the sum of the costs.
+
+Adapted from `lean/Bressan/FlowList.lean`,
+in the formalization of the earlier papers in this repository.
+-/
 noncomputable section
 open Set MeasureTheory
 open scoped ContDiff Topology

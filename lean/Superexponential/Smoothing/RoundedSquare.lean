@@ -1,5 +1,8 @@
 import Superexponential.Smoothing.SmoothRectangles
 
+/-! Adapted from `lean/Bressan/RoundedSquare.lean`,
+in the formalization of the earlier papers in this repository. -/
+
 noncomputable section
 open Set MeasureTheory
 open scoped Classical

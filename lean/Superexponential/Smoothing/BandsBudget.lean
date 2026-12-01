@@ -1,6 +1,9 @@
 import Superexponential.Smoothing.BandsCounts
 import Superexponential.Smoothing.BandsColor
 
+/-! Adapted from `lean/Bressan/BandsBudget.lean`,
+in the formalization of the earlier papers in this repository. -/
+
 noncomputable section
 namespace Superexponential.Smoothing.Bands
 

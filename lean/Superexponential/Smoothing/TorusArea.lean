@@ -5,7 +5,10 @@ import Superexponential.Smoothing.RepairFlowColor
 
 The formal statements measure a `ℤ²`-periodic set of the plane by the area of its part in the unit
 cell `[0,1)²`. The constructions work with measurable sets of the torus `(ℝ/ℤ)²`. This file
-converts between the two descriptions of the stripes and of the blue set at time one. -/
+converts between the two descriptions of the stripes and of the blue set at time one.
+
+Adapted from `lean/Bressan/TorusArea.lean`,
+in the formalization of the earlier papers in this repository. -/
 noncomputable section
 open Set MeasureTheory
 open scoped symmDiff ContDiff

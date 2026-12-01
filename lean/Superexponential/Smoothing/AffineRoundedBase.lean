@@ -1,7 +1,11 @@
 import Superexponential.Smoothing.AffineSupport
 import Superexponential.Smoothing.RoundedFlow
 
-/-! Explicit support margin and time-rescaling estimates for the rounded-square field. -/
+/-! Explicit support margin and time-rescaling estimates for the rounded-square field.
+
+Adapted from `lean/Bressan/AffineRoundedBase.lean`,
+in the formalization of the earlier papers in this repository.
+-/
 noncomputable section
 namespace Superexponential.Smoothing.AffineRect
 open Set MeasureTheory Superexponential.Smoothing.Smooth

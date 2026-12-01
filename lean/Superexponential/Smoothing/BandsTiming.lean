@@ -1,5 +1,8 @@
 import Superexponential.Smoothing.BandsCalendar
 
+/-! Adapted from `lean/Bressan/BandsTiming.lean`,
+in the formalization of the earlier papers in this repository. -/
+
 noncomputable section
 namespace Superexponential.Smoothing.Bands
 open Superexponential.Smoothing.Schedule.Ticket (shear opening restore Section)

@@ -1,6 +1,9 @@
 import Superexponential.Smoothing.BandsColumns
 import Superexponential.Smoothing.BandsTilePeriod
 
+/-! Adapted from `lean/Bressan/BandsProjectedTicket.lean`,
+in the formalization of the earlier papers in this repository. -/
+
 noncomputable section
 open scoped Classical
 open Set

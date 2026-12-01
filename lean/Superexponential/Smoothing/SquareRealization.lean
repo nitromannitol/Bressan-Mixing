@@ -1,6 +1,9 @@
 import Superexponential.Smoothing.RoundedFlow
 import Superexponential.Smoothing.EnergyCutoff
 
+/-! Adapted from `lean/Bressan/SquareRealization.lean`,
+in the formalization of the earlier papers in this repository. -/
+
 noncomputable section
 open Set MeasureTheory
 open scoped Classical

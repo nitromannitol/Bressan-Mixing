@@ -1,6 +1,10 @@
 import Superexponential.Smoothing.RepairLift
 
-/-! # Agreement of lifted and quotient disk tests at radii below one half -/
+/-! # Agreement of lifted and quotient disk tests at radii below one half
+
+Adapted from `lean/Bressan/RepairProjection.lean`,
+in the formalization of the earlier papers in this repository.
+-/
 noncomputable section
 namespace Superexponential.Smoothing.Repair
 open MeasureTheory Set

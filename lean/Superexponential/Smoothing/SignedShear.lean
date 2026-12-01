@@ -2,7 +2,11 @@ import Superexponential.Smoothing.BandsRealization
 import Superexponential.Smoothing.BandsTiles
 import Superexponential.Smoothing.EdgeShear
 
-/-! Realize an actual normalized shear letter in the signed chronological word. -/
+/-! Realize an actual normalized shear letter in the signed chronological word.
+
+Adapted from `lean/Bressan/SignedShear.lean`,
+in the formalization of the earlier papers in this repository.
+-/
 noncomputable section
 open Set MeasureTheory
 open scoped ContDiff ENNReal

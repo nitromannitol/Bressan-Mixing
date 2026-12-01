@@ -5,7 +5,10 @@ import Superexponential.Smoothing.Base
 For a flow in the sense of `IncompressibleFlow`, Liouville's formula expresses the time derivative
 of the Jacobian determinant of `X_t` at `p` as the divergence of the velocity at `X_t(p)` times that
 determinant. The determinant equals one for `0 ≤ t ≤ 1`, so the divergence vanishes on the range of
-`X_t`, which has full area, and hence everywhere by continuity. -/
+`X_t`, which has full area, and hence everywhere by continuity.
+
+Adapted from `lean/Bressan/FlowDivergence.lean`,
+in the formalization of the earlier papers in this repository. -/
 noncomputable section
 open Set MeasureTheory Filter
 open scoped ContDiff Topology

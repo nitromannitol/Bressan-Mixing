@@ -3,6 +3,9 @@ import Superexponential.Smoothing.BandsTileBounds
 import Superexponential.Smoothing.BandsRealization
 import Superexponential.Smoothing.BandsTorus
 
+/-! Adapted from `lean/Bressan/BandsTileProjection.lean`,
+in the formalization of the earlier papers in this repository. -/
+
 noncomputable section
 open Set
 namespace Superexponential.Smoothing.Bands

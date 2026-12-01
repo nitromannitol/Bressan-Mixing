@@ -1,7 +1,11 @@
 import Superexponential.Smoothing.RepairCyclic
 import Superexponential.Smoothing.RepairErrors
 
-/-! # Area-preserving bisection operations in planar rectangles -/
+/-! # Area-preserving bisection operations in planar rectangles
+
+Adapted from `lean/Bressan/RepairQuarters.lean`,
+in the formalization of the earlier papers in this repository.
+-/
 noncomputable section
 namespace Superexponential.Smoothing.Repair
 open MeasureTheory Set

@@ -1,6 +1,9 @@
 import Superexponential.Smoothing.Schedule
 import Superexponential.Smoothing.ScheduleMaps
 
+/-! Adapted from `lean/Bressan/ScheduleWord.lean`,
+in the formalization of the earlier papers in this repository. -/
+
 noncomputable section
 namespace Superexponential.Smoothing.Schedule
 open Superexponential.Smoothing.StripExchange

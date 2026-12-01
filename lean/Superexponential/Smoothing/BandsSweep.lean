@@ -1,5 +1,8 @@
 import Superexponential.Smoothing.BandsOperations
 
+/-! Adapted from `lean/Bressan/BandsSweep.lean`,
+in the formalization of the earlier papers in this repository. -/
+
 noncomputable section
 open scoped Classical
 namespace Superexponential.Smoothing.Bands

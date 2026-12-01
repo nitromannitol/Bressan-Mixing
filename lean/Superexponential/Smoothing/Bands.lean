@@ -2,6 +2,9 @@ import Superexponential.Smoothing.BandsTorus
 import Superexponential.Smoothing.BandsBudget
 import Superexponential.Smoothing.Base
 
+/-! Adapted from `lean/Bressan/Bands.lean`,
+in the formalization of the earlier papers in this repository. -/
+
 noncomputable section
 open MeasureTheory
 namespace Superexponential.Smoothing.Bands

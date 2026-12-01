@@ -1,6 +1,10 @@
 import Superexponential.Smoothing.StripeDisks
 
-/-! # Oscillation of the primitive of a periodic stripe coloring -/
+/-! # Oscillation of the primitive of a periodic stripe coloring
+
+Adapted from `lean/Bressan/ChordPrimitive.lean`,
+in the formalization of the earlier papers in this repository.
+-/
 noncomputable section
 open Set MeasureTheory Filter
 open scoped Interval Classical
