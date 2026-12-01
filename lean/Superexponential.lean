@@ -7,3 +7,12 @@ import Superexponential.Section2.Inside
 import Superexponential.Section2.Image
 import Superexponential.Section2
 import Superexponential.Discrete
+import Superexponential.Torus
+import Superexponential.Appendix
+import Superexponential.AppendixFields
+import Superexponential.Steps
+import Superexponential.Deduction
+import Superexponential.TurnFlowDefs
+import Superexponential.MainTheorem
+import Superexponential.AppendixProof
+import Superexponential.Main
