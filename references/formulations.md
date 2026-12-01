@@ -86,7 +86,7 @@ Hence, if $C$ depends only on $n$ and $\kappa'$, the inequality (2.4) fails for 
 
 ## Sources
 
-- Alberto Bressan, *A lemma and a conjecture on the cost of rearrangements*, Rend. Sem. Mat. Univ. Padova 110 (2003), 97–102. Section 2, pp. 3–4 of the preprint. [Local copy](bressan-2003.pdf)
-- Gianluca Crippa and Camillo De Lellis, *Estimates and regularity results for the DiPerna–Lions flow*, J. Reine Angew. Math. 616 (2008), 15–46. Section 6, Conjecture 6.1 and Theorem 6.2. [Local copy](crippa-de-lellis.pdf)
-- William Cooperman, *Exponential mixing by shear flows*, SIAM J. Math. Anal. 55 (2023), no. 6, 7513–7528. Definition 1 and Theorem 1. [Local copy](cooperman-shears.pdf)
-- Elia Brué, Maria Colombo and Carl Johan Peter Johansson, *Lyapunov exponents, entropy and mixing for DiPerna–Lions flows*, arXiv:2510.02921 (2025). Theorem 1.5, (1.16) and Remark 1.6. [Local copy](brue-colombo-johansson.pdf)
+- Alberto Bressan, *A lemma and a conjecture on the cost of rearrangements*, Rend. Sem. Mat. Univ. Padova 110 (2003), 97–102. Section 2, pp. 3–4 of the preprint. [Link](https://arxiv.org/abs/math/0302228)
+- Gianluca Crippa and Camillo De Lellis, *Estimates and regularity results for the DiPerna–Lions flow*, J. Reine Angew. Math. 616 (2008), 15–46. Section 6, Conjecture 6.1 and Theorem 6.2. [Link](https://doi.org/10.1515/CRELLE.2008.016)
+- William Cooperman, *Exponential mixing by shear flows*, SIAM J. Math. Anal. 55 (2023), no. 6, 7513–7528. Definition 1 and Theorem 1. [Link](https://arxiv.org/abs/2206.14239)
+- Elia Brué, Maria Colombo and Carl Johan Peter Johansson, *Lyapunov exponents, entropy and mixing for DiPerna–Lions flows*, arXiv:2510.02921 (2025). Theorem 1.5, (1.16) and Remark 1.6. [Link](https://arxiv.org/abs/2510.02921)

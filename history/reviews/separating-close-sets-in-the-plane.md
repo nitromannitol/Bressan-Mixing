@@ -48,7 +48,7 @@ The report follows unchanged, except that its mathematical notation is set for G
 >
 > **Plane.** The odd half-period shift flips the fine colors exactly. The two wrong-color losses sum to at most $\eta$, and the collars cost at most $4a$, leaving more than enough area to cut out $\lambda^{-2}$. Bounded travel puts all selected lifted trajectories in one fixed box. Cutting off the planar stream function preserves those trajectories and adds at most $C(\mathcal A(v)+V(v))$ in total localized action. The height gap is at least $2a$ across all integer lifts. Dilation by $\lambda=\varepsilon/d\in[16,32]$ gives unit areas, the exact translation, a terminal gap of at least one, and the action factor $\lambda^2$. [Planar proof](https://github.com/nitromannitol/Bressan-Mixing/blob/7d12c623c31d90ea8b1ed06ab85dfdb0ad044a9a/proofs/separating-close-sets-in-the-plane.tex)
 >
-> Bressan allows any measure-preserving matching with displacement at most $\varepsilon$ and a nearly incompressible flow. Here the translation is that matching, incompressibility holds with $\kappa'=1$, and separation holds at $T=1$ for every pair. The action is $o(|\log\varepsilon|)$, contradicting (2.4). [Original Conjecture 2, p. 4](../../references/bressan-2003.pdf#page=4)
+> Bressan allows any measure-preserving matching with displacement at most $\varepsilon$ and a nearly incompressible flow. Here the translation is that matching, incompressibility holds with $\kappa'=1$, and separation holds at $T=1$ for every pair. The action is $o(|\log\varepsilon|)$, contradicting (2.4). [Original Conjecture 2, p. 4](https://arxiv.org/abs/math/0302228)
 
 ## A second proof through an annulus
 
@@ -69,7 +69,7 @@ The report follows unchanged, except that its mathematical notation is set for G
 > \det D\Psi_t\equiv 1\quad(0\le t\le 1),\qquad
 > |\Psi_1(p)-\Psi_1(q)|\ge 1\quad(p\in X,\ q\in Y).
 > $$
-> Its space-time $L^1$ gradient on all of $\mathbb R^2$ is at most $Cn$, with $C$ independent of $n$. The matching is a measure-preserving bijection on the actual sets, and its displacement is $128\pi h$ at every point. Thus the action divided by $\lvert\log(128\pi h)\rvert$ tends to zero. This uses $T=1$ and the exact incompressibility constant $\kappa'=1$ in the original statement. [Bressan’s paper, p. 4](../../references/bressan-2003.pdf#page=4)
+> Its space-time $L^1$ gradient on all of $\mathbb R^2$ is at most $Cn$, with $C$ independent of $n$. The matching is a measure-preserving bijection on the actual sets, and its displacement is $128\pi h$ at every point. Thus the action divided by $\lvert\log(128\pi h)\rvert$ tends to zero. This uses $T=1$ and the exact incompressibility constant $\kappa'=1$ in the original statement. [Bressan’s paper, p. 4](https://arxiv.org/abs/math/0302228)
 >
 > ### The cylinder and the Euclidean action
 >

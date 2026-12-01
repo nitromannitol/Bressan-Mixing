@@ -22,7 +22,7 @@ $$
 \big\|\mathbf 1_{X_1(A_1)}-\tfrac12\big\|_{H^{-1}}\le C\varepsilon .
 $$
 
-Here $K$ ranges over disks of radius $\varepsilon$. In particular the flow is $\kappa$-mixed at scale $\varepsilon$ for every fixed $0<\kappa<1/2$ and all sufficiently small $\varepsilon$, meaning each such disk contains at least the fraction $\kappa$ of each color. This contradicts the lower bound $c(\kappa,\kappa')L$ in Bressan's conjecture with compression constant $\kappa'=1$. [Bressan (2003), Conjecture 1, (2.2)–(2.3)](../../../references/bressan-2003.pdf#page=4).
+Here $K$ ranges over disks of radius $\varepsilon$. In particular the flow is $\kappa$-mixed at scale $\varepsilon$ for every fixed $0<\kappa<1/2$ and all sufficiently small $\varepsilon$, meaning each such disk contains at least the fraction $\kappa$ of each color. This contradicts the lower bound $c(\kappa,\kappa')L$ in Bressan's conjecture with compression constant $\kappa'=1$. [Bressan (2003), Conjecture 1, (2.2)–(2.3)](https://arxiv.org/abs/math/0302228).
 
 **Proposition 2 [PROVED].** Let $B\ge8$ be a multiple of four, $J\ge1$ an integer and $h=B^{-J}$. There is a composition of turns and vertical shears of cost at most $2B+15J+3$, in the sense of §2, taking $A_1$ to $A_h$ up to area zero. For every $\eta>0$, there is a smooth divergence-free flow of cost $C(B+J)$ such that $|X_1(A_1)\triangle A_h|<\eta$.
 

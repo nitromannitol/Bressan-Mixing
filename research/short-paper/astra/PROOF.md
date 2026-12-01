@@ -33,7 +33,7 @@ $$
 \qquad
 \left\|\mathbf1_E-\tfrac12\right\|_{H^{-1}}\le C\varepsilon^2 .
 $$
-In particular, for each fixed $0<\kappa<1/2$ every disk contains at least a fraction $\kappa$ of each color. With area preserved at all times and $L/\log L=o(L)$, this contradicts the conjectured lower bound. [Bressan, §2, Conjecture 1, (2.2)–(2.3)](../../../references/bressan-2003.pdf).
+In particular, for each fixed $0<\kappa<1/2$ every disk contains at least a fraction $\kappa$ of each color. With area preserved at all times and $L/\log L=o(L)$, this contradicts the conjectured lower bound. [Bressan, §2, Conjecture 1, (2.2)–(2.3)](https://arxiv.org/abs/math/0302228).
 
 Use $\|f\|_{H^1}^2=\|f\|_2^2+\|\nabla f\|_2^2$. The $H^{-1}$ norm of a density is the supremum of its absolute integral against smooth tests with $H^1$ norm at most one. The mean-zero primitive $P(y)$ of $\mathbf1_{A_h}-1/2$ is a triangular wave between $-h/8$ and $h/8$. The integral of the centered color along a vertical chord is the difference of the two endpoint values of $P$, hence at most $h/4$ in absolute value. The chords of a lifted disk occupy horizontal width $2\varepsilon$, so its area discrepancy for $E$ is at most $\varepsilon h/2+\eta$. For every smooth test function $\phi$, integration by parts and Cauchy–Schwarz also give
 $$

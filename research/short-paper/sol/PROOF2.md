@@ -73,7 +73,7 @@ $$
 \|\mathbf 1_E-\tfrac12\|_{H^{-1}}\le C\varepsilon^2 ,
 $$
 
-where $K$ ranges over disks of radius $\varepsilon$. In particular every disk contains a fraction at least $\kappa$ of each color for each fixed $0<\kappa<1/2$ and all sufficiently small $\varepsilon$. The cost is $o(L)$, contradicting Conjecture 1 with compression constant one. [Bressan, §2, Conjecture 1, (2.2)–(2.3)](../../../references/bressan-2003.pdf#page=4).
+where $K$ ranges over disks of radius $\varepsilon$. In particular every disk contains a fraction at least $\kappa$ of each color for each fixed $0<\kappa<1/2$ and all sufficiently small $\varepsilon$. The cost is $o(L)$, contradicting Conjecture 1 with compression constant one. [Bressan, §2, Conjecture 1, (2.2)–(2.3)](https://arxiv.org/abs/math/0302228).
 
 *Deduction from the stripe theorem.* The centered stripe indicator has a triangular periodic primitive of supremum norm $h/8$, so its integral along any vertical chord has absolute value at most $h/4$. A disk's chords cover horizontal width $2\varepsilon$. Thus the discrepancy in area is at most $\varepsilon h/2+\eta$. Also, for every smooth test $g$, integration by parts and Cauchy–Schwarz give
 

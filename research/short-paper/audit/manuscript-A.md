@@ -17,7 +17,7 @@ $$
 \qquad
 \left\|\mathbf1_E-\tfrac12\right\|_{H^{-1}}\le C\varepsilon^2 .
 $$
-In particular each such disk has at least a fraction $\kappa$ of each color for any fixed $0<\kappa<1/2$ and sufficiently small $\varepsilon$. Bressan’s Conjecture 1 would require cost at least $c(\kappa,1)L$ for this area-preserving flow. [Bressan, §2, Conjecture 1, (2.2)–(2.3)](../../../references/bressan-2003.pdf).
+In particular each such disk has at least a fraction $\kappa$ of each color for any fixed $0<\kappa<1/2$ and sufficiently small $\varepsilon$. Bressan’s Conjecture 1 would require cost at least $c(\kappa,1)L$ for this area-preserving flow. [Bressan, §2, Conjecture 1, (2.2)–(2.3)](https://arxiv.org/abs/math/0302228).
 
 ![The lower half becomes stripes of period $1/64$ in two refinements with $B=8$. The intermediate frames use the pulse spacing of the original construction.](../../../proofs/figures/flow.png){width=100%}
 
