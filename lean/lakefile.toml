@@ -1,5 +1,5 @@
 name = "Bressan"
-defaultTargets = ["Bressan", "Solution"]
+defaultTargets = ["Bressan", "Solution", "Superexponential", "SuperexponentialSolution"]
 
 [[require]]
 name = "mathlib"
@@ -9,6 +9,11 @@ rev = "81a5d257c8e410db227a6665ed08f64fea08e997"
 # The formalization.
 [[lean_lib]]
 name = "Bressan"
+
+# The formalization of *Superexponential mixing with shears and rotations*,
+# self-contained: it imports only Mathlib.
+[[lean_lib]]
+name = "Superexponential"
 
 # The Mathlib-only statement file for comparator. Its proofs are `sorry` by design,
 # so it is not a default target; build it with `lake build Challenge`.
@@ -20,3 +25,16 @@ roots = ["Challenge"]
 [[lean_lib]]
 name = "Solution"
 roots = ["Solution"]
+
+# The Mathlib-only statement files for comparator for *Superexponential mixing with shears and
+# rotations*: SuperexponentialChallenge.lean and the copies of definitions it imports from
+# SuperexponentialChallenge/. Its proofs are `sorry` by design, so it is not a default target;
+# build it with `lake build SuperexponentialChallenge`.
+[[lean_lib]]
+name = "SuperexponentialChallenge"
+roots = ["SuperexponentialChallenge"]
+
+# The same statements, proved by importing the library `Superexponential`.
+[[lean_lib]]
+name = "SuperexponentialSolution"
+roots = ["SuperexponentialSolution"]

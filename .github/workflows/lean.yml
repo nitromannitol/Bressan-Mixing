@@ -18,43 +18,46 @@ concurrency:
 jobs:
   build:
     name: Build the formalization and check its axioms
-    # A self-hosted Linux runner on the authors' machine Suna.
-    runs-on: [self-hosted, Linux, bressan-lean]
-    timeout-minutes: 120
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
     defaults:
       run:
         working-directory: lean
     steps:
       - uses: actions/checkout@v4
-        with:
-          # Keep the downloaded Mathlib build in lean/.lake/packages between runs.
-          clean: false
+
+      - name: Free disk space
+        # The hosted runner has about 14 GB free; Mathlib's cache and the comparator tools need more.
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL /usr/local/share/boost
+          df -h /
 
       - name: Set up Lean
         run: |
-          if ! test -x "$HOME/.elan/bin/lake"; then
-            curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
-          fi
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
 
       - name: Download the Mathlib cache
         run: lake exe cache get
 
-      - name: Build the library and Solution.lean from scratch
+      - name: Build both libraries and the solution files from scratch
         run: |
           set -o pipefail
-          rm -rf .lake/build
           lake build 2>&1 | tee build.log
 
-      - name: Check that the library has no sorry and declares no axioms
+      - name: Check that the libraries have no sorry and declare no axioms
         run: |
           if grep -n "declaration uses 'sorry'" build.log; then exit 1; fi
-          if grep -rnwE 'sorry|admit' Bressan Bressan.lean Solution.lean; then exit 1; fi
-          if grep -rnE '^\s*(private\s+|protected\s+)?axiom\b' Bressan Bressan.lean Solution.lean; then exit 1; fi
+          files="Bressan Bressan.lean Solution.lean Superexponential Superexponential.lean SuperexponentialSolution.lean"
+          if grep -rnwE 'sorry|admit' $files; then exit 1; fi
+          if grep -rnE '^\s*(private\s+|protected\s+)?axiom\b' $files; then exit 1; fi
 
       - name: Print the axioms of the main theorems
         run: |
           set -o pipefail
-          lake env lean scripts/Axioms.lean | tee axioms.txt
-          test "$(wc -l < axioms.txt)" -eq 28
-          test "$(grep -c "depends on axioms: \[propext, Classical.choice, Quot.sound\]$" axioms.txt)" -eq 28
+          for s in scripts/Axioms.lean scripts/AxiomsSuperexponential.lean; do
+            lake env lean "$s" | tee axioms.txt
+            n=$(grep -c '^#print axioms' "$s")
+            test "$(wc -l < axioms.txt)" -eq "$n"
+            test "$(grep -c "depends on axioms: \[propext, Classical.choice, Quot.sound\]$" axioms.txt)" -eq "$n"
+          done
