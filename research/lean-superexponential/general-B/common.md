@@ -1,0 +1,11 @@
+## Rules for every worker (General B's team)
+
+- Work only in the git worktree `~/bressan-lean-B` (branch `lean/superexp-appendix`). The Lean package is `~/bressan-lean-B/lean`. **Never commit, push, stash, or switch branches**: General B reviews and commits your files.
+- The library `lean/Superexponential/` must stay **self-contained: it imports only Mathlib** (and its own files). Never import `Bressan.*`. You may read the old library `lean/Bressan/` freely and copy code from it into your own files.
+- **Edit only the files you own** (listed in your task). Do not edit `Superexponential/Statement.lean`, `Torus.lean`, `Appendix.lean`, `AppendixFields.lean`, `Steps.lean`, or anything in `Superexponential/Smoothing/` (you may import the Smoothing files). If you believe a fixed statement is wrong, stop and explain why in your report.
+- The statements you must prove are fixed `def ... : Prop` in the files named in your task. Prove them exactly; never add hypotheses. Final files must contain **no `sorry`, no `axiom`, no `admit`, no `native_decide`**.
+- Build: `cd ~/bressan-lean-B/lean && lake build Superexponential.<Module>` builds a module and what it imports (Mathlib is prebuilt; never run `lake exe cache get`, never delete `.lake`, never clone). To check a file quickly after its imports are built: `lake env lean Superexponential/<File>.lean`. Keep files under ~800 lines; split into several files you own if longer (each must be importable/buildable).
+- Disk is tight (about 5 GB free): do not create large files or extra copies of `.lake`.
+- Use the skills `lean-proof-patterns`, `lean-search-discovery` and `lean-learnings` (invoke them with the Skill tool when you start). Search Mathlib with `grep -rn` in `~/bressan-lean-B/lean/.lake/packages/mathlib/Mathlib`, and use `exact?`/`apply?` sparingly.
+- Style: Mathlib naming, a module docstring `/-! ... -/` explaining the file, a docstring on each main theorem, no internal jargon (no "worker", "task", "general" in Lean files: the repository is public).
+- Write progress notes to your report file as you go (at least every hour), and a final report when done: what you proved (exact theorem names and files), what remains, and any problem. Then **stop**.
