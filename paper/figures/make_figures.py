@@ -604,19 +604,28 @@ def naive():
 
 def shared():
     """The construction of Section 2 for n = 4 and J = 2, computed exactly on
-    cells of side 1/128: at the start, and after the blocks of C_4, C_3, C_2 and
-    C_1. The orange line marks the left edge of the last block made."""
+    cells of side 1/128: at the start, after the blocks of D_4 and D_3, just
+    after refine(D_3) (before the second swap(D_3)), and after the blocks of D_2
+    and D_1. The orange line marks the left edge of the last column refined.
+    In the third panel the right half of D_2, still at the unit scale, lies in
+    the left half of D_4, between D_3 and the right half of D_4, both at the
+    finest scale: the scale is not monotone from left to right."""
     import numpy as np
     N = 128
     mv = _construction(4, 2, N)
     X, Y = np.meshgrid(np.arange(N), np.arange(N), indexing='ij')
     A = Y < N // 2
-    shots = [(None, A)]
-    for k in (4, 3, 2, 1):
+    shots = [(None, A), (Fr(3, 4), _until(mv, A, (4, 'end'))),
+             (Fr(1, 2), _until(mv, A, (3, 'after')))]
+    for k in (3, 2, 1):
         shots.append((Fr(k - 1, 4), _until(mv, A, (k, 'end'))))
     assert np.array_equal(shots[-1][1], (Y % 8) < 4)
+    M = shots[2][1]
+    fine = (Y % 8) < 4
+    assert np.array_equal(M[96:112], (Y >= N // 2)[96:112])
+    assert np.array_equal(M[64:96], fine[64:96]) and np.array_equal(M[112:], fine[112:])
     gap = 40
-    W = 5 * N + 4 * gap
+    W = len(shots) * N + (len(shots) - 1) * gap
     fig = plt.figure(figsize=(6.5, 6.5 * (N + 4) / W))
     ax = fig.add_axes([0, 0, 1, 1])
     ax.set_xlim(0, W)
@@ -629,7 +638,7 @@ def shared():
         if p is not None and 0 < p < 1:
             ax.plot([ox + float(p) * N] * 2, [0, N], color='#E8892B', linewidth=1.6,
                     solid_capstyle='butt')
-        if k < 4:
+        if k < len(shots) - 1:
             _arrow(ax, (ox + N + 0.2 * gap, N / 2), (ox + N + 0.8 * gap, N / 2))
     fig.savefig(os.path.join(HERE, 'shared.pdf'), metadata=META)
     plt.close(fig)
