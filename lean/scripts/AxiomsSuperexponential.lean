@@ -14,3 +14,8 @@ set_option format.width 200
 #print axioms Superexponential.refine_eq_direct_shift
 #print axioms Superexponential.refine_stripes
 #print axioms Superexponential.refine_image_stripes
+#print axioms Superexponential.Ambrosio.main_ambrosio
+#print axioms Superexponential.Ambrosio.shiftUniqueness
+#print axioms Superexponential.Ambrosio.shiftStability
+#print axioms Superexponential.Ambrosio.turnUniqueness
+#print axioms Superexponential.Ambrosio.turnStability

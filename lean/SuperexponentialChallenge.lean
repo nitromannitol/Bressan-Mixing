@@ -1,30 +1,36 @@
 import SuperexponentialChallenge.Appendix
 import SuperexponentialChallenge.Section2Defs
+import SuperexponentialChallenge.AmbrosioStatements
 
 /-!
 # The statements of *Superexponential mixing with shears and rotations* checked by comparator
 
-This file and the four files it imports, in `SuperexponentialChallenge/`, depend only on Mathlib.
+This file and the six files it imports, in `SuperexponentialChallenge/`, depend only on Mathlib.
 They state, with `sorry` in place of the proofs, the theorems listed in
 `comparator-superexponential.json`. The comparator (https://github.com/leanprover/comparator)
 checks that every definition used in these statements is identical here and in the library
 `Superexponential`, that the proofs in `SuperexponentialSolution.lean` use no axioms beyond
 `propext`, `Classical.choice` and `Quot.sound`, and that the Lean kernel accepts them. A reader who
-trusts Mathlib therefore needs to read only these five files to know what is proved about the
+trusts Mathlib therefore needs to read only these seven files to know what is proved about the
 paper `paper/bressan.tex`.
 
 The definitions are copied verbatim, one file of `Superexponential/` per file:
 `SuperexponentialChallenge/Statement.lean` copies `Statement.lean` (the setting and the statements
 `Main` of Theorem 1.2 and `Discrete` of Proposition 1.3), `Torus.lean` copies `Torus.lean` (the
 projection of the plane onto the torus), `Appendix.lean` copies `Appendix.lean` (the notions of
-Lemma A.1) and `Section2Defs.lean` copies `Section2/Defs.lean` (the moves and sequences of
-Section 2). The definitions are split into files as in the library because Lean shares the
+Lemma A.1), `Section2Defs.lean` copies `Section2/Defs.lean` (the moves and sequences of
+Section 2), `AppendixFields.lean` copies `AppendixFields.lean` (the fields of the proof of Lemma
+A.1) and `AmbrosioStatements.lean` copies `Ambrosio/Statements.lean` (mollification, flows, and the
+cases of Ambrosio's uniqueness and stability theorems that the paper's proof of Theorem 1.2
+uses). The definitions are split into files as in the library because Lean shares the
 auxiliary lemmas it generates for a definition (for instance for the numeral `2 : ℝ`) with the
 earlier definitions of the same file, so the copies are identical to the originals only file by
 file.
 
 The statements follow: those of Section 2 (copied from `Section2.lean`), Proposition 1.3
-(`Discrete.lean`), Lemma A.1 (`AppendixProof.lean`) and Theorem 1.2 (`Main.lean`).
+(`Discrete.lean`), Lemma A.1 (`AppendixProof.lean`) and Theorem 1.2 (`Main.lean`), and then
+Theorem 1.2 proved the paper's way with the cases of Ambrosio's theorems it uses
+(`Ambrosio/Main.lean`).
 -/
 
 /-! ## The statements of `Superexponential/Section2.lean` -/
@@ -124,3 +130,29 @@ theorem movesAreFlows : MovesAreFlows := sorry
 theorem main : Main := sorry
 
 end Superexponential
+
+/-! ## Theorem 1.2 the way Appendix A proves it, and the cases of Ambrosio's theorems it uses -/
+
+namespace Superexponential.Ambrosio
+
+/-- Ambrosio's Theorem 6.4 for the field of a shift, together with Lemma A.1, proved in
+`Superexponential/Ambrosio/Shift.lean`. -/
+theorem shiftUniqueness : ShiftUniqueness := sorry
+
+/-- Ambrosio's Theorem 6.6 for the field of a shift, under mollification, proved in
+`Superexponential/Ambrosio/Shift.lean`. -/
+theorem shiftStability : ShiftStability := sorry
+
+/-- Ambrosio's Theorem 6.4 for the field of a turn, together with Lemma A.1, proved in
+`Superexponential/Ambrosio/TurnUniqueMain.lean`. -/
+theorem turnUniqueness : TurnUniqueness := sorry
+
+/-- Ambrosio's Theorem 6.6 for the field of a turn, under mollification, proved in
+`Superexponential/Ambrosio/TurnStabilityProof.lean`. -/
+theorem turnStability : TurnStability := sorry
+
+/-- Theorem 1.2 (`t.main`) the way Appendix A proves it, proved in
+`Superexponential/Ambrosio/Main.lean`. -/
+theorem main_ambrosio : Main := sorry
+
+end Superexponential.Ambrosio
