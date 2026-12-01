@@ -25,13 +25,11 @@ env:
 jobs:
   comparator:
     name: Compare Solution.lean with Challenge.lean
-    # A self-hosted Linux runner on the authors' machine Suna. Landrun needs Linux.
-    runs-on: [self-hosted, Linux, bressan-lean]
-    timeout-minutes: 180
+    # Landrun needs Linux with Landlock, which the GitHub-hosted Ubuntu runners have.
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
     steps:
       - uses: actions/checkout@v4
-        with:
-          clean: false
 
       - name: Set up Lean and Rust
         run: |
@@ -41,6 +39,12 @@ jobs:
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
           echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
           echo "TOOLS=$HOME/.cache/bressan-ci" >> "$GITHUB_ENV"
+
+      # The tools below are built once per pinned revision and cached between runs.
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/bressan-ci
+          key: comparator-tools-${{ env.COMPARATOR_REV }}-${{ env.LEAN4EXPORT_REV }}-${{ env.NANODA_REV }}-${{ env.LANDRUN_REV }}
 
       - uses: actions/setup-go@v5
         with:
@@ -96,6 +100,8 @@ jobs:
         working-directory: lean
         run: |
           set -o pipefail
-          rm -rf .lake/build
-          lake env "$COMPARATOR" comparator.json 2>&1 | tee comparator.log | grep -v -E 'linter|^Note:|^warning:|^info:|^ ' || true
-          grep -q "Your solution is okay!" comparator.log
+          for c in comparator.json comparator-superexponential.json; do
+            echo "== $c"
+            lake env "$COMPARATOR" "$c" 2>&1 | tee comparator.log | grep -v -E 'linter|^Note:|^warning:|^info:|^ ' || true
+            grep -q "Your solution is okay!" comparator.log
+          done

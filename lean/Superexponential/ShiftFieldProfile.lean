@@ -28,15 +28,15 @@ theorem project_mem_column_iff (α β : ℝ) (p : Plane) : project p ∈ column 
   · rintro ⟨t, ht, e⟩; exact ⟨t, ht, e⟩
 
 theorem shiftField_project (α β s : ℝ) (p : Plane) :
-    shiftField α β s (project p) = shiftProfile α β s (p 0) • pt 0 1 := by
+    shiftField α β s (project p) = shiftProfile α β s (p 0) • planePoint 0 1 := by
   classical
   have h := project_mem_column_iff α β p
   unfold shiftField shiftProfile
   by_cases hc : project p ∈ column α β
   · rw [if_pos hc, if_pos (h.mp hc)]
-    ext i; fin_cases i <;> simp [pt]
+    ext i; fin_cases i <;> simp [planePoint]
   · rw [if_neg hc, if_neg (fun h' => hc (h.mpr h'))]
-    ext i; fin_cases i <;> simp [pt]
+    ext i; fin_cases i <;> simp [planePoint]
 
 theorem measurable_shiftProfile (α β s : ℝ) : Measurable (shiftProfile α β s) := by
   classical

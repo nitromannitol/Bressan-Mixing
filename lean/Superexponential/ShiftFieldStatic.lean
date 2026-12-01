@@ -19,15 +19,15 @@ open scoped ContDiff ENNReal
 namespace Superexponential
 
 theorem divergence_eq {F : Plane → Plane} {p : Plane} (hF : DifferentiableAt ℝ F p) :
-    divergence F p = fderiv ℝ (fun q => F q 0) p (pt 1 0) + fderiv ℝ (fun q => F q 1) p (pt 0 1) := by
+    divergence F p = fderiv ℝ (fun q => F q 0) p (planePoint 1 0) + fderiv ℝ (fun q => F q 1) p (planePoint 0 1) := by
   have key : ∀ i : Fin 2, fderiv ℝ (fun q => F q i) p = (EuclideanSpace.proj i : Plane →L[ℝ] ℝ).comp
       (fderiv ℝ F p) := fun i =>
     ((EuclideanSpace.proj i : Plane →L[ℝ] ℝ).hasFDerivAt.comp p hF.hasFDerivAt).fderiv
   rw [key 0, key 1]
   unfold divergence
   rw [LinearMap.trace_eq_sum_inner _ (EuclideanSpace.basisFun (Fin 2) ℝ), Fin.sum_univ_two]
-  have e0 : pt 1 0 = EuclideanSpace.single 0 1 := by ext i; fin_cases i <;> simp [pt]
-  have e1 : pt 0 1 = EuclideanSpace.single 1 1 := by ext i; fin_cases i <;> simp [pt]
+  have e0 : planePoint 1 0 = EuclideanSpace.single 0 1 := by ext i; fin_cases i <;> simp [planePoint]
+  have e1 : planePoint 0 1 = EuclideanSpace.single 1 1 := by ext i; fin_cases i <;> simp [planePoint]
   rw [e0, e1]
   simp [EuclideanSpace.basisFun_apply, EuclideanSpace.inner_single_left]
 
@@ -45,8 +45,8 @@ theorem measurable_shiftField (α β s : ℝ) : Measurable (shiftField α β s) 
   unfold shiftField
   exact Measurable.ite hm measurable_const measurable_const
 
-theorem norm_pt_zero (s : ℝ) : ‖pt 0 s‖ = |s| := by
-  simp [pt, EuclideanSpace.norm_eq, Fin.sum_univ_two, Real.sqrt_sq_eq_abs]
+theorem norm_pt_zero (s : ℝ) : ‖planePoint 0 s‖ = |s| := by
+  simp [planePoint, EuclideanSpace.norm_eq, Fin.sum_univ_two, Real.sqrt_sq_eq_abs]
 
 theorem norm_shiftField_le (α β s : ℝ) (z : TwoTorus) : ‖shiftField α β s z‖ ≤ |s| := by
   classical
@@ -58,9 +58,9 @@ theorem norm_shiftField_le (α β s : ℝ) (z : TwoTorus) : ‖shiftField α β 
 /-- The field of a shift is divergence-free. -/
 theorem divergenceFree_shiftField (α β s : ℝ) : DivergenceFree (shiftField α β s) := by
   rintro φ ⟨hφ, hper⟩
-  have hg : Continuous (fun p : Plane => fderiv ℝ φ p (pt 0 1)) := continuous_fderiv_apply hφ _
+  have hg : Continuous (fun p : Plane => fderiv ℝ φ p (planePoint 0 1)) := continuous_fderiv_apply hφ _
   have : ∀ p : Plane, fderiv ℝ φ p (shiftField α β s (project p)) =
-      shiftProfile α β s (p 0) * fderiv ℝ φ p (pt 0 1) := fun p => by
+      shiftProfile α β s (p 0) * fderiv ℝ φ p (planePoint 0 1) := fun p => by
     rw [shiftField_project, map_smul, smul_eq_mul]
   simp_rw [this]
   rw [integral_unitCell_mul (measurable_shiftProfile α β s) (abs_shiftProfile_le α β s) hg]
@@ -88,22 +88,22 @@ theorem totalVariation_shiftField_le {α β : ℝ} (s : ℝ) (h₁ : α ≤ β) 
     exact this.trans (hnorm p)
   have hint : ∀ p : Plane, ∑ i, shiftField α β s (project p) i * divergence (ψ i) p =
       shiftProfile α β s (p 0) *
-        (fderiv ℝ u p (pt 1 0) + fderiv ℝ w p (pt 0 1)) := fun p => by
+        (fderiv ℝ u p (planePoint 1 0) + fderiv ℝ w p (planePoint 0 1)) := fun p => by
     rw [Fin.sum_univ_two, shiftField_project, divergence_eq
       ((hψ 1).1.differentiable (by decide)).differentiableAt]
-    simp only [pt]
+    simp only [planePoint]
     simp
     exact Or.inl rfl
   simp_rw [hint]
   rw [integral_unitCell_mul (measurable_shiftProfile α β s) (abs_shiftProfile_le α β s)
-    (g := fun p => fderiv ℝ u p (pt 1 0) + fderiv ℝ w p (pt 0 1))
+    (g := fun p => fderiv ℝ u p (planePoint 1 0) + fderiv ℝ w p (planePoint 0 1))
     ((continuous_fderiv_apply hudiff _).add (continuous_fderiv_apply hwdiff _))]
-  have hK : ∀ x : ℝ, ∫ y in (0 : ℝ)..1, (fderiv ℝ u (pt x y) (pt 1 0) + fderiv ℝ w (pt x y) (pt 0 1)) =
-      ∫ y in (0 : ℝ)..1, fderiv ℝ u (pt x y) (pt 1 0) := fun x => by
-    have iu : IntervalIntegrable (fun y => fderiv ℝ u (pt x y) (pt 1 0)) volume 0 1 :=
-      ((continuous_partial hudiff (pt 1 0)).comp (Continuous.prodMk_right x)).intervalIntegrable _ _
-    have iw : IntervalIntegrable (fun y => fderiv ℝ w (pt x y) (pt 0 1)) volume 0 1 :=
-      ((continuous_partial hwdiff (pt 0 1)).comp (Continuous.prodMk_right x)).intervalIntegrable _ _
+  have hK : ∀ x : ℝ, ∫ y in (0 : ℝ)..1, (fderiv ℝ u (planePoint x y) (planePoint 1 0) + fderiv ℝ w (planePoint x y) (planePoint 0 1)) =
+      ∫ y in (0 : ℝ)..1, fderiv ℝ u (planePoint x y) (planePoint 1 0) := fun x => by
+    have iu : IntervalIntegrable (fun y => fderiv ℝ u (planePoint x y) (planePoint 1 0)) volume 0 1 :=
+      ((continuous_partial hudiff (planePoint 1 0)).comp (Continuous.prodMk_right x)).intervalIntegrable _ _
+    have iw : IntervalIntegrable (fun y => fderiv ℝ w (planePoint x y) (planePoint 0 1)) volume 0 1 :=
+      ((continuous_partial hwdiff (planePoint 0 1)).comp (Continuous.prodMk_right x)).intervalIntegrable _ _
     rw [intervalIntegral.integral_add iu iw, integral_partial_snd hwdiff hwper, add_zero]
   simp_rw [hK]
   exact (le_abs_self _).trans (abs_integral_profile_mul_partial_le hudiff huper hub s h₁ h₂)
