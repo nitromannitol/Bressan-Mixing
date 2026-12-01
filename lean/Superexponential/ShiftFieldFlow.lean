@@ -21,8 +21,8 @@ def shiftFlow (α β s : ℝ) (t : ℝ) (x : Plane) : Plane :=
   Smoothing.Shear.move (shiftProfile α β s) t x
 
 theorem shiftFlow_apply (α β s t : ℝ) (x : Plane) :
-    shiftFlow α β s t x = pt (x 0) (x 1 + t * shiftProfile α β s (x 0)) := by
-  ext i; fin_cases i <;> simp [shiftFlow, Smoothing.Shear.move, Smoothing.Shear.velocity, pt,
+    shiftFlow α β s t x = planePoint (x 0) (x 1 + t * shiftProfile α β s (x 0)) := by
+  ext i; fin_cases i <;> simp [shiftFlow, Smoothing.Shear.move, Smoothing.Shear.velocity, planePoint,
     Smoothing.Shear.vertical, EuclideanSpace.single]
 
 theorem shiftFlow_fst (α β s t : ℝ) (x : Plane) : shiftFlow α β s t x 0 = x 0 := by
@@ -39,12 +39,12 @@ theorem project_shiftFlow_one (α β s : ℝ) (x : Plane) :
     have hf : shiftProfile α β s (x 0) = s := by
       unfold shiftProfile; rw [if_pos (h.mp hc)]
     rw [hf]
-    simp [project, pt]
+    simp [project, planePoint]
   · rw [if_neg hc]
     have hf : shiftProfile α β s (x 0) = 0 := by
       unfold shiftProfile; rw [if_neg (fun h' => hc (h.mpr h'))]
     rw [hf]
-    simp [project, pt]
+    simp [project, planePoint]
 
 /-- Lemma A.1 for shifts, the flow: the shear is a regular Lagrangian flow of the field of the
 shift, and its time-one map descends to the shift. -/
@@ -55,20 +55,20 @@ theorem shiftFieldFlow : ShiftFieldFlow := by
     Smoothing.Shear.preserves hmeas t
   refine ⟨shiftFlow α β s, ?_, Filter.Eventually.of_forall (project_shiftFlow_one α β s)⟩
   have hv : ∀ t x, (shiftField α β s ∘ project) (shiftFlow α β s t x) =
-      shiftProfile α β s (x 0) • pt 0 1 := fun t x => by
+      shiftProfile α β s (x 0) • planePoint 0 1 := fun t x => by
     simp only [Function.comp, shiftField_project, shiftFlow_fst]
   refine ⟨fun t _ => (hpres t).measurable, fun x => ?_, Filter.Eventually.of_forall fun x t _ => ?_,
     ⟨fun _ => univ, fun _ => 1, monotone_const, fun _ => MeasurableSet.univ, iUnion_const _,
       fun _ => ENNReal.one_ne_top, fun _ t _ => ?_⟩⟩
   · refine Continuous.continuousOn ?_
     have : (fun t => shiftFlow α β s t x) =
-        fun t => t • (shiftProfile α β s (x 0) • pt 0 1) + x := by
-      funext t; ext i; fin_cases i <;> simp [shiftFlow_apply, pt]; ring
+        fun t => t • (shiftProfile α β s (x 0) • planePoint 0 1) + x := by
+      funext t; ext i; fin_cases i <;> simp [shiftFlow_apply, planePoint]; ring
     rw [this]; fun_prop
   · simp only [hv]
     refine ⟨intervalIntegrable_const, ?_⟩
     rw [intervalIntegral.integral_const]
-    ext i; fin_cases i <;> simp [shiftFlow_apply, pt]
+    ext i; fin_cases i <;> simp [shiftFlow_apply, planePoint]
   · rw [Measure.restrict_univ, (hpres t).map_eq, one_smul]
 
 end Superexponential

@@ -27,13 +27,13 @@ theorem intervalIntegrable_profile_mul {K : ℝ → ℝ} (hK : Continuous K) (α
 theorem abs_integral_profile_mul_partial_le {u : Plane → ℝ} (hu : ContDiff ℝ ∞ u)
     (hper : ∀ p k, u (p + lattice k) = u p) (hb : ∀ p, |u p| ≤ 1) {α β : ℝ} (s : ℝ)
     (hαβ : α ≤ β) (hβ : β ≤ α + 1) :
-    |∫ x in (0 : ℝ)..1, shiftProfile α β s x * ∫ y in (0 : ℝ)..1, fderiv ℝ u (pt x y) (pt 1 0)|
+    |∫ x in (0 : ℝ)..1, shiftProfile α β s x * ∫ y in (0 : ℝ)..1, fderiv ℝ u (planePoint x y) (planePoint 1 0)|
       ≤ 2 * |s| := by
   set f := shiftProfile α β s with hf
-  set K : ℝ → ℝ := fun x => ∫ y in (0 : ℝ)..1, fderiv ℝ u (pt x y) (pt 1 0) with hK
+  set K : ℝ → ℝ := fun x => ∫ y in (0 : ℝ)..1, fderiv ℝ u (planePoint x y) (planePoint 1 0) with hK
   have hKc : Continuous K :=
     intervalIntegral.continuous_parametric_intervalIntegral_of_continuous'
-      (f := fun x y => fderiv ℝ u (pt x y) (pt 1 0)) (continuous_partial hu _) 0 1
+      (f := fun x y => fderiv ℝ u (planePoint x y) (planePoint 1 0)) (continuous_partial hu _) 0 1
   have hKper : ∀ x, K (x + 1) = K x := fun x => by
     simp only [hK, partial_periodic_fst hper]
   have hHper : Function.Periodic (fun x => f x * K x) 1 := fun x => by
@@ -59,21 +59,21 @@ theorem abs_integral_profile_mul_partial_le {u : Plane → ℝ} (hu : ContDiff �
         (fun h => absurd h.2 (not_le.mpr hxI.1)), zero_mul]
     rw [intervalIntegral.integral_congr_ae (g := fun _ => (0 : ℝ)) this]
     simp
-  have h5 : ∫ x in α..β, K x = ∫ y in (0 : ℝ)..1, (u (pt β y) - u (pt α y)) := by
+  have h5 : ∫ x in α..β, K x = ∫ y in (0 : ℝ)..1, (u (planePoint β y) - u (planePoint α y)) := by
     simp only [hK]
     rw [intervalIntegral_intervalIntegral_swap]
     · exact intervalIntegral.integral_congr fun y _ => integral_partial_fst hu α β y
-    · have hc : Continuous (Function.uncurry fun x y => fderiv ℝ u (pt x y) (pt 1 0)) :=
+    · have hc : Continuous (Function.uncurry fun x y => fderiv ℝ u (planePoint x y) (planePoint 1 0)) :=
         continuous_partial hu _
       exact (hc.continuousOn.integrableOn_compact
         (isCompact_uIcc (a := α) (b := β) |>.prod (isCompact_uIcc (a := (0 : ℝ)) (b := 1)))).mono_set
         (prod_mono uIoc_subset_uIcc uIoc_subset_uIcc)
-  have h6 : |∫ y in (0 : ℝ)..1, (u (pt β y) - u (pt α y))| ≤ 2 := by
+  have h6 : |∫ y in (0 : ℝ)..1, (u (planePoint β y) - u (planePoint α y))| ≤ 2 := by
     have := intervalIntegral.norm_integral_le_of_norm_le_const (a := 0) (b := 1) (C := 2)
-      (f := fun y => u (pt β y) - u (pt α y)) fun y _ => by
+      (f := fun y => u (planePoint β y) - u (planePoint α y)) fun y _ => by
         rw [Real.norm_eq_abs]
-        calc |u (pt β y) - u (pt α y)| ≤ |u (pt β y)| + |u (pt α y)| := abs_sub _ _
-          _ ≤ 2 := by linarith [hb (pt β y), hb (pt α y)]
+        calc |u (planePoint β y) - u (planePoint α y)| ≤ |u (planePoint β y)| + |u (planePoint α y)| := abs_sub _ _
+          _ ≤ 2 := by linarith [hb (planePoint β y), hb (planePoint α y)]
     simpa using this
   rw [h1, h2, h3, h4, add_zero, h5, abs_mul, mul_comm]
   exact mul_le_mul_of_nonneg_right h6 (abs_nonneg s)
