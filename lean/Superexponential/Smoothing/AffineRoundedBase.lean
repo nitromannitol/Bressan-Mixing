@@ -45,7 +45,7 @@ theorem scaledMotion_solves {p : ℕ} (hp : 0<p) (P : Profile) (T t : ℝ) (z : 
 theorem entrySum_smul (T : ℝ) (L : Pair →L[ℝ] Pair) :
     entrySum (T • L)=|T| * entrySum L := by
   unfold entrySum
-  simp only [ContinuousLinearMap.smul_apply,Prod.smul_fst,Prod.smul_snd,smul_eq_mul,abs_mul]
+  simp only [FunLike.coe_smul,Pi.smul_apply,Prod.smul_fst,Prod.smul_snd,smul_eq_mul,abs_mul]
   ring
 
 theorem scaledField_cost {p : ℕ} (hp : 0<p) (P : Profile) (T : ℝ) :

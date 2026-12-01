@@ -124,7 +124,7 @@ theorem square_profile {δ : ℝ} (hδ : 0 < δ) :
   have hv2 : volume {z : ℝ × ℝ | Hp p z < a'} ≤ ENNReal.ofReal (8 * a') := by
     rw [volume_Hp_lt hp ha']
     calc
-      _ ≤ ENNReal.ofReal (2*a') * 4 := mul_le_mul_left' (volume_Kp_le hp) _
+      _ ≤ ENNReal.ofReal (2*a') * 4 := mul_le_mul_right (volume_Kp_le hp) _
       _ = ENNReal.ofReal ((2*a')*4) := by rw [ENNReal.ofReal_mul (show 0 ≤ 2*a' by positivity)]; norm_num
       _ = _ := by congr 1; ring
   have hv3 := volume_band_le hp (c := b') (by unfold b'; linarith) (by unfold b'; linarith)

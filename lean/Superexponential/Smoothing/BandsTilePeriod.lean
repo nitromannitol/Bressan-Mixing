@@ -44,7 +44,11 @@ theorem periodic_quarter {B : ℤ} (bp : 0<B) {top i : ℕ} (hi : i≤top) (n k 
   have kp : 0<(K:ℝ) := by dsimp [K,kick,fine]; push_cast; have := rpos bp i; positivity
   have phase := band_periodic (y:=p.2) kp (B^(top-i)*k)
   have ph : stripe (K:ℝ) (p.2+(t:ℝ)) ↔ stripe (K:ℝ) p.2 := by
-    convert phase using 2 <;> dsimp [t] <;> push_cast <;> rw [show (D:ℝ) = (2:ℝ)*K*(B:ℝ)^(top-i) by exact_mod_cast factor] <;> ring
+    convert phase using 2
+    dsimp [t]
+    push_cast
+    rw [show (D:ℝ) = (2:ℝ)*K*(B:ℝ)^(top-i) by exact_mod_cast factor]
+    ring
   by_cases hx : p.1∈source B i n
   · have ht : (ytranslate D k p).1∈source B i n ∧ good (ytranslate D k p) := ⟨hx,translated_good D k hp⟩
     unfold quarter
@@ -64,7 +68,10 @@ theorem periodic_quarter {B : ℤ} (bp : 0<B) {top i : ℕ} (hi : i≤top) (n k 
 
 theorem shift_translate (A : Set ℝ) (d D k : ℤ) (p : Pt) :
     shift A d (ytranslate D k p) = ytranslate D k (shift A d p) := by
-  ext <;> dsimp [shift,ytranslate] <;> ring
+  ext
+  · rfl
+  · dsimp [shift,ytranslate]
+    ring_nf
 
 theorem ticket_translate {B : ℤ} (bp : 0<B) (top : ℕ) (a : Ticket) (ha : a∈population B top)
     (k : ℤ) {p : Pt} (hp : good p) :
@@ -73,7 +80,10 @@ theorem ticket_translate {B : ℤ} (bp : 0<B) (top : ℕ) (a : Ticket) (ha : a�
   cases a with
   | shear t =>
     change pulse B top t (ytranslate _ _ _) = ytranslate _ _ (pulse B top t p)
-    ext <;> dsimp [pulse,Strips.vertical,ytranslate] <;> ring
+    ext
+    · rfl
+    · dsimp [pulse,Strips.vertical,ytranslate]
+      ring
   | restore i n => rfl
   | opening i n =>
     have hi := ((mem_cols bp ..).mp ((mem_open ..).mp ha)).1

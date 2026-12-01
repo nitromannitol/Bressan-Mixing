@@ -109,6 +109,8 @@ theorem representative_lift {D : ℤ} (hd : 0<D) {p : Pt} (hp : good p)
   have hi := Int.fract_lt_one (p.2/(D:ℝ))
   refine ⟨(p.1,y),k,⟨hx.1,hx.2,yy ▸ mul_pos pos lo,yy ▸ (by nlinarith [mul_lt_mul_of_pos_left hi pos])⟩,
     ⟨hp.1,off_add hp.2 _⟩,?_⟩
-  ext <;> dsimp [ytranslate,y] <;> push_cast <;> ring
+  ext
+  · dsimp [ytranslate,y]
+  · dsimp [ytranslate,y]; push_cast; ring
 
 end Superexponential.Smoothing.Bands
