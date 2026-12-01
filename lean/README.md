@@ -18,6 +18,7 @@ The library [Superexponential](Superexponential) formalizes every numbered resul
 | Step 3 of Section 2 | `refine_eq_direct_shift` | [Section2.lean](Superexponential/Section2.lean) |
 | The moves of $\mathrm{refine}(D)$ are shifts and turns | `refine_valid` | [Section2.lean](Superexponential/Section2.lean) |
 | Lemma A.1 | `Superexponential.movesAreFlows : MovesAreFlows` | [AppendixProof.lean](Superexponential/AppendixProof.lean), statement in [Appendix.lean](Superexponential/Appendix.lean) |
+| Section 1.2: the rate of Theorem 1.2 is optimal among compositions of turns, half turns of rectangles, and horizontal and vertical shears | `Bressan.TwoDirections.lower_bound` and `Bressan.TwoDirections.sharpness`, in the library [Bressan](Bressan) of this folder | see [Mixing by turns and shears in two directions](#mixing-by-turns-and-shears-in-two-directions) |
 
 How the Lean statements read:
 
