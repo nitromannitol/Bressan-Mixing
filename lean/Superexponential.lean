@@ -7,3 +7,4 @@ import Superexponential.Deduction
 import Superexponential.TurnFlowDefs
 import Superexponential.MainTheorem
 import Superexponential.Ambrosio.Statements
+import Superexponential.Ambrosio.Shift
