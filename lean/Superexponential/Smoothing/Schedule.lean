@@ -1,7 +1,11 @@
 import Mathlib.Tactic
 import Superexponential.Smoothing.Exchange
 
-/-! Exact cursor and strip arithmetic. Scale index `i = 0` is the paper's scale 1. -/
+/-! Exact cursor and strip arithmetic. Scale index `i = 0` is the paper's scale 1.
+
+Adapted from `lean/Bressan/Schedule.lean`,
+in the formalization of the earlier papers in this repository.
+-/
 namespace Superexponential.Smoothing.Schedule
 
 def radius (B : ℤ) (i : ℕ) : ℤ := B^(i+1)

@@ -1,6 +1,9 @@
 import Superexponential.Smoothing.BandsExact
 import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 
+/-! Adapted from `lean/Bressan/BandsTorus.lean`,
+in the formalization of the earlier papers in this repository. -/
+
 noncomputable section
 open scoped Classical
 open MeasureTheory

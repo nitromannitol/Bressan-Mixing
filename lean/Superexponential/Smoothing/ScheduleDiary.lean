@@ -1,5 +1,8 @@
 import Superexponential.Smoothing.ScheduleWord
 
+/-! Adapted from `lean/Bressan/ScheduleDiary.lean`,
+in the formalization of the earlier papers in this repository. -/
+
 noncomputable section
 open scoped Classical
 namespace Superexponential.Smoothing.Schedule

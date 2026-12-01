@@ -3,7 +3,11 @@ import Superexponential.Smoothing.PeriodicFlow
 import Superexponential.Smoothing.RepairDescent
 import Superexponential.Smoothing.ShearFlow
 
-/-! The measurable quotient map of a pair of opposite local motions. -/
+/-! The measurable quotient map of a pair of opposite local motions.
+
+Adapted from `lean/Bressan/AffineDescent.lean`,
+in the formalization of the earlier papers in this repository.
+-/
 noncomputable section
 namespace Superexponential.Smoothing.AffineRect
 open Set MeasureTheory Superexponential.Smoothing.Periodization Superexponential.Smoothing.Repair

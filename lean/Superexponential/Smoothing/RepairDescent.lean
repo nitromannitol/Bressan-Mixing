@@ -1,7 +1,11 @@
 import Superexponential.Smoothing.RepairQuarters
 import Superexponential.Smoothing.RepairProjection
 
-/-! # Transporting supported area-preserving rearrangements to the unit torus -/
+/-! # Transporting supported area-preserving rearrangements to the unit torus
+
+Adapted from `lean/Bressan/RepairDescent.lean`,
+in the formalization of the earlier papers in this repository.
+-/
 noncomputable section
 namespace Superexponential.Smoothing.Repair
 open MeasureTheory Set

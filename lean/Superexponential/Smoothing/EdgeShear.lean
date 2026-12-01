@@ -1,7 +1,10 @@
 import Superexponential.Smoothing.ShearFlow
 
 /-! A vertical strip can end at the seam of a fundamental cell. Shrinking it
-slightly gives an interior strip with the same action bound. -/
+slightly gives an interior strip with the same action bound.
+
+Adapted from `lean/Bressan/EdgeShear.lean`,
+in the formalization of the earlier papers in this repository. -/
 noncomputable section
 open Set MeasureTheory
 namespace Superexponential.Smoothing.Shear

@@ -1,7 +1,11 @@
 import Superexponential.Smoothing.AffineMotion
 import Superexponential.Smoothing.RoundedSquare
 
-/-! Uniform spatial action under anisotropic scaling of a rectangle. -/
+/-! Uniform spatial action under anisotropic scaling of a rectangle.
+
+Adapted from `lean/Bressan/AffineCost.lean`,
+in the formalization of the earlier papers in this repository.
+-/
 noncomputable section
 namespace Superexponential.Smoothing.AffineRect.Chart
 open Set MeasureTheory

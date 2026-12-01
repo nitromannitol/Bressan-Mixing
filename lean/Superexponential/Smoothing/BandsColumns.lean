@@ -1,5 +1,8 @@
 import Superexponential.Smoothing.BandsRowTiles
 
+/-! Adapted from `lean/Bressan/BandsColumns.lean`,
+in the formalization of the earlier papers in this repository. -/
+
 noncomputable section
 namespace Superexponential.Smoothing.Bands
 

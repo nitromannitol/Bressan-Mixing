@@ -2,7 +2,11 @@ import Superexponential.Smoothing.PeriodicFlow
 import Superexponential.Smoothing.RepairDescent
 import Superexponential.Smoothing.ShearFlow
 
-/-! Descent of the repeated local flow using the same representatives as the finite map. -/
+/-! Descent of the repeated local flow using the same representatives as the finite map.
+
+Adapted from `lean/Bressan/PeriodicQuotient.lean`,
+in the formalization of the earlier papers in this repository.
+-/
 noncomputable section
 open Set MeasureTheory
 namespace Superexponential.Smoothing.Periodization

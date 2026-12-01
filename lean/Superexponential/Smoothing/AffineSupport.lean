@@ -2,7 +2,10 @@ import Superexponential.Smoothing.AffineEndpoints
 import Superexponential.Smoothing.PeriodicMotion
 
 /-! A closed reference support separated from the square boundary produces
-the positive fundamental-cell margin needed by periodization. -/
+the positive fundamental-cell margin needed by periodization.
+
+Adapted from `lean/Bressan/AffineSupport.lean`,
+in the formalization of the earlier papers in this repository. -/
 noncomputable section
 namespace Superexponential.Smoothing.AffineRect.Chart
 open Set MeasureTheory

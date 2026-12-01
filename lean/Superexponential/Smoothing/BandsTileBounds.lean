@@ -1,6 +1,9 @@
 import Superexponential.Smoothing.BandsTiles
 import Superexponential.Smoothing.BandsExact
 
+/-! Adapted from `lean/Bressan/BandsTileBounds.lean`,
+in the formalization of the earlier papers in this repository. -/
+
 noncomputable section
 open scoped Classical
 namespace Superexponential.Smoothing.Bands

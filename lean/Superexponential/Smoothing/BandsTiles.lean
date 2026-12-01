@@ -2,6 +2,9 @@ import Superexponential.Smoothing.BandsBudget
 import Superexponential.Smoothing.SmoothRectangles
 import Superexponential.Smoothing.RepairDescent
 
+/-! Adapted from `lean/Bressan/BandsTiles.lean`,
+in the formalization of the earlier papers in this repository. -/
+
 noncomputable section
 open scoped Classical
 open Set

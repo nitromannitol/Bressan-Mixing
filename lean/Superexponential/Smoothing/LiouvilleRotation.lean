@@ -1,7 +1,11 @@
 import Superexponential.Smoothing.Liouville
 import Superexponential.Smoothing.RotationRegularity
 
-/-! # Exact differential determinant of the rounded-square flow -/
+/-! # Exact differential determinant of the rounded-square flow
+
+Adapted from `lean/Bressan/LiouvilleRotation.lean`,
+in the formalization of the earlier papers in this repository.
+-/
 noncomputable section
 open MeasureTheory
 open scoped ContDiff

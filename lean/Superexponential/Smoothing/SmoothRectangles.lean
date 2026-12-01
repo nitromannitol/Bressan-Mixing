@@ -1,5 +1,8 @@
 import Mathlib
 
+/-! Adapted from `lean/Bressan/SmoothRectangles.lean`,
+in the formalization of the earlier papers in this repository. -/
+
 noncomputable section
 open Set MeasureTheory
 open scoped Classical

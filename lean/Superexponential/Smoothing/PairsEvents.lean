@@ -3,7 +3,10 @@ import Mathlib.MeasureTheory.Measure.Prod
 import Mathlib.Tactic
 
 /-! Area preservation of the concrete ideal square operations. Rectangle
-boundaries are fixed pointwise; their union has planar measure zero. -/
+boundaries are fixed pointwise; their union has planar measure zero.
+
+Adapted from `lean/Bressan/PairsEvents.lean`,
+in the formalization of the earlier papers in this repository. -/
 noncomputable section
 namespace Superexponential.Smoothing.Pairs
 open Set MeasureTheory

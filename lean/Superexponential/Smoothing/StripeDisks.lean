@@ -2,7 +2,11 @@ import Superexponential.Smoothing.BandsColor
 import Superexponential.Smoothing.ShearFlow
 import Superexponential.Smoothing.RepairLift
 
-/-! The exact stripe pattern occupies half of every aligned grid square. -/
+/-! The exact stripe pattern occupies half of every aligned grid square.
+
+Adapted from `lean/Bressan/StripeDisks.lean`,
+in the formalization of the earlier papers in this repository.
+-/
 noncomputable section
 open Set MeasureTheory
 namespace Superexponential.Smoothing

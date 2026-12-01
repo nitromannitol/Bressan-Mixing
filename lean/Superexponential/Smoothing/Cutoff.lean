@@ -4,7 +4,10 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.Tactic
 
 /-! The smooth energy cutoff and one-dimensional jump profiles in the construction.
-The L¹ derivative estimate is independent of the widths of the transitions. -/
+The L¹ derivative estimate is independent of the widths of the transitions.
+
+Adapted from `lean/Bressan/Cutoff.lean`,
+in the formalization of the earlier papers in this repository. -/
 noncomputable section
 open Real Set
 open scoped ContDiff Interval

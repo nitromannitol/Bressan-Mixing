@@ -1,6 +1,10 @@
 import Superexponential.Smoothing.RoundedFlow
 
-/-! Joint smoothness of the angular formula, including its branch cut and the origin. -/
+/-! Joint smoothness of the angular formula, including its branch cut and the origin.
+
+Adapted from `lean/Bressan/RotationRegularity.lean`,
+in the formalization of the earlier papers in this repository.
+-/
 noncomputable section
 open Set Filter MeasureTheory Real
 open scoped ContDiff Topology

@@ -1,6 +1,10 @@
 import Superexponential.Smoothing.Repair
 
-/-! # Smooth endpoint approximation through a finite rearrangement schedule -/
+/-! # Smooth endpoint approximation through a finite rearrangement schedule
+
+Adapted from `lean/Bressan/RepairErrors.lean`,
+in the formalization of the earlier papers in this repository.
+-/
 noncomputable section
 namespace Superexponential.Smoothing.Repair
 open MeasureTheory Set

@@ -2,7 +2,10 @@ import Superexponential.Smoothing.Base
 import Superexponential.Smoothing.Cutoff
 
 /-! Concatenate two smooth lifted flows using overlapping intervals on which one
-clock is constant. The globally defined trajectory is smooth at the junction. -/
+clock is constant. The globally defined trajectory is smooth at the junction.
+
+Adapted from `lean/Bressan/Concatenation.lean`,
+in the formalization of the earlier papers in this repository. -/
 noncomputable section
 open Set Filter MeasureTheory
 open scoped ContDiff Topology

@@ -4,6 +4,9 @@ import Superexponential.Smoothing.RepairBalance
 
 Lebesgue area is preserved exactly. Half-open coordinate conventions make
 the bijection literal on the cuts, as well as almost everywhere.
+
+Adapted from `lean/Bressan/RepairCyclic.lean`,
+in the formalization of the earlier papers in this repository.
 -/
 noncomputable section
 namespace Superexponential.Smoothing.Repair

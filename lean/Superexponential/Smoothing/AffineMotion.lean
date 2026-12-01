@@ -1,6 +1,10 @@
 import Superexponential.Smoothing.AffineChart
 
-/-! Affine conjugation of the reference flow and its spatial differential. -/
+/-! Affine conjugation of the reference flow and its spatial differential.
+
+Adapted from `lean/Bressan/AffineMotion.lean`,
+in the formalization of the earlier papers in this repository.
+-/
 noncomputable section
 namespace Superexponential.Smoothing.AffineRect.Chart
 open Set MeasureTheory
