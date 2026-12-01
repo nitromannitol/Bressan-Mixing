@@ -55,7 +55,7 @@ with the upper half for a given cost. The cost of stirring is given by
 \end{equation*}
 The flow associated to $b$ is the map $\Phi\colon[0,1]\times\T^2\to\T^2$ that solves $D_t\Phi(t,x)=b(t,\Phi(t,x))$ with $\Phi(0,x)=x$.
 
-Following~\citet{bressan}, we define the geometric mixing scale. Fix $0<\kappa<\nf12$. We say that $\Phi(1,\cdot)$ \textbf{mixes the set $A$ down to scale $\varepsilon$} if every ball $B$ of radius $\varepsilon$ in $\T^2$ satisfies
+Following~\citet{bressan}, we define the geometric mixing scale. Fix $0<\kappa<\nf12$. We say that $\Phi(1,\cdot)$ mixes the set $A$ down to scale $\varepsilon$ if every ball $B$ of radius $\varepsilon$ in $\T^2$ satisfies
 \begin{equation*}
 \kappa|B|\leq|B\cap \Phi(1,A)|\leq(1-\kappa)|B|\,,
 \end{equation*}
@@ -160,6 +160,8 @@ The construction in this paper was found entirely by AI agents, in a loop betwee
 
 \section{Proof of Proposition~\ref{p.discrete}}\label{s.stripes}
 
+% TODO: we should define \shift, \turn, and \swap at the beginning of the section (before defining \refine, which relies on their definitions). explicitly state the cost of each operation in terms of column width so that we can add up costs later.
+
 We may assume that $n$ is even, and we let $h_\mathrm{min}\coloneqq n^{-J}$. For every column $D=([a,a+w]\times\R)\bmod\Z^2$ whose width $w$ is one of $h_\mathrm{min},nh_\mathrm{min},\dots,1$, we define a sequence of moves $\refine(D)$, by recursion on $w$.
 
 If $w=h_\mathrm{min}$, then $\refine(D)$ moves the part of the torus to the right of the midpoint of $D$ down by $\nf{nw}2$:
@@ -167,6 +169,7 @@ If $w=h_\mathrm{min}$, then $\refine(D)$ moves the part of the torus to the righ
 \refine(D)\coloneqq\text{the shift of }([a+\nf w2,1]\times\R)\bmod\Z^2\text{ down by }\nf{nw}2\,.
 \end{equation*}
 
+% TODO we should explicitly say that operations are read from left to right (the opposite of how function composition looks). also make it clear what order the product is expanded in. these should be explained right in the beginning of the section since they are notational issues.
 If $w>h_\mathrm{min}$, we cut $D$ into the $n$ columns
 \begin{equation*}
 D_i\coloneqq([a+(i-1)\ell,a+i\ell]\times\R)\bmod\Z^2\,,\qquad i=1,\dots,n\,,\qquad\text{where }\ell\coloneqq\nf wn\,,
@@ -200,7 +203,7 @@ with the product in decreasing order of $k$, and empty if $n=2$. Figure~\ref{f.f
 
 We show by induction on $w$ that every column $D$ of width $w=n^mh_\mathrm{min}\in\{h_\mathrm{min},nh_\mathrm{min},\dots,1\}$ has the following properties.
 \begin{enumerate}
-\item[(a)$_w$] If a set agrees with $A_w$ on $D$, then its image under $\refine(D)$ agrees with $A_{h_\mathrm{min}}$ on $D$.
+\item[(a)$_w$] The image of $A_w \cap D$ under $\refine(D)$ is $A_{h_\mathrm{min}} \cap D$.
 \item[(b)$_w$] $\refine(D)$ fixes every point to the left of $D$ and moves every point to the right of $D$ down by $\nf{nw}2$.
 \item[(c)$_w$] $\refine(D)$ costs at most $(n+23m)w$.
 \end{enumerate}
@@ -214,14 +217,18 @@ Since $A=A_1$ and $n+23J\leq23(n+J)$, properties (a)$_1$ and (c)$_1$ for $D=\T^2
 \end{equation}
 By~(b)$_\ell$, $\refine(D_k)$ fixes the right half of $D_{k-1}$, moves the left half of $D_{k+1}$ down by $\nf w2$, and keeps all other points off these two halves. The sequence $\swap(D_k)$ exchanges these two halves by half turns in rows of height $\ell$, which commute with the shift by $\nf w2$, and fixes all other points.
 
-\emph{Step 3.} We show (a)$_w$. Let $X$ be a set that agrees with $A_w$ on $D$, and consider
+\emph{Step 3.} We show (a)$_w$. Let $X \coloneqq A_w \cap D$, and consider the operation
 \begin{equation}\label{e.direct}
 \begin{split}
 &\shift(D_n)\,\turn(D_n)\,\refine(D_n)\,\shift(D_{n-1})\,\turn(D_{n-1})\,\refine(D_{n-1})\\
 &\qquad\cdots\shift(D_1)\,\turn(D_1)\,\refine(D_1)\,.
 \end{split}
 \end{equation}
-For $k=n,\dots,1$, when the moves $\shift(D_k)\,\turn(D_k)\,\refine(D_k)$ of~\eqref{e.direct} start, the image of $X$ agrees with $A_w$ on $D_1,\dots,D_k$ and with $A_{h_\mathrm{min}}$ on $D_{k+1},\dots,D_n$. Indeed, $\shift(D_k)\,\turn(D_k)$ fixes every point outside $D_k$ and maps a set that agrees with $A_w$ on $D_k$ to a set that agrees with $A_\ell$ on $D_k$, as in Figure~\ref{f.refine}. By~(a)$_\ell$ and~(b)$_\ell$, $\refine(D_k)$ then maps it to a set that agrees with $A_{h_\mathrm{min}}$ on $D_k$, fixes every point of $D_1,\dots,D_{k-1}$, and moves every point of $D_{k+1},\dots,D_n$ down by $\nf w2$. This shift maps $A_{h_\mathrm{min}}$ to itself, since $\nf w2$ is a multiple of $h_\mathrm{min}$ as $n$ is even. So the image of $X$ under~\eqref{e.direct} agrees with $A_{h_\mathrm{min}}$ on $D$.
+For $k=n,\dots,1$, when the moves $\shift(D_k)\,\turn(D_k)\,\refine(D_k)$ of~\eqref{e.direct} start, the image of $X$ is
+\begin{equation*}
+  \left(A_w \cap (D_1 \cup \dots \cup D_k)\right) \cup \left(A_{h_\mathrm{min}} \cap (D_{k+1} \cup \dots \cup D_n)\right)\,.
+\end{equation*}
+Indeed, $\shift(D_k)\,\turn(D_k)$ fixes every point outside $D_k$ and maps a set that agrees with $A_w$ on $D_k$ to a set that agrees with $A_\ell$ on $D_k$, as in Figure~\ref{f.refine}. By~(a)$_\ell$ and~(b)$_\ell$, $\refine(D_k)$ then maps it to a set that agrees with $A_{h_\mathrm{min}}$ on $D_k$, fixes every point of $D_1,\dots,D_{k-1}$, and moves every point of $D_{k+1},\dots,D_n$ down by $\nf w2$. This shift maps $A_{h_\mathrm{min}}$ to itself, since $\nf w2$ is a multiple of $h_\mathrm{min}$ as $n$ is even. So the image of $X$ under~\eqref{e.direct} agrees with $A_{h_\mathrm{min}}$ on $D$.
 
 It remains to show that the images of $X$ under~\eqref{e.recursion} and under~\eqref{e.direct} agree on $D$. For $k=n-1,\dots,2$, we replace
 \begin{equation*}
