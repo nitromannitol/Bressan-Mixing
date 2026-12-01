@@ -16,7 +16,7 @@ quarter turn.
 
 noncomputable section
 
-open Set
+open Set MeasureTheory
 
 namespace Superexponential
 
@@ -54,5 +54,22 @@ def turnFlow (a₁ a₂ ℓ : ℝ) (ccw : Bool) (t : ℝ) (x : Plane) : Plane :=
   let y := centered (turnCenter a₁ a₂ ℓ) (project x)
   let Y := centeredTurnFlow ℓ ccw t y
   x + WithLp.toLp 2 ![Y.1 - y.1, Y.2 - y.2]
+
+/-- The flow of the turn field at a time `t ∈ [0, 1]` compresses Lebesgue measure on the centered
+cell `[-1/2, 1/2)²` by a factor at most nine: on each of nine measurable pieces of the cell (the
+complement of the open square, and the parts of its four triangles before and after their corner)
+it is an affine map of determinant one. -/
+def CenteredTurnFlowRegular : Prop :=
+  ∀ (ℓ : ℝ) (ccw : Bool), 0 < ℓ → ℓ ≤ 1 → ∀ t ∈ Icc (0 : ℝ) 1, ∀ B : Set (ℝ × ℝ),
+    MeasurableSet B →
+      volume (centeredTurnFlow ℓ ccw t ⁻¹' B ∩ (Ico (-(1/2) : ℝ) (1/2) ×ˢ Ico (-(1/2) : ℝ) (1/2))) ≤
+        9 * volume B
+
+/-- The flow of the turn field on the plane at a time `t ∈ [0, 1]` compresses Lebesgue measure by a
+factor at most nine. (Each cell `c + n + [-1/2, 1/2)²`, with `c` the center of the square, is mapped
+into itself, by a translate of `centeredTurnFlow`.) -/
+def TurnFlowCompression : Prop :=
+  ∀ (a₁ a₂ ℓ : ℝ) (ccw : Bool), 0 < ℓ → ℓ ≤ 1 → ∀ t ∈ Icc (0 : ℝ) 1, ∀ B : Set Plane,
+    MeasurableSet B → volume (turnFlow a₁ a₂ ℓ ccw t ⁻¹' B) ≤ 9 * volume B
 
 end Superexponential
