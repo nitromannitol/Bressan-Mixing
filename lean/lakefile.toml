@@ -26,9 +26,10 @@ roots = ["Challenge"]
 name = "Solution"
 roots = ["Solution"]
 
-# The Mathlib-only statement file for comparator for *Superexponential mixing with shears and
-# rotations*. Its proofs are `sorry` by design, so it is not a default target; build it with
-# `lake build SuperexponentialChallenge`.
+# The Mathlib-only statement files for comparator for *Superexponential mixing with shears and
+# rotations*: SuperexponentialChallenge.lean and the copies of definitions it imports from
+# SuperexponentialChallenge/. Its proofs are `sorry` by design, so it is not a default target;
+# build it with `lake build SuperexponentialChallenge`.
 [[lean_lib]]
 name = "SuperexponentialChallenge"
 roots = ["SuperexponentialChallenge"]
