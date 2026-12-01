@@ -14,3 +14,5 @@ import Superexponential.Steps
 import Superexponential.Deduction
 import Superexponential.TurnFlowDefs
 import Superexponential.MainTheorem
+import Superexponential.AppendixProof
+import Superexponential.Main
