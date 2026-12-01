@@ -161,7 +161,7 @@ The construction in this paper was found entirely by AI agents, in a loop betwee
 
 \section{Proof of Proposition~\ref{p.discrete}}\label{s.stripes}
 
-We may assume that $n$ is even, and we let $h_\mathrm{min}\coloneqq n^{-J}$. We write a sequence of moves from left to right in the order in which the moves are made, which is the opposite of the order in which a composition of maps is written: the sequence $\psi_1\,\psi_2$ makes $\psi_1$ first and is the map $\psi_2\circ\psi_1$. Accordingly, the product $\prod_{k=n-1}^{2}$ in~\eqref{e.recursion} below lists its factors in decreasing order of $k$, from $k=n-1$ to $k=2$, and is empty if $n=2$.
+We may assume that $n$ is even, and we let $h_\mathrm{min}\coloneqq n^{-J}$. We write a sequence of moves from left to right in the order in which the moves are made: the sequence $\psi_1\,\psi_2$ makes $\psi_1$ first and is the map $\psi_2\circ\psi_1$.
 
 For every column $D=([a,a+w]\times\R)\bmod\Z^2$ whose width $w$ is one of $h_\mathrm{min},nh_\mathrm{min},\dots,1$, we define a sequence of moves $\refine(D)$, by recursion on $w$. We cut $D$ into the $n$ columns
 \begin{equation*}
@@ -183,9 +183,10 @@ If $w>h_\mathrm{min}$, we let
 \begin{equation}\label{e.recursion}
 \begin{split}
 \refine(D)\coloneqq{}&\shift(D_n)\,\turn(D_n)\,\refine(D_n)\,\shift(D_{n-1})\,\turn(D_{n-1})\\
-&\prod_{k=n-1}^{2}\bigl(\swap(D_k)\,\refine(D_k)\,\swap(D_k)\,\turn(D_{k-1})\bigr)\,\refine(D_1)\,.
+&\prod_{k=n-1}^{2}\bigl(\swap(D_k)\,\refine(D_k)\,\swap(D_k)\,\turn(D_{k-1})\bigr)\,\refine(D_1)\,,
 \end{split}
 \end{equation}
+where the product concatenates moves in order of decreasing $k$.
 Figure~\ref{f.formula} shows $\refine(\T^2)$ for $n=4$ and $J=1$.
 
 \begin{figure}[ht]
