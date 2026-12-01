@@ -60,7 +60,9 @@ def IsFlow (w : Plane → Plane) (φ : ℝ → Plane → Plane) : Prop :=
 /-- The time-one maps of the flows of the mollified fields `u * ρ_δ` converge in measure on the unit
 cell to the map `T` (with values in the torus) as `δ → 0`: for every `η > 0` and every small enough
 `δ > 0`, the points of the unit cell that the time-one map of a flow of `u * ρ_δ` carries to
-distance at least `η` from `T x` (on the torus) have area at most `η`. -/
+distance at least `η` from `T x` (on the torus) have area at most `η`. This is what the paper uses
+("the time-one map `Φ_δ` of `b_δ` converges to `Ψ` in measure"); Ambrosio's Theorem 6.6 gives
+more (`L¹_loc` convergence of whole trajectories, uniformly in time). -/
 def MollifiedFlowsConverge (u : Plane → Plane) (T : Plane → TwoTorus) : Prop :=
   ∀ η > (0 : ℝ), ∃ δ₀ > (0 : ℝ), ∀ δ ∈ Ioo (0 : ℝ) δ₀, ∀ φ : ℝ → Plane → Plane,
     IsFlow (mollify δ u) φ →
@@ -73,29 +75,31 @@ def moveField : Move → TwoTorus → Plane
   | .shift α β s => shiftField α β s
   | .turn a₁ a₂ ℓ ccw => turnField a₁ a₂ ℓ ccw
 
-/-- Ambrosio's Theorem 6.4 for the field of a shift: every regular Lagrangian flow of the field of
-a valid shift has the shift as its time-one map, almost everywhere. -/
+/-- Ambrosio's Theorem 6.4 for the field of a shift, together with Lemma A.1: every regular
+Lagrangian flow of the field of a valid shift has the shift as its time-one map, almost
+everywhere. -/
 def ShiftUniqueness : Prop :=
   ∀ α β s : ℝ, α ≤ β → β ≤ α + 1 → ∀ X : ℝ → Plane → Plane,
     IsRegularLagrangianFlow (shiftField α β s ∘ project) X →
       ∀ᵐ x, project (X 1 x) = (Move.shift α β s).map (project x)
 
-/-- Ambrosio's Theorem 6.4 for the field of a turn: every regular Lagrangian flow of the field of a
-valid turn has the turn as its time-one map, almost everywhere. -/
+/-- Ambrosio's Theorem 6.4 for the field of a turn, together with Lemma A.1: every regular
+Lagrangian flow of the field of a valid turn has the turn as its time-one map, almost
+everywhere. -/
 def TurnUniqueness : Prop :=
   ∀ (a₁ a₂ ℓ : ℝ) (ccw : Bool), 0 < ℓ → ℓ ≤ 1 → ∀ X : ℝ → Plane → Plane,
     IsRegularLagrangianFlow (turnField a₁ a₂ ℓ ccw ∘ project) X →
       ∀ᵐ x, project (X 1 x) = (Move.turn a₁ a₂ ℓ ccw).map (project x)
 
-/-- Ambrosio's Theorem 6.6 for the field of a shift, under mollification: the time-one maps of the
-flows of the mollified fields converge in measure to the shift. -/
+/-- Ambrosio's Theorem 6.6 for the field of a shift, under mollification, in the form the paper uses:
+the time-one maps of the flows of the mollified fields converge in measure to the shift. -/
 def ShiftStability : Prop :=
   ∀ α β s : ℝ, α ≤ β → β ≤ α + 1 →
     MollifiedFlowsConverge (shiftField α β s ∘ project)
       (fun x => (Move.shift α β s).map (project x))
 
-/-- Ambrosio's Theorem 6.6 for the field of a turn, under mollification: the time-one maps of the
-flows of the mollified fields converge in measure to the turn. -/
+/-- Ambrosio's Theorem 6.6 for the field of a turn, under mollification, in the form the paper uses:
+the time-one maps of the flows of the mollified fields converge in measure to the turn. -/
 def TurnStability : Prop :=
   ∀ (a₁ a₂ ℓ : ℝ) (ccw : Bool), 0 < ℓ → ℓ ≤ 1 →
     MollifiedFlowsConverge (turnField a₁ a₂ ℓ ccw ∘ project)

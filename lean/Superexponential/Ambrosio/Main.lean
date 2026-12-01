@@ -48,8 +48,9 @@ theorem main_of_turn (hTU : TurnUniqueness) (hTS : TurnStability) : Main :=
 /-- **Theorem 1.2, proved the way Appendix A proves it**: from Proposition 1.3 (General A), Lemma
 A.1 (General B), and the special cases of Ambrosio's existence, uniqueness and stability theorems
 for the fields of the moves, by mollifying the fields in space and running the flows one after
-another. Compare General B's `Superexponential.main`, which realizes each move by a smooth flow
-directly. -/
+another (the paper applies Ambrosio's theorems once to the time-dependent field; here they are
+applied move by move and the flows are composed, see `main_of_ambrosio`). Compare General B's
+`Superexponential.main`, which realizes each move by a smooth flow directly. -/
 theorem main_ambrosio : Main := main_of_turn turnUniqueness turnStability
 
 end Superexponential.Ambrosio

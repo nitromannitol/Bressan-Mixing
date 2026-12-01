@@ -160,9 +160,12 @@ theorem moveField_converges (hSF : ShiftFieldFlow) (hTF : TurnFieldFlow)
     obtain ⟨X, hX, one⟩ := hTF a₁ a₂ ℓ ccw h1 h2
     exact (turn_mollifiedFlowsConverge_rlf hTSt hTU h1 h2 hX).congr_ae one
 
-/-- The hypotheses of the paper's proof of Theorem 1.2, other than Proposition 1.3: Lemma A.1
-(General B), the special cases of Ambrosio's theorems, and the facts about mollification, smooth
-flows and the moves. -/
+/-- The ingredients of the proof of Theorem 1.2, other than Proposition 1.3: Lemma A.1 (General B),
+the special cases of Ambrosio's theorems and the facts about mollification, which are the premises
+of the paper's proof; and four facts that this formal route needs and the paper does not state:
+`flows` (the smooth field `b_δ` as an `IncompressibleFlow`), `descend` (its time-one map descends to
+the torus), `movesArea` and `movesCont` (needed because the moves are composed by hand, see
+`main_of_ambrosio`). All of them are proved (`Ambrosio/Main.lean`). -/
 structure AppendixA : Prop where
   shiftStatic : ShiftFieldStatic
   turnStatic : TurnFieldStatic
@@ -286,7 +289,11 @@ theorem inv_pow_self_le {M : ℝ} (hM : 1 ≤ M) {n : ℕ} (hn : 2 * M ≤ n) :
 
 /-- **Theorem 1.2 the way Appendix A proves it**: from Proposition 1.3, Lemma A.1 and the special
 cases of Ambrosio's existence, uniqueness and stability theorems, by mollifying the fields of the
-moves; with the paper's constant `C = 48 C₁`. -/
+moves; with the paper's constant `C = 48 C₁`. It follows Appendix A, with one difference: the
+paper applies Ambrosio's theorems once, to the time-dependent field `b` that runs the moves one
+after another, while here their special cases are applied to each move's autonomous field and the
+resulting flows are composed by hand (`ApproxRealizes.comp`), which uses that the moves preserve
+area and are continuous in measure. -/
 theorem main_of_ambrosio (H : AppendixA) : Discrete → Main := by
   rintro ⟨C₁, hC₁, disc⟩
   refine ⟨48 * C₁, by positivity, fun M hM => ?_⟩
