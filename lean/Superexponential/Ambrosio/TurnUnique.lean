@@ -117,7 +117,7 @@ theorem volume_level_zero (L : Plane →L[ℝ] ℝ) (hL : L ≠ 0) (b : ℝ) :
       · intro hp; linarith
     rw [heq, measure_preimage_add_right]
     exact Measure.addHaar_submodule volume _ hk
-  · push_neg at hb
+  · push Not at hb
     have : {p : Plane | L p = b} = ∅ := by ext p; simp [hb p]
     rw [this, measure_empty]
 
