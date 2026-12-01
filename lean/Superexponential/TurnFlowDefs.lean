@@ -65,4 +65,11 @@ def CenteredTurnFlowRegular : Prop :=
       volume (centeredTurnFlow ℓ ccw t ⁻¹' B ∩ (Ico (-(1/2) : ℝ) (1/2) ×ˢ Ico (-(1/2) : ℝ) (1/2))) ≤
         9 * volume B
 
+/-- The flow of the turn field on the plane at a time `t ∈ [0, 1]` compresses Lebesgue measure by a
+factor at most nine. (Each cell `c + n + [-1/2, 1/2)²`, with `c` the center of the square, is mapped
+into itself, by a translate of `centeredTurnFlow`.) -/
+def TurnFlowCompression : Prop :=
+  ∀ (a₁ a₂ ℓ : ℝ) (ccw : Bool), 0 < ℓ → ℓ ≤ 1 → ∀ t ∈ Icc (0 : ℝ) 1, ∀ B : Set Plane,
+    MeasurableSet B → volume (turnFlow a₁ a₂ ℓ ccw t ⁻¹' B) ≤ 9 * volume B
+
 end Superexponential
