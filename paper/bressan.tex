@@ -160,34 +160,32 @@ The construction in this paper was found entirely by AI agents, in a loop betwee
 
 \section{Proof of Proposition~\ref{p.discrete}}\label{s.stripes}
 
-% TODO: we should define \shift, \turn, and \swap at the beginning of the section (before defining \refine, which relies on their definitions). explicitly state the cost of each operation in terms of column width so that we can add up costs later.
+We may assume that $n$ is even, and we let $h_\mathrm{min}\coloneqq n^{-J}$. We write a sequence of moves from left to right in the order in which the moves are made, which is the opposite of the order in which a composition of maps is written: the sequence $\psi_1\,\psi_2$ makes $\psi_1$ first and is the map $\psi_2\circ\psi_1$. Accordingly, the product $\prod_{k=n-1}^{2}$ in~\eqref{e.recursion} below lists its factors in decreasing order of $k$, from $k=n-1$ to $k=2$, and is empty if $n=2$.
 
-We may assume that $n$ is even, and we let $h_\mathrm{min}\coloneqq n^{-J}$. For every column $D=([a,a+w]\times\R)\bmod\Z^2$ whose width $w$ is one of $h_\mathrm{min},nh_\mathrm{min},\dots,1$, we define a sequence of moves $\refine(D)$, by recursion on $w$.
-
-If $w=h_\mathrm{min}$, then $\refine(D)$ moves the part of the torus to the right of the midpoint of $D$ down by $\nf{nw}2$:
-\begin{equation*}
-\refine(D)\coloneqq\text{the shift of }([a+\nf w2,1]\times\R)\bmod\Z^2\text{ down by }\nf{nw}2\,.
-\end{equation*}
-
-% TODO we should explicitly say that operations are read from left to right (the opposite of how function composition looks). also make it clear what order the product is expanded in. these should be explained right in the beginning of the section since they are notational issues.
-If $w>h_\mathrm{min}$, we cut $D$ into the $n$ columns
+For every column $D=([a,a+w]\times\R)\bmod\Z^2$ whose width $w$ is one of $h_\mathrm{min},nh_\mathrm{min},\dots,1$, we define a sequence of moves $\refine(D)$, by recursion on $w$. We cut $D$ into the $n$ columns
 \begin{equation*}
 D_i\coloneqq([a+(i-1)\ell,a+i\ell]\times\R)\bmod\Z^2\,,\qquad i=1,\dots,n\,,\qquad\text{where }\ell\coloneqq\nf wn\,,
 \end{equation*}
 numbered from left to right, and we use the following moves on each of them:
 \begin{itemize}
-\item $\shift(D_i)$ moves the right half of $D_i$ down by $\nf w2$;
-\item $\turn(D_i)$ turns each square of side $\ell$ in $D_i$ with lower edge $y\in\ell\Z$ by a quarter turn, counterclockwise if $y\bmod w<\nf w2$ and clockwise otherwise;
-\item $\swap(D_i)$ turns each square of side $\ell$ with lower edge in $\ell\Z$ by a half turn in the columns of width $\ell$ whose left edges lie at $-\nf\ell2$, $\nf\ell2$, $0$, $-\nf\ell2$, $\nf\ell2$ from the left edge of $D_i$, in this order.
+\item $\shift(D_i)$ moves the right half of $D_i$ down by $\nf w2$, and costs $w$;
+\item $\turn(D_i)$ turns each square of side $\ell$ in $D_i$ with lower edge $y\in\ell\Z$ by a quarter turn, counterclockwise if $y\bmod w<\nf w2$ and clockwise otherwise, and costs $\ell$, since $D_i$ contains $\nf1\ell$ such squares;
+\item $\swap(D_i)$ turns each square of side $\ell$ with lower edge in $\ell\Z$ by a half turn in the columns of width $\ell$ whose left edges lie at $-\nf\ell2$, $\nf\ell2$, $0$, $-\nf\ell2$, $\nf\ell2$ from the left edge of $D_i$, in this order, and costs $10\ell$, since a half turn is two quarter turns.
 \end{itemize}
-Figure~\ref{f.refine} shows $\shift(D_i)$ and $\turn(D_i)$, and Figure~\ref{f.swap} shows the effect of $\swap(D_i)$. We then let
+Figure~\ref{f.refine} shows $\shift(D_i)$ and $\turn(D_i)$, and Figure~\ref{f.swap} shows the effect of $\swap(D_i)$.
+
+If $w=h_\mathrm{min}$, then $\refine(D)$ moves the part of the torus to the right of the midpoint of $D$ down by $\nf{nw}2$:
+\begin{equation*}
+\refine(D)\coloneqq\text{the shift of }([a+\nf w2,1]\times\R)\bmod\Z^2\text{ down by }\nf{nw}2\,.
+\end{equation*}
+If $w>h_\mathrm{min}$, we let
 \begin{equation}\label{e.recursion}
 \begin{split}
 \refine(D)\coloneqq{}&\shift(D_n)\,\turn(D_n)\,\refine(D_n)\,\shift(D_{n-1})\,\turn(D_{n-1})\\
-&\prod_{k=n-1}^{2}\bigl(\swap(D_k)\,\refine(D_k)\,\swap(D_k)\,\turn(D_{k-1})\bigr)\,\refine(D_1)\,,
+&\prod_{k=n-1}^{2}\bigl(\swap(D_k)\,\refine(D_k)\,\swap(D_k)\,\turn(D_{k-1})\bigr)\,\refine(D_1)\,.
 \end{split}
 \end{equation}
-with the product in decreasing order of $k$, and empty if $n=2$. Figure~\ref{f.formula} shows $\refine(\T^2)$ for $n=4$ and $J=1$.
+Figure~\ref{f.formula} shows $\refine(\T^2)$ for $n=4$ and $J=1$.
 
 \begin{figure}[ht]
 \centering
@@ -209,7 +207,7 @@ We show by induction on $w$ that every column $D$ of width $w=n^mh_\mathrm{min}\
 \end{enumerate}
 Since $A=A_1$ and $n+23J\leq23(n+J)$, properties (a)$_1$ and (c)$_1$ for $D=\T^2$ prove Proposition~\ref{p.discrete}. Properties (a)$_w$--(c)$_w$ hold for $w=h_\mathrm{min}$ since $\nf{nh_\mathrm{min}}2$ is a multiple of $h_\mathrm{min}$. Let $w>h_\mathrm{min}$, assume (a)$_\ell$--(c)$_\ell$ for $\ell=\nf wn$, and let $D$ be a column of width $w$, with subcolumns $D_1,\dots,D_n$.
 
-\emph{Step 1.} We show (b)$_w$ and (c)$_w$. Except for the moves of the sequences $\refine(D_1)$, \dots, $\refine(D_n)$, every move of $\refine(D)$ fixes every point outside~$D$. By~(b)$_\ell$, the sequences $\refine(D_k)$ fix every point to the left of $D$ and move every point to the right of $D$ down by $n\cdot\nf{n\ell}2=\nf{nw}2$ in all. By~(c)$_\ell$ they cost at most $n(n+23(m-1))\ell=(n+23(m-1))w$ in all. The shifts $\shift(D_n)$ and $\shift(D_{n-1})$ cost $w$ each, the $n$ sequences $\turn(D_k)$ cost $\ell$ each, the area of $D_k$, and the $2(n-2)$ sequences $\swap(D_k)$ cost $10\ell$ each, less than $23w$ together.
+\emph{Step 1.} We show (b)$_w$ and (c)$_w$. Except for the moves of the sequences $\refine(D_1)$, \dots, $\refine(D_n)$, every move of $\refine(D)$ fixes every point outside~$D$. By~(b)$_\ell$, the sequences $\refine(D_k)$ fix every point to the left of $D$ and move every point to the right of $D$ down by $n\cdot\nf{n\ell}2=\nf{nw}2$ in all. By~(c)$_\ell$ they cost at most $n(n+23(m-1))\ell=(n+23(m-1))w$ in all. The other moves of~\eqref{e.recursion} are $\shift(D_n)$, $\shift(D_{n-1})$, $n$ moves $\turn(D_k)$ and $2(n-2)$ moves $\swap(D_k)$, which cost $2w+n\ell+20(n-2)\ell<23w$ in all.
 
 \emph{Step 2.} Let $2\leq k\leq n-1$. We show that
 \begin{equation}\label{e.exchange}
