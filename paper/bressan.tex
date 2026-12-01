@@ -119,6 +119,7 @@ The key observation is that shifts at the smallest scale can carry over to repla
 \begin{equation*}
 h_\mathrm{min} \coloneq \exp\left(\floor{\frac{\log \varepsilon^2}{\log n}}\log n\right)\,.
 \end{equation*}
+% TODO: make the floor above match the size of the fraction inside it. right now the left and right floor symbols are too small
 We move a vertical line $\{x_1=t\}$ from $t=1$ to $t=0$ in increments of $h_\mathrm{min}$. Each time the line moves left, we shift the column $\{t<x_1<1\}$ down by $\nf{n h_\mathrm{min}}{2}$. A set that stays to the right of the line while the line moves a distance $\ell$ therefore moves down by $\nf{n\ell}2$. This is precisely how far the direct attempt shifts the right half of a column of width $\ell$.
 
 To exploit this, we use turns to move the right half of each $n$-adic column of width $\ell$ to the right of the line, and we return it once the line has moved a distance $\ell$. Figure~\ref{f.shared} shows the resulting multiscale construction, which we describe in detail in Section~\ref{s.stripes}. As in the direct attempt, turns incur constant cost at each step and the shifts cost a total of order $n$, so the total cost is of order
