@@ -23,3 +23,6 @@ import Superexponential.Discrete
 import Superexponential.Ambrosio.RLF
 import Superexponential.Ambrosio.Mollify
 import Superexponential.Ambrosio.ActionAngle
+import Superexponential.Ambrosio.Descend
+import Superexponential.Ambrosio.Moves
+import Superexponential.Ambrosio.MovesContinuous
