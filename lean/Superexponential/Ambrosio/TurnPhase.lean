@@ -375,7 +375,6 @@ theorem exp_angle_eq {a b σ : ℝ} (n : ℤ) (h : a = b + σ / 4 + n) :
   refine ⟨n, ?_⟩
   have : (a : ℂ) = b + σ / 4 + n := by exact_mod_cast h
   rw [this]
-  push_cast
   ring
 
 theorem sup_rot {σ : ℝ} (hσ : |σ| = 1) (y : Plane) : sup (rot σ y) = sup y := by
@@ -400,20 +399,20 @@ theorem phase_rot {σ : ℝ} (hσ : σ = 1 ∨ σ = -1) {y : Plane} (hy : y ≠ 
     · refine exp_angle_eq (σ := 1) 0 ?_
       rcases lt_or_gt_of_ne h0 with hn | hp
       · have hn' : ¬ 0 < y 0 := not_lt.2 hn.le
-        simp only [angleA, angleB, hrot0, hrot1, one_mul, neg_neg, hn', hn, if_false, if_true]
-        field_simp <;> ring
-      · simp only [angleA, angleB, hrot0, hrot1, one_mul, neg_neg, hp, if_true]
-        field_simp <;> ring
+        simp only [angleA, angleB, hrot0, hrot1, one_mul, hn', if_false]
+        (field_simp; ring)
+      · simp only [angleA, angleB, hrot0, hrot1, one_mul, hp, if_true]
+        (field_simp; ring)
     · refine exp_angle_eq (σ := -1) (if 0 < y 0 then 1 else 0) ?_
       rcases lt_or_gt_of_ne h0 with hn | hp
       · have hn' : ¬ 0 < y 0 := not_lt.2 hn.le
         simp only [angleA, angleB, hrot0, hrot1, neg_mul, one_mul, neg_neg, neg_pos, hn', hn,
           if_false, if_true]
-        field_simp <;> ring
+        (field_simp; ring)
       · have hp' : ¬ y 0 < 0 := not_lt.2 hp.le
         simp only [angleA, angleB, hrot0, hrot1, neg_mul, one_mul, neg_neg, neg_pos, hp', hp,
           if_false, if_true]
-        field_simp <;> ring
+        (field_simp; ring)
   · rw [not_le] at hc
     have h1 : y 1 ≠ 0 := fun h' => by simp [h'] at hc; exact absurd hc (not_lt.2 (abs_nonneg _))
     rw [phase_eq_A (by rw [habs0, habs1]; exact hc.le), phase_eq_B h1 hc.le]
@@ -421,22 +420,20 @@ theorem phase_rot {σ : ℝ} (hσ : σ = 1 ∨ σ = -1) {y : Plane} (hy : y ≠ 
     · refine exp_angle_eq (σ := 1) (if 0 < y 1 then 0 else -1) ?_
       rcases lt_or_gt_of_ne h1 with hn | hp
       · have hn' : ¬ 0 < y 1 := not_lt.2 hn.le
-        simp only [angleA, angleB, hrot0, hrot1, one_mul, neg_neg, neg_pos, hn', hn, if_false,
+        simp only [angleA, angleB, hrot0, hrot1, one_mul, neg_pos, hn', hn, if_false,
           if_true]
-        field_simp <;> ring
+        (field_simp; ring)
       · have hp' : ¬ y 1 < 0 := not_lt.2 hp.le
-        simp only [angleA, angleB, hrot0, hrot1, one_mul, neg_neg, neg_pos, hp', hp, if_false,
+        simp only [angleA, angleB, hrot0, hrot1, one_mul, neg_pos, hp', hp, if_false,
           if_true]
-        field_simp <;> ring
+        (field_simp; ring)
     · refine exp_angle_eq (σ := -1) 0 ?_
       rcases lt_or_gt_of_ne h1 with hn | hp
       · have hn' : ¬ 0 < y 1 := not_lt.2 hn.le
-        simp only [angleA, angleB, hrot0, hrot1, neg_mul, one_mul, neg_neg, hn', hn, if_false,
-          if_true]
-        field_simp <;> ring
-      · simp only [angleA, angleB, hrot0, hrot1, neg_mul, one_mul, neg_neg, hp, if_false,
-          if_true]
-        field_simp <;> ring
+        simp only [angleA, angleB, hrot0, hrot1, neg_mul, one_mul, neg_neg, hn', if_false]
+        (field_simp; ring)
+      · simp only [angleA, angleB, hrot0, hrot1, neg_mul, one_mul, neg_neg, hp, if_true]
+        (field_simp; ring)
 
 /-! ## Reconstruction of a point from its action and its phase
 

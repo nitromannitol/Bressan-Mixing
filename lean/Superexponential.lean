@@ -29,3 +29,4 @@ import Superexponential.Ambrosio.Descend
 import Superexponential.Ambrosio.Moves
 import Superexponential.Ambrosio.MovesContinuous
 import Superexponential.Ambrosio.Main
+import Superexponential.Ambrosio.TurnStabilityProof
