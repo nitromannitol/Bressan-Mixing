@@ -13,7 +13,12 @@
     "Superexponential.direct_stripes",
     "Superexponential.refine_eq_direct_shift",
     "Superexponential.refine_stripes",
-    "Superexponential.refine_image_stripes"
+    "Superexponential.refine_image_stripes",
+    "Superexponential.Ambrosio.main_ambrosio",
+    "Superexponential.Ambrosio.shiftUniqueness",
+    "Superexponential.Ambrosio.shiftStability",
+    "Superexponential.Ambrosio.turnUniqueness",
+    "Superexponential.Ambrosio.turnStability"
   ],
   "definition_names": [],
   "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
