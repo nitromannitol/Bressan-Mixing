@@ -21,7 +21,8 @@ The library [lean/Superexponential](lean/Superexponential) proves every numbered
 
 | Paper | Lean theorem |
 |---|---|
-| Theorem 1.2 | `Superexponential.main` |
+| Theorem 1.2, by the paper's proof in Appendix A | `Superexponential.Ambrosio.main_ambrosio` |
+| Theorem 1.2, by a second proof | `Superexponential.main` |
 | Proposition 1.3 | `Superexponential.discrete` |
 | Section 2, (a)$_w$ | `Superexponential.refine_stripes`, `Superexponential.refine_image_stripes` |
 | Section 2, (b)$_w$ | `Superexponential.refine_fixes_left`, `Superexponential.refine_shifts_right` |
@@ -30,7 +31,7 @@ The library [lean/Superexponential](lean/Superexponential) proves every numbered
 | Lemma A.1 | `Superexponential.movesAreFlows` |
 | Section 1.2: the rate of Theorem 1.2 is optimal among compositions of turns, half turns of rectangles, and horizontal and vertical shears | `Bressan.TwoDirections.lower_bound`, in the library [lean/Bressan](lean/Bressan) |
 
-The [Lean README](lean/README.md) says exactly how each Lean statement reads relative to the paper. The paper deduces Theorem 1.2 from Proposition 1.3 by citing Ambrosio's theorems on regular Lagrangian flows, which are not in Mathlib; the Lean proof realizes each move by a smooth flow instead. A formalization of the paper's own route, which proves the cases of Ambrosio's theorems that the paper uses, is in progress on the branch `lean/superexp-ambrosio`.
+The [Lean README](lean/README.md) says exactly how each Lean statement reads relative to the paper. Appendix A deduces Theorem 1.2 from Proposition 1.3 by mollifying the fields of Lemma A.1 and citing Ambrosio's uniqueness and stability theorems for regular Lagrangian flows, which are not in Mathlib. Lean follows this proof, and proves the cases of Ambrosio's theorems that it uses, for the fields of the shifts and the turns. Lean also proves Theorem 1.2 a second way, by realizing each move by a smooth flow directly.
 
 Lean also proves further results, described [below](#further-results). Their natural-language proofs, in the PDFs linked there, were generated entirely by AI agents and have not been read by the authors. The authors wrote only the paper above, which will be posted to arXiv.
 
