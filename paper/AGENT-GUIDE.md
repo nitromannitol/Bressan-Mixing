@@ -1,6 +1,6 @@
 # Guide for editing *Superexponential mixing with shears and rotations*
 
-This guide is for an agent continuing work on `paper/bressan.tex`, the paper by Ahmed Bou-Rabee and William (Bill) Cooperman for arXiv. It records the current state of the paper, the decisions already made, and the writing rules the authors have asked for. Read all of it before changing anything.
+This guide is for an agent continuing work on `paper/bressan.tex`, the paper by Ahmed Bou-Rabee and William (Bill) Cooperman. It records the current state of the paper, the decisions already made, and the writing rules the authors have asked for. Read all of it before changing anything.
 
 ## Files and build
 
