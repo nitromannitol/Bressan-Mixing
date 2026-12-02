@@ -97,3 +97,6 @@ import Bressan.DoubleLog.UniformCost
 import Bressan.DoubleLog.Grid
 import Bressan.DoubleLog.Frozen
 import Bressan.DoubleLog.EnergyGrowth
+import Bressan.DoubleLog.Smoothing
+import Bressan.DoubleLog.MovingDist
+import Bressan.DoubleLog.Band
