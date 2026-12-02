@@ -94,3 +94,6 @@ import Bressan.DoubleLog.Slice
 import Bressan.DoubleLog.Mixing
 import Bressan.DoubleLog.Poincare
 import Bressan.DoubleLog.UniformCost
+import Bressan.DoubleLog.Grid
+import Bressan.DoubleLog.Frozen
+import Bressan.DoubleLog.EnergyGrowth
