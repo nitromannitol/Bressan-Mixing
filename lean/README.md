@@ -74,9 +74,9 @@ The file [Statement.lean](Bressan/Statement.lean) uses only Mathlib. The torus i
 - A `Move` is either `turn a₁ a₂ s₁ s₂ k`, the turn of kind `k` (the half turn, or the rotation by $\pi/2$ or by $-\pi/2$) about its center of the image `rect a₁ a₂ s₁ s₂` of the open rectangle $(a_1,a_1+s_1)\times(a_2,a_2+s_2)$, which fixes every other point, or `shear g`, the vertical shear $(x,y)\mapsto(x,y+g(x))$. `Move.Valid` requires $s_1,s_2\in(0,1]$, $s_1=s_2$ for a rotation by $\pm\pi/2$, and $g$ $1$-periodic with bounded variation on $[0,1]$. A turn costs $\max(s_1,s_2)^2$ and a shear the variation of $g$ on $[0,1]$. A composition is a list of moves; `compose ms` applies them from the first, and `turnCost ms` and `shearCost ms` are the total costs $\rho$ of its turns and $\sigma$ of its shears. `truncDist ε` is $d_\varepsilon=\max(d,\varepsilon)$, and `MarginalsLe μ` states that a measure $\mu$ on $\mathbb T^2\times\mathbb T^2$ has marginals at most Lebesgue measure.
 - `LowerBound`, `ConstructionCost`, `StripesLowerBound` and `PairsBound` are Theorem 1, Proposition 2, Corollary 3 and Lemma 4 of the paper *Mixing by turns and shears*.
 
-## The short paper
+## An earlier draft of the paper
 
-All four numbered results in [the short paper](../bressan-short-paper.tex) are in the comparator configuration.
+Before it took its present form, the paper in [paper/bressan.tex](../paper/bressan.tex) was a shorter draft with four numbered results, [bressan-short-paper.tex](https://github.com/nitromannitol/Bressan-Mixing/blob/8c81ef7/bressan-short-paper.tex) (commit `8c81ef7`). Lean proves all four, and they are in the comparator configuration `comparator.json`. The numbering below is the draft's; the results of the present paper are formalized in [Superexponential](Superexponential), as described [above](#superexponential-mixing-with-shears-and-rotations).
 
 | Paper | Lean declaration |
 | --- | --- |
@@ -92,7 +92,7 @@ All four numbered results in [the short paper](../bressan-short-paper.tex) are i
 
 ## Compared theorems
 
-The first seventeen statements in the comparator configuration are the theorems in the table, as described in [Checking the statements with comparator](#checking-the-statements-with-comparator). The next seven are listed in [Mixing by turns and shears in two directions](#mixing-by-turns-and-shears-in-two-directions), followed by four in [The short paper](#the-short-paper). In the table, the blue fraction of a disk $K$ at time one is $|K\cap X_1(H)|/|K|$.
+The first seventeen statements in the comparator configuration are the theorems in the table, as described in [Checking the statements with comparator](#checking-the-statements-with-comparator). The next seven are listed in [Mixing by turns and shears in two directions](#mixing-by-turns-and-shears-in-two-directions), followed by four in [An earlier draft of the paper](#an-earlier-draft-of-the-paper). In the table, the blue fraction of a disk $K$ at time one is $|K\cap X_1(H)|/|K|$.
 
 | Declaration | Statement |
 | --- | --- |
@@ -363,7 +363,7 @@ The constants that enter the main term of the proof are those of the paper: $1/2
 
 ## Building and checking
 
-The package pins Lean 4.32.0 and mathlib commit `81a5d257c8e410db227a6665ed08f64fea08e997`. The root file [Bressan.lean](Bressan.lean) imports every module, so `lake build` checks all files in [Bressan/](Bressan/) together with [Solution.lean](Solution.lean). From this directory run
+The package pins Lean 4.32.0 and mathlib commit `81a5d257c8e410db227a6665ed08f64fea08e997`. The root files [Bressan.lean](Bressan.lean) and [Superexponential.lean](Superexponential.lean) import every module of the two libraries, and `lake build` checks both libraries together with [Solution.lean](Solution.lean), [SuperexponentialSolution.lean](SuperexponentialSolution.lean) and [DoubleLogSolution.lean](DoubleLogSolution.lean). From this directory run
 
 ```sh
 lake exe cache get
@@ -371,7 +371,7 @@ lake build
 lake env lean scripts/Axioms.lean
 ```
 
-The last command prints the axioms of the 28 declarations in the comparator configuration `comparator.json` and of the two in `comparator-double-log.json`. Each declaration uses exactly `propext`, `Classical.choice` and `Quot.sound`.
+The last command prints the axioms of the 28 declarations in the comparator configuration `comparator.json` and of the two in `comparator-double-log.json`; `lake env lean scripts/AxiomsSuperexponential.lean` does the same for the seventeen in `comparator-superexponential.json`. Each declaration uses exactly `propext`, `Classical.choice` and `Quot.sound`.
 
 ## Checking the statements with comparator
 
@@ -383,4 +383,4 @@ To run the check, build [landrun](https://github.com/Zouuup/landrun) at commit `
 
 ## Continuous integration
 
-Two GitHub Actions workflows run on every push to `main` and on every pull request, on a self-hosted Linux runner on one of the authors' computers, and the badges at the top of this file show the result of the latest run on `main`. The workflow [Lean build](../.github/workflows/lean.yml) downloads the Mathlib cache and builds the library, `Solution.lean` and `DoubleLogSolution.lean`. It fails if some declaration uses `sorry`, if the library contains the word `sorry` or `admit` or declares an axiom, or if one of the 30 compared theorems depends on an axiom other than the three above. The workflow [Comparator](../.github/workflows/comparator.yml) builds the four tools at the versions above, keeps them for later runs, and runs the comparator on `comparator.json` and on `comparator-double-log.json`, without `systemd-run`. Both workflows delete the compiled files of this package before building, so every run compiles the library again; only the compiled Mathlib is kept between runs.
+Two GitHub Actions workflows run on GitHub-hosted Linux runners, on every push to `main` that changes the Lean code and on every pull request that does, and the badges at the top of this file show the result of the latest run on `main`. The workflow [Lean build](../.github/workflows/lean.yml) downloads the compiled Mathlib and builds everything else from scratch: both libraries and the three solution files. It fails if some declaration uses `sorry`, if the libraries or the solution files contain the word `sorry` or `admit` or declare an axiom, or if one of the theorems in [scripts/Axioms.lean](scripts/Axioms.lean) and [scripts/AxiomsSuperexponential.lean](scripts/AxiomsSuperexponential.lean) depends on an axiom other than the three above. The workflow [Comparator](../.github/workflows/comparator.yml) builds the four tools at the versions above, caches them between runs, and runs the comparator on `comparator.json`, `comparator-superexponential.json` and `comparator-double-log.json`, without `systemd-run`.
