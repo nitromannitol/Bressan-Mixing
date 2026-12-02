@@ -106,7 +106,7 @@ jobs:
         working-directory: lean
         run: |
           set -o pipefail
-          for c in comparator.json comparator-superexponential.json; do
+          for c in comparator.json comparator-superexponential.json comparator-double-log.json; do
             echo "== $c"
             lake env "$COMPARATOR" "$c" 2>&1 | tee comparator.log | grep -v -E 'linter|^Note:|^warning:|^info:|^ ' || true
             grep -q "Your solution is okay!" comparator.log
