@@ -83,3 +83,5 @@ import Bressan.ShortPaperConstruction
 import Bressan.ShortPaperLower
 import Bressan.ShortPaperUpper
 import Bressan.ShortPaperTurn
+import Bressan.DoubleLogStatement
+import Bressan.DoubleLog.Basic
