@@ -92,3 +92,5 @@ import Bressan.DoubleLog.Cauchy
 import Bressan.DoubleLog.Interp
 import Bressan.DoubleLog.Slice
 import Bressan.DoubleLog.Mixing
+import Bressan.DoubleLog.Poincare
+import Bressan.DoubleLog.UniformCost
