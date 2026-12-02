@@ -88,3 +88,7 @@ import Bressan.DoubleLog.Basic
 import Bressan.DoubleLog.Theorem
 import Bressan.DoubleLog.Corollary
 import Bressan.DoubleLog.Steps
+import Bressan.DoubleLog.Cauchy
+import Bressan.DoubleLog.Interp
+import Bressan.DoubleLog.Slice
+import Bressan.DoubleLog.Mixing
