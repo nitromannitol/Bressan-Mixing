@@ -1,6 +1,38 @@
+DONE 5c9e4cc (branch lean/double-log, pushed).
+
+`Bressan.DoubleLog.doubleLogBound : DoubleLogBound` (Theorem 1) and `Bressan.DoubleLog.scaleBound : ScaleBound`
+(Corollary 2) are proved with no sorry, in `lean/Bressan/DoubleLog/Final.lean` (43 files in `lean/Bressan/DoubleLog/`,
+16701 lines, all imported by `lean/Bressan.lean`; the statement file `DoubleLogStatement.lean` is unchanged since 8832d11).
+
+Axioms (`lake env lean scripts/Axioms.lean`, last two lines; the other 28 lines are unchanged and standard):
+```
+'Bressan.DoubleLog.doubleLogBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bressan.DoubleLog.scaleBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+Comparator, run locally with the tools of `~/.cache/bressan-ci` (`lake env comparator comparator-double-log.json`):
+```
+nanoda kernel accepts the solution
+Lean default kernel accepts the solution
+Your solution is okay!
+```
+(I did not rerun `comparator.json`: `Challenge.lean`, `Solution.lean` and its theorems are unchanged; CI runs it.)
+`lake build` (default targets) succeeds; the CI greps for sorry/admit/axiom over the listed files find nothing.
+
+Not as instructed, for the record: running the comparator made it call `lake build` on the default targets, which
+rebuilt 33 modules of `Superexponential` (22:05–22:06; the folder is 84 MB, the old files were replaced, so the
+disk barely changed). The brief says not to build `Superexponential`; I did not expect the comparator to do it. Lowest
+free space during the run: 1.73 GB; now 2.1 GB.
+
+README: the top-level table of further results now lists the double logarithmic lower bound (with a link), and the
+"not formalized" sentence is gone; `lean/README.md` has a section "A double logarithmic lower bound for the cost of
+mixing" (how the two Lean statements read, the differences from the paper, a table paper → Lean → files, the changes of
+route), and the comparator, build and CI paragraphs mention the new challenge. The branch has not been merged with
+`main`; `main` has one newer commit (c575b25) that edits the same README sentence, so the merge has one small conflict
+there (take the branch's version).
+
 # General D: status
 
-Updated 2026-12-01 21:21 EST. Disk free: 2.5G.
+Updated 2026-12-01 22:07 EST. Disk free: 2.1G.
 
 ## Done (commits on lean/double-log)
 - 8832d11 statement (approved). b904831 assessment (accepted).
@@ -27,18 +59,23 @@ Updated 2026-12-01 21:21 EST. Disk free: 2.5G.
 - b03c8f1 statement `ShearSplit` (Step 4 of the proof of Prop 8, in the frame), and the three tasks below.
 
 ## Workers (launched 21:03)
-- D-w1: `localDecomposition_of (hs : ShearSplit) : LocalDecomposition` (Prop 8, Steps 1–3 and the assembly).
-- D-w2: `frozenFieldStep_of (hd : LocalDecomposition) : FrozenFieldStep` (Step 2 of Section 6 at one time).
-- D-w3: `shear_split : ShearSplit`.
+- D-w1: done, `localDecomposition_of (hs : ShearSplit) : LocalDecomposition` committed (0ca9713; six files `Decomp*.lean`,
+  2670 lines, with sub-agents; axioms standard). Session closed.
+- D-w2: done, `frozenFieldStep_of (hd : LocalDecomposition) : FrozenFieldStep` committed (ac74fa7). Session closed.
+- D-w3: done, `shear_split : ShearSplit` committed (0d2bfa5, 995 lines; a name clash `pt` with `UniformCost.lean`
+  fixed before the commit). Session closed.
 - (me) for D-w2: `CellUnfold.lean` (`∫_cell Σ_k g(z+k) = ∫ g`) and `CenterSwap.lean` (average over the centres of
   the moving disks, `πρ² ∫ H`), committed.
+- bc63b18 (me) `CellUnfold.lean`, `CenterSwap.lean`.
 - Progress 21:25: D-w1 has Decomp*.lean files with sub-agents (frame, h estimates, Step 3); D-w2 has Bump, Theta,
   LocalStream, Locfin, ShearKernel, Glue (sub-agents for the pieces, plan in `w2c-pieces.md`); D-w3 is writing
   `ShearSplitProof.lean`.
 When these land: `doubleLogBound : DoubleLogBound` and `scaleBound : ScaleBound` are one line each.
 
 ## Me, now
-- M16 preparation (not committed yet; committed with the final proofs): `DoubleLogChallenge.lean`,
+- ac74fa7 (D-w2 and its sub-agents) `frozenFieldStep_of`; 5c9e4cc (me) `Final.lean`, challenge, CI, README. All
+  worker sessions closed.
+- M16 (committed in 5c9e4cc): `DoubleLogChallenge.lean`,
   `DoubleLogChallenge/Statement.lean`, `DoubleLogSolution.lean`, `comparator-double-log.json`, two libraries in
   `lakefile.toml`, two lines in `scripts/Axioms.lean`. Checked: the `pp.all` forms of `DoubleLogBound`, `ScaleBound`,
   `IncompressibleFlowOn` (and its auxiliary lemmas) are identical in the challenge and in the library.
