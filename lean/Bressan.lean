@@ -103,3 +103,6 @@ import Bressan.DoubleLog.Band
 import Bressan.DoubleLog.BeurlingL2
 import Bressan.DoubleLog.Cutoffs
 import Bressan.DoubleLog.RankTwo
+import Bressan.DoubleLog.ShearSplit
+import Bressan.DoubleLog.CellUnfold
+import Bressan.DoubleLog.CenterSwap
