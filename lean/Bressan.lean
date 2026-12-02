@@ -104,5 +104,6 @@ import Bressan.DoubleLog.BeurlingL2
 import Bressan.DoubleLog.Cutoffs
 import Bressan.DoubleLog.RankTwo
 import Bressan.DoubleLog.ShearSplit
+import Bressan.DoubleLog.ShearSplitProof
 import Bressan.DoubleLog.CellUnfold
 import Bressan.DoubleLog.CenterSwap
