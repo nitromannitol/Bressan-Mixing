@@ -104,23 +104,24 @@ def EnergyGrowth : Prop :=
 /-- Step 1 of Section 6 and the alignment bound (9). Given a flow of cost at most `M`, there are a
 scale index `j < J`, a smoothed velocity `b₁ t = b t * μ_{j+1}`, a measurable field of traceless unit
 matrices `U t y` (the direction of `D b₁ * η_σ`) and a field `G` (`D b * μ_{j+2}`, or `D b` if
-`j + 1 = J`) such that: `b₁ t` is smooth, periodic and divergence-free; `‖b t − b₁ t‖_{L¹} ≤ (δ/50)
-‖D b t‖_{L¹}` and `‖D b₁ t‖_{L¹} ≤ ‖D b t‖_{L¹}`; the alignment defect
-`∫₀¹ ∫_{𝕋²} ∫_{B_{80ρ}(y)} |D b₁ − max(⟨D b₁, U⟩, 0) U|` is at most `10⁶ ρ² M / √J`; and `D b₁`, `D² b₁` are
-bounded by local `L¹` norms of `G` at the scale `σ' = σ_{j+1} = 160 ρ_{j+1}`, with
+`j + 1 = J`) such that: `b₁ t` is smooth and periodic, and divergence-free for `t ∈ [0, 1]`;
+`‖b t − b₁ t‖_{L¹} ≤ (δ/50) ‖D b t‖_{L¹}` and `‖D b₁ t‖_{L¹} ≤ ‖D b t‖_{L¹}`; the alignment defect
+`∫₀¹ ∫_{𝕋²} ∫_{B_{80ρ}(y)} |D b₁ − max(⟨D b₁, U⟩, 0) U|` is at most `10⁶ ρ² M / √J`; and `D b₁`,
+`D² b₁` are bounded by local `L¹` norms of `G` at the scale `σ' = σ_{j+1} = 160 ρ_{j+1}`, with
 `‖G t‖_{L¹} ≤ ‖D b t‖_{L¹}`. Here `ρ = ρ_j`, `δ = δ_j`. -/
 def SmoothingStep : Prop :=
   ∀ (X : IncompressibleFlow) (M Λ : ℝ) (J : ℕ), cost X ≤ M → 0 < M → 1 < Λ → 1 ≤ J →
     ∃ j < J, ∃ (b₁ : ℝ → Plane → Plane) (U G : ℝ → Plane → (Plane →L[ℝ] Plane)),
       (∀ t, ContDiff ℝ ∞ (b₁ t)) ∧ (∀ t p k, b₁ t (p + lattice k) = b₁ t p) ∧
-      (∀ t x, divergence (b₁ t) x = 0) ∧
+      (∀ t ∈ Icc (0 : ℝ) 1, ∀ x, divergence (b₁ t) x = 0) ∧
       Continuous (fun q : ℝ × Plane => fderiv ℝ (b₁ q.1) q.2) ∧
       (∀ t ∈ Icc (0 : ℝ) 1, ∫⁻ x in unitCell, ‖X.velocity t x - b₁ t x‖ₑ ≤
         ENNReal.ofReal (scaleδ Λ j / 50 *
           ∫ x in unitCell, gradientSize (fderiv ℝ (X.velocity t) x))) ∧
       (∀ t ∈ Icc (0 : ℝ) 1, ∫ x in unitCell, gradientSize (fderiv ℝ (b₁ t) x) ≤
         ∫ x in unitCell, gradientSize (fderiv ℝ (X.velocity t) x)) ∧
-      (∀ t y, LinearMap.trace ℝ Plane (U t y).toLinearMap = 0 ∧ gradientSize (U t y) = 1) ∧
+      (∀ t ∈ Icc (0 : ℝ) 1, ∀ y,
+        LinearMap.trace ℝ Plane (U t y).toLinearMap = 0 ∧ gradientSize (U t y) = 1) ∧
       (∀ t y k, U t (y + lattice k) = U t y) ∧
       Measurable (fun q : ℝ × Plane => U q.1 q.2) ∧
       ∫⁻ t in Icc (0 : ℝ) 1, ∫⁻ y in unitCell, ∫⁻ z in Metric.ball y (80 * scaleρ Λ j),
