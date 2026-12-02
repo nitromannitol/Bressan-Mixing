@@ -99,4 +99,85 @@ def EnergyGrowth : Prop :=
           ENNReal.ofReal (1 / (Real.pi * ρ ^ 2)) *
             ∫⁻ c in unitCell, ∫⁻ z in unitCell ∩ (Ψ t '' periodicBall c ρ), S t z c)
 
+/-! ## Steps 1 and 2 of Section 6 -/
+
+/-- Step 1 of Section 6 and the alignment bound (9). Given a flow of cost at most `M`, there are a
+scale index `j < J`, a smoothed velocity `b₁ t = b t * μ_{j+1}`, a measurable field of traceless unit
+matrices `U t y` (the direction of `D b₁ * η_σ`) and a field `G` (`D b * μ_{j+2}`, or `D b` if
+`j + 1 = J`) such that: `b₁ t` is smooth, periodic and divergence-free; `‖b t − b₁ t‖_{L¹} ≤ (δ/50)
+‖D b t‖_{L¹}` and `‖D b₁ t‖_{L¹} ≤ ‖D b t‖_{L¹}`; the alignment defect
+`∫₀¹ ∫_{𝕋²} ∫_{B_{80ρ}(y)} |D b₁ − max(⟨D b₁, U⟩, 0) U|` is at most `10⁶ ρ² M / √J`; and `D b₁`, `D² b₁` are
+bounded by local `L¹` norms of `G` at the scale `σ' = σ_{j+1} = 160 ρ_{j+1}`, with
+`‖G t‖_{L¹} ≤ ‖D b t‖_{L¹}`. Here `ρ = ρ_j`, `δ = δ_j`. -/
+def SmoothingStep : Prop :=
+  ∀ (X : IncompressibleFlow) (M Λ : ℝ) (J : ℕ), cost X ≤ M → 0 < M → 1 < Λ → 1 ≤ J →
+    ∃ j < J, ∃ (b₁ : ℝ → Plane → Plane) (U G : ℝ → Plane → (Plane →L[ℝ] Plane)),
+      (∀ t, ContDiff ℝ ∞ (b₁ t)) ∧ (∀ t p k, b₁ t (p + lattice k) = b₁ t p) ∧
+      (∀ t x, divergence (b₁ t) x = 0) ∧
+      Continuous (fun q : ℝ × Plane => fderiv ℝ (b₁ q.1) q.2) ∧
+      (∀ t ∈ Icc (0 : ℝ) 1, ∫⁻ x in unitCell, ‖X.velocity t x - b₁ t x‖ₑ ≤
+        ENNReal.ofReal (scaleδ Λ j / 50 *
+          ∫ x in unitCell, gradientSize (fderiv ℝ (X.velocity t) x))) ∧
+      (∀ t ∈ Icc (0 : ℝ) 1, ∫ x in unitCell, gradientSize (fderiv ℝ (b₁ t) x) ≤
+        ∫ x in unitCell, gradientSize (fderiv ℝ (X.velocity t) x)) ∧
+      (∀ t y, LinearMap.trace ℝ Plane (U t y).toLinearMap = 0 ∧ gradientSize (U t y) = 1) ∧
+      (∀ t y k, U t (y + lattice k) = U t y) ∧
+      Measurable (fun q : ℝ × Plane => U q.1 q.2) ∧
+      ∫⁻ t in Icc (0 : ℝ) 1, ∫⁻ y in unitCell, ∫⁻ z in Metric.ball y (80 * scaleρ Λ j),
+          ENNReal.ofReal (gradientSize (offPart (U t y) (fderiv ℝ (b₁ t) z))) ≤
+        ENNReal.ofReal (10 ^ 6 * scaleρ Λ j ^ 2 * M / Real.sqrt J) ∧
+      Continuous (fun q : ℝ × Plane => G q.1 q.2) ∧ (∀ t z k, G t (z + lattice k) = G t z) ∧
+      (∀ t ∈ Icc (0 : ℝ) 1, ∫ z in unitCell, gradientSize (G t z) ≤
+        ∫ z in unitCell, gradientSize (fderiv ℝ (X.velocity t) z)) ∧
+      (∀ t z, gradientSize (fderiv ℝ (b₁ t) z) ≤
+        10 / (160 * scaleρ Λ (j + 1)) ^ 2 *
+          ∫ y in Metric.ball z (320 * scaleρ Λ (j + 1)), gradientSize (G t y)) ∧
+      ∀ t z, ‖fderiv ℝ (fderiv ℝ (b₁ t)) z‖ ≤
+        10 / (160 * scaleρ Λ (j + 1)) ^ 3 *
+          ∫ y in Metric.ball z (320 * scaleρ Λ (j + 1)), gradientSize (G t y)
+
+/-- The grid point `y_ℓ = ξ + 2ρ ℓ` of Step 2 of Section 6, for `ℓ ∈ {0, …, N − 1}²`. -/
+def gridPt (ξ : Plane) (ρ : ℝ) {N : ℕ} (ℓ : Fin N × Fin N) : Plane :=
+  ξ + (2 * ρ) • lattice ![((ℓ.1 : ℕ) : ℤ), ((ℓ.2 : ℕ) : ℤ)]
+
+/-- Step 2 of Section 6 at one time: the frozen field `w_k`. Let `v` be a smooth periodic
+divergence-free field, `ρ = 1/(2N)`, and at each grid point `y_ℓ` let `U ℓ`, `m ℓ`, `ν ℓ`,
+`α₀ ℓ`, `α₁ ℓ` satisfy the hypotheses of Proposition 8 at radius `40ρ`. Then there is a smooth
+periodic divergence-free field `w` with `‖v − w‖_{L¹}` bounded by the remainders, and a bound
+`Sh d z` on the deformation term `((w(z) − w(p))·(p − z)) / |p − z|²` at every point `z` at distance
+`r ∈ (0, ρ]` from a closed set `C` with closest point `p`, which depends on `C` only through its
+distance function `d`; `Sh` is measurable in parameters, periodic, and its average over the
+moving disks `Φ(B_ρ(c))` is at most `Σ_ℓ (1393 m_ℓ + 10¹⁰ ρ² (α₀/ρ + α₁)^{2/3} ν^{1/3})`: the
+shears (Lemma 9), the bounded parts and the gluing terms of the paper. -/
+def FrozenFieldStep : Prop :=
+  ∀ (v : Plane → Plane) (N : ℕ) (ρ : ℝ) (ξ : Plane) (U : Fin N × Fin N → (Plane →L[ℝ] Plane))
+    (m ν α₀ α₁ : Fin N × Fin N → ℝ),
+    1000 ≤ N → 2 * ρ * N = 1 →
+    ContDiff ℝ ∞ v → (∀ p k, v (p + lattice k) = v p) → (∀ x, divergence v x = 0) →
+    (∀ ℓ, LinearMap.trace ℝ Plane (U ℓ).toLinearMap = 0 ∧ gradientSize (U ℓ) = 1) →
+    (∀ ℓ, ∫ x in Metric.ball (gridPt ξ ρ ℓ) (80 * ρ), gradientSize (fderiv ℝ v x) ≤ m ℓ) →
+    (∀ ℓ, ∫ x in Metric.ball (gridPt ξ ρ ℓ) (80 * ρ),
+      gradientSize (offPart (U ℓ) (fderiv ℝ v x)) ≤ ν ℓ) →
+    (∀ ℓ, ∀ x ∈ Metric.ball (gridPt ξ ρ ℓ) (80 * ρ), gradientSize (fderiv ℝ v x) ≤ α₀ ℓ) →
+    (∀ ℓ, ∀ x ∈ Metric.ball (gridPt ξ ρ ℓ) (80 * ρ), ‖fderiv ℝ (fderiv ℝ v) x‖ ≤ α₁ ℓ) →
+    ∃ (w : Plane → Plane) (Sh : (Plane → ℝ) → Plane → ℝ≥0∞),
+      ContDiff ℝ ∞ w ∧ (∀ p k, w (p + lattice k) = w p) ∧ (∀ x, divergence w x = 0) ∧
+      ∫⁻ x in unitCell, ‖v x - w x‖ₑ ≤
+        ENNReal.ofReal (10 ^ 8 * ρ * ∑ ℓ, (ν ℓ + ρ * Real.sqrt (ν ℓ * α₀ ℓ))) ∧
+      (∀ (C : Set Plane) (z p : Plane), p ∈ C → 0 < dist z p → dist z p ≤ ρ →
+        dist z p = Metric.infDist z C →
+        ENNReal.ofReal (inner ℝ (p - z) (w z - w p) / dist z p ^ 2) ≤
+          Sh (fun x => Metric.infDist x C) z) ∧
+      (∀ D : ℝ → Plane → Plane → ℝ,
+        Measurable (fun q : ℝ × Plane × Plane => D q.1 q.2.1 q.2.2) →
+        Measurable (fun q : ℝ × Plane × Plane => Sh (fun x => D q.1 x q.2.2) q.2.1)) ∧
+      (∀ d : Plane → ℝ, (∀ x k, d (x + lattice k) = d x) →
+        ∀ z k, Sh d (z + lattice k) = Sh d z) ∧
+      ∀ Φ : AreaMap,
+        ENNReal.ofReal (1 / (Real.pi * ρ ^ 2)) *
+            ∫⁻ c in unitCell, ∫⁻ z in unitCell ∩ (Φ '' periodicBall c ρ),
+              Sh (fun x => Metric.infDist x (Φ '' periodicBall c ρ)ᶜ) z ≤
+          ENNReal.ofReal (∑ ℓ, (1393 * m ℓ +
+            10 ^ 10 * ρ ^ 2 * (α₀ ℓ / ρ + α₁ ℓ) ^ (2/3 : ℝ) * ν ℓ ^ (1/3 : ℝ)))
+
 end Bressan.DoubleLog
