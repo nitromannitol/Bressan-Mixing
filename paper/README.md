@@ -1,6 +1,6 @@
 # The paper: *Superexponential mixing with shears and rotations*
 
-This folder holds the paper by Ahmed Bou-Rabee and William Cooperman, which will be posted to arXiv. The authors wrote it; the agent-generated papers in [`../proofs/`](../proofs/) are separate.
+This folder holds the paper by Ahmed Bou-Rabee and William Cooperman. The authors wrote it; the agent-generated papers in [`../proofs/`](../proofs/) are separate.
 
 | File | Contents |
 | --- | --- |

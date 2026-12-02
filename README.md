@@ -2,7 +2,7 @@
 
 [![Lean build](https://github.com/nitromannitol/Bressan-Mixing/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/nitromannitol/Bressan-Mixing/actions/workflows/lean.yml) [![Comparator](https://github.com/nitromannitol/Bressan-Mixing/actions/workflows/comparator.yml/badge.svg?branch=main)](https://github.com/nitromannitol/Bressan-Mixing/actions/workflows/comparator.yml)
 
-This repository contains the paper *Superexponential mixing with shears and rotations* by Ahmed Bou-Rabee and William Cooperman ([PDF](paper/bressan.pdf), [LaTeX](paper/bressan.tex); it will be posted to arXiv), and a formalization of it in the Lean 4 proof assistant. Lean checks every numbered result of the paper and every claim of its Section 2.
+This repository contains the paper *Superexponential mixing with shears and rotations* by Ahmed Bou-Rabee and William Cooperman ([PDF](paper/bressan.pdf), [LaTeX](paper/bressan.tex)), and a formalization of it in the Lean 4 proof assistant. Lean checks every numbered result of the paper and every claim of its Section 2.
 
 ## What the paper proves
 
@@ -33,7 +33,7 @@ The library [lean/Superexponential](lean/Superexponential) proves every numbered
 
 The [Lean README](lean/README.md) says exactly how each Lean statement reads relative to the paper. Appendix A deduces Theorem 1.2 from Proposition 1.3 by mollifying the fields of Lemma A.1 and citing Ambrosio's uniqueness and stability theorems for regular Lagrangian flows, which are not in Mathlib. Lean follows this proof, and proves the cases of Ambrosio's theorems that it uses, for the fields of the shifts and the turns. Lean also proves Theorem 1.2 a second way, by realizing each move by a smooth flow directly.
 
-Lean also proves further results, described [below](#further-results). Their natural-language proofs, in the PDFs linked there, were generated entirely by AI agents and have not been read by the authors. The authors wrote only the paper above, which will be posted to arXiv.
+Lean also proves further results, described [below](#further-results). Their natural-language proofs, in the PDFs linked there, were generated entirely by AI agents and have not been read by the authors. The authors wrote only the paper above.
 
 ## Checking the proofs
 
