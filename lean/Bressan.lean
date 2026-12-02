@@ -105,5 +105,11 @@ import Bressan.DoubleLog.Cutoffs
 import Bressan.DoubleLog.RankTwo
 import Bressan.DoubleLog.ShearSplit
 import Bressan.DoubleLog.ShearSplitProof
+import Bressan.DoubleLog.DecompFrame
+import Bressan.DoubleLog.DecompRot
+import Bressan.DoubleLog.DecompConv
+import Bressan.DoubleLog.DecompStep3
+import Bressan.DoubleLog.DecompH
+import Bressan.DoubleLog.Decomp
 import Bressan.DoubleLog.CellUnfold
 import Bressan.DoubleLog.CenterSwap
