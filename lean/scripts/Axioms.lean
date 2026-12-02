@@ -31,3 +31,6 @@ set_option format.width 200
 #print axioms Bressan.ShortPaper.theorem_1_2
 #print axioms Bressan.ShortPaper.proposition_2_1
 #print axioms Bressan.ShortPaper.lemma_3_1
+
+#print axioms Bressan.DoubleLog.doubleLogBound
+#print axioms Bressan.DoubleLog.scaleBound

@@ -124,5 +124,6 @@ import Bressan.DoubleLog.Glue4
 import Bressan.DoubleLog.Glue5
 import Bressan.DoubleLog.Glue6
 import Bressan.DoubleLog.Glue7
+import Bressan.DoubleLog.Final
 import Bressan.DoubleLog.CellUnfold
 import Bressan.DoubleLog.CenterSwap

@@ -41,6 +41,8 @@ It also contains a Lean 4 proof of Theorem 1, Proposition 2, Corollary 3 and Lem
 
 It also contains a Lean 4 proof of Theorem 1, Proposition 2 and Lemmas 3 and 4 of the paper *Mixing by turns and shears in two directions* by the same authors, which shows that the rate $L/\log L$ remains optimal when horizontal shears are allowed as well. [Paper](../proofs/turns-and-shears-two-directions.pdf) · [LaTeX source](../proofs/turns-and-shears-two-directions.tex) · [Statements](#mixing-by-turns-and-shears-in-two-directions)
 
+It also contains a Lean 4 proof of Theorem 1 and Corollary 2 of the paper *A double logarithmic lower bound for the cost of mixing*, which shows that every smooth area-preserving flow that mixes the lower half of the torus at scale $\varepsilon$ costs at least a constant times $\log\log(1/\varepsilon)$. [Paper](../proofs/double-logarithmic-lower-bound.pdf) · [LaTeX source](../proofs/double-logarithmic-lower-bound.tex) · [Statements](#a-double-logarithmic-lower-bound-for-the-cost-of-mixing)
+
 ## The conjectures
 
 Color the lower half of the unit torus $\mathbb T^2=\mathbb R^2/\mathbb Z^2$ blue and the upper half white. Let $b(t,x)$ be a smooth velocity field on the torus for $0\leq t\leq1$, and let $X_t$ be its flow. Bressan (2003, Conjecture 1) stated the following. Let $0<\kappa<1/2$ and $\kappa'>0$. There is $C(\kappa,\kappa')>0$ such that, whenever every measurable set $\Omega$ satisfies $\kappa'|\Omega|\leq|X_t(\Omega)|\leq|\Omega|/\kappa'$ for $0\leq t\leq1$ and every disk of radius $\varepsilon$ is at least a fraction $\kappa$ blue and at least a fraction $\kappa$ white at time one,
@@ -311,9 +313,52 @@ For $d=1/k$ with $k$ a positive integer, let $A_d$ be the set of points of the t
 
 The files whose names begin with `Schedule`, `Pairs` or `Repair`, together with `Parameters.lean` and `Conclusion.lean`, prove `Bressan.Parameters.counterexample_of_finite_construction`, which derives `Counterexample` from the hypothesis `Bressan.Parameters.FiniteConstruction`: a family of flows, one for each of the explicit radii `Bressan.Parameters.radius n`, mixed at that radius with fraction $1/(64\pi)$ and with cost at most $C(B+J)+C(J/B)\log(1/r)$ for the corresponding parameters $B$ and $J$. No declaration in the package proves this hypothesis, so these files do not give a second proof of `Counterexample`. Some of them supply general lemmas that the proof above uses.
 
+## A double logarithmic lower bound for the cost of mixing
+
+The paper [*A double logarithmic lower bound for the cost of mixing*](../proofs/double-logarithmic-lower-bound.pdf) proves that every smooth area-preserving flow that mixes the lower half of the torus at scale $\varepsilon$ costs at least a constant times $\log\log(1/\varepsilon)$. The file [DoubleLogStatement.lean](Bressan/DoubleLogStatement.lean) states its Theorem 1 and Corollary 2. It imports only [Statement.lean](Bressan/Statement.lean), and it uses the flows, the cost, the blue set and the mixing condition described in [The formal statements](#the-formal-statements).
+
+| Declaration | Statement |
+| --- | --- |
+| `Bressan.DoubleLog.doubleLogBound` | `DoubleLogBound`: let $0<\varepsilon<1/16$, and let $X$ be a flow whose blue set at time one `finalColor X` is mixed at radius $\varepsilon$ with fraction $1/4$. Then the cost of $X$ is at least $\log\log(1/\varepsilon)/(2.6\cdot10^{10})-1$ and at least $10^{-15}\log\log(1/\varepsilon)$. This is Theorem 1. |
+| `Bressan.DoubleLog.scaleBound` | `ScaleBound`: let $\tau>0$ and $C\geq0$, and let $X$ be a flow on $[0,\tau]$ with $\int_{[0,1)^2}\lvert D_xb(t,x)\rvert\,dx\leq C$ for every $t\in[0,\tau]$. If $X_\tau(H)$ is mixed at radius $\varepsilon>0$ with fraction $1/4$, then $\varepsilon\geq\exp(-\exp(2.6\cdot10^{10}(C\tau+1)))$. This is Corollary 2. A flow on $[0,\tau]$, `IncompressibleFlowOn τ`, is defined as `IncompressibleFlow` with $\tau$ in place of $1$. |
+
+The statements differ from the paper as follows.
+
+- The paper's blue set at time zero is $A_1=\{x:\ x_2-\lfloor x_2\rfloor\in[0,1/2)\}$. The formal one is the open set $H$, which differs from $A_1$ by a set of area zero. Since $X_1$ preserves area, $X_1(H)$ and $X_1(A_1)$ meet every disk in the same area.
+- The paper's flows are the flows of smooth divergence-free fields. The formal flows are those of Conjecture 1: smooth in $(t,x)$, with Jacobian one, and solving the flow equation for $0\leq t\leq1$ (for $0\leq t\leq\tau$ in Corollary 2). The proof derives that the velocity is divergence-free at these times.
+- `mixed A (1/4) ε` asks $|K|/4\leq|K\cap A|$ and $|K|/4\leq|K\setminus A|$ for every open disk $K$ of radius $\varepsilon$ in the plane. This is the paper's condition $|K|/4\leq|K\cap A|\leq3|K|/4$. For $\varepsilon<1/2$ these disks project one-to-one onto the disks of the torus.
+
+### How the formal proof follows the paper
+
+The files are in [Bressan/DoubleLog](Bressan/DoubleLog). [Basic.lean](Bressan/DoubleLog/Basic.lean) defines the energy of the paper, the average over $c$ and $u\in B_\rho(c)$ of $\log(\rho/\max(\delta,r_t(u,c)))$, and states Proposition 3, Lemma 4 and the uniform lower bound on the cost as propositions. [Steps.lean](Bressan/DoubleLog/Steps.lean) states Proposition 8 and the steps of Section 6 in the same way. [Final.lean](Bressan/DoubleLog/Final.lean) puts the proofs together.
+
+| Paper | Lean | Files |
+| --- | --- | --- |
+| Theorem 1, from Proposition 3, Lemma 4 and Step 3 | `doubleLogBound`, `doubleLogBound_of` | [Final.lean](Bressan/DoubleLog/Final.lean), [Theorem.lean](Bressan/DoubleLog/Theorem.lean) |
+| Corollary 2 | `scaleBound`, `scaleBound_of` | [Corollary.lean](Bressan/DoubleLog/Corollary.lean) |
+| Step 3 of the proof of Theorem 1: the cost is at least $5\cdot10^{-5}$ | `uniform_cost` | [UniformCost.lean](Bressan/DoubleLog/UniformCost.lean) |
+| Lemma 4 | `mixing_lemma` | [Mixing.lean](Bressan/DoubleLog/Mixing.lean) |
+| The Poincaré inequality (2) on disks | `poincare_ball`, `poincare_ball_sup` | [Poincare.lean](Bressan/DoubleLog/Poincare.lean) |
+| The identities (5) (Cauchy–Pompeiu) | `cauchy_pompeiu`, `cauchy_pompeiu_conj` | [Cauchy.lean](Bressan/DoubleLog/Cauchy.lean) |
+| $T$ is an isometry of $L^2$ | `lintegral_norm_beurling_sq` | [BeurlingL2.lean](Bressan/DoubleLog/BeurlingL2.lean) |
+| Lemma 6 | `norm_le_interp`, `norm_beurling_le` | [Interp.lean](Bressan/DoubleLog/Interp.lean) |
+| Lemma 7 (i)–(ii) | `rank_two` | [RankTwo.lean](Bressan/DoubleLog/RankTwo.lean), [Cutoffs.lean](Bressan/DoubleLog/Cutoffs.lean) |
+| Proposition 8 | `localDecomposition_of`, with Step 4 of its proof `shear_split` | [Decomp.lean](Bressan/DoubleLog/Decomp.lean) and the files `Decomp*.lean`, [ShearSplitProof.lean](Bressan/DoubleLog/ShearSplitProof.lean) |
+| Lemma 9 | `slice_bound` | [Slice.lean](Bressan/DoubleLog/Slice.lean) |
+| Proposition 3, from Steps 1–3 of Section 6, and Step 4 | `bandEstimate_of` | [Band.lean](Bressan/DoubleLog/Band.lean), [Grid.lean](Bressan/DoubleLog/Grid.lean) |
+| Section 6, Step 1 and the alignment bound (9) | `smoothing_step` | [Smoothing.lean](Bressan/DoubleLog/Smoothing.lean) |
+| Section 6, Step 2 at one time | `frozenFieldStep_of` | [Glue7.lean](Bressan/DoubleLog/Glue7.lean) and the files `Glue*.lean`, [Bump.lean](Bressan/DoubleLog/Bump.lean), [Theta.lean](Bressan/DoubleLog/Theta.lean), [LocalStream.lean](Bressan/DoubleLog/LocalStream.lean), [ShearKernel.lean](Bressan/DoubleLog/ShearKernel.lean), [CellUnfold.lean](Bressan/DoubleLog/CellUnfold.lean), [CenterSwap.lean](Bressan/DoubleLog/CenterSwap.lean) |
+| Section 6, Step 3 on one time interval | `frozen_flow`, `energy_growth` | [Frozen.lean](Bressan/DoubleLog/Frozen.lean), [EnergyGrowth.lean](Bressan/DoubleLog/EnergyGrowth.lean), [MovingDist.lean](Bressan/DoubleLog/MovingDist.lean) |
+
+The constants that enter the main term of the proof are those of the paper: $1/260$ in Lemma 4, $11$ in Lemma 9, $126$ and $2600$ in Proposition 8, $1393$ in Section 6, the Poincaré constant $2d_B$. The other constants multiply terms that are small at the chosen scales, and the formal proof uses larger ones where this is simpler; it takes $J=\lceil(20\cdot10^{40})^6\Lambda^{12}\rceil$ instead of $\lceil(2\cdot10^{16})^6\Lambda^{12}\rceil$. The route differs from the paper in the following places.
+
+- The weak type $(1,1)$ bound of Lemma 5(ii) is not proved. The $L^1$ bound on the remainder of Proposition 8 uses instead that $T$ is an isometry of $L^2$, and reads $\int\lvert v_{err}\rvert\leq1000\,r\,(\nu+r\sqrt{\nu\alpha_0})$. Step 4 of Section 6 then bounds the error terms at each time by Young's inequality, with no Jensen or Hölder inequality.
+- Proposition 8 is stated on the disk $B_{r/8}(y_0)$, which lies in the paper's square $Q$.
+- Lemma 6(ii) is proved in polar coordinates, without principal values, with the constant $10$ instead of $5$.
+- Step 3 of the proof of Theorem 1 uses the elementary inequality $\|f-\bar f\|_{L^1(\mathbb T^2)}\leq\sqrt2\,\|Df\|_{L^1(\mathbb T^2)}$ instead of the inequality of Acosta and Durán, and does not reduce to a velocity of mean zero.
+
 ## Results that are not formalized
 
-- The double logarithmic lower bound for all smooth divergence-free flows. [Paper](../proofs/double-logarithmic-lower-bound.pdf)
 - The extension to Orlicz norms of the gradient slightly stronger than $L^1$. [Note](../proofs/stronger-gradient-norms.md)
 
 ## Building and checking
@@ -326,14 +371,16 @@ lake build
 lake env lean scripts/Axioms.lean
 ```
 
-The last command prints the axioms of the 28 declarations in the comparator configuration. Each declaration uses exactly `propext`, `Classical.choice` and `Quot.sound`.
+The last command prints the axioms of the 28 declarations in the comparator configuration `comparator.json` and of the two in `comparator-double-log.json`. Each declaration uses exactly `propext`, `Classical.choice` and `Quot.sound`.
 
 ## Checking the statements with comparator
 
 The file [Challenge.lean](Challenge.lean) imports only Mathlib. It contains definitions copied verbatim from [Statement.lean](Bressan/Statement.lean), together with the 28 theorem statements. Keeping the definitions verbatim preserves the auxiliary lemmas that Lean generates while elaborating them. The comparator builds the challenge and the solution and exports their environments with lean4export. Acceptance requires agreement on the definitions used in the statements, proofs using only `propext`, `Classical.choice` and `Quot.sound`, and acceptance by the Lean and nanoda kernels. [Configuration](comparator.json) · [Solution](Solution.lean) · [Comparator](https://github.com/leanprover/comparator)
 
-To run the check, build [landrun](https://github.com/Zouuup/landrun) at commit `811cfff51ceaf3d9843708aa6d22e9b84ccac8b4`, [lean4export](https://github.com/leanprover/lean4export) at tag `v4.32.0`, [nanoda](https://github.com/ammkrn/nanoda_lib) at commit `68d5ca9db226849b41a6fff59d796ff19d0a8840` and the comparator at commit `575674928e239f5bc452aab72d1dd7b0f1326494`. With `landrun`, `lean4export` and `nanoda_bin` on the path, run `lake env path/to/comparator comparator.json` from this directory. It ends with `Your solution is okay!` when every check passes. The comparator README also recommends running it under `systemd-run` with Unix sockets disabled, which closes a known escape from the landrun sandbox; this matters only when the solution file may be adversarial.
+The file [DoubleLogChallenge.lean](DoubleLogChallenge.lean) does the same for the two theorems of the paper on the double logarithmic lower bound. It imports [DoubleLogChallenge/Statement.lean](DoubleLogChallenge/Statement.lean), a verbatim copy of [Statement.lean](Bressan/Statement.lean), and contains a verbatim copy of [DoubleLogStatement.lean](Bressan/DoubleLogStatement.lean). The two copies are separate files, as in the library, because Lean shares the auxiliary lemmas it generates for a definition (for instance for the numeral `16 : ℝ`) with the earlier definitions of the same file. [Configuration](comparator-double-log.json) · [Solution](DoubleLogSolution.lean)
+
+To run the check, build [landrun](https://github.com/Zouuup/landrun) at commit `811cfff51ceaf3d9843708aa6d22e9b84ccac8b4`, [lean4export](https://github.com/leanprover/lean4export) at tag `v4.32.0`, [nanoda](https://github.com/ammkrn/nanoda_lib) at commit `68d5ca9db226849b41a6fff59d796ff19d0a8840` and the comparator at commit `575674928e239f5bc452aab72d1dd7b0f1326494`. With `landrun`, `lean4export` and `nanoda_bin` on the path, run `lake env path/to/comparator comparator.json` (and the same with `comparator-double-log.json`) from this directory. It ends with `Your solution is okay!` when every check passes. The comparator README also recommends running it under `systemd-run` with Unix sockets disabled, which closes a known escape from the landrun sandbox; this matters only when the solution file may be adversarial.
 
 ## Continuous integration
 
-Two GitHub Actions workflows run on every push to `main` and on every pull request, on a self-hosted Linux runner on one of the authors' computers, and the badges at the top of this file show the result of the latest run on `main`. The workflow [Lean build](../.github/workflows/lean.yml) downloads the Mathlib cache and builds the library and `Solution.lean`. It fails if some declaration uses `sorry`, if the library contains the word `sorry` or `admit` or declares an axiom, or if one of the 28 compared theorems depends on an axiom other than the three above. The workflow [Comparator](../.github/workflows/comparator.yml) builds the four tools at the versions above, keeps them for later runs, and runs the comparator on `comparator.json`, without `systemd-run`. Both workflows delete the compiled files of this package before building, so every run compiles the library again; only the compiled Mathlib is kept between runs.
+Two GitHub Actions workflows run on every push to `main` and on every pull request, on a self-hosted Linux runner on one of the authors' computers, and the badges at the top of this file show the result of the latest run on `main`. The workflow [Lean build](../.github/workflows/lean.yml) downloads the Mathlib cache and builds the library, `Solution.lean` and `DoubleLogSolution.lean`. It fails if some declaration uses `sorry`, if the library contains the word `sorry` or `admit` or declares an axiom, or if one of the 30 compared theorems depends on an axiom other than the three above. The workflow [Comparator](../.github/workflows/comparator.yml) builds the four tools at the versions above, keeps them for later runs, and runs the comparator on `comparator.json` and on `comparator-double-log.json`, without `systemd-run`. Both workflows delete the compiled files of this package before building, so every run compiles the library again; only the compiled Mathlib is kept between runs.

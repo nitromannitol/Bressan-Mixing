@@ -1,5 +1,6 @@
 name = "Bressan"
-defaultTargets = ["Bressan", "Solution", "Superexponential", "SuperexponentialSolution"]
+defaultTargets = ["Bressan", "Solution", "Superexponential", "SuperexponentialSolution",
+  "DoubleLogSolution"]
 
 [[require]]
 name = "mathlib"
@@ -38,3 +39,16 @@ roots = ["SuperexponentialChallenge"]
 [[lean_lib]]
 name = "SuperexponentialSolution"
 roots = ["SuperexponentialSolution"]
+
+# The Mathlib-only statement files for comparator for *A double logarithmic lower bound for the
+# cost of mixing*: DoubleLogChallenge.lean and the copy of `Bressan/Statement.lean` it imports from
+# DoubleLogChallenge/. Its proofs are `sorry` by design, so it is not a default target; build it
+# with `lake build DoubleLogChallenge`.
+[[lean_lib]]
+name = "DoubleLogChallenge"
+roots = ["DoubleLogChallenge"]
+
+# The same statements, proved by importing the library `Bressan`.
+[[lean_lib]]
+name = "DoubleLogSolution"
+roots = ["DoubleLogSolution"]

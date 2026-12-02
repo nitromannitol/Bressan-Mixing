@@ -48,7 +48,7 @@ jobs:
       - name: Check that the libraries have no sorry and declare no axioms
         run: |
           if grep -n "declaration uses 'sorry'" build.log; then exit 1; fi
-          files="Bressan Bressan.lean Solution.lean Superexponential Superexponential.lean SuperexponentialSolution.lean"
+          files="Bressan Bressan.lean Solution.lean Superexponential Superexponential.lean SuperexponentialSolution.lean DoubleLogSolution.lean"
           if grep -rnwE 'sorry|admit' $files; then exit 1; fi
           if grep -rnE '^\s*(private\s+|protected\s+)?axiom\b' $files; then exit 1; fi
 
