@@ -100,3 +100,6 @@ import Bressan.DoubleLog.EnergyGrowth
 import Bressan.DoubleLog.Smoothing
 import Bressan.DoubleLog.MovingDist
 import Bressan.DoubleLog.Band
+import Bressan.DoubleLog.BeurlingL2
+import Bressan.DoubleLog.Cutoffs
+import Bressan.DoubleLog.RankTwo
