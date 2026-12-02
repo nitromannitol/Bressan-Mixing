@@ -79,7 +79,7 @@ Lean proves the following results, in the library [lean/Bressan](lean/Bressan). 
 | Among compositions of turns of rectangles and vertical shears, the rate $\log(1/\varepsilon)/\log\log(1/\varepsilon)$ is optimal | [*Mixing by turns and shears*](proofs/turns-and-shears.pdf) | [Theorem 1, Proposition 2, Corollary 3 and Lemma 4](lean/README.md#how-the-formal-proof-of-the-paper-mixing-by-turns-and-shears-follows-the-paper) |
 | The same rate is optimal when shears act in both coordinate directions | [*Mixing by turns and shears in two directions*](proofs/turns-and-shears-two-directions.pdf) | [Theorem 1, Proposition 2 and Lemmas 3 and 4](lean/README.md#mixing-by-turns-and-shears-in-two-directions) |
 
-The agents also wrote a proof, not formalized, that every smooth area-preserving flow that mixes at scale $\varepsilon$ costs at least a constant times $\log\log(1/\varepsilon)$ ([*A double logarithmic lower bound for the cost of mixing*](proofs/double-logarithmic-lower-bound.pdf)). The optimal rate for all smooth flows is open; [working notes](research/optimal-rate/README.md) state the remaining estimate in several forms.
+The agents also wrote a proof that every smooth area-preserving flow that mixes at scale $\varepsilon$ costs at least a constant times $\log\log(1/\varepsilon)$ ([*A double logarithmic lower bound for the cost of mixing*](proofs/double-logarithmic-lower-bound.pdf)). Its formalization in Lean is in progress, on the branch [`lean/double-log`](https://github.com/nitromannitol/Bressan-Mixing/tree/lean/double-log). The optimal rate for all smooth flows is open; [working notes](research/optimal-rate/README.md) state the remaining estimate in several forms.
 
 ## Use of artificial intelligence
 
