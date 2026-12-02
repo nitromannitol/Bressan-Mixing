@@ -208,7 +208,7 @@ theorem loglog_lt (hmix : MixingLemma) (hband : BandEstimate) {ε : ℝ} (hε : 
       rw [div_le_div_iff₀ hpos (by norm_num)]
       have : 0 ≤ C * Λ ^ 2 * M := by positivity
       nlinarith
-    have hrhs : 0 ≤ 2 + 8e6 * M + C * Λ ^ 2 * M / (J : ℝ) ^ (1/6 : ℝ) := by positivity
+    have hrhs : 0 ≤ 3 + 8e6 * M + C * Λ ^ 2 * M / (J : ℝ) ^ (1/6 : ℝ) := by positivity
     rw [ENNReal.ofReal_le_ofReal_iff hrhs, scaleρ_div_scaleδ hΛ j] at hle
     have hlogΛ : Real.log Λ = a := Real.log_exp a
     rw [hlogΛ, ha] at hle

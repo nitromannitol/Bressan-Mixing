@@ -101,13 +101,15 @@ terms are `2·10¹⁰ Λ M (1 + log (1 + √J)) / √J + 10¹⁵ Λ² M / J^{1/6
 bound, and all its error terms are at most `errConst Λ² M / J^{1/6}`. -/
 def errConst : ℝ := 10 ^ 40
 
-/-- Proposition 3 of the paper, with the error terms bounded by `errConst Λ² M / J^{1/6}`, and
-without the hypothesis that the velocity has spatial mean zero. -/
+/-- Proposition 3 of the paper, with the error terms bounded by `errConst Λ² M / J^{1/6}`, without
+the hypothesis that the velocity has spatial mean zero, and with `3` in place of `2` (the energy
+at time zero is bounded by `2` instead of `3/2`, which avoids an integral in polar coordinates;
+Theorem 1 has room for this). -/
 def BandEstimate : Prop :=
   ∀ (X : IncompressibleFlow) (M Λ : ℝ) (J : ℕ), cost X ≤ M → 0 < M → 1 < Λ → 1 ≤ J →
     ∃ j < J, ∃ Φ : AreaMap,
       energy (scaleρ Λ j) (scaleδ Λ j) (X.trajectory 1) Φ ≤
-        ENNReal.ofReal (2 + 8e6 * M + errConst * Λ ^ 2 * M / (J : ℝ) ^ (1/6 : ℝ))
+        ENNReal.ofReal (3 + 8e6 * M + errConst * Λ ^ 2 * M / (J : ℝ) ^ (1/6 : ℝ))
 
 /-- Lemma 4 of the paper: mixing at scale `ε ≤ δ/2` forces the energy to be at least
 `log (ρ/δ) / 260`. -/
