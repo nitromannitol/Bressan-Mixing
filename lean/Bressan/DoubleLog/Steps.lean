@@ -95,7 +95,7 @@ def EnergyGrowth : Prop :=
         ENNReal.ofReal (inner ℝ (p - z) (w z - w p) / dist z p ^ 2) ≤ S t z c) →
     energy ρ δ (X.trajectory t₁) (Ψ t₁) ≤ energy ρ δ (X.trajectory t₀) (Ψ t₀) +
       ∫⁻ t in Ioo t₀ t₁,
-        (ENNReal.ofReal (1 / δ) * ∫⁻ z in unitCell, ‖X.velocity t z - w z‖ₑ +
+        ((ENNReal.ofReal (1 / δ) * ∫⁻ z in unitCell, ‖X.velocity t z - w z‖ₑ) +
           ENNReal.ofReal (1 / (Real.pi * ρ ^ 2)) *
             ∫⁻ c in unitCell, ∫⁻ z in unitCell ∩ (Ψ t '' periodicBall c ρ), S t z c)
 
