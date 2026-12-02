@@ -64,14 +64,16 @@ def LocalDecomposition : Prop :=
       ∀ x ∈ Metric.ball y₀ (r / 8),
         ‖verr x‖ ≤ 1000 * r * (α₀ / r + α₁) ^ (2/3 : ℝ) * ν ^ (1/3 : ℝ)
 
-/-- The flow of a smooth periodic divergence-free field `w`, frozen in time, started at time `t₀`
-from an area-preserving map `Φ₀`: a family of area-preserving maps `Ψ t` with `Ψ t₀ = Φ₀` and
-`∂ₜ Ψ t y = w (Ψ t y)`. -/
+/-- The flow of a smooth periodic divergence-free field `w`, frozen in time, on a time interval
+`[t₀, t₁]` of length at most one, started from an area-preserving map `Φ₀`: a family of
+area-preserving maps `Ψ t` with `Ψ t₀ = Φ₀`, continuous in `t` on `[t₀, t₁]`, and with
+`∂ₜ Ψ t y = w (Ψ t y)` for `t₀ < t < t₁`. These are the hypotheses of `EnergyGrowth`. -/
 def FrozenFlow : Prop :=
   ∀ (w : Plane → Plane), ContDiff ℝ ∞ w → (∀ p k, w (p + lattice k) = w p) →
-    (∀ p, divergence w p = 0) → ∀ (Φ₀ : AreaMap) (t₀ : ℝ),
+    (∀ p, divergence w p = 0) → ∀ (Φ₀ : AreaMap) (t₀ t₁ : ℝ), t₀ ≤ t₁ → t₁ ≤ t₀ + 1 →
       ∃ Ψ : ℝ → AreaMap, (Ψ t₀ : Plane → Plane) = Φ₀ ∧
-        ∀ t y, HasDerivAt (fun s => Ψ s y) (w (Ψ t y)) t
+        (∀ y, ContinuousOn (fun s => Ψ s y) (Icc t₀ t₁)) ∧
+        ∀ t ∈ Ioo t₀ t₁, ∀ y, HasDerivAt (fun s => Ψ s y) (w (Ψ t y)) t
 
 /-- Step 3 of Section 6 of the paper, on one time interval `[t₀, t₁] ⊆ [0, 1]`. The particles
 move by the flow `X` and the disks by maps `Ψ t` that follow a continuous periodic field `w`. Let
