@@ -6,7 +6,7 @@
 \usepackage[square]{natbib}
 \usepackage[dvipsnames]{xcolor}
 \usepackage[citecolor=PineGreen,colorlinks=true,linkcolor=RoyalBlue,urlcolor=BrickRed]{hyperref}
-\hypersetup{pdftitle={Mixing by shifts and turns in two directions},pdfauthor={Ahmed Bou-Rabee and William Cooperman}}
+\hypersetup{pdftitle={Mixing by shifts and turns in two directions},pdfauthor={AI-generated paper}}
 
 \newcommand{\nf}{\nicefrac}
 \newcommand{\T}{\mathbb T}
@@ -20,8 +20,8 @@
 \numberwithin{equation}{section}
 
 \title[Shifts and turns in two directions]{Mixing by shifts and turns in two directions}
-\author{Ahmed Bou-Rabee}
-\author{William Cooperman}
+\author{AI-generated paper}
+\dedicatory{\upshape\fbox{\parbox{0.86\textwidth}{\centering\small \textbf{AI-generated paper.} This paper was generated entirely by AI agents (GPT-6.2 Astra, GPT-6.2 Sol and Claude Opus~5.5). Ahmed Bou-Rabee and William Cooperman ran the agents. They are not authors of this paper and did not write it.}}}
 \date{Draft, November 30, 2026}
 
 \begin{document}
@@ -42,7 +42,7 @@ be the lower half and, for $h>0$ with $\nf1h$ an integer, let $A_h\coloneqq\{x\i
 
 We use two kinds of moves. A \textbf{vertical strip} is a set $\{x\in\T^2:x_1\in[\alpha,\beta)\}$, where $[\alpha,\beta)$ is an arc of $\R/\Z$ with endpoints $\alpha\neq\beta$, its \textbf{edges}; a \textbf{horizontal strip} is defined in the same way with $x_2$ in place of $x_1$. A \textbf{shift} moves a vertical strip up or down, or a horizontal strip to the left or right, by a distance $s\geq0$, fixes all other points, and costs $2s$. A \textbf{turn} rotates a square of side $s\in(0,1]$ by a quarter turn about its center, fixes all other points, and costs $s^2$; here a square is the image in $\T^2$ of an open square in $\R^2$ with sides parallel to the axes. The inverse of a move is a move of the same cost, and every move preserves area. The cost of a sequence of moves is the sum of their costs.
 
-Each move can be approximated by the flow of a smooth divergence-free vector field whose cost, the $L^1$ norm of the gradient of the velocity, is at most a constant times the cost of the move \citep[Lemma~A.1]{bc}. \citet{bressan} conjectured that mixing $A$ at scale $\varepsilon$ by such flows costs at least a constant times $L$. In \citet[Proposition~1.2]{bc}, we showed that a sequence of turns and vertical shifts of cost at most $C(n+J)$ carries $A$ to $A_\varepsilon$ for some $\varepsilon\leq n^{-J}$; with $n=J$, this gives stripes of period at most $J^{-J}$ at cost $O(J)$, that is, $A_\varepsilon$ at cost $O(L/\log L)$. We also showed that this order is optimal for vertical shifts and turns \citep[Theorem~1.3]{bc}. Here we show that it remains optimal when horizontal shifts are added.
+Each move can be approximated by the flow of a smooth divergence-free vector field whose cost, the $L^1$ norm of the gradient of the velocity, is at most a constant times the cost of the move \citep[Lemma~A.1]{bc}. \citet{bressan} conjectured that mixing $A$ at scale $\varepsilon$ by such flows costs at least a constant times $L$. \citet[Proposition~1.3]{bc} showed that a sequence of turns and vertical shifts of cost at most $C(n+J)$ carries $A$ to $A_\varepsilon$ for some $\varepsilon\leq n^{-J}$; with $n=J$, this gives stripes of period at most $J^{-J}$ at cost $O(J)$, that is, $A_\varepsilon$ at cost $O(L/\log L)$. This order is optimal for turns and vertical shears, and so for turns and vertical shifts \citep[Theorem~1]{ts}. Here we show that it remains optimal when horizontal shifts are added.
 
 \begin{theorem}\label{t.main}
 There are constants $c>0$ and $\varepsilon_0>0$ with the following property. Let $0<\varepsilon\leq\varepsilon_0$.
@@ -55,14 +55,14 @@ There are constants $c>0$ and $\varepsilon_0>0$ with the following property. Let
 Bressan's lower bound $cL$ holds for compositions of quarter turns of squares \citep*[Theorem~7.1]{hsss} and for shear flows, even when the direction of the shear changes in time \citep[Theorem~1]{shears}. \citet{two} prove the bound of Theorem~\ref{t.main}(ii) for a larger class of moves, half turns of rectangles and shears whose profiles have bounded variation, by a longer argument. The proof given here is shorter and uses only the geometry of strips.
 
 \subsection*{Idea of the proof}
-As \citet{cdl} did for flows, and as in \citet[Section~3]{bc}, we apply the inverse moves to two nearby points and follow the logarithm of the distance between them, averaged over pairs. If the moves mix $A$, this logarithm grows by about $L$ on a set of pairs of mass bounded below. A turn of a square of side $s$ increases it by $O(s^2)$ on average. A vertical shift changes the distance between the points only if an edge of its strip passes between them. With vertical shifts only, the horizontal distance between the points changes only at turns, and averaging over the positions of the edges shows that each unit of cost increases the logarithm by $O(\log L)$ on average.
+As \citet{cdl} did for flows, and as in \citet[Section~2]{ts}, we apply the inverse moves to two nearby points and follow the logarithm of the distance between them, averaged over pairs. If the moves mix $A$, this logarithm grows by about $L$ on a set of pairs of mass bounded below. A turn of a square of side $s$ increases it by $O(s^2)$ on average. A vertical shift changes the distance between the points only if an edge of its strip passes between them. With vertical shifts only, the horizontal distance between the points changes only at turns, and averaging over the positions of the edges shows that each unit of cost increases the logarithm by $O(\log L)$ on average.
 
 With shifts in both directions, nearby points can separate exponentially fast: a vertical shift with an edge between the points separates them vertically, which lets a horizontal shift with an edge between them separate them horizontally, and so on. We therefore divide time into intervals, each of which ends when shifts have moved one point relative to the other by at least their initial distance in both directions. During such an interval one coordinate difference stays at most twice its initial value, and the argument for vertical shifts bounds the growth of the other. The main step shows that the average number of intervals is $O(M)$, where $M$ is the cost. On an interval that ends, the vertical shifts whose edges pass close to the first point have total size comparable to the vertical distance between the points, and the same holds horizontally. In Section~\ref{s.plane} we show that, for a sequence of shifts of half-planes with vertical sizes summing to $V$ and horizontal sizes summing to $H$, the points whose trajectory passes close to edges in both directions in this sense form a set of area $O(VH)$. We apply this bound at the midpoint of the smallest dyadic interval of times that contains a given interval, a time that does not depend on the pair.
 
 To prove the area bound, we parametrize trajectories by points $p$ of the plane. Starting from the constant path at $p$, we add, one at a time, the half-plane shifts whose half-plane contains the path at their time. Each added shift also moves the whole path by six times its size, up for a vertical shift and to the right for a horizontal one, so that adding a shift can only make more shifts apply. A trajectory that passes close to edges in both directions is never reached, and appending a vertical shift of size $s$ to the sequence leaves out parameters of area at most $42sH$, as Figure~\ref{f.band} shows.
 
 \subsection*{Use of artificial intelligence}
-A Codex agent running GPT-6.2 Astra found the proof, and a second Codex agent running GPT-6.2 Sol refereed it in a separate session. Claude Opus~5.5 checked the argument and wrote this draft. The authors take responsibility for the mathematical content and presentation.
+A Codex agent running GPT-6.2 Astra found the proof, and a second Codex agent running GPT-6.2 Sol refereed it in a separate session. Claude Opus~5.5 checked the argument and wrote this draft.
 
 \section{Pairs of points}\label{s.pairs}
 
@@ -211,16 +211,22 @@ which proves the proposition with $C=2104$.
 
 \begin{thebibliography}{9}
 
-\bibitem[Bou-Rabee and Cooperman(2026{\natexlab{a}})]{bc}
+\bibitem[Bou-Rabee and Cooperman(2026)]{bc}
 A.~Bou-Rabee and W.~Cooperman.
 \newblock Superexponential mixing with shears and rotations.
-\newblock Manuscript, 2026{\natexlab{a}}.
+\newblock Manuscript, 2026.
 \newblock \url{https://github.com/nitromannitol/Bressan-Mixing/blob/main/paper/bressan.pdf}.
 
-\bibitem[Bou-Rabee and Cooperman(2026{\natexlab{b}})]{two}
-A.~Bou-Rabee and W.~Cooperman.
+\bibitem[AI agents(2026{\natexlab{a}})]{ts}
+AI agents (AI-generated paper; no human authors).
+\newblock Mixing by turns and shears.
+\newblock AI-generated manuscript, 2026{\natexlab{a}}.
+\newblock \url{https://github.com/nitromannitol/Bressan-Mixing/blob/main/proofs/turns-and-shears.pdf}.
+
+\bibitem[AI agents(2026{\natexlab{b}})]{two}
+AI agents (AI-generated paper; no human authors).
 \newblock Mixing by turns and shears in two directions.
-\newblock Manuscript, 2026{\natexlab{b}}.
+\newblock AI-generated manuscript, 2026{\natexlab{b}}.
 \newblock \url{https://github.com/nitromannitol/Bressan-Mixing/blob/main/proofs/turns-and-shears-two-directions.pdf}.
 
 \bibitem[Bressan(2003)]{bressan}

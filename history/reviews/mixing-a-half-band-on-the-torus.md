@@ -1,6 +1,6 @@
 # Review of the first version of “A counterexample to Bressan's mixing conjecture”
 
-This page records how the first version of the paper *A counterexample to Bressan's mixing conjecture* of Ahmed Bou-Rabee and William Cooperman was checked. That version gave the first proof of the counterexample, for a sequence of radii tending to zero. The present version gives a shorter proof, which applies to every sufficiently small radius. [PDF](../proofs/mixing-a-half-band-on-the-torus.pdf) · [LaTeX source](../proofs/mixing-a-half-band-on-the-torus.tex)
+This page records how the first version of the paper *A counterexample to Bressan's mixing conjecture*, an AI-generated paper, was checked. That version gave the first proof of the counterexample, for a sequence of radii tending to zero. The present version gives a shorter proof, which applies to every sufficiently small radius. [PDF](../proofs/mixing-a-half-band-on-the-torus.pdf) · [LaTeX source](../proofs/mixing-a-half-band-on-the-torus.tex)
 
 ## The result
 

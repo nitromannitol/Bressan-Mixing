@@ -1,6 +1,8 @@
 # Mixing at sublogarithmic cost in a stronger norm of the gradient
 
-Bressan (2003) conjectured that mixing the lower half of the torus at scale $\varepsilon$ costs at least a constant times $\log(1/\varepsilon)$, where the cost is the $L^1$ norm of the spatial gradient of the velocity, integrated in time. The paper *A counterexample to Bressan's mixing conjecture* by Ahmed Bou-Rabee and William Cooperman shows that this is false. This note shows that the conjecture also fails when the $L^1$ norm is replaced by the Orlicz norm of a Young function $\Phi$ with $\Phi(s)=o(s\log\log s)$. The logarithmic bound does hold for stronger norms: Crippa and De Lellis (2008) proved it for the $L^p$ norms with $p>1$, and Hadžić, Seeger, Smart and Street (2018, Corollary 1.2) for the norm of the local Hardy space $h^1$, which contains $L\log L$. It uses the construction of the paper and recalls the properties of that construction that it needs. [Paper](sweeping-parallel-bands.pdf)
+> **AI-generated note.** This note was generated entirely by AI agents (GPT-6.2 Astra and Claude Opus 5.5). Ahmed Bou-Rabee and William Cooperman ran the agents. They are not authors of this note and did not write it.
+
+Bressan (2003) conjectured that mixing the lower half of the torus at scale $\varepsilon$ costs at least a constant times $\log(1/\varepsilon)$, where the cost is the $L^1$ norm of the spatial gradient of the velocity, integrated in time. The AI-generated paper *A counterexample to Bressan's mixing conjecture* shows that this is false. This note shows that the conjecture also fails when the $L^1$ norm is replaced by the Orlicz norm of a Young function $\Phi$ with $\Phi(s)=o(s\log\log s)$. The logarithmic bound does hold for stronger norms: Crippa and De Lellis (2008) proved it for the $L^p$ norms with $p>1$, and Hadžić, Seeger, Smart and Street (2018, Corollary 1.2) for the norm of the local Hardy space $h^1$, which contains $L\log L$. It uses the construction of the paper and recalls the properties of that construction that it needs. [Paper](sweeping-parallel-bands.pdf)
 
 ## The statement
 
@@ -95,4 +97,4 @@ Such a construction therefore costs at least $c(k+B)$. Since $x/\log x$ is incre
 
 ## Use of artificial intelligence
 
-AI agents found, checked and wrote the argument of this note, without human mathematical input. The authors ran the agents in a loop: research agents recorded each claim and its argument in a shared repository, and a coordinating agent checked each step and returned every error to the agent that made the claim. A GPT-6.2 Astra agent found the argument, and a Claude Opus 5.5 agent wrote the exposition. The authors take responsibility for the mathematical content and presentation of the note.
+AI agents found, checked and wrote the argument of this note, without human mathematical input. Ahmed Bou-Rabee and William Cooperman ran the agents in a loop: research agents recorded each claim and its argument in a shared repository, and a coordinating agent checked each step and returned every error to the agent that made the claim. A GPT-6.2 Astra agent found the argument, and a Claude Opus 5.5 agent wrote the exposition.

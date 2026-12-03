@@ -5,7 +5,7 @@
 \usepackage[square]{natbib}
 \usepackage[dvipsnames]{xcolor}
 \usepackage[citecolor=PineGreen,colorlinks=true,linkcolor=RoyalBlue,urlcolor=BrickRed]{hyperref}
-\hypersetup{pdftitle={Mixing by turns and shears in two directions},pdfauthor={Ahmed Bou-Rabee and William Cooperman}}
+\hypersetup{pdftitle={Mixing by turns and shears in two directions},pdfauthor={AI-generated paper}}
 \newcommand{\nf}{\nicefrac}
 \newcommand{\T}{\mathbb T}
 \newcommand{\Z}{\mathbb Z}
@@ -18,14 +18,14 @@
 \newtheorem{lemma}[theorem]{Lemma}
 
 \title[Turns and shears in two directions]{Mixing by turns and shears in two directions}
-\author{Ahmed Bou-Rabee}
-\author{William Cooperman}
+\author{AI-generated paper}
+\dedicatory{\upshape\fbox{\parbox{0.86\textwidth}{\centering\small \textbf{AI-generated paper.} This paper was generated entirely by AI agents (GPT-6.2 Astra and Claude Opus~5.5). Ahmed Bou-Rabee and William Cooperman ran the agents. They are not authors of this paper and did not write it.}}}
 \date{November 27, 2026}
 
 \begin{document}
 
 \begin{abstract}
-We study the cost of mixing the two halves of the torus by compositions of half turns of rectangles, quarter turns of squares, and shears in both coordinate directions. A turn costs the square of the longer side of its rectangle, and a shear the total variation of its displacement. Bou-Rabee and Cooperman (2026) showed that, with vertical shears only, the least cost of mixing at scale $\varepsilon$ is of order $\log(1/\varepsilon)/\log\log(1/\varepsilon)$. We show that horizontal shears do not lower this order. Alternating vertical and horizontal shears can stretch nearby points exponentially. We therefore follow each pair of points only until both of its coordinate differences double, and we count these doublings by bounding the area of the set of points that a composition of shears stretches in both directions.
+We study the cost of mixing the two halves of the torus by compositions of half turns of rectangles, quarter turns of squares, and shears in both coordinate directions. A turn costs the square of the longer side of its rectangle, and a shear the total variation of its displacement. An earlier AI-generated paper (2026) showed that, with vertical shears only, the least cost of mixing at scale $\varepsilon$ is of order $\log(1/\varepsilon)/\log\log(1/\varepsilon)$. We show that horizontal shears do not lower this order. Alternating vertical and horizontal shears can stretch nearby points exponentially. We therefore follow each pair of points only until both of its coordinate differences double, and we count these doublings by bounding the area of the set of points that a composition of shears stretches in both directions.
 \end{abstract}
 
 \maketitle
@@ -51,7 +51,7 @@ By \citet[Proposition~2 and the paragraph following it]{ts}, for small $\varepsi
 As \citet{ts} did, following \citet*[Theorem~2.1]{cdl}, we follow the logarithm of the truncated distance between two points under the maps of~$\Phi^{-1}$, averaged over a measure on pairs given by mixing (Section~\ref{sec:pairs}); turns are paid for by an estimate of \citet{ts}. Between two turns that move one of the two points, both points move by the same shears. With vertical shears only, their horizontal distance stays fixed; with both directions, nearby points can separate exponentially, as under the automorphism $(x,y)\mapsto(x+y,x+2y)$ of $\T^2$, the composition of the shears $(x,y)\mapsto(x+y,y)$ and $(x,y)\mapsto(x,y+x)$. In Section~\ref{sec:proof} we therefore cut the time between turns into intervals, each of which ends when both coordinate differences of the pair have doubled. During such an interval one difference stays small, so the other grows by at most the variation of the shears in a thin band, and a sum over the $O(L)$ dyadic band widths costs a factor $\log L$. The main step bounds the average number of intervals that end because both differences doubled by $O(\sigma)$. On such an interval each difference is at most twice the variation of the shears that move it in a band whose radius is the other difference, and for shears that cost $V$ vertically and $H$ horizontally the starting points for which this can happen have area $O(VH)$, Lemma~\ref{lem:area}. We apply this lemma at the middle time of the smallest dyadic interval of times that contains such an interval, a time that does not depend on the pair. In Section~\ref{sec:area} we prove Lemma~\ref{lem:area} by parametrizing the starting points of a composition of translations of half-planes so that, outside a set of small area, each translation moves the point exactly when the parameter lies on one side of a monotone graph (Figure~\ref{fig:crossings}); the two inequalities become inequalities between increments of two monotone functions, Lemma~\ref{lem:increments}.
 
 \subsection*{Use of artificial intelligence}
-AI agents found, checked and wrote the mathematics of this paper, without human mathematical input. The authors set the goal and ran the agents in a loop. Research agents, each in its own session, recorded every claim and its argument in a shared repository. A coordinating agent checked each claimed step, returned every error and gap to the agent that made the claim, and wrote out the results that survived. A separate session, given only the manuscript and the papers it cites, without contact with the other agents, refereed the manuscript, and its objections went back through the same loop. A Codex agent running GPT-6.2 Astra found the proof, and Claude Opus~5.5 agents checked it and wrote it up. Another Codex agent running GPT-6.2 Astra formalized the paper in Lean; its elementary arguments for the existence of the graphs and for the surjectivity of the parametrization in Section~\ref{sec:area} replaced Brouwer's fixed point theorem. The authors take responsibility for the mathematical content and presentation of the paper.
+AI agents found, checked and wrote the mathematics of this paper, without human mathematical input. Ahmed Bou-Rabee and William Cooperman set the goal and ran the agents in a loop. Research agents, each in its own session, recorded every claim and its argument in a shared repository. A coordinating agent checked each claimed step, returned every error and gap to the agent that made the claim, and wrote out the results that survived. A separate session, given only the manuscript and the papers it cites, without contact with the other agents, refereed the manuscript, and its objections went back through the same loop. A Codex agent running GPT-6.2 Astra found the proof, and Claude Opus~5.5 agents checked it and wrote it up. Another Codex agent running GPT-6.2 Astra formalized the paper in Lean; its elementary arguments for the existence of the graphs and for the surjectivity of the parametrization in Section~\ref{sec:area} replaced Brouwer's fixed point theorem.
 
 \section{Pairs of points}\label{sec:pairs}
 
@@ -232,16 +232,16 @@ and letting $n_0\to\infty$ proves the lemma.
 \end{proof}
 
 \begin{thebibliography}{9}
-\bibitem[Bou-Rabee and Cooperman(2026{\natexlab{a}})]{bands}
-A.~Bou-Rabee and W.~Cooperman.
+\bibitem[AI agents(2026{\natexlab{a}})]{bands}
+AI agents (AI-generated paper; no human authors).
 \newblock A counterexample to {B}ressan's mixing conjecture.
-\newblock Manuscript, 2026{\natexlab{a}}.
+\newblock AI-generated manuscript, 2026{\natexlab{a}}.
 \newblock \url{https://github.com/nitromannitol/Bressan-Mixing/blob/main/proofs/sweeping-parallel-bands.pdf}.
 
-\bibitem[Bou-Rabee and Cooperman(2026{\natexlab{b}})]{ts}
-A.~Bou-Rabee and W.~Cooperman.
+\bibitem[AI agents(2026{\natexlab{b}})]{ts}
+AI agents (AI-generated paper; no human authors).
 \newblock Mixing by turns and shears.
-\newblock Manuscript, 2026{\natexlab{b}}.
+\newblock AI-generated manuscript, 2026{\natexlab{b}}.
 \newblock \url{https://github.com/nitromannitol/Bressan-Mixing/blob/main/proofs/turns-and-shears.pdf}.
 
 \bibitem[Bressan(2003)]{bressan}

@@ -33,7 +33,7 @@ How the Lean statements read:
 
 ## Earlier papers
 
-This directory contains a Lean 4 proof of Theorem 1 and Corollaries 2 and 5 of the paper on Conjecture 1, *A counterexample to Bressan's mixing conjecture* by Ahmed Bou-Rabee and William Cooperman, and of the failure of Bressan's Conjecture 1 for area-preserving flows with the mixing fraction $1/(64\pi)$. [Paper](../proofs/sweeping-parallel-bands.pdf) · [LaTeX source](../proofs/sweeping-parallel-bands.tex)
+This directory contains a Lean 4 proof of Theorem 1 and Corollaries 2 and 5 of the AI-generated paper on Conjecture 1, *A counterexample to Bressan's mixing conjecture*, and of the failure of Bressan's Conjecture 1 for area-preserving flows with the mixing fraction $1/(64\pi)$. [Paper](../proofs/sweeping-parallel-bands.pdf) · [LaTeX source](../proofs/sweeping-parallel-bands.tex)
 
 It also contains a Lean 4 proof of Theorems 1 and 2 of the paper on Conjecture 2, *Mixing at bounded speed and separating nearby sets in the plane* by the same authors, of the remark in that paper that the set $X$ of Theorem 1 can be taken compact, and of the failure of Bressan's Conjecture 2 in every dimension $m\geq2$, also for compact sets. [Paper](../proofs/separating-close-sets-in-the-plane.pdf) · [LaTeX source](../proofs/separating-close-sets-in-the-plane.tex)
 
