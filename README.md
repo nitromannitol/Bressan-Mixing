@@ -11,10 +11,6 @@ Color the lower half $A$ of the torus $\mathbb T^2=\mathbb R^2/\mathbb Z^2$ blue
 - **Theorem 1.2.** There is $C>0$ such that, for every $M\geq1$, some smooth divergence-free field $b$ with $\|D_xb\|_{L^1}\leq CM$ mixes $A$ so that every ball of radius $\varepsilon=e^{-M\log M}$ is blue in proportion $\frac12\pm\varepsilon$. In terms of $\varepsilon$, the cost is of order $\log(1/\varepsilon)/\log\log(1/\varepsilon)$.
 - **Proposition 1.3.** For all $n,J\in\mathbb N$, a sequence of shifts of columns and quarter turns of squares of total cost at most $C(n+J)$ carries $A$ to horizontal stripes of period at most $n^{-J}$.
 
-## The idea of the proof
-
-The direct construction refines the stripes by a factor $n$ at each of $J$ steps. Each step shifts the right half of every column of the current width down by half a period and then turns every square by a quarter turn; the shifts cost about $n$ per step. The paper instead moves a vertical line from right to left and shifts everything to the right of it down as it goes. A set that stays to the right of the line while the line moves a distance $\ell$ moves down by exactly the amount that a column of width $\ell$ needs. Turns move the right half of each column to the right of the line and back once the line has passed, so one set of shifts, of total cost about $n$, serves all $J$ steps. Section 2 writes the construction as a short recursion, from which a reader can write a program that outputs it.
-
 ## What is formalized
 
 The library [lean/Superexponential](lean/Superexponential) proves every numbered result of the paper and the claims of Section 2. It imports only Mathlib, the standard mathematical library of Lean.
