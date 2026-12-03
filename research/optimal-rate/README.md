@@ -6,7 +6,7 @@ On the torus $\mathbb T^2$ let $A_1=\{0\le y<1/2\}$. For a smooth divergence-fre
 
 | Result | Where | Status |
 | --- | --- | --- |
-| $M(\varepsilon)\le CL/\log L$ | [paper](../../history/proofs/sweeping-parallel-bands.pdf) | Refereed; formalized in Lean |
+| $M(\varepsilon)\le CL/\log L$ | [paper](../../paper/bressan.pdf) (Theorem 1.2) | Formalized in Lean |
 | $M(\varepsilon)\ge c\log L$, that is $c\log\log(1/\varepsilon)$, for all flows | [paper](../../proofs/double-logarithmic-lower-bound.pdf); first proof in [research.md](research.md), Section 8; a second proof in [carbon/research.md](carbon/research.md), Section 15 | Refereed three times ([report](second-referee-sec8.md), [paper report](../../history/reviews/double-logarithmic-lower-bound-referee.md)) |
 | The rate $L/\log L$ is optimal among turns of rectangles and vertical shears | [paper](../../proofs/turns-and-shears.pdf) | Refereed; formalized in Lean |
 | Shears in two directions: for every composition $P$ of half-plane unit shifts of $\mathbb Z^2$, the number of pairs (initial row, column) with no point of the row mapped to the column is at most $37L_VL_H$; for smooth flows that are at each time a vertical or a horizontal shear, the row and column pushforwards of area differ from area by at most $74A_VA_H$ in total variation, and the record integrals are at most $2200A_VA_H$ | [astra/PROOF.md](astra/PROOF.md) | Refereed correct, with five local fixes ([report](astra/PROOF-referee.md)) |
