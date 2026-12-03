@@ -1,6 +1,6 @@
 # Figures
 
-The figures of *A counterexample to Bressan's mixing conjecture* ([LaTeX](../sweeping-parallel-bands.tex)). Figures 1-3 use $B=8$ and $J=2$, and Figure 4 uses $p=4$.
+The figures of the AI-generated paper *A counterexample to Bressan's mixing conjecture* ([LaTeX](../../history/proofs/sweeping-parallel-bands.tex)), an earlier version of the construction of [the paper](../../paper/bressan.pdf), now kept in `history/proofs`. Figures 1-3 use $B=8$ and $J=2$, and Figure 4 uses $p=4$.
 
 | File | Contents |
 | --- | --- |
@@ -17,7 +17,7 @@ The file `pairs.tex` is Figure 1 of *Mixing by turns and shears* ([LaTeX](../tur
 
 ## Regenerating
 
-From this folder, run `python3 construction.py` (it needs numpy, scipy and matplotlib, and pdflatex and pdftoppm for the PNG files; it takes a few seconds). It prints each check and stops at the first failure, before writing any file; the files it writes do not depend on the date or the machine. Then compile the paper from `proofs/`, with the auxiliary files outside the repository:
+From this folder, run `python3 construction.py` (it needs numpy, scipy and matplotlib, and pdflatex and pdftoppm for the PNG files; it takes a few seconds). It prints each check and stops at the first failure, before writing any file; the files it writes do not depend on the date or the machine. Then compile the paper from `history/proofs/`, with the auxiliary files outside the repository:
 
 ```
 latexmk -pdf -outdir=/tmp/bressan-build sweeping-parallel-bands.tex

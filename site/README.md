@@ -1,6 +1,6 @@
 # Bressan's mixing conjecture: an illustrated article
 
-Open [index.html](index.html) in a browser; it needs no build step and loads nothing from the network. The page is an encyclopedia article on Bressan's mixing conjecture: its statement, background, history and partial results, the disproof in [*A counterexample to Bressan's mixing conjecture*](../proofs/sweeping-parallel-bands.pdf), the open problem of the optimal rate, and the formalization. Figures 5 to 12 are interactive figures of the construction of the disproof.
+Open [index.html](index.html) in a browser; it needs no build step and loads nothing from the network. The page is an encyclopedia article on Bressan's mixing conjecture: its statement, background, history and partial results, the disproof in [*A counterexample to Bressan's mixing conjecture*](../history/proofs/sweeping-parallel-bands.pdf), the open problem of the optimal rate, and the formalization. Figures 5 to 12 are interactive figures of the construction of the disproof.
 
 | File | Contents |
 | --- | --- |

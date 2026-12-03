@@ -33,7 +33,7 @@ $$
 \lim_{\varepsilon\to0}\ \sup_K\Bigl|\frac{|K\cap X^\varepsilon_1(A_1)|}{|K|}-\frac12\Bigr|=0,
 $$
 
-where the supremum is over all disks $K$ of radius $\varepsilon$. Corollary 5 of the paper gives one field for all radii: for $0<\varepsilon<1/4$ and $0<\delta\leq1$, with $M=\log(1/(\varepsilon\delta))$ sufficiently large, there is a field of cost at most $CM/\log M$ whose flow makes the blue fraction of every disk of every radius $r\in[\varepsilon,1/2]$ lie within $\delta$ of one half. [Paper](../proofs/sweeping-parallel-bands.pdf) · [Review](../history/reviews/sweeping-parallel-bands.md)
+where the supremum is over all disks $K$ of radius $\varepsilon$. Corollary 5 of the paper gives one field for all radii: for $0<\varepsilon<1/4$ and $0<\delta\leq1$, with $M=\log(1/(\varepsilon\delta))$ sufficiently large, there is a field of cost at most $CM/\log M$ whose flow makes the blue fraction of every disk of every radius $r\in[\varepsilon,1/2]$ lie within $\delta$ of one half. [Paper](../history/proofs/sweeping-parallel-bands.pdf) · [Review](../history/reviews/sweeping-parallel-bands.md)
 
 The table compares Conjecture 1 with Corollary 2.
 

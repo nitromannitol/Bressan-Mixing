@@ -70,11 +70,12 @@ Lean proves the following results, in the library [lean/Bressan](lean/Bressan). 
 
 | Result | Agent-generated paper | Lean proof |
 | --- | --- | --- |
-| Bressan's Conjecture 1 fails: a construction of cost $O(\log(1/\varepsilon)/\log\log(1/\varepsilon))$, by an earlier version of the construction | [*A counterexample to Bressan's mixing conjecture*](proofs/sweeping-parallel-bands.pdf) | [Theorem 1 and Corollaries 2 and 5](lean/README.md) |
 | Bressan's Conjecture 2, on separating two nearby sets, fails | [*Mixing at bounded speed and separating nearby sets in the plane*](proofs/separating-close-sets-in-the-plane.pdf) | [Theorems 1 and 2](lean/README.md) |
 | Among compositions of turns of rectangles and vertical shears, the rate $\log(1/\varepsilon)/\log\log(1/\varepsilon)$ is optimal | [*Mixing by turns and shears*](proofs/turns-and-shears.pdf) | [Theorem 1, Proposition 2, Corollary 3 and Lemma 4](lean/README.md#how-the-formal-proof-of-the-paper-mixing-by-turns-and-shears-follows-the-paper) |
 | The same rate is optimal when shears act in both coordinate directions | [*Mixing by turns and shears in two directions*](proofs/turns-and-shears-two-directions.pdf) | [Theorem 1, Proposition 2 and Lemmas 3 and 4](lean/README.md#mixing-by-turns-and-shears-in-two-directions) |
 | Every smooth area-preserving flow that mixes at scale $\varepsilon$ costs at least a constant times $\log\log(1/\varepsilon)$ | [*A double logarithmic lower bound for the cost of mixing*](proofs/double-logarithmic-lower-bound.pdf) | [Theorem 1 and Corollary 2](lean/README.md#a-double-logarithmic-lower-bound-for-the-cost-of-mixing) |
+
+The library also proves Theorem 1 and Corollaries 2 and 5 of the AI-generated paper *A counterexample to Bressan's mixing conjecture*, an earlier version of the construction of the paper above; that paper is kept with the agents' earlier research in [history/proofs](history/proofs/sweeping-parallel-bands.pdf), and the [Lean README](lean/README.md) describes its formalization.
 
 The optimal rate for all smooth flows, between $\log\log(1/\varepsilon)$ and $\log(1/\varepsilon)/\log\log(1/\varepsilon)$, is open; [working notes](research/optimal-rate/README.md) state the remaining estimate in several forms.
 

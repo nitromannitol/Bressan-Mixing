@@ -36,7 +36,7 @@ On the torus $\T^2=(\R/\Z)^2$, let $A_1=\{(x,y)\in\T^2:0\leq y<\nf12\}$ be the l
 
 Let $Z\subset\T^2$ be the image of an open rectangle in $\R^2$ with sides parallel to the axes, of lengths $s_1$ and $s_2$ in $(0,1]$; the quotient map $\R^2\to\T^2$ is injective on this rectangle. A \textbf{turn} is the half turn of such a set $Z$ about its center or, if $s_1=s_2$, the rotation of $Z$ about its center by $\nf\pi2$ or $-\nf\pi2$; it fixes every point of $\T^2\setminus Z$, and its cost is $\max(s_1,s_2)^2$. A \textbf{vertical shear} is a map $(x,y)\mapsto(x,y+g(x))$ of $\T^2$, and a \textbf{horizontal shear} a map $(x,y)\mapsto(x+g(y),y)$, given with a function $g\colon\R/\Z\to\R$ of bounded variation, its \textbf{profile}; its cost is the total variation of~$g$, that is, the supremum of $\sum_{i=1}^m|g(x_i)-g(x_{i-1})|$ over all $m\geq1$ and all points $x_0,x_1,\dots,x_m=x_0$ that go once around $\R/\Z$ in order. Turns and shears are Borel bijections that preserve area, and the inverse of each is a turn or a shear of the same cost. A \textbf{composition of turns and shears} is a map $\Phi=\phi_N\circ\dots\circ\phi_1$, given with the list $\phi_1,\dots,\phi_N$, in which each $\phi_k$ is a turn, a vertical shear or a horizontal shear; its turns cost $\rho$ and its shears cost $\sigma$ in total if these are the sums of the costs of its turns and of its shears.
 
-\citet{bressan} conjectured that mixing $A_1$ at scale~$\varepsilon$ in unit time by a smooth nearly incompressible flow costs at least a positive constant times~$L$, the cost of a flow being the integral over space and time of the norm of the spatial gradient of its velocity field. This bound holds for compositions of quarter turns of squares \citep*[Theorem~7.1]{hsss} and for divergence-free velocity fields that are a shear at each time \citep[Theorem~1]{shears}; the time-one maps of the latter include the compositions of vertical and horizontal shears with smooth profiles. \citet[Corollary~2]{bands} disproved the conjecture by flows of cost $O(L/\log L)$ built from turns and vertical shears, and \citet[Theorem~1 and Proposition~2]{ts} showed that $L/\log L$ is the optimal order for compositions of turns and vertical shears. We show that it remains the optimal order when horizontal shears are added. The sliding moves of the discrete problem proposed by \citet[Section~6.3]{hsss}, translations of periodic strips by one site combined with rotations by~$\nf\pi2$, are discrete analogues of shears in both directions. Whether $L/\log L$ is the optimal order among all smooth area-preserving flows is open.
+\citet{bressan} conjectured that mixing $A_1$ at scale~$\varepsilon$ in unit time by a smooth nearly incompressible flow costs at least a positive constant times~$L$, the cost of a flow being the integral over space and time of the norm of the spatial gradient of its velocity field. This bound holds for compositions of quarter turns of squares \citep*[Theorem~7.1]{hsss} and for divergence-free velocity fields that are a shear at each time \citep[Theorem~1]{shears}; the time-one maps of the latter include the compositions of vertical and horizontal shears with smooth profiles. \citet[Theorem~1.2]{bc} disproved the conjecture by flows of cost $O(L/\log L)$ built from turns and vertical shears, and \citet[Theorem~1 and Proposition~2]{ts} showed that $L/\log L$ is the optimal order for compositions of turns and vertical shears. We show that it remains the optimal order when horizontal shears are added. The sliding moves of the discrete problem proposed by \citet[Section~6.3]{hsss}, translations of periodic strips by one site combined with rotations by~$\nf\pi2$, are discrete analogues of shears in both directions. Whether $L/\log L$ is the optimal order among all smooth area-preserving flows is open.
 
 \begin{theorem}\label{thm:lower}
 Let $0<\kappa<\nf12$ and $0<\varepsilon\leq e^{-16}$. Let $\Phi$ be a composition of turns and shears whose turns cost $\rho$ and whose shears cost $\sigma$ in total, and let $E\subset\T^2$ be a Borel set that is $\kappa$-mixed at scale~$\varepsilon$ and satisfies $|\Phi(A_1)\mathbin{\triangle}E|\leq\nf\kappa8$. Then
@@ -232,17 +232,17 @@ and letting $n_0\to\infty$ proves the lemma.
 \end{proof}
 
 \begin{thebibliography}{9}
-\bibitem[AI agents(2026{\natexlab{a}})]{bands}
-AI agents (AI-generated paper; no human authors).
-\newblock A counterexample to {B}ressan's mixing conjecture.
-\newblock AI-generated manuscript, 2026{\natexlab{a}}.
-\newblock \url{https://github.com/nitromannitol/Bressan-Mixing/blob/main/proofs/sweeping-parallel-bands.pdf}.
-
-\bibitem[AI agents(2026{\natexlab{b}})]{ts}
+\bibitem[AI agents(2026)]{ts}
 AI agents (AI-generated paper; no human authors).
 \newblock Mixing by turns and shears.
-\newblock AI-generated manuscript, 2026{\natexlab{b}}.
+\newblock AI-generated manuscript, 2026.
 \newblock \url{https://github.com/nitromannitol/Bressan-Mixing/blob/main/proofs/turns-and-shears.pdf}.
+
+\bibitem[Bou-Rabee and Cooperman(2026)]{bc}
+A.~Bou-Rabee and W.~Cooperman.
+\newblock Superexponential mixing with shears and rotations.
+\newblock Manuscript, 2026.
+\newblock \url{https://github.com/nitromannitol/Bressan-Mixing/blob/main/paper/bressan.pdf}.
 
 \bibitem[Bressan(2003)]{bressan}
 A.~Bressan.

@@ -2,7 +2,7 @@
 
 ## 2026-11-29
 
-- **[PROVED]** Read the brief, the sweep construction, the vertical-shear lower bound and the November 25 strengthening notes. Proposition 2 of *Mixing by turns and shears* gives $2B+15J+3$ as an upper bound. The smooth construction allows arbitrarily small exceptional area at fixed cost. [*A counterexample to Bressan's mixing conjecture*, §4, proof of Theorem 1](../../../proofs/sweeping-parallel-bands.pdf).
+- **[PROVED]** Read the brief, the sweep construction, the vertical-shear lower bound and the November 25 strengthening notes. Proposition 2 of *Mixing by turns and shears* gives $2B+15J+3$ as an upper bound. The smooth construction allows arbitrarily small exceptional area at fixed cost. [*A counterexample to Bressan's mixing conjecture*, §4, proof of Theorem 1](../../../history/proofs/sweeping-parallel-bands.pdf).
 - **[HEURISTIC]** Average all translates of a localized probability density and observe them through a positive kernel of width $r$ with $|\nabla K_r|\le C K_r/r$. The proposed bound for the derivative of the averaged $\int p\log p$ is $C\int|Db|$ because the densities sum to one. The initial value should be of order $\log(1/r)$ and the operator estimate should make every observed density bounded if $\varepsilon r^{-4}$ is small. The kernel estimates and a matching logarithmic construction were the remaining checks at this stage.
 - **[HEURISTIC]** For vertical shears, track $\max\{\varepsilon,(1+L)|x-x'|,|y-y'|\}$. This divides the shear estimate by $1+L$. A turn of longer side $s$ should then cost $O(s^2(1+\log(1+L)))$ after averaging over points near its edges.
 

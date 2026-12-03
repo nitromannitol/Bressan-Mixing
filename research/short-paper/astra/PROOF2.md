@@ -61,7 +61,7 @@ In particular each such disk has at least a fraction $\kappa$ of each color for 
 
 ![The lower half becomes stripes of period $1/64$ in two refinements with $B=8$. The intermediate frames use the pulse spacing of the original construction.](../../../proofs/figures/flow.png){width=100%}
 
-**Stripe theorem [PROVED].** For every multiple of four $B\ge8$, integer $J\ge1$ and $\eta>0$, put $h=B^{-J}$. A finite list of turns and vertical shears takes $A_1$ exactly to $A_h$ up to edges and costs at most $2B+15J+3$. A smooth divergence-free flow of cost $C(B+J)$ agrees with that map off an area less than $\eta$. In particular $|X_1(A_1)\triangle A_h|<\eta$. [Bou-Rabee and Cooperman, *A counterexample to Bressan’s mixing conjecture*, Theorem 1, Figures 1–3](../../../proofs/sweeping-parallel-bands.pdf) and [*Mixing by turns and shears*, Proposition 2](../../../proofs/turns-and-shears.pdf).
+**Stripe theorem [PROVED].** For every multiple of four $B\ge8$, integer $J\ge1$ and $\eta>0$, put $h=B^{-J}$. A finite list of turns and vertical shears takes $A_1$ exactly to $A_h$ up to edges and costs at most $2B+15J+3$. A smooth divergence-free flow of cost $C(B+J)$ agrees with that map off an area less than $\eta$. In particular $|X_1(A_1)\triangle A_h|<\eta$. [Bou-Rabee and Cooperman, *A counterexample to Bressan’s mixing conjecture*, Theorem 1, Figures 1–3](../../../history/proofs/sweeping-parallel-bands.pdf) and [*Mixing by turns and shears*, Proposition 2](../../../proofs/turns-and-shears.pdf).
 
 ## 2. How one family of shears refines every width
 
@@ -110,7 +110,7 @@ $$
  \le 8\pi\int|\chi'(s)|\,ds=16\pi .
 \end{aligned}
 $$
-Run $Tw$, $-Tw$ or $2Tw$ for unit time. Under the rescaling $M=\operatorname{diag}(u/2,v/2)$ the gradient becomes $M(Dw)M^{-1}$. Multiplying its norm factor by the area factor gives $\max(u,v)^2/4$. This proves the lemma, including its uniformity in the exceptional area. [Bou-Rabee and Cooperman, *A counterexample to Bressan’s mixing conjecture*, §4, Lemma 4](../../../proofs/sweeping-parallel-bands.pdf).
+Run $Tw$, $-Tw$ or $2Tw$ for unit time. Under the rescaling $M=\operatorname{diag}(u/2,v/2)$ the gradient becomes $M(Dw)M^{-1}$. Multiplying its norm factor by the area factor gives $\max(u,v)^2/4$. This proves the lemma, including its uniformity in the exceptional area. [Bou-Rabee and Cooperman, *A counterexample to Bressan’s mixing conjecture*, §4, Lemma 4](../../../history/proofs/sweeping-parallel-bands.pdf).
 
 **Smooth realization [PROVED].** To slide a strip by $s$, smoothly interpolate its profile between $0$ and $s$ across arbitrarily thin edge intervals. The vertical velocity has cost $2|s|$ and its time-one map agrees with the slide away from those intervals. For each turn use the lemma. Choose exceptional areas with sum less than $\eta$. A point first departs from its ideal trajectory only if the preceding ideal composition takes it to the next exceptional set. The preimages have the same areas, so the two final maps agree off area less than $\eta$. Both are bijections there onto the same image, whose complement also has area less than $\eta$. This gives the asserted symmetric-difference estimate. Use successive time intervals with smooth nonnegative time speeds of the required integrals supported inside the intervals. This concatenates the fields smoothly at the same total cost and finishes the stripe theorem.
 
