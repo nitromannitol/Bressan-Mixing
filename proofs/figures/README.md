@@ -15,6 +15,8 @@ The files `crossings.py` and `crossings.tex` give Figure 1 of *Mixing by turns a
 
 The file `pairs.tex` is Figure 1 of *Mixing by turns and shears* ([LaTeX](../turns-and-shears.tex)), in TikZ: a turn moves one point of a pair, and vertical shears then move both points vertically. It is written by hand, not by `construction.py`.
 
+The file `two_thirds.py` writes the four figures `two-thirds-slide.pdf`, `two-thirds-step.pdf`, `two-thirds-distribution.pdf` and `two-thirds-split.pdf` of the AI-generated paper *Mixing at cost $(\log 1/\varepsilon)^{2/3+o(1)}$* ([LaTeX](../two-thirds-upper-bound.tex)). From this folder, `python3 two_thirds.py` computes the slide of Figure 1 at every pixel and checks it against Lemma 2.4, computes the step of Figure 2 exactly on cells of side $1/64$ and checks that it ends at the checkerboard of the next index, and computes Figure 4 exactly on cells and checks it against (3.6). Figure 3 is a schematic. The script needs numpy and matplotlib, and uses the colours and the outline helper of `construction.py`.
+
 ## Regenerating
 
 From this folder, run `python3 construction.py` (it needs numpy, scipy and matplotlib, and pdflatex and pdftoppm for the PNG files; it takes a few seconds). It prints each check and stops at the first failure, before writing any file; the files it writes do not depend on the date or the machine. Then compile the paper from `history/proofs/`, with the auxiliary files outside the repository:
