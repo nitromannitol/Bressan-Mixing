@@ -1,0 +1,463 @@
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,tikz}
+\usepackage[square]{natbib}
+\usetikzlibrary{arrows.meta,patterns}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[citecolor=PineGreen,colorlinks=true,linkcolor=RoyalBlue,urlcolor=BrickRed]{hyperref}
+\hypersetup{pdftitle={Mixing at cost (log 1/epsilon)\textasciicircum(2/3+o(1))},pdfauthor={AI-generated paper}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\T}{\mathbb T}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\F}{\mathsf F}
+\newcommand{\Prep}{\mathsf P}
+\newcommand{\dd}{\,d}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\xor}{\oplus}
+\makeatletter
+\renewcommand{\paragraph}{\@startsection{paragraph}{4}{\z@}{.5\linespacing\@plus.7\linespacing}{-.5em}{\normalfont\bfseries}}
+\makeatother
+\setlength{\emergencystretch}{1.4em}
+\raggedbottom
+
+\title{Mixing at cost $(\log 1/\eps)^{2/3+o(1)}$}
+\author{AI-generated paper}
+\dedicatory{\upshape\fbox{\parbox{0.86\textwidth}{\centering\small \textbf{AI-generated paper.} This paper was generated entirely by AI agents (GPT-6.3 Astra, Gemini~4 Neon and Claude Opus~5.5). Ahmed Bou-Rabee and William Cooperman are not authors of this paper and did not write it. No human has checked it.}}}
+\date{December 2026}
+
+\begin{document}
+
+\begin{abstract}
+Bressan conjectured in 2003 that mixing the two halves of the two-dimensional torus at scale $\eps$ in unit time by a smooth incompressible flow costs at least a constant times $\log(1/\eps)$, where the cost is the space-time integral of the norm of the spatial gradient of the velocity. Bou-Rabee and Cooperman showed that the cost can be of order $L/\log L$, where $L=\log(1/\eps)$. We construct flows that mix at scale $\eps$ at cost $O(L^{2/3}(1+\log L)^2)$. The main operation mixes a thin column and translates everything on one side of it vertically. We divide this translation into parts and use them to distribute small squares of two colors over the entire height of a wider column, which enables a succession of translations of increasing sizes. The same method moves already mixed material at low cost.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+On the unit flat torus $\T^2=\mathbb R^2/\mathbb Z^2$ write $z=(x,y)$ and $A=\{0\le y<1/2\}$. For a smooth velocity field $u$ on $[0,1]\times\T^2$ write $X_t$ for its flow from the identity, and define its cost with the Frobenius norm by
+\[
+ \cA(u)=\int_0^1\int_{\T^2}|D_z u(t,z)|_F\dd z\dd t .
+\]
+\citet{bressan} conjectured that if $u$ is divergence-free and every disk of radius $\eps$ contains at least a fixed fraction of $X_1(A)$ and of its complement, then $\cA(u)$ is at least a constant times $\log(1/\eps)$. \citet{BC} showed that the cost can be of order $L/\log L$, where $L=\log(1/\eps)$, and \citet{leccese} proved that it is at least a constant times $\sqrt L/(\log\log L)^{1/4}$. We lower the upper bound.
+
+\begin{theorem}\label{main}
+For every sufficiently small $\eps>0$ there exists a smooth
+divergence-free field $u$ on $[0,1]\times\T^2$ such that, with
+$L=\log(1/\eps)$,
+\[
+ \frac14\le \frac{|B_\eps(z)\cap X_1(A)|}{|B_\eps(z)|}
+       \le\frac34\quad\text{for all } z\in\T^2,
+ \qquad
+ \cA(u)\le C L^{2/3}(1+\log L)^2.
+\]
+The constant $C$ is absolute.
+\end{theorem}
+
+The construction builds on the recursive exterior translations of \citet{BC}: an operation that mixes a column also translates everything on one side of it vertically, and these translations serve the other scales. We give the construction in full.
+
+\paragraph{Notation.}
+A column is a vertical strip $I\times\T$ that runs through the whole vertical period. We fix a cut at $x=1$, so that the region to the right of a column is defined. We work with two colors, denoted by 0 and 1. For $1/H$ integral put
+\[
+ p_H(y)=\one_{\{0\le y\bmod H<H/2\}},\qquad
+ g_\rho(x)=\lfloor x/\rho+1/2\rfloor\bmod 2 .
+\]
+The basic pattern is $p_H(y)\xor g_\rho(x)$, where $\xor$ means addition modulo two. We call the value of $g_\rho$ the sign, and allow the entire pattern to be complemented. A change of sign is called a seam. Columns that already carry a fixed final pattern $\F$ are called holes.
+
+\paragraph{The idea.}
+To halve $H$ and $\rho$ we first put new seams at the midpoints of runs of constant sign. This is done by mixing very thin columns there, each of which translates everything on its right vertically by a half-integer multiple of $H$. A single horizontal movement in alternating lanes then halves $H$ while keeping the new spacing $\rho/2$. Two expenses require care.
+\begin{itemize}
+\item At a midpoint the color is uniform over a long distance on each row, but the recursion needs both colors in a thin column there. We start with a small fraction of the required column and import the rest in squares. Each previously prepared part supplies enough vertical motion to spread the next squares over the full height.
+\item The horizontal movement scatters the holes across different rows, and those pieces must be moved a long way. At the new seams the two colors are already close together. This allows additional recursive calls for vertical translations, which let us pack the pieces into squares, transfer the squares and undo the packing. We also use translations at the ends of segments, so that short gaps between segments do not require separate turns of the horizontal motion.
+\end{itemize}
+Every use of a recursive translation finishes its own column, and the widths of these columns are accounted for at each step.
+
+\subsection*{Use of artificial intelligence}
+AI agents found, checked and wrote the mathematics of this paper, without human mathematical input. A Codex agent running GPT-6.3 Astra found the construction and wrote the proof, a Gemini agent running Gemini~4 Neon contributed steps of Section~\ref{stages} and checked the argument, and Claude Opus~5.5 edited the exposition.
+
+\section{Elementary moves}\label{moves}
+
+A charge for an ideal operation means that its output on the specified input coloring can be approximated arbitrarily closely in $L^1$ by a smooth incompressible flow of at most that cost. An exterior action, when specified, applies to arbitrary colorings there. Charges add over a finite sequence of operations, since every smooth incompressible flow map acts isometrically on $L^1$, so errors add. The autonomous fields below can be run in arbitrarily short disjoint time intervals, by multiplying each by a nonnegative smooth function supported in its interval with integral equal to the desired duration. This preserves the charge. Boundary sets of area zero will be ignored.
+
+\paragraph{Translation and half turn.}
+A vertical translation by $q$ of one column, fixing the rest, has charge $2|q|$, by smoothing the horizontal indicator in the vertical velocity. A half turn of a rectangle of longer side $d$, fixing the exterior, has charge $O(d^2)$. To see this, in $[-1,1]^2$ put $P=(x^p+y^p)^{2/p}$ for even $p\ge2$, and set $Q=|\{P<1\}|$. Use the field $(Q/2)\chi(P)\nabla^\perp P$ for unit time, where $\chi$ is a smooth cutoff supported in $(0,1)$, equal to one on $[\delta,1-\delta]$, with $|\chi'|\le C/\delta$. On those levels the angular speed has magnitude $QP/|z|^2$, so the time for half a revolution is one by the polar area formula and central symmetry. The omitted area is $4-Q+2\delta Q$, arbitrarily small for large $p$ and small $\delta$. Convexity bounds $|D^2 P|_F$ by $\Delta P$ off the origin. Its integral is bounded by the boundary flux, uniformly in $p$, after excising a small disk at the origin. The gradient of $P$ is uniformly bounded, and the cutoff shells have area $O(\delta)$, so the charges are uniform. Conjugation by a linear map $T$ multiplies the bound by at most $|\det T|\|T\|\|T^{-1}\|$ in operator norms. This proves the assertion. These approximations agree exactly with the ideal maps off arbitrarily small exceptional sets.
+
+Turning the union of two congruent rectangles that share a full side, and then turning each, transposes them by translations. In particular, along a chain of $k+1$ grid squares of side $s$ we can exchange the two end squares at charge $O(ks^2)$, by adjacent swaps forward and then in reverse order omitting the last. All intermediate positions are restored. Even for two squares in the same row with unaligned horizontal separation $X\ge s$, the cost is $O(sX)$: approach in steps of $s$, close the last gap of width $<s$ by interchanging the gap and one square, using half turns of their union and of the pieces, exchange the squares and undo the approach. The same holds along a column.
+
+\paragraph{Local permutations.}
+Suppose a square of side $S$ is tiled by $2^n$ by $2^n$ squares. An arbitrary permutation of them by translations has charge $O((1+n)^2 S^2)$. To see this, index the tiles by $2n$ bits by interleaving the bits of the two grid coordinates. By the theorem of \citet{benes} on rearrangeable networks (see \citet{waksman} for a short proof), for $n\ge1$ every permutation of the indices is a composition of $4n-1$ layers, each of which transposes some pairs of indices differing in one specified bit. To implement a layer, bring its bit to the lowest place by adjacent permutations of bit positions, use disjoint neighboring swaps, and undo the bit permutations. A permutation of two adjacent bit positions permutes at most $4$ by $4$ equal subsquares within each of a collection of disjoint dyadic squares. It costs $O(S^2)$ in total by the preceding moves. This proves the bound.
+
+For later use, permuting a subset of area $E$ of these tiles and fixing the others costs at most
+\begin{equation}\label{sparse}
+ C(1+n)^3 S\sqrt{E}.
+\end{equation}
+First collect the subset in the lower left dyadic square of least side at least $\sqrt E$. Do this recursively, starting at the leaves. In a square of side $l$ and selected area $a>0$ let $d$ be the target side. Each child has already collected its tiles in a square of side at most $d$. If $2d\le l$, move the at most four $d$-squares at the lower left corners of the children to the lower left $2d$-square by at most four path transpositions, at charge $O(ld)$. Finish with a full permutation inside the $2d$-square at cost $O((1+n)^2 a)$. When $d=l$ no work is needed. At each depth $\sum l\sqrt a\le S\sqrt E$ by Cauchy--Schwarz. Permute inside the final compact square and undo the collection, proving \eqref{sparse}. Temporary displacements in such operations are harmless: the specified endpoint permutation is the identity on all unselected positions.
+
+\paragraph{Ordinary refinement.}
+On a column of width $B$, changing $p_H$ into $p_{H/2}$ costs $O(B+H)$ with fixed exterior. Subdivide the width into at most $1+B/H$ parts of width at most $H$ and swap the middle two quarters of each vertical period. Repeated refinement to a period $H/2^k$ therefore costs $O(kB+H)$.
+
+\begin{lemma}[Horizontal lanes]\label{lane}
+In a rectangle of width $W$ and height $h$, let $0<a\le h$ and $3a<W$. Assume that the coloring is constant in the leftmost $3a/2$ and constant also in the rightmost $3a/2$, possibly with different values. Translate one half of the height to the right by $a$ and the other to the left by $a$, taking incoming colors from the constant extension of the ends. This is possible with fixed exterior and charge $O(aW+h^2)$.
+\end{lemma}
+\begin{proof}
+In coordinates starting at the lower left put
+\[
+ \psi=\min\{y,h-y,hx/a,h(W-x)/a\}.
+\]
+Extend $(\psi-\delta)_+$ by zero and convolve at radius less than $\delta a/(10h)$ with a smooth mollifier. Use the rotated gradient with the appropriate sign for time $a$. It is compactly supported in the rectangle. Before convolution the total variation of the gradient is $O(W+h^2/a)$ by summing jumps on edges: the horizontal edges contribute $O(W)$, and the others have total length $O(h)$ and jumps $O(h/a)$. The variation cannot increase under convolution. The horizontal speed is bounded by one. At a fixed height away from the three lane edges, between $a/2$ and $W-a/2$, the field gives exactly the prescribed horizontal motion for all sufficiently small $\delta$. A backward trace either follows that motion all the way, or visits an end region of width $a/2$. In the second case the remaining horizontal distance is at most $a$, so the trace reads the same constant as the ideal motion, including when the latter uses the extension. This also handles points already in an end region. The outputs converge almost everywhere.
+\end{proof}
+
+\section{The recursion}\label{recursion}
+
+Let $m$ be a sufficiently large power of two and $J\ge1$ an integer. Set
+\[
+ K=2^{24}m,\quad V=mK,\quad \Lambda=\log_2 K,\quad Q=20\Lambda,
+ \qquad H_t=2^{-t}/m,\quad \rho_t=H_t/m,\quad w_t=\rho_t/K .
+\]
+Thus $Vw_t=H_t$. Use the auxiliary length $e_t=w_t/K^6$ and let $\F=p_\tau$ with $\tau=w_{J+Q}/K^{10}$. In a step of index $t$ we abbreviate $H_t,\rho_t,w_t,e_t$ to $H,\rho,w,e$. All periods divide one. The large constant in $K$ leaves room for the small squares used in Section~\ref{central}.
+
+\paragraph{Input and output.}
+A call of index $t$ takes one or more disjoint segments, each a column of width $n\rho$ with $n$ a positive integer. Everything between successive segments is $\F$. In the local horizontal coordinate of a segment the input away from holes is
+\[
+      p_H(y)\xor g_\rho(x).
+\]
+Cell $j$, $0\le j<n$, has horizontal interval $[j\rho,(j+1)\rho)$, with a hole of half-width $b_j$ at its center. Here
+\begin{equation}\label{bin}
+ b_j\in w\mathbb Z,\qquad 0\le b_j\le\rho/16 .
+\end{equation}
+A zero width is allowed. All holes have coloring $\F$. The active width $U$ is the sum of $\rho-2b_j$ over the cells. The promised output is $\F$ throughout the span, with everything on its left fixed and everything from its right edge to the cut translated vertically by
+\begin{equation}\label{output}
+                        VU/2 .
+\end{equation}
+Each cell contributes an integer multiple of $H$ to \eqref{output}. It will be important that intermediate operations need not have this divisibility. Indices strictly increase and are at most $J+Q$. We describe the construction by backward induction.
+
+\paragraph{Terminal calls.}
+For $t\ge J$ split each active part into columns of width $w$. Each carries one phase of $p_H$. Working from left to right, correct the sign if necessary by a translation of $H/2$ of just that column, apply ordinary refinement there to obtain $\F$, and translate everything on its right by $H/2$. Previous shifts only affect the sign of each unprocessed column. The charge per column is $O(H+w\log(H/\tau))=O(H)$, since $\log(H/\tau)=O(\Lambda)$. All holes retain their phase. This gives \eqref{output} at charge $O(VU)$.
+
+\paragraph{Prepared columns and pulses.}
+At $t<J$ a prepared column of width $B\in e\mathbb Z$, $B>0$, has coloring $\Prep=p_e$. Its processing consists of changing the coloring locally to an input with no holes of index $t+Q$, and then executing that call. We call this a narrow call. To initialize it put $\rho'=\rho_{t+Q}$ and $H'=H_{t+Q}$. Refine $p_e$ to $p_{2\rho'}$ at charge $O(B\Lambda)$, using $e\le B$. In each square of side $2\rho'$ rearrange the two horizontal colors into the required signs of $g_{\rho'}$ or its complement according to $p_{H'}$. This uses a bounded permutation on a four by four grid, since $2\rho'$ divides $H'/2$ and $B$. The charge is $O(B)$. The new call has active width $B$, so the result is $\F$ and the right exterior translates by $VB/2$. We call this translation a pulse. The cost of the narrow call itself will be counted in the tree, and its initialization is counted here.
+
+Thus a prepared column can be divided and used at different times to give any required succession of positive pulses $s$ whose sum is $VB/2$ and whose corresponding widths $2s/V$ are multiples of $e$. Every such pulse is a multiple of $e$. Unspent parts of the column remain prepared under any of these shifts, and finished parts stay finished. On either side of the entire column the action of a pulse is independent of the order of its parts. Throughout we use each part at most once and finish all of them.
+
+\paragraph{Grids.}
+We work with aligned translates of squares on the mesh $e$ at this step, using mesh $e/2$ to form the pattern $\Prep$ from ordinary colors. A prepared or finished square of side $e$ is moved as a single symbol, and its pattern is preserved under translations by grid vectors. This avoids costs depending on $\tau$ in the local permutations. The ratio $H/e$ is polynomial in $K$, so a permutation supported in a box of diameter $O(R)$, $e\le R\le H$, costs $O(R^2\Lambda^2)$ by the full estimate in Section~\ref{moves}. Enlarge the box to an aligned square of dyadic side in mesh units, fixing any additional cells. The estimate applies on the torus, since all such local squares can be taken of side less than one for large $m$. In particular, for positions in a strip of width $O(R)$ extending through the whole height, permutations acting within horizontal blocks of height $R$ cost $O(R\Lambda^2)$ over the whole height. Here and below, statements about a grid permutation concern its endpoints. It may temporarily move other material, which it restores exactly in the ideal operation.
+
+\section{A new seam inside a run of constant sign}\label{central}
+
+\begin{lemma}\label{mid}
+Suppose two centers, separated by $\rho$, have disjoint neighborhoods of horizontal radius $\rho/4$ with opposite phases of $p_H$ throughout. We can make a centered hole of full width $3w$ at each, giving a pulse of $3H/2$ to the right of each hole. The exterior action is the sum of these shifts on all material outside the two holes. This step uses narrow calls of total active width $6w$ and has additional charge $O(w\Lambda^3)$, including their initializations.
+\end{lemma}
+
+\begin{proof}
+At each center reserve a core of width $w$ and an arm of width $w$ immediately to each side. The arms are kept free of all exchanges until the correction at the end. All space used in that neighborhood to the left and right of the three columns is called the left and right work space.
+
+\paragraph{Initial preparation at both centers.}
+Let $\delta=w/m$. Prepare a width $4\delta$ in each core, in corresponding positions. The two columns have opposite ordinary colors at each height. Interchanging the rows on which the first differs from $\Prep$ gives $\Prep$ and its complement. The complement is changed to $\Prep$ by swapping half-periods within tiles. By \eqref{sparse} on successive height-$2\rho$ blocks, using a $2\rho$-square centered horizontally between the centers, the exchanges cost $O(\Lambda^3\sqrt{\rho\delta})=O(w\Lambda^3)$, since $\rho\delta=(K/m)w^2$ and $K/m=2^{24}$. Here $2\rho$ divides $H/2$.
+
+For each
+\[
+        a=2,4,8,\ldots,m/4
+\]
+we will spend a prepared width $a\delta$ in the core to distribute a fresh width $b=2a\delta$ there. Set
+\begin{equation}\label{scales}
+ D=a\delta V/2=a\rho/2,\qquad
+ p=\sqrt{bD}=2D/\sqrt V .
+\end{equation}
+Both $D/p$ and $p/b$ equal $\sqrt V/2$, a power of two. In each left work space allocate successive strips of widths $p$, ordered from the smallest next to the arm to the largest farther left. Their total width is less than $2p_{\max}<\rho/1000$. In the corresponding strip prepare the squares of side $p$ at heights $[jD,jD+p)$ for all integers $j$. Each square is initially of one color, since $D$ divides $H/2$, and corresponding squares at the two centers are opposite. Bring them together by path swaps, permute their tiles to obtain $\Prep$ in both, and undo the approach. Per pair this costs $O(p\rho+p^2\Lambda^2)$. Over the height the charge for this $a$ is
+\[
+       O((p\rho+p^2\Lambda^2)/D)=O(w\Lambda^2),
+\]
+using $p\rho/D=2\rho/\sqrt V=O(w)$ and $p^2/D=b\le w$. Up to now all unprepared cells are unchanged.
+
+We complete the centers one after the other. For the second center use the same description in the frame translated by the first. Its incoming translation of $3H/2$ preserves all prepared positions and patterns, and only changes the common ordinary sign. We describe the operation at one center.
+
+\paragraph{Successive distributions.}
+Of the initial $4\delta$, save $2\delta$ until the end and use $2\delta$ in the first distribution. Thereafter the width obtained in one distribution supplies the next one. Designate disjoint positions in the core for the fresh widths, placing the initial $4\delta$ at the right edge and allocating the fresh widths in order from right to left. Thus any ordinary region in the core awaiting a fresh width is fixed by earlier pulses. All widths fit exactly, since
+\[
+                 4\delta+\sum_a 2a\delta=w .
+\]
+The width $a\delta$ supplies a total pulse $D$. Move the prepared squares for this $a$ to the inner edge of the left work space, still at heights $[jD,jD+p)$. This is a horizontal permutation within distance $2p$ (extend the translation to a permutation of the union if the positions overlap), and so costs $O(p^2\Lambda^2/D)$. Earlier squares have been removed and later strips are untouched.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=.87cm,y=.87cm,>=Latex,font=\small]
+\definecolor{stock}{HTML}{18655F}
+\definecolor{moving}{HTML}{B94D26}
+\foreach \i/\title in {0/{Initial},1/{First exchange},2/{Pulse of $d/2$},3/{Return}} {
+  \begin{scope}[shift={({4.45*\i},0)}]
+   \fill[black!7] (0,0) rectangle (3.5,3.0);
+   \fill[black!21] (1.55,0) rectangle (1.95,3.0);
+   \foreach \y in {0,1.5,3.0} {\draw[black!40,densely dashed] (0,\y)--(3.5,\y);}
+   \fill[stock] (.95,0) rectangle (1.55,.72);
+   \draw[black!55] (0,0) rectangle (3.5,3.0);
+   \node at (1.75,3.38) {\title};
+   \ifcase\i
+    \fill[moving] (.35,0) rectangle (.95,.72);
+    \draw[<->] (.35,.95)--(1.55,.95) node[midway,above]{$u$};
+    \draw[<->] (3.05,0)--(3.05,3) node[midway,fill=black!7,inner sep=1pt]{$d$};
+   \or
+    \fill[moving] (1.95,0) rectangle (2.55,.72);
+    \draw[->,thick,moving] (.65,.84) to[bend left=42] (2.25,.84);
+   \or
+    \fill[moving] (1.95,1.5) rectangle (2.55,2.22);
+    \draw[->,thick,moving] (2.25,.28)--(2.25,1.38);
+   \or
+    \fill[moving] (.95,1.5) rectangle (1.55,2.22);
+    \draw[->,thick,moving] (2.25,2.34) to[bend right=25] (1.25,2.34);
+    \draw[<->] (3.05,0)--(3.05,1.5) node[midway,fill=black!7,inner sep=1pt]{$d/2$};
+   \fi
+  \end{scope}
+}
+\end{tikzpicture}
+\caption{One distribution step, over one vertical period $d$.}
+\label{fig:distribution}
+\end{figure}
+
+Initially the prepared rectangles have width $u=p$, height $p$ and vertical spacing $d=D$. At a general step they lie at the inner edge of the left work space and have
+\[
+        u=bd/p,\qquad\text{heights }[jd,jd+p).
+\]
+For $d>p$, send the outer half of each by horizontal exchange to the inner edge of the right work space at the same height. Use a pulse $d/2$ from the allocated supply. The transported pieces are now at heights $[jd+d/2,jd+d/2+p)$. Bring them back by horizontal exchange to the left, aligned in $x$ with the retained halves. This restores the description with $u$ and $d$ both halved. Figure~\ref{fig:distribution} shows this step: the two colors there mark the two halves of a prepared rectangle, the gray band is the core with its arms, and only the right work space moves vertically relative to the left. Only ordinary material is used in the exchanges with the prepared pieces. The gap between the work spaces has width $3w$. Tiling the rectangles by squares of side $u/2$ gives charge
+\[
+                  O((u+w)p/d)=O(w)
+\]
+per step by horizontal path swaps. All these operations finish within the neighborhoods reserved at the start.
+
+At $d=p$ the material forms a full column of width $b$. Exchange it into its designated ordinary position in the core at charge $O(w\Lambda^2)$, using horizontal permutations only within distance $O(w)$. The pulses used sum to $D-p$. Use the remaining $p$ from the allocated supply. The fresh prepared width remains ready even if shifted. After the last distribution, process both the last fresh width and the initial $2\delta$ held in reserve. The entire core has become $\F$, giving total pulse $H/2$. The smallest pulse subdivision $p$ corresponds to a width $2p/V$, a multiple of $e$ by \eqref{scales} and $D\ge\rho$. All positions, heights and widths in the distributions are on the $e$-grid.
+
+\paragraph{Exact correction outside the core.}
+The arms now have opposite ordinary patterns, because the right one has been shifted by $H/2$. Prepare both locally at cost $O(w\Lambda^2)$. Processing them will give two more pulses of $H/2$ each. We use these to fix the ordinary colors in the work spaces.
+
+The work spaces now consist entirely of ordinary colors. They are complementary at corresponding positions separated vertically by $H/2$. Indeed, just after the initial preparation the sets occupied by prepared tiles were invariant under this shift, and all remaining colors were complementary in this sense. All subsequent distributions use exchanges commuting with this shift, and all pulses preserve the property. A narrow call replaces a full prepared column by a full finished column. This proves the assertion, since prepared and finished tiles are kept as separate symbols.
+
+The desired colors in the work spaces are the original left color and the toggled right color. Thus at each horizontal grid position all errors can be corrected by transpositions between heights $y$ and $y+H/2$ modulo $H$. Pair left and right grid columns at equal distances from the three reserved columns. On the four positions given by this pair and the two heights, we can make either or both of the two vertical transpositions by horizontal swaps before, between and after the two arm pulses. Indeed, on the work spaces each pulse shifts the right side by $H/2$. A horizontal swap between the pulses, taken together with the pulses, gives a diagonal transposition on the four positions modulo $H$. Conjugating by a horizontal swap on one row gives a single vertical transposition. The two diagonal transpositions followed by swaps in both rows give both vertical transpositions. We make these choices simultaneously and $H$-periodically. This uses the actual two positive pulses, with exact additional displacement $H$ to the right on arbitrary exterior data.
+
+To bound the cost of these horizontal layers, note that a wrong tile must lie in one of the work space positions used for preparation or for a later exchange, shifted vertically by the subsequent pulses on its side. This follows by considering the last exchange involving the tile: a tile that always stays in the same work space and is never used in a permutation has the correct color. Include in the cover the paired positions across the core and at offset $H/2$. The full strips used at distance $O(w)$ cost $O(w\Lambda^2)$. The initial squares and their placement at the inner edge cost $O((p+w)^2\Lambda^2/D)$ for each $a$, which is $O(w\Lambda^2)$. For a step with widths $u$ the positions occur in strips of width $O(u)$ at distance $O(w+u)$, with a bounded number of height-$p$ intervals per $d$. An arbitrary horizontal mask in these rectangles costs at most
+\[
+             O\big(\Lambda^2 (w+u)p/d\big)
+\]
+over the height. Indeed $p\ge 2^{13} w$ and $p\ge u$, so we may subdivide in height into blocks of size $\max(w,u)$ and use local permutations. Overlaps of the cover present no problem, since each required horizontal swap can be assigned to one covering set together with its partner. For a fixed distribution
+\[
+      \sum_{d>p}(u+w)p/d\lesssim b\Lambda+w,
+\]
+since $up/d=b$ and $p/d$ is geometric. The sum of the $b$ is less than $w$ and there are $O(\Lambda)$ distributions. Thus the total additional charge is $O(w\Lambda^3)$, including preparation, correction and narrow initializations. Only the two cores and four arms were used for these calls. Outside the new holes the exact indicated phase shifts now hold.
+\end{proof}
+
+\section{From the input to the horizontal movement}\label{stages}
+
+We describe a nonterminal call. To \emph{retire} a cell means to finish the entire cell by narrow calls. Its two active parts have equal widths and opposite signs. Exchange corresponding rows of the two parts to form $\Prep$ and its complement as before, then change the complement to $\Prep$ locally. This costs $O(\rho\Lambda^2)$ including initializations. The corresponding narrow calls translate the right exterior by an integer multiple of $H$ in total, since each part has width a multiple of $w$. The second part stays prepared during the first call, and any hole in the cell stays finished.
+
+Retire all cells with $b_j>\rho/1024$. On each remaining interval of cells retire the first cell if its original index was odd. If the remaining length is an even positive number of cells, retire the last one. Thus every surviving segment starts at an even index, has odd length in cells, and has the prescribed sign pattern in its own coordinate. A segment of one cell is allowed. The gaps consist of $\F$ and have width at least $\rho$, as holds initially for any gaps passed from the preceding step. The root and each narrow input have no gaps. Form groups by joining successive segments across gaps of width $<H$. A group starts and ends with a surviving segment. Longer gaps and any outer finished intervals are left out. We handle one group at a time. Each operation below sends a multiple of $H$ to the right of the group when complete, so all other groups remain valid.
+
+\paragraph{Additional seams.}
+In a surviving segment of width $W=n\rho$ use Lemma~\ref{mid} at the $n-1$ centers $j\rho$, $1\le j<n$, paired consecutively. Their neighborhoods do not touch the old holes. Before a pair is used the two centers have opposite signs, since completed pairs have supplied multiples of $H$. Off all holes the result is
+\begin{equation}\label{middle}
+       p_H(y)\xor\big(\lfloor 2x/\rho\rfloor\bmod 2\big).
+\end{equation}
+Indeed, the two halves of cell $j$ have had their signs toggled $j$ times. The total pulse of the segment at this step is a multiple of $H$, because $n$ is odd.
+
+Set
+\[
+    r=\rho/2,\qquad h=H/2,\qquad a=r/2,\qquad w'=w/2=r/K .
+\]
+At the seams $ir$ of \eqref{middle}, $1\le i<2n$, denote the half-widths of holes by $d_i$. They are $3w/2$ for even $i$ and the old $b_{(i-1)/2}$ for odd $i$. Put $d_0=d_{2n}=0$. Thus $d_i\in w'\mathbb Z$ and $d_i\le r/512$.
+
+\paragraph{Horizontal movement.}
+On each height-$h$ block in the entire group use Lemma~\ref{lane}. Move to the left by $a$ where $p_H=p_h$, and to the right by $a$ elsewhere. Call these lanes $\mathcal L$ and $\mathcal R$. Each occupies half the block. The end intervals of length $3a/2$ have constant ordinary colors on the block, since the nearest hole center is at distance $r$ and $3a/2=3r/4$. For a group of span $S$ the total charge of this motion is $O(S/m+H)$.
+
+The desired new ordinary pattern on the segment is
+\begin{equation}\label{new}
+                     p_h(y)\xor g_r(x).
+\end{equation}
+Indeed, in an unbroken region of \eqref{middle} we read the left lane at $x+a$ and the right lane at $x-a$, whose bit in the old pattern is the opposite. At each new center
+\[
+      l_j=(j+1/2)r,\quad 0\le j<2n,
+\]
+the half-widths of finished material are as follows:
+\begin{equation}\label{split}
+ \begin{array}{c|cc}
+ &\mathcal L&\mathcal R\\ \hline
+ l_j&d_{j+1}&d_j .
+ \end{array}
+\end{equation}
+Apart from these pieces and the end errors described next, the segment has \eqref{new}.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=.95cm,y=.78cm,>=Latex,font=\small]
+\definecolor{hole}{HTML}{156B62}
+\foreach \shift/\title in {0/{Before the movement},5/{After the movement},10/{After reassembly}} {
+  \begin{scope}[shift={(\shift,0)}]
+    \foreach \y in {0,1,2,3}{
+     \fill[black!3] (0,\y) rectangle (4,\y+1);
+     \ifnum\shift=0
+       \ifnum\y<2
+         \fill[black!23] (1,\y) rectangle (2,\y+1) (3,\y) rectangle (4,\y+1);
+       \else
+         \fill[black!23] (0,\y) rectangle (1,\y+1) (2,\y) rectangle (3,\y+1);
+       \fi
+       \foreach \j/\b in {1/.14,2/.08,3/.2}{\fill[hole] (\j-\b,\y) rectangle (\j+\b,\y+1);}
+     \else
+       \ifodd\y
+          \fill[black!23] (0,\y) rectangle (.5,\y+1) (1.5,\y) rectangle (2.5,\y+1) (3.5,\y) rectangle (4,\y+1);
+       \else
+          \fill[black!23] (.5,\y) rectangle (1.5,\y+1) (2.5,\y) rectangle (3.5,\y+1);
+       \fi
+       \pgfmathtruncatemacro{\hh}{(\shift==5)*((\y==1)||(\y==2))}
+       \foreach \j/\b in {1/.14,2/.08,3/.2}{\fill[hole] (\j-.5+\hh-\b,\y) rectangle (\j-.5+\hh+\b,\y+1);}
+     \fi
+    }
+    \foreach \y in {1,2,3}{\draw[white,thick] (0,\y) --(4,\y);}
+    \draw[black!50] (0,0) rectangle (4,4);
+    \node at (2,4.55){\title};
+  \end{scope}
+}
+\foreach \y in {0,3}{\draw[<-,thick] (-.9,\y+.5)--(-.1,\y+.5);}
+\foreach \y in {1,2}{\draw[->,thick] (-.9,\y+.5)--(-.1,\y+.5);}
+\end{tikzpicture}
+\caption{The lanes over two original cells, in four rows of height $H/4$.}
+\label{fig:lanes}
+\end{figure}
+
+\paragraph{End corrections.}
+Figure~\ref{fig:lanes} shows the lanes over two original cells, with the neighboring holes omitted: finished material is green, end colors are drawn after their correction, and the last picture shows the reassembled pieces before the widths from the reserves of Section~\ref{reassembly} are added. Consider an internal gap $[X,Y)$ in group coordinates, of width $D=Y-X\ge\rho$. In $\mathcal L$, the incoming width $a$ at $[X-a,X)$ has $\F$ and needs $p_h$. The outgoing width $a$ at $[Y-a,Y)$ has $p_H=p_h$ and needs $\F$. Swap these two strips on $\mathcal L$. In $\mathcal R$, at $[X,X+a)$ the outgoing color is $1-p_H=p_h$, and at $[Y,Y+a)$ the incoming $\F$ needs that color. Swap the two strips on $\mathcal R$. These statements follow from \eqref{middle}, since every segment starts with bit zero and ends with bit one. Neither swap touches any of the pieces \eqref{split} on the lane being corrected. Since $a$ divides $h/2$ and $D$, the exchanges use $O(1/a)$ pairs of $a$-squares at distance $D$, at charge $O(D)$ in all.
+
+At a clipped left or right end of a group the incoming lane instead reads the ordinary end color by constant extension, and needs to be toggled in the corresponding width-$a$ interval. At the left end the incoming lane $\mathcal R$ consists of $[h/2,3h/2)$ modulo $H$, and at the right end the incoming lane $\mathcal L$ consists of $[3h/2,5h/2)$ modulo $H$. In each case interchange the two adjacent parts of height $h/2$ with opposite values of $p_H$ by half turns. The charge over the whole height is $O(H)$ per group. The gaps are now entirely $\F$, and \eqref{new} with \eqref{split} holds on the segments.
+
+\section{Vertical exchanges and reassembly}\label{reassembly}
+
+Throughout this section the patterns inside the group are periodic in height with period $H$. We work on this period for permutations, with identical operations on all copies. The only external effects are the actual positive translations to the right of the group.
+
+\paragraph{Reserving columns for vertical exchanges.}
+At each $l_j$ put
+\begin{equation}\label{reserve}
+  g=2^{\lceil\log_2(400\Lambda)\rceil}w',\qquad q_j=4(d_j+d_{j+1}+g).
+\end{equation}
+Reserve an interval of width $g$ on each side, at distances from $q_j$ to $q_j+g$ from the center. For all sufficiently large $m$, $g\le r/4096$ and $q_j+g<r/32$. These intervals are disjoint from the pieces in \eqref{split}, and they lie in ordinary material of opposite signs. Prepare the two intervals by swapping rows only where the first pattern differs from $p_{2g}$. These selected rows are unions of aligned height-$g$ rows, since $g$ divides $h/2$. Thus the swaps cost $O(q_j)$, by moving $g$-squares. Complement the second pattern by translating it by $g$ on its interval alone if needed, and refine both patterns locally to $p_e$. The total charge is $O(q_j\Lambda)$. Each interval can supply at least $100\Lambda$ pulses of size $H$, since $Vg/2$ is an integer multiple of $H$ and at least $100\Lambda H$. Finish the left interval by its entire narrow call first.
+
+Across the right interval we can now exchange a collection on its left at height $y+t$ with a collection on its right at height $y$, horizontally paired by any prescribed grid permutation, with all heights read modulo $H$. Here $0<t<H$. Use a pulse $t$, exchange the paired positions horizontally, and use a pulse $H-t$. Other positions are unchanged modulo $H$, except that the spent prepared width has become $\F$. The two pulses take place in successive subcolumns of the right interval. Their positions within it do not matter, since the horizontal exchange fixes the whole interval. In particular, we can use the operation also to invert a previous exchange by spending another full $H$. The exterior displacement is $H$, also on data of longer period or of no prescribed period to the right of the group.
+
+\paragraph{Where to put the pieces.}
+Work on the right lane only. At $l_j$, move the two halves of the finished piece of half-width $d_j$ into temporary intervals on their respective sides, at distances from $d_j+d_{j+1}$ to $2d_j+d_{j+1}$, by swaps with ordinary material. This restores the ordinary pattern at the center on this lane. The swaps cost $O(q_j)$ for the whole height, by subdividing into squares of side $d_j$ for $d_j>0$ and using path swaps of lengths $O(q_j/d_j)$ in grid units. Since $h/2$ may not be a multiple of $d_j$, for a last remainder of height less than $d_j$ one moves a full square into position and exchanges just that part, using half turns of rectangles in the adjacent squares. No reserve is moved at the end of a swap. For $1\le i<2n$, exchange the two temporary pieces at $l_i$ with the central intervals of width $d_i$ on either side of $l_{i-1}$, taking \emph{opposite} sides. These exchanges are disjoint as permutations. The ordinary material sent back has the correct sign, since neighboring centers have opposite changes of sign. There is no exchange across the two ends of a segment, because $d_0=d_{2n}=0$. What these exchanges leave at $l_j$ is the same finished half-width $d_{j+1}$ on both lanes. The next lemma bounds the cost.
+
+\begin{lemma}\label{compress}
+The exchange for $i$ costs $O((q_{i-1}+q_i)\Lambda)$ in horizontal operations and uses at most $2\Lambda$ of the available full $H$ pulses at each of the two centers.
+\end{lemma}
+\begin{proof}
+Skip a zero width. Put $s=r/32$. Take $B$ to be the smallest dyadic length at least
+\[
+        \max\{2q_{i-1},2q_i,\,2s^2/h\}.
+\]
+It is at most an absolute constant times $q_{i-1}+q_i$, since $2s^2/h=O(r/m)=O(w')$. If $B\ge s$, exchange the two pairs of width-$d_i$ pieces directly by horizontal swaps of charge $O(r)=O(B)$, as for the temporary intervals. Otherwise put
+\[
+                  D=s^2/B .
+\]
+Then $B<s\le D\le h/2$, all three are dyadic, and $D$ divides $h/2$. Both centers use the same $B,s,D$. The right lane is a union of whole height-$D$ blocks.
+
+At each center mark a column of width $B$ immediately to the left of the right reserved interval. Put the two width-$d_i$ pieces to be exchanged into the rightmost $2d_i$ of this column by horizontal swaps on the right lane, ordered so that matching positions are to be transposed. These destination strips are disjoint from the original two pieces, since $q_i-2d_i\ge 2d_i+d_{i+1}$ and $q_{i-1}-2d_i\ge d_i$. The swaps cost $O(B)$ as above. The rest of the width $B$ is padding, which we track together with the pieces. The left reserve is already finished and may safely be used for storage.
+
+Compress this width-$B$ column on each selected $D$-block into one square of side $s$. Start with width $u=B$ and vertical spacing $d=s$. At an intermediate step the material to be compressed is in rectangles of width $u$ and height $s$, abutting the left side of the right reserved interval. Their bottoms are at the multiples of $d$ in the block, with $u/d=B/s$. For $d<D$, take each successive pair of such rectangles. Use one vertical exchange at offset $d$ for all pairs, moving the upper rectangles across the reserved interval into width $u$ just on its right, at the heights of the lower rectangles. Then exchange them horizontally back to the left, just beside the lower rectangles. This doubles $u$ and $d$ and restores the description. The horizontal range used on either side of the reserved interval is at most $s$. The interval's own width $g$ satisfies $g\le B$, and the working neighborhoods of the two centers are disjoint. The cost of the horizontal exchanges for a step over the whole height is $O(us/d)=O(B)$, by tiling the rectangles with squares of side $u$ and using path swaps. This includes the horizontal part of the vertical exchange. At the end $u=s$ and $d=D$.
+
+The square now consists of $s/B$ strips of width $B$, with the marked data on their rightmost $2d_i$. Their order is the same at the two centers, since each fold preserves the order inside each width $B$ and uses the same sequence of block permutations. In each square gather just the marked strips to its right edge. Do this by successive doubling: in two adjacent blocks of width $U$ with data in a suffix of length $v$ of each, move the first suffix immediately to the left of the second by a swap with the padding there. This is possible since $v/U=2d_i/B\le1/2$. The charge is $O(Us)$ by horizontal swaps as above. Each doubling level thus costs $O(s^2)$ in the square, for $O(\Lambda)$ levels. Exchange the two gathered strips between the two squares at charge $O(rs)$ and undo the gathering. The padding returns by the identity. Per unit height the cost is
+\[
+           O\big((rs+s^2\Lambda)/D\big)=O(B\Lambda).
+\]
+Invert the two packings and the initial local permutations. Each vertical exchange in the inverse uses a fresh full pulse, as explained above. Since the permutations and marked positions are periodic modulo $H$, the net result on the group is exactly the desired exchange and the spending of the reserved widths. There are $2\log_2(s/B)\le 2\Lambda$ vertical exchanges at each center, including the inverse. This proves the lemma.
+\end{proof}
+
+\paragraph{Completion of the stage.}
+Each center belongs to at most two pairs, so this uses fewer than $100\Lambda$ full pulses. Finish the unused prepared widths, each generating an integer multiple of $H$. All required pulse subdivisions are permitted: for a split of $H$ we use the dyadic spacings $d\ge s=r/32$ above, and for each such $t_*=d$ both $2t_*/V$ and $2(H-t_*)/V$ are multiples of $e$. The widths in \eqref{reserve} and the dyadic blocks in the exchanges are also on the grid. Horizontal operations preserve the internal phase of every finished tile.
+
+For each $j$ move the two finished reserves to the center by swaps with ordinary material on their own respective sides, at charge $O(q_j)$ by horizontal swaps. The result in the segment is \eqref{new} with holes of half-width
+\begin{equation}\label{nextwidth}
+                     b'_j=d_{j+1}+g
+\end{equation}
+at the new centers. These are multiples of $w'$ and at most $r/16$, as required. All narrow initializations from the reserves are included in $O(\Lambda\sum_j q_j)$.
+
+Make one continuing call of index $t+1$ on the segments of the group, with these holes and their intervening finished gaps. All horizontal rearrangements have acted within the group at their endpoints. Every pulse before the continuing call is accounted for by a narrow call of the corresponding width. The retired cells, the $3w$ widths of Lemma~\ref{mid}, and the $2g$ at each new center give exactly the decrease in active width before the continuing calls. In fact each old hole remaining after retirements occurs once in \eqref{nextwidth}, and so does each additional hole from Lemma~\ref{mid}. Consequently
+\begin{equation}\label{tree}
+      \sum_{\text{children, narrow and continuing}} U_{\rm child}
+            = U .
+\end{equation}
+Each continuing call gives a right pulse that is a multiple of $h$, but not a priori a multiple of $H$. In fact the active width of a group before the new seams is a multiple of $2w$, the widths from Lemma~\ref{mid} in that group sum to a multiple of $2w$, and $2g$ is a multiple of $2w$. Thus the continuing call gives a multiple of $H$ as well. This justifies the independence of the groups. Finished gaps outside them are preserved. Every child pulse reaches the entire right exterior of the parent, so \eqref{tree} proves \eqref{output}. This completes the induction.
+
+\section{Summing over the tree}\label{charges}
+
+Start with the segment of width one at $t=0$ and no holes. To obtain its input, refine $p_1$ to $p_{2\rho_0}$ and permute in squares of side $2\rho_0$ as in the narrow initializations. This costs $O(\Lambda)$. All calls form a finite tree whose root has active width one. By \eqref{tree}, terminal active widths sum to one and the terminal charge is $O(V)$. At any one index the active widths sum to at most one, since those calls are incomparable under descent. Thus the sum of widths of their cells, excluding the gaps between segments but including the holes in the cells, is at most $8/7$ by \eqref{bin}.
+
+We now estimate the widths, accounting for gaps, including gaps that merge. All sums below count occurrences in the tree. Let $M$ be the sum of widths added to holes by all the midpoint and reserve operations. At one index $t<J$ there are $O(1/\rho_t)$ cells, each producing at most one midpoint on average and two new centers. Thus
+\begin{equation}\label{birth}
+        M\lesssim J\Lambda/K .
+\end{equation}
+By \eqref{nextwidth} each old half-width that is not removed passes to exactly one new half-width and never decreases while it continues. We can therefore track each increment until it is removed or reaches a terminal call. In particular the total width $P$ of cells retired for $b_j>\rho/1024$ is at most $512M$. Also, each increment lasts for at most $O(\Lambda)$ indices: at its creation the half-width contribution is at least the new $w'$, and the allowed half-width is at most the local pitch divided by 16, which halves at every continuing step. Consequently the sum of all hole widths in all input segments is $O(\Lambda M)$.
+
+\paragraph{Segment counts and retirements.}
+Let $E_t$ denote the number of entries at index $t$, counting the root and all narrow calls but excluding continuing calls. The total width of narrow calls born from one index is at most one, by additivity of active widths. Each has width at least $e_t$ if made from index $t$, while $H_{t+Q}/e_t=m/K^{13}\le K^{-12}$. Hence
+\begin{equation}\label{entry}
+        \sum_t E_t H_t\le 1/m+J K^{-12}.
+\end{equation}
+Write $S_t$ for the number of input segments and $P_t$ for the number of cells removed by the large-hole test at index $t$, with $P_t=0$ at terminal indices. A removal splits at most one segment, and trimming the ends cannot split a segment. Thus $S_{t+1}\le S_t+P_t+E_{t+1}$. Multiplying by $\rho_{t+1}=\rho_t/2$ and summing, using $S_0=E_0$, gives
+\[
+        \sum_t S_t\rho_t\le 2\sum_t E_t\rho_t+P .
+\]
+After the test at $t$ there are at most $S_t+P_t$ segments to trim, with at most two extra cells trimmed per segment. The total width $R$ of all retired cells, including their old holes, therefore satisfies
+\begin{equation}\label{retire}
+       R\lesssim P+\sum_t E_t\rho_t\lesssim m^{-2}+J\Lambda/K .
+\end{equation}
+
+\paragraph{Groups and gaps.}
+Let $C_t$ be the number of calls of index $t$. Write $D_t$ for the number of internal gaps left out in grouping because they have width at least $H_t$, with $D_t=0$ at terminal indices. Any such gap consists of cells retired at this or earlier indices along the sequence of continuing calls, and they are permanently omitted from further groups in this sequence. A narrow call starts with no gaps. Thus $\sum_t D_tH_t\le R$, even if gaps have merged. Since $C_{t+1}\le C_t+D_t+E_{t+1}$, summing with weights $H_t$ as before bounds the sum of $H_t$ over all groups by
+\[
+      \sum_t(C_t+D_t)H_t\le 2\sum_t E_tH_t+2R .
+\]
+A retired cell of width $\rho_s$ can occur in a short internal gap at index $t\ge s$ only while $\rho_s<H_t=m\rho_t$, and such occurrences lie on just one sequence of continuing calls. Hence the sum of lengths of short internal gaps is $O(\Lambda R)$. The sum of group spans in the horizontal movements is $O(J+\Lambda R)$. This argument does not require the physical spans of all calls at a given index to be disjoint.
+
+\paragraph{Total.}
+Retiring cells costs $O(\Lambda^2 R)$ outside their narrow calls. The midpoint operations cost $O(J\Lambda^3/K)$ by Lemma~\ref{mid}. The lane movements, including the end corrections, cost
+\[
+       O\big((J+\Lambda R)/m+\textstyle\sum_t E_t H_t+R+\Lambda R\big).
+\]
+In \eqref{reserve} the sum of the $q_j$ over all steps is $O(\Lambda M+M)$, by the count of hole widths and of new material. Lemma~\ref{compress} and the remaining costs of Section~\ref{reassembly} therefore total $O(\Lambda^2 M)$. This accounts for all initializations as well as all uses of horizontal permutations. Adding the terminal charge $O(V)=O(m^2)$ and using \eqref{birth}--\eqref{retire},
+\begin{equation}\label{estimate}
+       \cA\lesssim m^2+J\Lambda^3/m .
+\end{equation}
+
+Choose $J=\lceil\log_2(4/\eps)\rceil$ and $m$ the least power of two above $J^{1/3}(1+\log J)$. For sufficiently small $\eps$ this satisfies all size requirements, and \eqref{estimate} gives the bound of Theorem~\ref{main}. The ideal result is $p_\tau$ with $\tau\le\eps/4$. For these fixed parameters take a smooth realization with $L^1$ error less than $\pi\eps^2/16$. The oscillation of a periodic primitive of $p_\tau-1/2$ is $\tau/4$. Integrating along the vertical chords of any lifted disk bounds the deviation of its occupied fraction from $1/2$ by
+\[
+                \frac{2\eps(\tau/4)}{\pi\eps^2}+\frac1{16}<\frac14 .
+\]
+This completes the proof. \hfill$\square$
+
+\begin{thebibliography}{6}
+
+\bibitem[Bene\v{s}(1964)]{benes}
+V.~E. Bene\v{s}.
+\newblock Optimal rearrangeable multistage connecting networks.
+\newblock \emph{Bell System Tech. J.}, 43(4):1641--1656, 1964.
+
+\bibitem[Bou-Rabee and Cooperman(2026)]{BC}
+A.~Bou-Rabee and W.~Cooperman.
+\newblock Superexponential mixing with shears and rotations.
+\newblock arXiv:2612.03858, 2026.
+
+\bibitem[Bressan(2003)]{bressan}
+A.~Bressan.
+\newblock A lemma and a conjecture on the cost of rearrangements.
+\newblock \emph{Rend. Sem. Mat. Univ. Padova}, 110:97--102, 2003.
+
+\bibitem[Leccese(2026)]{leccese}
+G.~M. Leccese.
+\newblock Mixing estimates beyond {B}ressan's conjecture.
+\newblock arXiv:2612.11075, 2026.
+
+\bibitem[Waksman(1968)]{waksman}
+A.~Waksman.
+\newblock A permutation network.
+\newblock \emph{J. ACM}, 15(1):159--163, 1968.
+
+\end{thebibliography}
+
+\end{document}
