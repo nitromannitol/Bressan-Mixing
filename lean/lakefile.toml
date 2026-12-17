@@ -1,6 +1,6 @@
 name = "Bressan"
 defaultTargets = ["Bressan", "Solution", "Superexponential", "SuperexponentialSolution",
-  "DoubleLogSolution"]
+  "DoubleLogSolution", "TwoThirds"]
 
 [[require]]
 name = "mathlib"
@@ -15,6 +15,10 @@ name = "Bressan"
 # self-contained: it imports only Mathlib.
 [[lean_lib]]
 name = "Superexponential"
+
+# The formalization of *Mixing at cost (log 1/eps)^(2/3+o(1))*. It imports `Superexponential`.
+[[lean_lib]]
+name = "TwoThirds"
 
 # The Mathlib-only statement file for comparator. Its proofs are `sorry` by design,
 # so it is not a default target; build it with `lake build Challenge`.

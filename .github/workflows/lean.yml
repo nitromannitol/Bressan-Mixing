@@ -40,7 +40,7 @@ jobs:
       - name: Download the Mathlib cache
         run: lake exe cache get
 
-      - name: Build both libraries and the solution files from scratch
+      - name: Build all three libraries and the solution files from scratch
         run: |
           set -o pipefail
           lake build 2>&1 | tee build.log
@@ -48,16 +48,17 @@ jobs:
       - name: Check that the libraries have no sorry and declare no axioms
         run: |
           if grep -n "declaration uses 'sorry'" build.log; then exit 1; fi
-          files="Bressan Bressan.lean Solution.lean Superexponential Superexponential.lean SuperexponentialSolution.lean DoubleLogSolution.lean"
+          files="Bressan Bressan.lean Solution.lean Superexponential Superexponential.lean SuperexponentialSolution.lean DoubleLogSolution.lean TwoThirds TwoThirds.lean"
           if grep -rnwE 'sorry|admit' $files; then exit 1; fi
           if grep -rnE '^\s*(private\s+|protected\s+)?axiom\b' $files; then exit 1; fi
 
       - name: Print the axioms of the main theorems
         run: |
           set -o pipefail
-          for s in scripts/Axioms.lean scripts/AxiomsSuperexponential.lean; do
+          for s in scripts/Axioms.lean scripts/AxiomsSuperexponential.lean TwoThirds/Axioms.lean; do
             lake env lean "$s" | tee axioms.txt
             n=$(grep -c '^#print axioms' "$s")
             test "$(wc -l < axioms.txt)" -eq "$n"
-            test "$(grep -c "depends on axioms: \[propext, Classical.choice, Quot.sound\]$" axioms.txt)" -eq "$n"
+            test "$n" -gt 0
+            test "$(grep -Ec 'depends on axioms: \[propext, (Classical\.choice, )?Quot\.sound\]$' axioms.txt)" -eq "$n"
           done

@@ -31,6 +31,22 @@ How the Lean statements read:
 - Lemma A.1. A field is a bounded measurable map $v:\mathbb T^2\to\mathbb R^2$. It is divergence-free if $\int_{\mathbb T^2}v\cdot\nabla\varphi=0$ for every smooth $\varphi$ on the torus. $|Dv|(\mathbb T^2)$ is the supremum of $\int_{\mathbb T^2}v\cdot\operatorname{div}\psi$ over smooth matrix fields $\psi$ on the torus with Frobenius norm at most one. The regular Lagrangian flow is Ambrosio's Definition 6.1 for $b(t,x)=v(x)$ on the periodic lift, starting from the whole plane. Its condition (6.1) is stated in measure form: the image under $X(t,\cdot)$ of Lebesgue measure on $A_h$ is at most $C_h$ times Lebesgue measure. The statement says that such a flow exists and that its time-one map agrees with the move almost everywhere. That it is the only one is Ambrosio's uniqueness theorem, which is formalized only for these fields (`shiftUniqueness`, `turnUniqueness`). The fields are those of the paper, with $|Dv|(\mathbb T^2)\leq2|s|$ for a shift by $s$ and $|Dv|(\mathbb T^2)\leq8\ell^2$ for a turn of a square of side $\ell$.
 - The route to Theorem 1.2. Lean proves Theorem 1.2 twice. `Superexponential.Ambrosio.main_ambrosio` follows the paper. It mollifies the fields of Lemma A.1 in space and uses the cases of Ambrosio's Theorems 6.4 and 6.6 that the paper needs, for the fields of the shifts and the turns, proved in [Superexponential/Ambrosio](Superexponential/Ambrosio). Ambrosio's theorems are proved only for these fields, not in general. The paper applies them once, to the time-dependent field that runs the moves one after another. Lean applies them to each move's autonomous field and composes the results; this is equivalent, because the time profiles have disjoint supports. `Superexponential.main` takes another route: it realizes each move by a smooth flow, up to a set of small area, as the older formalization in [Bressan](Bressan) does; the files of [Superexponential/Smoothing](Superexponential/Smoothing) are adapted from it. It then runs these flows one after another and finishes with the chord estimate of the paper (`main_of_discrete` in [MainTheorem.lean](Superexponential/MainTheorem.lean)). Lemma A.1 is proved separately.
 
+## Two-thirds upper bound
+
+[TwoThirds](TwoThirds) formalizes the AI-generated paper [*Mixing at cost $(\log 1/\varepsilon)^{2/3+o(1)}$*](../proofs/two-thirds-upper-bound.pdf) ([source](../proofs/two-thirds-upper-bound.tex)). It imports the torus and flow theory from [Superexponential](Superexponential). [Statements.lean](TwoThirds/Statements.lean) gives the 13 proof targets and the conventions for translating the paper into Lean. The final theorems in [Results.lean](TwoThirds/Results.lean) have no unproved hypotheses.
+
+| Result | Lean declaration |
+|---|---|
+| Theorem 1.2 on smooth divergence-free flows | `TwoThirds.theorem_1_2` |
+| Proposition 1.3 on shifts, half turns and slides | `TwoThirds.proposition_1_3` |
+| Section 4 bound on the cost of the recursive construction | `TwoThirds.section_4` |
+
+For $M\geq 1$, Theorem 1.2 gives cost at most $CM$ and deviation at most $\varepsilon$ in every ball of radius $\varepsilon=\exp(-M^{3/2}/(1+\log M)^3)$. The formal proof includes the move lemmas, the recursive properties (a) and (b), the tree form of (3.9), the two reassembly lemmas and Lemma A.1. When the paper compares colors, agreement is up to a null set. Where the construction prescribes the motion of every exterior point, the proof checks that motion pointwise.
+
+The proof of [Lemma 3.1](TwoThirds/EdgeMain.lean) counts the area of pairs of the same color at vertical separation $H/2$. After Step 2 the finished cores account for all this area in the two neighborhoods. The remaining tiles can therefore be corrected in groups of four. The proof of [Lemma 3.2](TwoThirds/CompressMain4.lean) checks the direct exchange and the packing construction, including the offsets used to undo the packing.
+
+[TwoThirds/Axioms.lean](TwoThirds/Axioms.lean) prints the axioms of 172 declarations, including the two final theorems. These are Lean kernel and axiom checks. The three comparator configurations in this repository cover the earlier libraries.
+
 ## Earlier papers
 
 This directory contains a Lean 4 proof of Theorem 1 and Corollaries 2 and 5 of the AI-generated paper on Conjecture 1, *A counterexample to Bressan's mixing conjecture*, an earlier version of the construction of the paper above that is now kept in `history/proofs`, and of the failure of Bressan's Conjecture 1 for area-preserving flows with the mixing fraction $1/(64\pi)$. [Paper](../history/proofs/sweeping-parallel-bands.pdf) · [LaTeX source](../history/proofs/sweeping-parallel-bands.tex)
@@ -363,15 +379,17 @@ The constants that enter the main term of the proof are those of the paper: $1/2
 
 ## Building and checking
 
-The package pins Lean 4.32.0 and mathlib commit `81a5d257c8e410db227a6665ed08f64fea08e997`. The root files [Bressan.lean](Bressan.lean) and [Superexponential.lean](Superexponential.lean) import every module of the two libraries, and `lake build` checks both libraries together with [Solution.lean](Solution.lean), [SuperexponentialSolution.lean](SuperexponentialSolution.lean) and [DoubleLogSolution.lean](DoubleLogSolution.lean). From this directory run
+The package pins Lean 4.32.0 and mathlib commit `81a5d257c8e410db227a6665ed08f64fea08e997`. The root files [Bressan.lean](Bressan.lean), [Superexponential.lean](Superexponential.lean) and [TwoThirds.lean](TwoThirds.lean) import the proofs. `lake build` checks all three libraries together with [Solution.lean](Solution.lean), [SuperexponentialSolution.lean](SuperexponentialSolution.lean) and [DoubleLogSolution.lean](DoubleLogSolution.lean). From this directory run
 
 ```sh
 lake exe cache get
 lake build
 lake env lean scripts/Axioms.lean
+lake env lean scripts/AxiomsSuperexponential.lean
+lake env lean TwoThirds/Axioms.lean
 ```
 
-The last command prints the axioms of the 28 declarations in the comparator configuration `comparator.json` and of the two in `comparator-double-log.json`; `lake env lean scripts/AxiomsSuperexponential.lean` does the same for the seventeen in `comparator-superexponential.json`. Each declaration uses exactly `propext`, `Classical.choice` and `Quot.sound`.
+The three scripts print the axioms of 30 declarations from Bressan, 17 from Superexponential and 172 from TwoThirds. The only axioms used are `propext`, `Classical.choice` and `Quot.sound`. Some proofs use only a subset.
 
 ## Checking the statements with comparator
 
@@ -383,4 +401,4 @@ To run the check, build [landrun](https://github.com/Zouuup/landrun) at commit `
 
 ## Continuous integration
 
-Two GitHub Actions workflows run on GitHub-hosted Linux runners, on every push to `main` that changes the Lean code and on every pull request that does, and the badges at the top of this file show the result of the latest run on `main`. The workflow [Lean build](../.github/workflows/lean.yml) downloads the compiled Mathlib and builds everything else from scratch: both libraries and the three solution files. It fails if some declaration uses `sorry`, if the libraries or the solution files contain the word `sorry` or `admit` or declare an axiom, or if one of the theorems in [scripts/Axioms.lean](scripts/Axioms.lean) and [scripts/AxiomsSuperexponential.lean](scripts/AxiomsSuperexponential.lean) depends on an axiom other than the three above. The workflow [Comparator](../.github/workflows/comparator.yml) builds the four tools at the versions above, caches them between runs, and runs the comparator on `comparator.json`, `comparator-superexponential.json` and `comparator-double-log.json`, without `systemd-run`.
+Two GitHub Actions workflows run on GitHub-hosted Linux runners, on every push to `main` that changes the Lean code and on every pull request that does, and the badges at the top of this file show the result of the latest run on `main`. The workflow [Lean build](../.github/workflows/lean.yml) downloads the compiled Mathlib and builds all three libraries and the three solution files from scratch. It fails if some declaration uses `sorry`, if the libraries or the solution files contain the word `sorry` or `admit` or declare an axiom, or if one of the theorems in [scripts/Axioms.lean](scripts/Axioms.lean), [scripts/AxiomsSuperexponential.lean](scripts/AxiomsSuperexponential.lean) or [TwoThirds/Axioms.lean](TwoThirds/Axioms.lean) depends on an axiom other than the three above. The workflow [Comparator](../.github/workflows/comparator.yml) builds the four tools at the versions above, caches them between runs, and runs the comparator on `comparator.json`, `comparator-superexponential.json` and `comparator-double-log.json`, without `systemd-run`.
